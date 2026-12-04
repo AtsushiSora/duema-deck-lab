@@ -395661,18 +395661,101 @@
       },
       "supportBatch": "phase-2613",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex03-032",
+      "name": "天気君",
+      "civ": "光/水/闇/火/自然",
+      "civilizations": [
+        "光",
+        "水",
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "ワールド・コマンド/スペシャルズ",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nロスト・プリズム （このクリーチャーがバトルゾーンに出た時、自分の山札の上から１枚目を表向きにしてもよい。それが多色カードなら、手札に加える）\nスピードアタッカー（このクリーチャーは召喚酔いしない）\nこのクリーチャーが攻撃する時、相手は自身の山札の上から１枚目を墓地に置く。それがコスト10以上なら、バトルゾーンにある他のクリーチャーをすべて破壊する。コスト５以下なら、自分の山札の上から１枚目を裏向きのまま、新しいシールドとしてシールドゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex03-032",
+      "limit": 4,
+      "speedAttacker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "g359RevealAll": true,
+          "title": "山札の一番上を公開する？",
+          "defs": [
+            {
+              "op": "Look",
+              "n": 1,
+              "public": true,
+              "stages": [
+                {
+                  "n": 1,
+                  "to": "hand",
+                  "filter": {
+                    "g223Multicolor": true
+                  }
+                }
+              ],
+              "rest": "top"
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "WeatherMill2614"
+        }
+      ],
+      "supportBatch": "phase-2614",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx12b-003",
+      "name": "真実の神羅 プレミアム・キリコ・ムーン",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 13000,
+      "race": "サイバーロード/アンノウン/ルナティック・エンペラー",
+      "text": "究極進化-自分の進化クリーチャー１体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分の他のクリーチャーをすべて数え、好きな順序で山札の一番下に置く。その後、その数の進化ではないクリーチャーが出るまで、自分の山札の上からカードをすべてのプレイヤーに見せる。そのクリーチャーをすべてバトルゾーンに出す。その後、山札をシャッフルする。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx12b-003",
+      "limit": 4,
+      "evolution": {
+        "evolution": true
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Kiriko2262",
+          "g2614CountOthers": true
+        }
+      ],
+      "supportBatch": "phase-2614",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2613,
-    "checkedAt": "2026-12-04T15:00:05.397Z",
-    "baseCount": 11670,
-    "newEffectCards": 1,
+    "phase": 2614,
+    "checkedAt": "2026-12-04T15:11:09.915Z",
+    "baseCount": 11671,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11671,
+    "totalCount": 11673,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39792/"
+      "https://dm.takaratomy.co.jp/rule/qa/39890/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36737/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -437882,6 +437965,21 @@
         "totalCount": 11670,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2613,
+        "checkedAt": "2026-12-04T15:00:05.397Z",
+        "baseCount": 11670,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11671,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39792/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

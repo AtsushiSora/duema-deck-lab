@@ -9383,7 +9383,9 @@ export function createSixPhotoRules(api){
  }
  case'g34_Kiriko2262':{
   const hosts=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown&&!api.allLayers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0))),moved=hosts.flatMap(x=>[...api.allLayers(x),...api.attachedAuras1352(s,t.p,x)]).map(x=>({uid:x.uid,serial:(x.zoneSerial||0)+1}));
-  put(s,{...t,op:'g34_PopcornFinish2261',owner:t.p,refs:[],moved},{...t,op:'g34_LookDeploy530',g201Search:true,public:true,g1660PublicReveal:true,g1826PublicReveal:true,g1603UntilFilter:{creature:true,nonEvolution:true},g2182UntilN:3,filter:{creature:true,nonEvolution:true},limit:3,g749Required:true,rest:'shuffle'});
+  const n=t.g2614CountOthers?hosts.length:3;
+  if(!n){start(s,t,[{op:'Shuffle405'}]);break;}
+  put(s,{...t,op:'g34_PopcornFinish2261',owner:t.p,refs:[],moved},{...t,op:'g34_LookDeploy530',g201Search:true,public:true,g1660PublicReveal:true,g1826PublicReveal:true,g1603UntilFilter:{creature:true,nonEvolution:true},g2182UntilN:n,filter:{creature:true,nonEvolution:true},limit:n,g749Required:true,rest:'shuffle'});
   if(hosts.length)move(s,hosts.map(x=>({player:t.p,uid:x.uid,to:'deck',destroy:false,controller:t.controller??t.p})));
   break;
  }
@@ -9553,6 +9555,18 @@ export function createSixPhotoRules(api){
   const host=sourceHost474(s,t);if(!host||host.x.sealed||!api.isCreature(s,host.x)||!api.canMoveZone(s,t.p,'grave'))break;
   const rows=own.grave.filter(x=>!x.faceDown&&matches(s,t.p,x,{creature:true,nonEvolution:true,race:'ファンキー・ナイトメア',max:6}));
   if(rows.length)choice(s,t,'このクリーチャーの下に置くコスト6以下の進化ではないファンキー・ナイトメアを選ぶ',rows.map(x=>opt(card(x).name,{uid:x.uid,serial:x.zoneSerial||0},10,x.cardId)));break;
+ }
+ case'g34_WeatherMill2614':{
+  const y=(api.mill(s,1-t.p,1,{together:true})||[])[0];
+  if(y&&s.winner===null)put(s,{...t,op:'g34_WeatherCost2614',costs:[...new Set(faces(card(y)).map(c=>cost(c)===Infinity?'∞':cost(c)))]});
+  break;
+ }
+ case'g34_WeatherCost2614':{
+  if(t.costs.length>1){choice(s,t,'墓地に置いたツインパクトのコストを1つ選ぶ',t.costs.map(n=>opt('コスト'+n,n,n==='∞'?20:n)));break;}
+  const n=t.costs[0]==='∞'?Infinity:t.costs[0];
+  if(n>=10)start(s,t,[{op:'Sweep',both:true,g179Other:true,to:'grave',filter:{creature:true}}]);
+  else if(n<=5)start(s,t,[{op:'ShieldTop',n:1}]);
+  break;
  }
  case'g34_CobaltMill2344':{
   const owner=1-t.p,moved=api.mill(s,owner,1,{together:true})||[],y=moved[0];
@@ -14842,6 +14856,7 @@ export function createSixPhotoRules(api){
  case'g34_DollarCost2199':put(s,{...t,op:'g34_DollarCollect2199',recoverCost:v,seen:[]});break;
  case'g34_DollarCollect2199':if(v===t.recoverCost)zoneMove(s,t.p,'grave',t.target,'hand',t);put(s,{...t,seen:[...t.seen,t.target]});break;
  case'g34_KatsCost2488':if(t.costRows[0]?.includes(v))put(s,{...t,costRows:t.costRows.slice(1),total:t.total==='∞'||v==='∞'?'∞':t.total+v});break;
+ case'g34_WeatherCost2614':put(s,{...t,costs:[v]});break;
  case'g34_MilledCost':
   if(t.costs.includes(v))start(s,t,[{...t.target,filter:v==='∞'?{}:{max:v}}]);
   break;

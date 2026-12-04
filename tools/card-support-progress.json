@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-04",
   "catalogueNames": 11845,
-  "supportedNames": 11671,
-  "pendingNames": 174,
-  "phase": 2613,
-  "added": 1,
+  "supportedNames": 11673,
+  "pendingNames": 172,
+  "phase": 2614,
+  "added": 2,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
   "nextAbilityGroups": [
@@ -117,7 +117,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 88,
+    "クリーチャー": 87,
     "進化クリーチャー": 10,
     "ルール・プラス": 1,
     "NEOクリーチャー": 5,
@@ -138,14 +138,13 @@
     "ドラゴニック・フィールド": 1,
     "エグザイル・クリーチャー": 1,
     "零龍星雲": 4,
-    "進化クリーチャー（究極進化）": 1,
     "進化クリーチャー(進化V)": 1,
     "ドラグハート・ウエポン": 4
   },
   "reasons": {
-    "未対応の能力文": 122,
+    "未対応の能力文": 121,
     "未対応の召喚時能力": 1,
-    "複数面・特殊カードタイプまたは情報不足": 45,
+    "複数面・特殊カードタイプまたは情報不足": 44,
     "未対応のD2フィールド能力": 1,
     "コスト・文明の個別処理が必要": 2,
     "未対応のスペース・チャージ条件": 1,
@@ -821208,15 +821207,669 @@
       },
       "verifiedCodeCommit": "6709d94298d404d51db9fd45b1718a3da4ec40f6",
       "localCommit": "6709d94298d404d51db9fd45b1718a3da4ec40f6"
+    },
+    {
+      "phase": 2614,
+      "checkedAt": "2026-12-04T15:19:24.948Z",
+      "baseline": "61d909abdcad44f5e7f6feab5c60d566563e2b44",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11671,
+      "currentNames": 11673,
+      "remainingNames": 176,
+      "added": [
+        {
+          "id": "dmex03-032",
+          "name": "天気君"
+        },
+        {
+          "id": "dmx12b-003",
+          "name": "真実の神羅 プレミアム・キリコ・ムーン"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2614,
+        "baseline": "61d909abdcad44f5e7f6feab5c60d566563e2b44",
+        "originalDefinitionsUnchanged": 11671,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11673,
+        "uniqueIds": 11673,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11671,
+        "existingImageReferenceRowsUnchanged": 15830,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2614": {
+          "name": "official-2614",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2614.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.57,
+          "log": "tmp/duema-target-10000/official-2614.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2614-final": {
+          "name": "focused-2614-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2614-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.377,
+          "log": "tmp/duema-target-10000/focused-2614-final.log",
+          "passed": 46,
+          "logSha256": "37d352fdb9b9a12606c99d952f4b2a058cd9adb1fed3f34df5ff9a2bffc7412e"
+        },
+        "related-2614": {
+          "name": "related-2614",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Kiriko pays8|Kiriko deployment respects Tokoshie|Kiriko Star replacement|Kiriko entry ability is suppressed|original Light|native lost|Cobalt|lost.prism|Lost.Prism",
+            "tests/standard2262-effects.test.mjs",
+            "tests/standard2344-effects.test.mjs",
+            "tests/standard1905-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.686,
+          "log": "tmp/duema-target-10000/related-2614.log",
+          "passed": 31,
+          "logSha256": "eb70324bfb40867f10f787f48a9e82e1e96766e89d6d63d22008442c40945a02"
+        },
+        "check-2614": {
+          "name": "check-2614",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.249,
+          "log": "tmp/duema-target-10000/check-2614.log",
+          "passed": 0,
+          "logSha256": "4315d24830b6548c505d9d0c1be3dc444523170fcf271d649d6348d7ca27b434"
+        },
+        "audit-2614": {
+          "name": "audit-2614",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.385,
+          "log": "tmp/duema-target-10000/audit-2614.log",
+          "passed": 0,
+          "logSha256": "6c66387770affd5c2ad5a445c9a082a9eabd935b75457cf3b89cf8da6fd61ea1"
+        },
+        "invariants-2614": {
+          "name": "invariants-2614",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2614"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.597,
+          "log": "tmp/duema-target-10000/invariants-2614.log",
+          "passed": 0,
+          "logSha256": "4960ed2ec4994dc66ac97714c72dd8b418b3ee586762edb699a45c0ee1cc9f90"
+        },
+        "focused-2614-coverage": {
+          "name": "focused-2614-coverage",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/coverage2614.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.145,
+          "log": "tmp/duema-target-10000/focused-2614-coverage.log",
+          "passed": 46,
+          "logSha256": "de60f3e63517e7ec6291f0bd9ada5e8cf184efaf002b2b216851755a3f70a998"
+        }
+      },
+      "totalTestsPassed": 123,
+      "manifest": "tools/support-phase-2614.json",
+      "supported": 11673,
+      "pending": 172,
+      "engineVersion": "0.604.42",
+      "held": [
+        {
+          "id": "dmd34-003",
+          "name": "超DX ブリキンジェット",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "e86b3395aabb9806d17e087e1650c28fb112c5a76c50f7dec1e0126ef7aacb8d"
+        },
+        {
+          "id": "dmd34-008",
+          "name": "運命の新星 クシカーツ",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "a96be07039cd5a46c7770f82d7187f1dee09d59dc63f4b655d514821a4fcda6f"
+        },
+        {
+          "id": "dmd34-004",
+          "name": "ドギラゴン・チャンス",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "298742385f025d7e05ab5750857366c7b0905dcf5ad1c1892bf50195eebc5176"
+        },
+        {
+          "id": "dmd34-001",
+          "name": "宿命のドギラゴン銀刃",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "78816de8d43e41e4864311771bc446df01d34a507f52e94c0e83fbdf5fecca3e"
+        },
+        {
+          "id": "dmd35-006",
+          "name": "轟烈X ベガスダラー",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "31ba5e483fa32d2084d165ae5a45123e90e13a727083b7f7296c8a35bf6910ec"
+        },
+        {
+          "id": "dmd35-005",
+          "name": "ドキンダム・チャンス",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "4771edceffa4f44c9fa5b2417cec6b79e53384c40635a90eebf615b0ca293323"
+        },
+        {
+          "id": "dmd35-003",
+          "name": "轟獣X ゲリランチャー",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "19cfbfc931dfb966070178441cf1014304791465347b8add604d0c0c98399608"
+        },
+        {
+          "id": "dmd35-002",
+          "name": "ドキンダムBLACK",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "cd675cbc30c8f70ed562d7095daca9e8fa231a3c972713704890a209d4baeb85"
+        },
+        {
+          "id": "dm22rp1-024",
+          "name": "２番ウッドのタイガーくん",
+          "reason": "All-zone mandatory mana-destination replacement except own hand; battle-only stay would be partial. Official full text and QA42145 checked; preserve for shared all-zone movement work.",
+          "research": "tmp/duema-target-10000/research-dm23rp4-S04.json"
+        },
+        {
+          "id": "dm22rp2-007",
+          "name": "あるまじきモンジロー",
+          "reason": "All5 official prints/images reviewed. QA42472/42474 require directional contained full-name strings and printed ruby (e.g. Tronn in DonJungle reading), not simple exact-name matching. Existing Select exactName would be partial; preserve research and implement general name-reading evidence before registration.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dm24rp4-S06",
+          "name": "陽炎の精霊メルキウス",
+          "reason": "All4 official prints fetched, complete stats/text and QA45936 reviewed. Native hyperEnergy currently globally requires distinct-cost tap choices; two independent Merkius grants must each allow same-cost Merkius, so one flattened pool is partial. Need multiple grant instances/once per source native payment; images need visual review.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dmr09-025",
+          "name": "減退の魔将スクリューマー",
+          "reason": "Official full text/original print fetched. Deck-top-to-mana watcher needs distinguish top-card operations from whole-deck searches and nondeck mana; origin=deck alone is insufficient without source/top context. Defer shared provenance implementation; image visual review pending.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dmx15-v01",
+          "name": "神青輝 P・サファイア",
+          "reason": "Official full image, all abilities, original only/no linkedQA reviewed. Existing shieldHasTrigger1162 is presence classifier distinct from cast eligibility; new snapshot still needs full mixed shield-replacement priority, complete reveal before moves, current/hand-only trigger grants and per-shield-stack destination validation. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "ff87cc9a03aafc365d7240e604379f10699807e5c97f4049713dfd6b5a9b50af"
+        },
+        {
+          "id": "dmx15-s04",
+          "name": "反転する不完全 ギャラクシー",
+          "reason": "Original full image+QA36950 reviewed. Must replace actual break with adding a different shield to hand incl ST but no break-trigger; native shieldGo target protection needs current shield-zone status. Mixed replacement and multiple shield group reservation remain unimplemented, not counted.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "aa376a0ce498cd33379dafa2786bb7dba515ff36d376514fbac6dd5a6621daba"
+        },
+        {
+          "id": "dmex19-s5",
+          "name": "煌終龍 サッヴァーク",
+          "reason": "Original full image/no linkedQA reviewed. Existing SabakiZ/DragonW machinery reusable, but mandatory flip ALL faceup constituent cards to replace a break (not break, no hand entry) requires current stacked-shield batch/priority validation with all shield protections. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "48eeb8f3e904020d65684db66c2da352e6132e9e719be94534f53b852e2a2811"
+        }
+      ],
+      "nextCandidates": [
+        "dm24ex2-016 勝熱夢双 モモキング",
+        "dmrp11-m01 ジョリー・ザ・ジョルネード",
+        "dm23ex2-031 頂上接続 ムザルミ=ブーゴ1st"
+      ],
+      "verificationScope": "Both original-only full official cards/images reviewed. Weather actual all5 colors and printed mana0, native lost prism; actual enemy mill cost chosen by ability controller for twin per official39890 then >=10 other-creatures sweep or <=5 own shield. Premium counts initial other creature roots including linked/evolution as1 per36737, orders moved cards, reveals exactly that many nonevolution creatures and native simultaneous deployment/shuffle; zero count only shuffle. Existing IDs/save schema preserved.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2614-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2614-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 20.514,
+          "log": "tmp/duema-target-10000/focused-2614-initial.log",
+          "reason": "Official first attempt found HTML mana1 versus actual full image0 for Weather; registered manaImageEvidence with exact reviewed hash and verified image again. Initial fixtures corrected to actually registered twin10/3 and S.Q.QX, inert Helcopta seed instead of BlackStatue that correctly redirected shield additions to grave, actual high10 target, and actual final deck permutation rather than a nonexistent shuffle log. Psychic super expected-all-extra corrected to printed link-unlink: one cell Extra, two front creatures remain. No old definitions changed; source code passed related/check unchanged after fixture corrections. Both initial failures preserved."
+        },
+        {
+          "name": "focused-2614-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2614-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 22.404,
+          "log": "tmp/duema-target-10000/focused-2614-final-previous-1796397454931726000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2614-final.log",
+          "reason": "Official first attempt found HTML mana1 versus actual full image0 for Weather; registered manaImageEvidence with exact reviewed hash and verified image again. Initial fixtures corrected to actually registered twin10/3 and S.Q.QX, inert Helcopta seed instead of BlackStatue that correctly redirected shield additions to grave, actual high10 target, and actual final deck permutation rather than a nonexistent shuffle log. Psychic super expected-all-extra corrected to printed link-unlink: one cell Extra, two front creatures remain. No old definitions changed; source code passed related/check unchanged after fixture corrections. Both initial failures preserved."
+        },
+        {
+          "name": "focused-2614-coverage",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/coverage2614.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.08,
+          "log": "tmp/duema-target-10000/focused-2614-coverage-previous-1796397546988375000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2614-coverage.log",
+          "reason": "Official first attempt found HTML mana1 versus actual full image0 for Weather; registered manaImageEvidence with exact reviewed hash and verified image again. Initial fixtures corrected to actually registered twin10/3 and S.Q.QX, inert Helcopta seed instead of BlackStatue that correctly redirected shield additions to grave, actual high10 target, and actual final deck permutation rather than a nonexistent shuffle log. Psychic super expected-all-extra corrected to printed link-unlink: one cell Extra, two front creatures remain. No old definitions changed; source code passed related/check unchanged after fixture corrections. Both initial failures preserved."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 77,
+      "successfulEffectTestExecutions": 77,
+      "testCountInterpretation": "46 distinct focused and31 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2614,
+        "distinctPassed": 46,
+        "inputs": [
+          {
+            "name": "focused-2614-final",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2614-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 21.377,
+            "log": "tmp/duema-target-10000/focused-2614-final.log",
+            "logSha256": "37d352fdb9b9a12606c99d952f4b2a058cd9adb1fed3f34df5ff9a2bffc7412e",
+            "rawReporterCaseNames": [
+              "phase2614 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2614 full original-only image hashes and actual Weather printed mana0, Premium ultimate evolution8 T3",
+              "phase2614 Weather native5color paid5 optional lostprism keepsmono top or takesmulti 0,dm01-108",
+              "phase2614 Weather native5color paid5 optional lostprism keepsmono top or takesmulti 0,dmex03-032",
+              "phase2614 Weather may decline lostprism without reveal, mana charge tapped0 cannot pay any cost 0",
+              "phase2614 Weather mill high10+ sweeps both others, mid6-9 none, low<=5 adds facedown shield 0,dmr05-s02",
+              "phase2614 Weather mill high10+ sweeps both others, mid6-9 none, low<=5 adds facedown shield 0,dm01-s08",
+              "phase2614 Weather mill high10+ sweeps both others, mid6-9 none, low<=5 adds facedown shield 0,dm01-108",
+              "phase2614 official39890 ability controller chooses exactly one printed twin cost 0,3",
+              "phase2614 official39890 ability controller chooses exactly one printed twin cost 0,10",
+              "phase2614 Weather ability ignore stops mill and prism, QQQX prohibits prism but not blind enemy mill 0",
+              "phase2614 Weather native protected enemy library does not mill or grant conditional shield 0",
+              "phase2614 Premium counts 0 initial other creature roots and deploys exactly that many nonevolution 0",
+              "phase2614 Premium counts 1 initial other creature roots and deploys exactly that many nonevolution 0",
+              "phase2614 Premium counts 2 initial other creature roots and deploys exactly that many nonevolution 0",
+              "phase2614 Premium counts 4 initial other creature roots and deploys exactly that many nonevolution 0",
+              "phase2614 Premium ultimate evolution rejects ordinary creature and retains exact nested evolution base 0",
+              "phase2614 exact36737 other evolution stack and linked God each count one creature, God moves one chosen component 0",
+              "phase2614 exact36737 psychic super3 physical cards count1, native unlink sends1 to Extra and leaves2, still reveal1 0",
+              "phase2614 Premium cannotleave other creature is still counted and leaves source intact 0",
+              "phase2614 Premium native Tokoshie replaces selected entries with mana but completes final shuffle 0",
+              "phase2614 Weather milling last card ends game before conditional shield, rather than acting after win 0",
+              "phase2614 Premium whole CIP suppressed by actual Kinari does not return other creature 0",
+              "phase2614 encrypted Premium pending simultaneous deployments keep UIDs and schema1 0",
+              "phase2614 Weather native5color paid5 optional lostprism keepsmono top or takesmulti 1,dm01-108",
+              "phase2614 Weather native5color paid5 optional lostprism keepsmono top or takesmulti 1,dmex03-032",
+              "phase2614 Weather may decline lostprism without reveal, mana charge tapped0 cannot pay any cost 1",
+              "phase2614 Weather mill high10+ sweeps both others, mid6-9 none, low<=5 adds facedown shield 1,dmr05-s02",
+              "phase2614 Weather mill high10+ sweeps both others, mid6-9 none, low<=5 adds facedown shield 1,dm01-s08",
+              "phase2614 Weather mill high10+ sweeps both others, mid6-9 none, low<=5 adds facedown shield 1,dm01-108",
+              "phase2614 official39890 ability controller chooses exactly one printed twin cost 1,3",
+              "phase2614 official39890 ability controller chooses exactly one printed twin cost 1,10",
+              "phase2614 Weather ability ignore stops mill and prism, QQQX prohibits prism but not blind enemy mill 1",
+              "phase2614 Weather native protected enemy library does not mill or grant conditional shield 1",
+              "phase2614 Premium counts 0 initial other creature roots and deploys exactly that many nonevolution 1",
+              "phase2614 Premium counts 1 initial other creature roots and deploys exactly that many nonevolution 1",
+              "phase2614 Premium counts 2 initial other creature roots and deploys exactly that many nonevolution 1",
+              "phase2614 Premium counts 4 initial other creature roots and deploys exactly that many nonevolution 1",
+              "phase2614 Premium ultimate evolution rejects ordinary creature and retains exact nested evolution base 1",
+              "phase2614 exact36737 other evolution stack and linked God each count one creature, God moves one chosen component 1",
+              "phase2614 exact36737 psychic super3 physical cards count1, native unlink sends1 to Extra and leaves2, still reveal1 1",
+              "phase2614 Premium cannotleave other creature is still counted and leaves source intact 1",
+              "phase2614 Premium native Tokoshie replaces selected entries with mana but completes final shuffle 1",
+              "phase2614 Weather milling last card ends game before conditional shield, rather than acting after win 1",
+              "phase2614 Premium whole CIP suppressed by actual Kinari does not return other creature 1",
+              "phase2614 encrypted Premium pending simultaneous deployments keep UIDs and schema1 1"
+            ],
+            "passedCases": [
+              "phase2614 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2614 full original-only image hashes and actual Weather printed mana0, Premium ultimate evolution8 T3",
+              "phase2614 Weather native5color paid5 optional lostprism keepsmono top or takesmulti 0,dm01-108",
+              "phase2614 Weather native5color paid5 optional lostprism keepsmono top or takesmulti 0,dmex03-032",
+              "phase2614 Weather may decline lostprism without reveal, mana charge tapped0 cannot pay any cost 0",
+              "phase2614 Weather mill high10+ sweeps both others, mid6-9 none, low<=5 adds facedown shield 0,dmr05-s02",
+              "phase2614 Weather mill high10+ sweeps both others, mid6-9 none, low<=5 adds facedown shield 0,dm01-s08",
+              "phase2614 Weather mill high10+ sweeps both others, mid6-9 none, low<=5 adds facedown shield 0,dm01-108",
+              "phase2614 official39890 ability controller chooses exactly one printed twin cost 0,3",
+              "phase2614 official39890 ability controller chooses exactly one printed twin cost 0,10",
+              "phase2614 Weather ability ignore stops mill and prism, QQQX prohibits prism but not blind enemy mill 0",
+              "phase2614 Weather native protected enemy library does not mill or grant conditional shield 0",
+              "phase2614 Premium counts 0 initial other creature roots and deploys exactly that many nonevolution 0",
+              "phase2614 Premium counts 1 initial other creature roots and deploys exactly that many nonevolution 0",
+              "phase2614 Premium counts 2 initial other creature roots and deploys exactly that many nonevolution 0",
+              "phase2614 Premium counts 4 initial other creature roots and deploys exactly that many nonevolution 0",
+              "phase2614 Premium ultimate evolution rejects ordinary creature and retains exact nested evolution base 0",
+              "phase2614 exact36737 other evolution stack and linked God each count one creature, God moves one chosen component 0",
+              "phase2614 exact36737 psychic super3 physical cards count1, native unlink sends1 to Extra and leaves2, still reveal1 0",
+              "phase2614 Premium cannotleave other creature is still counted and leaves source intact 0",
+              "phase2614 Premium native Tokoshie replaces selected entries with mana but completes final shuffle 0",
+              "phase2614 Weather milling last card ends game before conditional shield, rather than acting after win 0",
+              "phase2614 Premium whole CIP suppressed by actual Kinari does not return other creature 0",
+              "phase2614 encrypted Premium pending simultaneous deployments keep UIDs and schema1 0",
+              "phase2614 Weather native5color paid5 optional lostprism keepsmono top or takesmulti 1,dm01-108",
+              "phase2614 Weather native5color paid5 optional lostprism keepsmono top or takesmulti 1,dmex03-032",
+              "phase2614 Weather may decline lostprism without reveal, mana charge tapped0 cannot pay any cost 1",
+              "phase2614 Weather mill high10+ sweeps both others, mid6-9 none, low<=5 adds facedown shield 1,dmr05-s02",
+              "phase2614 Weather mill high10+ sweeps both others, mid6-9 none, low<=5 adds facedown shield 1,dm01-s08",
+              "phase2614 Weather mill high10+ sweeps both others, mid6-9 none, low<=5 adds facedown shield 1,dm01-108",
+              "phase2614 official39890 ability controller chooses exactly one printed twin cost 1,3",
+              "phase2614 official39890 ability controller chooses exactly one printed twin cost 1,10",
+              "phase2614 Weather ability ignore stops mill and prism, QQQX prohibits prism but not blind enemy mill 1",
+              "phase2614 Weather native protected enemy library does not mill or grant conditional shield 1",
+              "phase2614 Premium counts 0 initial other creature roots and deploys exactly that many nonevolution 1",
+              "phase2614 Premium counts 1 initial other creature roots and deploys exactly that many nonevolution 1",
+              "phase2614 Premium counts 2 initial other creature roots and deploys exactly that many nonevolution 1",
+              "phase2614 Premium counts 4 initial other creature roots and deploys exactly that many nonevolution 1",
+              "phase2614 Premium ultimate evolution rejects ordinary creature and retains exact nested evolution base 1",
+              "phase2614 exact36737 other evolution stack and linked God each count one creature, God moves one chosen component 1",
+              "phase2614 exact36737 psychic super3 physical cards count1, native unlink sends1 to Extra and leaves2, still reveal1 1",
+              "phase2614 Premium cannotleave other creature is still counted and leaves source intact 1",
+              "phase2614 Premium native Tokoshie replaces selected entries with mana but completes final shuffle 1",
+              "phase2614 Weather milling last card ends game before conditional shield, rather than acting after win 1",
+              "phase2614 Premium whole CIP suppressed by actual Kinari does not return other creature 1",
+              "phase2614 encrypted Premium pending simultaneous deployments keep UIDs and schema1 1"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2614 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2614 full original-only image hashes and actual Weather printed mana0, Premium ultimate evolution8 T3",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Weather native5color paid5 optional lostprism keepsmono top or takesmulti 0,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Weather native5color paid5 optional lostprism keepsmono top or takesmulti 0,dmex03-032",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Weather may decline lostprism without reveal, mana charge tapped0 cannot pay any cost 0",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Weather mill high10+ sweeps both others, mid6-9 none, low<=5 adds facedown shield 0,dmr05-s02",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Weather mill high10+ sweeps both others, mid6-9 none, low<=5 adds facedown shield 0,dm01-s08",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Weather mill high10+ sweeps both others, mid6-9 none, low<=5 adds facedown shield 0,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "phase2614 official39890 ability controller chooses exactly one printed twin cost 0,3",
+            "passed": true
+          },
+          {
+            "name": "phase2614 official39890 ability controller chooses exactly one printed twin cost 0,10",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Weather ability ignore stops mill and prism, QQQX prohibits prism but not blind enemy mill 0",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Weather native protected enemy library does not mill or grant conditional shield 0",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Premium counts 0 initial other creature roots and deploys exactly that many nonevolution 0",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Premium counts 1 initial other creature roots and deploys exactly that many nonevolution 0",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Premium counts 2 initial other creature roots and deploys exactly that many nonevolution 0",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Premium counts 4 initial other creature roots and deploys exactly that many nonevolution 0",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Premium ultimate evolution rejects ordinary creature and retains exact nested evolution base 0",
+            "passed": true
+          },
+          {
+            "name": "phase2614 exact36737 other evolution stack and linked God each count one creature, God moves one chosen component 0",
+            "passed": true
+          },
+          {
+            "name": "phase2614 exact36737 psychic super3 physical cards count1, native unlink sends1 to Extra and leaves2, still reveal1 0",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Premium cannotleave other creature is still counted and leaves source intact 0",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Premium native Tokoshie replaces selected entries with mana but completes final shuffle 0",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Weather milling last card ends game before conditional shield, rather than acting after win 0",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Premium whole CIP suppressed by actual Kinari does not return other creature 0",
+            "passed": true
+          },
+          {
+            "name": "phase2614 encrypted Premium pending simultaneous deployments keep UIDs and schema1 0",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Weather native5color paid5 optional lostprism keepsmono top or takesmulti 1,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Weather native5color paid5 optional lostprism keepsmono top or takesmulti 1,dmex03-032",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Weather may decline lostprism without reveal, mana charge tapped0 cannot pay any cost 1",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Weather mill high10+ sweeps both others, mid6-9 none, low<=5 adds facedown shield 1,dmr05-s02",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Weather mill high10+ sweeps both others, mid6-9 none, low<=5 adds facedown shield 1,dm01-s08",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Weather mill high10+ sweeps both others, mid6-9 none, low<=5 adds facedown shield 1,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "phase2614 official39890 ability controller chooses exactly one printed twin cost 1,3",
+            "passed": true
+          },
+          {
+            "name": "phase2614 official39890 ability controller chooses exactly one printed twin cost 1,10",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Weather ability ignore stops mill and prism, QQQX prohibits prism but not blind enemy mill 1",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Weather native protected enemy library does not mill or grant conditional shield 1",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Premium counts 0 initial other creature roots and deploys exactly that many nonevolution 1",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Premium counts 1 initial other creature roots and deploys exactly that many nonevolution 1",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Premium counts 2 initial other creature roots and deploys exactly that many nonevolution 1",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Premium counts 4 initial other creature roots and deploys exactly that many nonevolution 1",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Premium ultimate evolution rejects ordinary creature and retains exact nested evolution base 1",
+            "passed": true
+          },
+          {
+            "name": "phase2614 exact36737 other evolution stack and linked God each count one creature, God moves one chosen component 1",
+            "passed": true
+          },
+          {
+            "name": "phase2614 exact36737 psychic super3 physical cards count1, native unlink sends1 to Extra and leaves2, still reveal1 1",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Premium cannotleave other creature is still counted and leaves source intact 1",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Premium native Tokoshie replaces selected entries with mana but completes final shuffle 1",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Weather milling last card ends game before conditional shield, rather than acting after win 1",
+            "passed": true
+          },
+          {
+            "name": "phase2614 Premium whole CIP suppressed by actual Kinari does not return other creature 1",
+            "passed": true
+          },
+          {
+            "name": "phase2614 encrypted Premium pending simultaneous deployments keep UIDs and schema1 1",
+            "passed": true
+          }
+        ],
+        "testSourceSha256": "8911f6527aa9333dd6b0792b13803bc56adf163ba08180dd67981d40a8bc5ed4",
+        "scope": "Two full original-only official images and all stats. Weather printed mana0 corrected against HTML table using image hash, all5 colors payment, charge tapped0, native lost prism optional/mono/multi/look lock, SA, actual enemy mill high10/low5/mid7, twin10or3 controller choice per39890, SQQX milling restriction, source ignore and game end. Premium actual ultimate evolution8, nested base, initial0/1/2/4 creature count, public nonevolution filtering and all selected native deployment, actual final deck order shuffle, exact36737 evolution/God/psychic-super roots each count1; God one component and psychic unlink one Extra/two remain, cannotleave roots still counted, native Tokoshie, actual Kinari suppression and encrypted simultaneous pending choices."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11673,
+        "addedNames": 197,
+        "remaining": 176,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2614,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 318,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      },
+      "sourceSha256": {
+        "dist/engine.js": "b54dfbdacc8590c6f402501f10ffeae6d2a21b479c56e8510b895b39c390ff51",
+        "dist/six-photo-rules.js": "3e9d4ed817a7e92438ac36f2c2fb6d15fbac7075ff465e3990be83afc6715f66",
+        "tests/standard2614-effects.test.mjs": "8911f6527aa9333dd6b0792b13803bc56adf163ba08180dd67981d40a8bc5ed4"
+      },
+      "relatedCaseParameterEvidence": {
+        "source": "tests/standard2262-effects.test.mjs",
+        "sha256": "bf19098e48a37c44308ebc57d4f50170fd87c6e4995eeab41307256c8e21d65e",
+        "reason": "Four existing Kiriko test definitions instantiate for player0 and player1 with identical reporter names. Coverage audit asserts those exact per-player loop definitions and exactly two successes each, preserving raw reporter names and adding source loop player keys for unique scenario identification."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2613,
-    "nextPhase": 2614,
+    "lastVerifiedPhase": 2614,
+    "nextPhase": 2615,
     "workInProgress": null,
     "nextCandidates": [
-      "dm24bd6-001 偽神殺しのツラトゥストラ",
-      "dm25ex2-047 自由の王道 桃天守閣 / 心の王道 龍王武陣"
+      "dm24ex2-016 勝熱夢双 モモキング",
+      "dmrp11-m01 ジョリー・ザ・ジョルネード",
+      "dm23ex2-031 頂上接続 ムザルミ=ブーゴ1st"
     ],
     "steps": "Current11469 (+114 since11355), target11849 remaining380; known pending377 plus3 genuine names outside catalogue needed. This resumed request added7 genuine types in verified groups2484(2)/2485(3)/2486(2), with245+301+259=805 passing focused/related tests, each check/official/audit/invariants PASS. Phase2486 TeamExile dmx22b-014(two prints) and US Punk dm22ex1-021 complete. Exact missing HTML infinity cost supplemented from hashed/reviewed official images, mana0; scoped Team own-hand/field Exile limit bypass and committed hand transition, native UltraDoron, sacrifice count/draw/mandatory hand deployment. Existing11467 prior definitions/IDs/details/assets and save schemas unchanged. Next2487 research complete for Testa dmr11-s05(all4 prints, QA47924) and KatsMaster dmr11-v02(all4 prints, QA36973): inspect all images, combine shared physical mill provenance and hand/deploy continuation. Testa needs exact successful hand-entry-only continuation despite post-entry ignored abilities QA39987, milled-only nonExile Testa deployment, speed and one grouped next-own-end ordered bottom; KatsMaster needs optional3 mill with per-twin cost choice and summed budget. Do not partially register. RevolutionBond remains held QA45270. Preserve old21/full/long/No01 pending; no full npm test or unchanged long reruns; no push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -822119,12 +822772,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2613,
-      "baseline": "b647935bf1e476e96e401e5c76dca35f5ab780b2",
-      "supportedNames": 11671,
-      "artifact": "tools/target10000-registration-checkpoint-2613.json",
-      "checkedAt": "2026-12-04T15:08:46.809Z",
-      "localCommit": "6709d94298d404d51db9fd45b1718a3da4ec40f6"
+      "phase": 2614,
+      "baseline": "61d909abdcad44f5e7f6feab5c60d566563e2b44",
+      "supportedNames": 11673,
+      "artifact": "tools/target10000-registration-checkpoint-2614.json",
+      "checkedAt": "2026-12-04T15:19:24.948Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -825243,8 +825895,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11671,
-      "remaining": 178,
+      "currentNames": 11673,
+      "remaining": 176,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -825253,18 +825905,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2613,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2613.json",
+      "lastPhase": 2614,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2614.json",
       "nextCandidates": [
-        "dm24bd6-001 偽神殺しのツラトゥストラ",
-        "dm25ex2-047 自由の王道 桃天守閣 / 心の王道 龍王武陣"
+        "dm24ex2-016 勝熱夢双 モモキング",
+        "dmrp11-m01 ジョリー・ザ・ジョルネード",
+        "dm23ex2-031 頂上接続 ムザルミ=ブーゴ1st"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "6709d94298d404d51db9fd45b1718a3da4ec40f6",
-      "lastVerifiedCommit": "6709d94298d404d51db9fd45b1718a3da4ec40f6",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11671 plus known pending 174 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11673 plus known pending 172 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -825275,25 +825928,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 195,
-      "knownPendingNames": 174,
+      "addedNames": 197,
+      "knownPendingNames": 172,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11670,
-        "addedNames": 194,
-        "remaining": 179,
+        "currentNames": 11671,
+        "addedNames": 195,
+        "remaining": 178,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2612,
-        "lastVerifiedCodeCommit": "8c991b475f925f16ac25b8d7c78293b6ff0bc19c",
+        "lastVerifiedPhase": 2613,
+        "lastVerifiedCodeCommit": "6709d94298d404d51db9fd45b1718a3da4ec40f6",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 315,
+          "addedNames": 316,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -857662,7 +858315,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2613,
+      "phase": 2614,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -858200,8 +858853,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11671,
-      "remaining": 178,
+      "currentNames": 11673,
+      "remaining": 176,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -858210,18 +858863,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2613,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2613.json",
+      "lastPhase": 2614,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2614.json",
       "nextCandidates": [
-        "dm24bd6-001 偽神殺しのツラトゥストラ",
-        "dm25ex2-047 自由の王道 桃天守閣 / 心の王道 龍王武陣"
+        "dm24ex2-016 勝熱夢双 モモキング",
+        "dmrp11-m01 ジョリー・ザ・ジョルネード",
+        "dm23ex2-031 頂上接続 ムザルミ=ブーゴ1st"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "6709d94298d404d51db9fd45b1718a3da4ec40f6",
-      "lastVerifiedCommit": "6709d94298d404d51db9fd45b1718a3da4ec40f6",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11671 plus known pending 174 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11673 plus known pending 172 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -858232,25 +858886,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 316,
-      "knownPendingNames": 174,
+      "addedNames": 318,
+      "knownPendingNames": 172,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11671,
-        "addedNames": 195,
-        "remaining": 178,
+        "currentNames": 11673,
+        "addedNames": 197,
+        "remaining": 176,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2613,
-        "lastVerifiedCodeCommit": "6709d94298d404d51db9fd45b1718a3da4ec40f6",
+        "lastVerifiedPhase": 2614,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 316,
+          "addedNames": 318,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -859089,17 +859743,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11671,
-      "addedNames": 195,
-      "remaining": 178,
+      "currentNames": 11673,
+      "addedNames": 197,
+      "remaining": 176,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2613,
-      "lastVerifiedCodeCommit": "6709d94298d404d51db9fd45b1718a3da4ec40f6",
+      "lastVerifiedPhase": 2614,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 316,
+        "addedNames": 318,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -910976,10 +911630,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2613,
+    "phase": 2614,
     "threshold": 11849,
-    "supportedNames": 11671,
-    "pendingNames": 174,
+    "supportedNames": 11673,
+    "pendingNames": 172,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -910988,7 +911642,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2613.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2614.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
