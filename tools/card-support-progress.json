@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-04",
   "catalogueNames": 11845,
-  "supportedNames": 11653,
-  "pendingNames": 192,
-  "phase": 2599,
+  "supportedNames": 11654,
+  "pendingNames": 191,
+  "phase": 2600,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -117,7 +117,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 99,
+    "クリーチャー": 98,
     "進化クリーチャー": 12,
     "ルール・プラス": 1,
     "NEOクリーチャー": 5,
@@ -144,7 +144,7 @@
     "ドラグハート・ウエポン": 4
   },
   "reasons": {
-    "未対応の能力文": 135,
+    "未対応の能力文": 134,
     "未対応の召喚時能力": 1,
     "複数面・特殊カードタイプまたは情報不足": 49,
     "未対応のD2フィールド能力": 1,
@@ -802610,16 +802610,1030 @@
       ],
       "verifiedCodeCommit": "bf217147cd43218e1fedec92800e013aa496f79e",
       "localCommit": "bf217147cd43218e1fedec92800e013aa496f79e"
+    },
+    {
+      "phase": 2600,
+      "checkedAt": "2026-12-04T10:56:13.303Z",
+      "baseline": "739a2dfeebcc98d5b6b24be24af8bd383c0c9432",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11653,
+      "currentNames": 11654,
+      "remainingNames": 195,
+      "added": [
+        {
+          "id": "dm24-s06",
+          "name": "鎧亜の邪聖ギル・ダグラス"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2600,
+        "baseline": "739a2dfeebcc98d5b6b24be24af8bd383c0c9432",
+        "originalDefinitionsUnchanged": 11653,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11654,
+        "uniqueIds": 11654,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11653,
+        "existingImageReferenceRowsUnchanged": 15792,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2600": {
+          "name": "official-2600",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2600.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.329,
+          "log": "tmp/duema-target-10000/official-2600.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2600-coverage": {
+          "name": "focused-2600-coverage",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/coverage2600.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.083,
+          "log": "tmp/duema-target-10000/focused-2600-coverage.log",
+          "passed": 79,
+          "logSha256": "69ccfe9343cadf4bbb25769905b1104af9d3a2245cd1f746c20bed152a4eee79"
+        },
+        "related-2600": {
+          "name": "related-2600",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1193-effects.test.mjs",
+            "tests/standard2464-effects.test.mjs",
+            "tests/standard453-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 71.995,
+          "log": "tmp/duema-target-10000/related-2600.log",
+          "passed": 123,
+          "logSha256": "7ade95dfa2afb3d5b6ce8453952d131858dd636382afe225ac30aeab2442591a"
+        },
+        "check-2600": {
+          "name": "check-2600",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.634,
+          "log": "tmp/duema-target-10000/check-2600.log",
+          "passed": 0,
+          "logSha256": "b82f03e8549e8c5ff508edfbb4fcd93c615e86ffa731129bb0f8a59602eee298"
+        },
+        "audit-2600": {
+          "name": "audit-2600",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.859,
+          "log": "tmp/duema-target-10000/audit-2600.log",
+          "passed": 0,
+          "logSha256": "81c00b193613886df2e43bdbdeb9a973ffc55e3de2c973fe1fc1234a747c3cef"
+        },
+        "invariants-2600": {
+          "name": "invariants-2600",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2600"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.712,
+          "log": "tmp/duema-target-10000/invariants-2600.log",
+          "passed": 0,
+          "logSha256": "4e323875181c494aca1b97753a94434c69cb3cc48db9d53514fad22928d9c652"
+        },
+        "focused-2600-edges": {
+          "name": "focused-2600-edges",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=LostPrism.*false|phase2600 edge",
+            "tests/standard2600-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.631,
+          "log": "tmp/duema-target-10000/focused-2600-edges.log",
+          "passed": 22,
+          "logSha256": "faf69bb5b6a0708d74aef7fb14f9e03061247b87fe593d0f35fd33f9d9a3b946"
+        },
+        "focused-2600-final-edges": {
+          "name": "focused-2600-final-edges",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=native emptyhand|returning same physical",
+            "tests/standard2600-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.757,
+          "log": "tmp/duema-target-10000/focused-2600-final-edges.log",
+          "passed": 4,
+          "logSha256": "ca03a36f97e1743d934e70ad4a013d8b8bf71598999d72740b1f5d52b5013e2c"
+        },
+        "focused-2600-official-definition": {
+          "name": "focused-2600-official-definition",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=full official faces",
+            "tests/standard2600-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.862,
+          "log": "tmp/duema-target-10000/focused-2600-official-definition.log",
+          "passed": 1,
+          "logSha256": "4a5468cf9802bf3e52040c8b827aaf5a077724f26fe79f56876f4ab86ef5d3f2"
+        }
+      },
+      "totalTestsPassed": 229,
+      "manifest": "tools/support-phase-2600.json",
+      "supported": 11654,
+      "pending": 191,
+      "engineVersion": "0.604.27",
+      "held": [
+        {
+          "id": "dmd34-003",
+          "name": "超DX ブリキンジェット",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "e86b3395aabb9806d17e087e1650c28fb112c5a76c50f7dec1e0126ef7aacb8d"
+        },
+        {
+          "id": "dmd34-008",
+          "name": "運命の新星 クシカーツ",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "a96be07039cd5a46c7770f82d7187f1dee09d59dc63f4b655d514821a4fcda6f"
+        },
+        {
+          "id": "dmd34-004",
+          "name": "ドギラゴン・チャンス",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "298742385f025d7e05ab5750857366c7b0905dcf5ad1c1892bf50195eebc5176"
+        },
+        {
+          "id": "dmd34-001",
+          "name": "宿命のドギラゴン銀刃",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "78816de8d43e41e4864311771bc446df01d34a507f52e94c0e83fbdf5fecca3e"
+        },
+        {
+          "id": "dmd35-006",
+          "name": "轟烈X ベガスダラー",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "31ba5e483fa32d2084d165ae5a45123e90e13a727083b7f7296c8a35bf6910ec"
+        },
+        {
+          "id": "dmd35-005",
+          "name": "ドキンダム・チャンス",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "4771edceffa4f44c9fa5b2417cec6b79e53384c40635a90eebf615b0ca293323"
+        },
+        {
+          "id": "dmd35-003",
+          "name": "轟獣X ゲリランチャー",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "19cfbfc931dfb966070178441cf1014304791465347b8add604d0c0c98399608"
+        },
+        {
+          "id": "dmd35-002",
+          "name": "ドキンダムBLACK",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "cd675cbc30c8f70ed562d7095daca9e8fa231a3c972713704890a209d4baeb85"
+        }
+      ],
+      "nextCandidates": [
+        "dm25-s02 鎧亜の凄技ジョゼ・ウィルバート",
+        "dmr12-004 神々の地 ディオニソス",
+        "dm26-026 剛勇霊騎エシャロット"
+      ],
+      "verificationScope": "All official printed text/basic/image/reprint/current restrictions. Actual draw only, one trigger per physical card and live Gil; mandatory original hand visit reveal, Light destruction-only independent turn continuous replacement on same unit incl evolution/control change/power-zero; Dark mandatory native target minus2000 until end; both colors apply, other colors reveal only. Lost Prism optional reveal with multicolor hand/singlecolor restored top, not draw. 2026-11-06 general rules114,400.8,609,703 and official QA35771 powerzero-stay analogy. Existing playerwide1193 unchanged; no registration partials; AES/manual encrypted server both seats.",
+      "registeredCardVerificationPending": [
+        {
+          "id": "dmex16-076",
+          "name": "超神羅ギュンター・ペガサス",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/47923/",
+          "reason": "Existing g25DeployBatch suppresses Smax cleanup until all chosen creatures enter. Bounded diagnostic existing test explicitly confirmed two CRYMAX plus later creature arrive before Smax keep choice, contrary to official immediate interruption. This is not a normative passing regression; K9 uses no batch guard and its immediate interruption passed both seats. Requires separately scoped shared simultaneous-deployment fix; not silently resolved.",
+          "evidence": "tmp/duema-target-10000/diagnostic-2572-legacy-smax.log",
+          "tests": "tests/kenji-interactions.test.mjs:8",
+          "status": "reproduced-existing-rule-discrepancy"
+        },
+        {
+          "id": "dmr06-008",
+          "name": "トゥルー・ヘブンズ",
+          "status": "existing-baseline-owner-destination-failure-recorded",
+          "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr06-008",
+          "reason": "Its unchanged Target/Select definitions omit toOwnerShields for printed owner-destination text. A stolen physical card controlled by1 butowned0 goes to1 shields, expected0. Reproduced in both baseline0.604.20/b0b3c879 and currentengine; independent of newDydanos implementation. Keep this registered-card followup visible; do not claim it resolved.",
+          "evidence": {
+            "checkedAt": "2026-12-04T09:16:13.254Z",
+            "id": "dmr06-008",
+            "name": "トゥルー・ヘブンズ",
+            "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr06-008",
+            "printedText": "S・トリガー\nバトルゾーンにある相手の進化ではないクリーチャーを１体選ぶ。バトルゾーンに自分のエンジェル・コマンドが５体以上あれば、バトルゾーンにある相手の進化ではないクリーチャーをかわりに３体まで選ぶ。相手はその選ばれたクリーチャーを新しいシールドとして持ち主のシールドゾーンに裏向きにして加える。",
+            "unchangedDefinition": true,
+            "baselineEngineSha256": "d5b814dcdeb0fafacb36a7b20ae7472fada087c4711bbf630fe5cb4a5dc144b1",
+            "cases": [
+              {
+                "engine": "0.604.21",
+                "baseline": null,
+                "physicalOwner": 0,
+                "formerController": 1,
+                "expectedShieldOwner": 0,
+                "actualShieldOwner": 1,
+                "physicalUid": "complete-170"
+              },
+              {
+                "engine": "0.604.20",
+                "baseline": "b0b3c879029f6cd03a4b1124e18ac8ae7806a218",
+                "physicalOwner": 0,
+                "formerController": 1,
+                "expectedShieldOwner": 0,
+                "actualShieldOwner": 1,
+                "physicalUid": "complete-341"
+              }
+            ],
+            "note": "Read-only diagnostic, no effecttest passcount. Reproducible on the last verified baselineengine and currentengine with the unchanged registered card definition. Baselineengine loaded with absolute imports to currentdependencies; current six-rules change is additive battlegrave2595 unused by this case. ExactTarget shield move stillroutes tocontroller, contrary to printed owner destination. Keep registered-card followup; no card deletion, ID change, source mutation or publication."
+          }
+        },
+        {
+          "id": "dm23rp2-018",
+          "name": "冥逝邪夢",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43351/",
+          "status": "reproduced-existing-baseline-entry-rule-suppression",
+          "reason": "QA43351 says command entry fromMeisei removesonefireseal asSBA even though itsCIP triggers aresuppressed. Existing Meisei1991 uses g1684IgnoreEntry, whichnowalso suppressescommandSBA toserveQA47927 for fullentry-rule-ignoringK9/Heavens. Bothseats expect5 remainingseals butactual6. Samefail reproducedon clean f8d76a5188bc67235404a18405cb6bd40e7a3593 oldengine/extended/six/armored/carddata. No newNightmare flags executed. Do notcount these2 aspassed orchangeolder cardID/data; needsseparatelyscoped trigger-only vsall-entry-rule distinction.",
+          "relatedSource": "https://dm.takaratomy.co.jp/rule/qa/47927/",
+          "evidence": {
+            "name": "diagnostic-2598-baseline-seal",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=literalQA43351",
+              "tmp/duema-target-10000/baseline2598/standard1991-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 0.862,
+            "log": "tmp/duema-target-10000/diagnostic-2598-baseline-seal.log",
+            "logSha256": "e2f23cfb463681d5050d99ea103498543cb5fb62d7c120a6d6f091d791004b08",
+            "sourceSha256": {
+              "engine.js": "3a3bab09ea963dbaa99475ae6e3f057776e7c998487c763d0ee8161088ac0a17",
+              "extended-rules.js": "9895b5a42ffcc26f7d6ab988425c3cb5481225231baa93a585ca9bea96f51c24",
+              "six-photo-rules.js": "82a681e7f48d24bd4a4648a2e058ea83937939288c4a764305a39ebea2e5b0f9",
+              "armored-rules.js": "360b932f4c4187bd02d6f2c362fa54637e7e324be195ab08384cff40f5b436d9",
+              "cards.json": "7cd900dca0b2819b0e61d3f877bf4347d700bf465d1c57546112ea858923aae1"
+            }
+          },
+          "tests": "tests/standard1991-effects.test.mjs:16",
+          "currentEvidence": "tmp/duema-target-10000/related-2598-selection.log",
+          "officialEvidence": [
+            {
+              "source": "https://dm.takaratomy.co.jp/rule/qa/43351/",
+              "file": "tmp/duema-target-10000/research/qa-43351.html",
+              "sha256": "bf03e640c31f6a6cf3a2651a6c7f12626bdfab17187faaa0ea201051f87860e3"
+            },
+            {
+              "source": "https://dm.takaratomy.co.jp/rule/qa/47927/",
+              "file": "tmp/duema-target-10000/research/qa-47927.html",
+              "sha256": "e119b9c7e3265c6b76af33ce7f0137dbfe758150ab633e4046815d260065710a"
+            }
+          ]
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2600-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2600-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 7.724,
+          "log": "tmp/duema-target-10000/focused-2600-initial.log",
+          "reason": "Initial LostPrism wiring corrected from onPlay to native effect:sixPhoto/g34Tasks and strict pinned spec. Other failures were fixtures: zero-power target legally died and cleared modifier, Offer decline=null, Protagonist actual draw count is priorhandcount+1 (0→1 and2→3), not a fixed3/discard2. Current corrected tests retained and only changed/new/failed cases rerun. Check failure was stale online compatibility after own new spec changed; regenerated and check passed. All raw attempts retained; failed executions never counted as passes."
+        },
+        {
+          "name": "focused-2600-corrections",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=actual draw mandatory|LostPrism|queued Dark|Dark repeated|AES encryptedaccount",
+            "tests/standard2600-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.841,
+          "log": "tmp/duema-target-10000/focused-2600-corrections.log",
+          "reason": "Initial LostPrism wiring corrected from onPlay to native effect:sixPhoto/g34Tasks and strict pinned spec. Other failures were fixtures: zero-power target legally died and cleared modifier, Offer decline=null, Protagonist actual draw count is priorhandcount+1 (0→1 and2→3), not a fixed3/discard2. Current corrected tests retained and only changed/new/failed cases rerun. Check failure was stale online compatibility after own new spec changed; regenerated and check passed. All raw attempts retained; failed executions never counted as passes."
+        },
+        {
+          "name": "focused-2600-fast-source",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=actual draw mandatory|only live own|two actual draws|copied Gil|native drawreplaced|native three-card",
+            "tests/standard2600-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 7.457,
+          "log": "tmp/duema-target-10000/focused-2600-fast-source.log",
+          "reason": "Initial LostPrism wiring corrected from onPlay to native effect:sixPhoto/g34Tasks and strict pinned spec. Other failures were fixtures: zero-power target legally died and cleared modifier, Offer decline=null, Protagonist actual draw count is priorhandcount+1 (0→1 and2→3), not a fixed3/discard2. Current corrected tests retained and only changed/new/failed cases rerun. Check failure was stale online compatibility after own new spec changed; regenerated and check passed. All raw attempts retained; failed executions never counted as passes."
+        },
+        {
+          "name": "focused-2600-replacement-fixtures",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=native three-card",
+            "tests/standard2600-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.948,
+          "log": "tmp/duema-target-10000/focused-2600-replacement-fixtures.log",
+          "reason": "Initial LostPrism wiring corrected from onPlay to native effect:sixPhoto/g34Tasks and strict pinned spec. Other failures were fixtures: zero-power target legally died and cleared modifier, Offer decline=null, Protagonist actual draw count is priorhandcount+1 (0→1 and2→3), not a fixed3/discard2. Current corrected tests retained and only changed/new/failed cases rerun. Check failure was stale online compatibility after own new spec changed; regenerated and check passed. All raw attempts retained; failed executions never counted as passes."
+        },
+        {
+          "name": "focused-2600-final-replacement",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=native three-card drawreplacement",
+            "tests/standard2600-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.294,
+          "log": "tmp/duema-target-10000/focused-2600-final-replacement.log",
+          "reason": "Initial LostPrism wiring corrected from onPlay to native effect:sixPhoto/g34Tasks and strict pinned spec. Other failures were fixtures: zero-power target legally died and cleared modifier, Offer decline=null, Protagonist actual draw count is priorhandcount+1 (0→1 and2→3), not a fixed3/discard2. Current corrected tests retained and only changed/new/failed cases rerun. Check failure was stale online compatibility after own new spec changed; regenerated and check passed. All raw attempts retained; failed executions never counted as passes."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 202,
+      "successfulEffectTestExecutions": 235,
+      "testCountInterpretation": "79 distinct focused and123 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2600,
+        "distinctPassed": 79,
+        "inputs": [
+          {
+            "name": "focused-2600-initial",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2600-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 7.724,
+            "log": "tmp/duema-target-10000/focused-2600-initial.log",
+            "logSha256": "d644c5f4f0db627e2deef20e82745bb2f330e540acfe12b2e6e9099142b630ce",
+            "passedCases": [
+              "phase2600 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2600 actual draw mandatory reveal color branches 0,dm01-075",
+              "phase2600 actual draw mandatory reveal color branches 0,dm01-108",
+              "phase2600 actual draw mandatory reveal color branches 0,dm01-083",
+              "phase2600 actual draw mandatory reveal color branches 0,dm01-097",
+              "phase2600 two actual draws times two Gil mandatory trigger each physical event 0",
+              "phase2600 only live own watcher actual own draw triggers 0,enemyDraw",
+              "phase2600 only live own watcher actual own draw triggers 0,ignored",
+              "phase2600 only live own watcher actual own draw triggers 0,sealed",
+              "phase2600 only live own watcher actual own draw triggers 0,addToHand",
+              "phase2600 offturn draw protects until current globalturn end notnextownturn 0",
+              "phase2600 Light replacement is destruction only allows non-grave movement 0,hand",
+              "phase2600 Light replacement is destruction only allows non-grave movement 0,mana",
+              "phase2600 Light replacement is destruction only allows non-grave movement 0,shields",
+              "phase2600 Light continuous replacement survives ignored abilities and keeps powerzero alive 0",
+              "phase2600 Dark without target still reveals and Light part still protects 0",
+              "phase2600 drawn card old handvisit left and returned doesnotreveal newvisit 0",
+              "phase2600 original Light turn replacement doesnotprotect other own creature 0",
+              "phase2600 actual draw mandatory reveal color branches 1,dm01-075",
+              "phase2600 actual draw mandatory reveal color branches 1,dm01-108",
+              "phase2600 actual draw mandatory reveal color branches 1,dm01-083",
+              "phase2600 actual draw mandatory reveal color branches 1,dm01-097",
+              "phase2600 two actual draws times two Gil mandatory trigger each physical event 1",
+              "phase2600 only live own watcher actual own draw triggers 1,enemyDraw",
+              "phase2600 only live own watcher actual own draw triggers 1,ignored",
+              "phase2600 only live own watcher actual own draw triggers 1,sealed",
+              "phase2600 only live own watcher actual own draw triggers 1,addToHand",
+              "phase2600 offturn draw protects until current globalturn end notnextownturn 1",
+              "phase2600 Light replacement is destruction only allows non-grave movement 1,hand",
+              "phase2600 Light replacement is destruction only allows non-grave movement 1,mana",
+              "phase2600 Light replacement is destruction only allows non-grave movement 1,shields",
+              "phase2600 Light continuous replacement survives ignored abilities and keeps powerzero alive 1",
+              "phase2600 Dark without target still reveals and Light part still protects 1",
+              "phase2600 drawn card old handvisit left and returned doesnotreveal newvisit 1",
+              "phase2600 original Light turn replacement doesnotprotect other own creature 1"
+            ],
+            "failedCases": [
+              "phase2600 actual draw mandatory reveal color branches 0,dm01-090",
+              "phase2600 actual draw mandatory reveal color branches 0,dm24-s06",
+              "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 0,false,dm01-108",
+              "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 0,false,dm24-s06",
+              "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 0,true,dm01-108",
+              "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 0,true,dm24-s06",
+              "phase2600 queued Dark survives lost source but Light never protects returned source 0",
+              "phase2600 Dark repeated -2000 stacks then expires at turnend 0",
+              "phase2600 AES encryptedaccount Dark target waits publicly and preserves physicalUIDs 0",
+              "phase2600 actual draw mandatory reveal color branches 1,dm01-090",
+              "phase2600 actual draw mandatory reveal color branches 1,dm24-s06",
+              "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 1,false,dm01-108",
+              "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 1,false,dm24-s06",
+              "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 1,true,dm01-108",
+              "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 1,true,dm24-s06",
+              "phase2600 queued Dark survives lost source but Light never protects returned source 1",
+              "phase2600 Dark repeated -2000 stacks then expires at turnend 1",
+              "phase2600 AES encryptedaccount Dark target waits publicly and preserves physicalUIDs 1"
+            ]
+          },
+          {
+            "name": "focused-2600-corrections",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=actual draw mandatory|LostPrism|queued Dark|Dark repeated|AES encryptedaccount",
+              "tests/standard2600-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 5.841,
+            "log": "tmp/duema-target-10000/focused-2600-corrections.log",
+            "logSha256": "14471afdc979a7a63afde2811b6b380cf2be73198ffcfebe28dee7869475a9a8",
+            "passedCases": [
+              "phase2600 actual draw mandatory reveal color branches 0,dm01-075",
+              "phase2600 actual draw mandatory reveal color branches 0,dm01-090",
+              "phase2600 actual draw mandatory reveal color branches 0,dm24-s06",
+              "phase2600 actual draw mandatory reveal color branches 0,dm01-108",
+              "phase2600 actual draw mandatory reveal color branches 0,dm01-083",
+              "phase2600 actual draw mandatory reveal color branches 0,dm01-097",
+              "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 0,true,dm01-108",
+              "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 0,true,dm24-s06",
+              "phase2600 queued Dark survives lost source but Light never protects returned source 0",
+              "phase2600 Dark repeated -2000 stacks then expires at turnend 0",
+              "phase2600 AES encryptedaccount Dark target waits publicly and preserves physicalUIDs 0",
+              "phase2600 actual draw mandatory reveal color branches 1,dm01-075",
+              "phase2600 actual draw mandatory reveal color branches 1,dm01-090",
+              "phase2600 actual draw mandatory reveal color branches 1,dm24-s06",
+              "phase2600 actual draw mandatory reveal color branches 1,dm01-108",
+              "phase2600 actual draw mandatory reveal color branches 1,dm01-083",
+              "phase2600 actual draw mandatory reveal color branches 1,dm01-097",
+              "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 1,true,dm01-108",
+              "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 1,true,dm24-s06",
+              "phase2600 queued Dark survives lost source but Light never protects returned source 1",
+              "phase2600 Dark repeated -2000 stacks then expires at turnend 1",
+              "phase2600 AES encryptedaccount Dark target waits publicly and preserves physicalUIDs 1"
+            ],
+            "failedCases": [
+              "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 0,false,dm01-108",
+              "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 0,false,dm24-s06",
+              "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 1,false,dm01-108",
+              "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 1,false,dm24-s06"
+            ]
+          },
+          {
+            "name": "focused-2600-edges",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=LostPrism.*false|phase2600 edge",
+              "tests/standard2600-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 3.631,
+            "log": "tmp/duema-target-10000/focused-2600-edges.log",
+            "logSha256": "faf69bb5b6a0708d74aef7fb14f9e03061247b87fe593d0f35fd33f9d9a3b946",
+            "passedCases": [
+              "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 0,false,dm01-108",
+              "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 0,false,dm24-s06",
+              "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 1,false,dm01-108",
+              "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 1,false,dm24-s06",
+              "phase2600 edge Dark actually destroys zero-power smallcreature 0",
+              "phase2600 edge multicolor mana card is actually tapped on native charge 0",
+              "phase2600 edge printed W2 actuallybreaks two shields 0",
+              "phase2600 edge original source later ignores abilities but alreadytriggered Dark resolves 0",
+              "phase2600 edge Light replacement follows evolved unit then expires normally 0",
+              "phase2600 edge Light independent replacement follows stolen unit to other controller 0",
+              "phase2600 edge already replaced move never chains Light stay 0",
+              "phase2600 edge copied Gil watcher uses physical carrier for all drawbranches 0",
+              "phase2600 edge protected powerzero persistent modifier dies when turn effect expires 0",
+              "phase2600 edge Dark actually destroys zero-power smallcreature 1",
+              "phase2600 edge multicolor mana card is actually tapped on native charge 1",
+              "phase2600 edge printed W2 actuallybreaks two shields 1",
+              "phase2600 edge original source later ignores abilities but alreadytriggered Dark resolves 1",
+              "phase2600 edge Light replacement follows evolved unit then expires normally 1",
+              "phase2600 edge Light independent replacement follows stolen unit to other controller 1",
+              "phase2600 edge already replaced move never chains Light stay 1",
+              "phase2600 edge copied Gil watcher uses physical carrier for all drawbranches 1",
+              "phase2600 edge protected powerzero persistent modifier dies when turn effect expires 1"
+            ],
+            "failedCases": []
+          },
+          {
+            "name": "focused-2600-fast-source",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=actual draw mandatory|only live own|two actual draws|copied Gil|native drawreplaced|native three-card",
+              "tests/standard2600-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 7.457,
+            "log": "tmp/duema-target-10000/focused-2600-fast-source.log",
+            "logSha256": "17d09c68a8dde5b41f2bed44f7d294912accb8cadc51f68ef0271350571fada8",
+            "passedCases": [
+              "phase2600 actual draw mandatory reveal color branches 0,dm01-075",
+              "phase2600 actual draw mandatory reveal color branches 0,dm01-090",
+              "phase2600 actual draw mandatory reveal color branches 0,dm24-s06",
+              "phase2600 actual draw mandatory reveal color branches 0,dm01-108",
+              "phase2600 actual draw mandatory reveal color branches 0,dm01-083",
+              "phase2600 actual draw mandatory reveal color branches 0,dm01-097",
+              "phase2600 two actual draws times two Gil mandatory trigger each physical event 0",
+              "phase2600 only live own watcher actual own draw triggers 0,enemyDraw",
+              "phase2600 only live own watcher actual own draw triggers 0,ignored",
+              "phase2600 only live own watcher actual own draw triggers 0,sealed",
+              "phase2600 only live own watcher actual own draw triggers 0,addToHand",
+              "phase2600 actual draw mandatory reveal color branches 1,dm01-075",
+              "phase2600 actual draw mandatory reveal color branches 1,dm01-090",
+              "phase2600 actual draw mandatory reveal color branches 1,dm24-s06",
+              "phase2600 actual draw mandatory reveal color branches 1,dm01-108",
+              "phase2600 actual draw mandatory reveal color branches 1,dm01-083",
+              "phase2600 actual draw mandatory reveal color branches 1,dm01-097",
+              "phase2600 two actual draws times two Gil mandatory trigger each physical event 1",
+              "phase2600 only live own watcher actual own draw triggers 1,enemyDraw",
+              "phase2600 only live own watcher actual own draw triggers 1,ignored",
+              "phase2600 only live own watcher actual own draw triggers 1,sealed",
+              "phase2600 only live own watcher actual own draw triggers 1,addToHand",
+              "phase2600 edge copied Gil watcher uses physical carrier for all drawbranches 0",
+              "phase2600 edge copied Gil watcher uses physical carrier for all drawbranches 1",
+              "phase2600 native drawreplaced by mana emits no Gil trigger 0",
+              "phase2600 native drawreplaced by mana emits no Gil trigger 1"
+            ],
+            "failedCases": [
+              "phase2600 native three-card drawreplacement emits exactly three actual events 0",
+              "phase2600 native three-card drawreplacement emits exactly three actual events 1"
+            ]
+          },
+          {
+            "name": "focused-2600-replacement-fixtures",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=native three-card",
+              "tests/standard2600-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 1.948,
+            "log": "tmp/duema-target-10000/focused-2600-replacement-fixtures.log",
+            "logSha256": "4da3cdeb0e3d132fb24bff58dae7b99468bb4538b1f584e7ea50ba03411f81a3",
+            "passedCases": [
+              "phase2600 native three-card replacement with otherhand discard reveals all three actual drawn cards 0",
+              "phase2600 native three-card replacement with otherhand discard reveals all three actual drawn cards 1"
+            ],
+            "failedCases": [
+              "phase2600 native three-card drawreplacement discarded drawncards reveal only surviving handvisit 0",
+              "phase2600 native three-card drawreplacement discarded drawncards reveal only surviving handvisit 1"
+            ]
+          },
+          {
+            "name": "focused-2600-final-edges",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=native emptyhand|returning same physical",
+              "tests/standard2600-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.757,
+            "log": "tmp/duema-target-10000/focused-2600-final-edges.log",
+            "logSha256": "ca03a36f97e1743d934e70ad4a013d8b8bf71598999d72740b1f5d52b5013e2c",
+            "passedCases": [
+              "phase2600 native emptyhand drawreplacement emits one actual event 0",
+              "phase2600 native emptyhand drawreplacement emits one actual event 1",
+              "phase2600 edge returning same physical Gil neverinherits old incarnations protection 0",
+              "phase2600 edge returning same physical Gil neverinherits old incarnations protection 1"
+            ],
+            "failedCases": []
+          },
+          {
+            "name": "focused-2600-official-definition",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=full official faces",
+              "tests/standard2600-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 0.862,
+            "log": "tmp/duema-target-10000/focused-2600-official-definition.log",
+            "logSha256": "4a5468cf9802bf3e52040c8b827aaf5a077724f26fe79f56876f4ab86ef5d3f2",
+            "passedCases": [
+              "phase2600 full official faces, stats, images, restrictions and original/reprint IDs"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2600 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2600 actual draw mandatory reveal color branches 0,dm01-075",
+            "passed": true
+          },
+          {
+            "name": "phase2600 actual draw mandatory reveal color branches 0,dm01-090",
+            "passed": true
+          },
+          {
+            "name": "phase2600 actual draw mandatory reveal color branches 0,dm24-s06",
+            "passed": true
+          },
+          {
+            "name": "phase2600 actual draw mandatory reveal color branches 0,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "phase2600 actual draw mandatory reveal color branches 0,dm01-083",
+            "passed": true
+          },
+          {
+            "name": "phase2600 actual draw mandatory reveal color branches 0,dm01-097",
+            "passed": true
+          },
+          {
+            "name": "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 0,false,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 0,false,dm24-s06",
+            "passed": true
+          },
+          {
+            "name": "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 0,true,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 0,true,dm24-s06",
+            "passed": true
+          },
+          {
+            "name": "phase2600 two actual draws times two Gil mandatory trigger each physical event 0",
+            "passed": true
+          },
+          {
+            "name": "phase2600 only live own watcher actual own draw triggers 0,enemyDraw",
+            "passed": true
+          },
+          {
+            "name": "phase2600 only live own watcher actual own draw triggers 0,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2600 only live own watcher actual own draw triggers 0,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2600 only live own watcher actual own draw triggers 0,addToHand",
+            "passed": true
+          },
+          {
+            "name": "phase2600 offturn draw protects until current globalturn end notnextownturn 0",
+            "passed": true
+          },
+          {
+            "name": "phase2600 Light replacement is destruction only allows non-grave movement 0,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2600 Light replacement is destruction only allows non-grave movement 0,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2600 Light replacement is destruction only allows non-grave movement 0,shields",
+            "passed": true
+          },
+          {
+            "name": "phase2600 Light continuous replacement survives ignored abilities and keeps powerzero alive 0",
+            "passed": true
+          },
+          {
+            "name": "phase2600 Dark without target still reveals and Light part still protects 0",
+            "passed": true
+          },
+          {
+            "name": "phase2600 drawn card old handvisit left and returned doesnotreveal newvisit 0",
+            "passed": true
+          },
+          {
+            "name": "phase2600 queued Dark survives lost source but Light never protects returned source 0",
+            "passed": true
+          },
+          {
+            "name": "phase2600 Dark repeated -2000 stacks then expires at turnend 0",
+            "passed": true
+          },
+          {
+            "name": "phase2600 original Light turn replacement doesnotprotect other own creature 0",
+            "passed": true
+          },
+          {
+            "name": "phase2600 AES encryptedaccount Dark target waits publicly and preserves physicalUIDs 0",
+            "passed": true
+          },
+          {
+            "name": "phase2600 actual draw mandatory reveal color branches 1,dm01-075",
+            "passed": true
+          },
+          {
+            "name": "phase2600 actual draw mandatory reveal color branches 1,dm01-090",
+            "passed": true
+          },
+          {
+            "name": "phase2600 actual draw mandatory reveal color branches 1,dm24-s06",
+            "passed": true
+          },
+          {
+            "name": "phase2600 actual draw mandatory reveal color branches 1,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "phase2600 actual draw mandatory reveal color branches 1,dm01-083",
+            "passed": true
+          },
+          {
+            "name": "phase2600 actual draw mandatory reveal color branches 1,dm01-097",
+            "passed": true
+          },
+          {
+            "name": "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 1,false,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 1,false,dm24-s06",
+            "passed": true
+          },
+          {
+            "name": "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 1,true,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "phase2600 native LostPrism optional reveal multi hand or mono top never DRAW 1,true,dm24-s06",
+            "passed": true
+          },
+          {
+            "name": "phase2600 two actual draws times two Gil mandatory trigger each physical event 1",
+            "passed": true
+          },
+          {
+            "name": "phase2600 only live own watcher actual own draw triggers 1,enemyDraw",
+            "passed": true
+          },
+          {
+            "name": "phase2600 only live own watcher actual own draw triggers 1,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2600 only live own watcher actual own draw triggers 1,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2600 only live own watcher actual own draw triggers 1,addToHand",
+            "passed": true
+          },
+          {
+            "name": "phase2600 offturn draw protects until current globalturn end notnextownturn 1",
+            "passed": true
+          },
+          {
+            "name": "phase2600 Light replacement is destruction only allows non-grave movement 1,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2600 Light replacement is destruction only allows non-grave movement 1,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2600 Light replacement is destruction only allows non-grave movement 1,shields",
+            "passed": true
+          },
+          {
+            "name": "phase2600 Light continuous replacement survives ignored abilities and keeps powerzero alive 1",
+            "passed": true
+          },
+          {
+            "name": "phase2600 Dark without target still reveals and Light part still protects 1",
+            "passed": true
+          },
+          {
+            "name": "phase2600 drawn card old handvisit left and returned doesnotreveal newvisit 1",
+            "passed": true
+          },
+          {
+            "name": "phase2600 queued Dark survives lost source but Light never protects returned source 1",
+            "passed": true
+          },
+          {
+            "name": "phase2600 Dark repeated -2000 stacks then expires at turnend 1",
+            "passed": true
+          },
+          {
+            "name": "phase2600 original Light turn replacement doesnotprotect other own creature 1",
+            "passed": true
+          },
+          {
+            "name": "phase2600 AES encryptedaccount Dark target waits publicly and preserves physicalUIDs 1",
+            "passed": true
+          },
+          {
+            "name": "phase2600 edge Dark actually destroys zero-power smallcreature 0",
+            "passed": true
+          },
+          {
+            "name": "phase2600 edge multicolor mana card is actually tapped on native charge 0",
+            "passed": true
+          },
+          {
+            "name": "phase2600 edge printed W2 actuallybreaks two shields 0",
+            "passed": true
+          },
+          {
+            "name": "phase2600 edge original source later ignores abilities but alreadytriggered Dark resolves 0",
+            "passed": true
+          },
+          {
+            "name": "phase2600 edge Light replacement follows evolved unit then expires normally 0",
+            "passed": true
+          },
+          {
+            "name": "phase2600 edge Light independent replacement follows stolen unit to other controller 0",
+            "passed": true
+          },
+          {
+            "name": "phase2600 edge already replaced move never chains Light stay 0",
+            "passed": true
+          },
+          {
+            "name": "phase2600 edge copied Gil watcher uses physical carrier for all drawbranches 0",
+            "passed": true
+          },
+          {
+            "name": "phase2600 edge protected powerzero persistent modifier dies when turn effect expires 0",
+            "passed": true
+          },
+          {
+            "name": "phase2600 edge Dark actually destroys zero-power smallcreature 1",
+            "passed": true
+          },
+          {
+            "name": "phase2600 edge multicolor mana card is actually tapped on native charge 1",
+            "passed": true
+          },
+          {
+            "name": "phase2600 edge printed W2 actuallybreaks two shields 1",
+            "passed": true
+          },
+          {
+            "name": "phase2600 edge original source later ignores abilities but alreadytriggered Dark resolves 1",
+            "passed": true
+          },
+          {
+            "name": "phase2600 edge Light replacement follows evolved unit then expires normally 1",
+            "passed": true
+          },
+          {
+            "name": "phase2600 edge Light independent replacement follows stolen unit to other controller 1",
+            "passed": true
+          },
+          {
+            "name": "phase2600 edge already replaced move never chains Light stay 1",
+            "passed": true
+          },
+          {
+            "name": "phase2600 edge copied Gil watcher uses physical carrier for all drawbranches 1",
+            "passed": true
+          },
+          {
+            "name": "phase2600 edge protected powerzero persistent modifier dies when turn effect expires 1",
+            "passed": true
+          },
+          {
+            "name": "phase2600 native drawreplaced by mana emits no Gil trigger 0",
+            "passed": true
+          },
+          {
+            "name": "phase2600 native emptyhand drawreplacement emits one actual event 0",
+            "passed": true
+          },
+          {
+            "name": "phase2600 native drawreplaced by mana emits no Gil trigger 1",
+            "passed": true
+          },
+          {
+            "name": "phase2600 native emptyhand drawreplacement emits one actual event 1",
+            "passed": true
+          },
+          {
+            "name": "phase2600 native three-card replacement with otherhand shuffled under deck reveals all three actual drawn cards 0",
+            "passed": true
+          },
+          {
+            "name": "phase2600 native three-card replacement with otherhand shuffled under deck reveals all three actual drawn cards 1",
+            "passed": true
+          },
+          {
+            "name": "phase2600 edge returning same physical Gil neverinherits old incarnations protection 0",
+            "passed": true
+          },
+          {
+            "name": "phase2600 edge returning same physical Gil neverinherits old incarnations protection 1",
+            "passed": true
+          }
+        ],
+        "testSourceSha256": "41713e0e15df18c434d7b78afdc8b54978685eba76b6e077cec861d218772a66",
+        "scope": "79 distinct focused cases, both seats. All official ability/basic/image/reprint/currentrestriction checks. Native LostPrism optional multicolor add-to-hand vs top restoration never draw, real paid7/charge/W2. Actual physical own draw one-event-per-card, mandatory public reveal only same original hand visit, Light/Dark/both/neither, multiple copies and copied physicalcarrier; source ignored/sealed/offturn/departed/reentered; Dark target/stack/expiry/powerzero death, Light same-unit independent continuous destruction replacement incl zero power, ability-ignore, evolution/controlchange/end expiry/already-replaced moves/non-destruction exceptions/other allies unaffected. Actual Amodegoras mana replacement noevent, Protagonist emptyhand draws1 vs two-hand shuffle draws3. AES and encrypted manual target/public projection retain IDs and conceal unrelated hand. Initial LostPrism wiring incorrectly used onPlay and was fixed to native effect:sixPhoto/g34Tasks in pinned spec/definition. Other initial failures were fixture errors: 2000-power target legally died so cleared modifier; Offer refusal is null; Protagonist draws handcount+1 rather than fixed3. Exact current cases reverified after these corrections; old misnamed replacement cases normalize to final names and do not inflate distinct count. Cheap printed/copied flag precheck avoids full own-battle effective scans in unrelated draws, affected flag/copy/ignore/color/replacement branches reverified. Related123 actual cases separately pass; no full npmtest or repeated unchanged long group."
+      },
+      "verifiedSourcesSha256": {
+        "dist/engine.js": "fbec2a6c77e3ca074d1d0f40ea913d868559efeef9c129700d807385ed468151",
+        "dist/six-photo-rules.js": "46587a5ecb4b44d2d15a8ce43b2f65f68839b6b2f363d8f9a1cdb861fe6be8c1",
+        "dist/cards.json": "8718d415a2bddd1cff8f5614585c71ca411d1db52a37a126a3f81cd2b1a062ee",
+        "dist/online-compatibility.js": "caed051cb2edc2e2fc73652f189963bfc86f0cb8713c24243695982cd422a13e",
+        "tests/standard2600-effects.test.mjs": "41713e0e15df18c434d7b78afdc8b54978685eba76b6e077cec861d218772a66"
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2599,
-    "nextPhase": 2600,
+    "lastVerifiedPhase": 2600,
+    "nextPhase": 2601,
     "workInProgress": null,
     "nextCandidates": [
+      "dm25-s02 鎧亜の凄技ジョゼ・ウィルバート",
       "dmr12-004 神々の地 ディオニソス",
-      "dm26-026 剛勇霊騎エシャロット",
-      "dm13-035 生命と霊力の変換"
+      "dm26-026 剛勇霊騎エシャロット"
     ],
     "steps": "Current11469 (+114 since11355), target11849 remaining380; known pending377 plus3 genuine names outside catalogue needed. This resumed request added7 genuine types in verified groups2484(2)/2485(3)/2486(2), with245+301+259=805 passing focused/related tests, each check/official/audit/invariants PASS. Phase2486 TeamExile dmx22b-014(two prints) and US Punk dm22ex1-021 complete. Exact missing HTML infinity cost supplemented from hashed/reviewed official images, mana0; scoped Team own-hand/field Exile limit bypass and committed hand transition, native UltraDoron, sacrifice count/draw/mandatory hand deployment. Existing11467 prior definitions/IDs/details/assets and save schemas unchanged. Next2487 research complete for Testa dmr11-s05(all4 prints, QA47924) and KatsMaster dmr11-v02(all4 prints, QA36973): inspect all images, combine shared physical mill provenance and hand/deploy continuation. Testa needs exact successful hand-entry-only continuation despite post-entry ignored abilities QA39987, milled-only nonExile Testa deployment, speed and one grouped next-own-end ordered bottom; KatsMaster needs optional3 mill with per-twin cost choice and summed budget. Do not partially register. RevolutionBond remains held QA45270. Preserve old21/full/long/No01 pending; no full npm test or unchanged long reruns; no push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -803522,12 +804536,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2599,
-      "baseline": "aa3df0ce74028310f5ebbea711205592d4c45706",
-      "supportedNames": 11653,
-      "artifact": "tools/target10000-registration-checkpoint-2599.json",
-      "checkedAt": "2026-12-04T10:39:15.985Z",
-      "localCommit": "bf217147cd43218e1fedec92800e013aa496f79e"
+      "phase": 2600,
+      "baseline": "739a2dfeebcc98d5b6b24be24af8bd383c0c9432",
+      "supportedNames": 11654,
+      "artifact": "tools/target10000-registration-checkpoint-2600.json",
+      "checkedAt": "2026-12-04T10:56:13.303Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -806646,8 +807659,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11653,
-      "remaining": 196,
+      "currentNames": 11654,
+      "remaining": 195,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -806656,19 +807669,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2599,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2599.json",
+      "lastPhase": 2600,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2600.json",
       "nextCandidates": [
+        "dm25-s02 鎧亜の凄技ジョゼ・ウィルバート",
         "dmr12-004 神々の地 ディオニソス",
-        "dm26-026 剛勇霊騎エシャロット",
-        "dm13-035 生命と霊力の変換"
+        "dm26-026 剛勇霊騎エシャロット"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "bf217147cd43218e1fedec92800e013aa496f79e",
-      "lastVerifiedCommit": "bf217147cd43218e1fedec92800e013aa496f79e",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11653 plus known pending 192 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11654 plus known pending 191 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -806679,8 +807692,8 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 177,
-      "knownPendingNames": 192,
+      "addedNames": 178,
+      "knownPendingNames": 191,
       "additionalDistinctDiscoveriesRequired": 4,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07"
     },
@@ -839044,7 +840057,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2599,
+      "phase": 2600,
       "registeredCardVerificationPending": [
         {
           "id": "dmex16-076",
@@ -839673,8 +840686,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11653,
-      "remaining": 196,
+      "currentNames": 11654,
+      "remaining": 195,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -839683,19 +840696,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2599,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2599.json",
+      "lastPhase": 2600,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2600.json",
       "nextCandidates": [
+        "dm25-s02 鎧亜の凄技ジョゼ・ウィルバート",
         "dmr12-004 神々の地 ディオニソス",
-        "dm26-026 剛勇霊騎エシャロット",
-        "dm13-035 生命と霊力の変換"
+        "dm26-026 剛勇霊騎エシャロット"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "bf217147cd43218e1fedec92800e013aa496f79e",
-      "lastVerifiedCommit": "bf217147cd43218e1fedec92800e013aa496f79e",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11653 plus known pending 192 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11654 plus known pending 191 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -839706,8 +840719,8 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 298,
-      "knownPendingNames": 192,
+      "addedNames": 299,
+      "knownPendingNames": 191,
       "additionalDistinctDiscoveriesRequired": 4
     },
     "researchContinuation": {
@@ -892393,10 +893406,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2599,
+    "phase": 2600,
     "threshold": 11849,
-    "supportedNames": 11653,
-    "pendingNames": 192,
+    "supportedNames": 11654,
+    "pendingNames": 191,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -892405,7 +893418,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2599.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2600.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

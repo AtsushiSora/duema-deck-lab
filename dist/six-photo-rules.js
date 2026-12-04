@@ -4593,6 +4593,18 @@ export function createSixPhotoRules(api){
   start(s,t,[{op:'Target',to:'grave',filter:{creature:true},g1660PublicPeek:[{id:y.cardId,label:'表向きにした手札'}]}]);
   break;
  }
+ case'g34_GilReveal2600':{
+  // A later hand visit of the same physical card is not the card drawn by this event.
+  const y=own.hand.find(x=>x.uid===t.drawRef.uid&&(x.zoneSerial||0)===t.drawRef.serial);
+  if(!y)break;
+  api.log(s,t.p,'reveal',card(t.source).name+'で引いたカードを公開：'+card(y).name,{cardId:y.cardId,source:t.source,g2600Public:true});
+  const cs=colors(api.zoneCard(s,t.p,y,'hand')),host=sourceHost474(s,t);
+  // This creates a continuous replacement, rather than granting a new ability to the card.
+  if(cs.includes('光')&&host&&!host.x.sealed&&api.isCreature(s,host.x))
+   (s.extLimits??=[]).push({kind:'g1193DestroyStay',player:host.p,ref:{uid:host.x.uid,incarnation:host.x.incarnation||0},g1058FollowUnit:true,expires:'end',who:s.active});
+  if(cs.includes('闇'))start(s,t,[{op:'Target',power:-2000,g242PowerMinus:true,filter:{creature:true},g1660PublicPeek:[{id:y.cardId,label:'ギル・ダグラスで公開した手札'}]}]);
+  break;
+ }
  case'g34_AmonReveal2464':{
   const y=s.players[t.drawPlayer].hand.find(x=>x.uid===t.drawRef.uid&&(x.zoneSerial||0)===t.drawRef.serial);
   if(y)api.log(s,t.drawPlayer,'reveal',card(t.source).name+'で引いたカードを公開：'+card(y).name,{cardId:y.cardId,source:t.source,g2464Public:true});
@@ -16417,8 +16429,9 @@ const grave=s.players[p].grave.flatMap(x=>{
  beginLoss(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(x)minoLoss(s,{op:'g34_Custom',name:'minoLoss',p,source:x.cardId,uid,selected:[]});},
  muku(s,p,x){return ninja(effective(x,s))?active(s,p,'mukujimmed').filter(y=>!used(s,'g34Muku',y)).map(y=>({uid:y.uid,key:key(y),cardId:y.cardId})):[];},
  useMuku(s,p,k){(s.g34Muku??={})[k]=s.turn;},
- destroyStay1193:(s,p)=>(s.extLimits||[]).some(l=>l.kind==='g1193DestroyStay'&&l.player===p&&
-  !api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})),
+ destroyStay1193:(s,p,x)=>(s.extLimits||[]).some(l=>l.kind==='g1193DestroyStay'&&
+  (l.ref?x&&api.allLayers(x).some(y=>y.uid===l.ref.uid&&(y.incarnation||0)===l.ref.incarnation):l.player===p)&&
+  (l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource}))),
  shieldTrigger(s,p,x,c){
   if(c.g2467CastleTrigger&&oracionCastles2467(s,p).length)return true;
   if((s.extLimits||[]).some(l=>l.kind==='g2008AllShieldTriggers'&&l.player===p&&(l.max===undefined||cost(c)<=l.max)&&(l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource}))))return true;
@@ -17666,6 +17679,8 @@ const grave=s.players[p].grave.flatMap(x=>{
   queue(s,p,x,[{op:'HiddenDrawResolve2465',drawRef:{uid:x.uid,serial:x.zoneSerial||0}}]);
  },
  drawnCard2464(s,p,x){
+  for(const source of s.players[p].battle)if(card(source).g2600Gil&&!source.sealed&&!source.faceDown&&api.isCreature(s,source)&&!api.ignored(s,source)&&effective(source,s).g2600Gil)
+   queue(s,p,source,[{op:'GilReveal2600',drawRef:{uid:x.uid,serial:x.zoneSerial||0}}]);
   for(const source of creatures(s,1-p))if(!source.sealed&&!source.faceDown&&!api.ignored(s,source)&&effective(source,s).g2464Amon)
    queue(s,1-p,source,[{op:'AmonReveal2464',drawPlayer:p,drawRef:{uid:x.uid,serial:x.zoneSerial||0}}]);
  },

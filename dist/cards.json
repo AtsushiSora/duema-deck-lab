@@ -394927,18 +394927,63 @@
       "g2599Obi": true,
       "supportBatch": "phase-2599",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24-s06",
+      "name": "鎧亜の邪聖ギル・ダグラス",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "ロスト・クルセイダー",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nロスト・プリズム(このクリーチャーをバトルゾーンに出した時、自分の山札の上から１枚目を表向きにしてもよい。それが多色カードであれば、手札に加える)\nW・ブレイカー\n自分がカードを引いた時、そのカードを表向きにする。それが光のカードであれば、そのターン、このクリーチャーが破壊される時、墓地に置くかわりにバトルゾーンにとどまる。それが闇のカードであれば、バトルゾーンにある相手のクリーチャーを１体選ぶ。そのターン、選ばれたクリーチャーのパワーは-2000される。(パワー０以下のクリーチャーは破壊される)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-s06",
+      "limit": 4,
+      "breaker": 2,
+      "g2600Gil": true,
+      "supportBatch": "phase-2600",
+      "supportKind": "effect",
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "g359RevealAll": true,
+          "title": "山札の一番上を公開する？",
+          "defs": [
+            {
+              "op": "Look",
+              "n": 1,
+              "public": true,
+              "stages": [
+                {
+                  "n": 1,
+                  "to": "hand",
+                  "filter": {
+                    "g223Multicolor": true
+                  }
+                }
+              ],
+              "rest": "top"
+            }
+          ]
+        }
+      ]
     }
   ],
   "supportExpansion": {
-    "phase": 2599,
-    "checkedAt": "2026-12-04T10:29:13.581Z",
-    "baseCount": 11652,
+    "phase": 2600,
+    "checkedAt": "2026-12-04T10:47:36.681Z",
+    "baseCount": 11653,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11653,
+    "totalCount": 11654,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/43331/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -436931,6 +436976,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/43934/",
           "https://dm.takaratomy.co.jp/rule/qa/45597/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2599,
+        "checkedAt": "2026-12-04T10:29:13.581Z",
+        "baseCount": 11652,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11653,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/43331/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

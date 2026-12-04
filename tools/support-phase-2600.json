@@ -1,0 +1,303 @@
+{
+  "phase": 2600,
+  "baseline": "739a2dfeebcc98d5b6b24be24af8bd383c0c9432",
+  "checkedAt": "2026-12-04T10:47:36.681Z",
+  "baseCount": 11653,
+  "target": 11849,
+  "description": "Gil Douglas native Lost Prism, actual per-card draw reveal and scoped destruction replacement including power zero",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35771/"
+  ],
+  "cards": [
+    {
+      "id": "dm24-s06",
+      "name": "鎧亜の邪聖ギル・ダグラス",
+      "canonicalId": "dm24-s06",
+      "printId": "dm24-s06",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-s06",
+      "faces": [
+        {
+          "name": "鎧亜の邪聖ギル・ダグラス",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/闇",
+          "civilizations": [
+            "光",
+            "闇"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nロスト・プリズム(このクリーチャーをバトルゾーンに出した時、自分の山札の上から１枚目を表向きにしてもよい。それが多色カードであれば、手札に加える)\nW・ブレイカー\n自分がカードを引いた時、そのカードを表向きにする。それが光のカードであれば、そのターン、このクリーチャーが破壊される時、墓地に置くかわりにバトルゾーンにとどまる。それが闇のカードであれば、バトルゾーンにある相手のクリーチャーを１体選ぶ。そのターン、選ばれたクリーチャーのパワーは-2000される。(パワー０以下のクリーチャーは破壊される)",
+          "race": "ロスト・クルセイダー",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "g2600Gil": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Offer",
+            "g359RevealAll": true,
+            "title": "山札の一番上を公開する？",
+            "defs": [
+              {
+                "op": "Look",
+                "n": 1,
+                "public": true,
+                "stages": [
+                  {
+                    "n": 1,
+                    "to": "hand",
+                    "filter": {
+                      "g223Multicolor": true
+                    }
+                  }
+                ],
+                "rest": "top"
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24-s06.jpg",
+      "imageSha256": "a0acb594b76d31dff01d5a42224b24e0d33f8475b46477bc82195aa020163a01",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24-s06-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "d926cefa84802ffe3235da99dc710285cc89808910bdba278bd2c58421875b40",
+        "allSearchIds": [
+          "dm24-s06"
+        ],
+        "allExactPrints": [
+          "dm24-s06"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T10:47:36.681Z",
+        "sha256": "c12b2b4e330e896e806fa1b6afaf85b7a890a9f9c4b30061969dbd9467eb7397",
+        "facesMatched": true,
+        "imageSha256": "a0acb594b76d31dff01d5a42224b24e0d33f8475b46477bc82195aa020163a01"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35771/",
+      "sha256": "f0a293bf3f2f416ad5ad580a413d1b6b863ef123e0c80786ed8efda4e5cb96b4",
+      "checkedAt": "2026-12-04T10:52:27.145Z",
+      "reproduced": true,
+      "scope": "Analogous same-duration destruction stay wording on Shiden Galaxy; not a direct Gil card FAQ. Protected powerzero remains, ongoing powerzero dies when replacement expires.",
+      "tests": "tests/standard2600-effects.test.mjs",
+      "ruling": " Q《超聖竜シデン・ギャラクシー》でこのターンはじめて攻撃した時、メテオバーン能力を使って、このクリーチャーがこのターン中破壊されることになってもバトルゾーンにとどまることができるようにしました。 このクリーチャーのパワーが0以下になってしまった場合、どうなりますか？ Aバトルゾーンにとどまります。このクリーチャーが攻撃していて、ブロックされていない状態でパワーが0以下になってしまっても、シールドブレイクは行われます。ただし、ターン終了時にメテオバーンの効果は消滅するので、その時点で《超聖竜シデン・ギャラクシー》のパワーが０以下であれば破壊されます。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmd34-003",
+      "name": "超DX ブリキンジェット",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "e86b3395aabb9806d17e087e1650c28fb112c5a76c50f7dec1e0126ef7aacb8d"
+    },
+    {
+      "id": "dmd34-008",
+      "name": "運命の新星 クシカーツ",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "a96be07039cd5a46c7770f82d7187f1dee09d59dc63f4b655d514821a4fcda6f"
+    },
+    {
+      "id": "dmd34-004",
+      "name": "ドギラゴン・チャンス",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "298742385f025d7e05ab5750857366c7b0905dcf5ad1c1892bf50195eebc5176"
+    },
+    {
+      "id": "dmd34-001",
+      "name": "宿命のドギラゴン銀刃",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "78816de8d43e41e4864311771bc446df01d34a507f52e94c0e83fbdf5fecca3e"
+    },
+    {
+      "id": "dmd35-006",
+      "name": "轟烈X ベガスダラー",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "31ba5e483fa32d2084d165ae5a45123e90e13a727083b7f7296c8a35bf6910ec"
+    },
+    {
+      "id": "dmd35-005",
+      "name": "ドキンダム・チャンス",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "4771edceffa4f44c9fa5b2417cec6b79e53384c40635a90eebf615b0ca293323"
+    },
+    {
+      "id": "dmd35-003",
+      "name": "轟獣X ゲリランチャー",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "19cfbfc931dfb966070178441cf1014304791465347b8add604d0c0c98399608"
+    },
+    {
+      "id": "dmd35-002",
+      "name": "ドキンダムBLACK",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "cd675cbc30c8f70ed562d7095daca9e8fa231a3c972713704890a209d4baeb85"
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm25-s02 鎧亜の凄技ジョゼ・ウィルバート",
+      "dmr12-004 神々の地 ディオニソス",
+      "dm26-026 剛勇霊騎エシャロット"
+    ],
+    "rulingScope": "All official printed text/basic/image/reprint/current restrictions. Actual draw only, one trigger per physical card and live Gil; mandatory original hand visit reveal, Light destruction-only independent turn continuous replacement on same unit incl evolution/control change/power-zero; Dark mandatory native target minus2000 until end; both colors apply, other colors reveal only. Lost Prism optional reveal with multicolor hand/singlecolor restored top, not draw. 2026-11-06 general rules114,400.8,609,703 and official QA35771 powerzero-stay analogy. Existing playerwide1193 unchanged; no registration partials; AES/manual encrypted server both seats.",
+    "primaryGeneralRules": {
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+      "file": "tmp/duema-target-10000/research/rules-20261106.pdf",
+      "sha256": "5e48112937d947d3302603361920c18969c4a276b6d9701a0c41d294804d79b3",
+      "sections": [
+        "114.1–114.4 actual per-card draw vs add-to-hand/replacement",
+        "400.8 no continuation on card that left specified zone",
+        "609 one replacement per move",
+        "703 powerzero destruction"
+      ]
+    },
+    "focusedRun": "focused-2600-coverage",
+    "relatedRun": "related-2600",
+    "relatedEvidenceRuns": [
+      "related-2600"
+    ],
+    "additionalRuns": [
+      "focused-2600-edges",
+      "focused-2600-final-edges",
+      "focused-2600-official-definition"
+    ],
+    "resolvedAttempts": "Initial LostPrism wiring corrected from onPlay to native effect:sixPhoto/g34Tasks and strict pinned spec. Other failures were fixtures: zero-power target legally died and cleared modifier, Offer decline=null, Protagonist actual draw count is priorhandcount+1 (0→1 and2→3), not a fixed3/discard2. Current corrected tests retained and only changed/new/failed cases rerun. Check failure was stale online compatibility after own new spec changed; regenerated and check passed. All raw attempts retained; failed executions never counted as passes.",
+    "candidateScreening": [
+      {
+        "id": "dm25-s02",
+        "name": "鎧亜の凄技ジョゼ・ウィルバート",
+        "status": "next-candidate",
+        "reason": "Official two prints already researched. Existing native Rps1934 handles attack wins and throw watchers; destruction-time RPS requires a captured replacement transaction before implementation, so not partially registered."
+      }
+    ],
+    "batchSizeReason": "Native plain-ability candidates exhausted among known remaining catalogue; this card fully implemented without forcing incomplete companion candidates. Continue grouped candidate research under approved policy."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-04T10:47:36.681Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm24-s06": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "id": "dmex16-076",
+      "name": "超神羅ギュンター・ペガサス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47923/",
+      "reason": "Existing g25DeployBatch suppresses Smax cleanup until all chosen creatures enter. Bounded diagnostic existing test explicitly confirmed two CRYMAX plus later creature arrive before Smax keep choice, contrary to official immediate interruption. This is not a normative passing regression; K9 uses no batch guard and its immediate interruption passed both seats. Requires separately scoped shared simultaneous-deployment fix; not silently resolved.",
+      "evidence": "tmp/duema-target-10000/diagnostic-2572-legacy-smax.log",
+      "tests": "tests/kenji-interactions.test.mjs:8",
+      "status": "reproduced-existing-rule-discrepancy"
+    },
+    {
+      "id": "dmr06-008",
+      "name": "トゥルー・ヘブンズ",
+      "status": "existing-baseline-owner-destination-failure-recorded",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr06-008",
+      "reason": "Its unchanged Target/Select definitions omit toOwnerShields for printed owner-destination text. A stolen physical card controlled by1 butowned0 goes to1 shields, expected0. Reproduced in both baseline0.604.20/b0b3c879 and currentengine; independent of newDydanos implementation. Keep this registered-card followup visible; do not claim it resolved.",
+      "evidence": {
+        "checkedAt": "2026-12-04T09:16:13.254Z",
+        "id": "dmr06-008",
+        "name": "トゥルー・ヘブンズ",
+        "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr06-008",
+        "printedText": "S・トリガー\nバトルゾーンにある相手の進化ではないクリーチャーを１体選ぶ。バトルゾーンに自分のエンジェル・コマンドが５体以上あれば、バトルゾーンにある相手の進化ではないクリーチャーをかわりに３体まで選ぶ。相手はその選ばれたクリーチャーを新しいシールドとして持ち主のシールドゾーンに裏向きにして加える。",
+        "unchangedDefinition": true,
+        "baselineEngineSha256": "d5b814dcdeb0fafacb36a7b20ae7472fada087c4711bbf630fe5cb4a5dc144b1",
+        "cases": [
+          {
+            "engine": "0.604.21",
+            "baseline": null,
+            "physicalOwner": 0,
+            "formerController": 1,
+            "expectedShieldOwner": 0,
+            "actualShieldOwner": 1,
+            "physicalUid": "complete-170"
+          },
+          {
+            "engine": "0.604.20",
+            "baseline": "b0b3c879029f6cd03a4b1124e18ac8ae7806a218",
+            "physicalOwner": 0,
+            "formerController": 1,
+            "expectedShieldOwner": 0,
+            "actualShieldOwner": 1,
+            "physicalUid": "complete-341"
+          }
+        ],
+        "note": "Read-only diagnostic, no effecttest passcount. Reproducible on the last verified baselineengine and currentengine with the unchanged registered card definition. Baselineengine loaded with absolute imports to currentdependencies; current six-rules change is additive battlegrave2595 unused by this case. ExactTarget shield move stillroutes tocontroller, contrary to printed owner destination. Keep registered-card followup; no card deletion, ID change, source mutation or publication."
+      }
+    },
+    {
+      "id": "dm23rp2-018",
+      "name": "冥逝邪夢",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43351/",
+      "status": "reproduced-existing-baseline-entry-rule-suppression",
+      "reason": "QA43351 says command entry fromMeisei removesonefireseal asSBA even though itsCIP triggers aresuppressed. Existing Meisei1991 uses g1684IgnoreEntry, whichnowalso suppressescommandSBA toserveQA47927 for fullentry-rule-ignoringK9/Heavens. Bothseats expect5 remainingseals butactual6. Samefail reproducedon clean f8d76a5188bc67235404a18405cb6bd40e7a3593 oldengine/extended/six/armored/carddata. No newNightmare flags executed. Do notcount these2 aspassed orchangeolder cardID/data; needsseparatelyscoped trigger-only vsall-entry-rule distinction.",
+      "relatedSource": "https://dm.takaratomy.co.jp/rule/qa/47927/",
+      "evidence": {
+        "name": "diagnostic-2598-baseline-seal",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=spec",
+          "--test-name-pattern=literalQA43351",
+          "tmp/duema-target-10000/baseline2598/standard1991-effects.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 0.862,
+        "log": "tmp/duema-target-10000/diagnostic-2598-baseline-seal.log",
+        "logSha256": "e2f23cfb463681d5050d99ea103498543cb5fb62d7c120a6d6f091d791004b08",
+        "sourceSha256": {
+          "engine.js": "3a3bab09ea963dbaa99475ae6e3f057776e7c998487c763d0ee8161088ac0a17",
+          "extended-rules.js": "9895b5a42ffcc26f7d6ab988425c3cb5481225231baa93a585ca9bea96f51c24",
+          "six-photo-rules.js": "82a681e7f48d24bd4a4648a2e058ea83937939288c4a764305a39ebea2e5b0f9",
+          "armored-rules.js": "360b932f4c4187bd02d6f2c362fa54637e7e324be195ab08384cff40f5b436d9",
+          "cards.json": "7cd900dca0b2819b0e61d3f877bf4347d700bf465d1c57546112ea858923aae1"
+        }
+      },
+      "tests": "tests/standard1991-effects.test.mjs:16",
+      "currentEvidence": "tmp/duema-target-10000/related-2598-selection.log",
+      "officialEvidence": [
+        {
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43351/",
+          "file": "tmp/duema-target-10000/research/qa-43351.html",
+          "sha256": "bf03e640c31f6a6cf3a2651a6c7f12626bdfab17187faaa0ea201051f87860e3"
+        },
+        {
+          "source": "https://dm.takaratomy.co.jp/rule/qa/47927/",
+          "file": "tmp/duema-target-10000/research/qa-47927.html",
+          "sha256": "e119b9c7e3265c6b76af33ce7f0137dbfe758150ab633e4046815d260065710a"
+        }
+      ]
+    }
+  ],
+  "incompleteVerification": []
+}
