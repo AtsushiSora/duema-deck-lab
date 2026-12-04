@@ -1,0 +1,469 @@
+{
+  "phase": 2578,
+  "baseline": "11c355b385292e69384d754d5cb80ecdb22df001",
+  "checkedAt": "2026-12-04T03:31:27.315Z",
+  "baseCount": 11622,
+  "target": 11849,
+  "description": "Kiriko3 and Dueland share complete simultaneous-held execution batches, original zone provenance, delayed triggers, blocked-card restoration and seventh-execution immediate victory.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37116/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37117/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37118/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37119/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37120/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37121/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37122/",
+    "https://dm.takaratomy.co.jp/rule/qa/33274/",
+    "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
+  ],
+  "cards": [
+    {
+      "id": "dmx17-s01",
+      "name": "甲型龍帝式 キリコ３",
+      "canonicalId": "dmx17-s01",
+      "printId": "dmx17-s01",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx17-s01",
+      "faces": [
+        {
+          "name": "甲型龍帝式 キリコ３",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "進化-自分の水のドラゴン１体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、自分の手札をすべて、好きな順序で山札の一番下に置く。その後、自分の山札の上から、呪文が３枚出るまで、カードをすべてのプレイヤーに見せる。こうして見せたそれ以外のカードをすべて山札に加えてシャッフルし、その後、その３枚の呪文をコストを支払わずに唱える。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）",
+          "race": "クリスタル・コマンド・ドラゴン",
+          "powerText": "13000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "category": "ドラゴン",
+          "civilization": "水"
+        },
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "KirikoStart2578"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx17-s01.jpg",
+      "imageSha256": "bc0aaa7fbe705802a94305781cbdc405883a88c3adc86395a2ce69fced645346",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx17-s01-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "e7a30a332e8505414371cd272c238cb00da4e045577c3e271b562d613f760619",
+        "allSearchIds": [
+          "dmx17-s01",
+          "dm22ex1-005"
+        ],
+        "allExactPrints": [
+          "dmx17-s01",
+          "dm22ex1-005"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T03:31:27.315Z",
+        "sha256": "893b63c44db3f2c5fd3eb7445f4cedcd1ac148497850377d58871ada75b5c981",
+        "facesMatched": true,
+        "imageSha256": "bc0aaa7fbe705802a94305781cbdc405883a88c3adc86395a2ce69fced645346"
+      }
+    },
+    {
+      "id": "dmr20-s03",
+      "name": "夢の変形 デュエランド",
+      "canonicalId": "dmr20-s03",
+      "printId": "dmr20-s03",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-s03",
+      "faces": [
+        {
+          "name": "夢の変形 デュエランド",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 14,
+          "costText": "14",
+          "abilityText": "T・ブレイカー\nこのクリーチャーが召喚されてバトルゾーンに出た時、自分の山札の上から７枚を墓地に置く。その中から、コスト７以下の水のカードを好きな数、コストを支払わずに使ってもよい。こうして７枚すべてを使った場合、自分はゲームに勝つ。\nこのクリーチャーがバトルゾーンを離れた時、自分の墓地のカードをすべて山札に加えてシャッフルする。",
+          "race": "ジ・アンサー",
+          "powerText": "14000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "g172Leave": [
+          {
+            "op": "GraveShuffle545",
+            "owner": "self"
+          }
+        ],
+        "g1698SummonEntry": [
+          {
+            "op": "DuelandHeld2578"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr20-s03.jpg",
+      "imageSha256": "6f203c184b5f685a7ce07a921364ad94a817cf935e1a7369338bbb7e9cf87975",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr20-s03-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "d66f516e3f3e9d45163f5e1dbdd6834aa17c90133247a1e45c347fdebaccf2ea",
+        "allSearchIds": [
+          "dm25ex2-Cho004",
+          "dmr20-s03",
+          "dmex08-124"
+        ],
+        "allExactPrints": [
+          "dmr20-s03",
+          "dm25ex2-Cho004",
+          "dmex08-124"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T03:31:27.315Z",
+        "sha256": "b01c8d79476beaa859cbf784f2d0fb4c7a5c2770908f6ee8471414819ff3d6f3",
+        "facesMatched": true,
+        "imageSha256": "6f203c184b5f685a7ce07a921364ad94a817cf935e1a7369338bbb7e9cf87975"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm22ex1-005",
+      "name": "甲型龍帝式 キリコ３",
+      "canonicalId": "dmx17-s01",
+      "printId": "dm22ex1-005",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex1-005",
+      "faces": [
+        {
+          "name": "甲型龍帝式 キリコ３",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "進化：水のドラゴン１体の上に置く。\nT・ブレイカー\nこのクリーチャーが出た時、自分の手札をすべて、好きな順序で山札の下に置く。その後、自分の山札の上から、呪文が３枚出るまで、カードを表向きにする。こうして表向きにした、呪文以外のカードをすべて山札に加えてシャッフルし、その後、その３枚の呪文をコストを支払わずに唱える。",
+          "race": "クリスタル・コマンド・ドラゴン",
+          "powerText": "13000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "category": "ドラゴン",
+          "civilization": "水"
+        },
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "KirikoStart2578"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm22ex1-005.jpg",
+      "imageSha256": "719c4e4c934bea2d063ec336ce7a53f2c220ef763c40ebffe238629f15b0cb7b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm22ex1-005-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "e7a30a332e8505414371cd272c238cb00da4e045577c3e271b562d613f760619",
+        "allSearchIds": [
+          "dmx17-s01",
+          "dm22ex1-005"
+        ],
+        "allExactPrints": [
+          "dmx17-s01",
+          "dm22ex1-005"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T03:31:27.315Z",
+        "sha256": "bb671e4816b12717cc4c56409424b142cf2a4bbc6027e60ddc5d126a00cbb5fb",
+        "facesMatched": true,
+        "imageSha256": "719c4e4c934bea2d063ec336ce7a53f2c220ef763c40ebffe238629f15b0cb7b"
+      }
+    },
+    {
+      "id": "dm25ex2-Cho004",
+      "name": "夢の変形 デュエランド",
+      "canonicalId": "dmr20-s03",
+      "printId": "dm25ex2-Cho004",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-Cho004",
+      "faces": [
+        {
+          "name": "夢の変形 デュエランド",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 14,
+          "costText": "14",
+          "abilityText": "T・ブレイカー\nこのクリーチャーが召喚によって出た時、自分の山札の上から７枚を墓地に置く。その中から、水のコスト７以下のカードを好きな数、コストを支払わずに実行してもよい。こうして７枚すべてを実行した場合、自分はゲームに勝つ。\nこのクリーチャーが離れた時、自分の墓地にあるカードをすべて山札に加えてシャッフルする。",
+          "race": "ジ・アンサー",
+          "powerText": "14000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "g172Leave": [
+          {
+            "op": "GraveShuffle545",
+            "owner": "self"
+          }
+        ],
+        "g1698SummonEntry": [
+          {
+            "op": "DuelandHeld2578"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex2-Cho004.jpg",
+      "imageSha256": "888d5bcdf5e4390d508d4a40be783818c4224331628b0d0af283e4a966bbad9b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex2-Cho004-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "d66f516e3f3e9d45163f5e1dbdd6834aa17c90133247a1e45c347fdebaccf2ea",
+        "allSearchIds": [
+          "dm25ex2-Cho004",
+          "dmr20-s03",
+          "dmex08-124"
+        ],
+        "allExactPrints": [
+          "dmr20-s03",
+          "dm25ex2-Cho004",
+          "dmex08-124"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T03:31:27.315Z",
+        "sha256": "317361ca90533117f7b19e8ee5d16fa668bcec47e0eac5738b4ef636ff95fa4b",
+        "facesMatched": true,
+        "imageSha256": "888d5bcdf5e4390d508d4a40be783818c4224331628b0d0af283e4a966bbad9b"
+      }
+    },
+    {
+      "id": "dmex08-124",
+      "name": "夢の変形 デュエランド",
+      "canonicalId": "dmr20-s03",
+      "printId": "dmex08-124",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-124",
+      "faces": [
+        {
+          "name": "夢の変形 デュエランド",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 14,
+          "costText": "14",
+          "abilityText": "T・ブレイカー\nこのクリーチャーが召喚によってバトルゾーンに出た時、自分の山札の上から７枚を墓地に置く。その中から、水のコスト７以下のカードを好きな数、コストを支払わずに使ってもよい。こうして７枚すべてを使った場合、自分はゲームに勝つ。\nこのクリーチャーがバトルゾーンを離れた時、自分の墓地のカードをすべて山札に加えてシャッフルする。",
+          "race": "ジ・アンサー",
+          "powerText": "14000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "g172Leave": [
+          {
+            "op": "GraveShuffle545",
+            "owner": "self"
+          }
+        ],
+        "g1698SummonEntry": [
+          {
+            "op": "DuelandHeld2578"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-124.jpg",
+      "imageSha256": "015f92cfb5d5079fa4760eb5410503cc6cd029a53de091604c163d22852a9612",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex08-124-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "d66f516e3f3e9d45163f5e1dbdd6834aa17c90133247a1e45c347fdebaccf2ea",
+        "allSearchIds": [
+          "dm25ex2-Cho004",
+          "dmr20-s03",
+          "dmex08-124"
+        ],
+        "allExactPrints": [
+          "dmr20-s03",
+          "dm25ex2-Cho004",
+          "dmex08-124"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T03:31:27.315Z",
+        "sha256": "a32f679dfcd5d29295855ff94330880c363a1d7d6da39b063bad3a45538547e8",
+        "facesMatched": true,
+        "imageSha256": "015f92cfb5d5079fa4760eb5410503cc6cd029a53de091604c163d22852a9612"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37116/",
+      "sha256": "f851ff56e9142de9731b2a55101e3718766113386d217e39c1cd7415833d4dad",
+      "checkedAt": "2026-12-04T03:31:27.315Z",
+      "reproduced": true,
+      "tests": "tests/standard2578-effects.test.mjs",
+      "ruling": "よくある質問 Q«甲型龍帝式 キリコ³»の二つ目の能力で山札から出た３枚の呪文は、どの順番で唱えてもよいですか？ Aはい、どの順番で唱えてもよいです。 ",
+      "verification": "Both seats tests/standard2578-effects.test.mjs: 37116 any order;37117 initial and Transmigration-generated mid-effect Delfin;37118 whole remaining library shuffle;37119 real DemonHand/DolFal death draw delayed until3 casts;37120 first AllDelete protects remaining held spells;37121 empty hand;37122 fewer3;33274 seventh EnergyLight wins before draw/deckloss, also through AES/native service."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37117/",
+      "sha256": "8083ae0a6e1baab8ebc4bff4a0a8e6d360999403c8d54d61345187dd07876a9f",
+      "checkedAt": "2026-12-04T03:31:27.315Z",
+      "reproduced": true,
+      "tests": "tests/standard2578-effects.test.mjs",
+      "ruling": "よくある質問 Q«甲型龍帝式 キリコ³»の二つ目の能力で山札から出た３枚の呪文を唱えるとき、相手のバトルゾーンに《光神龍スペル・デル・フィン》がいた場合どうなりますか？ A唱えることのできなかったその３枚の呪文は、シャッフルした山札の一番上に、引いた順番で戻します。 ",
+      "verification": "Both seats tests/standard2578-effects.test.mjs: 37116 any order;37117 initial and Transmigration-generated mid-effect Delfin;37118 whole remaining library shuffle;37119 real DemonHand/DolFal death draw delayed until3 casts;37120 first AllDelete protects remaining held spells;37121 empty hand;37122 fewer3;33274 seventh EnergyLight wins before draw/deckloss, also through AES/native service."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37118/",
+      "sha256": "2cc4c6de39eeb2cccf7bf609c0d32428f1f10345ae42ea499492fbbcb3638ae7",
+      "checkedAt": "2026-12-04T03:31:27.315Z",
+      "reproduced": true,
+      "tests": "tests/standard2578-effects.test.mjs",
+      "ruling": "よくある質問 Q«甲型龍帝式 キリコ³»のテキストにある、「こうして見せたそれ以外のカードをすべて山札に加えてシャッフルし」とは？ A今見せている呪文３枚を除き、それ以外の見せたカードと見せなかった山札をあわせてシャッフルします。 ",
+      "verification": "Both seats tests/standard2578-effects.test.mjs: 37116 any order;37117 initial and Transmigration-generated mid-effect Delfin;37118 whole remaining library shuffle;37119 real DemonHand/DolFal death draw delayed until3 casts;37120 first AllDelete protects remaining held spells;37121 empty hand;37122 fewer3;33274 seventh EnergyLight wins before draw/deckloss, also through AES/native service."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37119/",
+      "sha256": "454a974d512ccff7f8ad46bd42ce5d8a904b2bb2405a72d8465d5bd284ec6fe9",
+      "checkedAt": "2026-12-04T03:31:27.315Z",
+      "reproduced": true,
+      "tests": "tests/standard2578-effects.test.mjs",
+      "ruling": "よくある質問 Q«甲型龍帝式 キリコ³»の能力でめくった３枚のうちの１枚が《デーモン・ハンド》でした。 その《デーモン・ハンド》で相手のクリーチャー１体を破壊したとき、自分のバトルゾーンに「相手のクリーチャーを破壊したとき、カードを１枚引く」という能力を持つクリーチャーがいました。 この場合カードを引くタイミングはいつですか？ Aまず«甲型龍帝式 キリコ³»の能力でめくった３枚の呪文をすべて唱え、そのあと、呪文を唱えている最中で起こった効果を好きな順番で行います。 ですのでこの場合、まず《デーモン・ハンド》以外の残りの呪文もすべて唱え、唱え終えてから《デーモン・ハンド》を唱えたことで起こった「カードを１枚引く」効果を行います。 ",
+      "verification": "Both seats tests/standard2578-effects.test.mjs: 37116 any order;37117 initial and Transmigration-generated mid-effect Delfin;37118 whole remaining library shuffle;37119 real DemonHand/DolFal death draw delayed until3 casts;37120 first AllDelete protects remaining held spells;37121 empty hand;37122 fewer3;33274 seventh EnergyLight wins before draw/deckloss, also through AES/native service."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37120/",
+      "sha256": "e0a8955c25b7074dbecc2ea8de0844b24ba2d9eecc9bd30564d1b1e8beb784f3",
+      "checkedAt": "2026-12-04T03:31:27.315Z",
+      "reproduced": true,
+      "tests": "tests/standard2578-effects.test.mjs",
+      "ruling": "よくある質問 Q«甲型龍帝式 キリコ³»の能力を使い、１枚目の呪文の効果で、山札をシャッフルすることになった場合、あと２枚の呪文も山札に加えてシャッフルしますか？ Aいいえ。３枚の呪文はすべて唱えられる状態になっており、山札でないところに行っていますのでシャッフルする必要はありません。 ",
+      "verification": "Both seats tests/standard2578-effects.test.mjs: 37116 any order;37117 initial and Transmigration-generated mid-effect Delfin;37118 whole remaining library shuffle;37119 real DemonHand/DolFal death draw delayed until3 casts;37120 first AllDelete protects remaining held spells;37121 empty hand;37122 fewer3;33274 seventh EnergyLight wins before draw/deckloss, also through AES/native service."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37121/",
+      "sha256": "51c4a19af3510519770fd6c27b676a81a6d8a4b657e588834bb72cc3ca303c52",
+      "checkedAt": "2026-12-04T03:31:27.315Z",
+      "reproduced": true,
+      "tests": "tests/standard2578-effects.test.mjs",
+      "ruling": "よくある質問 Q«甲型龍帝式 キリコ³»をバトルゾーンに出した時、自分の手札が１枚もなくても、能力を使えますか？ Aはい。０枚であっても手札を山札の下に置いたことになり、自分の山札の上からカードを表向きにしていきます。 ",
+      "verification": "Both seats tests/standard2578-effects.test.mjs: 37116 any order;37117 initial and Transmigration-generated mid-effect Delfin;37118 whole remaining library shuffle;37119 real DemonHand/DolFal death draw delayed until3 casts;37120 first AllDelete protects remaining held spells;37121 empty hand;37122 fewer3;33274 seventh EnergyLight wins before draw/deckloss, also through AES/native service."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37122/",
+      "sha256": "8d2cf04ac83bb3efa59d8566c12f128053429069127eac89b0aba86329bb0a79",
+      "checkedAt": "2026-12-04T03:31:27.315Z",
+      "reproduced": true,
+      "tests": "tests/standard2578-effects.test.mjs",
+      "ruling": "よくある質問 Q«甲型龍帝式 キリコ³»を出した時、山札に呪文が３枚なかった場合、どうすればいいですか？ Aその場合、山札のカードをすべて表向きにし、そのうちの呪文以外のカードを山札に加えてシャッフルし、残りの呪文を唱えます。 ",
+      "verification": "Both seats tests/standard2578-effects.test.mjs: 37116 any order;37117 initial and Transmigration-generated mid-effect Delfin;37118 whole remaining library shuffle;37119 real DemonHand/DolFal death draw delayed until3 casts;37120 first AllDelete protects remaining held spells;37121 empty hand;37122 fewer3;33274 seventh EnergyLight wins before draw/deckloss, also through AES/native service."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/33274/",
+      "sha256": "d1428562f346c37fd3fda2506dcb606de6cea5a24454071a6211ba9af313eb2b",
+      "checkedAt": "2026-12-04T03:31:27.315Z",
+      "reproduced": true,
+      "tests": "tests/standard2578-effects.test.mjs",
+      "ruling": "よくある質問 Q《夢の変形 デュエランド》の「バトルゾーンに出た時」の効果で、7枚目に《エナジー・ライト》を使いました。《エナジー・ライト》の効果を実行すると山札が０枚になってしまう状況だった場合、自分はゲームに勝つことが出来ますか？ Aはい、勝つことが出来ます。7枚目の呪文を唱えた時点で、呪文の効果を解決するより先に《夢の変形 デュエランド》の能力によって勝ちます。 ",
+      "verification": "Both seats tests/standard2578-effects.test.mjs: 37116 any order;37117 initial and Transmigration-generated mid-effect Delfin;37118 whole remaining library shuffle;37119 real DemonHand/DolFal death draw delayed until3 casts;37120 first AllDelete protects remaining held spells;37121 empty hand;37122 fewer3;33274 seventh EnergyLight wins before draw/deckloss, also through AES/native service."
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm33-002",
+      "dm26ex4-007",
+      "dm25ex2-033"
+    ],
+    "rulingScope": "Both Kiriko3 and all3 Dueland full official images reviewed. Kiriko Water8/13000 evo WaterDragon/T3; hand ordered bottom, reveal until3 spell cards inclTwinpact, exclude those3 from entire-library shuffle, hold chosen casts simultaneously, resolve selected order, pending CIPs only afterward, uncast blocked spells restore deck top original reveal order. Explicit old37116..37122 +currentCR409.1c/e read. Dueland Water14/14000/T3, summon-only mill7 actual graves, optional chosen water<=7 execution batch held before any use, seventh actual execution wins before its spell effects exact33274, all grave shuffle on any actual leave. Native holding arrays and original zone provenance maintained; no new save format or ID replacement. Implementation uses new held-execution2578 module, reused native g34Holding and played hook, original g5Origin from deck/grave. Self-only g1698SummonEntry avoids CommandDragon-watch g997 semantics. Existing GraveShuffle545/g172Leave reused.79 focused+4 related distinct; older Pegasus47923 discrepancy and all historical pending untouched. No full npm test or publication.",
+    "focusedRun": "focused-2578-cast-lock",
+    "relatedRun": "related-2578",
+    "additionalRuns": [
+      "focused-2578-fixtures",
+      "focused-2578-aura-twin-fixtures",
+      "focused-2578-zone-edges",
+      "focused-2578-final-edges",
+      "coverage-2578"
+    ],
+    "coverageEvidence": "tmp/duema-target-10000/coverage2578.json",
+    "resolvedAttempts": "8 fixture assertions failed across3 bounded runs: expected optional decision despite no eligible water cards; treated actual summons as Testarossa nonsummons; aura had no GR source; selected Nature9 Twinpact while expecting Water<=7. Corrected respective failed cases only; all79 distinct focused cases pass after normalization. Current source all callbacks compile and existing held Kariya and grave-shuffle regressions pass."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-04T03:31:27.315Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmx17-s01": 4,
+      "dmr20-s03": 4,
+      "dm22ex1-005": 4,
+      "dm25ex2-Cho004": 4,
+      "dmex08-124": 4
+    }
+  },
+  "comprehensiveRuleVerification": {
+    "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+    "sha256": "5e48112937d947d3302603361920c18969c4a276b6d9701a0c41d294804d79b3",
+    "rules": [
+      "409.1c",
+      "409.1e",
+      "810.3",
+      "810.3a"
+    ],
+    "scope": "409.1e explicitly names Kiriko3 and Dueland: selected cards held together before individual use. Native g34Holding, original g5Origin, reserve/restore without false zone-arrival, delayed triggers, original spell reveal order, and actual used-card count tested. Dueland direct water<=7 execution checks used face; its syntax differs from Caaten separate choose-card then use-that-card (44607), which was read and not blindly applied."
+  },
+  "registeredCardVerificationPending": [
+    {
+      "id": "dmex16-076",
+      "name": "超神羅ギュンター・ペガサス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47923/",
+      "reason": "Existing g25DeployBatch suppresses Smax cleanup until all chosen creatures enter. Bounded diagnostic existing test explicitly confirmed two CRYMAX plus later creature arrive before Smax keep choice, contrary to official immediate interruption. This is not a normative passing regression; K9 uses no batch guard and its immediate interruption passed both seats. Requires separately scoped shared simultaneous-deployment fix; not silently resolved.",
+      "evidence": "tmp/duema-target-10000/diagnostic-2572-legacy-smax.log",
+      "tests": "tests/kenji-interactions.test.mjs:8",
+      "status": "reproduced-existing-rule-discrepancy"
+    }
+  ],
+  "incompleteVerification": []
+}
