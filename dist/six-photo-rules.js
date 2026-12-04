@@ -1922,6 +1922,9 @@ export function createSixPhotoRules(api){
    start(s,t,[{op:'SpellFinish416',to:'hand'}]);
   api.deckCheck(s,t.p);
  }
+ // Keep the two unseen choices in their original zones until both are revealed.
+ function suspenseCard2619(s,t,r){return (r.origin==='shields'?s.players[1-t.p].shields.flatMap(api.shieldCards):s.players[1-t.p].hand).find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial&&!x.g37ShieldHeld);}
+ function suspenseSpells2619(s,t){return (t.refs||[]).flatMap(r=>{const x=suspenseCard2619(s,t,r);return x&&api.canMoveZone(s,1-t.p,r.origin)?faces(api.zoneCard(s,1-t.p,x,r.origin)).flatMap((c,face)=>c.type==='spell'&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,r.origin,1-t.p)?[opt(c.name,{...r,face},20+cost(c),x.cardId)]:[]):[];});}
  function ponyShieldCards949(root){
   return api.shieldCards(root).filter(x=>!x.g37ShieldHeld&&
    !(x.faceUp&&card(x).type==='castle'&&!card(x).gCastle));
@@ -4572,6 +4575,29 @@ export function createSixPhotoRules(api){
  case'g34_Wedding2307':
   start(s,{...t,p:1-t.p,controller:t.controller??t.p},[{op:'Select',zones:['battle','hand'],n:4,to:'shields',toOwnerShields:true,g187OwnPick:true,g1654CreatureOrMana:true,title:'シールド化する自分のクリーチャーか手札を合計4つ選ぶ'}]);
   break;
+ case'g34_SuspenseSelect2619':{
+  const refs=t.refs||[],slots=t.slots||api.shuffled(opp.hand.map(x=>x.uid),Math.floor(api.random(s)*4294967296));
+  const options=slots.flatMap((uid,i)=>{const x=opp.hand.find(x=>x.uid===uid);return x&&!refs.some(r=>r.uid===uid)?[opt('相手の裏向きの手札 '+(i+1),{uid,origin:'hand',p:1-t.p,serial:x.zoneSerial||0},0)]:[];});
+  for(const [i,root]of opp.shields.entries())for(const [j,x]of api.shieldCards(root).entries())if(!x.g37ShieldHeld&&!refs.some(r=>r.uid===x.uid))options.push(opt('相手のシールド '+(i+1)+' のカード '+(j+1),{uid:x.uid,origin:'shields',p:1-t.p,serial:x.zoneSerial||0},0));
+  if(refs.length>=2||!options.length){
+   const current=refs.filter(r=>suspenseCard2619(s,t,r));
+   if(current.length)api.log(s,1-t.p,'reveal',card(t.source).name+'で選んだカードを公開：'+current.map(r=>card(suspenseCard2619(s,t,r)).name).join('、'),{cardId:t.source});
+   put(s,{...t,op:'g34_SuspenseCast2619',refs:current});break;
+  }
+  choice(s,{...t,refs,slots},'見ないで選ぶ相手の手札かシールドのカード（'+refs.length+'/2）',options);break;
+ }
+ case'g34_SuspenseCast2619':{
+  const rows=suspenseSpells2619(s,t);
+  if(rows.length)choice(s,t,'公開した呪文を次に唱える？（残りは相手の墓地へ）',[...rows,opt('唱え終える',null,0)]);
+  else put(s,{...t,op:'g34_SuspenseRest2619'});
+  break;
+ }
+ case'g34_SuspenseRest2619':{
+  const refs=(t.refs||[]).filter(r=>suspenseCard2619(s,t,r)),hand=refs.filter(r=>r.origin==='hand');
+  moveZoneSelection583(s,{...t,origin:'hand',to:'grave',toOwnerGrave:true},hand,1-t.p);
+  api.moveShields(s,1-t.p,refs.filter(r=>r.origin==='shields').map(r=>r.uid),'grave',{cardOnly:true,handEffects:false,toOwnerGrave:true});
+  break;
+ }
  case'g34_SuspensePick2307':{
   const owner=t.g2349Own?t.p:1-t.p,grave=s.players[owner].grave,picks=t.picks||[],spent=picks.reduce((n,r)=>n+(r.cost||0),0),rows=api.canMoveZone(s,owner,'grave')?grave.flatMap(x=>x.faceDown||picks.some(r=>r.uid===x.uid)?[]:faces(card(x)).flatMap((c,face)=>c.type==='spell'&&(!t.g2349Own||colors(c).some(v=>['闇','火'].includes(v))&&spent+cost(c)<=7)?[opt(c.name,{uid:x.uid,face,serial:x.zoneSerial||0,...(t.g2349Own?{cost:cost(c)}:{})},15+cost(c),x.cardId)]:[])):[];
   if(t.g2307Confirmed||picks.length>=(t.g2349Own?Infinity:3)||!rows.length){
@@ -13163,6 +13189,16 @@ export function createSixPhotoRules(api){
  }
  case'g34_LionelShield2307':if(own.shields.some(x=>x.uid===v))put(s,{...t,op:'g34_LionelBreak2307',target:v});break;
  case'g34_LionelBreak2307':if(v===true&&own.shields.some(x=>x.uid===t.target))start(s,t,[{op:'Break497',owner:'self',n:1,selected:[t.target],g1342AlreadyCounted:true}]);break;
+ case'g34_SuspenseSelect2619':if(v){const {g2108Chooser,...next}=t;put(s,{...next,refs:[...(t.refs||[]),v]});}break;
+ case'g34_SuspenseCast2619':{
+  if(v===null){put(s,{...t,op:'g34_SuspenseRest2619'});break;}
+  const r=suspenseSpells2619(s,t).map(o=>o.value).find(r=>r.uid===v?.uid&&r.face===v.face&&r.serial===v.serial&&r.origin===v.origin);
+  if(!r){put(s,t);break;}
+  const x=suspenseCard2619(s,t,r);put(s,{...t,refs:t.refs.filter(q=>q.uid!==r.uid)});
+  if(r.origin==='shields')api.castShieldSpell(s,t.p,x.uid,r.face,t.source,false,{owner2587:1-t.p,label:card(t.source).name,g2619ForceOwnerGrave:true});
+  else{remove(s.players[1-t.p].hand,x.uid);x.cardOwner??=1-t.p;x.g5Origin='hand';x.g2619ForceOwnerGrave=true;(own.g34Holding??=[]).push(x);cast(s,t.p,x.uid,true,null,r.face,null,'g34Holding',card(t.source).name);}
+  break;
+ }
  case'g34_SuspensePick2307':if(v)put(s,{...t,picks:[...(t.picks||[]),v]});else put(s,{...t,picks:t.picks||[],op:'g34_SuspensePick2307',g2307Confirmed:true});break;
  case'g34_SuspenseNext2307':{
   if(!t.pending.some(r=>r.uid===v?.uid&&r.face===v.face&&r.serial===v.serial))break;
