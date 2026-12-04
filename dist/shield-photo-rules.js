@@ -19,7 +19,7 @@ export function createShieldPhotoRules(api){
   task:task('g33_Crest1030',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0,defs})});
  const activeCrest=(s,c)=>!api.spellIgnored(s,c);
  const momoKey=x=>x.uid+'@'+(x.incarnation||0),momos=(s,p)=>s.players[p].battle.filter(x=>card(x).g41Momo&&!api.ignored(s,x)&&api.isCreature(s,x)&&s.g41MomoUsed?.[momoKey(x)]!==s.turn);
- const replaceable=(s,pending,to)=>!pending.options.virtualArgs||api.canReplaceExecution(s,pending.p,pending.options.virtualArgs[0],to);
+ const replaceable=(s,pending,to)=>!pending.options.virtualArgs||api.canReplaceExecution(s,pending.options.g2587Owner??pending.p,pending.options.virtualArgs[0],to);
  // Execution replacement happens before recordUse/cast triggers. Rule101.5b gives
  // the active player's optional replacement the first opportunity, even on own spells.
  const mercuryUnder=x=>[x,...(x.godLinks||[])].flatMap(y=>(y.under||[]).flatMap(api.layers));
@@ -104,7 +104,7 @@ export function createShieldPhotoRules(api){
     // neither move starts another replacement for this event (rule101.5a).
     s.g33Executions.splice(i,1);
     if(under)api.moveMeteorSources1796(s,p,{uid:mercury.uid,incarnation:mercury.incarnation||0,g2436GodUnder:true,g2437Replacement:true},[{uid:under.uid,to:'grave'}],p);
-    if(pending.options.virtualArgs)api.replaceExecutionCard(s,pending.p,pending.options.virtualArgs[0],to);
+    if(pending.options.virtualArgs)api.replaceExecutionCard(s,pending.options.g2587Owner??pending.p,pending.options.virtualArgs[0],to);
     else api.placeExecutionReplacement2437(s,pending.p,pending.inst,to);
     if(momo)(s.g41MomoUsed??={})[momoKey(momo)]=s.turn;else if(shield)shield.faceUp=false;
     api.log(s,p,'executeReplaced',pending.c.name+'の実行を置き換え、'+(momo?'マナ':'墓地')+'に置いた',{cardId:pending.inst.cardId});return;

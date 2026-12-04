@@ -1,3 +1,4 @@
+import {createShieldUse2587} from './shield-use2587.js';
 import {createUnderReveal2586} from './under-reveal2586.js';
 import {createHandReveal2583} from './hand-reveal2583.js';
 import {createMelaBeat2582} from './melabeat2582.js';
@@ -44,6 +45,7 @@ export function createSixPhotoRules(api){
  const{card,faces,cost,colors,effective,creatures,put,task,choice,opt,skip,remove,clear,enter,cast,move,targetOptions}=api;
  const raid764=createChampionRaid(api,'g34_');
  const reveal2583=createHandReveal2583(api,{matches:(...a)=>matches(...a),look:(...a)=>look(...a),release:(...a)=>release(...a),canPut:(...a)=>canPut(...a)});
+ const shield2587=createShieldUse2587(api,{start:(...a)=>start(...a)});
  const under2586=createUnderReveal2586(api,{sourceHost:sourceHost474,look:(...a)=>look(...a),start:(...a)=>start(...a)});
  const mela2582=createMelaBeat2582(api,{start:(...a)=>start(...a),host:(...a)=>sourceHost474(...a),move:(...a)=>move(...a)});
  const comparison2580=createTopComparison2580(api,{look:(...a)=>look(...a),release:(...a)=>release(...a)});
@@ -3277,7 +3279,7 @@ export function createSixPhotoRules(api){
   if(origin==='grave'&&(!c?.g417Chance?.g1548ChanceR||!api.canMoveZone(s,t.p,'grave')))return null;
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
- function run(s,t){if(under2586.run(s,t))return true;
+ function run(s,t){if(shield2587.run(s,t))return true;if(under2586.run(s,t))return true;
  if(reveal2583.run(s,t))return true;if(mela2582.run(s,t))return true;if(comparison2580.run(s,t))return true;if(held2578.run(s,t))return true;if(destroyCosts2533.run(s,t))return true;if(extraCosts2532.run(s,t))return true;if(psychic2530.run(s,t))return true;if(dragheart2379.run(s,t))return true;if(psychic2378.run(s,t))return true;if(volg2377.run(s,t))return true;if(jet2375.run(s,t))return true;if(saint2374.run(s,t))return true;if(psychic2373.run(s,t))return true;if(psychic2372.run(s,t))return true;if(gneo2371.run(s,t))return true;if(gokudragon2369.run(s,t))return true;if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
  case'g34_OraSpell2434':{
   const n=cost({cost:t.spellCost}),rows=api.oraSpellCards2434(s,t.p,n);
@@ -12149,7 +12151,7 @@ export function createSixPhotoRules(api){
   if(t.after)start(s,t,t.after);
   api.deckCheck(s,t.p);
  }
- function chosen(s,t,v){if(reveal2583.chosen(s,t,v))return true;if(comparison2580.chosen(s,t,v))return true;if(held2578.chosen(s,t,v))return true;if(destroyCosts2533.chosen(s,t,v))return true;if(extraCosts2532.chosen(s,t,v))return true;if(psychic2530.chosen(s,t,v))return true;if(dragheart2379.chosen(s,t,v))return true;if(psychic2378.chosen(s,t,v))return true;if(volg2377.chosen(s,t,v))return true;if(jet2375.chosen(s,t,v))return true;if(saint2374.chosen(s,t,v))return true;if(psychic2373.chosen(s,t,v))return true;if(psychic2372.chosen(s,t,v))return true;if(gneo2371.chosen(s,t,v))return true;if(gokudragon2369.chosen(s,t,v))return true;if(paired2368.chosen(s,t,v))return true;if(aura2367.chosen(s,t,v))return true;if(aura2366.chosen(s,t,v))return true;if(zoneCosts2305.chosen(s,t,v))return true;if(graveShuffle2304.chosen(s,t,v))return true;if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ function chosen(s,t,v){if(shield2587.chosen(s,t,v))return true;if(reveal2583.chosen(s,t,v))return true;if(comparison2580.chosen(s,t,v))return true;if(held2578.chosen(s,t,v))return true;if(destroyCosts2533.chosen(s,t,v))return true;if(extraCosts2532.chosen(s,t,v))return true;if(psychic2530.chosen(s,t,v))return true;if(dragheart2379.chosen(s,t,v))return true;if(psychic2378.chosen(s,t,v))return true;if(volg2377.chosen(s,t,v))return true;if(jet2375.chosen(s,t,v))return true;if(saint2374.chosen(s,t,v))return true;if(psychic2373.chosen(s,t,v))return true;if(psychic2372.chosen(s,t,v))return true;if(gneo2371.chosen(s,t,v))return true;if(gokudragon2369.chosen(s,t,v))return true;if(paired2368.chosen(s,t,v))return true;if(aura2367.chosen(s,t,v))return true;if(aura2366.chosen(s,t,v))return true;if(zoneCosts2305.chosen(s,t,v))return true;if(graveShuffle2304.chosen(s,t,v))return true;if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
  case'g34_OraSpell2434':{
   const x=api.oraSpellCards2434(s,t.p,cost({cost:t.spellCost})).find(x=>x.uid===v);
   if(x)api.discardSelected(s,t.p,[x.uid],t.source,t.p,null,{...t,op:'g34_NullifyOraSpell2434'});
@@ -17364,7 +17366,8 @@ const grave=s.players[p].grave.flatMap(x=>{
  extraPlaced2408(s,p,n){if(!n)return;for(const x of creatures(s,1-p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2408Ace)for(let i=0;i<n;i++)queue(s,1-p,x,[{op:'AceMill2408'}]);},
  beforeBreak1136(s,defender,uids){
   const context=s.breakContext;
-  if(!context||context.g1136Prepared)return false;
+  if(!context)return false;
+  if(context.g1136Prepared)return shield2587.beforeBreak(s,defender,uids);
   const p=context.player,x=s.players[p].battle.find(y=>y.uid===context.sourceUid&&
    (context.incarnation===undefined||(y.incarnation||0)===context.incarnation));
   if(!x||x.sealed)return false;
@@ -17373,7 +17376,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    ...(api.ignored(s,x)?[]:c.g2283BeforeBreaks||[]).map(defs=>({source:x.cardId,defs,carrier:{uid:x.uid,incarnation:x.incarnation||0,creatureOrigin:p,g1772CarrierCost:cost(c)===Infinity?'∞':cost(c)}})),
    ...(c.g404Inherited||[]).filter(r=>r.grants.g1136BeforeBreak)
     .map(r=>({source:r.source,defs:r.grants.g1136BeforeBreak}))];
-  if(!sources.length)return false;
+  if(!sources.length)return shield2587.beforeBreak(s,defender,uids);
   context.g1136Prepared=true;
   const after=task('g19BeforeCommit',p,x.cardId,{defender,uids:[...uids],context:structuredClone(context)});
   put(s,task('g34_BreakOrder1136',p,x.cardId,{sources:sources.map(r=>({...r,count:r.grouped?1:uids.length})),after}));
