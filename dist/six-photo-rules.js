@@ -1923,6 +1923,12 @@ export function createSixPhotoRules(api){
   api.deckCheck(s,t.p);
  }
  // Keep the two unseen choices in their original zones until both are revealed.
+ function masterJSource2620(s,t){return s.g2620MasterJ?.[t.p]!==s.turn&&s.players[t.p].hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial&&!x.faceDown&&!api.handAbilityIgnored(s,x));}
+ function masterJRows2620(s,t){
+  const rows=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown&&race(effective(x,s),'ジョーカーズ'));
+  return rows.filter(x=>targetOptions(s,api.battleChooser1369(s,t.p,x),rows).some(o=>o.value===x.uid));
+ }
+ function masterJRefs2620(s,t){return (t.refs||[]).map(r=>s.players[t.p].battle.find(x=>x.uid===r.uid&&(x.incarnation||0)===r.incarnation&&(x.zoneSerial||0)===r.serial&&!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&race(effective(x,s),'ジョーカーズ')));}
  function suspenseCard2619(s,t,r){return (r.origin==='shields'?s.players[1-t.p].shields.flatMap(api.shieldCards):s.players[1-t.p].hand).find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial&&!x.g37ShieldHeld);}
  function suspenseSpells2619(s,t){return (t.refs||[]).flatMap(r=>{const x=suspenseCard2619(s,t,r);return x&&api.canMoveZone(s,1-t.p,r.origin)?faces(api.zoneCard(s,1-t.p,x,r.origin)).flatMap((c,face)=>c.type==='spell'&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,r.origin,1-t.p)?[opt(c.name,{...r,face},20+cost(c),x.cardId)]:[]):[];});}
  function ponyShieldCards949(root){
@@ -4575,6 +4581,30 @@ export function createSixPhotoRules(api){
  case'g34_Wedding2307':
   start(s,{...t,p:1-t.p,controller:t.controller??t.p},[{op:'Select',zones:['battle','hand'],n:4,to:'shields',toOwnerShields:true,g187OwnPick:true,g1654CreatureOrMana:true,title:'シールド化する自分のクリーチャーか手札を合計4つ選ぶ'}]);
   break;
+ case'g34_MasterJCount2620':{
+  if(!masterJSource2620(s,t))break;
+  const costs=masterJRows2620(s,t).map(x=>cost(effective(x,s))).sort((a,b)=>b-a),counts=costs.map((_,i)=>i+1).filter(n=>costs.slice(0,n).reduce((a,b)=>a+b,0)>=10);
+  if(counts.length)choice(s,t,'マスターJトルネード：戻す自分のジョーカーズの数を指定（合計コスト10以上）',[...counts.map(n=>opt(n+'体戻して出す',n,20-n)),opt('使わない',0,0)]);
+  break;
+ }
+ case'g34_MasterJSelect2620':{
+  if(!masterJSource2620(s,t))break;
+  const selected=masterJRefs2620(s,t);if(selected.some(x=>!x))break;
+  const total=selected.reduce((n,x)=>n+cost(effective(x,s)),0);
+  if(selected.length===t.n){
+   if(total<10)break;
+   (s.g2620MasterJ??=[null,null])[t.p]=s.turn;
+   put(s,{...t,op:'g34_MasterJPut2620'});
+   move(s,selected.map(x=>({player:t.p,uid:x.uid,to:'hand',toOwnerHand:true,destroy:false,controller:t.p})));break;
+  }
+  const left=masterJRows2620(s,t).filter(x=>!t.refs.some(r=>r.uid===x.uid)),needed=t.n-selected.length;
+  const eligible=left.filter(x=>{const others=left.filter(y=>y!==x).map(y=>cost(effective(y,s))).sort((a,b)=>b-a);return others.length>=needed-1&&total+cost(effective(x,s))+others.slice(0,needed-1).reduce((n,c)=>n+c,0)>=10;});
+  choice(s,t,'合計コスト10以上になるジョーカーズをあと'+needed+'体選ぶ（選択済みコスト'+total+'）',eligible.map(x=>opt(card(x).name,{uid:x.uid,incarnation:x.incarnation||0,serial:x.zoneSerial||0},10-cost(effective(x,s)),x.cardId)));break;
+ }
+ case'g34_MasterJPut2620':{
+  const source=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);
+  if(source)start(s,t,[{op:'Put',origin:'hand',target:source.uid}]);break;
+ }
  case'g34_SuspenseSelect2619':{
   const refs=t.refs||[],slots=t.slots||api.shuffled(opp.hand.map(x=>x.uid),Math.floor(api.random(s)*4294967296));
   const options=slots.flatMap((uid,i)=>{const x=opp.hand.find(x=>x.uid===uid);return x&&!refs.some(r=>r.uid===uid)?[opt('相手の裏向きの手札 '+(i+1),{uid,origin:'hand',p:1-t.p,serial:x.zoneSerial||0},0)]:[];});
@@ -13189,6 +13219,8 @@ export function createSixPhotoRules(api){
  }
  case'g34_LionelShield2307':if(own.shields.some(x=>x.uid===v))put(s,{...t,op:'g34_LionelBreak2307',target:v});break;
  case'g34_LionelBreak2307':if(v===true&&own.shields.some(x=>x.uid===t.target))start(s,t,[{op:'Break497',owner:'self',n:1,selected:[t.target],g1342AlreadyCounted:true}]);break;
+ case'g34_MasterJCount2620':if(Number.isInteger(v)&&v>0)put(s,{...t,op:'g34_MasterJSelect2620',n:v,refs:[],g1369ChosenCount:true});break;
+ case'g34_MasterJSelect2620':if(v)put(s,{...t,refs:[...t.refs,v]});break;
  case'g34_SuspenseSelect2619':if(v){const {g2108Chooser,...next}=t;put(s,{...next,refs:[...(t.refs||[]),v]});}break;
  case'g34_SuspenseCast2619':{
   if(v===null){put(s,{...t,op:'g34_SuspenseRest2619'});break;}
@@ -18308,6 +18340,9 @@ const grave=s.players[p].grave.flatMap(x=>{
   return !!ready.length;
  },
  end(s){if(s.extLimits)s.extLimits=s.extLimits.filter(l=>!(l.kind==='g546Force'&&l.when==='nextOpponent'&&s.active===1-l.controller&&s.turn>l.turn));const out=[...collect537(s,'turnEnd',s.active),...collect537(s,'nextOwnEnd',s.active)];
+  const masterOwner2620=1-s.active;
+  if(s.g2620MasterJ?.[masterOwner2620]!==s.turn)for(const x of s.players[masterOwner2620].hand)if(!x.faceDown&&card(x).g2620MasterJ&&!api.handAbilityIgnored(s,x))
+   out.push({player:masterOwner2620,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_MasterJCount2620',masterOwner2620,x.cardId,{uid:x.uid,serial:x.zoneSerial||0})});
   // Hand-zone triggers are captured at the end-step event, before later end-step draws.
   if(falloutReady2302(s,s.active))for(const x of s.players[s.active].hand)if(!x.faceDown&&card(x).g2302Fallout&&!api.handAbilityIgnored(s,x))
    out.push({player:s.active,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_FalloutEnd2302',s.active,x.cardId,{uid:x.uid,serial:x.zoneSerial||0})});
