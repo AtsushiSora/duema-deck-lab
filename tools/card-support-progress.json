@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-04",
   "catalogueNames": 11845,
-  "supportedNames": 11670,
-  "pendingNames": 175,
-  "phase": 2612,
+  "supportedNames": 11671,
+  "pendingNames": 174,
+  "phase": 2613,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -117,7 +117,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 89,
+    "クリーチャー": 88,
     "進化クリーチャー": 10,
     "ルール・プラス": 1,
     "NEOクリーチャー": 5,
@@ -143,7 +143,7 @@
     "ドラグハート・ウエポン": 4
   },
   "reasons": {
-    "未対応の能力文": 123,
+    "未対応の能力文": 122,
     "未対応の召喚時能力": 1,
     "複数面・特殊カードタイプまたは情報不足": 45,
     "未対応のD2フィールド能力": 1,
@@ -820609,15 +820609,612 @@
       },
       "verifiedCodeCommit": "8c991b475f925f16ac25b8d7c78293b6ff0bc19c",
       "localCommit": "8c991b475f925f16ac25b8d7c78293b6ff0bc19c"
+    },
+    {
+      "phase": 2613,
+      "checkedAt": "2026-12-04T15:08:46.809Z",
+      "baseline": "b647935bf1e476e96e401e5c76dca35f5ab780b2",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11670,
+      "currentNames": 11671,
+      "remainingNames": 178,
+      "added": [
+        {
+          "id": "dmrp07-m02",
+          "name": "煌世主 サッヴァーク†"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2613,
+        "baseline": "b647935bf1e476e96e401e5c76dca35f5ab780b2",
+        "originalDefinitionsUnchanged": 11670,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11671,
+        "uniqueIds": 11671,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11670,
+        "existingImageReferenceRowsUnchanged": 15828,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2613": {
+          "name": "official-2613",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2613.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.674,
+          "log": "tmp/duema-target-10000/official-2613.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2613-final": {
+          "name": "focused-2613-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2613-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.249,
+          "log": "tmp/duema-target-10000/focused-2613-final.log",
+          "passed": 46,
+          "logSha256": "91f31376246ab53a749f357fc614205dc407f1f2ef94e20f2852a0680835fd0b"
+        },
+        "related-2613": {
+          "name": "related-2613",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Dragon W breaker gains|Dragon W faceup option|Dragon World Breaker prepares|independent W Breaker|Tenchi attack defense|Tenchi decline|Savak replacement|Savak simultaneous",
+            "tests/girls-effects.test.mjs",
+            "tests/standard1135-effects.test.mjs",
+            "tests/standard2504-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.402,
+          "log": "tmp/duema-target-10000/related-2613.log",
+          "passed": 10,
+          "logSha256": "3732c2d0792c0eacef7465b6e76b1c6faee3d01bde00b5fbc54b6b412f196882"
+        },
+        "check-2613": {
+          "name": "check-2613",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.054,
+          "log": "tmp/duema-target-10000/check-2613.log",
+          "passed": 0,
+          "logSha256": "19811e179f394f7a447971a7bb2b9b4a669c74927e3b95049f10572db7e08202"
+        },
+        "audit-2613": {
+          "name": "audit-2613",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.46,
+          "log": "tmp/duema-target-10000/audit-2613.log",
+          "passed": 0,
+          "logSha256": "388e51c3b05dd4e7c43e617e75dc8420cb5c445767b8acf158f6efd937d4fe28"
+        },
+        "invariants-2613": {
+          "name": "invariants-2613",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2613"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.622,
+          "log": "tmp/duema-target-10000/invariants-2613.log",
+          "passed": 0,
+          "logSha256": "f106839a75895a913fb331ddfe7eebed251f9954dd2f8fc84d37970745fc77b1"
+        },
+        "focused-2613-coverage": {
+          "name": "focused-2613-coverage",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/coverage2613.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.091,
+          "log": "tmp/duema-target-10000/focused-2613-coverage.log",
+          "passed": 46,
+          "logSha256": "de60f3e63517e7ec6291f0bd9ada5e8cf184efaf002b2b216851755a3f70a998"
+        }
+      },
+      "totalTestsPassed": 102,
+      "manifest": "tools/support-phase-2613.json",
+      "supported": 11671,
+      "pending": 174,
+      "engineVersion": "0.604.41",
+      "held": [
+        {
+          "id": "dmd34-003",
+          "name": "超DX ブリキンジェット",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "e86b3395aabb9806d17e087e1650c28fb112c5a76c50f7dec1e0126ef7aacb8d"
+        },
+        {
+          "id": "dmd34-008",
+          "name": "運命の新星 クシカーツ",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "a96be07039cd5a46c7770f82d7187f1dee09d59dc63f4b655d514821a4fcda6f"
+        },
+        {
+          "id": "dmd34-004",
+          "name": "ドギラゴン・チャンス",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "298742385f025d7e05ab5750857366c7b0905dcf5ad1c1892bf50195eebc5176"
+        },
+        {
+          "id": "dmd34-001",
+          "name": "宿命のドギラゴン銀刃",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "78816de8d43e41e4864311771bc446df01d34a507f52e94c0e83fbdf5fecca3e"
+        },
+        {
+          "id": "dmd35-006",
+          "name": "轟烈X ベガスダラー",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "31ba5e483fa32d2084d165ae5a45123e90e13a727083b7f7296c8a35bf6910ec"
+        },
+        {
+          "id": "dmd35-005",
+          "name": "ドキンダム・チャンス",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "4771edceffa4f44c9fa5b2417cec6b79e53384c40635a90eebf615b0ca293323"
+        },
+        {
+          "id": "dmd35-003",
+          "name": "轟獣X ゲリランチャー",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "19cfbfc931dfb966070178441cf1014304791465347b8add604d0c0c98399608"
+        },
+        {
+          "id": "dmd35-002",
+          "name": "ドキンダムBLACK",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "cd675cbc30c8f70ed562d7095daca9e8fa231a3c972713704890a209d4baeb85"
+        },
+        {
+          "id": "dm22rp1-024",
+          "name": "２番ウッドのタイガーくん",
+          "reason": "All-zone mandatory mana-destination replacement except own hand; battle-only stay would be partial. Official full text and QA42145 checked; preserve for shared all-zone movement work.",
+          "research": "tmp/duema-target-10000/research-dm23rp4-S04.json"
+        },
+        {
+          "id": "dm22rp2-007",
+          "name": "あるまじきモンジロー",
+          "reason": "All5 official prints/images reviewed. QA42472/42474 require directional contained full-name strings and printed ruby (e.g. Tronn in DonJungle reading), not simple exact-name matching. Existing Select exactName would be partial; preserve research and implement general name-reading evidence before registration.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dm24rp4-S06",
+          "name": "陽炎の精霊メルキウス",
+          "reason": "All4 official prints fetched, complete stats/text and QA45936 reviewed. Native hyperEnergy currently globally requires distinct-cost tap choices; two independent Merkius grants must each allow same-cost Merkius, so one flattened pool is partial. Need multiple grant instances/once per source native payment; images need visual review.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dmr09-025",
+          "name": "減退の魔将スクリューマー",
+          "reason": "Official full text/original print fetched. Deck-top-to-mana watcher needs distinguish top-card operations from whole-deck searches and nondeck mana; origin=deck alone is insufficient without source/top context. Defer shared provenance implementation; image visual review pending.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dmx15-v01",
+          "name": "神青輝 P・サファイア",
+          "reason": "Official full image, all abilities, original only/no linkedQA reviewed. Existing shieldHasTrigger1162 is presence classifier distinct from cast eligibility; new snapshot still needs full mixed shield-replacement priority, complete reveal before moves, current/hand-only trigger grants and per-shield-stack destination validation. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "ff87cc9a03aafc365d7240e604379f10699807e5c97f4049713dfd6b5a9b50af"
+        },
+        {
+          "id": "dmx15-s04",
+          "name": "反転する不完全 ギャラクシー",
+          "reason": "Original full image+QA36950 reviewed. Must replace actual break with adding a different shield to hand incl ST but no break-trigger; native shieldGo target protection needs current shield-zone status. Mixed replacement and multiple shield group reservation remain unimplemented, not counted.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "aa376a0ce498cd33379dafa2786bb7dba515ff36d376514fbac6dd5a6621daba"
+        },
+        {
+          "id": "dmex19-s5",
+          "name": "煌終龍 サッヴァーク",
+          "reason": "Original full image/no linkedQA reviewed. Existing SabakiZ/DragonW machinery reusable, but mandatory flip ALL faceup constituent cards to replace a break (not break, no hand entry) requires current stacked-shield batch/priority validation with all shield protections. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "48eeb8f3e904020d65684db66c2da352e6132e9e719be94534f53b852e2a2811"
+        }
+      ],
+      "nextCandidates": [
+        "dm24bd6-001 偽神殺しのツラトゥストラ",
+        "dm25ex2-047 自由の王道 桃天守閣 / 心の王道 龍王武陣"
+      ],
+      "verificationScope": "Original+one exact reprint and complete full card images/basic info/all rules checked. QA39792 actual QQQX makes chosen faceup dragon-breaker shield stack facedown. Own three physical faceup shield cards grant nonleave; opponent/hidden cards do not. Hand defense flip exactly3 is not summon, no normal payment. Reuse native Put, Dragon breaker and g619 nonleave with exact condition.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2613-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2613-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.013,
+          "log": "tmp/duema-target-10000/focused-2613-initial.log",
+          "reason": "Initial fixture omitted native explicit multi-shield break choice; named-ignore fixture corrected from battle-only Atari to all-zone Emotional Hardcore, and asserts unchanged faceup state before normal attack clears a broken shield. Added real VAN replacement after payment using verified dmx13-s02 ID; earlier mistaken fixture ID was corrected. Shared DragonBreaker actual defect fixed per official39792: deck-look prohibition prevents faceup reveal but still permits blind facedown stack, rather than skipping placement. Existing World/W breaker and Tenchi defense related cases passed. DNS-only failed official attempt preserved; successful official run via allowed read-only network."
+        },
+        {
+          "name": "focused-2613-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2613-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.11,
+          "log": "tmp/duema-target-10000/focused-2613-final-previous-1796396652954088000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2613-final.log",
+          "reason": "Initial fixture omitted native explicit multi-shield break choice; named-ignore fixture corrected from battle-only Atari to all-zone Emotional Hardcore, and asserts unchanged faceup state before normal attack clears a broken shield. Added real VAN replacement after payment using verified dmx13-s02 ID; earlier mistaken fixture ID was corrected. Shared DragonBreaker actual defect fixed per official39792: deck-look prohibition prevents faceup reveal but still permits blind facedown stack, rather than skipping placement. Existing World/W breaker and Tenchi defense related cases passed. DNS-only failed official attempt preserved; successful official run via allowed read-only network."
+        },
+        {
+          "name": "focused-2613-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2613-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.342,
+          "log": "tmp/duema-target-10000/focused-2613-final-previous-1796396712631199000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2613-final.log",
+          "reason": "Initial fixture omitted native explicit multi-shield break choice; named-ignore fixture corrected from battle-only Atari to all-zone Emotional Hardcore, and asserts unchanged faceup state before normal attack clears a broken shield. Added real VAN replacement after payment using verified dmx13-s02 ID; earlier mistaken fixture ID was corrected. Shared DragonBreaker actual defect fixed per official39792: deck-look prohibition prevents faceup reveal but still permits blind facedown stack, rather than skipping placement. Existing World/W breaker and Tenchi defense related cases passed. DNS-only failed official attempt preserved; successful official run via allowed read-only network."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 56,
+      "successfulEffectTestExecutions": 56,
+      "testCountInterpretation": "46 distinct focused and10 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2613,
+        "distinctPassed": 46,
+        "inputs": [
+          {
+            "name": "focused-2613-final",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2613-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 3.249,
+            "log": "tmp/duema-target-10000/focused-2613-final.log",
+            "logSha256": "91f31376246ab53a749f357fc614205dc407f1f2ef94e20f2852a0680835fd0b",
+            "passedCases": [
+              "phase2613 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2613 original and reprint full image hashes, complete Light10 17000 MasterDragon Metarica blocker DragonT3",
+              "phase2613 paid10 has no entry effect or speed attack, actual blocker defeats weaker attacker 0",
+              "phase2613 attack hand defense flips exactly3 physical faceup cards atomically and enters without summon 0,false",
+              "phase2613 attack hand defense flips exactly3 physical faceup cards atomically and enters without summon 0,true",
+              "phase2613 insufficient faceup cards or declining after2 neither flips nor deploys 0,2",
+              "phase2613 insufficient faceup cards or declining after2 neither flips nor deploys 0,3",
+              "phase2613 only own faceup shields pay; opponent3 and own hidden shields do not 0",
+              "phase2613 any opponent creature attack including attack on creature triggers, own attack does not 0",
+              "phase2613 hand ability ignored by actual named Emotional Hardcore has no flip or entry 0",
+              "phase2613 actual nonleave applies at own3 faceup cards against grave 0",
+              "phase2613 actual nonleave applies at own3 faceup cards against hand 0",
+              "phase2613 actual nonleave applies at own3 faceup cards against mana 0",
+              "phase2613 actual nonleave applies at own3 faceup cards against deck 0",
+              "phase2613 actual nonleave applies at own3 faceup cards against shields 0",
+              "phase2613 actual nonleave applies at own3 faceup cards against extra 0",
+              "phase2613 zero power is retained at own3 faceup cards, then leaves when threshold drops 0",
+              "phase2613 two own faceup plus opponent faceup not sufficient, ignored nonleave source departs 0",
+              "phase2613 DragonT prepares exactly3 own new shields before actual opposing3 break 0",
+              "phase2613 exact QA39792 actual QQQX still stacks blind top facedown without reveal 0,dmrp07-m02",
+              "phase2613 exact QA39792 actual QQQX still stacks blind top facedown without reveal 0,dmrp04s-m02",
+              "phase2613 DragonT normal faceup stacks reach own nonleave threshold of3 physical cards 0",
+              "phase2613 actual VAN replaces Dragon entry with grave after faceup3 payment 0",
+              "phase2613 encrypted defense pending choices preserve physical IDs and schema1 0",
+              "phase2613 paid10 has no entry effect or speed attack, actual blocker defeats weaker attacker 1",
+              "phase2613 attack hand defense flips exactly3 physical faceup cards atomically and enters without summon 1,false",
+              "phase2613 attack hand defense flips exactly3 physical faceup cards atomically and enters without summon 1,true",
+              "phase2613 insufficient faceup cards or declining after2 neither flips nor deploys 1,2",
+              "phase2613 insufficient faceup cards or declining after2 neither flips nor deploys 1,3",
+              "phase2613 only own faceup shields pay; opponent3 and own hidden shields do not 1",
+              "phase2613 any opponent creature attack including attack on creature triggers, own attack does not 1",
+              "phase2613 hand ability ignored by actual named Emotional Hardcore has no flip or entry 1",
+              "phase2613 actual nonleave applies at own3 faceup cards against grave 1",
+              "phase2613 actual nonleave applies at own3 faceup cards against hand 1",
+              "phase2613 actual nonleave applies at own3 faceup cards against mana 1",
+              "phase2613 actual nonleave applies at own3 faceup cards against deck 1",
+              "phase2613 actual nonleave applies at own3 faceup cards against shields 1",
+              "phase2613 actual nonleave applies at own3 faceup cards against extra 1",
+              "phase2613 zero power is retained at own3 faceup cards, then leaves when threshold drops 1",
+              "phase2613 two own faceup plus opponent faceup not sufficient, ignored nonleave source departs 1",
+              "phase2613 DragonT prepares exactly3 own new shields before actual opposing3 break 1",
+              "phase2613 exact QA39792 actual QQQX still stacks blind top facedown without reveal 1,dmrp07-m02",
+              "phase2613 exact QA39792 actual QQQX still stacks blind top facedown without reveal 1,dmrp04s-m02",
+              "phase2613 DragonT normal faceup stacks reach own nonleave threshold of3 physical cards 1",
+              "phase2613 actual VAN replaces Dragon entry with grave after faceup3 payment 1",
+              "phase2613 encrypted defense pending choices preserve physical IDs and schema1 1"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2613 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2613 original and reprint full image hashes, complete Light10 17000 MasterDragon Metarica blocker DragonT3",
+            "passed": true
+          },
+          {
+            "name": "phase2613 paid10 has no entry effect or speed attack, actual blocker defeats weaker attacker 0",
+            "passed": true
+          },
+          {
+            "name": "phase2613 attack hand defense flips exactly3 physical faceup cards atomically and enters without summon 0,false",
+            "passed": true
+          },
+          {
+            "name": "phase2613 attack hand defense flips exactly3 physical faceup cards atomically and enters without summon 0,true",
+            "passed": true
+          },
+          {
+            "name": "phase2613 insufficient faceup cards or declining after2 neither flips nor deploys 0,2",
+            "passed": true
+          },
+          {
+            "name": "phase2613 insufficient faceup cards or declining after2 neither flips nor deploys 0,3",
+            "passed": true
+          },
+          {
+            "name": "phase2613 only own faceup shields pay; opponent3 and own hidden shields do not 0",
+            "passed": true
+          },
+          {
+            "name": "phase2613 any opponent creature attack including attack on creature triggers, own attack does not 0",
+            "passed": true
+          },
+          {
+            "name": "phase2613 hand ability ignored by actual named Emotional Hardcore has no flip or entry 0",
+            "passed": true
+          },
+          {
+            "name": "phase2613 actual nonleave applies at own3 faceup cards against grave 0",
+            "passed": true
+          },
+          {
+            "name": "phase2613 actual nonleave applies at own3 faceup cards against hand 0",
+            "passed": true
+          },
+          {
+            "name": "phase2613 actual nonleave applies at own3 faceup cards against mana 0",
+            "passed": true
+          },
+          {
+            "name": "phase2613 actual nonleave applies at own3 faceup cards against deck 0",
+            "passed": true
+          },
+          {
+            "name": "phase2613 actual nonleave applies at own3 faceup cards against shields 0",
+            "passed": true
+          },
+          {
+            "name": "phase2613 actual nonleave applies at own3 faceup cards against extra 0",
+            "passed": true
+          },
+          {
+            "name": "phase2613 zero power is retained at own3 faceup cards, then leaves when threshold drops 0",
+            "passed": true
+          },
+          {
+            "name": "phase2613 two own faceup plus opponent faceup not sufficient, ignored nonleave source departs 0",
+            "passed": true
+          },
+          {
+            "name": "phase2613 DragonT prepares exactly3 own new shields before actual opposing3 break 0",
+            "passed": true
+          },
+          {
+            "name": "phase2613 exact QA39792 actual QQQX still stacks blind top facedown without reveal 0,dmrp07-m02",
+            "passed": true
+          },
+          {
+            "name": "phase2613 exact QA39792 actual QQQX still stacks blind top facedown without reveal 0,dmrp04s-m02",
+            "passed": true
+          },
+          {
+            "name": "phase2613 DragonT normal faceup stacks reach own nonleave threshold of3 physical cards 0",
+            "passed": true
+          },
+          {
+            "name": "phase2613 actual VAN replaces Dragon entry with grave after faceup3 payment 0",
+            "passed": true
+          },
+          {
+            "name": "phase2613 encrypted defense pending choices preserve physical IDs and schema1 0",
+            "passed": true
+          },
+          {
+            "name": "phase2613 paid10 has no entry effect or speed attack, actual blocker defeats weaker attacker 1",
+            "passed": true
+          },
+          {
+            "name": "phase2613 attack hand defense flips exactly3 physical faceup cards atomically and enters without summon 1,false",
+            "passed": true
+          },
+          {
+            "name": "phase2613 attack hand defense flips exactly3 physical faceup cards atomically and enters without summon 1,true",
+            "passed": true
+          },
+          {
+            "name": "phase2613 insufficient faceup cards or declining after2 neither flips nor deploys 1,2",
+            "passed": true
+          },
+          {
+            "name": "phase2613 insufficient faceup cards or declining after2 neither flips nor deploys 1,3",
+            "passed": true
+          },
+          {
+            "name": "phase2613 only own faceup shields pay; opponent3 and own hidden shields do not 1",
+            "passed": true
+          },
+          {
+            "name": "phase2613 any opponent creature attack including attack on creature triggers, own attack does not 1",
+            "passed": true
+          },
+          {
+            "name": "phase2613 hand ability ignored by actual named Emotional Hardcore has no flip or entry 1",
+            "passed": true
+          },
+          {
+            "name": "phase2613 actual nonleave applies at own3 faceup cards against grave 1",
+            "passed": true
+          },
+          {
+            "name": "phase2613 actual nonleave applies at own3 faceup cards against hand 1",
+            "passed": true
+          },
+          {
+            "name": "phase2613 actual nonleave applies at own3 faceup cards against mana 1",
+            "passed": true
+          },
+          {
+            "name": "phase2613 actual nonleave applies at own3 faceup cards against deck 1",
+            "passed": true
+          },
+          {
+            "name": "phase2613 actual nonleave applies at own3 faceup cards against shields 1",
+            "passed": true
+          },
+          {
+            "name": "phase2613 actual nonleave applies at own3 faceup cards against extra 1",
+            "passed": true
+          },
+          {
+            "name": "phase2613 zero power is retained at own3 faceup cards, then leaves when threshold drops 1",
+            "passed": true
+          },
+          {
+            "name": "phase2613 two own faceup plus opponent faceup not sufficient, ignored nonleave source departs 1",
+            "passed": true
+          },
+          {
+            "name": "phase2613 DragonT prepares exactly3 own new shields before actual opposing3 break 1",
+            "passed": true
+          },
+          {
+            "name": "phase2613 exact QA39792 actual QQQX still stacks blind top facedown without reveal 1,dmrp07-m02",
+            "passed": true
+          },
+          {
+            "name": "phase2613 exact QA39792 actual QQQX still stacks blind top facedown without reveal 1,dmrp04s-m02",
+            "passed": true
+          },
+          {
+            "name": "phase2613 DragonT normal faceup stacks reach own nonleave threshold of3 physical cards 1",
+            "passed": true
+          },
+          {
+            "name": "phase2613 actual VAN replaces Dragon entry with grave after faceup3 payment 1",
+            "passed": true
+          },
+          {
+            "name": "phase2613 encrypted defense pending choices preserve physical IDs and schema1 1",
+            "passed": true
+          }
+        ],
+        "testSourceSha256": "67c38d26bf6c6a079539c97c30ca5a60eb87c0b78acc86a92f0f1e1f1ed4df01",
+        "scope": "Both full official original/reprint images; paid10 noSA blocker, hand defense exact3 atomic faceup physical cards across stacked shields, own-only condition, native non-summon entry and actual VAN replacement, all-zone named ignore, every departure and zero-power nonleave threshold, DragonT3 new shields and normal faceup stacks, exact39792 QQQX blind facedown stacks for old and new Savak, encrypted pending defense choices preserve IDs/save schema."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11671,
+        "addedNames": 195,
+        "remaining": 178,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2613,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 316,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      },
+      "sourceSha256": {
+        "dist/engine.js": "3070207d84fe8a3725a4baf71e7dbd2c9e2789709a4efb1649eadb89bac7f1bf",
+        "dist/six-photo-rules.js": "8bdba90c03ff08d67262db77fdf74c347f18e4ef3f4e5334723765b5ea50e02b",
+        "dist/girls-rules.js": "43bc83e1bf51c276ea1ac845dc7ea0d1dcd0e24e6b8d78096d1c82938369aaa6",
+        "tests/standard2613-effects.test.mjs": "67c38d26bf6c6a079539c97c30ca5a60eb87c0b78acc86a92f0f1e1f1ed4df01"
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2612,
-    "nextPhase": 2613,
+    "lastVerifiedPhase": 2613,
+    "nextPhase": 2614,
     "workInProgress": null,
     "nextCandidates": [
-      "dmrp11-m01 ジョリー・ザ・ジョルネード",
-      "dm24ex2-016 勝熱夢双 モモキング"
+      "dm24bd6-001 偽神殺しのツラトゥストラ",
+      "dm25ex2-047 自由の王道 桃天守閣 / 心の王道 龍王武陣"
     ],
     "steps": "Current11469 (+114 since11355), target11849 remaining380; known pending377 plus3 genuine names outside catalogue needed. This resumed request added7 genuine types in verified groups2484(2)/2485(3)/2486(2), with245+301+259=805 passing focused/related tests, each check/official/audit/invariants PASS. Phase2486 TeamExile dmx22b-014(two prints) and US Punk dm22ex1-021 complete. Exact missing HTML infinity cost supplemented from hashed/reviewed official images, mana0; scoped Team own-hand/field Exile limit bypass and committed hand transition, native UltraDoron, sacrifice count/draw/mandatory hand deployment. Existing11467 prior definitions/IDs/details/assets and save schemas unchanged. Next2487 research complete for Testa dmr11-s05(all4 prints, QA47924) and KatsMaster dmr11-v02(all4 prints, QA36973): inspect all images, combine shared physical mill provenance and hand/deploy continuation. Testa needs exact successful hand-entry-only continuation despite post-entry ignored abilities QA39987, milled-only nonExile Testa deployment, speed and one grouped next-own-end ordered bottom; KatsMaster needs optional3 mill with per-twin cost choice and summed budget. Do not partially register. RevolutionBond remains held QA45270. Preserve old21/full/long/No01 pending; no full npm test or unchanged long reruns; no push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -821520,12 +822117,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2612,
-      "baseline": "3ef8b7d30830698e0ebd97ca9d691203ba91abe6",
-      "supportedNames": 11670,
-      "artifact": "tools/target10000-registration-checkpoint-2612.json",
-      "checkedAt": "2026-12-04T14:57:16.556Z",
-      "localCommit": "8c991b475f925f16ac25b8d7c78293b6ff0bc19c"
+      "phase": 2613,
+      "baseline": "b647935bf1e476e96e401e5c76dca35f5ab780b2",
+      "supportedNames": 11671,
+      "artifact": "tools/target10000-registration-checkpoint-2613.json",
+      "checkedAt": "2026-12-04T15:08:46.809Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -824644,8 +825240,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11670,
-      "remaining": 179,
+      "currentNames": 11671,
+      "remaining": 178,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -824654,18 +825250,18 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2612,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2612.json",
+      "lastPhase": 2613,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2613.json",
       "nextCandidates": [
-        "dmrp11-m01 ジョリー・ザ・ジョルネード",
-        "dm24ex2-016 勝熱夢双 モモキング"
+        "dm24bd6-001 偽神殺しのツラトゥストラ",
+        "dm25ex2-047 自由の王道 桃天守閣 / 心の王道 龍王武陣"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "8c991b475f925f16ac25b8d7c78293b6ff0bc19c",
-      "lastVerifiedCommit": "8c991b475f925f16ac25b8d7c78293b6ff0bc19c",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11670 plus known pending 175 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11671 plus known pending 174 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -824676,25 +825272,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 194,
-      "knownPendingNames": 175,
+      "addedNames": 195,
+      "knownPendingNames": 174,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11669,
-        "addedNames": 193,
-        "remaining": 180,
+        "currentNames": 11670,
+        "addedNames": 194,
+        "remaining": 179,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2611,
-        "lastVerifiedCodeCommit": "d1d784cac1f169b82d6cd1396e416def8171e3ae",
+        "lastVerifiedPhase": 2612,
+        "lastVerifiedCodeCommit": "8c991b475f925f16ac25b8d7c78293b6ff0bc19c",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 314,
+          "addedNames": 315,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -857063,7 +857659,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2612,
+      "phase": 2613,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -857601,8 +858197,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11670,
-      "remaining": 179,
+      "currentNames": 11671,
+      "remaining": 178,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -857611,18 +858207,18 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2612,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2612.json",
+      "lastPhase": 2613,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2613.json",
       "nextCandidates": [
-        "dmrp11-m01 ジョリー・ザ・ジョルネード",
-        "dm24ex2-016 勝熱夢双 モモキング"
+        "dm24bd6-001 偽神殺しのツラトゥストラ",
+        "dm25ex2-047 自由の王道 桃天守閣 / 心の王道 龍王武陣"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "8c991b475f925f16ac25b8d7c78293b6ff0bc19c",
-      "lastVerifiedCommit": "8c991b475f925f16ac25b8d7c78293b6ff0bc19c",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11670 plus known pending 175 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11671 plus known pending 174 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -857633,25 +858229,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 315,
-      "knownPendingNames": 175,
+      "addedNames": 316,
+      "knownPendingNames": 174,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11670,
-        "addedNames": 194,
-        "remaining": 179,
+        "currentNames": 11671,
+        "addedNames": 195,
+        "remaining": 178,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2612,
-        "lastVerifiedCodeCommit": "8c991b475f925f16ac25b8d7c78293b6ff0bc19c",
+        "lastVerifiedPhase": 2613,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 315,
+          "addedNames": 316,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -858490,17 +859086,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11670,
-      "addedNames": 194,
-      "remaining": 179,
+      "currentNames": 11671,
+      "addedNames": 195,
+      "remaining": 178,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2612,
-      "lastVerifiedCodeCommit": "8c991b475f925f16ac25b8d7c78293b6ff0bc19c",
+      "lastVerifiedPhase": 2613,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 315,
+        "addedNames": 316,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -910377,10 +910973,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2612,
+    "phase": 2613,
     "threshold": 11849,
-    "supportedNames": 11670,
-    "pendingNames": 175,
+    "supportedNames": 11671,
+    "pendingNames": 174,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -910389,7 +910985,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2612.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2613.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

@@ -1104,6 +1104,7 @@ export function createSixPhotoRules(api){
   if(f.g1279CreatureLeft)return s.players[p].creatureLeftTurn===s.turn;
   if(f.g722CrossedAny)return [p,1-p].some(owner=>ownCondition(s,owner,{g442CrossedAlly:true}));
   if(f.g666FaceUpShieldGo)return api.shieldGoCount(s,p)>0;
+  if(f.g2613FaceUpShieldCards!==undefined)return s.players[p].shields.flatMap(api.shieldCards).filter(x=>x.faceUp).length>=f.g2613FaceUpShieldCards;
   if(f.g757FaceUpShield)return s.players[p].shields.some(group=>api.shieldCards(group).some(x=>x.faceUp));
   if(f.g650SourceCards){
    const host=sourceHost474(s,{uid:sourceUid,incarnation:sourceIncarnation});
@@ -3920,6 +3921,19 @@ export function createSixPhotoRules(api){
   else if(t.stage==='creature')put(s,{...t,stage:'spell'});
   else start(s,t,[{op:'LookRest530',ids:t.ids,rest:t.infinity?'mana':'bottom'}]);
   break;
+ }
+ case'g34_ShieldEnter2613':{
+  const y=own.hand.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
+  if(!y||!card(y).g2613ShieldDefense||api.handAbilityIgnored(s,y))break;
+  const pool=own.shields.flatMap(api.shieldCards).filter(x=>x.faceUp&&!x.g37ShieldHeld),selected=t.selected||[];
+  if(pool.length<3||selected.some(r=>!pool.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial)))break;
+  if(selected.length===3){
+   for(const r of selected)pool.find(x=>x.uid===r.uid).faceUp=false;
+   api.log(s,t.p,'shieldDown',card(t.source).name+'で表向きのシールドカード3枚を裏向きにした',{cardId:t.source});
+   start(s,t,[{op:'Put',origin:'hand',target:y.uid}]);break;
+  }
+  choice(s,t,'表向きのシールドカードを3枚選んで裏向きにする（'+selected.length+'/3）',[
+   ...pool.filter(x=>!selected.some(r=>r.uid===x.uid)).map(x=>opt(card(x).name,{uid:x.uid,serial:x.zoneSerial||0},10,x.cardId)),skip()]);break;
  }
  case'g34_ShieldCast2504':{
   const y=own.hand.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
@@ -12425,6 +12439,7 @@ export function createSixPhotoRules(api){
   }
   break;
  }
+ case'g34_ShieldEnter2613':if(v!==null)put(s,{...t,selected:[...(t.selected||[]),v]});break;
  case'g34_ShieldCast2504':if(v!==null)put(s,{...t,selected:[...(t.selected||[]),v]});break;
  case'g34_Digiron2504':{
   const y=v&&own.hand.find(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial);
@@ -17396,6 +17411,8 @@ const grave=s.players[p].grave.flatMap(x=>{
     send(s,p,y,'GraveSummonWatch766',{serial:y.zoneSerial||0});
   for(const y of s.players[p].grave)if(!y.faceDown&&card(y).g1615RevengeTop&&!api.handAbilityIgnored(s,y))
    send(s,p,y,'SelfGraveBottom839',{serial:y.zoneSerial||0,g1615Top:true});
+  for(const y of s.players[1-p].hand)if(card(y).g2613ShieldDefense&&!api.handAbilityIgnored(s,y))
+   send(s,1-p,y,'ShieldEnter2613',{serial:y.zoneSerial||0,selected:[]});
   for(const y of s.players[1-p].hand)if(card(y).g2504ShieldCast&&!api.handAbilityIgnored(s,y))
    send(s,1-p,y,'ShieldCast2504',{serial:y.zoneSerial||0,selected:[]});
   attackWatches252(s,p,x);

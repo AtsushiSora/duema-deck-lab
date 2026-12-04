@@ -26,7 +26,7 @@ export function createGirlsRules(api){
  case'g8_Final':if(!s.finalUsed?.[t.p]){(s.finalUsed??=[false,false])[t.p]=true;(s.finalHistory??=[false,false])[t.p]=true;if(api.deckLocked(s,t.p))break;const uids=policyLook(s,t.p,4,own.deck,api).map(x=>x.uid);own.g8Protected=uids;api.log(s,t.p,'reveal','ドギラゴン閃のファイナル革命で上4枚を公開：'+policyLook(s,t.p,4,own.deck,api).map(x=>card(x).name).join('、'),{cardId:t.source});put(s,{...t,op:'g8_FinalPick',uids,selected:[],budget:6});}break;
  case'g8_FinalPick':{const rows=t.uids.filter(uid=>!t.selected.includes(uid)).map(uid=>own.deck.find(x=>x.uid===uid)).filter(x=>x&&canPut(s,t.p,x,'deck')&&!card(x).evolution&&!card(x).sMax&&colors(card(x)).length>1&&cost(card(x))<=t.budget);choice(s,t,'合計コスト6以下の多色クリーチャーを選ぶ（残り'+t.budget+'）',[...rows.map(x=>opt(card(x).name,x.uid,20+cost(card(x)),x.cardId)),opt('ここまでで確定',null,0)]);break;}
  case'g8_FinalNext':{const list=t.selected.filter(uid=>own.deck.some(x=>x.uid===uid));if(!list.length){finishReveal(s,t);break;}choice(s,{...t,selected:list},'次に出すクリーチャーを選ぶ',list.map(uid=>{const x=own.deck.find(x=>x.uid===uid);return opt(card(x).name,uid,20+cost(card(x)),x.cardId);}));break;}
- case'g8_DragonShield':choice(s,t,(t.g1135DragonWorld?'ドラゴン・ワールド・ブレイカー':'ドラゴン・W・ブレイカー')+'：シールドの増やし方を選ぶ',[opt('山札の上を裏向きの新しいシールドにする','new',own.shields.length<4?20:8),opt('山札の上を表向きで既存のシールドに重ねる','stack',own.shields.length?15:-20)]);break;
+ case'g8_DragonShield':choice(s,t,(t.g1135DragonWorld?'ドラゴン・ワールド・ブレイカー':card(t.source).breaker===3?'ドラゴン・T・ブレイカー':'ドラゴン・W・ブレイカー')+'：シールドの増やし方を選ぶ',[opt('山札の上を裏向きの新しいシールドにする','new',own.shields.length<4?20:8),opt('山札の上を表向きで既存のシールドに重ねる','stack',own.shields.length?15:-20)]);break;
  case'g8_DragonShieldStack':choice(s,t,'表向きにしたカードを重ねる自分のシールドを選ぶ',own.shields.map((x,i)=>opt('自分のシールド'+(i+1),x.uid,0)));break;
  default:throw Error('未実装のドラゴン娘効果：'+t.op);
  }return true;}
@@ -42,8 +42,8 @@ export function createGirlsRules(api){
  case'g8_ArshuBounce':move(s,[{player:1-t.p,uid:v,to:'hand'}]);break;
  case'g8_FinalPick':if(v){const x=own.deck.find(x=>x.uid===v);put(s,{...t,selected:[...t.selected,v],budget:t.budget-cost(card(x))});}else put(s,{...t,op:'g8_FinalNext'});break;
  case'g8_FinalNext':put(s,task('putCreature',t.p,t.source,{uid:v,origin:'deck',deckCheck:true}),{...t,selected:t.selected.filter(uid=>uid!==v)});break;
- case'g8_DragonShield':if(v==='new')api.shieldTop(s,t.p,card(t.source));else if(own.shields.length&&!api.deckLocked(s,t.p)){const x=own.deck[0];if(x){api.log(s,t.p,'reveal',(t.g1135DragonWorld?'ドラゴン・ワールド・ブレイカー':'ドラゴン・W・ブレイカー')+'で公開：'+card(x).name,{cardId:t.source});put(s,{...t,op:'g8_DragonShieldStack'});}}break;
- case'g8_DragonShieldStack':{if(!api.canAddShield(s,t.p))break;const x=api.takeTop(s,t.p);if(x){if(api.deckRedirect(s,t.p)){clear(x);api.addZone(s,own,'grave',x);}else{clear(x,'shields');api.addShieldCard(s,t.p,v,x);}api.deckCheck(s,t.p);}break;}
+ case'g8_DragonShield':if(v==='new')api.shieldTop(s,t.p,card(t.source));else if(own.shields.length){const x=own.deck[0];if(x){if(!api.deckLocked(s,t.p))api.log(s,t.p,'reveal',(t.g1135DragonWorld?'ドラゴン・ワールド・ブレイカー':card(t.source).breaker===3?'ドラゴン・T・ブレイカー':'ドラゴン・W・ブレイカー')+'で公開：'+card(x).name,{cardId:t.source});put(s,{...t,op:'g8_DragonShieldStack'});}}break;
+ case'g8_DragonShieldStack':{if(!api.canAddShield(s,t.p))break;const faceUp=!api.deckLocked(s,t.p),x=api.takeTop(s,t.p);if(x){if(api.deckRedirect(s,t.p)){clear(x);api.addZone(s,own,'grave',x);}else{clear(x,'shields');api.addShieldCard(s,t.p,v,x,{faceUp});}api.deckCheck(s,t.p);}break;}
  default:throw Error('未実装のドラゴン娘選択：'+t.op);
  }return true;}
  return{run,chosen,manaPermits(s,p,x){return card(x).type==='creature'&&dragon(card(x))?creatures(s,p).filter(y=>effective(y,s).dragonManaOnce&&(s.g8ManaUses||{})[key(y)]!==s.turn).map(y=>'g8:'+key(y)):[];},
