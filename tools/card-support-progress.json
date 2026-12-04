@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-04",
   "catalogueNames": 11844,
-  "supportedNames": 11629,
-  "pendingNames": 215,
-  "phase": 2582,
-  "added": 2,
+  "supportedNames": 11630,
+  "pendingNames": 214,
+  "phase": 2583,
+  "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
   "nextAbilityGroups": [
@@ -120,7 +120,7 @@
     "クリーチャー": 108,
     "進化クリーチャー": 13,
     "ルール・プラス": 1,
-    "NEOクリーチャー": 7,
+    "NEOクリーチャー": 6,
     "S-MAX進化クリーチャー": 1,
     "呪文": 27,
     "D2フィールド": 2,
@@ -150,7 +150,7 @@
   "reasons": {
     "未対応の能力文": 151,
     "未対応の召喚時能力": 1,
-    "複数面・特殊カードタイプまたは情報不足": 54,
+    "複数面・特殊カードタイプまたは情報不足": 53,
     "未対応のD2フィールド能力": 2,
     "コスト・文明の個別処理が必要": 2,
     "未対応のスペース・チャージ条件": 1,
@@ -786513,16 +786513,711 @@
       },
       "verifiedCodeCommit": "4c323c7288995900bf96e34b67ceac508a788320",
       "localCommit": "4c323c7288995900bf96e34b67ceac508a788320"
+    },
+    {
+      "phase": 2583,
+      "checkedAt": "2026-12-04T04:58:32.149Z",
+      "baseline": "4e9162ab051f59aa6ea2e8e5eed262515da764e2",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11629,
+      "currentNames": 11630,
+      "remainingNames": 219,
+      "added": [
+        {
+          "id": "dm25ex1-003",
+          "name": "トワイライトMk.1 Type ホーガン / 「イチバンになってみせる！」"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2583,
+        "baseline": "4e9162ab051f59aa6ea2e8e5eed262515da764e2",
+        "originalDefinitionsUnchanged": 11629,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11630,
+        "uniqueIds": 11630,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11855,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11629,
+        "existingImageReferenceRowsUnchanged": 15744,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2583": {
+          "name": "official-2583",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2583.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.474,
+          "log": "tmp/duema-target-10000/official-2583.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2583-edge-fixtures": {
+          "name": "focused-2583-edge-fixtures",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "SmashBurst|actual Aura",
+            "tests/standard2583-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.038,
+          "log": "tmp/duema-target-10000/focused-2583-edge-fixtures.log",
+          "passed": 4,
+          "logSha256": "b6a521fa8da5b2a9213c227a97904aff2c262a3b71d0a40dc5143e6253dd65e4"
+        },
+        "related-2583": {
+          "name": "related-2583",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "declining the reveal|reveals one retained physical hand card and chooses the amount 0/1|Mecha Machine draws exactly2|paid top declaration",
+            "tests/standard470-effects.test.mjs",
+            "tests/standard1587-effects.test.mjs",
+            "tests/standard2577-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.188,
+          "log": "tmp/duema-target-10000/related-2583.log",
+          "passed": 12,
+          "logSha256": "0211be04a58918ba4f8337d7f6318dcc68da72c96c74b562b2de124af3897b8f"
+        },
+        "check-2583": {
+          "name": "check-2583",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.75,
+          "log": "tmp/duema-target-10000/check-2583.log",
+          "passed": 0,
+          "logSha256": "43ebfd15c361c1ad183181708067844f4a1120a0f33c96700bb4841a45c5195d"
+        },
+        "audit-2583": {
+          "name": "audit-2583",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.549,
+          "log": "tmp/duema-target-10000/audit-2583.log",
+          "passed": 0,
+          "logSha256": "6e0182023a1f00beab27bf4d5d735e2ddf6d691df748345265ef2e7cf89952d9"
+        },
+        "invariants-2583": {
+          "name": "invariants-2583",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2583"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.657,
+          "log": "tmp/duema-target-10000/invariants-2583.log",
+          "passed": 0,
+          "logSha256": "ff5a01b29e2af27ff3139f0414b5904f103f0dafba45ec3a20b2b9bb810bcf3d"
+        },
+        "focused-2583-fixtures": {
+          "name": "focused-2583-fixtures",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "optional Cyber reveal|reset and cancel|lower face is Water|actual Radon|native evolution base",
+            "tests/standard2583-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.225,
+          "log": "tmp/duema-target-10000/focused-2583-fixtures.log",
+          "passed": 14,
+          "logSha256": "8284f2e3f0cdcda716128b28c2585b05ddeba32cd7224984de15051f5daeb5de"
+        },
+        "official-2583-final": {
+          "name": "official-2583-final",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2583.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.853,
+          "log": "tmp/duema-target-10000/official-2583-final.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        }
+      },
+      "totalTestsPassed": 30,
+      "manifest": "tools/support-phase-2583.json",
+      "supported": 11630,
+      "pending": 214,
+      "engineVersion": "0.604.9",
+      "held": [],
+      "nextCandidates": [
+        "dm26ex5-S005",
+        "dmrp21-025",
+        "dm25ex2-020"
+      ],
+      "verificationScope": "Original full official Twinpact image reviewed: Water8/8000 CyberCommand NEO optional Water creature evolution, W2/GS/SmashBurst, when summon may reveal any physical hand Cyber cards, each1 reduction minimum1, own physical spell excluded from hand eligibility. Lowerface Water5 CyberWord: shuffle own whole library, publicly reveal exact top, may deploy it if element without summoning, or cast if spell for free; Twinpact can select either permitted face/action, decline stays top. Native permissions, original zones, mana selection, real entry replacements, previous reductions, encrypted saves/projections, no new IDs/save schema.",
+      "registeredCardVerificationPending": [
+        {
+          "id": "dmex16-076",
+          "name": "超神羅ギュンター・ペガサス",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/47923/",
+          "reason": "Existing g25DeployBatch suppresses Smax cleanup until all chosen creatures enter. Bounded diagnostic existing test explicitly confirmed two CRYMAX plus later creature arrive before Smax keep choice, contrary to official immediate interruption. This is not a normative passing regression; K9 uses no batch guard and its immediate interruption passed both seats. Requires separately scoped shared simultaneous-deployment fix; not silently resolved.",
+          "evidence": "tmp/duema-target-10000/diagnostic-2572-legacy-smax.log",
+          "tests": "tests/kenji-interactions.test.mjs:8",
+          "status": "reproduced-existing-rule-discrepancy"
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2583-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2583-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.082,
+          "log": "tmp/duema-target-10000/focused-2583-all.log",
+          "reason": "Initial14 test fixture-only failures: s.logs instead of s.log, Radon meaning, incompatible LiquidPeople evolution base. Later4 wrong native Smash choice name and Aura attachment format. All corrected with affected-only reruns;73 distinct focused pass. Final official lookup DNS sandbox failure retried with authorized network and passed. Unfinished old pending preserved."
+        },
+        {
+          "name": "focused-2583-edges",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "actual unpaid-spell|real Queen|manual selected|current NEO|paid library|named hand|free top Hogan|SmashBurst|physical shield|noncreature element|actual Aura|stale revealed",
+            "tests/standard2583-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.996,
+          "log": "tmp/duema-target-10000/focused-2583-edges.log",
+          "reason": "Initial14 test fixture-only failures: s.logs instead of s.log, Radon meaning, incompatible LiquidPeople evolution base. Later4 wrong native Smash choice name and Aura attachment format. All corrected with affected-only reruns;73 distinct focused pass. Final official lookup DNS sandbox failure retried with authorized network and passed. Unfinished old pending preserved."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 85,
+      "successfulEffectTestExecutions": 85,
+      "testCountInterpretation": "73 distinct focused and12 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "scope": "73 distinct focused cases across both seats. Full original Water8/8000 CyberCommand NEO W2 GS SmashBurst and Water5 CyberWord spell verified. Native optional0/partial/all Cyber hand reveal discount, physicalTwin once excluding source, nonCyber name only negative, actual selected-only reduction,min1,stacking nativeNEOreducer, zero affordability/reset/cancel. Hand named ignore and actual Diamond lock. Paid hand and paid native top NEO, normal sick versus evolved immediate attack. Manual mana AES replay. Shuffled exact publicly revealed top optional ordinary elements, seed,field,gear,duelist,artifact,Aura with GR source, native ordinary/NEO evolution legal base, spells free, Twin actions separately, decline retains top, actual Radon prohibits nonsummon creature but allows spell, Queen unpaid-spell lock permits element, Testarossa replaces nonsummon entry, QX no look, stale physicalvisit rejected. SmashBurst retains physicalbody and Wbreaks; physicalshield GS forbids other attacker. Both selectablehand and publictop native encrypted online service IDs conserved. Initial14 failures were test log property, Radon misread as unpaid-spell lock, incompatible CyberVirus used as LiquidPeople base; later4 used wrong nativeSmash decision name and Aura attachment storage assumption. Corrected affected-only reruns; no runtime failures remain. Spec preflight missing required spellFace base fields and nativeNEO shape corrected before focused tests; no existing engine validator changes. Official final attempt DNS sandbox failure retried with authorized network and passed. Native related12 passed.",
+        "distinctPassed": 73,
+        "inputs": [
+          {
+            "name": "focused-2583-all",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2583-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 3.082,
+            "log": "tmp/duema-target-10000/focused-2583-all.log",
+            "logSha256": "be93d37afe8b54a93ddd219a9bc0e603e4e6bc56f68962ba45f5e25f972c3113",
+            "passedCases": [
+              "phase2583 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2583 Cyber twinpact physical card counts once excludes the summoning card and minimum remains one 0",
+              "phase2583 insufficient unreduced mana requires enough chosen reveals before confirmation 0",
+              "phase2583 actual Diamond prevents reduction while optional reveals remain declarations 0",
+              "phase2583 actual Water NEO base makes immediate attack legal and ordinary summon remains sick 0",
+              "phase2583 lower face deploys ordinary element without summoning or paying its printed cost 0",
+              "phase2583 lower face casts top spell free and finishes both physical spells in grave 0",
+              "phase2583 Twinpact public top permits separate creature and spell face choices 0,element",
+              "phase2583 Twinpact public top permits separate creature and spell face choices 0,spell",
+              "phase2583 actual Delfin spell lock affects top spell but not chosen creature element 0",
+              "phase2583 actual Testarossa replaces nonsummon top entry while printed summon is unaffected 0",
+              "phase2583 QX forbids looking and using top after actual shuffle 0",
+              "phase2583 native seed element deployment is supported without summon accounting 0",
+              "phase2583 encrypted selectable reveal decision continues through online service with physical IDs intact 0",
+              "phase2583 encrypted public-top choice continues over online service without duplicate physical card 0",
+              "phase2583 Cyber twinpact physical card counts once excludes the summoning card and minimum remains one 1",
+              "phase2583 insufficient unreduced mana requires enough chosen reveals before confirmation 1",
+              "phase2583 actual Diamond prevents reduction while optional reveals remain declarations 1",
+              "phase2583 actual Water NEO base makes immediate attack legal and ordinary summon remains sick 1",
+              "phase2583 lower face deploys ordinary element without summoning or paying its printed cost 1",
+              "phase2583 lower face casts top spell free and finishes both physical spells in grave 1",
+              "phase2583 Twinpact public top permits separate creature and spell face choices 1,element",
+              "phase2583 Twinpact public top permits separate creature and spell face choices 1,spell",
+              "phase2583 actual Delfin spell lock affects top spell but not chosen creature element 1",
+              "phase2583 actual Testarossa replaces nonsummon top entry while printed summon is unaffected 1",
+              "phase2583 QX forbids looking and using top after actual shuffle 1",
+              "phase2583 native seed element deployment is supported without summon accounting 1",
+              "phase2583 encrypted selectable reveal decision continues through online service with physical IDs intact 1",
+              "phase2583 encrypted public-top choice continues over online service without duplicate physical card 1"
+            ],
+            "failedCases": [
+              "phase2583 optional Cyber reveal selects exact zero partial or all without hand movement 0,0",
+              "phase2583 optional Cyber reveal selects exact zero partial or all without hand movement 0,1",
+              "phase2583 optional Cyber reveal selects exact zero partial or all without hand movement 0,2",
+              "phase2583 reset and cancel reveal selection never pays moves or publicly reveals hand 0",
+              "phase2583 lower face is Water5 CyberWord with shuffled public top and optional decline 0",
+              "phase2583 actual Radon prohibits nonsummon creature entry but leaves top spell casting legal 0",
+              "phase2583 native evolution base chosen on top element deployment and no legal base leaves top 0",
+              "phase2583 optional Cyber reveal selects exact zero partial or all without hand movement 1,0",
+              "phase2583 optional Cyber reveal selects exact zero partial or all without hand movement 1,1",
+              "phase2583 optional Cyber reveal selects exact zero partial or all without hand movement 1,2",
+              "phase2583 reset and cancel reveal selection never pays moves or publicly reveals hand 1",
+              "phase2583 lower face is Water5 CyberWord with shuffled public top and optional decline 1",
+              "phase2583 actual Radon prohibits nonsummon creature entry but leaves top spell casting legal 1",
+              "phase2583 native evolution base chosen on top element deployment and no legal base leaves top 1"
+            ]
+          },
+          {
+            "name": "focused-2583-fixtures",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "optional Cyber reveal|reset and cancel|lower face is Water|actual Radon|native evolution base",
+              "tests/standard2583-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.225,
+            "log": "tmp/duema-target-10000/focused-2583-fixtures.log",
+            "logSha256": "8284f2e3f0cdcda716128b28c2585b05ddeba32cd7224984de15051f5daeb5de",
+            "passedCases": [
+              "phase2583 optional Cyber reveal selects exact zero partial or all without hand movement 0,0",
+              "phase2583 optional Cyber reveal selects exact zero partial or all without hand movement 0,1",
+              "phase2583 optional Cyber reveal selects exact zero partial or all without hand movement 0,2",
+              "phase2583 reset and cancel reveal selection never pays moves or publicly reveals hand 0",
+              "phase2583 lower face is Water5 CyberWord with shuffled public top and optional decline 0",
+              "phase2583 actual Radon prohibits nonsummon creature entry but leaves top spell casting legal 0",
+              "phase2583 native evolution base chosen on top element deployment and no legal base leaves top 0",
+              "phase2583 optional Cyber reveal selects exact zero partial or all without hand movement 1,0",
+              "phase2583 optional Cyber reveal selects exact zero partial or all without hand movement 1,1",
+              "phase2583 optional Cyber reveal selects exact zero partial or all without hand movement 1,2",
+              "phase2583 reset and cancel reveal selection never pays moves or publicly reveals hand 1",
+              "phase2583 lower face is Water5 CyberWord with shuffled public top and optional decline 1",
+              "phase2583 actual Radon prohibits nonsummon creature entry but leaves top spell casting legal 1",
+              "phase2583 native evolution base chosen on top element deployment and no legal base leaves top 1"
+            ],
+            "failedCases": []
+          },
+          {
+            "name": "focused-2583-edges",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "actual unpaid-spell|real Queen|manual selected|current NEO|paid library|named hand|free top Hogan|SmashBurst|physical shield|noncreature element|actual Aura|stale revealed",
+              "tests/standard2583-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 1.996,
+            "log": "tmp/duema-target-10000/focused-2583-edges.log",
+            "logSha256": "5e224b9c66988311d6114d9da8b2bfb108d27cba9058d49bbe41bdf57599d81b",
+            "passedCases": [
+              "phase2583 actual unpaid-spell Queen lock preserves nonsummon element option 0",
+              "phase2583 real Queen lock present when reveal choices created offers no unpaid spell face 0",
+              "phase2583 manual selected mana after partial hand reveal survives encrypted payment replay 0",
+              "phase2583 current NEO reducer combines with any chosen Cyber reveals and minimum one 0",
+              "phase2583 paid library NEO permission reduces using actual hand cards without counting physical top 0",
+              "phase2583 named hand ability ignore prevents Cyber discount and does not reveal unrelated cards 0",
+              "phase2583 free top Hogan deployment does not summon or reveal hand and may choose native NEO evolution 0",
+              "phase2583 physical shield GStrike can prevent another opposing creature attacking 0",
+              "phase2583 public top deploys native noncreature element 0,dmex12-023",
+              "phase2583 public top deploys native noncreature element 0,dm26rp1-008",
+              "phase2583 public top deploys native noncreature element 0,dm25ex4-SPR05",
+              "phase2583 public top deploys native noncreature element 0,dmex08-020",
+              "phase2583 stale revealed card visit cannot be used after leaving and returning to library 0",
+              "phase2583 actual unpaid-spell Queen lock preserves nonsummon element option 1",
+              "phase2583 real Queen lock present when reveal choices created offers no unpaid spell face 1",
+              "phase2583 manual selected mana after partial hand reveal survives encrypted payment replay 1",
+              "phase2583 current NEO reducer combines with any chosen Cyber reveals and minimum one 1",
+              "phase2583 paid library NEO permission reduces using actual hand cards without counting physical top 1",
+              "phase2583 named hand ability ignore prevents Cyber discount and does not reveal unrelated cards 1",
+              "phase2583 free top Hogan deployment does not summon or reveal hand and may choose native NEO evolution 1",
+              "phase2583 physical shield GStrike can prevent another opposing creature attacking 1",
+              "phase2583 public top deploys native noncreature element 1,dmex12-023",
+              "phase2583 public top deploys native noncreature element 1,dm26rp1-008",
+              "phase2583 public top deploys native noncreature element 1,dm25ex4-SPR05",
+              "phase2583 public top deploys native noncreature element 1,dmex08-020",
+              "phase2583 stale revealed card visit cannot be used after leaving and returning to library 1"
+            ],
+            "failedCases": [
+              "phase2583 SmashBurst uses lower spell without moving physical attacker or paying mana and W breaks 0",
+              "phase2583 actual Aura element enters with native GR host and physical aura conservation 0",
+              "phase2583 SmashBurst uses lower spell without moving physical attacker or paying mana and W breaks 1",
+              "phase2583 actual Aura element enters with native GR host and physical aura conservation 1"
+            ]
+          },
+          {
+            "name": "focused-2583-edge-fixtures",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "SmashBurst|actual Aura",
+              "tests/standard2583-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.038,
+            "log": "tmp/duema-target-10000/focused-2583-edge-fixtures.log",
+            "logSha256": "b6a521fa8da5b2a9213c227a97904aff2c262a3b71d0a40dc5143e6253dd65e4",
+            "passedCases": [
+              "phase2583 SmashBurst uses lower spell without moving physical attacker or paying mana and W breaks 0",
+              "phase2583 actual Aura element enters with native GR host and physical aura conservation 0",
+              "phase2583 SmashBurst uses lower spell without moving physical attacker or paying mana and W breaks 1",
+              "phase2583 actual Aura element enters with native GR host and physical aura conservation 1"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2583 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2583 optional Cyber reveal selects exact zero partial or all without hand movement 0,0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 optional Cyber reveal selects exact zero partial or all without hand movement 0,1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 optional Cyber reveal selects exact zero partial or all without hand movement 0,2",
+            "passed": true
+          },
+          {
+            "name": "phase2583 Cyber twinpact physical card counts once excludes the summoning card and minimum remains one 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 reset and cancel reveal selection never pays moves or publicly reveals hand 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 insufficient unreduced mana requires enough chosen reveals before confirmation 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 actual Diamond prevents reduction while optional reveals remain declarations 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 actual Water NEO base makes immediate attack legal and ordinary summon remains sick 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 lower face is Water5 CyberWord with shuffled public top and optional decline 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 lower face deploys ordinary element without summoning or paying its printed cost 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 lower face casts top spell free and finishes both physical spells in grave 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 Twinpact public top permits separate creature and spell face choices 0,element",
+            "passed": true
+          },
+          {
+            "name": "phase2583 Twinpact public top permits separate creature and spell face choices 0,spell",
+            "passed": true
+          },
+          {
+            "name": "phase2583 actual Radon prohibits nonsummon creature entry but leaves top spell casting legal 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 actual Delfin spell lock affects top spell but not chosen creature element 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 actual Testarossa replaces nonsummon top entry while printed summon is unaffected 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 QX forbids looking and using top after actual shuffle 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 native evolution base chosen on top element deployment and no legal base leaves top 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 native seed element deployment is supported without summon accounting 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 encrypted selectable reveal decision continues through online service with physical IDs intact 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 encrypted public-top choice continues over online service without duplicate physical card 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 optional Cyber reveal selects exact zero partial or all without hand movement 1,0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 optional Cyber reveal selects exact zero partial or all without hand movement 1,1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 optional Cyber reveal selects exact zero partial or all without hand movement 1,2",
+            "passed": true
+          },
+          {
+            "name": "phase2583 Cyber twinpact physical card counts once excludes the summoning card and minimum remains one 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 reset and cancel reveal selection never pays moves or publicly reveals hand 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 insufficient unreduced mana requires enough chosen reveals before confirmation 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 actual Diamond prevents reduction while optional reveals remain declarations 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 actual Water NEO base makes immediate attack legal and ordinary summon remains sick 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 lower face is Water5 CyberWord with shuffled public top and optional decline 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 lower face deploys ordinary element without summoning or paying its printed cost 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 lower face casts top spell free and finishes both physical spells in grave 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 Twinpact public top permits separate creature and spell face choices 1,element",
+            "passed": true
+          },
+          {
+            "name": "phase2583 Twinpact public top permits separate creature and spell face choices 1,spell",
+            "passed": true
+          },
+          {
+            "name": "phase2583 actual Radon prohibits nonsummon creature entry but leaves top spell casting legal 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 actual Delfin spell lock affects top spell but not chosen creature element 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 actual Testarossa replaces nonsummon top entry while printed summon is unaffected 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 QX forbids looking and using top after actual shuffle 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 native evolution base chosen on top element deployment and no legal base leaves top 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 native seed element deployment is supported without summon accounting 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 encrypted selectable reveal decision continues through online service with physical IDs intact 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 encrypted public-top choice continues over online service without duplicate physical card 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 actual unpaid-spell Queen lock preserves nonsummon element option 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 real Queen lock present when reveal choices created offers no unpaid spell face 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 manual selected mana after partial hand reveal survives encrypted payment replay 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 current NEO reducer combines with any chosen Cyber reveals and minimum one 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 paid library NEO permission reduces using actual hand cards without counting physical top 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 named hand ability ignore prevents Cyber discount and does not reveal unrelated cards 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 free top Hogan deployment does not summon or reveal hand and may choose native NEO evolution 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 SmashBurst uses lower spell without moving physical attacker or paying mana and W breaks 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 physical shield GStrike can prevent another opposing creature attacking 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 public top deploys native noncreature element 0,dmex12-023",
+            "passed": true
+          },
+          {
+            "name": "phase2583 public top deploys native noncreature element 0,dm26rp1-008",
+            "passed": true
+          },
+          {
+            "name": "phase2583 public top deploys native noncreature element 0,dm25ex4-SPR05",
+            "passed": true
+          },
+          {
+            "name": "phase2583 public top deploys native noncreature element 0,dmex08-020",
+            "passed": true
+          },
+          {
+            "name": "phase2583 actual Aura element enters with native GR host and physical aura conservation 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 stale revealed card visit cannot be used after leaving and returning to library 0",
+            "passed": true
+          },
+          {
+            "name": "phase2583 actual unpaid-spell Queen lock preserves nonsummon element option 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 real Queen lock present when reveal choices created offers no unpaid spell face 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 manual selected mana after partial hand reveal survives encrypted payment replay 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 current NEO reducer combines with any chosen Cyber reveals and minimum one 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 paid library NEO permission reduces using actual hand cards without counting physical top 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 named hand ability ignore prevents Cyber discount and does not reveal unrelated cards 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 free top Hogan deployment does not summon or reveal hand and may choose native NEO evolution 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 SmashBurst uses lower spell without moving physical attacker or paying mana and W breaks 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 physical shield GStrike can prevent another opposing creature attacking 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 public top deploys native noncreature element 1,dmex12-023",
+            "passed": true
+          },
+          {
+            "name": "phase2583 public top deploys native noncreature element 1,dm26rp1-008",
+            "passed": true
+          },
+          {
+            "name": "phase2583 public top deploys native noncreature element 1,dm25ex4-SPR05",
+            "passed": true
+          },
+          {
+            "name": "phase2583 public top deploys native noncreature element 1,dmex08-020",
+            "passed": true
+          },
+          {
+            "name": "phase2583 actual Aura element enters with native GR host and physical aura conservation 1",
+            "passed": true
+          },
+          {
+            "name": "phase2583 stale revealed card visit cannot be used after leaving and returning to library 1",
+            "passed": true
+          }
+        ],
+        "testSourceSha256": "70b96356d5dc34178b5cdd3097bfbfdc051b80a1beb338c6fd17081d338d427c"
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2582,
-    "nextPhase": 2583,
+    "lastVerifiedPhase": 2583,
+    "nextPhase": 2584,
     "workInProgress": null,
     "nextCandidates": [
-      "dm25ex1-003",
+      "dm26ex5-S005",
       "dmrp21-025",
-      "dm26ex5-S005"
+      "dm25ex2-020"
     ],
     "steps": "Current11469 (+114 since11355), target11849 remaining380; known pending377 plus3 genuine names outside catalogue needed. This resumed request added7 genuine types in verified groups2484(2)/2485(3)/2486(2), with245+301+259=805 passing focused/related tests, each check/official/audit/invariants PASS. Phase2486 TeamExile dmx22b-014(two prints) and US Punk dm22ex1-021 complete. Exact missing HTML infinity cost supplemented from hashed/reviewed official images, mana0; scoped Team own-hand/field Exile limit bypass and committed hand transition, native UltraDoron, sacrifice count/draw/mandatory hand deployment. Existing11467 prior definitions/IDs/details/assets and save schemas unchanged. Next2487 research complete for Testa dmr11-s05(all4 prints, QA47924) and KatsMaster dmr11-v02(all4 prints, QA36973): inspect all images, combine shared physical mill provenance and hand/deploy continuation. Testa needs exact successful hand-entry-only continuation despite post-entry ignored abilities QA39987, milled-only nonExile Testa deployment, speed and one grouped next-own-end ordered bottom; KatsMaster needs optional3 mill with per-twin cost choice and summed budget. Do not partially register. RevolutionBond remains held QA45270. Preserve old21/full/long/No01 pending; no full npm test or unchanged long reruns; no push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -787425,12 +788120,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2582,
-      "baseline": "420d71523c75ffb472301f2ae42feee3babaf8da",
-      "supportedNames": 11629,
-      "artifact": "tools/target10000-registration-checkpoint-2582.json",
-      "checkedAt": "2026-12-04T04:40:03.764Z",
-      "localCommit": "4c323c7288995900bf96e34b67ceac508a788320"
+      "phase": 2583,
+      "baseline": "4e9162ab051f59aa6ea2e8e5eed262515da764e2",
+      "supportedNames": 11630,
+      "artifact": "tools/target10000-registration-checkpoint-2583.json",
+      "checkedAt": "2026-12-04T04:58:32.149Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -790549,8 +791243,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11629,
-      "remaining": 220,
+      "currentNames": 11630,
+      "remaining": 219,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -790559,19 +791253,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2582,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2582.json",
+      "lastPhase": 2583,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2583.json",
       "nextCandidates": [
-        "dm25ex1-003",
+        "dm26ex5-S005",
         "dmrp21-025",
-        "dm26ex5-S005"
+        "dm25ex2-020"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "4c323c7288995900bf96e34b67ceac508a788320",
-      "lastVerifiedCommit": "4c323c7288995900bf96e34b67ceac508a788320",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11629 plus known pending 215 = catalogue 11844. Target11849 still needs 5 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11630 plus known pending 214 = catalogue 11844. Target11849 still needs 5 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11844,
       "additionalDistinctDiscoveryNeeded": 5,
@@ -790582,8 +791276,8 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 5,
-      "addedNames": 153,
-      "knownPendingNames": 215,
+      "addedNames": 154,
+      "knownPendingNames": 214,
       "additionalDistinctDiscoveriesRequired": 5,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07"
     },
@@ -822947,7 +823641,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2582,
+      "phase": 2583,
       "registeredCardVerificationPending": [
         {
           "id": "dmex16-076",
@@ -823495,8 +824189,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11629,
-      "remaining": 220,
+      "currentNames": 11630,
+      "remaining": 219,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -823505,19 +824199,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2582,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2582.json",
+      "lastPhase": 2583,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2583.json",
       "nextCandidates": [
-        "dm25ex1-003",
+        "dm26ex5-S005",
         "dmrp21-025",
-        "dm26ex5-S005"
+        "dm25ex2-020"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "4c323c7288995900bf96e34b67ceac508a788320",
-      "lastVerifiedCommit": "4c323c7288995900bf96e34b67ceac508a788320",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11629 plus known pending 215 = catalogue 11844. Target11849 still needs 5 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11630 plus known pending 214 = catalogue 11844. Target11849 still needs 5 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11844,
       "additionalDistinctDiscoveryNeeded": 5,
@@ -823528,8 +824222,8 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 5,
-      "addedNames": 274,
-      "knownPendingNames": 215,
+      "addedNames": 275,
+      "knownPendingNames": 214,
       "additionalDistinctDiscoveriesRequired": 5
     },
     "researchContinuation": {
@@ -876174,10 +876868,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2582,
+    "phase": 2583,
     "threshold": 11849,
-    "supportedNames": 11629,
-    "pendingNames": 215,
+    "supportedNames": 11630,
+    "pendingNames": 214,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -876186,7 +876880,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2582.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2583.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
