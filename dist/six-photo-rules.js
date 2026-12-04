@@ -7711,6 +7711,20 @@ export function createSixPhotoRules(api){
  }
  case'g34_RisingCopy2267':put(s,{...t,op:'g35_Custom',name:'copyEntry',g2267Required:true});break;
  case'g34_Win871':api.finish(s,t.p,card(t.source).name+'：'+(t.reason||'自分の同名クリーチャーが4体揃って勝利'));break;
+ case'g34_DragonTop2610':{
+  const host=sourceHost474(s,t),top=api.inspectTop2428(s,t.p);
+  if(!host||host.x.sealed||!api.isCreature(s,host.x)||!top)break;
+  api.log(s,t.p,'reveal',card(t.source).name+'：山札の上を公開：'+card(top).name,{cardId:top.cardId});
+  if(faces(api.zoneCard(s,t.p,top,'deck')).some(c=>race(c,'ドラゴン'))){
+   const x=api.takeTop(s,t.p);
+   if(x){const sameOwner=(host.x.cardOwner??host.p)===(x.cardOwner??t.p);
+    if(sameOwner&&api.deckRedirect(s,t.p)&&!api.deckGraveBlocked2421(s,t.p)&&!api.deckShuffleActive1365(s)){clear(x,'grave');api.addZone(s,t.p,'grave',x);}
+    else api.attachDeckUnder2430(s,t.p,host.x,x);
+   }
+   api.deckCheck(s,t.p);
+  }
+  break;
+ }
  case'g34_DeckBase1067':{
   const host=sourceHost474(s,t);
   if(!host||host.x.sealed||!api.isCreature(s,host.x))break;
@@ -7956,7 +7970,11 @@ export function createSixPhotoRules(api){
  case'g34_MeteorCount2326':{
   const n=t.refs.filter(r=>s.players.some(own=>own.grave.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial))).length;
   if(!n)break;
-  if(t.mode==='shiden2468'){
+  if(t.mode==='finalStorm2610'){
+   const total=s.players.flatMap((own,p)=>own.grave.filter(x=>t.refs.some(r=>r.uid===x.uid&&(x.zoneSerial||0)===r.serial)).map(x=>cost(api.zoneCard(s,p,x,'grave')))).reduce((a,b)=>a+b,0);
+   if(total>=20&&api.canAddTurn(s,t.p)){queueExtraTurn(s,t.p,{source:t.source});api.log(s,t.p,'extraTurn','メテオバーンのコスト合計20以上で追加ターン',{cardId:t.source});}
+  }
+  else if(t.mode==='shiden2468'){
    const paid=s.players.flatMap((row,p)=>row.grave.filter(x=>t.refs.some(r=>r.uid===x.uid&&(x.zoneSerial||0)===r.serial)).map(x=>({p,x})));
    const hasRace=name=>paid.some(({p,x})=>faces(api.zoneCard(s,p,x,'grave')).some(c=>race(c,name)));
    start(s,t,[...(hasRace('ドラゴン')?[{op:'Untap',g191First:true}]:[]),
@@ -16198,7 +16216,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  conditionalDiscount261(s,p,c){return c.g261Discount&&ownCondition(s,p,c.g261Discount.filter)?c.g261Discount.amount:0;},
  sympathyDiscount211:(s,p,c)=>c.g211Sympathy?.minimum>=2?0:sympathyAmount500(s,p,c),
- discount(s,p,c){const next=nextReduction456(s,p,c),castles=c.type==='creature'||api.shieldAbilitiesMuted(s,p)?0:s.players[p].shields.flatMap(api.shieldCards).filter(x=>x.faceUp&&card(x).g1866NonCreatureReduction&&!api.ignored(s,x)).length;const elve=c.type==='creature'&&!c.crossing?oracionCastles2467(s,p).length*creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2511CastleDiscount).length:0;return {...next,amount:next.amount+(c.type==='creature'&&!c.crossing&&c.g2599Obi&&s.players[p].g2599NatureEntries?.turn===s.turn?s.players[p].g2599NatureEntries.refs.length*3:0)+(c.type==='creature'&&c.neoEvolution?creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2577NeoDiscount).length:0)+elve+castles+graveShuffle2304.discount(s,p,c)+extraCosts2532.discount(s,p,c)+destroyCosts2533.discount(s,p,c)+(c.type==='creature'&&race(c,'ドラグナー')&&!(s.g463Summons?.[p]?.turn===s.turn&&s.g463Summons[p].g2355Dragners)?ownFieldSources2243(s,p,'g2355Gaia').length:0)+((c.summonOrigin||'hand')==='hand'&&race(c,'生徒会組')?creatures(s,p).filter(y=>!y.sealed&&!y.faceDown&&effective(y,s).g2354StudentSympathy).length*s.players[p].battle.filter(y=>!y.sealed&&!y.faceDown&&race(api.zoneCard(s,p,y,'battle'),'ドラゴン')).length:0)+(c.type==='creature'&&c.g2096GraveReduction?s.players[p].grave.filter(x=>!x.faceDown&&!(c.summonOrigin==='grave'&&x.uid===c.executionUid)&&faces(api.zoneCard(s,p,x,'grave')).some(f=>colors(f).some(color=>color==='水'||color==='闇'))).length:0)+(c.g1978TypeDiscount?battleTypeCount1978(s,p):0)+(c.g34Role==='shinGod'?s.players[p].battle.filter(x=>!x.sealed&&mecha(effective(x,s))).length:0)+(c.type==='creature'&&colors(c).includes('自然')&&Number(c.power)>=12000?(s.g34Discounts||[]).filter(x=>x.p===p&&x.turn===s.turn).reduce((n,x)=>n+x.amount,0):0)};},
+ discount(s,p,c){const next=nextReduction456(s,p,c),castles=c.type==='creature'||api.shieldAbilitiesMuted(s,p)?0:s.players[p].shields.flatMap(api.shieldCards).filter(x=>x.faceUp&&card(x).g1866NonCreatureReduction&&!api.ignored(s,x)).length;const elve=c.type==='creature'&&!c.crossing?oracionCastles2467(s,p).length*creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2511CastleDiscount).length:0;return {...next,amount:next.amount+(c.type==='creature'&&c.g2610DragonManaDiscount?s.players[p].mana.filter(x=>!x.faceDown&&faces(api.zoneCard(s,p,x,'mana')).some(f=>f.type==='creature'&&race(f,'ドラゴン'))).length*c.g2610DragonManaDiscount:0)+(c.type==='creature'&&!c.crossing&&c.g2599Obi&&s.players[p].g2599NatureEntries?.turn===s.turn?s.players[p].g2599NatureEntries.refs.length*3:0)+(c.type==='creature'&&c.neoEvolution?creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2577NeoDiscount).length:0)+elve+castles+graveShuffle2304.discount(s,p,c)+extraCosts2532.discount(s,p,c)+destroyCosts2533.discount(s,p,c)+(c.type==='creature'&&race(c,'ドラグナー')&&!(s.g463Summons?.[p]?.turn===s.turn&&s.g463Summons[p].g2355Dragners)?ownFieldSources2243(s,p,'g2355Gaia').length:0)+((c.summonOrigin||'hand')==='hand'&&race(c,'生徒会組')?creatures(s,p).filter(y=>!y.sealed&&!y.faceDown&&effective(y,s).g2354StudentSympathy).length*s.players[p].battle.filter(y=>!y.sealed&&!y.faceDown&&race(api.zoneCard(s,p,y,'battle'),'ドラゴン')).length:0)+(c.type==='creature'&&c.g2096GraveReduction?s.players[p].grave.filter(x=>!x.faceDown&&!(c.summonOrigin==='grave'&&x.uid===c.executionUid)&&faces(api.zoneCard(s,p,x,'grave')).some(f=>colors(f).some(color=>color==='水'||color==='闇'))).length:0)+(c.g1978TypeDiscount?battleTypeCount1978(s,p):0)+(c.g34Role==='shinGod'?s.players[p].battle.filter(x=>!x.sealed&&mecha(effective(x,s))).length:0)+(c.type==='creature'&&colors(c).includes('自然')&&Number(c.power)>=12000?(s.g34Discounts||[]).filter(x=>x.p===p&&x.turn===s.turn).reduce((n,x)=>n+x.amount,0):0)};},
  allowsNonLightSpells687(s,c,pendingBreak){
   if(c.type!=='spell'||colors(c).includes('光'))return true;
   if(cost(c)<=5&&s.players.some(own=>own.battle.some(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&effective(x,s).g2382NonLightLock5)))return false;

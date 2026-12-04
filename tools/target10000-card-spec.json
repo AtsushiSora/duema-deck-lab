@@ -200089,5 +200089,60 @@
         }
       ]
     }
+  },
+  "dmex17-012": {
+    "phase": 2610,
+    "faces": [
+      {
+        "name": "無双の超越者ファイナル・ストームXX NEX",
+        "typeText": "進化クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 20,
+        "costText": "20",
+        "abilityText": "このクリーチャーの召喚コストを、マナゾーンにある自分のドラゴン１体につき２少なくする。ただし、コストは０以下にはならない。\n超無限進化：ドラゴン１体以上の上に置く。\nQ・ブレイカー\nこのクリーチャーが出た時または自分のターンのはじめに、自分の山札の上から１枚目を表向きにする。それがドラゴンなら、このクリーチャーの下に重ねる。\nメテオバーン：このクリーチャーが攻撃する時、このクリーチャーの下にあるカードを好きな数、墓地に置く。それらのコストの合計が20以上なら、このターンの後に自分のターンを追加する。",
+        "race": "アーマード・ドラゴン/フレイム・コマンド/レッド・コマンド・ドラゴン/ハンター",
+        "powerText": "23000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "battle",
+        "conditions": [
+          {
+            "race": "ドラゴン"
+          }
+        ],
+        "variable": true
+      },
+      "breaker": 4,
+      "g2610DragonManaDiscount": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "DragonTop2610"
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "DragonTop2610"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "MeteorSources1796",
+          "n": "all",
+          "to": "grave",
+          "g2326Variable": true,
+          "g2326Mode": "finalStorm2610"
+        }
+      ]
+    }
   }
 }
