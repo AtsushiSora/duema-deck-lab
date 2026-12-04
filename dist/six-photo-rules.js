@@ -10723,6 +10723,12 @@ export function createSixPhotoRules(api){
    if(n)ramp(s,t,n);
   }else ramp(s,t,t.g935ManaCivilizations?manaCivilizationCount(s,t.p):t.n);
   break;
+ case'g34_TzaraCatchup2644':
+  start(s,t,[...(s.players[1-t.p].hand.length>own.hand.length?[{op:'Draw',n:1}]:[]),{op:'TzaraMana2644'}]);
+  break;
+ case'g34_TzaraMana2644':
+  if(s.players[1-t.p].mana.length>own.mana.length)start(s,t,[{op:'Ramp',n:1,faceDown:true}]);
+  break;
  case'g34_DrawAfterGear816':
   if(own.grave.some(y=>y.uid===t.target))start(s,t,[{op:'DrawUpTo',n:2}]);
   break;

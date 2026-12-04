@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-04",
   "catalogueNames": 11845,
-  "supportedNames": 11705,
-  "pendingNames": 140,
-  "phase": 2643,
+  "supportedNames": 11706,
+  "pendingNames": 139,
+  "phase": 2644,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -108,7 +108,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 70,
+    "クリーチャー": 69,
     "進化クリーチャー": 8,
     "ルール・プラス": 1,
     "呪文": 22,
@@ -129,7 +129,7 @@
     "ドラグハート・ウエポン": 2
   },
   "reasons": {
-    "未対応の能力文": 101,
+    "未対応の能力文": 100,
     "複数面・特殊カードタイプまたは情報不足": 35,
     "未対応のD2フィールド能力": 1,
     "コスト・文明の個別処理が必要": 2,
@@ -859665,16 +859665,1778 @@
       },
       "verifiedCodeCommit": "2e15603073c62d1f18d3ca9b2a40f668485d4061",
       "localCommit": "2e15603073c62d1f18d3ca9b2a40f668485d4061"
+    },
+    {
+      "phase": 2644,
+      "checkedAt": "2026-12-04T23:57:13.858Z",
+      "baseline": "04b2c900723b74cdba5aac3ec987734b32ed78e0",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11705,
+      "currentNames": 11706,
+      "remainingNames": 143,
+      "added": [
+        {
+          "id": "dm24bd6-001",
+          "name": "偽神殺しのツラトゥストラ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2644,
+        "baseline": "04b2c900723b74cdba5aac3ec987734b32ed78e0",
+        "originalDefinitionsUnchanged": 11705,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11706,
+        "uniqueIds": 11706,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11705,
+        "existingImageReferenceRowsUnchanged": 15902,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2644": {
+          "name": "official-2644",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2644.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.608,
+          "log": "tmp/duema-target-10000/official-2644.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2644-corrected": {
+          "name": "focused-2644-corrected",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard2644-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.784,
+          "log": "tmp/duema-target-10000/focused-2644-corrected.log",
+          "passed": 80,
+          "logSha256": "4c424397a88067f51050bc147e88c41b3bbf1c2c1d1e51faa6d049b4d95f45b3"
+        },
+        "related-2644": {
+          "name": "related-2644",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard434-effects.test.mjs",
+            "tests/standard1603-effects.test.mjs",
+            "tests/standard2306-effects.test.mjs",
+            "tests/standard2632-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 114.85,
+          "log": "tmp/duema-target-10000/related-2644.log",
+          "passed": 221,
+          "logSha256": "aba8de5a0d8e4b715d61c0fae38f32b1aebefd12f743cb9ad7afb7afd7a35c12"
+        },
+        "check-2644": {
+          "name": "check-2644",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.762,
+          "log": "tmp/duema-target-10000/check-2644.log",
+          "passed": 0,
+          "logSha256": "9deb9f2a75bcd16a0c62c803768ddbe74e0d625044e6bf36e7668f7582372a17"
+        },
+        "audit-2644": {
+          "name": "audit-2644",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.511,
+          "log": "tmp/duema-target-10000/audit-2644.log",
+          "passed": 0,
+          "logSha256": "ea6c30026d9f3f80524d5eb6de3f0fe68867dc7e6e026936f28ffe0dca86b662"
+        },
+        "invariants-2644": {
+          "name": "invariants-2644",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2644"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.96,
+          "log": "tmp/duema-target-10000/invariants-2644.log",
+          "passed": 0,
+          "logSha256": "cd8c5418c0dbec9ddcb9d4147ac4717eb874b28720430b5672c3c23cb7e51f7f"
+        }
+      },
+      "totalTestsPassed": 301,
+      "manifest": "tools/support-phase-2644.json",
+      "supported": 11706,
+      "pending": 139,
+      "engineVersion": "0.604.72",
+      "held": [
+        {
+          "id": "dm24bd6-007",
+          "reason": "Two full official print images/QA46812 read. Native optional summoned Zenith exact physical entry ref through CIP and later battle/destroy callback requires verification; not yet registered."
+        }
+      ],
+      "nextCandidates": [
+        "dm24bd6-007",
+        "dm24rp4-S06",
+        "dm26rp3-004"
+      ],
+      "verificationScope": "One full official print and name/limit; LDF5 OracleCeres5500/blocker; actual native paid entry and own start compare hand then mana independent, face-down top ramp with native replacement, source inactive. Hand-only creature race Unknown2/Zenith3, current origin paid normal/effect/native manual mana and face-down value, printed Soul retained, mana/grave/extra and spells excluded, external grant source ignore/seal/copy, original definitions unchanged. Native leave batch optional two face-down flips once per physical incarnation per turn, cancel/decline/used reset/reentry/no replacement chaining/exchange rules, existing Kappa3 retained, AES and real service.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2644-initial",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard2644-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.88,
+          "log": "tmp/duema-target-10000/focused-2644-initial.log",
+          "reason": "Initial eight fixture failures: native payment action names are cancelMana/confirmMana; sealed creatures are ignored by generic ExactMove rather than leaving; ExactMove does not forward an arbitrary replacement flag, replaced by actual BigAnswer replacement bounce; copied source leave test needs two face-down cards rather than one. Corrected fixtures and all80 focused cases pass. No runtime failures suppressed."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 301,
+      "successfulEffectTestExecutions": 301,
+      "testCountInterpretation": "80 distinct focused and221 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2644,
+        "distinctPassed": 80,
+        "inputs": [
+          {
+            "name": "focused-2644-corrected",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "tests/standard2644-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 4.784,
+            "log": "tmp/duema-target-10000/focused-2644-corrected.log",
+            "logSha256": "4c424397a88067f51050bc147e88c41b3bbf1c2c1d1e51faa6d049b4d95f45b3",
+            "passedCases": [
+              "phase2644 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2644 one genuine official print exact LDF5 OracleCeres5500/blocker and unchanged source IDs",
+              "phase2644 actual PAID5 entry compares hand and mana independently 0,0,0",
+              "phase2644 actual PAID5 entry compares hand and mana independently 0,1,0",
+              "phase2644 actual PAID5 entry compares hand and mana independently 0,0,1",
+              "phase2644 actual PAID5 entry compares hand and mana independently 0,1,1",
+              "phase2644 mandatory ownSTART catchup resolves before normaldraw 0",
+              "phase2644 equalhand/equalmana start does not catchup and opponent start does not trigger 0",
+              "phase2644 inactive source has no start ability or hand Soul grant 0,ignored",
+              "phase2644 inactive source has no start ability or hand Soul grant 0,sealed",
+              "phase2644 normal native blocker works with printed5500 0",
+              "phase2644 actual hand Unknown2 Zenith3 and bothrace3 paid normal summon 0,dm26rp2-054",
+              "phase2644 actual hand Unknown2 Zenith3 and bothrace3 paid normal summon 0,dm23ex1-010",
+              "phase2644 actual hand Unknown2 Zenith3 and bothrace3 paid normal summon 0,dmx13-s02",
+              "phase2644 native manual paid summon shows Soul2, cancel and AES preserve exact untapped mana 0",
+              "phase2644 no Soul grant outside hand even same physical race 0,mana",
+              "phase2644 no Soul grant outside hand even same physical race 0,grave",
+              "phase2644 no Soul grant outside hand even same physical race 0,extra",
+              "phase2644 no Soul grant outside hand even same physical race 0,deck",
+              "phase2644 native BEN mana permission does not inherit hand Soul 0",
+              "phase2644 Twin spell face and unrelated creatures do not gain granted payment value 0",
+              "phase2644 printed CrystalSoul3 remains in grave without grant and neither source stacks to6 0",
+              "phase2644 effect paid hand execution uses granted Soul, unpaid deployment spends no mana 0",
+              "phase2644 native optional leave replacement flips exactly2 and preserves taps 0,grave",
+              "phase2644 native optional leave replacement flips exactly2 and preserves taps 0,hand",
+              "phase2644 native optional leave replacement flips exactly2 and preserves taps 0,mana",
+              "phase2644 native optional leave replacement flips exactly2 and preserves taps 0,deck",
+              "phase2644 onceperTURN same incarnation prevents second use, new turn permits again 0",
+              "phase2644 cancelpartial and decline reveal nothing and do not consume once 0",
+              "phase2644 requires2 faceDown, active source and no replacement chaining 0,one",
+              "phase2644 requires2 faceDown, active source and no replacement chaining 0,ignored",
+              "phase2644 requires2 faceDown, active source and no replacement chaining 0,sealed",
+              "phase2644 two copies in simultaneous departure reserve distinct mana and use own once 0",
+              "phase2644 actual Memotta copy grants hand Soul while original physical ID is preserved 0",
+              "phase2644 encrypted real service hand Soul summon retains IDs and native mana payment 0",
+              "phase2644 actual PAID5 entry compares hand and mana independently 1,0,0",
+              "phase2644 actual PAID5 entry compares hand and mana independently 1,1,0",
+              "phase2644 actual PAID5 entry compares hand and mana independently 1,0,1",
+              "phase2644 actual PAID5 entry compares hand and mana independently 1,1,1",
+              "phase2644 mandatory ownSTART catchup resolves before normaldraw 1",
+              "phase2644 equalhand/equalmana start does not catchup and opponent start does not trigger 1",
+              "phase2644 inactive source has no start ability or hand Soul grant 1,ignored",
+              "phase2644 inactive source has no start ability or hand Soul grant 1,sealed",
+              "phase2644 normal native blocker works with printed5500 1",
+              "phase2644 actual hand Unknown2 Zenith3 and bothrace3 paid normal summon 1,dm26rp2-054",
+              "phase2644 actual hand Unknown2 Zenith3 and bothrace3 paid normal summon 1,dm23ex1-010",
+              "phase2644 actual hand Unknown2 Zenith3 and bothrace3 paid normal summon 1,dmx13-s02",
+              "phase2644 native manual paid summon shows Soul2, cancel and AES preserve exact untapped mana 1",
+              "phase2644 no Soul grant outside hand even same physical race 1,mana",
+              "phase2644 no Soul grant outside hand even same physical race 1,grave",
+              "phase2644 no Soul grant outside hand even same physical race 1,extra",
+              "phase2644 no Soul grant outside hand even same physical race 1,deck",
+              "phase2644 native BEN mana permission does not inherit hand Soul 1",
+              "phase2644 Twin spell face and unrelated creatures do not gain granted payment value 1",
+              "phase2644 printed CrystalSoul3 remains in grave without grant and neither source stacks to6 1",
+              "phase2644 effect paid hand execution uses granted Soul, unpaid deployment spends no mana 1",
+              "phase2644 native optional leave replacement flips exactly2 and preserves taps 1,grave",
+              "phase2644 native optional leave replacement flips exactly2 and preserves taps 1,hand",
+              "phase2644 native optional leave replacement flips exactly2 and preserves taps 1,mana",
+              "phase2644 native optional leave replacement flips exactly2 and preserves taps 1,deck",
+              "phase2644 onceperTURN same incarnation prevents second use, new turn permits again 1",
+              "phase2644 cancelpartial and decline reveal nothing and do not consume once 1",
+              "phase2644 requires2 faceDown, active source and no replacement chaining 1,one",
+              "phase2644 requires2 faceDown, active source and no replacement chaining 1,ignored",
+              "phase2644 requires2 faceDown, active source and no replacement chaining 1,sealed",
+              "phase2644 two copies in simultaneous departure reserve distinct mana and use own once 1",
+              "phase2644 actual Memotta copy grants hand Soul while original physical ID is preserved 1",
+              "phase2644 encrypted real service hand Soul summon retains IDs and native mana payment 1",
+              "phase2644 actual BigAnswer simultaneous replacement bounce cannot chain into Crystal stay 0",
+              "phase2644 actual own turn START inactive source prevents both catchup operations 0,ignored",
+              "phase2644 actual own turn START inactive source prevents both catchup operations 0,sealed",
+              "phase2644 actual prepaid hand grant still requires Light civilization and untapped crystal 0",
+              "phase2644 printed Soul3 beats the Unknown2 grant without editing original definition 0",
+              "phase2644 real encrypted service native two-card replacement remains once per turn after restore 0",
+              "phase2644 actual BigAnswer simultaneous replacement bounce cannot chain into Crystal stay 1",
+              "phase2644 actual own turn START inactive source prevents both catchup operations 1,ignored",
+              "phase2644 actual own turn START inactive source prevents both catchup operations 1,sealed",
+              "phase2644 actual prepaid hand grant still requires Light civilization and untapped crystal 1",
+              "phase2644 printed Soul3 beats the Unknown2 grant without editing original definition 1",
+              "phase2644 real encrypted service native two-card replacement remains once per turn after restore 1"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2644 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2644 one genuine official print exact LDF5 OracleCeres5500/blocker and unchanged source IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual PAID5 entry compares hand and mana independently 0,0,0",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual PAID5 entry compares hand and mana independently 0,1,0",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual PAID5 entry compares hand and mana independently 0,0,1",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual PAID5 entry compares hand and mana independently 0,1,1",
+            "passed": true
+          },
+          {
+            "name": "phase2644 mandatory ownSTART catchup resolves before normaldraw 0",
+            "passed": true
+          },
+          {
+            "name": "phase2644 equalhand/equalmana start does not catchup and opponent start does not trigger 0",
+            "passed": true
+          },
+          {
+            "name": "phase2644 inactive source has no start ability or hand Soul grant 0,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2644 inactive source has no start ability or hand Soul grant 0,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2644 normal native blocker works with printed5500 0",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual hand Unknown2 Zenith3 and bothrace3 paid normal summon 0,dm26rp2-054",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual hand Unknown2 Zenith3 and bothrace3 paid normal summon 0,dm23ex1-010",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual hand Unknown2 Zenith3 and bothrace3 paid normal summon 0,dmx13-s02",
+            "passed": true
+          },
+          {
+            "name": "phase2644 native manual paid summon shows Soul2, cancel and AES preserve exact untapped mana 0",
+            "passed": true
+          },
+          {
+            "name": "phase2644 no Soul grant outside hand even same physical race 0,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2644 no Soul grant outside hand even same physical race 0,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2644 no Soul grant outside hand even same physical race 0,extra",
+            "passed": true
+          },
+          {
+            "name": "phase2644 no Soul grant outside hand even same physical race 0,deck",
+            "passed": true
+          },
+          {
+            "name": "phase2644 native BEN mana permission does not inherit hand Soul 0",
+            "passed": true
+          },
+          {
+            "name": "phase2644 Twin spell face and unrelated creatures do not gain granted payment value 0",
+            "passed": true
+          },
+          {
+            "name": "phase2644 printed CrystalSoul3 remains in grave without grant and neither source stacks to6 0",
+            "passed": true
+          },
+          {
+            "name": "phase2644 effect paid hand execution uses granted Soul, unpaid deployment spends no mana 0",
+            "passed": true
+          },
+          {
+            "name": "phase2644 native optional leave replacement flips exactly2 and preserves taps 0,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2644 native optional leave replacement flips exactly2 and preserves taps 0,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2644 native optional leave replacement flips exactly2 and preserves taps 0,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2644 native optional leave replacement flips exactly2 and preserves taps 0,deck",
+            "passed": true
+          },
+          {
+            "name": "phase2644 onceperTURN same incarnation prevents second use, new turn permits again 0",
+            "passed": true
+          },
+          {
+            "name": "phase2644 cancelpartial and decline reveal nothing and do not consume once 0",
+            "passed": true
+          },
+          {
+            "name": "phase2644 requires2 faceDown, active source and no replacement chaining 0,one",
+            "passed": true
+          },
+          {
+            "name": "phase2644 requires2 faceDown, active source and no replacement chaining 0,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2644 requires2 faceDown, active source and no replacement chaining 0,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2644 two copies in simultaneous departure reserve distinct mana and use own once 0",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual Memotta copy grants hand Soul while original physical ID is preserved 0",
+            "passed": true
+          },
+          {
+            "name": "phase2644 encrypted real service hand Soul summon retains IDs and native mana payment 0",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual PAID5 entry compares hand and mana independently 1,0,0",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual PAID5 entry compares hand and mana independently 1,1,0",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual PAID5 entry compares hand and mana independently 1,0,1",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual PAID5 entry compares hand and mana independently 1,1,1",
+            "passed": true
+          },
+          {
+            "name": "phase2644 mandatory ownSTART catchup resolves before normaldraw 1",
+            "passed": true
+          },
+          {
+            "name": "phase2644 equalhand/equalmana start does not catchup and opponent start does not trigger 1",
+            "passed": true
+          },
+          {
+            "name": "phase2644 inactive source has no start ability or hand Soul grant 1,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2644 inactive source has no start ability or hand Soul grant 1,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2644 normal native blocker works with printed5500 1",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual hand Unknown2 Zenith3 and bothrace3 paid normal summon 1,dm26rp2-054",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual hand Unknown2 Zenith3 and bothrace3 paid normal summon 1,dm23ex1-010",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual hand Unknown2 Zenith3 and bothrace3 paid normal summon 1,dmx13-s02",
+            "passed": true
+          },
+          {
+            "name": "phase2644 native manual paid summon shows Soul2, cancel and AES preserve exact untapped mana 1",
+            "passed": true
+          },
+          {
+            "name": "phase2644 no Soul grant outside hand even same physical race 1,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2644 no Soul grant outside hand even same physical race 1,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2644 no Soul grant outside hand even same physical race 1,extra",
+            "passed": true
+          },
+          {
+            "name": "phase2644 no Soul grant outside hand even same physical race 1,deck",
+            "passed": true
+          },
+          {
+            "name": "phase2644 native BEN mana permission does not inherit hand Soul 1",
+            "passed": true
+          },
+          {
+            "name": "phase2644 Twin spell face and unrelated creatures do not gain granted payment value 1",
+            "passed": true
+          },
+          {
+            "name": "phase2644 printed CrystalSoul3 remains in grave without grant and neither source stacks to6 1",
+            "passed": true
+          },
+          {
+            "name": "phase2644 effect paid hand execution uses granted Soul, unpaid deployment spends no mana 1",
+            "passed": true
+          },
+          {
+            "name": "phase2644 native optional leave replacement flips exactly2 and preserves taps 1,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2644 native optional leave replacement flips exactly2 and preserves taps 1,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2644 native optional leave replacement flips exactly2 and preserves taps 1,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2644 native optional leave replacement flips exactly2 and preserves taps 1,deck",
+            "passed": true
+          },
+          {
+            "name": "phase2644 onceperTURN same incarnation prevents second use, new turn permits again 1",
+            "passed": true
+          },
+          {
+            "name": "phase2644 cancelpartial and decline reveal nothing and do not consume once 1",
+            "passed": true
+          },
+          {
+            "name": "phase2644 requires2 faceDown, active source and no replacement chaining 1,one",
+            "passed": true
+          },
+          {
+            "name": "phase2644 requires2 faceDown, active source and no replacement chaining 1,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2644 requires2 faceDown, active source and no replacement chaining 1,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2644 two copies in simultaneous departure reserve distinct mana and use own once 1",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual Memotta copy grants hand Soul while original physical ID is preserved 1",
+            "passed": true
+          },
+          {
+            "name": "phase2644 encrypted real service hand Soul summon retains IDs and native mana payment 1",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual BigAnswer simultaneous replacement bounce cannot chain into Crystal stay 0",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual own turn START inactive source prevents both catchup operations 0,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual own turn START inactive source prevents both catchup operations 0,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual prepaid hand grant still requires Light civilization and untapped crystal 0",
+            "passed": true
+          },
+          {
+            "name": "phase2644 printed Soul3 beats the Unknown2 grant without editing original definition 0",
+            "passed": true
+          },
+          {
+            "name": "phase2644 real encrypted service native two-card replacement remains once per turn after restore 0",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual BigAnswer simultaneous replacement bounce cannot chain into Crystal stay 1",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual own turn START inactive source prevents both catchup operations 1,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual own turn START inactive source prevents both catchup operations 1,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2644 actual prepaid hand grant still requires Light civilization and untapped crystal 1",
+            "passed": true
+          },
+          {
+            "name": "phase2644 printed Soul3 beats the Unknown2 grant without editing original definition 1",
+            "passed": true
+          },
+          {
+            "name": "phase2644 real encrypted service native two-card replacement remains once per turn after restore 1",
+            "passed": true
+          }
+        ],
+        "testSourceSha256": "af8f1bdea5eaad0b531fa42f78f4cfc82694730bdc4722375e70dc3566402016",
+        "scope": "Full original print and hand-only Unknown2/Zenith3 paid normal/effect/manual payment with cancellation, source ignore/seal/copy and nonhand/spell exclusion. Native CIP and actual own start catchup, native2-crystal optional leave once per incarnation and turn, independent simultaneous payments, replacement bounce no chain, AES and real service."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11706,
+        "addedNames": 230,
+        "remaining": 143,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2644,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 351,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      },
+      "relatedCoverageEvidence": {
+        "phase": 2644,
+        "distinctPassed": 221,
+        "inputs": [
+          {
+            "name": "related-2644",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "tests/standard434-effects.test.mjs",
+              "tests/standard1603-effects.test.mjs",
+              "tests/standard2306-effects.test.mjs",
+              "tests/standard2632-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 114.85,
+            "log": "tmp/duema-target-10000/related-2644.log",
+            "logSha256": "aba8de5a0d8e4b715d61c0fae38f32b1aebefd12f743cb9ad7afb7afd7a35c12",
+            "passedCases": [
+              "main batch 1603 strict full-face official parsing, images, restrictions and forty-card saved decks",
+              "「無上」の頂天 シャングリラ・ファンタジア actually pays its printed cost and retains every physical card through execution and JSON",
+              "「誣」の頂 ウェディング・イノセンス actually pays its printed cost and retains every physical card through execution and JSON",
+              "Shang Crystal Soul three amplifies each facedown mana without changing its printed cost false",
+              "Shang Crystal Soul three amplifies each facedown mana without changing its printed cost true",
+              "Shang allows fresh player attacks but not fresh attacks on creatures or prohibited attacks",
+              "Shang optional sacrifice uses only the first own attack, then reveals only through the first qualifying creature false",
+              "Shang optional sacrifice uses only the first own attack, then reveals only through the first qualifying creature true",
+              "Shang sacrifice is an attempt: an indestructible attacker stays but the creature is still deployed",
+              "Eternal Kappa selects exactly three facedown mana, preserves taps and physical identity through JSON dm01-027",
+              "Eternal Kappa selects exactly three facedown mana, preserves taps and physical identity through JSON dm01-086",
+              "Eternal Kappa can be declined or cancelled without revealing any mana, and is absent with fewer than three",
+              "Wedding discount counts distinct civilizations of enemy elements, including fields, without counting duplicate or colorless cards",
+              "Wedding summoned entry shields all colored creatures on both sides, then opponent chooses one hand card per remaining own colorless creature",
+              "Wedding eternal omega returns the same physical body to hand instead of grave",
+              "Wedding burns three broken shields into grave and never offers their S-triggers",
+              "phase2306 full official faces, stats, images, restrictions and original/reprint IDs",
+              "Gospel native GalaxyShield costs3 with both colors, faceup then treated paid summon on own start p0",
+              "Gospel prevents either players real additional turn spell only while active in battle p0 caster0",
+              "Gospel prevents either players real additional turn spell only while active in battle p0 caster1",
+              "QA39394 actual MugenNo next-turn skip works under opposing Gospel without adding extra turn p0",
+              "Gospel all-own-creature leave saver may use either players faceup shield card, exact physical card and AES p0 shield0",
+              "Gospel all-own-creature leave saver may use either players faceup shield card, exact physical card and AES p0 shield1",
+              "Gospel saver includes itself, cannot use facedown shields, ignored source loses saver; normal paid7 and W2 p0",
+              "Lionel paid summon adds exact top2 shields then optional own/opponent element; source can shield itself p0",
+              "Lionel optional element decline and non-summon entry has no shield gain, last-deck exhaustion p0",
+              "Lionel native shield race ST and whole Unknown twin spell face p0 dmr11-039",
+              "Lionel native shield race ST and whole Unknown twin spell face p0 dmex04-007",
+              "Lionel native shield race ST and whole Unknown twin spell face p0 dm23ex3-S03",
+              "Lionel native shield race ST and whole Unknown twin spell face p0 dm01-108",
+              "Lionel shield race grant disappears with ignored/left source and excludes opponents cards p0",
+              "Wedding summoned-only forces opponent own two creatures then two hand shields, no optional under shortage p0",
+              "Wedding non-summon no CIP; enemy chooses own shield group to grave before T3 attack, no ST from grave move p0",
+              "CrystalSoul3 actual paid12 with required civilization mix and manual native payment dm23ex3-S03 p0",
+              "EternalK chooses exactly3 real facedown mana and preserves tapped state, two is insufficient dm23ex3-S03 p0",
+              "Native blocker stops real player attack and wins battle dm23ex3-S03 p0",
+              "CrystalSoul3 actual paid12 with required civilization mix and manual native payment dm24bd6-002 p0",
+              "EternalK chooses exactly3 real facedown mana and preserves tapped state, two is insufficient dm24bd6-002 p0",
+              "Native blocker stops real player attack and wins battle dm24bd6-002 p0",
+              "Native encrypted GalaxyShield3 and own-start paid summon keep physical IDs p0",
+              "Gospel native GalaxyShield costs3 with both colors, faceup then treated paid summon on own start p1",
+              "Gospel prevents either players real additional turn spell only while active in battle p1 caster0",
+              "Gospel prevents either players real additional turn spell only while active in battle p1 caster1",
+              "QA39394 actual MugenNo next-turn skip works under opposing Gospel without adding extra turn p1",
+              "Gospel all-own-creature leave saver may use either players faceup shield card, exact physical card and AES p1 shield1",
+              "Gospel all-own-creature leave saver may use either players faceup shield card, exact physical card and AES p1 shield0",
+              "Gospel saver includes itself, cannot use facedown shields, ignored source loses saver; normal paid7 and W2 p1",
+              "Lionel paid summon adds exact top2 shields then optional own/opponent element; source can shield itself p1",
+              "Lionel optional element decline and non-summon entry has no shield gain, last-deck exhaustion p1",
+              "Lionel native shield race ST and whole Unknown twin spell face p1 dmr11-039",
+              "Lionel native shield race ST and whole Unknown twin spell face p1 dmex04-007",
+              "Lionel native shield race ST and whole Unknown twin spell face p1 dm23ex3-S03",
+              "Lionel native shield race ST and whole Unknown twin spell face p1 dm01-108",
+              "Lionel shield race grant disappears with ignored/left source and excludes opponents cards p1",
+              "Wedding summoned-only forces opponent own two creatures then two hand shields, no optional under shortage p1",
+              "Wedding non-summon no CIP; enemy chooses own shield group to grave before T3 attack, no ST from grave move p1",
+              "CrystalSoul3 actual paid12 with required civilization mix and manual native payment dm23ex3-S03 p1",
+              "EternalK chooses exactly3 real facedown mana and preserves tapped state, two is insufficient dm23ex3-S03 p1",
+              "Native blocker stops real player attack and wins battle dm23ex3-S03 p1",
+              "CrystalSoul3 actual paid12 with required civilization mix and manual native payment dm24bd6-002 p1",
+              "EternalK chooses exactly3 real facedown mana and preserves tapped state, two is insufficient dm24bd6-002 p1",
+              "Native blocker stops real player attack and wins battle dm24bd6-002 p1",
+              "Native encrypted GalaxyShield3 and own-start paid summon keep physical IDs p1",
+              "phase2632 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2632 two original images, exact18/28482/Colorless/Crystal3/blocker/WorldBreaker and one canonical name",
+              "phase2632 official QA44613 exact trigger wording and QA44614 select first then any order",
+              "phase2632 legal40 old IDs and80 physical cards preserve saved decks",
+              "phase2632 native summon pays18, optional zero targets has no borrowed entries 0",
+              "phase2632 CrystalSoul3 uses6 face-down mana for18 without changing printed costs 0",
+              "phase2632 literal opposing Hulcus ability draws for resolver without moving original 0,battle",
+              "phase2632 literal opposing Hulcus ability draws for resolver without moving original 0,grave",
+              "phase2632 select all battle/grave creatures before choosing all entries in arbitrary order 0",
+              "phase2632 QA44613 does not borrow VAN summon-only ability 0",
+              "phase2632 ordinary deployment is not a summon and never borrows 0",
+              "phase2632 later Command Dragon summon does not retrigger existing Chris 0",
+              "phase2632 reading opponent grave abilities does not move cards through Apul lock 0",
+              "phase2632 no borrowed abilities from unavailable or protected battle target 0,ignored",
+              "phase2632 no borrowed abilities from unavailable or protected battle target 0,sealed",
+              "phase2632 no borrowed abilities from unavailable or protected battle target 0,own",
+              "phase2632 no borrowed abilities from unavailable or protected battle target 0,justDiver",
+              "phase2632 Kappa leave replacement flips exactly3 and preserves tapped state and physical IDs 0",
+              "phase2632 direct-attack loss replacement available exactly with3 face-down mana 0,0",
+              "phase2632 direct-attack loss replacement available exactly with3 face-down mana 0,2",
+              "phase2632 direct-attack loss replacement available exactly with3 face-down mana 0,3",
+              "phase2632 direct-attack loss replacement available exactly with3 face-down mana 0,6",
+              "phase2632 suppressed Kappa never prevents direct loss 0,ignored",
+              "phase2632 suppressed Kappa never prevents direct loss 0,sealed",
+              "phase2632 copied CrystalKappa prevents direct loss and remains physical copy 0",
+              "phase2632 failed state-based deck loss can repeatedly replace only until all3 groups depleted 0",
+              "phase2632 printed blocker intercepts a real attack 0",
+              "phase2632 WorldBreaker breaks all5 shields in actual attack 0",
+              "phase2632 loss-payment encrypted restore never reveals to opponent before completion 0",
+              "phase2632 native summon pays18, optional zero targets has no borrowed entries 1",
+              "phase2632 CrystalSoul3 uses6 face-down mana for18 without changing printed costs 1",
+              "phase2632 literal opposing Hulcus ability draws for resolver without moving original 1,battle",
+              "phase2632 literal opposing Hulcus ability draws for resolver without moving original 1,grave",
+              "phase2632 select all battle/grave creatures before choosing all entries in arbitrary order 1",
+              "phase2632 QA44613 does not borrow VAN summon-only ability 1",
+              "phase2632 ordinary deployment is not a summon and never borrows 1",
+              "phase2632 later Command Dragon summon does not retrigger existing Chris 1",
+              "phase2632 reading opponent grave abilities does not move cards through Apul lock 1",
+              "phase2632 no borrowed abilities from unavailable or protected battle target 1,ignored",
+              "phase2632 no borrowed abilities from unavailable or protected battle target 1,sealed",
+              "phase2632 no borrowed abilities from unavailable or protected battle target 1,own",
+              "phase2632 no borrowed abilities from unavailable or protected battle target 1,justDiver",
+              "phase2632 Kappa leave replacement flips exactly3 and preserves tapped state and physical IDs 1",
+              "phase2632 direct-attack loss replacement available exactly with3 face-down mana 1,0",
+              "phase2632 direct-attack loss replacement available exactly with3 face-down mana 1,2",
+              "phase2632 direct-attack loss replacement available exactly with3 face-down mana 1,3",
+              "phase2632 direct-attack loss replacement available exactly with3 face-down mana 1,6",
+              "phase2632 suppressed Kappa never prevents direct loss 1,ignored",
+              "phase2632 suppressed Kappa never prevents direct loss 1,sealed",
+              "phase2632 copied CrystalKappa prevents direct loss and remains physical copy 1",
+              "phase2632 failed state-based deck loss can repeatedly replace only until all3 groups depleted 1",
+              "phase2632 printed blocker intercepts a real attack 1",
+              "phase2632 WorldBreaker breaks all5 shields in actual attack 1",
+              "phase2632 loss-payment encrypted restore never reveals to opponent before completion 1",
+              "phase2632 QA44614 all four literal original creatures are selected before any borrowed CIP, then resolve in chosen order 0",
+              "phase2632 borrowed Belladonna sacrifices opposing original body, not Chris, and ramps for resolver 0",
+              "phase2632 borrowed grave Belladonna cannot sacrifice the Chris substitute 0",
+              "phase2632 borrowed fight uses opposing original creature against another enemy to resolver 0",
+              "phase2632 every matching ordinary CIP on one chosen creature remains separately ordered 0",
+              "phase2632 snapshotted later entries survive earlier borrowed effect moving their original body 0",
+              "phase2632 target selection can be declined even with eligible opposing creature 0",
+              "phase2632 exact same selected physical creature cannot be chosen twice across zones 0",
+              "phase2632 own and enemy noncreature elements never qualify as selected creatures 0",
+              "phase2632 leave Kappa cancellation reveals no mana and permits actual departure 0",
+              "phase2632 direct loss may be declined without revealing mana 0",
+              "phase2632 opponent alternate victory is replaced once without ending ongoing game 0",
+              "phase2632 native manual18 paid by6 facedown mana survives AES before complete entry 0",
+              "phase2632 encrypted summon selection then copied original entry draw preserves full inventory 0",
+              "phase2632 QA44614 all four literal original creatures are selected before any borrowed CIP, then resolve in chosen order 1",
+              "phase2632 borrowed Belladonna sacrifices opposing original body, not Chris, and ramps for resolver 1",
+              "phase2632 borrowed grave Belladonna cannot sacrifice the Chris substitute 1",
+              "phase2632 borrowed fight uses opposing original creature against another enemy to resolver 1",
+              "phase2632 every matching ordinary CIP on one chosen creature remains separately ordered 1",
+              "phase2632 snapshotted later entries survive earlier borrowed effect moving their original body 1",
+              "phase2632 target selection can be declined even with eligible opposing creature 1",
+              "phase2632 exact same selected physical creature cannot be chosen twice across zones 1",
+              "phase2632 own and enemy noncreature elements never qualify as selected creatures 1",
+              "phase2632 leave Kappa cancellation reveals no mana and permits actual departure 1",
+              "phase2632 direct loss may be declined without revealing mana 1",
+              "phase2632 opponent alternate victory is replaced once without ending ongoing game 1",
+              "phase2632 native manual18 paid by6 facedown mana survives AES before complete entry 1",
+              "phase2632 encrypted summon selection then copied original entry draw preserves full inventory 1",
+              "phase2632 selected copied creature contributes copied CIP with original physical identity 0",
+              "phase2632 chosen Survivor with no printed CIP contributes each separately granted marked CIP 0",
+              "phase2632 two providers grant two independent Survivor CIPs and snapshots survive provider bounce 0",
+              "phase2632 grave Survivor does not retain battlefield shared abilities 0",
+              "phase2632 selected copied creature contributes copied CIP with original physical identity 1",
+              "phase2632 chosen Survivor with no printed CIP contributes each separately granted marked CIP 1",
+              "phase2632 two providers grant two independent Survivor CIPs and snapshots survive provider bounce 1",
+              "phase2632 grave Survivor does not retain battlefield shared abilities 1",
+              "six verified complete definitions, images, restrictions and two legal forty-card decks",
+              "compiler is strict, discovery is complete and prior phases remain pinned",
+              "偽りの名 イハッカ pays seven printed mana with four real mana cards, player 0",
+              "偽りの名 イハッカ still requires civilization and cannot use a tapped or missing crystal, player 0",
+              "偽りの名 イハッカ manual payment shows two mana, cancels exactly and survives JSON, player 0",
+              "偽りの名 システイス pays seven printed mana with four real mana cards, player 0",
+              "偽りの名 システイス still requires civilization and cannot use a tapped or missing crystal, player 0",
+              "偽りの名 システイス manual payment shows two mana, cancels exactly and survives JSON, player 0",
+              "偽りの名 ドルーシ pays seven printed mana with four real mana cards, player 0",
+              "偽りの名 ドルーシ still requires civilization and cannot use a tapped or missing crystal, player 0",
+              "偽りの名 ドルーシ manual payment shows two mana, cancels exactly and survives JSON, player 0",
+              "偽りの名 プラット pays seven printed mana with four real mana cards, player 0",
+              "偽りの名 プラット still requires civilization and cannot use a tapped or missing crystal, player 0",
+              "偽りの名 プラット manual payment shows two mana, cancels exactly and survives JSON, player 0",
+              "聖斬のコード アシッド pays seven printed mana with four real mana cards, player 0",
+              "聖斬のコード アシッド still requires civilization and cannot use a tapped or missing crystal, player 0",
+              "聖斬のコード アシッド manual payment shows two mana, cancels exactly and survives JSON, player 0",
+              "偽りの名 イハッカ pays seven printed mana with four real mana cards, player 1",
+              "偽りの名 イハッカ still requires civilization and cannot use a tapped or missing crystal, player 1",
+              "偽りの名 イハッカ manual payment shows two mana, cancels exactly and survives JSON, player 1",
+              "偽りの名 システイス pays seven printed mana with four real mana cards, player 1",
+              "偽りの名 システイス still requires civilization and cannot use a tapped or missing crystal, player 1",
+              "偽りの名 システイス manual payment shows two mana, cancels exactly and survives JSON, player 1",
+              "偽りの名 ドルーシ pays seven printed mana with four real mana cards, player 1",
+              "偽りの名 ドルーシ still requires civilization and cannot use a tapped or missing crystal, player 1",
+              "偽りの名 ドルーシ manual payment shows two mana, cancels exactly and survives JSON, player 1",
+              "偽りの名 プラット pays seven printed mana with four real mana cards, player 1",
+              "偽りの名 プラット still requires civilization and cannot use a tapped or missing crystal, player 1",
+              "偽りの名 プラット manual payment shows two mana, cancels exactly and survives JSON, player 1",
+              "聖斬のコード アシッド pays seven printed mana with four real mana cards, player 1",
+              "聖斬のコード アシッド still requires civilization and cannot use a tapped or missing crystal, player 1",
+              "聖斬のコード アシッド manual payment shows two mana, cancels exactly and survives JSON, player 1",
+              "ordinary seven-card payment is unchanged; the ability does not amplify face-up mana or battle-zone mana Birds",
+              "the last necessary crystal may exceed seven, but a removable surplus mana card is refused",
+              "a summon discount changes needed points without altering the printed cost or crystal value",
+              "Crystal Soul overrides prior zero values only on face-down mana, and remains local to this summon",
+              "Courtney can give crystal mana the missing civilization; a five-color physical card becomes two only face down",
+              "the mana boost is not a discount and works under cost-reduction prohibition and Genmu",
+              "a creature granted mana summoning can pay with itself before moving; facedown cards still cannot be summoned",
+              "偽りの名 イハッカ is a real shield summon with no mana, player 0",
+              "偽りの名 システイス is a real shield summon with no mana, player 0",
+              "偽りの名 ドルーシ is a real shield summon with no mana, player 0",
+              "偽りの名 プラット is a real shield summon with no mana, player 0",
+              "聖斬のコード アシッド is a real shield summon with no mana, player 0",
+              "爆翠月 ドリアン is a real shield summon with no mana, player 0",
+              "偽りの名 イハッカ is a real shield summon with no mana, player 1",
+              "偽りの名 システイス is a real shield summon with no mana, player 1",
+              "偽りの名 ドルーシ is a real shield summon with no mana, player 1",
+              "偽りの名 プラット is a real shield summon with no mana, player 1",
+              "聖斬のコード アシッド is a real shield summon with no mana, player 1",
+              "爆翠月 ドリアン is a real shield summon with no mana, player 1",
+              "Ihakka destroys a selected enemy but excludes seeds and protected enemies; no target still finishes",
+              "Systis optionally freezes up to three, and attack and block return on its controller next start even if source leaves",
+              "偽りの名 プラット optional creature mana placement enemy",
+              "偽りの名 プラット optional creature mana placement self",
+              "偽りの名 プラット optional creature mana placement decline",
+              "爆翠月 ドリアン optional creature mana placement enemy",
+              "爆翠月 ドリアン optional creature mana placement self",
+              "爆翠月 ドリアン optional creature mana placement decline",
+              "Platt may move itself to mana and a multicolor target enters tapped",
+              "Dolushi draws first, then puts exactly one chosen physical hand card face down into a shield without using its trigger",
+              "Acid removes an element to the bottom and then lets the opponent draw; with no target it still draws",
+              "Dorian Hyper Energy uses distinct-cost donors, may cancel and pays remaining Nature mana",
+              "GG suppresses entry abilities but does not prevent Crystal Soul payment or S Trigger summoning",
+              "AI and hand UI see the amplified physical mana count, are pure and do not inspect enemy hidden cards",
+              "malformed Crystal Soul definitions are rejected",
+              "legal forty CPU matchup with JSON continuation and 80 conserved physical cards 0",
+              "legal forty CPU matchup with JSON continuation and 80 conserved physical cards 1"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "main batch 1603 strict full-face official parsing, images, restrictions and forty-card saved decks",
+            "passed": true
+          },
+          {
+            "name": "「無上」の頂天 シャングリラ・ファンタジア actually pays its printed cost and retains every physical card through execution and JSON",
+            "passed": true
+          },
+          {
+            "name": "「誣」の頂 ウェディング・イノセンス actually pays its printed cost and retains every physical card through execution and JSON",
+            "passed": true
+          },
+          {
+            "name": "Shang Crystal Soul three amplifies each facedown mana without changing its printed cost false",
+            "passed": true
+          },
+          {
+            "name": "Shang Crystal Soul three amplifies each facedown mana without changing its printed cost true",
+            "passed": true
+          },
+          {
+            "name": "Shang allows fresh player attacks but not fresh attacks on creatures or prohibited attacks",
+            "passed": true
+          },
+          {
+            "name": "Shang optional sacrifice uses only the first own attack, then reveals only through the first qualifying creature false",
+            "passed": true
+          },
+          {
+            "name": "Shang optional sacrifice uses only the first own attack, then reveals only through the first qualifying creature true",
+            "passed": true
+          },
+          {
+            "name": "Shang sacrifice is an attempt: an indestructible attacker stays but the creature is still deployed",
+            "passed": true
+          },
+          {
+            "name": "Eternal Kappa selects exactly three facedown mana, preserves taps and physical identity through JSON dm01-027",
+            "passed": true
+          },
+          {
+            "name": "Eternal Kappa selects exactly three facedown mana, preserves taps and physical identity through JSON dm01-086",
+            "passed": true
+          },
+          {
+            "name": "Eternal Kappa can be declined or cancelled without revealing any mana, and is absent with fewer than three",
+            "passed": true
+          },
+          {
+            "name": "Wedding discount counts distinct civilizations of enemy elements, including fields, without counting duplicate or colorless cards",
+            "passed": true
+          },
+          {
+            "name": "Wedding summoned entry shields all colored creatures on both sides, then opponent chooses one hand card per remaining own colorless creature",
+            "passed": true
+          },
+          {
+            "name": "Wedding eternal omega returns the same physical body to hand instead of grave",
+            "passed": true
+          },
+          {
+            "name": "Wedding burns three broken shields into grave and never offers their S-triggers",
+            "passed": true
+          },
+          {
+            "name": "phase2306 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "Gospel native GalaxyShield costs3 with both colors, faceup then treated paid summon on own start p0",
+            "passed": true
+          },
+          {
+            "name": "Gospel prevents either players real additional turn spell only while active in battle p0 caster0",
+            "passed": true
+          },
+          {
+            "name": "Gospel prevents either players real additional turn spell only while active in battle p0 caster1",
+            "passed": true
+          },
+          {
+            "name": "QA39394 actual MugenNo next-turn skip works under opposing Gospel without adding extra turn p0",
+            "passed": true
+          },
+          {
+            "name": "Gospel all-own-creature leave saver may use either players faceup shield card, exact physical card and AES p0 shield0",
+            "passed": true
+          },
+          {
+            "name": "Gospel all-own-creature leave saver may use either players faceup shield card, exact physical card and AES p0 shield1",
+            "passed": true
+          },
+          {
+            "name": "Gospel saver includes itself, cannot use facedown shields, ignored source loses saver; normal paid7 and W2 p0",
+            "passed": true
+          },
+          {
+            "name": "Lionel paid summon adds exact top2 shields then optional own/opponent element; source can shield itself p0",
+            "passed": true
+          },
+          {
+            "name": "Lionel optional element decline and non-summon entry has no shield gain, last-deck exhaustion p0",
+            "passed": true
+          },
+          {
+            "name": "Lionel native shield race ST and whole Unknown twin spell face p0 dmr11-039",
+            "passed": true
+          },
+          {
+            "name": "Lionel native shield race ST and whole Unknown twin spell face p0 dmex04-007",
+            "passed": true
+          },
+          {
+            "name": "Lionel native shield race ST and whole Unknown twin spell face p0 dm23ex3-S03",
+            "passed": true
+          },
+          {
+            "name": "Lionel native shield race ST and whole Unknown twin spell face p0 dm01-108",
+            "passed": true
+          },
+          {
+            "name": "Lionel shield race grant disappears with ignored/left source and excludes opponents cards p0",
+            "passed": true
+          },
+          {
+            "name": "Wedding summoned-only forces opponent own two creatures then two hand shields, no optional under shortage p0",
+            "passed": true
+          },
+          {
+            "name": "Wedding non-summon no CIP; enemy chooses own shield group to grave before T3 attack, no ST from grave move p0",
+            "passed": true
+          },
+          {
+            "name": "CrystalSoul3 actual paid12 with required civilization mix and manual native payment dm23ex3-S03 p0",
+            "passed": true
+          },
+          {
+            "name": "EternalK chooses exactly3 real facedown mana and preserves tapped state, two is insufficient dm23ex3-S03 p0",
+            "passed": true
+          },
+          {
+            "name": "Native blocker stops real player attack and wins battle dm23ex3-S03 p0",
+            "passed": true
+          },
+          {
+            "name": "CrystalSoul3 actual paid12 with required civilization mix and manual native payment dm24bd6-002 p0",
+            "passed": true
+          },
+          {
+            "name": "EternalK chooses exactly3 real facedown mana and preserves tapped state, two is insufficient dm24bd6-002 p0",
+            "passed": true
+          },
+          {
+            "name": "Native blocker stops real player attack and wins battle dm24bd6-002 p0",
+            "passed": true
+          },
+          {
+            "name": "Native encrypted GalaxyShield3 and own-start paid summon keep physical IDs p0",
+            "passed": true
+          },
+          {
+            "name": "Gospel native GalaxyShield costs3 with both colors, faceup then treated paid summon on own start p1",
+            "passed": true
+          },
+          {
+            "name": "Gospel prevents either players real additional turn spell only while active in battle p1 caster0",
+            "passed": true
+          },
+          {
+            "name": "Gospel prevents either players real additional turn spell only while active in battle p1 caster1",
+            "passed": true
+          },
+          {
+            "name": "QA39394 actual MugenNo next-turn skip works under opposing Gospel without adding extra turn p1",
+            "passed": true
+          },
+          {
+            "name": "Gospel all-own-creature leave saver may use either players faceup shield card, exact physical card and AES p1 shield1",
+            "passed": true
+          },
+          {
+            "name": "Gospel all-own-creature leave saver may use either players faceup shield card, exact physical card and AES p1 shield0",
+            "passed": true
+          },
+          {
+            "name": "Gospel saver includes itself, cannot use facedown shields, ignored source loses saver; normal paid7 and W2 p1",
+            "passed": true
+          },
+          {
+            "name": "Lionel paid summon adds exact top2 shields then optional own/opponent element; source can shield itself p1",
+            "passed": true
+          },
+          {
+            "name": "Lionel optional element decline and non-summon entry has no shield gain, last-deck exhaustion p1",
+            "passed": true
+          },
+          {
+            "name": "Lionel native shield race ST and whole Unknown twin spell face p1 dmr11-039",
+            "passed": true
+          },
+          {
+            "name": "Lionel native shield race ST and whole Unknown twin spell face p1 dmex04-007",
+            "passed": true
+          },
+          {
+            "name": "Lionel native shield race ST and whole Unknown twin spell face p1 dm23ex3-S03",
+            "passed": true
+          },
+          {
+            "name": "Lionel native shield race ST and whole Unknown twin spell face p1 dm01-108",
+            "passed": true
+          },
+          {
+            "name": "Lionel shield race grant disappears with ignored/left source and excludes opponents cards p1",
+            "passed": true
+          },
+          {
+            "name": "Wedding summoned-only forces opponent own two creatures then two hand shields, no optional under shortage p1",
+            "passed": true
+          },
+          {
+            "name": "Wedding non-summon no CIP; enemy chooses own shield group to grave before T3 attack, no ST from grave move p1",
+            "passed": true
+          },
+          {
+            "name": "CrystalSoul3 actual paid12 with required civilization mix and manual native payment dm23ex3-S03 p1",
+            "passed": true
+          },
+          {
+            "name": "EternalK chooses exactly3 real facedown mana and preserves tapped state, two is insufficient dm23ex3-S03 p1",
+            "passed": true
+          },
+          {
+            "name": "Native blocker stops real player attack and wins battle dm23ex3-S03 p1",
+            "passed": true
+          },
+          {
+            "name": "CrystalSoul3 actual paid12 with required civilization mix and manual native payment dm24bd6-002 p1",
+            "passed": true
+          },
+          {
+            "name": "EternalK chooses exactly3 real facedown mana and preserves tapped state, two is insufficient dm24bd6-002 p1",
+            "passed": true
+          },
+          {
+            "name": "Native blocker stops real player attack and wins battle dm24bd6-002 p1",
+            "passed": true
+          },
+          {
+            "name": "Native encrypted GalaxyShield3 and own-start paid summon keep physical IDs p1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2632 two original images, exact18/28482/Colorless/Crystal3/blocker/WorldBreaker and one canonical name",
+            "passed": true
+          },
+          {
+            "name": "phase2632 official QA44613 exact trigger wording and QA44614 select first then any order",
+            "passed": true
+          },
+          {
+            "name": "phase2632 legal40 old IDs and80 physical cards preserve saved decks",
+            "passed": true
+          },
+          {
+            "name": "phase2632 native summon pays18, optional zero targets has no borrowed entries 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 CrystalSoul3 uses6 face-down mana for18 without changing printed costs 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 literal opposing Hulcus ability draws for resolver without moving original 0,battle",
+            "passed": true
+          },
+          {
+            "name": "phase2632 literal opposing Hulcus ability draws for resolver without moving original 0,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2632 select all battle/grave creatures before choosing all entries in arbitrary order 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 QA44613 does not borrow VAN summon-only ability 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 ordinary deployment is not a summon and never borrows 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 later Command Dragon summon does not retrigger existing Chris 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 reading opponent grave abilities does not move cards through Apul lock 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 no borrowed abilities from unavailable or protected battle target 0,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2632 no borrowed abilities from unavailable or protected battle target 0,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2632 no borrowed abilities from unavailable or protected battle target 0,own",
+            "passed": true
+          },
+          {
+            "name": "phase2632 no borrowed abilities from unavailable or protected battle target 0,justDiver",
+            "passed": true
+          },
+          {
+            "name": "phase2632 Kappa leave replacement flips exactly3 and preserves tapped state and physical IDs 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 direct-attack loss replacement available exactly with3 face-down mana 0,0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 direct-attack loss replacement available exactly with3 face-down mana 0,2",
+            "passed": true
+          },
+          {
+            "name": "phase2632 direct-attack loss replacement available exactly with3 face-down mana 0,3",
+            "passed": true
+          },
+          {
+            "name": "phase2632 direct-attack loss replacement available exactly with3 face-down mana 0,6",
+            "passed": true
+          },
+          {
+            "name": "phase2632 suppressed Kappa never prevents direct loss 0,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2632 suppressed Kappa never prevents direct loss 0,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2632 copied CrystalKappa prevents direct loss and remains physical copy 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 failed state-based deck loss can repeatedly replace only until all3 groups depleted 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 printed blocker intercepts a real attack 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 WorldBreaker breaks all5 shields in actual attack 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 loss-payment encrypted restore never reveals to opponent before completion 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 native summon pays18, optional zero targets has no borrowed entries 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 CrystalSoul3 uses6 face-down mana for18 without changing printed costs 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 literal opposing Hulcus ability draws for resolver without moving original 1,battle",
+            "passed": true
+          },
+          {
+            "name": "phase2632 literal opposing Hulcus ability draws for resolver without moving original 1,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2632 select all battle/grave creatures before choosing all entries in arbitrary order 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 QA44613 does not borrow VAN summon-only ability 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 ordinary deployment is not a summon and never borrows 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 later Command Dragon summon does not retrigger existing Chris 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 reading opponent grave abilities does not move cards through Apul lock 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 no borrowed abilities from unavailable or protected battle target 1,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2632 no borrowed abilities from unavailable or protected battle target 1,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2632 no borrowed abilities from unavailable or protected battle target 1,own",
+            "passed": true
+          },
+          {
+            "name": "phase2632 no borrowed abilities from unavailable or protected battle target 1,justDiver",
+            "passed": true
+          },
+          {
+            "name": "phase2632 Kappa leave replacement flips exactly3 and preserves tapped state and physical IDs 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 direct-attack loss replacement available exactly with3 face-down mana 1,0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 direct-attack loss replacement available exactly with3 face-down mana 1,2",
+            "passed": true
+          },
+          {
+            "name": "phase2632 direct-attack loss replacement available exactly with3 face-down mana 1,3",
+            "passed": true
+          },
+          {
+            "name": "phase2632 direct-attack loss replacement available exactly with3 face-down mana 1,6",
+            "passed": true
+          },
+          {
+            "name": "phase2632 suppressed Kappa never prevents direct loss 1,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2632 suppressed Kappa never prevents direct loss 1,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2632 copied CrystalKappa prevents direct loss and remains physical copy 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 failed state-based deck loss can repeatedly replace only until all3 groups depleted 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 printed blocker intercepts a real attack 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 WorldBreaker breaks all5 shields in actual attack 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 loss-payment encrypted restore never reveals to opponent before completion 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 QA44614 all four literal original creatures are selected before any borrowed CIP, then resolve in chosen order 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 borrowed Belladonna sacrifices opposing original body, not Chris, and ramps for resolver 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 borrowed grave Belladonna cannot sacrifice the Chris substitute 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 borrowed fight uses opposing original creature against another enemy to resolver 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 every matching ordinary CIP on one chosen creature remains separately ordered 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 snapshotted later entries survive earlier borrowed effect moving their original body 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 target selection can be declined even with eligible opposing creature 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 exact same selected physical creature cannot be chosen twice across zones 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 own and enemy noncreature elements never qualify as selected creatures 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 leave Kappa cancellation reveals no mana and permits actual departure 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 direct loss may be declined without revealing mana 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 opponent alternate victory is replaced once without ending ongoing game 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 native manual18 paid by6 facedown mana survives AES before complete entry 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 encrypted summon selection then copied original entry draw preserves full inventory 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 QA44614 all four literal original creatures are selected before any borrowed CIP, then resolve in chosen order 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 borrowed Belladonna sacrifices opposing original body, not Chris, and ramps for resolver 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 borrowed grave Belladonna cannot sacrifice the Chris substitute 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 borrowed fight uses opposing original creature against another enemy to resolver 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 every matching ordinary CIP on one chosen creature remains separately ordered 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 snapshotted later entries survive earlier borrowed effect moving their original body 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 target selection can be declined even with eligible opposing creature 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 exact same selected physical creature cannot be chosen twice across zones 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 own and enemy noncreature elements never qualify as selected creatures 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 leave Kappa cancellation reveals no mana and permits actual departure 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 direct loss may be declined without revealing mana 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 opponent alternate victory is replaced once without ending ongoing game 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 native manual18 paid by6 facedown mana survives AES before complete entry 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 encrypted summon selection then copied original entry draw preserves full inventory 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 selected copied creature contributes copied CIP with original physical identity 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 chosen Survivor with no printed CIP contributes each separately granted marked CIP 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 two providers grant two independent Survivor CIPs and snapshots survive provider bounce 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 grave Survivor does not retain battlefield shared abilities 0",
+            "passed": true
+          },
+          {
+            "name": "phase2632 selected copied creature contributes copied CIP with original physical identity 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 chosen Survivor with no printed CIP contributes each separately granted marked CIP 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 two providers grant two independent Survivor CIPs and snapshots survive provider bounce 1",
+            "passed": true
+          },
+          {
+            "name": "phase2632 grave Survivor does not retain battlefield shared abilities 1",
+            "passed": true
+          },
+          {
+            "name": "six verified complete definitions, images, restrictions and two legal forty-card decks",
+            "passed": true
+          },
+          {
+            "name": "compiler is strict, discovery is complete and prior phases remain pinned",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 イハッカ pays seven printed mana with four real mana cards, player 0",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 イハッカ still requires civilization and cannot use a tapped or missing crystal, player 0",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 イハッカ manual payment shows two mana, cancels exactly and survives JSON, player 0",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 システイス pays seven printed mana with four real mana cards, player 0",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 システイス still requires civilization and cannot use a tapped or missing crystal, player 0",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 システイス manual payment shows two mana, cancels exactly and survives JSON, player 0",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 ドルーシ pays seven printed mana with four real mana cards, player 0",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 ドルーシ still requires civilization and cannot use a tapped or missing crystal, player 0",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 ドルーシ manual payment shows two mana, cancels exactly and survives JSON, player 0",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 プラット pays seven printed mana with four real mana cards, player 0",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 プラット still requires civilization and cannot use a tapped or missing crystal, player 0",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 プラット manual payment shows two mana, cancels exactly and survives JSON, player 0",
+            "passed": true
+          },
+          {
+            "name": "聖斬のコード アシッド pays seven printed mana with four real mana cards, player 0",
+            "passed": true
+          },
+          {
+            "name": "聖斬のコード アシッド still requires civilization and cannot use a tapped or missing crystal, player 0",
+            "passed": true
+          },
+          {
+            "name": "聖斬のコード アシッド manual payment shows two mana, cancels exactly and survives JSON, player 0",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 イハッカ pays seven printed mana with four real mana cards, player 1",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 イハッカ still requires civilization and cannot use a tapped or missing crystal, player 1",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 イハッカ manual payment shows two mana, cancels exactly and survives JSON, player 1",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 システイス pays seven printed mana with four real mana cards, player 1",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 システイス still requires civilization and cannot use a tapped or missing crystal, player 1",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 システイス manual payment shows two mana, cancels exactly and survives JSON, player 1",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 ドルーシ pays seven printed mana with four real mana cards, player 1",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 ドルーシ still requires civilization and cannot use a tapped or missing crystal, player 1",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 ドルーシ manual payment shows two mana, cancels exactly and survives JSON, player 1",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 プラット pays seven printed mana with four real mana cards, player 1",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 プラット still requires civilization and cannot use a tapped or missing crystal, player 1",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 プラット manual payment shows two mana, cancels exactly and survives JSON, player 1",
+            "passed": true
+          },
+          {
+            "name": "聖斬のコード アシッド pays seven printed mana with four real mana cards, player 1",
+            "passed": true
+          },
+          {
+            "name": "聖斬のコード アシッド still requires civilization and cannot use a tapped or missing crystal, player 1",
+            "passed": true
+          },
+          {
+            "name": "聖斬のコード アシッド manual payment shows two mana, cancels exactly and survives JSON, player 1",
+            "passed": true
+          },
+          {
+            "name": "ordinary seven-card payment is unchanged; the ability does not amplify face-up mana or battle-zone mana Birds",
+            "passed": true
+          },
+          {
+            "name": "the last necessary crystal may exceed seven, but a removable surplus mana card is refused",
+            "passed": true
+          },
+          {
+            "name": "a summon discount changes needed points without altering the printed cost or crystal value",
+            "passed": true
+          },
+          {
+            "name": "Crystal Soul overrides prior zero values only on face-down mana, and remains local to this summon",
+            "passed": true
+          },
+          {
+            "name": "Courtney can give crystal mana the missing civilization; a five-color physical card becomes two only face down",
+            "passed": true
+          },
+          {
+            "name": "the mana boost is not a discount and works under cost-reduction prohibition and Genmu",
+            "passed": true
+          },
+          {
+            "name": "a creature granted mana summoning can pay with itself before moving; facedown cards still cannot be summoned",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 イハッカ is a real shield summon with no mana, player 0",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 システイス is a real shield summon with no mana, player 0",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 ドルーシ is a real shield summon with no mana, player 0",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 プラット is a real shield summon with no mana, player 0",
+            "passed": true
+          },
+          {
+            "name": "聖斬のコード アシッド is a real shield summon with no mana, player 0",
+            "passed": true
+          },
+          {
+            "name": "爆翠月 ドリアン is a real shield summon with no mana, player 0",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 イハッカ is a real shield summon with no mana, player 1",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 システイス is a real shield summon with no mana, player 1",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 ドルーシ is a real shield summon with no mana, player 1",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 プラット is a real shield summon with no mana, player 1",
+            "passed": true
+          },
+          {
+            "name": "聖斬のコード アシッド is a real shield summon with no mana, player 1",
+            "passed": true
+          },
+          {
+            "name": "爆翠月 ドリアン is a real shield summon with no mana, player 1",
+            "passed": true
+          },
+          {
+            "name": "Ihakka destroys a selected enemy but excludes seeds and protected enemies; no target still finishes",
+            "passed": true
+          },
+          {
+            "name": "Systis optionally freezes up to three, and attack and block return on its controller next start even if source leaves",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 プラット optional creature mana placement enemy",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 プラット optional creature mana placement self",
+            "passed": true
+          },
+          {
+            "name": "偽りの名 プラット optional creature mana placement decline",
+            "passed": true
+          },
+          {
+            "name": "爆翠月 ドリアン optional creature mana placement enemy",
+            "passed": true
+          },
+          {
+            "name": "爆翠月 ドリアン optional creature mana placement self",
+            "passed": true
+          },
+          {
+            "name": "爆翠月 ドリアン optional creature mana placement decline",
+            "passed": true
+          },
+          {
+            "name": "Platt may move itself to mana and a multicolor target enters tapped",
+            "passed": true
+          },
+          {
+            "name": "Dolushi draws first, then puts exactly one chosen physical hand card face down into a shield without using its trigger",
+            "passed": true
+          },
+          {
+            "name": "Acid removes an element to the bottom and then lets the opponent draw; with no target it still draws",
+            "passed": true
+          },
+          {
+            "name": "Dorian Hyper Energy uses distinct-cost donors, may cancel and pays remaining Nature mana",
+            "passed": true
+          },
+          {
+            "name": "GG suppresses entry abilities but does not prevent Crystal Soul payment or S Trigger summoning",
+            "passed": true
+          },
+          {
+            "name": "AI and hand UI see the amplified physical mana count, are pure and do not inspect enemy hidden cards",
+            "passed": true
+          },
+          {
+            "name": "malformed Crystal Soul definitions are rejected",
+            "passed": true
+          },
+          {
+            "name": "legal forty CPU matchup with JSON continuation and 80 conserved physical cards 0",
+            "passed": true
+          },
+          {
+            "name": "legal forty CPU matchup with JSON continuation and 80 conserved physical cards 1",
+            "passed": true
+          }
+        ],
+        "scope": "Existing CrystalSoul434 native payment/UI/cancellation/color/zero rules and legal CPU matchup, Kappa1603 and2306, all2632 current same shared replacement/reservation. No full suite or unchanged old long group rerun."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2643,
-    "nextPhase": 2644,
+    "lastVerifiedPhase": 2644,
+    "nextPhase": 2645,
     "workInProgress": null,
     "nextCandidates": [
-      "dm24bd6-001",
       "dm24bd6-007",
-      "dm24rp4-S06"
+      "dm24rp4-S06",
+      "dm26rp3-004"
     ],
     "steps": "Current11689,target11849 remaining160; current373 request added213. Known pending156 plus4 genuinely distinct discoveries beyond catalogue required. Verified2627 adds complete World dm23ex2-021 and Wataru dmex08-304, both original-only, all4 front/back images and World evolution type erratum316653. General47468 existing-element flip/evolution not new entry; current807 source retained. Both p actual paid extra weapon equip, battle-start source instances, existing battle continuation through new top+base, no original ID/schema changes. Exact current weapon UID/incarnation, source ignore and release lock/noBattle, independent double weapon sequence, correct tap/unit grants/other attachments and evolution placement observers, no new entry count or Tokoshie/entry cap, power7000+70000 only vs0/1 opponent colors, ordinary W2, ordered mandatory draw/ramp/grave creature return/shield, all nonbattle departures owner extra and bases, AES and encrypted service. Above prohibition blocks stacking separately from permitted flip under general partial resolution; source release lock blocks flip. All112 focused+51 related distinct, check/audit/invariants passed; old pending/full/long arrays unchanged. Previous2626 artist teacher exact275prints,2625 super-survivors,2624Todomatsu fully committed. Latest research-only Momo dm24ex2-016+dm24ex2-ChoG08 and49216: images fetched but not reviewed, still unregistered; first own attack can reuse g252AttackWatch.first, end-of-own-attack with actual broke requires once-instance paid hand creature summon preserving all alternate payment options and borrowed attack ability49216. Other joint framework candidates WonderDouble40939 or simultaneous costs41450/group discard44821. No repeated old long/full suite, push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -860577,12 +862339,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2643,
-      "baseline": "c5e2c3dfb370fd458dde7fbb4eaf58ff922a72ff",
-      "supportedNames": 11705,
-      "artifact": "tools/target10000-registration-checkpoint-2643.json",
-      "checkedAt": "2026-12-04T23:45:58.061Z",
-      "localCommit": "2e15603073c62d1f18d3ca9b2a40f668485d4061"
+      "phase": 2644,
+      "baseline": "04b2c900723b74cdba5aac3ec987734b32ed78e0",
+      "supportedNames": 11706,
+      "artifact": "tools/target10000-registration-checkpoint-2644.json",
+      "checkedAt": "2026-12-04T23:57:13.858Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -863701,8 +865462,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11705,
-      "remaining": 144,
+      "currentNames": 11706,
+      "remaining": 143,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -863711,19 +865472,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2643,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2643.json",
+      "lastPhase": 2644,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2644.json",
       "nextCandidates": [
-        "dm24bd6-001",
         "dm24bd6-007",
-        "dm24rp4-S06"
+        "dm24rp4-S06",
+        "dm26rp3-004"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "2e15603073c62d1f18d3ca9b2a40f668485d4061",
-      "lastVerifiedCommit": "2e15603073c62d1f18d3ca9b2a40f668485d4061",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11705 plus known pending 140 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11706 plus known pending 139 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -863734,25 +865495,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 229,
-      "knownPendingNames": 140,
+      "addedNames": 230,
+      "knownPendingNames": 139,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11704,
-        "addedNames": 228,
-        "remaining": 145,
+        "currentNames": 11705,
+        "addedNames": 229,
+        "remaining": 144,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2642,
-        "lastVerifiedCodeCommit": "48b891d927ae1bb21c6005c78386d4080a3093d8",
+        "lastVerifiedPhase": 2643,
+        "lastVerifiedCodeCommit": "2e15603073c62d1f18d3ca9b2a40f668485d4061",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 349,
+          "addedNames": 350,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -896121,7 +897882,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2643,
+      "phase": 2644,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -896659,8 +898420,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11705,
-      "remaining": 144,
+      "currentNames": 11706,
+      "remaining": 143,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -896669,19 +898430,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2643,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2643.json",
+      "lastPhase": 2644,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2644.json",
       "nextCandidates": [
-        "dm24bd6-001",
         "dm24bd6-007",
-        "dm24rp4-S06"
+        "dm24rp4-S06",
+        "dm26rp3-004"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "2e15603073c62d1f18d3ca9b2a40f668485d4061",
-      "lastVerifiedCommit": "2e15603073c62d1f18d3ca9b2a40f668485d4061",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11705 plus known pending 140 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11706 plus known pending 139 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -896692,25 +898453,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 350,
-      "knownPendingNames": 140,
+      "addedNames": 351,
+      "knownPendingNames": 139,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11705,
-        "addedNames": 229,
-        "remaining": 144,
+        "currentNames": 11706,
+        "addedNames": 230,
+        "remaining": 143,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2643,
-        "lastVerifiedCodeCommit": "2e15603073c62d1f18d3ca9b2a40f668485d4061",
+        "lastVerifiedPhase": 2644,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 350,
+          "addedNames": 351,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -897549,17 +899310,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11705,
-      "addedNames": 229,
-      "remaining": 144,
+      "currentNames": 11706,
+      "addedNames": 230,
+      "remaining": 143,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2643,
-      "lastVerifiedCodeCommit": "2e15603073c62d1f18d3ca9b2a40f668485d4061",
+      "lastVerifiedPhase": 2644,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 350,
+        "addedNames": 351,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -949617,10 +951378,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2643,
+    "phase": 2644,
     "threshold": 11849,
-    "supportedNames": 11705,
-    "pendingNames": 140,
+    "supportedNames": 11706,
+    "pendingNames": 139,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -949629,7 +951390,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2643.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2644.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
