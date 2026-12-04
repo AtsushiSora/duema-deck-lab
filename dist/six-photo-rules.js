@@ -1155,7 +1155,7 @@ export function createSixPhotoRules(api){
  const judaiReady2302=(s,p)=>s.players[p].battle.filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)).reduce((n,x)=>n+cost(effective(x,s)),0)>=25;
  const falloutReady2302=(s,p)=>s.g767GraveEntries?.turn===s.turn&&s.g767GraveEntries.counts[1-p]>=3;
  const falloutSource2302=(s,t)=>s.players[t.p].hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);
- const canPut=(s,p,x,origin,execution=false,extraElement1990=false)=>(['creature','seed','field','gear','aura','duelist','artifact'].includes(card(x).type)||card(x).gCastle||extraElement1990&&['weapon','artifact'].includes(card(x).type))&&(!execution||api.canCast(s,p,card(x),origin))&&api.canEnter(s,p,card(x),{origin,execution})&&(!card(x).evolution||card(x).g31Evolution?.g2590BaseLimit||api.evolutionBases(s,p,card(x),card(x).g31Evolution?.minCards?{origin,execution,exclude:x.uid}:undefined).some(y=>y.uid!==x.uid));
+ const canPut=(s,p,x,origin,execution=false,extraElement1990=false,reserveDream2598=false)=>(['creature','seed','field','gear','aura','duelist','artifact'].includes(card(x).type)||card(x).gCastle||extraElement1990&&['weapon','artifact'].includes(card(x).type))&&(!execution||api.canCast(s,p,card(x),origin))&&api.canEnter(s,p,reserveDream2598&&card(x).dream?{...card(x),dream:false}:card(x),{origin,execution})&&(!card(x).evolution||card(x).g31Evolution?.g2590BaseLimit||api.evolutionBases(s,p,card(x),card(x).g31Evolution?.minCards?{origin,execution,exclude:x.uid}:undefined).some(y=>y.uid!==x.uid));
  const countBattleCivilizations=(s,rows)=>new Set(rows.filter(y=>!y.sealed&&!y.faceDown)
   .flatMap(y=>colors(effective(y,s,true))).filter(q=>['光','水','闇','火','自然'].includes(q))).size;
  function battleColorDefs1630(s,t){
@@ -1827,7 +1827,7 @@ export function createSixPhotoRules(api){
   const used=(t.rows||[]).reduce((n,r)=>{const x=api.physicalCards(s).find(y=>y.uid===r.uid);return n+(x?joeCardCost2133(s,r.p,x):0);},0),budget=t.budget==='∞'?Infinity:t.budget;
   return [...cardMoveRows579(s,{...t,owner:t.owner,zones:['battle']}).values()].filter(r=>
    !(t.selected||[]).includes(r.x.uid)&&api.targetable(s,t.p,r.p,r.x)&&used+joeCardCost2133(s,r.p,r.x)<=budget);
- }if(t.g1779PhysicalOwnCards){const p=t.owner??t.p;return [...cardMoveRows579(s,{...t,p,owner:p,zones:['hand','battle']}).values()].filter(r=>!(t.selected||[]).includes(r.x.uid)&&api.targetable(s,p,p,r.x));}const p=t.owner==='self'?t.p:t.owner==='opponent'?1-t.p:t.owner??t.p,own=s.players[p];return(t.zones||[t.origin||'hand']).flatMap(origin=>((t.g210ManaUntap||t.g806MultiUntap||t.g803DeployForOwner||t.g837Reikon||t.g1009AfterMoveAttempt||t.g1011ChooseBeforeMove||api.canMoveZone(s,p,origin))?own[origin]||[]:[]).flatMap(x=>extraFaces1104(x,t,origin)).filter(x=>(t.g1121RepeatTarget||!(t.selected||[]).includes(x.uid))&&(!t.g187OwnPick||!x.sealed)&&(!t.g186Other||x.uid!==t.uid)&&(!t.g179Other||!api.allLayers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0)))&&(!t.g899RampTapped||!api.allLayers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0)))&&(origin!=='battle'||!t.g1654CreatureOrMana||api.isCreature(s,x))&&(!t.g1976Refs||t.g1976Refs.some(r=>r.uid===x.uid&&r.serial===(x.zoneSerial||0)))&&matches(s,p,x,t.filter)&&matchesDeathDeployment960(t,x)&&(!t.g2007OriginSlots||!(t.rows||[]).some(r=>r.origin===origin))&&fitsCostSlots1669(s,t,p,x,origin)&&fitsColorSlots1989(s,t,p,x,origin)&&fitsBudget1989(s,t,p,x,origin)&&fitsNameSlots1956(s,t,x)&&(!t.g1593DistinctNames||!(t.selected||[]).some(uid=>{const selected=own[origin]?.find(y=>y.uid===uid);return selected&&creatureFaceName(card(selected))===creatureFaceName(card(x));}))&&(!t.g806MultiUntap||multicolorUntap806(s,p,x,origin))).filter(x=>t.g409Budget===undefined||!x.faceDown&&(t.rows||[]).reduce((n,r)=>n+cost(card(s.players[r.p][r.origin].find(y=>y.uid===r.uid))),0)+cost(api.zoneCard(s,p,x))<(t.g409Budget==='∞'?Infinity:t.g409Budget)).filter(x=>(!t.g530Ids||t.g1633ExtraOrigins?.includes(origin)||t.g1114HandAndDeck&&origin==='hand'||t.g530Ids.includes(x.uid))&&fitsPower506(s,t,x)&&fitsCost513(s,t,x)&&fitsCost550(s,t,x,p,origin)).filter(x=>!t.deploy||t.g2175Door||canPut(deploymentState550(s,t),p,x,origin,!!t.execution)).filter(x=>origin!=='battle'||(t.implicitBattleSelection&&!x.sealed)||t.g1046NoChoiceProtection&&!externalProtection565(s,x).g1082ChoiceProtected||!api.targetable||api.targetable(s,t.p,p,x)).map(x=>({x,origin,p})));}
+ }if(t.g1779PhysicalOwnCards){const p=t.owner??t.p;return [...cardMoveRows579(s,{...t,p,owner:p,zones:['hand','battle']}).values()].filter(r=>!(t.selected||[]).includes(r.x.uid)&&api.targetable(s,p,p,r.x));}const p=t.owner==='self'?t.p:t.owner==='opponent'?1-t.p:t.owner??t.p,own=s.players[p];return(t.zones||[t.origin||'hand']).flatMap(origin=>((t.g210ManaUntap||t.g806MultiUntap||t.g803DeployForOwner||t.g837Reikon||t.g1009AfterMoveAttempt||t.g1011ChooseBeforeMove||api.canMoveZone(s,p,origin))?own[origin]||[]:[]).flatMap(x=>extraFaces1104(x,t,origin)).filter(x=>(t.g1121RepeatTarget||!(t.selected||[]).includes(x.uid))&&(!t.g187OwnPick||!x.sealed)&&(!t.g186Other||x.uid!==t.uid)&&(!t.g179Other||!api.allLayers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0)))&&(!t.g899RampTapped||!api.allLayers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0)))&&(origin!=='battle'||!t.g1654CreatureOrMana||api.isCreature(s,x))&&(!t.g1976Refs||t.g1976Refs.some(r=>r.uid===x.uid&&r.serial===(x.zoneSerial||0)))&&matches(s,p,x,t.filter)&&matchesDeathDeployment960(t,x)&&(!t.g2007OriginSlots||!(t.rows||[]).some(r=>r.origin===origin))&&fitsCostSlots1669(s,t,p,x,origin)&&fitsColorSlots1989(s,t,p,x,origin)&&fitsBudget1989(s,t,p,x,origin)&&fitsNameSlots1956(s,t,x)&&(!t.g1593DistinctNames||!(t.selected||[]).some(uid=>{const selected=own[origin]?.find(y=>y.uid===uid);return selected&&creatureFaceName(card(selected))===creatureFaceName(card(x));}))&&(!t.g806MultiUntap||multicolorUntap806(s,p,x,origin))).filter(x=>t.g409Budget===undefined||!x.faceDown&&(t.rows||[]).reduce((n,r)=>n+cost(card(s.players[r.p][r.origin].find(y=>y.uid===r.uid))),0)+cost(api.zoneCard(s,p,x))<(t.g409Budget==='∞'?Infinity:t.g409Budget)).filter(x=>(!t.g530Ids||t.g1633ExtraOrigins?.includes(origin)||t.g1114HandAndDeck&&origin==='hand'||t.g530Ids.includes(x.uid))&&fitsPower506(s,t,x)&&fitsCost513(s,t,x)&&fitsCost550(s,t,x,p,origin)).filter(x=>!t.deploy||t.g2175Door||canPut(deploymentState550(s,t),p,x,origin,!!t.execution,false,!!t.g2598DreamSelection)).filter(x=>origin!=='battle'||(t.implicitBattleSelection&&!x.sealed)||t.g1046NoChoiceProtection&&!externalProtection565(s,x).g1082ChoiceProtected||!api.targetable||api.targetable(s,t.p,p,x)).map(x=>({x,origin,p})));}
  function scryScore323(s,t,x){const c=card(x),magi=card(t.source).g34Attack?.find(d=>d.op==='Magibomber321');return api.isCreature(s,x)&&cost(c)<=(magi?.n||0)||cost(c)<=s.players[t.p].mana.length+1?-5:5;}
  function selectedBattleScore(s,t,x,candidates,n){
   if(t.g1121RepeatTarget&&t.selected.includes(x.uid))return -20;
@@ -2185,7 +2185,7 @@ export function createSixPhotoRules(api){
   if(dest===t.origin||dest==='shields'&&!api.canAddShield(s,owner))return [];
   const origin=s.players[owner][t.origin],moved=rows.map(r=>remove(origin,r.uid)).filter(Boolean);
   for(const x of moved){clear(x,dest);if(dest==='shields'&&t.g657FaceUp)x.faceUp=true;if(dest==='mana'&&t.faceDown){x.faceDown=true;x.tapped=!!t.tapped;}}
-  if(t.toOwnerGrave&&dest==='grave'){
+  if(t.toOwnerGrave&&dest==='grave'||t.g2598OwnerDeck&&dest==='deck'){
    for(const p of [s.active,1-s.active])api.addZone(s,p,dest,...moved.filter(x=>(x.cardOwner??owner)===p));
   }else api.addZone(s,owner,dest,...moved);
   if(t.origin==='hand'&&dest==='mana')for(const x of moved)api.handMana(s,owner,x);
@@ -2485,7 +2485,7 @@ export function createSixPhotoRules(api){
   if(t.g671PlayerLockPower||t.g567PlayerStop)for(const row of t.rows){
    const target=s.players[row.p].battle.find(x=>x.uid===row.uid);
    if(!target||target.sealed)continue;
-   if(t.g671PlayerLockPower)(target.powerModifiers??=[]).push({amount:t.g671PlayerLockPower,expires:'end',who:s.active,
+   if(t.g671PlayerLockPower)(target.powerModifiers??=[]).push({amount:t.g671PlayerLockPower,expires:t.g1258UntilStart?'start':'end',who:t.g1258UntilStart?t.p:s.active,
     spellSource:t.source,spellCost:cost(faces(card(t.source)).at(-1))});
    stopPlayerAttack567(s,{...t,g567PlayerStop:t.g567PlayerStop??'end'},target);
   }
@@ -2705,7 +2705,7 @@ export function createSixPhotoRules(api){
   if(t.g210TapLockIf&&ownCondition(s,t.p,t.g210TapLockIf))
    for(const {x} of targets)startUntapLock210(t,x);
  }if(t.g510Untap)for(const r of rows){const x=s.players[r.p].battle.find(x=>x.uid===r.uid);if(x?.tapped&&api.canUntap(x))api.untap(s,r.p,x);}if(t.g2532EndUntap&&rows.length)(s.g537Delays??=[]).push({p:t.p,source:t.source,turn:s.turn,when:'turnEnd',spellCost:cost(faces(card(t.source)).find(c=>c.type==='spell')||card(t.source)),defs:[{op:'UntapRefs1894',groups:rows.map(r=>({p:r.p,refs:api.allLayers(s.players[r.p].battle.find(x=>x.uid===r.uid)).map(x=>({uid:x.uid,incarnation:x.incarnation||0}))}))}]});if(t.g335Grant)for(const r of rows){const x=s.players[r.p].battle.find(x=>x.uid===r.uid);if(x)(x.g34Grants??=[]).push(timedGrant335(s,t,t.g335Grant));}if(t.g210ManaUntap){let n=0;for(const r of rows){const x=s.players[r.p].mana.find(x=>x.uid===r.uid);if(x&&api.canUntap(x)){if(x.tapped)n++;x.tapped=false;}}api.log(s,t.p,'untapMana',card(t.source).name+'：マナを'+n+'枚アンタップ',{cardId:t.source});}const b=rows.filter(r=>r.origin==='battle');for(const r of rows.filter(r=>r.origin!=='battle'))if(t.to)zoneMove(s,r.p,r.origin,r.uid,t.to,t);if(b.length&&t.to)move(s,b.map(r=>({player:r.p,uid:r.uid,to:t.to,destroy:t.to==='grave',
-  controller:t.controller??t.p,...(t.toOwnerHand?{toOwnerHand:true}:{}),...(t.toOwnerMana?{toOwnerMana:true}:{}),...(t.toOwnerShields?{toOwnerShields:true}:{}),...(t.to==='mana'&&t.g1540ManaTapped?{tapped:true}:{})})));
+  controller:t.controller??t.p,...(t.g2598OwnerDeck?{toOwnerDeck:true}:{}),...(t.toOwnerHand?{toOwnerHand:true}:{}),...(t.toOwnerMana?{toOwnerMana:true}:{}),...(t.toOwnerShields?{toOwnerShields:true}:{}),...(t.to==='mana'&&t.g1540ManaTapped?{tapped:true}:{})})));
  if(t.after)start(s,t,t.after);}}
  // A resolved group effect is a snapshot, not an aura. Match the source creature through its layers for "other".
  function seraphinaRows2240(s,t){
@@ -9281,6 +9281,20 @@ export function createSixPhotoRules(api){
   const roots=opp.shields;if(roots.length)choice(s,t,'選んだクリーチャー'+(assigned.length+1)+'体目を重ねる相手のシールドを選ぶ',roots.map((x,i)=>opt('相手のシールド'+(i+1),api.shieldGroup(x),0)));break;
  }
  case'g34_MotherBudget2263':start(s,t,[{op:'Select',origin:'mana',owner:t.manaOwner,n:1,deploy:true,g803DeployForOwner:true,optional:false,filter:{creature:true,nonEvolution:true,max:s.players[t.manaOwner].mana.length}}]);break;
+ // Capture the hand/grave members before battle-zone replacements can add cards there.
+ case'g34_Nightmare2598':{
+  const refs=['hand','grave'].flatMap(origin=>own[origin].map(y=>({origin,uid:y.uid,serial:y.zoneSerial||0})));
+  const battleRefs=creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown&&!api.isEvolution(y)).flatMap(y=>[...api.allLayers(y),...api.attachedAuras1352(s,t.p,y)]).map(y=>({uid:y.uid,serial:y.zoneSerial||0}));
+  start(s,t,[{op:'Select',origin:'battle',owner:'self',n:'all',allMatches:true,implicitSelection:true,implicitBattleSelection:true,
+   to:'deck',g2598OwnerDeck:true,filter:{creature:true,nonEvolution:true}},
+   {op:'NightmareShuffle2598',refs,battleRefs}]);break;
+ }
+ case'g34_NightmareShuffle2598':{
+  for(const origin of['hand','grave'])moveZoneSelection583(s,{...t,origin,to:'deck',g2598OwnerDeck:true},t.refs.filter(r=>r.origin===origin&&own[origin].some(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial)),t.p);
+  const owners=[t.p,1-t.p].filter(p=>p===t.p||s.players[p].deck.some(y=>[...t.refs,...t.battleRefs].some(r=>r.uid===y.uid&&(y.zoneSerial||0)>r.serial)));
+  start(s,t,[...owners.map(p=>({op:'Shuffle405',p})),{op:'LookDeploy530',n:6,limit:3,rest:'hand',g841DeckPeek:true,
+   g1991FutureEvolution:true,g2598DreamSelection:true,filter:{creature:true}}]);break;
+ }
  case'g34_Kiriko2262':{
   const hosts=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown&&!api.allLayers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0))),moved=hosts.flatMap(x=>[...api.allLayers(x),...api.attachedAuras1352(s,t.p,x)]).map(x=>({uid:x.uid,serial:(x.zoneSerial||0)+1}));
   put(s,{...t,op:'g34_PopcornFinish2261',owner:t.p,refs:[],moved},{...t,op:'g34_LookDeploy530',g201Search:true,public:true,g1660PublicReveal:true,g1826PublicReveal:true,g1603UntilFilter:{creature:true,nonEvolution:true},g2182UntilN:3,filter:{creature:true,nonEvolution:true},limit:3,g749Required:true,rest:'shuffle'});

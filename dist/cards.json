@@ -394783,19 +394783,142 @@
       },
       "supportBatch": "phase-2597",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex2-088",
+      "name": "頂上龍覇 サソリス2nd / 「ナチュラル、タイマン！」",
+      "civ": "闇/火/自然",
+      "civilizations": [
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 4000,
+      "race": "ビーストフォーク號/ドラグナー",
+      "text": "このクリーチャーが出た時、このターン、自分のクリーチャーすべてに「スピードアタッカー」と「スレイヤー」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない。「スレイヤー」を持つクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\n【呪文面】\nS・トリガー S・トリガー\nクリーチャーを１体選ぶ。自分のシールドが１つもなければ、クリーチャーを好きな数選ぶ。次の自分のターンのはじめまで、選ばれたクリーチャーのパワーは+4000され、プレイヤーを攻撃できない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex2-088",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GroupGrant364",
+          "owner": "self",
+          "filter": {
+            "creature": true
+          },
+          "grant": {
+            "speedAttacker": true,
+            "slayer": true
+          }
+        }
+      ],
+      "spellFace": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g334ZoneCount": {
+                "zone": "shields",
+                "max": 0
+              }
+            },
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "battle",
+                "anyOwner": true,
+                "n": "all",
+                "filter": {
+                  "creature": true
+                },
+                "g173Targets": true,
+                "g193Select": true,
+                "g671PlayerLockPower": 4000,
+                "g567PlayerStop": "start",
+                "g1258UntilStart": true,
+                "spell": true,
+                "optional": true
+              }
+            ],
+            "elseDefs": [
+              {
+                "op": "Select",
+                "origin": "battle",
+                "anyOwner": true,
+                "n": 1,
+                "filter": {
+                  "creature": true
+                },
+                "g173Targets": true,
+                "g193Select": true,
+                "g671PlayerLockPower": 4000,
+                "g567PlayerStop": "start",
+                "g1258UntilStart": true,
+                "spell": true
+              }
+            ]
+          }
+        ],
+        "name": "「ナチュラル、タイマン！」",
+        "type": "spell",
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "race": ""
+      },
+      "spellFrontName": "頂上龍覇 サソリス2nd",
+      "supportBatch": "phase-2598",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm24ex2-DM01",
+      "name": "神歌の悪夢 ナイトメア・キリコ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 12,
+      "power": 13000,
+      "race": "サイバーロード/オリジン",
+      "text": "ハイパーエナジー（このクリーチャーを召喚する時、コストが異なる自分のクリーチャーを好きな数タップしてもよい。こうしてタップしたクリーチャー１体につき、このクリーチャーの召喚コストを２少なくする。ただし、コストは０以下にはならない）\n進化：水のクリーチャー１体の上に置く。\nT・ブレイカー\nこのクリーチャーが出た時、自分の進化ではないクリーチャーをすべてと、自分の手札と墓地を山札に加えてシャッフルする。その後、山札の上から６枚を見る。その中から、クリーチャーを３体まで出し、残りを手札に加える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex2-DM01",
+      "limit": 4,
+      "hyperEnergy": true,
+      "evolution": {
+        "civilization": "水"
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Nightmare2598"
+        }
+      ],
+      "dream": true,
+      "supportBatch": "phase-2598",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2597,
-    "checkedAt": "2026-12-04T09:53:42.656Z",
-    "baseCount": 11649,
-    "newEffectCards": 1,
+    "phase": 2598,
+    "checkedAt": "2026-12-04T10:11:01.478Z",
+    "baseCount": 11650,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11650,
+    "totalCount": 11652,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35587/",
-      "https://dm.takaratomy.co.jp/rule/qa/41168/"
+      "https://dm.takaratomy.co.jp/rule/qa/43934/",
+      "https://dm.takaratomy.co.jp/rule/qa/45597/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -436756,6 +436879,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/48500/",
           "https://dm.takaratomy.co.jp/rule/qa/48501/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2597,
+        "checkedAt": "2026-12-04T09:53:42.656Z",
+        "baseCount": 11649,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11650,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35587/",
+          "https://dm.takaratomy.co.jp/rule/qa/41168/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

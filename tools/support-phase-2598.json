@@ -1,0 +1,911 @@
+{
+  "phase": 2598,
+  "baseline": "f8d76a5188bc67235404a18405cb6bd40e7a3593",
+  "checkedAt": "2026-12-04T10:11:01.478Z",
+  "baseCount": 11650,
+  "target": 11849,
+  "description": "Sasoris2nd paired-faced native grants and until-ownstart playerlock; NightmareKiriko reset with private six-card future-evolution deployment",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/43934/",
+    "https://dm.takaratomy.co.jp/rule/qa/45597/"
+  ],
+  "cards": [
+    {
+      "id": "dm23ex2-088",
+      "name": "頂上龍覇 サソリス2nd / 「ナチュラル、タイマン！」",
+      "canonicalId": "dm23ex2-088",
+      "printId": "dm23ex2-088",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex2-088",
+      "faces": [
+        {
+          "name": "頂上龍覇 サソリス2nd",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/火/自然",
+          "civilizations": [
+            "闇",
+            "火",
+            "自然"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "このクリーチャーが出た時、このターン、自分のクリーチャーすべてに「スピードアタッカー」と「スレイヤー」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない。「スレイヤー」を持つクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）",
+          "race": "ビーストフォーク號/ドラグナー",
+          "powerText": "4000",
+          "missingFields": []
+        },
+        {
+          "name": "「ナチュラル、タイマン！」",
+          "typeText": "呪文",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "S・トリガー S・トリガー\nクリーチャーを１体選ぶ。自分のシールドが１つもなければ、クリーチャーを好きな数選ぶ。次の自分のターンのはじめまで、選ばれたクリーチャーのパワーは+4000され、プレイヤーを攻撃できない。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "GroupGrant364",
+            "owner": "self",
+            "filter": {
+              "creature": true
+            },
+            "grant": {
+              "speedAttacker": true,
+              "slayer": true
+            }
+          }
+        ],
+        "spellFace": {
+          "trigger": true,
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "IfOwn",
+              "filter": {
+                "g334ZoneCount": {
+                  "zone": "shields",
+                  "max": 0
+                }
+              },
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "battle",
+                  "anyOwner": true,
+                  "n": "all",
+                  "filter": {
+                    "creature": true
+                  },
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g671PlayerLockPower": 4000,
+                  "g567PlayerStop": "start",
+                  "g1258UntilStart": true,
+                  "spell": true,
+                  "optional": true
+                }
+              ],
+              "elseDefs": [
+                {
+                  "op": "Select",
+                  "origin": "battle",
+                  "anyOwner": true,
+                  "n": 1,
+                  "filter": {
+                    "creature": true
+                  },
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g671PlayerLockPower": 4000,
+                  "g567PlayerStop": "start",
+                  "g1258UntilStart": true,
+                  "spell": true
+                }
+              ]
+            }
+          ],
+          "name": "「ナチュラル、タイマン！」",
+          "type": "spell",
+          "civ": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 3,
+          "race": ""
+        },
+        "spellFrontName": "頂上龍覇 サソリス2nd"
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex2-088a.jpg",
+      "imageSha256": "e12094153ada33d4fd39f9c1504d450112ca88c45f6140b24344757805ff4654",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23ex2-088-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "b644c7894e0b6e20bb3ff4bccb29bdde2eb2e6abe82e6c708da0ae120bcd0b1a",
+        "allSearchIds": [
+          "dm23ex2-088"
+        ],
+        "allExactPrints": [
+          "dm23ex2-088"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T10:11:01.478Z",
+        "sha256": "d3416703b70c92dcf35569261fcab32aab958bf2d8e4c7e79ee9240621d47faf",
+        "facesMatched": true,
+        "imageSha256": "e12094153ada33d4fd39f9c1504d450112ca88c45f6140b24344757805ff4654"
+      }
+    },
+    {
+      "id": "dm24ex2-DM01",
+      "name": "神歌の悪夢 ナイトメア・キリコ",
+      "canonicalId": "dm24ex2-DM01",
+      "printId": "dm24ex2-DM01",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex2-DM01",
+      "faces": [
+        {
+          "name": "神歌の悪夢 ナイトメア・キリコ",
+          "typeText": "進化ドリーム・クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 12,
+          "costText": "12",
+          "abilityText": "ハイパーエナジー（このクリーチャーを召喚する時、コストが異なる自分のクリーチャーを好きな数タップしてもよい。こうしてタップしたクリーチャー１体につき、このクリーチャーの召喚コストを２少なくする。ただし、コストは０以下にはならない）\n進化：水のクリーチャー１体の上に置く。\nT・ブレイカー\nこのクリーチャーが出た時、自分の進化ではないクリーチャーをすべてと、自分の手札と墓地を山札に加えてシャッフルする。その後、山札の上から６枚を見る。その中から、クリーチャーを３体まで出し、残りを手札に加える。",
+          "race": "サイバーロード/オリジン",
+          "powerText": "13000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "hyperEnergy": true,
+        "evolution": {
+          "civilization": "水"
+        },
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Nightmare2598"
+          }
+        ],
+        "dream": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24ex2-DM01.jpg",
+      "imageSha256": "c355a956f463f25abe175d9910594bf2be8a5675eee6bb812e39b49379d43788",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24ex2-DM01-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "bfec3692f351fc0c56656bebfd0cf960ff58221d60daeddbdb7a8732ff3feee5",
+        "allSearchIds": [
+          "dm26ex4-CHOG002",
+          "dm24ex2-DM01",
+          "dm24ex2-SecDM01"
+        ],
+        "allExactPrints": [
+          "dm24ex2-DM01",
+          "dm26ex4-CHOG002",
+          "dm24ex2-SecDM01"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T10:11:01.478Z",
+        "sha256": "87a72d67eb7dd32832b7b15f2cfdaac7b139446b3b420ed94e97b2673f683b5e",
+        "facesMatched": true,
+        "imageSha256": "c355a956f463f25abe175d9910594bf2be8a5675eee6bb812e39b49379d43788"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm26ex4-CHOG002",
+      "name": "神歌の悪夢 ナイトメア・キリコ",
+      "canonicalId": "dm24ex2-DM01",
+      "printId": "dm26ex4-CHOG002",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex4-CHOG002",
+      "faces": [
+        {
+          "name": "神歌の悪夢 ナイトメア・キリコ",
+          "typeText": "進化ドリーム・クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 12,
+          "costText": "12",
+          "abilityText": "ハイパーエナジー\n進化：水のクリーチャー１体の上に置く。\nT・ブレイカー\nこのクリーチャーが出た時、自分の、進化ではないクリーチャーすべてと手札と墓地を山札に加えてシャッフルする。その後、山札の上から６枚を見る。その中からクリーチャーを３体まで出し、残りを手札に加える。",
+          "race": "サイバーロード/オリジン",
+          "powerText": "13000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "hyperEnergy": true,
+        "evolution": {
+          "civilization": "水"
+        },
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Nightmare2598"
+          }
+        ],
+        "dream": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex4-CHOG002.jpg",
+      "imageSha256": "4da3c0c4a506dfb8cf46919c6c472933dda006f4bfdb873189dcd120cd3e6e0d",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex4-CHOG002-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "bfec3692f351fc0c56656bebfd0cf960ff58221d60daeddbdb7a8732ff3feee5",
+        "allSearchIds": [
+          "dm26ex4-CHOG002",
+          "dm24ex2-DM01",
+          "dm24ex2-SecDM01"
+        ],
+        "allExactPrints": [
+          "dm24ex2-DM01",
+          "dm26ex4-CHOG002",
+          "dm24ex2-SecDM01"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T10:11:01.478Z",
+        "sha256": "dfc851a4b527512404f7d9aa31e56376c71e55f5d2f0927c65a5f8586ad252d4",
+        "facesMatched": true,
+        "imageSha256": "4da3c0c4a506dfb8cf46919c6c472933dda006f4bfdb873189dcd120cd3e6e0d"
+      }
+    },
+    {
+      "id": "dm24ex2-SecDM01",
+      "name": "神歌の悪夢 ナイトメア・キリコ",
+      "canonicalId": "dm24ex2-DM01",
+      "printId": "dm24ex2-SecDM01",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex2-SecDM01",
+      "faces": [
+        {
+          "name": "神歌の悪夢 ナイトメア・キリコ",
+          "typeText": "進化ドリーム・クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 12,
+          "costText": "12",
+          "abilityText": "ハイパーエナジー（このクリーチャーを召喚する時、コストが異なる自分のクリーチャーを好きな数タップしてもよい。こうしてタップしたクリーチャー１体につき、このクリーチャーの召喚コストを２少なくする。ただし、コストは０以下にはならない）\n進化：水のクリーチャー１体の上に置く。\nT・ブレイカー\nこのクリーチャーが出た時、自分の進化ではないクリーチャーをすべてと、自分の手札と墓地を山札に加えてシャッフルする。その後、山札の上から６枚を見る。その中から、クリーチャーを３体まで出し、残りを手札に加える。",
+          "race": "サイバーロード/オリジン",
+          "powerText": "13000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "hyperEnergy": true,
+        "evolution": {
+          "civilization": "水"
+        },
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Nightmare2598"
+          }
+        ],
+        "dream": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24ex2-SecDM01.jpg",
+      "imageSha256": "c7265eba2346417c4dc4cfe12aa5a3d857342222434ad2b6658c230946c82a11",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24ex2-SecDM01-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "bfec3692f351fc0c56656bebfd0cf960ff58221d60daeddbdb7a8732ff3feee5",
+        "allSearchIds": [
+          "dm26ex4-CHOG002",
+          "dm24ex2-DM01",
+          "dm24ex2-SecDM01"
+        ],
+        "allExactPrints": [
+          "dm24ex2-DM01",
+          "dm26ex4-CHOG002",
+          "dm24ex2-SecDM01"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T10:11:01.478Z",
+        "sha256": "7bf33ec74cc7988c0b30703eab2cf37b881ad7d0aaadf43ca50d6d12730af997",
+        "facesMatched": true,
+        "imageSha256": "c7265eba2346417c4dc4cfe12aa5a3d857342222434ad2b6658c230946c82a11"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43934/",
+      "sha256": "c694f72db602c047d9914f2d97b6055256ccf73d443db8b114f421060e3ba3be",
+      "checkedAt": "2026-12-04T10:11:01.478Z",
+      "reproduced": true,
+      "tests": "tests/standard2598-effects.test.mjs",
+      "ruling": "よくある質問 Q自分のシールドが１つもない状況です。 《頂上龍覇 サソリス2nd / 「ナチュラル、タイマン！」》の呪文側を唱えてクリーチャー１体を選んだ後、「好きな数選ぶ」で同じクリーチャーを再度選び、パワーを+8000できますか？ Aいいえ、できません。同じクリーチャーを２回は選べません。 ",
+      "scope": "Actual bothseats noShield chooses ownandopponent creatures onceeach +4000, never+8000; actuallastShield nativeSTrigger."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/45597/",
+      "sha256": "c18b6a213e8375f61981487f73d9ca1f9ff19403921b6345baf7d18f66d7a7e3",
+      "checkedAt": "2026-12-04T10:11:01.478Z",
+      "reproduced": true,
+      "tests": "tests/standard2598-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の《神歌の悪夢 ナイトメア・キリコ》の「出た時」の能力で山札の上６枚を見たところ、その中に２枚目の《神歌の悪夢 ナイトメア・キリコ》と《エンペラー・キリコ》がありました。 《神歌の悪夢 ナイトメア・キリコ》と《エンペラー・キリコ》を山札から出すクリーチャーとして指定し、先に《エンペラー・キリコ》をバトルゾーンの《神歌の悪夢 ナイトメア・キリコ》の上に進化して重ねた後、その上にさらに２体目の《神歌の悪夢 ナイトメア・キリコ》を進化して出せますか？ 類似例：《王闘竜皇 ボルシャック・ドラゴン》《王導聖霊 アルファディオス》《悪夢神バロム・ナイトメア》 Aはい、できます。 バトルゾーンに同名のドリーム・クリーチャーがいて、そのドリーム・クリーチャーを出せない状況でも、そのクリーチャーを効果で出すクリーチャーとして指定することはできます。 その後、実際に効果を解決してクリーチャーを出す際にバトルゾーンに同名のドリーム・クリーチャーがいない状況になっていれば、２体目のドリーム・クリーチャーを出すことができます。 今回の場合、《エンペラー・キリコ》を進化して出した時点で進化元になった《神歌の悪夢 ナイトメア・キリコ》はバトルゾーンにいない扱いになるため、２体目の《神歌の悪夢 ナイトメア・キリコ》を出せます。 ",
+      "scope": "Actual namedEmperorKiriko selectedfirst while2ndDream unenterable, thenreserved2ndDream selected andbothnativeevolutionchoices applied. Actual2ndDream present overEmperor overfirstDream, preservesphysicalIDs andpendingCIP; AES continuation."
+    }
+  ],
+  "held": [
+    {
+      "id": "dm22rp1-7A",
+      "name": "十番龍 オービーメイカー Par100",
+      "reason": "Seven officialprints and43331 retrieved; perphysical nature creature-orseed entrycost history and broader entrytrigger replacement still need fulltest. Separate from two existingSelect-based candidates."
+    },
+    {
+      "id": "dmd34-003",
+      "name": "超DX ブリキンジェット",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "e86b3395aabb9806d17e087e1650c28fb112c5a76c50f7dec1e0126ef7aacb8d"
+    },
+    {
+      "id": "dmd34-008",
+      "name": "運命の新星 クシカーツ",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "a96be07039cd5a46c7770f82d7187f1dee09d59dc63f4b655d514821a4fcda6f"
+    },
+    {
+      "id": "dmd34-004",
+      "name": "ドギラゴン・チャンス",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "298742385f025d7e05ab5750857366c7b0905dcf5ad1c1892bf50195eebc5176"
+    },
+    {
+      "id": "dmd34-001",
+      "name": "宿命のドギラゴン銀刃",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "78816de8d43e41e4864311771bc446df01d34a507f52e94c0e83fbdf5fecca3e"
+    },
+    {
+      "id": "dmd35-006",
+      "name": "轟烈X ベガスダラー",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "31ba5e483fa32d2084d165ae5a45123e90e13a727083b7f7296c8a35bf6910ec"
+    },
+    {
+      "id": "dmd35-005",
+      "name": "ドキンダム・チャンス",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "4771edceffa4f44c9fa5b2417cec6b79e53384c40635a90eebf615b0ca293323"
+    },
+    {
+      "id": "dmd35-003",
+      "name": "轟獣X ゲリランチャー",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "19cfbfc931dfb966070178441cf1014304791465347b8add604d0c0c98399608"
+    },
+    {
+      "id": "dmd35-002",
+      "name": "ドキンダムBLACK",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "cd675cbc30c8f70ed562d7095daca9e8fa231a3c972713704890a209d4baeb85"
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm22rp1-7A 十番龍 オービーメイカー Par100",
+      "dmr12-004 神々の地 ディオニソス",
+      "dm26-026 剛勇霊騎エシャロット"
+    ],
+    "rulingScope": "43 distinct focused cases, both seats. Four officialprints/images/fullbasic/currentlimits exactIDaliases. Sasoris bothfaces: paid5 snapshot ownSA+slayer currentturn only, paid3 mandatorysingle target acrossbothplayers ornoShield arbitraryunique includingzero, official43934 forbidsduplicate+8000, +4000/playerattacklock expiresnextOwnStart, sourceprintedcost Genmuignore, realoffturn lastShieldSTrigger, emptybattle. Nightmare nativepaid12/evolution/waterbase/T3/Dreamuniqueness, printedHyperEnergy distinctcost donors and8/10mana, noBase prohibition/cancel/stalebase beforepayment, realencryptedservermanualmana andAES. Full nonEvolution battle andsnapshottedhand/grave reset; EternalOmega replacementhand excluded frominitialsameevent, otherEvolutionstack retained, stolenphysicalbody/hand/grave returntoownerlibrary andshuffle allaffectedowners, physicalIDs conserved. Private6cardinspection visibleonlycontroller, deployupTo3 includingfutureEvolution, leftoverhand. ExactQA45597 preselectcurrentlyblocked secondDream, evolveEmperor onfirstDream, thensecondDream onEmperor; reservation relaxesonlyDream uniqueness whileactualentry stillenforcesit; otherwisefailedduplicate remainsforleftoverhand. Earlier failures: incorrectfixture Npower1000 vsprinted2000, assertions beforeforcedbattle-selectionfinish, duplicateHyper donorcost, nativePut evolvesviaextendedchoice notplay-evolve, STrigger auto-completes selectionwhenonlycandidate, six-carddeck exhausted beforependingCIP sochangedto7. Actualimplementation fixes: newHyperEnergy evolution-base stage and owner-routingflag fornewreset. All boundedlogs retained; oldMEISEI rule43351 regression2fails separatelybaselineconfirmed andpending, nevercountaspass. No fullnpmtest orrepeatedlonggroup. 98 passed nativeSelection/EmperorKiriko/futureEvolution/playerattacklock regression cases,4 distinct HyperEnergy tests across7 originalcards,22 actualgrave/mana/top-permission/legacySavedEnergy/manualserver cases. Nine EmperorKiriko testnames each run inside the two-seat loop without seat suffix; distinguish those within-run occurrences as separate parameter cases. No file wrappers counted. Two oldMeisei failures arebaseline-reproduced unresolved findings, notpassing regressions. No fullnpmtest orrepeatedlonggroup.",
+    "focusedRun": "focused-2598-coverage",
+    "relatedRun": "related-2598",
+    "relatedEvidenceRuns": [
+      "related-2598"
+    ],
+    "additionalRuns": [
+      "focused-2598-fixture-fixes",
+      "focused-2598-energy-evolution",
+      "focused-2598-final-edges",
+      "focused-2598-owner-fixed",
+      "related-2598-energy-origin"
+    ],
+    "resolvedAttempts": "43 distinct focused cases, both seats. Four officialprints/images/fullbasic/currentlimits exactIDaliases. Sasoris bothfaces: paid5 snapshot ownSA+slayer currentturn only, paid3 mandatorysingle target acrossbothplayers ornoShield arbitraryunique includingzero, official43934 forbidsduplicate+8000, +4000/playerattacklock expiresnextOwnStart, sourceprintedcost Genmuignore, realoffturn lastShieldSTrigger, emptybattle. Nightmare nativepaid12/evolution/waterbase/T3/Dreamuniqueness, printedHyperEnergy distinctcost donors and8/10mana, noBase prohibition/cancel/stalebase beforepayment, realencryptedservermanualmana andAES. Full nonEvolution battle andsnapshottedhand/grave reset; EternalOmega replacementhand excluded frominitialsameevent, otherEvolutionstack retained, stolenphysicalbody/hand/grave returntoownerlibrary andshuffle allaffectedowners, physicalIDs conserved. Private6cardinspection visibleonlycontroller, deployupTo3 includingfutureEvolution, leftoverhand. ExactQA45597 preselectcurrentlyblocked secondDream, evolveEmperor onfirstDream, thensecondDream onEmperor; reservation relaxesonlyDream uniqueness whileactualentry stillenforcesit; otherwisefailedduplicate remainsforleftoverhand. Earlier failures: incorrectfixture Npower1000 vsprinted2000, assertions beforeforcedbattle-selectionfinish, duplicateHyper donorcost, nativePut evolvesviaextendedchoice notplay-evolve, STrigger auto-completes selectionwhenonlycandidate, six-carddeck exhausted beforependingCIP sochangedto7. Actualimplementation fixes: newHyperEnergy evolution-base stage and owner-routingflag fornewreset. All boundedlogs retained; oldMEISEI rule43351 regression2fails separatelybaselineconfirmed andpending, nevercountaspass. No fullnpmtest orrepeatedlonggroup. The initialofficialverification failedonlysandboxDNS andfresh official4print/currentrestriction verificationpassedwithauthorizednetwork. Relatedaudit initiallydeduplicated nine same-named butdifferentseat tests; corrected towithin-run occurrence identity and124 relatedcases; wrapper withno selectedcases excluded. BaselineMeisei2 failures remainexplicitlyunresolved, notclaimallregressionsgreen.",
+    "relatedCoverageEvidence": {
+      "phase": 2598,
+      "distinctPassed": 124,
+      "scope": "98 passed nativeSelection/EmperorKiriko/futureEvolution/playerattacklock regression cases,4 distinct HyperEnergy tests across7 originalcards,22 actualgrave/mana/top-permission/legacySavedEnergy/manualserver cases. Nine EmperorKiriko testnames each run inside the two-seat loop without seat suffix; distinguish those within-run occurrences as separate parameter cases. No file wrappers counted. Two oldMeisei failures arebaseline-reproduced unresolved findings, notpassing regressions. No fullnpmtest orrepeatedlonggroup.",
+      "inputs": [
+        {
+          "name": "related-2598-selection",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard671-effects.test.mjs",
+            "tests/standard1991-effects.test.mjs",
+            "tests/standard2262-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 10.11,
+          "log": "tmp/duema-target-10000/related-2598-selection.log",
+          "logSha256": "fc29bf4a2dd042acb757c43be311163d050ceb1ec59d606c61c62791646aacdc",
+          "passedCases": [
+            "phase1991 full official faces, stats, images, restrictions and original/reprint IDs",
+            "MEISEI millsFIRSTexactTHREEthenmandatoryALLeligibleGRAVEcreaturesnotSEEDSorSPELLS 0",
+            "MEISEI millsFIRSTexactTHREEthenmandatoryALLeligibleGRAVEcreaturesnotSEEDSorSPELLS 1",
+            "MEISEI countincludesTAPPEDandFACEDOWNmana andusesCOSTnotPOWER 0",
+            "MEISEI countincludesTAPPEDandFACEDOWNmana andusesCOSTnotPOWER 1",
+            "MEISEI suppressesOWNCIP andOTHERownANDenemyENTRYtriggers 0",
+            "MEISEI suppressesOWNCIP andOTHERownANDenemyENTRYtriggers 1",
+            "MEISEI literalQA43353 actualMOMOjofieldUNTAPreplacementdoesNOTrestoreCIP 0",
+            "MEISEI literalQA43353 actualMOMOjofieldUNTAPreplacementdoesNOTrestoreCIP 1",
+            "MEISEI EXlifeisNOTentryTRIGGERandSTILLaddsitsSHIELD 0",
+            "MEISEI EXlifeisNOTentryTRIGGERandSTILLaddsitsSHIELD 1",
+            "MEISEI evolvesonselectedGRAVEbasewithoutprematureENTRYorCIP 0",
+            "MEISEI evolvesonselectedGRAVEbasewithoutprematureENTRYorCIP 1",
+            "MEISEI APULpreventsGRAVEdeparturesbutstillMILLSTHREE 0",
+            "MEISEI APULpreventsGRAVEdeparturesbutstillMILLSTHREE 1",
+            "MEISEI oldKINGentryreplacementSTILLappliesbeforeABILITYsuppression 0",
+            "MEISEI oldKINGentryreplacementSTILLappliesbeforeABILITYsuppression 1",
+            "IKARI fullPAIDspell deploysTHENmandatoryFIGHT includesfreshCIPafterspell 0",
+            "IKARI fullPAIDspell deploysTHENmandatoryFIGHT includesfreshCIPafterspell 1",
+            "IKARI authenticST comparesACTUALmanaAFTERbattle anddestroysonlyABOVE 0,4",
+            "IKARI authenticST comparesACTUALmanaAFTERbattle anddestroysonlyABOVE 0,6",
+            "IKARI authenticST comparesACTUALmanaAFTERbattle anddestroysonlyABOVE 1,4",
+            "IKARI authenticST comparesACTUALmanaAFTERbattle anddestroysonlyABOVE 1,6",
+            "IKARI overMANAdestructionstillhappenswhenNOenemyexists 0",
+            "IKARI overMANAdestructionstillhappenswhenNOenemyexists 1",
+            "IKARI noHANDcreaturestillperformsprintedENEMYselectionwithoutBATTLE 0",
+            "IKARI noHANDcreaturestillperformsprintedENEMYselectionwithoutBATTLE 1",
+            "IKARI oldKINGENTRYreplacementdoesnotinventFIGHTorREDestroyGRAVEcard 0",
+            "IKARI oldKINGENTRYreplacementdoesnotinventFIGHTorREDestroyGRAVEcard 1",
+            "IKARI realEVOLUTIONcanbeDEPLOYEDandfollowsITSunitafterBATTLE 0",
+            "IKARI realEVOLUTIONcanbeDEPLOYEDandfollowsITSunitafterBATTLE 1",
+            "HIRAMEKI revealUNTILcreatureEXACTplusONE thenOPTIONALputandSHUFFLErest 0,false",
+            "HIRAMEKI revealUNTILcreatureEXACTplusONE thenOPTIONALputandSHUFFLErest 0,true",
+            "HIRAMEKI revealUNTILcreatureEXACTplusONE thenOPTIONALputandSHUFFLErest 1,false",
+            "HIRAMEKI revealUNTILcreatureEXACTplusONE thenOPTIONALputandSHUFFLErest 1,true",
+            "HIRAMEKI literalQA40499 SPELLCYCLICAreplacesdestructionbutCOSTeightSTILLdeploys 0",
+            "HIRAMEKI literalQA40499 SPELLCYCLICAreplacesdestructionbutCOSTeightSTILLdeploys 1",
+            "HIRAMEKI cannotchoosePSYCHICorSEEDoropponentcreature 0",
+            "HIRAMEKI cannotchoosePSYCHICorSEEDoropponentcreature 1",
+            "HIRAMEKI NOMATCHshufflesENTIRElibraryandnototherZONES 0",
+            "HIRAMEKI NOMATCHshufflesENTIRElibraryandnototherZONES 1",
+            "HIRAMEKI realEVOLUTIONtargetallowedwhenLEGALbaseexists 0",
+            "HIRAMEKI realEVOLUTIONtargetallowedwhenLEGALbaseexists 1",
+            "ENCRYPTEDSERVICE allPAIDruleschoicespreserveSCHEMAandphysicalUIDs 0,dm23rp2-018",
+            "ENCRYPTEDSERVICE allPAIDruleschoicespreserveSCHEMAandphysicalUIDs 0,dm24rp1-023",
+            "ENCRYPTEDSERVICE allPAIDruleschoicespreserveSCHEMAandphysicalUIDs 0,dmr05-022",
+            "ENCRYPTEDSERVICE allPAIDruleschoicespreserveSCHEMAandphysicalUIDs 1,dm23rp2-018",
+            "ENCRYPTEDSERVICE allPAIDruleschoicespreserveSCHEMAandphysicalUIDs 1,dm24rp1-023",
+            "ENCRYPTEDSERVICE allPAIDruleschoicespreserveSCHEMAandphysicalUIDs 1,dmr05-022",
+            "HIRAMEKI publicREVEALisNOTprivateLOOKunderactualQQQXlibraryLOCK 0",
+            "HIRAMEKI publicREVEALisNOTprivateLOOKunderactualQQQXlibraryLOCK 1",
+            "MEISEI suppressedentriesdoNOTtriggerexistingTSUKUYOMIsecondENTRYwatch 0",
+            "MEISEI suppressedentriesdoNOTtriggerexistingTSUKUYOMIsecondENTRYwatch 1",
+            "HIRAMEKI nativeINFINITYplusONEremainsINFINITYwithIGNOREDGENM 0",
+            "HIRAMEKI nativeINFINITYplusONEremainsINFINITYwithIGNOREDGENM 1",
+            "IKARI overMANAdestructionusesREALexLIFEreplacementonlyONCE 0",
+            "IKARI overMANAdestructionusesREALexLIFEreplacementonlyONCE 1",
+            "IKARI queuedCIPstillRESOLVESafteritsOWNpostbattleDESTRUCTION 0",
+            "IKARI queuedCIPstillRESOLVESafteritsOWNpostbattleDESTRUCTION 1",
+            "phase2262 full official faces, stats, images, restrictions and original/reprint IDs",
+            "Kiriko pays8 evolves on Cyber and returns all OTHER own creatures in chosen bottom order before public first3 nonevolution deployment",
+            "Kiriko pays8 evolves on Cyber and returns all OTHER own creatures in chosen bottom order before public first3 nonevolution deployment",
+            "Kiriko native evolution accepts Cyber Virus, Cyber Cluster or Origin base 0,dm06-083",
+            "Kiriko native evolution accepts Cyber Virus, Cyber Cluster or Origin base 0,dm35-054",
+            "Kiriko native evolution accepts Cyber Virus, Cyber Cluster or Origin base 0,dm36-084",
+            "Kiriko native evolution accepts Cyber Virus, Cyber Cluster or Origin base 1,dm06-083",
+            "Kiriko native evolution accepts Cyber Virus, Cyber Cluster or Origin base 1,dm35-054",
+            "Kiriko native evolution accepts Cyber Virus, Cyber Cluster or Origin base 1,dm36-084",
+            "Kiriko cannot normally summon without correct evolution base",
+            "Kiriko cannot normally summon without correct evolution base",
+            "Kiriko reveals through whole library when fewer than3 eligible, deploys every available card then shuffles all remainder 0,0",
+            "Kiriko reveals through whole library when fewer than3 eligible, deploys every available card then shuffles all remainder 0,1",
+            "Kiriko reveals through whole library when fewer than3 eligible, deploys every available card then shuffles all remainder 0,2",
+            "Kiriko reveals through whole library when fewer than3 eligible, deploys every available card then shuffles all remainder 1,0",
+            "Kiriko reveals through whole library when fewer than3 eligible, deploys every available card then shuffles all remainder 1,1",
+            "Kiriko reveals through whole library when fewer than3 eligible, deploys every available card then shuffles all remainder 1,2",
+            "Kiriko public reveal works under Mestapo look prohibition, and returned GR leaves but all attached Auras are ordered into deck",
+            "Kiriko public reveal works under Mestapo look prohibition, and returned GR leaves but all attached Auras are ordered into deck",
+            "Kiriko chosen reveal order deploys fire base before NEO and permits optional native NEO evolution per31530/31608",
+            "Kiriko chosen reveal order deploys fire base before NEO and permits optional native NEO evolution per31530/31608",
+            "Kiriko public reveal places three actual birds in selected order, defers all CIP until the library shuffle, and clears reservations",
+            "Kiriko public reveal places three actual birds in selected order, defers all CIP until the library shuffle, and clears reservations",
+            "Kiriko deployment respects Tokoshie and redirects every nonhand creature to mana while still finishing shuffle",
+            "Kiriko deployment respects Tokoshie and redirects every nonhand creature to mana while still finishing shuffle",
+            "Kiriko entry ability is suppressed by actual Kinari, retains source evolution and does not return other own creatures",
+            "Kiriko entry ability is suppressed by actual Kinari, retains source evolution and does not return other own creatures",
+            "Kiriko encrypted authoritative manual mana and evolution preserve source, bottom order, three chosen deployments and private library",
+            "Kiriko encrypted authoritative manual mana and evolution preserve source, bottom order, three chosen deployments and private library",
+            "Kiriko Star replacement returns only top, preserves untapped base and excludes it from original sweep",
+            "Kiriko Star replacement returns only top, preserves untapped base and excludes it from original sweep",
+            "Phase 671 validates three complete printed cards and keeps the catalogue IDs",
+            "Magnolia has the opponent select an eligible colored creature for mana: true",
+            "Magnolia has the opponent select an eligible colored creature for mana: false",
+            "Topaz evolves only on Initiates and blocks both seats’ own-turn spells costing at least four",
+            "Topaz does not prevent an expensive Shield Trigger outside the caster’s turn",
+            "Duel Preparation selects up to two on either side and only restricts attacks against a player",
+            "Duel Preparation may choose no creature and works as an off-turn Shield Trigger",
+            "Red Zone ignores the opponent’s player-attack restriction but still respects its own"
+          ],
+          "failedCases": [
+            "MEISEI literalQA43351 FIREcommandremovesONEsealdespiteCIPsuppression 0",
+            "MEISEI literalQA43351 FIREcommandremovesONEsealdespiteCIPsuppression 1"
+          ]
+        },
+        {
+          "name": "related-2598-energy",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=Hyper Energy|HyperEnergy|hyperEnergy|ハイパーエナジー|hyper energy",
+            "tests/standard168-effects.test.mjs",
+            "tests/standard2140-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.709,
+          "log": "tmp/duema-target-10000/related-2598-energy.log",
+          "logSha256": "a6daa3082c9a6ae4a9fcb56ea0e13c3dc6b7d70d2812a0b973cef096cf634984",
+          "passedCases": [
+            "all seven Hyper Energy cards retain ordinary summoning and a separate selectable reduction method",
+            "Hyper Energy excludes tapped, sealed and same-cost donors, can be cancelled, and floors at one",
+            "reduction prohibition hides Hyper Energy and forces the normal printed cost",
+            "new Hyper Energy entry effects ramp exactly one or destroy the chosen enemy after payment"
+          ],
+          "failedCases": []
+        },
+        {
+          "name": "related-2598-energy-origin",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=HYPER|HyperENERGY|graveHyperENERGY|HyperCANCEL",
+            "tests/standard2140-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 10.197,
+          "log": "tmp/duema-target-10000/related-2598-energy-origin.log",
+          "logSha256": "746970bc1c3bbd2000e3fc92608c8d057f9d9689be209fe7ce22282e4f212039",
+          "passedCases": [
+            "BOJA HyperENERGY graveSUMMON distinctCOSTdonors TAPonlyonCONFIRM reduce9to3 0",
+            "BOJA HyperENERGY graveSUMMON distinctCOSTdonors TAPonlyonCONFIRM reduce9to3 1",
+            "BOJA nativeBLOCKER andW2 actualcombat; HyperCANCEL spendsnothing andgravePRINTED9option 0",
+            "BOJA nativeBLOCKER andW2 actualcombat; HyperCANCEL spendsnothing andgravePRINTED9option 1",
+            "ENCRYPTEDSERVICE BOJA graveHyperENERGY manualMANA opponentDISCARD thenMINUS bothSEATS schema1 0",
+            "ENCRYPTEDSERVICE BOJA graveHyperENERGY manualMANA opponentDISCARD thenMINUS bothSEATS schema1 1",
+            "HYPER nativeMANApermission actualBEN retainedANDconsumed once notcreatedbyownGRAVEflag 0",
+            "HYPER nativeMANApermission actualBEN retainedANDconsumed once notcreatedbyownGRAVEflag 1",
+            "HYPER actualGUNDERN visionTOPpermission preserved nopeekALLdeck execution andphysicalTOPused 0",
+            "HYPER actualGUNDERN visionTOPpermission preserved nopeekALLdeck execution andphysicalTOPused 1",
+            "HYPER sourcecolorsORpermission cannotleak tounauthorizedmanaEXTRAorBATTLE 0",
+            "HYPER sourcecolorsORpermission cannotleak tounauthorizedmanaEXTRAorBATTLE 1",
+            "HYPER choices andAIquery readONLY newgraveoption noSAVEDformatmutation 0",
+            "HYPER choices andAIquery readONLY newgraveoption noSAVEDformatmutation 1",
+            "HYPER graveMANUALmana CANCEL neverTAPSdonors neverMOVESsource norTRIGGERSdraw 0",
+            "HYPER graveMANUALmana CANCEL neverTAPSdonors neverMOVESsource norTRIGGERSdraw 1",
+            "HYPER legacySAVEDhandENERGYtask withoutnewOriginSerial fields stillRESUMES drawnCARD 0",
+            "HYPER legacySAVEDhandENERGYtask withoutnewOriginSerial fields stillRESUMES drawnCARD 1",
+            "HYPER noCOSTreduction andactualAPURU movementban rejectgraveEnergy 0",
+            "HYPER noCOSTreduction andactualAPURU movementban rejectgraveEnergy 1",
+            "HYPER manualHANDbutton namesactualability insteadofhardcoded4mana false",
+            "HYPER manualHANDbutton namesactualability insteadofhardcoded4mana true"
+          ],
+          "failedCases": []
+        }
+      ],
+      "excluded": [
+        {
+          "name": "MEISEI literalQA43351 FIREcommandremovesONEsealdespiteCIPsuppression 0",
+          "passed": false,
+          "reason": "Identical two failures reproducedon clean baseline f8d76a5188bc67235404a18405cb6bd40e7a3593 with oldengine/extended/six/armored/carddata. Expected5 seals, actual6. ExistingMeisei usesignoreEntry whichwrongly suppressescommandSBA; source43351 vs47927 distinction, separatelyrecordedpending."
+        },
+        {
+          "name": "MEISEI literalQA43351 FIREcommandremovesONEsealdespiteCIPsuppression 1",
+          "passed": false,
+          "reason": "Identical two failures reproducedon clean baseline f8d76a5188bc67235404a18405cb6bd40e7a3593 with oldengine/extended/six/armored/carddata. Expected5 seals, actual6. ExistingMeisei usesignoreEntry whichwrongly suppressescommandSBA; source43351 vs47927 distinction, separatelyrecordedpending."
+        },
+        {
+          "name": "tests/standard2140-effects.test.mjs",
+          "passed": true,
+          "reason": "Node file wrapper with no matching test, notaneffecttest"
+        }
+      ],
+      "baseline": {
+        "name": "diagnostic-2598-baseline-seal",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=spec",
+          "--test-name-pattern=literalQA43351",
+          "tmp/duema-target-10000/baseline2598/standard1991-effects.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 0.862,
+        "log": "tmp/duema-target-10000/diagnostic-2598-baseline-seal.log",
+        "logSha256": "e2f23cfb463681d5050d99ea103498543cb5fb62d7c120a6d6f091d791004b08",
+        "sourceSha256": {
+          "engine.js": "3a3bab09ea963dbaa99475ae6e3f057776e7c998487c763d0ee8161088ac0a17",
+          "extended-rules.js": "9895b5a42ffcc26f7d6ab988425c3cb5481225231baa93a585ca9bea96f51c24",
+          "six-photo-rules.js": "82a681e7f48d24bd4a4648a2e058ea83937939288c4a764305a39ebea2e5b0f9",
+          "armored-rules.js": "360b932f4c4187bd02d6f2c362fa54637e7e324be195ab08384cff40f5b436d9",
+          "cards.json": "7cd900dca0b2819b0e61d3f877bf4347d700bf465d1c57546112ea858923aae1"
+        }
+      },
+      "finalCases": [
+        "phase1991 full official faces, stats, images, restrictions and original/reprint IDs [case 1]",
+        "MEISEI millsFIRSTexactTHREEthenmandatoryALLeligibleGRAVEcreaturesnotSEEDSorSPELLS 0 [case 1]",
+        "MEISEI millsFIRSTexactTHREEthenmandatoryALLeligibleGRAVEcreaturesnotSEEDSorSPELLS 1 [case 1]",
+        "MEISEI countincludesTAPPEDandFACEDOWNmana andusesCOSTnotPOWER 0 [case 1]",
+        "MEISEI countincludesTAPPEDandFACEDOWNmana andusesCOSTnotPOWER 1 [case 1]",
+        "MEISEI suppressesOWNCIP andOTHERownANDenemyENTRYtriggers 0 [case 1]",
+        "MEISEI suppressesOWNCIP andOTHERownANDenemyENTRYtriggers 1 [case 1]",
+        "MEISEI literalQA43353 actualMOMOjofieldUNTAPreplacementdoesNOTrestoreCIP 0 [case 1]",
+        "MEISEI literalQA43353 actualMOMOjofieldUNTAPreplacementdoesNOTrestoreCIP 1 [case 1]",
+        "MEISEI EXlifeisNOTentryTRIGGERandSTILLaddsitsSHIELD 0 [case 1]",
+        "MEISEI EXlifeisNOTentryTRIGGERandSTILLaddsitsSHIELD 1 [case 1]",
+        "MEISEI evolvesonselectedGRAVEbasewithoutprematureENTRYorCIP 0 [case 1]",
+        "MEISEI evolvesonselectedGRAVEbasewithoutprematureENTRYorCIP 1 [case 1]",
+        "MEISEI APULpreventsGRAVEdeparturesbutstillMILLSTHREE 0 [case 1]",
+        "MEISEI APULpreventsGRAVEdeparturesbutstillMILLSTHREE 1 [case 1]",
+        "MEISEI oldKINGentryreplacementSTILLappliesbeforeABILITYsuppression 0 [case 1]",
+        "MEISEI oldKINGentryreplacementSTILLappliesbeforeABILITYsuppression 1 [case 1]",
+        "IKARI fullPAIDspell deploysTHENmandatoryFIGHT includesfreshCIPafterspell 0 [case 1]",
+        "IKARI fullPAIDspell deploysTHENmandatoryFIGHT includesfreshCIPafterspell 1 [case 1]",
+        "IKARI authenticST comparesACTUALmanaAFTERbattle anddestroysonlyABOVE 0,4 [case 1]",
+        "IKARI authenticST comparesACTUALmanaAFTERbattle anddestroysonlyABOVE 0,6 [case 1]",
+        "IKARI authenticST comparesACTUALmanaAFTERbattle anddestroysonlyABOVE 1,4 [case 1]",
+        "IKARI authenticST comparesACTUALmanaAFTERbattle anddestroysonlyABOVE 1,6 [case 1]",
+        "IKARI overMANAdestructionstillhappenswhenNOenemyexists 0 [case 1]",
+        "IKARI overMANAdestructionstillhappenswhenNOenemyexists 1 [case 1]",
+        "IKARI noHANDcreaturestillperformsprintedENEMYselectionwithoutBATTLE 0 [case 1]",
+        "IKARI noHANDcreaturestillperformsprintedENEMYselectionwithoutBATTLE 1 [case 1]",
+        "IKARI oldKINGENTRYreplacementdoesnotinventFIGHTorREDestroyGRAVEcard 0 [case 1]",
+        "IKARI oldKINGENTRYreplacementdoesnotinventFIGHTorREDestroyGRAVEcard 1 [case 1]",
+        "IKARI realEVOLUTIONcanbeDEPLOYEDandfollowsITSunitafterBATTLE 0 [case 1]",
+        "IKARI realEVOLUTIONcanbeDEPLOYEDandfollowsITSunitafterBATTLE 1 [case 1]",
+        "HIRAMEKI revealUNTILcreatureEXACTplusONE thenOPTIONALputandSHUFFLErest 0,false [case 1]",
+        "HIRAMEKI revealUNTILcreatureEXACTplusONE thenOPTIONALputandSHUFFLErest 0,true [case 1]",
+        "HIRAMEKI revealUNTILcreatureEXACTplusONE thenOPTIONALputandSHUFFLErest 1,false [case 1]",
+        "HIRAMEKI revealUNTILcreatureEXACTplusONE thenOPTIONALputandSHUFFLErest 1,true [case 1]",
+        "HIRAMEKI literalQA40499 SPELLCYCLICAreplacesdestructionbutCOSTeightSTILLdeploys 0 [case 1]",
+        "HIRAMEKI literalQA40499 SPELLCYCLICAreplacesdestructionbutCOSTeightSTILLdeploys 1 [case 1]",
+        "HIRAMEKI cannotchoosePSYCHICorSEEDoropponentcreature 0 [case 1]",
+        "HIRAMEKI cannotchoosePSYCHICorSEEDoropponentcreature 1 [case 1]",
+        "HIRAMEKI NOMATCHshufflesENTIRElibraryandnototherZONES 0 [case 1]",
+        "HIRAMEKI NOMATCHshufflesENTIRElibraryandnototherZONES 1 [case 1]",
+        "HIRAMEKI realEVOLUTIONtargetallowedwhenLEGALbaseexists 0 [case 1]",
+        "HIRAMEKI realEVOLUTIONtargetallowedwhenLEGALbaseexists 1 [case 1]",
+        "ENCRYPTEDSERVICE allPAIDruleschoicespreserveSCHEMAandphysicalUIDs 0,dm23rp2-018 [case 1]",
+        "ENCRYPTEDSERVICE allPAIDruleschoicespreserveSCHEMAandphysicalUIDs 0,dm24rp1-023 [case 1]",
+        "ENCRYPTEDSERVICE allPAIDruleschoicespreserveSCHEMAandphysicalUIDs 0,dmr05-022 [case 1]",
+        "ENCRYPTEDSERVICE allPAIDruleschoicespreserveSCHEMAandphysicalUIDs 1,dm23rp2-018 [case 1]",
+        "ENCRYPTEDSERVICE allPAIDruleschoicespreserveSCHEMAandphysicalUIDs 1,dm24rp1-023 [case 1]",
+        "ENCRYPTEDSERVICE allPAIDruleschoicespreserveSCHEMAandphysicalUIDs 1,dmr05-022 [case 1]",
+        "HIRAMEKI publicREVEALisNOTprivateLOOKunderactualQQQXlibraryLOCK 0 [case 1]",
+        "HIRAMEKI publicREVEALisNOTprivateLOOKunderactualQQQXlibraryLOCK 1 [case 1]",
+        "MEISEI suppressedentriesdoNOTtriggerexistingTSUKUYOMIsecondENTRYwatch 0 [case 1]",
+        "MEISEI suppressedentriesdoNOTtriggerexistingTSUKUYOMIsecondENTRYwatch 1 [case 1]",
+        "HIRAMEKI nativeINFINITYplusONEremainsINFINITYwithIGNOREDGENM 0 [case 1]",
+        "HIRAMEKI nativeINFINITYplusONEremainsINFINITYwithIGNOREDGENM 1 [case 1]",
+        "IKARI overMANAdestructionusesREALexLIFEreplacementonlyONCE 0 [case 1]",
+        "IKARI overMANAdestructionusesREALexLIFEreplacementonlyONCE 1 [case 1]",
+        "IKARI queuedCIPstillRESOLVESafteritsOWNpostbattleDESTRUCTION 0 [case 1]",
+        "IKARI queuedCIPstillRESOLVESafteritsOWNpostbattleDESTRUCTION 1 [case 1]",
+        "phase2262 full official faces, stats, images, restrictions and original/reprint IDs [case 1]",
+        "Kiriko pays8 evolves on Cyber and returns all OTHER own creatures in chosen bottom order before public first3 nonevolution deployment [case 1]",
+        "Kiriko pays8 evolves on Cyber and returns all OTHER own creatures in chosen bottom order before public first3 nonevolution deployment [case 2]",
+        "Kiriko native evolution accepts Cyber Virus, Cyber Cluster or Origin base 0,dm06-083 [case 1]",
+        "Kiriko native evolution accepts Cyber Virus, Cyber Cluster or Origin base 0,dm35-054 [case 1]",
+        "Kiriko native evolution accepts Cyber Virus, Cyber Cluster or Origin base 0,dm36-084 [case 1]",
+        "Kiriko native evolution accepts Cyber Virus, Cyber Cluster or Origin base 1,dm06-083 [case 1]",
+        "Kiriko native evolution accepts Cyber Virus, Cyber Cluster or Origin base 1,dm35-054 [case 1]",
+        "Kiriko native evolution accepts Cyber Virus, Cyber Cluster or Origin base 1,dm36-084 [case 1]",
+        "Kiriko cannot normally summon without correct evolution base [case 1]",
+        "Kiriko cannot normally summon without correct evolution base [case 2]",
+        "Kiriko reveals through whole library when fewer than3 eligible, deploys every available card then shuffles all remainder 0,0 [case 1]",
+        "Kiriko reveals through whole library when fewer than3 eligible, deploys every available card then shuffles all remainder 0,1 [case 1]",
+        "Kiriko reveals through whole library when fewer than3 eligible, deploys every available card then shuffles all remainder 0,2 [case 1]",
+        "Kiriko reveals through whole library when fewer than3 eligible, deploys every available card then shuffles all remainder 1,0 [case 1]",
+        "Kiriko reveals through whole library when fewer than3 eligible, deploys every available card then shuffles all remainder 1,1 [case 1]",
+        "Kiriko reveals through whole library when fewer than3 eligible, deploys every available card then shuffles all remainder 1,2 [case 1]",
+        "Kiriko public reveal works under Mestapo look prohibition, and returned GR leaves but all attached Auras are ordered into deck [case 1]",
+        "Kiriko public reveal works under Mestapo look prohibition, and returned GR leaves but all attached Auras are ordered into deck [case 2]",
+        "Kiriko chosen reveal order deploys fire base before NEO and permits optional native NEO evolution per31530/31608 [case 1]",
+        "Kiriko chosen reveal order deploys fire base before NEO and permits optional native NEO evolution per31530/31608 [case 2]",
+        "Kiriko public reveal places three actual birds in selected order, defers all CIP until the library shuffle, and clears reservations [case 1]",
+        "Kiriko public reveal places three actual birds in selected order, defers all CIP until the library shuffle, and clears reservations [case 2]",
+        "Kiriko deployment respects Tokoshie and redirects every nonhand creature to mana while still finishing shuffle [case 1]",
+        "Kiriko deployment respects Tokoshie and redirects every nonhand creature to mana while still finishing shuffle [case 2]",
+        "Kiriko entry ability is suppressed by actual Kinari, retains source evolution and does not return other own creatures [case 1]",
+        "Kiriko entry ability is suppressed by actual Kinari, retains source evolution and does not return other own creatures [case 2]",
+        "Kiriko encrypted authoritative manual mana and evolution preserve source, bottom order, three chosen deployments and private library [case 1]",
+        "Kiriko encrypted authoritative manual mana and evolution preserve source, bottom order, three chosen deployments and private library [case 2]",
+        "Kiriko Star replacement returns only top, preserves untapped base and excludes it from original sweep [case 1]",
+        "Kiriko Star replacement returns only top, preserves untapped base and excludes it from original sweep [case 2]",
+        "Phase 671 validates three complete printed cards and keeps the catalogue IDs [case 1]",
+        "Magnolia has the opponent select an eligible colored creature for mana: true [case 1]",
+        "Magnolia has the opponent select an eligible colored creature for mana: false [case 1]",
+        "Topaz evolves only on Initiates and blocks both seats’ own-turn spells costing at least four [case 1]",
+        "Topaz does not prevent an expensive Shield Trigger outside the caster’s turn [case 1]",
+        "Duel Preparation selects up to two on either side and only restricts attacks against a player [case 1]",
+        "Duel Preparation may choose no creature and works as an off-turn Shield Trigger [case 1]",
+        "Red Zone ignores the opponent’s player-attack restriction but still respects its own [case 1]",
+        "all seven Hyper Energy cards retain ordinary summoning and a separate selectable reduction method [case 1]",
+        "Hyper Energy excludes tapped, sealed and same-cost donors, can be cancelled, and floors at one [case 1]",
+        "reduction prohibition hides Hyper Energy and forces the normal printed cost [case 1]",
+        "new Hyper Energy entry effects ramp exactly one or destroy the chosen enemy after payment [case 1]",
+        "BOJA HyperENERGY graveSUMMON distinctCOSTdonors TAPonlyonCONFIRM reduce9to3 0 [case 1]",
+        "BOJA HyperENERGY graveSUMMON distinctCOSTdonors TAPonlyonCONFIRM reduce9to3 1 [case 1]",
+        "BOJA nativeBLOCKER andW2 actualcombat; HyperCANCEL spendsnothing andgravePRINTED9option 0 [case 1]",
+        "BOJA nativeBLOCKER andW2 actualcombat; HyperCANCEL spendsnothing andgravePRINTED9option 1 [case 1]",
+        "ENCRYPTEDSERVICE BOJA graveHyperENERGY manualMANA opponentDISCARD thenMINUS bothSEATS schema1 0 [case 1]",
+        "ENCRYPTEDSERVICE BOJA graveHyperENERGY manualMANA opponentDISCARD thenMINUS bothSEATS schema1 1 [case 1]",
+        "HYPER nativeMANApermission actualBEN retainedANDconsumed once notcreatedbyownGRAVEflag 0 [case 1]",
+        "HYPER nativeMANApermission actualBEN retainedANDconsumed once notcreatedbyownGRAVEflag 1 [case 1]",
+        "HYPER actualGUNDERN visionTOPpermission preserved nopeekALLdeck execution andphysicalTOPused 0 [case 1]",
+        "HYPER actualGUNDERN visionTOPpermission preserved nopeekALLdeck execution andphysicalTOPused 1 [case 1]",
+        "HYPER sourcecolorsORpermission cannotleak tounauthorizedmanaEXTRAorBATTLE 0 [case 1]",
+        "HYPER sourcecolorsORpermission cannotleak tounauthorizedmanaEXTRAorBATTLE 1 [case 1]",
+        "HYPER choices andAIquery readONLY newgraveoption noSAVEDformatmutation 0 [case 1]",
+        "HYPER choices andAIquery readONLY newgraveoption noSAVEDformatmutation 1 [case 1]",
+        "HYPER graveMANUALmana CANCEL neverTAPSdonors neverMOVESsource norTRIGGERSdraw 0 [case 1]",
+        "HYPER graveMANUALmana CANCEL neverTAPSdonors neverMOVESsource norTRIGGERSdraw 1 [case 1]",
+        "HYPER legacySAVEDhandENERGYtask withoutnewOriginSerial fields stillRESUMES drawnCARD 0 [case 1]",
+        "HYPER legacySAVEDhandENERGYtask withoutnewOriginSerial fields stillRESUMES drawnCARD 1 [case 1]",
+        "HYPER noCOSTreduction andactualAPURU movementban rejectgraveEnergy 0 [case 1]",
+        "HYPER noCOSTreduction andactualAPURU movementban rejectgraveEnergy 1 [case 1]",
+        "HYPER manualHANDbutton namesactualability insteadofhardcoded4mana false [case 1]",
+        "HYPER manualHANDbutton namesactualability insteadofhardcoded4mana true [case 1]"
+      ]
+    }
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-04T10:11:01.478Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm23ex2-088": 4,
+      "dm24ex2-DM01": 4,
+      "dm26ex4-CHOG002": 4,
+      "dm24ex2-SecDM01": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "id": "dmex16-076",
+      "name": "超神羅ギュンター・ペガサス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47923/",
+      "reason": "Existing g25DeployBatch suppresses Smax cleanup until all chosen creatures enter. Bounded diagnostic existing test explicitly confirmed two CRYMAX plus later creature arrive before Smax keep choice, contrary to official immediate interruption. This is not a normative passing regression; K9 uses no batch guard and its immediate interruption passed both seats. Requires separately scoped shared simultaneous-deployment fix; not silently resolved.",
+      "evidence": "tmp/duema-target-10000/diagnostic-2572-legacy-smax.log",
+      "tests": "tests/kenji-interactions.test.mjs:8",
+      "status": "reproduced-existing-rule-discrepancy"
+    },
+    {
+      "id": "dmr06-008",
+      "name": "トゥルー・ヘブンズ",
+      "status": "existing-baseline-owner-destination-failure-recorded",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr06-008",
+      "reason": "Its unchanged Target/Select definitions omit toOwnerShields for printed owner-destination text. A stolen physical card controlled by1 butowned0 goes to1 shields, expected0. Reproduced in both baseline0.604.20/b0b3c879 and currentengine; independent of newDydanos implementation. Keep this registered-card followup visible; do not claim it resolved.",
+      "evidence": {
+        "checkedAt": "2026-12-04T09:16:13.254Z",
+        "id": "dmr06-008",
+        "name": "トゥルー・ヘブンズ",
+        "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr06-008",
+        "printedText": "S・トリガー\nバトルゾーンにある相手の進化ではないクリーチャーを１体選ぶ。バトルゾーンに自分のエンジェル・コマンドが５体以上あれば、バトルゾーンにある相手の進化ではないクリーチャーをかわりに３体まで選ぶ。相手はその選ばれたクリーチャーを新しいシールドとして持ち主のシールドゾーンに裏向きにして加える。",
+        "unchangedDefinition": true,
+        "baselineEngineSha256": "d5b814dcdeb0fafacb36a7b20ae7472fada087c4711bbf630fe5cb4a5dc144b1",
+        "cases": [
+          {
+            "engine": "0.604.21",
+            "baseline": null,
+            "physicalOwner": 0,
+            "formerController": 1,
+            "expectedShieldOwner": 0,
+            "actualShieldOwner": 1,
+            "physicalUid": "complete-170"
+          },
+          {
+            "engine": "0.604.20",
+            "baseline": "b0b3c879029f6cd03a4b1124e18ac8ae7806a218",
+            "physicalOwner": 0,
+            "formerController": 1,
+            "expectedShieldOwner": 0,
+            "actualShieldOwner": 1,
+            "physicalUid": "complete-341"
+          }
+        ],
+        "note": "Read-only diagnostic, no effecttest passcount. Reproducible on the last verified baselineengine and currentengine with the unchanged registered card definition. Baselineengine loaded with absolute imports to currentdependencies; current six-rules change is additive battlegrave2595 unused by this case. ExactTarget shield move stillroutes tocontroller, contrary to printed owner destination. Keep registered-card followup; no card deletion, ID change, source mutation or publication."
+      }
+    },
+    {
+      "id": "dm23rp2-018",
+      "name": "冥逝邪夢",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43351/",
+      "status": "reproduced-existing-baseline-entry-rule-suppression",
+      "reason": "QA43351 says command entry fromMeisei removesonefireseal asSBA even though itsCIP triggers aresuppressed. Existing Meisei1991 uses g1684IgnoreEntry, whichnowalso suppressescommandSBA toserveQA47927 for fullentry-rule-ignoringK9/Heavens. Bothseats expect5 remainingseals butactual6. Samefail reproducedon clean f8d76a5188bc67235404a18405cb6bd40e7a3593 oldengine/extended/six/armored/carddata. No newNightmare flags executed. Do notcount these2 aspassed orchangeolder cardID/data; needsseparatelyscoped trigger-only vsall-entry-rule distinction.",
+      "relatedSource": "https://dm.takaratomy.co.jp/rule/qa/47927/",
+      "evidence": {
+        "name": "diagnostic-2598-baseline-seal",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=spec",
+          "--test-name-pattern=literalQA43351",
+          "tmp/duema-target-10000/baseline2598/standard1991-effects.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 0.862,
+        "log": "tmp/duema-target-10000/diagnostic-2598-baseline-seal.log",
+        "logSha256": "e2f23cfb463681d5050d99ea103498543cb5fb62d7c120a6d6f091d791004b08",
+        "sourceSha256": {
+          "engine.js": "3a3bab09ea963dbaa99475ae6e3f057776e7c998487c763d0ee8161088ac0a17",
+          "extended-rules.js": "9895b5a42ffcc26f7d6ab988425c3cb5481225231baa93a585ca9bea96f51c24",
+          "six-photo-rules.js": "82a681e7f48d24bd4a4648a2e058ea83937939288c4a764305a39ebea2e5b0f9",
+          "armored-rules.js": "360b932f4c4187bd02d6f2c362fa54637e7e324be195ab08384cff40f5b436d9",
+          "cards.json": "7cd900dca0b2819b0e61d3f877bf4347d700bf465d1c57546112ea858923aae1"
+        }
+      },
+      "tests": "tests/standard1991-effects.test.mjs:16",
+      "currentEvidence": "tmp/duema-target-10000/related-2598-selection.log",
+      "officialEvidence": [
+        {
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43351/",
+          "file": "tmp/duema-target-10000/research/qa-43351.html",
+          "sha256": "bf03e640c31f6a6cf3a2651a6c7f12626bdfab17187faaa0ea201051f87860e3"
+        },
+        {
+          "source": "https://dm.takaratomy.co.jp/rule/qa/47927/",
+          "file": "tmp/duema-target-10000/research/qa-47927.html",
+          "sha256": "e119b9c7e3265c6b76af33ce7f0137dbfe758150ab633e4046815d260065710a"
+        }
+      ]
+    }
+  ],
+  "incompleteVerification": []
+}
