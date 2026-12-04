@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-04",
   "catalogueNames": 11845,
-  "supportedNames": 11689,
-  "pendingNames": 156,
-  "phase": 2627,
-  "added": 2,
+  "supportedNames": 11690,
+  "pendingNames": 155,
+  "phase": 2628,
+  "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
   "nextAbilityGroups": [
@@ -108,7 +108,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 78,
+    "クリーチャー": 77,
     "進化クリーチャー": 9,
     "ルール・プラス": 1,
     "NEOクリーチャー": 5,
@@ -131,7 +131,7 @@
     "ドラグハート・ウエポン": 2
   },
   "reasons": {
-    "未対応の能力文": 112,
+    "未対応の能力文": 111,
     "複数面・特殊カードタイプまたは情報不足": 39,
     "未対応のD2フィールド能力": 1,
     "コスト・文明の個別処理が必要": 2,
@@ -834656,14 +834656,1205 @@
       ],
       "verifiedCodeCommit": "a3a87ae1fea668debe36b36540115ad86c8f6b4b",
       "localCommit": "a3a87ae1fea668debe36b36540115ad86c8f6b4b"
+    },
+    {
+      "phase": 2628,
+      "checkedAt": "2026-12-04T19:28:16.521Z",
+      "baseline": "3c2444331495778e3bcc4aeb29c5eb438ac3b23c",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11689,
+      "currentNames": 11690,
+      "remainingNames": 159,
+      "added": [
+        {
+          "id": "dm24ex2-016",
+          "name": "勝熱夢双 モモキング"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2628,
+        "baseline": "3c2444331495778e3bcc4aeb29c5eb438ac3b23c",
+        "originalDefinitionsUnchanged": 11689,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11690,
+        "uniqueIds": 11690,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11689,
+        "existingImageReferenceRowsUnchanged": 15862,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2628": {
+          "name": "official-2628",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2628.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.622,
+          "log": "tmp/duema-target-10000/official-2628.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2628-final": {
+          "name": "focused-2628-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2628-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.725,
+          "log": "tmp/duema-target-10000/focused-2628-final.log",
+          "passed": 74,
+          "logSha256": "646af345c52c9024fdff22cb576921455e89c942afe4cc7b80f478bbcd69369b"
+        },
+        "related-2628-final": {
+          "name": "related-2628-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=paid|Paid|manual|evol|Mugen|mugen|BAD|B・A・D|variant|physical|spell|borrow",
+            "--test-skip-pattern=CPU|forty|ranking|No01|No07",
+            "tests/standard2000-effects.test.mjs",
+            "tests/standard1663-effects.test.mjs",
+            "tests/standard2328-effects.test.mjs",
+            "tests/standard175-effects.test.mjs",
+            "tests/standard1547-effects.test.mjs",
+            "tests/standard1370-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 12.388,
+          "log": "tmp/duema-target-10000/related-2628-final.log",
+          "passed": 77,
+          "logSha256": "f7484729a93f4999c13a8e868b8e094f55705d606485704c080fa38274abb3ce"
+        },
+        "check-2628": {
+          "name": "check-2628",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.374,
+          "log": "tmp/duema-target-10000/check-2628.log",
+          "passed": 0,
+          "logSha256": "c7db0cad8e9a2e8495c6541e8d13f439ebe0cf8e53224b090e041dba1fab5264"
+        },
+        "audit-2628": {
+          "name": "audit-2628",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.334,
+          "log": "tmp/duema-target-10000/audit-2628.log",
+          "passed": 0,
+          "logSha256": "eb4a78283ed7619cd534762465489aa244cd9dbc96f6ee2213b537798157e619"
+        },
+        "invariants-2628": {
+          "name": "invariants-2628",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2628"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.643,
+          "log": "tmp/duema-target-10000/invariants-2628.log",
+          "passed": 0,
+          "logSha256": "e808b4bfacf4818df7da377e43018641441620d278543aff4491679cf2e9c746"
+        },
+        "coverage-2628": {
+          "name": "coverage-2628",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/coverage2628.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.049,
+          "log": "tmp/duema-target-10000/coverage-2628.log",
+          "passed": 74,
+          "logSha256": "a3cf22c48a339c925fb53bdd4596407d12fbfc5d4c678fac5115989bd7aa8e9e"
+        }
+      },
+      "totalTestsPassed": 151,
+      "manifest": "tools/support-phase-2628.json",
+      "supported": 11690,
+      "pending": 155,
+      "engineVersion": "0.604.56",
+      "held": [
+        {
+          "id": "dmd34-003",
+          "name": "超DX ブリキンジェット",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "e86b3395aabb9806d17e087e1650c28fb112c5a76c50f7dec1e0126ef7aacb8d"
+        },
+        {
+          "id": "dmd34-008",
+          "name": "運命の新星 クシカーツ",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "a96be07039cd5a46c7770f82d7187f1dee09d59dc63f4b655d514821a4fcda6f"
+        },
+        {
+          "id": "dmd34-004",
+          "name": "ドギラゴン・チャンス",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "298742385f025d7e05ab5750857366c7b0905dcf5ad1c1892bf50195eebc5176"
+        },
+        {
+          "id": "dmd34-001",
+          "name": "宿命のドギラゴン銀刃",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "78816de8d43e41e4864311771bc446df01d34a507f52e94c0e83fbdf5fecca3e"
+        },
+        {
+          "id": "dmd35-006",
+          "name": "轟烈X ベガスダラー",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "31ba5e483fa32d2084d165ae5a45123e90e13a727083b7f7296c8a35bf6910ec"
+        },
+        {
+          "id": "dmd35-005",
+          "name": "ドキンダム・チャンス",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "4771edceffa4f44c9fa5b2417cec6b79e53384c40635a90eebf615b0ca293323"
+        },
+        {
+          "id": "dmd35-003",
+          "name": "轟獣X ゲリランチャー",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "19cfbfc931dfb966070178441cf1014304791465347b8add604d0c0c98399608"
+        },
+        {
+          "id": "dmd35-002",
+          "name": "ドキンダムBLACK",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "cd675cbc30c8f70ed562d7095daca9e8fa231a3c972713704890a209d4baeb85"
+        },
+        {
+          "id": "dm22rp1-024",
+          "name": "２番ウッドのタイガーくん",
+          "reason": "All-zone mandatory mana-destination replacement except own hand; battle-only stay would be partial. Official full text and QA42145 checked; preserve for shared all-zone movement work.",
+          "research": "tmp/duema-target-10000/research-dm23rp4-S04.json"
+        },
+        {
+          "id": "dm22rp2-007",
+          "name": "あるまじきモンジロー",
+          "reason": "All5 official prints/images reviewed. QA42472/42474 require directional contained full-name strings and printed ruby (e.g. Tronn in DonJungle reading), not simple exact-name matching. Existing Select exactName would be partial; preserve research and implement general name-reading evidence before registration.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dm24rp4-S06",
+          "name": "陽炎の精霊メルキウス",
+          "reason": "All4 official prints fetched, complete stats/text and QA45936 reviewed. Native hyperEnergy currently globally requires distinct-cost tap choices; two independent Merkius grants must each allow same-cost Merkius, so one flattened pool is partial. Need multiple grant instances/once per source native payment; images need visual review.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dmr09-025",
+          "name": "減退の魔将スクリューマー",
+          "reason": "Official full text/original print fetched. Deck-top-to-mana watcher needs distinguish top-card operations from whole-deck searches and nondeck mana; origin=deck alone is insufficient without source/top context. Defer shared provenance implementation; image visual review pending.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dmx15-v01",
+          "name": "神青輝 P・サファイア",
+          "reason": "Official full image, all abilities, original only/no linkedQA reviewed. Existing shieldHasTrigger1162 is presence classifier distinct from cast eligibility; new snapshot still needs full mixed shield-replacement priority, complete reveal before moves, current/hand-only trigger grants and per-shield-stack destination validation. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "ff87cc9a03aafc365d7240e604379f10699807e5c97f4049713dfd6b5a9b50af"
+        },
+        {
+          "id": "dmx15-s04",
+          "name": "反転する不完全 ギャラクシー",
+          "reason": "Original full image+QA36950 reviewed. Must replace actual break with adding a different shield to hand incl ST but no break-trigger; native shieldGo target protection needs current shield-zone status. Mixed replacement and multiple shield group reservation remain unimplemented, not counted.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "aa376a0ce498cd33379dafa2786bb7dba515ff36d376514fbac6dd5a6621daba"
+        },
+        {
+          "id": "dmex19-s5",
+          "name": "煌終龍 サッヴァーク",
+          "reason": "Original full image/no linkedQA reviewed. Existing SabakiZ/DragonW machinery reusable, but mandatory flip ALL faceup constituent cards to replace a break (not break, no hand entry) requires current stacked-shield batch/priority validation with all shield protections. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "48eeb8f3e904020d65684db66c2da352e6132e9e719be94534f53b852e2a2811"
+        },
+        {
+          "id": "dm25ex2-020",
+          "name": "仙界の麒麟児 ミロク",
+          "reason": "Original full card image/all5 colors printed mana0, cost40 and official47480 checked. Full multi-type classification is required across mana, reveal7 distinct choices and actual opponent execution (creature+seed both count); existing manaTypeCount1981 helps but hand-counter and distinct-type assignment must be verified together. No partial registration.",
+          "research": "tmp/duema-target-10000/research-group2615.json",
+          "imageSha256": "994c5775f7557ff069de7e3cbf1731553952bdb6bc24b19e6c1591499024b4b2"
+        },
+        {
+          "id": "dmrp14-040",
+          "name": "ドラグ変怪",
+          "reason": "Full original image/text/stats and official linked QA33624 reviewed. Complete opponent-spell/creature-source deck departure replacement must cover all movement paths and avoid chaining the Adamski break replacement. Deck-to-grave guard alone is partial; defer for shared movement implementation.",
+          "research": "tmp/duema-target-10000/research-dm37-s03.json"
+        },
+        {
+          "id": "dm23bd7-009",
+          "name": "英知の防壁",
+          "reason": "Full original image/text/stats and linked official 44378 reviewed. Opponent may cast the exact resolving physical spell, requiring full controller handover with spell protection and cast-once DuelParty restrictions rather than duplicate-copy effect. Do not register only destruction/shield gain.",
+          "research": "tmp/duema-target-10000/research-dm37-s03.json"
+        },
+        {
+          "id": "dm12-005",
+          "name": "太陽王ソウル・フェニックス",
+          "reason": "Original full image/text/stats and QA35224 reviewed. Mandatory top-only departure must reconstruct original multiple roots with inherited tap/no sickness and assign any evolved bases correctly; ordinary star-evolution one-root reconstruction or Desperado hand split is partial. Defer general reconstruction.",
+          "research": "tmp/duema-target-10000/research-dmr12-s05.json"
+        },
+        {
+          "id": "dmr05-001",
+          "name": "守護聖天タース・ケルケルヨ",
+          "reason": "Official full detail/text/basic and QA32465 fetched; official image is tiny and only preliminary visually inspected. Other Guardian destruction replacement must move whole evolution/group under exact surviving source; own under->top->battle must stop on Psychic/Dragheart extra-zone rule return. Existing bottom-under deploy skips required deck movement; no partial registration.",
+          "research": "tmp/duema-target-10000/research-dmr12-s05.json"
+        },
+        {
+          "id": "dm24rp1-S08",
+          "name": "グラディアン・バレット・ドラゴン",
+          "reason": "All4 current official print metadata/images and linked44821 refreshed. Must replace whole eligible discard group or none, preflight entry capacity (actual Parthenon cap3 vs4), optional once reservation across sources and existing discard replacements, native evolution and forced-discard paths. No partial single-card entry registered. Images fetched but no new visual-review claim for these held prints.",
+          "research": "tmp/duema-target-10000/research-dm24rp1-S08.json"
+        },
+        {
+          "id": "dm24rp4-026",
+          "name": "「双斬」の鬼 ウコン大丸＆サコン大丸",
+          "reason": "Both official prints full text/basic/images refreshed. Native destruction costs cover battle-only and extra costs cover one-zone-to-extra; full optional one hand card plus one physical shield card cost needs declaration-before-reveal, simultaneous committed movements, proper discard replacements and actual grave-based reduction before paid summon. Do not approximate by selected-count or sequential exposed shield cost. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dm24rp1-S08.json"
+        },
+        {
+          "id": "dmrp22-5A",
+          "name": "テラ・スザーク ＜ロマノフ.Star＞",
+          "reason": "Five official prints refreshed incl canonical duplicates S5/5A. Additional official41450 requires all hand/shield/creature/seed costs chosen before any shield is revealed and moved simultaneously. Must count selected categories correctly incl hybrid creatures/seeds, physical shield group, evolution-base preservation, true grave arrival reduction and grave summon42048. Native max4 seed total6 entry alone insufficient. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dm24rp1-S08.json"
+        },
+        {
+          "id": "dmx12b-019",
+          "name": "松本大先生",
+          "research": "tmp/duema-target-10000/research-dmx12b-019.json",
+          "imageReviewed": true,
+          "reason": "Full original image/text/basic/source matched. Requires complete per-print Hero Card emblem index; official rarity dropdown has no Hero option and Hero is a physical card emblem, not artist or rarity. Do not substitute all Matsumoto cards or canonical names. Full universe evidence not yet verified; remain wholly unregistered."
+        }
+      ],
+      "nextCandidates": [
+        "dmex18-051",
+        "dm24rp4-026",
+        "dmrp22-5A",
+        "dm24rp1-S08"
+      ],
+      "verificationScope": "Both official original/gold image printings, complete same-name one canonical. Full mandatory CIP blocker target; native global first-own-attack counter includes earlier attacks before source entry, ramp2 then up to2 current mana to hand then all remaining Jokers untap including native locks. QA49216 borrowed attack ability can use this watcher without declaring actual attack. Actual break receipt only and once per physical source incarnation each turn; decline retains later option, pay hand creature with all existing native normal/evolution/alternate cost modes, enforce origin/type/physical UID and native mana/AES/service. Source suppression/copies/late arrival, independent instances and no schema/old ID changes.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2628-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2628-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 16.017,
+          "log": "tmp/duema-target-10000/focused-2628-initial.log",
+          "reason": "Initial fixture failures corrected g23Attacks to native two-player array; no unresolved current failures. Native summon quote action-boundary and existing BAD2/4 coefficient fixes verified by final focused74/related77."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 151,
+      "successfulEffectTestExecutions": 151,
+      "testCountInterpretation": "74 distinct focused and77 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2628,
+        "distinctPassed": 74,
+        "inputs": [
+          {
+            "name": "focused-2628-final",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2628-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 23.725,
+            "log": "tmp/duema-target-10000/focused-2628-final.log",
+            "logSha256": "646af345c52c9024fdff22cb576921455e89c942afe4cc7b80f478bbcd69369b",
+            "passedCases": [
+              "phase2628 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2628 both normal/gold complete official images and one canonical name",
+              "phase2628 same-name gold printing saved per copy keeps canonical IDs and80 cards",
+              "phase2628 original legacy BADD2/3/4 images and full fetched print texts match unchanged definition coefficients",
+              "phase2628 printed paid summon destroys only one targetable opponent blocker 0,false",
+              "phase2628 printed paid summon destroys only one targetable opponent blocker 0,true",
+              "phase2628 actual Genmu suppresses entry blocker destruction 0",
+              "phase2628 first own attack mandatory ramp2 then optional return0/1/2 and ordered continuation 0,0",
+              "phase2628 first own attack mandatory ramp2 then optional return0/1/2 and ordered continuation 0,1",
+              "phase2628 first own attack mandatory ramp2 then optional return0/1/2 and ordered continuation 0,2",
+              "phase2628 all remaining mana Jokers untap after recovery, including a newly ramped multicolor Joker 0",
+              "phase2628 first-own-attack counter includes an attack before Momoking entered 0",
+              "phase2628 actual broken attack offers and pays for one hand creature, preserving UID 0",
+              "phase2628 decline preserves later option, acceptance prevents third use in same turn 0",
+              "phase2628 blocking and creature-only battle never count as a broken shield 0",
+              "phase2628 two independent providers each permit one summon at same attack end 0",
+              "phase2628 paid scope excludes hand spells and seeds, all grave/mana/extra cards, and twin spell face 0",
+              "phase2628 actual BADDdmrp04m-016 via paid hand window uses printed reduction and retains physical card 0",
+              "phase2628 actual BADDdm26ex4-098 via paid hand window uses printed reduction and retains physical card 0",
+              "phase2628 actual BADDdm24ex2-021 via paid hand window uses printed reduction and retains physical card 0",
+              "phase2628 ordinary main BADD2 remains optional and schedules real end-turn destruction 0",
+              "phase2628 native JOE alternate cost is available from hand effect 0",
+              "phase2628 native GGG normal cost sees current hand after declaration 0",
+              "phase2628 native HyperEnergy chooses both exact untapped donors and pays1 0",
+              "phase2628 native hand MugenCrime uses exact donors, colors and paid summon 0",
+              "phase2628 native GZero option remains legal when its four creatures condition is satisfied 0",
+              "phase2628 native evolution base selection remains available through paid hand execution 0",
+              "phase2628 same queued permission resolves while another player is active, without changing active turn 0",
+              "phase2628 already triggered permission survives source suppression or departure 0",
+              "phase2628 manual chosen mana survives AES and consumes once only on completed declaration 0",
+              "phase2628 official49216 exposes borrowed first attack ability without actual attack, including ignored source 0",
+              "phase2628 ignored provider never ramps or offers after a real broken attack 0,ignored",
+              "phase2628 ignored provider never ramps or offers after a real broken attack 0,Genmu",
+              "phase2628 printed W2 breaks exactly two while ordinary power remains7000 0",
+              "phase2628 real no-cost-reduction source forbids BADD but permits ordinary printed payment 0",
+              "phase2628 once resets on next actual turn while retaining the current active player 0",
+              "phase2628 returning and native reentry of same physical Momoking creates a fresh once instance 0",
+              "phase2628 native Memotta copy acquires both attack and paid-end ability while keeping physical identity 0",
+              "phase2628 encrypted service performs real broken attack and chosen paid hand summon, keeping gold source art 0",
+              "phase2628 printed paid summon destroys only one targetable opponent blocker 1,false",
+              "phase2628 printed paid summon destroys only one targetable opponent blocker 1,true",
+              "phase2628 actual Genmu suppresses entry blocker destruction 1",
+              "phase2628 first own attack mandatory ramp2 then optional return0/1/2 and ordered continuation 1,0",
+              "phase2628 first own attack mandatory ramp2 then optional return0/1/2 and ordered continuation 1,1",
+              "phase2628 first own attack mandatory ramp2 then optional return0/1/2 and ordered continuation 1,2",
+              "phase2628 all remaining mana Jokers untap after recovery, including a newly ramped multicolor Joker 1",
+              "phase2628 first-own-attack counter includes an attack before Momoking entered 1",
+              "phase2628 actual broken attack offers and pays for one hand creature, preserving UID 1",
+              "phase2628 decline preserves later option, acceptance prevents third use in same turn 1",
+              "phase2628 blocking and creature-only battle never count as a broken shield 1",
+              "phase2628 two independent providers each permit one summon at same attack end 1",
+              "phase2628 paid scope excludes hand spells and seeds, all grave/mana/extra cards, and twin spell face 1",
+              "phase2628 actual BADDdmrp04m-016 via paid hand window uses printed reduction and retains physical card 1",
+              "phase2628 actual BADDdm26ex4-098 via paid hand window uses printed reduction and retains physical card 1",
+              "phase2628 actual BADDdm24ex2-021 via paid hand window uses printed reduction and retains physical card 1",
+              "phase2628 ordinary main BADD2 remains optional and schedules real end-turn destruction 1",
+              "phase2628 native JOE alternate cost is available from hand effect 1",
+              "phase2628 native GGG normal cost sees current hand after declaration 1",
+              "phase2628 native HyperEnergy chooses both exact untapped donors and pays1 1",
+              "phase2628 native hand MugenCrime uses exact donors, colors and paid summon 1",
+              "phase2628 native GZero option remains legal when its four creatures condition is satisfied 1",
+              "phase2628 native evolution base selection remains available through paid hand execution 1",
+              "phase2628 same queued permission resolves while another player is active, without changing active turn 1",
+              "phase2628 already triggered permission survives source suppression or departure 1",
+              "phase2628 manual chosen mana survives AES and consumes once only on completed declaration 1",
+              "phase2628 official49216 exposes borrowed first attack ability without actual attack, including ignored source 1",
+              "phase2628 ignored provider never ramps or offers after a real broken attack 1,ignored",
+              "phase2628 ignored provider never ramps or offers after a real broken attack 1,Genmu",
+              "phase2628 printed W2 breaks exactly two while ordinary power remains7000 1",
+              "phase2628 real no-cost-reduction source forbids BADD but permits ordinary printed payment 1",
+              "phase2628 once resets on next actual turn while retaining the current active player 1",
+              "phase2628 returning and native reentry of same physical Momoking creates a fresh once instance 1",
+              "phase2628 native Memotta copy acquires both attack and paid-end ability while keeping physical identity 1",
+              "phase2628 encrypted service performs real broken attack and chosen paid hand summon, keeping gold source art 1"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2628 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2628 both normal/gold complete official images and one canonical name",
+            "passed": true
+          },
+          {
+            "name": "phase2628 same-name gold printing saved per copy keeps canonical IDs and80 cards",
+            "passed": true
+          },
+          {
+            "name": "phase2628 original legacy BADD2/3/4 images and full fetched print texts match unchanged definition coefficients",
+            "passed": true
+          },
+          {
+            "name": "phase2628 printed paid summon destroys only one targetable opponent blocker 0,false",
+            "passed": true
+          },
+          {
+            "name": "phase2628 printed paid summon destroys only one targetable opponent blocker 0,true",
+            "passed": true
+          },
+          {
+            "name": "phase2628 actual Genmu suppresses entry blocker destruction 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 first own attack mandatory ramp2 then optional return0/1/2 and ordered continuation 0,0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 first own attack mandatory ramp2 then optional return0/1/2 and ordered continuation 0,1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 first own attack mandatory ramp2 then optional return0/1/2 and ordered continuation 0,2",
+            "passed": true
+          },
+          {
+            "name": "phase2628 all remaining mana Jokers untap after recovery, including a newly ramped multicolor Joker 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 first-own-attack counter includes an attack before Momoking entered 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 actual broken attack offers and pays for one hand creature, preserving UID 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 decline preserves later option, acceptance prevents third use in same turn 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 blocking and creature-only battle never count as a broken shield 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 two independent providers each permit one summon at same attack end 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 paid scope excludes hand spells and seeds, all grave/mana/extra cards, and twin spell face 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 actual BADDdmrp04m-016 via paid hand window uses printed reduction and retains physical card 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 actual BADDdm26ex4-098 via paid hand window uses printed reduction and retains physical card 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 actual BADDdm24ex2-021 via paid hand window uses printed reduction and retains physical card 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 ordinary main BADD2 remains optional and schedules real end-turn destruction 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 native JOE alternate cost is available from hand effect 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 native GGG normal cost sees current hand after declaration 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 native HyperEnergy chooses both exact untapped donors and pays1 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 native hand MugenCrime uses exact donors, colors and paid summon 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 native GZero option remains legal when its four creatures condition is satisfied 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 native evolution base selection remains available through paid hand execution 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 same queued permission resolves while another player is active, without changing active turn 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 already triggered permission survives source suppression or departure 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 manual chosen mana survives AES and consumes once only on completed declaration 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 official49216 exposes borrowed first attack ability without actual attack, including ignored source 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 ignored provider never ramps or offers after a real broken attack 0,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2628 ignored provider never ramps or offers after a real broken attack 0,Genmu",
+            "passed": true
+          },
+          {
+            "name": "phase2628 printed W2 breaks exactly two while ordinary power remains7000 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 real no-cost-reduction source forbids BADD but permits ordinary printed payment 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 once resets on next actual turn while retaining the current active player 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 returning and native reentry of same physical Momoking creates a fresh once instance 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 native Memotta copy acquires both attack and paid-end ability while keeping physical identity 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 encrypted service performs real broken attack and chosen paid hand summon, keeping gold source art 0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 printed paid summon destroys only one targetable opponent blocker 1,false",
+            "passed": true
+          },
+          {
+            "name": "phase2628 printed paid summon destroys only one targetable opponent blocker 1,true",
+            "passed": true
+          },
+          {
+            "name": "phase2628 actual Genmu suppresses entry blocker destruction 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 first own attack mandatory ramp2 then optional return0/1/2 and ordered continuation 1,0",
+            "passed": true
+          },
+          {
+            "name": "phase2628 first own attack mandatory ramp2 then optional return0/1/2 and ordered continuation 1,1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 first own attack mandatory ramp2 then optional return0/1/2 and ordered continuation 1,2",
+            "passed": true
+          },
+          {
+            "name": "phase2628 all remaining mana Jokers untap after recovery, including a newly ramped multicolor Joker 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 first-own-attack counter includes an attack before Momoking entered 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 actual broken attack offers and pays for one hand creature, preserving UID 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 decline preserves later option, acceptance prevents third use in same turn 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 blocking and creature-only battle never count as a broken shield 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 two independent providers each permit one summon at same attack end 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 paid scope excludes hand spells and seeds, all grave/mana/extra cards, and twin spell face 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 actual BADDdmrp04m-016 via paid hand window uses printed reduction and retains physical card 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 actual BADDdm26ex4-098 via paid hand window uses printed reduction and retains physical card 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 actual BADDdm24ex2-021 via paid hand window uses printed reduction and retains physical card 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 ordinary main BADD2 remains optional and schedules real end-turn destruction 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 native JOE alternate cost is available from hand effect 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 native GGG normal cost sees current hand after declaration 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 native HyperEnergy chooses both exact untapped donors and pays1 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 native hand MugenCrime uses exact donors, colors and paid summon 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 native GZero option remains legal when its four creatures condition is satisfied 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 native evolution base selection remains available through paid hand execution 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 same queued permission resolves while another player is active, without changing active turn 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 already triggered permission survives source suppression or departure 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 manual chosen mana survives AES and consumes once only on completed declaration 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 official49216 exposes borrowed first attack ability without actual attack, including ignored source 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 ignored provider never ramps or offers after a real broken attack 1,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2628 ignored provider never ramps or offers after a real broken attack 1,Genmu",
+            "passed": true
+          },
+          {
+            "name": "phase2628 printed W2 breaks exactly two while ordinary power remains7000 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 real no-cost-reduction source forbids BADD but permits ordinary printed payment 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 once resets on next actual turn while retaining the current active player 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 returning and native reentry of same physical Momoking creates a fresh once instance 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 native Memotta copy acquires both attack and paid-end ability while keeping physical identity 1",
+            "passed": true
+          },
+          {
+            "name": "phase2628 encrypted service performs real broken attack and chosen paid hand summon, keeping gold source art 1",
+            "passed": true
+          }
+        ],
+        "testSourceSha256": "936fed893f81b2fd6e5b1bf2b9f3451a95dff79179ccde374aa3217fd3cbd0c7",
+        "scope": "Original and gold complete images and one canonical name; QA49216 actual borrowed watcher; mandatory CIP blocker, global first-attack ramp2/return up to2/untap Jokers, actual shield break receipt and each-turn once per source incarnation, decline/independent sources/reentry/copy/ignore/Genmu. Full native paid hand creature execution normal/evolution/BAD2/3/4/JOE/GGG/GZero/HyperEnergy/MugenCrime, manual mana, AES, encrypted service and physical printing UID. Existing BAD2/4 coefficients corrected without card-definition changes; existing images/reprint text coefficient audit is scoped, unrelated rulings are not claimed reproduced."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11690,
+        "addedNames": 214,
+        "remaining": 159,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2628,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 335,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      },
+      "sourceSha256": {
+        "dist/engine.js": "f18287f93259a50a36c3614a0cf594318798349e1174e6e5a351873a19751a70",
+        "dist/six-photo-rules.js": "e610d0b8c64c6e07a7d8ba8fca72245eead1cc944e1d9c4708c0b31c51dfcaf1",
+        "dist/bolshack-rules.js": "b9d6a4f1cfcda5a99a4468454d0cbe3b568c60338f0d844709a3ee1c8ca63dc6",
+        "tests/standard2628-effects.test.mjs": "936fed893f81b2fd6e5b1bf2b9f3451a95dff79179ccde374aa3217fd3cbd0c7"
+      },
+      "relatedCoverageEvidence": {
+        "phase": 2628,
+        "distinctPassed": 77,
+        "inputs": [
+          {
+            "name": "related-2628-final",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=paid|Paid|manual|evol|Mugen|mugen|BAD|B・A・D|variant|physical|spell|borrow",
+              "--test-skip-pattern=CPU|forty|ranking|No01|No07",
+              "tests/standard2000-effects.test.mjs",
+              "tests/standard1663-effects.test.mjs",
+              "tests/standard2328-effects.test.mjs",
+              "tests/standard175-effects.test.mjs",
+              "tests/standard1547-effects.test.mjs",
+              "tests/standard1370-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 12.388,
+            "log": "tmp/duema-target-10000/related-2628-final.log",
+            "logSha256": "f7484729a93f4999c13a8e868b8e094f55705d606485704c080fa38274abb3ce",
+            "passedCases": [
+              "the complete official spell, mana, race, art, G Strike and attack chance use one canonical ID",
+              "QA49222: Zaka borrowed by a spell cannot choose Garu, but applies minus infinity to an eligible creature",
+              "QA49218: the original Dangerous Dragon is another creature for the spell and may be untapped",
+              "resolution conditions are retained and an unavailable effect still remains a borrowable ability",
+              "QA49221: Genmu does not remove the printed attack ability from the borrowing menu",
+              "borrowing never declares an attack, taps the source, or starts another creature’s attack watcher",
+              "saving the ability menu and its target selection preserves exact next states and all physical cards",
+              "an Aoharu-group attack may cast the real spell for free and restores that attack after the borrowed ability",
+              "G Strike from the real spell still sees the actual attacking creature",
+              "a borrowed attack-end effect does not attach to another creature’s real attack",
+              "the spell’s cost eight replaces the original cost five in The Land’s self reference",
+              "dmrp03-008 normal paid play may decline evolution and retains all physical cards after JSON",
+              "dmrp04s-029 normal paid play may decline evolution and retains all physical cards after JSON",
+              "dmrp03-015 normal paid play may decline evolution and retains all physical cards after JSON",
+              "dmrp04s-040 normal paid play may decline evolution and retains all physical cards after JSON",
+              "dmrp03-s02 normal paid play may decline evolution and retains all physical cards after JSON",
+              "Gearstar BAD pays five and its own P protection can prevent BAD destruction false",
+              "Gearstar BAD pays five and its own P protection can prevent BAD destruction true",
+              "NEO BAD may evolve on a fire creature, preserves its physical base and spends exactly five",
+              "NEO BAD can cancel before spending any mana or scheduling destruction and cannot bypass no-cost-reduction",
+              "Paid entry and printed mana retain the actual card and original payment 0,dmr06-035",
+              "Paid entry and printed mana retain the actual card and original payment 0,dm23bd4-009",
+              "Paid entry and printed mana retain the actual card and original payment 0,dmc51-005",
+              "Paid entry and printed mana retain the actual card and original payment 1,dmr06-035",
+              "Paid entry and printed mana retain the actual card and original payment 1,dm23bd4-009",
+              "Paid entry and printed mana retain the actual card and original payment 1,dmc51-005",
+              "Six Rapias retain the one mana floor and manual selection pays exactly the reduced cost 0",
+              "Six Rapias retain the one mana floor and manual selection pays exactly the reduced cost 1",
+              "Zero-power Rapia uses its destruction replacement once, then recovers from mana without a lost physical card 0",
+              "Zero-power Rapia uses its destruction replacement once, then recovers from mana without a lost physical card 1",
+              "cost reduction bans disable BAD without hiding ordinary summons and non-hand cards do not offer BAD",
+              "delayed BAD destruction follows evolution and still happens if Genmu enters later",
+              "existing BAD alternatives do not duplicate and the old BAD3 remains three mana cheaper",
+              "DEADLUNA paidEIGHT EXlifeBEFOREbody TBREAK andphysicalshieldREPLACEMENT 0",
+              "DEADLUNA paidEIGHT EXlifeBEFOREbody TBREAK andphysicalshieldREPLACEMENT 1",
+              "DEADLUNA actualATTACKend untapUPTOfiveTHENpaidHANDorGRAVEtwinFACE 0,hand,0",
+              "DEADLUNA actualATTACKend untapUPTOfiveTHENpaidHANDorGRAVEtwinFACE 0,hand,1",
+              "DEADLUNA actualATTACKend untapUPTOfiveTHENpaidHANDorGRAVEtwinFACE 0,grave,0",
+              "DEADLUNA actualATTACKend untapUPTOfiveTHENpaidHANDorGRAVEtwinFACE 0,grave,1",
+              "DEADLUNA actualATTACKend untapUPTOfiveTHENpaidHANDorGRAVEtwinFACE 1,hand,0",
+              "DEADLUNA actualATTACKend untapUPTOfiveTHENpaidHANDorGRAVEtwinFACE 1,hand,1",
+              "DEADLUNA actualATTACKend untapUPTOfiveTHENpaidHANDorGRAVEtwinFACE 1,grave,0",
+              "DEADLUNA actualATTACKend untapUPTOfiveTHENpaidHANDorGRAVEtwinFACE 1,grave,1",
+              "DEADLUNA mayUNTAPzeroandDECLINEpaidUSE 0",
+              "DEADLUNA mayUNTAPzeroandDECLINEpaidUSE 1",
+              "DEADLUNA APULlockedGRAVE neverOFFERSpaidgraveCARD 0",
+              "DEADLUNA APULlockedGRAVE neverOFFERSpaidgraveCARD 1",
+              "ZETTO paidFIVE mandatoryFACEUPshieldPLUS oneUNITandNEXTLIGHTreduction 0",
+              "ZETTO paidFIVE mandatoryFACEUPshieldPLUS oneUNITandNEXTLIGHTreduction 1",
+              "DEADLUNA actualSOURCEbouncedBEFOREattackEND hasNOlateuntapORpaidUSE 0",
+              "DEADLUNA actualSOURCEbouncedBEFOREattackEND hasNOlateuntapORpaidUSE 1",
+              "ARITA publicTOPcastinglowCOSTspell usesSPELLnotCREATUREcost 0",
+              "ARITA publicTOPcastinglowCOSTspell usesSPELLnotCREATUREcost 1",
+              "GreatGenmu paid8 W2 and optional simultaneous mill8 0,false",
+              "GreatGenmu paid8 W2 and optional simultaneous mill8 0,true",
+              "GreatGenmu printed Mugen4 pays4 Dark and taps4 real creatures 0,hand",
+              "GreatGenmu printed Mugen4 pays4 Dark and taps4 real creatures 0,grave",
+              "QA41548 granted grave Mugen3 requires Dark only regardless original creature colors/form 0,dm01-108",
+              "QA41548 granted grave Mugen3 requires Dark only regardless original creature colors/form 0,dm01-080",
+              "QA41548 granted grave Mugen3 requires Dark only regardless original creature colors/form 0,dmr02-054",
+              "QA41548 granted grave Mugen3 requires Dark only regardless original creature colors/form 0,dm22sd1-001",
+              "Granted Mugen3 preserves independent printed Mugen4/1, is grave-only and excludes pure spell/seed p0",
+              "Granted Mugen under Apul still pays3+3 taps but forbidden grave creature stays in grave p0",
+              "Cobalt paid8 WhiteKnight evolution blocker W2, excludes ordinary Light base p0",
+              "Encrypted service granted Nature creature Mugen3 explicitly selects Dark3, preserves native3 tap cost p0",
+              "GreatGenmu paid8 W2 and optional simultaneous mill8 1,false",
+              "GreatGenmu paid8 W2 and optional simultaneous mill8 1,true",
+              "GreatGenmu printed Mugen4 pays4 Dark and taps4 real creatures 1,hand",
+              "GreatGenmu printed Mugen4 pays4 Dark and taps4 real creatures 1,grave",
+              "QA41548 granted grave Mugen3 requires Dark only regardless original creature colors/form 1,dm01-108",
+              "QA41548 granted grave Mugen3 requires Dark only regardless original creature colors/form 1,dm01-080",
+              "QA41548 granted grave Mugen3 requires Dark only regardless original creature colors/form 1,dmr02-054",
+              "QA41548 granted grave Mugen3 requires Dark only regardless original creature colors/form 1,dm22sd1-001",
+              "Granted Mugen3 preserves independent printed Mugen4/1, is grave-only and excludes pure spell/seed p1",
+              "Granted Mugen under Apul still pays3+3 taps but forbidden grave creature stays in grave p1",
+              "Cobalt paid8 WhiteKnight evolution blocker W2, excludes ordinary Light base p1",
+              "Encrypted service granted Nature creature Mugen3 explicitly selects Dark3, preserves native3 tap cost p1"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "the complete official spell, mana, race, art, G Strike and attack chance use one canonical ID",
+            "passed": true
+          },
+          {
+            "name": "QA49222: Zaka borrowed by a spell cannot choose Garu, but applies minus infinity to an eligible creature",
+            "passed": true
+          },
+          {
+            "name": "QA49218: the original Dangerous Dragon is another creature for the spell and may be untapped",
+            "passed": true
+          },
+          {
+            "name": "resolution conditions are retained and an unavailable effect still remains a borrowable ability",
+            "passed": true
+          },
+          {
+            "name": "QA49221: Genmu does not remove the printed attack ability from the borrowing menu",
+            "passed": true
+          },
+          {
+            "name": "borrowing never declares an attack, taps the source, or starts another creature’s attack watcher",
+            "passed": true
+          },
+          {
+            "name": "saving the ability menu and its target selection preserves exact next states and all physical cards",
+            "passed": true
+          },
+          {
+            "name": "an Aoharu-group attack may cast the real spell for free and restores that attack after the borrowed ability",
+            "passed": true
+          },
+          {
+            "name": "G Strike from the real spell still sees the actual attacking creature",
+            "passed": true
+          },
+          {
+            "name": "a borrowed attack-end effect does not attach to another creature’s real attack",
+            "passed": true
+          },
+          {
+            "name": "the spell’s cost eight replaces the original cost five in The Land’s self reference",
+            "passed": true
+          },
+          {
+            "name": "dmrp03-008 normal paid play may decline evolution and retains all physical cards after JSON",
+            "passed": true
+          },
+          {
+            "name": "dmrp04s-029 normal paid play may decline evolution and retains all physical cards after JSON",
+            "passed": true
+          },
+          {
+            "name": "dmrp03-015 normal paid play may decline evolution and retains all physical cards after JSON",
+            "passed": true
+          },
+          {
+            "name": "dmrp04s-040 normal paid play may decline evolution and retains all physical cards after JSON",
+            "passed": true
+          },
+          {
+            "name": "dmrp03-s02 normal paid play may decline evolution and retains all physical cards after JSON",
+            "passed": true
+          },
+          {
+            "name": "Gearstar BAD pays five and its own P protection can prevent BAD destruction false",
+            "passed": true
+          },
+          {
+            "name": "Gearstar BAD pays five and its own P protection can prevent BAD destruction true",
+            "passed": true
+          },
+          {
+            "name": "NEO BAD may evolve on a fire creature, preserves its physical base and spends exactly five",
+            "passed": true
+          },
+          {
+            "name": "NEO BAD can cancel before spending any mana or scheduling destruction and cannot bypass no-cost-reduction",
+            "passed": true
+          },
+          {
+            "name": "Paid entry and printed mana retain the actual card and original payment 0,dmr06-035",
+            "passed": true
+          },
+          {
+            "name": "Paid entry and printed mana retain the actual card and original payment 0,dm23bd4-009",
+            "passed": true
+          },
+          {
+            "name": "Paid entry and printed mana retain the actual card and original payment 0,dmc51-005",
+            "passed": true
+          },
+          {
+            "name": "Paid entry and printed mana retain the actual card and original payment 1,dmr06-035",
+            "passed": true
+          },
+          {
+            "name": "Paid entry and printed mana retain the actual card and original payment 1,dm23bd4-009",
+            "passed": true
+          },
+          {
+            "name": "Paid entry and printed mana retain the actual card and original payment 1,dmc51-005",
+            "passed": true
+          },
+          {
+            "name": "Six Rapias retain the one mana floor and manual selection pays exactly the reduced cost 0",
+            "passed": true
+          },
+          {
+            "name": "Six Rapias retain the one mana floor and manual selection pays exactly the reduced cost 1",
+            "passed": true
+          },
+          {
+            "name": "Zero-power Rapia uses its destruction replacement once, then recovers from mana without a lost physical card 0",
+            "passed": true
+          },
+          {
+            "name": "Zero-power Rapia uses its destruction replacement once, then recovers from mana without a lost physical card 1",
+            "passed": true
+          },
+          {
+            "name": "cost reduction bans disable BAD without hiding ordinary summons and non-hand cards do not offer BAD",
+            "passed": true
+          },
+          {
+            "name": "delayed BAD destruction follows evolution and still happens if Genmu enters later",
+            "passed": true
+          },
+          {
+            "name": "existing BAD alternatives do not duplicate and the old BAD3 remains three mana cheaper",
+            "passed": true
+          },
+          {
+            "name": "DEADLUNA paidEIGHT EXlifeBEFOREbody TBREAK andphysicalshieldREPLACEMENT 0",
+            "passed": true
+          },
+          {
+            "name": "DEADLUNA paidEIGHT EXlifeBEFOREbody TBREAK andphysicalshieldREPLACEMENT 1",
+            "passed": true
+          },
+          {
+            "name": "DEADLUNA actualATTACKend untapUPTOfiveTHENpaidHANDorGRAVEtwinFACE 0,hand,0",
+            "passed": true
+          },
+          {
+            "name": "DEADLUNA actualATTACKend untapUPTOfiveTHENpaidHANDorGRAVEtwinFACE 0,hand,1",
+            "passed": true
+          },
+          {
+            "name": "DEADLUNA actualATTACKend untapUPTOfiveTHENpaidHANDorGRAVEtwinFACE 0,grave,0",
+            "passed": true
+          },
+          {
+            "name": "DEADLUNA actualATTACKend untapUPTOfiveTHENpaidHANDorGRAVEtwinFACE 0,grave,1",
+            "passed": true
+          },
+          {
+            "name": "DEADLUNA actualATTACKend untapUPTOfiveTHENpaidHANDorGRAVEtwinFACE 1,hand,0",
+            "passed": true
+          },
+          {
+            "name": "DEADLUNA actualATTACKend untapUPTOfiveTHENpaidHANDorGRAVEtwinFACE 1,hand,1",
+            "passed": true
+          },
+          {
+            "name": "DEADLUNA actualATTACKend untapUPTOfiveTHENpaidHANDorGRAVEtwinFACE 1,grave,0",
+            "passed": true
+          },
+          {
+            "name": "DEADLUNA actualATTACKend untapUPTOfiveTHENpaidHANDorGRAVEtwinFACE 1,grave,1",
+            "passed": true
+          },
+          {
+            "name": "DEADLUNA mayUNTAPzeroandDECLINEpaidUSE 0",
+            "passed": true
+          },
+          {
+            "name": "DEADLUNA mayUNTAPzeroandDECLINEpaidUSE 1",
+            "passed": true
+          },
+          {
+            "name": "DEADLUNA APULlockedGRAVE neverOFFERSpaidgraveCARD 0",
+            "passed": true
+          },
+          {
+            "name": "DEADLUNA APULlockedGRAVE neverOFFERSpaidgraveCARD 1",
+            "passed": true
+          },
+          {
+            "name": "ZETTO paidFIVE mandatoryFACEUPshieldPLUS oneUNITandNEXTLIGHTreduction 0",
+            "passed": true
+          },
+          {
+            "name": "ZETTO paidFIVE mandatoryFACEUPshieldPLUS oneUNITandNEXTLIGHTreduction 1",
+            "passed": true
+          },
+          {
+            "name": "DEADLUNA actualSOURCEbouncedBEFOREattackEND hasNOlateuntapORpaidUSE 0",
+            "passed": true
+          },
+          {
+            "name": "DEADLUNA actualSOURCEbouncedBEFOREattackEND hasNOlateuntapORpaidUSE 1",
+            "passed": true
+          },
+          {
+            "name": "ARITA publicTOPcastinglowCOSTspell usesSPELLnotCREATUREcost 0",
+            "passed": true
+          },
+          {
+            "name": "ARITA publicTOPcastinglowCOSTspell usesSPELLnotCREATUREcost 1",
+            "passed": true
+          },
+          {
+            "name": "GreatGenmu paid8 W2 and optional simultaneous mill8 0,false",
+            "passed": true
+          },
+          {
+            "name": "GreatGenmu paid8 W2 and optional simultaneous mill8 0,true",
+            "passed": true
+          },
+          {
+            "name": "GreatGenmu printed Mugen4 pays4 Dark and taps4 real creatures 0,hand",
+            "passed": true
+          },
+          {
+            "name": "GreatGenmu printed Mugen4 pays4 Dark and taps4 real creatures 0,grave",
+            "passed": true
+          },
+          {
+            "name": "QA41548 granted grave Mugen3 requires Dark only regardless original creature colors/form 0,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "QA41548 granted grave Mugen3 requires Dark only regardless original creature colors/form 0,dm01-080",
+            "passed": true
+          },
+          {
+            "name": "QA41548 granted grave Mugen3 requires Dark only regardless original creature colors/form 0,dmr02-054",
+            "passed": true
+          },
+          {
+            "name": "QA41548 granted grave Mugen3 requires Dark only regardless original creature colors/form 0,dm22sd1-001",
+            "passed": true
+          },
+          {
+            "name": "Granted Mugen3 preserves independent printed Mugen4/1, is grave-only and excludes pure spell/seed p0",
+            "passed": true
+          },
+          {
+            "name": "Granted Mugen under Apul still pays3+3 taps but forbidden grave creature stays in grave p0",
+            "passed": true
+          },
+          {
+            "name": "Cobalt paid8 WhiteKnight evolution blocker W2, excludes ordinary Light base p0",
+            "passed": true
+          },
+          {
+            "name": "Encrypted service granted Nature creature Mugen3 explicitly selects Dark3, preserves native3 tap cost p0",
+            "passed": true
+          },
+          {
+            "name": "GreatGenmu paid8 W2 and optional simultaneous mill8 1,false",
+            "passed": true
+          },
+          {
+            "name": "GreatGenmu paid8 W2 and optional simultaneous mill8 1,true",
+            "passed": true
+          },
+          {
+            "name": "GreatGenmu printed Mugen4 pays4 Dark and taps4 real creatures 1,hand",
+            "passed": true
+          },
+          {
+            "name": "GreatGenmu printed Mugen4 pays4 Dark and taps4 real creatures 1,grave",
+            "passed": true
+          },
+          {
+            "name": "QA41548 granted grave Mugen3 requires Dark only regardless original creature colors/form 1,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "QA41548 granted grave Mugen3 requires Dark only regardless original creature colors/form 1,dm01-080",
+            "passed": true
+          },
+          {
+            "name": "QA41548 granted grave Mugen3 requires Dark only regardless original creature colors/form 1,dmr02-054",
+            "passed": true
+          },
+          {
+            "name": "QA41548 granted grave Mugen3 requires Dark only regardless original creature colors/form 1,dm22sd1-001",
+            "passed": true
+          },
+          {
+            "name": "Granted Mugen3 preserves independent printed Mugen4/1, is grave-only and excludes pure spell/seed p1",
+            "passed": true
+          },
+          {
+            "name": "Granted Mugen under Apul still pays3+3 taps but forbidden grave creature stays in grave p1",
+            "passed": true
+          },
+          {
+            "name": "Cobalt paid8 WhiteKnight evolution blocker W2, excludes ordinary Light base p1",
+            "passed": true
+          },
+          {
+            "name": "Encrypted service granted Nature creature Mugen3 explicitly selects Dark3, preserves native3 tap cost p1",
+            "passed": true
+          }
+        ],
+        "scope": "Native scoped battle-start/power/resolution and existing dragon release, above placement/evolution identity and copied forms. Exclude CPU/forty/ranking/No01/No07; no full or old unchanged long execution."
+      },
+      "ruleEvidence": {
+        "QA49216": "Actual Aoharu borrowed first-attack watcher reproduced in focused final74; new attack declaration not required.",
+        "BADD2/3/4": "research-dmrp04m-016.json original3 images reviewed, eight full print texts checked for printed coefficient only; unrelated QA45547/45592 not claimed reproduced."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2627,
-    "nextPhase": 2628,
+    "lastVerifiedPhase": 2628,
+    "nextPhase": 2629,
     "workInProgress": null,
     "nextCandidates": [
-      "dm24ex2-016",
       "dmex18-051",
       "dm24rp4-026",
       "dmrp22-5A",
@@ -835570,12 +836761,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2627,
-      "baseline": "47032ae6242df205086190a031a2d127e52e81e2",
-      "supportedNames": 11689,
-      "artifact": "tools/target10000-registration-checkpoint-2627.json",
-      "checkedAt": "2026-12-04T18:44:20.290Z",
-      "localCommit": "a3a87ae1fea668debe36b36540115ad86c8f6b4b"
+      "phase": 2628,
+      "baseline": "3c2444331495778e3bcc4aeb29c5eb438ac3b23c",
+      "supportedNames": 11690,
+      "artifact": "tools/target10000-registration-checkpoint-2628.json",
+      "checkedAt": "2026-12-04T19:28:16.521Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -838694,8 +839884,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11689,
-      "remaining": 160,
+      "currentNames": 11690,
+      "remaining": 159,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -838704,8 +839894,8 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2627,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2627.json",
+      "lastPhase": 2628,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2628.json",
       "nextCandidates": [
         "dmex18-051",
         "dm24rp4-026",
@@ -838713,11 +839903,11 @@
         "dm24rp1-S08"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "a3a87ae1fea668debe36b36540115ad86c8f6b4b",
-      "lastVerifiedCommit": "a3a87ae1fea668debe36b36540115ad86c8f6b4b",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11689 plus known pending 156 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11690 plus known pending 155 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -838728,25 +839918,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 213,
-      "knownPendingNames": 156,
+      "addedNames": 214,
+      "knownPendingNames": 155,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11687,
-        "addedNames": 211,
-        "remaining": 162,
+        "currentNames": 11689,
+        "addedNames": 213,
+        "remaining": 160,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2626,
-        "lastVerifiedCodeCommit": "05ae82d739726cb9e3feae3c555f604fb831f230",
+        "lastVerifiedPhase": 2627,
+        "lastVerifiedCodeCommit": "a3a87ae1fea668debe36b36540115ad86c8f6b4b",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 332,
+          "addedNames": 334,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -871115,7 +872305,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2627,
+      "phase": 2628,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -871653,8 +872843,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11689,
-      "remaining": 160,
+      "currentNames": 11690,
+      "remaining": 159,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -871663,8 +872853,8 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2627,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2627.json",
+      "lastPhase": 2628,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2628.json",
       "nextCandidates": [
         "dmex18-051",
         "dm24rp4-026",
@@ -871672,11 +872862,11 @@
         "dm24rp1-S08"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "a3a87ae1fea668debe36b36540115ad86c8f6b4b",
-      "lastVerifiedCommit": "a3a87ae1fea668debe36b36540115ad86c8f6b4b",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11689 plus known pending 156 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11690 plus known pending 155 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -871687,25 +872877,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 334,
-      "knownPendingNames": 156,
+      "addedNames": 335,
+      "knownPendingNames": 155,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11689,
-        "addedNames": 213,
-        "remaining": 160,
+        "currentNames": 11690,
+        "addedNames": 214,
+        "remaining": 159,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2627,
-        "lastVerifiedCodeCommit": "a3a87ae1fea668debe36b36540115ad86c8f6b4b",
+        "lastVerifiedPhase": 2628,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 334,
+          "addedNames": 335,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -872544,17 +873734,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11689,
-      "addedNames": 213,
-      "remaining": 160,
+      "currentNames": 11690,
+      "addedNames": 214,
+      "remaining": 159,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2627,
-      "lastVerifiedCodeCommit": "a3a87ae1fea668debe36b36540115ad86c8f6b4b",
+      "lastVerifiedPhase": 2628,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 334,
+        "addedNames": 335,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -924600,10 +925790,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2627,
+    "phase": 2628,
     "threshold": 11849,
-    "supportedNames": 11689,
-    "pendingNames": 156,
+    "supportedNames": 11690,
+    "pendingNames": 155,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -924612,7 +925802,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2627.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2628.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

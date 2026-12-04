@@ -396343,20 +396343,72 @@
       },
       "supportBatch": "phase-2627",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24ex2-016",
+      "name": "勝熱夢双 モモキング",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7000,
+      "race": "ジョーカーズ/ヒーロー・ドラゴン/レクスターズ",
+      "text": "W・ブレイカー\nこのクリーチャーが出た時、相手の「ブロッカー」を持つクリーチャーを１体選び、破壊する。\n各ターン、はじめて自分のクリーチャーが攻撃する時、自分の山札の上から２枚をマナゾーンに置き、カードを２枚まで、自分のマナゾーンから手札に戻し、その後、自分のマナゾーンにあるジョーカーズをすべてアンタップする。\n各ターンに一度、自分のクリーチャーの攻撃の終わりに、そのクリーチャーがその攻撃中にシールドをブレイクしていれば、クリーチャーを１体、自分の手札から召喚してもよい。（コストは支払う）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex2-016",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "blocker": true
+          }
+        }
+      ],
+      "g252AttackWatch": {
+        "who": "self",
+        "first": true,
+        "defs": [
+          {
+            "op": "Ramp",
+            "n": 2
+          },
+          {
+            "op": "Select",
+            "origin": "mana",
+            "to": "hand",
+            "n": 2,
+            "optional": true
+          },
+          {
+            "op": "UntapMana",
+            "filter": {
+              "anyFaceRace": "ジョーカーズ"
+            }
+          }
+        ]
+      },
+      "g2628AfterBreakSummon": true,
+      "supportBatch": "phase-2628",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2627,
-    "checkedAt": "2026-12-04T18:36:58.852Z",
-    "baseCount": 11687,
-    "newEffectCards": 2,
+    "phase": 2628,
+    "checkedAt": "2026-12-04T18:50:53.360Z",
+    "baseCount": 11689,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11689,
+    "totalCount": 11690,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/rulechange/316653/",
-      "https://dm.takaratomy.co.jp/rule/qa/47468/",
-      "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
+      "https://dm.takaratomy.co.jp/rule/qa/49216/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -438779,6 +438831,23 @@
         "totalCount": 11687,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2627,
+        "checkedAt": "2026-12-04T18:36:58.852Z",
+        "baseCount": 11687,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11689,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/rulechange/316653/",
+          "https://dm.takaratomy.co.jp/rule/qa/47468/",
+          "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

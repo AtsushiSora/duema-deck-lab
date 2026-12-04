@@ -3392,6 +3392,7 @@ export function createSixPhotoRules(api){
   }
   break;
  }
+ case'g34_MomoPaid2628':{if(used(s,'g2628MomoUsed',t))break;const rows=api.paidHandSummons2628(s,t.p);if(rows.length)choice(s,t,'手札から召喚するクリーチャーと使い方を選ぶ',[...rows.map(a=>opt(a.label,{play:a},10+(a.cost||0),a.cardId)),skip()]);break;}
  case'g34_DragonEvolution2627':api.dragonEvolution2627(s,t.p,{uid:t.uid,incarnation:t.incarnation||0});break;
  case'g34_PaidChoice2000':{
   const rows=['hand','grave'].flatMap(origin=>api.canMoveZone(s,t.p,origin)?own[origin].flatMap(y=>faces(api.zoneCard(s,t.p,y,origin)).flatMap((c,face)=>{
@@ -15570,6 +15571,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_Latrie1976':if(v===true)put(s,{...t,op:'g34_LatrieChoose1976',selected:[]});break;
  case'g34_LatrieChoose1976':put(s,{...t,groups:t.groups.slice(1),selected:[...(t.selected||[]),v]});break;
+ case'g34_MomoPaid2628':if(v?.play&&!used(s,'g2628MomoUsed',t)){mark(s,'g2628MomoUsed',t);api.executePaidHand2628(s,t.p,v.play);}break;
  case'g34_PaidChoice2000':{
   const y=v&&own[v.origin]?.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial),c=y&&faces(card(y))[v.face||0];
   if(v?.vivid&&(!y||v.origin!=='hand'||!c.g1335VividDraw||!api.vividRevealed1335(s,t.p,y)))break;
@@ -18517,6 +18519,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    queue(s,t.p,x,[{op:'HellReikon1271',repeat:true}]);
  },
  attackEnd(s,a,x){
+  if(a.g1075BrokeShield)for(const source of creatures(s,a.player))if(!source.sealed&&!source.faceDown&&effective(source,s).g2628AfterBreakSummon&&!used(s,'g2628MomoUsed',source))queue(s,a.player,source,[{op:'MomoPaid2628'}]);
   for(const r of a.g2361Ultima||[])if(r.broken)api.enqueue(s,r.p,{source:r.source,effect:'extended',task:task('g34_ResolveDelay537',r.p,r.source,{uid:r.uid,incarnation:r.incarnation,defs:[{op:'UltimaEnd2361',n:r.broken,...(r.lastPower===undefined?{}:{lastPower:r.lastPower})}]})});
   if(a.g1812BrokenShields>0)for(const watcher of creatures(s,a.player))
    if(!watcher.sealed&&!watcher.faceDown&&effective(watcher,s).g2251Vaiker)queue(s,a.player,watcher,[{op:'AuraGr1353'}]);
