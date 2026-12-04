@@ -1246,7 +1246,7 @@ export function createSixPhotoRules(api){
     if(watch.g2380SecondFire&&(!colors(effective(attacker,s,true)).includes('火')||(s.g481Attackers?.turn===s.turn?s.g481Attackers.events.filter(e=>e.p===p&&e.g1699Colors?.includes('火')).length:0)!==1))continue;
     if((watch.who==='both'||(watch.who==='self'?owner===p:owner!==p))&&!(x.uid===attacker.uid&&(watch.other||api.selfStopped(s,p)))&&(!watch.first||first||number===2&&String(card(x).text||'').includes('アバレチェーン')&&creatures(s,owner).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g2196AbareTwo))&&(!watch.g2109FirstOverall||s.g481Attackers?.turn!==s.turn||!s.g481Attackers.events.length)&&(!watch.g768AttackNumber||watch.g768AttackNumber===number)&&(!watch.g764FirstCostSix||firstCostSix)&&(!watch.g1222FirstDragon||firstDragon)&&(!watch.g1236FirstAbyss||firstAbyss)&&(!watch.entryTurn||attacker.entered===s.turn)&&(!watch.playerAttack||s.attack?.target==='player')&&(!watch.g799FirstPlayer||firstPlayer)&&(!watch.defs.some(d=>d.g747Once)||!parottaUsed747(s,x))&&!used792(s,x,watch.defs[0])&&matches(s,p,attacker,watch.filter)){
      if(watch.defs.some(d=>d.g1197Attacker)&&s.attack)s.attack.g1197Watched=true;
-     if(watch.g2476AttackerOwner)queue(s,owner,x,watch.defs.map(d=>d.op==='SapphireDraw2476'?{...d,attackerOwner:attacker.cardOwner??p}:d));else if(watch.g2021AttackerOwner)queue(s,attacker.cardOwner??p,x,watch.defs);else if(watch.g399Attacker)send(s,owner,x,'Sequence',{defs:watch.defs,g399Attacker:{uid:attacker.uid,incarnation:attacker.incarnation||0,...(watch.g677Layers?{refs:api.allLayers(attacker).map(key)}:{}),...(watch.defs.some(d=>d.op==='AttackDeploy409'||d.op==='AttackHandDeploy798'||d.op==='AttackGraveDeploy1652'||d.op==='BalsMill2310'||d.op==='CaeriExtra2509')?{cost:cost(effective(attacker,s))===Infinity?'∞':cost(effective(attacker,s))}: {})}});else if(watch.g1838CaptureLayers)send(s,owner,x,'Sequence',{defs:watch.defs,lastKnownCount:api.allLayers(x).length});else queue(s,owner,x,watch.defs);}
+     if(watch.g2476AttackerOwner)queue(s,owner,x,watch.defs.map(d=>d.op==='SapphireDraw2476'?{...d,attackerOwner:attacker.cardOwner??p}:d));else if(watch.g2021AttackerOwner)queue(s,attacker.cardOwner??p,x,watch.defs);else if(watch.g399Attacker)send(s,owner,x,'Sequence',{defs:watch.defs,g399Attacker:{uid:attacker.uid,incarnation:attacker.incarnation||0,...(watch.g677Layers?{refs:api.allLayers(attacker).map(key)}:{}),...(watch.defs.some(d=>d.op==='AttackDeploy409'||d.op==='AttackHandDeploy798'||d.op==='AttackGraveDeploy1652'||d.op==='BalsMill2310'||d.op==='CaeriExtra2509'||d.op==='JingiDeploy2569')?{cost:cost(effective(attacker,s))===Infinity?'∞':cost(effective(attacker,s))}: {})}});else if(watch.g1838CaptureLayers)send(s,owner,x,'Sequence',{defs:watch.defs,lastKnownCount:api.allLayers(x).length});else queue(s,owner,x,watch.defs);}
    }
   }
  }
@@ -3356,6 +3356,22 @@ export function createSixPhotoRules(api){
   if(s.g481Attackers?.turn!==s.turn||!s.g481Attackers.events.some(e=>e.refs.includes(ref)))break;
   const rows=[0,1].flatMap(player=>s.players[player].battle.filter(x=>api.allLayers(x).some(y=>key(y)===ref)).map(x=>({player,uid:x.uid,to:'grave',destroy:true,controller:t.controller??t.p})));
   if(rows.length)move(s,rows);break;
+ }
+ case'g34_RomanoLook2569':
+  if(own.deck.length>=3)start(s,t,[{op:'Offer',title:'山札の上3枚を見て、1枚を墓地、残りをマナに置く？',defs:[{op:'Look',n:3,stages:[{n:1,to:'grave',filter:{}}],rest:'mana',restTapMulticolor:true}]}]);
+  break;
+ case'g34_RomanoDeploy2569':
+  start(s,t,[{op:'Select',zones:['mana','grave'],n:2,optional:true,deploy:true,
+   g2007OriginSlots:true,g1991FutureEvolution:true,g550CostBudget:own.mana.length,filter:{creature:true},
+   title:'マナ枚数以下の合計コストで、マナと墓地からクリーチャーを1体ずつまで出す'}]);break;
+ case'g34_JingiDeploy2569':{
+  if(used792(s,t,t))break;
+  const ref=t.g399Attacker,host=ref&&s.players.flatMap(p=>p.battle).find(x=>api.allLayers(x).some(y=>y.uid===ref.uid&&(y.incarnation||0)===ref.incarnation));
+  const n=host?cost(effective(host,s)):ref?.cost==='∞'?Infinity:ref?.cost;
+  if(n!==undefined)start(s,t,[{op:'Select',origin:'mana',n:1,optional:true,deploy:true,
+   g792Once:t.g792Once,filter:{creature:true,belowCost:n===Infinity?'∞':n},
+   title:'攻撃中のクリーチャーよりコストが小さいクリーチャーをマナから出す？'}]);
+  break;
  }
  // Shuffle only selected cards that actually arrived in this exact deck visit.
  case'g34_ShuffleBottom2568':
