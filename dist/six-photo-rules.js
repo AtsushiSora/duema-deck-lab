@@ -16552,7 +16552,7 @@ const grave=s.players[p].grave.flatMap(x=>{
      g2317Ref:{owner:p,uid:inst.uid,serial:(inst.zoneSerial||0)+1},g2478CastFace:face,castLabel:effective(x,s).name}]});
   // Capture the cast before it resolves, and require its first physical grave arrival.
   if(inst&&origin==='hand'&&owner===p)for(const x of creatures(s,p)){
-   if(x.sealed||!card(x).g1245HandSpellRecast&&!card(x).g1250RecastSacrifice)continue;
+   if(x.sealed||!card(x).g1245HandSpellRecast&&!card(x).g1250RecastSacrifice&&!card(x).hyper?.g1245HandSpellRecast)continue;
    const watcher=effective(x,s);
    if((watcher.g1245HandSpellRecast||watcher.g1250RecastSacrifice)&&(!watcher.g2205Mana7||manaCondition267(s,p,{color:'水',n:7})))
     send(s,p,x,'RecastHandSpell1245',{target:inst.uid,serial:(inst.zoneSerial||0)+1,face,...(watcher.g2205Mana7?{g2205Mana7:true}:{}),

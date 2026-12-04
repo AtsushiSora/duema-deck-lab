@@ -196540,5 +196540,263 @@
       },
       "spellFrontName": "トワイライトMk.1 Type ホーガン"
     }
+  },
+  "dm23ex2-024": {
+    "phase": 2584,
+    "faces": [
+      {
+        "name": "頂上連結 サックーヴ・ヴァッサークァ7th",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "シンパシー：自分のシールドゾーンにある表向きのカード（自分のシールドゾーンにある表向きのカード１枚につき、このクリーチャーの召喚コストを１少なくする。ただしコストは０以下にならない）\nEXライフ\nW・ブレイカー\nこのクリーチャーが攻撃する時、カードを１枚引いてもよい。その後、裁きの紋章を１枚、自分の手札からコストを支払わずに唱えてもよい。\nこのクリーチャーの「EXライフ」シールドが自分のシールドゾーンを離れた時、相手のクリーチャーを１体選び、タップする。次の相手のターンのはじめに、そのクリーチャーはアンタップしない。",
+        "race": "ディスペクター/マスター・ドラゴン/メタリカ",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g211Sympathy": {
+        "zone": "shields",
+        "amount": 1,
+        "minimum": 1
+      },
+      "exLife": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Draw",
+          "n": 1,
+          "optional": true
+        },
+        {
+          "op": "Execute",
+          "origin": "hand",
+          "spellOnly": true,
+          "g1324ExecuteRace": "裁きの紋章",
+          "optional": true
+        }
+      ],
+      "g1133ExLifeLeft": [
+        {
+          "op": "Target",
+          "tap": true,
+          "lock": true,
+          "g210TapLock": true
+        }
+      ]
+    }
+  },
+  "dm24rp2-S04": {
+    "phase": 2584,
+    "faces": [
+      {
+        "name": "文藍月 Drache der'Zen",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ブロッカーブロッカー\nW・ブレイカー\nこのクリーチャーが攻撃する時、水のコスト５以下の呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）",
+        "race": "マジック・コマンド・ドラゴン/超化獣",
+        "powerText": "6000",
+        "missingFields": []
+      },
+      {
+        "name": "文藍月 Drache der'Zen",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ブロッカーブロッカー\nW・ブレイカー\nこのクリーチャーが攻撃する時、水のコスト５以下の呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n自分の手札から呪文を唱えた時、その呪文を自分の墓地からもう一度、コストを支払わずに唱えてもよい。",
+        "race": "マジック・コマンド・ドラゴン/超化獣",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 2,
+      "hyperTap": true,
+      "g34Attack": [
+        {
+          "op": "Execute",
+          "origin": "hand",
+          "spellOnly": true,
+          "max": 5,
+          "g556SpellColor": "水",
+          "optional": true
+        }
+      ],
+      "hyper": {
+        "power": 11000,
+        "g1245HandSpellRecast": true
+      }
+    }
+  },
+  "dm24ex3-rp2Sec03": {
+    "phase": 2584,
+    "faces": [
+      {
+        "name": "文藍月 Drache der'Zen",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ブロッカーブロッカー\nW・ブレイカー\nこのクリーチャーが攻撃する時、水のコスト５以下の呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）",
+        "race": "マジック・コマンド・ドラゴン/超化獣",
+        "powerText": "6000",
+        "missingFields": []
+      },
+      {
+        "name": "文藍月 Drache der'Zen",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ブロッカーブロッカー\nW・ブレイカー\nこのクリーチャーが攻撃する時、水のコスト５以下の呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n自分の手札から呪文を唱えた時、その呪文を自分の墓地からもう一度、コストを支払わずに唱えてもよい。",
+        "race": "マジック・コマンド・ドラゴン/超化獣",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 2,
+      "hyperTap": true,
+      "g34Attack": [
+        {
+          "op": "Execute",
+          "origin": "hand",
+          "spellOnly": true,
+          "max": 5,
+          "g556SpellColor": "水",
+          "optional": true
+        }
+      ],
+      "hyper": {
+        "power": 11000,
+        "g1245HandSpellRecast": true
+      }
+    }
+  },
+  "dm24rp2-Sec03": {
+    "phase": 2584,
+    "faces": [
+      {
+        "name": "文藍月 Drache der'Zen",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ブロッカーブロッカー\nW・ブレイカー\nこのクリーチャーが攻撃する時、水のコスト５以下の呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）",
+        "race": "マジック・コマンド・ドラゴン/超化獣",
+        "powerText": "6000",
+        "missingFields": []
+      },
+      {
+        "name": "文藍月 Drache der'Zen",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ブロッカーブロッカー\nW・ブレイカー\nこのクリーチャーが攻撃する時、水のコスト５以下の呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n自分の手札から呪文を唱えた時、その呪文を自分の墓地からもう一度、コストを支払わずに唱えてもよい。",
+        "race": "マジック・コマンド・ドラゴン/超化獣",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 2,
+      "hyperTap": true,
+      "g34Attack": [
+        {
+          "op": "Execute",
+          "origin": "hand",
+          "spellOnly": true,
+          "max": 5,
+          "g556SpellColor": "水",
+          "optional": true
+        }
+      ],
+      "hyper": {
+        "power": 11000,
+        "g1245HandSpellRecast": true
+      }
+    }
+  },
+  "dm24ex3-rp2S04": {
+    "phase": 2584,
+    "faces": [
+      {
+        "name": "文藍月 Drache der'Zen",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ブロッカーブロッカー\nW・ブレイカー\nこのクリーチャーが攻撃する時、水のコスト５以下の呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）",
+        "race": "マジック・コマンド・ドラゴン/超化獣",
+        "powerText": "6000",
+        "missingFields": []
+      },
+      {
+        "name": "文藍月 Drache der'Zen",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ブロッカーブロッカー\nW・ブレイカー\nこのクリーチャーが攻撃する時、水のコスト５以下の呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。\nハイパー化：自分の他のクリーチャーを１体タップする。（自分のメインステップ中に、ハイパーモードを解放できる。ハイパーモードは次の自分のターンのはじめまで続く）\n自分の手札から呪文を唱えた時、その呪文を自分の墓地からもう一度、コストを支払わずに唱えてもよい。",
+        "race": "マジック・コマンド・ドラゴン/超化獣",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 2,
+      "hyperTap": true,
+      "g34Attack": [
+        {
+          "op": "Execute",
+          "origin": "hand",
+          "spellOnly": true,
+          "max": 5,
+          "g556SpellColor": "水",
+          "optional": true
+        }
+      ],
+      "hyper": {
+        "power": 11000,
+        "g1245HandSpellRecast": true
+      }
+    }
   }
 }
