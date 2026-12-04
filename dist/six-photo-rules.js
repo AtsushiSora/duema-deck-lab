@@ -504,6 +504,7 @@ export function createSixPhotoRules(api){
   const parts=x.godLinks?.length?[x,...x.godLinks].map(y=>creatureFaceName(card(y.cardId))):[creatureFaceName(identity)];
   return [...parts,...(identity.additionalNames||[])].map(exactName);
  };
+ const noKatsu2618=(s,p)=>!creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&battleNames676(s,x).includes(exactName('熱血武闘 カツキング')));
  const rupiaCount2529=(s,p,excludeUid)=>creatures(s,p).filter(x=>x.uid!==excludeUid&&!x.sealed&&!x.faceDown&&battleNames676(s,x).some(name=>name.includes('ルピア'))).length;
  const attackNames1081=(s,x)=>battleNames676(s,x);
  function chainMatches838(s,rows,chosen){
@@ -5508,6 +5509,13 @@ export function createSixPhotoRules(api){
    defs:[{op:origin==='mana'?'SelfManaDeploy975':'SelfGraveRevive644',serial:t.serial}]
   }]);
   break;
+ }
+ case'g34_KatsuGrave2618':{
+  const y=own.grave.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
+  if(!y||!noKatsu2618(s,t.p)||!own.hand.length||!creatures(s,t.p).some(x=>!x.sealed&&!x.faceDown&&race(effective(x,s),'アウトレイジ')))break;
+  choice(s,t,'手札1枚を捨て、アウトレイジ1体を破壊してカツキングを墓地から出す？',[
+   ...own.hand.map(x=>opt(card(x).name,{uid:x.uid,serial:x.zoneSerial||0},15-cost(card(x)),x.cardId)),skip()
+  ]);break;
  }
  case'g34_GraveStart1899':{
   const y=own.grave.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial),rule=y&&card(y).g1899GraveStart;
@@ -14274,6 +14282,13 @@ export function createSixPhotoRules(api){
   }
   start(s,t,t.defs);
  }break;
+ case'g34_KatsuGrave2618':{
+  const source=own.grave.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial),y=v&&own.hand.find(y=>y.uid===v.uid&&(y.zoneSerial||0)===v.serial);
+  if(!source||!y||!noKatsu2618(s,t.p))break;
+  api.discardSelected(s,t.p,[y.uid],t.source,t.p,null,{...t,op:'g34_SacrificeAlly413',mandatory:true,filter:{creature:true,race:'アウトレイジ'},
+   defs:[{op:'SelfGraveRevive644',serial:t.serial}]});
+  break;
+ }
  case'g34_GraveRecoverOffer1011':
   if(v)start(s,{...t,p:1-t.p},[t.recovery]);
   else start(s,t,[{op:'Draw',n:2}]);
@@ -16018,6 +16033,7 @@ export function createSixPhotoRules(api){
 const grave=s.players[p].grave.flatMap(x=>{
   const c=card(x),colors=c.g754GraveStartColors;
   if(x.faceDown)return [];
+  if(c.g2618Katsu&&noKatsu2618(s,p))return [{uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_KatsuGrave2618',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,serial:x.zoneSerial||0})}];
   if(c.g2409CobraGraveStart)return [{uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_CobraStart2409',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,serial:x.zoneSerial||0})}];
   if(c.g1899GraveStart&&ownCondition(s,p,c.g1899GraveStart.condition,x.uid,x.incarnation||0))return [{uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_GraveStart1899',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,serial:x.zoneSerial||0})}];
   if(c.g1628GraveStartShield){
@@ -16387,7 +16403,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    !refs.includes(l.except)&&api.allLayers(x).some(y=>l.refs.includes(key(y))))).map(x=>x.uid).concat(special);
  },
  readyVictims2417,readyScore2417,
- attackableUntapped:(s,x,attacker,unit)=>!!attacker.g2417UntappedRaces?.some(r=>race(effective(x,s),r))||unit&&readyGranted2417(s,unit)&&!api.isEvolution(x)||attacker.g926AttackCrossed&&crossedCount728(s,x)>0||
+ attackableUntapped:(s,x,attacker,unit)=>attacker.g2618UntappedMin!==undefined&&currentPower506(s,x)>=attacker.g2618UntappedMin||!!attacker.g2417UntappedRaces?.some(r=>race(effective(x,s),r))||unit&&readyGranted2417(s,unit)&&!api.isEvolution(x)||attacker.g926AttackCrossed&&crossedCount728(s,x)>0||
   s.players.some(owner=>owner.battle.some(y=>!y.sealed&&card(y).g925MulticolorAttackable&&
   effective(y,s).g925MulticolorAttackable))&&colors(effective(x,s)).length>1||
   (s.extLimits||[]).some(l=>l.kind==='g924AttackableUntapped'&&l.turn===s.turn&&
