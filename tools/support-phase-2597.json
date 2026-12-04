@@ -1,0 +1,209 @@
+{
+  "phase": 2597,
+  "baseline": "a76fcb22d2b620889d0c488ac2cfa50f87391240",
+  "checkedAt": "2026-12-04T09:53:42.656Z",
+  "baseCount": 11649,
+  "target": 11849,
+  "description": "EarthquakeFireThunderFather: opponent two-mana alternative before caster destruction choice, nativeODrive and physical grave-result counting across replacements",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35587/",
+    "https://dm.takaratomy.co.jp/rule/qa/41168/"
+  ],
+  "cards": [
+    {
+      "id": "dm26-029",
+      "name": "地震と火事の雷親父",
+      "canonicalId": "dm26-029",
+      "printId": "dm26-029",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26-029",
+      "faces": [
+        {
+          "name": "地震と火事の雷親父",
+          "typeText": "呪文",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n相手は、自分自身のマナゾーンからカードを２枚選んで墓地に置いてもよい。相手がそうしなければ、バトルゾーンにある相手のクリーチャーを１体破壊する。\nO・ドライブ - 闇x１ と火x１:(この呪文を唱える時、自分のマナゾーンでさらに闇１枚と火１枚をタップしてもよい。そうした場合、次の能力を得る)\n相手は、このようにして墓地に置かれたカード１枚につき自分自身のシールドを１枚選び、墓地に置く。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Thunder2597"
+          }
+        ],
+        "g1439ODrive": {
+          "options": [
+            {
+              "colors": [
+                "闇",
+                "火"
+              ],
+              "replaceBase": true,
+              "defs": [
+                {
+                  "op": "Thunder2597",
+                  "drive": true
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26-029.jpg",
+      "imageSha256": "7b42ce37b4c7d1a0118867685f77df8b31336df452e233995e1db3902de97bc1",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26-029-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "7cf5379291eb6d8afd4f4c97449d5bef7743fa905a14305d1e507207cc9c44a2",
+        "allSearchIds": [
+          "dm26-029"
+        ],
+        "allExactPrints": [
+          "dm26-029"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T09:53:42.656Z",
+        "sha256": "aee9edca48ae739423f49231ba0f415f77de486919354be49a9afcab38b7d623",
+        "facesMatched": true,
+        "imageSha256": "7b42ce37b4c7d1a0118867685f77df8b31336df452e233995e1db3902de97bc1"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35587/",
+      "sha256": "d3ed2b5a07d246efd52abf671e542793bcf0d0cc8b1606a91cef79a1baf3ee35",
+      "checkedAt": "2026-12-04T09:53:42.656Z",
+      "reproduced": true,
+      "tests": "tests/standard2597-effects.test.mjs",
+      "ruling": "よくある質問 Q《地震と火事の雷親父》を唱えると、どのタイミングで破壊するクリーチャーを選べばいいのですか？ A相手が自分のマナゾーンから墓地へ2枚カードを置く、あるいは置かない決断をした後です。 相手がカードを置いた場合は、破壊するクリーチャーを選ぶ必要はありません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/41168/",
+      "sha256": "2a2ef5953b842eb4a0c490fca31dc008e99ea83a090cab4db596281ffb4acd50",
+      "checkedAt": "2026-12-04T09:53:42.656Z",
+      "reproduced": true,
+      "tests": "tests/standard2597-effects.test.mjs",
+      "ruling": "よくある質問 Q相手の手札が１枚の状況で、《トゥリナーツァッチ ＜エンパペ.Star＞》の「攻撃する時」の能力を使った場合、どうなりますか？ 類似例：《魔壊業皇 デストピア》の「相手がクリーチャーを召喚した時または呪文を唱えた時」 A相手が手札を２枚捨てられない状況なので、相手は手札を１枚も捨てず、自分は２枚引けます。 テキストに「そうしなければ」とある効果は、相手が「そうしなければ」の前に書かれた効果を実行できたどうかを確認して、後半の効果を実行するか決定します。前半の効果は一部分だけ実行できる状況では何もせず、後半の効果だけ実行します。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmr12-004",
+      "name": "神々の地 ディオニソス",
+      "reason": "Global allzone creature grave replacement and mixedphysical evolutionary/noncreature components require shared provenance, originalboard capture and competing replacement choices. Native battle-only graveToMana remains partial; notregistered."
+    },
+    {
+      "id": "dm26-026",
+      "name": "剛勇霊騎エシャロット",
+      "reason": "ODrive commonpayment verified but optional hand/battle grave replacement for every owncard needs shared provenance and perphysical choices; not registered."
+    },
+    {
+      "id": "dm13-035",
+      "name": "生命と霊力の変換",
+      "reason": "Official35285 explicitly alloriginalzones, notjustbattle. Mandatory turneffect excludes only thisphysicalspell; mixedstack/owner andreplacement nonchain notimplemented."
+    },
+    {
+      "id": "dmx12a-014",
+      "name": "聖騎士サーベルフィーリ",
+      "reason": "3 exactofficialprints visuallyreviewed. Tapability symbol omittedbyHTMLparser. Needgeneral othercreature tapability use with correctexecutor/costs/source, plus officialimagefaceevidence; nopartialregistration."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmr12-004 神々の地 ディオニソス",
+      "dm26-026 剛勇霊騎エシャロット",
+      "dm13-035 生命と霊力の変換"
+    ],
+    "rulingScope": "61 distinct current focused cases, bothseats. Full singleofficialprint/basic/image/currentlimit/reprint/35587/41168. Native5mana orDarkFire extra2ODrive compiledreplaceBase; mandatoryextra colors, free execution cannotgain ODrive, Genmu usesprintedcost. Opponentchooses optionalfull2mana before castertargeting,0/1/Apul cannotpartiallyperform; noenemy maydecline. Deferred physicalgravearrival frame counts actualnewgravecards andnative replacementresults before any waitingtriggers, casterspellfinish andlaterburn excluded. Normal3cardevolution/Star/GNEO/EXlife/EngageRing shieldcost, Carol/Forever0, mixedParolo1/Tels0, nativeSBA aura-collapse excluded. Mandatoryopponentshieldchoices peractualgravecount, wholegroups/morecardsthan shields/emptyshields/nonrecursive. Physicalowner grave destinations forstolenbattle andmana preserved. FaceDown mana choices revealnoID anduseconstantnoncheating score; AES restores selections andnative competingreplacements; actualencryptedserver manualmana/ODrive/opponent mana andshieldchoices keepIDs/protocolschema. Earlier2edge failures were fixture dm01-075 (vanilla2000 ratherthan blocker1000) and attack-only buff; correctedto realKingKraken and nativepowerModifier. Evolvedstack assertion strengthened tocheckevery physicalbase. Official310.8 actualGR plusattachedAura bothphysicalgravearrivals; GLink onephysicalselectedcomponent, notentirelinkedbody. Aura fixture mustset nativehasAuras1352 cache asrealattachmentdoes; initialmanualfixture omittedit and falselyexpected2. Correct nativeattachmentstate passedbothseats withoutcodechange. No fullnpmtest or repeatedlonggroup.",
+    "focusedRun": "focused-2597-coverage",
+    "relatedRun": "related-2597",
+    "relatedEvidenceRuns": [
+      "related-2597-odrive",
+      "related-2597-mana-replacements"
+    ],
+    "additionalRuns": [
+      "related-2597-odrive",
+      "related-2597-mana-replacements",
+      "focused-2597-assertion-fixes",
+      "focused-2597-final-edges",
+      "focused-2597-aura-complete"
+    ],
+    "resolvedAttempts": "Initial31cases passed; edge18/20 passed withtwoincorrect fixturefailures. dm01-075 wasnot ablocker1000; use realKingKraken and genuine powerModifier instead of attack-only buff. Affected2SBA and2strengthened evolutionbase assertions passed; final6free/faceDown/insufficientshield cases passed. Explicit toOwnerGrave addedfor newspelltarget, bothstolenowner routes passed. FaceDown scores madeconstant toavoid AI hiddenidentity inference. All boundedlogs retained; aggregate counts57currentunique focused and109related, not overlappingattemptcounts. NativeAura component test fixtures omitted hasAuras1352, required cache setby native attachment; correctedfixture with realGR andhasAuras1352 passes2seats. GLink cases alreadypassed. Noenginefix needed. Final61distinctcurrent focusedcases."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-04T09:53:42.656Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm26-029": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "id": "dmex16-076",
+      "name": "超神羅ギュンター・ペガサス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47923/",
+      "reason": "Existing g25DeployBatch suppresses Smax cleanup until all chosen creatures enter. Bounded diagnostic existing test explicitly confirmed two CRYMAX plus later creature arrive before Smax keep choice, contrary to official immediate interruption. This is not a normative passing regression; K9 uses no batch guard and its immediate interruption passed both seats. Requires separately scoped shared simultaneous-deployment fix; not silently resolved.",
+      "evidence": "tmp/duema-target-10000/diagnostic-2572-legacy-smax.log",
+      "tests": "tests/kenji-interactions.test.mjs:8",
+      "status": "reproduced-existing-rule-discrepancy"
+    },
+    {
+      "id": "dmr06-008",
+      "name": "トゥルー・ヘブンズ",
+      "status": "existing-baseline-owner-destination-failure-recorded",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr06-008",
+      "reason": "Its unchanged Target/Select definitions omit toOwnerShields for printed owner-destination text. A stolen physical card controlled by1 butowned0 goes to1 shields, expected0. Reproduced in both baseline0.604.20/b0b3c879 and currentengine; independent of newDydanos implementation. Keep this registered-card followup visible; do not claim it resolved.",
+      "evidence": {
+        "checkedAt": "2026-12-04T09:16:13.254Z",
+        "id": "dmr06-008",
+        "name": "トゥルー・ヘブンズ",
+        "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr06-008",
+        "printedText": "S・トリガー\nバトルゾーンにある相手の進化ではないクリーチャーを１体選ぶ。バトルゾーンに自分のエンジェル・コマンドが５体以上あれば、バトルゾーンにある相手の進化ではないクリーチャーをかわりに３体まで選ぶ。相手はその選ばれたクリーチャーを新しいシールドとして持ち主のシールドゾーンに裏向きにして加える。",
+        "unchangedDefinition": true,
+        "baselineEngineSha256": "d5b814dcdeb0fafacb36a7b20ae7472fada087c4711bbf630fe5cb4a5dc144b1",
+        "cases": [
+          {
+            "engine": "0.604.21",
+            "baseline": null,
+            "physicalOwner": 0,
+            "formerController": 1,
+            "expectedShieldOwner": 0,
+            "actualShieldOwner": 1,
+            "physicalUid": "complete-170"
+          },
+          {
+            "engine": "0.604.20",
+            "baseline": "b0b3c879029f6cd03a4b1124e18ac8ae7806a218",
+            "physicalOwner": 0,
+            "formerController": 1,
+            "expectedShieldOwner": 0,
+            "actualShieldOwner": 1,
+            "physicalUid": "complete-341"
+          }
+        ],
+        "note": "Read-only diagnostic, no effecttest passcount. Reproducible on the last verified baselineengine and currentengine with the unchanged registered card definition. Baselineengine loaded with absolute imports to currentdependencies; current six-rules change is additive battlegrave2595 unused by this case. ExactTarget shield move stillroutes tocontroller, contrary to printed owner destination. Keep registered-card followup; no card deletion, ID change, source mutation or publication."
+      }
+    }
+  ],
+  "incompleteVerification": []
+}
