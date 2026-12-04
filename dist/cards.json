@@ -395743,19 +395743,98 @@
       ],
       "supportBatch": "phase-2614",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23ex2-031",
+      "name": "頂上接続 ムザルミ=ブーゴ1st",
+      "civ": "光/自然",
+      "civilizations": [
+        "光",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 9,
+      "power": 11000,
+      "race": "ディスペクター/エンジェル・コマンド/ビーストフォーク號/ドラグナー",
+      "text": "EXライフ（このクリーチャーを出す時、自分の山札の上から１枚目をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nブロッカー ブロッカー\nW・ブレイカー\nこのクリーチャーが出た時、コスト６以下のエレメントを１つ、自分の超次元ゾーンから出してもよい。そうしたら、自分の山札の上から５枚を裏向きのままこのクリーチャーの「EXライフ」シールドの下に置いてもよい。（それがウエポンであれば、このクリーチャーに装備して出す）\n自分のマナゾーンにあるカードを、すべての文明のカードとして扱う。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex2-031",
+      "limit": 4,
+      "exLife": true,
+      "blocker": true,
+      "breaker": 2,
+      "g51Courtney": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Muzalmi2615"
+        }
+      ],
+      "supportBatch": "phase-2615",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-003",
+      "name": "怒流牙忍法 照宝闘の術",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "シノビ・ワード",
+      "text": "ニンジャ・K３（相手のクリーチャーが攻撃またはブロックした時、その攻撃中に自分が「ニンジャ」能力を使っていなければ、自分のコスト３以上の、メカまたはシノビのクリーチャーを１体、手札に戻してもよい。そうしたら、この呪文をコストを支払わずに唱える）\n跳次元召喚４（コスト４以下で、その文明がすべて自分のマナゾーンにあるクリーチャーを１体、自分の超次元ゾーンからコストを支払ったものとして召喚してもよい）\n次の自分のターンのはじめまで、自分のクリーチャーすべてに「ブロッカー」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-003",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g2281NinjaK": 3,
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "extra",
+          "n": 1,
+          "deploy": true,
+          "execution": true,
+          "optional": true,
+          "g1104PsychicFaces": true,
+          "g1321Teleport": true,
+          "spell": true,
+          "filter": {
+            "creature": true,
+            "max": 4,
+            "g1321ManaCivilizations": true
+          }
+        },
+        {
+          "op": "GroupGrant364",
+          "owner": "self",
+          "filter": {
+            "creature": true
+          },
+          "grant": {
+            "blocker": true
+          },
+          "g521UntilStart": true,
+          "spell": true
+        }
+      ],
+      "supportBatch": "phase-2615",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2614,
-    "checkedAt": "2026-12-04T15:11:09.915Z",
-    "baseCount": 11671,
+    "phase": 2615,
+    "checkedAt": "2026-12-04T15:24:23.517Z",
+    "baseCount": 11673,
     "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11673,
+    "totalCount": 11675,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/39890/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36737/"
+      "https://dm.takaratomy.co.jp/rule/qa/49410/",
+      "https://dm.takaratomy.co.jp/rule/qa/48131/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -437980,6 +438059,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/39792/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2614,
+        "checkedAt": "2026-12-04T15:11:09.915Z",
+        "baseCount": 11671,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11673,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/39890/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36737/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

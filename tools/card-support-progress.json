@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-04",
   "catalogueNames": 11845,
-  "supportedNames": 11673,
-  "pendingNames": 172,
-  "phase": 2614,
+  "supportedNames": 11675,
+  "pendingNames": 170,
+  "phase": 2615,
   "added": 2,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -117,12 +117,12 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 87,
+    "クリーチャー": 86,
     "進化クリーチャー": 10,
     "ルール・プラス": 1,
     "NEOクリーチャー": 5,
     "S-MAX進化クリーチャー": 1,
-    "呪文": 23,
+    "呪文": 22,
     "D2フィールド": 1,
     "進化クロスギア": 1,
     "スター進化クリーチャー": 6,
@@ -142,7 +142,7 @@
     "ドラグハート・ウエポン": 4
   },
   "reasons": {
-    "未対応の能力文": 121,
+    "未対応の能力文": 119,
     "未対応の召喚時能力": 1,
     "複数面・特殊カードタイプまたは情報不足": 44,
     "未対応のD2フィールド能力": 1,
@@ -821862,16 +821862,596 @@
       },
       "verifiedCodeCommit": "1eb73f32c153967edab748010b872c373c9bdeb7",
       "localCommit": "1eb73f32c153967edab748010b872c373c9bdeb7"
+    },
+    {
+      "phase": 2615,
+      "checkedAt": "2026-12-04T15:32:23.565Z",
+      "baseline": "5851df7d988edeb86af7ad76578b7573417bdc21",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11673,
+      "currentNames": 11675,
+      "remainingNames": 174,
+      "added": [
+        {
+          "id": "dm23ex2-031",
+          "name": "頂上接続 ムザルミ=ブーゴ1st"
+        },
+        {
+          "id": "dm25ex4-003",
+          "name": "怒流牙忍法 照宝闘の術"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2615,
+        "baseline": "5851df7d988edeb86af7ad76578b7573417bdc21",
+        "originalDefinitionsUnchanged": 11673,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11675,
+        "uniqueIds": 11675,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11673,
+        "existingImageReferenceRowsUnchanged": 15832,
+        "officialPrintsReviewed": 4,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2615": {
+          "name": "official-2615",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2615.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.383,
+          "log": "tmp/duema-target-10000/official-2615.log",
+          "passed": 0,
+          "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+        },
+        "focused-2615-final": {
+          "name": "focused-2615-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2615-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.536,
+          "log": "tmp/duema-target-10000/focused-2615-final.log",
+          "passed": 46,
+          "logSha256": "e5a6d72d652679b55830d06f35ad72e8f15670e6277edcb31a14591b8b948d18"
+        },
+        "related-2615": {
+          "name": "related-2615",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=AMATE actualPAIDentry|AMATE WEAPONattaches|AMATE separatelyoffers|AMATE nativeTOKOSHIE|AMATE AURAuses|Ninja K may return|Ninja K return attempt|literal simultaneous Ninja K|current cost2|current cost3",
+            "tests/standard1990-effects.test.mjs",
+            "tests/standard2281-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.759,
+          "log": "tmp/duema-target-10000/related-2615.log",
+          "passed": 26,
+          "logSha256": "7d9ee81844d91e173508ebe89e0ff049db7e6ecfb9ba5feda0d2a601bb51789b"
+        },
+        "check-2615": {
+          "name": "check-2615",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.069,
+          "log": "tmp/duema-target-10000/check-2615.log",
+          "passed": 0,
+          "logSha256": "d3c3664077c4d1888a9bb07f2e63ce8394b664c43fe026fb904c795257a0c82d"
+        },
+        "audit-2615": {
+          "name": "audit-2615",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.4,
+          "log": "tmp/duema-target-10000/audit-2615.log",
+          "passed": 0,
+          "logSha256": "0cc1dbf81700b4217bbb7a43e5a31024a8a19be87fb2aa5f9f68efebac85a145"
+        },
+        "invariants-2615": {
+          "name": "invariants-2615",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2615"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.514,
+          "log": "tmp/duema-target-10000/invariants-2615.log",
+          "passed": 0,
+          "logSha256": "5a4100207ce0c0ecdd20546408d550ef9963c93fb61459d2aeb834a4dce0474e"
+        },
+        "focused-2615-coverage": {
+          "name": "focused-2615-coverage",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/coverage2615.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.048,
+          "log": "tmp/duema-target-10000/focused-2615-coverage.log",
+          "passed": 46,
+          "logSha256": "de60f3e63517e7ec6291f0bd9ada5e8cf184efaf002b2b216851755a3f70a998"
+        }
+      },
+      "totalTestsPassed": 118,
+      "manifest": "tools/support-phase-2615.json",
+      "supported": 11675,
+      "pending": 170,
+      "engineVersion": "0.604.43",
+      "held": [
+        {
+          "id": "dmd34-003",
+          "name": "超DX ブリキンジェット",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "e86b3395aabb9806d17e087e1650c28fb112c5a76c50f7dec1e0126ef7aacb8d"
+        },
+        {
+          "id": "dmd34-008",
+          "name": "運命の新星 クシカーツ",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "a96be07039cd5a46c7770f82d7187f1dee09d59dc63f4b655d514821a4fcda6f"
+        },
+        {
+          "id": "dmd34-004",
+          "name": "ドギラゴン・チャンス",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "298742385f025d7e05ab5750857366c7b0905dcf5ad1c1892bf50195eebc5176"
+        },
+        {
+          "id": "dmd34-001",
+          "name": "宿命のドギラゴン銀刃",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "78816de8d43e41e4864311771bc446df01d34a507f52e94c0e83fbdf5fecca3e"
+        },
+        {
+          "id": "dmd35-006",
+          "name": "轟烈X ベガスダラー",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "31ba5e483fa32d2084d165ae5a45123e90e13a727083b7f7296c8a35bf6910ec"
+        },
+        {
+          "id": "dmd35-005",
+          "name": "ドキンダム・チャンス",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "4771edceffa4f44c9fa5b2417cec6b79e53384c40635a90eebf615b0ca293323"
+        },
+        {
+          "id": "dmd35-003",
+          "name": "轟獣X ゲリランチャー",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "19cfbfc931dfb966070178441cf1014304791465347b8add604d0c0c98399608"
+        },
+        {
+          "id": "dmd35-002",
+          "name": "ドキンダムBLACK",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "cd675cbc30c8f70ed562d7095daca9e8fa231a3c972713704890a209d4baeb85"
+        },
+        {
+          "id": "dm22rp1-024",
+          "name": "２番ウッドのタイガーくん",
+          "reason": "All-zone mandatory mana-destination replacement except own hand; battle-only stay would be partial. Official full text and QA42145 checked; preserve for shared all-zone movement work.",
+          "research": "tmp/duema-target-10000/research-dm23rp4-S04.json"
+        },
+        {
+          "id": "dm22rp2-007",
+          "name": "あるまじきモンジロー",
+          "reason": "All5 official prints/images reviewed. QA42472/42474 require directional contained full-name strings and printed ruby (e.g. Tronn in DonJungle reading), not simple exact-name matching. Existing Select exactName would be partial; preserve research and implement general name-reading evidence before registration.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dm24rp4-S06",
+          "name": "陽炎の精霊メルキウス",
+          "reason": "All4 official prints fetched, complete stats/text and QA45936 reviewed. Native hyperEnergy currently globally requires distinct-cost tap choices; two independent Merkius grants must each allow same-cost Merkius, so one flattened pool is partial. Need multiple grant instances/once per source native payment; images need visual review.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dmr09-025",
+          "name": "減退の魔将スクリューマー",
+          "reason": "Official full text/original print fetched. Deck-top-to-mana watcher needs distinguish top-card operations from whole-deck searches and nondeck mana; origin=deck alone is insufficient without source/top context. Defer shared provenance implementation; image visual review pending.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dmx15-v01",
+          "name": "神青輝 P・サファイア",
+          "reason": "Official full image, all abilities, original only/no linkedQA reviewed. Existing shieldHasTrigger1162 is presence classifier distinct from cast eligibility; new snapshot still needs full mixed shield-replacement priority, complete reveal before moves, current/hand-only trigger grants and per-shield-stack destination validation. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "ff87cc9a03aafc365d7240e604379f10699807e5c97f4049713dfd6b5a9b50af"
+        },
+        {
+          "id": "dmx15-s04",
+          "name": "反転する不完全 ギャラクシー",
+          "reason": "Original full image+QA36950 reviewed. Must replace actual break with adding a different shield to hand incl ST but no break-trigger; native shieldGo target protection needs current shield-zone status. Mixed replacement and multiple shield group reservation remain unimplemented, not counted.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "aa376a0ce498cd33379dafa2786bb7dba515ff36d376514fbac6dd5a6621daba"
+        },
+        {
+          "id": "dmex19-s5",
+          "name": "煌終龍 サッヴァーク",
+          "reason": "Original full image/no linkedQA reviewed. Existing SabakiZ/DragonW machinery reusable, but mandatory flip ALL faceup constituent cards to replace a break (not break, no hand entry) requires current stacked-shield batch/priority validation with all shield protections. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "48eeb8f3e904020d65684db66c2da352e6132e9e719be94534f53b852e2a2811"
+        },
+        {
+          "id": "dm25ex2-020",
+          "name": "仙界の麒麟児 ミロク",
+          "reason": "Original full card image/all5 colors printed mana0, cost40 and official47480 checked. Full multi-type classification is required across mana, reveal7 distinct choices and actual opponent execution (creature+seed both count); existing manaTypeCount1981 helps but hand-counter and distinct-type assignment must be verified together. No partial registration.",
+          "research": "tmp/duema-target-10000/research-group2615.json",
+          "imageSha256": "994c5775f7557ff069de7e3cbf1731553952bdb6bc24b19e6c1591499024b4b2"
+        }
+      ],
+      "nextCandidates": [
+        "dmd34/dmd35 official gacha TCG effect-table search",
+        "dm24ex2-016 勝熱夢双 モモキング",
+        "dmrp11-m01 ジョリー・ザ・ジョルネード"
+      ],
+      "verificationScope": "Muzalmi original and2 exact reprint full images, all abilities and49410 shield group ST grant; Shohoto only original full image/cost3Light/ninjaK3 all3 abilities/48131 shared ninja window checked. Native full ExtraElement face/equip logic, EXLife/stacked shield runtime and mana colors reused. New entry-success incarnation guard grants optional stack5 under original EXlife group only after actual Extra entry; native restrictions and exact physical references preserved.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2615-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2615-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.607,
+          "log": "tmp/duema-target-10000/focused-2615-final-previous-1796398230344898000.log",
+          "originalLog": "tmp/duema-target-10000/focused-2615-final.log",
+          "reason": "Initial40 all passed. Added Aura native GR attachment, actual Justice49410 whole6-card EXlife triggers and prior NinjaStrike usage; fixture initially assumed six simultaneous legal trigger actions, but native backend correctly offers each of six undeclared physical cards sequentially with all six eligibleFaces. Updated test verifies all6 actual sequential useTrigger offers without altering runtime. Original low-cost donor fixture changed to verified cost2 Mecha ElKaiou. No preexisting definitions changed; 26 related native ExtraElement/equip/Aura/face/Tokoshie and Ninja windows passed."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 72,
+      "successfulEffectTestExecutions": 72,
+      "testCountInterpretation": "46 distinct focused and26 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2615,
+        "distinctPassed": 46,
+        "inputs": [
+          {
+            "name": "focused-2615-final",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2615-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 6.536,
+            "log": "tmp/duema-target-10000/focused-2615-final.log",
+            "logSha256": "e5a6d72d652679b55830d06f35ad72e8f15670e6277edcb31a14591b8b948d18",
+            "passedCases": [
+              "phase2615 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2615 full original/reprint4 exact full image hashes, stats and all abilities",
+              "phase2615 Muzalmi actual9 EXlife then Extra element dm01-108 stacks5 facedown under same single group 0",
+              "phase2615 Muzalmi actual9 EXlife then Extra element dm37-024 stacks5 facedown under same single group 0",
+              "phase2615 Muzalmi actual9 EXlife then Extra element dmrp08-005 stacks5 facedown under same single group 0",
+              "phase2615 Muzalmi actual9 EXlife then Extra element dm28-033 stacks5 facedown under same single group 0",
+              "phase2615 Muzalmi actual9 EXlife then Extra element dmr13-045 stacks5 facedown under same single group 0",
+              "phase2615 Muzalmi actual Aura GR attachment still satisfies element entry and permits stack5 0",
+              "phase2615 Muzalmi optional decline Extra or later stack, cost6 inclusive but7 excluded 0",
+              "phase2615 Muzalmi actual Tokoshie entry replacement gives no stack payment or five shield additions 0",
+              "phase2615 Muzalmi without surviving EXlife shield can still deploy Extra but never creates replacement group 0",
+              "phase2615 Muzalmi whole six-card EXlife group is spent once for first departure, then second actually leaves 0",
+              "phase2615 exact49410 Justice grants actual STrigger choices to all6 cards in EXlife stack 0",
+              "phase2615 Muzalmi blocker and W2 are actual combat abilities, fresh body has no speed attacker 0",
+              "phase2615 Muzalmi all mana colors apply own faceup and facedown cards, actually pay Fire with Water only; ignore removes grant 0",
+              "phase2615 Muzalmi actual Kinari suppresses whole CIP while EXlife and mana-color static still apply 0",
+              "phase2615 Muzalmi encrypted pending Extra and stack choices preserve hidden top5 and physical UIDs 0",
+              "phase2615 Shohoto paid Light3 teleport actual Psychic4 orless, then grants blocker to current own creatures 0",
+              "phase2615 Shohoto decline teleport still grants blocker, grants persist enemy turn and expire next own start 0",
+              "phase2615 Shohoto teleport requires every current mana civilization, face-down printedWater insufficient 0",
+              "phase2615 exact48131 actual opponent attack NinjaK3 returns current Mecha3 and freely casts, teleport remains paid 0",
+              "phase2615 exact48131 opponent block opens NinjaK window on own turn too 0",
+              "phase2615 exact48131 an earlier resolved NinjaStrike prevents Shohoto NinjaK in same attack 0",
+              "phase2615 Shohoto does not offer wrongrace or cost2 donor, Genmu ignores3 spell effects 0",
+              "phase2615 Muzalmi actual9 EXlife then Extra element dm01-108 stacks5 facedown under same single group 1",
+              "phase2615 Muzalmi actual9 EXlife then Extra element dm37-024 stacks5 facedown under same single group 1",
+              "phase2615 Muzalmi actual9 EXlife then Extra element dmrp08-005 stacks5 facedown under same single group 1",
+              "phase2615 Muzalmi actual9 EXlife then Extra element dm28-033 stacks5 facedown under same single group 1",
+              "phase2615 Muzalmi actual9 EXlife then Extra element dmr13-045 stacks5 facedown under same single group 1",
+              "phase2615 Muzalmi actual Aura GR attachment still satisfies element entry and permits stack5 1",
+              "phase2615 Muzalmi optional decline Extra or later stack, cost6 inclusive but7 excluded 1",
+              "phase2615 Muzalmi actual Tokoshie entry replacement gives no stack payment or five shield additions 1",
+              "phase2615 Muzalmi without surviving EXlife shield can still deploy Extra but never creates replacement group 1",
+              "phase2615 Muzalmi whole six-card EXlife group is spent once for first departure, then second actually leaves 1",
+              "phase2615 exact49410 Justice grants actual STrigger choices to all6 cards in EXlife stack 1",
+              "phase2615 Muzalmi blocker and W2 are actual combat abilities, fresh body has no speed attacker 1",
+              "phase2615 Muzalmi all mana colors apply own faceup and facedown cards, actually pay Fire with Water only; ignore removes grant 1",
+              "phase2615 Muzalmi actual Kinari suppresses whole CIP while EXlife and mana-color static still apply 1",
+              "phase2615 Muzalmi encrypted pending Extra and stack choices preserve hidden top5 and physical UIDs 1",
+              "phase2615 Shohoto paid Light3 teleport actual Psychic4 orless, then grants blocker to current own creatures 1",
+              "phase2615 Shohoto decline teleport still grants blocker, grants persist enemy turn and expire next own start 1",
+              "phase2615 Shohoto teleport requires every current mana civilization, face-down printedWater insufficient 1",
+              "phase2615 exact48131 actual opponent attack NinjaK3 returns current Mecha3 and freely casts, teleport remains paid 1",
+              "phase2615 exact48131 opponent block opens NinjaK window on own turn too 1",
+              "phase2615 exact48131 an earlier resolved NinjaStrike prevents Shohoto NinjaK in same attack 1",
+              "phase2615 Shohoto does not offer wrongrace or cost2 donor, Genmu ignores3 spell effects 1"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2615 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2615 full original/reprint4 exact full image hashes, stats and all abilities",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi actual9 EXlife then Extra element dm01-108 stacks5 facedown under same single group 0",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi actual9 EXlife then Extra element dm37-024 stacks5 facedown under same single group 0",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi actual9 EXlife then Extra element dmrp08-005 stacks5 facedown under same single group 0",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi actual9 EXlife then Extra element dm28-033 stacks5 facedown under same single group 0",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi actual9 EXlife then Extra element dmr13-045 stacks5 facedown under same single group 0",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi actual Aura GR attachment still satisfies element entry and permits stack5 0",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi optional decline Extra or later stack, cost6 inclusive but7 excluded 0",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi actual Tokoshie entry replacement gives no stack payment or five shield additions 0",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi without surviving EXlife shield can still deploy Extra but never creates replacement group 0",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi whole six-card EXlife group is spent once for first departure, then second actually leaves 0",
+            "passed": true
+          },
+          {
+            "name": "phase2615 exact49410 Justice grants actual STrigger choices to all6 cards in EXlife stack 0",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi blocker and W2 are actual combat abilities, fresh body has no speed attacker 0",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi all mana colors apply own faceup and facedown cards, actually pay Fire with Water only; ignore removes grant 0",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi actual Kinari suppresses whole CIP while EXlife and mana-color static still apply 0",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi encrypted pending Extra and stack choices preserve hidden top5 and physical UIDs 0",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Shohoto paid Light3 teleport actual Psychic4 orless, then grants blocker to current own creatures 0",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Shohoto decline teleport still grants blocker, grants persist enemy turn and expire next own start 0",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Shohoto teleport requires every current mana civilization, face-down printedWater insufficient 0",
+            "passed": true
+          },
+          {
+            "name": "phase2615 exact48131 actual opponent attack NinjaK3 returns current Mecha3 and freely casts, teleport remains paid 0",
+            "passed": true
+          },
+          {
+            "name": "phase2615 exact48131 opponent block opens NinjaK window on own turn too 0",
+            "passed": true
+          },
+          {
+            "name": "phase2615 exact48131 an earlier resolved NinjaStrike prevents Shohoto NinjaK in same attack 0",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Shohoto does not offer wrongrace or cost2 donor, Genmu ignores3 spell effects 0",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi actual9 EXlife then Extra element dm01-108 stacks5 facedown under same single group 1",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi actual9 EXlife then Extra element dm37-024 stacks5 facedown under same single group 1",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi actual9 EXlife then Extra element dmrp08-005 stacks5 facedown under same single group 1",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi actual9 EXlife then Extra element dm28-033 stacks5 facedown under same single group 1",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi actual9 EXlife then Extra element dmr13-045 stacks5 facedown under same single group 1",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi actual Aura GR attachment still satisfies element entry and permits stack5 1",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi optional decline Extra or later stack, cost6 inclusive but7 excluded 1",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi actual Tokoshie entry replacement gives no stack payment or five shield additions 1",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi without surviving EXlife shield can still deploy Extra but never creates replacement group 1",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi whole six-card EXlife group is spent once for first departure, then second actually leaves 1",
+            "passed": true
+          },
+          {
+            "name": "phase2615 exact49410 Justice grants actual STrigger choices to all6 cards in EXlife stack 1",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi blocker and W2 are actual combat abilities, fresh body has no speed attacker 1",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi all mana colors apply own faceup and facedown cards, actually pay Fire with Water only; ignore removes grant 1",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi actual Kinari suppresses whole CIP while EXlife and mana-color static still apply 1",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Muzalmi encrypted pending Extra and stack choices preserve hidden top5 and physical UIDs 1",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Shohoto paid Light3 teleport actual Psychic4 orless, then grants blocker to current own creatures 1",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Shohoto decline teleport still grants blocker, grants persist enemy turn and expire next own start 1",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Shohoto teleport requires every current mana civilization, face-down printedWater insufficient 1",
+            "passed": true
+          },
+          {
+            "name": "phase2615 exact48131 actual opponent attack NinjaK3 returns current Mecha3 and freely casts, teleport remains paid 1",
+            "passed": true
+          },
+          {
+            "name": "phase2615 exact48131 opponent block opens NinjaK window on own turn too 1",
+            "passed": true
+          },
+          {
+            "name": "phase2615 exact48131 an earlier resolved NinjaStrike prevents Shohoto NinjaK in same attack 1",
+            "passed": true
+          },
+          {
+            "name": "phase2615 Shohoto does not offer wrongrace or cost2 donor, Genmu ignores3 spell effects 1",
+            "passed": true
+          }
+        ],
+        "testSourceSha256": "8572fc79e4a6c4c62b73eb6443ebe54388e271425d67f91a8d16dbed514ce0df",
+        "scope": "Four complete original/reprint full image hashes and stats. Muzalmi native9/EXlife/W2/blocker/all own mana colors including facedown and actual Fire payment, native Extra creature/Psychic/field/gear/weapon/Aura GR attachment, optional decline and max6 boundary, failed Tokoshie entry never grants stack, exact original EXlife reference and optional5 facedown under one group, whole6-card leave replacement, actual49410 Justice grants6 sequential trigger offers, no EXlife/source ignore/Kinari and encrypted backend physicalIDs. Shohoto native Light3 paid teleport4 and current all-mana-civilizations filter, own current creatures blocker snapshot through enemy turn until next own start, exact48131 NinjaK3 actual opponent attack and block windows, prior NinjaStrike prohibits laterK, donors current cost/race, Genmu ignored3spell and native teleport actual paid metadata."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11675,
+        "addedNames": 199,
+        "remaining": 174,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2615,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 320,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      },
+      "sourceSha256": {
+        "dist/engine.js": "d29466bf082f9949905c399afbd5c1696386e1421de016a976cf3e4cfd150e5c",
+        "dist/six-photo-rules.js": "82e009b3030556e78c91697a07a50368c767ef2b30a45d2351476d6628c2f6d1",
+        "tests/standard2615-effects.test.mjs": "8572fc79e4a6c4c62b73eb6443ebe54388e271425d67f91a8d16dbed514ce0df"
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2614,
-    "nextPhase": 2615,
+    "lastVerifiedPhase": 2615,
+    "nextPhase": 2616,
     "workInProgress": null,
     "nextCandidates": [
+      "dmd34/dmd35 official gacha TCG effect-table search",
       "dm24ex2-016 勝熱夢双 モモキング",
-      "dmrp11-m01 ジョリー・ザ・ジョルネード",
-      "dm23ex2-031 頂上接続 ムザルミ=ブーゴ1st"
+      "dmrp11-m01 ジョリー・ザ・ジョルネード"
     ],
     "steps": "Current11469 (+114 since11355), target11849 remaining380; known pending377 plus3 genuine names outside catalogue needed. This resumed request added7 genuine types in verified groups2484(2)/2485(3)/2486(2), with245+301+259=805 passing focused/related tests, each check/official/audit/invariants PASS. Phase2486 TeamExile dmx22b-014(two prints) and US Punk dm22ex1-021 complete. Exact missing HTML infinity cost supplemented from hashed/reviewed official images, mana0; scoped Team own-hand/field Exile limit bypass and committed hand transition, native UltraDoron, sacrifice count/draw/mandatory hand deployment. Existing11467 prior definitions/IDs/details/assets and save schemas unchanged. Next2487 research complete for Testa dmr11-s05(all4 prints, QA47924) and KatsMaster dmr11-v02(all4 prints, QA36973): inspect all images, combine shared physical mill provenance and hand/deploy continuation. Testa needs exact successful hand-entry-only continuation despite post-entry ignored abilities QA39987, milled-only nonExile Testa deployment, speed and one grouped next-own-end ordered bottom; KatsMaster needs optional3 mill with per-twin cost choice and summed budget. Do not partially register. RevolutionBond remains held QA45270. Preserve old21/full/long/No01 pending; no full npm test or unchanged long reruns; no push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -822774,12 +823354,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2614,
-      "baseline": "61d909abdcad44f5e7f6feab5c60d566563e2b44",
-      "supportedNames": 11673,
-      "artifact": "tools/target10000-registration-checkpoint-2614.json",
-      "checkedAt": "2026-12-04T15:19:24.948Z",
-      "localCommit": "1eb73f32c153967edab748010b872c373c9bdeb7"
+      "phase": 2615,
+      "baseline": "5851df7d988edeb86af7ad76578b7573417bdc21",
+      "supportedNames": 11675,
+      "artifact": "tools/target10000-registration-checkpoint-2615.json",
+      "checkedAt": "2026-12-04T15:32:23.565Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -825898,8 +826477,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11673,
-      "remaining": 176,
+      "currentNames": 11675,
+      "remaining": 174,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -825908,19 +826487,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2614,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2614.json",
+      "lastPhase": 2615,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2615.json",
       "nextCandidates": [
+        "dmd34/dmd35 official gacha TCG effect-table search",
         "dm24ex2-016 勝熱夢双 モモキング",
-        "dmrp11-m01 ジョリー・ザ・ジョルネード",
-        "dm23ex2-031 頂上接続 ムザルミ=ブーゴ1st"
+        "dmrp11-m01 ジョリー・ザ・ジョルネード"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "1eb73f32c153967edab748010b872c373c9bdeb7",
-      "lastVerifiedCommit": "1eb73f32c153967edab748010b872c373c9bdeb7",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11673 plus known pending 172 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11675 plus known pending 170 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -825931,25 +826510,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 197,
-      "knownPendingNames": 172,
+      "addedNames": 199,
+      "knownPendingNames": 170,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11671,
-        "addedNames": 195,
-        "remaining": 178,
+        "currentNames": 11673,
+        "addedNames": 197,
+        "remaining": 176,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2613,
-        "lastVerifiedCodeCommit": "6709d94298d404d51db9fd45b1718a3da4ec40f6",
+        "lastVerifiedPhase": 2614,
+        "lastVerifiedCodeCommit": "1eb73f32c153967edab748010b872c373c9bdeb7",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 316,
+          "addedNames": 318,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -858318,7 +858897,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2614,
+      "phase": 2615,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -858856,8 +859435,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11673,
-      "remaining": 176,
+      "currentNames": 11675,
+      "remaining": 174,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -858866,19 +859445,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2614,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2614.json",
+      "lastPhase": 2615,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2615.json",
       "nextCandidates": [
+        "dmd34/dmd35 official gacha TCG effect-table search",
         "dm24ex2-016 勝熱夢双 モモキング",
-        "dmrp11-m01 ジョリー・ザ・ジョルネード",
-        "dm23ex2-031 頂上接続 ムザルミ=ブーゴ1st"
+        "dmrp11-m01 ジョリー・ザ・ジョルネード"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "1eb73f32c153967edab748010b872c373c9bdeb7",
-      "lastVerifiedCommit": "1eb73f32c153967edab748010b872c373c9bdeb7",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11673 plus known pending 172 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11675 plus known pending 170 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -858889,25 +859468,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 318,
-      "knownPendingNames": 172,
+      "addedNames": 320,
+      "knownPendingNames": 170,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11673,
-        "addedNames": 197,
-        "remaining": 176,
+        "currentNames": 11675,
+        "addedNames": 199,
+        "remaining": 174,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2614,
-        "lastVerifiedCodeCommit": "1eb73f32c153967edab748010b872c373c9bdeb7",
+        "lastVerifiedPhase": 2615,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 318,
+          "addedNames": 320,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -859746,17 +860325,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11673,
-      "addedNames": 197,
-      "remaining": 176,
+      "currentNames": 11675,
+      "addedNames": 199,
+      "remaining": 174,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2614,
-      "lastVerifiedCodeCommit": "1eb73f32c153967edab748010b872c373c9bdeb7",
+      "lastVerifiedPhase": 2615,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 318,
+        "addedNames": 320,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -911633,10 +912212,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2614,
+    "phase": 2615,
     "threshold": 11849,
-    "supportedNames": 11673,
-    "pendingNames": 172,
+    "supportedNames": 11675,
+    "pendingNames": 170,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -911645,7 +912224,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2614.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2615.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

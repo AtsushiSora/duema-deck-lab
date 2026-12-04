@@ -4058,6 +4058,20 @@ export function createSixPhotoRules(api){
   if(n)start(s,t,Array.from({length:n},()=>({op:'ExtraElement1990',max:3,g2354Host:true,g2364FollowHost:true,filter:{g1451Dragheart:true}})));
   break;
  }
+ case'g34_Muzalmi2615':{
+  const rows=extraElements1990(s,{...t,max:6,g2354Host:true});
+  if(rows.length)choice(s,t,'超次元からコスト6以下のエレメントを1つ出す（任意）',[
+   ...rows.map(({x,value})=>opt(card(x).name,value,20+cost(card(x)),x.cardId)),skip()]);
+  break;
+ }
+ case'g34_MuzalmiStack2615':{
+  const entrant=api.physicalCards(s).find(x=>x.uid===t.entrant.uid);
+  if(!entrant||(entrant.incarnation||0)<=t.entrant.incarnation)break;
+  const groups=t.groups.filter(r=>{const root=api.findShield(own,r.group);return root&&(root.uid!==r.rootUid||(root.zoneSerial||0)===r.serial);});
+  if(groups.length&&api.canAddShield(s,t.p)&&api.hasAvailableDeckCard(s,t.p))choice(s,{...t,groups},'EXライフ・シールドの下に山札の上5枚を裏向きで置く？',[
+   ...groups.map((r,i)=>opt('EXライフ・シールド'+(i+1)+'に5枚を重ねる',r.group,own.deck.length<=5?-1000:15)),skip()]);
+  break;
+ }
  case'g34_ExtraElement1990':{
   const rows=extraElements1990(s,t);
   if(rows.length)choice(s,t,t.g2388AnyCost?'超次元から出すエレメントを選ぶ':'超次元から出すコスト'+(t.max??4)+'以下のエレメントを選ぶ',[...rows.map(({x,value})=>opt(card(x).name,value,20+cost(card(x)),x.cardId)),...(t.optional?[skip()]:[])]);
@@ -12527,6 +12541,22 @@ export function createSixPhotoRules(api){
   const victim={p:1-t.p,uid:y.uid,serial:y.zoneSerial||0,cost:cost(effective(y,s))===Infinity?'∞':cost(effective(y,s))},deathStart=s.g1225Destroyed?.turn===s.turn?s.g1225Destroyed.cards[1-t.p].length:0;
   put(s,{...t,op:'g34_GokuAfter2167',victim,deathStart});
   move(s,[{player:1-t.p,uid:y.uid,to:'grave',destroy:true,controller:t.p}]);break;
+ }
+ case'g34_Muzalmi2615':{
+  const row=extraElements1990(s,{...t,max:6,g2354Host:true}).find(r=>JSON.stringify(r.value)===JSON.stringify(v));
+  if(row){
+   const host=sourceHost474(s,t),groups=[...new Set((host?api.allLayers(host.x):[]).flatMap(x=>[x.exLifeShieldUid,...(x.exLifeShieldUids||[])]).filter(Boolean))].flatMap(group=>{const root=api.findShield(own,group);return root?[{group,rootUid:root.uid,serial:root.zoneSerial||0}]:[];});
+   start(s,{...t,uid:host?.x.uid??t.uid,incarnation:host?.x.incarnation??t.incarnation},[
+    {op:'Put',origin:'extra',target:row.x.uid,g1104Back:!!v.g1104Back,g1984DragheartBack:!!v.g1984DragheartBack,g2387Field:!!v.g2387Field,g1990Equip:true},
+    {op:'MuzalmiStack2615',entrant:{uid:row.x.uid,incarnation:row.x.incarnation||0},groups}
+   ]);
+  }
+  break;
+ }
+ case'g34_MuzalmiStack2615':{
+  const r=t.groups.find(r=>r.group===v),root=r&&api.findShield(own,r.group);
+  if(root&&(root.uid!==r.rootUid||(root.zoneSerial||0)===r.serial))api.shieldTop(s,t.p,card(t.source),null,{count:5,intoGroup:r.group});
+  break;
  }
  case'g34_ExtraElement1990':{
   const row=extraElements1990(s,t).find(r=>JSON.stringify(r.value)===JSON.stringify(v));
