@@ -452,6 +452,7 @@ export function createSixPhotoRules(api){
   return s.players[p].battle.filter(x=>api.isCreature(s,x)||card(x).type==='seed'&&card(x).g464OnceSummon?.seed).filter(x=>{
    const r=!x.sealed&&effective(x,s).g464OnceSummon;
    return r&&(r.execution||c.type==='creature')&&x[onceTurnField464(x,r)]!==s.turn&&
+    (!r.spellOrRaces||c.type==='spell'||c.type==='creature'&&r.spellOrRaces.some(q=>race(c,q)))&&
     (!r.race||race(c,r.race))&&(!r.colors||r.colors.some(q=>colors(c).includes(q)))&&
     (!r.nameIncludes||exactName(c.name||'').includes(r.nameIncludes));
   });
@@ -17455,6 +17456,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    }
    if(watch.g1943FirstOverall&&s.players.reduce((n,own)=>n+(own.enteredThisTurn||0),0)!==1)continue;
    if(watch.entryCount!==undefined&&s.players[p].enteredThisTurn!==watch.entryCount)continue;
+   if(watch.g2629Condition&&!ownCondition(s,owner,watch.g2629Condition,x.uid,x.incarnation||0))continue;
    if(watch.minEntryCount!==undefined&&(s.players[p].enteredThisTurn||0)<watch.minEntryCount)continue;
    if(watch.ownTurn&&owner!==s.active||used792(s,x,watch.defs?.[0])||watch.filter&&!matches(s,p,y,watch.filter))continue;
    if(watch.g778OverMana&&cost(effective(y,s))<=s.players[owner].mana.length||watch.g1088EntrantOverMana&&cost(effective(y,s))<=s.players[p].mana.length)continue;

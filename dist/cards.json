@@ -396397,18 +396397,119 @@
       "g2628AfterBreakSummon": true,
       "supportBatch": "phase-2628",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-S07",
+      "name": "時空の絆マスター・ルピア",
+      "civ": "光/火",
+      "civilizations": [
+        "光",
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 4,
+      "power": 3000,
+      "race": "ファイアー・バード",
+      "text": "各ターンに１度、自分のファイアー・バードまたはドラゴンのクリーチャー、あるいは呪文を実行するコストを２少なくしてもよい。ただしコストは０以下にならない。\n覚醒：自分の他のクリーチャーが出た時、自分のファイアー・バードまたはドラゴンのクリーチャーが合計３体以上あれば、このクリーチャーをコストが大きいほうに裏返す。\n【呪文面】\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーが攻撃する時、自分の山札の上から３枚を見る。その中からコスト５以下の、ファイアー・バードまたはドラゴンを１つ出してもよい。残りを好きな順序で山札の下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-S07",
+      "limit": 4,
+      "psychic": true,
+      "g464OnceSummon": {
+        "execution": true,
+        "amount": 2,
+        "spellOrRaces": [
+          "ファイアー・バード",
+          "ドラゴン"
+        ]
+      },
+      "g314OtherEntry": {
+        "who": "self",
+        "filter": {
+          "creature": true
+        },
+        "g2629Condition": {
+          "g370BattleCount": {
+            "min": 3,
+            "filter": {
+              "creature": true,
+              "raceAny": [
+                "ファイアー・バード",
+                "ドラゴン"
+              ]
+            }
+          }
+        },
+        "defs": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g370BattleCount": {
+                "min": 3,
+                "filter": {
+                  "creature": true,
+                  "raceAny": [
+                    "ファイアー・バード",
+                    "ドラゴン"
+                  ]
+                }
+              }
+            },
+            "defs": [
+              {
+                "op": "Awaken1095",
+                "g1102DirectAwaken": true
+              }
+            ]
+          }
+        ]
+      },
+      "g1085Back": {
+        "name": "炎風の覚醒者ストーム・カイザー XX",
+        "type": "creature",
+        "cost": 6,
+        "power": 6500,
+        "race": "アーマード・ドラゴン/フレイム・コマンド",
+        "civ": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "breaker": 2,
+        "speedAttacker": true,
+        "g464OnceSummon": null,
+        "g314OtherEntry": null,
+        "g34Tasks": [],
+        "g34Attack": [
+          {
+            "op": "LookDeploy530",
+            "n": 3,
+            "limit": 1,
+            "filter": {
+              "max": 5,
+              "raceAny": [
+                "ファイアー・バード",
+                "ドラゴン"
+              ]
+            },
+            "rest": "bottom"
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-S07b.jpg"
+      },
+      "supportBatch": "phase-2629",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2628,
-    "checkedAt": "2026-12-04T18:50:53.360Z",
-    "baseCount": 11689,
+    "phase": 2629,
+    "checkedAt": "2026-12-04T19:32:39.119Z",
+    "baseCount": 11690,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11690,
+    "totalCount": 11691,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/49216/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -438848,6 +438949,21 @@
           "https://dm.takaratomy.co.jp/rule/rulechange/316653/",
           "https://dm.takaratomy.co.jp/rule/qa/47468/",
           "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2628,
+        "checkedAt": "2026-12-04T18:50:53.360Z",
+        "baseCount": 11689,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11690,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/49216/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

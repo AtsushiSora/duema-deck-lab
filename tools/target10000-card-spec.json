@@ -201722,5 +201722,126 @@
       },
       "g2628AfterBreakSummon": true
     }
+  },
+  "dm25ex4-S07": {
+    "phase": 2629,
+    "faces": [
+      {
+        "name": "時空の絆マスター・ルピア",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "各ターンに１度、自分のファイアー・バードまたはドラゴンのクリーチャー、あるいは呪文を実行するコストを２少なくしてもよい。ただしコストは０以下にならない。\n覚醒：自分の他のクリーチャーが出た時、自分のファイアー・バードまたはドラゴンのクリーチャーが合計３体以上あれば、このクリーチャーをコストが大きいほうに裏返す。",
+        "race": "ファイアー・バード",
+        "powerText": "3000",
+        "missingFields": []
+      },
+      {
+        "name": "炎風の覚醒者ストーム・カイザー XX",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "スピードアタッカー\nW・ブレイカー\nこのクリーチャーが攻撃する時、自分の山札の上から３枚を見る。その中からコスト５以下の、ファイアー・バードまたはドラゴンを１つ出してもよい。残りを好きな順序で山札の下に置く。",
+        "race": "アーマード・ドラゴン/フレイム・コマンド",
+        "powerText": "6500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "psychic": true,
+      "manaValue": 0,
+      "g464OnceSummon": {
+        "execution": true,
+        "amount": 2,
+        "spellOrRaces": [
+          "ファイアー・バード",
+          "ドラゴン"
+        ]
+      },
+      "g314OtherEntry": {
+        "who": "self",
+        "filter": {
+          "creature": true
+        },
+        "g2629Condition": {
+          "g370BattleCount": {
+            "min": 3,
+            "filter": {
+              "creature": true,
+              "raceAny": [
+                "ファイアー・バード",
+                "ドラゴン"
+              ]
+            }
+          }
+        },
+        "defs": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g370BattleCount": {
+                "min": 3,
+                "filter": {
+                  "creature": true,
+                  "raceAny": [
+                    "ファイアー・バード",
+                    "ドラゴン"
+                  ]
+                }
+              }
+            },
+            "defs": [
+              {
+                "op": "Awaken1095",
+                "g1102DirectAwaken": true
+              }
+            ]
+          }
+        ]
+      },
+      "g1085Back": {
+        "name": "炎風の覚醒者ストーム・カイザー XX",
+        "type": "creature",
+        "cost": 6,
+        "power": 6500,
+        "race": "アーマード・ドラゴン/フレイム・コマンド",
+        "civ": "光/火",
+        "civilizations": [
+          "光",
+          "火"
+        ],
+        "breaker": 2,
+        "speedAttacker": true,
+        "g464OnceSummon": null,
+        "g314OtherEntry": null,
+        "g34Tasks": [],
+        "g34Attack": [
+          {
+            "op": "LookDeploy530",
+            "n": 3,
+            "limit": 1,
+            "filter": {
+              "max": 5,
+              "raceAny": [
+                "ファイアー・バード",
+                "ドラゴン"
+              ]
+            },
+            "rest": "bottom"
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-S07b.jpg"
+      }
+    }
   }
 }
