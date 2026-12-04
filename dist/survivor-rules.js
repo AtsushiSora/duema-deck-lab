@@ -17,3 +17,16 @@ export function decorateSurvivor406(s,p,inst,c,{card,ignored,isCreature}){
  if(slayers>1)out.g208SlayerCount=slayers;
  return out;
 }
+
+// Super-survivor shares only the marked ability, from an active battlefield source.
+// It does not share the sharing ability or forward an ordinary Survivor grant.
+export function decorateSuperSurvivor2625(s,p,inst,c,{card,ignored,isCreature}){
+ if(inst.faceDown||inst.sealed||!String(c.race).split('/').includes('サバイバー'))return c;
+ const grants=s.players[p].battle.filter(x=>x.uid!==inst.uid&&!x.sealed&&!x.faceDown&&
+  card(x).g2625SuperSurvivor&&!s.g20LeavingUids?.includes(x.uid)&&isCreature(s,x)&&!ignored(s,x))
+  .map(x=>({uid:x.uid,incarnation:x.incarnation||0,...card(x).g2625SuperSurvivor}));
+ if(!grants.length)return c;
+ const galaxy=grants.filter(g=>g.galaxyShield).map(g=>({uid:g.uid,incarnation:g.incarnation,...g.galaxyShield}));
+ return {...c,...(grants.some(g=>g.trigger)?{trigger:true,g2625Trigger:true}:{}),
+  ...(galaxy.length?{g2625GalaxyShields:galaxy}:{})};
+}

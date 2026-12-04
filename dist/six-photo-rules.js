@@ -16698,6 +16698,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   (l.ref?x&&api.allLayers(x).some(y=>y.uid===l.ref.uid&&(y.incarnation||0)===l.ref.incarnation):l.player===p)&&
   (l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource}))),
  shieldTrigger(s,p,x,c){
+  if(api.zoneCard(s,p,x,'shields',c).g2625Trigger)return true;
   if(c.g2467CastleTrigger&&oracionCastles2467(s,p).length)return true;
   if((s.extLimits||[]).some(l=>l.kind==='g2008AllShieldTriggers'&&l.player===p&&(l.max===undefined||cost(c)<=l.max)&&(l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource}))))return true;
   if(c.type==='creature'&&(c.evolution||c.neoEvolution)&&s.players[p].battle.some(y=>

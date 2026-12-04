@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-04",
   "catalogueNames": 11845,
-  "supportedNames": 11684,
-  "pendingNames": 161,
-  "phase": 2624,
-  "added": 1,
+  "supportedNames": 11686,
+  "pendingNames": 159,
+  "phase": 2625,
+  "added": 2,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
   "nextAbilityGroups": [
@@ -108,7 +108,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 81,
+    "クリーチャー": 79,
     "進化クリーチャー": 9,
     "ルール・プラス": 1,
     "NEOクリーチャー": 5,
@@ -131,7 +131,7 @@
     "ドラグハート・ウエポン": 4
   },
   "reasons": {
-    "未対応の能力文": 115,
+    "未対応の能力文": 113,
     "複数面・特殊カードタイプまたは情報不足": 41,
     "未対応のD2フィールド能力": 1,
     "コスト・文明の個別処理が必要": 2,
@@ -830966,11 +830966,1118 @@
       },
       "verifiedCodeCommit": "ee1002c293a03fc3859e629489f7fefeeec4cb52",
       "localCommit": "ee1002c293a03fc3859e629489f7fefeeec4cb52"
+    },
+    {
+      "phase": 2625,
+      "checkedAt": "2026-12-04T18:18:10.317Z",
+      "baseline": "80f185817c44818fd7af14cf2cac539eb1c6578e",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11684,
+      "currentNames": 11686,
+      "remainingNames": 163,
+      "added": [
+        {
+          "id": "dm22ex1-075",
+          "name": "予言者ギャラシβ"
+        },
+        {
+          "id": "dmx22b-125",
+          "name": "瞬速のアタカマイトβ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2625,
+        "baseline": "80f185817c44818fd7af14cf2cac539eb1c6578e",
+        "originalDefinitionsUnchanged": 11684,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11686,
+        "uniqueIds": 11686,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11684,
+        "existingImageReferenceRowsUnchanged": 15857,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2625": {
+          "name": "official-2625",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2625.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.773,
+          "log": "tmp/duema-target-10000/official-2625.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2625-final2": {
+          "name": "focused-2625-final2",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2625-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.136,
+          "log": "tmp/duema-target-10000/focused-2625-final2.log",
+          "passed": 83,
+          "logSha256": "2348a1713f8cb7178e853b996cd091e0a02b23af6af7d8b143ca7ff938e13989"
+        },
+        "related-2625": {
+          "name": "related-2625",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Galaxyshield|Gaisen|shares only|sharing is live|sources in hand|received abilities|copied Survivor|Memotta|ST grant",
+            "--test-skip-pattern=CPU|forty|ranking|No01|No07",
+            "tests/standard406-effects.test.mjs",
+            "tests/standard1412-effects.test.mjs",
+            "tests/standard1357-effects.test.mjs",
+            "tests/standard1557-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.598,
+          "log": "tmp/duema-target-10000/related-2625.log",
+          "passed": 53,
+          "logSha256": "9da4f892d7e1b338b69000ccf269a1c57b0149e7f1fe7ea2077df6702760a16e"
+        },
+        "check-2625": {
+          "name": "check-2625",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.721,
+          "log": "tmp/duema-target-10000/check-2625.log",
+          "passed": 0,
+          "logSha256": "12de701daffa3dcfc5f6808a3ffc61a5fd6625e41d3bdae7f6f6cc05a2417eac"
+        },
+        "audit-2625": {
+          "name": "audit-2625",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.339,
+          "log": "tmp/duema-target-10000/audit-2625.log",
+          "passed": 0,
+          "logSha256": "0104e6a0bdf58180e284f7884ab82c801a2d8b6a94efedf6a755b43525592685"
+        },
+        "invariants-2625": {
+          "name": "invariants-2625",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2625"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.644,
+          "log": "tmp/duema-target-10000/invariants-2625.log",
+          "passed": 0,
+          "logSha256": "62d47ce4a2438a78e5062e8f8bab250620e24c48f2b5ea7ce972c66dcc67cc16"
+        },
+        "coverage-2625": {
+          "name": "coverage-2625",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/coverage2625.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.147,
+          "log": "tmp/duema-target-10000/coverage-2625.log",
+          "passed": 83,
+          "logSha256": "f0c54084026a4c76eeff9688484c4dbd6eecaded41f1989489a85665152982cc"
+        }
+      },
+      "totalTestsPassed": 136,
+      "manifest": "tools/support-phase-2625.json",
+      "supported": 11686,
+      "pending": 159,
+      "engineVersion": "0.604.53",
+      "held": [
+        {
+          "id": "dmd34-003",
+          "name": "超DX ブリキンジェット",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "e86b3395aabb9806d17e087e1650c28fb112c5a76c50f7dec1e0126ef7aacb8d"
+        },
+        {
+          "id": "dmd34-008",
+          "name": "運命の新星 クシカーツ",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "a96be07039cd5a46c7770f82d7187f1dee09d59dc63f4b655d514821a4fcda6f"
+        },
+        {
+          "id": "dmd34-004",
+          "name": "ドギラゴン・チャンス",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "298742385f025d7e05ab5750857366c7b0905dcf5ad1c1892bf50195eebc5176"
+        },
+        {
+          "id": "dmd34-001",
+          "name": "宿命のドギラゴン銀刃",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "78816de8d43e41e4864311771bc446df01d34a507f52e94c0e83fbdf5fecca3e"
+        },
+        {
+          "id": "dmd35-006",
+          "name": "轟烈X ベガスダラー",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "31ba5e483fa32d2084d165ae5a45123e90e13a727083b7f7296c8a35bf6910ec"
+        },
+        {
+          "id": "dmd35-005",
+          "name": "ドキンダム・チャンス",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "4771edceffa4f44c9fa5b2417cec6b79e53384c40635a90eebf615b0ca293323"
+        },
+        {
+          "id": "dmd35-003",
+          "name": "轟獣X ゲリランチャー",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "19cfbfc931dfb966070178441cf1014304791465347b8add604d0c0c98399608"
+        },
+        {
+          "id": "dmd35-002",
+          "name": "ドキンダムBLACK",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "cd675cbc30c8f70ed562d7095daca9e8fa231a3c972713704890a209d4baeb85"
+        },
+        {
+          "id": "dm22rp1-024",
+          "name": "２番ウッドのタイガーくん",
+          "reason": "All-zone mandatory mana-destination replacement except own hand; battle-only stay would be partial. Official full text and QA42145 checked; preserve for shared all-zone movement work.",
+          "research": "tmp/duema-target-10000/research-dm23rp4-S04.json"
+        },
+        {
+          "id": "dm22rp2-007",
+          "name": "あるまじきモンジロー",
+          "reason": "All5 official prints/images reviewed. QA42472/42474 require directional contained full-name strings and printed ruby (e.g. Tronn in DonJungle reading), not simple exact-name matching. Existing Select exactName would be partial; preserve research and implement general name-reading evidence before registration.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dm24rp4-S06",
+          "name": "陽炎の精霊メルキウス",
+          "reason": "All4 official prints fetched, complete stats/text and QA45936 reviewed. Native hyperEnergy currently globally requires distinct-cost tap choices; two independent Merkius grants must each allow same-cost Merkius, so one flattened pool is partial. Need multiple grant instances/once per source native payment; images need visual review.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dmr09-025",
+          "name": "減退の魔将スクリューマー",
+          "reason": "Official full text/original print fetched. Deck-top-to-mana watcher needs distinguish top-card operations from whole-deck searches and nondeck mana; origin=deck alone is insufficient without source/top context. Defer shared provenance implementation; image visual review pending.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dmx15-v01",
+          "name": "神青輝 P・サファイア",
+          "reason": "Official full image, all abilities, original only/no linkedQA reviewed. Existing shieldHasTrigger1162 is presence classifier distinct from cast eligibility; new snapshot still needs full mixed shield-replacement priority, complete reveal before moves, current/hand-only trigger grants and per-shield-stack destination validation. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "ff87cc9a03aafc365d7240e604379f10699807e5c97f4049713dfd6b5a9b50af"
+        },
+        {
+          "id": "dmx15-s04",
+          "name": "反転する不完全 ギャラクシー",
+          "reason": "Original full image+QA36950 reviewed. Must replace actual break with adding a different shield to hand incl ST but no break-trigger; native shieldGo target protection needs current shield-zone status. Mixed replacement and multiple shield group reservation remain unimplemented, not counted.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "aa376a0ce498cd33379dafa2786bb7dba515ff36d376514fbac6dd5a6621daba"
+        },
+        {
+          "id": "dmex19-s5",
+          "name": "煌終龍 サッヴァーク",
+          "reason": "Original full image/no linkedQA reviewed. Existing SabakiZ/DragonW machinery reusable, but mandatory flip ALL faceup constituent cards to replace a break (not break, no hand entry) requires current stacked-shield batch/priority validation with all shield protections. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "48eeb8f3e904020d65684db66c2da352e6132e9e719be94534f53b852e2a2811"
+        },
+        {
+          "id": "dm25ex2-020",
+          "name": "仙界の麒麟児 ミロク",
+          "reason": "Original full card image/all5 colors printed mana0, cost40 and official47480 checked. Full multi-type classification is required across mana, reveal7 distinct choices and actual opponent execution (creature+seed both count); existing manaTypeCount1981 helps but hand-counter and distinct-type assignment must be verified together. No partial registration.",
+          "research": "tmp/duema-target-10000/research-group2615.json",
+          "imageSha256": "994c5775f7557ff069de7e3cbf1731553952bdb6bc24b19e6c1591499024b4b2"
+        },
+        {
+          "id": "dmrp14-040",
+          "name": "ドラグ変怪",
+          "reason": "Full original image/text/stats and official linked QA33624 reviewed. Complete opponent-spell/creature-source deck departure replacement must cover all movement paths and avoid chaining the Adamski break replacement. Deck-to-grave guard alone is partial; defer for shared movement implementation.",
+          "research": "tmp/duema-target-10000/research-dm37-s03.json"
+        },
+        {
+          "id": "dm23bd7-009",
+          "name": "英知の防壁",
+          "reason": "Full original image/text/stats and linked official 44378 reviewed. Opponent may cast the exact resolving physical spell, requiring full controller handover with spell protection and cast-once DuelParty restrictions rather than duplicate-copy effect. Do not register only destruction/shield gain.",
+          "research": "tmp/duema-target-10000/research-dm37-s03.json"
+        },
+        {
+          "id": "dm12-005",
+          "name": "太陽王ソウル・フェニックス",
+          "reason": "Original full image/text/stats and QA35224 reviewed. Mandatory top-only departure must reconstruct original multiple roots with inherited tap/no sickness and assign any evolved bases correctly; ordinary star-evolution one-root reconstruction or Desperado hand split is partial. Defer general reconstruction.",
+          "research": "tmp/duema-target-10000/research-dmr12-s05.json"
+        },
+        {
+          "id": "dmr05-001",
+          "name": "守護聖天タース・ケルケルヨ",
+          "reason": "Official full detail/text/basic and QA32465 fetched; official image is tiny and only preliminary visually inspected. Other Guardian destruction replacement must move whole evolution/group under exact surviving source; own under->top->battle must stop on Psychic/Dragheart extra-zone rule return. Existing bottom-under deploy skips required deck movement; no partial registration.",
+          "research": "tmp/duema-target-10000/research-dmr12-s05.json"
+        },
+        {
+          "id": "dm24rp1-S08",
+          "name": "グラディアン・バレット・ドラゴン",
+          "reason": "All4 current official print metadata/images and linked44821 refreshed. Must replace whole eligible discard group or none, preflight entry capacity (actual Parthenon cap3 vs4), optional once reservation across sources and existing discard replacements, native evolution and forced-discard paths. No partial single-card entry registered. Images fetched but no new visual-review claim for these held prints.",
+          "research": "tmp/duema-target-10000/research-dm24rp1-S08.json"
+        },
+        {
+          "id": "dm24rp4-026",
+          "name": "「双斬」の鬼 ウコン大丸＆サコン大丸",
+          "reason": "Both official prints full text/basic/images refreshed. Native destruction costs cover battle-only and extra costs cover one-zone-to-extra; full optional one hand card plus one physical shield card cost needs declaration-before-reveal, simultaneous committed movements, proper discard replacements and actual grave-based reduction before paid summon. Do not approximate by selected-count or sequential exposed shield cost. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dm24rp1-S08.json"
+        },
+        {
+          "id": "dmrp22-5A",
+          "name": "テラ・スザーク ＜ロマノフ.Star＞",
+          "reason": "Five official prints refreshed incl canonical duplicates S5/5A. Additional official41450 requires all hand/shield/creature/seed costs chosen before any shield is revealed and moved simultaneously. Must count selected categories correctly incl hybrid creatures/seeds, physical shield group, evolution-base preservation, true grave arrival reduction and grave summon42048. Native max4 seed total6 entry alone insufficient. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dm24rp1-S08.json"
+        }
+      ],
+      "nextCandidates": [
+        "dmex18-051",
+        "dm24rp4-026",
+        "dmrp22-5A",
+        "dm24rp1-S08"
+      ],
+      "verificationScope": "Official43919 and37822: sources function only on battlefield. Own printed marked abilities still function outside battle. All-zone sharing includes hand/shields/grave/mana/deck/extra and evolution sources without granting super-sharing itself; preserve multiple source instances and do not forward normal survivor abilities. Native Galaxy paid nonexecution placement with actual origin permissions, paid start summon and ST declaration/locks/replacements. Full original text/images/limits and both players, source suppression/copy/control/leaving, JSON/mana/online/physical identity checked.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2625-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2625-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.223,
+          "log": "tmp/duema-target-10000/focused-2625-initial.log",
+          "reason": "Initial focused run: eight fixture failures corrected: opponent still had own Galaxy provider; effect return defaults to no printed-ST permission and needs explicit g1562PrintedST; unregistered attacker replaced with actual registered tapped Bairas plus ordinary attacker; charge requires charge phase. Added ten cases for actual Genmu, native queued grant after provider departure and AES, stale shield serial, controller vs physical owner, explicit no-ST. Official first bounded fetch sandbox DNS blocked, then official read-only elevated fetch passed. Coverage metadata generator initial Python syntax error corrected; no effect tests were executed by failed evidence metadata generator."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 136,
+      "successfulEffectTestExecutions": 136,
+      "testCountInterpretation": "83 distinct focused and53 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2625,
+        "distinctPassed": 83,
+        "inputs": [
+          {
+            "name": "focused-2625-final2",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2625-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 3.136,
+            "log": "tmp/duema-target-10000/focused-2625-final2.log",
+            "logSha256": "2348a1713f8cb7178e853b996cd091e0a02b23af6af7d8b143ca7ff938e13989",
+            "passedCases": [
+              "phase2625 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2625 complete two original images, printed marked abilities and restrictions verified",
+              "phase2625 normal paid printed summon 0,dm22ex1-075",
+              "phase2625 normal paid printed summon 0,dmx22b-125",
+              "phase2625 QA43919 source in hand does not share but printed own Galaxyshield works 0",
+              "phase2625 live battle sources share only marked abilities in own 0,hand",
+              "phase2625 live battle sources share only marked abilities in own 0,mana",
+              "phase2625 live battle sources share only marked abilities in own 0,grave",
+              "phase2625 live battle sources share only marked abilities in own 0,deck",
+              "phase2625 live battle sources share only marked abilities in own 0,extra",
+              "phase2625 live battle sources share only marked abilities in own 0,gr",
+              "phase2625 live battle sources share only marked abilities in own 0,shields",
+              "phase2625 battle recipient shares both marked abilities, not ordinary abilities from all zones 0",
+              "phase2625 evolution source cards also receive all-zone marked abilities 0",
+              "phase2625 source never grants from disabled or wrong zone 0,hand",
+              "phase2625 source never grants from disabled or wrong zone 0,grave",
+              "phase2625 source never grants from disabled or wrong zone 0,mana",
+              "phase2625 source never grants from disabled or wrong zone 0,shields",
+              "phase2625 source never grants from disabled or wrong zone 0,under",
+              "phase2625 source never grants from disabled or wrong zone 0,ignored",
+              "phase2625 source never grants from disabled or wrong zone 0,sealed",
+              "phase2625 source never grants from disabled or wrong zone 0,faceDown",
+              "phase2625 source never grants from disabled or wrong zone 0,leaving",
+              "phase2625 source never grants from disabled or wrong zone 0,enemy",
+              "phase2625 native Ataripon suppresses matching provider and Memotta borrows its super ability 0",
+              "phase2625 two independent providers retain duplicate marked Galaxy instances without forwarding sharing 0",
+              "phase2625 inherited Galaxyshield pays Light2 without executing, then paid summon at own start 0",
+              "phase2625 own printed Galaxyshield still summons without any battle provider 0",
+              "phase2625 losing last provider before own start leaves borrowed shield in place 0",
+              "phase2625 inherited alternate payment respects Light mana and adds no grave or mana zone permission 0",
+              "phase2625 manual native mana selection survives encrypted restore of granted Galaxy payment 0",
+              "phase2625 borrowed trigger declares and summons a real Survivor from broken shield 0",
+              "phase2625 own printed Atacamite trigger needs no provider 0",
+              "phase2625 inherited trigger applies to effect shield-to-hand as well as combat break 0",
+              "phase2625 native trigger prohibition still blocks inherited ST 0",
+              "phase2625 Atacamite retains multicolor tapped mana entry 0",
+              "phase2625 actual Genmu suppresses cost4 Galaxy sharing but not cost6 Atacamite sharing 0",
+              "phase2625 captured native Galaxy start survives provider departure across AES and respects exact shield visit 0",
+              "phase2625 a stale native Galaxy start cannot use a new shield visit with same physical UID 0",
+              "phase2625 physical owner does not determine control of a live super-survivor source 0",
+              "phase2625 resolving native no-ST shield return still forbids newly inherited trigger 0",
+              "phase2625 encrypted online inherited Galaxy payment and shield art preserve physical IDs 0",
+              "phase2625 normal paid printed summon 1,dm22ex1-075",
+              "phase2625 normal paid printed summon 1,dmx22b-125",
+              "phase2625 QA43919 source in hand does not share but printed own Galaxyshield works 1",
+              "phase2625 live battle sources share only marked abilities in own 1,hand",
+              "phase2625 live battle sources share only marked abilities in own 1,mana",
+              "phase2625 live battle sources share only marked abilities in own 1,grave",
+              "phase2625 live battle sources share only marked abilities in own 1,deck",
+              "phase2625 live battle sources share only marked abilities in own 1,extra",
+              "phase2625 live battle sources share only marked abilities in own 1,gr",
+              "phase2625 live battle sources share only marked abilities in own 1,shields",
+              "phase2625 battle recipient shares both marked abilities, not ordinary abilities from all zones 1",
+              "phase2625 evolution source cards also receive all-zone marked abilities 1",
+              "phase2625 source never grants from disabled or wrong zone 1,hand",
+              "phase2625 source never grants from disabled or wrong zone 1,grave",
+              "phase2625 source never grants from disabled or wrong zone 1,mana",
+              "phase2625 source never grants from disabled or wrong zone 1,shields",
+              "phase2625 source never grants from disabled or wrong zone 1,under",
+              "phase2625 source never grants from disabled or wrong zone 1,ignored",
+              "phase2625 source never grants from disabled or wrong zone 1,sealed",
+              "phase2625 source never grants from disabled or wrong zone 1,faceDown",
+              "phase2625 source never grants from disabled or wrong zone 1,leaving",
+              "phase2625 source never grants from disabled or wrong zone 1,enemy",
+              "phase2625 native Ataripon suppresses matching provider and Memotta borrows its super ability 1",
+              "phase2625 two independent providers retain duplicate marked Galaxy instances without forwarding sharing 1",
+              "phase2625 inherited Galaxyshield pays Light2 without executing, then paid summon at own start 1",
+              "phase2625 own printed Galaxyshield still summons without any battle provider 1",
+              "phase2625 losing last provider before own start leaves borrowed shield in place 1",
+              "phase2625 inherited alternate payment respects Light mana and adds no grave or mana zone permission 1",
+              "phase2625 manual native mana selection survives encrypted restore of granted Galaxy payment 1",
+              "phase2625 borrowed trigger declares and summons a real Survivor from broken shield 1",
+              "phase2625 own printed Atacamite trigger needs no provider 1",
+              "phase2625 inherited trigger applies to effect shield-to-hand as well as combat break 1",
+              "phase2625 native trigger prohibition still blocks inherited ST 1",
+              "phase2625 Atacamite retains multicolor tapped mana entry 1",
+              "phase2625 actual Genmu suppresses cost4 Galaxy sharing but not cost6 Atacamite sharing 1",
+              "phase2625 captured native Galaxy start survives provider departure across AES and respects exact shield visit 1",
+              "phase2625 a stale native Galaxy start cannot use a new shield visit with same physical UID 1",
+              "phase2625 physical owner does not determine control of a live super-survivor source 1",
+              "phase2625 resolving native no-ST shield return still forbids newly inherited trigger 1",
+              "phase2625 encrypted online inherited Galaxy payment and shield art preserve physical IDs 1",
+              "phase2625 start captures each source instance; already triggered grant resolves after provider leaves"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2625 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2625 complete two original images, printed marked abilities and restrictions verified",
+            "passed": true
+          },
+          {
+            "name": "phase2625 normal paid printed summon 0,dm22ex1-075",
+            "passed": true
+          },
+          {
+            "name": "phase2625 normal paid printed summon 0,dmx22b-125",
+            "passed": true
+          },
+          {
+            "name": "phase2625 QA43919 source in hand does not share but printed own Galaxyshield works 0",
+            "passed": true
+          },
+          {
+            "name": "phase2625 live battle sources share only marked abilities in own 0,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2625 live battle sources share only marked abilities in own 0,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2625 live battle sources share only marked abilities in own 0,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2625 live battle sources share only marked abilities in own 0,deck",
+            "passed": true
+          },
+          {
+            "name": "phase2625 live battle sources share only marked abilities in own 0,extra",
+            "passed": true
+          },
+          {
+            "name": "phase2625 live battle sources share only marked abilities in own 0,gr",
+            "passed": true
+          },
+          {
+            "name": "phase2625 live battle sources share only marked abilities in own 0,shields",
+            "passed": true
+          },
+          {
+            "name": "phase2625 battle recipient shares both marked abilities, not ordinary abilities from all zones 0",
+            "passed": true
+          },
+          {
+            "name": "phase2625 evolution source cards also receive all-zone marked abilities 0",
+            "passed": true
+          },
+          {
+            "name": "phase2625 source never grants from disabled or wrong zone 0,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2625 source never grants from disabled or wrong zone 0,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2625 source never grants from disabled or wrong zone 0,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2625 source never grants from disabled or wrong zone 0,shields",
+            "passed": true
+          },
+          {
+            "name": "phase2625 source never grants from disabled or wrong zone 0,under",
+            "passed": true
+          },
+          {
+            "name": "phase2625 source never grants from disabled or wrong zone 0,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2625 source never grants from disabled or wrong zone 0,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2625 source never grants from disabled or wrong zone 0,faceDown",
+            "passed": true
+          },
+          {
+            "name": "phase2625 source never grants from disabled or wrong zone 0,leaving",
+            "passed": true
+          },
+          {
+            "name": "phase2625 source never grants from disabled or wrong zone 0,enemy",
+            "passed": true
+          },
+          {
+            "name": "phase2625 native Ataripon suppresses matching provider and Memotta borrows its super ability 0",
+            "passed": true
+          },
+          {
+            "name": "phase2625 two independent providers retain duplicate marked Galaxy instances without forwarding sharing 0",
+            "passed": true
+          },
+          {
+            "name": "phase2625 inherited Galaxyshield pays Light2 without executing, then paid summon at own start 0",
+            "passed": true
+          },
+          {
+            "name": "phase2625 own printed Galaxyshield still summons without any battle provider 0",
+            "passed": true
+          },
+          {
+            "name": "phase2625 losing last provider before own start leaves borrowed shield in place 0",
+            "passed": true
+          },
+          {
+            "name": "phase2625 inherited alternate payment respects Light mana and adds no grave or mana zone permission 0",
+            "passed": true
+          },
+          {
+            "name": "phase2625 manual native mana selection survives encrypted restore of granted Galaxy payment 0",
+            "passed": true
+          },
+          {
+            "name": "phase2625 borrowed trigger declares and summons a real Survivor from broken shield 0",
+            "passed": true
+          },
+          {
+            "name": "phase2625 own printed Atacamite trigger needs no provider 0",
+            "passed": true
+          },
+          {
+            "name": "phase2625 inherited trigger applies to effect shield-to-hand as well as combat break 0",
+            "passed": true
+          },
+          {
+            "name": "phase2625 native trigger prohibition still blocks inherited ST 0",
+            "passed": true
+          },
+          {
+            "name": "phase2625 Atacamite retains multicolor tapped mana entry 0",
+            "passed": true
+          },
+          {
+            "name": "phase2625 actual Genmu suppresses cost4 Galaxy sharing but not cost6 Atacamite sharing 0",
+            "passed": true
+          },
+          {
+            "name": "phase2625 captured native Galaxy start survives provider departure across AES and respects exact shield visit 0",
+            "passed": true
+          },
+          {
+            "name": "phase2625 a stale native Galaxy start cannot use a new shield visit with same physical UID 0",
+            "passed": true
+          },
+          {
+            "name": "phase2625 physical owner does not determine control of a live super-survivor source 0",
+            "passed": true
+          },
+          {
+            "name": "phase2625 resolving native no-ST shield return still forbids newly inherited trigger 0",
+            "passed": true
+          },
+          {
+            "name": "phase2625 encrypted online inherited Galaxy payment and shield art preserve physical IDs 0",
+            "passed": true
+          },
+          {
+            "name": "phase2625 normal paid printed summon 1,dm22ex1-075",
+            "passed": true
+          },
+          {
+            "name": "phase2625 normal paid printed summon 1,dmx22b-125",
+            "passed": true
+          },
+          {
+            "name": "phase2625 QA43919 source in hand does not share but printed own Galaxyshield works 1",
+            "passed": true
+          },
+          {
+            "name": "phase2625 live battle sources share only marked abilities in own 1,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2625 live battle sources share only marked abilities in own 1,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2625 live battle sources share only marked abilities in own 1,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2625 live battle sources share only marked abilities in own 1,deck",
+            "passed": true
+          },
+          {
+            "name": "phase2625 live battle sources share only marked abilities in own 1,extra",
+            "passed": true
+          },
+          {
+            "name": "phase2625 live battle sources share only marked abilities in own 1,gr",
+            "passed": true
+          },
+          {
+            "name": "phase2625 live battle sources share only marked abilities in own 1,shields",
+            "passed": true
+          },
+          {
+            "name": "phase2625 battle recipient shares both marked abilities, not ordinary abilities from all zones 1",
+            "passed": true
+          },
+          {
+            "name": "phase2625 evolution source cards also receive all-zone marked abilities 1",
+            "passed": true
+          },
+          {
+            "name": "phase2625 source never grants from disabled or wrong zone 1,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2625 source never grants from disabled or wrong zone 1,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2625 source never grants from disabled or wrong zone 1,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2625 source never grants from disabled or wrong zone 1,shields",
+            "passed": true
+          },
+          {
+            "name": "phase2625 source never grants from disabled or wrong zone 1,under",
+            "passed": true
+          },
+          {
+            "name": "phase2625 source never grants from disabled or wrong zone 1,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2625 source never grants from disabled or wrong zone 1,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2625 source never grants from disabled or wrong zone 1,faceDown",
+            "passed": true
+          },
+          {
+            "name": "phase2625 source never grants from disabled or wrong zone 1,leaving",
+            "passed": true
+          },
+          {
+            "name": "phase2625 source never grants from disabled or wrong zone 1,enemy",
+            "passed": true
+          },
+          {
+            "name": "phase2625 native Ataripon suppresses matching provider and Memotta borrows its super ability 1",
+            "passed": true
+          },
+          {
+            "name": "phase2625 two independent providers retain duplicate marked Galaxy instances without forwarding sharing 1",
+            "passed": true
+          },
+          {
+            "name": "phase2625 inherited Galaxyshield pays Light2 without executing, then paid summon at own start 1",
+            "passed": true
+          },
+          {
+            "name": "phase2625 own printed Galaxyshield still summons without any battle provider 1",
+            "passed": true
+          },
+          {
+            "name": "phase2625 losing last provider before own start leaves borrowed shield in place 1",
+            "passed": true
+          },
+          {
+            "name": "phase2625 inherited alternate payment respects Light mana and adds no grave or mana zone permission 1",
+            "passed": true
+          },
+          {
+            "name": "phase2625 manual native mana selection survives encrypted restore of granted Galaxy payment 1",
+            "passed": true
+          },
+          {
+            "name": "phase2625 borrowed trigger declares and summons a real Survivor from broken shield 1",
+            "passed": true
+          },
+          {
+            "name": "phase2625 own printed Atacamite trigger needs no provider 1",
+            "passed": true
+          },
+          {
+            "name": "phase2625 inherited trigger applies to effect shield-to-hand as well as combat break 1",
+            "passed": true
+          },
+          {
+            "name": "phase2625 native trigger prohibition still blocks inherited ST 1",
+            "passed": true
+          },
+          {
+            "name": "phase2625 Atacamite retains multicolor tapped mana entry 1",
+            "passed": true
+          },
+          {
+            "name": "phase2625 actual Genmu suppresses cost4 Galaxy sharing but not cost6 Atacamite sharing 1",
+            "passed": true
+          },
+          {
+            "name": "phase2625 captured native Galaxy start survives provider departure across AES and respects exact shield visit 1",
+            "passed": true
+          },
+          {
+            "name": "phase2625 a stale native Galaxy start cannot use a new shield visit with same physical UID 1",
+            "passed": true
+          },
+          {
+            "name": "phase2625 physical owner does not determine control of a live super-survivor source 1",
+            "passed": true
+          },
+          {
+            "name": "phase2625 resolving native no-ST shield return still forbids newly inherited trigger 1",
+            "passed": true
+          },
+          {
+            "name": "phase2625 encrypted online inherited Galaxy payment and shield art preserve physical IDs 1",
+            "passed": true
+          },
+          {
+            "name": "phase2625 start captures each source instance; already triggered grant resolves after provider leaves",
+            "passed": true
+          }
+        ],
+        "testSourceSha256": "fd8f7c376af23ae948401ec7f5683ef7e2a5f59e6c285c76e3fa6322ab32075a",
+        "scope": "Full original images, definitions, QA43919 and37822; both players seven own zones and under cards, source battle-only, ignored/sealed/face-down/leaving/foreign sources, no forwarding, native Memotta, distinct providers, paid Light2 placement and native paid start summon, provider departure before vs after trigger, AES exact visit and stale serial, actual Genmu, native manual mana selection, actual inherited and printed ST declaration/summon, permitted effect return vs explicit no-ST, tapped Bairas trigger prohibition, multicolor charge, native encrypted service and physical identity"
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11686,
+        "addedNames": 210,
+        "remaining": 163,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2625,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 331,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      },
+      "sourceSha256": {
+        "dist/engine.js": "3614ea51217709d03f577a12314a437905ffb83aed273f73107d2134b397c8bb",
+        "dist/survivor-rules.js": "2deaecda6230176b470fa92cfabacd881fb22b9c93641d0d47b84de8f5a4570d",
+        "dist/photo167-rules.js": "43a8fa82c8a7188ceccd30cbbd6c1a91d65b8851587f5ca28d042930e158a5b5",
+        "dist/six-photo-rules.js": "c44d6f4b2ad4bd7a5cd2e5d2221ef9e69a7f818984041c187605ebb6212de9a4",
+        "tests/standard2625-effects.test.mjs": "fd8f7c376af23ae948401ec7f5683ef7e2a5f59e6c285c76e3fa6322ab32075a"
+      },
+      "relatedCoverageEvidence": {
+        "phase": 2625,
+        "distinctPassed": 53,
+        "inputs": [
+          {
+            "name": "related-2625",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=Galaxyshield|Gaisen|shares only|sharing is live|sources in hand|received abilities|copied Survivor|Memotta|ST grant",
+              "--test-skip-pattern=CPU|forty|ranking|No01|No07",
+              "tests/standard406-effects.test.mjs",
+              "tests/standard1412-effects.test.mjs",
+              "tests/standard1357-effects.test.mjs",
+              "tests/standard1557-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 3.598,
+            "log": "tmp/duema-target-10000/related-2625.log",
+            "logSha256": "9da4f892d7e1b338b69000ccf269a1c57b0149e7f1fe7ea2077df6702760a16e",
+            "passedCases": [
+              "Memotta can copy as it enters, triggers the copied entry, and changes form at its own turn start (QA47916)",
+              "Memotta may decline its pre-entry or start choice, or enter with no opponent creature",
+              "Memotta as a trigger keeps its physical identity and does not assume the copied Galaxy’s shield (QA40898)",
+              "Memotta remains the copied Perfect throughout end-step abilities (QA47913)",
+              "「凱旋の歩哨」 Galaxyshield uses its own mana/civilizations, survives saved payment and summons next own start",
+              "「凱旋の歩哨」 Galaxyshield requires its specified civilizations and ignores summon discounts",
+              "「希望の空兵」 Galaxyshield uses its own mana/civilizations, survives saved payment and summons next own start",
+              "「希望の空兵」 Galaxyshield requires its specified civilizations and ignores summon discounts",
+              "「空の旗艦」 Galaxyshield uses its own mana/civilizations, survives saved payment and summons next own start",
+              "「空の旗艦」 Galaxyshield requires its specified civilizations and ignores summon discounts",
+              "「激情の福音」 Galaxyshield uses its own mana/civilizations, survives saved payment and summons next own start",
+              "「激情の福音」 Galaxyshield requires its specified civilizations and ignores summon discounts",
+              "「自由のクルト」 Galaxyshield uses its own mana/civilizations, survives saved payment and summons next own start",
+              "「自由のクルト」 Galaxyshield requires its specified civilizations and ignores summon discounts",
+              "Gaisen draws once on actual entry, never on shield placement",
+              "ST grant qualifies only matching shield faces and only live providers dmx08-023dm01-076false",
+              "ST grant qualifies only matching shield faces and only live providers dmx08-023dm01-076true",
+              "ST grant qualifies only matching shield faces and only live providers dmx08-023dm01-084false",
+              "ST grant qualifies only matching shield faces and only live providers dmx08-023dm01-084true",
+              "ST grant qualifies only matching shield faces and only live providers dmx08-023dm01-083false",
+              "ST grant qualifies only matching shield faces and only live providers dmx08-023dm01-083true",
+              "ST grant qualifies only matching shield faces and only live providers dmx08-023dm33-008false",
+              "ST grant qualifies only matching shield faces and only live providers dmx08-023dm33-008true",
+              "ST grant qualifies only matching shield faces and only live providers dm33-008dm01-076false",
+              "ST grant qualifies only matching shield faces and only live providers dm33-008dm01-076true",
+              "ST grant qualifies only matching shield faces and only live providers dm33-008dm01-084false",
+              "ST grant qualifies only matching shield faces and only live providers dm33-008dm01-084true",
+              "ST grant qualifies only matching shield faces and only live providers dm33-008dm01-083false",
+              "ST grant qualifies only matching shield faces and only live providers dm33-008dm01-083true",
+              "ST grant qualifies only matching shield faces and only live providers dm33-008dm33-008false",
+              "ST grant qualifies only matching shield faces and only live providers dm33-008dm33-008true",
+              "ギガリングα shares only with other friendly battlefield Survivors 0",
+              "スフィンティラノスβ shares only with other friendly battlefield Survivors 0",
+              "ツインヘッド・タートルβ shares only with other friendly battlefield Survivors 0",
+              "ブレイズザウルスα shares only with other friendly battlefield Survivors 0",
+              "ブレイドラッシュ・ワイバーンδ shares only with other friendly battlefield Survivors 0",
+              "ロータス・ミントγ shares only with other friendly battlefield Survivors 0",
+              "聖域の守護者フォボス・エレインγ shares only with other friendly battlefield Survivors 0",
+              "鉄壁の守護者ガリア・ゾールα shares only with other friendly battlefield Survivors 0",
+              "流星魚α shares only with other friendly battlefield Survivors 0",
+              "ギガリングα shares only with other friendly battlefield Survivors 1",
+              "スフィンティラノスβ shares only with other friendly battlefield Survivors 1",
+              "ツインヘッド・タートルβ shares only with other friendly battlefield Survivors 1",
+              "ブレイズザウルスα shares only with other friendly battlefield Survivors 1",
+              "ブレイドラッシュ・ワイバーンδ shares only with other friendly battlefield Survivors 1",
+              "ロータス・ミントγ shares only with other friendly battlefield Survivors 1",
+              "聖域の守護者フォボス・エレインγ shares only with other friendly battlefield Survivors 1",
+              "鉄壁の守護者ガリア・ゾールα shares only with other friendly battlefield Survivors 1",
+              "流星魚α shares only with other friendly battlefield Survivors 1",
+              "sharing is live: leaving, ignored sources, seals, ignored recipients and Genmu remove the relevant grants immediately",
+              "sources in hand, grave, mana, deck or under another creature do not share",
+              "received abilities are not forwarded again and multiple Blazes add once each",
+              "a copied Survivor shares its marked ability, without recursively sharing grants it has received"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "Memotta can copy as it enters, triggers the copied entry, and changes form at its own turn start (QA47916)",
+            "passed": true
+          },
+          {
+            "name": "Memotta may decline its pre-entry or start choice, or enter with no opponent creature",
+            "passed": true
+          },
+          {
+            "name": "Memotta as a trigger keeps its physical identity and does not assume the copied Galaxy’s shield (QA40898)",
+            "passed": true
+          },
+          {
+            "name": "Memotta remains the copied Perfect throughout end-step abilities (QA47913)",
+            "passed": true
+          },
+          {
+            "name": "「凱旋の歩哨」 Galaxyshield uses its own mana/civilizations, survives saved payment and summons next own start",
+            "passed": true
+          },
+          {
+            "name": "「凱旋の歩哨」 Galaxyshield requires its specified civilizations and ignores summon discounts",
+            "passed": true
+          },
+          {
+            "name": "「希望の空兵」 Galaxyshield uses its own mana/civilizations, survives saved payment and summons next own start",
+            "passed": true
+          },
+          {
+            "name": "「希望の空兵」 Galaxyshield requires its specified civilizations and ignores summon discounts",
+            "passed": true
+          },
+          {
+            "name": "「空の旗艦」 Galaxyshield uses its own mana/civilizations, survives saved payment and summons next own start",
+            "passed": true
+          },
+          {
+            "name": "「空の旗艦」 Galaxyshield requires its specified civilizations and ignores summon discounts",
+            "passed": true
+          },
+          {
+            "name": "「激情の福音」 Galaxyshield uses its own mana/civilizations, survives saved payment and summons next own start",
+            "passed": true
+          },
+          {
+            "name": "「激情の福音」 Galaxyshield requires its specified civilizations and ignores summon discounts",
+            "passed": true
+          },
+          {
+            "name": "「自由のクルト」 Galaxyshield uses its own mana/civilizations, survives saved payment and summons next own start",
+            "passed": true
+          },
+          {
+            "name": "「自由のクルト」 Galaxyshield requires its specified civilizations and ignores summon discounts",
+            "passed": true
+          },
+          {
+            "name": "Gaisen draws once on actual entry, never on shield placement",
+            "passed": true
+          },
+          {
+            "name": "ST grant qualifies only matching shield faces and only live providers dmx08-023dm01-076false",
+            "passed": true
+          },
+          {
+            "name": "ST grant qualifies only matching shield faces and only live providers dmx08-023dm01-076true",
+            "passed": true
+          },
+          {
+            "name": "ST grant qualifies only matching shield faces and only live providers dmx08-023dm01-084false",
+            "passed": true
+          },
+          {
+            "name": "ST grant qualifies only matching shield faces and only live providers dmx08-023dm01-084true",
+            "passed": true
+          },
+          {
+            "name": "ST grant qualifies only matching shield faces and only live providers dmx08-023dm01-083false",
+            "passed": true
+          },
+          {
+            "name": "ST grant qualifies only matching shield faces and only live providers dmx08-023dm01-083true",
+            "passed": true
+          },
+          {
+            "name": "ST grant qualifies only matching shield faces and only live providers dmx08-023dm33-008false",
+            "passed": true
+          },
+          {
+            "name": "ST grant qualifies only matching shield faces and only live providers dmx08-023dm33-008true",
+            "passed": true
+          },
+          {
+            "name": "ST grant qualifies only matching shield faces and only live providers dm33-008dm01-076false",
+            "passed": true
+          },
+          {
+            "name": "ST grant qualifies only matching shield faces and only live providers dm33-008dm01-076true",
+            "passed": true
+          },
+          {
+            "name": "ST grant qualifies only matching shield faces and only live providers dm33-008dm01-084false",
+            "passed": true
+          },
+          {
+            "name": "ST grant qualifies only matching shield faces and only live providers dm33-008dm01-084true",
+            "passed": true
+          },
+          {
+            "name": "ST grant qualifies only matching shield faces and only live providers dm33-008dm01-083false",
+            "passed": true
+          },
+          {
+            "name": "ST grant qualifies only matching shield faces and only live providers dm33-008dm01-083true",
+            "passed": true
+          },
+          {
+            "name": "ST grant qualifies only matching shield faces and only live providers dm33-008dm33-008false",
+            "passed": true
+          },
+          {
+            "name": "ST grant qualifies only matching shield faces and only live providers dm33-008dm33-008true",
+            "passed": true
+          },
+          {
+            "name": "ギガリングα shares only with other friendly battlefield Survivors 0",
+            "passed": true
+          },
+          {
+            "name": "スフィンティラノスβ shares only with other friendly battlefield Survivors 0",
+            "passed": true
+          },
+          {
+            "name": "ツインヘッド・タートルβ shares only with other friendly battlefield Survivors 0",
+            "passed": true
+          },
+          {
+            "name": "ブレイズザウルスα shares only with other friendly battlefield Survivors 0",
+            "passed": true
+          },
+          {
+            "name": "ブレイドラッシュ・ワイバーンδ shares only with other friendly battlefield Survivors 0",
+            "passed": true
+          },
+          {
+            "name": "ロータス・ミントγ shares only with other friendly battlefield Survivors 0",
+            "passed": true
+          },
+          {
+            "name": "聖域の守護者フォボス・エレインγ shares only with other friendly battlefield Survivors 0",
+            "passed": true
+          },
+          {
+            "name": "鉄壁の守護者ガリア・ゾールα shares only with other friendly battlefield Survivors 0",
+            "passed": true
+          },
+          {
+            "name": "流星魚α shares only with other friendly battlefield Survivors 0",
+            "passed": true
+          },
+          {
+            "name": "ギガリングα shares only with other friendly battlefield Survivors 1",
+            "passed": true
+          },
+          {
+            "name": "スフィンティラノスβ shares only with other friendly battlefield Survivors 1",
+            "passed": true
+          },
+          {
+            "name": "ツインヘッド・タートルβ shares only with other friendly battlefield Survivors 1",
+            "passed": true
+          },
+          {
+            "name": "ブレイズザウルスα shares only with other friendly battlefield Survivors 1",
+            "passed": true
+          },
+          {
+            "name": "ブレイドラッシュ・ワイバーンδ shares only with other friendly battlefield Survivors 1",
+            "passed": true
+          },
+          {
+            "name": "ロータス・ミントγ shares only with other friendly battlefield Survivors 1",
+            "passed": true
+          },
+          {
+            "name": "聖域の守護者フォボス・エレインγ shares only with other friendly battlefield Survivors 1",
+            "passed": true
+          },
+          {
+            "name": "鉄壁の守護者ガリア・ゾールα shares only with other friendly battlefield Survivors 1",
+            "passed": true
+          },
+          {
+            "name": "流星魚α shares only with other friendly battlefield Survivors 1",
+            "passed": true
+          },
+          {
+            "name": "sharing is live: leaving, ignored sources, seals, ignored recipients and Genmu remove the relevant grants immediately",
+            "passed": true
+          },
+          {
+            "name": "sources in hand, grave, mana, deck or under another creature do not share",
+            "passed": true
+          },
+          {
+            "name": "received abilities are not forwarded again and multiple Blazes add once each",
+            "passed": true
+          },
+          {
+            "name": "a copied Survivor shares its marked ability, without recursively sharing grants it has received",
+            "passed": true
+          }
+        ],
+        "scope": "53 native scoped cases: ordinary Survivor live sharing and source/copy rules, original Galaxyshield payments and start/prohibitions, Memotta and existing printed ST grant eligibility. Exclude CPU/forty/ranking/No01/No07; no full or old unchanged long execution"
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2624,
-    "nextPhase": 2625,
+    "lastVerifiedPhase": 2625,
+    "nextPhase": 2626,
     "workInProgress": null,
     "nextCandidates": [
       "dmex18-051",
@@ -830978,7 +832085,7 @@
       "dmrp22-5A",
       "dm24rp1-S08"
     ],
-    "steps": "Current11684, target11849 remaining165; current373 request added208; known pending161 plus4 genuinely distinct discoveries beyond catalogue still needed. Verified2624 adds 自由の末弟 トド松 dmex08-272, signed dmex08-273 remains one same-name printing alias. Both full official image hashes/text/basic/restrictions checked: colorless3 power910 Neet GR printed mana0 and cute+1. g2624CutenessBonuses and read-only cutenessBonus expose only additive ability bonus, not subjective absolute rankings; power/breaker unchanged, not vanilla. Native suppression/seals and Memotta copies/expiry, actual GR paid summon status and sickness, every nonbattle destination and owner GR return, foreign controller, real Tokoshie, signed GR art/deck valid104 physical UIDs and encrypted service covered. All45 focused+57 related distinct cases, npm run check, nameKey audit, original11683 definitions/IDs/aliases/details/assets/save format and old pending invariants passed. Full/long status remains interrupted/unconfirmed; no full/long reruns. Three other jointly refreshed candidates held: Gladian4 prints all-or-none group discard under Parthenon44821 plus once/replacement/evolution; Ukon2 prints simultaneous hand plus physical shield card additional-cost flow; Terra5 prints all hand/shield-group/creature/seed costs selected before reveal41450 and actual grave reductions, grave summon42048. Images fetched but no fresh visual review claimed for held candidates. Cute-dependent Joragon remains wholly unregistered. Next select and implement a complete shared framework or other fully reproducible candidate; WonderDouble extra paid spell execution40939, simultaneous cost candidates and Screwmer top-origin provenance remain possible. No push/Pages/Netlify/automation restart.",
+    "steps": "Current11686,target11849 remaining163; current373 request added210. Known pending159 plus4 genuinely distinct discoveries beyond catalogue still required. Verified2625 adds full Galashi beta dm22ex1-075 and Atacamite beta dmx22b-125, both original only, two official full images and QA43919/37822. Super-survivor sources function only in own controlled battlefield and share marked GalaxyShield2Light/start summon or ST to own Survivor cards in every zone including evolution bases; never share from hand/under/grave/mana/shields, ignore/seals/face-down/leaving and wrong controller excluded; do not forward sharing or ordinary source abilities. Native paid Galaxy placement is not card execution; independent source instances; start captures granted ability and preserves already triggered resolution after source leaves using exact shield visit; source absent before start no trigger. Actual borrowed and printed ST, effect return permissions and no-ST, native Bairas prohibition, Ataripon, Genmu, native Memotta copied source, manual mana payment/AES/online/UID covered. All83 focused+53 related distinct cases, check21.721s/audit1.339s/invariants2.644s passed. Old pending/full/long arrays preserved; no reruns. 2624 Todomatsu cute+1 and signed alias verified prior. Shared simultaneous-cost candidates Gladian/Ukon/Terra remain held for all-cost selection before reveal41450, atomic actual grave reduction and discard whole-group44821. Next select complete shared candidate framework or fully supported others; WonderDouble paid second spell/external execution40939, Screwmer top movement provenance candidates. No push/Pages/Netlify/automation restart.",
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -831879,12 +832986,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2624,
-      "baseline": "4e70bd87c49380766e0a351a25dbffb313c279ef",
-      "supportedNames": 11684,
-      "artifact": "tools/target10000-registration-checkpoint-2624.json",
-      "checkedAt": "2026-12-04T18:04:23.356Z",
-      "localCommit": "ee1002c293a03fc3859e629489f7fefeeec4cb52"
+      "phase": 2625,
+      "baseline": "80f185817c44818fd7af14cf2cac539eb1c6578e",
+      "supportedNames": 11686,
+      "artifact": "tools/target10000-registration-checkpoint-2625.json",
+      "checkedAt": "2026-12-04T18:18:10.317Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -835003,8 +836109,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11684,
-      "remaining": 165,
+      "currentNames": 11686,
+      "remaining": 163,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -835013,19 +836119,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2624,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2624.json",
+      "lastPhase": 2625,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2625.json",
       "nextCandidates": [
+        "dmex18-051",
         "dm24rp4-026",
         "dmrp22-5A",
         "dm24rp1-S08"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "ee1002c293a03fc3859e629489f7fefeeec4cb52",
-      "lastVerifiedCommit": "ee1002c293a03fc3859e629489f7fefeeec4cb52",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11684 plus known pending 161 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11686 plus known pending 159 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -835036,25 +836143,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 208,
-      "knownPendingNames": 161,
+      "addedNames": 210,
+      "knownPendingNames": 159,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11683,
-        "addedNames": 207,
-        "remaining": 166,
+        "currentNames": 11684,
+        "addedNames": 208,
+        "remaining": 165,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2623,
-        "lastVerifiedCodeCommit": "5c27d62200e87f02d8ac80a6d7076cb77bac576c",
+        "lastVerifiedPhase": 2624,
+        "lastVerifiedCodeCommit": "ee1002c293a03fc3859e629489f7fefeeec4cb52",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 328,
+          "addedNames": 329,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -867423,7 +868530,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2624,
+      "phase": 2625,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -867961,8 +869068,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11684,
-      "remaining": 165,
+      "currentNames": 11686,
+      "remaining": 163,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -867971,19 +869078,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2624,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2624.json",
+      "lastPhase": 2625,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2625.json",
       "nextCandidates": [
+        "dmex18-051",
         "dm24rp4-026",
         "dmrp22-5A",
         "dm24rp1-S08"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "ee1002c293a03fc3859e629489f7fefeeec4cb52",
-      "lastVerifiedCommit": "ee1002c293a03fc3859e629489f7fefeeec4cb52",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11684 plus known pending 161 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11686 plus known pending 159 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -867994,25 +869102,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 329,
-      "knownPendingNames": 161,
+      "addedNames": 331,
+      "knownPendingNames": 159,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11684,
-        "addedNames": 208,
-        "remaining": 165,
+        "currentNames": 11686,
+        "addedNames": 210,
+        "remaining": 163,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2624,
-        "lastVerifiedCodeCommit": "ee1002c293a03fc3859e629489f7fefeeec4cb52",
+        "lastVerifiedPhase": 2625,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 329,
+          "addedNames": 331,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -868851,17 +869959,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11684,
-      "addedNames": 208,
-      "remaining": 165,
+      "currentNames": 11686,
+      "addedNames": 210,
+      "remaining": 163,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2624,
-      "lastVerifiedCodeCommit": "ee1002c293a03fc3859e629489f7fefeeec4cb52",
+      "lastVerifiedPhase": 2625,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 329,
+        "addedNames": 331,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -920907,10 +922015,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2624,
+    "phase": 2625,
     "threshold": 11849,
-    "supportedNames": 11684,
-    "pendingNames": 161,
+    "supportedNames": 11686,
+    "pendingNames": 159,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -920919,7 +922027,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2624.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2625.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
