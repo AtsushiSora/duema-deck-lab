@@ -1,3 +1,4 @@
+import {createManaCastle2596} from './mana-castle2596.js';
 import {createLookEntry2589} from './look-entry2589.js';
 import {createDddStart2588} from './ddd-start2588.js';
 import {createShieldUse2587} from './shield-use2587.js';
@@ -46,6 +47,7 @@ export function createSixPhotoRules(api){
  const psychicFilter2545=(c,expected)=>!!c?.psychic===expected&&(!expected||c.type==='creature');
  const{card,faces,cost,colors,effective,creatures,put,task,choice,opt,skip,remove,clear,enter,cast,move,targetOptions}=api;
  const raid764=createChampionRaid(api,'g34_');
+ const manaCastle2596=createManaCastle2596(api,{start:(...args)=>start(...args)});
  const reveal2583=createHandReveal2583(api,{matches:(...a)=>matches(...a),look:(...a)=>look(...a),release:(...a)=>release(...a),canPut:(...a)=>canPut(...a)});
  const look2589=createLookEntry2589(api,{look:(...a)=>look(...a),release:(...a)=>release(...a),zoneMove:(...a)=>zoneMove(...a),start:(...a)=>start(...a)});
  const ddd2588=createDddStart2588(api,{start:(...a)=>start(...a),host:(...a)=>sourceHost474(...a),neo:(...a)=>sourceNeo563(...a)});
@@ -118,7 +120,7 @@ export function createSixPhotoRules(api){
  const hasSoul=(c,soul)=>c.g558Souls?.includes(soul)||c.text?.includes('【'+soul+'・ソウル】');
  const race=(c,q)=>String(c.race).includes(q),mecha=c=>race(c,'メカ'),ninja=c=>race(c,'シノビ'),demon=c=>race(c,'デーモン・コマンド'),angel=c=>race(c,'エンジェル・コマンド');
  // A restricted origin permission belongs to one incarnation of its provider.
- function zonePermits450(s,p,x,c,origin){if(!['creature','seed'].includes(c.type)||origin==='mana'&&x.faceDown||!api.canMoveZone(s,p,origin))return[];return s.players[p].battle.filter(y=>api.isCreature(s,y)||card(y).type==='weapon'&&card(y).g450ZoneSummon?.g2293Weapon||card(y).type==='seed'&&card(y).g450ZoneSummon?.emptyHand).flatMap(y=>{const r=!y.sealed&&!y.faceDown&&effective(y,s).g450ZoneSummon,k='g450:'+y.uid+'@'+(y.incarnation||0);return r&&(s.active===p||r.g2094AnyTurn)&&(c.type==='creature'||r.seed&&c.type==='seed')&&(r.origin===origin||r.origins?.includes(origin))&&(r.g2187EnemyShieldsMax===undefined||s.players[1-p].shields.length<=r.g2187EnemyShieldsMax)&&(!r.emptyHand||s.players[p].hand.length===0)&&(!r.entryTurn||(y.originalEntryTurn??y.entered)===s.turn)&&(r.unlimited||s.g450ZoneUses?.[p]?.[k]!==s.turn)&&(r.anyShieldsMax===undefined||s.players.some(w=>w.shields.length<=r.anyShieldsMax))&&(!r.filter.evolution||api.isEvolution(x)||!!c.g48HandEvolution)&&matches(s,p,x,r.filter.evolution?{...r.filter,evolution:false}:r.filter)?[k]:[];});}
+ function zonePermits450(s,p,x,c,origin){const castle=origin==='mana'?manaCastle2596.permits(s,p,x,c):[];if(!['creature','seed'].includes(c.type)||origin==='mana'&&x.faceDown||!api.canMoveZone(s,p,origin))return[];return [...castle,...s.players[p].battle.filter(y=>api.isCreature(s,y)||card(y).type==='weapon'&&card(y).g450ZoneSummon?.g2293Weapon||card(y).type==='seed'&&card(y).g450ZoneSummon?.emptyHand).flatMap(y=>{const r=!y.sealed&&!y.faceDown&&effective(y,s).g450ZoneSummon,k='g450:'+y.uid+'@'+(y.incarnation||0);return r&&(s.active===p||r.g2094AnyTurn)&&(c.type==='creature'||r.seed&&c.type==='seed')&&(r.origin===origin||r.origins?.includes(origin))&&(r.g2187EnemyShieldsMax===undefined||s.players[1-p].shields.length<=r.g2187EnemyShieldsMax)&&(!r.emptyHand||s.players[p].hand.length===0)&&(!r.entryTurn||(y.originalEntryTurn??y.entered)===s.turn)&&(r.unlimited||s.g450ZoneUses?.[p]?.[k]!==s.turn)&&(r.anyShieldsMax===undefined||s.players.some(w=>w.shields.length<=r.anyShieldsMax))&&(!r.filter.evolution||api.isEvolution(x)||!!c.g48HandEvolution)&&matches(s,p,x,r.filter.evolution?{...r.filter,evolution:false}:r.filter)?[k]:[];})];}
  // Count visible Joker cards in both zones; a twinpact is one mana card.
  function jokerCount539(s,p){return s.players[p].battle.filter(y=>!y.sealed&&!y.faceDown&&race(effective(y,s),'ジョーカーズ')).length+s.players[p].mana.filter(y=>!y.faceDown&&faces(card(y)).some(c=>race(c,'ジョーカーズ'))).length;}
  const graveAuraUse1816=(s,p,x)=>(s.extLimits||[]).some(l=>l.kind==='g1816AuraGraveUse'&&l.player===p&&
@@ -1619,7 +1621,7 @@ export function createSixPhotoRules(api){
   return(zero?10:synergy?12:0)-lost.length*30+(synergy&&y.tapped?1:0);
  }
  const release=(s,p,uid)=>{for(const k of['g34Protected','g35Protected'])s.players[p][k]=(s.players[p][k]||[]).filter(x=>x!==uid);};
- function zoneMove(s,p,from,uid,to,t={}){if(from==='deck'&&to==='grave'&&api.deckGraveBlocked2421(s,p))return false;if(from==='grave'&&to==='hand'&&api.graveHandBlocked2088(s,p,s.players[p].grave.find(x=>x.uid===uid)))return false;if(!api.canMoveZone(s,p,from)||from==='hand'&&to==='mana'&&!api.canHandMana(s,p))return;const shieldOwner=t.g904ShieldOwner??p;if(to==='shields'&&!api.canAddShield(s,shieldOwner)){if(from==='deck')release(s,p,uid);return;}const own=s.players[p];if(from==='battle'){move(s,[{player:p,uid,to,destroy:to==='grave',controller:t.controller??p}]);return;}if(from==='mana'&&to==='grave')api.markCarolFromMana(s,p,own.mana.find(x=>x.uid===uid));const x=remove(own[from],uid);if(!x)return;if(from==='deck')release(s,p,uid);let dest=to;if(from==='deck'&&['mana','shields'].includes(to)&&api.deckRedirect(s,p))dest='grave';if(to==='mana'&&!(from==='hand'&&t.g182HandMana)&&api.manaRedirect(s,p))dest='grave';if(from==='deck')dest=api.deckDestination1365(s,p,to,dest);clear(x,dest);if(dest==='shields'&&t.g657FaceUp)x.faceUp=true;if(dest==='mana'){if(t.faceDown){x.faceDown=true;x.tapped=!!t.tapped;}else if(t.tapped)x.tapped=true;}if(t.g183Return&&dest==='deckTop')own.deck.unshift(x);else api.addZone(s,dest==='shields'?shieldOwner:dest==='hand'&&t.toOwnerHand?(x.cardOwner??p):p,dest,x);if(from==='hand'&&dest==='mana')api.handMana(s,p,x);if(dest==='shields')api.notifyShieldAdded(s,shieldOwner,x);return dest!=='grave'||own.grave.includes(x);}
+ function zoneMove(s,p,from,uid,to,t={}){if(from==='deck'&&to==='grave'&&api.deckGraveBlocked2421(s,p))return false;if(from==='grave'&&to==='hand'&&api.graveHandBlocked2088(s,p,s.players[p].grave.find(x=>x.uid===uid)))return false;if(!api.canMoveZone(s,p,from)||from==='hand'&&to==='mana'&&!api.canHandMana(s,p))return;const shieldOwner=t.g904ShieldOwner??p;if(to==='shields'&&!api.canAddShield(s,shieldOwner)){if(from==='deck')release(s,p,uid);return;}const own=s.players[p];if(from==='shields'){const root=api.findShield(own,uid);if(root&&api.shieldCards(root).some(x=>x.faceUp&&card(x).gCastle)){api.moveShield(s,p,uid,to,{controller:t.controller??p});return true;}}if(from==='battle'){move(s,[{player:p,uid,to,destroy:to==='grave',controller:t.controller??p}]);return;}if(from==='mana'&&to==='grave')api.markCarolFromMana(s,p,own.mana.find(x=>x.uid===uid));const x=remove(own[from],uid);if(!x)return;if(from==='deck')release(s,p,uid);let dest=to;if(from==='deck'&&['mana','shields'].includes(to)&&api.deckRedirect(s,p))dest='grave';if(to==='mana'&&!(from==='hand'&&t.g182HandMana)&&api.manaRedirect(s,p))dest='grave';if(from==='deck')dest=api.deckDestination1365(s,p,to,dest);clear(x,dest);if(dest==='shields'&&t.g657FaceUp)x.faceUp=true;if(dest==='mana'){if(t.faceDown){x.faceDown=true;x.tapped=!!t.tapped;}else if(t.tapped)x.tapped=true;}if(t.g183Return&&dest==='deckTop')own.deck.unshift(x);else api.addZone(s,dest==='shields'?shieldOwner:dest==='hand'&&t.toOwnerHand?(x.cardOwner??p):p,dest,x);if(from==='hand'&&dest==='mana')api.handMana(s,p,x);if(dest==='shields')api.notifyShieldAdded(s,shieldOwner,x);return dest!=='grave'||own.grave.includes(x);}
  function finishMirackle2027(s,t,hand,top){
   const own=s.players[t.p];if(hand)zoneMove(s,t.p,'deck',hand,'hand',t);
   for(const uid of t.ids)release(s,t.p,uid);
@@ -16500,6 +16502,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  recordGRSummon2074(s,p,c){recordSummon463(s,p,c);},
  alchemistSummoned1670(s,p){alchemistUse1670(s,p);for(const owner of[s.active,1-s.active])for(const x of creatures(s,owner))if(!x.sealed&&!x.faceDown&&effective(x,s).g2373SummonDraw)queue(s,owner,x,[{op:'Draw',n:1,optional:true}]);},
  played(s,p,c,x,origin,permit){
+  manaCastle2596.played(s,p,c,x,origin,permit);
   held2578.played(s,p,c,x);
   if(origin==='extra'&&typeof permit==='string'&&permit.startsWith('g2295:'))api.extra2295.consume(s,p,c,permit);
   if(origin==='hand'&&s.active===1-p)for(const watcher of creatures(s,1-p))
@@ -16770,6 +16773,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  elementEntry2574,
  observedEntry(s,p,y,options){
+  manaCastle2596.entry(s,p,y,options);
   const c=card(y),eventType=c.type;
   elementEntry2574(s,p,y,options);
 
@@ -18260,9 +18264,11 @@ const grave=s.players[p].grave.flatMap(x=>{
   return chooser!==owner&&api.isSpellChoice(s)&&!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&
    s.players[owner].battle.some(field=>!field.sealed&&!field.faceDown&&effective(field,s).g1674SpellProtection);
  },
+ gaiaMana2596:(s,p)=>manaCastle2596.gaiaRows(s,p),
  judgeEntry2301:judgeEntry2301.schedule,forced546,jokerCount539,gravePermits294,manaPermits297,protects608,gravePermits1226,consumeGraveUse1226,blockerAura1226,
  permitLabel450(s,p,permit){
   if(typeof permit!=='string')return '';
+  if(permit.startsWith('g2596:'))return manaCastle2596.label(s,p,permit);
   if(permit.startsWith('g1288:')){
    const grant=s.extLimits?.find(l=>l.kind==='g1288ManaSummon'&&l.permit===permit);
    return grant?'（'+faces(card(grant.source)).at(-1).name+'・'+(Number(permit.split(':').at(-1))+1)+'回目の発動）':'';

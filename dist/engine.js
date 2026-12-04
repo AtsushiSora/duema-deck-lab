@@ -20,7 +20,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.604.21';
+export const ENGINE_VERSION='0.604.22';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -7945,26 +7945,36 @@ function advanceStart(s){if(s.lossEvent)return;if(!s.startStep||s.decision||s.ex
  if(sources.length)extra.put(s,extra.task('g34_StartDraw729',p,sources[0],{sources,n:1}));
  else draw(s,p,1,{turnDraw:true});
 }
+// Only already present mana Gaiash cards with a captured castle permission join this end step.
+function endGaiaCard2596(s,p,uid){
+ const ref=s.endStep?.g2596Gaia?.find(r=>r.uid===uid);if(!ref)return s.players[p].hand.find(x=>x.uid===uid);
+ const now=extra.six.gaiaMana2596(s,p).find(r=>r.uid===uid&&r.serial===ref.serial);
+ return now&&now.permits.some(k=>ref.permits.includes(k))?s.players[p].mana.find(x=>x.uid===uid):null;
+}
+function endGaiaOptions2596(s,p,uid){
+ const ref=s.endStep?.g2596Gaia?.find(r=>r.uid===uid),now=ref&&extra.six.gaiaMana2596(s,p).find(r=>r.uid===uid&&r.serial===ref.serial);
+ return now?{origin:'mana',g2596Permits:now.permits.filter(k=>ref.permits.includes(k))}:{};
+}
 function beginEnd(s){
  const ritual=s.format===ADVANCE&&s.players.some(p=>!p.hand.length)?ritualEntry(s,s.active,'hand'):null;
- const untappers=s.players[s.active].battle.filter(c=>effectiveCard(c,s).g166EndUntap||effectiveCard(c,s).endUntap&&c.tapped&&canUntap(c)),deferred=[...(ritual?[ritual]:[]),...extra.end(s),...untappers.flatMap(x=>Array.from({length:effectiveCard(x,s).g166EndUntap?1:(effectiveCard(x,s).g2137EndUntapCount||1)},()=>({uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:effectiveCard(x,s).g166EndUntap?'g166EndUntap':'endUntap',uids:[x.uid]})))],p=1-s.active;s.endStep={player:p,stage:'declare',deferred,remaining:s.players[p].hand.filter(x=>card(x).gaia||card(x).endMirage).map(x=>x.uid),declared:[],untap:[]};extra.beforeEnd(s);advanceEnd(s);
+ const untappers=s.players[s.active].battle.filter(c=>effectiveCard(c,s).g166EndUntap||effectiveCard(c,s).endUntap&&c.tapped&&canUntap(c)),deferred=[...(ritual?[ritual]:[]),...extra.end(s),...untappers.flatMap(x=>Array.from({length:effectiveCard(x,s).g166EndUntap?1:(effectiveCard(x,s).g2137EndUntapCount||1)},()=>({uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:effectiveCard(x,s).g166EndUntap?'g166EndUntap':'endUntap',uids:[x.uid]})))],p=1-s.active;s.endStep={player:p,stage:'declare',deferred,remaining:s.players[p].hand.filter(x=>card(x).gaia||card(x).endMirage).map(x=>x.uid),declared:[],untap:[]};const manaGaia=extra.six.gaiaMana2596(s,p);if(manaGaia.length){s.endStep.g2596Gaia=manaGaia;s.endStep.remaining.push(...manaGaia.map(r=>r.uid));}extra.beforeEnd(s);advanceEnd(s);
 }
 function advanceEnd(s){if(s.lossEvent)return;
  const end=s.endStep;if(!end||s.decision||s.extTasks?.length||s.winner!==null||s.pendingEffects?.length||s.triggers||s.leaving||s.battleResolution||s.judge||s.attack)return;
  const p=end.player,own=s.players[p];
  if(end.stage==='declare'){
-  end.remaining=end.remaining.filter(uid=>{const x=own.hand.find(x=>x.uid===uid);return x&&(card(x).endMirage||s.noManaUse?.[s.active]&&!own.battle.some(x=>card(x).gaia));});
-  if(end.remaining.length){s.decision={type:card(own.hand.find(x=>x.uid===end.remaining[0])).endMirage?'mirageDeclare':'gaiaDeclare',player:p,uid:end.remaining[0],source:own.hand.find(x=>x.uid===end.remaining[0])?.cardId};return;}
+  end.remaining=end.remaining.filter(uid=>{const x=endGaiaCard2596(s,p,uid);return x&&(card(x).endMirage||s.noManaUse?.[s.active]&&!own.battle.some(x=>card(x).gaia));});
+  if(end.remaining.length){s.decision={type:card(endGaiaCard2596(s,p,end.remaining[0])).endMirage?'mirageDeclare':'gaiaDeclare',player:p,uid:end.remaining[0],source:endGaiaCard2596(s,p,end.remaining[0])?.cardId};return;}
   end.stage='resolve';const deferred=end.deferred||[];end.deferred=[];for(const e of deferred)enqueueEffect(s,e.player??s.active,e);if(deferred.length)return;
   if(end.untap.length){s.decision={type:'untap',player:s.active,uids:end.untap};return;}
  }
  if(extra.six.invasionZeroNonActive1315(s)||extra.six.lacrimaNonActive1224(s)||extra.six.revengeNonActive910(s))return;
- end.declared=end.declared.filter(uid=>own.hand.some(x=>x.uid===uid));
+ end.declared=end.declared.filter(uid=>endGaiaCard2596(s,p,uid));
  while(end.declared.length){
-  if(end.declared.length>1&&end.declared.some(uid=>card(own.hand.find(x=>x.uid===uid)).endMirage)){s.decision={type:'endAbilityOrder',player:p};return;}
-  const uid=end.declared.shift(),x=own.hand.find(x=>x.uid===uid);
+  if(end.declared.length>1&&end.declared.some(uid=>card(endGaiaCard2596(s,p,uid)).endMirage)){s.decision={type:'endAbilityOrder',player:p};return;}
+  const uid=end.declared.shift(),x=endGaiaCard2596(s,p,uid);
   if(x&&card(x).endMirage){extra.put(s,extra.task('mirageCast',p,x.cardId,{uid}));return;}
-  if(x&&s.noManaUse?.[s.active]&&!own.battle.some(x=>card(x).gaia)&&canEnterCreature(s,p,card(x))){s.decision={type:'gaiaSummon',player:p,uid,source:x.cardId};return;}
+  if(x&&s.noManaUse?.[s.active]&&!own.battle.some(x=>card(x).gaia)&&canEnterCreature(s,p,card(x))){s.decision={type:'gaiaSummon',player:p,uid,source:x.cardId,...endGaiaOptions2596(s,p,uid)};return;}
  }
  nextTurn(s);
 }
@@ -8295,9 +8305,9 @@ function legalActionsCore1363(s){
    out.push(option('shieldDiscardCancel2065','選択を取り消す'));
   }
   if(d.type==='mirageDeclare')out=[option('declareGaia','真気楼の使用を宣言する',{uid:d.uid,cardId:d.source}),option('skipGaiaDeclare','このカードは宣言しない')];
-  if(d.type==='endAbilityOrder')out=s.endStep.declared.map(uid=>option('orderEndAbility',card(own.hand.find(x=>x.uid===uid)).name+'を先に解決',{uid,cardId:own.hand.find(x=>x.uid===uid).cardId}));
+  if(d.type==='endAbilityOrder')out=s.endStep.declared.flatMap(uid=>{const x=endGaiaCard2596(s,p,uid);return x?[option('orderEndAbility',card(x).name+'を先に解決',{uid,cardId:x.cardId})]:[];});
   if(d.type==='gaiaDeclare')out=[option('declareGaia','ガイアッシュの使用を宣言する',{uid:d.uid,cardId:d.source}),option('skipGaiaDeclare','このカードは宣言しない')];
-  if(d.type==='gaiaSummon')out=[option('summonGaia','ガイアッシュをコストを支払わずに召喚する',{uid:d.uid,cardId:d.source,origin:'hand'}),option('skipGaiaSummon','召喚せず手札に残す')];
+  if(d.type==='gaiaSummon')out=[...(d.g2596Permits||[null]).map(manaPermit=>option('summonGaia','ガイアッシュをコストを支払わずに召喚する'+(manaPermit?extra.six.permitLabel450(s,p,manaPermit):''),{uid:d.uid,cardId:d.source,origin:d.origin||'hand',...(manaPermit?{manaPermit}:{})})),option('skipGaiaSummon',d.origin==='mana'?'召喚せずマナに残す':'召喚せず手札に残す')];
   if(d.type==='block'){
    const defenses=defenseOptions(s,p),required=defenses.filter(a=>a.required);
    const redirects=defenses.some(x=>x.kind==='untapRedirect1295');
@@ -8963,9 +8973,9 @@ function applyStepCore1363(s,action){
   }
   if(moves.length)moveCreatures(s,moves,d.limitAfter?{kind:'limit',player:p,source:d.source}:null);else if(d.limitAfter)limitNextTurn(s,p,card(d.source));
  },d.creatureOrigin,d.elementOrigin1411,d);
- if(a.kind==='orderEndAbility'){const ids=s.endStep.declared;s.endStep.declared=ids.filter(x=>x!==a.uid);const x=s.players[p].hand.find(x=>x.uid===a.uid);s.decision=null;if(card(x).endMirage)extra.put(s,extra.task('mirageCast',p,x.cardId,{uid:a.uid}));else if(s.noManaUse?.[s.active]&&!s.players[p].battle.some(x=>card(x).gaia)&&canEnterCreature(s,p,card(x)))s.decision={type:'gaiaSummon',player:p,uid:x.uid,source:x.cardId};}
+ if(a.kind==='orderEndAbility'){const ids=s.endStep.declared;s.endStep.declared=ids.filter(x=>x!==a.uid);const x=endGaiaCard2596(s,p,a.uid);s.decision=null;if(card(x).endMirage)extra.put(s,extra.task('mirageCast',p,x.cardId,{uid:a.uid}));else if(s.noManaUse?.[s.active]&&!s.players[p].battle.some(x=>card(x).gaia)&&canEnterCreature(s,p,card(x)))s.decision={type:'gaiaSummon',player:p,uid:x.uid,source:x.cardId,...endGaiaOptions2596(s,p,x.uid)};}
  if(a.kind==='declareGaia'||a.kind==='skipGaiaDeclare'){s.endStep.remaining.shift();if(a.kind==='declareGaia'){s.endStep.declared.push(d.uid);log(s,p,'gaiaDeclare',`${card(d.source).name}の使用を宣言`,{cardId:d.source});}s.decision=null;}
- if(a.kind==='summonGaia'){s.decision=null;playCard(s,p,a.uid,true,null,0,null,'hand','ターン終了時の能力');}
+ if(a.kind==='summonGaia'){s.decision=null;playCard(s,p,a.uid,true,null,0,null,a.origin||'hand','ターン終了時の能力',false,a.manaPermit??null);}
  if(a.kind==='skipGaiaSummon')s.decision=null;
  if(a.kind==='endTurn')beginEnd(s);
  if(a.kind==='endUntap'){s.decision=null;if(a.yes)for(const c of s.players[p].battle)if(d.uids.includes(c.uid))untapCard(s,p,c);if(!s.endStep)nextTurn(s);}
