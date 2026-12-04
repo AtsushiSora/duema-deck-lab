@@ -396677,18 +396677,55 @@
       "shinkalize": true,
       "supportBatch": "phase-2634",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex3-034",
+      "name": "春咲栄久＜アンコールだ＞",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "アーマード・ドラゴン/アース・ドラゴン/Jack-Pot",
+      "text": "スピードアタッカー\nW・ブレイカー\nこのクリーチャーが出た時、相手のパワー6000のクリーチャーを１体選び、破壊する。\n龍マナ武装 5：このクリーチャーが破壊された時、自分のマナゾーンにドラゴン・クリーチャーが５体以上あり、これが追加ターンでなければ、Jack-Potカードを合計５枚、自分のマナゾーンまたは墓地から好きな順序で山札の下に置いてもよい。そうしたら、このターンの後に自分のターンを追加する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-034",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "g199Power": true,
+            "g1997EqualPower": 6000
+          }
+        }
+      ],
+      "g172Death": [
+        {
+          "op": "EncoreDeath2635"
+        }
+      ],
+      "supportBatch": "phase-2635",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2634,
-    "checkedAt": "2026-12-04T20:44:34.684Z",
-    "baseCount": 11695,
+    "phase": 2635,
+    "checkedAt": "2026-12-04T21:01:27.716Z",
+    "baseCount": 11696,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11696,
+    "totalCount": 11697,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/49071/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -439216,6 +439253,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/49608/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2634,
+        "checkedAt": "2026-12-04T20:44:34.684Z",
+        "baseCount": 11695,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11696,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/49071/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

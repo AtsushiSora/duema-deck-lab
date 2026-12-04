@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-04",
   "catalogueNames": 11845,
-  "supportedNames": 11696,
-  "pendingNames": 149,
-  "phase": 2634,
+  "supportedNames": 11697,
+  "pendingNames": 148,
+  "phase": 2635,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -108,7 +108,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 74,
+    "クリーチャー": 73,
     "進化クリーチャー": 9,
     "ルール・プラス": 1,
     "NEOクリーチャー": 5,
@@ -130,7 +130,7 @@
     "ドラグハート・ウエポン": 2
   },
   "reasons": {
-    "未対応の能力文": 107,
+    "未対応の能力文": 106,
     "複数面・特殊カードタイプまたは情報不足": 37,
     "未対応のD2フィールド能力": 1,
     "コスト・文明の個別処理が必要": 2,
@@ -841983,16 +841983,751 @@
       },
       "verifiedCodeCommit": "bfd875ae4f9ff31bc5ebce0b2f7bae120a2484d0",
       "localCommit": "bfd875ae4f9ff31bc5ebce0b2f7bae120a2484d0"
+    },
+    {
+      "phase": 2635,
+      "checkedAt": "2026-12-04T21:13:05.284Z",
+      "baseline": "a28dadad912b6c04068906407a45092296afb979",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11696,
+      "currentNames": 11697,
+      "remainingNames": 152,
+      "added": [
+        {
+          "id": "dm26ex3-034",
+          "name": "春咲栄久＜アンコールだ＞"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2635,
+        "baseline": "a28dadad912b6c04068906407a45092296afb979",
+        "originalDefinitionsUnchanged": 11696,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11697,
+        "uniqueIds": 11697,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11696,
+        "existingImageReferenceRowsUnchanged": 15873,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2635": {
+          "name": "official-2635",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2635.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.833,
+          "log": "tmp/duema-target-10000/official-2635.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2635-complete": {
+          "name": "focused-2635-complete",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard2635-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.543,
+          "log": "tmp/duema-target-10000/focused-2635-complete.log",
+          "passed": 95,
+          "logSha256": "bd256bffc59c78003517632e3fb5fde130d846a5880fe61c78cd87dd23535478"
+        },
+        "related-2635": {
+          "name": "related-2635",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard1997-effects.test.mjs",
+            "tests/standard1743-effects.test.mjs",
+            "tests/standard592-effects.test.mjs",
+            "tests/extra-turns.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 11.668,
+          "log": "tmp/duema-target-10000/related-2635.log",
+          "passed": 121,
+          "logSha256": "a0630328d7b50ef1064db2744a66522a55bbcc9a1d1e6d9679dbfa0a1d5a8872"
+        },
+        "check-2635": {
+          "name": "check-2635",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.147,
+          "log": "tmp/duema-target-10000/check-2635.log",
+          "passed": 0,
+          "logSha256": "a9407710838947e055d342514245f9fd2506875e5cd10f7c27fc45c799c2e5b9"
+        },
+        "audit-2635": {
+          "name": "audit-2635",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.436,
+          "log": "tmp/duema-target-10000/audit-2635.log",
+          "passed": 0,
+          "logSha256": "40cbb41c9877d6e58aaf46326472a82e66cee024a79dc793e64ea75fe61acb73"
+        },
+        "invariants-2635": {
+          "name": "invariants-2635",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2635"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.722,
+          "log": "tmp/duema-target-10000/invariants-2635.log",
+          "passed": 0,
+          "logSha256": "c179ada773169003a3d8f1404b7637a4e7cd39a579387cbf3a74feeb728eed99"
+        }
+      },
+      "totalTestsPassed": 216,
+      "manifest": "tools/support-phase-2635.json",
+      "supported": 11697,
+      "pending": 148,
+      "engineVersion": "0.604.63",
+      "held": [
+        {
+          "id": "dm23rp2-025",
+          "reason": "Original full image and official rules for both prints plus QA43348 reviewed. X version image endpoint is only a 650x30 footer, so its complete artwork remains unverified. Battle replacement Mekraid must preserve replacement immunity through nested creature/seed execution and be atomic with original battle destruction; no partial registration."
+        },
+        {
+          "id": "dmex12-003",
+          "reason": "Original full image and QA47063 reviewed; D-switch requires complete battle/shield owner-aware shuffle plus both-zone optional Ninja attachment and under-card visibility. No partial registration."
+        }
+      ],
+      "nextCandidates": [
+        "dm23rp2-025",
+        "dmex12-003",
+        "dm26ex2-016"
+      ],
+      "verificationScope": "All3 original/secret images/basic stats/limits. Native SA/W2 and mandatory current exact6000 enemy target including buffs/ignore/protections. Actual destruction only, Dragon creature mana5 checked on resolution, not extra current turn. Optional exact5 Jack-Pot cards (race, not name; creature/spell) from own mana/grave in chosen cross-zone order, preserved physical visits, movement prohibitions, decline, source itself in grave, all5 must actually move to deck before adding native extra turn; no repeat in extra turn, separate multiple sources. AES/service and IDs/save unchanged.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2635-initial",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard2635-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.864,
+          "log": "tmp/duema-target-10000/focused-2635-initial.log",
+          "reason": "Fixture corrections only: absent extraTurns means zero, N power is2000 and requires native powerModifiers (not buff), actual mana lock is Shellfo2, CrystalPaladin5000 cannot beat6000 so Genmu used, EXLife-only replacement resolves automatically. Wrong registration script path failed before mutation; register500 then applied once."
+        },
+        {
+          "name": "focused-2635-expanded",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard2635-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.835,
+          "log": "tmp/duema-target-10000/focused-2635-expanded.log",
+          "reason": "Fixture corrections only: absent extraTurns means zero, N power is2000 and requires native powerModifiers (not buff), actual mana lock is Shellfo2, CrystalPaladin5000 cannot beat6000 so Genmu used, EXLife-only replacement resolves automatically. Wrong registration script path failed before mutation; register500 then applied once."
+        },
+        {
+          "name": "focused-2635-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard2635-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.254,
+          "log": "tmp/duema-target-10000/focused-2635-final.log",
+          "reason": "Fixture corrections only: absent extraTurns means zero, N power is2000 and requires native powerModifiers (not buff), actual mana lock is Shellfo2, CrystalPaladin5000 cannot beat6000 so Genmu used, EXLife-only replacement resolves automatically. Wrong registration script path failed before mutation; register500 then applied once."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 216,
+      "successfulEffectTestExecutions": 216,
+      "testCountInterpretation": "95 distinct focused and121 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2635,
+        "distinctPassed": 95,
+        "inputs": [
+          {
+            "name": "focused-2635-complete",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "tests/standard2635-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 4.543,
+            "log": "tmp/duema-target-10000/focused-2635-complete.log",
+            "logSha256": "bd256bffc59c78003517632e3fb5fde130d846a5880fe61c78cd87dd23535478",
+            "passedCases": [
+              "phase2635 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2635 all three official images, full statistics and one canonical name",
+              "phase2635 legal40 old deck IDs and80 physical cards stay stable",
+              "phase2635 paid6 mandatory exact6000 enemy destruction and own exclusion 0",
+              "phase2635 just-entered SpeedAttacker breaks exactly2 shields 0",
+              "phase2635 actual death during either player regular turn pays exactly5 and adds own turn 0,0",
+              "phase2635 actual death during either player regular turn pays exactly5 and adds own turn 0,1",
+              "phase2635 payment can be freely declined without moving a cost card 0",
+              "phase2635 DragonManaArmed5 rejects insufficient dragon creatures 0,0",
+              "phase2635 DragonManaArmed5 rejects insufficient dragon creatures 0,4",
+              "phase2635 hybrid Tamaseed creature dragons qualify in mana even if not active creatures 0",
+              "phase2635 face-down dragon mana never counts printed creature race 0",
+              "phase2635 tapped dragon mana still counts 0",
+              "phase2635 five dragon-race noncreature spells do not meet DragonCREATURE mana 0",
+              "phase2635 suppressed death ability never offers payment 0,ignored",
+              "phase2635 suppressed death ability never offers payment 0,faceDown",
+              "phase2635 suppressed death ability never offers payment 0,sealed",
+              "phase2635 leaving to hand is not destruction 0",
+              "phase2635 leaving to mana is not destruction 0",
+              "phase2635 leaving to deck is not destruction 0",
+              "phase2635 leaving to shields is not destruction 0",
+              "phase2635 leaving to extra is not destruction 0",
+              "phase2635 cannot repeat during either players additional turn 0",
+              "phase2635 returned mana reduces Dragon count below5 after condition but still earns turn 0",
+              "phase2635 JackPot SPELL can pay, race not card name 0",
+              "phase2635 the destroyed source itself can be included as one JackPot 0",
+              "phase2635 fewer5 total JackPot including source cannot pay partial cost 0",
+              "phase2635 mixed mana grave selection preserves requested cross-zone bottom order 0",
+              "phase2635 no opponent cards or unrelated race are eligible to pay 0",
+              "phase2635 selected card changing zone visit cancels unpaid sequence safely 0",
+              "phase2635 AES restores every ordered selection with same legal options 0",
+              "phase2635 real encrypted duel service restores death choice and actual extra turn 0",
+              "phase2635 paid6 mandatory exact6000 enemy destruction and own exclusion 1",
+              "phase2635 just-entered SpeedAttacker breaks exactly2 shields 1",
+              "phase2635 actual death during either player regular turn pays exactly5 and adds own turn 1,1",
+              "phase2635 actual death during either player regular turn pays exactly5 and adds own turn 1,0",
+              "phase2635 payment can be freely declined without moving a cost card 1",
+              "phase2635 DragonManaArmed5 rejects insufficient dragon creatures 1,0",
+              "phase2635 DragonManaArmed5 rejects insufficient dragon creatures 1,4",
+              "phase2635 hybrid Tamaseed creature dragons qualify in mana even if not active creatures 1",
+              "phase2635 face-down dragon mana never counts printed creature race 1",
+              "phase2635 tapped dragon mana still counts 1",
+              "phase2635 five dragon-race noncreature spells do not meet DragonCREATURE mana 1",
+              "phase2635 suppressed death ability never offers payment 1,ignored",
+              "phase2635 suppressed death ability never offers payment 1,faceDown",
+              "phase2635 suppressed death ability never offers payment 1,sealed",
+              "phase2635 leaving to hand is not destruction 1",
+              "phase2635 leaving to mana is not destruction 1",
+              "phase2635 leaving to deck is not destruction 1",
+              "phase2635 leaving to shields is not destruction 1",
+              "phase2635 leaving to extra is not destruction 1",
+              "phase2635 cannot repeat during either players additional turn 1",
+              "phase2635 returned mana reduces Dragon count below5 after condition but still earns turn 1",
+              "phase2635 JackPot SPELL can pay, race not card name 1",
+              "phase2635 the destroyed source itself can be included as one JackPot 1",
+              "phase2635 fewer5 total JackPot including source cannot pay partial cost 1",
+              "phase2635 mixed mana grave selection preserves requested cross-zone bottom order 1",
+              "phase2635 no opponent cards or unrelated race are eligible to pay 1",
+              "phase2635 selected card changing zone visit cancels unpaid sequence safely 1",
+              "phase2635 AES restores every ordered selection with same legal options 1",
+              "phase2635 real encrypted duel service restores death choice and actual extra turn 1",
+              "phase2635 exact6000 uses current power including buffs, excludes current7000 0",
+              "phase2635 exact6000 selection respects JustDiver protection 0",
+              "phase2635 grave movement prohibition removes all grave JackPot costs 0,dmrp22-042",
+              "phase2635 grave movement prohibition removes all grave JackPot costs 0,dmrp08-014",
+              "phase2635 grave lock still allows all5 JackPot from unlocked mana 0",
+              "phase2635 mana lock still allows all5 JackPot from unlocked grave 0",
+              "phase2635 payment is allowed but no extra turn when turn creation is prohibited 0,dm23bd1-004",
+              "phase2635 payment is allowed but no extra turn when turn creation is prohibited 0,dm25ex1-054",
+              "phase2635 face-down JackPot in mana cannot be selected even with five other dragons 0",
+              "phase2635 ignored source via opponent Genmu does not affect cost6 death ability 0",
+              "phase2635 actual battle destruction triggers same complete cost 0",
+              "phase2635 an EXLife replacement which prevents destruction never creates death ability 0",
+              "phase2635 owner gets earned extra turn immediately after current turn 0",
+              "phase2635 cost paid after decision restore does not retest Dragon count or additional-turn flag 0",
+              "phase2635 exact6000 uses current power including buffs, excludes current7000 1",
+              "phase2635 exact6000 selection respects JustDiver protection 1",
+              "phase2635 grave movement prohibition removes all grave JackPot costs 1,dmrp22-042",
+              "phase2635 grave movement prohibition removes all grave JackPot costs 1,dmrp08-014",
+              "phase2635 grave lock still allows all5 JackPot from unlocked mana 1",
+              "phase2635 mana lock still allows all5 JackPot from unlocked grave 1",
+              "phase2635 payment is allowed but no extra turn when turn creation is prohibited 1,dm23bd1-004",
+              "phase2635 payment is allowed but no extra turn when turn creation is prohibited 1,dm25ex1-054",
+              "phase2635 face-down JackPot in mana cannot be selected even with five other dragons 1",
+              "phase2635 ignored source via opponent Genmu does not affect cost6 death ability 1",
+              "phase2635 actual battle destruction triggers same complete cost 1",
+              "phase2635 an EXLife replacement which prevents destruction never creates death ability 1",
+              "phase2635 owner gets earned extra turn immediately after current turn 1",
+              "phase2635 cost paid after decision restore does not retest Dragon count or additional-turn flag 1",
+              "phase2635 copied ability on another physical creature earns own turn without requiring name 0",
+              "phase2635 separate actual destroyed sources can each create one turn during regular turn 0",
+              "phase2635 source under evolution creature has no independent death ability 0",
+              "phase2635 copied ability on another physical creature earns own turn without requiring name 1",
+              "phase2635 separate actual destroyed sources can each create one turn during regular turn 1",
+              "phase2635 source under evolution creature has no independent death ability 1"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2635 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2635 all three official images, full statistics and one canonical name",
+            "passed": true
+          },
+          {
+            "name": "phase2635 legal40 old deck IDs and80 physical cards stay stable",
+            "passed": true
+          },
+          {
+            "name": "phase2635 paid6 mandatory exact6000 enemy destruction and own exclusion 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 just-entered SpeedAttacker breaks exactly2 shields 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 actual death during either player regular turn pays exactly5 and adds own turn 0,0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 actual death during either player regular turn pays exactly5 and adds own turn 0,1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 payment can be freely declined without moving a cost card 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 DragonManaArmed5 rejects insufficient dragon creatures 0,0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 DragonManaArmed5 rejects insufficient dragon creatures 0,4",
+            "passed": true
+          },
+          {
+            "name": "phase2635 hybrid Tamaseed creature dragons qualify in mana even if not active creatures 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 face-down dragon mana never counts printed creature race 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 tapped dragon mana still counts 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 five dragon-race noncreature spells do not meet DragonCREATURE mana 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 suppressed death ability never offers payment 0,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2635 suppressed death ability never offers payment 0,faceDown",
+            "passed": true
+          },
+          {
+            "name": "phase2635 suppressed death ability never offers payment 0,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2635 leaving to hand is not destruction 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 leaving to mana is not destruction 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 leaving to deck is not destruction 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 leaving to shields is not destruction 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 leaving to extra is not destruction 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 cannot repeat during either players additional turn 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 returned mana reduces Dragon count below5 after condition but still earns turn 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 JackPot SPELL can pay, race not card name 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 the destroyed source itself can be included as one JackPot 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 fewer5 total JackPot including source cannot pay partial cost 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 mixed mana grave selection preserves requested cross-zone bottom order 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 no opponent cards or unrelated race are eligible to pay 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 selected card changing zone visit cancels unpaid sequence safely 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 AES restores every ordered selection with same legal options 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 real encrypted duel service restores death choice and actual extra turn 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 paid6 mandatory exact6000 enemy destruction and own exclusion 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 just-entered SpeedAttacker breaks exactly2 shields 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 actual death during either player regular turn pays exactly5 and adds own turn 1,1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 actual death during either player regular turn pays exactly5 and adds own turn 1,0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 payment can be freely declined without moving a cost card 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 DragonManaArmed5 rejects insufficient dragon creatures 1,0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 DragonManaArmed5 rejects insufficient dragon creatures 1,4",
+            "passed": true
+          },
+          {
+            "name": "phase2635 hybrid Tamaseed creature dragons qualify in mana even if not active creatures 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 face-down dragon mana never counts printed creature race 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 tapped dragon mana still counts 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 five dragon-race noncreature spells do not meet DragonCREATURE mana 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 suppressed death ability never offers payment 1,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2635 suppressed death ability never offers payment 1,faceDown",
+            "passed": true
+          },
+          {
+            "name": "phase2635 suppressed death ability never offers payment 1,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2635 leaving to hand is not destruction 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 leaving to mana is not destruction 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 leaving to deck is not destruction 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 leaving to shields is not destruction 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 leaving to extra is not destruction 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 cannot repeat during either players additional turn 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 returned mana reduces Dragon count below5 after condition but still earns turn 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 JackPot SPELL can pay, race not card name 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 the destroyed source itself can be included as one JackPot 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 fewer5 total JackPot including source cannot pay partial cost 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 mixed mana grave selection preserves requested cross-zone bottom order 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 no opponent cards or unrelated race are eligible to pay 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 selected card changing zone visit cancels unpaid sequence safely 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 AES restores every ordered selection with same legal options 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 real encrypted duel service restores death choice and actual extra turn 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 exact6000 uses current power including buffs, excludes current7000 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 exact6000 selection respects JustDiver protection 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 grave movement prohibition removes all grave JackPot costs 0,dmrp22-042",
+            "passed": true
+          },
+          {
+            "name": "phase2635 grave movement prohibition removes all grave JackPot costs 0,dmrp08-014",
+            "passed": true
+          },
+          {
+            "name": "phase2635 grave lock still allows all5 JackPot from unlocked mana 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 mana lock still allows all5 JackPot from unlocked grave 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 payment is allowed but no extra turn when turn creation is prohibited 0,dm23bd1-004",
+            "passed": true
+          },
+          {
+            "name": "phase2635 payment is allowed but no extra turn when turn creation is prohibited 0,dm25ex1-054",
+            "passed": true
+          },
+          {
+            "name": "phase2635 face-down JackPot in mana cannot be selected even with five other dragons 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 ignored source via opponent Genmu does not affect cost6 death ability 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 actual battle destruction triggers same complete cost 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 an EXLife replacement which prevents destruction never creates death ability 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 owner gets earned extra turn immediately after current turn 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 cost paid after decision restore does not retest Dragon count or additional-turn flag 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 exact6000 uses current power including buffs, excludes current7000 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 exact6000 selection respects JustDiver protection 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 grave movement prohibition removes all grave JackPot costs 1,dmrp22-042",
+            "passed": true
+          },
+          {
+            "name": "phase2635 grave movement prohibition removes all grave JackPot costs 1,dmrp08-014",
+            "passed": true
+          },
+          {
+            "name": "phase2635 grave lock still allows all5 JackPot from unlocked mana 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 mana lock still allows all5 JackPot from unlocked grave 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 payment is allowed but no extra turn when turn creation is prohibited 1,dm23bd1-004",
+            "passed": true
+          },
+          {
+            "name": "phase2635 payment is allowed but no extra turn when turn creation is prohibited 1,dm25ex1-054",
+            "passed": true
+          },
+          {
+            "name": "phase2635 face-down JackPot in mana cannot be selected even with five other dragons 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 ignored source via opponent Genmu does not affect cost6 death ability 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 actual battle destruction triggers same complete cost 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 an EXLife replacement which prevents destruction never creates death ability 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 owner gets earned extra turn immediately after current turn 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 cost paid after decision restore does not retest Dragon count or additional-turn flag 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 copied ability on another physical creature earns own turn without requiring name 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 separate actual destroyed sources can each create one turn during regular turn 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 source under evolution creature has no independent death ability 0",
+            "passed": true
+          },
+          {
+            "name": "phase2635 copied ability on another physical creature earns own turn without requiring name 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 separate actual destroyed sources can each create one turn during regular turn 1",
+            "passed": true
+          },
+          {
+            "name": "phase2635 source under evolution creature has no independent death ability 1",
+            "passed": true
+          }
+        ],
+        "testSourceSha256": "c352ac8d495aec4383a112e916631eb118c7baa6bb011b992537c590fafce3c0",
+        "scope": "All3 full official images, canonical one name and legal40/80 physical IDs. Paid6, SA/W2, mandatory current exact6000 enemy destruction including buffs/protection. Actual destruction not other leave/replacement/under-base, DragonCREATURE mana5 incl hybrid seed/creatures but not Dragon spells, tapped/faceDown, regular/additional turns. Optional exact5 JackPot RACE creature/spell from own mana/grave ordered across zones, original dead source can pay, declines, locked zones and stale physical visits, turn prohibition still allows payment, separate actual sources/copied ability, earned turn starts next, AES after every selected card and real encrypted service both players"
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11697,
+        "addedNames": 221,
+        "remaining": 152,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2635,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 342,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2634,
-    "nextPhase": 2635,
+    "lastVerifiedPhase": 2635,
+    "nextPhase": 2636,
     "workInProgress": null,
     "nextCandidates": [
-      "dm26ex2-016",
-      "dm23ex1-020",
-      "dmex12-s05"
+      "dm23rp2-025",
+      "dmex12-003",
+      "dm26ex2-016"
     ],
     "steps": "Current11689,target11849 remaining160; current373 request added213. Known pending156 plus4 genuinely distinct discoveries beyond catalogue required. Verified2627 adds complete World dm23ex2-021 and Wataru dmex08-304, both original-only, all4 front/back images and World evolution type erratum316653. General47468 existing-element flip/evolution not new entry; current807 source retained. Both p actual paid extra weapon equip, battle-start source instances, existing battle continuation through new top+base, no original ID/schema changes. Exact current weapon UID/incarnation, source ignore and release lock/noBattle, independent double weapon sequence, correct tap/unit grants/other attachments and evolution placement observers, no new entry count or Tokoshie/entry cap, power7000+70000 only vs0/1 opponent colors, ordinary W2, ordered mandatory draw/ramp/grave creature return/shield, all nonbattle departures owner extra and bases, AES and encrypted service. Above prohibition blocks stacking separately from permitted flip under general partial resolution; source release lock blocks flip. All112 focused+51 related distinct, check/audit/invariants passed; old pending/full/long arrays unchanged. Previous2626 artist teacher exact275prints,2625 super-survivors,2624Todomatsu fully committed. Latest research-only Momo dm24ex2-016+dm24ex2-ChoG08 and49216: images fetched but not reviewed, still unregistered; first own attack can reuse g252AttackWatch.first, end-of-own-attack with actual broke requires once-instance paid hand creature summon preserving all alternate payment options and borrowed attack ability49216. Other joint framework candidates WonderDouble40939 or simultaneous costs41450/group discard44821. No repeated old long/full suite, push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -842895,12 +843630,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2634,
-      "baseline": "522b33b691886911f062d07036763d70db5c7d5f",
-      "supportedNames": 11696,
-      "artifact": "tools/target10000-registration-checkpoint-2634.json",
-      "checkedAt": "2026-12-04T20:55:40.810Z",
-      "localCommit": "bfd875ae4f9ff31bc5ebce0b2f7bae120a2484d0"
+      "phase": 2635,
+      "baseline": "a28dadad912b6c04068906407a45092296afb979",
+      "supportedNames": 11697,
+      "artifact": "tools/target10000-registration-checkpoint-2635.json",
+      "checkedAt": "2026-12-04T21:13:05.284Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -846019,8 +846753,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11696,
-      "remaining": 153,
+      "currentNames": 11697,
+      "remaining": 152,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -846029,19 +846763,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2634,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2634.json",
+      "lastPhase": 2635,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2635.json",
       "nextCandidates": [
-        "dm26ex2-016",
-        "dm23ex1-020",
-        "dmex12-s05"
+        "dm23rp2-025",
+        "dmex12-003",
+        "dm26ex2-016"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "bfd875ae4f9ff31bc5ebce0b2f7bae120a2484d0",
-      "lastVerifiedCommit": "bfd875ae4f9ff31bc5ebce0b2f7bae120a2484d0",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11696 plus known pending 149 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11697 plus known pending 148 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -846052,25 +846786,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 220,
-      "knownPendingNames": 149,
+      "addedNames": 221,
+      "knownPendingNames": 148,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11695,
-        "addedNames": 219,
-        "remaining": 154,
+        "currentNames": 11696,
+        "addedNames": 220,
+        "remaining": 153,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2633,
-        "lastVerifiedCodeCommit": "3cf5319f0837ddb5808d719d6da3338b5aae60df",
+        "lastVerifiedPhase": 2634,
+        "lastVerifiedCodeCommit": "bfd875ae4f9ff31bc5ebce0b2f7bae120a2484d0",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 340,
+          "addedNames": 341,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -878439,7 +879173,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2634,
+      "phase": 2635,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -878977,8 +879711,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11696,
-      "remaining": 153,
+      "currentNames": 11697,
+      "remaining": 152,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -878987,19 +879721,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2634,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2634.json",
+      "lastPhase": 2635,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2635.json",
       "nextCandidates": [
-        "dm26ex2-016",
-        "dm23ex1-020",
-        "dmex12-s05"
+        "dm23rp2-025",
+        "dmex12-003",
+        "dm26ex2-016"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "bfd875ae4f9ff31bc5ebce0b2f7bae120a2484d0",
-      "lastVerifiedCommit": "bfd875ae4f9ff31bc5ebce0b2f7bae120a2484d0",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11696 plus known pending 149 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11697 plus known pending 148 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -879010,25 +879744,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 341,
-      "knownPendingNames": 149,
+      "addedNames": 342,
+      "knownPendingNames": 148,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11696,
-        "addedNames": 220,
-        "remaining": 153,
+        "currentNames": 11697,
+        "addedNames": 221,
+        "remaining": 152,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2634,
-        "lastVerifiedCodeCommit": "bfd875ae4f9ff31bc5ebce0b2f7bae120a2484d0",
+        "lastVerifiedPhase": 2635,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 341,
+          "addedNames": 342,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -879867,17 +880601,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11696,
-      "addedNames": 220,
-      "remaining": 153,
+      "currentNames": 11697,
+      "addedNames": 221,
+      "remaining": 152,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2634,
-      "lastVerifiedCodeCommit": "bfd875ae4f9ff31bc5ebce0b2f7bae120a2484d0",
+      "lastVerifiedPhase": 2635,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 341,
+        "addedNames": 342,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -931923,10 +932657,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2634,
+    "phase": 2635,
     "threshold": 11849,
-    "supportedNames": 11696,
-    "pendingNames": 149,
+    "supportedNames": 11697,
+    "pendingNames": 148,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -931935,7 +932669,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2634.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2635.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

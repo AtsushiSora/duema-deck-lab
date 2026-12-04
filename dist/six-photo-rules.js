@@ -3330,6 +3330,24 @@ export function createSixPhotoRules(api){
  }
  function run(s,t){if(thunder2597.run(s,t))return true;if(look2589.run(s,t))return true;if(ddd2588.run(s,t))return true;if(shield2587.run(s,t))return true;if(under2586.run(s,t))return true;
  if(reveal2583.run(s,t))return true;if(mela2582.run(s,t))return true;if(comparison2580.run(s,t))return true;if(held2578.run(s,t))return true;if(destroyCosts2533.run(s,t))return true;if(extraCosts2532.run(s,t))return true;if(psychic2530.run(s,t))return true;if(dragheart2379.run(s,t))return true;if(psychic2378.run(s,t))return true;if(volg2377.run(s,t))return true;if(jet2375.run(s,t))return true;if(saint2374.run(s,t))return true;if(psychic2373.run(s,t))return true;if(psychic2372.run(s,t))return true;if(gneo2371.run(s,t))return true;if(gokudragon2369.run(s,t))return true;if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
+ case'g34_EncoreDeath2635':{
+  const dragons=own.mana.filter(y=>!y.faceDown&&faces(api.zoneCard(s,t.p,y,'mana')).some(c=>c.type==='creature'&&race(c,'ドラゴン'))).length;
+  if(!s.g31ExtraTurn&&dragons>=5&&encoreRows2635(s,t.p).length>=5)start(s,t,[{op:'Offer',title:'Jack-Potカード5枚を山札の下へ置き、ターンを追加する？',defs:[{op:'EncorePay2635',selected:[]}]}]);
+  break;
+ }
+ case'g34_EncorePay2635':{
+  const selected=t.selected||[],rows=encoreRows2635(s,t.p);
+  if(new Set(selected.map(r=>r.uid)).size!==selected.length||!selected.every(r=>rows.some(y=>y.uid===r.uid&&y.origin===r.origin&&y.serial===r.serial)))break;
+  if(selected.length===5){
+   const paid=selected.map(r=>own[r.origin].find(y=>y.uid===r.uid));
+   for(const r of selected)zoneMove(s,t.p,r.origin,r.uid,'deck',t);
+   if(paid.every(y=>own.deck.includes(y)&&!api.deckWasShuffled1365(s,y))&&api.canAddTurn(s,t.p))queueExtraTurn(s,t.p,{source:t.source});
+   break;
+  }
+  const available=rows.filter(r=>!selected.some(y=>y.uid===r.uid));if(available.length<5-selected.length)break;
+  choice(s,t,'山札の下に置くJack-Potを順に選ぶ（'+selected.length+'/5）',available.map(r=>opt((r.origin==='mana'?'マナ：':'墓地：')+card(own[r.origin].find(y=>y.uid===r.uid)).name,r,10,r.cardId)));
+  break;
+ }
  case'g34_OraSpell2434':{
   const n=cost({cost:t.spellCost}),rows=api.oraSpellCards2434(s,t.p,n);
   if(rows.length)choice(s,t,'\u540c\u3058\u30b3\u30b9\u30c8\u306e\u30b8\u30e7\u30fc\u30ab\u30fc\u30ba\u3092\u6368\u3066\u3001\u76f8\u624b\u306e\u546a\u6587\u306e\u52b9\u679c\u3092\u5931\u308f\u305b\u307e\u3059\u304b\uff1f',[
@@ -12449,6 +12467,7 @@ export function createSixPhotoRules(api){
   api.deckCheck(s,t.p);
  }
  function chosen(s,t,v){if(thunder2597.chosen(s,t,v))return true;if(look2589.chosen(s,t,v))return true;if(ddd2588.chosen(s,t,v))return true;if(shield2587.chosen(s,t,v))return true;if(reveal2583.chosen(s,t,v))return true;if(comparison2580.chosen(s,t,v))return true;if(held2578.chosen(s,t,v))return true;if(destroyCosts2533.chosen(s,t,v))return true;if(extraCosts2532.chosen(s,t,v))return true;if(psychic2530.chosen(s,t,v))return true;if(dragheart2379.chosen(s,t,v))return true;if(psychic2378.chosen(s,t,v))return true;if(volg2377.chosen(s,t,v))return true;if(jet2375.chosen(s,t,v))return true;if(saint2374.chosen(s,t,v))return true;if(psychic2373.chosen(s,t,v))return true;if(psychic2372.chosen(s,t,v))return true;if(gneo2371.chosen(s,t,v))return true;if(gokudragon2369.chosen(s,t,v))return true;if(paired2368.chosen(s,t,v))return true;if(aura2367.chosen(s,t,v))return true;if(aura2366.chosen(s,t,v))return true;if(zoneCosts2305.chosen(s,t,v))return true;if(graveShuffle2304.chosen(s,t,v))return true;if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ case'g34_EncorePay2635':if(v)put(s,{...t,selected:[...(t.selected||[]),v]});break;
  case'g34_OraSpell2434':{
   const x=api.oraSpellCards2434(s,t.p,cost({cost:t.spellCost})).find(x=>x.uid===v);
   if(x)api.discardSelected(s,t.p,[x.uid],t.source,t.p,null,{...t,op:'g34_NullifyOraSpell2434'});
@@ -16041,6 +16060,9 @@ export function createSixPhotoRules(api){
  case'graveLoss2435':graveLoss2435(s,{...t,selected:[...(t.selected||[]),v]});break;
  default:throw Error('6デッキの選択に対応する処理がありません：'+t.name);
  }}
+ function encoreRows2635(s,p){
+  return ['mana','grave'].flatMap(origin=>api.canMoveZone(s,p,origin)?s.players[p][origin].filter(x=>!x.faceDown&&faces(api.zoneCard(s,p,x,origin)).some(c=>race(c,'Jack-Pot'))).map(x=>({uid:x.uid,origin,serial:x.zoneSerial||0,cardId:x.cardId})):[]);
+ }
  function seedLossRows2634(s,p,host){
   if(!host||host.sealed||host.faceDown||!effective(host,s).g2634LossSeed||!api.canMoveZone(s,p,'hand'))return [];
   return s.players[p].hand.flatMap(x=>faces(api.zoneCard(s,p,x,'hand')).flatMap((c,face)=>c.type==='creature'&&cost(c)<=5&&race(c,'デモニオ')&&api.canEnter(s,p,c,{origin:'hand',execution:false})&&api.evolutionBases(s,p,c).some(b=>b.uid===host.uid)?[{x,c,face,serial:x.zoneSerial||0}]:[]));
