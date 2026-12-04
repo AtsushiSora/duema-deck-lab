@@ -1,0 +1,508 @@
+{
+  "phase": 2580,
+  "checkedAt": "2026-12-04T04:11:09.450Z",
+  "baseline": "21f432eccb74bdce8f8853a8a78445fd32df401a",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add494",
+  "target": 11849,
+  "before": 11625,
+  "currentNames": 11626,
+  "remainingNames": 223,
+  "added": [
+    {
+      "id": "dm33-002",
+      "name": "蒼神龍スペル・サモニオン"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2580,
+    "baseline": "21f432eccb74bdce8f8853a8a78445fd32df401a",
+    "originalDefinitionsUnchanged": 11625,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11626,
+    "uniqueIds": 11626,
+    "added": 1,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11855,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "verifiedMalformedNameAliasesCorrected": 0,
+    "verifiedPrintNameAliasesCorrected": 0,
+    "canonicalNameCountDelta": 0,
+    "existingImageUrlsUnchanged": 11625,
+    "existingImageReferenceRowsUnchanged": 15738,
+    "officialPrintsReviewed": 1,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2580": {
+      "name": "official-2580",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2580.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.37,
+      "log": "tmp/duema-target-10000/official-2580.log",
+      "passed": 0,
+      "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+    },
+    "focused-2580-edges": {
+      "name": "focused-2580-edges",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=unpaid summon prohibition|larger creature power|one Twinpact winning|actual Tokoshie|cannot-summon SIIFU|opponent Inca|snapshot reference",
+        "tests/standard2580-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.22,
+      "log": "tmp/duema-target-10000/focused-2580-edges.log",
+      "passed": 16,
+      "logSha256": "97993239bbc66715fada48f5fca8343c21c7e9f5d7350951a468683cb156935e"
+    },
+    "related-2580": {
+      "name": "related-2580",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Crimson pays eight|Crimson failed deck evolution",
+        "tests/standard1705-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.784,
+      "log": "tmp/duema-target-10000/related-2580.log",
+      "passed": 4,
+      "logSha256": "5395c5d1d4b1067287054b876b5b59e60333d04df08d0ce7e2cc54f08bea9479"
+    },
+    "check-2580": {
+      "name": "check-2580",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 21.623,
+      "log": "tmp/duema-target-10000/check-2580.log",
+      "passed": 0,
+      "logSha256": "9588466d5b29273d0e395a945e9a803787d013af84994ce55318fe80dce8595f"
+    },
+    "audit-2580": {
+      "name": "audit-2580",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.699,
+      "log": "tmp/duema-target-10000/audit-2580.log",
+      "passed": 0,
+      "logSha256": "17778cd35f4134d921f7f9145fa79bcb3bb122a2bd69bb94d8077c4e711519ef"
+    },
+    "invariants-2580": {
+      "name": "invariants-2580",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2580"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.661,
+      "log": "tmp/duema-target-10000/invariants-2580.log",
+      "passed": 0,
+      "logSha256": "cff20d9d4f320df499ea88fa37a802339a4de7e26bd2162fe5fa9f2c19314147"
+    }
+  },
+  "totalTestsPassed": 20,
+  "manifest": "tools/support-phase-2580.json",
+  "supported": 11626,
+  "pending": 218,
+  "engineVersion": "0.604.6",
+  "held": [],
+  "nextCandidates": [
+    "dm25ex2-033",
+    "dm33-014",
+    "dm26ex5-S005"
+  ],
+  "verificationScope": "One full original official print image reviewed: Water7 7000 PoseidiaDragon/Origin W2. Onattack reveal each own topcard, compare spell cost and creature power separately, ties and different types do nothing, winning owner may use only compared face free, declined/illegal remain decktop. Uses native casting/entry/evolution/deck-evolution/restrictions and serializable references; QA42904 one opponent in two-player game, old35870 mismatches,35871 missing evo base/decline,35872 actual next-card deck-evolution success/failure. Old questions say cost for creatures but current official image/text explicitly power; implementation follows full card text. Both independent Twinpact face comparisons follow full printed two sequential conditionals; serial prevents reusing a spell card after zone change. Shared behavior unchanged; new comparison module delegates native casting and evolution. Older pending including Pegasus47923 retained.",
+  "registeredCardVerificationPending": [
+    {
+      "id": "dmex16-076",
+      "name": "超神羅ギュンター・ペガサス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47923/",
+      "reason": "Existing g25DeployBatch suppresses Smax cleanup until all chosen creatures enter. Bounded diagnostic existing test explicitly confirmed two CRYMAX plus later creature arrive before Smax keep choice, contrary to official immediate interruption. This is not a normative passing regression; K9 uses no batch guard and its immediate interruption passed both seats. Requires separately scoped shared simultaneous-deployment fix; not silently resolved.",
+      "evidence": "tmp/duema-target-10000/diagnostic-2572-legacy-smax.log",
+      "tests": "tests/kenji-interactions.test.mjs:8",
+      "status": "reproduced-existing-rule-discrepancy"
+    }
+  ],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2580-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2580-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.747,
+      "log": "tmp/duema-target-10000/focused-2580-all.log",
+      "reason": "Only initial2 fixture errors: Genmu is ability ignore, not an unpaid entry prohibition; corrected to actual Radon. All55 distinct focused cases pass; strengthened creature power/cost contrast and Twinpact spell actual metrics. No unresolved failure."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+  "distinctTestsPassed": 59,
+  "successfulEffectTestExecutions": 65,
+  "testCountInterpretation": "55 distinct focused and4 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+  "focusedCoverageEvidence": {
+    "scope": "55 distinct focused cases across both seats: one full official print, Water7/7000/W2, paid entry no AT, actual attack reveals both original top cards without moving loser; strict spellcost/power comparison including cheap strong versus expensive weak, either winning player own casting/summoning choice, optional decline/tie/type mismatch stay deck top, old35870/35871/35872 exact native regular evolution missing base or valid base, single deck evolution success uses NEXT card and failure returns selected card hand while keeping next spell top. QX reveal ban, real Delfin spell ban, Radon unpaid entry restriction, SIIFU cannot summon and opponent Inca turn lock, Katsu library power infinity, Twinpact both independently compared faces and same-card no double use after cast, decline first permits separate creature use. Real Tokoshie replacement remains actual summon execution. Zone serial prevents stale reference. Native AES save/restore and encrypted opposite-seat action projection preserve all physical IDs. Initial2 failures were fixture use of Genmu instead of actual Radon unpaid entry lock; corrected only those and strengthened/new meaningful edges. No unresolved implementation failure.",
+    "distinctPassed": 55,
+    "inputs": [
+      {
+        "name": "focused-2580-all",
+        "command": [
+          "node",
+          "--test",
+          "tests/standard2580-effects.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 1.747,
+        "log": "tmp/duema-target-10000/focused-2580-all.log",
+        "logSha256": "f3977b247792231eb7d0780810b6167f0eeb6eb56b3e75ad29a7abdc7cbb5741",
+        "passedCases": [
+          "phase2580 full official faces, stats, images, restrictions and original/reprint IDs",
+          "phase2580 Water7 7000 W2 paid entry has no comparison until actual attack 0",
+          "phase2580 spell larger cost owner chooses free native casting and both reveals stay top until used 0,own",
+          "phase2580 spell larger cost owner chooses free native casting and both reveals stay top until used 0,enemy",
+          "phase2580 old35871 optional spell decline leaves both deck orders unchanged 0",
+          "phase2580 old35870 ties or mismatching spell creature gear castle never execute 0,dm06-110,dm06-110",
+          "phase2580 old35870 ties or mismatching spell creature gear castle never execute 0,dm01-108,dm01-108",
+          "phase2580 old35870 ties or mismatching spell creature gear castle never execute 0,dm06-110,dm01-108",
+          "phase2580 old35870 ties or mismatching spell creature gear castle never execute 0,dm14-086,dm01-108",
+          "phase2580 old35870 ties or mismatching spell creature gear castle never execute 0,dmrp08-005,dm02-029",
+          "phase2580 larger creature power not cost gives native summon to correct owner 0,own",
+          "phase2580 larger creature power not cost gives native summon to correct owner 0,enemy",
+          "phase2580 old35871 regular evolution without base is not summoned or moved 0",
+          "phase2580 regular evolution chooses actual friendly base and preserves undercard 0",
+          "phase2580 old35872 single deck evolution removes selected top before checking next card 0,true",
+          "phase2580 old35872 single deck evolution removes selected top before checking next card 0,false",
+          "phase2580 deck reveal prohibition QX prevents comparison without taking a lower card 0",
+          "phase2580 real Delfin spell prohibition prevents casting but retains compared top 0",
+          "phase2580 reveals Katsu infinite-power-in-library instead of printed13000 0",
+          "phase2580 two Twinpacts compare each type independently and both owners may use their winning face 0",
+          "phase2580 one Twinpact winning both comparisons cannot be used again after casting its spell 0",
+          "phase2580 declined first Twinpact spell still permits creature face with independent optional choice 0",
+          "phase2580 encrypted opponent-owned winner choice preserves projection and physical cards 0",
+          "phase2580 Water7 7000 W2 paid entry has no comparison until actual attack 1",
+          "phase2580 spell larger cost owner chooses free native casting and both reveals stay top until used 1,own",
+          "phase2580 spell larger cost owner chooses free native casting and both reveals stay top until used 1,enemy",
+          "phase2580 old35871 optional spell decline leaves both deck orders unchanged 1",
+          "phase2580 old35870 ties or mismatching spell creature gear castle never execute 1,dm06-110,dm06-110",
+          "phase2580 old35870 ties or mismatching spell creature gear castle never execute 1,dm01-108,dm01-108",
+          "phase2580 old35870 ties or mismatching spell creature gear castle never execute 1,dm06-110,dm01-108",
+          "phase2580 old35870 ties or mismatching spell creature gear castle never execute 1,dm14-086,dm01-108",
+          "phase2580 old35870 ties or mismatching spell creature gear castle never execute 1,dmrp08-005,dm02-029",
+          "phase2580 larger creature power not cost gives native summon to correct owner 1,own",
+          "phase2580 larger creature power not cost gives native summon to correct owner 1,enemy",
+          "phase2580 old35871 regular evolution without base is not summoned or moved 1",
+          "phase2580 regular evolution chooses actual friendly base and preserves undercard 1",
+          "phase2580 old35872 single deck evolution removes selected top before checking next card 1,true",
+          "phase2580 old35872 single deck evolution removes selected top before checking next card 1,false",
+          "phase2580 deck reveal prohibition QX prevents comparison without taking a lower card 1",
+          "phase2580 real Delfin spell prohibition prevents casting but retains compared top 1",
+          "phase2580 reveals Katsu infinite-power-in-library instead of printed13000 1",
+          "phase2580 two Twinpacts compare each type independently and both owners may use their winning face 1",
+          "phase2580 one Twinpact winning both comparisons cannot be used again after casting its spell 1",
+          "phase2580 declined first Twinpact spell still permits creature face with independent optional choice 1",
+          "phase2580 encrypted opponent-owned winner choice preserves projection and physical cards 1"
+        ],
+        "failedCases": [
+          "phase2580 unpaid summon prohibition retains creature rather than nonsummon entry 0",
+          "phase2580 unpaid summon prohibition retains creature rather than nonsummon entry 1"
+        ]
+      },
+      {
+        "name": "focused-2580-edges",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=unpaid summon prohibition|larger creature power|one Twinpact winning|actual Tokoshie|cannot-summon SIIFU|opponent Inca|snapshot reference",
+          "tests/standard2580-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.22,
+        "log": "tmp/duema-target-10000/focused-2580-edges.log",
+        "logSha256": "97993239bbc66715fada48f5fca8343c21c7e9f5d7350951a468683cb156935e",
+        "passedCases": [
+          "phase2580 larger creature power not cost gives native summon to correct owner 0,own",
+          "phase2580 larger creature power not cost gives native summon to correct owner 0,enemy",
+          "phase2580 unpaid summon prohibition retains creature rather than nonsummon entry 0",
+          "phase2580 one Twinpact winning both comparisons cannot be used again after casting its spell 0",
+          "phase2580 larger creature power not cost gives native summon to correct owner 1,own",
+          "phase2580 larger creature power not cost gives native summon to correct owner 1,enemy",
+          "phase2580 unpaid summon prohibition retains creature rather than nonsummon entry 1",
+          "phase2580 one Twinpact winning both comparisons cannot be used again after casting its spell 1",
+          "phase2580 actual Tokoshie replacement still records summon use and moves revealed creature to mana 0",
+          "phase2580 native cannot-summon SIIFU is not treated as a nonsummon permission 0",
+          "phase2580 opponent Inca winning on attackers turn cannot summon but may still win spell comparisons 0",
+          "phase2580 snapshot reference rejects physical card after zone change despite still pending choice 0",
+          "phase2580 actual Tokoshie replacement still records summon use and moves revealed creature to mana 1",
+          "phase2580 native cannot-summon SIIFU is not treated as a nonsummon permission 1",
+          "phase2580 opponent Inca winning on attackers turn cannot summon but may still win spell comparisons 1",
+          "phase2580 snapshot reference rejects physical card after zone change despite still pending choice 1"
+        ],
+        "failedCases": []
+      }
+    ],
+    "finalCases": [
+      {
+        "name": "phase2580 full official faces, stats, images, restrictions and original/reprint IDs",
+        "passed": true
+      },
+      {
+        "name": "phase2580 Water7 7000 W2 paid entry has no comparison until actual attack 0",
+        "passed": true
+      },
+      {
+        "name": "phase2580 spell larger cost owner chooses free native casting and both reveals stay top until used 0,own",
+        "passed": true
+      },
+      {
+        "name": "phase2580 spell larger cost owner chooses free native casting and both reveals stay top until used 0,enemy",
+        "passed": true
+      },
+      {
+        "name": "phase2580 old35871 optional spell decline leaves both deck orders unchanged 0",
+        "passed": true
+      },
+      {
+        "name": "phase2580 old35870 ties or mismatching spell creature gear castle never execute 0,dm06-110,dm06-110",
+        "passed": true
+      },
+      {
+        "name": "phase2580 old35870 ties or mismatching spell creature gear castle never execute 0,dm01-108,dm01-108",
+        "passed": true
+      },
+      {
+        "name": "phase2580 old35870 ties or mismatching spell creature gear castle never execute 0,dm06-110,dm01-108",
+        "passed": true
+      },
+      {
+        "name": "phase2580 old35870 ties or mismatching spell creature gear castle never execute 0,dm14-086,dm01-108",
+        "passed": true
+      },
+      {
+        "name": "phase2580 old35870 ties or mismatching spell creature gear castle never execute 0,dmrp08-005,dm02-029",
+        "passed": true
+      },
+      {
+        "name": "phase2580 larger creature power not cost gives native summon to correct owner 0,own",
+        "passed": true
+      },
+      {
+        "name": "phase2580 larger creature power not cost gives native summon to correct owner 0,enemy",
+        "passed": true
+      },
+      {
+        "name": "phase2580 old35871 regular evolution without base is not summoned or moved 0",
+        "passed": true
+      },
+      {
+        "name": "phase2580 regular evolution chooses actual friendly base and preserves undercard 0",
+        "passed": true
+      },
+      {
+        "name": "phase2580 old35872 single deck evolution removes selected top before checking next card 0,true",
+        "passed": true
+      },
+      {
+        "name": "phase2580 old35872 single deck evolution removes selected top before checking next card 0,false",
+        "passed": true
+      },
+      {
+        "name": "phase2580 deck reveal prohibition QX prevents comparison without taking a lower card 0",
+        "passed": true
+      },
+      {
+        "name": "phase2580 real Delfin spell prohibition prevents casting but retains compared top 0",
+        "passed": true
+      },
+      {
+        "name": "phase2580 unpaid summon prohibition retains creature rather than nonsummon entry 0",
+        "passed": true
+      },
+      {
+        "name": "phase2580 reveals Katsu infinite-power-in-library instead of printed13000 0",
+        "passed": true
+      },
+      {
+        "name": "phase2580 two Twinpacts compare each type independently and both owners may use their winning face 0",
+        "passed": true
+      },
+      {
+        "name": "phase2580 one Twinpact winning both comparisons cannot be used again after casting its spell 0",
+        "passed": true
+      },
+      {
+        "name": "phase2580 declined first Twinpact spell still permits creature face with independent optional choice 0",
+        "passed": true
+      },
+      {
+        "name": "phase2580 encrypted opponent-owned winner choice preserves projection and physical cards 0",
+        "passed": true
+      },
+      {
+        "name": "phase2580 Water7 7000 W2 paid entry has no comparison until actual attack 1",
+        "passed": true
+      },
+      {
+        "name": "phase2580 spell larger cost owner chooses free native casting and both reveals stay top until used 1,own",
+        "passed": true
+      },
+      {
+        "name": "phase2580 spell larger cost owner chooses free native casting and both reveals stay top until used 1,enemy",
+        "passed": true
+      },
+      {
+        "name": "phase2580 old35871 optional spell decline leaves both deck orders unchanged 1",
+        "passed": true
+      },
+      {
+        "name": "phase2580 old35870 ties or mismatching spell creature gear castle never execute 1,dm06-110,dm06-110",
+        "passed": true
+      },
+      {
+        "name": "phase2580 old35870 ties or mismatching spell creature gear castle never execute 1,dm01-108,dm01-108",
+        "passed": true
+      },
+      {
+        "name": "phase2580 old35870 ties or mismatching spell creature gear castle never execute 1,dm06-110,dm01-108",
+        "passed": true
+      },
+      {
+        "name": "phase2580 old35870 ties or mismatching spell creature gear castle never execute 1,dm14-086,dm01-108",
+        "passed": true
+      },
+      {
+        "name": "phase2580 old35870 ties or mismatching spell creature gear castle never execute 1,dmrp08-005,dm02-029",
+        "passed": true
+      },
+      {
+        "name": "phase2580 larger creature power not cost gives native summon to correct owner 1,own",
+        "passed": true
+      },
+      {
+        "name": "phase2580 larger creature power not cost gives native summon to correct owner 1,enemy",
+        "passed": true
+      },
+      {
+        "name": "phase2580 old35871 regular evolution without base is not summoned or moved 1",
+        "passed": true
+      },
+      {
+        "name": "phase2580 regular evolution chooses actual friendly base and preserves undercard 1",
+        "passed": true
+      },
+      {
+        "name": "phase2580 old35872 single deck evolution removes selected top before checking next card 1,true",
+        "passed": true
+      },
+      {
+        "name": "phase2580 old35872 single deck evolution removes selected top before checking next card 1,false",
+        "passed": true
+      },
+      {
+        "name": "phase2580 deck reveal prohibition QX prevents comparison without taking a lower card 1",
+        "passed": true
+      },
+      {
+        "name": "phase2580 real Delfin spell prohibition prevents casting but retains compared top 1",
+        "passed": true
+      },
+      {
+        "name": "phase2580 unpaid summon prohibition retains creature rather than nonsummon entry 1",
+        "passed": true
+      },
+      {
+        "name": "phase2580 reveals Katsu infinite-power-in-library instead of printed13000 1",
+        "passed": true
+      },
+      {
+        "name": "phase2580 two Twinpacts compare each type independently and both owners may use their winning face 1",
+        "passed": true
+      },
+      {
+        "name": "phase2580 one Twinpact winning both comparisons cannot be used again after casting its spell 1",
+        "passed": true
+      },
+      {
+        "name": "phase2580 declined first Twinpact spell still permits creature face with independent optional choice 1",
+        "passed": true
+      },
+      {
+        "name": "phase2580 encrypted opponent-owned winner choice preserves projection and physical cards 1",
+        "passed": true
+      },
+      {
+        "name": "phase2580 actual Tokoshie replacement still records summon use and moves revealed creature to mana 0",
+        "passed": true
+      },
+      {
+        "name": "phase2580 native cannot-summon SIIFU is not treated as a nonsummon permission 0",
+        "passed": true
+      },
+      {
+        "name": "phase2580 opponent Inca winning on attackers turn cannot summon but may still win spell comparisons 0",
+        "passed": true
+      },
+      {
+        "name": "phase2580 snapshot reference rejects physical card after zone change despite still pending choice 0",
+        "passed": true
+      },
+      {
+        "name": "phase2580 actual Tokoshie replacement still records summon use and moves revealed creature to mana 1",
+        "passed": true
+      },
+      {
+        "name": "phase2580 native cannot-summon SIIFU is not treated as a nonsummon permission 1",
+        "passed": true
+      },
+      {
+        "name": "phase2580 opponent Inca winning on attackers turn cannot summon but may still win spell comparisons 1",
+        "passed": true
+      },
+      {
+        "name": "phase2580 snapshot reference rejects physical card after zone change despite still pending choice 1",
+        "passed": true
+      }
+    ],
+    "testSourceSha256": "e6686fc95dee41cea75b51fbd2af96395d7cd1efaf17f6ef8eb6e23eec145be6"
+  }
+}
