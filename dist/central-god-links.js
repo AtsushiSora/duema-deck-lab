@@ -1,5 +1,6 @@
 import {createNamedGod3602466} from './named-god3602466.js';
 import {GOD_CREATURE_NAMES2466} from './god-creature-names2466.js';
+import {romanovIndex2502} from './romanov-trio2502.js';
 // A link is an edge between physical cards, never another copy of those cards.
 // Existing saves without edges are read from their original grid/chain layouts.
 export const godParts2285=x=>[x,...(x.godLinks||[])];
@@ -42,14 +43,15 @@ export function createCentralGodLinks2285(api){
  function pairs(s,t,source){
   const all=vertices(s,t),a=all.find(x=>x.uid===source);if(!a||!nova(a))return [];
   const rs=role(a),groups=projected(s,t),ownGroup=groupOf(groups,a.uid);
-  const port=(x,y)=>['central','center'].includes(role(x))?role(y):role(x)==='left'?'right':'left';
+  const port=(x,y)=>{const i=romanovIndex2502(card(x.cardId)),j=romanovIndex2502(card(y.cardId));if(i!==null&&(j!==null||card(y.cardId).g2642OmgLeft))return (j??0)<i?'left':'right';return ['central','center'].includes(role(x))?role(y):role(x)==='left'?'right':'left';};
   const free=(x,y)=>!t.edges.some(e=>e.includes(x.uid)&&port(x,all.find(z=>z.uid===e.find(uid=>uid!==x.uid)))===port(x,y));
   if(named.is360(a))return all.filter(b=>b!==a&&!t.edges.some(e=>e.includes(a.uid)&&e.includes(b.uid))&&named.vector(a,b)&&
    (b.uid===t.uid||!stopped(s,t,b.uid))&&named.fits(all,t.edges,a,b)).map(b=>({a:a.uid,b:b.uid}));
+  const omgNamed=b=>{const c=card(a.cardId);if(!c.g2642OmgLeft||!c.g2288GaldPartners?.includes(card(b.cardId).id))return true;const group=groupOf(groups,b.uid),order=['dmc58-004','dmc58-001'];return group.every(x=>order.includes(card(x.cardId).id))&&group.every(x=>order.indexOf(card(b.cardId).id)<=order.indexOf(card(x.cardId).id));};
   return all.filter(b=>b!==a&&!ownGroup.includes(b)&&free(a,b)&&
    (nova(b)?(rs==='central'?['left','right'].includes(role(b)):role(b)==='central'||role(b)!==rs)&&free(b,a):
     (card(a.cardId).g2287NamedPartner===card(b.cardId).id&&groupOf(groups,b.uid)?.length===1||card(a.cardId).g2288GaldPartners?.includes(card(b.cardId).id)&&free(b,a)))&&
-   (b.uid===t.uid||!stopped(s,t,b.uid))&&(![...ownGroup,...groupOf(groups,b.uid)].some(named.is360)||named.fits(all,t.edges,a,b))).map(b=>({a:a.uid,b:b.uid}));
+   omgNamed(b)&&(b.uid===t.uid||!stopped(s,t,b.uid))&&(![...ownGroup,...groupOf(groups,b.uid)].some(named.is360)||named.fits(all,t.edges,a,b))).map(b=>({a:a.uid,b:b.uid}));
  }
  function virtual(s,t){
   const pool=vertices(s,t),groups=projected(s,t).filter(g=>!g.some(x=>x.uid===t.uid));

@@ -54,7 +54,7 @@ export function createPhoenixRules(api){
  }(s.players[p].g31Holding??=[]).push(x);const selected=(c.g31Evolution?.variable||options.g2577RequiredBase)&&typeof base==='string'&&s.players[p].battle.some(y=>y.uid===base)?[base]:[];put(s,task('g31_Bases',p,x.cardId,{uid:x.uid,mode:'put',options,selected}));}
  function finishBases(s,t){const own=s.players[t.p];if(t.mode==='cast'){const a=[...t.args];a[2]=t.selected;cast(s,t.p,...a);}else if(t.mode==='sasage'){put(s,{...t.payment,base:t.selected});}else{const x=remove(own.g31Holding,t.uid);if(x)enter(s,t.p,x,t.selected,t.options);}}
  function attach(s,p,x,ids,options={}){const c=card(x),d=definition(c),own=s.players[p];if(d.g2586OptionalNeo&&Array.isArray(ids)&&!ids.length&&!options.g2577RequiredBase)return;if(options.g31Force){const b=own.battle.find(y=>y.uid===ids);if(!b)throw Error('強制進化元がありません');ids=[ids];}
- if(d.zone==='deck'&&!options.g31Force){x.under=[];for(let i=0;i<d.count;i++){const y=api.takeTop(s,p);if(!y)break;y.faceDown=true;x.under.push(y);}api.deckCheck(s,p);return;}
+ if(d.zone==='deck'&&!options.g31Force){if(d.shuffle)api.shuffleLibrary(s,p);x.under=[];for(let i=0;i<d.count;i++){const y=api.takeTop(s,p);if(!y)break;y.faceDown=true;x.under.push(y);}api.deckCheck(s,p);return;}
  const rows=ids.map(uid=>{for(const zone of d.zones??(d.zone==='mana'?['mana']:['battle','grave'])){const y=own[zone].find(y=>y.uid===uid);if(y)return{x:y,zone};}return null;});if(!options.g31Force&&(!completions(s,p,c,ids,{...options,exclude:x.uid})||!d.variable&&ids.length!==(d.g1803BaseCount??(d.zones??d.conditions).length))||rows.some(r=>!r)||new Set(ids).size!==ids.length)throw Error('進化元が正しくありません');x.under=rows.map(r=>r.x);
  const field=rows.filter(r=>r.zone==='battle').map(r=>r.x);for(const b of field){if(!options.ignoreEntry)api.evolutionBase(s,p,b);api.inherit(s,b,x);if(s.attack?.attacker===b.uid)s.attack.attacker=x.uid;if(s.attack?.target===b.uid)s.attack.target=x.uid;}
  x.tapped=x.tapped||field.some(b=>b.tapped);x.buff=field.reduce((n,b)=>n+(b.buff||0),0);x.powerModifiers=field.flatMap(b=>structuredClone(b.powerModifiers||[]));x.tapLocks=field.flatMap(b=>b.tapLocks||[]);x.unblocked=field.some(b=>b.unblocked);x.buffSources=field.flatMap(b=>structuredClone(b.buffSources||[]));for(const key of ['justDiverActive','skipUntap','g19Protected'])if(field.some(b=>b[key]))x[key]=true;if(field.some(b=>b.gospelSpeed===s.turn))x.gospelSpeed=s.turn;for(const b of field)if(b.g19Blocker!==undefined)x.g19Blocker=b.g19Blocker;for(const r of rows){remove(own[r.zone],r.x.uid);if(r.zone!=='battle'){clear(r.x,'battle');if(r.zone==='grave')r.x.g1236GraveArrival=s.turn;}}api.log(s,p,'evolve',rows.length+'体から'+c.name+'へ進化',{cardId:c.id});
@@ -257,7 +257,7 @@ export function createPhoenixRules(api){
  }
  case'g31_Metal':choice(s,t,'相手のマナ1枚と、クリーチャーでない場のカード1枚を破壊する？',[opt('使う',true,opp.mana.length||opp.battle.some(x=>!api.isCreature(s,x))?30:0),skip()]);break;
  case'g31_ManaTrash':{const selected=t.selected||[];if(selected.length===t.max||!opp.mana.some(x=>!selected.includes(x.uid))){for(const uid of selected){const x=policyRemove(s,1-t.p,'mana',uid,api);if(x){clear(x,'grave');api.addZone(s,opp,'grave',x);}}break;}choice(s,{...t,selected},'墓地に置く相手のマナを選ぶ',[...opp.mana.filter(x=>!selected.includes(x.uid)).map(x=>opt(card(x).name,x.uid,20,x.cardId)),...(t.optional?[opt('この内容で確定',null,0)]:[])]);break;}
- case'g31_NonCreature':choice(s,t,'相手のクリーチャーでないカードを破壊する',targetOptions(s,t.p,opp.battle.filter(x=>!api.isCreature(s,x))));break;
+ case'g31_NonCreature':put(s,{...t,op:'g34_PhysicalPick2033',n:1,to:'grave',nonCreature:true,optional:false});break;
  case'g31_Oni':choice(s,t,'手札に戻す自分のシールドを選ぶ',own.shields.map((x,i)=>opt('シールド'+(i+1),x.uid,10)));if(!own.shields.length)put(s,task('g31_OniDiscount',t.p,t.source));break;
  case'g31_OniDiscount':(s.g31Discounts??=[]).push({p:t.p,turn:s.turn,source:t.source});break;
  case'g31_Meteor':{const x=live(s,t),list=x&&!((t.follow825==='destroy'||t.follow825==='castLightFire'||t.follow825==='discardOpponentHand'||t.follow825==='fight'||t.follow825==='shuffleEnemy1739'||t.follow825==='mana2140')&&x.sealed)&&api.layers(x).slice(1);if(list?.length)choice(s,t,'メテオバーン：下のカードを'+(t.kind==='apollo'?'好きな枚数':'1枚')+'墓地に置く？',[...list.map(y=>opt(y.faceDown?'裏向きの進化元':card(y).name,y.uid,t.kind==='apollo'?(t.count?5:30):30,y.faceDown?null:y.cardId)),opt('この内容で進む',null,t.count?20:0)]);else if(t.kind==='apollo'&&t.count)apolloMinus(s,t);break;}
@@ -329,7 +329,7 @@ export function createPhoenixRules(api){
   else if(s.attack&&t.partners.includes(s.attack.attacker))s.attack=null;
   break;
  }
- case'g31_Metal':if(v)put(s,task('g31_ManaTrash',t.p,t.source,{max:1}),task('g31_NonCreature',t.p,t.source));break;
+ case'g31_Metal':if(v)put(s,{...t,op:'g34_ExtremeMetalMana2642'});break;
  case'g31_ManaTrash':if(v)put(s,{...t,selected:[...t.selected,v]});else{for(const uid of t.selected){const x=policyRemove(s,1-t.p,'mana',uid,api);if(x){clear(x,'grave');api.addZone(s,s.players[1-t.p],'grave',x);}}}break;
  case'g31_Oni':put(s,task('g31_OniDiscount',t.p,t.source));api.moveShield(s,t.p,v,'hand',{replacement:true,noST:true});break;
  case'g31_Meteor':{
@@ -469,6 +469,7 @@ export function createPhoenixRules(api){
   const extreme=c.g2288GaldPartners||['dmex17-033','dmex17-059'].includes(c.id);
   if(!c.g1334God){
    const normal=linkCandidates(s,p,c);
+   if(c.g2642OmgLeft){const named=pool.filter(x=>x.godLinks?.length&&godParts(x).every(part=>c.g2288GaldPartners.includes(card(part.cardId).id)));return [...normal.map(offer),...named.map(x=>opt(card(x).name+'の左側にリンク',{roots:[x.uid],order:[null,...orderedChain2229(x).map(y=>y.uid)]},40,x.cardId))];}
    const linked=extreme?openDeathSlot(c.g31God).filter(x=>!single(x)):[];
    return [...normal,...linked].map(offer);
   }

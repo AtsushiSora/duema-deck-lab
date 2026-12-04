@@ -7646,6 +7646,17 @@ export function createSixPhotoRules(api){
   const host=sourceHost474(s,t);if(!host||host.x.sealed)break;
   start(s,t,[{op:'MeteorSources1796',n:1,to:'grave',g2436GodUnder:true,defs:[{op:'Execute',origin:'grave',spellOnly:true,max:6,optional:false,spellColorsAny:colors(effective(host.x,s)),g555FinishTo:'deck'}]}]);break;
  }
+ case'g34_OmgMeteor2642':start(s,t,[{op:'MeteorSources1796',n:1,to:'grave',g2436GodUnder:true,g2642OmgCast:true}]);break;
+ case'g34_ExtremeMetalMana2642':{
+  const rows=s.players[1-t.p].mana;
+  if(rows.length)choice(s,t,'墓地に置く相手のマナを1枚選ぶ',rows.map(x=>opt(x.faceDown?'裏向きのマナ':card(x).name,{player:1-t.p,uid:x.uid,serial:x.zoneSerial||0,owner:x.cardOwner??1-t.p},10,x.faceDown?undefined:x.cardId)));
+  else put(s,{...t,op:'g34_ExtremeMetalBattle2642'});break;
+ }
+ case'g34_ExtremeMetalBattle2642':{
+  const rows=physicalRows2033(s,{...t,nonCreature:true});
+  if(rows.length)choice(s,t,'墓地に置く相手のクリーチャーでない場のカードを1枚選ぶ',rows.map(r=>opt(r.label,{player:r.p,uid:r.x.uid},10,r.x.faceDown?undefined:r.x.cardId)));
+  else api.moveBattleCardSweep(s,[],t.p,{g2033PhysicalMove:true,g2033To:'grave',manaGraves1805:t.mana?[t.mana]:[]});break;
+ }
  case'g34_NamedDeploy2500':{
   if(t.chooseZone&&!t.zone){choice(s,t,'探すゾーンを1つ選ぶ',['deck','grave','hand'].map(zone=>opt({deck:'山札',grave:'墓地',hand:'手札'}[zone],zone,5)));break;}
   const zones=t.zone?[t.zone]:['deck','mana','hand','shields'],rows=zones.flatMap(origin=>(origin==='shields'?own.shields.flatMap(api.shieldCards):own[origin]).map(x=>({x,origin}))),seen=rows.filter(r=>['deck','shields'].includes(r.origin)&&!(r.origin==='deck'&&api.deckLocked(s,t.p))),eligible=rows.filter(({x,origin})=>(origin==='shields'||!x.faceDown)&&!(origin==='deck'&&api.deckLocked(s,t.p))&&api.canMoveZone(s,t.p,origin)&&matches(s,t.p,x,{creature:true,g201ExactName:t.name})&&canPut(s,t.p,x,origin));
@@ -8125,11 +8136,11 @@ export function createSixPhotoRules(api){
  case'g34_MeteorReplace1796':{
   const plans=t.plans||[],uid=t.picked[plans.length];
   if(uid===undefined){
-   const refs=t.g2512Ixion||t.g2224Death||t.g2326Variable||t.g2469Mode?plans.flatMap(r=>{const host=sourceHost474(s,t)?.x,x=host&&(host.under||[]).flatMap(api.allLayers).find(y=>y.uid===r.uid);return x?[{uid:x.uid,serial:(x.zoneSerial||0)+1}]:[];}):[];
+   const refs=t.g2512Ixion||t.g2224Death||t.g2326Variable||t.g2469Mode||t.g2642OmgCast?plans.flatMap(r=>{const host=sourceHost474(s,t)?.x,under=host&&(t.g2436GodUnder?[host,...(host.godLinks||[])]:[host]).flatMap(part=>(part.under||[]).flatMap(api.allLayers)),x=under?.find(y=>y.uid===r.uid);return x?[{uid:x.uid,serial:(x.zoneSerial||0)+1}]:[];}):[];
    const moved=api.moveMeteorSources1796(s,t.p,{...t.host,...(t.g2436GodUnder?{g2436GodUnder:true}:{})},plans,t.p);
    if(t.g2498MeteorAwake){start(s,t,[{op:'Awaken1095',g1102DirectAwaken:true}]);break;}
    if(moved){
-    start(s,t,t.g2512Ixion?[{op:'IxionPaid2512',refs}]:t.g2469Mode?[{op:'MeteorPaid2469',refs,mode:t.g2469Mode}]:t.g2326Variable?[{op:'MeteorCount2326',refs,mode:t.g2326Mode}]:t.g2224Death?[{op:'DeathPower2224',refs}]:t.g1804ShieldPlus?[{op:'ShieldPlusCost1804',paidUid:t.picked[0]}]:t.defs||[]);
+    start(s,t,t.g2642OmgCast?[{op:'Execute',origin:'grave',spellOnly:true,spellColorsAny:['火','闇'],optional:true,g1244NoEmptyOffer:true,g1616Refs:refs}]:t.g2512Ixion?[{op:'IxionPaid2512',refs}]:t.g2469Mode?[{op:'MeteorPaid2469',refs,mode:t.g2469Mode}]:t.g2326Variable?[{op:'MeteorCount2326',refs,mode:t.g2326Mode}]:t.g2224Death?[{op:'DeathPower2224',refs}]:t.g1804ShieldPlus?[{op:'ShieldPlusCost1804',paidUid:t.picked[0]}]:t.defs||[]);
     // A constant forbidden-zone loss must precede the queued victory (QA41756).
     api.powerCleanup(s);
    }
@@ -14754,6 +14765,8 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_LotusUpkeep2034':{const host=sourceHost474(s,t);if(host&&(s.players[host.p].seals||[]).some(x=>x.uid===v&&x.sealOf===host.x.uid))api.moveSeal(s,host.p,v,'deck');break;}
+ case'g34_ExtremeMetalMana2642':if(v)put(s,{...t,op:'g34_ExtremeMetalBattle2642',mana:v});break;
+ case'g34_ExtremeMetalBattle2642':if(v&&physicalRows2033(s,{...t,nonCreature:true}).some(r=>r.x.uid===v.uid&&r.p===v.player))api.moveBattleCardSweep(s,[v],t.p,{g2033PhysicalMove:true,g2033To:'grave',manaGraves1805:t.mana?[t.mana]:[]});break;
  case'g34_PhysicalReturnCosts2640':{const x=t.mixed[0];if(x?.costs.includes(v))put(s,{...t,mixed:t.mixed.slice(1),rows:v<=(t.max??Infinity)?[...t.rows,{player:x.player,uid:x.uid}]:t.rows});break;}
  case'g34_PhysicalPick2033':{if(v===null){finishPhysical2033(s,t);break;}const r=physicalRows2033(s,t).find(r=>r.x.uid===v);if(r)put(s,{...t,rows:[...(t.rows||[]),{p:r.p,uid:r.x.uid,serial:r.x.zoneSerial||0}]});break;}
  case'g34_PhoenixRevive2033':{const x=own.grave.find(x=>x.uid===v&&t.rows.some(r=>r.p===t.p&&r.uid===x.uid&&r.serial+1===(x.zoneSerial||0)));if(x)start(s,t,[{op:'Put',origin:'grave',target:x.uid}]);break;}
