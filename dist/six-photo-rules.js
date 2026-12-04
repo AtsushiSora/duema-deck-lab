@@ -2311,9 +2311,18 @@ export function createSixPhotoRules(api){
    put(s,{...t,op:'g34_JoeBottomOrder2133',refs});
    api.moveBattleCardSweep(s,rows.map(r=>({player:r.p,uid:r.uid})),t.controller??t.p,{g2033To:'deck',g2033PhysicalMove:true,g1805NotDestroyed:true});return;
   }
+  if(t.g2568Umbrella13){
+   const rows=t.rows||[];
+   if(rows.length!==13||!rows.every(r=>s.players[t.p].grave.some(x=>x.uid===r.uid)))return;
+   const refs=rows.map(r=>{const x=s.players[t.p].grave.find(x=>x.uid===r.uid);return{uid:x.uid,owner:t.p,serial:(x.zoneSerial||0)+1};});
+   put(s,{...t,op:'g34_ShuffleBottom2568',refs},
+    {...t,op:'g34_OwnCards1779',n:13,optional:false,exactOptional:false,g2568Umbrella13:false,g2330Bottom:true,g2568ShuffleBottom:true});
+   moveZoneSelection583(s,{...t,origin:'grave',to:'deck'},rows);
+   return;
+  }
   if(t.g1779PhysicalOwnCards&&t.g2330Bottom){
    const rows=t.rows||[],all=api.physicalCards(s),refs=rows.flatMap(r=>{const x=all.find(y=>y.uid===r.uid);return x?[{uid:x.uid,owner:x.cardOwner??r.p,serial:(x.zoneSerial||0)+1}]:[];});
-   put(s,{...t,op:'g34_JoeBottomOrder2133',refs});
+   put(s,{...t,op:t.g2568ShuffleBottom?'g34_ShuffleBottom2568':'g34_JoeBottomOrder2133',refs});
    const handBottom2330=rows.filter(r=>r.origin==='hand').map(r=>({player:r.p,uid:r.uid,serial:s.players[r.p].hand.find(x=>x.uid===r.uid)?.zoneSerial||0}));
    api.moveBattleCardSweep(s,rows.filter(r=>r.origin==='battle').map(r=>({player:r.p,uid:r.uid})),t.controller??t.p,{g2033PhysicalMove:true,g2033To:'deck',g1805NotDestroyed:true,handBottom2330});return;
   }
@@ -3348,7 +3357,13 @@ export function createSixPhotoRules(api){
   const rows=[0,1].flatMap(player=>s.players[player].battle.filter(x=>api.allLayers(x).some(y=>key(y)===ref)).map(x=>({player,uid:x.uid,to:'grave',destroy:true,controller:t.controller??t.p})));
   if(rows.length)move(s,rows);break;
  }
- // A delayed return follows the exact visit to the extra zone, never a later copy or re-entry.
+ // Shuffle only selected cards that actually arrived in this exact deck visit.
+ case'g34_ShuffleBottom2568':
+  for(const p of[s.active,1-s.active]){
+   const deck=s.players[p].deck,rows=t.refs.flatMap(r=>{const x=r.owner===p&&deck.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial);return x?[x]:[];});
+   if(rows.length>1){for(const x of rows)remove(deck,x.uid);deck.push(...api.shuffled(rows,Math.floor(api.random(s)*4294967296)));}
+  }break;
+ // A delayed return follows the exact zone visit, never a later copy or re-entry.
  case'g34_JoeBottomOrder2133':
   for(const p of[s.active,1-s.active]){
    const rows=t.refs.flatMap(r=>{const x=r.owner===p&&s.players[p].deck.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial);return x?[{uid:x.uid,label:card(x).name,cardId:x.cardId}]:[];});

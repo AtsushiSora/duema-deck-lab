@@ -193721,5 +193721,670 @@
         ]
       ]
     }
+  },
+  "dm23rp2-S04": {
+    "phase": 2568,
+    "faces": [
+      {
+        "name": "深淵の襲傘 アンブレラ＝イザベラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "W・ブレイカー\nこのクリーチャーが出た時または攻撃する時、次のうちいずれか１つを選ぶ。\n▶相手のエレメントを１つ選び、破壊する。その後、そのエレメントのコストと同じ枚数のカードを自分の山札の上から墓地に置いてもよい。\n▶自分の墓地にあるカードを13枚、シャッフルして山札の下に置いてもよい。そうしたら、相手は手札とバトルゾーンから自身のカードを13枚選び、シャッフルして山札の下に置く。",
+        "race": "アビスロイヤル",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "エレメントを破壊し、そのコストと同じ枚数墓地に置いてもよい",
+              "defs": [
+                {
+                  "op": "Target",
+                  "element": true,
+                  "to": "grave",
+                  "g631MillCost": true,
+                  "g638OptionalMill": true
+                }
+              ]
+            },
+            {
+              "label": "墓地13枚を戻し、相手の手札と場から13枚を山札の下へ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 13,
+                  "optional": true,
+                  "exactOptional": true,
+                  "g1011ChooseBeforeMove": true,
+                  "g2568Umbrella13": true,
+                  "filter": {},
+                  "title": "墓地から13枚選ぶ（途中で使わないを選べます）"
+                }
+              ]
+            }
+          ],
+          "g184Modes": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "エレメントを破壊し、そのコストと同じ枚数墓地に置いてもよい",
+              "defs": [
+                {
+                  "op": "Target",
+                  "element": true,
+                  "to": "grave",
+                  "g631MillCost": true,
+                  "g638OptionalMill": true
+                }
+              ]
+            },
+            {
+              "label": "墓地13枚を戻し、相手の手札と場から13枚を山札の下へ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 13,
+                  "optional": true,
+                  "exactOptional": true,
+                  "g1011ChooseBeforeMove": true,
+                  "g2568Umbrella13": true,
+                  "filter": {},
+                  "title": "墓地から13枚選ぶ（途中で使わないを選べます）"
+                }
+              ]
+            }
+          ],
+          "g184Modes": true
+        }
+      ],
+      "effect": "sixPhoto"
+    }
+  },
+  "dm23rp2x-S04": {
+    "phase": 2568,
+    "faces": [
+      {
+        "name": "深淵の襲傘 アンブレラ＝イザベラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "W・ブレイカー\nこのクリーチャーが出た時または攻撃する時、次のうちいずれか１つを選ぶ。\n▶相手のエレメントを１つ選び、破壊する。その後、そのエレメントのコストと同じ枚数のカードを自分の山札の上から墓地に置いてもよい。\n▶自分の墓地にあるカードを13枚、シャッフルして山札の下に置いてもよい。そうしたら、相手は手札とバトルゾーンから自身のカードを13枚選び、シャッフルして山札の下に置く。",
+        "race": "アビスロイヤル",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "エレメントを破壊し、そのコストと同じ枚数墓地に置いてもよい",
+              "defs": [
+                {
+                  "op": "Target",
+                  "element": true,
+                  "to": "grave",
+                  "g631MillCost": true,
+                  "g638OptionalMill": true
+                }
+              ]
+            },
+            {
+              "label": "墓地13枚を戻し、相手の手札と場から13枚を山札の下へ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 13,
+                  "optional": true,
+                  "exactOptional": true,
+                  "g1011ChooseBeforeMove": true,
+                  "g2568Umbrella13": true,
+                  "filter": {},
+                  "title": "墓地から13枚選ぶ（途中で使わないを選べます）"
+                }
+              ]
+            }
+          ],
+          "g184Modes": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "エレメントを破壊し、そのコストと同じ枚数墓地に置いてもよい",
+              "defs": [
+                {
+                  "op": "Target",
+                  "element": true,
+                  "to": "grave",
+                  "g631MillCost": true,
+                  "g638OptionalMill": true
+                }
+              ]
+            },
+            {
+              "label": "墓地13枚を戻し、相手の手札と場から13枚を山札の下へ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 13,
+                  "optional": true,
+                  "exactOptional": true,
+                  "g1011ChooseBeforeMove": true,
+                  "g2568Umbrella13": true,
+                  "filter": {},
+                  "title": "墓地から13枚選ぶ（途中で使わないを選べます）"
+                }
+              ]
+            }
+          ],
+          "g184Modes": true
+        }
+      ],
+      "effect": "sixPhoto"
+    }
+  },
+  "dm23rp2x-S04X": {
+    "phase": 2568,
+    "faces": [
+      {
+        "name": "深淵の襲傘 アンブレラ＝イザベラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "W・ブレイカー\nこのクリーチャーが出た時または攻撃する時、次のうちいずれか１つを選ぶ。\n▶相手のエレメントを１つ選び、破壊する。その後、そのエレメントのコストと同じ枚数のカードを自分の山札の上から墓地に置いてもよい。\n▶自分の墓地にあるカードを13枚、シャッフルして山札の下に置いてもよい。そうしたら、相手は手札とバトルゾーンから自身のカードを13枚選び、シャッフルして山札の下に置く。",
+        "race": "アビスロイヤル",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "エレメントを破壊し、そのコストと同じ枚数墓地に置いてもよい",
+              "defs": [
+                {
+                  "op": "Target",
+                  "element": true,
+                  "to": "grave",
+                  "g631MillCost": true,
+                  "g638OptionalMill": true
+                }
+              ]
+            },
+            {
+              "label": "墓地13枚を戻し、相手の手札と場から13枚を山札の下へ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 13,
+                  "optional": true,
+                  "exactOptional": true,
+                  "g1011ChooseBeforeMove": true,
+                  "g2568Umbrella13": true,
+                  "filter": {},
+                  "title": "墓地から13枚選ぶ（途中で使わないを選べます）"
+                }
+              ]
+            }
+          ],
+          "g184Modes": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "エレメントを破壊し、そのコストと同じ枚数墓地に置いてもよい",
+              "defs": [
+                {
+                  "op": "Target",
+                  "element": true,
+                  "to": "grave",
+                  "g631MillCost": true,
+                  "g638OptionalMill": true
+                }
+              ]
+            },
+            {
+              "label": "墓地13枚を戻し、相手の手札と場から13枚を山札の下へ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 13,
+                  "optional": true,
+                  "exactOptional": true,
+                  "g1011ChooseBeforeMove": true,
+                  "g2568Umbrella13": true,
+                  "filter": {},
+                  "title": "墓地から13枚選ぶ（途中で使わないを選べます）"
+                }
+              ]
+            }
+          ],
+          "g184Modes": true
+        }
+      ],
+      "effect": "sixPhoto"
+    }
+  },
+  "dm23rp2-06B": {
+    "phase": 2568,
+    "faces": [
+      {
+        "name": "深淵の襲傘 アンブレラ＝イザベラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "W・ブレイカー\nこのクリーチャーが出た時または攻撃する時、次のうちいずれか１つを選ぶ。\n▶相手のエレメントを１つ選び、破壊する。その後、そのエレメントのコストと同じ枚数のカードを自分の山札の上から墓地に置いてもよい。\n▶自分の墓地にあるカードを13枚、シャッフルして山札の下に置いてもよい。そうしたら、相手は手札とバトルゾーンから自身のカードを13枚選び、シャッフルして山札の下に置く。",
+        "race": "アビスロイヤル",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "エレメントを破壊し、そのコストと同じ枚数墓地に置いてもよい",
+              "defs": [
+                {
+                  "op": "Target",
+                  "element": true,
+                  "to": "grave",
+                  "g631MillCost": true,
+                  "g638OptionalMill": true
+                }
+              ]
+            },
+            {
+              "label": "墓地13枚を戻し、相手の手札と場から13枚を山札の下へ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 13,
+                  "optional": true,
+                  "exactOptional": true,
+                  "g1011ChooseBeforeMove": true,
+                  "g2568Umbrella13": true,
+                  "filter": {},
+                  "title": "墓地から13枚選ぶ（途中で使わないを選べます）"
+                }
+              ]
+            }
+          ],
+          "g184Modes": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "エレメントを破壊し、そのコストと同じ枚数墓地に置いてもよい",
+              "defs": [
+                {
+                  "op": "Target",
+                  "element": true,
+                  "to": "grave",
+                  "g631MillCost": true,
+                  "g638OptionalMill": true
+                }
+              ]
+            },
+            {
+              "label": "墓地13枚を戻し、相手の手札と場から13枚を山札の下へ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 13,
+                  "optional": true,
+                  "exactOptional": true,
+                  "g1011ChooseBeforeMove": true,
+                  "g2568Umbrella13": true,
+                  "filter": {},
+                  "title": "墓地から13枚選ぶ（途中で使わないを選べます）"
+                }
+              ]
+            }
+          ],
+          "g184Modes": true
+        }
+      ],
+      "effect": "sixPhoto"
+    }
+  },
+  "dm23rp2x-06B": {
+    "phase": 2568,
+    "faces": [
+      {
+        "name": "深淵の襲傘 アンブレラ＝イザベラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "W・ブレイカー\nこのクリーチャーが出た時または攻撃する時、次のうちいずれか１つを選ぶ。\n▶相手のエレメントを１つ選び、破壊する。その後、そのエレメントのコストと同じ枚数のカードを自分の山札の上から墓地に置いてもよい。\n▶自分の墓地にあるカードを13枚、シャッフルして山札の下に置いてもよい。そうしたら、相手は手札とバトルゾーンから自身のカードを13枚選び、シャッフルして山札の下に置く。",
+        "race": "アビスロイヤル",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "エレメントを破壊し、そのコストと同じ枚数墓地に置いてもよい",
+              "defs": [
+                {
+                  "op": "Target",
+                  "element": true,
+                  "to": "grave",
+                  "g631MillCost": true,
+                  "g638OptionalMill": true
+                }
+              ]
+            },
+            {
+              "label": "墓地13枚を戻し、相手の手札と場から13枚を山札の下へ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 13,
+                  "optional": true,
+                  "exactOptional": true,
+                  "g1011ChooseBeforeMove": true,
+                  "g2568Umbrella13": true,
+                  "filter": {},
+                  "title": "墓地から13枚選ぶ（途中で使わないを選べます）"
+                }
+              ]
+            }
+          ],
+          "g184Modes": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "エレメントを破壊し、そのコストと同じ枚数墓地に置いてもよい",
+              "defs": [
+                {
+                  "op": "Target",
+                  "element": true,
+                  "to": "grave",
+                  "g631MillCost": true,
+                  "g638OptionalMill": true
+                }
+              ]
+            },
+            {
+              "label": "墓地13枚を戻し、相手の手札と場から13枚を山札の下へ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 13,
+                  "optional": true,
+                  "exactOptional": true,
+                  "g1011ChooseBeforeMove": true,
+                  "g2568Umbrella13": true,
+                  "filter": {},
+                  "title": "墓地から13枚選ぶ（途中で使わないを選べます）"
+                }
+              ]
+            }
+          ],
+          "g184Modes": true
+        }
+      ],
+      "effect": "sixPhoto"
+    }
+  },
+  "dm23rp2-04A": {
+    "phase": 2568,
+    "faces": [
+      {
+        "name": "深淵の襲傘 アンブレラ＝イザベラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "W・ブレイカー\nこのクリーチャーが出た時または攻撃する時、次のうちいずれか１つを選ぶ。\n▶相手のエレメントを１つ選び、破壊する。その後、そのエレメントのコストと同じ枚数のカードを自分の山札の上から墓地に置いてもよい。\n▶自分の墓地にあるカードを13枚、シャッフルして山札の下に置いてもよい。そうしたら、相手は手札とバトルゾーンから自身のカードを13枚選び、シャッフルして山札の下に置く。",
+        "race": "アビスロイヤル",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "エレメントを破壊し、そのコストと同じ枚数墓地に置いてもよい",
+              "defs": [
+                {
+                  "op": "Target",
+                  "element": true,
+                  "to": "grave",
+                  "g631MillCost": true,
+                  "g638OptionalMill": true
+                }
+              ]
+            },
+            {
+              "label": "墓地13枚を戻し、相手の手札と場から13枚を山札の下へ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 13,
+                  "optional": true,
+                  "exactOptional": true,
+                  "g1011ChooseBeforeMove": true,
+                  "g2568Umbrella13": true,
+                  "filter": {},
+                  "title": "墓地から13枚選ぶ（途中で使わないを選べます）"
+                }
+              ]
+            }
+          ],
+          "g184Modes": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "エレメントを破壊し、そのコストと同じ枚数墓地に置いてもよい",
+              "defs": [
+                {
+                  "op": "Target",
+                  "element": true,
+                  "to": "grave",
+                  "g631MillCost": true,
+                  "g638OptionalMill": true
+                }
+              ]
+            },
+            {
+              "label": "墓地13枚を戻し、相手の手札と場から13枚を山札の下へ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 13,
+                  "optional": true,
+                  "exactOptional": true,
+                  "g1011ChooseBeforeMove": true,
+                  "g2568Umbrella13": true,
+                  "filter": {},
+                  "title": "墓地から13枚選ぶ（途中で使わないを選べます）"
+                }
+              ]
+            }
+          ],
+          "g184Modes": true
+        }
+      ],
+      "effect": "sixPhoto"
+    }
+  },
+  "dm23rp2x-04A": {
+    "phase": 2568,
+    "faces": [
+      {
+        "name": "深淵の襲傘 アンブレラ＝イザベラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "W・ブレイカー\nこのクリーチャーが出た時または攻撃する時、次のうちいずれか１つを選ぶ。\n▶相手のエレメントを１つ選び、破壊する。その後、そのエレメントのコストと同じ枚数のカードを自分の山札の上から墓地に置いてもよい。\n▶自分の墓地にあるカードを13枚、シャッフルして山札の下に置いてもよい。そうしたら、相手は手札とバトルゾーンから自身のカードを13枚選び、シャッフルして山札の下に置く。",
+        "race": "アビスロイヤル",
+        "powerText": "9000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "エレメントを破壊し、そのコストと同じ枚数墓地に置いてもよい",
+              "defs": [
+                {
+                  "op": "Target",
+                  "element": true,
+                  "to": "grave",
+                  "g631MillCost": true,
+                  "g638OptionalMill": true
+                }
+              ]
+            },
+            {
+              "label": "墓地13枚を戻し、相手の手札と場から13枚を山札の下へ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 13,
+                  "optional": true,
+                  "exactOptional": true,
+                  "g1011ChooseBeforeMove": true,
+                  "g2568Umbrella13": true,
+                  "filter": {},
+                  "title": "墓地から13枚選ぶ（途中で使わないを選べます）"
+                }
+              ]
+            }
+          ],
+          "g184Modes": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "エレメントを破壊し、そのコストと同じ枚数墓地に置いてもよい",
+              "defs": [
+                {
+                  "op": "Target",
+                  "element": true,
+                  "to": "grave",
+                  "g631MillCost": true,
+                  "g638OptionalMill": true
+                }
+              ]
+            },
+            {
+              "label": "墓地13枚を戻し、相手の手札と場から13枚を山札の下へ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 13,
+                  "optional": true,
+                  "exactOptional": true,
+                  "g1011ChooseBeforeMove": true,
+                  "g2568Umbrella13": true,
+                  "filter": {},
+                  "title": "墓地から13枚選ぶ（途中で使わないを選べます）"
+                }
+              ]
+            }
+          ],
+          "g184Modes": true
+        }
+      ],
+      "effect": "sixPhoto"
+    }
   }
 }

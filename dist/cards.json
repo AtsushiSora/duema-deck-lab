@@ -392953,23 +392953,116 @@
       ],
       "supportBatch": "phase-2567",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23rp2-S04",
+      "name": "深淵の襲傘 アンブレラ＝イザベラ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 9000,
+      "race": "アビスロイヤル",
+      "text": "W・ブレイカー\nこのクリーチャーが出た時または攻撃する時、次のうちいずれか１つを選ぶ。\n▶相手のエレメントを１つ選び、破壊する。その後、そのエレメントのコストと同じ枚数のカードを自分の山札の上から墓地に置いてもよい。\n▶自分の墓地にあるカードを13枚、シャッフルして山札の下に置いてもよい。そうしたら、相手は手札とバトルゾーンから自身のカードを13枚選び、シャッフルして山札の下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp2-S04",
+      "limit": 4,
+      "breaker": 2,
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "エレメントを破壊し、そのコストと同じ枚数墓地に置いてもよい",
+              "defs": [
+                {
+                  "op": "Target",
+                  "element": true,
+                  "to": "grave",
+                  "g631MillCost": true,
+                  "g638OptionalMill": true
+                }
+              ]
+            },
+            {
+              "label": "墓地13枚を戻し、相手の手札と場から13枚を山札の下へ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 13,
+                  "optional": true,
+                  "exactOptional": true,
+                  "g1011ChooseBeforeMove": true,
+                  "g2568Umbrella13": true,
+                  "filter": {},
+                  "title": "墓地から13枚選ぶ（途中で使わないを選べます）"
+                }
+              ]
+            }
+          ],
+          "g184Modes": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Choose",
+          "modes": [
+            {
+              "label": "エレメントを破壊し、そのコストと同じ枚数墓地に置いてもよい",
+              "defs": [
+                {
+                  "op": "Target",
+                  "element": true,
+                  "to": "grave",
+                  "g631MillCost": true,
+                  "g638OptionalMill": true
+                }
+              ]
+            },
+            {
+              "label": "墓地13枚を戻し、相手の手札と場から13枚を山札の下へ",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 13,
+                  "optional": true,
+                  "exactOptional": true,
+                  "g1011ChooseBeforeMove": true,
+                  "g2568Umbrella13": true,
+                  "filter": {},
+                  "title": "墓地から13枚選ぶ（途中で使わないを選べます）"
+                }
+              ]
+            }
+          ],
+          "g184Modes": true
+        }
+      ],
+      "effect": "sixPhoto",
+      "supportBatch": "phase-2568",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2567,
-    "checkedAt": "2026-12-04T00:23:27.527Z",
-    "baseCount": 11608,
+    "phase": 2568,
+    "checkedAt": "2026-12-04T00:40:56.845Z",
+    "baseCount": 11609,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11609,
+    "totalCount": 11610,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/41641/",
-      "https://dm.takaratomy.co.jp/rule/rulechange/31656/",
-      "https://dm.takaratomy.co.jp/rule/rulechange/31661/"
+      "https://dm.takaratomy.co.jp/rule/qa/43359/",
+      "https://dm.takaratomy.co.jp/rule/qa/43361/",
+      "https://dm.takaratomy.co.jp/rule/qa/43360/",
+      "https://dm.takaratomy.co.jp/rule/qa/43328/"
     ],
     "next": [
-      "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -434431,6 +434524,23 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/41446/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2567,
+        "checkedAt": "2026-12-04T00:23:27.527Z",
+        "baseCount": 11608,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11609,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/41641/",
+          "https://dm.takaratomy.co.jp/rule/rulechange/31656/",
+          "https://dm.takaratomy.co.jp/rule/rulechange/31661/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
