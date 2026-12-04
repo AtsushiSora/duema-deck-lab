@@ -393262,29 +393262,85 @@
       ],
       "supportBatch": "phase-2572",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-002",
+      "name": "偽りの聖霊王 オブリビオン",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 5500,
+      "race": "メカスタシオン/エンジェル・コマンド/アンノウン",
+      "text": "このクリーチャーを [ll04]支払って召喚してもよい。そうしたら、このクリーチャーをバトルゾーンから超次元ゾーンに置く。\nこのクリーチャーが出た時、自分の山札の上から４枚を表向きにする。その中から「ブロッカー」を持つクリーチャーと呪文をすべて手札に加え、残りを好きな順序で山札の下に置く。\n自分のターンの終わりに、光の、「ブロッカー」を持つ進化ではないクリーチャーを１体、自分の手札から出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-002",
+      "limit": 4,
+      "g568Alt": {
+        "cost": 4,
+        "paymentColors": [
+          "光"
+        ],
+        "g1117MoveToExtra": true
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 4,
+          "public": true,
+          "stages": [
+            {
+              "to": "hand",
+              "n": "all",
+              "filter": {
+                "any": [
+                  {
+                    "creature": true,
+                    "blocker": true
+                  },
+                  {
+                    "spell": true
+                  }
+                ]
+              }
+            }
+          ],
+          "rest": "bottom"
+        }
+      ],
+      "g174End": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "optional": true,
+          "deploy": true,
+          "filter": {
+            "creature": true,
+            "blocker": true,
+            "nonEvolution": true,
+            "color": "光"
+          },
+          "noEvolve": true
+        }
+      ],
+      "supportBatch": "phase-2573",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2572,
-    "checkedAt": "2026-12-04T01:53:28.118Z",
-    "baseCount": 11614,
+    "phase": 2573,
+    "checkedAt": "2026-12-04T02:28:55.350Z",
+    "baseCount": 11615,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11615,
+    "totalCount": 11616,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47923/",
-      "https://dm.takaratomy.co.jp/rule/qa/47924/",
-      "https://dm.takaratomy.co.jp/rule/qa/47925/",
-      "https://dm.takaratomy.co.jp/rule/qa/47926/",
-      "https://dm.takaratomy.co.jp/rule/qa/47927/",
-      "https://dm.takaratomy.co.jp/rule/qa/42630/",
-      "https://dm.takaratomy.co.jp/rule/qa/39941/",
-      "https://dm.takaratomy.co.jp/rule/qa/33304/",
-      "https://dm.takaratomy.co.jp/rule/qa/33273/",
-      "https://dm.takaratomy.co.jp/rule/qa/31702/",
-      "https://dm.takaratomy.co.jp/rule/qa/39341/",
-      "https://dm.takaratomy.co.jp/rule/qa/31699/"
+      "https://dm.takaratomy.co.jp/rule/qa/48123/"
     ],
     "next": [
       "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
@@ -434833,6 +434889,32 @@
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2572,
+        "checkedAt": "2026-12-04T01:53:28.118Z",
+        "baseCount": 11614,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11615,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47923/",
+          "https://dm.takaratomy.co.jp/rule/qa/47924/",
+          "https://dm.takaratomy.co.jp/rule/qa/47925/",
+          "https://dm.takaratomy.co.jp/rule/qa/47926/",
+          "https://dm.takaratomy.co.jp/rule/qa/47927/",
+          "https://dm.takaratomy.co.jp/rule/qa/42630/",
+          "https://dm.takaratomy.co.jp/rule/qa/39941/",
+          "https://dm.takaratomy.co.jp/rule/qa/33304/",
+          "https://dm.takaratomy.co.jp/rule/qa/33273/",
+          "https://dm.takaratomy.co.jp/rule/qa/31702/",
+          "https://dm.takaratomy.co.jp/rule/qa/39341/",
+          "https://dm.takaratomy.co.jp/rule/qa/31699/"
+        ],
+        "next": [
+          "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
         ]
       }
     ]

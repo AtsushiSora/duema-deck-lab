@@ -1,0 +1,171 @@
+{
+  "phase": 2573,
+  "baseline": "8e7af26d4c933a18581ce8af44f93e5fd3714506",
+  "checkedAt": "2026-12-04T02:28:55.350Z",
+  "baseCount": 11615,
+  "target": 11849,
+  "description": "Complete Oblivion alternate paid4 immediate extra movement, mandatory public look4 all blocker-creatures/spells, optional own-end Light nonevolution blocker hand deployment using existing native handlers.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/48123/"
+  ],
+  "cards": [
+    {
+      "id": "dm25ex4-002",
+      "name": "偽りの聖霊王 オブリビオン",
+      "canonicalId": "dm25ex4-002",
+      "printId": "dm25ex4-002",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-002",
+      "faces": [
+        {
+          "name": "偽りの聖霊王 オブリビオン",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "このクリーチャーを [ll04]支払って召喚してもよい。そうしたら、このクリーチャーをバトルゾーンから超次元ゾーンに置く。\nこのクリーチャーが出た時、自分の山札の上から４枚を表向きにする。その中から「ブロッカー」を持つクリーチャーと呪文をすべて手札に加え、残りを好きな順序で山札の下に置く。\n自分のターンの終わりに、光の、「ブロッカー」を持つ進化ではないクリーチャーを１体、自分の手札から出してもよい。",
+          "race": "メカスタシオン/エンジェル・コマンド/アンノウン",
+          "powerText": "5500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g568Alt": {
+          "cost": 4,
+          "paymentColors": [
+            "光"
+          ],
+          "g1117MoveToExtra": true
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 4,
+            "public": true,
+            "stages": [
+              {
+                "to": "hand",
+                "n": "all",
+                "filter": {
+                  "any": [
+                    {
+                      "creature": true,
+                      "blocker": true
+                    },
+                    {
+                      "spell": true
+                    }
+                  ]
+                }
+              }
+            ],
+            "rest": "bottom"
+          }
+        ],
+        "g174End": [
+          {
+            "op": "Select",
+            "origin": "hand",
+            "n": 1,
+            "optional": true,
+            "deploy": true,
+            "filter": {
+              "creature": true,
+              "blocker": true,
+              "nonEvolution": true,
+              "color": "光"
+            },
+            "noEvolve": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-002.jpg",
+      "imageSha256": "f3e06e5d7d28d3f59c575de9b7c2deedc4ac4c243151795924c43325b17d8848",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex4-002-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "81aac21106f716b11df2272fcc835e9aecd191b0603ae617b928f016657c2da6",
+        "allSearchIds": [
+          "dm25ex4-002"
+        ],
+        "allExactPrints": [
+          "dm25ex4-002"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T02:28:55.350Z",
+        "sha256": "ad5799319ff7b0b80e1117542063723c0ab5135aa5d71ad52ac08e076cfcce2d",
+        "facesMatched": true,
+        "imageSha256": "f3e06e5d7d28d3f59c575de9b7c2deedc4ac4c243151795924c43325b17d8848"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/48123/",
+      "sha256": "efa972955dade8703764f93daa957ec4672f73d76a6dcd8f78cd016eb8634006",
+      "checkedAt": "2026-12-04T02:28:55.350Z",
+      "reproduced": true,
+      "tests": "tests/standard2573-effects.test.mjs",
+      "ruling": "よくある質問 Q《BOLSHA9-銅鑼-5》を自身の効果で４コスト支払って召喚しました。「そうしたら、このクリーチャーをバトルゾーンから超次元ゾーンに置く」で《BOLSHA9-銅鑼-5》を超次元ゾーンに置く前に、「出た時」の能力を解決できますか？ 類似例：《偽りの聖霊王 オブリビオン》《芸夢鯨鯢 バンキング》《偽りの剣豪バロムバロスト》《無敵の超人》 Aいいえ、できません。《BOLSHA9-銅鑼-5》を超次元ゾーン置くのが先です。 《BOLSHA9-銅鑼-5》を自身の効果で４コスト支払って召喚した場合、《BOLSHA9-銅鑼-5》が出た後、超次元ゾーンに置くまでが一連の効果処理です。この間、他の待機している誘発型能力は割り込みません。 《BOLSHA9-銅鑼-5》を超次元ゾーンに置いた後、その「出た時」の能力など、待機している能力を解決します。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dm25rp4-S01",
+      "name": "創世竜 ゴルファウンデーション",
+      "reason": "All4 official full images and QA47920 newly reviewed. Need hidden-zone use declaration before resolving other CIP even without current Light mana; recheck after fourth element entry. Existing element-entry counter/declaration should be extended in next shared batch, no partial count."
+    },
+    {
+      "id": "dm25bd2-001",
+      "name": "真聖霊王ネオ・アルカディアス",
+      "reason": "Both full official images/QA47051 reviewed. Need temporary source-evolution-linked shield cannot-leave across all shield movement paths and retained through evolution/muting, expires next own start. No partial count; group with G-NEO candidate."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm25rp4-S01",
+      "dm25bd2-001",
+      "dmr11-007"
+    ],
+    "rulingScope": "Official single print full image reviewed: Light6/5500 MechaStacion/AngelCommand/Unknown mana1. Native alt Light4 sends self to extra immediately before any pending CIP resolution per QA48123; normal6 remains; public mandatory top4 takes all spells including twinpact and blocker creatures, bottom rest chosen order; own-end optional Light blocker nonevolution creature from hand including NEO unevolved; all identities/save formats retained.",
+    "focusedRun": "focused-2573-neo-fixture",
+    "relatedRun": "related-2573",
+    "additionalRuns": [
+      "focused-2573-fix",
+      "coverage-2573"
+    ],
+    "resolvedAttempts": "All27 final distinct focused cases pass. Initial fixture failures corrected: real twinpact ID, last ordering card auto-completed, opposing Kinnary ownership, native encrypted manual mana selection completes before extra assertion; later SoulRaid on deployed NEO can independently attach a deck card, so assertion verifies unevolved arrival and existing base retained. Runtime changed only metadata/version, no common runtime handlers changed. noEvolve explicitly guarantees non-evolution requirement."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-04T02:28:55.350Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm25ex4-002": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "id": "dmex16-076",
+      "name": "超神羅ギュンター・ペガサス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47923/",
+      "reason": "Existing g25DeployBatch suppresses Smax cleanup until all chosen creatures enter. Bounded diagnostic existing test explicitly confirmed two CRYMAX plus later creature arrive before Smax keep choice, contrary to official immediate interruption. This is not a normative passing regression; K9 uses no batch guard and its immediate interruption passed both seats. Requires separately scoped shared simultaneous-deployment fix; not silently resolved.",
+      "evidence": "tmp/duema-target-10000/diagnostic-2572-legacy-smax.log",
+      "tests": "tests/kenji-interactions.test.mjs:8",
+      "status": "reproduced-existing-rule-discrepancy"
+    }
+  ],
+  "incompleteVerification": []
+}

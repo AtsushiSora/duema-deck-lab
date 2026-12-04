@@ -194973,5 +194973,75 @@
         }
       ]
     }
+  },
+  "dm25ex4-002": {
+    "phase": 2573,
+    "faces": [
+      {
+        "name": "偽りの聖霊王 オブリビオン",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "このクリーチャーを [ll04]支払って召喚してもよい。そうしたら、このクリーチャーをバトルゾーンから超次元ゾーンに置く。\nこのクリーチャーが出た時、自分の山札の上から４枚を表向きにする。その中から「ブロッカー」を持つクリーチャーと呪文をすべて手札に加え、残りを好きな順序で山札の下に置く。\n自分のターンの終わりに、光の、「ブロッカー」を持つ進化ではないクリーチャーを１体、自分の手札から出してもよい。",
+        "race": "メカスタシオン/エンジェル・コマンド/アンノウン",
+        "powerText": "5500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g568Alt": {
+        "cost": 4,
+        "paymentColors": [
+          "光"
+        ],
+        "g1117MoveToExtra": true
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 4,
+          "public": true,
+          "stages": [
+            {
+              "to": "hand",
+              "n": "all",
+              "filter": {
+                "any": [
+                  {
+                    "creature": true,
+                    "blocker": true
+                  },
+                  {
+                    "spell": true
+                  }
+                ]
+              }
+            }
+          ],
+          "rest": "bottom"
+        }
+      ],
+      "g174End": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "optional": true,
+          "deploy": true,
+          "filter": {
+            "creature": true,
+            "blocker": true,
+            "nonEvolution": true,
+            "color": "光"
+          },
+          "noEvolve": true
+        }
+      ]
+    }
   }
 }
