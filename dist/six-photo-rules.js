@@ -1283,7 +1283,7 @@ export function createSixPhotoRules(api){
     if(watch.g2380SecondFire&&(!colors(effective(attacker,s,true)).includes('火')||(s.g481Attackers?.turn===s.turn?s.g481Attackers.events.filter(e=>e.p===p&&e.g1699Colors?.includes('火')).length:0)!==1))continue;
     if((watch.who==='both'||(watch.who==='self'?owner===p:owner!==p))&&!(x.uid===attacker.uid&&(watch.other||api.selfStopped(s,p)))&&(!watch.first||first||number===2&&String(card(x).text||'').includes('アバレチェーン')&&creatures(s,owner).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g2196AbareTwo))&&(!watch.g2109FirstOverall||s.g481Attackers?.turn!==s.turn||!s.g481Attackers.events.length)&&(!watch.g768AttackNumber||watch.g768AttackNumber===number)&&(!watch.g764FirstCostSix||firstCostSix)&&(!watch.g1222FirstDragon||firstDragon)&&(!watch.g1236FirstAbyss||firstAbyss)&&(!watch.entryTurn||attacker.entered===s.turn)&&(!watch.playerAttack||s.attack?.target==='player')&&(!watch.g799FirstPlayer||firstPlayer)&&(!watch.defs.some(d=>d.g747Once)||!parottaUsed747(s,x))&&!used792(s,x,watch.defs[0])&&matches(s,p,attacker,watch.filter)){
      if(watch.defs.some(d=>d.g1197Attacker)&&s.attack)s.attack.g1197Watched=true;
-     if(watch.g2476AttackerOwner)queue(s,owner,x,watch.defs.map(d=>d.op==='SapphireDraw2476'?{...d,attackerOwner:attacker.cardOwner??p}:d));else if(watch.g2021AttackerOwner)queue(s,attacker.cardOwner??p,x,watch.defs);else if(watch.g399Attacker)send(s,owner,x,'Sequence',{defs:watch.defs,g399Attacker:{uid:attacker.uid,incarnation:attacker.incarnation||0,...(watch.g677Layers?{refs:api.allLayers(attacker).map(key)}:{}),...(watch.defs.some(d=>d.op==='AttackDeploy409'||d.op==='AttackHandDeploy798'||d.op==='AttackGraveDeploy1652'||d.op==='BalsMill2310'||d.op==='CaeriExtra2509'||d.op==='JingiDeploy2569')?{cost:cost(effective(attacker,s))===Infinity?'∞':cost(effective(attacker,s))}: {})}});else if(watch.g1838CaptureLayers)send(s,owner,x,'Sequence',{defs:watch.defs,lastKnownCount:api.allLayers(x).length});else queue(s,owner,x,watch.defs);}
+     if(watch.g2608SeedEntry)send(s,owner,x,'HawkBorrow2608',{borrowed:api.zoneCard(s,p,attacker,'battle').id});else if(watch.g2476AttackerOwner)queue(s,owner,x,watch.defs.map(d=>d.op==='SapphireDraw2476'?{...d,attackerOwner:attacker.cardOwner??p}:d));else if(watch.g2021AttackerOwner)queue(s,attacker.cardOwner??p,x,watch.defs);else if(watch.g399Attacker)send(s,owner,x,'Sequence',{defs:watch.defs,g399Attacker:{uid:attacker.uid,incarnation:attacker.incarnation||0,...(watch.g677Layers?{refs:api.allLayers(attacker).map(key)}:{}),...(watch.defs.some(d=>d.op==='AttackDeploy409'||d.op==='AttackHandDeploy798'||d.op==='AttackGraveDeploy1652'||d.op==='BalsMill2310'||d.op==='CaeriExtra2509'||d.op==='JingiDeploy2569')?{cost:cost(effective(attacker,s))===Infinity?'∞':cost(effective(attacker,s))}: {})}});else if(watch.g1838CaptureLayers)send(s,owner,x,'Sequence',{defs:watch.defs,lastKnownCount:api.allLayers(x).length});else queue(s,owner,x,watch.defs);}
    }
   }
  }
@@ -4467,6 +4467,24 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_NextOpponentCreatureAttackStop1937':(s.extLimits??=[]).push({kind:'g1937CreatureAttackStop',player:1-t.p,startsPlayer:1-t.p,active:false,expires:'end',who:1-t.p});break;
+ case'g34_HawkSeeds2608':{
+  // Snapshot recipients together; an ACE's own type-denial still applies (QA42481).
+  const targets=own.battle.filter(y=>!y.sealed&&!y.faceDown&&!api.isCreature(s,y)&&matches(s,t.p,y,{g295Tamaseed:true}));
+  for(const y of targets){
+   (y.g34Grants??=[]).push(timedGrant335(s,t,{g2608HawkCreature:true,breaker:2}));
+   (y.powerModifiers??=[]).push({fixedPower:8000,g2608Hawk:true,expires:'end',who:s.active});
+  }
+  break;
+ }
+ case'g34_HawkBorrow2608':{
+  const c=card(t.borrowed);if(!c)break;
+  const text=String(c.text||'').split(/【呪文(?:面|側)】/,1)[0];
+  const literal=text.split('\n').filter(line=>/^このタマシードが(?:バトルゾーンに)?出た時/.test(line.normalize('NFKC').replace(/^\s*■?\s*/,''))).length;
+  if(!literal)break;
+  const entries=api.entryAbilities(s,t.p,c.id,{source:t.source,uid:t.uid,incarnation:t.incarnation||0,literal,lastKnownPower:live(s,t)?api.power(live(s,t),false,s):t.lastKnownPower});
+  if(entries.length)choice(s,{...t,entries},'攻撃したタマシードの出た時の能力を使う？',[...entries.map((e,i)=>opt(e.label,i,10,c.id)),skip()]);
+  break;
+ }
  case'g34_ManaGraveSwap2606':api.swapManaGrave2606(s,t.p,t.source);break;
  case'g34_GraveMana2604':{
   const frame=(s.extSpells||[]).findLast(f=>f.caster===t.p&&(f.inst.uid===t.uid||f.spell?.id===t.source))||
@@ -12241,6 +12259,10 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_Raimar2433':put(s,{...t,stage:(t.stage??0)+1,...((t.stage??0)===0?{hand:v}:{creature:v})});break;
+ case'g34_HawkBorrow2608':if(Number.isInteger(v)&&t.entries[v]){
+  const host=live(s,t),creature=host?api.isCreature(s,host):!!t.g2530CreatureAbility;
+  api.enqueue(s,t.p,{...t.entries[v],g2530CreatureAbility:creature,...(creature?{creatureOrigin:t.p}:{elementOrigin1411:t.p})});
+ }break;
  case'g34_PegasaBorrow2303':{
   const y=creatures(s,t.p).find(y=>!y.sealed&&!y.faceDown&&y.uid===v);if(!y)break;
   const c=api.zoneCard(s,t.p,y,'battle');
