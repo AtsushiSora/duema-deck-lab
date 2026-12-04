@@ -1,3 +1,4 @@
+import {expireExtraCopies2581} from './extra-copy-duration2581.js';
 // Transient zone provenance. Rebuilt for each action, including after JSON restore.
 // Kept out of card objects, saved decks and serialized game state.
 const manaStates2144=new WeakMap(),deckStates2421=new WeakMap();
@@ -5,7 +6,7 @@ export const deckState2421=(s,x)=>deckStates2421.get(s)?.get(x.uid);
 export const manaState2144=(s,x)=>manaStates2144.get(s)?.get(x.uid);
 const positions=new WeakMap(),lists=new WeakMap(),graveStates2088=new WeakMap(),graveExit2089=new WeakMap();
 const physical=x=>[x,...['under','godLinks','psychicLinks','shieldStack'].flatMap(k=>(x[k]||[]).flatMap(physical))];
-export function noteZone1653(s,p,zone,...cards){const map=positions.get(s);if(!map)return;for(const x of cards)if(x?.uid)for(const y of physical(x)){
+export function noteZone1653(s,p,zone,...cards){expireExtraCopies2581(s,p,zone,cards);const map=positions.get(s);if(!map)return;for(const x of cards)if(x?.uid)for(const y of physical(x)){
  const deck=deckStates2421.get(s),index=zone==='deck'?s.players[p].deck.findIndex(x=>x.uid===y.uid):-1;
  if(deck&&index>=0)deck.set(y.uid,{p,index,order:s.players[p].deck.map(x=>x.uid),state:structuredClone(y)});
  const previous=map.get(y.uid),before=graveStates2088.get(s)?.get(y.uid);

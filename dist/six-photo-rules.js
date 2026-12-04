@@ -4603,6 +4603,25 @@ export function createSixPhotoRules(api){
  }
  case'g34_FinishPlayersDraw461':{const g=s.g461DrawGroups?.[t.group];if(g){delete s.g461DrawGroups[t.group];put(s,...g.ps.filter(p=>g.drawn.includes(p)).map(p=>task('discard',p,g.source,{n:g.discard,causedBy:g.controller,selfDiscard:g.controller===p,controller:g.controller})));}break;}
  // Match the chosen physical card before discard replacements, then use the batch's actual result.
+ case'g34_EchoHand2581':{
+  const enemy=1-t.p,hand=s.players[enemy].hand,y=hand.length?hand[Math.floor(api.random(s)*hand.length)]:null;
+  let ref=null;
+  if(y&&zoneMove(s,enemy,'hand',y.uid,'extra',t)&&s.players[enemy].extra.includes(y)){
+   ref={owner:enemy,uid:y.uid,serial:y.zoneSerial||0};
+   api.log(s,t.p,'reveal',card(t.source).name+'：'+card(y).name+'を持ち主の超次元ゾーンに置く',{cardId:y.cardId,uid:y.uid});
+  }
+  choice(s,{...t,ref},'いずれか1つを選ぶ',[
+   opt('呪文なら唱えてもよい','spell',ref&&faces(card(y)).some(c=>c.type==='spell')?15:0),
+   opt('クリーチャーならそのクリーチャーになる','copy',ref&&faces(card(y)).some(c=>c.type==='creature')?20:0)
+  ]);break;
+ }
+ case'g34_EchoCast2581':{
+  const r=t.ref,y=r&&s.players[r.owner].extra.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial);
+  const face=y&&faces(card(y)).findIndex(c=>c.type==='spell'),c=face>=0&&faces(card(y))[face];
+  if(c&&api.canMoveZone(s,r.owner,'extra')&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c,'extra',r.owner))
+   choice(s,{...t,face},c.name+'をコストを支払わずに唱える？',[opt('唱える',true,20,y.cardId),skip()]);
+  break;
+ }
  case'g34_JorandDiscard2579':
   if(own.hand.length)choice(s,t,'手札を1枚捨てる',own.hand.map(y=>opt(card(y).name,y.uid,12-Math.min(24,cost(card(y))),y.cardId)));
   else start(s,t,[{op:'Target',to:'grave',filter:{maxPower:9000,g199Power:true}}]);
@@ -14598,6 +14617,25 @@ export function createSixPhotoRules(api){
   const y=v&&own.hand.find(x=>x.uid===t.target);
   if(y&&own.hand.some(x=>x.uid===t.payment)&&api.canCast(s,t.p,card(y),'hand'))
    api.discardSelected(s,t.p,[t.payment],t.source,t.p,{...t,op:'g34_SabakiDeclared1348'});
+  break;
+ }
+ case'g34_EchoHand2581':{
+  const r=t.ref,y=r&&s.players[r.owner].extra.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial);
+  if(v==='spell')put(s,{...t,op:'g34_EchoCast2581'});
+  else if(v==='copy'&&y&&faces(card(y)).some(c=>c.type==='creature')){
+   const host=sourceHost474(s,t)?.x;
+   if(host&&!host.sealed&&api.isCreature(s,host)){
+    api.copyCreature1357(s,t.p,host,y);const copy=host.g1357Copies.at(-1);delete copy.expiresPlayer;copy.g2581ExtraRef=r;
+    s.g2581ReferenceUids=[...new Set([...(s.g2581ReferenceUids||[]),r.uid])];
+    api.powerCleanup(s);
+   }
+  }break;
+ }
+ case'g34_EchoCast2581':{
+  const r=t.ref,y=v&&r&&s.players[r.owner].extra.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial),c=y&&faces(card(y))[t.face];
+  if(!c||c.type!=='spell'||!api.canMoveZone(s,r.owner,'extra')||!api.canExecuteUnpaid(s,t.p,c)||!api.canCast(s,t.p,c,'extra',r.owner))break;
+  remove(s.players[r.owner].extra,y.uid);y.cardOwner=r.owner;y.g5Origin='extra';y.finishTo='grave';(own.g34Holding??=[]).push(y);
+  cast(s,t.p,y.uid,true,null,t.face,null,'g34Holding',card(t.source).name);
   break;
  }
  case'g34_JorandDiscard2579':{

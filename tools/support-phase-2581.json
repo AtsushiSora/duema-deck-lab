@@ -1,0 +1,118 @@
+{
+  "phase": 2581,
+  "baseline": "36c0d1409c8040dce41e51588987c8fa01c00777",
+  "checkedAt": "2026-12-04T04:12:11.885Z",
+  "baseCount": 11626,
+  "target": 11849,
+  "description": "Bolmeteus Echo random opposing hand to owner extra, optional own casting or native creature identity copying until that exact extra-zone visit ends.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/40914/"
+  ],
+  "cards": [
+    {
+      "id": "dm25ex2-033",
+      "name": "模倣の炎 ボルメテウス・エコー",
+      "canonicalId": "dm25ex2-033",
+      "printId": "dm25ex2-033",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-033",
+      "faces": [
+        {
+          "name": "模倣の炎 ボルメテウス・エコー",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/闇",
+          "civilizations": [
+            "水",
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "このクリーチャーが出た時、相手の手札を１枚見ないで選び、持ち主の超次元ゾーンに置く。その後、次のうちいずれか１つを選ぶ。\n▶それが呪文なら、自分はコストを支払わずに唱えてもよい。\n▶それがクリーチャーなら、それが超次元ゾーンを離れるまで、このクリーチャーはそのクリーチャーになる。",
+          "race": "ミリオン・フレイム",
+          "powerText": "3000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "EchoHand2581"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex2-033.jpg",
+      "imageSha256": "131c8289cc432d18267dd066975571f73f141fc1477a2858f28a6320716dd0ec",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex2-033-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "04db65bca733dfd1e4ad93e9dfa0592d3f1b0737edb6e47de88cf65ab4ceaabb",
+        "allSearchIds": [
+          "dm25ex2-033"
+        ],
+        "allExactPrints": [
+          "dm25ex2-033"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T04:12:11.885Z",
+        "sha256": "483298524144241e0b45816838d382f67d580ca87763854d8fbec4a60c6c560e",
+        "facesMatched": true,
+        "imageSha256": "131c8289cc432d18267dd066975571f73f141fc1477a2858f28a6320716dd0ec"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40914/",
+      "sha256": "8da0c1f412ca74cb2e03ef0932af46a91a6ad314c9e26b95b7ec08b1457104f7",
+      "checkedAt": "2026-12-04T04:12:11.885Z",
+      "reproduced": true,
+      "tests": "tests/standard2581-effects.test.mjs",
+      "ruling": "よくある質問 Q《アカシック・パラレル》の「出た時」の能力で、相手の《天災 デドダム》を選びました。自分はその「出た時」の能力を使えますか？ 類似例：《模倣の炎 ボルメテウス・エコー》 Aいいえ、使えません。「出た時」の能力を解決した結果、新たに「出た時」の能力を得たとしても、それはトリガーしていないので使えません。 ",
+      "reproduction": "tests/standard2581-effects.test.mjs exact40914: actual copied dmbd10-010 Dedodam grants characteristics but no entry effect; both seats, no hand draw/mana change."
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmrp03-m01",
+      "dm25ex1-003",
+      "dmrp21-025"
+    ],
+    "rulingScope": "Full original official image reviewed: WaterDark5/3000 MillionFlame. CIP selects random opposing hand without looking and places in owner extra, then chooses one mode: optional own casting ifspell, or becomes creature ifcreature until exact original extra-zone physical visit ends. Copy grants no new CIP QA40914. Reuse native copyCreature1357 ordered copy layers and native foreign-owned spell holding with original extra provenance and finish to owner grave; native zone notifications expire optional reference metadata even on exit+return within same action. Original IDs and saved formats retained. Optional metadata g2581ExtraRef on native ordered copies and g2581ReferenceUids only for new duration; native noteZone hook fast-noop without those refs, preserves original extra provenance of resolving borrowed spells and exact zone serial, includes under/layer cards. Existing generic copy ordering/expiry and mana provenance regressions13 cases passed. No ID/save-schema changes; older pending incl Pegasus47923 retained.",
+    "focusedRun": "focused-2581-literal-qa",
+    "relatedRun": "related-2581",
+    "additionalRuns": [
+      "focused-2581-cast-fixture"
+    ],
+    "resolvedAttempts": "Fixture-only: DeathLiger printed9000, crypto external RNG requires counting injected samples rather than seeded state mutation; optional draw uses native draw decision. All47 distinct focused cases and13 related pass; no unresolved implementation failure."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-04T04:12:11.885Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm25ex2-033": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "id": "dmex16-076",
+      "name": "超神羅ギュンター・ペガサス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47923/",
+      "reason": "Existing g25DeployBatch suppresses Smax cleanup until all chosen creatures enter. Bounded diagnostic existing test explicitly confirmed two CRYMAX plus later creature arrive before Smax keep choice, contrary to official immediate interruption. This is not a normative passing regression; K9 uses no batch guard and its immediate interruption passed both seats. Requires separately scoped shared simultaneous-deployment fix; not silently resolved.",
+      "evidence": "tmp/duema-target-10000/diagnostic-2572-legacy-smax.log",
+      "tests": "tests/kenji-interactions.test.mjs:8",
+      "status": "reproduced-existing-rule-discrepancy"
+    }
+  ],
+  "incompleteVerification": []
+}
