@@ -1,0 +1,163 @@
+{
+  "kind": "registered-card-rule-correction",
+  "status": "verified-local",
+  "checkedAt": "2026-12-04T13:18:24.083Z",
+  "baseline": "b405b69493184fe36b6b6f2017592a8595be6fb9",
+  "card": {
+    "id": "dm25ex4-005",
+    "name": "超兄弟！アクア・アッセンブル"
+  },
+  "officialEvidence": {
+    "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+    "checkedAt": "2026-12-04T13:16:31.240Z",
+    "file": "tmp/duema-target-10000/research/dm_rule_20261106.pdf",
+    "sha256": "5e48112937d947d3302603361920c18969c4a276b6d9701a0c41d294804d79b3",
+    "bytes": 2510503,
+    "version": "1.54",
+    "sections": [
+      "603.4",
+      "605.2a"
+    ],
+    "pdfPages": [
+      58,
+      60,
+      61
+    ],
+    "observedWebLines": [
+      1363,
+      1364,
+      1437,
+      1438,
+      1439,
+      1440,
+      1441
+    ],
+    "interpretation": "A triggered ability checks its condition on resolution. It can trigger when the condition is false; another earlier-resolved upkeep effect may satisfy the condition. Keep the pending ability and evaluate extra>=30 on its own resolution."
+  },
+  "problem": "Previous phase2605 incorrectly imported an intervening-if trigger-time threshold. DuelMasters603.4/605.2a explicitly evaluate the condition at resolution only.",
+  "fix": "Removed the trigger-time g2605StartFilter gate; retain the ordinary existing queued g174Start IfOwn extra>=30 resolution check. Existing card ID/spec field is preserved but the extra trigger gate is no longer interpreted. No definition or saveformat change.",
+  "normativeCases": "Both owners start with29 extra plus real Aroro. Choose Aroro first to send one mana through Aqua to extra30, then resolve queued Aqua to win. Choose Aqua first while29 to resolve no win, then Aroro makes30 without retroactive win. Native effect-order choices asserted; current full90 tests passed.",
+  "diagnostic": {
+    "name": "diagnostic-aqua6034",
+    "command": [
+      "node",
+      "--test",
+      "--test-name-pattern=rule6034",
+      "tests/standard2605-effects.test.mjs"
+    ],
+    "code": 1,
+    "timedout": false,
+    "seconds": 1.102,
+    "log": "tmp/duema-target-10000/diagnostic-aqua6034.log"
+  },
+  "results": {
+    "aqua6034-focused": {
+      "name": "aqua6034-focused",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2605-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 12.787,
+      "log": "tmp/duema-target-10000/aqua6034-focused.log",
+      "passed": 90,
+      "logSha256": "865e3bbceb7ae8527488bb97e7064549fa86d281f8527cf6b37e497d8f55524f"
+    },
+    "aqua6034-related": {
+      "name": "aqua6034-related",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Aroro|linkedSTART|rechecks at resolution",
+        "tests/standard2460-effects.test.mjs",
+        "tests/standard1967-effects.test.mjs",
+        "tests/standard2302-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.18,
+      "log": "tmp/duema-target-10000/aqua6034-related.log",
+      "passed": 20,
+      "logSha256": "46f963c96408a470c9add7424a642243daaa084257f1ad8f410432810b4661d9"
+    },
+    "aqua6034-check": {
+      "name": "aqua6034-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 22.637,
+      "log": "tmp/duema-target-10000/aqua6034-check.log",
+      "passed": 0,
+      "logSha256": "13e7064a1f52e1b5dafd550494165b0477ec097da6c8e8cd794ac554b52c286a"
+    },
+    "aqua6034-audit": {
+      "name": "aqua6034-audit",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.521,
+      "log": "tmp/duema-target-10000/aqua6034-audit.log",
+      "passed": 0,
+      "logSha256": "dae332842a877bbdbf4d0893c2c4fd4e7a3c946c32e22b21f5bed40e7c0234e0"
+    },
+    "aqua6034-invariants": {
+      "name": "aqua6034-invariants",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/aqua6034-invariants.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.848,
+      "log": "tmp/duema-target-10000/aqua6034-invariants.log",
+      "passed": 0,
+      "logSha256": "0442bba6271de5cedd002db2e7d5c7419133f5596f1068c826e30cc8ae504b50"
+    }
+  },
+  "distinctTestsPassed": 110,
+  "invariants": {
+    "baseline": "b405b69493184fe36b6b6f2017592a8595be6fb9",
+    "existingDefinitionsUnchanged": 11662,
+    "idsUnchanged": true,
+    "saveFormatsUnchanged": true,
+    "extraAliasesUnchanged": true,
+    "supportedNames": 11662,
+    "added": 0,
+    "remaining": 187,
+    "olderPendingPreserved": true,
+    "fullSuiteStatus": "中断・合否未確認"
+  },
+  "verifiedSourcesSha256": {
+    "dist/engine.js": "1d7d4df56af5c6ad5282c2d0d8a60136da3a05d0621bd22b8ccab64ba57318ee",
+    "dist/six-photo-rules.js": "d9afe15f5a6bb103da425ee9f5f4f2a51ac4b2c488bf9ee27853996b064c9cce",
+    "dist/online-compatibility.js": "14b30e6d90a28d0f44616c71a9cb465dd1443a702196f15190f830a30e49f022",
+    "dist/release.json": "1a7ac2ec74276ba8a040779ab9d64bdb243d897700a92135be16baef2aaeeb47",
+    "dist/cards.json": "e17560b75103790eba9b566bc59d866399699cc876c7cde2aa86f008c9bc4e62",
+    "tests/standard2605-effects.test.mjs": "f0a4679098d4bd514b5cbb00bcf1a2af257eb578089ecc758174864501397ce1"
+  },
+  "registration": {
+    "before": 11662,
+    "after": 11662,
+    "added": 0,
+    "target": 11849,
+    "remaining": 187,
+    "automaticRegistrationPaused": true
+  },
+  "publication": {
+    "push": false,
+    "pages": false,
+    "netlify": false
+  },
+  "olderRegisteredPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "supersedes": "The phase2605 statement that >=30 must hold at trigger time, and its historical intervening-upkeep test expectation. Other previous phase2605 evidence remains recorded under its original commit."
+}
