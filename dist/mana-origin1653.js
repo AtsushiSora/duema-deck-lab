@@ -1,7 +1,8 @@
 import {expireExtraCopies2581} from './extra-copy-duration2581.js';
 // Transient zone provenance. Rebuilt for each action, including after JSON restore.
 // Kept out of card objects, saved decks and serialized game state.
-const manaStates2144=new WeakMap(),deckStates2421=new WeakMap();
+const manaStates2144=new WeakMap(),deckStates2421=new WeakMap(),extraStates2605=new WeakMap();
+export const extraState2605=(s,x)=>extraStates2605.get(s)?.get(x.uid);
 export const deckState2421=(s,x)=>deckStates2421.get(s)?.get(x.uid);
 export const manaState2144=(s,x)=>manaStates2144.get(s)?.get(x.uid);
 const positions=new WeakMap(),lists=new WeakMap(),graveStates2088=new WeakMap(),graveExit2089=new WeakMap();
@@ -15,6 +16,7 @@ export function noteZone1653(s,p,zone,...cards){expireExtraCopies2581(s,p,zone,c
   s.g2094BattleCards.refs.push({p,zone,uid:y.uid,serial:y.zoneSerial||0});
  }
  if(previous?.zone==='grave'&&zone!=='grave'&&before)graveExit2089.get(s)?.(previous.p,before.state,zone);
+ if(zone==='extra'){const index=s.players[p].extra?.findIndex(x=>x.uid===y.uid)??-1;if(index>=0)extraStates2605.get(s)?.set(y.uid,{p,index,state:structuredClone(y)});}
  if(zone==='mana'){const states=manaStates2144.get(s)||new Map();manaStates2144.set(s,states);states.set(y.uid,{p,index:s.players[p].mana.findIndex(x=>x.uid===y.uid),state:structuredClone(y)});}
  map.set(y.uid,{zone,p});if(zone==='grave')graveStates2088.get(s)?.set(y.uid,{p,state:structuredClone(y)});else graveStates2088.get(s)?.delete(y.uid);
 }}
@@ -27,7 +29,7 @@ export function observeGraveExits2089(s,watched){
  for(const[uid]of pending){const row=actual.get(uid);if(row&&row.zone!=='grave')noteZone1653(s,row.p,row.zone,row.x);}
 }
 export function trackManaOrigins1653(s,onGraveExit2089){
- graveExit2089.delete(s);manaStates2144.set(s,new Map());
+ graveExit2089.delete(s);manaStates2144.set(s,new Map());extraStates2605.set(s,new Map());
  deckStates2421.set(s,new Map());
  const map=new Map();positions.set(s,map);graveStates2088.set(s,new Map());
  for(const[p,own]of s.players.entries()){

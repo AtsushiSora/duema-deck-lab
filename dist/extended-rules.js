@@ -365,7 +365,7 @@ export function createExtendedRules(api){
  }
  function discardReplacementOptions(s,t,x){
   const rules=api.graveManaOptions2604(s,t.p,x,{zone:'hand',p:t.p});
-  if(rules.length&&!t.g2604DiscardNative){const prior=cardDiscardMode(s,t,x),native=prior&&canUseCardDiscardReplacement(s,t,x)||discardManaSource(s,t.p)?discardReplacementOptions(s,{...t,g2604DiscardNative:true},x):{options:[],mandatory:false};return{title:'手札を捨てる時の置換効果を選ぶ',options:[...rules.map(r=>opt(card(r.source).name+'でマナへ置く',{g2604GraveMana:r},30,r.source)),...native.options],mandatory:rules.some(r=>!r.optional)||native.mandatory};}
+  if(rules.length&&!t.g2604DiscardNative){const prior=cardDiscardMode(s,t,x),native=prior&&canUseCardDiscardReplacement(s,t,x)||discardManaSource(s,t.p)?discardReplacementOptions(s,{...t,g2604DiscardNative:true},x):{options:[],mandatory:false};return{title:'手札を捨てる時の置換効果を選ぶ',options:[...rules.map(r=>opt(card(r.source).name+'で'+(r.to==='extra'?'超次元ゾーン':'マナ')+'へ置く',{g2604GraveMana:r},30,r.source)),...native.options],mandatory:rules.some(r=>!r.optional)||native.mandatory};}
   const mana=discardManaSource(s,t.p),mode=cardDiscardMode(s,t,x);
   if(mana){
    const printed=mode&&canUseCardDiscardReplacement(s,t,x)?cardDiscardReplacementOptions(s,t,x).options:[];
@@ -837,7 +837,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
      six.afterSpell566(s,f);
      break;
     }
-    const sameGrave=f.to==='grave'&&f.spell?.summonOrigin==='grave',heldSerial=f.inst.zoneSerial;clear(f.inst,f.to);if(sameGrave){if(heldSerial===undefined)delete f.inst.zoneSerial;else f.inst.zoneSerial=heldSerial;}if(f.to==='shields')f.inst.faceUp=true;if(f.to==='mana'&&f.spell?.manaFinishTapped)f.inst.tapped=true;if(f.crystal&&f.to==='mana'){f.inst.faceDown=true;f.inst.tapped=false;api.addZone(s,s.players[f.owner],'mana',f.inst);}else{if(sameGrave)s.players[f.owner].grave.push(f.inst);else (f.to==='shields'?api.addZoneReplacement1781:api.addZone)(s,s.players[f.owner],['deck','deckTop','mana','hand','shields','extra'].includes(f.to)?f.to:'grave',f.inst);if(f.to==='shields')api.notifyShieldAdded(s,f.owner,f.inst);}six.afterSpell566(s,f);}break;}
+    const sameGrave=f.to==='grave'&&f.spell?.summonOrigin==='grave',heldSerial=f.inst.zoneSerial;clear(f.inst,f.to);if(sameGrave){if(heldSerial===undefined)delete f.inst.zoneSerial;else f.inst.zoneSerial=heldSerial;}if(f.to==='shields')f.inst.faceUp=true;if(f.to==='mana'&&f.spell?.manaFinishTapped)f.inst.tapped=true;if(f.crystal&&f.to==='mana'){f.inst.faceDown=true;f.inst.tapped=false;api.addZone(s,s.players[f.owner],'mana',f.inst);}else{if(sameGrave){if(!api.finishSameGrave2605(s,f.owner,f.inst))s.players[f.owner].grave.push(f.inst);}else (f.to==='shields'?api.addZoneReplacement1781:api.addZone)(s,s.players[f.owner],['deck','deckTop','mana','hand','shields','extra'].includes(f.to)?f.to:'grave',f.inst);if(f.to==='shields')api.notifyShieldAdded(s,f.owner,f.inst);}six.afterSpell566(s,f);}break;}
    default:if(!phoenix.run(s,t)&&!bolshack.run(s,t)&&!bande.run(s,t)&&!golgy.run(s,t)&&!viride.run(s,t)&&!hachi.run(s,t)&&!abyss.run(s,t)&&!redzone.run(s,t)&&!mado.run(s,t)&&!girls.run(s,t)&&!maruru.run(s,t)&&!grave.run(s,t)&&!travel.run(s,t)&&!kenji.run(s,t)&&!lionel.run(s,t)&&!samurai.run(s,t)&&!gachi.run(s,t)&&!giant.run(s,t)&&!jaou.run(s,t)&&!zard.run(s,t)&&!hunter.run(s,t)&&!armored.run(s,t)&&!magic.run(s,t)&&!mecha.run(s,t)&&!kiyo.run(s,t)&&!gran.run(s,t)&&!gate.run(s,t)&&!galaxy.run(s,t)&&!gospel.run(s,t)&&!starter.run(s,t))throw Error('未実装の継続効果です：'+t.op);
   }
  }

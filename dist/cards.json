@@ -395197,19 +395197,67 @@
       "supportBatch": "phase-2604",
       "supportKind": "effect",
       "g2604Burial": true
+    },
+    {
+      "id": "dm25ex4-005",
+      "name": "超兄弟！アクア・アッセンブル",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 7000,
+      "race": "リキッド・ピープル/ハンター",
+      "text": "ジャストダイバー\nW・ブレイカー\n自分の山札にカードがなくても、自分はゲームに負けない。\n自分の墓地から呪文を唱えてもよい。（コストは支払う）\n自分の墓地にどこからでもカードが置かれる時、かわりに超次元ゾーンに置く。\n自分のターンのはじめに、自分の超次元ゾーンにカードが30枚以上あれば、自分はゲームに勝つ。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-005",
+      "limit": 4,
+      "justDiver": true,
+      "breaker": 2,
+      "g1969DeckSafe": true,
+      "g2605GraveExtra": true,
+      "g2605GraveSpell": true,
+      "g2604Burial": true,
+      "g174Start": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g334ZoneCount": {
+              "zone": "extra",
+              "min": 30
+            }
+          },
+          "defs": [
+            {
+              "op": "Win871",
+              "reason": "超次元ゾーンに30枚以上"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2605",
+      "supportKind": "effect",
+      "g2605StartFilter": {
+        "g334ZoneCount": {
+          "zone": "extra",
+          "min": 30
+        }
+      }
     }
   ],
   "supportExpansion": {
-    "phase": 2604,
-    "checkedAt": "2026-12-04T12:23:33.547Z",
-    "baseCount": 11658,
-    "newEffectCards": 3,
+    "phase": 2605,
+    "checkedAt": "2026-12-04T12:59:15.375Z",
+    "baseCount": 11661,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11661,
+    "totalCount": 11662,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35592/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/35285/"
+      "https://dm.takaratomy.co.jp/rule/qa/48932/",
+      "https://dm.takaratomy.co.jp/rule/qa/48125/",
+      "https://dm.takaratomy.co.jp/rule/qa/48126/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -437276,6 +437324,22 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/45220/",
           "https://dm.takaratomy.co.jp/rule/qa/47928/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2604,
+        "checkedAt": "2026-12-04T12:23:33.547Z",
+        "baseCount": 11658,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11661,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35592/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/35285/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

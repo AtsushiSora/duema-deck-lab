@@ -3287,12 +3287,13 @@ export function createSixPhotoRules(api){
   return y&&!y.faceDown&&!api.handAbilityIgnored(s,y)&&api.canMoveZone(s,t.p,'hand')&&batraioDXAbsent2451(s,t.p)&&api.canEnter(s,t.p,card(y),{origin:'hand',execution:false})?y:null;
  }
  const ownGraveSource839=(own,t)=>own.grave.find(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0)&&(y.zoneSerial||0)===t.serial);
+ function graveSpell2605(s,p){return creatures(s,p).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g2605GraveSpell);}
  function chanceCard417(s,t){
   const origin=t.origin??'hand';
   const y=origin==='deck'?api.visionTop(s,t.p):(s.players[t.p][origin]||[]).find(v=>v.uid===t.uid);
   if(y?.uid!==t.uid||(y.zoneSerial||0)!==t.serial)return null;
   const c=faces(card(y))[t.face];
-  if(origin==='grave'&&(!c?.g417Chance?.g1548ChanceR||!api.canMoveZone(s,t.p,'grave')))return null;
+  if(origin==='grave'&&((!c?.g417Chance?.g1548ChanceR&&!(c?.type==='spell'&&graveSpell2605(s,t.p)))||!api.canMoveZone(s,t.p,'grave')))return null;
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
  function run(s,t){if(thunder2597.run(s,t))return true;if(look2589.run(s,t))return true;if(ddd2588.run(s,t))return true;if(shield2587.run(s,t))return true;if(under2586.run(s,t))return true;
@@ -15892,7 +15893,7 @@ export function createSixPhotoRules(api){
   return s.players[p].hand.filter(x=>!x.faceDown&&(card(x).g2123FirstField||card(x).g2244Smith&&s.first===1-p)&&!api.handAbilityIgnored(s,x)).map(x=>({
    player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task(card(x).g2244Smith?'g34_Smith2244':'g34_FirstField2123',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0})}));
  },
- turnStart(s,p,tappedBefore){if(s.extLimits){s.extLimits=s.extLimits.filter(l=>l.kind!=='g2227MomoMana'||s.players[l.player].turns<=l.targetTurns);s.extLimits=s.extLimits.filter(l=>!(l.kind==='g546Force'&&l.when==='nextOpponent'&&l.activeTurn!==undefined&&l.activeTurn!==s.turn));for(const l of s.extLimits)if(l.kind==='g546Force'&&l.when==='nextOpponent'&&p===1-l.controller&&s.turn>l.turn)l.activeTurn=s.turn;}const delayed537=collect537(s,'nextOwnStart',p),generic=[p,1-p].flatMap(controller=>s.players[controller].battle.filter(x=>!x.sealed&&(api.isCreature(s,x)||card(x).type==='weapon'&&card(x).dragheart||card(x).g2034Lotus||card(x).type==='aura'||card(x).type==='field'&&(card(x).dragheart||effective(x,s).g1651BounceStopRace||effective(x,s).g1669D2Start)||effective(x,s).g461TurnPlayer)).flatMap(x=>{const c=effective(x,s);if(controller===p&&c.g2302JudaiRelease&&!judaiReady2302(s,controller))return [];const entryLinkedMuted=c.g2487EntryLinkedStart&&s.players[1-controller].battle.some(y=>!y.sealed&&!y.faceDown&&api.isCreature(s,y)&&!api.ignored(s,y)&&effective(y,s).g1275Brakkio);const defs=entryLinkedMuted?undefined:c[controller===p?'g174Start':'g179OpponentStart']||(controller===p&&c.g2034Lotus?[{op:'LotusUpkeep2034'}]:undefined);if(defs?.[0]?.op==='PsychicLink1355'&&!psychicLinkChoices1358(s,controller,x,defs[0]).length)return [];if(c.g754StartTapped&&!(controller===p?tappedBefore?.has(x.uid):x.tapped))return [];const abilities=[...(defs?[{defs}]:[]),...(controller===p?c.g1730OwnStartAbilities||[]:[]),...(controller===p&&c.g1974Jaguar&&x.g1974Entry?.active===p&&x.g1974Entry.ownTurn===s.players[p].turns-1?[{defs:[{op:'JaguarUpkeep1974'}]}]:[])];
+ turnStart(s,p,tappedBefore){if(s.extLimits){s.extLimits=s.extLimits.filter(l=>l.kind!=='g2227MomoMana'||s.players[l.player].turns<=l.targetTurns);s.extLimits=s.extLimits.filter(l=>!(l.kind==='g546Force'&&l.when==='nextOpponent'&&l.activeTurn!==undefined&&l.activeTurn!==s.turn));for(const l of s.extLimits)if(l.kind==='g546Force'&&l.when==='nextOpponent'&&p===1-l.controller&&s.turn>l.turn)l.activeTurn=s.turn;}const delayed537=collect537(s,'nextOwnStart',p),generic=[p,1-p].flatMap(controller=>s.players[controller].battle.filter(x=>!x.sealed&&(api.isCreature(s,x)||card(x).type==='weapon'&&card(x).dragheart||card(x).g2034Lotus||card(x).type==='aura'||card(x).type==='field'&&(card(x).dragheart||effective(x,s).g1651BounceStopRace||effective(x,s).g1669D2Start)||effective(x,s).g461TurnPlayer)).flatMap(x=>{const c=effective(x,s);if(controller===p&&c.g2605StartFilter&&!ownCondition(s,p,c.g2605StartFilter,x.uid,x.incarnation||0))return [];if(controller===p&&c.g2302JudaiRelease&&!judaiReady2302(s,controller))return [];const entryLinkedMuted=c.g2487EntryLinkedStart&&s.players[1-controller].battle.some(y=>!y.sealed&&!y.faceDown&&api.isCreature(s,y)&&!api.ignored(s,y)&&effective(y,s).g1275Brakkio);const defs=entryLinkedMuted?undefined:c[controller===p?'g174Start':'g179OpponentStart']||(controller===p&&c.g2034Lotus?[{op:'LotusUpkeep2034'}]:undefined);if(defs?.[0]?.op==='PsychicLink1355'&&!psychicLinkChoices1358(s,controller,x,defs[0]).length)return [];if(c.g754StartTapped&&!(controller===p?tappedBefore?.has(x.uid):x.tapped))return [];const abilities=[...(defs?[{defs}]:[]),...(controller===p?c.g1730OwnStartAbilities||[]:[]),...(controller===p&&c.g1974Jaguar&&x.g1974Entry?.active===p&&x.g1974Entry.ownTurn===s.players[p].turns-1?[{defs:[{op:'JaguarUpkeep1974'}]}]:[])];
  return abilities.map(({defs,label})=>({player:controller,uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:'extended',...(label?{label}:{}),task:task('g34_Sequence',controller,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs})}));})); for(const host of s.players[p].battle)if(!host.sealed&&!host.faceDown&&api.isCreature(s,host)&&!api.ignored(s,host))for(const part of[host,...(host.godLinks||[])]){
   const defs=card({...part,godLinks:[]}).g2460GodStart;
   if(defs)generic.push({player:p,uid:part.uid,source:part.cardId,effect:'extended',task:task('g34_Sequence',p,part.cardId,{uid:part.uid,incarnation:part.incarnation||0,defs})});
@@ -17353,7 +17354,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
   if(api.canMoveZone(s,p,'grave'))for(const y of s.players[p].grave)for(const [face,c]of faces(card(y)).entries()){
    const w=c.g417Chance;
-   if(w?.g1548ChanceR&&!api.spellIgnored(s,c)&&api.canCast(s,p,c,'grave')&&chanceMatches419(s,p,x,w))
+   if((w?.g1548ChanceR||w&&c.type==='spell'&&graveSpell2605(s,p))&&!api.spellIgnored(s,c)&&api.canCast(s,p,c,'grave')&&chanceMatches419(s,p,x,w))
     send(s,p,y,'Chance417',{serial:y.zoneSerial||0,face,origin:'grave'});
   }
   for(const y of active(s,1-p,'souzan'))queue(s,1-p,y,[C('souzanStop')]);{for(const y of s.players[1-p].shields.flatMap(api.shieldCards).filter(y=>y.faceUp&&card(y).g34Role==='mantraCastle'))queue(s,1-p,y,[C('mantraDefend')]);if(s.attack?.target==='player'&&s.players.some(p=>!p.shields.length)&&!s.players[1-p].battle.some(y=>!y.sealed&&card(y).g34Role==='nightmare'))for(const y of s.players[1-p].hand.filter(y=>card(y).g34Role==='nightmare'))queue(s,1-p,y,[C('nightmare')]);}},
@@ -18399,11 +18400,11 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
   for(const x of own.extra||[]){const c=card(x),n=c.g1977ExtraCost,payment={...c,cost:n,summonOrigin:'extra',executionUid:x.uid};if(n!==undefined&&api.canCast(s,p,c,'extra')&&api.canPay(s,p,payment))out.push({kind:'play',uid:x.uid,cardId:x.cardId,origin:'extra',face:0,alternative:'sixPhoto',role:'futureExtra1977',cost:api.summonCost(s,p,payment),label:c.name+'を超次元ゾーンから唱える（'+n+'マナ）'});}
 
-  if(creatures(s,p).some(source=>!source.sealed&&!source.faceDown&&effective(source,s).g1792GraveSpell))
+  if(graveSpell2605(s,p)||creatures(s,p).some(source=>!source.sealed&&!source.faceDown&&effective(source,s).g1792GraveSpell))
   for(const x of own.grave)for(const [face,c]of faces(api.zoneCard(s,p,x,'grave')).entries()){
    const permits=graveSpellPermits1792(s,p,x,c),payment={...c,summonOrigin:'grave',executionUid:x.uid};
    if(!permits.length||!api.canCast(s,p,c,'grave')||!api.canPay(s,p,payment))continue;
-   for(const permit of permits)out.push({kind:'play',uid:x.uid,cardId:x.cardId,origin:'grave',face,manaPermit:permit,cost:api.summonCost(s,p,payment),label:c.name+'を墓地から唱える（メルカジーク・1ターンに1度）'});
+   for(const permit of permits)out.push({kind:'play',uid:x.uid,cardId:x.cardId,origin:'grave',face,manaPermit:permit,cost:api.summonCost(s,p,payment),label:c.name+'を墓地から唱える'+(permit.startsWith('g2605:')?'':'（メルカジーク・1ターンに1度）')});
   }
 
   if(s.active===p&&own.hand.length>=7)for(const source of creatures(s,p)){
@@ -18579,6 +18580,7 @@ for(const x of own.hand){const c=card(x),r=c.g34Role;if(!api.canCast(s,p,c,'hand
  function graveSpellPermits1792(s,p,x,c){
   if(s.active!==p||c.type!=='spell'||x.faceDown||!api.canMoveZone(s,p,'grave'))return [];
   return creatures(s,p).flatMap(source=>{
+   if(!source.sealed&&!source.faceDown&&effective(source,s).g2605GraveSpell)return ['g2605:'+key(source)];
    const permit='g1792:'+key(source);
    return !source.sealed&&!source.faceDown&&effective(source,s).g1792GraveSpell&&s.g450ZoneUses?.[p]?.[permit]!==s.turn?[permit]:[];
   });

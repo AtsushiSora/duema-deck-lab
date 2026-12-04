@@ -199335,5 +199335,55 @@
       ],
       "g2604Burial": true
     }
+  },
+  "dm25ex4-005": {
+    "phase": 2605,
+    "faces": [
+      {
+        "name": "超兄弟！アクア・アッセンブル",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "ジャストダイバー\nW・ブレイカー\n自分の山札にカードがなくても、自分はゲームに負けない。\n自分の墓地から呪文を唱えてもよい。（コストは支払う）\n自分の墓地にどこからでもカードが置かれる時、かわりに超次元ゾーンに置く。\n自分のターンのはじめに、自分の超次元ゾーンにカードが30枚以上あれば、自分はゲームに勝つ。",
+        "race": "リキッド・ピープル/ハンター",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "justDiver": true,
+      "breaker": 2,
+      "g1969DeckSafe": true,
+      "g2605GraveExtra": true,
+      "g2605GraveSpell": true,
+      "g2604Burial": true,
+      "g174Start": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g334ZoneCount": {
+              "zone": "extra",
+              "min": 30
+            }
+          },
+          "defs": [
+            {
+              "op": "Win871",
+              "reason": "超次元ゾーンに30枚以上"
+            }
+          ]
+        }
+      ],
+      "g2605StartFilter": {
+        "g334ZoneCount": {
+          "zone": "extra",
+          "min": 30
+        }
+      }
+    }
   }
 }
