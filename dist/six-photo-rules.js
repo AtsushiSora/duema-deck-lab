@@ -17702,6 +17702,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
  },
  battleGrave1122(s,p,x){queue(s,p,x,card(x.cardId).g1122BattleGrave);},
+ battleGrave2595(s,p,x,defs,source){queue(s,p,x,defs,source);},
  handGrave2340(s,p,cards,origins){
   const fromHand=new Set((origins||[]).filter(r=>r.p===p&&r.zone==='hand').map(r=>r.uid));
   const n=cards.filter(x=>fromHand.has(x.uid)&&faces(api.zoneCard(s,p,x,'grave')).some(c=>c.type==='creature')).length;
