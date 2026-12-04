@@ -1,0 +1,855 @@
+{
+  "phase": 2576,
+  "baseline": "519bbc000a0740c903c541290892d62d4728ebc6",
+  "checkedAt": "2026-12-04T03:03:22.668Z",
+  "baseCount": 11618,
+  "target": 11849,
+  "description": "Asebi DDD-only current-army double power/break/wins and opponent unpaid-entry mana response; SpringEarth stacking hand-summon DragonYobinion; KIRIX EXlife evolution and mandatory three FireBird reveal/deploy/shuffle with continuous speed and unblockable.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/49533/",
+    "https://dm.takaratomy.co.jp/rule/qa/45263/",
+    "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
+  ],
+  "cards": [
+    {
+      "id": "dm25rp4-007",
+      "name": "アセビ with 9OD-2",
+      "canonicalId": "dm25rp4-007",
+      "printId": "dm25rp4-007",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-007",
+      "faces": [
+        {
+          "name": "アセビ with 9OD-2",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 2,
+          "costText": "2",
+          "abilityText": "D・D・D [lfn06]（自分のクリーチャーが攻撃する時、このカードを [lfn06]支払って自分の手札から実行してもよい）\nこのクリーチャーが「D・D・D」によって出た時、このターン、自分のクリーチャーすべてのパワーを２倍にし、「パワード・ブレイカー」を与え、それらはすべてのバトルに勝つ。\n相手のクリーチャーがコストを支払わずに出た時、そのクリーチャー以下のコストのクリーチャーを１体、自分のマナゾーンから出してもよい。",
+          "race": "スノーフェアリー/テクノ・サムライ",
+          "powerText": "3000+",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "ddd": {
+          "cost": 6,
+          "civilizations": [
+            "光",
+            "火",
+            "自然"
+          ]
+        },
+        "g527ExtraEntry": [
+          {
+            "g2572DDDOnly": true,
+            "label": "DDD：自軍強化",
+            "defs": [
+              {
+                "op": "GroupPower",
+                "owner": "self",
+                "filter": {
+                  "creature": true
+                },
+                "power": 0,
+                "multiplier": 2
+              },
+              {
+                "op": "GroupGrant364",
+                "owner": "self",
+                "filter": {
+                  "creature": true
+                },
+                "grant": {
+                  "poweredBreaker": true,
+                  "g34AlwaysWin": true
+                }
+              }
+            ]
+          }
+        ],
+        "g1929UnpaidEntry": [
+          {
+            "op": "AsebiMana2576",
+            "g2576Entrant": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25rp4-007.jpg",
+      "imageSha256": "76d7dbfd35d0f6aeecebcc9014920a26d66bd46694f66aa289fd6fc5f04e631a",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25rp4-007-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "2127ae4110494e665b5e9bfd3a4437fb83b566c2532bf55c7820d7ebe327fb26",
+        "allSearchIds": [
+          "dm25ex3-rp4Sec13",
+          "dm25rp4-Sec13",
+          "dm25ex3-rp4007",
+          "dm25rp4-007",
+          "dm25ex2-039",
+          "dm24bd5-001"
+        ],
+        "allExactPrints": [
+          "dm25rp4-007",
+          "dm25ex3-rp4Sec13",
+          "dm25rp4-Sec13",
+          "dm25ex3-rp4007"
+        ],
+        "excluded": [
+          {
+            "id": "dm25ex2-039",
+            "name": "星宿の巫女 アセビ=アンドロメダ=クシナダ"
+          },
+          {
+            "id": "dm24bd5-001",
+            "name": "百景妖精アセビ=アンドロメダ=クシナダ"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T03:03:22.668Z",
+        "sha256": "e408885c907497b8fd0ec1e40fd82a6248274faefedf1242940c4a8c040f8abf",
+        "facesMatched": true,
+        "imageSha256": "76d7dbfd35d0f6aeecebcc9014920a26d66bd46694f66aa289fd6fc5f04e631a"
+      }
+    },
+    {
+      "id": "dm26ex3-039",
+      "name": "桜龍スプリング・アース",
+      "canonicalId": "dm26ex3-039",
+      "printId": "dm26ex3-039",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-039",
+      "faces": [
+        {
+          "name": "桜龍スプリング・アース",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水/闇/火/自然",
+          "civilizations": [
+            "光",
+            "水",
+            "闇",
+            "火",
+            "自然"
+          ],
+          "cost": 10,
+          "costText": "10",
+          "abilityText": "ブロッカー ブロッカー\nワールド・ブレイカー（このクリーチャーは相手のシールドをすべてブレイクする）\nドラゴン・ヨビニオン（このクリーチャーが召喚によって出た時、自分の山札の上から、これよりコストが小さいドラゴン・クリーチャーが出るまで表向きにしてもよい。そのクリーチャーを出す。残りをシャッフルし、山札の下に置く）\n自分の手札から召喚によって出た他のドラゴン・クリーチャーすべてに、そのターン「ドラゴン・ヨビニオン」を与える。",
+          "race": "ワールド・ドラゴン",
+          "powerText": "25000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "breaker": "∞",
+        "g2576DragonYobinion": 1,
+        "g208Auras": [
+          {
+            "other": true,
+            "filter": {
+              "race": "ドラゴン",
+              "g2576HandSummoned": true
+            },
+            "grants": {
+              "g2576DragonYobinion": 1
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex3-039.jpg",
+      "imageSha256": "f0ca9dbb7eacbcdffb8e19b8baf331528780463e212b85821a5e87f3ea5806ec",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex3-039-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "f5b99f6a57919afa353539449284d20a5ad9948a298294629135b41f057bc5a7",
+        "allSearchIds": [
+          "dm26ex3-039"
+        ],
+        "allExactPrints": [
+          "dm26ex3-039"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T03:03:22.668Z",
+        "sha256": "52657c41c1b87cc94b108657c018ef3eba06ab60cf203fc8bc2ba85a990d19b5",
+        "facesMatched": true,
+        "imageSha256": "f0ca9dbb7eacbcdffb8e19b8baf331528780463e212b85821a5e87f3ea5806ec"
+      }
+    },
+    {
+      "id": "dm26ex4-030",
+      "name": "切札電融 ボンシャラー・KIRIX",
+      "canonicalId": "dm26ex4-030",
+      "printId": "dm26ex4-030",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex4-030",
+      "faces": [
+        {
+          "name": "切札電融 ボンシャラー・KIRIX",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "水/火",
+          "civilizations": [
+            "水",
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "進化：水または火のクリーチャー１体の上に置く。\nEXライフ（このクリーチャーを出す時、自分の山札の上から１枚をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nW・ブレイカー\nこのクリーチャーが出た時、自分の山札の上からファイアー・バード・クリーチャーが３体出るまで表向きにし、その３体を出す。その後、山札をシャッフルする。\n自分のファイアー・バードすべてに「スピードアタッカー」を与え、それらはすべてブロックされない。",
+          "race": "ディスペクター/アーマード・ドラゴン/サイバーロード/オリジン",
+          "powerText": "11000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "any": [
+            {
+              "civilization": "水"
+            },
+            {
+              "civilization": "火"
+            }
+          ]
+        },
+        "g34EvoExLife": true,
+        "exLife": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "KirixReveal2576"
+          }
+        ],
+        "g208Auras": [
+          {
+            "filter": {
+              "race": "ファイアー・バード"
+            },
+            "grants": {
+              "speedAttacker": true,
+              "unblockable": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex4-030.jpg",
+      "imageSha256": "3d768fc9f887d5155432d993253bec9b4d753595a223f0d9e9fa0e21c1f03b54",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex4-030-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "576040e34abb2e4f155c8e47c6fe2168dd752e121b39695e0137277127d6ccf7",
+        "allSearchIds": [
+          "dm26ex4-SEC010",
+          "dm26ex4-016",
+          "dm26ex4-SEC017",
+          "dm26ex4-007",
+          "dm26ex4-SEC003",
+          "dm26ex4-037",
+          "dm26ex4-SEC008",
+          "dm26ex4-030",
+          "dm26ex4-SEC019",
+          "dm26ex4-017",
+          "dm26ex4-SEC013",
+          "dm26ex4-006"
+        ],
+        "allExactPrints": [
+          "dm26ex4-030",
+          "dm26ex4-SEC008"
+        ],
+        "excluded": [
+          {
+            "id": "dm26ex4-SEC010",
+            "name": "切札連結 ガイアーセイ・カイザー"
+          },
+          {
+            "id": "dm26ex4-016",
+            "name": "切札連結 ガイアーセイ・カイザー"
+          },
+          {
+            "id": "dm26ex4-SEC017",
+            "name": "切札電融 ”銃銃銃“ジョランド"
+          },
+          {
+            "id": "dm26ex4-007",
+            "name": "切札電融 ”銃銃銃“ジョランド"
+          },
+          {
+            "id": "dm26ex4-SEC003",
+            "name": "切札電融 デス・フェルザーク"
+          },
+          {
+            "id": "dm26ex4-037",
+            "name": "切札電融 デス・フェルザーク"
+          },
+          {
+            "id": "dm26ex4-SEC019",
+            "name": "切札電融 モモムゲン"
+          },
+          {
+            "id": "dm26ex4-017",
+            "name": "切札電融 モモムゲン"
+          },
+          {
+            "id": "dm26ex4-SEC013",
+            "name": "切札電融 モル世界ドラゴEXT"
+          },
+          {
+            "id": "dm26ex4-006",
+            "name": "切札電融 モル世界ドラゴEXT"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T03:03:22.668Z",
+        "sha256": "32f951b1c7e4331a322353225e76b7de852a7fcb4b5c51abfec6eb310ca724fc",
+        "facesMatched": true,
+        "imageSha256": "3d768fc9f887d5155432d993253bec9b4d753595a223f0d9e9fa0e21c1f03b54"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm25ex3-rp4Sec13",
+      "name": "アセビ with 9OD-2",
+      "canonicalId": "dm25rp4-007",
+      "printId": "dm25ex3-rp4Sec13",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex3-rp4Sec13",
+      "faces": [
+        {
+          "name": "アセビ with 9OD-2",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 2,
+          "costText": "2",
+          "abilityText": "D・D・D [lfn06]\nこのクリーチャーが「D・D・D」によって出た時、このターン、自分のクリーチャーすべてのパワーを２倍にし、「パワード・ブレイカー」を与え、それらはすべてのバトルに勝つ。\n相手のクリーチャーがコストを支払わずに出た時、そのクリーチャー以下のコストのクリーチャーを１体、自分のマナゾーンから出してもよい。",
+          "race": "スノーフェアリー/テクノ・サムライ",
+          "powerText": "3000+",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "ddd": {
+          "cost": 6,
+          "civilizations": [
+            "光",
+            "火",
+            "自然"
+          ]
+        },
+        "g527ExtraEntry": [
+          {
+            "g2572DDDOnly": true,
+            "label": "DDD：自軍強化",
+            "defs": [
+              {
+                "op": "GroupPower",
+                "owner": "self",
+                "filter": {
+                  "creature": true
+                },
+                "power": 0,
+                "multiplier": 2
+              },
+              {
+                "op": "GroupGrant364",
+                "owner": "self",
+                "filter": {
+                  "creature": true
+                },
+                "grant": {
+                  "poweredBreaker": true,
+                  "g34AlwaysWin": true
+                }
+              }
+            ]
+          }
+        ],
+        "g1929UnpaidEntry": [
+          {
+            "op": "AsebiMana2576",
+            "g2576Entrant": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex3-rp4Sec13.jpg",
+      "imageSha256": "f48892d4eb2d400138102c9d3389fa56ec65789e2440a430c8533374a6d791d5",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex3-rp4Sec13-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "2127ae4110494e665b5e9bfd3a4437fb83b566c2532bf55c7820d7ebe327fb26",
+        "allSearchIds": [
+          "dm25ex3-rp4Sec13",
+          "dm25rp4-Sec13",
+          "dm25ex3-rp4007",
+          "dm25rp4-007",
+          "dm25ex2-039",
+          "dm24bd5-001"
+        ],
+        "allExactPrints": [
+          "dm25rp4-007",
+          "dm25ex3-rp4Sec13",
+          "dm25rp4-Sec13",
+          "dm25ex3-rp4007"
+        ],
+        "excluded": [
+          {
+            "id": "dm25ex2-039",
+            "name": "星宿の巫女 アセビ=アンドロメダ=クシナダ"
+          },
+          {
+            "id": "dm24bd5-001",
+            "name": "百景妖精アセビ=アンドロメダ=クシナダ"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T03:03:22.668Z",
+        "sha256": "f52fc1724fecfa67fd7f49fba71832d439dbf07bb1a9cba0729653b4de41670b",
+        "facesMatched": true,
+        "imageSha256": "f48892d4eb2d400138102c9d3389fa56ec65789e2440a430c8533374a6d791d5"
+      }
+    },
+    {
+      "id": "dm25rp4-Sec13",
+      "name": "アセビ with 9OD-2",
+      "canonicalId": "dm25rp4-007",
+      "printId": "dm25rp4-Sec13",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-Sec13",
+      "faces": [
+        {
+          "name": "アセビ with 9OD-2",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 2,
+          "costText": "2",
+          "abilityText": "D・D・D [lfn06]\nこのクリーチャーが「D・D・D」によって出た時、このターン、自分のクリーチャーすべてのパワーを２倍にし、「パワード・ブレイカー」を与え、それらはすべてのバトルに勝つ。\n相手のクリーチャーがコストを支払わずに出た時、そのクリーチャー以下のコストのクリーチャーを１体、自分のマナゾーンから出してもよい。",
+          "race": "スノーフェアリー/テクノ・サムライ",
+          "powerText": "3000+",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "ddd": {
+          "cost": 6,
+          "civilizations": [
+            "光",
+            "火",
+            "自然"
+          ]
+        },
+        "g527ExtraEntry": [
+          {
+            "g2572DDDOnly": true,
+            "label": "DDD：自軍強化",
+            "defs": [
+              {
+                "op": "GroupPower",
+                "owner": "self",
+                "filter": {
+                  "creature": true
+                },
+                "power": 0,
+                "multiplier": 2
+              },
+              {
+                "op": "GroupGrant364",
+                "owner": "self",
+                "filter": {
+                  "creature": true
+                },
+                "grant": {
+                  "poweredBreaker": true,
+                  "g34AlwaysWin": true
+                }
+              }
+            ]
+          }
+        ],
+        "g1929UnpaidEntry": [
+          {
+            "op": "AsebiMana2576",
+            "g2576Entrant": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25rp4-Sec13.jpg",
+      "imageSha256": "7f3b9f856e27ff2a8169cc586e7e715de84bf02db0d796a53fbe36ae63670099",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25rp4-Sec13-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "2127ae4110494e665b5e9bfd3a4437fb83b566c2532bf55c7820d7ebe327fb26",
+        "allSearchIds": [
+          "dm25ex3-rp4Sec13",
+          "dm25rp4-Sec13",
+          "dm25ex3-rp4007",
+          "dm25rp4-007",
+          "dm25ex2-039",
+          "dm24bd5-001"
+        ],
+        "allExactPrints": [
+          "dm25rp4-007",
+          "dm25ex3-rp4Sec13",
+          "dm25rp4-Sec13",
+          "dm25ex3-rp4007"
+        ],
+        "excluded": [
+          {
+            "id": "dm25ex2-039",
+            "name": "星宿の巫女 アセビ=アンドロメダ=クシナダ"
+          },
+          {
+            "id": "dm24bd5-001",
+            "name": "百景妖精アセビ=アンドロメダ=クシナダ"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T03:03:22.668Z",
+        "sha256": "0bf8cbc6b962ef0d9801dae22c53890344129f727cd7433f049f4ac531a7ebff",
+        "facesMatched": true,
+        "imageSha256": "7f3b9f856e27ff2a8169cc586e7e715de84bf02db0d796a53fbe36ae63670099"
+      }
+    },
+    {
+      "id": "dm25ex3-rp4007",
+      "name": "アセビ with 9OD-2",
+      "canonicalId": "dm25rp4-007",
+      "printId": "dm25ex3-rp4007",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex3-rp4007",
+      "faces": [
+        {
+          "name": "アセビ with 9OD-2",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 2,
+          "costText": "2",
+          "abilityText": "D・D・D [lfn06]（自分のクリーチャーが攻撃する時、このカードを [lfn06]支払って自分の手札から実行してもよい）\nこのクリーチャーが「D・D・D」によって出た時、このターン、自分のクリーチャーすべてのパワーを２倍にし、「パワード・ブレイカー」を与え、それらはすべてのバトルに勝つ。\n相手のクリーチャーがコストを支払わずに出た時、そのクリーチャー以下のコストのクリーチャーを１体、自分のマナゾーンから出してもよい。",
+          "race": "スノーフェアリー/テクノ・サムライ",
+          "powerText": "3000+",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "ddd": {
+          "cost": 6,
+          "civilizations": [
+            "光",
+            "火",
+            "自然"
+          ]
+        },
+        "g527ExtraEntry": [
+          {
+            "g2572DDDOnly": true,
+            "label": "DDD：自軍強化",
+            "defs": [
+              {
+                "op": "GroupPower",
+                "owner": "self",
+                "filter": {
+                  "creature": true
+                },
+                "power": 0,
+                "multiplier": 2
+              },
+              {
+                "op": "GroupGrant364",
+                "owner": "self",
+                "filter": {
+                  "creature": true
+                },
+                "grant": {
+                  "poweredBreaker": true,
+                  "g34AlwaysWin": true
+                }
+              }
+            ]
+          }
+        ],
+        "g1929UnpaidEntry": [
+          {
+            "op": "AsebiMana2576",
+            "g2576Entrant": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex3-rp4007.jpg",
+      "imageSha256": "d2c57af031cafb349612dd50b35755bd9783020d7f80163d0edff69de02bb278",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex3-rp4007-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "2127ae4110494e665b5e9bfd3a4437fb83b566c2532bf55c7820d7ebe327fb26",
+        "allSearchIds": [
+          "dm25ex3-rp4Sec13",
+          "dm25rp4-Sec13",
+          "dm25ex3-rp4007",
+          "dm25rp4-007",
+          "dm25ex2-039",
+          "dm24bd5-001"
+        ],
+        "allExactPrints": [
+          "dm25rp4-007",
+          "dm25ex3-rp4Sec13",
+          "dm25rp4-Sec13",
+          "dm25ex3-rp4007"
+        ],
+        "excluded": [
+          {
+            "id": "dm25ex2-039",
+            "name": "星宿の巫女 アセビ=アンドロメダ=クシナダ"
+          },
+          {
+            "id": "dm24bd5-001",
+            "name": "百景妖精アセビ=アンドロメダ=クシナダ"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T03:03:22.668Z",
+        "sha256": "0e90c9a3ff764aac914d2956fd42737954c7fedbf39fa6d51cf56cef8b0759f2",
+        "facesMatched": true,
+        "imageSha256": "d2c57af031cafb349612dd50b35755bd9783020d7f80163d0edff69de02bb278"
+      }
+    },
+    {
+      "id": "dm26ex4-SEC008",
+      "name": "切札電融 ボンシャラー・KIRIX",
+      "canonicalId": "dm26ex4-030",
+      "printId": "dm26ex4-SEC008",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex4-SEC008",
+      "faces": [
+        {
+          "name": "切札電融 ボンシャラー・KIRIX",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "水/火",
+          "civilizations": [
+            "水",
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "進化：水または火のクリーチャー１体の上に置く。\nEXライフ\nW・ブレイカー\nこのクリーチャーが出た時、自分の山札の上からファイアー・バード・クリーチャーが３体出るまで表向きにし、その３体を出す。その後、山札をシャッフルする。\n自分のファイアー・バードすべてに「スピードアタッカー」を与え、それらはすべてブロックされない。",
+          "race": "ディスペクター/アーマード・ドラゴン/サイバーロード/オリジン",
+          "powerText": "11000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "any": [
+            {
+              "civilization": "水"
+            },
+            {
+              "civilization": "火"
+            }
+          ]
+        },
+        "g34EvoExLife": true,
+        "exLife": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "KirixReveal2576"
+          }
+        ],
+        "g208Auras": [
+          {
+            "filter": {
+              "race": "ファイアー・バード"
+            },
+            "grants": {
+              "speedAttacker": true,
+              "unblockable": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex4-SEC008.jpg",
+      "imageSha256": "8b2a627537eb758c382b63eee0e820baf1b8957127332aca68bf80d51a8afd41",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex4-SEC008-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "576040e34abb2e4f155c8e47c6fe2168dd752e121b39695e0137277127d6ccf7",
+        "allSearchIds": [
+          "dm26ex4-SEC010",
+          "dm26ex4-016",
+          "dm26ex4-SEC017",
+          "dm26ex4-007",
+          "dm26ex4-SEC003",
+          "dm26ex4-037",
+          "dm26ex4-SEC008",
+          "dm26ex4-030",
+          "dm26ex4-SEC019",
+          "dm26ex4-017",
+          "dm26ex4-SEC013",
+          "dm26ex4-006"
+        ],
+        "allExactPrints": [
+          "dm26ex4-030",
+          "dm26ex4-SEC008"
+        ],
+        "excluded": [
+          {
+            "id": "dm26ex4-SEC010",
+            "name": "切札連結 ガイアーセイ・カイザー"
+          },
+          {
+            "id": "dm26ex4-016",
+            "name": "切札連結 ガイアーセイ・カイザー"
+          },
+          {
+            "id": "dm26ex4-SEC017",
+            "name": "切札電融 ”銃銃銃“ジョランド"
+          },
+          {
+            "id": "dm26ex4-007",
+            "name": "切札電融 ”銃銃銃“ジョランド"
+          },
+          {
+            "id": "dm26ex4-SEC003",
+            "name": "切札電融 デス・フェルザーク"
+          },
+          {
+            "id": "dm26ex4-037",
+            "name": "切札電融 デス・フェルザーク"
+          },
+          {
+            "id": "dm26ex4-SEC019",
+            "name": "切札電融 モモムゲン"
+          },
+          {
+            "id": "dm26ex4-017",
+            "name": "切札電融 モモムゲン"
+          },
+          {
+            "id": "dm26ex4-SEC013",
+            "name": "切札電融 モル世界ドラゴEXT"
+          },
+          {
+            "id": "dm26ex4-006",
+            "name": "切札電融 モル世界ドラゴEXT"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T03:03:22.668Z",
+        "sha256": "ab3f9ebb6979195a3e3c912724a3f5631f298fcc19417d996b6f97ec13bef20a",
+        "facesMatched": true,
+        "imageSha256": "8b2a627537eb758c382b63eee0e820baf1b8957127332aca68bf80d51a8afd41"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49533/",
+      "sha256": "908320e2633cbd014ac7e78b1ffcbee147f62dbe9502ae2a71a65d339328fc64",
+      "checkedAt": "2026-12-04T03:03:22.668Z",
+      "reproduced": true,
+      "tests": "tests/standard2576-effects.test.mjs",
+      "ruling": "よくある質問 Q《切札電融 ボンシャラー・KIRIX》の「出た時」の能力で３体のファイアー・バードを表向きにした後、それらを出す順番はどうなりますか？ 類似例：《エンペラー・キリコ》 A好きな順番で出せます。 例えば、山札の上から３枚が《アリス・ルピア》、《ハンプティ・ルピア》、《龍后凰翔クイーン・ルピア》という順番だった場合でも、最初に表向きにした《アリス・ルピア》を最初に出さなければいけないわけではありません。 また、出したファイアー・バードが「出た時」の能力を持っていた場合、《切札電融 ボンシャラー・KIRIX》の「出た時」の能力の処理がすべて終わってからその能力を解決します。 ",
+      "verification": "Exact49533 both seats: Hampty, Queen, Alice chosen order differs from reveal, no CIPs execute before all3 arrive and remaining library shuffled; restore at effectOrder."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/45263/",
+      "sha256": "402713d86fce59a4a0fbd468aeedaf1a76479a5053b895ca9e7174f917675f5d",
+      "ruling": "よくある質問 Q「ヨビニオン」で山札を表向きにしていったところ、最初に表向きになった、召喚したクリーチャーよりコストが小さいクリーチャーが進化クリーチャーで、進化元が無いためバトルゾーンに出せませんでした。 この場合、処理はどうなりますか？ 参照：《八卦ヨーイ》 A表向きにしたクリーチャーが出せなかった場合、表向きにしたカードすべてをシャッフルし、山札の下に置き処理を終了します。 ",
+      "inference": "Standard Yobinion rule applied to DragonYobinion matching category; exact related source, not Spring-specific FAQ. Current/last-known bounds independently inferred from CR605.2d/e.",
+      "checkedAt": "2026-12-04T03:12:54.155Z",
+      "reproduced": true,
+      "tests": "tests/standard2576-effects.test.mjs",
+      "verification": "Related45263 applied explicitly by inference to DragonYobinion: undeployable9cost ArmoredDragon evolution stops search and all revealed miss cards shuffled to bottom; later valid4costDragon remains unrevealed."
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm25rp4-S04",
+      "dm23rp4-S04",
+      "dmr11-007"
+    ],
+    "rulingScope": "All seven full official print images reviewed; exact names/printed stats/mana1/DDD LightFireNature6 and full abilities reviewed. 49533 three FireBirds enter chosen order and all pending CIPs wait until original effect completes. SpringEarth DragonYobinion is separate and stacks; only other own hand-summoned Dragons during current turn receive continuous grant. Asebi responds either turn to unpaid creatures; last-known/current entrant cost and persistent until-end grants. Existing IDs/save compatibility and native encrypted paths tested. Current/evolved/last-known source information uses CR605.2d/e, separately recorded as inference; DragonYobinion native borrowed CIP and related45263 also tested. 95 focused +17 related distinct cases,101 successful focused executions plus17 related. Old Pegasus47923 discrepancy and all older pending arrays remain unchanged. Full npm test remains interrupted/unconfirmed.",
+    "focusedRun": "focused-2576-borrowed",
+    "relatedRun": "related-2576",
+    "additionalRuns": [
+      "focused-2576-all",
+      "focused-2576-fixtures",
+      "focused-2576-final-edges",
+      "focused-2576-yobi-cost",
+      "coverage-2576"
+    ],
+    "resolvedAttempts": "The8 initial edge failures were fixture setup errors: incorrect CrystalLancer ID/native evolution choice, equal-cost Dragon hit, incorrect infinity ID casing/impossible paid infinity summon; fixed only failed cases, all8 passed. Earlier passing cases retained and later strengthened infinite reveal verified. Accurate aggregate in coverage2576.json.",
+    "coverageEvidence": "tmp/duema-target-10000/coverage2576.json"
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-04T03:03:22.668Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm25rp4-007": 4,
+      "dm26ex3-039": 4,
+      "dm26ex4-030": 4,
+      "dm25ex3-rp4Sec13": 4,
+      "dm25rp4-Sec13": 4,
+      "dm25ex3-rp4007": 4,
+      "dm26ex4-SEC008": 4
+    }
+  },
+  "comprehensiveRuleVerification": {
+    "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+    "sha256": "5e48112937d947d3302603361920c18969c4a276b6d9701a0c41d294804d79b3",
+    "rules": [
+      "605.2d",
+      "605.2e"
+    ],
+    "scope": "Resolution uses current information, or information immediately before leaving/sealing. Application to Asebi opponent cost and Spring DragonYobinion source bound is inference from general official rules, not a card-specific FAQ. Both evolved-current and evolved-departed cases reproduced both seats."
+  },
+  "registeredCardVerificationPending": [
+    {
+      "id": "dmex16-076",
+      "name": "超神羅ギュンター・ペガサス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47923/",
+      "reason": "Existing g25DeployBatch suppresses Smax cleanup until all chosen creatures enter. Bounded diagnostic existing test explicitly confirmed two CRYMAX plus later creature arrive before Smax keep choice, contrary to official immediate interruption. This is not a normative passing regression; K9 uses no batch guard and its immediate interruption passed both seats. Requires separately scoped shared simultaneous-deployment fix; not silently resolved.",
+      "evidence": "tmp/duema-target-10000/diagnostic-2572-legacy-smax.log",
+      "tests": "tests/kenji-interactions.test.mjs:8",
+      "status": "reproduced-existing-rule-discrepancy"
+    }
+  ],
+  "incompleteVerification": []
+}

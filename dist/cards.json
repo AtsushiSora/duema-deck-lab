@@ -393431,18 +393431,164 @@
       ],
       "supportBatch": "phase-2575",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp4-007",
+      "name": "アセビ with 9OD-2",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 3000,
+      "race": "スノーフェアリー/テクノ・サムライ",
+      "text": "D・D・D [lfn06]（自分のクリーチャーが攻撃する時、このカードを [lfn06]支払って自分の手札から実行してもよい）\nこのクリーチャーが「D・D・D」によって出た時、このターン、自分のクリーチャーすべてのパワーを２倍にし、「パワード・ブレイカー」を与え、それらはすべてのバトルに勝つ。\n相手のクリーチャーがコストを支払わずに出た時、そのクリーチャー以下のコストのクリーチャーを１体、自分のマナゾーンから出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-007",
+      "limit": 4,
+      "ddd": {
+        "cost": 6,
+        "civilizations": [
+          "光",
+          "火",
+          "自然"
+        ]
+      },
+      "g527ExtraEntry": [
+        {
+          "g2572DDDOnly": true,
+          "label": "DDD：自軍強化",
+          "defs": [
+            {
+              "op": "GroupPower",
+              "owner": "self",
+              "filter": {
+                "creature": true
+              },
+              "power": 0,
+              "multiplier": 2
+            },
+            {
+              "op": "GroupGrant364",
+              "owner": "self",
+              "filter": {
+                "creature": true
+              },
+              "grant": {
+                "poweredBreaker": true,
+                "g34AlwaysWin": true
+              }
+            }
+          ]
+        }
+      ],
+      "g1929UnpaidEntry": [
+        {
+          "op": "AsebiMana2576",
+          "g2576Entrant": true
+        }
+      ],
+      "supportBatch": "phase-2576",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex3-039",
+      "name": "桜龍スプリング・アース",
+      "civ": "光/水/闇/火/自然",
+      "civilizations": [
+        "光",
+        "水",
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 10,
+      "power": 25000,
+      "race": "ワールド・ドラゴン",
+      "text": "ブロッカー ブロッカー\nワールド・ブレイカー（このクリーチャーは相手のシールドをすべてブレイクする）\nドラゴン・ヨビニオン（このクリーチャーが召喚によって出た時、自分の山札の上から、これよりコストが小さいドラゴン・クリーチャーが出るまで表向きにしてもよい。そのクリーチャーを出す。残りをシャッフルし、山札の下に置く）\n自分の手札から召喚によって出た他のドラゴン・クリーチャーすべてに、そのターン「ドラゴン・ヨビニオン」を与える。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-039",
+      "limit": 4,
+      "blocker": true,
+      "breaker": "∞",
+      "g2576DragonYobinion": 1,
+      "g208Auras": [
+        {
+          "other": true,
+          "filter": {
+            "race": "ドラゴン",
+            "g2576HandSummoned": true
+          },
+          "grants": {
+            "g2576DragonYobinion": 1
+          }
+        }
+      ],
+      "supportBatch": "phase-2576",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex4-030",
+      "name": "切札電融 ボンシャラー・KIRIX",
+      "civ": "水/火",
+      "civilizations": [
+        "水",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 11000,
+      "race": "ディスペクター/アーマード・ドラゴン/サイバーロード/オリジン",
+      "text": "進化：水または火のクリーチャー１体の上に置く。\nEXライフ（このクリーチャーを出す時、自分の山札の上から１枚をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nW・ブレイカー\nこのクリーチャーが出た時、自分の山札の上からファイアー・バード・クリーチャーが３体出るまで表向きにし、その３体を出す。その後、山札をシャッフルする。\n自分のファイアー・バードすべてに「スピードアタッカー」を与え、それらはすべてブロックされない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex4-030",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "civilization": "水"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "g34EvoExLife": true,
+      "exLife": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "KirixReveal2576"
+        }
+      ],
+      "g208Auras": [
+        {
+          "filter": {
+            "race": "ファイアー・バード"
+          },
+          "grants": {
+            "speedAttacker": true,
+            "unblockable": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2576",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2575,
-    "checkedAt": "2026-12-04T02:46:55.507Z",
-    "baseCount": 11617,
-    "newEffectCards": 1,
+    "phase": 2576,
+    "checkedAt": "2026-12-04T03:03:22.668Z",
+    "baseCount": 11618,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11618,
+    "totalCount": 11621,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47051/"
+      "https://dm.takaratomy.co.jp/rule/qa/49533/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -435044,6 +435190,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/47920/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2575,
+        "checkedAt": "2026-12-04T02:46:55.507Z",
+        "baseCount": 11617,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11618,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47051/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -1460,7 +1460,7 @@ export function createSixPhotoRules(api){
   if(c.type!=='creature')return c;
   // Apply race-changing continuous effects before matching race-dependent grants.
   if(!racesOnly)c=grantAuras(s,owner,x,c,true);
-  const fits=f=>(!f.g436Crossed||ownCondition(s,owner,{g436Crossed:true},x.uid,x.incarnation||0))&&(f.g1085Psychic===undefined||psychicFilter2545(c,f.g1085Psychic))&&(!f.g1942Twin||!!card(x).spellFace)&&(!f.g1705ExactBattleName||battleNames676(s,x).includes(exactName(f.g1705ExactBattleName)))&&(!f.g1686Victory||physicalVictory1686(x))&&(!f.g1503NonGR||!c.gr)&&(!f.g1490Exile||!!c.g1490Exile)&&(!f.speedAttacker||!!c.speedAttacker)&&(!f.g1428Gr||!!c.gr)&&(!f.g856Souls||f.g856Souls.some(soul=>hasSoul(card(x),soul)))&&(f.g562MaxCost===undefined||cost(c)<=f.g562MaxCost)&&(!f.g717Silent||!!c.g496Silent)&&(!f.multi||colors(c).length>1)&&(!f.tapped||x.tapped)&&(!f.untapped||!x.tapped)&&(!f.g227NameIncludes||String(c.name).normalize('NFKC').includes(f.g227NameIncludes))&&(!f.g819CreatureNameIncludes||battleNames676(s,x).some(name=>name.includes(f.g819CreatureNameIncludes)))&&(!f.color||colors(c).includes(f.color))&&(!f.colorsAny||f.colorsAny.some(q=>colors(c).includes(q)))&&(!f.g724ExactRace||exactRaces(c).includes(f.g724ExactRace))&&(!f.race||race(c,f.race))&&(!f.raceAny||f.raceAny.some(q=>race(c,q)))&&(!f.raceAll||f.raceAll.every(q=>race(c,q)))&&(!f.notRace||!race(c,f.notRace))&&(!f.evolution||api.isEvolution(x))&&(f.min===undefined||cost(c)>=f.min);
+  const fits=f=>(!f.g436Crossed||ownCondition(s,owner,{g436Crossed:true},x.uid,x.incarnation||0))&&(f.g1085Psychic===undefined||psychicFilter2545(c,f.g1085Psychic))&&(!f.g1942Twin||!!card(x).spellFace)&&(!f.g1705ExactBattleName||battleNames676(s,x).includes(exactName(f.g1705ExactBattleName)))&&(!f.g1686Victory||physicalVictory1686(x))&&(!f.g1503NonGR||!c.gr)&&(!f.g1490Exile||!!c.g1490Exile)&&(!f.speedAttacker||!!c.speedAttacker)&&(!f.g1428Gr||!!c.gr)&&(!f.g856Souls||f.g856Souls.some(soul=>hasSoul(card(x),soul)))&&(f.g562MaxCost===undefined||cost(c)<=f.g562MaxCost)&&(!f.g717Silent||!!c.g496Silent)&&(!f.multi||colors(c).length>1)&&(!f.tapped||x.tapped)&&(!f.untapped||!x.tapped)&&(!f.g227NameIncludes||String(c.name).normalize('NFKC').includes(f.g227NameIncludes))&&(!f.g819CreatureNameIncludes||battleNames676(s,x).some(name=>name.includes(f.g819CreatureNameIncludes)))&&(!f.color||colors(c).includes(f.color))&&(!f.colorsAny||f.colorsAny.some(q=>colors(c).includes(q)))&&(!f.g724ExactRace||exactRaces(c).includes(f.g724ExactRace))&&(!f.race||race(c,f.race))&&(!f.raceAny||f.raceAny.some(q=>race(c,q)))&&(!f.raceAll||f.raceAll.every(q=>race(c,q)))&&(!f.notRace||!race(c,f.notRace))&&(!f.evolution||api.isEvolution(x))&&(f.min===undefined||cost(c)>=f.min)&&(!f.g2576HandSummoned||x.g2576HandSummoned===s.turn);
   let out=c,slayers=c.g208SlayerCount||Number(!!c.slayer);
   for(const p of [0,1])for(const source of s.players[p].battle){
    const sourceCard=inheritSoul404(card(source),source,card,api.allLayers),auras=source.hyperActive&&sourceCard.hyper?.g208Auras?[...(sourceCard.g208Auras||[]),...sourceCard.hyper.g208Auras]:sourceCard.g208Auras;
@@ -1479,7 +1479,7 @@ export function createSixPhotoRules(api){
      try{ready=ownCondition(s,p,condition,source.uid);}finally{civilAuraReading.delete(s);}
      if(!ready)continue;
     }else if(condition&&!ownCondition(s,p,condition,source.uid))continue;
-    for(const [key,rawValue]of Object.entries(aura.grants)){const value=key==='extraBreak'&&aura.g2529RupiaBreak?rawValue+rupiaCount2529(s,p):key==='attackBonus'&&aura.g1813GraveFireAttackBonus?rawValue+aura.g1813GraveFireAttackBonus*s.players[p].grave.filter(y=>faces(api.zoneCard(s,p,y,'grave')).some(c=>colors(c).includes('火'))).length:rawValue;if(racesOnly&&key!=='raceAdd')continue;if(out===c)out={...c};if(key==='slayer'){out.slayer=true;slayers++;}else if(key==='breaker')out.breaker=out.breaker==='∞'||value==='∞'?'∞':Math.max(Number(out.breaker)||1,value);else if(key==='attackBonus')out.attackBonus=(out.attackBonus||0)+value;else if(key==='extraBreak')out.extraBreak=(out.extraBreak||0)+value;else if(key==='raceAdd')out.race=[...new Set([...String(out.race||'').split('/').filter(Boolean),...value])].join('/');else out[key]=value;}
+    for(const [key,rawValue]of Object.entries(aura.grants)){const value=key==='extraBreak'&&aura.g2529RupiaBreak?rawValue+rupiaCount2529(s,p):key==='attackBonus'&&aura.g1813GraveFireAttackBonus?rawValue+aura.g1813GraveFireAttackBonus*s.players[p].grave.filter(y=>faces(api.zoneCard(s,p,y,'grave')).some(c=>colors(c).includes('火'))).length:rawValue;if(racesOnly&&key!=='raceAdd')continue;if(out===c)out={...c};if(key==='slayer'){out.slayer=true;slayers++;}else if(key==='breaker')out.breaker=out.breaker==='∞'||value==='∞'?'∞':Math.max(Number(out.breaker)||1,value);else if(key==='attackBonus')out.attackBonus=(out.attackBonus||0)+value;else if(key==='extraBreak')out.extraBreak=(out.extraBreak||0)+value;else if(key==='g2576DragonYobinion')out.g2576DragonYobinion=(out.g2576DragonYobinion||0)+value;else if(key==='raceAdd')out.race=[...new Set([...String(out.race||'').split('/').filter(Boolean),...value])].join('/');else out[key]=value;}
    }
   }
   if(!racesOnly&&!goatRaceReading.has(s)){
@@ -5025,6 +5025,14 @@ export function createSixPhotoRules(api){
   else release(s,t.p,t.target);
   break;
  }
+ case'g34_AsebiMana2576':{
+  const host=sourceHost474(s,t.g831Subject),n=host&&api.isCreature(s,host.x)?cost(effective(host.x,s)):t.g831LastCost;
+  start(s,t,[{op:'Select',origin:'mana',n:1,deploy:true,optional:true,filter:{creature:true,...(n==='∞'||n===Infinity?{}:{max:n})}}]);break;
+ }
+ case'g34_KirixReveal2576':{
+  const filter={creature:true,race:'ファイアー・バード'},ids=look(s,{...t,n:own.deck.length,public:true,g1660PublicReveal:true,g1603UntilFilter:filter,g2182UntilN:3});
+  start(s,t,[{op:'Select',origin:'deck',g530Ids:ids,n:'all',allMatches:true,deploy:true,g1991FutureEvolution:true,filter,title:'公開したファイアー・バードを出す順に選ぶ',after:[{op:'RevealRelease514',ids},{op:'Shuffle405'}]}]);break;
+ }
  case'g34_Poisson2021':{
   if(used792(s,t,t))break;
   const host=sourceHost474(s,t.g2021Entrant),n=host&&api.isCreature(s,host.x)?cost(effective(host.x,s)):t.g2021Entrant.cost;
@@ -6501,7 +6509,7 @@ export function createSixPhotoRules(api){
    if(t.g446BattleOnly){
     grantBattlePower446(s,t,y,amount,duration);
    }else{
-    (y.powerModifiers??=[]).push({amount,...duration,...spell,
+    (y.powerModifiers??=[]).push({amount,...duration,...spell,...(t.multiplier?{multiplier:t.multiplier}:{}),
      ...(t.g561DarkMana?{g561DarkMana:t.p}:{}),...(t.g1939EnemyTappedMana?{g1939TappedMana:1-t.p}:{}),...(t.g561AttackOnly?{attackOnly:true}:{})});
    }
    if(t.g947BlockBreak)(y.g34Grants??=[]).push(timedGrant335(s,t,{g947BlockBreak:true}));
@@ -16958,7 +16966,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(creature)for(const watcher of creatures(s,1-p)){
    if(watcher.sealed)continue;
    const {g403Bloom,g600OverManaEntry,g601UnpaidDestroy,g601OffHandMana,g621NonSummon,g624EntryResponse,g1112UnpaidBounce,g1161OffHandDestroy}=effective(watcher,s);
-   if(!y.sealed&&!options.costPaid&&!options.paidMana&&effective(watcher,s).g1929UnpaidEntry)queue(s,1-p,watcher,effective(watcher,s).g1929UnpaidEntry.map(d=>d.g2383Entrant?{...d,g2383Entrant:{uid:y.uid,incarnation:y.incarnation||0},enemyFilter:{creature:true,exactUid:y.uid}}:d));
+   if(!y.sealed&&!options.costPaid&&!options.paidMana&&effective(watcher,s).g1929UnpaidEntry)queue(s,1-p,watcher,effective(watcher,s).g1929UnpaidEntry.map(d=>d.g2576Entrant?{...d,g831Subject:{uid:y.uid,incarnation:y.incarnation||0},g831LastCost:cost(effective(y,s))===Infinity?'∞':cost(effective(y,s))}:d.g2383Entrant?{...d,g2383Entrant:{uid:y.uid,incarnation:y.incarnation||0},enemyFilter:{creature:true,exactUid:y.uid}}:d));
    const bloomDestroys=options.execution===false&&g403Bloom&&(s.active===p||g403Bloom==='eitherTurn');
    const unpaidDestroys=g601UnpaidDestroy&&(g601UnpaidDestroy!=='opponentTurn'||s.active===p)&&
     !options.costPaid&&!options.paidMana;
