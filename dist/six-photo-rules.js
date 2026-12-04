@@ -4149,6 +4149,18 @@ export function createSixPhotoRules(api){
  }
  case'g34_FanPaiMill2388':{const owner=1-t.p,y=(api.mill(s,owner,1,{together:true})||[])[0];if(y&&s.winner===null&&opp.grave.includes(y)&&faces(card(y)).some(c=>c.type==='spell'))start(s,t,[{op:'GraveSpell594',g2248EnemyGrave:true,g2317Ref:{owner,uid:y.uid,serial:y.zoneSerial||0},optional:true,castLabel:card(t.source).name}]);break;}
  case'g34_Helsekai2388':start(s,t,[{op:'Select',origin:'battle',owner:'self',n:creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown).length,to:'grave',optional:true,filter:{creature:true},g2388Sacrifice:true}]);break;
+ case'g34_Tonginus2593':{
+  const uk=creatures(s,t.p).some(x=>!x.sealed&&!x.faceDown&&battleNames676(s,x).includes(exactName('神聖牙 UK パンク')));
+  put(s,{...t,op:'g34_TonginusSelect2593',refs:[],uk});break;
+ }
+ case'g34_TonginusSelect2593':{
+  const zones=['battle','mana','shields'].filter(z=>!t.uk||!t.refs.some(r=>r.origin===z));
+  const b=cardMoveRows579(s,{...t,g1982Dystopia:true,zones:zones.filter(z=>z!=='shields')});
+  const options=cardMoveOptions579(s,{...t,g1982Dystopia:true,zones:zones.filter(z=>z!=='shields')}).map(o=>{const r=b.get(o.value);return {...o,value:{uid:r.x.uid,p:r.p,origin:r.origin,serial:r.x.zoneSerial||0,incarnation:r.x.incarnation||0}};});
+  if(zones.includes('shields'))for(const [i,root]of opp.shields.entries())for(const [j,x]of api.shieldCards(root).entries())options.push(opt('シールド '+(i+1)+(api.shieldCards(root).length>1?' のカード '+(j+1):'')+(x.faceUp?'：'+card(x).name:''),{uid:x.uid,p:1-t.p,origin:'shields',serial:x.zoneSerial||0},10,x.faceUp?x.cardId:undefined));
+  if(!options.length||t.refs.length&&!t.uk){api.physicalBottom2593(s,t.p,t.source,t.refs);break;}
+  choice(s,t,t.uk?'それぞれのゾーンから相手のカードを1枚ずつ選ぶ':'相手の場・マナ・シールドからカードを1枚選ぶ',options);break;
+ }
  case'g34_TerraEntry2592':{
   const rows=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown);
   if(!rows.length){put(s,{...t,op:'g34_TerraTap2592',exempt:null});break;}
@@ -12210,6 +12222,7 @@ export function createSixPhotoRules(api){
  case'g34_GrulName2049':api.log(s,t.p,'declare',card(t.source).name+'でカード名を宣言：'+v,{cardId:t.source});start(s,t,[{op:'Look',n:5,public:true,stages:[{n:'all',to:'hand',allMatches:true,filter:{g2049DeclaredName:v}}],rest:'grave'}]);break;
  case'g34_NazoMino2046':if(v&&sourceHost474(s,t))start(s,t,[{op:'SelfMana297',g536Source:true,tapped:true},{op:'NazoDeploy2046'}]);break;
  case'g34_AthenaShield2045':if(v>0&&v<=2)api.shieldTop(s,t.p,card(t.source),null,{count:v});break;
+ case'g34_TonginusSelect2593':if(v){const {g2108Chooser,...next}=t;put(s,{...next,refs:[...t.refs,v]});}break;
  case'g34_TerraEntry2592':if(v)put(s,{...t,op:'g34_TerraTap2592',exempt:{uid:v.uid,incarnation:v.incarnation}});break;
  case'g34_TerraTap2592':if(v)for(const p of[t.p,1-t.p])for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&!(t.exempt&&x.uid===t.exempt.uid&&(x.incarnation||0)===t.exempt.incarnation))api.tap(s,p,x,t.p);break;
  case'g34_BabelPlayer2044':if(v===0||v===1)start(s,t,[{op:'Target',owner:v,to:'grave',optional:true,filter:{creature:true},g587AfterSelection:true,after:[{op:'Select',owner:v,origin:'grave',n:1,deploy:true,g803DeployForOwner:true,filter:{creature:true,nonEvolution:true,g2027ExceptName:'魔龍バベルギヌス'}}]}]);break;

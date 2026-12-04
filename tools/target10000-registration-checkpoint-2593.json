@@ -1,0 +1,803 @@
+{
+  "phase": 2593,
+  "checkedAt": "2026-12-04T08:14:14.714Z",
+  "baseline": "9eafa0c92ccd5d202b3611e50e2c3c4498597a93",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add494",
+  "target": 11849,
+  "before": 11645,
+  "currentNames": 11646,
+  "remainingNames": 203,
+  "added": [
+    {
+      "id": "dmr11-007",
+      "name": "トンギヌスの槍"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2593,
+    "baseline": "9eafa0c92ccd5d202b3611e50e2c3c4498597a93",
+    "originalDefinitionsUnchanged": 11645,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11646,
+    "uniqueIds": 11646,
+    "added": 1,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11856,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "verifiedMalformedNameAliasesCorrected": 0,
+    "verifiedPrintNameAliasesCorrected": 0,
+    "canonicalNameCountDelta": 0,
+    "existingImageUrlsUnchanged": 11645,
+    "existingImageReferenceRowsUnchanged": 15775,
+    "officialPrintsReviewed": 2,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2593": {
+      "name": "official-2593",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2593.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.394,
+      "log": "tmp/duema-target-10000/official-2593.log",
+      "passed": 0,
+      "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+    },
+    "focused-2593-shield-chooser-reset": {
+      "name": "focused-2593-shield-chooser-reset",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "shield chooser delegation",
+        "tests/standard2593-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.272,
+      "log": "tmp/duema-target-10000/focused-2593-shield-chooser-reset.log",
+      "passed": 2,
+      "logSha256": "7cf3a8c288ec07af4468bab0899e4af15f7217308ed3c51f65a1bf559015c0ad"
+    },
+    "related-2593-physical": {
+      "name": "related-2593-physical",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "buried|nested|physical|bottom|cardOnly|linked",
+        "tests/standard2033-effects.test.mjs",
+        "tests/standard2530-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.963,
+      "log": "tmp/duema-target-10000/related-2593-physical.log",
+      "passed": 38,
+      "logSha256": "6b49ed9ab88caae8223b4e56f196619bd84cffc5c97d211f4e5ec007a368192c"
+    },
+    "check-2593": {
+      "name": "check-2593",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 21.808,
+      "log": "tmp/duema-target-10000/check-2593.log",
+      "passed": 0,
+      "logSha256": "6d09e9171b2328e8e14433feae846a169b74ed82317fc1fa0b2e2f615377a0eb"
+    },
+    "audit-2593": {
+      "name": "audit-2593",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.62,
+      "log": "tmp/duema-target-10000/audit-2593.log",
+      "passed": 0,
+      "logSha256": "0926dbcfebe22b73bacd2cad118874ab8dbe1fb57d57b103bcf998a96deb929a"
+    },
+    "invariants-2593": {
+      "name": "invariants-2593",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2593"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.596,
+      "log": "tmp/duema-target-10000/invariants-2593.log",
+      "passed": 0,
+      "logSha256": "43dab86b55572ce8025205d6627bffaf9642edcb2bdc03f4c606d3be7d7dc5b4"
+    },
+    "related-2593-shield": {
+      "name": "related-2593-shield",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "shield|Shield|シールド",
+        "tests/standard1352-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 9.242,
+      "log": "tmp/duema-target-10000/related-2593-shield.log",
+      "passed": 7,
+      "logSha256": "11477e47406deb7849700fc2f834257bacd238ddca24f75281616af1e883e19a"
+    },
+    "related-2593-choosers": {
+      "name": "related-2593-choosers",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "zone|mixed|shield|Shield|シールド|choice",
+        "tests/standard1369-effects.test.mjs",
+        "tests/standard2108-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.845,
+      "log": "tmp/duema-target-10000/related-2593-choosers.log",
+      "passed": 57,
+      "logSha256": "e4596bb53e3f6a57584b1d78f9fd63d6111f55c8cbc3d625f05b223efd630922"
+    },
+    "focused-2593-shield-edges": {
+      "name": "focused-2593-shield-edges",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "shared shield Zaha|cardOnly shield root|Zaha shield replacement snapshot|AttackChance may decline",
+        "tests/standard2593-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 9.24,
+      "log": "tmp/duema-target-10000/focused-2593-shield-edges.log",
+      "passed": 10,
+      "logSha256": "20f14f5686f58d1f718f19ca61db00a8dac3d7134b4e42f1b8f936199a2e161e"
+    },
+    "focused-2593-exlife-fix": {
+      "name": "focused-2593-exlife-fix",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "EXlife costs",
+        "tests/standard2593-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.273,
+      "log": "tmp/duema-target-10000/focused-2593-exlife-fix.log",
+      "passed": 4,
+      "logSha256": "7737dcd321cbb77c705e22a80b5f1e32910505df24fa1b9b61e2084e32738278"
+    },
+    "focused-2593-choosers": {
+      "name": "focused-2593-choosers",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "Yomino|Meroppe|delegated battle pick",
+        "tests/standard2593-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.125,
+      "log": "tmp/duema-target-10000/focused-2593-choosers.log",
+      "passed": 6,
+      "logSha256": "d04053b8a85b6aa6abf78ef567a7bfe9f26b11ab18e2ed8f72bb79b1a05a9e56"
+    },
+    "check-2593-release": {
+      "name": "check-2593-release",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 21.724,
+      "log": "tmp/duema-target-10000/check-2593-release.log",
+      "passed": 0,
+      "logSha256": "6d09e9171b2328e8e14433feae846a169b74ed82317fc1fa0b2e2f615377a0eb"
+    },
+    "audit-2593-release": {
+      "name": "audit-2593-release",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.559,
+      "log": "tmp/duema-target-10000/audit-2593-release.log",
+      "passed": 0,
+      "logSha256": "0926dbcfebe22b73bacd2cad118874ab8dbe1fb57d57b103bcf998a96deb929a"
+    },
+    "invariants-2593-release": {
+      "name": "invariants-2593-release",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2593"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.593,
+      "log": "tmp/duema-target-10000/invariants-2593-release.log",
+      "passed": 0,
+      "logSha256": "43dab86b55572ce8025205d6627bffaf9642edcb2bdc03f4c606d3be7d7dc5b4"
+    }
+  },
+  "totalTestsPassed": 124,
+  "manifest": "tools/support-phase-2593.json",
+  "supported": 11646,
+  "pending": 199,
+  "engineVersion": "0.604.19",
+  "held": [
+    {
+      "id": "dmr22-013",
+      "reason": "Full official image and37879 reviewed. Native D2/DSwitch reusable but one combined face-up shield from all actual tapped enemy creature arrivals must preserve caster order under replacements/EXLife/psychic returns; not implemented or counted in this batch."
+    }
+  ],
+  "nextCandidates": [
+    "dmr22-013",
+    "dmr05-001",
+    "dm12-005"
+  ],
+  "verificationScope": "Colorless spell6 ownAttackChance native name contains神, optional real freecast/normalcost/normalgrave. Full2prints images/text/stats/limits and48916 actualGaiginga as buriedcard nochosenability, actualtop chosenabilityretained. Resolution snapshots ownactiveUKPunk currentcanonicalname, normal chooses exactly1 physicalenemycard amongbattle/mana/shields; UK chooses1eachavailablezone including physicalevolutionbase/seal/shieldstackcard, noface/hiddennameleak. All selections precedemovements; snapshotshieldZaha/prohibitedmana/departure replacement preflight beforecommit, no partialmovementwhilechoiceawaiting. Reuse nativecardwidebattleleavebatch, manaorigin andcardOnlyshieldmove; correctowners andremainingphysicalstack; actual committedselecteddeckcards orderedTOGETHERbytargetplayer, noothercurrentdeckcards orreplacementgravecards reorder. Save/AES/accountnativechoicesconservation. No existingIDdefinition orsaveformatchange; allolderpending/fullnpmtest unchanged. No publication. Native actualYomino1369/mixed zone and Meroppe2108 shield chooser follow native per-zone handoff; preserve originalcaster and clear prior shield chooser before next zone. Latest scoped checkercheck2593-release after final chooser changes is authoritative. Full actual evidence coverage61focused and related102 distinct, records raw retries separately.",
+  "registeredCardVerificationPending": [
+    {
+      "id": "dmex16-076",
+      "name": "超神羅ギュンター・ペガサス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47923/",
+      "reason": "Existing g25DeployBatch suppresses Smax cleanup until all chosen creatures enter. Bounded diagnostic existing test explicitly confirmed two CRYMAX plus later creature arrive before Smax keep choice, contrary to official immediate interruption. This is not a normative passing regression; K9 uses no batch guard and its immediate interruption passed both seats. Requires separately scoped shared simultaneous-deployment fix; not silently resolved.",
+      "evidence": "tmp/duema-target-10000/diagnostic-2572-legacy-smax.log",
+      "tests": "tests/kenji-interactions.test.mjs:8",
+      "status": "reproduced-existing-rule-discrepancy"
+    }
+  ],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2593-first",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2593-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.941,
+      "log": "tmp/duema-target-10000/focused-2593-first.log",
+      "reason": "Fixture corrections: UKname whenabilitiesignored yes, sealedcreatureignored no; wrongattackerguessedfish lacking神 correctedactual紅神龍メルガルス; actualZaha requiresGRattachment, trueGRhostreturnsGR notextra. Sourcelevel actual bug simultaneous selected EXLife costshield initially reacheddeck beforelatecost: fixed scoped newbatch earlyEXlife payment and excludesreservedEscape shield originalmove; fourEXlife cases nowpass. All faileddistinctcases covered by successful affected-only reruns, oldrelatedphysical38+shield7 pass. Firstcheck2593 wasbeforeedgefix, check2593-final is authoritativefinalcodegate; originalresult kept. Additional final interaction: mixed selection initially had no explicitshieldzone classification for chooserreplacement. Now explicitshieldorigin participates nativezonechoice; Tonginus asks zone first when mandatory/optionalshieldchooseractive, then handoffnative. Clears per-choice shieldchooser fornextzone; newactualYomino/Meroppe andresetcases61focused plus57existingchooserregressions passed. Previous green checks preserved as intermediate; check2593-release afterfinalruntimechanges."
+    },
+    {
+      "name": "focused-2593-fixtures",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "UK name conditions|AttackChance native own|shared shield Zaha",
+        "tests/standard2593-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 4.499,
+      "log": "tmp/duema-target-10000/focused-2593-fixtures.log",
+      "reason": "Fixture corrections: UKname whenabilitiesignored yes, sealedcreatureignored no; wrongattackerguessedfish lacking神 correctedactual紅神龍メルガルス; actualZaha requiresGRattachment, trueGRhostreturnsGR notextra. Sourcelevel actual bug simultaneous selected EXLife costshield initially reacheddeck beforelatecost: fixed scoped newbatch earlyEXlife payment and excludesreservedEscape shield originalmove; fourEXlife cases nowpass. All faileddistinctcases covered by successful affected-only reruns, oldrelatedphysical38+shield7 pass. Firstcheck2593 wasbeforeedgefix, check2593-final is authoritativefinalcodegate; originalresult kept. Additional final interaction: mixed selection initially had no explicitshieldzone classification for chooserreplacement. Now explicitshieldorigin participates nativezonechoice; Tonginus asks zone first when mandatory/optionalshieldchooseractive, then handoffnative. Clears per-choice shieldchooser fornextzone; newactualYomino/Meroppe andresetcases61focused plus57existingchooserregressions passed. Previous green checks preserved as intermediate; check2593-release afterfinalruntimechanges."
+    },
+    {
+      "name": "focused-2593-leave-edges",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "EXlife costs|mandatory leave-stay",
+        "tests/standard2593-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.81,
+      "log": "tmp/duema-target-10000/focused-2593-leave-edges.log",
+      "reason": "Fixture corrections: UKname whenabilitiesignored yes, sealedcreatureignored no; wrongattackerguessedfish lacking神 correctedactual紅神龍メルガルス; actualZaha requiresGRattachment, trueGRhostreturnsGR notextra. Sourcelevel actual bug simultaneous selected EXLife costshield initially reacheddeck beforelatecost: fixed scoped newbatch earlyEXlife payment and excludesreservedEscape shield originalmove; fourEXlife cases nowpass. All faileddistinctcases covered by successful affected-only reruns, oldrelatedphysical38+shield7 pass. Firstcheck2593 wasbeforeedgefix, check2593-final is authoritativefinalcodegate; originalresult kept. Additional final interaction: mixed selection initially had no explicitshieldzone classification for chooserreplacement. Now explicitshieldorigin participates nativezonechoice; Tonginus asks zone first when mandatory/optionalshieldchooseractive, then handoffnative. Clears per-choice shieldchooser fornextzone; newactualYomino/Meroppe andresetcases61focused plus57existingchooserregressions passed. Previous green checks preserved as intermediate; check2593-release afterfinalruntimechanges."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+  "distinctTestsPassed": 163,
+  "successfulEffectTestExecutions": 165,
+  "testCountInterpretation": "61 distinct focused and102 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+  "focusedCoverageEvidence": {
+    "scope": "61 distinct focused cases including official2printmetadata/image/basic/regulation/reprintIDs and both seats. Normal6mana, exactly1physicalbattle/mana/shield, UKPunk actualfieldname snapshot all3eachzone beforemovement including missingzone andignoreability-name vssealedignoredcreature, wrongowner/handnoUK, declarednativeAttackChance ownname神 optionalfree/decline/normalpaid/noenemy/nonnames. Literal48916 actual oldGaiginga frontIDdmr13-vv01 flipped andburied no extraTurn (returnsExtra); actualtop grants extraTurn. Native buriednestedonephysicalcard, seals/remainingignoredhost, physicalshieldstackroot/lower individually andprivatechoice labels without hidden names, noSTfromdeckreturn, own6ordinarycost/nogravepermission. NativeApul allowschosenlockedmana butactualcardstays whileothersmove. ShieldGo realfaceup mustgrave, Zaha preflight bothstay/grave choices BEFORE any3zonemovement evenif GRhostleaves (correctreturnsGRnotExtra), mandatoryZahaordinaryshieldstay andphysicalUIDconservation. NativeEXlife same/differentselectedshield actualGreatBen andmandatoryPerfectleave-stay, onlyactualselecteddeckarrivals in combinedowner order, savedAES/account bothselection andorder. InitialfixturewrongnonGod/noAttackfish correctedactual紅神龍メルガルス, sourceZaha requiresactualGRhost andGRreturnsGR, sealedUK ignoredcharacteristics vsabilityignoredname corrected. Truegap selectedEXlife shield wasreturned before nativecostcommit: scoped EXlife earlypayment fornewmulti-zonebatch, reserveescapeShield too sooriginalreturn cannot stealpayment; nativeactualoriginalbody remains andcostshieldgrave. Mixedbattle/mana/shield chooser replacements: realYomino delegatesonlybattle aftercasterchooseszone; realMeroppe delegatesonlyshield, notmana; UKkeepsoriginalcaster onfollowingzones afterdelegation. Explicitshieldorigin nowclassified bynative zonechoice and onlyTonginus mixedshield offers zone first when shieldchooseractive. Per-choice g2108Chooser cleared before next zone. All failedcases resolved affected-only; oldphysicalcard/simultaneousbattle-mana andshield/Zaha replacementrelatedregressions pass, no fullnpmtest or unchangedlong groups. Target11849 unchanged.",
+    "distinctPassed": 61,
+    "inputs": [
+      {
+        "name": "focused-2593-first",
+        "command": [
+          "node",
+          "--test",
+          "tests/standard2593-effects.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 3.941,
+        "log": "tmp/duema-target-10000/focused-2593-first.log",
+        "logSha256": "819bedcc94c1c45c39008909a9f7826aad5e112b26fae008be646cdd908d03e9",
+        "passedCases": [
+          "phase2593 full official faces, stats, images, restrictions and original/reprint IDs",
+          "phase2593 paid6 ordinary chooses exactly1 physical card from battle 0",
+          "phase2593 paid6 ordinary chooses exactly1 physical card from mana 0",
+          "phase2593 paid6 ordinary chooses exactly1 physical card from shields 0",
+          "phase2593 UK branch all3 zones reserve before simultaneous move then target owner orders together 0",
+          "phase2593 UK branch missing zones does as much as possible without optional decline 0",
+          "phase2593 opponent UK and own UK in hand do not activate triple mode 0",
+          "phase2593 literal48916 actual buried Gaiginga selected as physical card gives no extra turn 0",
+          "phase2593 actual top Gaiginga on-chosen still grants extra turn before returning to extra 0",
+          "phase2593 buried regular base only leaves while current top and other nested base remain 0",
+          "phase2593 physical seal may be chosen without choosing sealed host 0",
+          "phase2593 normal shield choice and stacked physical cards never disclose hidden names 0",
+          "phase2593 cannot cast ordinary without6 mana or from grave without permission 0",
+          "phase2593 ordinary own attacker without name神 offers no AttackChance and enemy attack cannot cast 0",
+          "phase2593 locked opponent mana can be selected but remains while selected other zones move 0",
+          "phase2593 normal faceup shieldGo cannot reach deck and no S-trigger declaration occurs 0",
+          "phase2593 UK target AES account choices and owner bottomorder keep all physical IDs 0",
+          "phase2593 paid6 ordinary chooses exactly1 physical card from battle 1",
+          "phase2593 paid6 ordinary chooses exactly1 physical card from mana 1",
+          "phase2593 paid6 ordinary chooses exactly1 physical card from shields 1",
+          "phase2593 UK branch all3 zones reserve before simultaneous move then target owner orders together 1",
+          "phase2593 UK branch missing zones does as much as possible without optional decline 1",
+          "phase2593 opponent UK and own UK in hand do not activate triple mode 1",
+          "phase2593 literal48916 actual buried Gaiginga selected as physical card gives no extra turn 1",
+          "phase2593 actual top Gaiginga on-chosen still grants extra turn before returning to extra 1",
+          "phase2593 buried regular base only leaves while current top and other nested base remain 1",
+          "phase2593 physical seal may be chosen without choosing sealed host 1",
+          "phase2593 normal shield choice and stacked physical cards never disclose hidden names 1",
+          "phase2593 cannot cast ordinary without6 mana or from grave without permission 1",
+          "phase2593 ordinary own attacker without name神 offers no AttackChance and enemy attack cannot cast 1",
+          "phase2593 locked opponent mana can be selected but remains while selected other zones move 1",
+          "phase2593 normal faceup shieldGo cannot reach deck and no S-trigger declaration occurs 1",
+          "phase2593 UK target AES account choices and owner bottomorder keep all physical IDs 1"
+        ],
+        "failedCases": [
+          "phase2593 UK name conditions distinguish ability ignore from sealed creature 0",
+          "phase2593 AttackChance native own name includes神 grants free cast and does not spendmana 0",
+          "phase2593 shared shield Zaha preflight reserves all3 before any movement and snapshot remains through its host departure 0",
+          "phase2593 UK name conditions distinguish ability ignore from sealed creature 1",
+          "phase2593 AttackChance native own name includes神 grants free cast and does not spendmana 1",
+          "phase2593 shared shield Zaha preflight reserves all3 before any movement and snapshot remains through its host departure 1"
+        ]
+      },
+      {
+        "name": "focused-2593-fixtures",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern",
+          "UK name conditions|AttackChance native own|shared shield Zaha",
+          "tests/standard2593-effects.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 4.499,
+        "log": "tmp/duema-target-10000/focused-2593-fixtures.log",
+        "logSha256": "09e0c24a49725265287b2c35b0608964dd83f78d72a399efad3647bd647503fb",
+        "passedCases": [
+          "phase2593 UK name conditions distinguish ability ignore from sealed creature 0",
+          "phase2593 AttackChance native own name includes神 grants free cast and does not spendmana 0",
+          "phase2593 UK name conditions distinguish ability ignore from sealed creature 1",
+          "phase2593 AttackChance native own name includes神 grants free cast and does not spendmana 1"
+        ],
+        "failedCases": [
+          "phase2593 shared shield Zaha preflight reserves all3 before any movement and snapshot remains through its host departure 0",
+          "phase2593 shared shield Zaha preflight reserves all3 before any movement and snapshot remains through its host departure 1"
+        ]
+      },
+      {
+        "name": "focused-2593-shield-edges",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern",
+          "shared shield Zaha|cardOnly shield root|Zaha shield replacement snapshot|AttackChance may decline",
+          "tests/standard2593-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 9.24,
+        "log": "tmp/duema-target-10000/focused-2593-shield-edges.log",
+        "logSha256": "20f14f5686f58d1f718f19ca61db00a8dac3d7134b4e42f1b8f936199a2e161e",
+        "passedCases": [
+          "phase2593 shared shield Zaha preflight reserves all3 before any movement and snapshot remains through its host departure 0",
+          "phase2593 shared shield Zaha preflight reserves all3 before any movement and snapshot remains through its host departure 1",
+          "phase2593 cardOnly shield root leaves but another physical card in same shield remains 0",
+          "phase2593 Zaha shield replacement snapshot none or grave option does not reorder blocked shield 0,false",
+          "phase2593 Zaha shield replacement snapshot none or grave option does not reorder blocked shield 0,true",
+          "phase2593 AttackChance may decline and spell cast later still pays6 0",
+          "phase2593 cardOnly shield root leaves but another physical card in same shield remains 1",
+          "phase2593 Zaha shield replacement snapshot none or grave option does not reorder blocked shield 1,false",
+          "phase2593 Zaha shield replacement snapshot none or grave option does not reorder blocked shield 1,true",
+          "phase2593 AttackChance may decline and spell cast later still pays6 1"
+        ],
+        "failedCases": []
+      },
+      {
+        "name": "focused-2593-leave-edges",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern",
+          "EXlife costs|mandatory leave-stay",
+          "tests/standard2593-effects.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 1.81,
+        "log": "tmp/duema-target-10000/focused-2593-leave-edges.log",
+        "logSha256": "714c628891f58e52ec380b8b535b3f61968bfa43a28e8c2e2a7afb0dbb7623a2",
+        "passedCases": [
+          "phase2593 EXlife costs precede combined move and protected body never joins bottomorder 0,false",
+          "phase2593 mandatory leave-stay replacement does not stop other selected zones or order retained body 0",
+          "phase2593 EXlife costs precede combined move and protected body never joins bottomorder 1,false",
+          "phase2593 mandatory leave-stay replacement does not stop other selected zones or order retained body 1"
+        ],
+        "failedCases": [
+          "phase2593 EXlife costs precede combined move and protected body never joins bottomorder 0,true",
+          "phase2593 EXlife costs precede combined move and protected body never joins bottomorder 1,true"
+        ]
+      },
+      {
+        "name": "focused-2593-exlife-fix",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern",
+          "EXlife costs",
+          "tests/standard2593-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.273,
+        "log": "tmp/duema-target-10000/focused-2593-exlife-fix.log",
+        "logSha256": "7737dcd321cbb77c705e22a80b5f1e32910505df24fa1b9b61e2084e32738278",
+        "passedCases": [
+          "phase2593 EXlife costs precede combined move and protected body never joins bottomorder 0,false",
+          "phase2593 EXlife costs precede combined move and protected body never joins bottomorder 0,true",
+          "phase2593 EXlife costs precede combined move and protected body never joins bottomorder 1,false",
+          "phase2593 EXlife costs precede combined move and protected body never joins bottomorder 1,true"
+        ],
+        "failedCases": []
+      },
+      {
+        "name": "focused-2593-choosers",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern",
+          "Yomino|Meroppe|delegated battle pick",
+          "tests/standard2593-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 2.125,
+        "log": "tmp/duema-target-10000/focused-2593-choosers.log",
+        "logSha256": "d04053b8a85b6aa6abf78ef567a7bfe9f26b11ab18e2ed8f72bb79b1a05a9e56",
+        "passedCases": [
+          "phase2593 Yomino mixed physical zones caster chooses zone then opponent chooses battle card only 0",
+          "phase2593 Meroppe mixed zone choice does not delegate mana but delegates physical shield choice to owner 0",
+          "phase2593 UK chosen zones preserve original caster after a Yomino delegated battle pick 0",
+          "phase2593 Yomino mixed physical zones caster chooses zone then opponent chooses battle card only 1",
+          "phase2593 Meroppe mixed zone choice does not delegate mana but delegates physical shield choice to owner 1",
+          "phase2593 UK chosen zones preserve original caster after a Yomino delegated battle pick 1"
+        ],
+        "failedCases": []
+      },
+      {
+        "name": "focused-2593-shield-chooser-reset",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern",
+          "shield chooser delegation",
+          "tests/standard2593-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.272,
+        "log": "tmp/duema-target-10000/focused-2593-shield-chooser-reset.log",
+        "logSha256": "7cf3a8c288ec07af4468bab0899e4af15f7217308ed3c51f65a1bf559015c0ad",
+        "passedCases": [
+          "phase2593 UK shield chooser delegation does not leak into later battle and mana choices 0",
+          "phase2593 UK shield chooser delegation does not leak into later battle and mana choices 1"
+        ],
+        "failedCases": []
+      }
+    ],
+    "finalCases": [
+      {
+        "name": "phase2593 full official faces, stats, images, restrictions and original/reprint IDs",
+        "passed": true
+      },
+      {
+        "name": "phase2593 paid6 ordinary chooses exactly1 physical card from battle 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 paid6 ordinary chooses exactly1 physical card from mana 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 paid6 ordinary chooses exactly1 physical card from shields 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 UK branch all3 zones reserve before simultaneous move then target owner orders together 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 UK branch missing zones does as much as possible without optional decline 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 UK name conditions distinguish ability ignore from sealed creature 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 opponent UK and own UK in hand do not activate triple mode 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 literal48916 actual buried Gaiginga selected as physical card gives no extra turn 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 actual top Gaiginga on-chosen still grants extra turn before returning to extra 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 buried regular base only leaves while current top and other nested base remain 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 physical seal may be chosen without choosing sealed host 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 normal shield choice and stacked physical cards never disclose hidden names 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 cannot cast ordinary without6 mana or from grave without permission 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 AttackChance native own name includes神 grants free cast and does not spendmana 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 ordinary own attacker without name神 offers no AttackChance and enemy attack cannot cast 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 locked opponent mana can be selected but remains while selected other zones move 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 normal faceup shieldGo cannot reach deck and no S-trigger declaration occurs 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 shared shield Zaha preflight reserves all3 before any movement and snapshot remains through its host departure 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 UK target AES account choices and owner bottomorder keep all physical IDs 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 paid6 ordinary chooses exactly1 physical card from battle 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 paid6 ordinary chooses exactly1 physical card from mana 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 paid6 ordinary chooses exactly1 physical card from shields 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 UK branch all3 zones reserve before simultaneous move then target owner orders together 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 UK branch missing zones does as much as possible without optional decline 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 UK name conditions distinguish ability ignore from sealed creature 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 opponent UK and own UK in hand do not activate triple mode 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 literal48916 actual buried Gaiginga selected as physical card gives no extra turn 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 actual top Gaiginga on-chosen still grants extra turn before returning to extra 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 buried regular base only leaves while current top and other nested base remain 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 physical seal may be chosen without choosing sealed host 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 normal shield choice and stacked physical cards never disclose hidden names 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 cannot cast ordinary without6 mana or from grave without permission 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 AttackChance native own name includes神 grants free cast and does not spendmana 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 ordinary own attacker without name神 offers no AttackChance and enemy attack cannot cast 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 locked opponent mana can be selected but remains while selected other zones move 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 normal faceup shieldGo cannot reach deck and no S-trigger declaration occurs 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 shared shield Zaha preflight reserves all3 before any movement and snapshot remains through its host departure 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 UK target AES account choices and owner bottomorder keep all physical IDs 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 cardOnly shield root leaves but another physical card in same shield remains 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 Zaha shield replacement snapshot none or grave option does not reorder blocked shield 0,false",
+        "passed": true
+      },
+      {
+        "name": "phase2593 Zaha shield replacement snapshot none or grave option does not reorder blocked shield 0,true",
+        "passed": true
+      },
+      {
+        "name": "phase2593 AttackChance may decline and spell cast later still pays6 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 cardOnly shield root leaves but another physical card in same shield remains 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 Zaha shield replacement snapshot none or grave option does not reorder blocked shield 1,false",
+        "passed": true
+      },
+      {
+        "name": "phase2593 Zaha shield replacement snapshot none or grave option does not reorder blocked shield 1,true",
+        "passed": true
+      },
+      {
+        "name": "phase2593 AttackChance may decline and spell cast later still pays6 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 EXlife costs precede combined move and protected body never joins bottomorder 0,false",
+        "passed": true
+      },
+      {
+        "name": "phase2593 EXlife costs precede combined move and protected body never joins bottomorder 0,true",
+        "passed": true
+      },
+      {
+        "name": "phase2593 mandatory leave-stay replacement does not stop other selected zones or order retained body 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 EXlife costs precede combined move and protected body never joins bottomorder 1,false",
+        "passed": true
+      },
+      {
+        "name": "phase2593 EXlife costs precede combined move and protected body never joins bottomorder 1,true",
+        "passed": true
+      },
+      {
+        "name": "phase2593 mandatory leave-stay replacement does not stop other selected zones or order retained body 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 Yomino mixed physical zones caster chooses zone then opponent chooses battle card only 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 Meroppe mixed zone choice does not delegate mana but delegates physical shield choice to owner 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 UK chosen zones preserve original caster after a Yomino delegated battle pick 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 Yomino mixed physical zones caster chooses zone then opponent chooses battle card only 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 Meroppe mixed zone choice does not delegate mana but delegates physical shield choice to owner 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 UK chosen zones preserve original caster after a Yomino delegated battle pick 1",
+        "passed": true
+      },
+      {
+        "name": "phase2593 UK shield chooser delegation does not leak into later battle and mana choices 0",
+        "passed": true
+      },
+      {
+        "name": "phase2593 UK shield chooser delegation does not leak into later battle and mana choices 1",
+        "passed": true
+      }
+    ],
+    "testSourceSha256": "ed39fe691ef3e75ea4e500be045b0b2850eac162384f7f0462a6d392cb10ca3f"
+  },
+  "authoritativeFinalCheck": "check-2593-release",
+  "finalSourceSha256": {
+    "dist/engine.js": "483c10daa6b9fd5ec3281fdfdebedf0302fdc872b96d3b06b2b2bfedabdc9bf2",
+    "dist/six-photo-rules.js": "099d7fc44d9b58170580aff2a9d29cf93d8c0efb2157d38a364200f0a63a3944",
+    "dist/cards.json": "3a58885cfa3598fa36fa5f09f09d27d6fbb914a0f6a361ad700fb13cec6c63ca",
+    "dist/online-compatibility.js": "82dc59209e44f2807e56932d8f3610f687a702db7cf6e3e43647b72ff212e794",
+    "tests/standard2593-effects.test.mjs": "ed39fe691ef3e75ea4e500be045b0b2850eac162384f7f0462a6d392cb10ca3f"
+  }
+}
