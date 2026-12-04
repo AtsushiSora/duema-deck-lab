@@ -1,3 +1,4 @@
+import {createUnderReveal2586} from './under-reveal2586.js';
 import {createHandReveal2583} from './hand-reveal2583.js';
 import {createMelaBeat2582} from './melabeat2582.js';
 import {createTopComparison2580} from './top-comparison2580.js';
@@ -43,6 +44,7 @@ export function createSixPhotoRules(api){
  const{card,faces,cost,colors,effective,creatures,put,task,choice,opt,skip,remove,clear,enter,cast,move,targetOptions}=api;
  const raid764=createChampionRaid(api,'g34_');
  const reveal2583=createHandReveal2583(api,{matches:(...a)=>matches(...a),look:(...a)=>look(...a),release:(...a)=>release(...a),canPut:(...a)=>canPut(...a)});
+ const under2586=createUnderReveal2586(api,{sourceHost:sourceHost474,look:(...a)=>look(...a),start:(...a)=>start(...a)});
  const mela2582=createMelaBeat2582(api,{start:(...a)=>start(...a),host:(...a)=>sourceHost474(...a),move:(...a)=>move(...a)});
  const comparison2580=createTopComparison2580(api,{look:(...a)=>look(...a),release:(...a)=>release(...a)});
  const held2578=createHeldExecution2578(api,{look:(...a)=>look(...a),release:(...a)=>release(...a),start:(...a)=>start(...a)});
@@ -3275,7 +3277,8 @@ export function createSixPhotoRules(api){
   if(origin==='grave'&&(!c?.g417Chance?.g1548ChanceR||!api.canMoveZone(s,t.p,'grave')))return null;
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
- function run(s,t){if(reveal2583.run(s,t))return true;if(mela2582.run(s,t))return true;if(comparison2580.run(s,t))return true;if(held2578.run(s,t))return true;if(destroyCosts2533.run(s,t))return true;if(extraCosts2532.run(s,t))return true;if(psychic2530.run(s,t))return true;if(dragheart2379.run(s,t))return true;if(psychic2378.run(s,t))return true;if(volg2377.run(s,t))return true;if(jet2375.run(s,t))return true;if(saint2374.run(s,t))return true;if(psychic2373.run(s,t))return true;if(psychic2372.run(s,t))return true;if(gneo2371.run(s,t))return true;if(gokudragon2369.run(s,t))return true;if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
+ function run(s,t){if(under2586.run(s,t))return true;
+ if(reveal2583.run(s,t))return true;if(mela2582.run(s,t))return true;if(comparison2580.run(s,t))return true;if(held2578.run(s,t))return true;if(destroyCosts2533.run(s,t))return true;if(extraCosts2532.run(s,t))return true;if(psychic2530.run(s,t))return true;if(dragheart2379.run(s,t))return true;if(psychic2378.run(s,t))return true;if(volg2377.run(s,t))return true;if(jet2375.run(s,t))return true;if(saint2374.run(s,t))return true;if(psychic2373.run(s,t))return true;if(psychic2372.run(s,t))return true;if(gneo2371.run(s,t))return true;if(gokudragon2369.run(s,t))return true;if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
  case'g34_OraSpell2434':{
   const n=cost({cost:t.spellCost}),rows=api.oraSpellCards2434(s,t.p,n);
   if(rows.length)choice(s,t,'\u540c\u3058\u30b3\u30b9\u30c8\u306e\u30b8\u30e7\u30fc\u30ab\u30fc\u30ba\u3092\u6368\u3066\u3001\u76f8\u624b\u306e\u546a\u6587\u306e\u52b9\u679c\u3092\u5931\u308f\u305b\u307e\u3059\u304b\uff1f',[
@@ -8909,7 +8912,7 @@ export function createSixPhotoRules(api){
   ]);
   break;
  }
- case'g34_Put':{const y=putSource1294(s,t);if(!y||t.g1651Held&&!api.canMoveZone(s,t.p,'grave')||!matchesDeathDeployment960(t,y))break;const selected=t.g2387Field?{...y,g2387Field:true}:t.g1984DragheartBack?{...y,dragheartFlipped:true}:t.g1104Back?psychicBack1104(y):y,c=faces(card(selected))[t.face||0];if(t.execution&&c.type==='spell'){doPut(s,t);break;}if(!canPut(s,t.p,selected,t.origin,!!t.execution,!!t.g1990Equip))break;if(t.g1897OnSourceMax!==undefined){const host=sourceHost474(s,t.g1897Host)?.x;if(manaEvolution1701(s,t.p,host,y,t.g1897OnSourceMax,t.origin))doPut(s,t,host.uid);break;}if(c.g213Mars||c.g31Evolution?.minCards||c.g31Evolution?.minTotalCost){doPut(s,t);break;}if(c.evolution||c.neoEvolution&&!t.noEvolve){
+ case'g34_Put':{const y=putSource1294(s,t);if(!y||t.g1651Held&&!api.canMoveZone(s,t.p,'grave')||!matchesDeathDeployment960(t,y))break;const selected=t.g2387Field?{...y,g2387Field:true}:t.g1984DragheartBack?{...y,dragheartFlipped:true}:t.g1104Back?psychicBack1104(y):y,c=faces(card(selected))[t.face||0];if(t.execution&&c.type==='spell'){doPut(s,t);break;}if(!canPut(s,t.p,selected,t.origin,!!t.execution,!!t.g1990Equip))break;if(t.g1897OnSourceMax!==undefined){const host=sourceHost474(s,t.g1897Host)?.x;if(manaEvolution1701(s,t.p,host,y,t.g1897OnSourceMax,t.origin))doPut(s,t,host.uid);break;}if(c.g213Mars||c.g31Evolution?.minCards||c.g31Evolution?.minTotalCost||c.g31Evolution?.g2586OptionalNeo){doPut(s,t);break;}if(c.evolution||c.neoEvolution&&!t.noEvolve){
   let bases=api.evolutionBases(s,t.p,c).filter(b=>b.uid!==y.uid&&(!t.g799YobiBases||t.g799YobiBases.includes(b.uid)));
   if(t.g799YobiBases){
    const other=t.rows.find(r=>r.uid!==y.uid&&own.deck.some(x=>x.uid===r.uid&&card(x).evolution));
@@ -15412,7 +15415,7 @@ export function createSixPhotoRules(api){
   }
  }
  function queue(s,p,x,defs,source=x.cardId,elementOrigin1411){
-  const more={defs,...(elementOrigin1411===undefined?{}:{elementOrigin1411})};
+  const more={defs,...(elementOrigin1411===undefined?{}:{elementOrigin1411})};under2586.capture(x,more);
   if(x.g1064LastTapped!==undefined&&defs?.some(d=>d.g1064Tapped))
    more.g1064LastTapped=x.g1064LastTapped;
   if(defs?.some(d=>d.op==='MillHostCost1771')){
@@ -17795,6 +17798,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   return snapshot;
  },
  leaving(s,p,x,snapshot,to,destroy){
+  under2586.leaving(s,x);
   destroyCosts2533.death(s,x,to,destroy);
   if(to==='deck'&&s.leaving?.after?.kind!=='allDelete1347'&&!s.leaving?.rows.some(r=>r.uid===x.uid&&r.g731Shuffling)&&api.effectActor(s)===1-p&&(api.isSpellChoice(s)||card(s.g35ChoosingSource)?.type==='creature'||api.inheritedAbilityOrigin1362(s,s.g35ChoosingSource)!==undefined)&&snapshot?.g2232BottomDraw?.some(xs=>xs.length))for(const part of api.allLayers(x))bottomPending2232.set(part,{serial:(part.zoneSerial||0)+1,watchers:snapshot.g2232BottomDraw});
   if(to==='deck'&&s.leaving?.after?.kind!=='allDelete1347'&&!s.leaving?.rows.some(r=>r.uid===x.uid&&r.g731Shuffling)&&snapshot?.g2051BottomDraw?.some(xs=>xs.length))for(const part of api.allLayers(x))bottomPending2051.set(part,{serial:(part.zoneSerial||0)+1,watchers:snapshot.g2051BottomDraw});

@@ -41,7 +41,7 @@ export function createPhoenixRules(api){
  }
  const matches=(s,x,condition,c)=>condition.g2211Spell?faces(card(x)).some(f=>f.type==='spell'):condition.creature||api.matchesEvolution(x,condition,s,c);
  const baseZoneLabel={battle:'場',grave:'墓地',mana:'マナ'};
- function completions(s,p,c,selected=[],options={}){const d=definition(c);if(d.zone==='deck')return s.players[p].deck.length>0;const pool=candidates(s,p,c,options).filter(r=>r.x.uid!==options.exclude).sort((a,b)=>Number(selected.includes(b.x.uid))-Number(selected.includes(a.x.uid)));if(d.zones&&!d.g1739VariableZones){
+ function completions(s,p,c,selected=[],options={}){const d=definition(c);if(d.g2586OptionalNeo&&!selected.length&&!options.g2577RequiredBase)return true;if(d.zone==='deck')return s.players[p].deck.length>0;const pool=candidates(s,p,c,options).filter(r=>r.x.uid!==options.exclude).sort((a,b)=>Number(selected.includes(b.x.uid))-Number(selected.includes(a.x.uid)));if(d.zones&&!d.g1739VariableZones){
   const rows=pool.filter(({x})=>selected.includes(x.uid));
   return rows.length===selected.length&&new Set(rows.map(({zone})=>zone)).size===rows.length&&
    d.zones.every(zone=>pool.some(row=>row.zone===zone));
@@ -53,7 +53,7 @@ export function createPhoenixRules(api){
   const origin=options.origin||'hand';clear(x,origin);api.addZone(s,s.players[p],origin,x);return;
  }(s.players[p].g31Holding??=[]).push(x);const selected=(c.g31Evolution?.variable||options.g2577RequiredBase)&&typeof base==='string'&&s.players[p].battle.some(y=>y.uid===base)?[base]:[];put(s,task('g31_Bases',p,x.cardId,{uid:x.uid,mode:'put',options,selected}));}
  function finishBases(s,t){const own=s.players[t.p];if(t.mode==='cast'){const a=[...t.args];a[2]=t.selected;cast(s,t.p,...a);}else if(t.mode==='sasage'){put(s,{...t.payment,base:t.selected});}else{const x=remove(own.g31Holding,t.uid);if(x)enter(s,t.p,x,t.selected,t.options);}}
- function attach(s,p,x,ids,options={}){const c=card(x),d=definition(c),own=s.players[p];if(options.g31Force){const b=own.battle.find(y=>y.uid===ids);if(!b)throw Error('強制進化元がありません');ids=[ids];}
+ function attach(s,p,x,ids,options={}){const c=card(x),d=definition(c),own=s.players[p];if(d.g2586OptionalNeo&&Array.isArray(ids)&&!ids.length&&!options.g2577RequiredBase)return;if(options.g31Force){const b=own.battle.find(y=>y.uid===ids);if(!b)throw Error('強制進化元がありません');ids=[ids];}
  if(d.zone==='deck'&&!options.g31Force){x.under=[];for(let i=0;i<d.count;i++){const y=api.takeTop(s,p);if(!y)break;y.faceDown=true;x.under.push(y);}api.deckCheck(s,p);return;}
  const rows=ids.map(uid=>{for(const zone of d.zones??(d.zone==='mana'?['mana']:['battle','grave'])){const y=own[zone].find(y=>y.uid===uid);if(y)return{x:y,zone};}return null;});if(!options.g31Force&&(!completions(s,p,c,ids,{...options,exclude:x.uid})||!d.variable&&ids.length!==(d.g1803BaseCount??(d.zones??d.conditions).length))||rows.some(r=>!r)||new Set(ids).size!==ids.length)throw Error('進化元が正しくありません');x.under=rows.map(r=>r.x);
  const field=rows.filter(r=>r.zone==='battle').map(r=>r.x);for(const b of field){if(!options.ignoreEntry)api.evolutionBase(s,p,b);api.inherit(s,b,x);if(s.attack?.attacker===b.uid)s.attack.attacker=x.uid;if(s.attack?.target===b.uid)s.attack.target=x.uid;}
@@ -221,6 +221,7 @@ export function createPhoenixRules(api){
   choice(s,t,'超無限進化：進化元を1体以上選ぶ',choices);
   break;
  }
+ if(d.g2586OptionalNeo){const list=candidates(s,t.p,c,options).filter(r=>!t.selected.includes(r.x.uid)&&completions(s,t.p,c,[...t.selected,r.x.uid],options)),valid=completions(s,t.p,c,t.selected,options)&&(!t.options?.g2577RequiredBase||t.selected.includes(t.options.g2577RequiredBase));choice(s,t,'超無限G-NEO進化：進化元を選ぶ（'+t.selected.length+'体）',[...list.map(r=>opt(card(r.x).name,r.x.uid,30-cost(card(r.x)),r.x.cardId)),...(valid?[opt(t.selected.length?'この進化元で出す':'進化させずに出す',null,0)]:[]),...(t.selected.length?[opt('進化元を選び直す','reset',-100)]:[]),...(t.mode==='cast'&&!t.args[1]?[opt('召喚をやめる','cancel',-100)]:[])]);break;}
  if(d.zone==='deck'||!d.variable&&t.selected.length===n){finishBases(s,t);break;}const list=candidates(s,t.p,c,options).filter(r=>!t.selected.includes(r.x.uid)&&completions(s,t.p,c,[...t.selected,r.x.uid],options));if(!list.length&&d.variable&&t.selected.length){finishBases(s,t);break;}if(!list.length){if(t.mode==='put'){const x=remove(own.g31Holding,t.uid);if(x){clear(x,'grave');api.addZone(s,own,'grave',x);}}break;}choice(s,t,'進化元を順に選ぶ（'+t.selected.length+'/'+(d.variable?'好きな数':n)+'）',[...list.map(r=>opt(card(r.x).name+'（'+baseZoneLabel[r.zone]+'）',r.x.uid,30-cost(card(r.x)),r.x.cardId)),...(d.variable&&t.selected.length?[opt('確定する',null,0)]:[]),...(d.zones&&(t.mode==='sasage'||t.mode==='cast'&&!t.args[1])?[opt('召喚をやめる','cancel',-100)]:[])]);break;}
  case'g31_ZeroLeave':put(s,task('discard',1-t.p,t.source,{n:2,causedBy:t.p}),task('g31_ManaTrash',t.p,t.source,{max:2,optional:true}));break;
  case'g31_Fel':put(s,task('g31_Sacrifice',t.p,t.source,{n:2,selected:[],after:[task('discard',1-t.p,t.source,{n:2,causedBy:t.p})]}));break;
