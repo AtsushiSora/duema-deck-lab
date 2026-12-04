@@ -4467,6 +4467,7 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_NextOpponentCreatureAttackStop1937':(s.extLimits??=[]).push({kind:'g1937CreatureAttackStop',player:1-t.p,startsPlayer:1-t.p,active:false,expires:'end',who:1-t.p});break;
+ case'g34_ManaGraveSwap2606':api.swapManaGrave2606(s,t.p,t.source);break;
  case'g34_GraveMana2604':{
   const frame=(s.extSpells||[]).findLast(f=>f.caster===t.p&&(f.inst.uid===t.uid||f.spell?.id===t.source))||
    (s.resolvingSpell?.player===t.p&&s.resolvingSpell.source===t.source?s.resolvingSpell:null);

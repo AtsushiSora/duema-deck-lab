@@ -1,0 +1,315 @@
+{
+  "phase": 2606,
+  "baseline": "fc7e0176ad7d01b7ad23d7d29d0b503cd680aa09",
+  "checkedAt": "2026-12-04T13:24:04.775Z",
+  "baseCount": 11662,
+  "target": 11849,
+  "description": "Maten Ryujyu native Fushigibirth10 minimum2, optional entry Mill5 and optional own grave-mana whole-zone battle-win exchange",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/33618/",
+    "https://dm.takaratomy.co.jp/rule/qa/33617/",
+    "https://dm.takaratomy.co.jp/rule/qa/33595/",
+    "https://dm.takaratomy.co.jp/rule/qa/40182/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp14-s10",
+      "name": "マテン龍樹",
+      "canonicalId": "dmrp14-s10",
+      "printId": "dmrp14-s10",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp14-s10",
+      "faces": [
+        {
+          "name": "マテン龍樹",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/自然",
+          "civilizations": [
+            "闇",
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "マッハファイター\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から５枚を墓地に置いてもよい。\nこのクリーチャーがバトルに勝った時、自分の墓地にあるカードすべてと、自分のマナゾーンにあるカードすべてを入れ替えてもよい。\nフシギバース [dn10]（自分のクリーチャーを１体タップしてマナゾーンに置き、[dn10]からそのクリーチャーのコストを引いた数のコストを支払って、このクリーチャーを自分の墓地から召喚してもよい。ただし、コストは[dn02]より少なくならない）",
+          "race": "ジャイアント・ドラゴン/不死樹王国",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "machFighter": true,
+        "breaker": 2,
+        "fushigibirth": 10,
+        "fushiMin": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Mill",
+            "n": 5,
+            "optional": true
+          }
+        ],
+        "g189BattleWin": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "ManaGraveSwap2606"
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp14-s10.jpg",
+      "imageSha256": "f24f3fcfa0a14f6cdc1cffa133ef7a6829a8f6353efb31f690880d40a7e0d4d1",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp14-s10-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "40529d467076b58eaaa71b24e33d55698a0d233ba8c6d9abb62ce7a7191308f9",
+        "allSearchIds": [
+          "dmrp14-s10"
+        ],
+        "allExactPrints": [
+          "dmrp14-s10"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T13:24:04.775Z",
+        "sha256": "2c4e4f7d971efe20ae0aa6743f0f14d7bc29408af368304f28dd6f19297bbd43",
+        "facesMatched": true,
+        "imageSha256": "f24f3fcfa0a14f6cdc1cffa133ef7a6829a8f6353efb31f690880d40a7e0d4d1"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/33618/",
+      "sha256": "cf38772c2a0c5126bc4dc7f942f971c296396a8d99a836e7a85d6a43498700c9",
+      "checkedAt": "2026-12-04T13:24:04.775Z",
+      "reproduced": true,
+      "tests": "tests/standard2606-effects.test.mjs",
+      "ruling": "よくある質問 Qバトルゾーンに自分の《薫風妖精コートニー》、《激次元！グレンジュウ》、《マテン龍樹》がいます。《マテン龍樹》がバトルに勝った時の効果で墓地とマナゾーンを入れ替えました。この時、《激次元！グレンジュウ》の「スペースチャージ：多色」はトリガーしますか？ Aはい、墓地にあるカードをマナゾーンに置いた枚数だけトリガーします。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/33617/",
+      "sha256": "3a074fd69f8a280881ade1a850863c04e2eadb76db9ddd8371f7badcb6e08141",
+      "checkedAt": "2026-12-04T13:24:04.775Z",
+      "reproduced": true,
+      "tests": "tests/standard2606-effects.test.mjs",
+      "ruling": "よくある質問 Q《マテン龍樹》がバトルに勝った時、自分のマナゾーンにある《悠久を統べる者 フォーエバー・プリンセス》はどうなりますか？ Aその場合、《悠久を統べる者 フォーエバー・プリンセス》は山札に加えてシャッフルされ、他のカードは入れ替わります。 これらは全て、同時に行います。 （総合ルール 400.7） "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/33595/",
+      "sha256": "99a782aab4e1531d2723fade922f35126b457325af0c3f05444e614b606cbabd",
+      "checkedAt": "2026-12-04T13:24:04.775Z",
+      "reproduced": true,
+      "tests": "tests/standard2606-effects.test.mjs",
+      "ruling": "よくある質問 Q《マテン龍樹》の「このクリーチャーがバトルに勝った時」の能力は、自分の墓地かマナゾーンのどちらかが0枚だった場合、どうなりますか？ Aその場合でも入れ替えは実行されます。例えば、墓地のカードが0枚、マナゾーンのカードが8枚だった場合、それらが入れ替わり、墓地のカードが8枚、マナゾーンのカードが0枚になります。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40182/",
+      "sha256": "5939d7ba1ab576002fa7064693f9252e3c225e61804ef231a4c351425270a149",
+      "checkedAt": "2026-12-04T13:33:50.864Z",
+      "reproduced": true,
+      "tests": "tests/standard2606-effects.test.mjs",
+      "ruling": "よくある質問 Q相手の《封鎖の誓い 玄渦》がバトルゾーンにいる時に、自分の墓地にある《大樹王 ギガンディダノス》の「フシギバース」を使用できますか？ 類似例：《若き大長老 アプル》 Aはい、その状況でも「フシギバース」を使用できます。「特定のゾーンからカードが離れない」という効果がある状況でも、そのゾーンからクリーチャーを召喚することはできます。使用した場合、バトルゾーンにいる自分のクリーチャー１体をタップしてマナゾーンに置き、コストを支払いますが、《大樹王 ギガンディダノス》は《封鎖の誓い 玄渦》の能力によりバトルゾーンに出ません。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmd34-003",
+      "name": "超DX ブリキンジェット",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "e86b3395aabb9806d17e087e1650c28fb112c5a76c50f7dec1e0126ef7aacb8d"
+    },
+    {
+      "id": "dmd34-008",
+      "name": "運命の新星 クシカーツ",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "a96be07039cd5a46c7770f82d7187f1dee09d59dc63f4b655d514821a4fcda6f"
+    },
+    {
+      "id": "dmd34-004",
+      "name": "ドギラゴン・チャンス",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "298742385f025d7e05ab5750857366c7b0905dcf5ad1c1892bf50195eebc5176"
+    },
+    {
+      "id": "dmd34-001",
+      "name": "宿命のドギラゴン銀刃",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "78816de8d43e41e4864311771bc446df01d34a507f52e94c0e83fbdf5fecca3e"
+    },
+    {
+      "id": "dmd35-006",
+      "name": "轟烈X ベガスダラー",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "31ba5e483fa32d2084d165ae5a45123e90e13a727083b7f7296c8a35bf6910ec"
+    },
+    {
+      "id": "dmd35-005",
+      "name": "ドキンダム・チャンス",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "4771edceffa4f44c9fa5b2417cec6b79e53384c40635a90eebf615b0ca293323"
+    },
+    {
+      "id": "dmd35-003",
+      "name": "轟獣X ゲリランチャー",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "19cfbfc931dfb966070178441cf1014304791465347b8add604d0c0c98399608"
+    },
+    {
+      "id": "dmd35-002",
+      "name": "ドキンダムBLACK",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "cd675cbc30c8f70ed562d7095daca9e8fa231a3c972713704890a209d4baeb85"
+    },
+    {
+      "id": "dm22rp1-024",
+      "name": "２番ウッドのタイガーくん",
+      "reason": "All-zone mandatory mana-destination replacement except own hand; battle-only stay would be partial. Official full text and QA42145 checked; preserve for shared all-zone movement work.",
+      "research": "tmp/duema-target-10000/research-dm23rp4-S04.json"
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm22rp1-024 ２番ウッドのタイガーくん",
+      "dmrp14-040 ドラグ変怪",
+      "dm24rp4-026 「双斬」の鬼 ウコン大丸＆サコン大丸"
+    ],
+    "rulingScope": "Complete official one-print DarkNature6/8000 GiantDragon/FushigiKingdom, MachFighter/W2; optional entire5 top mill on actual entry; optional all own grave and all own mana exchange on each battle win, including empty zones33595 and simultaneous independent ForeverPrincess replacement33617. Native mana default phase and per-card SpaceCharge after swap33618, existing Fushigibirth10 with DarkNature and native minimum2/payment/base. Full physical IDs and earlier card data/saveformats retained; no partial all-origin Tiger or Drag implementation counted. New shared swap reuses existing deferred simultaneous zone arrivals; no external publication.",
+    "focusedRun": "focused-2606-final",
+    "relatedRun": "related-2606-targeted",
+    "relatedEvidenceRuns": [
+      "related-2606-targeted"
+    ],
+    "additionalRuns": [
+      "focused-2606-coverage"
+    ],
+    "resolvedAttempts": "Initial fixtures wrongly assumed deck60 instead of30, skipped the native noBlock decision, attacked untapped targets with a mature MachFighter, referenced mutable zone arrays after exchange, guessed a base cost, and expected Apul to forbid Fushigibirth attempts contrary to officialQA40182. Corrected fixtures to native decisions/copied original piles/actual12-cost base. SpaceCharge singleton auto-resolves when no target, so count actual new effectSerial; multi-effect order is serialized. Final literal33618 uses actual array-valued native choice, not JavaScript array identity. No previous card definition or native Fushigibirth rule changed.",
+    "interruptedUnneededRegression": {
+      "run": "related-2606",
+      "status": "stopped-owned-current-run-at166.259s",
+      "reason": "Full402 CPU matchup group exceeded actual new private-swap scope. Only own freshly launched PGID26912 killed after exact ps confirmation, prior processes untouched. Not a functional test failure; do not rerun unchanged long CPU group.35 named existing swap/Forever cases completed before interruption, remaining aggregate unconfirmed and not counted. Replaced only needed Fushi/SC cases with selected bounded run."
+    },
+    "distinctFocusedTests": 48,
+    "distinctRelatedTests": 68,
+    "allOriginalAbilitiesVerified": true
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-04T13:24:04.775Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmrp14-s10": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "id": "dmex16-076",
+      "name": "超神羅ギュンター・ペガサス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47923/",
+      "reason": "Existing g25DeployBatch suppresses Smax cleanup until all chosen creatures enter. Bounded diagnostic existing test explicitly confirmed two CRYMAX plus later creature arrive before Smax keep choice, contrary to official immediate interruption. This is not a normative passing regression; K9 uses no batch guard and its immediate interruption passed both seats. Requires separately scoped shared simultaneous-deployment fix; not silently resolved.",
+      "evidence": "tmp/duema-target-10000/diagnostic-2572-legacy-smax.log",
+      "tests": "tests/kenji-interactions.test.mjs:8",
+      "status": "reproduced-existing-rule-discrepancy"
+    },
+    {
+      "id": "dmr06-008",
+      "name": "トゥルー・ヘブンズ",
+      "status": "existing-baseline-owner-destination-failure-recorded",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr06-008",
+      "reason": "Its unchanged Target/Select definitions omit toOwnerShields for printed owner-destination text. A stolen physical card controlled by1 butowned0 goes to1 shields, expected0. Reproduced in both baseline0.604.20/b0b3c879 and currentengine; independent of newDydanos implementation. Keep this registered-card followup visible; do not claim it resolved.",
+      "evidence": {
+        "checkedAt": "2026-12-04T09:16:13.254Z",
+        "id": "dmr06-008",
+        "name": "トゥルー・ヘブンズ",
+        "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr06-008",
+        "printedText": "S・トリガー\nバトルゾーンにある相手の進化ではないクリーチャーを１体選ぶ。バトルゾーンに自分のエンジェル・コマンドが５体以上あれば、バトルゾーンにある相手の進化ではないクリーチャーをかわりに３体まで選ぶ。相手はその選ばれたクリーチャーを新しいシールドとして持ち主のシールドゾーンに裏向きにして加える。",
+        "unchangedDefinition": true,
+        "baselineEngineSha256": "d5b814dcdeb0fafacb36a7b20ae7472fada087c4711bbf630fe5cb4a5dc144b1",
+        "cases": [
+          {
+            "engine": "0.604.21",
+            "baseline": null,
+            "physicalOwner": 0,
+            "formerController": 1,
+            "expectedShieldOwner": 0,
+            "actualShieldOwner": 1,
+            "physicalUid": "complete-170"
+          },
+          {
+            "engine": "0.604.20",
+            "baseline": "b0b3c879029f6cd03a4b1124e18ac8ae7806a218",
+            "physicalOwner": 0,
+            "formerController": 1,
+            "expectedShieldOwner": 0,
+            "actualShieldOwner": 1,
+            "physicalUid": "complete-341"
+          }
+        ],
+        "note": "Read-only diagnostic, no effecttest passcount. Reproducible on the last verified baselineengine and currentengine with the unchanged registered card definition. Baselineengine loaded with absolute imports to currentdependencies; current six-rules change is additive battlegrave2595 unused by this case. ExactTarget shield move stillroutes tocontroller, contrary to printed owner destination. Keep registered-card followup; no card deletion, ID change, source mutation or publication."
+      }
+    },
+    {
+      "id": "dm23rp2-018",
+      "name": "冥逝邪夢",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43351/",
+      "status": "reproduced-existing-baseline-entry-rule-suppression",
+      "reason": "QA43351 says command entry fromMeisei removesonefireseal asSBA even though itsCIP triggers aresuppressed. Existing Meisei1991 uses g1684IgnoreEntry, whichnowalso suppressescommandSBA toserveQA47927 for fullentry-rule-ignoringK9/Heavens. Bothseats expect5 remainingseals butactual6. Samefail reproducedon clean f8d76a5188bc67235404a18405cb6bd40e7a3593 oldengine/extended/six/armored/carddata. No newNightmare flags executed. Do notcount these2 aspassed orchangeolder cardID/data; needsseparatelyscoped trigger-only vsall-entry-rule distinction.",
+      "relatedSource": "https://dm.takaratomy.co.jp/rule/qa/47927/",
+      "evidence": {
+        "name": "diagnostic-2598-baseline-seal",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=spec",
+          "--test-name-pattern=literalQA43351",
+          "tmp/duema-target-10000/baseline2598/standard1991-effects.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 0.862,
+        "log": "tmp/duema-target-10000/diagnostic-2598-baseline-seal.log",
+        "logSha256": "e2f23cfb463681d5050d99ea103498543cb5fb62d7c120a6d6f091d791004b08",
+        "sourceSha256": {
+          "engine.js": "3a3bab09ea963dbaa99475ae6e3f057776e7c998487c763d0ee8161088ac0a17",
+          "extended-rules.js": "9895b5a42ffcc26f7d6ab988425c3cb5481225231baa93a585ca9bea96f51c24",
+          "six-photo-rules.js": "82a681e7f48d24bd4a4648a2e058ea83937939288c4a764305a39ebea2e5b0f9",
+          "armored-rules.js": "360b932f4c4187bd02d6f2c362fa54637e7e324be195ab08384cff40f5b436d9",
+          "cards.json": "7cd900dca0b2819b0e61d3f877bf4347d700bf465d1c57546112ea858923aae1"
+        }
+      },
+      "tests": "tests/standard1991-effects.test.mjs:16",
+      "currentEvidence": "tmp/duema-target-10000/related-2598-selection.log",
+      "officialEvidence": [
+        {
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43351/",
+          "file": "tmp/duema-target-10000/research/qa-43351.html",
+          "sha256": "bf03e640c31f6a6cf3a2651a6c7f12626bdfab17187faaa0ea201051f87860e3"
+        },
+        {
+          "source": "https://dm.takaratomy.co.jp/rule/qa/47927/",
+          "file": "tmp/duema-target-10000/research/qa-47927.html",
+          "sha256": "e119b9c7e3265c6b76af33ce7f0137dbfe758150ab633e4046815d260065710a"
+        }
+      ]
+    }
+  ],
+  "incompleteVerification": []
+}

@@ -199385,5 +199385,49 @@
         }
       }
     }
+  },
+  "dmrp14-s10": {
+    "phase": 2606,
+    "faces": [
+      {
+        "name": "マテン龍樹",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/自然",
+        "civilizations": [
+          "闇",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "マッハファイター\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から５枚を墓地に置いてもよい。\nこのクリーチャーがバトルに勝った時、自分の墓地にあるカードすべてと、自分のマナゾーンにあるカードすべてを入れ替えてもよい。\nフシギバース [dn10]（自分のクリーチャーを１体タップしてマナゾーンに置き、[dn10]からそのクリーチャーのコストを引いた数のコストを支払って、このクリーチャーを自分の墓地から召喚してもよい。ただし、コストは[dn02]より少なくならない）",
+        "race": "ジャイアント・ドラゴン/不死樹王国",
+        "powerText": "8000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "machFighter": true,
+      "breaker": 2,
+      "fushigibirth": 10,
+      "fushiMin": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 5,
+          "optional": true
+        }
+      ],
+      "g189BattleWin": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "ManaGraveSwap2606"
+            }
+          ]
+        }
+      ]
+    }
   }
 }
