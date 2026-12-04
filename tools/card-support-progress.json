@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-04",
   "catalogueNames": 11845,
-  "supportedNames": 11702,
-  "pendingNames": 143,
-  "phase": 2640,
+  "supportedNames": 11703,
+  "pendingNames": 142,
+  "phase": 2641,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -115,7 +115,7 @@
     "D2フィールド": 1,
     "スター進化クリーチャー": 6,
     "サイキック・クリーチャー": 11,
-    "NEOクリーチャー": 4,
+    "NEOクリーチャー": 3,
     "ドラグハート・フォートレス": 2,
     "タマシード": 1,
     "禁断クリーチャー": 1,
@@ -129,7 +129,7 @@
     "ドラグハート・ウエポン": 2
   },
   "reasons": {
-    "未対応の能力文": 103,
+    "未対応の能力文": 102,
     "複数面・特殊カードタイプまたは情報不足": 36,
     "未対応のD2フィールド能力": 1,
     "コスト・文明の個別処理が必要": 2,
@@ -854406,16 +854406,1675 @@
       ],
       "verifiedCodeCommit": "f48a7ba27595b7d79c479ffea611ebb4567d0ffc",
       "localCommit": "f48a7ba27595b7d79c479ffea611ebb4567d0ffc"
+    },
+    {
+      "phase": 2641,
+      "checkedAt": "2026-12-04T23:17:15.448Z",
+      "baseline": "057e7dc47c36df5f24e331e784b6fc744a803f2e",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11702,
+      "currentNames": 11703,
+      "remainingNames": 146,
+      "added": [
+        {
+          "id": "dmex15-b007",
+          "name": "革命の絆"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2641,
+        "baseline": "057e7dc47c36df5f24e331e784b6fc744a803f2e",
+        "originalDefinitionsUnchanged": 11702,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11703,
+        "uniqueIds": 11703,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11702,
+        "existingImageReferenceRowsUnchanged": 15886,
+        "officialPrintsReviewed": 9,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2641": {
+          "name": "official-2641",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2641.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.99,
+          "log": "tmp/duema-target-10000/official-2641.log",
+          "passed": 0,
+          "logSha256": "2adf640a74028d788134296807f432536b3516581669312ce410a0d31ca81425"
+        },
+        "focused-2641-verified": {
+          "name": "focused-2641-verified",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard2641-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.604,
+          "log": "tmp/duema-target-10000/focused-2641-verified.log",
+          "passed": 57,
+          "logSha256": "f8c3c18e393a2a6fb407064ee928f96c52fbef71a21d64add97df0164eb7f8f4"
+        },
+        "related-2641": {
+          "name": "related-2641",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard2142-effects.test.mjs",
+            "tests/standard2146-effects.test.mjs",
+            "tests/standard2104-effects.test.mjs",
+            "tests/standard2033-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 12.998,
+          "log": "tmp/duema-target-10000/related-2641.log",
+          "passed": 220,
+          "logSha256": "f78c44d933e00f75af4a4c0e497154b51f187e12c0f952a24e82b9e3d4716b54"
+        },
+        "check-2641": {
+          "name": "check-2641",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.272,
+          "log": "tmp/duema-target-10000/check-2641.log",
+          "passed": 0,
+          "logSha256": "820e04ef2c6afd0eb4635ffea9f6976055f07ae5d714cefff9a60a9694c84056"
+        },
+        "audit-2641": {
+          "name": "audit-2641",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.435,
+          "log": "tmp/duema-target-10000/audit-2641.log",
+          "passed": 0,
+          "logSha256": "31ba0c5d254b6fd79150529f5be6bdc700bbb1f9d2e2ff3620b7b1099b1307d4"
+        },
+        "invariants-2641": {
+          "name": "invariants-2641",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2641"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.908,
+          "log": "tmp/duema-target-10000/invariants-2641.log",
+          "passed": 0,
+          "logSha256": "143ed3c383be2f4a6b20ecff109589d4c9cd16b5b40190afc3d12c2edac55b64"
+        },
+        "revo-2641-rulings": {
+          "name": "revo-2641-rulings",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/revo2641-rulings.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.803,
+          "log": "tmp/duema-target-10000/revo-2641-rulings.log",
+          "passed": 0,
+          "logSha256": "841ee7d7a6e802d33a51d991097648da83c9e6866593bfef6c0cfb9bd2fc7872"
+        }
+      },
+      "totalTestsPassed": 277,
+      "manifest": "tools/support-phase-2641.json",
+      "supported": 11703,
+      "pending": 142,
+      "engineVersion": "0.604.69",
+      "held": [
+        {
+          "id": "dm12-005",
+          "reason": "Full original image/text/35224 checked. Existing top-only reconstruction retains one creature; mandatory SoulPhoenix splits every former physical base with nested evolution reconstruction and attack/tap/granted state. Not registered partially."
+        },
+        {
+          "id": "dmex17-037",
+          "reason": "Full original image and40417-40421 related questions found. OMG shuffle-one and exact paid-under native casting are possible, but asymmetric own-left link permission to old named R/C, existing named linked groups and generic central/right God needs complete topology/provenance, not treating it as original M index0. Not registered partially."
+        }
+      ],
+      "nextCandidates": [
+        "dm24rp4-S06",
+        "dm24bd6-001",
+        "dm26rp3-004"
+      ],
+      "verificationScope": "Nine exact official full print images, original cost7 LF8000 blocker/W2 and optional NEO; latest print noncreature physical-card destroy wording retained as native semantics. Native existing Revolution0 handles actual Light OR Fire non-evolution top, failures/decline/entry replacement/source serial, under entry before base CIP, allowed existing original print aliases and Memo-copy47912. Native physical noncreature any owner/top/under/seal optional attack destroy, preserved IDs/AES/online.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2641-initial",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard2641-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.639,
+          "log": "tmp/duema-target-10000/focused-2641-initial.log",
+          "reason": "Initial8 test-fixture issues: six assertions referenced pre-AES object rather than restored battlefield instance; two RX cases discarded their only Arcadias before evolve choice. Corrected live object lookup and explicitly paid actual junk hand card. No runtime failure retained."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 277,
+      "successfulEffectTestExecutions": 277,
+      "testCountInterpretation": "57 distinct focused and220 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2641,
+        "distinctPassed": 57,
+        "inputs": [
+          {
+            "name": "focused-2641-verified",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "tests/standard2641-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 5.604,
+            "log": "tmp/duema-target-10000/focused-2641-verified.log",
+            "logSha256": "f8c3c18e393a2a6fb407064ee928f96c52fbef71a21d64add97df0164eb7f8f4",
+            "passedCases": [
+              "phase2641 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2641 all9 official full image hashes, original LF7 8000 NEO blocker WB2 and exact1 name",
+              "phase2641 original IDs and9 print aliases preserve40-card deck and80 physical cards",
+              "phase2641 actual paid7 optional NEO only Light or Fire creature base 0,",
+              "phase2641 actual paid7 optional NEO only Light or Fire creature base 0,dm01-008",
+              "phase2641 actual paid7 optional NEO only Light or Fire creature base 0,dm01-097",
+              "phase2641 actual paid7 optional NEO only Light or Fire creature base 0,dm01-083",
+              "phase2641 native Revolution0 accepts either Light OR Fire actual non-evolution top with no mana 0,dm01-008",
+              "phase2641 native Revolution0 accepts either Light OR Fire actual non-evolution top with no mana 0,dm01-097",
+              "phase2641 native Revolution0 accepts either Light OR Fire actual non-evolution top with no mana 0,dm24rp3-010",
+              "phase2641 native Revolution0 rejects wrong color spell and evolution without losing top 0,dm01-083",
+              "phase2641 native Revolution0 rejects wrong color spell and evolution without losing top 0,dm01-108",
+              "phase2641 native Revolution0 rejects wrong color spell and evolution without losing top 0,dm01-027",
+              "phase2641 native Revolution0 rejects wrong color spell and evolution without losing top 0,dm04-001",
+              "phase2641 decline leaves physical top hidden and source in hand 0",
+              "phase2641 requires player attack with zero shields, not ordinary creature attack 0,false",
+              "phase2641 requires player attack with zero shields, not ordinary creature attack 0,true",
+              "phase2641 actual entry prohibition replaces revealed base and prevents NEO attachment 0,dmrp17-025",
+              "phase2641 actual entry prohibition replaces revealed base and prevents NEO attachment 0,dm22ex2-047",
+              "phase2641 attack chooses any one physical noncreature card including own buried or seal 0,seed",
+              "phase2641 attack chooses any one physical noncreature card including own buried or seal 0,field",
+              "phase2641 attack chooses any one physical noncreature card including own buried or seal 0,gear",
+              "phase2641 attack chooses any one physical noncreature card including own buried or seal 0,under",
+              "phase2641 attack chooses any one physical noncreature card including own buried or seal 0,seal",
+              "phase2641 attack chooses any one physical noncreature card including own buried or seal 0,own",
+              "phase2641 attack noncreature optional decline preserves both players field 0",
+              "phase2641 ignored attacker does not enqueue card destruction 0",
+              "phase2641 literal47912 Memotta copies NEO definition without permission to attach a base 0",
+              "phase2641 literal40365 RX entry waits until Bond is above it then can evolve to Arcadias 0",
+              "phase2641 encrypted real account service Revolution0 two-color entry preserves physical cards 0",
+              "phase2641 actual paid7 optional NEO only Light or Fire creature base 1,",
+              "phase2641 actual paid7 optional NEO only Light or Fire creature base 1,dm01-008",
+              "phase2641 actual paid7 optional NEO only Light or Fire creature base 1,dm01-097",
+              "phase2641 actual paid7 optional NEO only Light or Fire creature base 1,dm01-083",
+              "phase2641 native Revolution0 accepts either Light OR Fire actual non-evolution top with no mana 1,dm01-008",
+              "phase2641 native Revolution0 accepts either Light OR Fire actual non-evolution top with no mana 1,dm01-097",
+              "phase2641 native Revolution0 accepts either Light OR Fire actual non-evolution top with no mana 1,dm24rp3-010",
+              "phase2641 native Revolution0 rejects wrong color spell and evolution without losing top 1,dm01-083",
+              "phase2641 native Revolution0 rejects wrong color spell and evolution without losing top 1,dm01-108",
+              "phase2641 native Revolution0 rejects wrong color spell and evolution without losing top 1,dm01-027",
+              "phase2641 native Revolution0 rejects wrong color spell and evolution without losing top 1,dm04-001",
+              "phase2641 decline leaves physical top hidden and source in hand 1",
+              "phase2641 requires player attack with zero shields, not ordinary creature attack 1,false",
+              "phase2641 requires player attack with zero shields, not ordinary creature attack 1,true",
+              "phase2641 actual entry prohibition replaces revealed base and prevents NEO attachment 1,dmrp17-025",
+              "phase2641 actual entry prohibition replaces revealed base and prevents NEO attachment 1,dm22ex2-047",
+              "phase2641 attack chooses any one physical noncreature card including own buried or seal 1,seed",
+              "phase2641 attack chooses any one physical noncreature card including own buried or seal 1,field",
+              "phase2641 attack chooses any one physical noncreature card including own buried or seal 1,gear",
+              "phase2641 attack chooses any one physical noncreature card including own buried or seal 1,under",
+              "phase2641 attack chooses any one physical noncreature card including own buried or seal 1,seal",
+              "phase2641 attack chooses any one physical noncreature card including own buried or seal 1,own",
+              "phase2641 attack noncreature optional decline preserves both players field 1",
+              "phase2641 ignored attacker does not enqueue card destruction 1",
+              "phase2641 literal47912 Memotta copies NEO definition without permission to attach a base 1",
+              "phase2641 literal40365 RX entry waits until Bond is above it then can evolve to Arcadias 1",
+              "phase2641 encrypted real account service Revolution0 two-color entry preserves physical cards 1"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2641 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2641 all9 official full image hashes, original LF7 8000 NEO blocker WB2 and exact1 name",
+            "passed": true
+          },
+          {
+            "name": "phase2641 original IDs and9 print aliases preserve40-card deck and80 physical cards",
+            "passed": true
+          },
+          {
+            "name": "phase2641 actual paid7 optional NEO only Light or Fire creature base 0,",
+            "passed": true
+          },
+          {
+            "name": "phase2641 actual paid7 optional NEO only Light or Fire creature base 0,dm01-008",
+            "passed": true
+          },
+          {
+            "name": "phase2641 actual paid7 optional NEO only Light or Fire creature base 0,dm01-097",
+            "passed": true
+          },
+          {
+            "name": "phase2641 actual paid7 optional NEO only Light or Fire creature base 0,dm01-083",
+            "passed": true
+          },
+          {
+            "name": "phase2641 native Revolution0 accepts either Light OR Fire actual non-evolution top with no mana 0,dm01-008",
+            "passed": true
+          },
+          {
+            "name": "phase2641 native Revolution0 accepts either Light OR Fire actual non-evolution top with no mana 0,dm01-097",
+            "passed": true
+          },
+          {
+            "name": "phase2641 native Revolution0 accepts either Light OR Fire actual non-evolution top with no mana 0,dm24rp3-010",
+            "passed": true
+          },
+          {
+            "name": "phase2641 native Revolution0 rejects wrong color spell and evolution without losing top 0,dm01-083",
+            "passed": true
+          },
+          {
+            "name": "phase2641 native Revolution0 rejects wrong color spell and evolution without losing top 0,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "phase2641 native Revolution0 rejects wrong color spell and evolution without losing top 0,dm01-027",
+            "passed": true
+          },
+          {
+            "name": "phase2641 native Revolution0 rejects wrong color spell and evolution without losing top 0,dm04-001",
+            "passed": true
+          },
+          {
+            "name": "phase2641 decline leaves physical top hidden and source in hand 0",
+            "passed": true
+          },
+          {
+            "name": "phase2641 requires player attack with zero shields, not ordinary creature attack 0,false",
+            "passed": true
+          },
+          {
+            "name": "phase2641 requires player attack with zero shields, not ordinary creature attack 0,true",
+            "passed": true
+          },
+          {
+            "name": "phase2641 actual entry prohibition replaces revealed base and prevents NEO attachment 0,dmrp17-025",
+            "passed": true
+          },
+          {
+            "name": "phase2641 actual entry prohibition replaces revealed base and prevents NEO attachment 0,dm22ex2-047",
+            "passed": true
+          },
+          {
+            "name": "phase2641 attack chooses any one physical noncreature card including own buried or seal 0,seed",
+            "passed": true
+          },
+          {
+            "name": "phase2641 attack chooses any one physical noncreature card including own buried or seal 0,field",
+            "passed": true
+          },
+          {
+            "name": "phase2641 attack chooses any one physical noncreature card including own buried or seal 0,gear",
+            "passed": true
+          },
+          {
+            "name": "phase2641 attack chooses any one physical noncreature card including own buried or seal 0,under",
+            "passed": true
+          },
+          {
+            "name": "phase2641 attack chooses any one physical noncreature card including own buried or seal 0,seal",
+            "passed": true
+          },
+          {
+            "name": "phase2641 attack chooses any one physical noncreature card including own buried or seal 0,own",
+            "passed": true
+          },
+          {
+            "name": "phase2641 attack noncreature optional decline preserves both players field 0",
+            "passed": true
+          },
+          {
+            "name": "phase2641 ignored attacker does not enqueue card destruction 0",
+            "passed": true
+          },
+          {
+            "name": "phase2641 literal47912 Memotta copies NEO definition without permission to attach a base 0",
+            "passed": true
+          },
+          {
+            "name": "phase2641 literal40365 RX entry waits until Bond is above it then can evolve to Arcadias 0",
+            "passed": true
+          },
+          {
+            "name": "phase2641 encrypted real account service Revolution0 two-color entry preserves physical cards 0",
+            "passed": true
+          },
+          {
+            "name": "phase2641 actual paid7 optional NEO only Light or Fire creature base 1,",
+            "passed": true
+          },
+          {
+            "name": "phase2641 actual paid7 optional NEO only Light or Fire creature base 1,dm01-008",
+            "passed": true
+          },
+          {
+            "name": "phase2641 actual paid7 optional NEO only Light or Fire creature base 1,dm01-097",
+            "passed": true
+          },
+          {
+            "name": "phase2641 actual paid7 optional NEO only Light or Fire creature base 1,dm01-083",
+            "passed": true
+          },
+          {
+            "name": "phase2641 native Revolution0 accepts either Light OR Fire actual non-evolution top with no mana 1,dm01-008",
+            "passed": true
+          },
+          {
+            "name": "phase2641 native Revolution0 accepts either Light OR Fire actual non-evolution top with no mana 1,dm01-097",
+            "passed": true
+          },
+          {
+            "name": "phase2641 native Revolution0 accepts either Light OR Fire actual non-evolution top with no mana 1,dm24rp3-010",
+            "passed": true
+          },
+          {
+            "name": "phase2641 native Revolution0 rejects wrong color spell and evolution without losing top 1,dm01-083",
+            "passed": true
+          },
+          {
+            "name": "phase2641 native Revolution0 rejects wrong color spell and evolution without losing top 1,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "phase2641 native Revolution0 rejects wrong color spell and evolution without losing top 1,dm01-027",
+            "passed": true
+          },
+          {
+            "name": "phase2641 native Revolution0 rejects wrong color spell and evolution without losing top 1,dm04-001",
+            "passed": true
+          },
+          {
+            "name": "phase2641 decline leaves physical top hidden and source in hand 1",
+            "passed": true
+          },
+          {
+            "name": "phase2641 requires player attack with zero shields, not ordinary creature attack 1,false",
+            "passed": true
+          },
+          {
+            "name": "phase2641 requires player attack with zero shields, not ordinary creature attack 1,true",
+            "passed": true
+          },
+          {
+            "name": "phase2641 actual entry prohibition replaces revealed base and prevents NEO attachment 1,dmrp17-025",
+            "passed": true
+          },
+          {
+            "name": "phase2641 actual entry prohibition replaces revealed base and prevents NEO attachment 1,dm22ex2-047",
+            "passed": true
+          },
+          {
+            "name": "phase2641 attack chooses any one physical noncreature card including own buried or seal 1,seed",
+            "passed": true
+          },
+          {
+            "name": "phase2641 attack chooses any one physical noncreature card including own buried or seal 1,field",
+            "passed": true
+          },
+          {
+            "name": "phase2641 attack chooses any one physical noncreature card including own buried or seal 1,gear",
+            "passed": true
+          },
+          {
+            "name": "phase2641 attack chooses any one physical noncreature card including own buried or seal 1,under",
+            "passed": true
+          },
+          {
+            "name": "phase2641 attack chooses any one physical noncreature card including own buried or seal 1,seal",
+            "passed": true
+          },
+          {
+            "name": "phase2641 attack chooses any one physical noncreature card including own buried or seal 1,own",
+            "passed": true
+          },
+          {
+            "name": "phase2641 attack noncreature optional decline preserves both players field 1",
+            "passed": true
+          },
+          {
+            "name": "phase2641 ignored attacker does not enqueue card destruction 1",
+            "passed": true
+          },
+          {
+            "name": "phase2641 literal47912 Memotta copies NEO definition without permission to attach a base 1",
+            "passed": true
+          },
+          {
+            "name": "phase2641 literal40365 RX entry waits until Bond is above it then can evolve to Arcadias 1",
+            "passed": true
+          },
+          {
+            "name": "phase2641 encrypted real account service Revolution0 two-color entry preserves physical cards 1",
+            "passed": true
+          }
+        ],
+        "testSourceSha256": "3d6e0177b22ddc9c9733407e254b0123a96413da9a33fc2397d49a227a24c0b6",
+        "scope": "Nine official images and exact aliases; native paid7 optional NEO, blocker/W2, both Light and Fire native Revolution0, failures/decline, no payment, entry locks, before-CIP evolution40365 actual RX/Arcadias, Memo copy47912, all physical noncreature targets including own/under/seal optional attack, ignore, AES and real service"
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11703,
+        "addedNames": 227,
+        "remaining": 146,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2641,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 348,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      },
+      "relatedCoverageEvidence": {
+        "phase": 2641,
+        "distinctPassed": 220,
+        "inputs": [
+          {
+            "name": "related-2641",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "tests/standard2142-effects.test.mjs",
+              "tests/standard2146-effects.test.mjs",
+              "tests/standard2104-effects.test.mjs",
+              "tests/standard2033-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 12.998,
+            "log": "tmp/duema-target-10000/related-2641.log",
+            "logSha256": "f78c44d933e00f75af4a4c0e497154b51f187e12c0f952a24e82b9e3d4716b54",
+            "passedCases": [
+              "phase2033 full official faces, stats, images, restrictions and original/reprint IDs",
+              "PHOENIX mandatoryTWOphysicalOWNcards thenONLYselectedFIREnonEVO revive UID 0",
+              "PHOENIX mandatoryTWOphysicalOWNcards thenONLYselectedFIREnonEVO revive UID 1",
+              "PHOENIX literal37924+37925 sealIScard andFIREcreature afterGRAVE canREVIVE 0",
+              "PHOENIX literal37924+37925 sealIScard andFIREcreature afterGRAVE canREVIVE 1",
+              "PHOENIX buriedFIREcard+TOP sameEVO bothchosen beforeMOVE thenbaseREVIVE 0",
+              "PHOENIX buriedFIREcard+TOP sameEVO bothchosen beforeMOVE thenbaseREVIVE 1",
+              "PHOENIX noINVALIDrevive partialAVAILABILITY andreplacement 0,zero",
+              "PHOENIX noINVALIDrevive partialAVAILABILITY andreplacement 0,one",
+              "PHOENIX noINVALIDrevive partialAVAILABILITY andreplacement 0,evo",
+              "PHOENIX noINVALIDrevive partialAVAILABILITY andreplacement 0,water",
+              "PHOENIX noINVALIDrevive partialAVAILABILITY andreplacement 0,protected",
+              "PHOENIX noINVALIDrevive partialAVAILABILITY andreplacement 1,zero",
+              "PHOENIX noINVALIDrevive partialAVAILABILITY andreplacement 1,one",
+              "PHOENIX noINVALIDrevive partialAVAILABILITY andreplacement 1,evo",
+              "PHOENIX noINVALIDrevive partialAVAILABILITY andreplacement 1,water",
+              "PHOENIX noINVALIDrevive partialAVAILABILITY andreplacement 1,protected",
+              "SHARK chooseZERO orTWO OTHERphysicalcards BOTHowners thenreturnOWNERhands 0",
+              "SHARK chooseZERO orTWO OTHERphysicalcards BOTHowners thenreturnOWNERhands 1",
+              "SHARK returnsselectedEVOLUTIONtop+ONEbase only leavesTHIRDbase inBATTLE 0",
+              "SHARK returnsselectedEVOLUTIONtop+ONEbase only leavesTHIRDbase inBATTLE 1",
+              "SHARK spellnativeST allCURRENTenemyminus2000 noOWNchange expiresEND 0",
+              "SHARK spellnativeST allCURRENTenemyminus2000 noOWNchange expiresEND 1",
+              "INFER choosesTWO nonCREATUREphysicalANYowner TAPPEDmana mandatoryDRAW ownONLY 0",
+              "INFER choosesTWO nonCREATUREphysicalANYowner TAPPEDmana mandatoryDRAW ownONLY 1",
+              "INFER physicalSEAL andBURIEDseed areNONcreature TAPPED placements eachDRAW 0",
+              "INFER physicalSEAL andBURIEDseed areNONcreature TAPPED placements eachDRAW 1",
+              "INFER genericBATTLEtoOWNmana anyCARD eachPHYSICALdraw butnotOTHERorigins 0",
+              "INFER genericBATTLEtoOWNmana anyCARD eachPHYSICALdraw butnotOTHERorigins 1",
+              "INFER simultaneousSELF+OTHERactualcreature MANA watcherLKI drawsONLYother 0",
+              "INFER simultaneousSELF+OTHERactualcreature MANA watcherLKI drawsONLYother 1",
+              "INFER literal44664 actualDOLMAGGEDONX fourunspentCORES areCREATUREnotNONcreature 0",
+              "INFER literal44664 actualDOLMAGGEDONX fourunspentCORES areCREATUREnotNONcreature 1",
+              "SHARK realSHIELDTRIGGER spellFACE minus2000 killsattacker noMANA 0",
+              "SHARK realSHIELDTRIGGER spellFACE minus2000 killsattacker noMANA 1",
+              "SHARK actualBLOCKER andWtwo blockWIN thenownTWOshieldbreak 0",
+              "SHARK actualBLOCKER andWtwo blockWIN thenownTWOshieldbreak 1",
+              "PHOENIX nativeEXLIFEstay doesNOTreviveunmovedCARD otherFIREstillvalid 0",
+              "PHOENIX nativeEXLIFEstay doesNOTreviveunmovedCARD otherFIREstillvalid 1",
+              "INFER multipleWATCHERS eachphysicalOWNcard butnotSELF getsDRAW andnativeIGNORE stops 0",
+              "INFER multipleWATCHERS eachphysicalOWNcard butnotSELF getsDRAW andnativeIGNORE stops 1",
+              "nativeGENMU ignoresALLnewCOSTfive effects noPARTIALactivation 0,dmr23-017",
+              "nativeGENMU ignoresALLnewCOSTfive effects noPARTIALactivation 0,dmrp21-007",
+              "nativeGENMU ignoresALLnewCOSTfive effects noPARTIALactivation 1,dmr23-017",
+              "nativeGENMU ignoresALLnewCOSTfive effects noPARTIALactivation 1,dmrp21-007",
+              "ENCRYPTEDSERVICE actualPAIDentry fullPHYSICALselection allUIDs schema1 0,dmr23-017",
+              "ENCRYPTEDSERVICE actualPAIDentry fullPHYSICALselection allUIDs schema1 0,dmrp12-s04",
+              "ENCRYPTEDSERVICE actualPAIDentry fullPHYSICALselection allUIDs schema1 0,dmrp21-007",
+              "ENCRYPTEDSERVICE actualPAIDentry fullPHYSICALselection allUIDs schema1 1,dmr23-017",
+              "ENCRYPTEDSERVICE actualPAIDentry fullPHYSICALselection allUIDs schema1 1,dmrp12-s04",
+              "ENCRYPTEDSERVICE actualPAIDentry fullPHYSICALselection allUIDs schema1 1,dmrp21-007",
+              "PHOENIX nativeDEATHability onlyACTIVEtop notburied thenrevivedsamePHYSICAL 0,false",
+              "PHOENIX nativeDEATHability onlyACTIVEtop notburied thenrevivedsamePHYSICAL 0,true",
+              "PHOENIX nativeDEATHability onlyACTIVEtop notburied thenrevivedsamePHYSICAL 1,false",
+              "PHOENIX nativeDEATHability onlyACTIVEtop notburied thenrevivedsamePHYSICAL 1,true",
+              "SHARK ONEselected thenSTOP movesONE only andnativeWATERpowerunchanged 0",
+              "SHARK ONEselected thenSTOP movesONE only andnativeWATERpowerunchanged 1",
+              "INFER actualSHIELD GSTRIKE handarrival freezeATTACKforcurrentTURN 0",
+              "INFER actualSHIELD GSTRIKE handarrival freezeATTACKforcurrentTURN 1",
+              "phase2104 full official faces, stats, images, restrictions and original/reprint IDs",
+              "Onishurapaid8 CIPjudge VictoryORcost10 creature mandatoryONEhandPUT notSUMMON 0,VI",
+              "Onishurapaid8 CIPjudge VictoryORcost10 creature mandatoryONEhandPUT notSUMMON 0,TEN",
+              "Onishurapaid8 CIPjudge VictoryORcost10 creature mandatoryONEhandPUT notSUMMON 0,loss",
+              "Onishurapaid8 CIPjudge VictoryORcost10 creature mandatoryONEhandPUT notSUMMON 1,VI",
+              "Onishurapaid8 CIPjudge VictoryORcost10 creature mandatoryONEhandPUT notSUMMON 1,TEN",
+              "Onishurapaid8 CIPjudge VictoryORcost10 creature mandatoryONEhandPUT notSUMMON 1,loss",
+              "OnishuraANYLEAVE alsooneJudge andchooseSEARCH privateallVictoryORcost10 revealTHENshuffle 0,grave",
+              "OnishuraANYLEAVE alsooneJudge andchooseSEARCH privateallVictoryORcost10 revealTHENshuffle 0,hand",
+              "OnishuraANYLEAVE alsooneJudge andchooseSEARCH privateallVictoryORcost10 revealTHENshuffle 0,mana",
+              "OnishuraANYLEAVE alsooneJudge andchooseSEARCH privateallVictoryORcost10 revealTHENshuffle 0,deck",
+              "OnishuraANYLEAVE alsooneJudge andchooseSEARCH privateallVictoryORcost10 revealTHENshuffle 0,shields",
+              "OnishuraANYLEAVE alsooneJudge andchooseSEARCH privateallVictoryORcost10 revealTHENshuffle 1,grave",
+              "OnishuraANYLEAVE alsooneJudge andchooseSEARCH privateallVictoryORcost10 revealTHENshuffle 1,hand",
+              "OnishuraANYLEAVE alsooneJudge andchooseSEARCH privateallVictoryORcost10 revealTHENshuffle 1,mana",
+              "OnishuraANYLEAVE alsooneJudge andchooseSEARCH privateallVictoryORcost10 revealTHENshuffle 1,deck",
+              "OnishuraANYLEAVE alsooneJudge andchooseSEARCH privateallVictoryORcost10 revealTHENshuffle 1,shields",
+              "Onishurasourcedestruction inGenmu notignored cost8 queuedability survivesSOURCEgone 0",
+              "Onishurasourcedestruction inGenmu notignored cost8 queuedability survivesSOURCEgone 1",
+              "Literal39799 actualBoldogiRev0 putsOnishuraUNDER beforejudgeMODE selected laterandworks 0",
+              "Literal39799 actualBoldogiRev0 putsOnishuraUNDER beforejudgeMODE selected laterandworks 1",
+              "Literal36575 OreojudgeBLOCKERrotatesFIRST beforesearch thenonlyFIRSTblocker optionalPUT shuffleALL 0,false",
+              "Literal36575 OreojudgeBLOCKERrotatesFIRST beforesearch thenonlyFIRSTblocker optionalPUT shuffleALL 0,true",
+              "Literal36575 OreojudgeBLOCKERrotatesFIRST beforesearch thenonlyFIRSTblocker optionalPUT shuffleALL 1,false",
+              "Literal36575 OreojudgeBLOCKERrotatesFIRST beforesearch thenonlyFIRSTblocker optionalPUT shuffleALL 1,true",
+              "Literal36576 OreonoBLOCKER revealALLshuffle noDECKLOSS; optionaldecline andjudgeLOSS 0,decline",
+              "Literal36576 OreonoBLOCKER revealALLshuffle noDECKLOSS; optionaldecline andjudgeLOSS 0,none",
+              "Literal36576 OreonoBLOCKER revealALLshuffle noDECKLOSS; optionaldecline andjudgeLOSS 0,loss",
+              "Literal36576 OreonoBLOCKER revealALLshuffle noDECKLOSS; optionaldecline andjudgeLOSS 1,decline",
+              "Literal36576 OreonoBLOCKER revealALLshuffle noDECKLOSS; optionaldecline andjudgeLOSS 1,none",
+              "Literal36576 OreonoBLOCKER revealALLshuffle noDECKLOSS; optionaldecline andjudgeLOSS 1,loss",
+              "OreoactualBLOCKER8500W2 paid7 andblockedATTACK doesnotownattackJudge 0",
+              "OreoactualBLOCKER8500W2 paid7 andblockedATTACK doesnotownattackJudge 1",
+              "TramaruEVOLUTIONpaid5 threejudges evenAFTERloss EXACTwins freeNONevoHunter handSUMMON thresholds8or12 0,0",
+              "TramaruEVOLUTIONpaid5 threejudges evenAFTERloss EXACTwins freeNONevoHunter handSUMMON thresholds8or12 0,1",
+              "TramaruEVOLUTIONpaid5 threejudges evenAFTERloss EXACTwins freeNONevoHunter handSUMMON thresholds8or12 0,2",
+              "TramaruEVOLUTIONpaid5 threejudges evenAFTERloss EXACTwins freeNONevoHunter handSUMMON thresholds8or12 0,3",
+              "TramaruEVOLUTIONpaid5 threejudges evenAFTERloss EXACTwins freeNONevoHunter handSUMMON thresholds8or12 1,0",
+              "TramaruEVOLUTIONpaid5 threejudges evenAFTERloss EXACTwins freeNONevoHunter handSUMMON thresholds8or12 1,1",
+              "TramaruEVOLUTIONpaid5 threejudges evenAFTERloss EXACTwins freeNONevoHunter handSUMMON thresholds8or12 1,2",
+              "TramaruEVOLUTIONpaid5 threejudges evenAFTERloss EXACTwins freeNONevoHunter handSUMMON thresholds8or12 1,3",
+              "TramaruthreejudgesLOSSfirst thenTWOwins andNEOHunter canONLYnonEVOLUTION summon 0",
+              "TramaruthreejudgesLOSSfirst thenTWOwins andNEOHunter canONLYnonEVOLUTION summon 1",
+              "TramaruTwinjudge chooseFACEcost AESstoresWINandLOSScontinuations thenfinishesexact3 0",
+              "TramaruTwinjudge chooseFACEcost AESstoresWINandLOSScontinuations thenfinishesexact3 1",
+              "OnishuraemptySEARCH noeligiblecard stillshuffles; ignoredLEAVE hasNOjudge 0",
+              "OnishuraemptySEARCH noeligiblecard stillshuffles; ignoredLEAVE hasNOjudge 1",
+              "OreoQQX forbidsjudgeREVEAL correctLOSS thenNOlook; TramaruignoredNOjudge 0",
+              "OreoQQX forbidsjudgeREVEAL correctLOSS thenNOlook; TramaruignoredNOjudge 1",
+              "Encryptedservice tripleJudgeTwinface preservesonLose+onWin privatehand actions andUIDs 0",
+              "Encryptedservice tripleJudgeTwinface preservesonLose+onWin privatehand actions andUIDs 1",
+              "phase2142 full official faces, stats, images, restrictions and original/reprint IDs",
+              "Revolution0 native reveal and exact physical base; no summon or mana payment; saved continuation 0,dm26rp2-S006",
+              "Revolution0 native reveal and exact physical base; no summon or mana payment; saved continuation 0,dm25ex1-005",
+              "Revolution0 native reveal and exact physical base; no summon or mana payment; saved continuation 0,dmr20-l01",
+              "Revolution0 native reveal and exact physical base; no summon or mana payment; saved continuation 1,dm26rp2-S006",
+              "Revolution0 native reveal and exact physical base; no summon or mana payment; saved continuation 1,dm25ex1-005",
+              "Revolution0 native reveal and exact physical base; no summon or mana payment; saved continuation 1,dmr20-l01",
+              "Revolution0 decline preserves hidden top and own hand 0,dm26rp2-S006",
+              "Revolution0 decline preserves hidden top and own hand 0,dm25ex1-005",
+              "Revolution0 decline preserves hidden top and own hand 0,dmr20-l01",
+              "Revolution0 decline preserves hidden top and own hand 1,dm26rp2-S006",
+              "Revolution0 decline preserves hidden top and own hand 1,dm25ex1-005",
+              "Revolution0 decline preserves hidden top and own hand 1,dmr20-l01",
+              "Revolution0 wrong color, evolution and spell do not leave library 0,dm26rp2-S006,dm01-083",
+              "Revolution0 wrong color, evolution and spell do not leave library 0,dm26rp2-S006,dm26rp2-S006",
+              "Revolution0 wrong color, evolution and spell do not leave library 0,dm26rp2-S006,dm01-027",
+              "Revolution0 wrong color, evolution and spell do not leave library 0,dm25ex1-005,dm01-108",
+              "Revolution0 wrong color, evolution and spell do not leave library 0,dm25ex1-005,dm26rp2-003",
+              "Revolution0 wrong color, evolution and spell do not leave library 0,dm25ex1-005,dm01-027",
+              "Revolution0 wrong color, evolution and spell do not leave library 0,dmr20-l01,dm01-108",
+              "Revolution0 wrong color, evolution and spell do not leave library 0,dmr20-l01,dmr20-l01",
+              "Revolution0 wrong color, evolution and spell do not leave library 0,dmr20-l01,dm01-027",
+              "Revolution0 wrong color, evolution and spell do not leave library 1,dm26rp2-S006,dm01-083",
+              "Revolution0 wrong color, evolution and spell do not leave library 1,dm26rp2-S006,dm26rp2-S006",
+              "Revolution0 wrong color, evolution and spell do not leave library 1,dm26rp2-S006,dm01-027",
+              "Revolution0 wrong color, evolution and spell do not leave library 1,dm25ex1-005,dm01-108",
+              "Revolution0 wrong color, evolution and spell do not leave library 1,dm25ex1-005,dm26rp2-003",
+              "Revolution0 wrong color, evolution and spell do not leave library 1,dm25ex1-005,dm01-027",
+              "Revolution0 wrong color, evolution and spell do not leave library 1,dmr20-l01,dm01-108",
+              "Revolution0 wrong color, evolution and spell do not leave library 1,dmr20-l01,dmr20-l01",
+              "Revolution0 wrong color, evolution and spell do not leave library 1,dmr20-l01,dm01-027",
+              "Revolution0 cannot use on shield remaining or a creature attack 0,dm26rp2-S006",
+              "Revolution0 cannot use on shield remaining or a creature attack 0,dm25ex1-005",
+              "Revolution0 cannot use on shield remaining or a creature attack 0,dmr20-l01",
+              "Revolution0 cannot use on shield remaining or a creature attack 1,dm26rp2-S006",
+              "Revolution0 cannot use on shield remaining or a creature attack 1,dm25ex1-005",
+              "Revolution0 cannot use on shield remaining or a creature attack 1,dmr20-l01",
+              "Eternity paid Nature evolution and entry/attack mandatory owner mana displacement 0",
+              "Eternity paid Nature evolution and entry/attack mandatory owner mana displacement 1",
+              "Eternity whole opposing evolution leaves as all physical mana cards and preserves printed art 0",
+              "Eternity whole opposing evolution leaves as all physical mana cards and preserves printed art 1",
+              "Orochi paid normal or G-NEO summon requires only legal Water base and pays seven 0,false",
+              "Orochi paid normal or G-NEO summon requires only legal Water base and pays seven 0,true",
+              "Orochi paid normal or G-NEO summon requires only legal Water base and pays seven 1,false",
+              "Orochi paid normal or G-NEO summon requires only legal Water base and pays seven 1,true",
+              "Orochi G-NEO departure sends bases instead; normal body leaves next and cards conserved 0",
+              "Orochi G-NEO departure sends bases instead; normal body leaves next and cards conserved 1",
+              "QA46967 Orochi never cancels an already declared attack; its blocker can be declined 0",
+              "QA46967 Orochi never cancels an already declared attack; its blocker can be declined 1",
+              "Miradante paid Light evolution grants blocker and stops only opposing command races dynamically 0",
+              "Miradante paid Light evolution grants blocker and stops only opposing command races dynamically 1",
+              "Miradante command restriction and blocker expire at controller start 0",
+              "Miradante command restriction and blocker expire at controller start 1",
+              "Miradante command lock honors actual Redzone ignore-attack-locks exception 0",
+              "Miradante command lock honors actual Redzone ignore-attack-locks exception 1",
+              "QA42060 Miradante reveals actual Dran but cannot evolve over its non-creature seed body 0",
+              "QA42060 Miradante reveals actual Dran but cannot evolve over its non-creature seed body 1",
+              "Eternity revolution without summon gets Onikamas return ordering as base and top physical stack 0",
+              "Eternity revolution without summon gets Onikamas return ordering as base and top physical stack 1",
+              "Encrypted service preserves Revolution0 legal choices and both accounts public physical evolution 0,dm26rp2-S006",
+              "Encrypted service preserves Revolution0 legal choices and both accounts public physical evolution 0,dm25ex1-005",
+              "Encrypted service preserves Revolution0 legal choices and both accounts public physical evolution 0,dmr20-l01",
+              "Encrypted service preserves Revolution0 legal choices and both accounts public physical evolution 1,dm26rp2-S006",
+              "Encrypted service preserves Revolution0 legal choices and both accounts public physical evolution 1,dm25ex1-005",
+              "Encrypted service preserves Revolution0 legal choices and both accounts public physical evolution 1,dmr20-l01",
+              "Orochi stops only future fresh player attacks; creature attacks and old attackers remain legal 0",
+              "Orochi stops only future fresh player attacks; creature attacks and old attackers remain legal 1",
+              "Miradante resolved command effect persists after the source stack is destroyed 0",
+              "Miradante resolved command effect persists after the source stack is destroyed 1",
+              "Eternity respects a borrowed opposing creature physical owner when sending it to mana 0",
+              "Eternity respects a borrowed opposing creature physical owner when sending it to mana 1",
+              "phase2146 full official faces, stats, images, restrictions and original/reprint IDs",
+              "Light evolution printed4 entry and attack each add one hidden top shield 0",
+              "Light evolution printed4 entry and attack each add one hidden top shield 1",
+              "native Rev0 legal Light base, no payment, then entry shield before attack finishes 0false",
+              "native Rev0 legal Light base, no payment, then entry shield before attack finishes 0true",
+              "native Rev0 legal Light base, no payment, then entry shield before attack finishes 1false",
+              "native Rev0 legal Light base, no payment, then entry shield before attack finishes 1true",
+              "Rev0 wrong color, evolution or spell seed leaves hand unchanged 0dm01-083",
+              "Rev0 wrong color, evolution or spell seed leaves hand unchanged 0dm26rp2-002",
+              "Rev0 wrong color, evolution or spell seed leaves hand unchanged 0dm01-027",
+              "Rev0 wrong color, evolution or spell seed leaves hand unchanged 1dm01-083",
+              "Rev0 wrong color, evolution or spell seed leaves hand unchanged 1dm26rp2-002",
+              "Rev0 wrong color, evolution or spell seed leaves hand unchanged 1dm01-027",
+              "Bladerush optional break either side then independent optional attachment 00",
+              "Bladerush optional break either side then independent optional attachment 01",
+              "Bladerush optional break either side then independent optional attachment 0null",
+              "Bladerush optional break either side then independent optional attachment 11",
+              "Bladerush optional break either side then independent optional attachment 10",
+              "Bladerush optional break either side then independent optional attachment 1null",
+              "Twinhead selects any opposing element then defender chooses top or bottom before attachment 0,dm01-108,deckTop",
+              "Twinhead selects any opposing element then defender chooses top or bottom before attachment 0,dm01-108,deck",
+              "Twinhead selects any opposing element then defender chooses top or bottom before attachment 0,dm14-110,deckTop",
+              "Twinhead selects any opposing element then defender chooses top or bottom before attachment 0,dm14-110,deck",
+              "Twinhead selects any opposing element then defender chooses top or bottom before attachment 0,dmex14-040,deckTop",
+              "Twinhead selects any opposing element then defender chooses top or bottom before attachment 0,dmex14-040,deck",
+              "Twinhead selects any opposing element then defender chooses top or bottom before attachment 0,dm22ex1-086,deckTop",
+              "Twinhead selects any opposing element then defender chooses top or bottom before attachment 0,dm22ex1-086,deck",
+              "Twinhead selects any opposing element then defender chooses top or bottom before attachment 1,dm01-108,deckTop",
+              "Twinhead selects any opposing element then defender chooses top or bottom before attachment 1,dm01-108,deck",
+              "Twinhead selects any opposing element then defender chooses top or bottom before attachment 1,dm14-110,deckTop",
+              "Twinhead selects any opposing element then defender chooses top or bottom before attachment 1,dm14-110,deck",
+              "Twinhead selects any opposing element then defender chooses top or bottom before attachment 1,dmex14-040,deckTop",
+              "Twinhead selects any opposing element then defender chooses top or bottom before attachment 1,dmex14-040,deck",
+              "Twinhead selects any opposing element then defender chooses top or bottom before attachment 1,dm22ex1-086,deckTop",
+              "Twinhead selects any opposing element then defender chooses top or bottom before attachment 1,dm22ex1-086,deck",
+              "standalone seed cannot attack; decline under and matching-color Shinkalize evolution works 0dm25rp4-043",
+              "standalone seed cannot attack; decline under and matching-color Shinkalize evolution works 0dm25rp4-036",
+              "standalone seed cannot attack; decline under and matching-color Shinkalize evolution works 1dm25rp4-043",
+              "standalone seed cannot attack; decline under and matching-color Shinkalize evolution works 1dm25rp4-036"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2033 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "PHOENIX mandatoryTWOphysicalOWNcards thenONLYselectedFIREnonEVO revive UID 0",
+            "passed": true
+          },
+          {
+            "name": "PHOENIX mandatoryTWOphysicalOWNcards thenONLYselectedFIREnonEVO revive UID 1",
+            "passed": true
+          },
+          {
+            "name": "PHOENIX literal37924+37925 sealIScard andFIREcreature afterGRAVE canREVIVE 0",
+            "passed": true
+          },
+          {
+            "name": "PHOENIX literal37924+37925 sealIScard andFIREcreature afterGRAVE canREVIVE 1",
+            "passed": true
+          },
+          {
+            "name": "PHOENIX buriedFIREcard+TOP sameEVO bothchosen beforeMOVE thenbaseREVIVE 0",
+            "passed": true
+          },
+          {
+            "name": "PHOENIX buriedFIREcard+TOP sameEVO bothchosen beforeMOVE thenbaseREVIVE 1",
+            "passed": true
+          },
+          {
+            "name": "PHOENIX noINVALIDrevive partialAVAILABILITY andreplacement 0,zero",
+            "passed": true
+          },
+          {
+            "name": "PHOENIX noINVALIDrevive partialAVAILABILITY andreplacement 0,one",
+            "passed": true
+          },
+          {
+            "name": "PHOENIX noINVALIDrevive partialAVAILABILITY andreplacement 0,evo",
+            "passed": true
+          },
+          {
+            "name": "PHOENIX noINVALIDrevive partialAVAILABILITY andreplacement 0,water",
+            "passed": true
+          },
+          {
+            "name": "PHOENIX noINVALIDrevive partialAVAILABILITY andreplacement 0,protected",
+            "passed": true
+          },
+          {
+            "name": "PHOENIX noINVALIDrevive partialAVAILABILITY andreplacement 1,zero",
+            "passed": true
+          },
+          {
+            "name": "PHOENIX noINVALIDrevive partialAVAILABILITY andreplacement 1,one",
+            "passed": true
+          },
+          {
+            "name": "PHOENIX noINVALIDrevive partialAVAILABILITY andreplacement 1,evo",
+            "passed": true
+          },
+          {
+            "name": "PHOENIX noINVALIDrevive partialAVAILABILITY andreplacement 1,water",
+            "passed": true
+          },
+          {
+            "name": "PHOENIX noINVALIDrevive partialAVAILABILITY andreplacement 1,protected",
+            "passed": true
+          },
+          {
+            "name": "SHARK chooseZERO orTWO OTHERphysicalcards BOTHowners thenreturnOWNERhands 0",
+            "passed": true
+          },
+          {
+            "name": "SHARK chooseZERO orTWO OTHERphysicalcards BOTHowners thenreturnOWNERhands 1",
+            "passed": true
+          },
+          {
+            "name": "SHARK returnsselectedEVOLUTIONtop+ONEbase only leavesTHIRDbase inBATTLE 0",
+            "passed": true
+          },
+          {
+            "name": "SHARK returnsselectedEVOLUTIONtop+ONEbase only leavesTHIRDbase inBATTLE 1",
+            "passed": true
+          },
+          {
+            "name": "SHARK spellnativeST allCURRENTenemyminus2000 noOWNchange expiresEND 0",
+            "passed": true
+          },
+          {
+            "name": "SHARK spellnativeST allCURRENTenemyminus2000 noOWNchange expiresEND 1",
+            "passed": true
+          },
+          {
+            "name": "INFER choosesTWO nonCREATUREphysicalANYowner TAPPEDmana mandatoryDRAW ownONLY 0",
+            "passed": true
+          },
+          {
+            "name": "INFER choosesTWO nonCREATUREphysicalANYowner TAPPEDmana mandatoryDRAW ownONLY 1",
+            "passed": true
+          },
+          {
+            "name": "INFER physicalSEAL andBURIEDseed areNONcreature TAPPED placements eachDRAW 0",
+            "passed": true
+          },
+          {
+            "name": "INFER physicalSEAL andBURIEDseed areNONcreature TAPPED placements eachDRAW 1",
+            "passed": true
+          },
+          {
+            "name": "INFER genericBATTLEtoOWNmana anyCARD eachPHYSICALdraw butnotOTHERorigins 0",
+            "passed": true
+          },
+          {
+            "name": "INFER genericBATTLEtoOWNmana anyCARD eachPHYSICALdraw butnotOTHERorigins 1",
+            "passed": true
+          },
+          {
+            "name": "INFER simultaneousSELF+OTHERactualcreature MANA watcherLKI drawsONLYother 0",
+            "passed": true
+          },
+          {
+            "name": "INFER simultaneousSELF+OTHERactualcreature MANA watcherLKI drawsONLYother 1",
+            "passed": true
+          },
+          {
+            "name": "INFER literal44664 actualDOLMAGGEDONX fourunspentCORES areCREATUREnotNONcreature 0",
+            "passed": true
+          },
+          {
+            "name": "INFER literal44664 actualDOLMAGGEDONX fourunspentCORES areCREATUREnotNONcreature 1",
+            "passed": true
+          },
+          {
+            "name": "SHARK realSHIELDTRIGGER spellFACE minus2000 killsattacker noMANA 0",
+            "passed": true
+          },
+          {
+            "name": "SHARK realSHIELDTRIGGER spellFACE minus2000 killsattacker noMANA 1",
+            "passed": true
+          },
+          {
+            "name": "SHARK actualBLOCKER andWtwo blockWIN thenownTWOshieldbreak 0",
+            "passed": true
+          },
+          {
+            "name": "SHARK actualBLOCKER andWtwo blockWIN thenownTWOshieldbreak 1",
+            "passed": true
+          },
+          {
+            "name": "PHOENIX nativeEXLIFEstay doesNOTreviveunmovedCARD otherFIREstillvalid 0",
+            "passed": true
+          },
+          {
+            "name": "PHOENIX nativeEXLIFEstay doesNOTreviveunmovedCARD otherFIREstillvalid 1",
+            "passed": true
+          },
+          {
+            "name": "INFER multipleWATCHERS eachphysicalOWNcard butnotSELF getsDRAW andnativeIGNORE stops 0",
+            "passed": true
+          },
+          {
+            "name": "INFER multipleWATCHERS eachphysicalOWNcard butnotSELF getsDRAW andnativeIGNORE stops 1",
+            "passed": true
+          },
+          {
+            "name": "nativeGENMU ignoresALLnewCOSTfive effects noPARTIALactivation 0,dmr23-017",
+            "passed": true
+          },
+          {
+            "name": "nativeGENMU ignoresALLnewCOSTfive effects noPARTIALactivation 0,dmrp21-007",
+            "passed": true
+          },
+          {
+            "name": "nativeGENMU ignoresALLnewCOSTfive effects noPARTIALactivation 1,dmr23-017",
+            "passed": true
+          },
+          {
+            "name": "nativeGENMU ignoresALLnewCOSTfive effects noPARTIALactivation 1,dmrp21-007",
+            "passed": true
+          },
+          {
+            "name": "ENCRYPTEDSERVICE actualPAIDentry fullPHYSICALselection allUIDs schema1 0,dmr23-017",
+            "passed": true
+          },
+          {
+            "name": "ENCRYPTEDSERVICE actualPAIDentry fullPHYSICALselection allUIDs schema1 0,dmrp12-s04",
+            "passed": true
+          },
+          {
+            "name": "ENCRYPTEDSERVICE actualPAIDentry fullPHYSICALselection allUIDs schema1 0,dmrp21-007",
+            "passed": true
+          },
+          {
+            "name": "ENCRYPTEDSERVICE actualPAIDentry fullPHYSICALselection allUIDs schema1 1,dmr23-017",
+            "passed": true
+          },
+          {
+            "name": "ENCRYPTEDSERVICE actualPAIDentry fullPHYSICALselection allUIDs schema1 1,dmrp12-s04",
+            "passed": true
+          },
+          {
+            "name": "ENCRYPTEDSERVICE actualPAIDentry fullPHYSICALselection allUIDs schema1 1,dmrp21-007",
+            "passed": true
+          },
+          {
+            "name": "PHOENIX nativeDEATHability onlyACTIVEtop notburied thenrevivedsamePHYSICAL 0,false",
+            "passed": true
+          },
+          {
+            "name": "PHOENIX nativeDEATHability onlyACTIVEtop notburied thenrevivedsamePHYSICAL 0,true",
+            "passed": true
+          },
+          {
+            "name": "PHOENIX nativeDEATHability onlyACTIVEtop notburied thenrevivedsamePHYSICAL 1,false",
+            "passed": true
+          },
+          {
+            "name": "PHOENIX nativeDEATHability onlyACTIVEtop notburied thenrevivedsamePHYSICAL 1,true",
+            "passed": true
+          },
+          {
+            "name": "SHARK ONEselected thenSTOP movesONE only andnativeWATERpowerunchanged 0",
+            "passed": true
+          },
+          {
+            "name": "SHARK ONEselected thenSTOP movesONE only andnativeWATERpowerunchanged 1",
+            "passed": true
+          },
+          {
+            "name": "INFER actualSHIELD GSTRIKE handarrival freezeATTACKforcurrentTURN 0",
+            "passed": true
+          },
+          {
+            "name": "INFER actualSHIELD GSTRIKE handarrival freezeATTACKforcurrentTURN 1",
+            "passed": true
+          },
+          {
+            "name": "phase2104 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "Onishurapaid8 CIPjudge VictoryORcost10 creature mandatoryONEhandPUT notSUMMON 0,VI",
+            "passed": true
+          },
+          {
+            "name": "Onishurapaid8 CIPjudge VictoryORcost10 creature mandatoryONEhandPUT notSUMMON 0,TEN",
+            "passed": true
+          },
+          {
+            "name": "Onishurapaid8 CIPjudge VictoryORcost10 creature mandatoryONEhandPUT notSUMMON 0,loss",
+            "passed": true
+          },
+          {
+            "name": "Onishurapaid8 CIPjudge VictoryORcost10 creature mandatoryONEhandPUT notSUMMON 1,VI",
+            "passed": true
+          },
+          {
+            "name": "Onishurapaid8 CIPjudge VictoryORcost10 creature mandatoryONEhandPUT notSUMMON 1,TEN",
+            "passed": true
+          },
+          {
+            "name": "Onishurapaid8 CIPjudge VictoryORcost10 creature mandatoryONEhandPUT notSUMMON 1,loss",
+            "passed": true
+          },
+          {
+            "name": "OnishuraANYLEAVE alsooneJudge andchooseSEARCH privateallVictoryORcost10 revealTHENshuffle 0,grave",
+            "passed": true
+          },
+          {
+            "name": "OnishuraANYLEAVE alsooneJudge andchooseSEARCH privateallVictoryORcost10 revealTHENshuffle 0,hand",
+            "passed": true
+          },
+          {
+            "name": "OnishuraANYLEAVE alsooneJudge andchooseSEARCH privateallVictoryORcost10 revealTHENshuffle 0,mana",
+            "passed": true
+          },
+          {
+            "name": "OnishuraANYLEAVE alsooneJudge andchooseSEARCH privateallVictoryORcost10 revealTHENshuffle 0,deck",
+            "passed": true
+          },
+          {
+            "name": "OnishuraANYLEAVE alsooneJudge andchooseSEARCH privateallVictoryORcost10 revealTHENshuffle 0,shields",
+            "passed": true
+          },
+          {
+            "name": "OnishuraANYLEAVE alsooneJudge andchooseSEARCH privateallVictoryORcost10 revealTHENshuffle 1,grave",
+            "passed": true
+          },
+          {
+            "name": "OnishuraANYLEAVE alsooneJudge andchooseSEARCH privateallVictoryORcost10 revealTHENshuffle 1,hand",
+            "passed": true
+          },
+          {
+            "name": "OnishuraANYLEAVE alsooneJudge andchooseSEARCH privateallVictoryORcost10 revealTHENshuffle 1,mana",
+            "passed": true
+          },
+          {
+            "name": "OnishuraANYLEAVE alsooneJudge andchooseSEARCH privateallVictoryORcost10 revealTHENshuffle 1,deck",
+            "passed": true
+          },
+          {
+            "name": "OnishuraANYLEAVE alsooneJudge andchooseSEARCH privateallVictoryORcost10 revealTHENshuffle 1,shields",
+            "passed": true
+          },
+          {
+            "name": "Onishurasourcedestruction inGenmu notignored cost8 queuedability survivesSOURCEgone 0",
+            "passed": true
+          },
+          {
+            "name": "Onishurasourcedestruction inGenmu notignored cost8 queuedability survivesSOURCEgone 1",
+            "passed": true
+          },
+          {
+            "name": "Literal39799 actualBoldogiRev0 putsOnishuraUNDER beforejudgeMODE selected laterandworks 0",
+            "passed": true
+          },
+          {
+            "name": "Literal39799 actualBoldogiRev0 putsOnishuraUNDER beforejudgeMODE selected laterandworks 1",
+            "passed": true
+          },
+          {
+            "name": "Literal36575 OreojudgeBLOCKERrotatesFIRST beforesearch thenonlyFIRSTblocker optionalPUT shuffleALL 0,false",
+            "passed": true
+          },
+          {
+            "name": "Literal36575 OreojudgeBLOCKERrotatesFIRST beforesearch thenonlyFIRSTblocker optionalPUT shuffleALL 0,true",
+            "passed": true
+          },
+          {
+            "name": "Literal36575 OreojudgeBLOCKERrotatesFIRST beforesearch thenonlyFIRSTblocker optionalPUT shuffleALL 1,false",
+            "passed": true
+          },
+          {
+            "name": "Literal36575 OreojudgeBLOCKERrotatesFIRST beforesearch thenonlyFIRSTblocker optionalPUT shuffleALL 1,true",
+            "passed": true
+          },
+          {
+            "name": "Literal36576 OreonoBLOCKER revealALLshuffle noDECKLOSS; optionaldecline andjudgeLOSS 0,decline",
+            "passed": true
+          },
+          {
+            "name": "Literal36576 OreonoBLOCKER revealALLshuffle noDECKLOSS; optionaldecline andjudgeLOSS 0,none",
+            "passed": true
+          },
+          {
+            "name": "Literal36576 OreonoBLOCKER revealALLshuffle noDECKLOSS; optionaldecline andjudgeLOSS 0,loss",
+            "passed": true
+          },
+          {
+            "name": "Literal36576 OreonoBLOCKER revealALLshuffle noDECKLOSS; optionaldecline andjudgeLOSS 1,decline",
+            "passed": true
+          },
+          {
+            "name": "Literal36576 OreonoBLOCKER revealALLshuffle noDECKLOSS; optionaldecline andjudgeLOSS 1,none",
+            "passed": true
+          },
+          {
+            "name": "Literal36576 OreonoBLOCKER revealALLshuffle noDECKLOSS; optionaldecline andjudgeLOSS 1,loss",
+            "passed": true
+          },
+          {
+            "name": "OreoactualBLOCKER8500W2 paid7 andblockedATTACK doesnotownattackJudge 0",
+            "passed": true
+          },
+          {
+            "name": "OreoactualBLOCKER8500W2 paid7 andblockedATTACK doesnotownattackJudge 1",
+            "passed": true
+          },
+          {
+            "name": "TramaruEVOLUTIONpaid5 threejudges evenAFTERloss EXACTwins freeNONevoHunter handSUMMON thresholds8or12 0,0",
+            "passed": true
+          },
+          {
+            "name": "TramaruEVOLUTIONpaid5 threejudges evenAFTERloss EXACTwins freeNONevoHunter handSUMMON thresholds8or12 0,1",
+            "passed": true
+          },
+          {
+            "name": "TramaruEVOLUTIONpaid5 threejudges evenAFTERloss EXACTwins freeNONevoHunter handSUMMON thresholds8or12 0,2",
+            "passed": true
+          },
+          {
+            "name": "TramaruEVOLUTIONpaid5 threejudges evenAFTERloss EXACTwins freeNONevoHunter handSUMMON thresholds8or12 0,3",
+            "passed": true
+          },
+          {
+            "name": "TramaruEVOLUTIONpaid5 threejudges evenAFTERloss EXACTwins freeNONevoHunter handSUMMON thresholds8or12 1,0",
+            "passed": true
+          },
+          {
+            "name": "TramaruEVOLUTIONpaid5 threejudges evenAFTERloss EXACTwins freeNONevoHunter handSUMMON thresholds8or12 1,1",
+            "passed": true
+          },
+          {
+            "name": "TramaruEVOLUTIONpaid5 threejudges evenAFTERloss EXACTwins freeNONevoHunter handSUMMON thresholds8or12 1,2",
+            "passed": true
+          },
+          {
+            "name": "TramaruEVOLUTIONpaid5 threejudges evenAFTERloss EXACTwins freeNONevoHunter handSUMMON thresholds8or12 1,3",
+            "passed": true
+          },
+          {
+            "name": "TramaruthreejudgesLOSSfirst thenTWOwins andNEOHunter canONLYnonEVOLUTION summon 0",
+            "passed": true
+          },
+          {
+            "name": "TramaruthreejudgesLOSSfirst thenTWOwins andNEOHunter canONLYnonEVOLUTION summon 1",
+            "passed": true
+          },
+          {
+            "name": "TramaruTwinjudge chooseFACEcost AESstoresWINandLOSScontinuations thenfinishesexact3 0",
+            "passed": true
+          },
+          {
+            "name": "TramaruTwinjudge chooseFACEcost AESstoresWINandLOSScontinuations thenfinishesexact3 1",
+            "passed": true
+          },
+          {
+            "name": "OnishuraemptySEARCH noeligiblecard stillshuffles; ignoredLEAVE hasNOjudge 0",
+            "passed": true
+          },
+          {
+            "name": "OnishuraemptySEARCH noeligiblecard stillshuffles; ignoredLEAVE hasNOjudge 1",
+            "passed": true
+          },
+          {
+            "name": "OreoQQX forbidsjudgeREVEAL correctLOSS thenNOlook; TramaruignoredNOjudge 0",
+            "passed": true
+          },
+          {
+            "name": "OreoQQX forbidsjudgeREVEAL correctLOSS thenNOlook; TramaruignoredNOjudge 1",
+            "passed": true
+          },
+          {
+            "name": "Encryptedservice tripleJudgeTwinface preservesonLose+onWin privatehand actions andUIDs 0",
+            "passed": true
+          },
+          {
+            "name": "Encryptedservice tripleJudgeTwinface preservesonLose+onWin privatehand actions andUIDs 1",
+            "passed": true
+          },
+          {
+            "name": "phase2142 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 native reveal and exact physical base; no summon or mana payment; saved continuation 0,dm26rp2-S006",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 native reveal and exact physical base; no summon or mana payment; saved continuation 0,dm25ex1-005",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 native reveal and exact physical base; no summon or mana payment; saved continuation 0,dmr20-l01",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 native reveal and exact physical base; no summon or mana payment; saved continuation 1,dm26rp2-S006",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 native reveal and exact physical base; no summon or mana payment; saved continuation 1,dm25ex1-005",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 native reveal and exact physical base; no summon or mana payment; saved continuation 1,dmr20-l01",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 decline preserves hidden top and own hand 0,dm26rp2-S006",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 decline preserves hidden top and own hand 0,dm25ex1-005",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 decline preserves hidden top and own hand 0,dmr20-l01",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 decline preserves hidden top and own hand 1,dm26rp2-S006",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 decline preserves hidden top and own hand 1,dm25ex1-005",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 decline preserves hidden top and own hand 1,dmr20-l01",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 wrong color, evolution and spell do not leave library 0,dm26rp2-S006,dm01-083",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 wrong color, evolution and spell do not leave library 0,dm26rp2-S006,dm26rp2-S006",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 wrong color, evolution and spell do not leave library 0,dm26rp2-S006,dm01-027",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 wrong color, evolution and spell do not leave library 0,dm25ex1-005,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 wrong color, evolution and spell do not leave library 0,dm25ex1-005,dm26rp2-003",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 wrong color, evolution and spell do not leave library 0,dm25ex1-005,dm01-027",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 wrong color, evolution and spell do not leave library 0,dmr20-l01,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 wrong color, evolution and spell do not leave library 0,dmr20-l01,dmr20-l01",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 wrong color, evolution and spell do not leave library 0,dmr20-l01,dm01-027",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 wrong color, evolution and spell do not leave library 1,dm26rp2-S006,dm01-083",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 wrong color, evolution and spell do not leave library 1,dm26rp2-S006,dm26rp2-S006",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 wrong color, evolution and spell do not leave library 1,dm26rp2-S006,dm01-027",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 wrong color, evolution and spell do not leave library 1,dm25ex1-005,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 wrong color, evolution and spell do not leave library 1,dm25ex1-005,dm26rp2-003",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 wrong color, evolution and spell do not leave library 1,dm25ex1-005,dm01-027",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 wrong color, evolution and spell do not leave library 1,dmr20-l01,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 wrong color, evolution and spell do not leave library 1,dmr20-l01,dmr20-l01",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 wrong color, evolution and spell do not leave library 1,dmr20-l01,dm01-027",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 cannot use on shield remaining or a creature attack 0,dm26rp2-S006",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 cannot use on shield remaining or a creature attack 0,dm25ex1-005",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 cannot use on shield remaining or a creature attack 0,dmr20-l01",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 cannot use on shield remaining or a creature attack 1,dm26rp2-S006",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 cannot use on shield remaining or a creature attack 1,dm25ex1-005",
+            "passed": true
+          },
+          {
+            "name": "Revolution0 cannot use on shield remaining or a creature attack 1,dmr20-l01",
+            "passed": true
+          },
+          {
+            "name": "Eternity paid Nature evolution and entry/attack mandatory owner mana displacement 0",
+            "passed": true
+          },
+          {
+            "name": "Eternity paid Nature evolution and entry/attack mandatory owner mana displacement 1",
+            "passed": true
+          },
+          {
+            "name": "Eternity whole opposing evolution leaves as all physical mana cards and preserves printed art 0",
+            "passed": true
+          },
+          {
+            "name": "Eternity whole opposing evolution leaves as all physical mana cards and preserves printed art 1",
+            "passed": true
+          },
+          {
+            "name": "Orochi paid normal or G-NEO summon requires only legal Water base and pays seven 0,false",
+            "passed": true
+          },
+          {
+            "name": "Orochi paid normal or G-NEO summon requires only legal Water base and pays seven 0,true",
+            "passed": true
+          },
+          {
+            "name": "Orochi paid normal or G-NEO summon requires only legal Water base and pays seven 1,false",
+            "passed": true
+          },
+          {
+            "name": "Orochi paid normal or G-NEO summon requires only legal Water base and pays seven 1,true",
+            "passed": true
+          },
+          {
+            "name": "Orochi G-NEO departure sends bases instead; normal body leaves next and cards conserved 0",
+            "passed": true
+          },
+          {
+            "name": "Orochi G-NEO departure sends bases instead; normal body leaves next and cards conserved 1",
+            "passed": true
+          },
+          {
+            "name": "QA46967 Orochi never cancels an already declared attack; its blocker can be declined 0",
+            "passed": true
+          },
+          {
+            "name": "QA46967 Orochi never cancels an already declared attack; its blocker can be declined 1",
+            "passed": true
+          },
+          {
+            "name": "Miradante paid Light evolution grants blocker and stops only opposing command races dynamically 0",
+            "passed": true
+          },
+          {
+            "name": "Miradante paid Light evolution grants blocker and stops only opposing command races dynamically 1",
+            "passed": true
+          },
+          {
+            "name": "Miradante command restriction and blocker expire at controller start 0",
+            "passed": true
+          },
+          {
+            "name": "Miradante command restriction and blocker expire at controller start 1",
+            "passed": true
+          },
+          {
+            "name": "Miradante command lock honors actual Redzone ignore-attack-locks exception 0",
+            "passed": true
+          },
+          {
+            "name": "Miradante command lock honors actual Redzone ignore-attack-locks exception 1",
+            "passed": true
+          },
+          {
+            "name": "QA42060 Miradante reveals actual Dran but cannot evolve over its non-creature seed body 0",
+            "passed": true
+          },
+          {
+            "name": "QA42060 Miradante reveals actual Dran but cannot evolve over its non-creature seed body 1",
+            "passed": true
+          },
+          {
+            "name": "Eternity revolution without summon gets Onikamas return ordering as base and top physical stack 0",
+            "passed": true
+          },
+          {
+            "name": "Eternity revolution without summon gets Onikamas return ordering as base and top physical stack 1",
+            "passed": true
+          },
+          {
+            "name": "Encrypted service preserves Revolution0 legal choices and both accounts public physical evolution 0,dm26rp2-S006",
+            "passed": true
+          },
+          {
+            "name": "Encrypted service preserves Revolution0 legal choices and both accounts public physical evolution 0,dm25ex1-005",
+            "passed": true
+          },
+          {
+            "name": "Encrypted service preserves Revolution0 legal choices and both accounts public physical evolution 0,dmr20-l01",
+            "passed": true
+          },
+          {
+            "name": "Encrypted service preserves Revolution0 legal choices and both accounts public physical evolution 1,dm26rp2-S006",
+            "passed": true
+          },
+          {
+            "name": "Encrypted service preserves Revolution0 legal choices and both accounts public physical evolution 1,dm25ex1-005",
+            "passed": true
+          },
+          {
+            "name": "Encrypted service preserves Revolution0 legal choices and both accounts public physical evolution 1,dmr20-l01",
+            "passed": true
+          },
+          {
+            "name": "Orochi stops only future fresh player attacks; creature attacks and old attackers remain legal 0",
+            "passed": true
+          },
+          {
+            "name": "Orochi stops only future fresh player attacks; creature attacks and old attackers remain legal 1",
+            "passed": true
+          },
+          {
+            "name": "Miradante resolved command effect persists after the source stack is destroyed 0",
+            "passed": true
+          },
+          {
+            "name": "Miradante resolved command effect persists after the source stack is destroyed 1",
+            "passed": true
+          },
+          {
+            "name": "Eternity respects a borrowed opposing creature physical owner when sending it to mana 0",
+            "passed": true
+          },
+          {
+            "name": "Eternity respects a borrowed opposing creature physical owner when sending it to mana 1",
+            "passed": true
+          },
+          {
+            "name": "phase2146 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "Light evolution printed4 entry and attack each add one hidden top shield 0",
+            "passed": true
+          },
+          {
+            "name": "Light evolution printed4 entry and attack each add one hidden top shield 1",
+            "passed": true
+          },
+          {
+            "name": "native Rev0 legal Light base, no payment, then entry shield before attack finishes 0false",
+            "passed": true
+          },
+          {
+            "name": "native Rev0 legal Light base, no payment, then entry shield before attack finishes 0true",
+            "passed": true
+          },
+          {
+            "name": "native Rev0 legal Light base, no payment, then entry shield before attack finishes 1false",
+            "passed": true
+          },
+          {
+            "name": "native Rev0 legal Light base, no payment, then entry shield before attack finishes 1true",
+            "passed": true
+          },
+          {
+            "name": "Rev0 wrong color, evolution or spell seed leaves hand unchanged 0dm01-083",
+            "passed": true
+          },
+          {
+            "name": "Rev0 wrong color, evolution or spell seed leaves hand unchanged 0dm26rp2-002",
+            "passed": true
+          },
+          {
+            "name": "Rev0 wrong color, evolution or spell seed leaves hand unchanged 0dm01-027",
+            "passed": true
+          },
+          {
+            "name": "Rev0 wrong color, evolution or spell seed leaves hand unchanged 1dm01-083",
+            "passed": true
+          },
+          {
+            "name": "Rev0 wrong color, evolution or spell seed leaves hand unchanged 1dm26rp2-002",
+            "passed": true
+          },
+          {
+            "name": "Rev0 wrong color, evolution or spell seed leaves hand unchanged 1dm01-027",
+            "passed": true
+          },
+          {
+            "name": "Bladerush optional break either side then independent optional attachment 00",
+            "passed": true
+          },
+          {
+            "name": "Bladerush optional break either side then independent optional attachment 01",
+            "passed": true
+          },
+          {
+            "name": "Bladerush optional break either side then independent optional attachment 0null",
+            "passed": true
+          },
+          {
+            "name": "Bladerush optional break either side then independent optional attachment 11",
+            "passed": true
+          },
+          {
+            "name": "Bladerush optional break either side then independent optional attachment 10",
+            "passed": true
+          },
+          {
+            "name": "Bladerush optional break either side then independent optional attachment 1null",
+            "passed": true
+          },
+          {
+            "name": "Twinhead selects any opposing element then defender chooses top or bottom before attachment 0,dm01-108,deckTop",
+            "passed": true
+          },
+          {
+            "name": "Twinhead selects any opposing element then defender chooses top or bottom before attachment 0,dm01-108,deck",
+            "passed": true
+          },
+          {
+            "name": "Twinhead selects any opposing element then defender chooses top or bottom before attachment 0,dm14-110,deckTop",
+            "passed": true
+          },
+          {
+            "name": "Twinhead selects any opposing element then defender chooses top or bottom before attachment 0,dm14-110,deck",
+            "passed": true
+          },
+          {
+            "name": "Twinhead selects any opposing element then defender chooses top or bottom before attachment 0,dmex14-040,deckTop",
+            "passed": true
+          },
+          {
+            "name": "Twinhead selects any opposing element then defender chooses top or bottom before attachment 0,dmex14-040,deck",
+            "passed": true
+          },
+          {
+            "name": "Twinhead selects any opposing element then defender chooses top or bottom before attachment 0,dm22ex1-086,deckTop",
+            "passed": true
+          },
+          {
+            "name": "Twinhead selects any opposing element then defender chooses top or bottom before attachment 0,dm22ex1-086,deck",
+            "passed": true
+          },
+          {
+            "name": "Twinhead selects any opposing element then defender chooses top or bottom before attachment 1,dm01-108,deckTop",
+            "passed": true
+          },
+          {
+            "name": "Twinhead selects any opposing element then defender chooses top or bottom before attachment 1,dm01-108,deck",
+            "passed": true
+          },
+          {
+            "name": "Twinhead selects any opposing element then defender chooses top or bottom before attachment 1,dm14-110,deckTop",
+            "passed": true
+          },
+          {
+            "name": "Twinhead selects any opposing element then defender chooses top or bottom before attachment 1,dm14-110,deck",
+            "passed": true
+          },
+          {
+            "name": "Twinhead selects any opposing element then defender chooses top or bottom before attachment 1,dmex14-040,deckTop",
+            "passed": true
+          },
+          {
+            "name": "Twinhead selects any opposing element then defender chooses top or bottom before attachment 1,dmex14-040,deck",
+            "passed": true
+          },
+          {
+            "name": "Twinhead selects any opposing element then defender chooses top or bottom before attachment 1,dm22ex1-086,deckTop",
+            "passed": true
+          },
+          {
+            "name": "Twinhead selects any opposing element then defender chooses top or bottom before attachment 1,dm22ex1-086,deck",
+            "passed": true
+          },
+          {
+            "name": "standalone seed cannot attack; decline under and matching-color Shinkalize evolution works 0dm25rp4-043",
+            "passed": true
+          },
+          {
+            "name": "standalone seed cannot attack; decline under and matching-color Shinkalize evolution works 0dm25rp4-036",
+            "passed": true
+          },
+          {
+            "name": "standalone seed cannot attack; decline under and matching-color Shinkalize evolution works 1dm25rp4-043",
+            "passed": true
+          },
+          {
+            "name": "standalone seed cannot attack; decline under and matching-color Shinkalize evolution works 1dm25rp4-036",
+            "passed": true
+          }
+        ],
+        "scope": "Existing Revolution0 native colors and original card behavior2142/2146/2104 plus physical under/seal card target2033. Shared change is only extending one-color permission to an array of colors; no full suite or unrelated old long group rerun"
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2640,
-    "nextPhase": 2641,
+    "lastVerifiedPhase": 2641,
+    "nextPhase": 2642,
     "workInProgress": null,
     "nextCandidates": [
       "dm24rp4-S06",
-      "dm26rp3-004",
-      "dm23ex1-020"
+      "dm24bd6-001",
+      "dm26rp3-004"
     ],
     "steps": "Current11689,target11849 remaining160; current373 request added213. Known pending156 plus4 genuinely distinct discoveries beyond catalogue required. Verified2627 adds complete World dm23ex2-021 and Wataru dmex08-304, both original-only, all4 front/back images and World evolution type erratum316653. General47468 existing-element flip/evolution not new entry; current807 source retained. Both p actual paid extra weapon equip, battle-start source instances, existing battle continuation through new top+base, no original ID/schema changes. Exact current weapon UID/incarnation, source ignore and release lock/noBattle, independent double weapon sequence, correct tap/unit grants/other attachments and evolution placement observers, no new entry count or Tokoshie/entry cap, power7000+70000 only vs0/1 opponent colors, ordinary W2, ordered mandatory draw/ramp/grave creature return/shield, all nonbattle departures owner extra and bases, AES and encrypted service. Above prohibition blocks stacking separately from permitted flip under general partial resolution; source release lock blocks flip. All112 focused+51 related distinct, check/audit/invariants passed; old pending/full/long arrays unchanged. Previous2626 artist teacher exact275prints,2625 super-survivors,2624Todomatsu fully committed. Latest research-only Momo dm24ex2-016+dm24ex2-ChoG08 and49216: images fetched but not reviewed, still unregistered; first own attack can reuse g252AttackWatch.first, end-of-own-attack with actual broke requires once-instance paid hand creature summon preserving all alternate payment options and borrowed attack ability49216. Other joint framework candidates WonderDouble40939 or simultaneous costs41450/group discard44821. No repeated old long/full suite, push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -855318,12 +856977,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2640,
-      "baseline": "a8e1f9c39094431efd5337ae27306f2226adb4d8",
-      "supportedNames": 11702,
-      "artifact": "tools/target10000-registration-checkpoint-2640.json",
-      "checkedAt": "2026-12-04T23:08:16.657Z",
-      "localCommit": "f48a7ba27595b7d79c479ffea611ebb4567d0ffc"
+      "phase": 2641,
+      "baseline": "057e7dc47c36df5f24e331e784b6fc744a803f2e",
+      "supportedNames": 11703,
+      "artifact": "tools/target10000-registration-checkpoint-2641.json",
+      "checkedAt": "2026-12-04T23:17:15.448Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -858442,8 +860100,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11702,
-      "remaining": 147,
+      "currentNames": 11703,
+      "remaining": 146,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -858452,19 +860110,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2640,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2640.json",
+      "lastPhase": 2641,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2641.json",
       "nextCandidates": [
         "dm24rp4-S06",
-        "dm26rp3-004",
-        "dm23ex1-020"
+        "dm24bd6-001",
+        "dm26rp3-004"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "f48a7ba27595b7d79c479ffea611ebb4567d0ffc",
-      "lastVerifiedCommit": "f48a7ba27595b7d79c479ffea611ebb4567d0ffc",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11702 plus known pending 143 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11703 plus known pending 142 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -858475,25 +860133,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 226,
-      "knownPendingNames": 143,
+      "addedNames": 227,
+      "knownPendingNames": 142,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11701,
-        "addedNames": 225,
-        "remaining": 148,
+        "currentNames": 11702,
+        "addedNames": 226,
+        "remaining": 147,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2639,
-        "lastVerifiedCodeCommit": "f8f0a8b22c793e033e26f2023122308859d733a5",
+        "lastVerifiedPhase": 2640,
+        "lastVerifiedCodeCommit": "f48a7ba27595b7d79c479ffea611ebb4567d0ffc",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 346,
+          "addedNames": 347,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -890862,7 +892520,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2640,
+      "phase": 2641,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -891400,8 +893058,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11702,
-      "remaining": 147,
+      "currentNames": 11703,
+      "remaining": 146,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -891410,19 +893068,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2640,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2640.json",
+      "lastPhase": 2641,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2641.json",
       "nextCandidates": [
         "dm24rp4-S06",
-        "dm26rp3-004",
-        "dm23ex1-020"
+        "dm24bd6-001",
+        "dm26rp3-004"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "f48a7ba27595b7d79c479ffea611ebb4567d0ffc",
-      "lastVerifiedCommit": "f48a7ba27595b7d79c479ffea611ebb4567d0ffc",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11702 plus known pending 143 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11703 plus known pending 142 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -891433,25 +893091,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 347,
-      "knownPendingNames": 143,
+      "addedNames": 348,
+      "knownPendingNames": 142,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11702,
-        "addedNames": 226,
-        "remaining": 147,
+        "currentNames": 11703,
+        "addedNames": 227,
+        "remaining": 146,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2640,
-        "lastVerifiedCodeCommit": "f48a7ba27595b7d79c479ffea611ebb4567d0ffc",
+        "lastVerifiedPhase": 2641,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 347,
+          "addedNames": 348,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -892290,17 +893948,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11702,
-      "addedNames": 226,
-      "remaining": 147,
+      "currentNames": 11703,
+      "addedNames": 227,
+      "remaining": 146,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2640,
-      "lastVerifiedCodeCommit": "f48a7ba27595b7d79c479ffea611ebb4567d0ffc",
+      "lastVerifiedPhase": 2641,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 347,
+        "addedNames": 348,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -944358,10 +946016,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2640,
+    "phase": 2641,
     "threshold": 11849,
-    "supportedNames": 11702,
-    "pendingNames": 143,
+    "supportedNames": 11703,
+    "pendingNames": 142,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -944370,7 +946028,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2640.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2641.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
