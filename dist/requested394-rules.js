@@ -28,6 +28,16 @@ export function createRequested394Rules(api){
    return;
   }
   const after={kind:'g394Cut',actor:t.actor,p:owner,source:t.source,shields:own.shields.filter(x=>!t.kept.shields.includes(x.uid)).map(x=>x.uid),hand:rows.map(x=>x.uid),plans:t.plans};
+  if(t.g2571Physical){
+   const refs=t.g2571Physical,owner=1-t.actor;
+   const mana=api.canMoveZone(s,owner,'mana')?refs.filter(r=>r.origin==='mana').flatMap(r=>{
+    const x=s.players[owner].mana.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial);return x?[{player:owner,uid:x.uid,serial:r.serial,owner:x.cardOwner??owner}]:[];
+   }):[];
+   const physical=new Set(api.physicalCards(s).filter(x=>refs.some(r=>r.origin==='battle'&&r.uid===x.uid&&(x.zoneSerial||0)===r.serial)).map(x=>x.uid));
+   api.moveBattleCardSweep(s,refs.filter(r=>r.origin==='battle'&&physical.has(r.uid)).map(r=>({player:owner,uid:r.uid})),t.actor,
+    {g1805NotDestroyed:true,g2033PhysicalMove:true,g2033To:'grave',manaGraves1805:mana,g2571HandZones:after});
+   return;
+  }
   // Freeze creature candidates before a discarded creature can enter (QA46609).
   api.move(s,creatures(s,owner).filter(x=>!x.sealed&&!t.kept.battle.includes(x.uid)).map(x=>({player:owner,uid:x.uid,to:'grave',destroy:!t.g2570Genm,controller:t.actor})),after);
  }

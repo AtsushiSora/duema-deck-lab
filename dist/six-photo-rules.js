@@ -3363,6 +3363,27 @@ export function createSixPhotoRules(api){
   const rows=[0,1].flatMap(player=>s.players[player].battle.filter(x=>api.allLayers(x).some(y=>key(y)===ref)).map(x=>({player,uid:x.uid,to:'grave',destroy:true,controller:t.controller??t.p})));
   if(rows.length)move(s,rows);break;
  }
+ case'g34_VilSelect2571':{
+  const origin=['battle','mana'][t.stage];
+  if(!origin){put(s,{...t,op:'g34_VilHand2571'});break;}
+  const options=cardMoveOptions579(s,{...t,owner:1-t.p,zones:[origin],g1982Dystopia:true});
+  if(options.length)choice(s,t,'墓地に置く相手の'+(origin==='battle'?'場のカード':'マナ')+'を1枚選ぶ',options);
+  else put(s,{...t,stage:t.stage+1});
+  break;
+ }
+ case'g34_VilHand2571':{
+  if(!opp.hand.length){put(s,{...t,op:'g34_VilFinish2571'});break;}
+  const slots=api.shuffled(opp.hand.map(x=>({uid:x.uid,serial:x.zoneSerial||0})),Math.floor(api.random(s)*4294967296));
+  choice(s,{...t,slots},'墓地に置く相手の手札を見ないで1枚選ぶ',slots.map((_,i)=>opt('裏向きの手札 '+(i+1),i,0)));
+  break;
+ }
+ case'g34_VilFinish2571':{
+  const owner=1-t.p,own=s.players[owner],h=t.refs.find(r=>r.origin==='hand'),hand=h&&own.hand.some(x=>x.uid===h.uid&&(x.zoneSerial||0)===h.serial)?[h.uid]:[];
+  put(s,task('g394_DiscardPlans',t.p,t.source,{actor:t.p,controller:t.controller??t.p,g2571Physical:t.refs.filter(r=>r.origin!=='hand'),g2570HandReplaced:!!t.g2570HandReplaced,
+   kept:{shields:own.shields.map(x=>x.uid),hand:own.hand.filter(x=>!hand.includes(x.uid)).map(x=>x.uid),battle:own.battle.map(x=>x.uid)},plans:{}}));
+  break;
+ }
+ case'g34_VilDraw2571':choice(s,t,'カードを2枚引くプレイヤーを選ぶ',[opt('自分',t.p,own.deck.length>2?15:-100),opt('相手',1-t.p,opp.deck.length<=2?100:-5)]);break;
  case'g34_GenmPay2570':
   if(own.hand.length)start(s,t,[{op:'Discard',owner:'self',g1233AnyDiscard:true,optional:true,
    afterDiscardCount:{op:'g34_GenmAfter2570',g1528AllowZero:true}}]);
@@ -12371,6 +12392,16 @@ export function createSixPhotoRules(api){
   if(v)put(s,task('g34_Put',t.p,t.source,{origin:'hand',owner:t.p,target:v.uid}),task('g34_StadiumAfter1936',t.p,t.source,{target:v.uid,priorIncarnation:v.incarnation}));
   else start(s,t,[{op:'Draw',n:1}]);
   break;
+ case'g34_VilSelect2571':{
+  const origin=['battle','mana'][t.stage],row=origin&&cardMoveRows579(s,{...t,owner:1-t.p,zones:[origin],g1982Dystopia:true}).get(v);
+  if(row)put(s,{...t,stage:t.stage+1,refs:[...t.refs,{uid:row.x.uid,origin,p:row.p,serial:row.x.zoneSerial||0}]});
+  break;
+ }
+ case'g34_VilHand2571':{
+  const ref=t.slots?.[v],x=ref&&s.players[1-t.p].hand.find(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial);
+  put(s,{...t,op:'g34_VilFinish2571',refs:x?[...t.refs,{...ref,p:1-t.p,origin:'hand'}]:t.refs});break;
+ }
+ case'g34_VilDraw2571':if(v===0||v===1)start(s,{...t,p:v},[{op:'Draw',n:2}]);break;
  case'g34_Rps1934':{
   if(t.g1934First===undefined){put(s,{...t,p:1-t.p,g1934Controller:t.p,g1934First:v});break;}
   const p=t.g1934Controller,first=t.g1934First,throws=[];
