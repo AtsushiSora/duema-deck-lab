@@ -7772,6 +7772,7 @@ export function createSixPhotoRules(api){
  case'g34_Awaken1095':{
   const x=own.battle.find(y=>y.uid===t.uid&&(y.incarnation||0)===t.incarnation&&!y.sealed);
   if(!x||t.g2496Psychics&&creatures(s,t.p).filter(y=>!y.sealed&&card(y).psychic).length<3||x.g1085Awakened&&!t.loop||t.g2494ManaMin!==undefined&&own.mana.length<t.g2494ManaMin)break;
+  if(t.g2643EnemyDepartures&&(s.g2094CreatureDepartures?.turn!==s.turn||s.g2094CreatureDepartures.n[1-t.p]<3))break;
   // Named loop faces do not toggle again when another queued trigger already reached that face.
   if(t.g1730Face!==undefined&&!!x.g1085Awakened===t.g1730Face)break;
   if(t.loop){api.awakenPsychic(s,t.p,x,true);break;}
@@ -12145,6 +12146,38 @@ export function createSixPhotoRules(api){
   if(rows.length>=4-selected.length)choice(s,t,'山札の下に戻すカードを4枚選ぶ（'+selected.length+'/4）',[...rows.map(x=>opt(card(x).name,x.uid,10,x.cardId)),skip()]);
   break;
  }
+ case'g34_DiasAnnihilate2643':{
+  if(!t.owners){
+   const owners=[t.p,1-t.p].filter(p=>s.players[p].grave.length>=4);
+   const modes=owners.map(p=>({owners:[p],label:p===t.p?'自分の墓地から4枚':'相手の墓地から4枚'}));
+   if(owners.length===2)modes.push({owners,label:'両方の墓地から4枚ずつ'});
+   if(modes.length)choice(s,t,'殲滅返霊：戻す墓地を選ぶ（任意）',[
+    ...modes.map(r=>opt(r.label,r.owners,r.owners.length*10)),skip()
+   ]);
+   break;
+  }
+  const selected=t.selected||[];
+  // Select all four-card groups before any move; an old grave visit is not eligible.
+  if(selected.some(r=>!s.players[r.p].grave.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial)))break;
+  if(selected.length===t.owners.length*4){
+   const orders=[];
+   for(const owner of t.owners){
+    const moved=[];
+    for(const r of selected.filter(r=>r.p===owner)){
+     const x=s.players[owner].grave.find(x=>x.uid===r.uid);
+     if(zoneMove(s,owner,'grave',r.uid,'deck',t))moved.push(x);
+    }
+    // QA43454: each grave's owner privately determines their own bottom order.
+    if(moved.length>1)orders.push(task('g78_BottomOrder',owner,t.source,{rows:moved.map(x=>({uid:x.uid,label:card(x).name,cardId:x.cardId})),ordered:[],newCards:true,controller:t.p}));
+   }
+   // QA40371 counts chosen groups even when Genmu prevents their movement.
+   put(s,...orders,...t.owners.map(()=>task('g34_BattleCardMove579',1-t.p,t.source,{owner:'self',zones:['battle','hand'],to:'deck',toOwnerDeck:true,controller:t.p,title:'山札の下に置く自分のカードを1枚選ぶ'})));
+   break;
+  }
+  const owner=t.owners[Math.floor(selected.length/4)],picked=selected.filter(r=>r.p===owner),rows=s.players[owner].grave.filter(x=>!picked.some(r=>r.uid===x.uid));
+  if(rows.length>=4-picked.length)choice(s,t,(owner===t.p?'自分':'相手')+'の墓地から4枚選ぶ（'+picked.length+'/4）',rows.map(x=>opt(card(x).name,{uid:x.uid,p:owner,serial:x.zoneSerial||0},10,x.cardId)));
+  break;
+ }
  case'g34_LibraryWindow1829':{
   const rows=api.librarySources1829(s,t.p);
   if(rows.length)choice(s,t,'通常のドローの前にLibrary of Alexandriaを使う？',[
@@ -13184,6 +13217,10 @@ export function createSixPhotoRules(api){
  case'g34_DiasGrave1821':
   if(t.owner===undefined){if(v===0||v===1)put(s,{...t,owner:v,selected:[]});}
   else if(v){const x=s.players[t.owner].grave.find(x=>x.uid===v);if(x&&!t.selected.some(r=>r.uid===v))put(s,{...t,selected:[...t.selected,{uid:v,serial:x.zoneSerial||0}]});}
+  break;
+ case'g34_DiasAnnihilate2643':
+  if(!t.owners){if(Array.isArray(v))put(s,{...t,owners:v,selected:[]});}
+  else if(v)put(s,{...t,selected:[...(t.selected||[]),v]});
   break;
  case'g34_LibraryWindow1829':
   if(v)api.activateLibrary1829(s,t.p,v);
@@ -18611,6 +18648,8 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(defs)add(part,[E('IfSource541',{g1878Linked:true,g1878LastLinked:true,defs})],part.cardId);
   }
   const r=card(x).g34Role;if(!x.sealed&&effective(x,s).g474AnyEnd)add(x,effective(x,s).g474AnyEnd);
+  if(p===s.active&&!x.sealed&&!x.faceDown&&effective(x,s).g2643DiasAwaken&&s.g2094CreatureDepartures?.turn===s.turn&&s.g2094CreatureDepartures.n[1-p]>=3)
+   add(x,[E('Awaken1095',{g1102DirectAwaken:true,g2643EnemyDepartures:true})]);
   // Rule 603.4 checks the host's tapped state when the end-step ability resolves.
   if(p===s.active&&(card(x).weaponBlocker||card(x).g1475TappedRelease))add(x,[E('UltoRelease1361')]);
   const manaLeftEnd=card(x).g811ManaLeftEnd;
