@@ -20,7 +20,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.604.50';
+export const ENGINE_VERSION='0.604.51';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -3779,6 +3779,8 @@ function handReturnOrder2438(s){
  batch.rows=[rows[0],...batch.rows.filter(r=>r!==rows[0])];
  return false;
 }
+// Inspect reconstruction without changing the pending simultaneous leave batch.
+function reconstructRoot2623(top){const rows=[...(top.under||[])];while(rows.length){const x=rows.shift();if(!x.faceDown&&['creature','seed','field','gear','artifact'].includes(card(x).type))return x;rows.unshift(...(x.under||[]));}return null;}
 function reconstructSources(s,p,top){while(top.under?.length){const first=top.under[0];if(!first.faceDown&&['creature','seed','field','gear','artifact'].includes(card(first).type))break;rememberEvolutionGraveSources(s,p,top,[first],s.leaving);underCardsLeft(s,p,top,1);top.under.shift();top.under.unshift(...(first.under||[]));clearBattleState(first,'grave');addZone(s,s.players[p],'grave',first);}return top.under||[];}
 // Gashigashi replaces its own battle-loss destruction with one compound move.
 // Previously selected APNAP replacements resolve first; they cannot be cancelled
@@ -3967,6 +3969,9 @@ function advanceLeaving(s){if(s.lossEvent)return;
    else if(opts.battleBottomSource)row.plan={kind:'battleBottom1190'};
   }
   const top=ownCardForRow(s,row);
+  if(top&&(row.cardOnly&&isEvolution(top)||row.plan.kind==='star')&&row.plan.g2623ReconstructFace===undefined){
+   const base=reconstructRoot2623(top);if(base&&card(base.cardId).g393JWDFaces){s.decision={type:'wdReconstruct2623',player:base.cardOwner??row.player,owner:row.player,uid:row.uid,baseUid:base.uid,source:base.cardId,title:'再構築で残すWDフィールドの正位置を選ぶ'};return;}
+  }
   if(row.plan.kind==='shield842'&&row.g2333ShieldOrder&&top){
    const group=[...layers(top),...attachedAuras1352(s,row.player,top)];
    if((row.plan.order1802?.length||0)<group.length-1){
@@ -4532,6 +4537,7 @@ function advanceLeaving(s){if(s.lossEvent)return;
   }
   else if((row.cardOnly&&isEvolution(top)||plan.kind==='star')&&reconstructSources(s,row.player,top).length){
    const [base,...other]=top.under;
+   if(card(base.cardId).g393JWDFaces)base.g393JWDBack=row.plan.g2623ReconstructFace===1;
    const reconstructAuras2275=attachedAuras1352(s,row.player,top);
    for(const aura of reconstructAuras2275)aura.auraTo1352={uid:base.uid,incarnation:base.incarnation||0};
    const underEntered=base.entered||0;underCardsLeft(s,row.player,top,1);const index=own.battle.indexOf(top);own.battle[index]=base;if(other.length)(base.under??=[]).push(...other);
@@ -8288,6 +8294,7 @@ function legalActionsCore1363(s){
   else if(d.type==='entryReplacement1364')
    out=d.options.flatMap((x,choice)=>x.mode==='allOne2539'&&!allForOneFields2539(s,p).some(r=>r.uid===x.uid&&r.incarnation===x.incarnation)?[]:[option('entryReplacement1364',x.label,{choice,...(x.cardId?{cardId:x.cardId}:{})})]);
   else if(d.type==='extended')out=extra.actions(s,d);
+  if(d.type==='wdReconstruct2623')out=card(d.source).g393JWDFaces.map((f,face)=>option('wdReconstruct2623',f.name+'側を正位置にする',{face,cardId:d.source}));
   if(d.type==='shieldOrder2594')out=d.refs.filter(x=>!d.chosen.includes(x.uid)).map(x=>option('shieldOrder2594',card(x.cardId).name+'を'+(d.chosen.length+1)+'枚目に重ねる',{uid:x.uid,cardId:x.cardId}));
   if(d.type==='raceMillOrder2102')out=d.uids.filter(uid=>!d.chosen.includes(uid)).map(uid=>option('raceMillOrder2102',card(own.battle.find(x=>x.uid===uid)).name+'（自分の場'+(own.battle.findIndex(x=>x.uid===uid)+1)+'）の置換を先に適用する',{uid,cardId:own.battle.find(x=>x.uid===uid).cardId}));
   if(d.type==='handReturnOrder2438')out=d.uids.map(uid=>option('handReturnOrder2438',card(own.battle.find(x=>x.uid===uid)).name+'の置換を先に適用する',{uid,cardId:own.battle.find(x=>x.uid===uid).cardId}));
@@ -8866,6 +8873,7 @@ function applyStepCore1363(s,action){
   if(s.g2591VulcanCosts?.length&&!queue.some(x=>x.g1364EntryReplacement))flushVulcanCosts2591(s);
  }
  if(a.kind==='extended')extra.step(s,a,d);
+ if(a.kind==='wdReconstruct2623'){s.leaving.rows.find(r=>r.uid===d.uid&&r.player===d.owner).plan.g2623ReconstructFace=a.face;s.decision=null;}
  if(a.kind==='g1088Kent'){s.leaving.rows.find(x=>x.uid===d.uid&&x.player===p).plan={kind:'g1088Kent',...a.choice};s.decision=null;}
  if(a.kind==='g393JWD'){const row=s.leaving.rows.find(x=>x.uid===d.uid&&x.player===p);row.plan={kind:'g393JWD',...a.choice};s.decision=null;}
  if(a.kind==='g47Replace'){const row=s.leaving.rows.find(x=>x.uid===d.uid&&x.player===(d.owner??p));s.decision=null;extra.seed.beginReplacement(s,row,a.choice);}
