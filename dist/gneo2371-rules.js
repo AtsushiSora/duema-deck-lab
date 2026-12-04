@@ -1,8 +1,0 @@
-// G-NEO psychic entry effects retain the selected physical face and normal zone rules.
-export function createGNeo2371(api,h){
- const{card,cost,put,choice,opt,skip}=api,ops=new Set(['g34_JohnLowest2371','g34_CosmoShield2371']);
- return{run(s,t){if(!ops.has(t.op))return false;switch(t.op){
- case'g34_JohnLowest2371':{const rows=api.creatures(s,1-t.p).filter(x=>!x.sealed&&!x.faceDown);if(rows.length){const n=Math.min(...rows.map(x=>cost(api.effective(x,s))));h.start(s,t,[{op:'Sweep',to:'grave',filter:{creature:true,exactCost:n===Infinity?'∞':n}}]);}break;}
- case'g34_CosmoShield2371':{const options=[];for(const p of[0,1]){if(!api.canAddShield(s,p))continue;const rows=s.players[p].battle.filter(x=>!x.sealed&&!x.faceDown&&h.matches(s,p,x,{g1826Element:true}));for(const o of api.targetOptions(s,t.p,rows)){const x=rows.find(x=>x.uid===o.value);options.push({...o,label:(p===t.p?'自分：':'相手：')+o.label,value:{origin:'battle',p,uid:x.uid,incarnation:x.incarnation||0}});}}if(api.canMoveZone(s,t.p,'hand')&&api.canAddShield(s,t.p))for(const x of s.players[t.p].hand)options.push(opt('手札：'+card(x).name,{origin:'hand',p:t.p,uid:x.uid,serial:x.zoneSerial||0},5-cost(card(x)),x.cardId));if(options.length)choice(s,t,'シールド化するエレメント1つか自分の手札1枚を選ぶ（任意）',[...options,skip()]);break;}
- }return true;},chosen(s,t,v){if(!ops.has(t.op))return false;if(t.op==='g34_CosmoShield2371'&&v){if(v.origin==='hand'){const x=s.players[t.p].hand.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial);if(x)h.zoneMove(s,t.p,'hand',x.uid,'shields',t);}else{const x=s.players[v.p].battle.find(x=>x.uid===v.uid&&(x.incarnation||0)===v.incarnation);if(x)api.move(s,[{player:v.p,uid:x.uid,to:'shields',toOwnerShields:true,destroy:false,controller:t.controller??t.p}]);}}return true;}};
-}

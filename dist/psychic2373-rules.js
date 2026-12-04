@@ -1,4 +1,0 @@
-// Optional top inspection uses normal look modifiers, visibility and protected UID rules.
-export function createPsychic2373(api,h){
- return{run(s,t){if(t.op==='g34_LunaPeekDone2373')return true;if(t.op!=='g34_LunaPeek2373')return false;if(!api.deckLocked(s,t.p)&&api.hasAvailableDeckCard(s,t.p))api.choice(s,t,'山札の上1枚を見る？',[api.opt('見る',true,1),api.skip()]);return true;},chosen(s,t,v){if(t.op==='g34_LunaPeekDone2373'){for(const uid of t.ids)h.release(s,t.p,uid);return true;}if(t.op!=='g34_LunaPeek2373')return false;if(v){const ids=h.look(s,{...t,n:1});if(ids.length)api.choice(s,{...t,op:'g34_LunaPeekDone2373',ids,g585Peek:ids.map(uid=>({id:s.players[t.p].deck.find(x=>x.uid===uid).cardId,label:'自分の山札'})),...(api.lookPublic(s,t.p)?{g1660PublicPeek:ids.map(uid=>({id:s.players[t.p].deck.find(x=>x.uid===uid).cardId,label:'公開した山札'}))}:{})},'確認したカードを山札に戻す',[api.opt('確認',null,1)]);}return true;}};
-}
