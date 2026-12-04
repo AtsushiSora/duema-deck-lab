@@ -1,3 +1,4 @@
+import {createDiscardDeployment2638} from './discard-deployment-rules.js';
 import {createExtraExecutionPermissions2295} from './extra-execution-permissions.js';
 import {createGZeroRules} from './gzero-rules.js?v=0.722.3';
 import {createRequested394Rules} from './requested394-rules.js?v=0.722.3';
@@ -303,6 +304,7 @@ export function createExtendedRules(api){
  };
  const handProtected=(s,t)=>enemyDiscardEffect(s,t)&&creatures(s,t.p).some(x=>effective(x,s).g591HandShield);
 
+ const gladian2638=createDiscardDeployment2638({...api,creatures,put,task,choice,opt,afterDiscard});
  // A Lastor choice precedes random/opponent hand selection, even for an empty hand (QA34833/35343).
  const discardContexts2423=new WeakMap();
  function withDiscardContext2423(s,t,fn){const prior=discardContexts2423.get(s);discardContexts2423.set(s,t);try{return fn();}finally{if(prior)discardContexts2423.set(s,prior);else discardContexts2423.delete(s);}}
@@ -465,7 +467,7 @@ export function createExtendedRules(api){
   }return true;
  };
  function run(s,t){return withDiscardContext2423(s,t,()=>api.withDeckTask1365(s,t,()=>{const p=lastorIntent2423(s,t);if(p!==null&&offerLastor2423(s,t,p))return;return runDeck1365(s,t);}));}
- function runDeck1365(s,t){if(t.op==='g1366_DG'||t.op==='g34_DGBreak1366'){const rows=t.selected||[],player=rows.length?1-t.p:t.p;if(rows.length===2){api.beginDGBreak1366(s,t,rows);return;}const choices=s.players[player].shields.map((x,i)=>opt('シールド'+(i+1),{player,uid:x.uid},0));if(choices.length)choice(s,t,'DG：ブレイクする'+(player===t.p?'自分':'相手')+'のシールドを選ぶ',choices);else put(s,{...t,selected:[...rows,{player,uid:null}]});return;}if(requested394.run(s,t))return;if(requested393SG.run(s,t))return;if(requested393C.run(s,t)||requested393D.run(s,t)||requested393J.run(s,t)||requested393P.run(s,t))return;if(six.run(s,t))return;if(t.op.startsWith('g33_')){shieldPhoto.run(s,t);return;}if(t.op.startsWith('g32_')){photo.run(s,t);return;}if(blockedLibraryTask(s,t,{...api,put,task}))return;if(photo167.run(s,t)||utility161.run(s,t)||photo160.run(s,t)||photo159.run(s,t)||utilityHandSupport.run(s,t)||utilityDispectorSeeds.run(s,t)||utilityNatureDeployment.run(s,t)||utilityLightControl.run(s,t)||utilityTwinSupport.run(s,t)||utilityRaid.run(s,t)||utilityGraveKnights.run(s,t)||utilityRomano.run(s,t)||utilityWaterChain.run(s,t)||utilityNatureSupport.run(s,t)||utilityManaSearch.run(s,t)||utilityGuard.run(s,t)||utilityDragon.run(s,t)||utilityEvolution.run(s,t)||utilityDarkControl.run(s,t)||utilityGrowth.run(s,t)||utilityTide.run(s,t)||utilityFire.run(s,t)||utilityLight.run(s,t)||utilityLibrary.run(s,t)||utilityBlock.run(s,t)||utilityShield.run(s,t)||utilityKnight.run(s,t)||utilityModal.run(s,t)||utilitySacrifice.run(s,t)||utilityRecovery.run(s,t)||utilityExchange.run(s,t)||utilityBattle.run(s,t)||utilityClassic.run(s,t)||utilityTop.run(s,t)||utilitySpell.run(s,t)||utilityResource.run(s,t)||utilityRevival.run(s,t)||utilityMana.run(s,t)||utilityDefense.run(s,t)||utilityTactics.run(s,t)||utilityControl.run(s,t)||utilityExpansion.run(s,t)||utilityWater.run(s,t)||utilityNature.run(s,t)||utilityDark.run(s,t)||saga.run(s,t)||control.run(s,t)||seed.run(s,t)||cyber.run(s,t)||firebird.run(s,t)||combat.run(s,t)||junior.run(s,t)||history.run(s,t)||revisions.run(s,t)||continuation.run(s,t)||original.run(s,t)||champion.run(s,t)||environment.run(s,t)||recommended.run(s,t))return;const own=s.players[t.p],opp=s.players[1-t.p],c=card(t.source);
+ function runDeck1365(s,t){if(gladian2638.run(s,t))return;if(t.op==='g1366_DG'||t.op==='g34_DGBreak1366'){const rows=t.selected||[],player=rows.length?1-t.p:t.p;if(rows.length===2){api.beginDGBreak1366(s,t,rows);return;}const choices=s.players[player].shields.map((x,i)=>opt('シールド'+(i+1),{player,uid:x.uid},0));if(choices.length)choice(s,t,'DG：ブレイクする'+(player===t.p?'自分':'相手')+'のシールドを選ぶ',choices);else put(s,{...t,selected:[...rows,{player,uid:null}]});return;}if(requested394.run(s,t))return;if(requested393SG.run(s,t))return;if(requested393C.run(s,t)||requested393D.run(s,t)||requested393J.run(s,t)||requested393P.run(s,t))return;if(six.run(s,t))return;if(t.op.startsWith('g33_')){shieldPhoto.run(s,t);return;}if(t.op.startsWith('g32_')){photo.run(s,t);return;}if(blockedLibraryTask(s,t,{...api,put,task}))return;if(photo167.run(s,t)||utility161.run(s,t)||photo160.run(s,t)||photo159.run(s,t)||utilityHandSupport.run(s,t)||utilityDispectorSeeds.run(s,t)||utilityNatureDeployment.run(s,t)||utilityLightControl.run(s,t)||utilityTwinSupport.run(s,t)||utilityRaid.run(s,t)||utilityGraveKnights.run(s,t)||utilityRomano.run(s,t)||utilityWaterChain.run(s,t)||utilityNatureSupport.run(s,t)||utilityManaSearch.run(s,t)||utilityGuard.run(s,t)||utilityDragon.run(s,t)||utilityEvolution.run(s,t)||utilityDarkControl.run(s,t)||utilityGrowth.run(s,t)||utilityTide.run(s,t)||utilityFire.run(s,t)||utilityLight.run(s,t)||utilityLibrary.run(s,t)||utilityBlock.run(s,t)||utilityShield.run(s,t)||utilityKnight.run(s,t)||utilityModal.run(s,t)||utilitySacrifice.run(s,t)||utilityRecovery.run(s,t)||utilityExchange.run(s,t)||utilityBattle.run(s,t)||utilityClassic.run(s,t)||utilityTop.run(s,t)||utilitySpell.run(s,t)||utilityResource.run(s,t)||utilityRevival.run(s,t)||utilityMana.run(s,t)||utilityDefense.run(s,t)||utilityTactics.run(s,t)||utilityControl.run(s,t)||utilityExpansion.run(s,t)||utilityWater.run(s,t)||utilityNature.run(s,t)||utilityDark.run(s,t)||saga.run(s,t)||control.run(s,t)||seed.run(s,t)||cyber.run(s,t)||firebird.run(s,t)||combat.run(s,t)||junior.run(s,t)||history.run(s,t)||revisions.run(s,t)||continuation.run(s,t)||original.run(s,t)||champion.run(s,t)||environment.run(s,t)||recommended.run(s,t))return;const own=s.players[t.p],opp=s.players[1-t.p],c=card(t.source);
   switch(t.op){
    case 'lastorPrevented2423':finishLastorDiscard2423(s,t.original);break;
    case 'castleLeave':put(s,task('discard',t.p,t.source,{causedBy:t.p,n:1}),task('draw',t.p,t.source,{n:2}));break;
@@ -482,6 +484,7 @@ export function createExtendedRules(api){
    case 'discardBatch':{
     const b=s.extDiscardBatches[t.batchId];
     if(!b)break;
+    if(gladian2638.offer(s,t,b))break;
     if(!b.uids.length){
      delete s.extDiscardBatches[t.batchId];
      notifyDiscard848(s,b.p,b.g848Watchers,b.actual);
@@ -504,7 +507,7 @@ export function createExtendedRules(api){
    case 'discard':{
     if(handProtected(s,t)){if(t.afterDiscard321)put(s,{...t.afterDiscard321,discarded:false});break;}
     if((t.n>1||t.n===1&&t.afterDiscardCount)&&!t.all){if(t.random){const available=[...own.hand],chosen=[];while(chosen.length<t.n&&available.length)chosen.push(available.splice(Math.floor(random(s)*available.length),1)[0].uid);beginDiscardBatch(s,t,chosen);}else put(s,{...t,op:'discardSelect',selected:[]});break;}
-    if(t.all&&(t.afterDiscardCount||own.hand.some(x=>discardMode(s,t,x)))){beginDiscardBatch(s,t,own.hand.map(x=>x.uid));break;}
+    if(t.all&&(t.afterDiscardCount||gladian2638.sources(s,t.p).length||own.hand.some(x=>discardMode(s,t,x)))){beginDiscardBatch(s,t,own.hand.map(x=>x.uid));break;}
     if(!t.n||!own.hand.length){if(t.randomDiscardAfter&&t.discarded)put(s,task('discard',1-t.p,t.source,{causedBy:t.p,n:t.discarded,random:true}));break;}
     if(t.all){
      const all=[...own.hand],watchers=discardWatchers848(s,t.p),group={g1284Watchers:graveDiscardWatch1284(s,t.p)};
@@ -524,6 +527,7 @@ export function createExtendedRules(api){
    case 'discardChosen':{
     const x=own.hand.find(x=>x.uid===t.uid);if(!x)break;
     if(handProtected(s,t)){if(t.batchId)put(s,{...t,op:'discardBatch'});break;}
+    if(!t.batchId&&!t.replacement&&gladian2638.sources(s,t.p).length){beginDiscardBatch(s,t,[x.uid]);break;}
     const mode=discardMode(s,t,x);
     if(mode&&canReplaceDiscard(s,t,x)){
      if(mode==='mandatory')replaceDiscard(s,t,x);
@@ -1131,7 +1135,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
   const refs=s.g2536PendingHyper;delete s.g2536PendingHyper;
   for(const r of refs){const x=nowCreature(s,r.p,r.uid);if(x&&(x.incarnation||0)===r.incarnation){x.hyperActive=true;x.hyperResolved=true;}}
  }
- function chosen(s,t,value){return withDiscardContext2423(s,t,()=>api.withDeckTask1365(s,t,()=>chosenDeck1365(s,t,value)));}
+ function chosen(s,t,value){if(gladian2638.chosen(s,t,value))return;return withDiscardContext2423(s,t,()=>api.withDeckTask1365(s,t,()=>chosenDeck1365(s,t,value)));}
  function chosenDeck1365(s,t,value){if(t.op==='g1367SpellHost'){put(s,{...t,op:'finishSpell',g1367Host:value});return;}if(t.op==='g1366_DG'||t.op==='g34_DGBreak1366'){put(s,{...t,selected:[...(t.selected||[]),value]});return;}if(['g1366_GS','g1366_SB'].includes(t.op)){api.chooseDGBreak1366(s,t,value);return;}if(requested394.chosen(s,t,value))return;if(requested393SG.chosen(s,t,value))return;if(requested393C.chosen(s,t,value)||requested393D.chosen(s,t,value)||requested393J.chosen(s,t,value)||requested393P.chosen(s,t,value))return;if(t.op==='g12Loss'&&value?.kind==='diceLoss2538'){six.beginDiceLoss2538(s,t.p,value.uid);return;}if(t.op==='g12Loss'&&value?.kind==='defense2069'){api.replaceDefense2069(s,t.p,value.uid);return;}if(t.op==='g12Loss'&&value?.kind==='badFlare2175'){six.replaceBadFlare2175(s,t.p,value.token);return;}if(t.op==='g12Loss'&&value?.kind==='lemon1983'){six.replaceLemon1983(s,t.p,value.uid);return;}if(t.op==='g12Loss'&&value?.kind==='g35Baku'){api.replaceLossBaku(s,t.p,value.uid);return;}if(t.op==='g12Loss'&&value?.kind==='seedLoss2634'){six.beginSeedLoss2634(s,t.p,value.uid);return;}if(t.op==='g12Loss'&&value?.kind==='cryShield2633'){api.replaceCryLoss2633(s,t.p,value);return;}if(t.op==='g12Loss'&&value?.kind==='crystalLoss2632'){six.beginCrystalLoss2632(s,t.p,value.uid);return;}if(t.op==='g12Loss'&&value?.kind==='graveLoss2435'){six.beginGraveLoss2435(s,t.p,value.uid);return;}if(t.op==='g12Loss'&&value?.kind==='g34Mino'){six.beginLoss(s,t.p,value.uid);return;}if(photo167.chosen(s,t,value)||utility161.chosen(s,t,value)||photo160.chosen(s,t,value)||photo159.chosen(s,t,value)||utilityHandSupport.chosen(s,t,value)||utilityDispectorSeeds.chosen(s,t,value)||utilityNatureDeployment.chosen(s,t,value)||utilityLightControl.chosen(s,t,value)||utilityTwinSupport.chosen(s,t,value)||utilityRaid.chosen(s,t,value)||utilityGraveKnights.chosen(s,t,value)||utilityRomano.chosen(s,t,value)||utilityWaterChain.chosen(s,t,value)||utilityNatureSupport.chosen(s,t,value)||utilityManaSearch.chosen(s,t,value)||utilityGuard.chosen(s,t,value)||utilityDragon.chosen(s,t,value)||utilityEvolution.chosen(s,t,value)||utilityDarkControl.chosen(s,t,value)||utilityGrowth.chosen(s,t,value)||utilityTide.chosen(s,t,value)||utilityFire.chosen(s,t,value)||utilityLight.chosen(s,t,value)||utilityLibrary.chosen(s,t,value)||utilityBlock.chosen(s,t,value)||utilityShield.chosen(s,t,value)||utilityKnight.chosen(s,t,value)||utilityModal.chosen(s,t,value)||utilitySacrifice.chosen(s,t,value)||utilityRecovery.chosen(s,t,value)||utilityExchange.chosen(s,t,value)||utilityBattle.chosen(s,t,value)||utilityClassic.chosen(s,t,value)||utilityTop.chosen(s,t,value)||utilitySpell.chosen(s,t,value)||utilityResource.chosen(s,t,value)||utilityRevival.chosen(s,t,value)||utilityMana.chosen(s,t,value)||utilityDefense.chosen(s,t,value)||utilityTactics.chosen(s,t,value)||utilityControl.chosen(s,t,value)||utilityExpansion.chosen(s,t,value)||utilityWater.chosen(s,t,value)||utilityNature.chosen(s,t,value)||utilityDark.chosen(s,t,value)||saga.chosen(s,t,value)||control.chosen(s,t,value)||seed.chosen(s,t,value)||cyber.chosen(s,t,value)||firebird.chosen(s,t,value)||combat.chosen(s,t,value)||junior.chosen(s,t,value)||history.chosen(s,t,value)||revisions.chosen(s,t,value)||continuation.chosen(s,t,value)||original.chosen(s,t,value)||champion.chosen(s,t,value)||environment.chosen(s,t,value)||recommended.chosen(s,t,value))return;if(six.chosen(s,t,value))return;if(shieldPhoto.chosen(s,t,value))return;if(photo.chosen(s,t,value))return;const own=s.players[t.p];switch(t.op){
   case 'gsDeclare':{
    const window=s.triggers;
@@ -1305,14 +1309,15 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
   },
   notifyHandDiscard848(s,p,x){if(x&&s.players[p].grave.includes(x))noteSmallSpellDiscard2066(s,p,x);notifyGraveDiscard1284(s,p,graveDiscardWatch1284(s,p).filter(r=>r.uid!==x?.uid));recordFirstDiscard1037(s,p);notifyDiscard848(s,p,discardWatchers848(s,p),1);if(x){discardCarol1700(s,p,x);discardByType1241(s,p,x);}},
   lastorSources2423,destroyLastor2423,
-  drawDiscardOptions1944(s,p,source,x){const t={p,source,causedBy:p};return cardDiscardMode(s,t,x)==='optional'&&canUseCardDiscardReplacement(s,t,x)?cardDiscardReplacementOptions(s,t,x).options.map(({label,value,cardId})=>({label,value,cardId})):[];},
+  drawDiscardOptions1944(s,p,source,x){const t={p,source,causedBy:p};return [...(cardDiscardMode(s,t,x)==='optional'&&canUseCardDiscardReplacement(s,t,x)?cardDiscardReplacementOptions(s,t,x).options.map(({label,value,cardId})=>({label,value,cardId})):[]),...gladian2638.drawOptions(s,p,x)];},
   abyss,abyssDiscount:abyss.discount,abyssPlayer:abyss.playerPermission,hasSB:(s,p,a)=>abyss.hasSB(s,p,a),beginSB:(s,p,a,w,escape)=>abyss.beginSB(s,p,a,w,escape),discardManaSource,forcedDiscard(s,p,uids,source,{allowTurnReplacement=false,replaceToMana=false,cardReplacement1944=undefined}={}){
    const group={},event={p,source,n:1,causedBy:p,g848Grouped:true,g2066DiscardGroup:group},watchers=discardWatchers848(s,p);
    const graveWatchers=graveDiscardWatch1284(s,p);
    let actual=0;
    for(const uid of uids){
     const x=s.players[p].hand.find(x=>x.uid===uid);if(!x)continue;
-    if(allowTurnReplacement&&replaceToMana&&discardManaSource(s,p))replaceDiscard(s,event,x,{g1090Mana:true});
+    if(allowTurnReplacement&&cardReplacement1944?.g2638Draw){gladian2638.drawReplace(s,p,x,cardReplacement1944);afterDiscard(s,event,x,false);}
+    else if(allowTurnReplacement&&replaceToMana&&discardManaSource(s,p))replaceDiscard(s,event,x,{g1090Mana:true});
     else if(allowTurnReplacement&&cardReplacement1944!==undefined&&cardDiscardMode(s,event,x)==='optional'&&canUseCardDiscardReplacement(s,event,x)){if(!cardDiscardReplacementOptions(s,event,x).options.some(o=>JSON.stringify(o.value)===JSON.stringify(cardReplacement1944)))throw Error('捨てるカードの置換を確認できません');replaceDiscard(s,event,x,cardReplacement1944);}
     else if(allowTurnReplacement&&cardDiscardMode(s,event,x)==='mandatory'&&canUseCardDiscardReplacement(s,event,x))replaceDiscard(s,event,x);
     else{discardCard(s,event,x,graveWatchers);actual++;}
