@@ -8,8 +8,8 @@ export function createManaCastle2596(api,{start}){
   return sources(s,p).filter(y=>s.g2596ManaUses?.[p]?.[key(y)]!==s.turn).map(key);
  }
  return {permits,
-  gaiaRows(s,p){
-   if(s.active===p||!s.noManaUse?.[s.active]||s.players[p].battle.some(x=>api.card(x).gaia))return[];
+  gaiaRows(s,p,capture=false){
+   if(s.active===p||!capture&&(!s.noManaUse?.[s.active]||s.players[p].battle.some(x=>api.card(x).gaia)))return[];
    return s.players[p].mana.flatMap(x=>{
     const c=api.card(x),allowed=permits(s,p,x,c);
     return c.gaia&&allowed.length&&!api.handAbilityIgnored(s,x)&&api.canCast(s,p,c,'mana')&&api.canEnter(s,p,c,{origin:'mana',execution:true})&&api.canExecuteUnpaid(s,p,c)

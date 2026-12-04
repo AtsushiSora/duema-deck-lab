@@ -32,15 +32,15 @@ test('Gaia reductions stack by printed cost and apply to Mugen Crime while prese
 });
 test('an effect deployment qualifies Gaia at the end of the opponent turn, with all declarations before resolution and only one copy entering',()=>{
  const s=setup();give(s,1,'hand',[GAIA,GAIA]);deploy(s);assert.equal(s.noManaUse[0],true);assert.equal(s.players[1].battle.length,0);end(s);assert.equal(s.decision.type,'gaiaDeclare');assert.equal(s.decision.player,1);
- act(s,'declareGaia');assert.equal(s.decision.type,'gaiaDeclare');act(s,'declareGaia');assert.equal(s.decision.type,'gaiaSummon');const before=s.players[1].hand.length;e.step(s,e.getLegalActions(s).find(a=>a.kind==='summonGaia'));aiToEnd(s);
+ act(s,'declareGaia');assert.equal(s.decision.type,'gaiaDeclare');act(s,'declareGaia');assert.equal(s.decision.type,'effectOrder');act(s,'orderEffect');assert.equal(s.decision.type,'gaiaSummon');const before=s.players[1].hand.length;e.step(s,e.getLegalActions(s).find(a=>a.kind==='summonGaia'));aiToEnd(s);
  assert.equal(s.players[1].battle.filter(x=>x.cardId===GAIA).length,1);assert.equal(s.players[1].hand.length,before-1+2+1);assert.equal(s.active,1);assert.equal(s.phase,'charge');assert.deepEqual(s.noManaUse,[false,false]);assert.equal(s.players[1].mana.filter(x=>x.tapped).length,0);
 });
 test('declining Gaia leaves it in hand, while paid plays, cards outside the hand and an existing same-name creature never enable an extra summon',()=>{
  const s=setup();give(s,1,'hand',[GAIA]);deploy(s);end(s);act(s,'skipGaiaDeclare');assert.equal(s.active,1);assert.ok(s.players[1].hand.some(x=>x.cardId===GAIA));assert.equal(s.players[1].battle.length,0);
  for(const mode of ['paid','grave','existing']){const t=setup();give(t,1,'hand',mode==='grave'?[]:[GAIA]);if(mode==='grave')give(t,1,'grave',[GAIA]);if(mode==='existing')give(t,1,'battle',[GAIA]);if(mode==='paid')cast(t,'dm01-108');else deploy(t,FRIEND);end(t);assert.notEqual(t.decision?.type,'gaiaDeclare');assert.equal(t.active,1);}
 });
-test('newly drawn Gaia cards do not join an already declared end step, and turn player untap resolves before the declared summon',()=>{
- const s=setup(),untapper=data.cards.find(c=>c.endUntap);give(s,0,'battle',[untapper.id]);s.players[0].battle[0].tapped=true;give(s,1,'hand',[GAIA]);give(s,1,'deck',[GAIA,GAIA,'dm01-108','dm01-108']);deploy(s);end(s);act(s,'declareGaia');assert.equal(s.decision.type,'untap');assert.equal(s.decision.player,0);act(s,'endUntap',a=>a.yes);assert.equal(s.decision.type,'gaiaSummon');act(s,'summonGaia');aiToEnd(s);assert.equal(s.players[1].battle.filter(x=>x.cardId===GAIA).length,1);assert.equal(s.endStep,null);
+test('newly drawn Gaia cards do not join the captured end step, and active untap precedes non-active declaration',()=>{
+ const s=setup(),untapper=data.cards.find(c=>c.endUntap);give(s,0,'battle',[untapper.id]);s.players[0].battle[0].tapped=true;give(s,1,'hand',[GAIA]);give(s,1,'deck',[GAIA,GAIA,'dm01-108','dm01-108']);deploy(s);end(s);assert.equal(s.decision.type,'untap');assert.equal(s.decision.player,0);act(s,'endUntap',a=>a.yes);assert.equal(s.decision.type,'gaiaDeclare');act(s,'declareGaia');assert.equal(s.decision.type,'gaiaSummon');act(s,'summonGaia');aiToEnd(s);assert.equal(s.players[1].battle.filter(x=>x.cardId===GAIA).length,1);assert.equal(s.endStep,null);
 });
 test('manual choices show the Gaia declaration and summon, preserve state on render and do not reveal opposing hand names',()=>{
  const s=setup();give(s,0,'hand',[GAIA]);s.active=1;s.noManaUse=[false,true];end(s);const before=structuredClone(s),ui={...newManualUI(),mobile:true,mobilePanel:'actions'},h={art:id=>`<i>${id}</i>`,icon:()=>''};

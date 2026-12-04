@@ -18264,7 +18264,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   return chooser!==owner&&api.isSpellChoice(s)&&!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&
    s.players[owner].battle.some(field=>!field.sealed&&!field.faceDown&&effective(field,s).g1674SpellProtection);
  },
- gaiaMana2596:(s,p)=>manaCastle2596.gaiaRows(s,p),
+ gaiaMana2596:(s,p,capture=false)=>manaCastle2596.gaiaRows(s,p,capture),
  judgeEntry2301:judgeEntry2301.schedule,forced546,jokerCount539,gravePermits294,manaPermits297,protects608,gravePermits1226,consumeGraveUse1226,blockerAura1226,
  permitLabel450(s,p,permit){
   if(typeof permit!=='string')return '';

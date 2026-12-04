@@ -101,9 +101,9 @@
       "dm26-026 剛勇霊騎エシャロット",
       "dm13-035 生命と霊力の変換"
     ],
-    "rulingScope": "73 distinct current focused cases. NativeGcastle3execution, faceup/faceDown/mute/type/mana/prohibition eligibility, independentphysicalonce/reset/reentry, ownmana alternatives do notconsume castle, actualpaidMana and inlineoptional tappedrefill before CIP/battle48501. Nativeallmanaentry battles notonlysummons, optionaltarget/noenemy/fighterincarnation/sourcegone, nativeGcastle shieldleave andstack routing. Literal48500 manaHayabusa declare/resolve andmanaGaiash end declarations sourcecaptured, multipleproviders, hand+mana, Mirage order, spent/declined/vanishedsource. AES/server manualmana/refill andendGaia actions physicalconservation; noPandora non-summonlicense; libraryredirect andnativeemptydeckloss. Evidence aggregation executes no gameeffects. Earlier failed fixture IDs, wrong Deploy op, implicit AI choice and emptydeck premise corrected; nativegeneric Gcastle shieldmove and newmanaGaiash routing fixed.",
-    "focusedRun": "focused-2596-coverage",
-    "relatedRun": "related-2596",
+    "rulingScope": "87 distinct current focused cases. NativeGcastle3execution, faceup/faceDown/mute/type/mana/prohibition eligibility, independentphysicalonce/reset/reentry, ownmana alternatives do notconsume castle, actualpaidMana and inlineoptional tappedrefill before CIP/battle48501. Nativeallmanaentry battles notonlysummons, optionaltarget/noenemy/fighterincarnation/sourcegone, nativeGcastle shieldleave andstack routing. Literal48500 manaHayabusa declare/resolve andmanaGaiash end declarations sourcecaptured, multipleproviders, hand+mana, Mirage order, spent/declined/vanishedsource. AES/server manualmana/refill andendGaia actions physicalconservation; noPandora non-summonlicense; libraryredirect andnativeemptydeckloss. Rule511 activeend effects precede nonactive declarations; declaredGaia/Mirage join the ordinary nonactive effectqueue, choiceoforder withotherendabilities, stale card filtering and captured physicalzone serial; oldsaved declare/deferred migration. Nativecurrentreplacement provider used atactualsummon, notboundto obsoletegrant. Rule6034 condition may become true during activeend. Evidence aggregation executes no gameeffects. Earlier failed fixture IDs, wrong Deploy op, implicit AI choice and emptydeck premise corrected; nativegeneric Gcastle shieldmove and newmanaGaiash routing fixed. Finish activeend abilities, then declare nonactive captured hand/mana abilities. Hold ordinary nonactive endeffects until declaration is finished; all sameplayer effects including Gaia and Mirage enter ordinary effectOrder queue, canchoose eitherorder. Revalidate current mana summon permissions andconditions at actualresolution. Newhand/mana zone serial capture filters departed/reentered copies. Oldsaved declaration/deferred states migrate without ID/roomschema changes.",
+    "focusedRun": "focused-2596-coverage-current",
+    "relatedRun": "related-2596-current",
     "relatedEvidenceRuns": [
       "related-2596-mana",
       "related-2596-gcastle",
@@ -112,9 +112,19 @@
     "additionalRuns": [
       "related-2596-mana",
       "related-2596-gcastle",
-      "related-2596-endstep"
+      "related-2596-endstep",
+      "focused-2596-endtiming-current",
+      "related-2596-mirage-order-fixed",
+      "related-2596-gear-end",
+      "related-2596-other-end",
+      "related-2596-mana-end",
+      "related-2596-endtiming-resolution",
+      "check-2596-current",
+      "audit-2596-current",
+      "invariants-2596-current"
     ],
-    "resolvedAttempts": "All bounded attempts retained. Incorrect registered IDs for shieldmute/selfmana/Pandora and spell usedascreature corrected. Deploy pseudoop changed to actualSelect deploy; actualKingOrionpower instead of weakAquaSoldier. Server runs explicitly select/confirm native manualMana before refill. Emptydeck cannot be declined because native statebased loss occurs assoon asdeckempty, correctedpremise. Native generic shieldSelect route bypassed Gcastle exit replacement; affectedGcastle paths nowcall existing moveShield with normalshieldstack/rules. NewmanaGaiash captured provider/origin/endorder helpers added and handGaia/Mirage relatedtests passed. Full finalfocused acceptance is percase latestoutcome aggregate, not allattemptspassed. 2094 affected mana/ninja fullmodule passed146.140s; do not repeat it without new relevant changes."
+    "resolvedAttempts": "All bounded attempts retained. Incorrect registered IDs for shieldmute/selfmana/Pandora and spell usedascreature corrected. Deploy pseudoop changed to actualSelect deploy; actualKingOrionpower instead of weakAquaSoldier. Server runs explicitly select/confirm native manualMana before refill. Emptydeck cannot be declined because native statebased loss occurs assoon asdeckempty, correctedpremise. Native generic shieldSelect route bypassed Gcastle exit replacement; affectedGcastle paths nowcall existing moveShield with normalshieldstack/rules. NewmanaGaiash captured provider/origin/endorder helpers added and handGaia/Mirage relatedtests passed. Full finalfocused acceptance is percase latestoutcome aggregate, not allattemptspassed. 2094 affected mana/ninja fullmodule passed146.140s; do not repeat it without new relevant changes.",
+    "authoritativeFinalCheck": "check-2596-current"
   },
   "regulationVerification": {
     "source": "https://dm.takaratomy.co.jp/rule/regulation/",
@@ -174,5 +184,208 @@
       }
     }
   ],
-  "incompleteVerification": []
+  "incompleteVerification": [],
+  "endTimingFollowup": {
+    "checkedAt": "2026-12-04T09:48:58.576Z",
+    "baseline": "5502aaac2be8665e2bd6e86d3b3a0527719a8ba3",
+    "reason": "During grouped research, current official rules511.1c/d/e exposed a preexisting early nonactive Gaia/Mirage declaration before activeend effects. New manaGaia inherited it; corrected before proceeding with new registration.",
+    "ruleEvidence": {
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+      "version": "1.54",
+      "updated": "2026-11-06",
+      "officialIndex": "https://dm.takaratomy.co.jp/rule/rulechange/",
+      "textFile": "tmp/duema-target-10000/research/rule-20261106-normalized.txt",
+      "textSha256": "a46098a1451e7cecac72f083b975cf196206b058170a60032550ddd145ae80bd",
+      "rules": [
+        "511.1c",
+        "511.1d",
+        "511.1e",
+        "603.4",
+        "409.1d"
+      ]
+    },
+    "behavior": "Finish activeend abilities, then declare nonactive captured hand/mana abilities. Hold ordinary nonactive endeffects until declaration is finished; all sameplayer effects including Gaia and Mirage enter ordinary effectOrder queue, canchoose eitherorder. Revalidate current mana summon permissions andconditions at actualresolution. Newhand/mana zone serial capture filters departed/reentered copies. Oldsaved declaration/deferred states migrate without ID/roomschema changes.",
+    "focusedDistinct": 87,
+    "relatedDistinct": 112,
+    "distinctTestsPassed": 199,
+    "results": {
+      "focused-2596-coverage-current": {
+        "name": "focused-2596-coverage-current",
+        "command": [
+          "node",
+          "tmp/duema-target-10000/coverage2596.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.09,
+        "log": "tmp/duema-target-10000/focused-2596-coverage-current.log",
+        "passed": 87,
+        "logSha256": "e7763282ca6b1cbae44d71e1d22fffae03b8b9fcfd5cbc00c8f80ea67ed8c2b6"
+      },
+      "focused-2596-endtiming-current": {
+        "name": "focused-2596-endtiming-current",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern",
+          "rule511|rule6034|oldsaved|Gaia|Gaiash|replacementcastle",
+          "tests/standard2596-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.813,
+        "log": "tmp/duema-target-10000/focused-2596-endtiming-current.log",
+        "passed": 36,
+        "logSha256": "bf7e652ce0889679f369ffb0ce24d3ee3a6abc379f51882e31085a9bba21ae74"
+      },
+      "related-2596-current": {
+        "name": "related-2596-current",
+        "command": [
+          "node",
+          "tmp/duema-target-10000/related2596-current.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.048,
+        "log": "tmp/duema-target-10000/related-2596-current.log",
+        "passed": 112,
+        "logSha256": "89499475926d419d4393f41f7d0594d7df804bd9acaf92f77584363981ec9007"
+      },
+      "related-2596-mirage-order-fixed": {
+        "name": "related-2596-mirage-order-fixed",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern",
+          "Gaia|mirage|Mirage|ガイア|真気楼",
+          "tests/tournament-complete.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.033,
+        "log": "tmp/duema-target-10000/related-2596-mirage-order-fixed.log",
+        "passed": 6,
+        "logSha256": "2744c8bdda926c08c1bcfaa75bcddacf34215b8fd8261987e2f78d339c43e52d"
+      },
+      "related-2596-gear-end": {
+        "name": "related-2596-gear-end",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern",
+          "Hatafuri.*end|triggered end",
+          "tests/standard1710-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 3.423,
+        "log": "tmp/duema-target-10000/related-2596-gear-end.log",
+        "passed": 12,
+        "logSha256": "1fcfa95da735eb4de0b5ff7da42952bb33f544e8910de5f5efc6181b4e245eba"
+      },
+      "related-2596-other-end": {
+        "name": "related-2596-other-end",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern",
+          "ZERO|Lacrima",
+          "tests/standard1315-effects.test.mjs",
+          "tests/standard1224-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 2.432,
+        "log": "tmp/duema-target-10000/related-2596-other-end.log",
+        "passed": 9,
+        "logSha256": "9ee859507295d65778ab99aa75dcb8fa6eaa9ce35a2ba58ab28475b3debd39ac"
+      },
+      "related-2596-mana-end": {
+        "name": "related-2596-mana-end",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern",
+          "END actualFOUR|encryptedSERVICE|returnatTURNend",
+          "tests/standard2094-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 35.091,
+        "log": "tmp/duema-target-10000/related-2596-mana-end.log",
+        "passed": 8,
+        "logSha256": "78503d56d146081ade1e91211864f32c0ea2af1767c783a2c132133f333144e4"
+      },
+      "related-2596-endtiming-resolution": {
+        "name": "related-2596-endtiming-resolution",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern",
+          "Gaia|declining|newly drawn|manual choices",
+          "tests/dotto-deck.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.989,
+        "log": "tmp/duema-target-10000/related-2596-endtiming-resolution.log",
+        "passed": 8,
+        "logSha256": "becc699879ff88b712587c17636612c84c66dbf9538ea1f682439d49b1f36b7f"
+      },
+      "check-2596-current": {
+        "name": "check-2596-current",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 23.446,
+        "log": "tmp/duema-target-10000/check-2596-current.log",
+        "passed": 0,
+        "logSha256": "d4f2472e08b775a8656880526e7f97994a5695587a3e1e6bfd5bff34251056b1"
+      },
+      "audit-2596-current": {
+        "name": "audit-2596-current",
+        "command": [
+          "node",
+          "tools/audit-card-support.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.538,
+        "log": "tmp/duema-target-10000/audit-2596-current.log",
+        "passed": 0,
+        "logSha256": "c748a017c2d4e96a10c596da45c8624a0cd1987d8efa01aa903a995c576e178b"
+      },
+      "invariants-2596-current": {
+        "name": "invariants-2596-current",
+        "command": [
+          "node",
+          "tmp/duema-target-10000/invariants.mjs",
+          "2596"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 2.596,
+        "log": "tmp/duema-target-10000/invariants-2596-current.log",
+        "passed": 0,
+        "logSha256": "95d36e08e6d3617e67103a80eae616a3e40118699cebc3839891134aab2a0b75"
+      }
+    },
+    "resolvedAttempts": [
+      {
+        "run": "related-2596-mirage-order",
+        "reason": "Old regression expected dedicated endAbilityOrder and automatic preemption of Mirage by newGaia CIP. Updated assertions to explicitly choose the normative ordinary effectOrder and preserved stale-card/conditional-resolution assertions; corrected testpassed."
+      }
+    ],
+    "longGroupNotRepeated": "Full2094 146.140s kept; only8 affectedmanaendcases rerun35.091s.",
+    "publication": {
+      "pushed": false,
+      "pages": false,
+      "netlifyUpdated": false
+    },
+    "incompleteVerification": []
+  }
 }

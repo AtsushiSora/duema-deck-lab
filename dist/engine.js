@@ -20,7 +20,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.33-tabletop-20261
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.604.22';
+export const ENGINE_VERSION='0.604.23';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -6029,6 +6029,13 @@ function resolveEntry(s,entry){
 }
 function resolveEntryCore(s,entry){
  const p=entry.g1364Resolver??entry.player;
+ if(entry.effect==='gaiaEnd2596'){
+  const x=endGaiaCard2596(s,p,entry.uid);if(!x)return;
+  if(card(x).endMirage)extra.put(s,extra.task('mirageCast',p,x.cardId,{uid:x.uid}));
+  else if(s.noManaUse?.[s.active]&&!s.players[p].battle.some(x=>card(x).gaia)&&canEnterCreature(s,p,card(x)))
+   s.decision={type:'gaiaSummon',player:p,uid:x.uid,source:x.cardId,...endGaiaOptions2596(s,p,x.uid)};
+  return;
+ }
  if(entry.effect==='extended'){extra.resolve(s,entry);return;}
  if(entry.effect==='justDiver'){
   // A pending effect follows the same unit through evolution or Psychic Link
@@ -6052,7 +6059,7 @@ function resolveEntryCore(s,entry){
   if(s.once?.[entry.key]!==s.turn&&s.players[1-p].battle.length)s.decision={type:'dragonTap',player:p,source:entry.source,key:entry.key};
  }else doEffect(s,p,entry.g1357Entry??card(entry.source),entry.uid,entry);
 }
-function availableEffects(s,queue){return queue.filter(e=>e.effect!=='dragonEntryTap'||s.once?.[e.key]!==s.turn);}
+function availableEffects(s,queue){return queue.filter(e=>{if(e.effect==='gaiaEnd2596'){const x=endGaiaCard2596(s,e.player,e.uid);return x&&(card(x).endMirage||s.noManaUse?.[s.active]&&!s.players[e.player].battle.some(x=>card(x).gaia));}return e.effect!=='dragonEntryTap'||s.once?.[e.key]!==s.turn;});}
 function pendingBattleEffects1155(s){
  const prior=s.battleResolution?.g1155PriorEffect;
  const pending=s.pendingEffects||[];
@@ -7947,35 +7954,42 @@ function advanceStart(s){if(s.lossEvent)return;if(!s.startStep||s.decision||s.ex
 }
 // Only already present mana Gaiash cards with a captured castle permission join this end step.
 function endGaiaCard2596(s,p,uid){
- const ref=s.endStep?.g2596Gaia?.find(r=>r.uid===uid);if(!ref)return s.players[p].hand.find(x=>x.uid===uid);
+ const ref=s.endStep?.g2596Gaia?.find(r=>r.uid===uid);if(!ref){const hand=s.players[p].hand.find(x=>x.uid===uid),captured=s.endStep?.g2596Hand?.find(r=>r.uid===uid);return hand&&(!captured||captured.serial===(hand.zoneSerial||0))?hand:null;}
  const now=extra.six.gaiaMana2596(s,p).find(r=>r.uid===uid&&r.serial===ref.serial);
- return now&&now.permits.some(k=>ref.permits.includes(k))?s.players[p].mana.find(x=>x.uid===uid):null;
+ return now?s.players[p].mana.find(x=>x.uid===uid):null;
 }
 function endGaiaOptions2596(s,p,uid){
  const ref=s.endStep?.g2596Gaia?.find(r=>r.uid===uid),now=ref&&extra.six.gaiaMana2596(s,p).find(r=>r.uid===uid&&r.serial===ref.serial);
- return now?{origin:'mana',g2596Permits:now.permits.filter(k=>ref.permits.includes(k))}:{};
+ return now?{origin:'mana',g2596Permits:now.permits}:{};
 }
 function beginEnd(s){
  const ritual=s.format===ADVANCE&&s.players.some(p=>!p.hand.length)?ritualEntry(s,s.active,'hand'):null;
- const untappers=s.players[s.active].battle.filter(c=>effectiveCard(c,s).g166EndUntap||effectiveCard(c,s).endUntap&&c.tapped&&canUntap(c)),deferred=[...(ritual?[ritual]:[]),...extra.end(s),...untappers.flatMap(x=>Array.from({length:effectiveCard(x,s).g166EndUntap?1:(effectiveCard(x,s).g2137EndUntapCount||1)},()=>({uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:effectiveCard(x,s).g166EndUntap?'g166EndUntap':'endUntap',uids:[x.uid]})))],p=1-s.active;s.endStep={player:p,stage:'declare',deferred,remaining:s.players[p].hand.filter(x=>card(x).gaia||card(x).endMirage).map(x=>x.uid),declared:[],untap:[]};const manaGaia=extra.six.gaiaMana2596(s,p);if(manaGaia.length){s.endStep.g2596Gaia=manaGaia;s.endStep.remaining.push(...manaGaia.map(r=>r.uid));}extra.beforeEnd(s);advanceEnd(s);
+ const untappers=s.players[s.active].battle.filter(c=>effectiveCard(c,s).g166EndUntap||effectiveCard(c,s).endUntap&&c.tapped&&canUntap(c)),deferred=[...(ritual?[ritual]:[]),...extra.end(s),...untappers.flatMap(x=>Array.from({length:effectiveCard(x,s).g166EndUntap?1:(effectiveCard(x,s).g2137EndUntapCount||1)},()=>({uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:effectiveCard(x,s).g166EndUntap?'g166EndUntap':'endUntap',uids:[x.uid]})))],p=1-s.active;s.endStep={player:p,stage:'active',deferred,remaining:s.players[p].hand.filter(x=>card(x).gaia||card(x).endMirage).map(x=>x.uid),declared:[],untap:[]};const handRefs=s.players[p].hand.filter(x=>s.endStep.remaining.includes(x.uid)).map(x=>({uid:x.uid,serial:x.zoneSerial||0}));if(handRefs.length)s.endStep.g2596Hand=handRefs;const manaGaia=extra.six.gaiaMana2596(s,p,true);if(manaGaia.length){s.endStep.g2596Gaia=manaGaia;s.endStep.remaining.push(...manaGaia.map(r=>r.uid));}extra.beforeEnd(s);advanceEnd(s);
 }
 function advanceEnd(s){if(s.lossEvent)return;
  const end=s.endStep;if(!end||s.decision||s.extTasks?.length||s.winner!==null||s.pendingEffects?.length||s.triggers||s.leaving||s.battleResolution||s.judge||s.attack)return;
  const p=end.player,own=s.players[p];
+ // Rule511.1b–e: finish the active player's end abilities before the non-active declarations.
+ // Older saved end steps retain deferred entries; drain them before continuing declaration.
+ if(end.stage==='active'||end.stage==='declare'&&end.deferred?.length){
+  end.stage='activeResolve';const deferred=end.deferred||[];end.deferred=[];
+  const active=deferred.filter(e=>(e.player??s.active)===s.active),other=deferred.filter(e=>(e.player??s.active)!==s.active);
+  if(other.length)end.g2596NonActiveDeferred=[...(end.g2596NonActiveDeferred||[]),...other];
+  for(const e of active)enqueueEffect(s,s.active,e);
+  if(active.length)return;
+ }
+ if(end.stage==='activeResolve')end.stage='declare';
  if(end.stage==='declare'){
   end.remaining=end.remaining.filter(uid=>{const x=endGaiaCard2596(s,p,uid);return x&&(card(x).endMirage||s.noManaUse?.[s.active]&&!own.battle.some(x=>card(x).gaia));});
   if(end.remaining.length){s.decision={type:card(endGaiaCard2596(s,p,end.remaining[0])).endMirage?'mirageDeclare':'gaiaDeclare',player:p,uid:end.remaining[0],source:endGaiaCard2596(s,p,end.remaining[0])?.cardId};return;}
-  end.stage='resolve';const deferred=end.deferred||[];end.deferred=[];for(const e of deferred)enqueueEffect(s,e.player??s.active,e);if(deferred.length)return;
+  end.stage='resolve';
   if(end.untap.length){s.decision={type:'untap',player:s.active,uids:end.untap};return;}
  }
  if(extra.six.invasionZeroNonActive1315(s)||extra.six.lacrimaNonActive1224(s)||extra.six.revengeNonActive910(s))return;
- end.declared=end.declared.filter(uid=>endGaiaCard2596(s,p,uid));
- while(end.declared.length){
-  if(end.declared.length>1&&end.declared.some(uid=>card(endGaiaCard2596(s,p,uid)).endMirage)){s.decision={type:'endAbilityOrder',player:p};return;}
-  const uid=end.declared.shift(),x=endGaiaCard2596(s,p,uid);
-  if(x&&card(x).endMirage){extra.put(s,extra.task('mirageCast',p,x.cardId,{uid}));return;}
-  if(x&&s.noManaUse?.[s.active]&&!own.battle.some(x=>card(x).gaia)&&canEnterCreature(s,p,card(x))){s.decision={type:'gaiaSummon',player:p,uid,source:x.cardId,...endGaiaOptions2596(s,p,uid)};return;}
- }
+ const ready=end.declared.flatMap(uid=>{const x=endGaiaCard2596(s,p,uid);return x?[{player:p,uid,source:x.cardId,effect:'gaiaEnd2596',label:card(x).name+'のターン終了時の能力'}]:[];});
+ end.declared=[];const other=end.g2596NonActiveDeferred||[];delete end.g2596NonActiveDeferred;
+ for(const e of [...other,...ready])enqueueEffect(s,e.player??p,e);
+ if(other.length||ready.length)return;
  nextTurn(s);
 }
 
