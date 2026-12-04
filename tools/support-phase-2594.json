@@ -1,0 +1,147 @@
+{
+  "phase": 2594,
+  "baseline": "1932ddf6efbdacc4f41309bdd2aebe8e8c661522",
+  "checkedAt": "2026-12-04T08:22:03.862Z",
+  "baseCount": 11646,
+  "target": 11849,
+  "description": "Jailhouse Rock: native D2 field, own attack tap, end-turn D-switch one actual face-up shield per physical owner",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37879/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37880/"
+  ],
+  "cards": [
+    {
+      "id": "dmr22-013",
+      "name": "Dの天牢 ジェイルハウスロック",
+      "canonicalId": "dmr22-013",
+      "printId": "dmr22-013",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr22-013",
+      "faces": [
+        {
+          "name": "Dの天牢 ジェイルハウスロック",
+          "typeText": "D2フィールド",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "自分のクリーチャーが攻撃する時、相手のクリーチャーを１体選び、タップする。（まず何を攻撃するか選んでから、タップするクリーチャーを選ぶ）（他のD２フィールドがバトルゾーンに出た時、このD２フィールドを自分の墓地に置く）**Dスイッチ：自分のターンの終わりに、このD２フィールドをゲーム中で一度上下逆さまにしてもよい。そうしたら、相手のタップしているクリーチャーすべてを、表向きのまま、新しい１つのシールドにまとめて持ち主のシールドゾーンに置く。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "d2Field": true,
+        "g252AttackWatch": {
+          "who": "self",
+          "filter": {
+            "creature": true
+          },
+          "defs": [
+            {
+              "op": "Target",
+              "filter": {
+                "creature": true
+              },
+              "tap": true
+            }
+          ]
+        },
+        "g174End": [
+          {
+            "op": "DSwitch1669",
+            "defs": [
+              {
+                "op": "Jail2594"
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr22-013.jpg",
+      "imageSha256": "ebf9ace9859ee47ad9c9c7645fc54915c810dc4d42a0895d752c984e4e1d4506",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr22-013-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "e40ba770a8df4b4211fcb2e48a44f8ca82b6106019ab02b0c93de7c2a5c19988",
+        "allSearchIds": [
+          "dmr22-013"
+        ],
+        "allExactPrints": [
+          "dmr22-013"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T08:22:03.862Z",
+        "sha256": "591f6fdf364b776f643787a972fc52f84598f89e5c7993552d662caf8640b11c",
+        "facesMatched": true,
+        "imageSha256": "ebf9ace9859ee47ad9c9c7645fc54915c810dc4d42a0895d752c984e4e1d4506"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37879/",
+      "sha256": "e6e4541ba4ce7fcc8273f3cf259aebeb7ed2d60e80cb05bcc8324781e2875c35",
+      "checkedAt": "2026-12-04T08:22:03.862Z",
+      "reproduced": true,
+      "tests": "tests/standard2594-effects.test.mjs",
+      "ruling": "よくある質問 Q《Dの天牢 ジェイルハウスロック》のDスイッチの能力で相手のクリーチャーをシールドゾーンに置くとき、その重ねる順番は誰が決めますか？ ADスイッチを使ったプレイヤーが決めます。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37880/",
+      "sha256": "4062220977869f27f05f77a2e1853d79102f4fcadc9e95cb14b7fbc201024e3d",
+      "body": "よくある質問 Q《Dの天牢 ジェイルハウスロック》の効果によってシールドゾーンに表向きで置かれたクリーチャーが、シールドゾーンに表向きである時に発動する能力を持っていました。その能力は使えますか？ Aはい、使えます。 一覧へ戻る 関連する質問 《Dの天牢 ジェイルハウスロック》のDスイッチの能力で相手のクリーチャーをシールドゾーンに置くとき、その重ねる順番は誰が決めますか？ カードの種類 文明 レアリティ パワー コスト マナ 種族 イラストレーター 特殊能力 フレーバー 商品情報 このカードのよくある質問 Twitter LINE share LINEポスト LINELINEで送る PAGE TOP &copy;ANYCOLOR, Inc. TM and &copy;2026 Wizards of the Coast/Shogakukan/WHC/ShoPro &copy;TOMY FOLLOW US ! タカラトミー公式YouTube タカラトミー公式X タカラトミー公式Instagram タカラトミー公式Facebook タカラトミー公式LINE タカラトミー公式LinkedIn タカラトミー公式SNS一覧 キミのだいすき、みつかる タカラトミーモール公式ショッピングサイト トップページ 商品情報 商品情報トップ 商品リリース 商品一覧 新商品一覧 シーズンサイト おもちゃショー2024 クリスマスのおもちゃ2024 ブランドからさがす ブランドからさがすトップ トミカ プラレール アニア リカちゃん トランスフォーマー デュエル・マスターズ ディズニー ポケットモンスター ZOIDS ベイブレード パウ・パトロール ひみつのアイプリ プリンセッション・オーケストラ ぷにるんず 新幹線変形ロボ シンカリオン ダイアクロン T-SPARK 黒ひげ危機一発 人生ゲーム ゴー!ゴー!びーくるずー タカラトミーベビー きかんしゃトーマス 名探偵コナン ギャビーのドールハウス ボトルマン バトル昆虫カブトボーグ マジカルプレイタイム オムニボット wixoss すみっコぐらし ジュラシック・ワールド 鬼滅の刃 人機一体ブットバスター マジカパーティ 「好き」をさがす ジャンルからさがす ジャンルからさがすトップ くるま でんしゃ 人形 知育玩具・教育玩具 ロボット カードゲーム ゲーム ぬいぐるみ フィギュア・アクションフィギュア おしゃれ プログラミング ブロック 対戦 エデュテイメント なりきりアイテム おままごと 変形・合体 おせわ おえかき メイキングトイ シール トレーディングカード（TCG） アプリゲーム コミュニケーション コレクション 英語 ごっこ遊び ミニカー パーティー スマホトイ パソコントイ 共遊玩具：盲導犬マーク 共遊玩具：うさぎマーク エコトイ 対象年齢からさがす 対象年齢からさがすトップ ベビー・プリスクール 3歳以上 4歳以上 5歳以上 6歳以上 10歳以上 小学生 中学生 15歳以上 18歳以上 50音順からさがす 50音順からさがすトップ あ行 か行 さ行 た行 な行 は行 ま行 や行 ら行 わ行 会社情報 会社情報トップ 会社概要 採用情報 サステナビリティ 社会貢献活動 エコトイ 共遊玩具 法人のお客様 公式ショッピングサイト・店舗のご紹介 投資家情報 投資家情報トップ トップメッセージ 中期経営計画 個人投資家の皆様へ タカラトミーの紹介 財務・業績情報 IRライブラリー お客様相談室 お客様相談室トップ よくあるご質問 / お問い合わせ お客様へのお知らせ 電池の正しい使い方 製品、部品の購入 修理のご案内 その他連絡先 サステナビリティ お客様アンケート イベント・キャンペーン このサイトについて 個人情報保護方針 ブラウザ・OSの推奨環境 お問い合わせ ソーシャルメディアポリシー サイトマップ 株式会社タカラトミー &copy; TOMY",
+      "reproduced": true,
+      "tests": "tests/standard2594-effects.test.mjs",
+      "ruling": "よくある質問 Q《Dの天牢 ジェイルハウスロック》の効果によってシールドゾーンに表向きで置かれたクリーチャーが、シールドゾーンに表向きである時に発動する能力を持っていました。その能力は使えますか？ Aはい、使えます。 "
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm22rp2-007 あるまじきモンジロー",
+      "dmr09-025 減退の魔将スクリューマー"
+    ],
+    "rulingScope": "61 current distinct focused cases. Exact official card metadata/image/regulation and single original print. Native5mana D2 overwrite; own creature attack mandatory1tap after attacktargetchosen; ignored/enemy attack exclusions. Ownend optional Dswitch onceperincarnation and pendingexactsource/newincarnation/permission; WorldStop actual spell; bounce/redeploy reset. Zero/one/three tapped creatures produce zero/one new faceup shield per physicalowner, caster order official37879 before anydeparture, originaluntapped/sealed/noncreature excluded, untargetable global stillmoves. NativeEXlife actualBen and Perfect retainbody outsidegroup; evolution allbases, star onlytop, GNEO onlyunderneath, mixedphysicalowners, GR/dragheart return and emptygroup removal, actualattachedaura. Related37880 buriedfaceup ShieldGo works, grave insteadofhand and noST. Both regularcard andfaceupcard observers see allphysicalcards, notonegroup. NativeVoid replaces stolenowncards return withgrave, Fuujin prevents ownedreturn; each actualphysicalUID conserved. JSON/AES account caster order and actualphysicalIDs preserved. Failed tests were fixture errors (seals cannotignoreD2fields, spellinbattle isnotcast, wrongoperation ShieldMove, loguses type/source outside logs, GNEO automandatory vsmanual replacement, aura hasAuras flag, impossibletwoD2fields, Void ownplacement condition), corrected using native actual APIs and validboards; A scoped snapshot additionally preserves originalshield destination replacements when their own source leaves in this simultaneousbatch. ActualtappedVoid redirects originalownedcards evenafteritdeparted; normalmultiarrivals/AES regression passed. No unresolvedphase2594 verification. Fullnpmtest remains interrupted/unconfirmed; oldpending retained.",
+    "focusedRun": "focused-2594-coverage",
+    "relatedRun": "related-2594",
+    "resolvedAttempts": "All observed failures were fixture/API errors and were corrected with native operations and valid board conditions; exact logs and per-case latest results are recorded in coverage2594. No implementation test failure remains. The invalid seals-on-D2 assertion was removed: seals ignore creatures, not fields. The impossible coexistence of twoD2 fields was replaced with a real Fuujin ownership prohibition test. After the first green check, added nativeoriginal-replacement snapshots for the new simultaneousbatch, and verified actualtappedVoid departure plus affectednormal/AES cases; finalcheck-release covers this finalsource.",
+    "authoritativeFinalCheck": "check-2594-release",
+    "additionalRuns": [
+      "focused-2594-replacement-snapshot",
+      "focused-2594-snapshot-regression",
+      "check-2594-release"
+    ]
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-04T08:22:03.862Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmr22-013": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "id": "dmex16-076",
+      "name": "超神羅ギュンター・ペガサス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47923/",
+      "reason": "Existing g25DeployBatch suppresses Smax cleanup until all chosen creatures enter. Bounded diagnostic existing test explicitly confirmed two CRYMAX plus later creature arrive before Smax keep choice, contrary to official immediate interruption. This is not a normative passing regression; K9 uses no batch guard and its immediate interruption passed both seats. Requires separately scoped shared simultaneous-deployment fix; not silently resolved.",
+      "evidence": "tmp/duema-target-10000/diagnostic-2572-legacy-smax.log",
+      "tests": "tests/kenji-interactions.test.mjs:8",
+      "status": "reproduced-existing-rule-discrepancy"
+    }
+  ],
+  "incompleteVerification": []
+}

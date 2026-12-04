@@ -394634,18 +394634,62 @@
       ],
       "supportBatch": "phase-2593",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmr22-013",
+      "name": "Dの天牢 ジェイルハウスロック",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "field",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "自分のクリーチャーが攻撃する時、相手のクリーチャーを１体選び、タップする。（まず何を攻撃するか選んでから、タップするクリーチャーを選ぶ）（他のD２フィールドがバトルゾーンに出た時、このD２フィールドを自分の墓地に置く）**Dスイッチ：自分のターンの終わりに、このD２フィールドをゲーム中で一度上下逆さまにしてもよい。そうしたら、相手のタップしているクリーチャーすべてを、表向きのまま、新しい１つのシールドにまとめて持ち主のシールドゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr22-013",
+      "limit": 4,
+      "d2Field": true,
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "creature": true
+        },
+        "defs": [
+          {
+            "op": "Target",
+            "filter": {
+              "creature": true
+            },
+            "tap": true
+          }
+        ]
+      },
+      "g174End": [
+        {
+          "op": "DSwitch1669",
+          "defs": [
+            {
+              "op": "Jail2594"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2594",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2593,
-    "checkedAt": "2026-12-04T07:58:05.655Z",
-    "baseCount": 11645,
+    "phase": 2594,
+    "checkedAt": "2026-12-04T08:22:03.862Z",
+    "baseCount": 11646,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11646,
+    "totalCount": 11647,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/48916/"
+      "https://dm.takaratomy.co.jp/rule/qa_old/37879/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -436545,6 +436589,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/39392/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2593,
+        "checkedAt": "2026-12-04T07:58:05.655Z",
+        "baseCount": 11645,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11646,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/48916/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

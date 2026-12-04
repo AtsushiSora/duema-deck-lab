@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-04",
   "catalogueNames": 11845,
-  "supportedNames": 11646,
-  "pendingNames": 199,
-  "phase": 2593,
+  "supportedNames": 11647,
+  "pendingNames": 198,
+  "phase": 2594,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -123,7 +123,7 @@
     "NEOクリーチャー": 5,
     "S-MAX進化クリーチャー": 1,
     "呪文": 25,
-    "D2フィールド": 2,
+    "D2フィールド": 1,
     "タマシード/クリーチャー": 1,
     "進化クロスギア": 1,
     "スター進化クリーチャー": 7,
@@ -149,7 +149,7 @@
     "未対応の能力文": 138,
     "未対応の召喚時能力": 1,
     "複数面・特殊カードタイプまたは情報不足": 51,
-    "未対応のD2フィールド能力": 2,
+    "未対応のD2フィールド能力": 1,
     "コスト・文明の個別処理が必要": 2,
     "未対応のスペース・チャージ条件": 1,
     "未対応のG・ゼロ条件": 1,
@@ -195,10 +195,6 @@
       {
         "id": "dmex12-003",
         "name": "Dの隠家 ザトー・オブ・ウラギリガクレ"
-      },
-      {
-        "id": "dmr22-013",
-        "name": "Dの天牢 ジェイルハウスロック"
       }
     ],
     "コスト・文明の個別処理が必要": [
@@ -794175,16 +794171,808 @@
       },
       "verifiedCodeCommit": "7f668df915379c124e6f038bc2e0b23a1c04448f",
       "localCommit": "7f668df915379c124e6f038bc2e0b23a1c04448f"
+    },
+    {
+      "phase": 2594,
+      "checkedAt": "2026-12-04T08:30:52.497Z",
+      "baseline": "1932ddf6efbdacc4f41309bdd2aebe8e8c661522",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11646,
+      "currentNames": 11647,
+      "remainingNames": 202,
+      "added": [
+        {
+          "id": "dmr22-013",
+          "name": "Dの天牢 ジェイルハウスロック"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2594,
+        "baseline": "1932ddf6efbdacc4f41309bdd2aebe8e8c661522",
+        "originalDefinitionsUnchanged": 11646,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11647,
+        "uniqueIds": 11647,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11646,
+        "existingImageReferenceRowsUnchanged": 15777,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2594": {
+          "name": "official-2594",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2594.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.985,
+          "log": "tmp/duema-target-10000/official-2594.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2594-coverage": {
+          "name": "focused-2594-coverage",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/coverage2594.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.146,
+          "log": "tmp/duema-target-10000/focused-2594-coverage.log",
+          "passed": 61,
+          "logSha256": "3e68bb44f9199cfb69118fc9ef08cf55edae463bd9b3f3c7e5c7ac95361cc3bd"
+        },
+        "related-2594": {
+          "name": "related-2594",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "D-switch occurs|D-switch is not|Removing the exact field|Leaving and redeploying|A paid replacement D2|Contro|Romanov.*(faceup|face-up|ShieldGo)",
+            "tests/standard1669-effects.test.mjs",
+            "tests/standard1069-effects.test.mjs",
+            "tests/standard2325-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.679,
+          "log": "tmp/duema-target-10000/related-2594.log",
+          "passed": 69,
+          "logSha256": "2eaa124b2a7a5a15e8e5307ad906c8f5a17f192f5cf84d2c174827a7239bf21d"
+        },
+        "check-2594": {
+          "name": "check-2594",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.717,
+          "log": "tmp/duema-target-10000/check-2594.log",
+          "passed": 0,
+          "logSha256": "25e7533391ae5ed67070c66897ee444c2defa2940b3f46a5fd3d473fce5832d5"
+        },
+        "audit-2594": {
+          "name": "audit-2594",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.508,
+          "log": "tmp/duema-target-10000/audit-2594.log",
+          "passed": 0,
+          "logSha256": "5788164def2e6daa78dfda1ee786ea2d2cdb54b34ba6c722a4196bb554c971d5"
+        },
+        "invariants-2594": {
+          "name": "invariants-2594",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2594"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.588,
+          "log": "tmp/duema-target-10000/invariants-2594.log",
+          "passed": 0,
+          "logSha256": "e8d9d558890e16cb8f48ad892d40771dca19fd38c3dc4fbd2ecac5d5b4917a8b"
+        },
+        "focused-2594-replacement-snapshot": {
+          "name": "focused-2594-replacement-snapshot",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "placement replacement|simultaneous shield replacement",
+            "tests/standard2594-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.04,
+          "log": "tmp/duema-target-10000/focused-2594-replacement-snapshot.log",
+          "passed": 4,
+          "logSha256": "6d912daaa7632a9e6e964e6721df943dbeb3c5d8ba30fee8286f5c1033f7b795"
+        },
+        "focused-2594-snapshot-regression": {
+          "name": "focused-2594-snapshot-regression",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "caster order|AES account",
+            "tests/standard2594-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.346,
+          "log": "tmp/duema-target-10000/focused-2594-snapshot-regression.log",
+          "passed": 8,
+          "logSha256": "0f8bc91d8024012026c023eab5343786c269f74fb94f6379ecbf149f59fd521e"
+        },
+        "check-2594-release": {
+          "name": "check-2594-release",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.755,
+          "log": "tmp/duema-target-10000/check-2594-release.log",
+          "passed": 0,
+          "logSha256": "25e7533391ae5ed67070c66897ee444c2defa2940b3f46a5fd3d473fce5832d5"
+        }
+      },
+      "totalTestsPassed": 142,
+      "manifest": "tools/support-phase-2594.json",
+      "supported": 11647,
+      "pending": 198,
+      "engineVersion": "0.604.20",
+      "held": [],
+      "nextCandidates": [
+        "dm22rp2-007 あるまじきモンジロー",
+        "dmr09-025 減退の魔将スクリューマー"
+      ],
+      "verificationScope": "61 current distinct focused cases. Exact official card metadata/image/regulation and single original print. Native5mana D2 overwrite; own creature attack mandatory1tap after attacktargetchosen; ignored/enemy attack exclusions. Ownend optional Dswitch onceperincarnation and pendingexactsource/newincarnation/permission; WorldStop actual spell; bounce/redeploy reset. Zero/one/three tapped creatures produce zero/one new faceup shield per physicalowner, caster order official37879 before anydeparture, originaluntapped/sealed/noncreature excluded, untargetable global stillmoves. NativeEXlife actualBen and Perfect retainbody outsidegroup; evolution allbases, star onlytop, GNEO onlyunderneath, mixedphysicalowners, GR/dragheart return and emptygroup removal, actualattachedaura. Related37880 buriedfaceup ShieldGo works, grave insteadofhand and noST. Both regularcard andfaceupcard observers see allphysicalcards, notonegroup. NativeVoid replaces stolenowncards return withgrave, Fuujin prevents ownedreturn; each actualphysicalUID conserved. JSON/AES account caster order and actualphysicalIDs preserved. Failed tests were fixture errors (seals cannotignoreD2fields, spellinbattle isnotcast, wrongoperation ShieldMove, loguses type/source outside logs, GNEO automandatory vsmanual replacement, aura hasAuras flag, impossibletwoD2fields, Void ownplacement condition), corrected using native actual APIs and validboards; A scoped snapshot additionally preserves originalshield destination replacements when their own source leaves in this simultaneousbatch. ActualtappedVoid redirects originalownedcards evenafteritdeparted; normalmultiarrivals/AES regression passed. No unresolvedphase2594 verification. Fullnpmtest remains interrupted/unconfirmed; oldpending retained.",
+      "registeredCardVerificationPending": [
+        {
+          "id": "dmex16-076",
+          "name": "超神羅ギュンター・ペガサス",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/47923/",
+          "reason": "Existing g25DeployBatch suppresses Smax cleanup until all chosen creatures enter. Bounded diagnostic existing test explicitly confirmed two CRYMAX plus later creature arrive before Smax keep choice, contrary to official immediate interruption. This is not a normative passing regression; K9 uses no batch guard and its immediate interruption passed both seats. Requires separately scoped shared simultaneous-deployment fix; not silently resolved.",
+          "evidence": "tmp/duema-target-10000/diagnostic-2572-legacy-smax.log",
+          "tests": "tests/kenji-interactions.test.mjs:8",
+          "status": "reproduced-existing-rule-discrepancy"
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2594-first",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2594-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.939,
+          "log": "tmp/duema-target-10000/focused-2594-first.log",
+          "reason": "All observed failures were fixture/API errors and were corrected with native operations and valid board conditions; exact logs and per-case latest results are recorded in coverage2594. No implementation test failure remains. The invalid seals-on-D2 assertion was removed: seals ignore creatures, not fields. The impossible coexistence of twoD2 fields was replaced with a real Fuujin ownership prohibition test. After the first green check, added nativeoriginal-replacement snapshots for the new simultaneousbatch, and verified actualtappedVoid departure plus affectednormal/AES cases; finalcheck-release covers this finalsource."
+        },
+        {
+          "name": "focused-2594-edges",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2594-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.297,
+          "log": "tmp/duema-target-10000/focused-2594-edges.log",
+          "reason": "All observed failures were fixture/API errors and were corrected with native operations and valid board conditions; exact logs and per-case latest results are recorded in coverage2594. No implementation test failure remains. The invalid seals-on-D2 assertion was removed: seals ignore creatures, not fields. The impossible coexistence of twoD2 fields was replaced with a real Fuujin ownership prohibition test. After the first green check, added nativeoriginal-replacement snapshots for the new simultaneousbatch, and verified actualtappedVoid departure plus affectednormal/AES cases; finalcheck-release covers this finalsource."
+        },
+        {
+          "name": "focused-2594-final-edges",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "native evolution replacement|attached aura|placement replacement|low totalshields|only GR",
+            "tests/standard2594-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.815,
+          "log": "tmp/duema-target-10000/focused-2594-final-edges.log",
+          "reason": "All observed failures were fixture/API errors and were corrected with native operations and valid board conditions; exact logs and per-case latest results are recorded in coverage2594. No implementation test failure remains. The invalid seals-on-D2 assertion was removed: seals ignore creatures, not fields. The impossible coexistence of twoD2 fields was replaced with a real Fuujin ownership prohibition test. After the first green check, added nativeoriginal-replacement snapshots for the new simultaneousbatch, and verified actualtappedVoid departure plus affectednormal/AES cases; finalcheck-release covers this finalsource."
+        },
+        {
+          "name": "focused-2594-edge-fixtures",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "native evolution replacement.*gneo|attached aura|placement replacement|native Fuujin",
+            "tests/standard2594-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.173,
+          "log": "tmp/duema-target-10000/focused-2594-edge-fixtures.log",
+          "reason": "All observed failures were fixture/API errors and were corrected with native operations and valid board conditions; exact logs and per-case latest results are recorded in coverage2594. No implementation test failure remains. The invalid seals-on-D2 assertion was removed: seals ignore creatures, not fields. The impossible coexistence of twoD2 fields was replaced with a real Fuujin ownership prohibition test. After the first green check, added nativeoriginal-replacement snapshots for the new simultaneousbatch, and verified actualtappedVoid departure plus affectednormal/AES cases; finalcheck-release covers this finalsource."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 130,
+      "successfulEffectTestExecutions": 167,
+      "testCountInterpretation": "61 distinct focused and69 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "scope": "61 current distinct focused cases. Exact official card metadata/image/regulation and single original print. Native5mana D2 overwrite; own creature attack mandatory1tap after attacktargetchosen; ignored/enemy attack exclusions. Ownend optional Dswitch onceperincarnation and pendingexactsource/newincarnation/permission; WorldStop actual spell; bounce/redeploy reset. Zero/one/three tapped creatures produce zero/one new faceup shield per physicalowner, caster order official37879 before anydeparture, originaluntapped/sealed/noncreature excluded, untargetable global stillmoves. NativeEXlife actualBen and Perfect retainbody outsidegroup; evolution allbases, star onlytop, GNEO onlyunderneath, mixedphysicalowners, GR/dragheart return and emptygroup removal, actualattachedaura. Related37880 buriedfaceup ShieldGo works, grave insteadofhand and noST. Both regularcard andfaceupcard observers see allphysicalcards, notonegroup. NativeVoid replaces stolenowncards return withgrave, Fuujin prevents ownedreturn; each actualphysicalUID conserved. JSON/AES account caster order and actualphysicalIDs preserved. Failed tests were fixture errors (seals cannotignoreD2fields, spellinbattle isnotcast, wrongoperation ShieldMove, loguses type/source outside logs, GNEO automandatory vsmanual replacement, aura hasAuras flag, impossibletwoD2fields, Void ownplacement condition), corrected using native actual APIs and validboards; A scoped snapshot additionally preserves originalshield destination replacements when their own source leaves in this simultaneousbatch. ActualtappedVoid redirects originalownedcards evenafteritdeparted; normalmultiarrivals/AES regression passed. No unresolvedphase2594 verification. Fullnpmtest remains interrupted/unconfirmed; oldpending retained.",
+        "distinctPassed": 61,
+        "inputs": [
+          {
+            "name": "focused-2594-first",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2594-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 1.939,
+            "log": "tmp/duema-target-10000/focused-2594-first.log",
+            "logSha256": "e71d96f9331c9838dc735ce40665b083617e6088ba7aa0094406569fd297640f",
+            "passedCases": [
+              "phase2594 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2594 native paid5 D2 entry removes old field and conservesIDs 0",
+              "phase2594 own attack target chosen before mandatory oneenemy tap, field itself isnotcreature 0",
+              "phase2594 attack watcher excludes enemy attacks or unavailable field 0,enemyAttack",
+              "phase2594 attack watcher excludes enemy attacks or unavailable field 0,ignored",
+              "phase2594 switch one new faceup shield from alltapped creatures and caster order 0,0",
+              "phase2594 switch one new faceup shield from alltapped creatures and caster order 0,1",
+              "phase2594 switch one new faceup shield from alltapped creatures and caster order 0,3",
+              "phase2594 opponent end hasno switch own decline remains available once accepted consumed 0",
+              "phase2594 pending Dswitch exactincarnation and WorldStop permission 0,gone",
+              "phase2594 pending Dswitch exactincarnation and WorldStop permission 0,newIncarnation",
+              "phase2594 actualbounce redeploy resets switch and native D2replacement remains 0",
+              "phase2594 globaltapped excludes sealed and noncreatures but ignores targetprotection 0",
+              "phase2594 AES account controls caster ordering not shield owner and allfaceup arrivals preserveIDs 0",
+              "phase2594 native paid5 D2 entry removes old field and conservesIDs 1",
+              "phase2594 own attack target chosen before mandatory oneenemy tap, field itself isnotcreature 1",
+              "phase2594 attack watcher excludes enemy attacks or unavailable field 1,enemyAttack",
+              "phase2594 attack watcher excludes enemy attacks or unavailable field 1,ignored",
+              "phase2594 switch one new faceup shield from alltapped creatures and caster order 1,0",
+              "phase2594 switch one new faceup shield from alltapped creatures and caster order 1,1",
+              "phase2594 switch one new faceup shield from alltapped creatures and caster order 1,3",
+              "phase2594 opponent end hasno switch own decline remains available once accepted consumed 1",
+              "phase2594 pending Dswitch exactincarnation and WorldStop permission 1,gone",
+              "phase2594 pending Dswitch exactincarnation and WorldStop permission 1,newIncarnation",
+              "phase2594 actualbounce redeploy resets switch and native D2replacement remains 1",
+              "phase2594 globaltapped excludes sealed and noncreatures but ignores targetprotection 1",
+              "phase2594 AES account controls caster ordering not shield owner and allfaceup arrivals preserveIDs 1"
+            ],
+            "failedCases": [
+              "phase2594 attack watcher excludes enemy attacks or unavailable field 0,sealed",
+              "phase2594 pending Dswitch exactincarnation and WorldStop permission 0,lock",
+              "phase2594 attack watcher excludes enemy attacks or unavailable field 1,sealed",
+              "phase2594 pending Dswitch exactincarnation and WorldStop permission 1,lock"
+            ]
+          },
+          {
+            "name": "focused-2594-edges",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2594-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 3.297,
+            "log": "tmp/duema-target-10000/focused-2594-edges.log",
+            "logSha256": "b4c3357cc01bdb07224fef32dabfc8bcb189694a5c1947a91151508356be84ca",
+            "passedCases": [
+              "phase2594 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2594 native paid5 D2 entry removes old field and conservesIDs 0",
+              "phase2594 own attack target chosen before mandatory oneenemy tap, field itself isnotcreature 0",
+              "phase2594 attack watcher excludes enemy attacks or unavailable field 0,enemyAttack",
+              "phase2594 attack watcher excludes enemy attacks or unavailable field 0,ignored",
+              "phase2594 switch one new faceup shield from alltapped creatures and caster order 0,0",
+              "phase2594 switch one new faceup shield from alltapped creatures and caster order 0,1",
+              "phase2594 switch one new faceup shield from alltapped creatures and caster order 0,3",
+              "phase2594 opponent end hasno switch own decline remains available once accepted consumed 0",
+              "phase2594 pending Dswitch exactincarnation and WorldStop permission 0,gone",
+              "phase2594 pending Dswitch exactincarnation and WorldStop permission 0,newIncarnation",
+              "phase2594 pending Dswitch exactincarnation and WorldStop permission 0,lock",
+              "phase2594 actualbounce redeploy resets switch and native D2replacement remains 0",
+              "phase2594 globaltapped excludes sealed and noncreatures but ignores targetprotection 0",
+              "phase2594 AES account controls caster ordering not shield owner and allfaceup arrivals preserveIDs 0",
+              "phase2594 native paid5 D2 entry removes old field and conservesIDs 1",
+              "phase2594 own attack target chosen before mandatory oneenemy tap, field itself isnotcreature 1",
+              "phase2594 attack watcher excludes enemy attacks or unavailable field 1,enemyAttack",
+              "phase2594 attack watcher excludes enemy attacks or unavailable field 1,ignored",
+              "phase2594 switch one new faceup shield from alltapped creatures and caster order 1,0",
+              "phase2594 switch one new faceup shield from alltapped creatures and caster order 1,1",
+              "phase2594 switch one new faceup shield from alltapped creatures and caster order 1,3",
+              "phase2594 opponent end hasno switch own decline remains available once accepted consumed 1",
+              "phase2594 pending Dswitch exactincarnation and WorldStop permission 1,gone",
+              "phase2594 pending Dswitch exactincarnation and WorldStop permission 1,newIncarnation",
+              "phase2594 pending Dswitch exactincarnation and WorldStop permission 1,lock",
+              "phase2594 actualbounce redeploy resets switch and native D2replacement remains 1",
+              "phase2594 globaltapped excludes sealed and noncreatures but ignores targetprotection 1",
+              "phase2594 AES account controls caster ordering not shield owner and allfaceup arrivals preserveIDs 1",
+              "phase2594 native leave protections keep protected body outside grouped shield 0,ex",
+              "phase2594 native leave protections keep protected body outside grouped shield 0,perfect",
+              "phase2594 evolution physical bases join a single shield with caster chosen order 0",
+              "phase2594 mixed physical ownership partitions into one new shield perowner 0",
+              "phase2594 GR or dragheart actualowner rule return from new shield retains ordinary remainder 0,dmrp09-m01",
+              "phase2594 GR or dragheart actualowner rule return from new shield retains ordinary remainder 0,dmr13-vv01",
+              "phase2594 native WorldStop spell prevents ownend Dswitch and paid deployment 0",
+              "phase2594 native leave protections keep protected body outside grouped shield 1,ex",
+              "phase2594 native leave protections keep protected body outside grouped shield 1,perfect",
+              "phase2594 evolution physical bases join a single shield with caster chosen order 1",
+              "phase2594 mixed physical ownership partitions into one new shield perowner 1",
+              "phase2594 GR or dragheart actualowner rule return from new shield retains ordinary remainder 1,dmrp09-m01",
+              "phase2594 GR or dragheart actualowner rule return from new shield retains ordinary remainder 1,dmr13-vv01",
+              "phase2594 native WorldStop spell prevents ownend Dswitch and paid deployment 1"
+            ],
+            "failedCases": [
+              "phase2594 related37880 buried faceup ShieldGo replaces hand movement with grave noS-trigger 0",
+              "phase2594 ordinary and faceup cardarrival observers each see allphysicalcards notshieldgroupcount 0",
+              "phase2594 related37880 buried faceup ShieldGo replaces hand movement with grave noS-trigger 1",
+              "phase2594 ordinary and faceup cardarrival observers each see allphysicalcards notshieldgroupcount 1"
+            ]
+          },
+          {
+            "name": "focused-2594-fixture-fixes",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "related37880|ordinary and faceup",
+              "tests/standard2594-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.39,
+            "log": "tmp/duema-target-10000/focused-2594-fixture-fixes.log",
+            "logSha256": "d7f72cdb80c28520d9a5d7f2b40525d02a460f374c3bd9d195043ec42d869a6d",
+            "passedCases": [
+              "phase2594 related37880 buried faceup ShieldGo replaces hand movement with grave noS-trigger 0",
+              "phase2594 ordinary and faceup cardarrival observers each see allphysicalcards notshieldgroupcount 0",
+              "phase2594 related37880 buried faceup ShieldGo replaces hand movement with grave noS-trigger 1",
+              "phase2594 ordinary and faceup cardarrival observers each see allphysicalcards notshieldgroupcount 1"
+            ],
+            "failedCases": []
+          },
+          {
+            "name": "focused-2594-final-edges",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "native evolution replacement|attached aura|placement replacement|low totalshields|only GR",
+              "tests/standard2594-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 1.815,
+            "log": "tmp/duema-target-10000/focused-2594-final-edges.log",
+            "logSha256": "d9a032725d91f39af3b7e17302dfa7221a126b9ee15eafd886a6c794a93151d4",
+            "passedCases": [
+              "phase2594 native evolution replacement groups only actually departing physical cards 0,star",
+              "phase2594 only GR targets return allcards and do notleave emptyshieldgroup 0",
+              "phase2594 native evolution replacement groups only actually departing physical cards 1,star",
+              "phase2594 only GR targets return allcards and do notleave emptyshieldgroup 1"
+            ],
+            "failedCases": [
+              "phase2594 native evolution replacement groups only actually departing physical cards 0,gneo",
+              "phase2594 attached aura and GR host use actual arrivals, aura survives as a faceup shield 0",
+              "phase2594 shield placement replacement redirects actualcards to grave and publishes noemptyshield 0",
+              "phase2594 low totalshields prohibition keeps originaltapped creatures in battle 0",
+              "phase2594 native evolution replacement groups only actually departing physical cards 1,gneo",
+              "phase2594 attached aura and GR host use actual arrivals, aura survives as a faceup shield 1",
+              "phase2594 shield placement replacement redirects actualcards to grave and publishes noemptyshield 1",
+              "phase2594 low totalshields prohibition keeps originaltapped creatures in battle 1"
+            ]
+          },
+          {
+            "name": "focused-2594-edge-fixtures",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "native evolution replacement.*gneo|attached aura|placement replacement|native Fuujin",
+              "tests/standard2594-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 2.173,
+            "log": "tmp/duema-target-10000/focused-2594-edge-fixtures.log",
+            "logSha256": "89a4e1aa7446912f943687cc297d81b25e4c0b40342ab25b2bd5b31c64f9535b",
+            "passedCases": [
+              "phase2594 attached aura and GR host use actual arrivals, aura survives as a faceup shield 0",
+              "phase2594 shield placement replacement redirects actualcards to grave and publishes noemptyshield 0",
+              "phase2594 native Fuujin forbids stolen owncard shieldreturn while originalcreature stays 0",
+              "phase2594 attached aura and GR host use actual arrivals, aura survives as a faceup shield 1",
+              "phase2594 shield placement replacement redirects actualcards to grave and publishes noemptyshield 1",
+              "phase2594 native Fuujin forbids stolen owncard shieldreturn while originalcreature stays 1"
+            ],
+            "failedCases": [
+              "phase2594 native evolution replacement groups only actually departing physical cards 0,gneo",
+              "phase2594 native evolution replacement groups only actually departing physical cards 1,gneo"
+            ]
+          },
+          {
+            "name": "focused-2594-gneo-native",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "native evolution replacement.*gneo",
+              "tests/standard2594-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 0.865,
+            "log": "tmp/duema-target-10000/focused-2594-gneo-native.log",
+            "logSha256": "c129f7f8b0909df6bab2ffe266ffb19e026b723ada0ac952a4821ccb91afa05a",
+            "passedCases": [
+              "phase2594 native evolution replacement groups only actually departing physical cards 0,gneo",
+              "phase2594 native evolution replacement groups only actually departing physical cards 1,gneo"
+            ],
+            "failedCases": []
+          },
+          {
+            "name": "focused-2594-replacement-snapshot",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "placement replacement|simultaneous shield replacement",
+              "tests/standard2594-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.04,
+            "log": "tmp/duema-target-10000/focused-2594-replacement-snapshot.log",
+            "logSha256": "6d912daaa7632a9e6e964e6721df943dbeb3c5d8ba30fee8286f5c1033f7b795",
+            "passedCases": [
+              "phase2594 shield placement replacement redirects actualcards to grave and publishes noemptyshield 0",
+              "phase2594 shield placement replacement redirects actualcards to grave and publishes noemptyshield 1",
+              "phase2594 simultaneous shield replacement source departing still redirects originally protected physicalowners 0",
+              "phase2594 simultaneous shield replacement source departing still redirects originally protected physicalowners 1"
+            ],
+            "failedCases": []
+          },
+          {
+            "name": "focused-2594-snapshot-regression",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "caster order|AES account",
+              "tests/standard2594-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.346,
+            "log": "tmp/duema-target-10000/focused-2594-snapshot-regression.log",
+            "logSha256": "0f8bc91d8024012026c023eab5343786c269f74fb94f6379ecbf149f59fd521e",
+            "passedCases": [
+              "phase2594 switch one new faceup shield from alltapped creatures and caster order 0,0",
+              "phase2594 switch one new faceup shield from alltapped creatures and caster order 0,1",
+              "phase2594 switch one new faceup shield from alltapped creatures and caster order 0,3",
+              "phase2594 AES account controls caster ordering not shield owner and allfaceup arrivals preserveIDs 0",
+              "phase2594 switch one new faceup shield from alltapped creatures and caster order 1,0",
+              "phase2594 switch one new faceup shield from alltapped creatures and caster order 1,1",
+              "phase2594 switch one new faceup shield from alltapped creatures and caster order 1,3",
+              "phase2594 AES account controls caster ordering not shield owner and allfaceup arrivals preserveIDs 1"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2594 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2594 native paid5 D2 entry removes old field and conservesIDs 0",
+            "passed": true
+          },
+          {
+            "name": "phase2594 own attack target chosen before mandatory oneenemy tap, field itself isnotcreature 0",
+            "passed": true
+          },
+          {
+            "name": "phase2594 attack watcher excludes enemy attacks or unavailable field 0,enemyAttack",
+            "passed": true
+          },
+          {
+            "name": "phase2594 attack watcher excludes enemy attacks or unavailable field 0,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2594 switch one new faceup shield from alltapped creatures and caster order 0,0",
+            "passed": true
+          },
+          {
+            "name": "phase2594 switch one new faceup shield from alltapped creatures and caster order 0,1",
+            "passed": true
+          },
+          {
+            "name": "phase2594 switch one new faceup shield from alltapped creatures and caster order 0,3",
+            "passed": true
+          },
+          {
+            "name": "phase2594 opponent end hasno switch own decline remains available once accepted consumed 0",
+            "passed": true
+          },
+          {
+            "name": "phase2594 pending Dswitch exactincarnation and WorldStop permission 0,gone",
+            "passed": true
+          },
+          {
+            "name": "phase2594 pending Dswitch exactincarnation and WorldStop permission 0,newIncarnation",
+            "passed": true
+          },
+          {
+            "name": "phase2594 pending Dswitch exactincarnation and WorldStop permission 0,lock",
+            "passed": true
+          },
+          {
+            "name": "phase2594 actualbounce redeploy resets switch and native D2replacement remains 0",
+            "passed": true
+          },
+          {
+            "name": "phase2594 globaltapped excludes sealed and noncreatures but ignores targetprotection 0",
+            "passed": true
+          },
+          {
+            "name": "phase2594 AES account controls caster ordering not shield owner and allfaceup arrivals preserveIDs 0",
+            "passed": true
+          },
+          {
+            "name": "phase2594 native paid5 D2 entry removes old field and conservesIDs 1",
+            "passed": true
+          },
+          {
+            "name": "phase2594 own attack target chosen before mandatory oneenemy tap, field itself isnotcreature 1",
+            "passed": true
+          },
+          {
+            "name": "phase2594 attack watcher excludes enemy attacks or unavailable field 1,enemyAttack",
+            "passed": true
+          },
+          {
+            "name": "phase2594 attack watcher excludes enemy attacks or unavailable field 1,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2594 switch one new faceup shield from alltapped creatures and caster order 1,0",
+            "passed": true
+          },
+          {
+            "name": "phase2594 switch one new faceup shield from alltapped creatures and caster order 1,1",
+            "passed": true
+          },
+          {
+            "name": "phase2594 switch one new faceup shield from alltapped creatures and caster order 1,3",
+            "passed": true
+          },
+          {
+            "name": "phase2594 opponent end hasno switch own decline remains available once accepted consumed 1",
+            "passed": true
+          },
+          {
+            "name": "phase2594 pending Dswitch exactincarnation and WorldStop permission 1,gone",
+            "passed": true
+          },
+          {
+            "name": "phase2594 pending Dswitch exactincarnation and WorldStop permission 1,newIncarnation",
+            "passed": true
+          },
+          {
+            "name": "phase2594 pending Dswitch exactincarnation and WorldStop permission 1,lock",
+            "passed": true
+          },
+          {
+            "name": "phase2594 actualbounce redeploy resets switch and native D2replacement remains 1",
+            "passed": true
+          },
+          {
+            "name": "phase2594 globaltapped excludes sealed and noncreatures but ignores targetprotection 1",
+            "passed": true
+          },
+          {
+            "name": "phase2594 AES account controls caster ordering not shield owner and allfaceup arrivals preserveIDs 1",
+            "passed": true
+          },
+          {
+            "name": "phase2594 native leave protections keep protected body outside grouped shield 0,ex",
+            "passed": true
+          },
+          {
+            "name": "phase2594 native leave protections keep protected body outside grouped shield 0,perfect",
+            "passed": true
+          },
+          {
+            "name": "phase2594 evolution physical bases join a single shield with caster chosen order 0",
+            "passed": true
+          },
+          {
+            "name": "phase2594 mixed physical ownership partitions into one new shield perowner 0",
+            "passed": true
+          },
+          {
+            "name": "phase2594 GR or dragheart actualowner rule return from new shield retains ordinary remainder 0,dmrp09-m01",
+            "passed": true
+          },
+          {
+            "name": "phase2594 GR or dragheart actualowner rule return from new shield retains ordinary remainder 0,dmr13-vv01",
+            "passed": true
+          },
+          {
+            "name": "phase2594 related37880 buried faceup ShieldGo replaces hand movement with grave noS-trigger 0",
+            "passed": true
+          },
+          {
+            "name": "phase2594 native WorldStop spell prevents ownend Dswitch and paid deployment 0",
+            "passed": true
+          },
+          {
+            "name": "phase2594 ordinary and faceup cardarrival observers each see allphysicalcards notshieldgroupcount 0",
+            "passed": true
+          },
+          {
+            "name": "phase2594 native leave protections keep protected body outside grouped shield 1,ex",
+            "passed": true
+          },
+          {
+            "name": "phase2594 native leave protections keep protected body outside grouped shield 1,perfect",
+            "passed": true
+          },
+          {
+            "name": "phase2594 evolution physical bases join a single shield with caster chosen order 1",
+            "passed": true
+          },
+          {
+            "name": "phase2594 mixed physical ownership partitions into one new shield perowner 1",
+            "passed": true
+          },
+          {
+            "name": "phase2594 GR or dragheart actualowner rule return from new shield retains ordinary remainder 1,dmrp09-m01",
+            "passed": true
+          },
+          {
+            "name": "phase2594 GR or dragheart actualowner rule return from new shield retains ordinary remainder 1,dmr13-vv01",
+            "passed": true
+          },
+          {
+            "name": "phase2594 related37880 buried faceup ShieldGo replaces hand movement with grave noS-trigger 1",
+            "passed": true
+          },
+          {
+            "name": "phase2594 native WorldStop spell prevents ownend Dswitch and paid deployment 1",
+            "passed": true
+          },
+          {
+            "name": "phase2594 ordinary and faceup cardarrival observers each see allphysicalcards notshieldgroupcount 1",
+            "passed": true
+          },
+          {
+            "name": "phase2594 native evolution replacement groups only actually departing physical cards 0,star",
+            "passed": true
+          },
+          {
+            "name": "phase2594 native evolution replacement groups only actually departing physical cards 0,gneo",
+            "passed": true
+          },
+          {
+            "name": "phase2594 attached aura and GR host use actual arrivals, aura survives as a faceup shield 0",
+            "passed": true
+          },
+          {
+            "name": "phase2594 shield placement replacement redirects actualcards to grave and publishes noemptyshield 0",
+            "passed": true
+          },
+          {
+            "name": "phase2594 only GR targets return allcards and do notleave emptyshieldgroup 0",
+            "passed": true
+          },
+          {
+            "name": "phase2594 native evolution replacement groups only actually departing physical cards 1,star",
+            "passed": true
+          },
+          {
+            "name": "phase2594 native evolution replacement groups only actually departing physical cards 1,gneo",
+            "passed": true
+          },
+          {
+            "name": "phase2594 attached aura and GR host use actual arrivals, aura survives as a faceup shield 1",
+            "passed": true
+          },
+          {
+            "name": "phase2594 shield placement replacement redirects actualcards to grave and publishes noemptyshield 1",
+            "passed": true
+          },
+          {
+            "name": "phase2594 only GR targets return allcards and do notleave emptyshieldgroup 1",
+            "passed": true
+          },
+          {
+            "name": "phase2594 native Fuujin forbids stolen owncard shieldreturn while originalcreature stays 0",
+            "passed": true
+          },
+          {
+            "name": "phase2594 native Fuujin forbids stolen owncard shieldreturn while originalcreature stays 1",
+            "passed": true
+          },
+          {
+            "name": "phase2594 simultaneous shield replacement source departing still redirects originally protected physicalowners 0",
+            "passed": true
+          },
+          {
+            "name": "phase2594 simultaneous shield replacement source departing still redirects originally protected physicalowners 1",
+            "passed": true
+          }
+        ],
+        "testSourceSha256": "180deae6ae36d026cbd3a0d2c06ed89ac0c1788d00d013a480c983e91d49ea6f"
+      },
+      "authoritativeFinalCheck": "check-2594-release",
+      "finalSourceSha256": {
+        "dist/engine.js": "d5b814dcdeb0fafacb36a7b20ae7472fada087c4711bbf630fe5cb4a5dc144b1",
+        "dist/six-photo-rules.js": "756305be81a2279e714a5cbfe8c0af3778e27ca506a44e63f47206da81927095",
+        "dist/cards.json": "266d55bc3d7226a09c9791f5cc6790df0425ed2263b095a234aa3d99e2e200d6",
+        "dist/online-compatibility.js": "037f02d7808ffd2cfbcafea795f5a822579eef2c8645fb3c87095a457aa31963",
+        "tests/standard2594-effects.test.mjs": "180deae6ae36d026cbd3a0d2c06ed89ac0c1788d00d013a480c983e91d49ea6f"
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2593,
-    "nextPhase": 2594,
+    "lastVerifiedPhase": 2594,
+    "nextPhase": 2595,
     "workInProgress": null,
     "nextCandidates": [
-      "dmr22-013",
-      "dmr05-001",
-      "dm12-005"
+      "dm22rp2-007 あるまじきモンジロー",
+      "dmr09-025 減退の魔将スクリューマー"
     ],
     "steps": "Current11469 (+114 since11355), target11849 remaining380; known pending377 plus3 genuine names outside catalogue needed. This resumed request added7 genuine types in verified groups2484(2)/2485(3)/2486(2), with245+301+259=805 passing focused/related tests, each check/official/audit/invariants PASS. Phase2486 TeamExile dmx22b-014(two prints) and US Punk dm22ex1-021 complete. Exact missing HTML infinity cost supplemented from hashed/reviewed official images, mana0; scoped Team own-hand/field Exile limit bypass and committed hand transition, native UltraDoron, sacrifice count/draw/mandatory hand deployment. Existing11467 prior definitions/IDs/details/assets and save schemas unchanged. Next2487 research complete for Testa dmr11-s05(all4 prints, QA47924) and KatsMaster dmr11-v02(all4 prints, QA36973): inspect all images, combine shared physical mill provenance and hand/deploy continuation. Testa needs exact successful hand-entry-only continuation despite post-entry ignored abilities QA39987, milled-only nonExile Testa deployment, speed and one grouped next-own-end ordered bottom; KatsMaster needs optional3 mill with per-twin cost choice and summed budget. Do not partially register. RevolutionBond remains held QA45270. Preserve old21/full/long/No01 pending; no full npm test or unchanged long reruns; no push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -795087,12 +795875,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2593,
-      "baseline": "9eafa0c92ccd5d202b3611e50e2c3c4498597a93",
-      "supportedNames": 11646,
-      "artifact": "tools/target10000-registration-checkpoint-2593.json",
-      "checkedAt": "2026-12-04T08:14:14.714Z",
-      "localCommit": "7f668df915379c124e6f038bc2e0b23a1c04448f"
+      "phase": 2594,
+      "baseline": "1932ddf6efbdacc4f41309bdd2aebe8e8c661522",
+      "supportedNames": 11647,
+      "artifact": "tools/target10000-registration-checkpoint-2594.json",
+      "checkedAt": "2026-12-04T08:30:52.497Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -798211,8 +798998,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11646,
-      "remaining": 203,
+      "currentNames": 11647,
+      "remaining": 202,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -798221,19 +799008,18 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2593,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2593.json",
+      "lastPhase": 2594,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2594.json",
       "nextCandidates": [
-        "dmr22-013",
-        "dmr05-001",
-        "dm12-005"
+        "dm22rp2-007 あるまじきモンジロー",
+        "dmr09-025 減退の魔将スクリューマー"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "7f668df915379c124e6f038bc2e0b23a1c04448f",
-      "lastVerifiedCommit": "7f668df915379c124e6f038bc2e0b23a1c04448f",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11646 plus known pending 199 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11647 plus known pending 198 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -798244,8 +799030,8 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 170,
-      "knownPendingNames": 199,
+      "addedNames": 171,
+      "knownPendingNames": 198,
       "additionalDistinctDiscoveriesRequired": 4,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07"
     },
@@ -830609,7 +831395,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2593,
+      "phase": 2594,
       "registeredCardVerificationPending": [
         {
           "id": "dmex16-076",
@@ -831157,8 +831943,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11646,
-      "remaining": 203,
+      "currentNames": 11647,
+      "remaining": 202,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -831167,19 +831953,18 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2593,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2593.json",
+      "lastPhase": 2594,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2594.json",
       "nextCandidates": [
-        "dmr22-013",
-        "dmr05-001",
-        "dm12-005"
+        "dm22rp2-007 あるまじきモンジロー",
+        "dmr09-025 減退の魔将スクリューマー"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "7f668df915379c124e6f038bc2e0b23a1c04448f",
-      "lastVerifiedCommit": "7f668df915379c124e6f038bc2e0b23a1c04448f",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11646 plus known pending 199 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11647 plus known pending 198 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -831190,8 +831975,8 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 291,
-      "knownPendingNames": 199,
+      "addedNames": 292,
+      "knownPendingNames": 198,
       "additionalDistinctDiscoveriesRequired": 4
     },
     "researchContinuation": {
@@ -831975,46 +832760,13 @@
       "publication": false
     },
     "nextResearchBatch": {
-      "phase": 2594,
-      "checkedAt": "2026-12-04T08:14:15.401Z",
-      "status": "researched-not-registered",
-      "research": "tmp/duema-target-10000/research-dmr11-007.json",
+      "phase": 2595,
+      "status": "research-before-registration",
       "candidates": [
-        {
-          "id": "dmr22-013",
-          "name": "Dの天牢 ジェイルハウスロック",
-          "officialSources": [
-            "https://dm.takaratomy.co.jp/card/detail/?id=dmr22-013"
-          ],
-          "fullImagesReviewed": [
-            {
-              "file": "tmp/duema-target-10000/research/dmr22-013-0.jpg",
-              "sha256": "ebf9ace9859ee47ad9c9c7645fc54915c810dc4d42a0895d752c984e4e1d4506"
-            }
-          ],
-          "qa": [
-            "https://dm.takaratomy.co.jp/rule/qa_old/37879/"
-          ],
-          "implemented": false,
-          "counted": false
-        }
+        "dm22rp2-007 あるまじきモンジロー",
+        "dmr09-025 減退の魔将スクリューマー"
       ],
-      "remainingChecks": [
-        {
-          "id": "dmr22-013",
-          "reason": "Native D2/DSwitch/end hooks available. End switch must gather all tapped opponent creatures into one face-up shield; caster chooses physical stacking order37879; replacements/EXLife/psychic returns must resolve before deciding actual committed group. No partial definition registered."
-        }
-      ],
-      "completedFromResearch": [
-        {
-          "phase": 2593,
-          "id": "dmr11-007",
-          "manifest": "tools/support-phase-2593.json",
-          "checkpoint": "tools/target10000-registration-checkpoint-2593.json",
-          "distinctTestsPassed": 163
-        }
-      ],
-      "resume": "Begin next phase2594 ONCE from actual latest local HEAD after process/worktree check and nameKey recount. Jailhouse full original official print/basic/image and37879 reviewed, still not implemented/counted. Need actual tapped-creature replacement batch producing one new faceup shield with caster ordered physical cards, correct ShieldGo/EXlife/psychic/group arrival observer counts. Existing D2/DSwitch/end/attack watch reusable. Keep held Tarus/SunSoul/GrandBullet available for common family work; all previous unresolved validation arrays and fullnpmtest interruption remain. No publication."
+      "reason": "Jailhouse completed61focused69related andfinalcheck. Continue existingmechanics fullability candidates. Originalgoal11849 unchanged;202remain. Need4genuinelynewcatalogue discoveries; no aliases orpartialability counting."
     }
   },
   "registeredCardVerification": {
@@ -883888,10 +884640,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2593,
+    "phase": 2594,
     "threshold": 11849,
-    "supportedNames": 11646,
-    "pendingNames": 199,
+    "supportedNames": 11647,
+    "pendingNames": 198,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -883900,7 +884652,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2593.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2594.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

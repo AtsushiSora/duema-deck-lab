@@ -6328,6 +6328,12 @@ export function createSixPhotoRules(api){
   if(t.n>0)start(s,{...t,p:1-t.p,controller:t.controller??t.p},[{op:'Select',origin:'battle',to:'grave',n:t.n,
    filter:{creature:true},g187OwnPick:true,title:'破壊する自分のクリーチャーを'+t.n+'体選ぶ'}]);
   break;
+ case'g34_Jail2594':{
+  const enemy=1-t.p,targets=creatures(s,enemy).filter(x=>x.tapped&&!x.sealed&&!x.faceDown);
+  const physical=targets.flatMap(x=>[...api.allLayers(x),...s.players[enemy].battle.filter(a=>a.auraTo1352?.uid===x.uid&&a.auraTo1352.incarnation===(x.incarnation||0))]).map(x=>x.uid);
+  if(targets.length)api.move(s,targets.map(x=>({player:enemy,uid:x.uid,to:'shields',faceUp:true,toOwnerShields:true,destroy:false,controller:t.p,g2594Group:true})),{kind:'jail2594',player:t.p,source:t.source,g2594Physical:physical});
+  break;
+ }
  case'g34_DSwitch1669':{
   const field=live(s,t);
   if(field&&!field.sealed&&!field.faceDown&&!field.g1175DSwitched&&!d2Locked1188(s,t.p))
