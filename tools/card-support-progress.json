@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-04",
   "catalogueNames": 11845,
-  "supportedNames": 11687,
-  "pendingNames": 158,
-  "phase": 2626,
-  "added": 1,
+  "supportedNames": 11689,
+  "pendingNames": 156,
+  "phase": 2627,
+  "added": 2,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
   "nextAbilityGroups": [
@@ -90,19 +90,19 @@
     },
     {
       "ability": "龍解",
-      "pendingNames": 5,
+      "pendingNames": 3,
       "examples": [
         {
           "id": "dmx22b-065",
           "name": "デュエマーランド ーレインボー・ドリームー"
         },
         {
-          "id": "dmex08-304",
-          "name": "伝説の救世主 ワタル"
+          "id": "dmex08-149",
+          "name": "爆熱天守 バトライ閣"
         },
         {
-          "id": "dm23ex2-021",
-          "name": "伝説の龍魂群 英皇帝ワールド"
+          "id": "dm25ex2-055",
+          "name": "爆勇王剣 ラッシュ・ギガハート"
         }
       ]
     }
@@ -128,11 +128,11 @@
     "ドラゴニック・フィールド": 1,
     "零龍星雲": 4,
     "進化クリーチャー(進化V)": 1,
-    "ドラグハート・ウエポン": 4
+    "ドラグハート・ウエポン": 2
   },
   "reasons": {
     "未対応の能力文": 112,
-    "複数面・特殊カードタイプまたは情報不足": 41,
+    "複数面・特殊カードタイプまたは情報不足": 39,
     "未対応のD2フィールド能力": 1,
     "コスト・文明の個別処理が必要": 2,
     "未対応のスペース・チャージ条件": 1,
@@ -833393,20 +833393,1281 @@
       },
       "verifiedCodeCommit": "05ae82d739726cb9e3feae3c555f604fb831f230",
       "localCommit": "05ae82d739726cb9e3feae3c555f604fb831f230"
+    },
+    {
+      "phase": 2627,
+      "checkedAt": "2026-12-04T18:44:20.290Z",
+      "baseline": "47032ae6242df205086190a031a2d127e52e81e2",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11687,
+      "currentNames": 11689,
+      "remainingNames": 160,
+      "added": [
+        {
+          "id": "dm23ex2-021",
+          "name": "伝説の龍魂群 英皇帝ワールド"
+        },
+        {
+          "id": "dmex08-304",
+          "name": "伝説の救世主 ワタル"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2627,
+        "baseline": "47032ae6242df205086190a031a2d127e52e81e2",
+        "originalDefinitionsUnchanged": 11687,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11689,
+        "uniqueIds": 11689,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11687,
+        "existingImageReferenceRowsUnchanged": 15860,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2627": {
+          "name": "official-2627",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2627.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.599,
+          "log": "tmp/duema-target-10000/official-2627.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2627-final": {
+          "name": "focused-2627-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2627-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 11.716,
+          "log": "tmp/duema-target-10000/focused-2627-final.log",
+          "passed": 112,
+          "logSha256": "33c07860c8614bb8dcf37a0bf036bc00047a4c1692ef78c8d0f80036b430474c"
+        },
+        "related-2627": {
+          "name": "related-2627",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=battle|Battle|evolution|Dragon|release|evolv|inherit",
+            "--test-skip-pattern=CPU|forty|ranking|No01|No07",
+            "tests/standard1237-effects.test.mjs",
+            "tests/standard2383-effects.test.mjs",
+            "tests/standard2275-effects.test.mjs",
+            "tests/standard1357-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.62,
+          "log": "tmp/duema-target-10000/related-2627.log",
+          "passed": 51,
+          "logSha256": "927975196ffa354d8bce4b368ee9d49ad2ad4f9d5a6b47c35532994e0087d696"
+        },
+        "check-2627": {
+          "name": "check-2627",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.622,
+          "log": "tmp/duema-target-10000/check-2627.log",
+          "passed": 0,
+          "logSha256": "96a786d18aadde1c53113bda40d42cd4bbfa79c9fe61b8354cbbd6f183dfd80f"
+        },
+        "audit-2627": {
+          "name": "audit-2627",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.348,
+          "log": "tmp/duema-target-10000/audit-2627.log",
+          "passed": 0,
+          "logSha256": "b64785e6831324b6ef6d37e54a119784183aa31a48c958325d7c7aeb2123861d"
+        },
+        "invariants-2627": {
+          "name": "invariants-2627",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2627"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.657,
+          "log": "tmp/duema-target-10000/invariants-2627.log",
+          "passed": 0,
+          "logSha256": "eb3a1f36f9ea896fca2b550d94f420013b3416afd57f41dedcacbb87769b0b9e"
+        },
+        "coverage-2627": {
+          "name": "coverage-2627",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/coverage2627.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.085,
+          "log": "tmp/duema-target-10000/coverage-2627.log",
+          "passed": 112,
+          "logSha256": "89499475926d419d4393f41f7d0594d7df804bd9acaf92f77584363981ec9007"
+        }
+      },
+      "totalTestsPassed": 163,
+      "manifest": "tools/support-phase-2627.json",
+      "supported": 11689,
+      "pending": 156,
+      "engineVersion": "0.604.55",
+      "held": [
+        {
+          "id": "dmd34-003",
+          "name": "超DX ブリキンジェット",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "e86b3395aabb9806d17e087e1650c28fb112c5a76c50f7dec1e0126ef7aacb8d"
+        },
+        {
+          "id": "dmd34-008",
+          "name": "運命の新星 クシカーツ",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "a96be07039cd5a46c7770f82d7187f1dee09d59dc63f4b655d514821a4fcda6f"
+        },
+        {
+          "id": "dmd34-004",
+          "name": "ドギラゴン・チャンス",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "298742385f025d7e05ab5750857366c7b0905dcf5ad1c1892bf50195eebc5176"
+        },
+        {
+          "id": "dmd34-001",
+          "name": "宿命のドギラゴン銀刃",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "78816de8d43e41e4864311771bc446df01d34a507f52e94c0e83fbdf5fecca3e"
+        },
+        {
+          "id": "dmd35-006",
+          "name": "轟烈X ベガスダラー",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "31ba5e483fa32d2084d165ae5a45123e90e13a727083b7f7296c8a35bf6910ec"
+        },
+        {
+          "id": "dmd35-005",
+          "name": "ドキンダム・チャンス",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "4771edceffa4f44c9fa5b2417cec6b79e53384c40635a90eebf615b0ca293323"
+        },
+        {
+          "id": "dmd35-003",
+          "name": "轟獣X ゲリランチャー",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "19cfbfc931dfb966070178441cf1014304791465347b8add604d0c0c98399608"
+        },
+        {
+          "id": "dmd35-002",
+          "name": "ドキンダムBLACK",
+          "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmd34-003.json",
+          "imageSha256": "cd675cbc30c8f70ed562d7095daca9e8fa231a3c972713704890a209d4baeb85"
+        },
+        {
+          "id": "dm22rp1-024",
+          "name": "２番ウッドのタイガーくん",
+          "reason": "All-zone mandatory mana-destination replacement except own hand; battle-only stay would be partial. Official full text and QA42145 checked; preserve for shared all-zone movement work.",
+          "research": "tmp/duema-target-10000/research-dm23rp4-S04.json"
+        },
+        {
+          "id": "dm22rp2-007",
+          "name": "あるまじきモンジロー",
+          "reason": "All5 official prints/images reviewed. QA42472/42474 require directional contained full-name strings and printed ruby (e.g. Tronn in DonJungle reading), not simple exact-name matching. Existing Select exactName would be partial; preserve research and implement general name-reading evidence before registration.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dm24rp4-S06",
+          "name": "陽炎の精霊メルキウス",
+          "reason": "All4 official prints fetched, complete stats/text and QA45936 reviewed. Native hyperEnergy currently globally requires distinct-cost tap choices; two independent Merkius grants must each allow same-cost Merkius, so one flattened pool is partial. Need multiple grant instances/once per source native payment; images need visual review.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dmr09-025",
+          "name": "減退の魔将スクリューマー",
+          "reason": "Official full text/original print fetched. Deck-top-to-mana watcher needs distinguish top-card operations from whole-deck searches and nondeck mana; origin=deck alone is insufficient without source/top context. Defer shared provenance implementation; image visual review pending.",
+          "research": "tmp/duema-target-10000/research-group2607.json"
+        },
+        {
+          "id": "dmx15-v01",
+          "name": "神青輝 P・サファイア",
+          "reason": "Official full image, all abilities, original only/no linkedQA reviewed. Existing shieldHasTrigger1162 is presence classifier distinct from cast eligibility; new snapshot still needs full mixed shield-replacement priority, complete reveal before moves, current/hand-only trigger grants and per-shield-stack destination validation. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "ff87cc9a03aafc365d7240e604379f10699807e5c97f4049713dfd6b5a9b50af"
+        },
+        {
+          "id": "dmx15-s04",
+          "name": "反転する不完全 ギャラクシー",
+          "reason": "Original full image+QA36950 reviewed. Must replace actual break with adding a different shield to hand incl ST but no break-trigger; native shieldGo target protection needs current shield-zone status. Mixed replacement and multiple shield group reservation remain unimplemented, not counted.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "aa376a0ce498cd33379dafa2786bb7dba515ff36d376514fbac6dd5a6621daba"
+        },
+        {
+          "id": "dmex19-s5",
+          "name": "煌終龍 サッヴァーク",
+          "reason": "Original full image/no linkedQA reviewed. Existing SabakiZ/DragonW machinery reusable, but mandatory flip ALL faceup constituent cards to replace a break (not break, no hand entry) requires current stacked-shield batch/priority validation with all shield protections. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dmx15-v01.json",
+          "imageSha256": "48eeb8f3e904020d65684db66c2da352e6132e9e719be94534f53b852e2a2811"
+        },
+        {
+          "id": "dm25ex2-020",
+          "name": "仙界の麒麟児 ミロク",
+          "reason": "Original full card image/all5 colors printed mana0, cost40 and official47480 checked. Full multi-type classification is required across mana, reveal7 distinct choices and actual opponent execution (creature+seed both count); existing manaTypeCount1981 helps but hand-counter and distinct-type assignment must be verified together. No partial registration.",
+          "research": "tmp/duema-target-10000/research-group2615.json",
+          "imageSha256": "994c5775f7557ff069de7e3cbf1731553952bdb6bc24b19e6c1591499024b4b2"
+        },
+        {
+          "id": "dmrp14-040",
+          "name": "ドラグ変怪",
+          "reason": "Full original image/text/stats and official linked QA33624 reviewed. Complete opponent-spell/creature-source deck departure replacement must cover all movement paths and avoid chaining the Adamski break replacement. Deck-to-grave guard alone is partial; defer for shared movement implementation.",
+          "research": "tmp/duema-target-10000/research-dm37-s03.json"
+        },
+        {
+          "id": "dm23bd7-009",
+          "name": "英知の防壁",
+          "reason": "Full original image/text/stats and linked official 44378 reviewed. Opponent may cast the exact resolving physical spell, requiring full controller handover with spell protection and cast-once DuelParty restrictions rather than duplicate-copy effect. Do not register only destruction/shield gain.",
+          "research": "tmp/duema-target-10000/research-dm37-s03.json"
+        },
+        {
+          "id": "dm12-005",
+          "name": "太陽王ソウル・フェニックス",
+          "reason": "Original full image/text/stats and QA35224 reviewed. Mandatory top-only departure must reconstruct original multiple roots with inherited tap/no sickness and assign any evolved bases correctly; ordinary star-evolution one-root reconstruction or Desperado hand split is partial. Defer general reconstruction.",
+          "research": "tmp/duema-target-10000/research-dmr12-s05.json"
+        },
+        {
+          "id": "dmr05-001",
+          "name": "守護聖天タース・ケルケルヨ",
+          "reason": "Official full detail/text/basic and QA32465 fetched; official image is tiny and only preliminary visually inspected. Other Guardian destruction replacement must move whole evolution/group under exact surviving source; own under->top->battle must stop on Psychic/Dragheart extra-zone rule return. Existing bottom-under deploy skips required deck movement; no partial registration.",
+          "research": "tmp/duema-target-10000/research-dmr12-s05.json"
+        },
+        {
+          "id": "dm24rp1-S08",
+          "name": "グラディアン・バレット・ドラゴン",
+          "reason": "All4 current official print metadata/images and linked44821 refreshed. Must replace whole eligible discard group or none, preflight entry capacity (actual Parthenon cap3 vs4), optional once reservation across sources and existing discard replacements, native evolution and forced-discard paths. No partial single-card entry registered. Images fetched but no new visual-review claim for these held prints.",
+          "research": "tmp/duema-target-10000/research-dm24rp1-S08.json"
+        },
+        {
+          "id": "dm24rp4-026",
+          "name": "「双斬」の鬼 ウコン大丸＆サコン大丸",
+          "reason": "Both official prints full text/basic/images refreshed. Native destruction costs cover battle-only and extra costs cover one-zone-to-extra; full optional one hand card plus one physical shield card cost needs declaration-before-reveal, simultaneous committed movements, proper discard replacements and actual grave-based reduction before paid summon. Do not approximate by selected-count or sequential exposed shield cost. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dm24rp1-S08.json"
+        },
+        {
+          "id": "dmrp22-5A",
+          "name": "テラ・スザーク ＜ロマノフ.Star＞",
+          "reason": "Five official prints refreshed incl canonical duplicates S5/5A. Additional official41450 requires all hand/shield/creature/seed costs chosen before any shield is revealed and moved simultaneously. Must count selected categories correctly incl hybrid creatures/seeds, physical shield group, evolution-base preservation, true grave arrival reduction and grave summon42048. Native max4 seed total6 entry alone insufficient. No partial registration.",
+          "research": "tmp/duema-target-10000/research-dm24rp1-S08.json"
+        },
+        {
+          "id": "dmx12b-019",
+          "name": "松本大先生",
+          "research": "tmp/duema-target-10000/research-dmx12b-019.json",
+          "imageReviewed": true,
+          "reason": "Full original image/text/basic/source matched. Requires complete per-print Hero Card emblem index; official rarity dropdown has no Hero option and Hero is a physical card emblem, not artist or rarity. Do not substitute all Matsumoto cards or canonical names. Full universe evidence not yet verified; remain wholly unregistered."
+        }
+      ],
+      "nextCandidates": [
+        "dmex18-051",
+        "dm24rp4-026",
+        "dmrp22-5A",
+        "dm24rp1-S08"
+      ],
+      "verificationScope": "Both complete front/back images and original-only exact print searches; World printed creature type officially corrected to evolution316653. Current807 dragonheart rules and QA47468: flipping/evolution does not enter battlefield; native entry caps and CIP must not apply. Battle-start exact weapon instances follow attached unit, native battle resumes with same participating unit through new top; noBattle and release lock, ability suppression, unit grants/attachments, evolution placement, root IDs and JSON. Back77000 vs zero/one opponent colors,7000 vs multicolor, W2, win draw then ramp then mandatory one creature recovery then shield. All native loss/replacement and physical owner extra return/save formats retained.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2627-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2627-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 8.902,
+          "log": "tmp/duema-target-10000/focused-2627-initial.log",
+          "reason": "Initial80 cases passed,4 recovery-choice assertions failed because Select values are native structured objects {uid,...}, not UID strings. Corrected fixture UID extraction; no runtime workaround. Added28 independent lifecycle/stack/state/placement/paid breaker cases. Final112 passed."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 163,
+      "successfulEffectTestExecutions": 163,
+      "testCountInterpretation": "112 distinct focused and51 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2627,
+        "distinctPassed": 112,
+        "inputs": [
+          {
+            "name": "focused-2627-final",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2627-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 11.716,
+            "log": "tmp/duema-target-10000/focused-2627-final.log",
+            "logSha256": "33c07860c8614bb8dcf37a0bf036bc00047a4c1692ef78c8d0f80036b430474c",
+            "passedCases": [
+              "phase2627 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2627 both complete official front/back image hashes and original-only searches",
+              "phase2627 official World evolution type erratum and no-entry dragon-release ruling retained",
+              "phase2627 original main and extra saved deck IDs and84 physical cards unchanged",
+              "phase2627 native paid extra execution equips weapon without making it a creature 0,dm23ex2-021",
+              "phase2627 attacking native battle transforms exact equipped weapon and preserves battle/UIDs 0,dm23ex2-021",
+              "phase2627 defending battle continues with evolved defender and wins against mono8000 0,dm23ex2-021",
+              "phase2627 actual multicolor12000 beats7000; original weapon returns extra and base grave 0,dm23ex2-021",
+              "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 0,dm23ex2-021,dm01-108",
+              "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 0,dm23ex2-021,dmrp07-001",
+              "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 0,dm23ex2-021,dm27-055",
+              "phase2627 real ability ignore removes non-multicolor power bonus without removing evolution identity 0,dm23ex2-021",
+              "phase2627 ignored weapon does not trigger battle evolution 0,dm23ex2-021",
+              "phase2627 actual DeadBrakkio dragon-release lock prevents flip 0,dm23ex2-021",
+              "phase2627 prohibited untapped battle never triggers dragon release 0,dm23ex2-021",
+              "phase2627 native Tokoshie and creature entry cap do not replace an existing element flip 0,dm23ex2-021",
+              "phase2627 evolution carries exact previous creature state and remaining equipped weapon 0,dm23ex2-021",
+              "phase2627 ordered win recovery offers only real own grave creatures before shield top 0,dm23ex2-021",
+              "phase2627 evolved stack grave departure preserves owner extra return and main base 0,dm23ex2-021,grave",
+              "phase2627 evolved stack hand departure preserves owner extra return and main base 0,dm23ex2-021,hand",
+              "phase2627 evolved stack mana departure preserves owner extra return and main base 0,dm23ex2-021,mana",
+              "phase2627 evolved stack deck departure preserves owner extra return and main base 0,dm23ex2-021,deck",
+              "phase2627 evolved stack shields departure preserves owner extra return and main base 0,dm23ex2-021,shields",
+              "phase2627 two independently triggered weapons evolve the same continuing battle unit in sequence 0,dm23ex2-021",
+              "phase2627 already queued release survives source ability ignore and encrypted restore 0,dm23ex2-021",
+              "phase2627 stale physical weapon incarnation never follows reentry 0,dm23ex2-021",
+              "phase2627 original weapon tap state is not cleared by a no-untap evolution 0,dm23ex2-021",
+              "phase2627 actual Silkyard above prohibition leaves flipped creature and original host separate 0,dm23ex2-021",
+              "phase2627 actual evolution placement watcher triggers without incrementing entry count 0,dm23ex2-021",
+              "phase2627 back remains exactly W breaker outside creature battle 0,dm23ex2-021",
+              "phase2627 encrypted online attack produces same existing evolved unit and exact physical cards 0,dm23ex2-021",
+              "phase2627 native paid extra execution equips weapon without making it a creature 0,dmex08-304",
+              "phase2627 attacking native battle transforms exact equipped weapon and preserves battle/UIDs 0,dmex08-304",
+              "phase2627 defending battle continues with evolved defender and wins against mono8000 0,dmex08-304",
+              "phase2627 actual multicolor12000 beats7000; original weapon returns extra and base grave 0,dmex08-304",
+              "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 0,dmex08-304,dm01-108",
+              "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 0,dmex08-304,dmrp07-001",
+              "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 0,dmex08-304,dm27-055",
+              "phase2627 real ability ignore removes non-multicolor power bonus without removing evolution identity 0,dmex08-304",
+              "phase2627 ignored weapon does not trigger battle evolution 0,dmex08-304",
+              "phase2627 actual DeadBrakkio dragon-release lock prevents flip 0,dmex08-304",
+              "phase2627 prohibited untapped battle never triggers dragon release 0,dmex08-304",
+              "phase2627 native Tokoshie and creature entry cap do not replace an existing element flip 0,dmex08-304",
+              "phase2627 evolution carries exact previous creature state and remaining equipped weapon 0,dmex08-304",
+              "phase2627 ordered win recovery offers only real own grave creatures before shield top 0,dmex08-304",
+              "phase2627 evolved stack grave departure preserves owner extra return and main base 0,dmex08-304,grave",
+              "phase2627 evolved stack hand departure preserves owner extra return and main base 0,dmex08-304,hand",
+              "phase2627 evolved stack mana departure preserves owner extra return and main base 0,dmex08-304,mana",
+              "phase2627 evolved stack deck departure preserves owner extra return and main base 0,dmex08-304,deck",
+              "phase2627 evolved stack shields departure preserves owner extra return and main base 0,dmex08-304,shields",
+              "phase2627 two independently triggered weapons evolve the same continuing battle unit in sequence 0,dmex08-304",
+              "phase2627 already queued release survives source ability ignore and encrypted restore 0,dmex08-304",
+              "phase2627 stale physical weapon incarnation never follows reentry 0,dmex08-304",
+              "phase2627 original weapon tap state is not cleared by a no-untap evolution 0,dmex08-304",
+              "phase2627 actual Silkyard above prohibition leaves flipped creature and original host separate 0,dmex08-304",
+              "phase2627 actual evolution placement watcher triggers without incrementing entry count 0,dmex08-304",
+              "phase2627 back remains exactly W breaker outside creature battle 0,dmex08-304",
+              "phase2627 encrypted online attack produces same existing evolved unit and exact physical cards 0,dmex08-304",
+              "phase2627 native paid extra execution equips weapon without making it a creature 1,dm23ex2-021",
+              "phase2627 attacking native battle transforms exact equipped weapon and preserves battle/UIDs 1,dm23ex2-021",
+              "phase2627 defending battle continues with evolved defender and wins against mono8000 1,dm23ex2-021",
+              "phase2627 actual multicolor12000 beats7000; original weapon returns extra and base grave 1,dm23ex2-021",
+              "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 1,dm23ex2-021,dm01-108",
+              "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 1,dm23ex2-021,dmrp07-001",
+              "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 1,dm23ex2-021,dm27-055",
+              "phase2627 real ability ignore removes non-multicolor power bonus without removing evolution identity 1,dm23ex2-021",
+              "phase2627 ignored weapon does not trigger battle evolution 1,dm23ex2-021",
+              "phase2627 actual DeadBrakkio dragon-release lock prevents flip 1,dm23ex2-021",
+              "phase2627 prohibited untapped battle never triggers dragon release 1,dm23ex2-021",
+              "phase2627 native Tokoshie and creature entry cap do not replace an existing element flip 1,dm23ex2-021",
+              "phase2627 evolution carries exact previous creature state and remaining equipped weapon 1,dm23ex2-021",
+              "phase2627 ordered win recovery offers only real own grave creatures before shield top 1,dm23ex2-021",
+              "phase2627 evolved stack grave departure preserves owner extra return and main base 1,dm23ex2-021,grave",
+              "phase2627 evolved stack hand departure preserves owner extra return and main base 1,dm23ex2-021,hand",
+              "phase2627 evolved stack mana departure preserves owner extra return and main base 1,dm23ex2-021,mana",
+              "phase2627 evolved stack deck departure preserves owner extra return and main base 1,dm23ex2-021,deck",
+              "phase2627 evolved stack shields departure preserves owner extra return and main base 1,dm23ex2-021,shields",
+              "phase2627 two independently triggered weapons evolve the same continuing battle unit in sequence 1,dm23ex2-021",
+              "phase2627 already queued release survives source ability ignore and encrypted restore 1,dm23ex2-021",
+              "phase2627 stale physical weapon incarnation never follows reentry 1,dm23ex2-021",
+              "phase2627 original weapon tap state is not cleared by a no-untap evolution 1,dm23ex2-021",
+              "phase2627 actual Silkyard above prohibition leaves flipped creature and original host separate 1,dm23ex2-021",
+              "phase2627 actual evolution placement watcher triggers without incrementing entry count 1,dm23ex2-021",
+              "phase2627 back remains exactly W breaker outside creature battle 1,dm23ex2-021",
+              "phase2627 encrypted online attack produces same existing evolved unit and exact physical cards 1,dm23ex2-021",
+              "phase2627 native paid extra execution equips weapon without making it a creature 1,dmex08-304",
+              "phase2627 attacking native battle transforms exact equipped weapon and preserves battle/UIDs 1,dmex08-304",
+              "phase2627 defending battle continues with evolved defender and wins against mono8000 1,dmex08-304",
+              "phase2627 actual multicolor12000 beats7000; original weapon returns extra and base grave 1,dmex08-304",
+              "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 1,dmex08-304,dm01-108",
+              "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 1,dmex08-304,dmrp07-001",
+              "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 1,dmex08-304,dm27-055",
+              "phase2627 real ability ignore removes non-multicolor power bonus without removing evolution identity 1,dmex08-304",
+              "phase2627 ignored weapon does not trigger battle evolution 1,dmex08-304",
+              "phase2627 actual DeadBrakkio dragon-release lock prevents flip 1,dmex08-304",
+              "phase2627 prohibited untapped battle never triggers dragon release 1,dmex08-304",
+              "phase2627 native Tokoshie and creature entry cap do not replace an existing element flip 1,dmex08-304",
+              "phase2627 evolution carries exact previous creature state and remaining equipped weapon 1,dmex08-304",
+              "phase2627 ordered win recovery offers only real own grave creatures before shield top 1,dmex08-304",
+              "phase2627 evolved stack grave departure preserves owner extra return and main base 1,dmex08-304,grave",
+              "phase2627 evolved stack hand departure preserves owner extra return and main base 1,dmex08-304,hand",
+              "phase2627 evolved stack mana departure preserves owner extra return and main base 1,dmex08-304,mana",
+              "phase2627 evolved stack deck departure preserves owner extra return and main base 1,dmex08-304,deck",
+              "phase2627 evolved stack shields departure preserves owner extra return and main base 1,dmex08-304,shields",
+              "phase2627 two independently triggered weapons evolve the same continuing battle unit in sequence 1,dmex08-304",
+              "phase2627 already queued release survives source ability ignore and encrypted restore 1,dmex08-304",
+              "phase2627 stale physical weapon incarnation never follows reentry 1,dmex08-304",
+              "phase2627 original weapon tap state is not cleared by a no-untap evolution 1,dmex08-304",
+              "phase2627 actual Silkyard above prohibition leaves flipped creature and original host separate 1,dmex08-304",
+              "phase2627 actual evolution placement watcher triggers without incrementing entry count 1,dmex08-304",
+              "phase2627 back remains exactly W breaker outside creature battle 1,dmex08-304",
+              "phase2627 encrypted online attack produces same existing evolved unit and exact physical cards 1,dmex08-304"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2627 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2627 both complete official front/back image hashes and original-only searches",
+            "passed": true
+          },
+          {
+            "name": "phase2627 official World evolution type erratum and no-entry dragon-release ruling retained",
+            "passed": true
+          },
+          {
+            "name": "phase2627 original main and extra saved deck IDs and84 physical cards unchanged",
+            "passed": true
+          },
+          {
+            "name": "phase2627 native paid extra execution equips weapon without making it a creature 0,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 attacking native battle transforms exact equipped weapon and preserves battle/UIDs 0,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 defending battle continues with evolved defender and wins against mono8000 0,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 actual multicolor12000 beats7000; original weapon returns extra and base grave 0,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 0,dm23ex2-021,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 0,dm23ex2-021,dmrp07-001",
+            "passed": true
+          },
+          {
+            "name": "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 0,dm23ex2-021,dm27-055",
+            "passed": true
+          },
+          {
+            "name": "phase2627 real ability ignore removes non-multicolor power bonus without removing evolution identity 0,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 ignored weapon does not trigger battle evolution 0,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 actual DeadBrakkio dragon-release lock prevents flip 0,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 prohibited untapped battle never triggers dragon release 0,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 native Tokoshie and creature entry cap do not replace an existing element flip 0,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolution carries exact previous creature state and remaining equipped weapon 0,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 ordered win recovery offers only real own grave creatures before shield top 0,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolved stack grave departure preserves owner extra return and main base 0,dm23ex2-021,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolved stack hand departure preserves owner extra return and main base 0,dm23ex2-021,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolved stack mana departure preserves owner extra return and main base 0,dm23ex2-021,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolved stack deck departure preserves owner extra return and main base 0,dm23ex2-021,deck",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolved stack shields departure preserves owner extra return and main base 0,dm23ex2-021,shields",
+            "passed": true
+          },
+          {
+            "name": "phase2627 two independently triggered weapons evolve the same continuing battle unit in sequence 0,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 already queued release survives source ability ignore and encrypted restore 0,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 stale physical weapon incarnation never follows reentry 0,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 original weapon tap state is not cleared by a no-untap evolution 0,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 actual Silkyard above prohibition leaves flipped creature and original host separate 0,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 actual evolution placement watcher triggers without incrementing entry count 0,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 back remains exactly W breaker outside creature battle 0,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 encrypted online attack produces same existing evolved unit and exact physical cards 0,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 native paid extra execution equips weapon without making it a creature 0,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 attacking native battle transforms exact equipped weapon and preserves battle/UIDs 0,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 defending battle continues with evolved defender and wins against mono8000 0,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 actual multicolor12000 beats7000; original weapon returns extra and base grave 0,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 0,dmex08-304,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 0,dmex08-304,dmrp07-001",
+            "passed": true
+          },
+          {
+            "name": "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 0,dmex08-304,dm27-055",
+            "passed": true
+          },
+          {
+            "name": "phase2627 real ability ignore removes non-multicolor power bonus without removing evolution identity 0,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 ignored weapon does not trigger battle evolution 0,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 actual DeadBrakkio dragon-release lock prevents flip 0,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 prohibited untapped battle never triggers dragon release 0,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 native Tokoshie and creature entry cap do not replace an existing element flip 0,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolution carries exact previous creature state and remaining equipped weapon 0,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 ordered win recovery offers only real own grave creatures before shield top 0,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolved stack grave departure preserves owner extra return and main base 0,dmex08-304,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolved stack hand departure preserves owner extra return and main base 0,dmex08-304,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolved stack mana departure preserves owner extra return and main base 0,dmex08-304,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolved stack deck departure preserves owner extra return and main base 0,dmex08-304,deck",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolved stack shields departure preserves owner extra return and main base 0,dmex08-304,shields",
+            "passed": true
+          },
+          {
+            "name": "phase2627 two independently triggered weapons evolve the same continuing battle unit in sequence 0,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 already queued release survives source ability ignore and encrypted restore 0,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 stale physical weapon incarnation never follows reentry 0,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 original weapon tap state is not cleared by a no-untap evolution 0,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 actual Silkyard above prohibition leaves flipped creature and original host separate 0,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 actual evolution placement watcher triggers without incrementing entry count 0,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 back remains exactly W breaker outside creature battle 0,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 encrypted online attack produces same existing evolved unit and exact physical cards 0,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 native paid extra execution equips weapon without making it a creature 1,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 attacking native battle transforms exact equipped weapon and preserves battle/UIDs 1,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 defending battle continues with evolved defender and wins against mono8000 1,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 actual multicolor12000 beats7000; original weapon returns extra and base grave 1,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 1,dm23ex2-021,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 1,dm23ex2-021,dmrp07-001",
+            "passed": true
+          },
+          {
+            "name": "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 1,dm23ex2-021,dm27-055",
+            "passed": true
+          },
+          {
+            "name": "phase2627 real ability ignore removes non-multicolor power bonus without removing evolution identity 1,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 ignored weapon does not trigger battle evolution 1,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 actual DeadBrakkio dragon-release lock prevents flip 1,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 prohibited untapped battle never triggers dragon release 1,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 native Tokoshie and creature entry cap do not replace an existing element flip 1,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolution carries exact previous creature state and remaining equipped weapon 1,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 ordered win recovery offers only real own grave creatures before shield top 1,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolved stack grave departure preserves owner extra return and main base 1,dm23ex2-021,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolved stack hand departure preserves owner extra return and main base 1,dm23ex2-021,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolved stack mana departure preserves owner extra return and main base 1,dm23ex2-021,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolved stack deck departure preserves owner extra return and main base 1,dm23ex2-021,deck",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolved stack shields departure preserves owner extra return and main base 1,dm23ex2-021,shields",
+            "passed": true
+          },
+          {
+            "name": "phase2627 two independently triggered weapons evolve the same continuing battle unit in sequence 1,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 already queued release survives source ability ignore and encrypted restore 1,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 stale physical weapon incarnation never follows reentry 1,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 original weapon tap state is not cleared by a no-untap evolution 1,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 actual Silkyard above prohibition leaves flipped creature and original host separate 1,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 actual evolution placement watcher triggers without incrementing entry count 1,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 back remains exactly W breaker outside creature battle 1,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 encrypted online attack produces same existing evolved unit and exact physical cards 1,dm23ex2-021",
+            "passed": true
+          },
+          {
+            "name": "phase2627 native paid extra execution equips weapon without making it a creature 1,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 attacking native battle transforms exact equipped weapon and preserves battle/UIDs 1,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 defending battle continues with evolved defender and wins against mono8000 1,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 actual multicolor12000 beats7000; original weapon returns extra and base grave 1,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 1,dmex08-304,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 1,dmex08-304,dmrp07-001",
+            "passed": true
+          },
+          {
+            "name": "phase2627 battle-only bonus uses current opponent0/1/many colors and preserves ordinary7000 1,dmex08-304,dm27-055",
+            "passed": true
+          },
+          {
+            "name": "phase2627 real ability ignore removes non-multicolor power bonus without removing evolution identity 1,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 ignored weapon does not trigger battle evolution 1,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 actual DeadBrakkio dragon-release lock prevents flip 1,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 prohibited untapped battle never triggers dragon release 1,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 native Tokoshie and creature entry cap do not replace an existing element flip 1,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolution carries exact previous creature state and remaining equipped weapon 1,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 ordered win recovery offers only real own grave creatures before shield top 1,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolved stack grave departure preserves owner extra return and main base 1,dmex08-304,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolved stack hand departure preserves owner extra return and main base 1,dmex08-304,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolved stack mana departure preserves owner extra return and main base 1,dmex08-304,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolved stack deck departure preserves owner extra return and main base 1,dmex08-304,deck",
+            "passed": true
+          },
+          {
+            "name": "phase2627 evolved stack shields departure preserves owner extra return and main base 1,dmex08-304,shields",
+            "passed": true
+          },
+          {
+            "name": "phase2627 two independently triggered weapons evolve the same continuing battle unit in sequence 1,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 already queued release survives source ability ignore and encrypted restore 1,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 stale physical weapon incarnation never follows reentry 1,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 original weapon tap state is not cleared by a no-untap evolution 1,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 actual Silkyard above prohibition leaves flipped creature and original host separate 1,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 actual evolution placement watcher triggers without incrementing entry count 1,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 back remains exactly W breaker outside creature battle 1,dmex08-304",
+            "passed": true
+          },
+          {
+            "name": "phase2627 encrypted online attack produces same existing evolved unit and exact physical cards 1,dmex08-304",
+            "passed": true
+          }
+        ],
+        "testSourceSha256": "d42bff482a48a4e0b01112753a85b5c4666d4fd212f917b5fdc8b50e8ea83f5f",
+        "scope": "Both original fronts/backs4 complete images, World evolution erratum316653 and no-entry general QA47468. Valid main40/extra2 save84 physical IDs. Both players and both cards real paid extra equip and actual attack/defense/mono/zero/multicolor battle outcomes,77000 only during nonmulti battle, W2 otherwise, ability ignore/release lock/no-battle prohibition, actual Tokoshie and entered cap not entry, unit buff/remaining weapon inheritance, mandatory ordered recovery before shield, all five departures owner extra physical rule, independent double weapon evolution chain, triggered ignore/AES and stale incarnation, tapped state, actual above prohibition separate from flip, actual evolution watcher without entry and encrypted attack service."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11689,
+        "addedNames": 213,
+        "remaining": 160,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2627,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 334,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      },
+      "sourceSha256": {
+        "dist/engine.js": "8e601f25b6d4ec7855e258670c6467d98f92c436f625923c9c016c43703c078d",
+        "dist/six-photo-rules.js": "44378944899eb984c9b9a6ad10be4f9925106a1d591f6944b40c88be9f9a110d",
+        "tests/standard2627-effects.test.mjs": "d42bff482a48a4e0b01112753a85b5c4666d4fd212f917b5fdc8b50e8ea83f5f"
+      },
+      "relatedCoverageEvidence": {
+        "phase": 2627,
+        "distinctPassed": 51,
+        "inputs": [
+          {
+            "name": "related-2627",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=battle|Battle|evolution|Dragon|release|evolv|inherit",
+              "--test-skip-pattern=CPU|forty|ranking|No01|No07",
+              "tests/standard1237-effects.test.mjs",
+              "tests/standard2383-effects.test.mjs",
+              "tests/standard2275-effects.test.mjs",
+              "tests/standard1357-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 9.62,
+            "log": "tmp/duema-target-10000/related-2627.log",
+            "logSha256": "927975196ffa354d8bce4b368ee9d49ad2ad4f9d5a6b47c35532994e0087d696",
+            "passedCases": [
+              "Deathmarch reproduces the original grave evolution reconstruction ruling with Blood (QA45141)",
+              "Deathmarch removes a zero-power opponent before comparison and does not get a battle win",
+              "A nonzero opponent compares reduced power without keeping the modifier after battle",
+              "Manifest enters untapped and keeps the existing Dedodam copy effect after evolution (QA40912)",
+              "only battle-zone departure abilities are inherited when the physical card goes to the graveyard (QA40908 and QA40909)",
+              "copying a Star evolution creature permits an attack on the entry turn (QA40887)",
+              "copied evolution characteristics require no evolution base and permit an immediate attack (QA47912)",
+              "delivery into battle uses the original card for Dragon King and VAN and does not copy EX Life (QA47914–47916)",
+              "a Dedodam copy keeps its summon sickness when evolved into Dead Damned (QA47911)",
+              "Silkyde leaving by actual bounce optionally deploys own <=10 non-evolution creature mana, excludes spell/evolution/foreign 0 false",
+              "Silkyde leaving by actual bounce optionally deploys own <=10 non-evolution creature mana, excludes spell/evolution/foreign 0 true",
+              "Silkyde leaving by actual bounce optionally deploys own <=10 non-evolution creature mana, excludes spell/evolution/foreign 1 false",
+              "Silkyde leaving by actual bounce optionally deploys own <=10 non-evolution creature mana, excludes spell/evolution/foreign 1 true",
+              "QA31673 live Silkyde cannot be any ordinary or variable battle evolution base; ignored source permits it 0",
+              "QA31673 live Silkyde cannot be any ordinary or variable battle evolution base; ignored source permits it 1",
+              "QA31674 actual mana evolution can use Silkyde outside battle and retains physical ID 0",
+              "QA31674 actual mana evolution can use Silkyde outside battle and retains physical ID 1",
+              "QA46956 literal Baragiara revolution0 reveals Silkyde, deploys base and keeps Baragiara hand when no-above 0",
+              "QA46956 literal Baragiara revolution0 reveals Silkyde, deploys base and keeps Baragiara hand when no-above 1",
+              "Baragiara native zero mana revolution0 accepts only Nature nonEvolution top 0 dm01-108",
+              "Baragiara native zero mana revolution0 accepts only Nature nonEvolution top 0 dm01-097",
+              "Baragiara native zero mana revolution0 accepts only Nature nonEvolution top 0 dm01-027",
+              "Baragiara native zero mana revolution0 accepts only Nature nonEvolution top 0 dm35-033",
+              "Baragiara native zero mana revolution0 accepts only Nature nonEvolution top 1 dm01-108",
+              "Baragiara native zero mana revolution0 accepts only Nature nonEvolution top 1 dm01-097",
+              "Baragiara native zero mana revolution0 accepts only Nature nonEvolution top 1 dm01-027",
+              "Baragiara native zero mana revolution0 accepts only Nature nonEvolution top 1 dm35-033",
+              "Gaisaga host attack optional public reveal moves nonEvolution Dragon/Dragner hand, others bottom 0,dm01-108",
+              "Gaisaga host attack optional public reveal moves nonEvolution Dragon/Dragner hand, others bottom 0,dm38-003",
+              "Gaisaga host attack optional public reveal moves nonEvolution Dragon/Dragner hand, others bottom 0,dm24ex2-039",
+              "Gaisaga host attack optional public reveal moves nonEvolution Dragon/Dragner hand, others bottom 0,dm01-027",
+              "Gaisaga native own-end mandatory tapped-host release gives5000 single breaker, no front trigger remains 0,false",
+              "Gaisaga native own-end mandatory tapped-host release gives5000 single breaker, no front trigger remains 0,true",
+              "GoToHell optional release then mandatory4 own destruction before release-trigger enemy destruction 0,false",
+              "GoToHell optional release then mandatory4 own destruction before release-trigger enemy destruction 0,true",
+              "GoToHell may release with fewer4 creatures and destroys all including new DeathSiraz; trigger still destroys enemy 0",
+              "LiteralQA37229 shield-plus6 physical cards still one shield versus enemy2, no release; own3 vs enemy2 releases 0",
+              "Neverend any own Dragon attack optional tap and one next-start untap lock; ordinary creature attack does not 0",
+              "Encrypted mandatory4 own destruction continues across restore before release enemy target 0",
+              "Gaisaga host attack optional public reveal moves nonEvolution Dragon/Dragner hand, others bottom 1,dm01-108",
+              "Gaisaga host attack optional public reveal moves nonEvolution Dragon/Dragner hand, others bottom 1,dm38-003",
+              "Gaisaga host attack optional public reveal moves nonEvolution Dragon/Dragner hand, others bottom 1,dm24ex2-039",
+              "Gaisaga host attack optional public reveal moves nonEvolution Dragon/Dragner hand, others bottom 1,dm01-027",
+              "Gaisaga native own-end mandatory tapped-host release gives5000 single breaker, no front trigger remains 1,false",
+              "Gaisaga native own-end mandatory tapped-host release gives5000 single breaker, no front trigger remains 1,true",
+              "GoToHell optional release then mandatory4 own destruction before release-trigger enemy destruction 1,false",
+              "GoToHell optional release then mandatory4 own destruction before release-trigger enemy destruction 1,true",
+              "GoToHell may release with fewer4 creatures and destroys all including new DeathSiraz; trigger still destroys enemy 1",
+              "LiteralQA37229 shield-plus6 physical cards still one shield versus enemy2, no release; own3 vs enemy2 releases 1",
+              "Neverend any own Dragon attack optional tap and one next-start untap lock; ordinary creature attack does not 1",
+              "Encrypted mandatory4 own destruction continues across restore before release enemy target 1"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "Deathmarch reproduces the original grave evolution reconstruction ruling with Blood (QA45141)",
+            "passed": true
+          },
+          {
+            "name": "Deathmarch removes a zero-power opponent before comparison and does not get a battle win",
+            "passed": true
+          },
+          {
+            "name": "A nonzero opponent compares reduced power without keeping the modifier after battle",
+            "passed": true
+          },
+          {
+            "name": "Manifest enters untapped and keeps the existing Dedodam copy effect after evolution (QA40912)",
+            "passed": true
+          },
+          {
+            "name": "only battle-zone departure abilities are inherited when the physical card goes to the graveyard (QA40908 and QA40909)",
+            "passed": true
+          },
+          {
+            "name": "copying a Star evolution creature permits an attack on the entry turn (QA40887)",
+            "passed": true
+          },
+          {
+            "name": "copied evolution characteristics require no evolution base and permit an immediate attack (QA47912)",
+            "passed": true
+          },
+          {
+            "name": "delivery into battle uses the original card for Dragon King and VAN and does not copy EX Life (QA47914–47916)",
+            "passed": true
+          },
+          {
+            "name": "a Dedodam copy keeps its summon sickness when evolved into Dead Damned (QA47911)",
+            "passed": true
+          },
+          {
+            "name": "Silkyde leaving by actual bounce optionally deploys own <=10 non-evolution creature mana, excludes spell/evolution/foreign 0 false",
+            "passed": true
+          },
+          {
+            "name": "Silkyde leaving by actual bounce optionally deploys own <=10 non-evolution creature mana, excludes spell/evolution/foreign 0 true",
+            "passed": true
+          },
+          {
+            "name": "Silkyde leaving by actual bounce optionally deploys own <=10 non-evolution creature mana, excludes spell/evolution/foreign 1 false",
+            "passed": true
+          },
+          {
+            "name": "Silkyde leaving by actual bounce optionally deploys own <=10 non-evolution creature mana, excludes spell/evolution/foreign 1 true",
+            "passed": true
+          },
+          {
+            "name": "QA31673 live Silkyde cannot be any ordinary or variable battle evolution base; ignored source permits it 0",
+            "passed": true
+          },
+          {
+            "name": "QA31673 live Silkyde cannot be any ordinary or variable battle evolution base; ignored source permits it 1",
+            "passed": true
+          },
+          {
+            "name": "QA31674 actual mana evolution can use Silkyde outside battle and retains physical ID 0",
+            "passed": true
+          },
+          {
+            "name": "QA31674 actual mana evolution can use Silkyde outside battle and retains physical ID 1",
+            "passed": true
+          },
+          {
+            "name": "QA46956 literal Baragiara revolution0 reveals Silkyde, deploys base and keeps Baragiara hand when no-above 0",
+            "passed": true
+          },
+          {
+            "name": "QA46956 literal Baragiara revolution0 reveals Silkyde, deploys base and keeps Baragiara hand when no-above 1",
+            "passed": true
+          },
+          {
+            "name": "Baragiara native zero mana revolution0 accepts only Nature nonEvolution top 0 dm01-108",
+            "passed": true
+          },
+          {
+            "name": "Baragiara native zero mana revolution0 accepts only Nature nonEvolution top 0 dm01-097",
+            "passed": true
+          },
+          {
+            "name": "Baragiara native zero mana revolution0 accepts only Nature nonEvolution top 0 dm01-027",
+            "passed": true
+          },
+          {
+            "name": "Baragiara native zero mana revolution0 accepts only Nature nonEvolution top 0 dm35-033",
+            "passed": true
+          },
+          {
+            "name": "Baragiara native zero mana revolution0 accepts only Nature nonEvolution top 1 dm01-108",
+            "passed": true
+          },
+          {
+            "name": "Baragiara native zero mana revolution0 accepts only Nature nonEvolution top 1 dm01-097",
+            "passed": true
+          },
+          {
+            "name": "Baragiara native zero mana revolution0 accepts only Nature nonEvolution top 1 dm01-027",
+            "passed": true
+          },
+          {
+            "name": "Baragiara native zero mana revolution0 accepts only Nature nonEvolution top 1 dm35-033",
+            "passed": true
+          },
+          {
+            "name": "Gaisaga host attack optional public reveal moves nonEvolution Dragon/Dragner hand, others bottom 0,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "Gaisaga host attack optional public reveal moves nonEvolution Dragon/Dragner hand, others bottom 0,dm38-003",
+            "passed": true
+          },
+          {
+            "name": "Gaisaga host attack optional public reveal moves nonEvolution Dragon/Dragner hand, others bottom 0,dm24ex2-039",
+            "passed": true
+          },
+          {
+            "name": "Gaisaga host attack optional public reveal moves nonEvolution Dragon/Dragner hand, others bottom 0,dm01-027",
+            "passed": true
+          },
+          {
+            "name": "Gaisaga native own-end mandatory tapped-host release gives5000 single breaker, no front trigger remains 0,false",
+            "passed": true
+          },
+          {
+            "name": "Gaisaga native own-end mandatory tapped-host release gives5000 single breaker, no front trigger remains 0,true",
+            "passed": true
+          },
+          {
+            "name": "GoToHell optional release then mandatory4 own destruction before release-trigger enemy destruction 0,false",
+            "passed": true
+          },
+          {
+            "name": "GoToHell optional release then mandatory4 own destruction before release-trigger enemy destruction 0,true",
+            "passed": true
+          },
+          {
+            "name": "GoToHell may release with fewer4 creatures and destroys all including new DeathSiraz; trigger still destroys enemy 0",
+            "passed": true
+          },
+          {
+            "name": "LiteralQA37229 shield-plus6 physical cards still one shield versus enemy2, no release; own3 vs enemy2 releases 0",
+            "passed": true
+          },
+          {
+            "name": "Neverend any own Dragon attack optional tap and one next-start untap lock; ordinary creature attack does not 0",
+            "passed": true
+          },
+          {
+            "name": "Encrypted mandatory4 own destruction continues across restore before release enemy target 0",
+            "passed": true
+          },
+          {
+            "name": "Gaisaga host attack optional public reveal moves nonEvolution Dragon/Dragner hand, others bottom 1,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "Gaisaga host attack optional public reveal moves nonEvolution Dragon/Dragner hand, others bottom 1,dm38-003",
+            "passed": true
+          },
+          {
+            "name": "Gaisaga host attack optional public reveal moves nonEvolution Dragon/Dragner hand, others bottom 1,dm24ex2-039",
+            "passed": true
+          },
+          {
+            "name": "Gaisaga host attack optional public reveal moves nonEvolution Dragon/Dragner hand, others bottom 1,dm01-027",
+            "passed": true
+          },
+          {
+            "name": "Gaisaga native own-end mandatory tapped-host release gives5000 single breaker, no front trigger remains 1,false",
+            "passed": true
+          },
+          {
+            "name": "Gaisaga native own-end mandatory tapped-host release gives5000 single breaker, no front trigger remains 1,true",
+            "passed": true
+          },
+          {
+            "name": "GoToHell optional release then mandatory4 own destruction before release-trigger enemy destruction 1,false",
+            "passed": true
+          },
+          {
+            "name": "GoToHell optional release then mandatory4 own destruction before release-trigger enemy destruction 1,true",
+            "passed": true
+          },
+          {
+            "name": "GoToHell may release with fewer4 creatures and destroys all including new DeathSiraz; trigger still destroys enemy 1",
+            "passed": true
+          },
+          {
+            "name": "LiteralQA37229 shield-plus6 physical cards still one shield versus enemy2, no release; own3 vs enemy2 releases 1",
+            "passed": true
+          },
+          {
+            "name": "Neverend any own Dragon attack optional tap and one next-start untap lock; ordinary creature attack does not 1",
+            "passed": true
+          },
+          {
+            "name": "Encrypted mandatory4 own destruction continues across restore before release enemy target 1",
+            "passed": true
+          }
+        ],
+        "scope": "Native scoped battle-start/power/resolution and existing dragon release, above placement/evolution identity and copied forms. Exclude CPU/forty/ranking/No01/No07; no full or old unchanged long execution."
+      },
+      "ruleEvidence": [
+        {
+          "source": "https://dm.takaratomy.co.jp/rule/rulechange/316653/",
+          "file": "tmp/duema-target-10000/research/rule2627-0.html",
+          "sha256": "e512f2713e6511bf6d97a20c0467264a3432afdbbc18741bb333664ed3af0867",
+          "text": "《伝説龍魂 オール・オーバー・ザ・ワールド》のテキスト不備とお詫びに関して | デュエル・マスターズ ロゴ：タカラトミー 検索 閉じる キーワード検索 検索 商品名やジャンル名などのキーワードを入力してください English Japanase 公式ショッピング サイト メニュー おもちゃをさがす ブランドからさがす ジャンルからさがす 「好き」をさがす トップページ 商品情報 商品情報 商品情報トップ 閉じる ブランドからさがす トミカ リカちゃん プラレール トランスフォーマー デュエルマスターズ ディズニー アニア ポケットモンスター その他の ブランドを 見る ジャンルからさがす くるま でんしゃ 人形 知育玩具・教育玩具 ロボット カードゲーム ゲーム ぬいぐるみ フィギュア・アクションフィギュア おしゃれ 「好き」をさがす 「好き」な項目を選んでおもちゃを発見しよう「好き」をさがす 対象年齢からさがす 50音順からさがす 商品リリース イベント・キャンペーン 会社情報 会社情報 会社情報トップ 閉じる トップメッセージ 会社概要 採用情報 公式ショッピングサイト・店舗紹介 共遊玩具 採用情報 投資家情報 サステナビリティ お客様相談室 お客様相談室 お客様相談室トップ 閉じる よくあるご質問 / お問い合わせ お客様へのお知らせ 取扱説明書 お客さまとのつながり 電池の正しい使い方 製品、部品の購入 修理のご案内 その他連絡先 取扱説明書をさがす よくあるご質問 キミのだいすき、みつかる タカラトミーモール公式ショッピングサイト FOLLOW US ! タカラトミー公式YouTube タカラトミー公式X タカラトミー公式Instagram タカラトミー公式Facebook タカラトミー公式LINE タカラトミー公式LinkedIn タカラトミー公式SNS一覧 デュエル・マスターズ メニュー はじめての方へ はじめての方へ はじめかた あそびかた もっとつよくなりたいキミへ イベント・大会 イベント・大会 イベント総合案内 デュエル・マスターズサポートアプリ 25周年ツアー 店頭特別大会 カジュアルイベント デュエパラ店舗 ＃デュエ募交流会 ファンフェスティバル ファンイベントサポート 競技イベント 全国大会 グランプリ 超CS チャンピオンシップ（CS） ガチデュエバトル DMPランキング 公式Discordサーバー イベントにご参加される方へ 商品情報 商品情報 商品情報 カードリスト ルール ルール 総合ルール よくある質問（Q&A） 殿堂レギュレーション デュエパーティー 罰則適用 認定ジャッジ試験 デュエル・マスターズからのお願い お問い合わせ アニメ・動画 アニメ・動画 アニメ デュエチューブリーグ デュエマ対戦動画 お家でデュエマ よみもの よみもの クリエイターズ・レター 大会記事（テキストカバレージ） マナ姉と学ぼう！ 謎解きページ デッキ開発部 リモートデュエマのススメ 20周年特設サイト アーカイブ 店舗の方へ 店舗の方へ 店舗の方へお願い 公認イベントを開催される方へ お問い合わせ 商品情報 カード検索カード検索 トップ 総合ルール 《伝説龍魂 オール・オーバー・ザ・ワールド》のテキスト不備とお詫びに関して 《伝説龍魂 オール・オーバー・ザ・ワールド》のテキスト不備とお詫びに関して 掲載日：2023年10月20日 対象カード： 伝説龍魂 オール・オーバー・ザ・ワールド(DM23-EX2) DM23-EX2に収録されている≪伝説龍魂 オール・オーバー・ザ・ワールド≫のカードタイプに不備が見つかりました。 訂正のお知らせと共にお詫び申し上げます。 訂正内容） ドラグハート・クリーチャー ↓ 進化ドラグハート・クリーチャー ※現在、誤植カードの修正の予定はございません。そのままご使用ください。 今後とも「デュエル・マスターズ」をよろしくお願い致します。 総合ルールのトップに戻る カードの種類 文明 レアリティ パワー コスト マナ 種族 イラストレーター 特殊能力 フレーバー 商品情報 このカードのよくある質問 Twitter LINE share LINEポスト LINELINEで送る PAGE TOP &copy;ANYCOLOR, Inc. TM and &copy;2026 Wizards of the Coast/Shogakukan/WHC/ShoPro &copy;TOMY FOLLOW US ! タカラトミー公式YouTube タカラトミー公式X タカラトミー公式Instagram タカラトミー公式Facebook タカラトミー公式LINE タカラトミー公式LinkedIn タカラトミー公式SNS一覧 キミのだいすき、みつかる タカラトミーモール公式ショッピングサイト トップページ 商品情報 商品情報トップ 商品リリース 商品一覧 新商品一覧 シーズンサイト おもちゃショー2024 クリスマスのおもちゃ2024 ブランドからさがす ブランドからさがすトップ トミカ プラレール アニア リカちゃん トランスフォーマー デュエル・マスターズ ディズニー ポケットモンスター ZOIDS ベイブレード パウ・パトロール ひみつのアイプリ プリンセッション・オーケストラ ぷにるんず 新幹線変形ロボ シンカリオン ダイアクロン T-SPARK 黒ひげ危機一発 人生ゲーム ゴー!ゴー!びーくるずー タカラトミーベビー きかんしゃトーマス 名探偵コナン ギャビーのドールハウス ボトルマン バトル昆虫カブトボーグ マジカルプレイタイム オムニボット wixoss すみっコぐらし ジュラシック・ワールド 鬼滅の刃 人機一体ブットバスター マジカパーティ 「好き」をさがす ジャンルからさがす ジャンルからさがすトップ くるま でんしゃ 人形 知育玩具・教育玩具 ロボット カードゲーム ゲーム ぬいぐるみ フィギュア・アクションフィギュア おしゃれ プログラミング ブロック 対戦 エデュテイメント なりきりアイテム おままごと 変形・合体 おせわ おえかき メイキングトイ シール トレーディングカード（TCG） アプリゲーム コミュニケーション コレクション 英語 ごっこ遊び ミニカー パーティー スマホトイ パソコントイ 共遊玩具：盲導犬マーク 共遊玩具：うさぎマーク エコトイ 対象年齢からさがす 対象年齢からさがすトップ ベビー・プリスクール 3歳以上 4歳以上 5歳以上 6歳以上 10歳以上 小学生 中学生 15歳以上 18歳以上 50音順からさがす 50音順からさがすトップ あ行 か行 さ行 た行 な行 は行 ま行 や行 ら行 わ行 会社情報 会社情報トップ 会社概要 採用情報 サステナビリティ 社会貢献活動 エコトイ 共遊玩具 法人のお客様 公式ショッピングサイト・店舗のご紹介 投資家情報 投資家情報トップ トップメッセージ 中期経営計画 個人投資家の皆様へ タカラトミーの紹介 財務・業績情報 IRライブラリー お客様相談室 お客様相談室トップ よくあるご質問 / お問い合わせ お客様へのお知らせ 電池の正しい使い方 製品、部品の購入 修理のご案内 その他連絡先 サステナビリティ お客様アンケート イベント・キャンペーン このサイトについて 個人情報保護方針 ブラウザ・OSの推奨環境 お問い合わせ ソーシャルメディアポリシー サイトマップ 株式会社タカラトミー &copy; TOMY"
+        },
+        {
+          "source": "https://dm.takaratomy.co.jp/rule/qa/47468/",
+          "file": "tmp/duema-target-10000/research/rule2627-1.html",
+          "sha256": "8345bdebddcc967115239f351aa223cda85d0469836e790031f660d8b5af1494",
+          "text": "前のターンに相手の《頂上連結 ロッド・ゾージア5th》が出ていて、その「出た時」の能力で自分はこのターン、クリーチャーを１体しか出せません。自分は《夢双龍覇 モルトDREAM》を出し、「出た時」の能力で《爆勇王剣 ラッシュ・ギガハート》と《爆勇将龍剣 ガイア・オウバーン》を装備しました。この《夢双龍覇 モルトDREAM》で攻撃した際、「合体龍解」でその上に≪龍覇合体 モルトWORLD≫を進化できますか？ | デュエル・マスターズ ロゴ：タカラトミー 検索 閉じる キーワード検索 検索 商品名やジャンル名などのキーワードを入力してください English Japanase 公式ショッピング サイト メニュー おもちゃをさがす ブランドからさがす ジャンルからさがす 「好き」をさがす トップページ 商品情報 商品情報 商品情報トップ 閉じる ブランドからさがす トミカ リカちゃん プラレール トランスフォーマー デュエルマスターズ ディズニー アニア ポケットモンスター その他の ブランドを 見る ジャンルからさがす くるま でんしゃ 人形 知育玩具・教育玩具 ロボット カードゲーム ゲーム ぬいぐるみ フィギュア・アクションフィギュア おしゃれ 「好き」をさがす 「好き」な項目を選んでおもちゃを発見しよう「好き」をさがす 対象年齢からさがす 50音順からさがす 商品リリース イベント・キャンペーン 会社情報 会社情報 会社情報トップ 閉じる トップメッセージ 会社概要 採用情報 公式ショッピングサイト・店舗紹介 共遊玩具 採用情報 投資家情報 サステナビリティ お客様相談室 お客様相談室 お客様相談室トップ 閉じる よくあるご質問 / お問い合わせ お客様へのお知らせ 取扱説明書 お客さまとのつながり 電池の正しい使い方 製品、部品の購入 修理のご案内 その他連絡先 取扱説明書をさがす よくあるご質問 キミのだいすき、みつかる タカラトミーモール公式ショッピングサイト FOLLOW US ! タカラトミー公式YouTube タカラトミー公式X タカラトミー公式Instagram タカラトミー公式Facebook タカラトミー公式LINE タカラトミー公式LinkedIn タカラトミー公式SNS一覧 デュエル・マスターズ メニュー はじめての方へ はじめての方へ はじめかた あそびかた もっとつよくなりたいキミへ イベント・大会 イベント・大会 イベント総合案内 デュエル・マスターズサポートアプリ 25周年ツアー 店頭特別大会 カジュアルイベント デュエパラ店舗 ＃デュエ募交流会 ファンフェスティバル ファンイベントサポート 競技イベント 全国大会 グランプリ 超CS チャンピオンシップ（CS） ガチデュエバトル DMPランキング 公式Discordサーバー イベントにご参加される方へ 商品情報 商品情報 商品情報 カードリスト ルール ルール 総合ルール よくある質問（Q&A） 殿堂レギュレーション デュエパーティー 罰則適用 認定ジャッジ試験 デュエル・マスターズからのお願い お問い合わせ アニメ・動画 アニメ・動画 アニメ デュエチューブリーグ デュエマ対戦動画 お家でデュエマ よみもの よみもの クリエイターズ・レター 大会記事（テキストカバレージ） マナ姉と学ぼう！ 謎解きページ デッキ開発部 リモートデュエマのススメ 20周年特設サイト アーカイブ 店舗の方へ 店舗の方へ 店舗の方へお願い 公認イベントを開催される方へ お問い合わせ 商品情報 カード検索カード検索 トップ よくある質問 よくある質問 Q前のターンに相手の《頂上連結 ロッド・ゾージア5th》が出ていて、その「出た時」の能力で自分はこのターン、クリーチャーを１体しか出せません。 自分は《夢双龍覇 モルトDREAM》を出し、「出た時」の能力で《爆勇王剣 ラッシュ・ギガハート》と《爆勇将龍剣 ガイア・オウバーン》を装備しました。 この《夢双龍覇 モルトDREAM》で攻撃した際、「合体龍解」でその上に≪龍覇合体 モルトWORLD≫を進化できますか？ Aはい、≪龍覇合体 モルトWORLD≫に進化できます。 「龍解」によって裏返っても、そのクリーチャーは出たことにはなりません。 そのため、クリーチャーが出せない状況でも、ドラグハートをクリーチャーに「龍解」させることができます。 一覧へ戻る 関連する質問 自分の「EXライフ」シールドを持つ《頂上連結 ロッド・ゾージア5th》が《切札混成 レッヴォゾーン》に進化しました。 進化したことでさらに「EXライフ」シールドを１つ持ったのですが、この《切札混成 レッヴォゾーン》が離れる時、「EXライフ」シールドはどうなりますか？ 2026.11.6 自分の《「正義と正義と正義と正義」》がバトルゾーンにいる状況です。 自分の「EXライフ」シールドを持つ《頂上連結 ロッド・ゾージア5th》が《轟く覚醒 レッドゾーン・バスター》に進化したのですが、この場合でも《頂上連結 ロッド・ゾージア5th》の「EXライフ」シールドだったシールドは《「正義と正義と正義と正義」》の能力で「S・トリガー」を得ますか？ 2026.9.18 相手の、進化クリーチャーの《「GG」-001》がバトルゾーンにいる状況です。 自分の《斬隠将撃龍ニバイケン》が攻撃する際、「このクリーチャーがタップした時」の能力はトリガーしますか？ 類似例：《夢双龍覇 モルトDREAM》 2026.4.10 《水神 ミヅハノメノカミ》の「出た時または自分のターンのはじめに」の能力で、相手の《頂上連結 ロッド・ゾージア5th》が墓地に置かれました。 この際、その能力で破壊できるクリーチャーのパワーはどうなりますか？ 2025.10.17 《夢双龍覇 モルトDREAM》を出し、「出た時」の能力で《爆勇王剣 ラッシュ・ギガハート》と《爆勇将龍剣 ガイア・オウバーン》を装備しました。 装備したターンは攻撃せず、次の自分のターンにその《夢双龍覇 モルトDREAM》で攻撃し、「合体龍解」で２枚のドラグハートをリンクして≪龍覇合体 モルトWORLD≫に進化したのですが、この攻撃の終わりにアンタップした≪龍覇合体 モルトWORLD≫は「マッハファイター」で相手のクリーチャーを攻撃できますか？ 2025.10.17 相手の《全能ゼンノー》と、自分が前のターンに出した《爆勇将龍剣 ガイア・オウバーン》を装備した《最終龍覇 グレンモルト》がバトルゾーンにいる状況です。 自分のターンのはじめに、自分は《最終龍覇 グレンモルト》に《爆勇王剣 ラッシュ・ギガハート》を装備しました。 《最終龍覇 グレンモルト》で相手を攻撃し、「合体龍解」で２枚のドラグハートをリンクして≪龍覇合体 モルトWORLD≫に進化したのですが、この攻撃の終わりにアンタップした≪龍覇合体 モルトWORLD≫は再度攻撃できますか？ それとも、《全能ゼンノー》の能力で攻撃できませんか？ 2025.10.17 《爆勇王剣 ラッシュ・ギガハート》を装備したドラグナーと、《爆勇将龍剣 ガイア・オウバーン》を装備した別のドラグナーがいる状況です。 《爆勇王剣 ラッシュ・ギガハート》を装備したドラグナーで攻撃した際、「合体龍解」で《爆勇王剣 ラッシュ・ギガハート》と攻撃クリーチャーではないドラグナーが装備している《爆勇将龍剣 ガイア・オウバーン》をリンクさせられますか？ 2025.10.17 ≪龍覇合体 モルトWORLD≫は２枚のカードで構成されたクリーチャーですが、スター進化の効果で離れる時はどうなりますか？ 参照：《爆勇将龍剣 ガイア・オウバーン》 2025.10.17 相手のターン中、自分は《ドラゴンズ・サイン》を「S・トリガー」で唱えて《頂上連結 ロッド・ゾージア5th》を出しました。 《頂上連結 ロッド・ゾージア5th》の「出た時」の能力で、このクリーチャーよりパワーが小さい相手のクリーチャーを１体破壊した後、「次の相手のターン中、相手はクリーチャーを１体しか出せない」効果はどうなりますか？ 2025.8.8 自分の《魔誕の斬将オルゲイト》がバトルゾーンにいる状況です。 相手のターン中、相手が《頂上連結 ロッド・ゾージア5th》をバトルゾーンに出し、その「出た時」の能力を使った後、自分も《魔誕の斬将オルゲイト》の「相手のターン中に、相手のクリーチャーが出て、そのクリーチャーの能力がトリガーした時」の能力を使いました。 《魔誕の斬将オルゲイト》よりパワーが小さい相手のクリーチャーを１体破壊した後、「次の相手のターン中、相手はクリーチャーを１体しか出せない」効果はどうなりますか？ 類似例：《飛翔龍 5000VT》 2025.8.8 相手の《閃光龍覇 デコローズ》がバトルゾーンにいる状況です。 《閃光龍覇 デコローズ》は「相手は自身の超次元ゾーンからクリーチャーを出せず、自身の超次元ゾーンにあるクリーチャーと同じ名前のクリーチャーを出せない」という能力を持っていますが、この状況で自分は裏側がクリーチャーのドラグハート・ウエポンやドラグハート・フォートレスをバトルゾーンに出せますか？ 2025.7.18 前のターンに相手が《飛翔龍 5000VT》を出し、このターン自分はパワー5000以下のクリーチャーが出せない状況です。 この状況で自分が《♪立ち上がる 悪魔に天使 堕ちるかな》を唱えて数字の８を選んだ場合、このターン中、パワー5000以下のクリーチャーをバトルゾーンに出せるようになりますか？ 類似例：《頂上連結 ロッド・ゾージア5th》《キャンベロ ＜レッゾ.Star＞》の「出た時」の能力 2025.1.24 相手の《モモからうまれたモモキング》の「可能なら自分の、名前に≪モモキング≫とあるクリーチャーを攻撃する」効果を受けている自分の《夢双龍覇 モルトDREAM》が、一度相手の《勝熱英雄 モモキング》を攻撃し、自身の能力でアンタップしました。 一度≪モモキング≫に攻撃したので、次にこの《夢双龍覇 モルトDREAM》が攻撃する際は、名前に≪モモキング≫とある相手クリーチャーを攻撃しなくてもいいですか？ 2024.11.22 相手のターン中、自分のマナゾーンにカードが６枚あり、自分のシールドが１つもなく、相手の《ハッター・ルピア》がバトルゾーンにいる状況です。 相手の《ハッター・ルピア》が自分を攻撃した際、自分は《ボルシャック・ドギラゴン》の「革命０トリガー」を宣言し、効果で山札の一番上から《頂上連結 ロッド・ゾージア5th》がバトルゾーンに出て、その上に《ボルシャック・ドギラゴン》を重ねました。 相手のターン中なので相手の《ハッター・ルピア》の「相手のマナゾーンのカードの枚数よりコストが大きい相手のクリーチャーが出た時」の能力が先に解決され、自分の《ボルシャック・ドギラゴン》が破壊されたのですが、《ボルシャック・ドギラゴン》や《頂上連結 ロッド・ゾージア5th》の「出た時」の能力はどうなりますか？ 類似例：《革命の絆》 2024.11.22 自分の封印の付いた《FORBIDDEN STAR ～世界最後の日～》がバトルゾーンにある状況です。 自分は《頂上連結 ロッド・ゾージア5th》を召喚しましたが、《頂上連結 ロッド・ゾージア5th》に「EXライフ」が付くのと自分の封印を１つ外すのはどちらが先になりますか？ 2024.6.17 カードの種類 文明 レアリティ パワー コスト マナ 種族 イラストレーター 特殊能力 フレーバー 商品情報 このカードのよくある質問 Twitter LINE share LINEポスト LINELINEで送る PAGE TOP &copy;ANYCOLOR, Inc. TM and &copy;2026 Wizards of the Coast/Shogakukan/WHC/ShoPro &copy;TOMY FOLLOW US ! タカラトミー公式YouTube タカラトミー公式X タカラトミー公式Instagram タカラトミー公式Facebook タカラトミー公式LINE タカラトミー公式LinkedIn タカラトミー公式SNS一覧 キミのだいすき、みつかる タカラトミーモール公式ショッピングサイト トップページ 商品情報 商品情報トップ 商品リリース 商品一覧 新商品一覧 シーズンサイト おもちゃショー2024 クリスマスのおもちゃ2024 ブランドからさがす ブランドからさがすトップ トミカ プラレール アニア リカちゃん トランスフォーマー デュエル・マスターズ ディズニー ポケットモンスター ZOIDS ベイブレード パウ・パトロール ひみつのアイプリ プリンセッション・オーケストラ ぷにるんず 新幹線変形ロボ シンカリオン ダイアクロン T-SPARK 黒ひげ危機一発 人生ゲーム ゴー!ゴー!びーくるずー タカラトミーベビー きかんしゃトーマス 名探偵コナン ギャビーのドールハウス ボトルマン バトル昆虫カブトボーグ マジカルプレイタイム オムニボット wixoss すみっコぐらし ジュラシック・ワールド 鬼滅の刃 人機一体ブットバスター マジカパーティ 「好き」をさがす ジャンルからさがす ジャンルからさがすトップ くるま でんしゃ 人形 知育玩具・教育玩具 ロボット カードゲーム ゲーム ぬいぐるみ フィギュア・アクションフィギュア おしゃれ プログラミング ブロック 対戦 エデュテイメント なりきりアイテム おままごと 変形・合体 おせわ おえかき メイキングトイ シール トレーディングカード（TCG） アプリゲーム コミュニケーション コレクション 英語 ごっこ遊び ミニカー パーティー スマホトイ パソコントイ 共遊玩具：盲導犬マーク 共遊玩具：うさぎマーク エコトイ 対象年齢からさがす 対象年齢からさがすトップ ベビー・プリスクール 3歳以上 4歳以上 5歳以上 6歳以上 10歳以上 小学生 中学生 15歳以上 18歳以上 50音順からさがす 50音順からさがすトップ あ行 か行 さ行 た行 な行 は行 ま行 や行 ら行 わ行 会社情報 会社情報トップ 会社概要 採用情報 サステナビリティ 社会貢献活動 エコトイ 共遊玩具 法人のお客様 公式ショッピングサイト・店舗のご紹介 投資家情報 投資家情報トップ トップメッセージ 中期経営計画 個人投資家の皆様へ タカラトミーの紹介 財務・業績情報 IRライブラリー お客様相談室 お客様相談室トップ よくあるご質問 / お問い合わせ お客様へのお知らせ 電池の正しい使い方 製品、部品の購入 修理のご案内 その他連絡先 サステナビリティ お客様アンケート イベント・キャンペーン このサイトについて 個人情報保護方針 ブラウザ・OSの推奨環境 お問い合わせ ソーシャルメディアポリシー サイトマップ 株式会社タカラトミー &copy; TOMY"
+        }
+      ]
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2626,
-    "nextPhase": 2627,
+    "lastVerifiedPhase": 2627,
+    "nextPhase": 2628,
     "workInProgress": null,
     "nextCandidates": [
+      "dm24ex2-016",
       "dmex18-051",
-      "dm23ex2-021",
-      "dmex08-304",
       "dm24rp4-026",
-      "dmrp22-5A"
+      "dmrp22-5A",
+      "dm24rp1-S08"
     ],
-    "steps": "Current11687,target11849 remaining162; current373 request added211. Known pending158 plus4 genuinely distinct discoveries beyond catalogue required. Verified2626 adds full Matsumoto Dai Dai Dai Sensei dmex03-023 original only. Full image/basic/ability/limit; exact illustauthor=Shigenobu Matsumoto six official pages275 physical print IDs with SHA. Broad1297 keyword query includes wrong MITSUAKI Matsumoto and stays forbidden. Per-copy selected art via existing print validator; readonly current-zone boolean and exact UID preserve duplicate same-name art quotes/affordability/payment. Native aura560 optional0..N each summon and floor1. No spell/crossing/free/fixed discount; ignore/seals/controller/native Genmu/Memotta copies, actual no-reduction enemy, manual mana/AES/encrypted service/physical UIDs tested. All55 focused+120 related distinct cases, check21.893s/audit1.342s/invariants2.642s passed. Hero-only teacher dmx12b-019 fully researched/image reviewed but unregistered: complete per-print Hero emblem universe not verified; never substitute artist or rarity for Hero. Older pending/full/long preserved. Previous2625 two super-survivors83+53 and2624Todomatsu45+57. Next complete shared framework or other candidates: WonderDouble40939 external paid execution, simultaneous costs41450 and group discard44821, Dragon World/Wataru battle-time evolution/split linkage. No repeated old long/full suite, push/Pages/Netlify/automation restart.",
+    "steps": "Current11689,target11849 remaining160; current373 request added213. Known pending156 plus4 genuinely distinct discoveries beyond catalogue required. Verified2627 adds complete World dm23ex2-021 and Wataru dmex08-304, both original-only, all4 front/back images and World evolution type erratum316653. General47468 existing-element flip/evolution not new entry; current807 source retained. Both p actual paid extra weapon equip, battle-start source instances, existing battle continuation through new top+base, no original ID/schema changes. Exact current weapon UID/incarnation, source ignore and release lock/noBattle, independent double weapon sequence, correct tap/unit grants/other attachments and evolution placement observers, no new entry count or Tokoshie/entry cap, power7000+70000 only vs0/1 opponent colors, ordinary W2, ordered mandatory draw/ramp/grave creature return/shield, all nonbattle departures owner extra and bases, AES and encrypted service. Above prohibition blocks stacking separately from permitted flip under general partial resolution; source release lock blocks flip. All112 focused+51 related distinct, check/audit/invariants passed; old pending/full/long arrays unchanged. Previous2626 artist teacher exact275prints,2625 super-survivors,2624Todomatsu fully committed. Latest research-only Momo dm24ex2-016+dm24ex2-ChoG08 and49216: images fetched but not reviewed, still unregistered; first own attack can reuse g252AttackWatch.first, end-of-own-attack with actual broke requires once-instance paid hand creature summon preserving all alternate payment options and borrowed attack ability49216. Other joint framework candidates WonderDouble40939 or simultaneous costs41450/group discard44821. No repeated old long/full suite, push/Pages/Netlify/automation restart.",
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -834307,12 +835568,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2626,
-      "baseline": "7ff0e7668efa0404ac33539c602c9a1b90788082",
-      "supportedNames": 11687,
-      "artifact": "tools/target10000-registration-checkpoint-2626.json",
-      "checkedAt": "2026-12-04T18:27:20.078Z",
-      "localCommit": "05ae82d739726cb9e3feae3c555f604fb831f230"
+      "phase": 2627,
+      "baseline": "47032ae6242df205086190a031a2d127e52e81e2",
+      "supportedNames": 11689,
+      "artifact": "tools/target10000-registration-checkpoint-2627.json",
+      "checkedAt": "2026-12-04T18:44:20.290Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -837431,8 +838691,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11687,
-      "remaining": 162,
+      "currentNames": 11689,
+      "remaining": 160,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -837441,8 +838701,8 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2626,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2626.json",
+      "lastPhase": 2627,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2627.json",
       "nextCandidates": [
         "dmex18-051",
         "dm24rp4-026",
@@ -837450,11 +838710,11 @@
         "dm24rp1-S08"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "05ae82d739726cb9e3feae3c555f604fb831f230",
-      "lastVerifiedCommit": "05ae82d739726cb9e3feae3c555f604fb831f230",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11687 plus known pending 158 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11689 plus known pending 156 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -837465,25 +838725,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 211,
-      "knownPendingNames": 158,
+      "addedNames": 213,
+      "knownPendingNames": 156,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11686,
-        "addedNames": 210,
-        "remaining": 163,
+        "currentNames": 11687,
+        "addedNames": 211,
+        "remaining": 162,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2625,
-        "lastVerifiedCodeCommit": "b6485b3eb37d8c956f56babf950784d534de6d6e",
+        "lastVerifiedPhase": 2626,
+        "lastVerifiedCodeCommit": "05ae82d739726cb9e3feae3c555f604fb831f230",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 331,
+          "addedNames": 332,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -869852,7 +871112,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2626,
+      "phase": 2627,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -870390,8 +871650,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11687,
-      "remaining": 162,
+      "currentNames": 11689,
+      "remaining": 160,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -870400,8 +871660,8 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2626,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2626.json",
+      "lastPhase": 2627,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2627.json",
       "nextCandidates": [
         "dmex18-051",
         "dm24rp4-026",
@@ -870409,11 +871669,11 @@
         "dm24rp1-S08"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "05ae82d739726cb9e3feae3c555f604fb831f230",
-      "lastVerifiedCommit": "05ae82d739726cb9e3feae3c555f604fb831f230",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11687 plus known pending 158 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11689 plus known pending 156 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -870424,25 +871684,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 332,
-      "knownPendingNames": 158,
+      "addedNames": 334,
+      "knownPendingNames": 156,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11687,
-        "addedNames": 211,
-        "remaining": 162,
+        "currentNames": 11689,
+        "addedNames": 213,
+        "remaining": 160,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2626,
-        "lastVerifiedCodeCommit": "05ae82d739726cb9e3feae3c555f604fb831f230",
+        "lastVerifiedPhase": 2627,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 332,
+          "addedNames": 334,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -871281,17 +872541,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11687,
-      "addedNames": 211,
-      "remaining": 162,
+      "currentNames": 11689,
+      "addedNames": 213,
+      "remaining": 160,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2626,
-      "lastVerifiedCodeCommit": "05ae82d739726cb9e3feae3c555f604fb831f230",
+      "lastVerifiedPhase": 2627,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 332,
+        "addedNames": 334,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -923337,10 +924597,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2626,
+    "phase": 2627,
     "threshold": 11849,
-    "supportedNames": 11687,
-    "pendingNames": 158,
+    "supportedNames": 11689,
+    "pendingNames": 156,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -923349,7 +924609,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2626.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2627.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

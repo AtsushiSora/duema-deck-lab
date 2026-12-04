@@ -3392,6 +3392,7 @@ export function createSixPhotoRules(api){
   }
   break;
  }
+ case'g34_DragonEvolution2627':api.dragonEvolution2627(s,t.p,{uid:t.uid,incarnation:t.incarnation||0});break;
  case'g34_PaidChoice2000':{
   const rows=['hand','grave'].flatMap(origin=>api.canMoveZone(s,t.p,origin)?own[origin].flatMap(y=>faces(api.zoneCard(s,t.p,y,origin)).flatMap((c,face)=>{
    if(!['creature','spell'].includes(c.type)||!api.canCast(s,t.p,c,origin)||c.type==='creature'&&(!api.canEnter(s,t.p,c,{origin,execution:true})||c.evolution&&!c.g31Evolution?.g2590BaseLimit&&!api.evolutionBases(s,t.p,c).length) )return [];
