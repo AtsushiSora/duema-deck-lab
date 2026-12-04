@@ -6,15 +6,15 @@ export function createJaouRules(api){
  const key=x=>x.uid+'@'+(x.incarnation||0),allColors=c=>[...new Set(faces(c).flatMap(colors))];
  const reversePayment2147=c=>c.reverseCast===true?{cost:3,civilization:'闇'}:c.reverseCast;
  const oni=s=>s.players.some(p=>!p.shields.length);
- const mana=(s,p)=>['闇','火'].every(c=>s.players[p].mana.some(x=>!x.faceDown&&api.manaColors(card(x),s,p).includes(c)));
+ const mana=(s,p,required=['闇','火'])=>required.every(c=>s.players[p].mana.some(x=>!x.faceDown&&api.manaColors(card(x),s,p).includes(c)));
  const ready=(s,p,x,origin)=>card(x).type==='creature'&&api.canEnter(s,p,card(x),{origin,execution:false})&&(!card(x).evolution||api.evolutionBases(s,p,card(x)).length);
  const on=(s,p,x,op,more={})=>enqueue(s,p,{uid:x.uid,source:x.cardId,effect:'extended',task:task(op,p,x.cardId,more)});
  function declarations(s,p,serial,target){
   const remaining=s.players[p].hand.flatMap(x=>faces(card(x)).flatMap((c,face)=>{
    const spell=c.type==='spell'&&!api.spellIgnored(s,c)&&api.canCast(s,p,c)&&
     ((c.oniCast&&oni(s)&&mana(s,p))||(c.reverseCast&&p!==s.active&&target==='player'));
-   return spell||c.g1137OniSummon?[{uid:x.uid,source:x.cardId,face,zoneSerial:x.zoneSerial||0,
-    reverse:!!c.reverseCast,...(c.g1137OniSummon?{summon:true}:{})}]:[];
+   return spell||c.g1137OniSummon||c.g2634OniExecute&&!api.handAbilityIgnored(s,x)?[{uid:x.uid,source:x.cardId,face,zoneSerial:x.zoneSerial||0,
+    reverse:!!c.reverseCast,...(c.g1137OniSummon?{summon:true}:{}),...(c.g2634OniExecute?{execute:true}:{})}]:[];
   }));
   if(!remaining.length)return false;
   put(s,task('g3_Declare',p,remaining[0].source,{remaining,declared:[],serial}));
@@ -38,10 +38,10 @@ export function createJaouRules(api){
  case'g3_Final':if(!s.finalUsed?.[t.p]){(s.finalUsed??=[false,false])[t.p]=true;(s.finalHistory??=[false,false])[t.p]=true;put(s,task('g3_FinalSelect',t.p,t.source,{selected:[],budget:6}));}break;
  case'g3_FinalSelect':{const used=t.selected.map(x=>x.uid),list=['hand','mana'].flatMap(origin=>own[origin].filter(x=>!used.includes(x.uid)&&!x.faceDown&&ready(s,t.p,x,origin)&&!card(x).evolution&&!card(x).sMax&&colors(card(x)).length>1&&cost(card(x))<=t.budget).map(x=>opt(card(x).name+'（'+(origin==='hand'?'手札':'マナ')+'）',{uid:x.uid,origin},10+cost(card(x)),x.cardId)));choice(s,t,'合計コスト6以下を選ぶ（残り'+t.budget+'）',[...list,opt('この選択で出す',null,t.selected.length?20:0)]);break;}
  case'g3_Declare':if(t.remaining.length){const row=t.remaining[0],x=own.hand.find(x=>x.uid===row.uid);if(x)choice(s,t,card(x).name+'の'+(row.reverse?'逆転撃':'鬼エンド')+'を宣言しますか？',[opt('宣言する',true,25,x.cardId),skip()]);else put(s,{...t,remaining:t.remaining.slice(1)});}else for(const row of t.declared)enqueue(s,t.p,{uid:row.uid,source:row.source,effect:'extended',task:task('g3_AttackSpell',t.p,row.source,{...row,serial:t.serial})});break;
- case'g3_AttackSpell':{const x=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.zoneSerial),c=x&&faces(card(x))[t.face];if(!x||!api.canCast(s,t.p,c)||api.spellIgnored(s,c)||(t.reverse?s.g3ReverseUsed===t.serial:!(oni(s)&&mana(s,t.p))))break;
-  if(t.summon&&!api.canEnter(s,t.p,c,{origin:'hand',execution:true}))break;
-  const verb=t.summon?'召喚する':'唱える';
-  choice(s,t,'宣言した'+c.name+'を'+(t.summon?'召喚しますか？':'唱えますか？')+(t.reverse?'（次の自分のターンに'+reversePayment2147(c).civilization+reversePayment2147(c).cost+'マナ）':''),[opt(verb,true,35,x.cardId),skip()]);break;}
+ case'g3_AttackSpell':{const x=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.zoneSerial),c=x&&faces(card(x))[t.face];if(!x||!api.canCast(s,t.p,c)||api.spellIgnored(s,c)||(t.reverse?s.g3ReverseUsed===t.serial:!(oni(s)&&mana(s,t.p,t.execute?['闇','火','自然']:undefined))))break;
+  if((t.summon||t.execute)&&!api.canEnter(s,t.p,c,{origin:'hand',execution:true}))break;
+  const verb=t.execute?'実行する':t.summon?'召喚する':'唱える';
+  choice(s,t,'宣言した'+c.name+'を'+(t.execute?'実行しますか？':t.summon?'召喚しますか？':'唱えますか？')+(t.reverse?'（次の自分のターンに'+reversePayment2147(c).civilization+reversePayment2147(c).cost+'マナ）':''),[opt(verb,true,35,x.cardId),skip()]);break;}
  case'g3_Debt':if(!api.spellIgnored(s,card(t.source))){const r=reversePayment2147(card(t.source)),label=(Array.isArray(r.civilization)?r.civilization.join('・'):r.civilization)+r.cost+'マナ';if(Array.isArray(r.civilization))choice(s,t,'逆転撃：'+label+'を支払う',[opt('支払いへ（支払えなければ敗北）',true,10,t.source)]);else payDebt2425(s,t,r,label);}break;
  default:throw Error('未実装の邪王門効果：'+t.op);
  }return true;}
@@ -59,7 +59,7 @@ export function createJaouRules(api){
  case'g3_Fight':if(value){const x=own.battle.find(x=>x.uid===t.uid&&(x.incarnation||0)===t.incarnation),y=s.players[1-t.p].battle.find(x=>x.uid===value);if(x&&y)api.battle(s,t.p,x,1-t.p,y,s.attack?.attacker);}break;
  case'g3_FinalSelect':if(value){const x=own[value.origin].find(x=>x.uid===value.uid);put(s,{...t,selected:[...t.selected,value],budget:t.budget-cost(card(x))});}else put(s,...t.selected.map(x=>task('putCreature',t.p,t.source,{...x})));break;
  case'g3_Declare':if(value){const row=t.remaining[0];api.log(s,t.p,'attackDeclare',card(row.source).name+'の'+(row.reverse?'逆転撃':'鬼エンド')+'を使用宣言',{cardId:row.source});}put(s,{...t,remaining:t.remaining.slice(1),declared:value?[...t.declared,t.remaining[0]]:t.declared});break;
- case'g3_AttackSpell':if(value){if(t.reverse){s.g3ReverseUsed=t.serial;(s.g3Debts??=[]).push({p:t.p,source:t.source});}cast(s,t.p,t.uid,true,null,t.face,null,'hand',t.reverse?'逆転撃':'鬼エンド');}break;
+ case'g3_AttackSpell':if(value){if(t.execute){const x=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.zoneSerial),c=x&&faces(card(x))[t.face||0];if(!x||!oni(s)||!mana(s,t.p,['闇','火','自然'])||!api.canCast(s,t.p,c)||!api.canEnter(s,t.p,c,{origin:'hand',execution:true}))break;}if(t.reverse){s.g3ReverseUsed=t.serial;(s.g3Debts??=[]).push({p:t.p,source:t.source});}cast(s,t.p,t.uid,true,null,t.face,null,'hand',t.reverse?'逆転撃':'鬼エンド');}break;
  default:throw Error('未実装の邪王門選択：'+t.op);
  }return true;}
  return {run,chosen,

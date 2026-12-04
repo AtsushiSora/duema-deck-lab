@@ -16003,6 +16003,7 @@ export function createSixPhotoRules(api){
  case'alternative':alternativePick(s,t);break;
  case'minoLoss':minoLoss(s,t);break;
  case'diceLoss2538':diceReveal2538(s,t);break;
+ case'seedLoss2634':seedLoss2634(s,t);break;
  case'crystalLoss2632':crystalLoss2632(s,t);break;
  case'graveLoss2435':graveLoss2435(s,t);break;
  default:throw Error('6デッキ効果に対応する処理がありません：'+t.name);
@@ -16031,10 +16032,25 @@ export function createSixPhotoRules(api){
  case'alternative':alternativeChosen(s,t,v);break;
  case'minoLoss':minoLoss(s,{...t,selected:[...(t.selected||[]),v]});break;
  case'diceLoss2538':diceResolve2538(s,t,v);break;
+ case'seedLoss2634':{
+  const host=own.battle.find(x=>x.uid===t.uid&&(x.incarnation||0)===t.incarnation),r=seedLossRows2634(s,t.p,host).find(r=>r.x.uid===v?.uid&&r.face===(v.face||0)&&r.serial===v.serial);
+  if(s.lossEvent?.loser!==t.p||!r)throw Error('Seed loss evolution changed');
+  const x=policyRemove(s,t.p,'hand',r.x.uid,api);clear(x,'battle');api.enter(s,t.p,x,host.uid,{origin:'hand',execution:false});api.completeLossReplacement(s,card(t.source).name+'：デモニオをこの上に進化させて敗北を置換');break;
+ }
  case'crystalLoss2632':crystalLoss2632(s,{...t,selected:[...(t.selected||[]),v]});break;
  case'graveLoss2435':graveLoss2435(s,{...t,selected:[...(t.selected||[]),v]});break;
  default:throw Error('6デッキの選択に対応する処理がありません：'+t.name);
  }}
+ function seedLossRows2634(s,p,host){
+  if(!host||host.sealed||host.faceDown||!effective(host,s).g2634LossSeed||!api.canMoveZone(s,p,'hand'))return [];
+  return s.players[p].hand.flatMap(x=>faces(api.zoneCard(s,p,x,'hand')).flatMap((c,face)=>c.type==='creature'&&cost(c)<=5&&race(c,'デモニオ')&&api.canEnter(s,p,c,{origin:'hand',execution:false})&&api.evolutionBases(s,p,c).some(b=>b.uid===host.uid)?[{x,c,face,serial:x.zoneSerial||0}]:[]));
+ }
+ function seedLoss2634(s,t){
+  const host=s.players[t.p].battle.find(x=>x.uid===t.uid&&(x.incarnation||0)===t.incarnation);
+  if(s.lossEvent?.loser!==t.p)return;
+  const rows=seedLossRows2634(s,t.p,host);
+  if(rows.length)choice(s,{...t,op:'g34_Custom',name:'seedLoss2634'},'敗北のかわりにこのタマシードから進化するデモニオを選ぶ',rows.map(r=>opt(r.c.name,{uid:r.x.uid,face:r.face,serial:r.serial},40,r.x.cardId)));
+ }
  function crystalLoss2632(s,t){
   const own=s.players[t.p],selected=t.selected||[],host=own.battle.find(x=>x.uid===t.uid&&(x.incarnation||0)===t.incarnation);
   if(!s.lossEvent||s.lossEvent.loser!==t.p||!host||host.sealed||host.faceDown||!effective(host,s).g2632CrystalKappa)return;
@@ -16706,6 +16722,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   });
  },
  lossOptions(s,p,context=s.lossEvent){const out=s.players[p].mana.length>=8?active(s,p,'minogami').map(x=>opt(card(x).name+'：マナ8枚を山札の下に置く',{kind:'g34Mino',uid:x.uid},60,x.cardId)):[];
+  for(const x of s.players[p].battle)if(seedLossRows2634(s,p,x).length)out.push(opt(card(x).name+'：手札のデモニオをこの上に進化させて敗北を置換',{kind:'seedLoss2634',uid:x.uid},80,x.cardId));
   for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2633CryMax)for(const shield of api.cryShieldOptions2633(s,p))out.push(opt(card(x).name+'：シールド'+(s.players[p].shields.findIndex(y=>api.shieldGroup(y)===shield)+1)+'を墓地に置いて敗北を置換',{kind:'cryShield2633',uid:x.uid,shield},70,x.cardId));
   if(s.players[p].mana.filter(x=>x.faceDown).length>=3)for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2632CrystalKappa)out.push(opt(card(x).name+'：裏向きのマナ3枚を表向きにして敗北を置換',{kind:'crystalLoss2632',uid:x.uid},70,x.cardId));
   if(!api.noEffectLoss2538(s,p)&&api.topCard2461(s,p))for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2538GrandDice)out.push(opt(card(x).name+'：山札の一番上を公開し敗北を置換',{kind:'diceLoss2538',uid:x.uid},65,x.cardId));
@@ -16726,6 +16743,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  d2SwitchAllowed2539:(s,p)=>!d2Locked1188(s,p),
  beginDiceLoss2538(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(!s.lossEvent||s.lossEvent.loser!==p||!x||!hooks.lossOptions(s,p).some(o=>o.value?.kind==='diceLoss2538'&&o.value.uid===uid))return;diceReveal2538(s,{op:'g34_Custom',name:'diceLoss2538',p,source:x.cardId,uid,incarnation:x.incarnation||0,creatureOrigin:p,g2530CreatureAbility:true,g2538Loss:true,g2538Owner:x.cardOwner??p});},
+ beginSeedLoss2634(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(x)seedLoss2634(s,{op:'g34_Custom',name:'seedLoss2634',p,source:x.cardId,uid,incarnation:x.incarnation||0});},
  beginCrystalLoss2632(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(x&&hooks.lossOptions(s,p).some(o=>o.value?.kind==='crystalLoss2632'&&o.value.uid===uid))crystalLoss2632(s,{op:'g34_Custom',name:'crystalLoss2632',p,source:x.cardId,uid,incarnation:x.incarnation||0,selected:[]});},
  beginGraveLoss2435(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(x)graveLoss2435(s,{op:'g34_Custom',name:'graveLoss2435',p,source:x.cardId,uid,incarnation:x.incarnation||0,selected:[]});},
  beginLoss(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(x)minoLoss(s,{op:'g34_Custom',name:'minoLoss',p,source:x.cardId,uid,selected:[]});},

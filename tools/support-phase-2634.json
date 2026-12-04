@@ -1,0 +1,117 @@
+{
+  "phase": 2634,
+  "baseline": "522b33b691886911f062d07036763d70db5c7d5f",
+  "checkedAt": "2026-12-04T20:44:34.684Z",
+  "baseCount": 11695,
+  "target": 11849,
+  "description": "Complete Parad Vinashura seal: native Shinkarize and mandatory opposing destruction, declared hand OniEnd execution with all DFN mana colors and any empty shields, optional defeat replacement by legal cost<=5 Demonio evolution onto this seed.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/49071/"
+  ],
+  "cards": [
+    {
+      "id": "dm26ex2-034",
+      "name": "一王二命三眼槍の封",
+      "canonicalId": "dm26ex2-034",
+      "printId": "dm26ex2-034",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex2-034",
+      "faces": [
+        {
+          "name": "一王二命三眼槍の封",
+          "typeText": "タマシード",
+          "civilizationText": "闇/火/自然",
+          "civilizations": [
+            "闇",
+            "火",
+            "自然"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "鬼エンド：クリーチャーが攻撃する時、シールドが１つもないプレイヤーがいて、自分のマナゾーンに火、闇、自然の各文明があれば、このタマシードを自分の手札からコストを支払わずに実行してもよい。\nシンカライズ（このタマシードがクリーチャーであるかのように、この上に進化クリーチャーを置いてもよい）\nこのタマシードが出た時、相手のクリーチャーを１体選び、破壊する。\n自分がゲームに負ける時、かわりにこのタマシードから進化できるコスト５以下のデモニオ・クリーチャーを１体、自分の手札からこの上に置いてもよい。",
+          "race": "デモニオ/鬼レクスターズ",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g2634OniExecute": true,
+        "g2634LossSeed": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "grave",
+            "filter": {
+              "creature": true
+            }
+          }
+        ],
+        "shinkalize": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex2-034.jpg",
+      "imageSha256": "52f99e30ddbff1794f1faac514706a09c5dc980768c0e5c45b8fad751e36e80a",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex2-034-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "cb98cb3db494eaff7e8d9ea1ec3aa6b43264152e0c5364ac76e9dacd0e395b1a",
+        "allSearchIds": [
+          "dm26ex2-034"
+        ],
+        "allExactPrints": [
+          "dm26ex2-034"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T20:44:34.684Z",
+        "sha256": "277f9a2ac6c08d6654f9f8f950cd9ecc2442709c8dfc59a3497343ccfb427f91",
+        "facesMatched": true,
+        "imageSha256": "52f99e30ddbff1794f1faac514706a09c5dc980768c0e5c45b8fad751e36e80a"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49071/",
+      "sha256": "3dd7692fb9b6ef2358608935a24e37fbe098d5d14268d31675e3dfbfdf7b7eb0",
+      "checkedAt": "2026-12-04T20:44:34.684Z",
+      "reproduced": true,
+      "tests": "tests/standard2634-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の手札に《一王二命三眼槍》があり、相手の、下にカードが９枚置かれている《轟䡛合体 ゴルギーオージャー》がバトルゾーンにいる状況です。 その《轟䡛合体 ゴルギーオージャー》が攻撃し、「攻撃する時」の能力で相手がゲームに勝つ際、自分は《一王二命三眼槍》の「相手のターン中に自分がゲームに負ける時、自分のマナゾーンに闇と火文明があれば、かわりに自分の手札にあるこのカードを表向きにし、山札の下に置いてもよい」の置換効果を適用して、山札の下に置きました。 この攻撃は中止されますか？ 類似例：《お目覚めメイ様》 Aいいえ、攻撃は中止されません。 「攻撃する時」の能力による勝利が置換されて防がれた後、《轟䡛合体 ゴルギーオージャー》は相手が攻撃を開始する時に選択していた攻撃先へ攻撃を継続します。 ",
+      "reproductionScope": "QA49071 reproduced literally using actual original Baba dmrp16-s10 in hand and actual Golgy Ojar dm25rp2-S07 with9 bases attacking a chosen creature, then additionally using this seed loss evolution against same ability victory. Both retain original attacking unit and target, finish the attack, and preserve full physical inventory."
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm26ex2-016",
+      "dm23ex1-020",
+      "dmex12-s05"
+    ],
+    "rulingScope": "One original full image/basic information/limits. Native paid5 DFN seed and Shinkarize, mandatory enemy creature destruction; OniEnd hand declaration/execution at any creature attack when either shields0 and own mana DFN, native serial-bound APNAP declare-all/resolve ordering. Defeat replacement chooses only a cost<=5 Demonio creature that can legally evolve from actual seed, physical original hand UID to native evolution (not a summon), both players, all eligible printed evolution types, declined/suppressed/blocked states, source under another card, JSON/AES/service and no ID/save changes. QA49071 general attack-continuation after replacing ability-victory is checked structurally using this replacement; exact referenced Golgy-Ojar scenario checked where available.",
+    "focusedRun": "focused-2634-final",
+    "relatedRun": "related-2634",
+    "additionalRuns": [
+      "coverage-2634"
+    ],
+    "resolvedAttempts": "Initial fixture incorrectly used water/dark/nature Zircon as a DFN card and overwrote a mana-zone target when resetting mana. Corrected to actual seal tricolor and setup order. Expanded fixture originally started second attack after prior direct victory; replaced with one real declaration snapshot containing both cards. Added resolution-time serial/DFN/entry permission recheck for new seed execution. 109 focused final and99 related pass. Native shinkalize used; no provisional seedCanEvolve property.",
+    "rulingSourceInterpretation": "QA49071 reproduced literally using actual original Baba dmrp16-s10 in hand and actual Golgy Ojar dm25rp2-S07 with9 bases attacking a chosen creature, then additionally using this seed loss evolution against same ability victory. Both retain original attacking unit and target, finish the attack, and preserve full physical inventory."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-04T20:44:34.684Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm26ex2-034": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}
