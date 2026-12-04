@@ -1841,7 +1841,7 @@ export function createSixPhotoRules(api){
   const used=(t.rows||[]).reduce((n,r)=>{const x=api.physicalCards(s).find(y=>y.uid===r.uid);return n+(x?joeCardCost2133(s,r.p,x):0);},0),budget=t.budget==='∞'?Infinity:t.budget;
   return [...cardMoveRows579(s,{...t,owner:t.owner,zones:['battle']}).values()].filter(r=>
    !(t.selected||[]).includes(r.x.uid)&&api.targetable(s,t.p,r.p,r.x)&&used+joeCardCost2133(s,r.p,r.x)<=budget);
- }if(t.g1779PhysicalOwnCards){const p=t.owner??t.p;return [...cardMoveRows579(s,{...t,p,owner:p,zones:['hand','battle']}).values()].filter(r=>!(t.selected||[]).includes(r.x.uid)&&api.targetable(s,p,p,r.x));}const p=t.owner==='self'?t.p:t.owner==='opponent'?1-t.p:t.owner??t.p,own=s.players[p];return(t.zones||[t.origin||'hand']).flatMap(origin=>((t.g210ManaUntap||t.g806MultiUntap||t.g803DeployForOwner||t.g837Reikon||t.g1009AfterMoveAttempt||t.g1011ChooseBeforeMove||api.canMoveZone(s,p,origin))?own[origin]||[]:[]).flatMap(x=>extraFaces1104(x,t,origin)).filter(x=>(t.g1121RepeatTarget||!(t.selected||[]).includes(x.uid))&&(!t.g187OwnPick||!x.sealed)&&(!t.g186Other||x.uid!==t.uid)&&(!t.g179Other||!api.allLayers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0)))&&(!t.g899RampTapped||!api.allLayers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0)))&&(origin!=='battle'||!t.g1654CreatureOrMana||api.isCreature(s,x))&&(!t.g1976Refs||t.g1976Refs.some(r=>r.uid===x.uid&&r.serial===(x.zoneSerial||0)))&&matches(s,p,x,t.filter)&&matchesDeathDeployment960(t,x)&&(!t.g2007OriginSlots||!(t.rows||[]).some(r=>r.origin===origin))&&fitsCostSlots1669(s,t,p,x,origin)&&fitsColorSlots1989(s,t,p,x,origin)&&fitsBudget1989(s,t,p,x,origin)&&fitsNameSlots1956(s,t,x)&&(!t.g1593DistinctNames||!(t.selected||[]).some(uid=>{const selected=own[origin]?.find(y=>y.uid===uid);return selected&&creatureFaceName(card(selected))===creatureFaceName(card(x));}))&&(!t.g806MultiUntap||multicolorUntap806(s,p,x,origin))).filter(x=>t.g409Budget===undefined||!x.faceDown&&(t.rows||[]).reduce((n,r)=>n+cost(card(s.players[r.p][r.origin].find(y=>y.uid===r.uid))),0)+cost(api.zoneCard(s,p,x))<(t.g409Budget==='∞'?Infinity:t.g409Budget)).filter(x=>(!t.g530Ids||t.g1633ExtraOrigins?.includes(origin)||t.g1114HandAndDeck&&origin==='hand'||t.g530Ids.includes(x.uid))&&fitsPower506(s,t,x)&&fitsCost513(s,t,x)&&fitsCost550(s,t,x,p,origin)).filter(x=>!t.deploy||t.g2175Door||canPut(deploymentState550(s,t),p,x,origin,!!t.execution,false,!!t.g2598DreamSelection)).filter(x=>origin!=='battle'||(t.implicitBattleSelection&&!x.sealed)||t.g1046NoChoiceProtection&&!externalProtection565(s,x).g1082ChoiceProtected||!api.targetable||api.targetable(s,t.p,p,x)).map(x=>({x,origin,p})));}
+ }if(t.g1779PhysicalOwnCards){const p=t.owner??t.p;return [...cardMoveRows579(s,{...t,p,owner:p,zones:['hand','battle']}).values()].filter(r=>!(t.selected||[]).includes(r.x.uid)&&api.targetable(s,p,p,r.x));}const p=t.owner==='self'?t.p:t.owner==='opponent'?1-t.p:t.owner??t.p,own=s.players[p];return(t.zones||[t.origin||'hand']).flatMap(origin=>((t.g2632Chris||t.g210ManaUntap||t.g806MultiUntap||t.g803DeployForOwner||t.g837Reikon||t.g1009AfterMoveAttempt||t.g1011ChooseBeforeMove||api.canMoveZone(s,p,origin))?own[origin]||[]:[]).flatMap(x=>extraFaces1104(x,t,origin)).filter(x=>(t.g1121RepeatTarget||!(t.selected||[]).includes(x.uid))&&(!t.g187OwnPick||!x.sealed)&&(!t.g186Other||x.uid!==t.uid)&&(!t.g179Other||!api.allLayers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0)))&&(!t.g899RampTapped||!api.allLayers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0)))&&(origin!=='battle'||!t.g1654CreatureOrMana||api.isCreature(s,x))&&(!t.g1976Refs||t.g1976Refs.some(r=>r.uid===x.uid&&r.serial===(x.zoneSerial||0)))&&matches(s,p,x,t.filter)&&matchesDeathDeployment960(t,x)&&(!t.g2007OriginSlots||!(t.rows||[]).some(r=>r.origin===origin))&&fitsCostSlots1669(s,t,p,x,origin)&&fitsColorSlots1989(s,t,p,x,origin)&&fitsBudget1989(s,t,p,x,origin)&&fitsNameSlots1956(s,t,x)&&(!t.g1593DistinctNames||!(t.selected||[]).some(uid=>{const selected=own[origin]?.find(y=>y.uid===uid);return selected&&creatureFaceName(card(selected))===creatureFaceName(card(x));}))&&(!t.g806MultiUntap||multicolorUntap806(s,p,x,origin))).filter(x=>t.g409Budget===undefined||!x.faceDown&&(t.rows||[]).reduce((n,r)=>n+cost(card(s.players[r.p][r.origin].find(y=>y.uid===r.uid))),0)+cost(api.zoneCard(s,p,x))<(t.g409Budget==='∞'?Infinity:t.g409Budget)).filter(x=>(!t.g530Ids||t.g1633ExtraOrigins?.includes(origin)||t.g1114HandAndDeck&&origin==='hand'||t.g530Ids.includes(x.uid))&&fitsPower506(s,t,x)&&fitsCost513(s,t,x)&&fitsCost550(s,t,x,p,origin)).filter(x=>!t.deploy||t.g2175Door||canPut(deploymentState550(s,t),p,x,origin,!!t.execution,false,!!t.g2598DreamSelection)).filter(x=>origin!=='battle'||(t.implicitBattleSelection&&!x.sealed)||t.g1046NoChoiceProtection&&!externalProtection565(s,x).g1082ChoiceProtected||!api.targetable||api.targetable(s,t.p,p,x)).map(x=>({x,origin,p})));}
  function scryScore323(s,t,x){const c=card(x),magi=card(t.source).g34Attack?.find(d=>d.op==='Magibomber321');return api.isCreature(s,x)&&cost(c)<=(magi?.n||0)||cost(c)<=s.players[t.p].mana.length+1?-5:5;}
  function selectedBattleScore(s,t,x,candidates,n){
   if(t.g1121RepeatTarget&&t.selected.includes(x.uid))return -20;
@@ -2311,6 +2311,20 @@ export function createSixPhotoRules(api){
  function finishSelect(s,{g585Peek,...t}){
   if(t.g2582Mela)t={...t,after:[{op:'MelaBeatSchedule2582',refs:(t.rows||[]).flatMap(r=>{const x=s.players[r.p][r.origin].find(x=>x.uid===r.uid);return x?[{uid:x.uid,incarnation:(x.incarnation||0)+1}]:[];})}]};
   if(t.g2540Destinations){const remaining=(t.rows||[]).flatMap(r=>{const y=s.players[r.p].battle.find(x=>x.uid===r.uid);return y?[{p:r.p,uid:r.uid,incarnation:y.incarnation||0}]:[];});if(remaining.length)put(s,{...t,op:'g34_BarkDest2540',remaining,assigned:[]});return;}
+  if(t.g2632Chris){
+   const entries=(t.rows||[]).flatMap(r=>{
+    const x=s.players[r.p][r.origin].find(x=>x.uid===r.uid);if(!x||x.faceDown||r.origin==='battle'&&(x.sealed||api.ignored(s,x)||!api.isCreature(s,x)))return [];
+    const c=r.origin==='battle'?effective(x,s):api.zoneCard(s,r.p,x,r.origin),text=String(c.text||'').split('【呪文面】')[0].replace(/とき/g,'時');
+    const n=[...text.matchAll(/このクリーチャー(?:が(?:バトルゾーンに)?出た時|をバトルゾーンに出した時)/g)].length;
+    const inherited=r.origin==='battle'?(c.g406Inherited||[]).filter(r=>r.grants.g34Tasks):[];
+    if(!n&&!inherited.length)return [];
+    const lki={lastKnownPower:r.origin==='battle'?api.power(x,false,s):c.power,g692LastPower:r.origin==='battle'?api.power(x,false,s):c.power,lastKnownCost:cost(c),lastKnownCount:api.allLayers(x).length,g1184LastRaces:c.race,g1059LastEvolution:api.isEvolution(x)};
+    const entries=n?api.entryAbilities(s,r.p,c.id,{source:c.id,uid:x.uid,incarnation:x.incarnation||0,literal:n,lastKnownPower:lki.lastKnownPower}):[];
+    for(const grant of inherited){const source='ability-copy:'+encodeURIComponent(grant.source)+':'+encodeURIComponent(c.id);entries.push({player:r.p,uid:x.uid,incarnation:x.incarnation||0,source,original:grant.source,effect:'extended',label:'共有された登場時能力',task:task('g34_Sequence',r.p,source,{uid:x.uid,incarnation:x.incarnation||0,defs:structuredClone(grant.grants.g34Tasks)})});}
+    return entries.map(e=>({...e,...lki,g1364Resolver:t.p,creatureOrigin:r.p,...(e.task?{task:{...e.task,...lki,creatureOrigin:r.p}}:{})}));
+   });
+   if(entries.length)put(s,{...t,op:'g34_ChrisUse2632',entries});return;
+  }
   if(t.g2409Ryman){const rows=(t.rows||[]).flatMap(r=>{const x=s.players[r.p].battle.find(x=>x.uid===r.uid);if(!x)return [];const c=effective(x,s),text=String(c.text||'').split('【呪文面】')[0].replace(/とき/g,'時'),n=[...text.matchAll(/このクリーチャー(?:が(?:バトルゾーンに)?出た時|をバトルゾーンに出した時)/g)].length,entries=n&&!c.summonedEntryOnly?api.entryAbilities(s,t.p,c.id,{source:c.id,uid:x.uid,incarnation:x.incarnation||0,literal:n,g2409Ryman:true,lastKnownPower:api.power(x,false,s)}).filter(e=>e.label!=='召喚による登場時の能力').map(e=>{const lki={lastKnownPower:api.power(x,false,s),g692LastPower:api.power(x,false,s),lastKnownCost:cost(c),lastKnownCount:api.allLayers(x).length,g1184LastRaces:c.race,g1059LastEvolution:api.isEvolution(x)};return {...e,...lki,...(e.task?{task:{...e.task,...lki}}:{})};}):[];if(c.samuraiGenerate)entries.push({player:t.p,uid:x.uid,incarnation:x.incarnation||0,source:c.id,effect:'extended',label:'侍流ジェネレート',task:task('g18_Generate',t.p,c.id,{uid:x.uid,incarnation:x.incarnation||0})});return [{...r,entries}];});if(rows.length)move(s,rows.map(r=>({player:r.p,uid:r.uid,to:'mana',toOwnerMana:true,destroy:false,controller:t.p})),{kind:'g1975Tornado',task:{...t,op:'g34_RymanUse2409',entries:rows.flatMap(r=>r.entries)}});return;}
   if(t.g2537XenCost){
    const rows=t.rows||[],source=s.players[t.p].grave.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);
@@ -4252,6 +4266,7 @@ export function createSixPhotoRules(api){
  case'g34_LunaMana2407':{const p=s.active,own=s.players[p],selected=t.selected||[],rows=own.mana.filter(x=>!x.tapped&&!selected.includes(x.uid));if(rows.length)choice(s,{...t,p},'タップするマナを2枚単位で選ぶ（'+selected.length+'枚）',[...rows.map(x=>opt(x.faceDown?'裏向きのマナ':card(x).name,x.uid,-1,x.faceDown?undefined:x.cardId)),...(selected.length%2?[]:[skip()])]);else put(s,{...t,p,op:'g34_LunaUntap2407'});break;}
  case'g34_LunaUntap2407':{let n=0;for(const uid of t.selected||[]){const x=own.mana.find(x=>x.uid===uid);if(x&&!x.tapped){x.tapped=true;n++;}}if(n)start(s,t,[{op:'Select',origin:'battle',n:Math.floor(n/2),filter:{creature:true,tapped:true},g510Untap:true}]);break;}
  case'g34_AceMill2408':api.mill(s,1-t.p,2,{together:true});break;
+ case'g34_ChrisUse2632':if(t.entries.length)choice(s,t,'選んだ登場時能力を解決する（残り'+t.entries.length+'個）',t.entries.map((e,i)=>opt(card(e.source).name+'：'+e.label,i,20,e.original||e.source)));break;
  case'g34_RymanUse2409':if(t.entries.length)choice(s,t,'借りた登場時能力を使う（残り'+t.entries.length+'個）',[...t.entries.map((e,i)=>opt(card(e.source).name+'：'+e.label,i,20,e.original||e.source)),skip()]);break;
  case'g34_JoragonBoost2409':{const rows=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown);if(rows.length)choice(s,t,'このターン、パワーを2倍にする自分のクリーチャーを選ぶ',targetOptions(s,t.p,rows));break;}
  case'g34_JoragonFight2409':{const rows=creatures(s,1-t.p).filter(x=>!x.sealed&&!x.faceDown);if(rows.length)choice(s,t,'バトルする相手のクリーチャーを1体まで選ぶ',[...targetOptions(s,t.p,rows),skip()]);break;}
@@ -12692,6 +12707,7 @@ export function createSixPhotoRules(api){
  case'g34_DodoDiscard2404':{const x=own.hand.find(x=>x.uid===v);if(x){const costs=[...new Set(faces(api.zoneCard(s,t.p,x,'hand')).map(c=>cost(c)===Infinity?'∞':cost(c)))];api.discardSelected(s,t.p,[x.uid],t.source,t.p,null,{...t,op:'g34_DodoBudget2404',costs});}break;}
  case'g34_DodoBurn2404':if(v&&s.players[v.p].shields.some(x=>x.uid===v.uid))api.moveShields(s,v.p,[v.uid],'grave',{toOwnerGrave:true});break;
  case'g34_LunaMana2407':if(v===null)put(s,{...t,op:'g34_LunaUntap2407'});else if(own.mana.some(x=>x.uid===v&&!x.tapped)&&!t.selected.includes(v))put(s,{...t,selected:[...t.selected,v]});break;
+ case'g34_ChrisUse2632':if(Number.isInteger(v)&&t.entries[v]){put(s,{...t,entries:t.entries.filter((e,i)=>i!==v)});api.resolveEntry(s,t.entries[v]);}break;
  case'g34_RymanUse2409':if(v!==null&&t.entries[v]){put(s,{...t,entries:t.entries.filter((e,i)=>i!==v)});api.resolveEntry(s,t.entries[v]);}break;
  case'g34_JoragonBoost2409':{const x=own.battle.find(x=>x.uid===v&&!x.sealed&&api.isCreature(s,x));if(x){(x.powerModifiers??=[]).push({amount:0,multiplier:2,expires:'end',who:s.active});put(s,{...t,op:'g34_JoragonFight2409',fighter:{uid:x.uid,incarnation:x.incarnation||0}});}break;}
  case'g34_JoragonFight2409':{const a=own.battle.find(x=>x.uid===t.fighter.uid&&(x.incarnation||0)===t.fighter.incarnation&&!x.sealed&&api.isCreature(s,x)),b=s.players[1-t.p].battle.find(x=>x.uid===v&&!x.sealed&&api.isCreature(s,x));if(a&&b)api.battle(s,t.p,a,1-t.p,b,null,false,undefined,false,null,{p:t.p,source:t.source});break;}
@@ -15987,6 +16003,7 @@ export function createSixPhotoRules(api){
  case'alternative':alternativePick(s,t);break;
  case'minoLoss':minoLoss(s,t);break;
  case'diceLoss2538':diceReveal2538(s,t);break;
+ case'crystalLoss2632':crystalLoss2632(s,t);break;
  case'graveLoss2435':graveLoss2435(s,t);break;
  default:throw Error('6デッキ効果に対応する処理がありません：'+t.name);
  }}
@@ -16014,9 +16031,17 @@ export function createSixPhotoRules(api){
  case'alternative':alternativeChosen(s,t,v);break;
  case'minoLoss':minoLoss(s,{...t,selected:[...(t.selected||[]),v]});break;
  case'diceLoss2538':diceResolve2538(s,t,v);break;
+ case'crystalLoss2632':crystalLoss2632(s,{...t,selected:[...(t.selected||[]),v]});break;
  case'graveLoss2435':graveLoss2435(s,{...t,selected:[...(t.selected||[]),v]});break;
  default:throw Error('6デッキの選択に対応する処理がありません：'+t.name);
  }}
+ function crystalLoss2632(s,t){
+  const own=s.players[t.p],selected=t.selected||[],host=own.battle.find(x=>x.uid===t.uid&&(x.incarnation||0)===t.incarnation);
+  if(!s.lossEvent||s.lossEvent.loser!==t.p||!host||host.sealed||host.faceDown||!effective(host,s).g2632CrystalKappa)return;
+  if(new Set(selected).size!==selected.length||!selected.every(uid=>own.mana.some(x=>x.uid===uid&&x.faceDown)))throw Error('Crystal Kappa payment changed');
+  if(selected.length===3){for(const uid of selected){const x=own.mana.find(x=>x.uid===uid);delete x.faceDown;}api.completeLossReplacement(s,card(t.source).name+'：裏向きのマナ3枚を表向きにして敗北を置換');return;}
+  choice(s,{...t,op:'g34_Custom',name:'crystalLoss2632'},'敗北のかわりに表向きにするマナを選ぶ（'+selected.length+'/3）',own.mana.filter(x=>x.faceDown&&!selected.includes(x.uid)).map(x=>opt('裏向きのマナ',x.uid,30)));
+ }
  function graveLoss2435(s,t){
   const own=s.players[t.p],selected=t.selected||[],host=own.battle.find(x=>x.uid===t.uid&&(x.incarnation||0)===t.incarnation);
   if(!s.lossEvent||s.lossEvent.loser!==t.p||!host||host.sealed||host.faceDown||!effective(host,s).g2435GraveLoss||!api.canMoveZone(s,t.p,'grave'))return;
@@ -16681,6 +16706,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   });
  },
  lossOptions(s,p,context=s.lossEvent){const out=s.players[p].mana.length>=8?active(s,p,'minogami').map(x=>opt(card(x).name+'：マナ8枚を山札の下に置く',{kind:'g34Mino',uid:x.uid},60,x.cardId)):[];
+  if(s.players[p].mana.filter(x=>x.faceDown).length>=3)for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2632CrystalKappa)out.push(opt(card(x).name+'：裏向きのマナ3枚を表向きにして敗北を置換',{kind:'crystalLoss2632',uid:x.uid},70,x.cardId));
   if(!api.noEffectLoss2538(s,p)&&api.topCard2461(s,p))for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2538GrandDice)out.push(opt(card(x).name+'：山札の一番上を公開し敗北を置換',{kind:'diceLoss2538',uid:x.uid},65,x.cardId));
   if(s.players[p].grave.length>=5&&api.canMoveZone(s,p,'grave'))for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2435GraveLoss)out.push(opt(card(x).name+'\uff1a\u5893\u57305\u679a\u3092\u9806\u306b\u5c71\u672d\u306e\u4e0b\u3078\u7f6e\u304d\u6557\u5317\u3092\u7f6e\u63db',{kind:'graveLoss2435',uid:x.uid},70,x.cardId));
   if(!context?.g2069AbilityWin)for(const l of s.extLimits||[])if(l.kind==='g2175OneLoss'&&l.player===p&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.source}))out.push(opt(card(l.source).name+'：1回だけ敗北を置換',{kind:'badFlare2175',token:l.token},80,l.source));
@@ -16699,6 +16725,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  d2SwitchAllowed2539:(s,p)=>!d2Locked1188(s,p),
  beginDiceLoss2538(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(!s.lossEvent||s.lossEvent.loser!==p||!x||!hooks.lossOptions(s,p).some(o=>o.value?.kind==='diceLoss2538'&&o.value.uid===uid))return;diceReveal2538(s,{op:'g34_Custom',name:'diceLoss2538',p,source:x.cardId,uid,incarnation:x.incarnation||0,creatureOrigin:p,g2530CreatureAbility:true,g2538Loss:true,g2538Owner:x.cardOwner??p});},
+ beginCrystalLoss2632(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(x&&hooks.lossOptions(s,p).some(o=>o.value?.kind==='crystalLoss2632'&&o.value.uid===uid))crystalLoss2632(s,{op:'g34_Custom',name:'crystalLoss2632',p,source:x.cardId,uid,incarnation:x.incarnation||0,selected:[]});},
  beginGraveLoss2435(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(x)graveLoss2435(s,{op:'g34_Custom',name:'graveLoss2435',p,source:x.cardId,uid,incarnation:x.incarnation||0,selected:[]});},
  beginLoss(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(x)minoLoss(s,{op:'g34_Custom',name:'minoLoss',p,source:x.cardId,uid,selected:[]});},
  muku(s,p,x){return ninja(effective(x,s))?active(s,p,'mukujimmed').filter(y=>!used(s,'g34Muku',y)).map(y=>({uid:y.uid,key:key(y),cardId:y.cardId})):[];},
