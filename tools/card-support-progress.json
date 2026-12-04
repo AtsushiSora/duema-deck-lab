@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-04",
   "catalogueNames": 11844,
-  "supportedNames": 11632,
-  "pendingNames": 212,
-  "phase": 2584,
-  "added": 2,
+  "supportedNames": 11633,
+  "pendingNames": 211,
+  "phase": 2585,
+  "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
   "nextAbilityGroups": [
@@ -131,7 +131,7 @@
     "ドラグハート・フォートレス": 4,
     "タマシード": 2,
     "禁断クリーチャー": 1,
-    "G-NEOクリーチャー": 3,
+    "G-NEOクリーチャー": 2,
     "禁断の鼓動": 2,
     "GRクリーチャー": 3,
     "幸せのフィールド": 1,
@@ -148,7 +148,7 @@
     "進化クリーチャー（超無限進化）": 1
   },
   "reasons": {
-    "未対応の能力文": 150,
+    "未対応の能力文": 149,
     "未対応の召喚時能力": 1,
     "複数面・特殊カードタイプまたは情報不足": 52,
     "未対応のD2フィールド能力": 2,
@@ -787743,11 +787743,618 @@
       },
       "verifiedCodeCommit": "b0d562caa99e1a70d1d4f0501191505d208229db",
       "localCommit": "b0d562caa99e1a70d1d4f0501191505d208229db"
+    },
+    {
+      "phase": 2585,
+      "checkedAt": "2026-12-04T05:16:25.514Z",
+      "baseline": "8b801e6fac1c82cee1d165824415c1a6fdc183de",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11632,
+      "currentNames": 11633,
+      "remainingNames": 216,
+      "added": [
+        {
+          "id": "dm25rp3-004",
+          "name": "邪幽 ジャジーガイスト"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2585,
+        "baseline": "8b801e6fac1c82cee1d165824415c1a6fdc183de",
+        "originalDefinitionsUnchanged": 11632,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11633,
+        "uniqueIds": 11633,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11855,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11632,
+        "existingImageReferenceRowsUnchanged": 15750,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2585": {
+          "name": "official-2585",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2585.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.524,
+          "log": "tmp/duema-target-10000/official-2585.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2585-origins": {
+          "name": "focused-2585-origins",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "current-player grave end observes",
+            "tests/standard2585-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.871,
+          "log": "tmp/duema-target-10000/focused-2585-origins.log",
+          "passed": 8,
+          "logSha256": "fdb6ac20357c09e6d1255853f009e735c9f4e2057a6aabb632ae57c65fcab135"
+        },
+        "related-2585": {
+          "name": "related-2585",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "Each replaced final draw|Terminator cannot replace.*notLast|Terminator and actual Babylonia|Terminator can prevent|Terminator last draw recovery works",
+            "tests/standard1826-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.683,
+          "log": "tmp/duema-target-10000/related-2585.log",
+          "passed": 18,
+          "logSha256": "9f1a4c4aa7833ec8160cf1b40580744edfdfbd87be890fa7a92363e452a9016b"
+        },
+        "check-2585": {
+          "name": "check-2585",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.677,
+          "log": "tmp/duema-target-10000/check-2585.log",
+          "passed": 0,
+          "logSha256": "6e01415aab660699ed267f557649bdf60ba890938714ab339475ec40017d328e"
+        },
+        "audit-2585": {
+          "name": "audit-2585",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.693,
+          "log": "tmp/duema-target-10000/audit-2585.log",
+          "passed": 0,
+          "logSha256": "76c59515182843da4a0a21747f2785eabdb88b462e6912e81dbd1712d7384950"
+        },
+        "invariants-2585": {
+          "name": "invariants-2585",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2585"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.774,
+          "log": "tmp/duema-target-10000/invariants-2585.log",
+          "passed": 0,
+          "logSha256": "aba1b637dbbe7008d61eded0f1cbfc51fe6dad83919a7ec6678d8e37f26844c9"
+        },
+        "focused-2585-end-fixtures": {
+          "name": "focused-2585-end-fixtures",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "each-player end condition tests that turn owners grave history only [01],active",
+            "tests/standard2585-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.04,
+          "log": "tmp/duema-target-10000/focused-2585-end-fixtures.log",
+          "passed": 2,
+          "logSha256": "c900328436ce0236257dda2059a917edef07d73c4c9db0e8f1707f51bc4235a7"
+        },
+        "focused-2585-copy-final": {
+          "name": "focused-2585-copy-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "copied Jazzy|copied native Terminator",
+            "tests/standard2585-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.17,
+          "log": "tmp/duema-target-10000/focused-2585-copy-final.log",
+          "passed": 4,
+          "logSha256": "df7db4f9272d2cef136650a0a33ab74783165b755b6ee7f4b13b75bfd7c95a3e"
+        }
+      },
+      "totalTestsPassed": 32,
+      "manifest": "tools/support-phase-2585.json",
+      "supported": 11633,
+      "pending": 211,
+      "engineVersion": "0.604.11",
+      "held": [],
+      "nextCandidates": [
+        "dm25rp4-S10",
+        "dmrp21-025",
+        "dm26ex5-S005"
+      ],
+      "verificationScope": "Two full official prints: WaterDarkFire3/5000 AbyssDragon blocker, optional NEO on WaterDarkFire creature with native GNEO allunder departure replacement. Each players end only if cards entered THAT active players grave this turn from any zone, even if those cards left or source entered later, optionaldraw1. Whenever own draw and library<=3, optional chosen gravecard return instead; actual draw event preserved when declined, unavailable empty/lockedgrave/no card, ignored/sealed source, nonchaining with otherdrawreplacement, each card in multidraw individually reevaluated. Reuse existing grave-entry count history and native Terminator draw transaction/AESservice; originalTerminator still only exact lastcard. No ID/saveformat changes.",
+      "registeredCardVerificationPending": [
+        {
+          "id": "dmex16-076",
+          "name": "超神羅ギュンター・ペガサス",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/47923/",
+          "reason": "Existing g25DeployBatch suppresses Smax cleanup until all chosen creatures enter. Bounded diagnostic existing test explicitly confirmed two CRYMAX plus later creature arrive before Smax keep choice, contrary to official immediate interruption. This is not a normative passing regression; K9 uses no batch guard and its immediate interruption passed both seats. Requires separately scoped shared simultaneous-deployment fix; not silently resolved.",
+          "evidence": "tmp/duema-target-10000/diagnostic-2572-legacy-smax.log",
+          "tests": "tests/kenji-interactions.test.mjs:8",
+          "status": "reproduced-existing-rule-discrepancy"
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2585-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2585-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 9.89,
+          "log": "tmp/duema-target-10000/focused-2585-all.log",
+          "reason": "Initial2 testfixture expectations ignored automatic next-turn normaldraw after nonactive optional enddraw. Corrected expected2 handcards and asserted new activeplayer; affected-only rerun passed. Native copy-aware guards retained; final copy rerun passed. No implementation failures remain."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 79,
+      "successfulEffectTestExecutions": 83,
+      "testCountInterpretation": "61 distinct focused and18 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "scope": "61 distinct focused cases both seats. Two full official original/reprint images WaterDarkFire3/5000 AbyssDragon blocker verified. Native optional NEO on each matchingcolor excludesNature, normal summon sick, native GNEO allunder leaves instead of body. Each-turn end checks actual active-player grave-entry ledger across deck/hand/mana/battle/extra, excludes otherplayer/noevent/oldturn/ignoredsource, remembers cards leftgrave and source enteredafterevent, optional0or1. Native optional draw return when library1/2/3; exact chosen owngrave physicalcard, no drawstats or deckmovement, threshold4noteligible but reevaluatesafterfirstnormaldraw, ignored/sealed/unavailablegrave/actualAplu restrictions, declinedlastdrawloses, multidraw percardreturnuntilgraveexhausted, Shako and Babylonia replacements independent/nonchaining. Actual copiedJazzy bothendanddraw eligibility, copiedTerminator still exactly1library. Encrypted replay/online projection physical IDs conserved. Initial2 fixture-only expected hand1 but selecting nonactive end draw also advanced into that players normal turn draw so2; assertion corrected with activeplayer check and affected-only rerun. Final copy rerun after restoring original copy-aware card guards confirmed no extra watchercandidate changes necessary. New shared changes confined to optional parameterized low-deck eligibility and activegrave condition; Terminator original definitions unchanged.",
+        "distinctPassed": 61,
+        "inputs": [
+          {
+            "name": "focused-2585-all",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2585-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 9.89,
+            "log": "tmp/duema-target-10000/focused-2585-all.log",
+            "logSha256": "91a88451ff7c284a5623eb4897d049bc59878bcf93af8109af7527b6b5d66666",
+            "passedCases": [
+              "phase2585 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2585 Jazzy WaterDarkFire3 5000 AbyssDragon blocker normal summon remains sick 0",
+              "phase2585 optional GNEO actual matching color base and all-under leave replacement 0,dm01-083",
+              "phase2585 optional GNEO actual matching color base and all-under leave replacement 0,dm01-097",
+              "phase2585 optional GNEO actual matching color base and all-under leave replacement 0,dm01-054",
+              "phase2585 optional low-library draw return chooses grave card preserves exact top and is not a draw 0,1",
+              "phase2585 optional low-library draw return chooses grave card preserves exact top and is not a draw 0,2",
+              "phase2585 optional low-library draw return chooses grave card preserves exact top and is not a draw 0,3",
+              "phase2585 low-library replacement not available when its actual condition fails 0,four",
+              "phase2585 low-library replacement not available when its actual condition fails 0,empty",
+              "phase2585 low-library replacement not available when its actual condition fails 0,locked",
+              "phase2585 low-library replacement not available when its actual condition fails 0,ignored",
+              "phase2585 low-library replacement not available when its actual condition fails 0,sealed",
+              "phase2585 declining low-library replacement draws normally and last-card decline loses 0",
+              "phase2585 multi-draw individually replaces with two grave cards then normally draws when grave is exhausted 0",
+              "phase2585 threshold reevaluated during draw4 when first normal draw leaves three library cards 0",
+              "phase2585 alternative draw replacements coexist and do not chain 0",
+              "phase2585 Jazzy can replace final draw instead of actual Shako victory 0",
+              "phase2585 each-player end condition tests that turn owners grave history only 0,other",
+              "phase2585 each-player end condition tests that turn owners grave history only 0,none",
+              "phase2585 grave condition remembers cards that left grave and source can enter after original event 0",
+              "phase2585 own end optional draw may be declined and old-turn grave entries do not trigger 0",
+              "phase2585 ability ignored end source does not draw despite earlier active grave entry 0",
+              "phase2585 copied Jazzy uses effective end ability and native draw replacement together 0",
+              "phase2585 copied native Terminator keeps its original exact-last-card condition 0",
+              "phase2585 native online low-library replacement replay preserves both players projected legal choices 0",
+              "phase2585 Jazzy WaterDarkFire3 5000 AbyssDragon blocker normal summon remains sick 1",
+              "phase2585 optional GNEO actual matching color base and all-under leave replacement 1,dm01-083",
+              "phase2585 optional GNEO actual matching color base and all-under leave replacement 1,dm01-097",
+              "phase2585 optional GNEO actual matching color base and all-under leave replacement 1,dm01-054",
+              "phase2585 optional low-library draw return chooses grave card preserves exact top and is not a draw 1,1",
+              "phase2585 optional low-library draw return chooses grave card preserves exact top and is not a draw 1,2",
+              "phase2585 optional low-library draw return chooses grave card preserves exact top and is not a draw 1,3",
+              "phase2585 low-library replacement not available when its actual condition fails 1,four",
+              "phase2585 low-library replacement not available when its actual condition fails 1,empty",
+              "phase2585 low-library replacement not available when its actual condition fails 1,locked",
+              "phase2585 low-library replacement not available when its actual condition fails 1,ignored",
+              "phase2585 low-library replacement not available when its actual condition fails 1,sealed",
+              "phase2585 declining low-library replacement draws normally and last-card decline loses 1",
+              "phase2585 multi-draw individually replaces with two grave cards then normally draws when grave is exhausted 1",
+              "phase2585 threshold reevaluated during draw4 when first normal draw leaves three library cards 1",
+              "phase2585 alternative draw replacements coexist and do not chain 1",
+              "phase2585 Jazzy can replace final draw instead of actual Shako victory 1",
+              "phase2585 each-player end condition tests that turn owners grave history only 1,other",
+              "phase2585 each-player end condition tests that turn owners grave history only 1,none",
+              "phase2585 grave condition remembers cards that left grave and source can enter after original event 1",
+              "phase2585 own end optional draw may be declined and old-turn grave entries do not trigger 1",
+              "phase2585 ability ignored end source does not draw despite earlier active grave entry 1",
+              "phase2585 copied Jazzy uses effective end ability and native draw replacement together 1",
+              "phase2585 copied native Terminator keeps its original exact-last-card condition 1",
+              "phase2585 native online low-library replacement replay preserves both players projected legal choices 1"
+            ],
+            "failedCases": [
+              "phase2585 each-player end condition tests that turn owners grave history only 0,active",
+              "phase2585 each-player end condition tests that turn owners grave history only 1,active"
+            ]
+          },
+          {
+            "name": "focused-2585-end-fixtures",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "each-player end condition tests that turn owners grave history only [01],active",
+              "tests/standard2585-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.04,
+            "log": "tmp/duema-target-10000/focused-2585-end-fixtures.log",
+            "logSha256": "c900328436ce0236257dda2059a917edef07d73c4c9db0e8f1707f51bc4235a7",
+            "passedCases": [
+              "phase2585 each-player end condition tests that turn owners grave history only 0,active",
+              "phase2585 each-player end condition tests that turn owners grave history only 1,active"
+            ],
+            "failedCases": []
+          },
+          {
+            "name": "focused-2585-origins",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "current-player grave end observes",
+              "tests/standard2585-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.871,
+            "log": "tmp/duema-target-10000/focused-2585-origins.log",
+            "logSha256": "fdb6ac20357c09e6d1255853f009e735c9f4e2057a6aabb632ae57c65fcab135",
+            "passedCases": [
+              "phase2585 current-player grave end observes actual move from 0,hand",
+              "phase2585 current-player grave end observes actual move from 0,mana",
+              "phase2585 current-player grave end observes actual move from 0,battle",
+              "phase2585 current-player grave end observes actual move from 0,extra",
+              "phase2585 current-player grave end observes actual move from 1,hand",
+              "phase2585 current-player grave end observes actual move from 1,mana",
+              "phase2585 current-player grave end observes actual move from 1,battle",
+              "phase2585 current-player grave end observes actual move from 1,extra"
+            ],
+            "failedCases": []
+          },
+          {
+            "name": "focused-2585-copy-final",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern",
+              "copied Jazzy|copied native Terminator",
+              "tests/standard2585-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.17,
+            "log": "tmp/duema-target-10000/focused-2585-copy-final.log",
+            "logSha256": "df7db4f9272d2cef136650a0a33ab74783165b755b6ee7f4b13b75bfd7c95a3e",
+            "passedCases": [
+              "phase2585 copied Jazzy uses effective end ability and native draw replacement together 0",
+              "phase2585 copied native Terminator keeps its original exact-last-card condition 0",
+              "phase2585 copied Jazzy uses effective end ability and native draw replacement together 1",
+              "phase2585 copied native Terminator keeps its original exact-last-card condition 1"
+            ],
+            "failedCases": []
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2585 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2585 Jazzy WaterDarkFire3 5000 AbyssDragon blocker normal summon remains sick 0",
+            "passed": true
+          },
+          {
+            "name": "phase2585 optional GNEO actual matching color base and all-under leave replacement 0,dm01-083",
+            "passed": true
+          },
+          {
+            "name": "phase2585 optional GNEO actual matching color base and all-under leave replacement 0,dm01-097",
+            "passed": true
+          },
+          {
+            "name": "phase2585 optional GNEO actual matching color base and all-under leave replacement 0,dm01-054",
+            "passed": true
+          },
+          {
+            "name": "phase2585 optional low-library draw return chooses grave card preserves exact top and is not a draw 0,1",
+            "passed": true
+          },
+          {
+            "name": "phase2585 optional low-library draw return chooses grave card preserves exact top and is not a draw 0,2",
+            "passed": true
+          },
+          {
+            "name": "phase2585 optional low-library draw return chooses grave card preserves exact top and is not a draw 0,3",
+            "passed": true
+          },
+          {
+            "name": "phase2585 low-library replacement not available when its actual condition fails 0,four",
+            "passed": true
+          },
+          {
+            "name": "phase2585 low-library replacement not available when its actual condition fails 0,empty",
+            "passed": true
+          },
+          {
+            "name": "phase2585 low-library replacement not available when its actual condition fails 0,locked",
+            "passed": true
+          },
+          {
+            "name": "phase2585 low-library replacement not available when its actual condition fails 0,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2585 low-library replacement not available when its actual condition fails 0,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2585 declining low-library replacement draws normally and last-card decline loses 0",
+            "passed": true
+          },
+          {
+            "name": "phase2585 multi-draw individually replaces with two grave cards then normally draws when grave is exhausted 0",
+            "passed": true
+          },
+          {
+            "name": "phase2585 threshold reevaluated during draw4 when first normal draw leaves three library cards 0",
+            "passed": true
+          },
+          {
+            "name": "phase2585 alternative draw replacements coexist and do not chain 0",
+            "passed": true
+          },
+          {
+            "name": "phase2585 Jazzy can replace final draw instead of actual Shako victory 0",
+            "passed": true
+          },
+          {
+            "name": "phase2585 each-player end condition tests that turn owners grave history only 0,active",
+            "passed": true
+          },
+          {
+            "name": "phase2585 each-player end condition tests that turn owners grave history only 0,other",
+            "passed": true
+          },
+          {
+            "name": "phase2585 each-player end condition tests that turn owners grave history only 0,none",
+            "passed": true
+          },
+          {
+            "name": "phase2585 grave condition remembers cards that left grave and source can enter after original event 0",
+            "passed": true
+          },
+          {
+            "name": "phase2585 own end optional draw may be declined and old-turn grave entries do not trigger 0",
+            "passed": true
+          },
+          {
+            "name": "phase2585 ability ignored end source does not draw despite earlier active grave entry 0",
+            "passed": true
+          },
+          {
+            "name": "phase2585 copied Jazzy uses effective end ability and native draw replacement together 0",
+            "passed": true
+          },
+          {
+            "name": "phase2585 copied native Terminator keeps its original exact-last-card condition 0",
+            "passed": true
+          },
+          {
+            "name": "phase2585 native online low-library replacement replay preserves both players projected legal choices 0",
+            "passed": true
+          },
+          {
+            "name": "phase2585 Jazzy WaterDarkFire3 5000 AbyssDragon blocker normal summon remains sick 1",
+            "passed": true
+          },
+          {
+            "name": "phase2585 optional GNEO actual matching color base and all-under leave replacement 1,dm01-083",
+            "passed": true
+          },
+          {
+            "name": "phase2585 optional GNEO actual matching color base and all-under leave replacement 1,dm01-097",
+            "passed": true
+          },
+          {
+            "name": "phase2585 optional GNEO actual matching color base and all-under leave replacement 1,dm01-054",
+            "passed": true
+          },
+          {
+            "name": "phase2585 optional low-library draw return chooses grave card preserves exact top and is not a draw 1,1",
+            "passed": true
+          },
+          {
+            "name": "phase2585 optional low-library draw return chooses grave card preserves exact top and is not a draw 1,2",
+            "passed": true
+          },
+          {
+            "name": "phase2585 optional low-library draw return chooses grave card preserves exact top and is not a draw 1,3",
+            "passed": true
+          },
+          {
+            "name": "phase2585 low-library replacement not available when its actual condition fails 1,four",
+            "passed": true
+          },
+          {
+            "name": "phase2585 low-library replacement not available when its actual condition fails 1,empty",
+            "passed": true
+          },
+          {
+            "name": "phase2585 low-library replacement not available when its actual condition fails 1,locked",
+            "passed": true
+          },
+          {
+            "name": "phase2585 low-library replacement not available when its actual condition fails 1,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2585 low-library replacement not available when its actual condition fails 1,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2585 declining low-library replacement draws normally and last-card decline loses 1",
+            "passed": true
+          },
+          {
+            "name": "phase2585 multi-draw individually replaces with two grave cards then normally draws when grave is exhausted 1",
+            "passed": true
+          },
+          {
+            "name": "phase2585 threshold reevaluated during draw4 when first normal draw leaves three library cards 1",
+            "passed": true
+          },
+          {
+            "name": "phase2585 alternative draw replacements coexist and do not chain 1",
+            "passed": true
+          },
+          {
+            "name": "phase2585 Jazzy can replace final draw instead of actual Shako victory 1",
+            "passed": true
+          },
+          {
+            "name": "phase2585 each-player end condition tests that turn owners grave history only 1,active",
+            "passed": true
+          },
+          {
+            "name": "phase2585 each-player end condition tests that turn owners grave history only 1,other",
+            "passed": true
+          },
+          {
+            "name": "phase2585 each-player end condition tests that turn owners grave history only 1,none",
+            "passed": true
+          },
+          {
+            "name": "phase2585 grave condition remembers cards that left grave and source can enter after original event 1",
+            "passed": true
+          },
+          {
+            "name": "phase2585 own end optional draw may be declined and old-turn grave entries do not trigger 1",
+            "passed": true
+          },
+          {
+            "name": "phase2585 ability ignored end source does not draw despite earlier active grave entry 1",
+            "passed": true
+          },
+          {
+            "name": "phase2585 copied Jazzy uses effective end ability and native draw replacement together 1",
+            "passed": true
+          },
+          {
+            "name": "phase2585 copied native Terminator keeps its original exact-last-card condition 1",
+            "passed": true
+          },
+          {
+            "name": "phase2585 native online low-library replacement replay preserves both players projected legal choices 1",
+            "passed": true
+          },
+          {
+            "name": "phase2585 current-player grave end observes actual move from 0,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2585 current-player grave end observes actual move from 0,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2585 current-player grave end observes actual move from 0,battle",
+            "passed": true
+          },
+          {
+            "name": "phase2585 current-player grave end observes actual move from 0,extra",
+            "passed": true
+          },
+          {
+            "name": "phase2585 current-player grave end observes actual move from 1,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2585 current-player grave end observes actual move from 1,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2585 current-player grave end observes actual move from 1,battle",
+            "passed": true
+          },
+          {
+            "name": "phase2585 current-player grave end observes actual move from 1,extra",
+            "passed": true
+          }
+        ],
+        "testSourceSha256": "5c8cc9a637b1d394a5d6e81c8135fd4148b7643bf2fc32e0e0dac09e788c0662"
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2584,
-    "nextPhase": 2585,
+    "lastVerifiedPhase": 2585,
+    "nextPhase": 2586,
     "workInProgress": null,
     "nextCandidates": [
       "dm25rp4-S10",
@@ -788655,12 +789262,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2584,
-      "baseline": "2a79b932a0fa1e810cb26d85ad1ad0f77da7e914",
-      "supportedNames": 11632,
-      "artifact": "tools/target10000-registration-checkpoint-2584.json",
-      "checkedAt": "2026-12-04T05:08:58.673Z",
-      "localCommit": "b0d562caa99e1a70d1d4f0501191505d208229db"
+      "phase": 2585,
+      "baseline": "8b801e6fac1c82cee1d165824415c1a6fdc183de",
+      "supportedNames": 11633,
+      "artifact": "tools/target10000-registration-checkpoint-2585.json",
+      "checkedAt": "2026-12-04T05:16:25.514Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -791779,8 +792385,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11632,
-      "remaining": 217,
+      "currentNames": 11633,
+      "remaining": 216,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -791789,19 +792395,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2584,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2584.json",
+      "lastPhase": 2585,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2585.json",
       "nextCandidates": [
         "dm25rp4-S10",
         "dmrp21-025",
         "dm26ex5-S005"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "b0d562caa99e1a70d1d4f0501191505d208229db",
-      "lastVerifiedCommit": "b0d562caa99e1a70d1d4f0501191505d208229db",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11632 plus known pending 212 = catalogue 11844. Target11849 still needs 5 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11633 plus known pending 211 = catalogue 11844. Target11849 still needs 5 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11844,
       "additionalDistinctDiscoveryNeeded": 5,
@@ -791812,8 +792418,8 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 5,
-      "addedNames": 156,
-      "knownPendingNames": 212,
+      "addedNames": 157,
+      "knownPendingNames": 211,
       "additionalDistinctDiscoveriesRequired": 5,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07"
     },
@@ -824177,7 +824783,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2584,
+      "phase": 2585,
       "registeredCardVerificationPending": [
         {
           "id": "dmex16-076",
@@ -824725,8 +825331,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11632,
-      "remaining": 217,
+      "currentNames": 11633,
+      "remaining": 216,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -824735,19 +825341,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2584,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2584.json",
+      "lastPhase": 2585,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2585.json",
       "nextCandidates": [
         "dm25rp4-S10",
         "dmrp21-025",
         "dm26ex5-S005"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "b0d562caa99e1a70d1d4f0501191505d208229db",
-      "lastVerifiedCommit": "b0d562caa99e1a70d1d4f0501191505d208229db",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11632 plus known pending 212 = catalogue 11844. Target11849 still needs 5 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11633 plus known pending 211 = catalogue 11844. Target11849 still needs 5 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11844,
       "additionalDistinctDiscoveryNeeded": 5,
@@ -824758,8 +825364,8 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 5,
-      "addedNames": 277,
-      "knownPendingNames": 212,
+      "addedNames": 278,
+      "knownPendingNames": 211,
       "additionalDistinctDiscoveriesRequired": 5
     },
     "researchContinuation": {
@@ -877404,10 +878010,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2584,
+    "phase": 2585,
     "threshold": 11849,
-    "supportedNames": 11632,
-    "pendingNames": 212,
+    "supportedNames": 11633,
+    "pendingNames": 211,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -877416,7 +878022,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2584.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2585.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

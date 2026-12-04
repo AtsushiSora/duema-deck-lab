@@ -394046,23 +394046,67 @@
       },
       "supportBatch": "phase-2584",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp3-004",
+      "name": "邪幽 ジャジーガイスト",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 5000,
+      "race": "アビスドラゴン",
+      "text": "G-NEO進化：水、闇、または火のクリーチャー１体の上に置いてもよい。（カードが下にあれば、NEO進化クリーチャーとして扱い、離れる時、かわりに下のカードすべてが離れる）\nブロッカー ブロッカー\n各プレイヤーのターンの終わりに、そのターン、カードがどこからでもそのプレイヤーの墓地に置かれていれば、自分はカードを１枚引いてもよい。\n自分がカードを引く時、自分の山札が３枚以下なら、かわりにカードを１枚、自分の墓地から手札に戻してもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp3-004",
+      "limit": 4,
+      "neoEvolution": {
+        "any": [
+          {
+            "civilization": "水"
+          },
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "gNeo": true,
+      "blocker": true,
+      "g1037ConditionalAnyEnd": {
+        "filter": {
+          "g2585ActiveGrave": true
+        },
+        "defs": [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      },
+      "g1826LastDrawReturn": true,
+      "g2585DrawMax": 3,
+      "supportBatch": "phase-2585",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2584,
-    "checkedAt": "2026-12-04T05:03:32.648Z",
-    "baseCount": 11630,
-    "newEffectCards": 2,
+    "phase": 2585,
+    "checkedAt": "2026-12-04T05:10:56.755Z",
+    "baseCount": 11632,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11632,
+    "totalCount": 11633,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/46618/",
-      "https://dm.takaratomy.co.jp/rule/qa/45145/",
-      "https://dm.takaratomy.co.jp/rule/qa/45144/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
-      "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
+      "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -435808,6 +435852,23 @@
         "totalCount": 11630,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2584,
+        "checkedAt": "2026-12-04T05:03:32.648Z",
+        "baseCount": 11630,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11632,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/46618/",
+          "https://dm.takaratomy.co.jp/rule/qa/45145/",
+          "https://dm.takaratomy.co.jp/rule/qa/45144/"
         ],
         "next": [
           "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
