@@ -1,0 +1,155 @@
+{
+  "phase": 2039,
+  "checkedAt": "2026-11-29T04:24:03.084Z",
+  "baseline": "8bbb237d54a74a3b13f3f150a0ce4d02f5e202bf",
+  "baseCount": 10366,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/39393/"
+  ],
+  "cards": [
+    {
+      "id": "dmex14-s03",
+      "name": "超救命主 タイヨー",
+      "canonicalId": "dmex14-s03",
+      "printId": "dmex14-s03",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex14-s03",
+      "faces": [
+        {
+          "name": "超救命主 タイヨー",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/火",
+          "civilizations": [
+            "光",
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "マジボンバー ５（このクリーチャーが攻撃する時、自分の山札の上から１枚目を見る。その後、コスト５以下のクリーチャーを１体、自分の手札または山札の上から、バトルゾーンに出してもよい）\n自分の手札が２枚以下なら、自分の光または火のクリーチャーすべてに「スピードアタッカー」を与える。\n自分の光または火の、コスト５以下の進化ではないクリーチャーが破壊される時、かわりに表向きにして、新しいシールドとしてシールドゾーンに置く。",
+          "race": "エンジェル・コマンド/チームボンバー/スペシャルズ",
+          "powerText": "5500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g2039Taiyo": true,
+        "g34Attack": [
+          {
+            "op": "Magibomber321",
+            "n": 5
+          }
+        ],
+        "g208Auras": [
+          {
+            "filter": {
+              "colorsAny": [
+                "光",
+                "火"
+              ]
+            },
+            "g557Condition": {
+              "g334ZoneCount": {
+                "zone": "hand",
+                "max": 2
+              }
+            },
+            "grants": {
+              "speedAttacker": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex14-s03.jpg",
+      "imageSha256": "928b3495ef00719ed0b152909ddafe01c8c2729a0e0efe22cc6b296dc565508f",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex14-s03-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmex14-s03"
+        ],
+        "allSearchIds": [
+          "dmex14-s03"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T04:24:03.084Z",
+        "sha256": "362b36717714ea2dbb6d40b0390c15ae9885477453cf0408a200ac99bddf623b",
+        "facesMatched": true,
+        "imageSha256": "928b3495ef00719ed0b152909ddafe01c8c2729a0e0efe22cc6b296dc565508f"
+      }
+    }
+  ],
+  "printAliases": [],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39393/",
+      "sha256": "d3e9db960acb6b0c7c25f0d9e3b5989f2a7140232063294015596b35294aad0f",
+      "checkedAt": "2026-11-29T04:24:03.084Z",
+      "reproduced": true,
+      "tests": "tests/standard2039-effects.test.mjs",
+      "reproduction": "Actual Taiyo paid5 then enemy paid DemonHand chooses it: mandatory native replacement moves Taiyo to own shield face-up, not grave. Actual simultaneous all-creature destruction includes Taiyo and AppoChuris: both shield face-up, Appo death draw never triggers. Both seats and encrypted service/restore.",
+      "result": "Actual Taiyo paid5 then enemy paid DemonHand chooses it: mandatory native replacement moves Taiyo to own shield face-up, not grave. Actual simultaneous all-creature destruction includes Taiyo and AppoChuris: both shield face-up, Appo death draw never triggers. Both seats and encrypted service/restore."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmrp14-km1",
+      "name": "爆龍皇 ダイナボルト",
+      "reason": "All2 exact official print texts/basic/QA42408 downloaded, images not visually reviewed yet. Needs W-Magibomber top2/private hand+top choose0..2 simultaneous entry, ordered top leftovers, EXLife look reservations and literal second-attack Molt/Gaiheart absence at attack trigger. Existing single Magibomber would be partial; not registered/count."
+    }
+  ],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-29T04:24:03.084Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmex14-s03": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dmex14-s03",
+      "searchSha256": "1394e01ee52d9111b6137d235004b79a5052ae64b8bc3bae8de37bb49a83a7ea",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dmex14-s03"
+      ],
+      "exactPrints": [
+        "dmex14-s03"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Full sole image/all official text/basic/limits and no exact reprints verified. Taiyo printedLF5/5500 non-evolution; native Magibomber5 reads exactly private top1, may deploy eligible hand or reserved top without payment, keeps unchosen top and existing EXLife reservation behavior. Native g208 conditional aura grants all own Light/Fire creatures including self speed only hand<=2, updates dynamically. New narrowly scoped mandatory native destruction-to-face-up-shield replacement applies all own currentLF non-evolution cost<=5 including self, based on external source so ignored recipient still protected but ignored source not. Native move batch preflight preserves same simultaneous-source/ally replacement, no death triggers, no ShieldGo wrong grave restriction; noneligible Water/Dark/evolution/>5 excluded. Both seats, full paid5/manual mana/speed attack/hand Magibomber/paid enemy DemonHand self face-up shielding through two encrypted schema1 service paths, physical UIDs and restore.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/39393/",
+        "reproduction": "Actual Taiyo paid5 then enemy paid DemonHand chooses it: mandatory native replacement moves Taiyo to own shield face-up, not grave. Actual simultaneous all-creature destruction includes Taiyo and AppoChuris: both shield face-up, Appo death draw never triggers. Both seats and encrypted service/restore."
+      }
+    ],
+    "held": [
+      {
+        "id": "dmrp14-km1",
+        "name": "爆龍皇 ダイナボルト",
+        "reason": "All2 exact official print texts/basic/QA42408 downloaded, images not visually reviewed yet. Needs W-Magibomber top2/private hand+top choose0..2 simultaneous entry, ordered top leftovers, EXLife look reservations and literal second-attack Molt/Gaiheart absence at attack trigger. Existing single Magibomber would be partial; not registered/count."
+      }
+    ],
+    "nextCandidates": [
+      "dmrp14-km1",
+      "dmex18-051",
+      "dmrp19-008",
+      "dmrp19-009"
+    ],
+    "resolvedAttempts": "All23 initial focused tests passed; final25 includes two full encrypted service paths. Related harness initially named standard321 rather than actual requested321; path assertion stopped harness generation and subsequent wrapper logged missing harness without running tests. Corrected actual path after file inventory, then ran final related group. No full suite or historical interrupted groups rerun and no older pending cleared."
+  }
+}

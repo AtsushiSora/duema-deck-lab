@@ -1,0 +1,186 @@
+{
+  "phase": 2080,
+  "checkedAt": "2026-11-29T11:16:19.162Z",
+  "baseline": "a218ead24d74bc7392fbb3d6d99d872b9c4e012a",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10456,
+  "currentNames": 10460,
+  "remainingNames": 395,
+  "added": [
+    {
+      "id": "dmd28-007",
+      "name": "革命聖龍 ローゼンスター"
+    },
+    {
+      "id": "dmx20-001",
+      "name": "聖霊龍王 スタルリード"
+    },
+    {
+      "id": "dmrp13-km2",
+      "name": "鬼ヶ覇王 ジャオウガ"
+    },
+    {
+      "id": "dm22ex2-003",
+      "name": "超神龍ダーク・オブ・ザ・ルナー"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2080,
+    "baseline": "a218ead24d74bc7392fbb3d6d99d872b9c4e012a",
+    "originalDefinitionsUnchanged": 10456,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10460,
+    "uniqueIds": 10460,
+    "added": 4,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10456,
+    "existingImageReferenceRowsUnchanged": 13438,
+    "officialPrintsReviewed": 9,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2080": {
+      "name": "official-2080",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2080.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.773,
+      "log": "tmp/duema-target-10000/official-2080.log",
+      "passed": 0,
+      "logSha256": "2adf640a74028d788134296807f432536b3516581669312ce410a0d31ca81425"
+    },
+    "focused-2080-final": {
+      "name": "focused-2080-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2080-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.504,
+      "log": "tmp/duema-target-10000/focused-2080-final.log",
+      "passed": 61,
+      "logSha256": "b0ac00f1c0a6195b0198ae01e63f193072d79c437b28f1e5d37ab1afe8850f7e"
+    },
+    "related-2080": {
+      "name": "related-2080",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related2080.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 9.013,
+      "log": "tmp/duema-target-10000/related-2080.log",
+      "passed": 293,
+      "logSha256": "ac9fbbbb1cadd38ccb0f05c802aefe87d849c4c62e9ead46c4574dfde4e91829"
+    },
+    "check-2080": {
+      "name": "check-2080",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.357,
+      "log": "tmp/duema-target-10000/check-2080.log",
+      "passed": 0,
+      "logSha256": "e45a8697e7973c215efbf2df054361f16d14bf9293513dbdcc7e25e6441085cc"
+    },
+    "audit-2080": {
+      "name": "audit-2080",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 6.437,
+      "log": "tmp/duema-target-10000/audit-2080.log",
+      "passed": 0,
+      "logSha256": "5778930f3518b7aae275dfadb42fce85fec577718bc4e85bad1dada32d138f04"
+    },
+    "invariants-2080": {
+      "name": "invariants-2080",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2080"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.052,
+      "log": "tmp/duema-target-10000/invariants-2080.log",
+      "passed": 0,
+      "logSha256": "792f92903b6470dba8c8bb703e5c69c0418c7d7a503f6b66a31a84f553d29c0e"
+    },
+    "related-online-2080": {
+      "name": "related-online-2080",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.19,
+      "log": "tmp/duema-target-10000/related-online-2080.log",
+      "passed": 6,
+      "logSha256": "9d18ef260d15e563c3cfff4ccb630c443f67963565153b23778f4a36366303ce"
+    }
+  },
+  "totalTestsPassed": 360,
+  "manifest": "tools/support-phase-2080.json",
+  "supported": 10460,
+  "pending": 1389,
+  "engineVersion": "0.602.604",
+  "held": [],
+  "nextCandidates": [
+    "promoy5-036",
+    "dmrp10-027",
+    "dmrp11-s05",
+    "dmex01-027"
+  ],
+  "verificationScope": "Four distinct full names, all nine exact official images reviewed (Rozen1/Starlead1/Jaouga4/Lunar3), full print text/basic metadata/restrictions matched. Rozen Light7/12500 evolution Light/T3: only OTHER own Light Dragons get blocker, and at current own<=2 shield groups native g577Stay replacement anyPower; self/nonLight/nonDragon/enemy excluded, source ignored removes aura, replacement cannot chain with BigAnswer. StarleadLight6/8500 evolution/W2 mandatory enemy tap CIP and attack, current Revolution2 enemy-start untap cap1. Extend native1986 exact refs/start selection with parameterized limit, retain old GRcap2, stricter1 when both; mana/noncreatures unaffected, own start uncapped, encrypted AES choice/schema1. JaougaDarkFire10/17000 OniTime mandatory discount5 at combined<=6 shields, SA/T3/CIP destroy ALL both sides including self; static hard cannot-leave applies only when summonedTurn=current, remains effective after already-replaced BigAnswer, expires next turn and disappears if abilities ignored. NonSummon actual Put destroys Jaouga itself. Actual InfernoSign cannot choose printed10, actual Rabilipito sees10 despite payment5. LunarDark6/11000 GraveEvolutionV exactly2 Dark creatures (not dark spell or Nature), W2, mandatory top6 mill. Each own Dragon attack including self grants optional lower-cost Dark creature grave PUT. Extend native AttackGraveDeploy1652 with optional filter/title, preserve default existing behavior and existing current attacker cost/LKI capture. Full both-seat tests, original IDs/physical UID conservation/save schema1 preserved. No new registered pending, older pending retained.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2080",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2080-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 5.443,
+      "log": "tmp/duema-target-10000/focused-2080.log",
+      "reason": "Initial2 fixture failures used g35Ignored tied to the old turn, which correctly expires before next-turn untapping. Replaced with actual persistent name-ignore provider dmrp04m-s01 using current Starlead name, as existing1986 fixture. No runtime correction needed for these failures; all61 focused final passed."
+    }
+  ],
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+  "verifiedCodeCommit": "726c2a9d22eeb673a9db4c65d2fb2f93630b36b5"
+}

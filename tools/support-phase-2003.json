@@ -1,0 +1,277 @@
+{
+  "phase": 2003,
+  "checkedAt": "2026-11-28T22:36:53.123Z",
+  "baseline": "523f3c63bf8e0067193e23a51ded45389ec14c63",
+  "baseCount": 10284,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/43250/"
+  ],
+  "cards": [
+    {
+      "id": "dm23sp1-003",
+      "name": "ソファ＝ソフティソニア / 「どんな夢がお望みだ？」",
+      "canonicalId": "dm23sp1-003",
+      "printId": "dm23sp1-003",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23sp1-003",
+      "faces": [
+        {
+          "name": "ソファ＝ソフティソニア",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "アビスラッシュ\nブロッカー ブロッカー\nT・ブレイカー\nこのクリーチャーがタップした時、自分の山札の上から２枚を墓地に置く。その２枚のコストの合計よりコストが少なくなるように、相手のクリーチャーを２体まで選び、破壊する。",
+          "race": "アビスロイヤル",
+          "powerText": "14000",
+          "missingFields": []
+        },
+        {
+          "name": "「どんな夢がお望みだ？」",
+          "typeText": "呪文",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "アビス・クリーチャーを２体まで、自分の墓地から手札に戻す。",
+          "race": "アビスへの誘い",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "abyssRush": true,
+        "blocker": true,
+        "breaker": 3,
+        "g188Tapped": [
+          {
+            "op": "SofaMill2003"
+          }
+        ],
+        "spellFace": {
+          "type": "spell",
+          "name": "「どんな夢がお望みだ？」",
+          "civ": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 4,
+          "race": "アビスへの誘い",
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "Select",
+              "origin": "grave",
+              "to": "hand",
+              "n": 2,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "race": "アビス"
+              }
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23sp1-003a.jpg",
+      "imageSha256": "c5760ad19ad72070f2027a5d61dbf14d91fcf4e2b0a9f0d0744f08377d6c1ec2",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23sp1-003-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm23sp1-003"
+        ],
+        "allSearchIds": [
+          "dm23sp1-003"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T22:36:53.123Z",
+        "sha256": "4ac317deb736638e518c755864d655b08cbc31de797c7a3d0345d5c1087fcc75",
+        "facesMatched": true,
+        "imageSha256": "c5760ad19ad72070f2027a5d61dbf14d91fcf4e2b0a9f0d0744f08377d6c1ec2"
+      }
+    },
+    {
+      "id": "dmex08-266",
+      "name": "天井院さま / 床弾坊",
+      "canonicalId": "dmex08-266",
+      "printId": "dmex08-266",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-266",
+      "faces": [
+        {
+          "name": "天井院さま",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 10,
+          "costText": "10",
+          "abilityText": "S・トリガー S・トリガー\nこのクリーチャーが破壊される時、墓地に置くかわりに、表向きのまま新しいシールドとして自分のシールドゾーンに置く。\n自分のシールドゾーンに表向きのカードがあれば、このクリーチャーに「ブロッカー」を与える。",
+          "race": "ヒューマノイド",
+          "powerText": "1000",
+          "missingFields": []
+        },
+        {
+          "name": "床弾坊",
+          "typeText": "呪文",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "相手の墓地にあるカードの枚数以下のコストを持つ、相手のクリーチャーを１体、破壊する。その後、相手は自身の墓地を山札に加えてシャッフルする。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "g842DestroyShield": true,
+        "g1911FaceUpDestroyShield": true,
+        "g260Self": {
+          "filter": {
+            "g757FaceUpShield": true
+          },
+          "grants": {
+            "blocker": true
+          }
+        },
+        "spellFace": {
+          "type": "spell",
+          "name": "床弾坊",
+          "civ": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 3,
+          "race": "",
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "Yukadan2003"
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-266a.jpg",
+      "imageSha256": "9503fcc3b1b8d5ea1988f6072142ff2fb86f0db298e69f3a3265ec8d01341345",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex08-266-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmex08-266"
+        ],
+        "allSearchIds": [
+          "dmex08-266"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T22:36:53.123Z",
+        "sha256": "f428df7c44b7c7eca5fe9cac4d395f7ee62d73e535248e47a427de66d35dfdbd",
+        "facesMatched": true,
+        "imageSha256": "9503fcc3b1b8d5ea1988f6072142ff2fb86f0db298e69f3a3265ec8d01341345"
+      }
+    }
+  ],
+  "printAliases": [],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43250/",
+      "sha256": "184ac9b4097167ac72cdc2a642de7b0088b1f225410c6f175eb6f7e098338a45",
+      "checkedAt": "2026-11-28T22:36:53.123Z",
+      "reproduced": true,
+      "tests": "tests/standard2003-effects.test.mjs",
+      "reproduction": "Both seats actually tap Sofa over two real DoorNokka Twinpacts (dm23sp1-008, cost7/2). The two simultaneously milled physical cards offer exactly total costs4,9,14, never18 or11 from adding both faces. All three choices are exercised against actual creatures; strict total budget and maximum two selections are enforced across encrypted restoration.",
+      "result": "Both seats actually tap Sofa over two real DoorNokka Twinpacts (dm23sp1-008, cost7/2). The two simultaneously milled physical cards offer exactly total costs4,9,14, never18 or11 from adding both faces. All three choices are exercised against actual creatures; strict total budget and maximum two selections are enforced across encrypted restoration."
+    }
+  ],
+  "held": [
+    {
+      "id": "dm23bd7-004",
+      "name": "衒影の精霊 リアリテル / 「この記憶もロック完了だね」",
+      "reason": "Full official front/back, original and promoy23-062 images reviewed and QA44374 checked. Back grants protection both to creatures already present and to player selection by a chosen spell civilization. Existing engine creature-only untargetability does not cover all explicit player-choice effects, so require a shared player-target protection implementation and complete routing inventory before registration. Do not count a front/creature-only partial implementation. No card definition added.",
+      "research": "tmp/duema-target-10000/research-dm23bd7-004.json",
+      "imageReviewed": true
+    }
+  ],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-28T22:36:53.123Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm23sp1-003": 4,
+      "dmex08-266": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dm23sp1-003",
+      "searchSha256": "17b139e45a351c4e7b174cc798fdc3614ab497b8905e7e9f7f4830912a196b7c",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dm23sp1-003"
+      ],
+      "exactPrints": [
+        "dm23sp1-003"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmex08-266",
+      "searchSha256": "bbf6de5170e369a3661a48c5671f2b8ea691653bd1b6bf275313db078ba89b7a",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dmex08-266"
+      ],
+      "exactPrints": [
+        "dmex08-266"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Two complete Twinpacts, exact official original images visually reviewed. Sofa paid8 blocker/T3 and actual AbyssRush grave summon at full cost, player attack permission and native end-bottom; each tap mills2 simultaneously and permits up to2 enemy destructions with strictly lower total cost, choosing one face cost per milled Twin. Actual blocktap, spelltap, repeat taps, equality, infinity, Kikuchi shuffle replacement, ignored source and empty library covered. BackDark4 optionally recovers up to2 actual Abyss creatures and obeys Apul. Tenjoin paid10/ST, mandatory destruction replacement into a new faceup own shield; conditional blocker continuously checks all physical shield cards including a buried faceup card. Non-destruction bounce and ignored abilities do not replace. Fire3 Yukadan snapshots enemy grave count for mandatory eligible target then shuffles the entire enemy grave, including that destroyed target, even if no eligible target exists; Apul prevents grave move. Four encrypted-service creature cases and saved choices preserve physical UIDs/schema1.43 focused and173 related regressions pass.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/43250/",
+        "reproduction": "Both seats actually tap Sofa over two real DoorNokka Twinpacts (dm23sp1-008, cost7/2). The two simultaneously milled physical cards offer exactly total costs4,9,14, never18 or11 from adding both faces. All three choices are exercised against actual creatures; strict total budget and maximum two selections are enforced across encrypted restoration."
+      }
+    ],
+    "held": [
+      {
+        "id": "dm23bd7-004",
+        "name": "衒影の精霊 リアリテル / 「この記憶もロック完了だね」",
+        "reason": "Full official front/back, original and promoy23-062 images reviewed and QA44374 checked. Back grants protection both to creatures already present and to player selection by a chosen spell civilization. Existing engine creature-only untargetability does not cover all explicit player-choice effects, so require a shared player-target protection implementation and complete routing inventory before registration. Do not count a front/creature-only partial implementation. No card definition added.",
+        "research": "tmp/duema-target-10000/research-dm23bd7-004.json",
+        "imageReviewed": true
+      }
+    ],
+    "nextCandidates": [
+      "dmx17-006",
+      "dm22ex1-103",
+      "dmx11-024"
+    ],
+    "resolvedAttempts": "First tests exposed incorrect use of GraveShuffle545 owner:'opponent' (native g22Shuffle actually asks which grave unless owner:'self'). Replaced with a forced native task for the enemy owner, and verified target absence and Apul. Corrected fixtures to actual AbyssRush manaPermit and actual shieldStack representation. Final43 pass. Native strict summed cost uses existing g409Budget and shared mill replacements; no older pending cleared."
+  }
+}

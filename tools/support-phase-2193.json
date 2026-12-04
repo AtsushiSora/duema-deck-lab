@@ -1,0 +1,675 @@
+{
+  "phase": 2193,
+  "baseline": "e3adf7e42865ad3ed484a4f3e10b4881e50781d9",
+  "checkedAt": "2026-11-30T16:48:37.562Z",
+  "baseCount": 10771,
+  "target": 10855,
+  "description": "Stroganoff Oracle destruction hand replacement; Garamuta both-player turn STrigger ban; Viola all nonEvolution Dragon destruction shields including self; NeoMebius shield-return attack and first tap",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36912/",
+    "https://dm.takaratomy.co.jp/rule/qa/42377/"
+  ],
+  "cards": [
+    {
+      "id": "dmr10-005",
+      "name": "封滅のマントラ ストロガノフ",
+      "canonicalId": "dmr10-005",
+      "printId": "dmr10-005",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr10-005",
+      "faces": [
+        {
+          "name": "封滅のマントラ ストロガノフ",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/闇",
+          "civilizations": [
+            "水",
+            "闇"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nバトルゾーンにある自分のオラクルはすべて「スレイヤー」を得る。（「スレイヤー」を得たクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\n自分のオラクルが破壊される時、墓地に置くかわりに自分の手札に戻す。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+          "race": "オラクル/グランド・デビル/ドラゴン・ゾンビ",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true,
+              "race": "オラクル"
+            },
+            "grants": {
+              "slayer": true
+            }
+          }
+        ],
+        "g390DestroyToHand": {
+          "filter": {
+            "creature": true,
+            "race": "オラクル"
+          }
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr10-005.jpg",
+      "imageSha256": "5eba790372010b69fe60388f62c36798ccd7ff60a3bf39888c3e53cf9f95327b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr10-005-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "a684b26cd2310ac47e09fef01bf2571027f481e18cafb545853131f584800de2",
+        "allSearchIds": [
+          "dmr10-005"
+        ],
+        "allExactPrints": [
+          "dmr10-005"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T16:48:37.562Z",
+        "sha256": "242a5dc3eb6b29d5f23a61e7d4ab8b0894809ce1490704d7d3cd371853e6a055",
+        "facesMatched": true,
+        "imageSha256": "5eba790372010b69fe60388f62c36798ccd7ff60a3bf39888c3e53cf9f95327b"
+      }
+    },
+    {
+      "id": "dm13-s05",
+      "name": "無双恐皇ガラムタ",
+      "canonicalId": "dm13-s05",
+      "printId": "dm13-s05",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm13-s05",
+      "faces": [
+        {
+          "name": "無双恐皇ガラムタ",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/自然",
+          "civilizations": [
+            "闇",
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nシンパシー:デスパペットおよびビーストフォーク(このクリーチャーを召喚する時支払うコストは、バトルゾーンにある自分のデスパペットまたはビーストフォーク１体につき１少なくなる。ただしコストは２より少なくならない)\nこのクリーチャーが攻撃する時、このターンの終わりまで、誰も｢S・トリガー｣を使うことはできない。",
+          "race": "ダークロード/アース・ドラゴン",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g211Sympathy": {
+          "amount": 1,
+          "minimum": 2,
+          "filter": {
+            "creature": true,
+            "raceAny": [
+              "デスパペット",
+              "ビーストフォーク"
+            ]
+          }
+        },
+        "g34Attack": [
+          {
+            "op": "NoTriggers2193"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm13-s05.jpg",
+      "imageSha256": "d153e26d159b40b9da7083e5035148027b4af5cdbb711c7bead71e6c36683d6f",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm13-s05-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "01cbf58b0b87ab2bbb7d4ec13a36021b87b9ba82bdd4bc75d93ac3794e6cf21a",
+        "allSearchIds": [
+          "dm23ex2-ChoG008",
+          "dm13-s05"
+        ],
+        "allExactPrints": [
+          "dm13-s05",
+          "dm23ex2-ChoG008"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T16:48:37.562Z",
+        "sha256": "72c3c54ba39e564f37bd28d17af0ecf59b40963eb22bb516c7e7677ce35699fc",
+        "facesMatched": true,
+        "imageSha256": "d153e26d159b40b9da7083e5035148027b4af5cdbb711c7bead71e6c36683d6f"
+      }
+    },
+    {
+      "id": "dmr08-s02",
+      "name": "真実の王 ヴィオラ・ソナタ",
+      "canonicalId": "dmr08-s02",
+      "printId": "dmr08-s02",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr08-s02",
+      "faces": [
+        {
+          "name": "真実の王 ヴィオラ・ソナタ",
+          "typeText": "クリーチャー",
+          "civilizationText": "ゼロ",
+          "civilizations": [
+            "無色"
+          ],
+          "cost": 9,
+          "costText": "9",
+          "abilityText": "このクリーチャーをバトルゾーンに出した時、相手のクリーチャーを１体、破壊する。その後、進化ではないドラゴンを１体、自分の墓地からバトルゾーンに出してもよい。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\n自分の進化ではないドラゴンが破壊される時、墓地に置くかわりに、新しいシールドとして自分のシールドゾーンに裏向きにして加える。",
+          "race": "キング・コマンド・ドラゴン/アンノウン",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "grave"
+          },
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "race": "ドラゴン",
+              "nonEvolution": true
+            }
+          }
+        ],
+        "g877DestroyToShield": {
+          "creature": true,
+          "race": "ドラゴン",
+          "nonEvolution": true,
+          "g2193IncludeSelf": true
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr08-s02.jpg",
+      "imageSha256": "4434d5600c636a9d665a11a6bb3cec6b57ffe993e2df3280d8dc6535c6c9ecc5",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr08-s02-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "8dbef86968f1125e5f5209b4bb47fd3801d320cba0ce14c16b06c0fde513ade5",
+        "allSearchIds": [
+          "dmx12a-001",
+          "dmx19-s02",
+          "dmr08-s02",
+          "dmex12-s02",
+          "dmx19-s15",
+          "dmr08-s03"
+        ],
+        "allExactPrints": [
+          "dmr08-s02",
+          "dmx19-s02",
+          "dmex12-s02"
+        ],
+        "excluded": [
+          {
+            "id": "dmx12a-001",
+            "name": "真実の王 ヴィヴァルディ"
+          },
+          {
+            "id": "dmx19-s15",
+            "name": "真実の王 ワーグナー"
+          },
+          {
+            "id": "dmr08-s03",
+            "name": "真実の王 ワーグナー"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T16:48:37.562Z",
+        "sha256": "bd732479674c32f84a6d78ee8328f0189f1ee9605a748b3c43ae31b83d42c424",
+        "facesMatched": true,
+        "imageSha256": "4434d5600c636a9d665a11a6bb3cec6b57ffe993e2df3280d8dc6535c6c9ecc5"
+      }
+    },
+    {
+      "id": "dm25bd1-008",
+      "name": "ボルシャック・ネオメビウス",
+      "canonicalId": "dm25bd1-008",
+      "printId": "dm25bd1-008",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25bd1-008",
+      "faces": [
+        {
+          "name": "ボルシャック・ネオメビウス",
+          "typeText": "NEOクリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "NEO進化：ドラゴン・クリーチャー１体の上に置いてもよい。\nT・ブレイカー\nこのクリーチャーが攻撃する時、自分のシールドを１つ手札に加えてもよい。ただし、その「S・トリガー」は使えない。そうしたら、相手の、「ブロッカー」を持つクリーチャーまたはパワー6000以下のクリーチャーを１体選び、破壊する。\n各ターン、このクリーチャーがはじめてタップした時、アンタップする。",
+          "race": "アーマード・ドラゴン",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "neoEvolution": {
+          "any": [
+            {
+              "category": "ドラゴン"
+            }
+          ]
+        },
+        "breaker": 3,
+        "g191FirstTapUntap": true,
+        "g34Attack": [
+          {
+            "op": "NeoMeb2193"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25bd1-008.jpg",
+      "imageSha256": "b5cef4edcf3be683d4791b3f068d09c584f3fec6508ee42a34f8343a63cf5744",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25bd1-008-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "3ab3e9eed7fe258511070d30f6ca2fcf1d0294eff12c0cab4face10637819225",
+        "allSearchIds": [
+          "dm25bd1-SP5",
+          "dm25bd1-008"
+        ],
+        "allExactPrints": [
+          "dm25bd1-008",
+          "dm25bd1-SP5"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T16:48:37.562Z",
+        "sha256": "16709d31808b12e7334f51b3d0cce1a08455361ceb6bd32154d4817d53af5be1",
+        "facesMatched": true,
+        "imageSha256": "b5cef4edcf3be683d4791b3f068d09c584f3fec6508ee42a34f8343a63cf5744"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm23ex2-ChoG008",
+      "name": "無双恐皇ガラムタ",
+      "canonicalId": "dm13-s05",
+      "printId": "dm23ex2-ChoG008",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex2-ChoG008",
+      "faces": [
+        {
+          "name": "無双恐皇ガラムタ",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/自然",
+          "civilizations": [
+            "闇",
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "シンパシー：デスパペットとビーストフォーク（自分のデスパペットまたはビーストフォークのクリーチャー１体につき、このクリーチャーの召喚コストを１少なくする。ただしコストは１以下にはならない）\nこのクリーチャーが攻撃する時、そのターン中、誰も「S・トリガー」を使えない。",
+          "race": "ダークロード/アース・ドラゴン",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g211Sympathy": {
+          "amount": 1,
+          "minimum": 2,
+          "filter": {
+            "creature": true,
+            "raceAny": [
+              "デスパペット",
+              "ビーストフォーク"
+            ]
+          }
+        },
+        "g34Attack": [
+          {
+            "op": "NoTriggers2193"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex2-ChoG008.jpg",
+      "imageSha256": "7486689bee637aa852e262972291bd8d11bbb202fa06dc2ad1ff26b223c941c3",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23ex2-ChoG008-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "01cbf58b0b87ab2bbb7d4ec13a36021b87b9ba82bdd4bc75d93ac3794e6cf21a",
+        "allSearchIds": [
+          "dm23ex2-ChoG008",
+          "dm13-s05"
+        ],
+        "allExactPrints": [
+          "dm13-s05",
+          "dm23ex2-ChoG008"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T16:48:37.562Z",
+        "sha256": "50cfe38b7afdbfe9da04a50d294ccc8391f23bbe1248d52a49d73efc8774dc60",
+        "facesMatched": true,
+        "imageSha256": "7486689bee637aa852e262972291bd8d11bbb202fa06dc2ad1ff26b223c941c3"
+      }
+    },
+    {
+      "id": "dmx19-s02",
+      "name": "真実の王 ヴィオラ・ソナタ",
+      "canonicalId": "dmr08-s02",
+      "printId": "dmx19-s02",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx19-s02",
+      "faces": [
+        {
+          "name": "真実の王 ヴィオラ・ソナタ",
+          "typeText": "クリーチャー",
+          "civilizationText": "ゼロ",
+          "civilizations": [
+            "無色"
+          ],
+          "cost": 9,
+          "costText": "9",
+          "abilityText": "このクリーチャーをバトルゾーンに出した時、相手のクリーチャーを１体、破壊する。その後、進化ではないドラゴンを１体、自分の墓地からバトルゾーンに出してもよい。\nT・ブレイカー\n自分の進化ではないドラゴンが破壊される時、墓地に置くかわりに、新しいシールドとして自分のシールドゾーンに裏向きにして加える。",
+          "race": "キング・コマンド・ドラゴン/アンノウン",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "grave"
+          },
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "race": "ドラゴン",
+              "nonEvolution": true
+            }
+          }
+        ],
+        "g877DestroyToShield": {
+          "creature": true,
+          "race": "ドラゴン",
+          "nonEvolution": true,
+          "g2193IncludeSelf": true
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx19-s02.jpg",
+      "imageSha256": "dac816e63839a673ae5595c632180e66df07ae74bc606aead4d196dadc744d0f",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx19-s02-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "8dbef86968f1125e5f5209b4bb47fd3801d320cba0ce14c16b06c0fde513ade5",
+        "allSearchIds": [
+          "dmx12a-001",
+          "dmx19-s02",
+          "dmr08-s02",
+          "dmex12-s02",
+          "dmx19-s15",
+          "dmr08-s03"
+        ],
+        "allExactPrints": [
+          "dmr08-s02",
+          "dmx19-s02",
+          "dmex12-s02"
+        ],
+        "excluded": [
+          {
+            "id": "dmx12a-001",
+            "name": "真実の王 ヴィヴァルディ"
+          },
+          {
+            "id": "dmx19-s15",
+            "name": "真実の王 ワーグナー"
+          },
+          {
+            "id": "dmr08-s03",
+            "name": "真実の王 ワーグナー"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T16:48:37.562Z",
+        "sha256": "cd76897daa4c051f85980edf8e2214301dc771b3a86deae676936a22925abc6d",
+        "facesMatched": true,
+        "imageSha256": "dac816e63839a673ae5595c632180e66df07ae74bc606aead4d196dadc744d0f"
+      }
+    },
+    {
+      "id": "dmex12-s02",
+      "name": "真実の王 ヴィオラ・ソナタ",
+      "canonicalId": "dmr08-s02",
+      "printId": "dmex12-s02",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex12-s02",
+      "faces": [
+        {
+          "name": "真実の王 ヴィオラ・ソナタ",
+          "typeText": "クリーチャー",
+          "civilizationText": "ゼロ",
+          "civilizations": [
+            "無色"
+          ],
+          "cost": 9,
+          "costText": "9",
+          "abilityText": "T・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体破壊する。その後、進化ではないドラゴンを１体、自分の墓地からバトルゾーンに出してもよい。\n自分の進化ではないドラゴンが破壊される時、墓地に置くかわりに、裏向きにして、新しいシールドとしてシールドゾーンに加える。",
+          "race": "キング・コマンド・ドラゴン/アンノウン",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "grave"
+          },
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "race": "ドラゴン",
+              "nonEvolution": true
+            }
+          }
+        ],
+        "g877DestroyToShield": {
+          "creature": true,
+          "race": "ドラゴン",
+          "nonEvolution": true,
+          "g2193IncludeSelf": true
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex12-s02.jpg",
+      "imageSha256": "b895a8c4946f6df7e7974193cb2dd86f72b48959ea45790800ad9e588aab88e3",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex12-s02-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "8dbef86968f1125e5f5209b4bb47fd3801d320cba0ce14c16b06c0fde513ade5",
+        "allSearchIds": [
+          "dmx12a-001",
+          "dmx19-s02",
+          "dmr08-s02",
+          "dmex12-s02",
+          "dmx19-s15",
+          "dmr08-s03"
+        ],
+        "allExactPrints": [
+          "dmr08-s02",
+          "dmx19-s02",
+          "dmex12-s02"
+        ],
+        "excluded": [
+          {
+            "id": "dmx12a-001",
+            "name": "真実の王 ヴィヴァルディ"
+          },
+          {
+            "id": "dmx19-s15",
+            "name": "真実の王 ワーグナー"
+          },
+          {
+            "id": "dmr08-s03",
+            "name": "真実の王 ワーグナー"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T16:48:37.562Z",
+        "sha256": "d3bed563e9ca26900e99516d167aa0762e06250f8d5bcbd6b0f71ac4dc64151e",
+        "facesMatched": true,
+        "imageSha256": "b895a8c4946f6df7e7974193cb2dd86f72b48959ea45790800ad9e588aab88e3"
+      }
+    },
+    {
+      "id": "dm25bd1-SP5",
+      "name": "ボルシャック・ネオメビウス",
+      "canonicalId": "dm25bd1-008",
+      "printId": "dm25bd1-SP5",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25bd1-SP5",
+      "faces": [
+        {
+          "name": "ボルシャック・ネオメビウス",
+          "typeText": "NEOクリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "NEO進化：ドラゴン・クリーチャー１体の上に置いてもよい。\nT・ブレイカー\nこのクリーチャーが攻撃する時、自分のシールドを１つ手札に加えてもよい。ただし、その「S・トリガー」は使えない。そうしたら、相手の、「ブロッカー」を持つクリーチャーまたはパワー6000以下のクリーチャーを１体選び、破壊する。\n各ターン、このクリーチャーがはじめてタップした時、アンタップする。",
+          "race": "アーマード・ドラゴン",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "neoEvolution": {
+          "any": [
+            {
+              "category": "ドラゴン"
+            }
+          ]
+        },
+        "breaker": 3,
+        "g191FirstTapUntap": true,
+        "g34Attack": [
+          {
+            "op": "NeoMeb2193"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25bd1-SP5.jpg",
+      "imageSha256": "eaad721a2584dade72b27b5d3972966d54263d4be55af9b903ab079a4052e03c",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25bd1-SP5-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "3ab3e9eed7fe258511070d30f6ca2fcf1d0294eff12c0cab4face10637819225",
+        "allSearchIds": [
+          "dm25bd1-SP5",
+          "dm25bd1-008"
+        ],
+        "allExactPrints": [
+          "dm25bd1-008",
+          "dm25bd1-SP5"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T16:48:37.562Z",
+        "sha256": "c264dc5fcf9917416558adddb250d2e3398a7ee8172427383947596c7f748e31",
+        "facesMatched": true,
+        "imageSha256": "eaad721a2584dade72b27b5d3972966d54263d4be55af9b903ab079a4052e03c"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36912/",
+      "sha256": "66d6cb8bd6cc67141647b1a9be538f23fa8d82e686ce4eeaeaa3ab178d218bf7",
+      "checkedAt": "2026-11-30T16:48:37.562Z",
+      "reproduced": true,
+      "tests": "tests/standard2193-effects.test.mjs",
+      "ruling": "よくある質問 Q《封滅のマントラ ストロガノフ》と、場にある自分の他のオラクル１体が同時に破壊される時、両方とも、墓地に置くかわりに自分の手札に戻すことはできますか？ Aはい、両方とも戻すことが可能です。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42377/",
+      "sha256": "bba4a2e72af446f1eb77a0a8348150f76a4232807696823db0114fae20ef02cc",
+      "checkedAt": "2026-11-30T16:48:37.562Z",
+      "reproduced": true,
+      "tests": "tests/standard2193-effects.test.mjs",
+      "ruling": "よくある質問 Q《覇帝なき侵略 レッドゾーンF》が持つ「相手は「G・ストライク」を使えない」とは、どういう意味ですか？ 類似例：《無双恐皇ガラムタ》 A「G・ストライク」の使用宣言自体ができない、ということです。クリーチャーであっても呪文であっても、能力の使用宣言そのものができないため、相手に見せることもできず、《ミノガミ ＜サガ.Star＞》の「「G・ストライク」で相手に見せた時」なども使えません。 "
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm25ex4-025",
+      "dm26rp1-039",
+      "dm25ex4-006"
+    ],
+    "rulingScope": "All native paid summon/NEO/Sympathy/blockade/breaker/slayer; Stroganoff mandatory real Oracle destruction to hand including simultaneous self QA36912; Garamuta attack resolved persists source leaving and forbids both players ST declaration until turn end, GStrike allowed; QA42377 analogous declaration wording with actual shield ST and no false declaration log. Viola CIP mandatory enemy destroy then optional one nonEvolution Dragon grave put, nonEvolution own Dragon destroyed→facedown shield includes source, snapshots/simultaneous/death/zone bans. NeoMeb8 NEODragon T3, optional own ONE shield group to hand no ST then mandatory enemy blocker OR CURRENT<=6000 destroy, refusal/no shield no destroy; native first REAL tap eachturn untaps once even opponent effect/ability ignored/JSON.",
+    "resolvedAttempts": "All47 focused tests pass after using non-Slayer Oracle Cotton as recipient, resolving first-tap/attack effect order, and native gsDeclare choice. Related22 passed. New destruction-shield includeSelf flag preserves older Yara exclude-self behavior; global ST declaration lock does not affect GS. Physical shield-stack return, grave locks and replacement tested."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T16:48:37.562Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmr10-005": 4,
+      "dm13-s05": 4,
+      "dmr08-s02": 4,
+      "dm25bd1-008": 4,
+      "dm23ex2-ChoG008": 4,
+      "dmx19-s02": 4,
+      "dmex12-s02": 4,
+      "dm25bd1-SP5": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

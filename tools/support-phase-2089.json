@@ -1,0 +1,173 @@
+{
+  "phase": 2089,
+  "checkedAt": "2026-11-29T12:25:09.915Z",
+  "baseline": "6c610b5a88f860951239cef58b9fc0f93755dded",
+  "baseCount": 10472,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/31652/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp04s-006",
+      "name": "凶鬼04号 ビビム",
+      "canonicalId": "dmrp04s-006",
+      "printId": "dmrp04s-006",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp04s-006",
+      "faces": [
+        {
+          "name": "凶鬼04号 ビビム",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "W・ブレイカー\nこのクリーチャーがバトルゾーンまたは墓地を離れた時、相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーを?3000する。",
+          "race": "マフィ・ギャング",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "text": "W・ブレイカー\nこのクリーチャーがバトルゾーンまたは墓地を離れた時、相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーを－3000する。",
+        "breaker": 2,
+        "g172Leave": [
+          {
+            "op": "Target",
+            "power": -3000,
+            "g242PowerMinus": true
+          }
+        ],
+        "g2089GraveLeave": [
+          {
+            "op": "Target",
+            "power": -3000,
+            "g242PowerMinus": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp04s-006.jpg",
+      "imageSha256": "6eba42e662c2b6a087ee28048433c975905a449945caad2097aa5966192cf7ff",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp04s-006-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmrp04s-006"
+        ],
+        "allSearchIds": [
+          "dmrp04s-006"
+        ],
+        "allImagesReviewed": true
+      },
+      "abilityImageEvidence": {
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp04s-006.jpg",
+        "sha256": "6eba42e662c2b6a087ee28048433c975905a449945caad2097aa5966192cf7ff",
+        "htmlAbilityText": "W・ブレイカー\nこのクリーチャーがバトルゾーンまたは墓地を離れた時、相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーを?3000する。",
+        "printedAbilityText": "W・ブレイカー\nこのクリーチャーがバトルゾーンまたは墓地を離れた時、相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーを－3000する。",
+        "allImagesReviewed": true,
+        "reason": "Official HTML has corrupted ?3000; exact official full card image visibly prints minus3000. Raw official HTML/detail/manifest faces retained unchanged; only new runtime display text corrected from verified image."
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T12:25:09.915Z",
+        "sha256": "5c92127d51149757273dec07771e4deb64f2befb81235d8b17cfbbda2874d42c",
+        "facesMatched": true,
+        "imageSha256": "6eba42e662c2b6a087ee28048433c975905a449945caad2097aa5966192cf7ff"
+      }
+    }
+  ],
+  "printAliases": [],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/31652/",
+      "sha256": "27f7a5537fdf29de3fc135af56f4bb2b2200d9d60f74990a505ccbc122f3c86e",
+      "checkedAt": "2026-11-29T12:25:09.915Z",
+      "reproduced": true,
+      "tests": "tests/standard2089-effects.test.mjs",
+      "reproduction": "Actual InfernoSign tries to put Bibim from grave during opponent turn; actual TankiMagnum replaces entry with return to same grave. No grave departure, no power reduction, same physical UID remains grave; both seats and AES restore covered.",
+      "result": "Actual InfernoSign tries to put Bibim from grave during opponent turn; actual TankiMagnum replaces entry with return to same grave. No grave departure, no power reduction, same physical UID remains grave; both seats and AES restore covered."
+    }
+  ],
+  "held": [
+    {
+      "id": "dm23-023",
+      "reason": "Unregistered/not counted. Official3 image URLs/fulltext/QA35505 obtained, images not visually reviewed. Optional opponent-caused mana->grave replacement must use cause/controller independent of chooser, preserve same-zone no-departure event across all native modules."
+    },
+    {
+      "id": "dm02-044",
+      "reason": "Unregistered/not counted. Official2 images/QA35021 obtained, images not viewed. Needs discard-before-self-return with simultaneous AquaSoldier replacement ordering."
+    },
+    {
+      "id": "dmrp03-042",
+      "reason": "Unregistered/not counted. Officialfulltext/soleimage URL obtained, image not viewed. Own start untap-step destruction payment must interact correctly with silent/GRcap/untap locks."
+    },
+    {
+      "id": "dm22rp2-007",
+      "reason": "Still unregistered/not counted; universal verified ruby-aware name containment unresolved."
+    }
+  ],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-29T12:25:09.915Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmrp04s-006": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dmrp04s-006",
+      "searchSha256": "1bc56ec245a9b3dc340aea3bd4b8d49df9d360e60f6a89f9040f05f9a348a734",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dmrp04s-006"
+      ],
+      "exactPrints": [
+        "dmrp04s-006"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "One complete distinct name Bibim; sole official full image/basic/search/restrictions verified. Official HTML renders minus as ?, exact printed image establishes -3000 without altering raw official faces. Native g172Leave covers battle departure. New transient grave-exit callback and physical-zone reconciliation cover grave -> hand/mana/deck/extra/battle/under-evolution, held/native spell execution, same-UID multiple exits, legacy direct deck push and both seats. Grave -> same grave is no departure. WeakMap snapshots and callbacks are rebuilt after JSON restore, no saved schema/deck/history change. Actual Benzorus grave summon, actual Zundo co-trigger ordering, DeathMarch grave evolution, CoccoBuRupia legacy recycle and InfernoSign/TankiMagnum QA31652 reproduced. Mandatory power reduction, zero-power destruction/expiry, ignored/sealed sources, Apul lock and encrypted service pending-choice restore tested. 46 focused +304 related +6 online tests passed and npm run check passed. Single-card batch because committed physical grave departure dispatch affects shared movement; no partial cards counted. Older pending preserved; no newly registered pending.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/31652/",
+        "reproduction": "Actual InfernoSign tries to put Bibim from grave during opponent turn; actual TankiMagnum replaces entry with return to same grave. No grave departure, no power reduction, same physical UID remains grave; both seats and AES restore covered."
+      }
+    ],
+    "held": [
+      {
+        "id": "dm23-023",
+        "reason": "Unregistered/not counted. Official3 image URLs/fulltext/QA35505 obtained, images not visually reviewed. Optional opponent-caused mana->grave replacement must use cause/controller independent of chooser, preserve same-zone no-departure event across all native modules."
+      },
+      {
+        "id": "dm02-044",
+        "reason": "Unregistered/not counted. Official2 images/QA35021 obtained, images not viewed. Needs discard-before-self-return with simultaneous AquaSoldier replacement ordering."
+      },
+      {
+        "id": "dmrp03-042",
+        "reason": "Unregistered/not counted. Officialfulltext/soleimage URL obtained, image not viewed. Own start untap-step destruction payment must interact correctly with silent/GRcap/untap locks."
+      },
+      {
+        "id": "dm22rp2-007",
+        "reason": "Still unregistered/not counted; universal verified ruby-aware name containment unresolved."
+      }
+    ],
+    "nextCandidates": [
+      "dm23-023",
+      "dm02-044",
+      "dmrp03-042"
+    ],
+    "resolvedAttempts": "Initial isolated grave-summon fixture used Zundo and overlooked its real first-grave-exit -4000 co-trigger. Isolated test now uses actual Benzorus; separate Zundo co-trigger test added. Initial legacy CoccoBuRupia fixture overlooked its own optional destroyCost decision before queued Bibim Target; skip that real optional cost first. All46 final tests passed."
+  }
+}

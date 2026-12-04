@@ -1,0 +1,213 @@
+{
+  "phase": 2231,
+  "checkedAt": "2026-11-30T23:37:01.757Z",
+  "baseline": "a45c5908d0cc2dbaa6d9a3b4c06abf83663dc39c",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add500",
+  "target": 11355,
+  "before": 10903,
+  "currentNames": 10905,
+  "remainingNames": 450,
+  "added": [
+    {
+      "id": "dm23bd7-004",
+      "name": "衒影の精霊 リアリテル / 「この記憶もロック完了だね」"
+    },
+    {
+      "id": "dm36-052",
+      "name": "プロジェクト・ゴッド"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2231,
+    "baseline": "a45c5908d0cc2dbaa6d9a3b4c06abf83663dc39c",
+    "originalDefinitionsUnchanged": 10903,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10905,
+    "uniqueIds": 10905,
+    "added": 2,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10903,
+    "existingImageReferenceRowsUnchanged": 14321,
+    "officialPrintsReviewed": 7,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2231": {
+      "name": "official-2231",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2231.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.801,
+      "log": "tmp/duema-target-10000/official-2231.log",
+      "passed": 0,
+      "logSha256": "dee30b240bfdb6cf62bc73d37a94eb6ff294090cad529caf2fad39d6cb257e27"
+    },
+    "focused-2231-all": {
+      "name": "focused-2231-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2231-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.598,
+      "log": "tmp/duema-target-10000/focused-2231-all.log",
+      "passed": 37,
+      "logSha256": "3042dc6e75c4a389472484d7ee89b3fbd61fdbad1a0d0cc21727a90b545fa520"
+    },
+    "related-2231": {
+      "name": "related-2231",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "--test-name-pattern=^(the spell limits|Genmu suppresses|the restriction waits|Platoon taps|Platoon may tap|Ralfas follows|Harmony stops|QA32013|QA34825|Steel and Taizai may shuffle|Steel and Taizai Shinka|ピュリファイ・ジョーカー may|Mega can decline)",
+        "tests/standard627-effects.test.mjs",
+        "tests/standard805-effects.test.mjs",
+        "tests/standard1660-effects.test.mjs",
+        "tests/standard545-effects.test.mjs",
+        "tests/standard794-effects.test.mjs",
+        "tests/standard580-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 15.402,
+      "log": "tmp/duema-target-10000/related-2231.log",
+      "passed": 30,
+      "logSha256": "260d25a40cc6f7daf2d89ecba77ca8291be0a2c4965ccce383d03e7df867f89e"
+    },
+    "check-2231": {
+      "name": "check-2231",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 21.921,
+      "log": "tmp/duema-target-10000/check-2231.log",
+      "passed": 0,
+      "logSha256": "ce6b34a95b5a6fd05aa213fba1b75a844622df1633f5f1dcefacb457f7b884c7"
+    },
+    "audit-2231": {
+      "name": "audit-2231",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.525,
+      "log": "tmp/duema-target-10000/audit-2231.log",
+      "passed": 0,
+      "logSha256": "aa430fcd59435956b286d4e80e6a1409ccc1f07f9b1b2bc7628d4e6736f7f648"
+    },
+    "invariants-2231": {
+      "name": "invariants-2231",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2231"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.258,
+      "log": "tmp/duema-target-10000/invariants-2231.log",
+      "passed": 0,
+      "logSha256": "ba33df24a5a371f76345d05b1584ba809ff5204d350859d068990e8f14bea93a"
+    }
+  },
+  "totalTestsPassed": 67,
+  "manifest": "tools/support-phase-2231.json",
+  "supported": 10905,
+  "pending": 944,
+  "engineVersion": "0.602.755",
+  "held": [
+    {
+      "id": "dmex18-049",
+      "name": "大雪原だョ！全員集合！",
+      "reason": "Current native mana setters (Ice Fairy and Leopards Horn) need resolution of simultaneous mana-value setting effects; literal QA40853 also requires actual forbidden Core, not an invented proxy."
+    },
+    {
+      "id": "dmrp15-019",
+      "name": "鬼槍の一撃",
+      "reason": "Must suppress only leave-stay protections, including Escape costs, across all native leave routes without suppressing unrelated replacements; held for a separate complete batch."
+    }
+  ],
+  "nextCandidates": [
+    "Byras Gale full trigger-only spell finish replacement",
+    "Daisetsugen after simultaneous mana-value effects and actual forbidden Core are verified"
+  ],
+  "verificationScope": "Current 2026 Project God text applies to every same-name printing; only actually milled God cards can be linked and optional repeated deployments wait for spell completion before triggers. Realiter continuous attack cap and snapshot creature/player spell-color protection, expiry and official QA44374.",
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    }
+  ],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2231-first",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2231-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.478,
+      "log": "tmp/duema-target-10000/focused-2231-first.log",
+      "reason": "First focused group 25 pass / 6 fixture failures: mandatory Tokoshie replacement prevents a valid link, so native entry eligibility correctly offers no God; adjusted expectation to keep milled God in grave and original host intact. Legacy basic spell choices use action.targets rather than extended choice values; fixture now reads both. Second focused group 31 pass / 4 fixture failures: shield attack still needed noBlock before useTrigger and wrong discard-card ID corrected to actual Ghost Touch dm01-094. Final complete focused group 37/37 pass in 4.598 s; no runtime error remains."
+    },
+    {
+      "name": "focused-2231-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2231-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.9,
+      "log": "tmp/duema-target-10000/focused-2231-all-previous-1796081737534128000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2231-all.log",
+      "reason": "First focused group 25 pass / 6 fixture failures: mandatory Tokoshie replacement prevents a valid link, so native entry eligibility correctly offers no God; adjusted expectation to keep milled God in grave and original host intact. Legacy basic spell choices use action.targets rather than extended choice values; fixture now reads both. Second focused group 31 pass / 4 fixture failures: shield attack still needed noBlock before useTrigger and wrong discard-card ID corrected to actual Ghost Touch dm01-094. Final complete focused group 37/37 pass in 4.598 s; no runtime error remains."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+  "verifiedCodeCommit": "6746032a6cf278002c1f622511eb242d90a51ca0"
+}

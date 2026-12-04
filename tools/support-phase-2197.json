@@ -1,0 +1,1996 @@
+{
+  "phase": 2197,
+  "baseline": "6453ea8af50bfae42e67c43654bdd3b5f78471d6",
+  "checkedAt": "2026-11-30T17:19:40.618Z",
+  "baseCount": 10788,
+  "target": 10855,
+  "description": "Five full native evolution, Samurai, Wave and Hunter supports",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "cards": [
+    {
+      "id": "dmr04-002",
+      "name": "破滅の女神ジャンヌ・ダルク",
+      "canonicalId": "dmr04-002",
+      "printId": "dmr04-002",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr04-002",
+      "faces": [
+        {
+          "name": "破滅の女神ジャンヌ・ダルク",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/闇",
+          "civilizations": [
+            "光",
+            "闇"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nブロッカー(相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする)\nこのクリーチャーは、相手プレイヤーを攻撃できない。\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分の光のハンター１体につき、相手は自身の手札を１枚選んで捨てる。",
+          "race": "メカ・デル・ソル/デーモン・コマンド/ハンター",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "noPlayerAttack": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "CountOwn538",
+            "filter": {
+              "creature": true,
+              "color": "光",
+              "race": "ハンター"
+            },
+            "mode": "select",
+            "def": {
+              "op": "Discard"
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr04-002.jpg",
+      "imageSha256": "ca209339596e65dd92c799253e8f9df6b3b1a6bb251d9d0ef3b056844b2e2324",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr04-002-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "70711e3aed8f087c8ccc2bcbcc8f9aa6e0cbf3772217f1c16a5763dd63789c7c",
+        "allSearchIds": [
+          "dmr04-002"
+        ],
+        "allExactPrints": [
+          "dmr04-002"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T17:19:40.618Z",
+        "sha256": "988565397312afd0c9da50b83b6535f6f4f29971c7476dafceda5228fe387239",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmr20-014",
+      "name": "奇天烈 ガチダイブ",
+      "canonicalId": "dmr20-014",
+      "printId": "dmr20-014",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-014",
+      "faces": [
+        {
+          "name": "奇天烈 ガチダイブ",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "進化―自分の水のクリーチャー１体の上に置く。\n侵略―水のコスト３以上のクリーチャー（自分の水のコスト３以上のクリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、自分の手札からクリーチャーを１体、このクリーチャーの下に重ねてもよい。そうしたら、カードを２枚引く。",
+          "race": "マジック・コマンド/グレートメカオー/侵略者",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "civilization": "水"
+        },
+        "invasion": {
+          "colors": [
+            "水"
+          ],
+          "origins": [
+            "hand"
+          ],
+          "min": 3,
+          "anyCreature": true
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "HandUnder1131",
+            "filter": {
+              "creature": true
+            },
+            "afterUnder1131": [
+              {
+                "op": "Draw",
+                "n": 2
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr20-014.jpg",
+      "imageSha256": "2fb80adfea6760fd92c66511f85f2ea2117c70e9d6fa9ec392963646e680a7dc",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr20-014-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "66d1d9def33d24c3d9f708f2369771c6674d3a269627a2e91131cb6c63d82e9d",
+        "allSearchIds": [
+          "dmart10-005",
+          "dm23rp2-TF04",
+          "dm23rp2x-TF04",
+          "dm23rp3-TF01",
+          "dm23rp2-T04",
+          "dm23rp3-T01",
+          "dmr20-014",
+          "dmex12-029",
+          "dmr18-050",
+          "dmx20-010",
+          "dm26rp2-TR008",
+          "dmbd15-se8",
+          "dmr19-004",
+          "dm26ex1-035",
+          "dmrp18-a18",
+          "dmrp18-b18",
+          "dmbd10-005",
+          "dm22bd2-013",
+          "dmbd19-005",
+          "dmr20-049",
+          "dmr18-031",
+          "dmr17-038",
+          "dmr17-018",
+          "dmr18-015",
+          "dmr17-004",
+          "dmrp11-074",
+          "dmr17-016",
+          "dmr22-002",
+          "dmex08-003",
+          "dmr23-031",
+          "dmr20-s02",
+          "promoy14-014",
+          "dmex12-s06",
+          "dmx20-002",
+          "dmx22b-117",
+          "dmr17-s03",
+          "dmr18-s02"
+        ],
+        "allExactPrints": [
+          "dmr20-014",
+          "dm23rp2-TF04",
+          "dm23rp2x-TF04",
+          "dm23rp3-TF01",
+          "dm23rp2-T04",
+          "dm23rp3-T01",
+          "dmex12-029"
+        ],
+        "excluded": [
+          {
+            "id": "dmart10-005",
+            "name": "チーター [奇天烈 シャッフ]"
+          },
+          {
+            "id": "dmr18-050",
+            "name": "奇天烈 コイコイ"
+          },
+          {
+            "id": "dmx20-010",
+            "name": "奇天烈 サイコロン"
+          },
+          {
+            "id": "dm26rp2-TR008",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmbd15-se8",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmr19-004",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dm26ex1-035",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmrp18-a18",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmrp18-b18",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmbd10-005",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dm22bd2-013",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmbd19-005",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmr20-049",
+            "name": "奇天烈 ダンダーツ"
+          },
+          {
+            "id": "dmr18-031",
+            "name": "奇天烈 チャンG"
+          },
+          {
+            "id": "dmr17-038",
+            "name": "奇天烈 ディーラー"
+          },
+          {
+            "id": "dmr17-018",
+            "name": "奇天烈 ベガス"
+          },
+          {
+            "id": "dmr18-015",
+            "name": "奇天烈 ベルセブン"
+          },
+          {
+            "id": "dmr17-004",
+            "name": "奇天烈 ポーカード"
+          },
+          {
+            "id": "dmrp11-074",
+            "name": "奇天烈 ヤックマン"
+          },
+          {
+            "id": "dmr17-016",
+            "name": "奇天烈 レイズ"
+          },
+          {
+            "id": "dmr22-002",
+            "name": "奇天烈X グランドダイス"
+          },
+          {
+            "id": "dmex08-003",
+            "name": "奇天烈X グランドダイス"
+          },
+          {
+            "id": "dmr23-031",
+            "name": "奇天烈X ネオベガス"
+          },
+          {
+            "id": "dmr20-s02",
+            "name": "超奇天烈 ガチダイオー"
+          },
+          {
+            "id": "promoy14-014",
+            "name": "超奇天烈 ギャブル"
+          },
+          {
+            "id": "dmex12-s06",
+            "name": "超奇天烈 ギャブル"
+          },
+          {
+            "id": "dmx20-002",
+            "name": "超奇天烈 ダイスダイス"
+          },
+          {
+            "id": "dmx22b-117",
+            "name": "超奇天烈 ダイスダイス"
+          },
+          {
+            "id": "dmr17-s03",
+            "name": "超奇天烈 ベガスダラー"
+          },
+          {
+            "id": "dmr18-s02",
+            "name": "超奇天烈 マスターG"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T17:19:40.618Z",
+        "sha256": "7922a2beac41598a15c4d88e34cc3bba78638c94e817fe5b4eeca4d5e0e3289b",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmc45-015",
+      "name": "武装竜鬼ジオゴクトラ",
+      "canonicalId": "dmc45-015",
+      "printId": "dmc45-015",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc45-015",
+      "faces": [
+        {
+          "name": "武装竜鬼ジオゴクトラ",
+          "typeText": "クリーチャー",
+          "civilizationText": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n侍流ジェネレート(このクリーチャーをバトルゾーンに出した時、自分の手札にあるクロスギアを１枚、コストを支払わずにジェネレートしてもよい)\nバトルゾーンにある自分の他の、コスト４以上のクリーチャーすべてのパワーは+2000され、種族に「サムライ」「アーマード・ドラゴン」「アース・ドラゴン」を追加する。\nW・ブレイカー",
+          "race": "アーマード・ドラゴン/アース・ドラゴン/サムライ",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "samuraiGenerate": true,
+        "breaker": 2,
+        "g205Aura": {
+          "power": 2000,
+          "other": true,
+          "filter": {
+            "creature": true,
+            "min": 4
+          }
+        },
+        "g208Auras": [
+          {
+            "other": true,
+            "filter": {
+              "min": 4
+            },
+            "grants": {
+              "raceAdd": [
+                "サムライ",
+                "アーマード・ドラゴン",
+                "アース・ドラゴン"
+              ]
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmc45-015.jpg",
+      "imageSha256": "4dc9060888d46c64b8bded0fceeeddc05355bc2603c3444a77280ca930d400bb",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmc45-015-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "7a74d65cdc98307b3bcf44502569426a601d1b3e04ebc3bcdac5d39b742ec283",
+        "allSearchIds": [
+          "dmc45-015"
+        ],
+        "allExactPrints": [
+          "dmc45-015"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T17:19:40.618Z",
+        "sha256": "ba3f69a086f5b76f0570462ea52d182f89bc09738c7b40792d17d3c4d30a7fc8",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "promoy3-012",
+      "name": "電脳奇面アンギラー",
+      "canonicalId": "promoy3-012",
+      "printId": "promoy3-012",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy3-012",
+      "faces": [
+        {
+          "name": "電脳奇面アンギラー",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/闇",
+          "civilizations": [
+            "水",
+            "闇"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nウェーブストライカー（バトルゾーンに「ウェーブストライカー」を持つクリーチャーが他に２体以上あれば、このクリーチャーは次のw 能力を得る） w このクリーチャーをバトルゾーンに出した時、「ウェーブストライカー」を持つクリーチャーを１体、自分の墓地から自分の手札に戻してもよい。 w このクリーチャーはブロックされず、「W・ブレイカー」を得る。",
+          "race": "リキッド・ピープル/デビルマスク",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g400Wave": true,
+        "g260Self": {
+          "filter": {
+            "g400Wave": 3
+          },
+          "grants": {
+            "unblockable": true,
+            "breaker": 2,
+            "effect": "sixPhoto",
+            "g34Tasks": [
+              {
+                "op": "Select",
+                "n": 1,
+                "filter": {
+                  "creature": true,
+                  "g2197Wave": true
+                },
+                "optional": true,
+                "origin": "grave",
+                "to": "hand"
+              }
+            ]
+          }
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy3-012.jpg",
+      "imageSha256": "0b16742e76e701942c8bd29cbaf679be5025a4aafe851f6d2e6161ed0ac13cf8",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy3-012-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "3c918c6161e5fb994d8de8561d5c88bb54ddf2573285bc6b2173bfa717ae8798",
+        "allSearchIds": [
+          "promoy3-012"
+        ],
+        "allExactPrints": [
+          "promoy3-012"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T17:19:40.618Z",
+        "sha256": "cc7c10d188147be96b6c92b9fe1f26287a19855ff9dc5a1eb0dd9bfc35ef6f47",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dm28-s01",
+      "name": "超神龍ラディオ・ヤエサル",
+      "canonicalId": "dm28-s01",
+      "printId": "dm28-s01",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm28-s01",
+      "faces": [
+        {
+          "name": "超神龍ラディオ・ヤエサル",
+          "typeText": "進化クリーチャー(マナ進化V)",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "マナ進化V-光のクリーチャーを２体自分のマナゾーンから選び、このクリーチャーをその２体の上に重ねつつバトルゾーンに出す。\nスーパー・シールド・プラス-このクリーチャーをバトルゾーンに出した時、自分の山札を上から１枚ずつ裏向きのまま、自分のすべてのシールドの下に置いてもよい。(こうして重ねたカードの束を１枚のシールドとみなす)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+          "race": "アポロニア・ドラゴン",
+          "powerText": "9000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g31Evolution": {
+          "zone": "mana",
+          "conditions": [
+            {
+              "civilization": "光"
+            },
+            {
+              "civilization": "光"
+            }
+          ]
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "SuperPlus1659"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm28-s01.jpg",
+      "imageSha256": "f27c9384b3524222b7108588ff9a43a1b8f01dab7ae6df85e6d1c494774ccd20",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm28-s01-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "f965102bd9ba1595417bbd2b9fbb3a9796f72dea88aacc10228edccaa13fa63f",
+        "allSearchIds": [
+          "dm28-s01"
+        ],
+        "allExactPrints": [
+          "dm28-s01"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T17:19:40.618Z",
+        "sha256": "ea5a91d0e376cf25d3fd35d782d7f754e5509033278542cbc625133b53badc9a",
+        "facesMatched": true
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm23rp2-TF04",
+      "name": "奇天烈 ガチダイブ",
+      "canonicalId": "dmr20-014",
+      "printId": "dm23rp2-TF04",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp2-TF04",
+      "faces": [
+        {
+          "name": "奇天烈 ガチダイブ",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "進化：水のクリーチャー１体の上に置く。\n侵略：水のコスト３以上のクリーチャー（自分の水のコスト３以上のクリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時、自分の手札からクリーチャーを１体、このクリーチャーの下に置いてもよい。そうしたら、カードを２枚引く。",
+          "race": "マジック・コマンド/グレートメカオー/侵略者",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "civilization": "水"
+        },
+        "invasion": {
+          "colors": [
+            "水"
+          ],
+          "origins": [
+            "hand"
+          ],
+          "min": 3,
+          "anyCreature": true
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "HandUnder1131",
+            "filter": {
+              "creature": true
+            },
+            "afterUnder1131": [
+              {
+                "op": "Draw",
+                "n": 2
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp2-TF04.jpg",
+      "imageSha256": "bba4056623180f0951b997a35efe56a7c61a5ce674f0a7932c2528eeabcbcb6c",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp2-TF04-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "66d1d9def33d24c3d9f708f2369771c6674d3a269627a2e91131cb6c63d82e9d",
+        "allSearchIds": [
+          "dmart10-005",
+          "dm23rp2-TF04",
+          "dm23rp2x-TF04",
+          "dm23rp3-TF01",
+          "dm23rp2-T04",
+          "dm23rp3-T01",
+          "dmr20-014",
+          "dmex12-029",
+          "dmr18-050",
+          "dmx20-010",
+          "dm26rp2-TR008",
+          "dmbd15-se8",
+          "dmr19-004",
+          "dm26ex1-035",
+          "dmrp18-a18",
+          "dmrp18-b18",
+          "dmbd10-005",
+          "dm22bd2-013",
+          "dmbd19-005",
+          "dmr20-049",
+          "dmr18-031",
+          "dmr17-038",
+          "dmr17-018",
+          "dmr18-015",
+          "dmr17-004",
+          "dmrp11-074",
+          "dmr17-016",
+          "dmr22-002",
+          "dmex08-003",
+          "dmr23-031",
+          "dmr20-s02",
+          "promoy14-014",
+          "dmex12-s06",
+          "dmx20-002",
+          "dmx22b-117",
+          "dmr17-s03",
+          "dmr18-s02"
+        ],
+        "allExactPrints": [
+          "dmr20-014",
+          "dm23rp2-TF04",
+          "dm23rp2x-TF04",
+          "dm23rp3-TF01",
+          "dm23rp2-T04",
+          "dm23rp3-T01",
+          "dmex12-029"
+        ],
+        "excluded": [
+          {
+            "id": "dmart10-005",
+            "name": "チーター [奇天烈 シャッフ]"
+          },
+          {
+            "id": "dmr18-050",
+            "name": "奇天烈 コイコイ"
+          },
+          {
+            "id": "dmx20-010",
+            "name": "奇天烈 サイコロン"
+          },
+          {
+            "id": "dm26rp2-TR008",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmbd15-se8",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmr19-004",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dm26ex1-035",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmrp18-a18",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmrp18-b18",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmbd10-005",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dm22bd2-013",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmbd19-005",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmr20-049",
+            "name": "奇天烈 ダンダーツ"
+          },
+          {
+            "id": "dmr18-031",
+            "name": "奇天烈 チャンG"
+          },
+          {
+            "id": "dmr17-038",
+            "name": "奇天烈 ディーラー"
+          },
+          {
+            "id": "dmr17-018",
+            "name": "奇天烈 ベガス"
+          },
+          {
+            "id": "dmr18-015",
+            "name": "奇天烈 ベルセブン"
+          },
+          {
+            "id": "dmr17-004",
+            "name": "奇天烈 ポーカード"
+          },
+          {
+            "id": "dmrp11-074",
+            "name": "奇天烈 ヤックマン"
+          },
+          {
+            "id": "dmr17-016",
+            "name": "奇天烈 レイズ"
+          },
+          {
+            "id": "dmr22-002",
+            "name": "奇天烈X グランドダイス"
+          },
+          {
+            "id": "dmex08-003",
+            "name": "奇天烈X グランドダイス"
+          },
+          {
+            "id": "dmr23-031",
+            "name": "奇天烈X ネオベガス"
+          },
+          {
+            "id": "dmr20-s02",
+            "name": "超奇天烈 ガチダイオー"
+          },
+          {
+            "id": "promoy14-014",
+            "name": "超奇天烈 ギャブル"
+          },
+          {
+            "id": "dmex12-s06",
+            "name": "超奇天烈 ギャブル"
+          },
+          {
+            "id": "dmx20-002",
+            "name": "超奇天烈 ダイスダイス"
+          },
+          {
+            "id": "dmx22b-117",
+            "name": "超奇天烈 ダイスダイス"
+          },
+          {
+            "id": "dmr17-s03",
+            "name": "超奇天烈 ベガスダラー"
+          },
+          {
+            "id": "dmr18-s02",
+            "name": "超奇天烈 マスターG"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T17:19:40.618Z",
+        "sha256": "a492e7fc3e34f64023f7f8838e5ab604a469eb0ccfafbc2e057c0d82706cf173",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dm23rp2x-TF04",
+      "name": "奇天烈 ガチダイブ",
+      "canonicalId": "dmr20-014",
+      "printId": "dm23rp2x-TF04",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp2x-TF04",
+      "faces": [
+        {
+          "name": "奇天烈 ガチダイブ",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "進化：水のクリーチャー１体の上に置く。\n侵略：水のコスト３以上のクリーチャー（自分の水のコスト３以上のクリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時、自分の手札からクリーチャーを１体、このクリーチャーの下に置いてもよい。そうしたら、カードを２枚引く。",
+          "race": "マジック・コマンド/グレートメカオー/侵略者",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "civilization": "水"
+        },
+        "invasion": {
+          "colors": [
+            "水"
+          ],
+          "origins": [
+            "hand"
+          ],
+          "min": 3,
+          "anyCreature": true
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "HandUnder1131",
+            "filter": {
+              "creature": true
+            },
+            "afterUnder1131": [
+              {
+                "op": "Draw",
+                "n": 2
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp2x-TF04.jpg",
+      "imageSha256": "bba4056623180f0951b997a35efe56a7c61a5ce674f0a7932c2528eeabcbcb6c",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp2x-TF04-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "66d1d9def33d24c3d9f708f2369771c6674d3a269627a2e91131cb6c63d82e9d",
+        "allSearchIds": [
+          "dmart10-005",
+          "dm23rp2-TF04",
+          "dm23rp2x-TF04",
+          "dm23rp3-TF01",
+          "dm23rp2-T04",
+          "dm23rp3-T01",
+          "dmr20-014",
+          "dmex12-029",
+          "dmr18-050",
+          "dmx20-010",
+          "dm26rp2-TR008",
+          "dmbd15-se8",
+          "dmr19-004",
+          "dm26ex1-035",
+          "dmrp18-a18",
+          "dmrp18-b18",
+          "dmbd10-005",
+          "dm22bd2-013",
+          "dmbd19-005",
+          "dmr20-049",
+          "dmr18-031",
+          "dmr17-038",
+          "dmr17-018",
+          "dmr18-015",
+          "dmr17-004",
+          "dmrp11-074",
+          "dmr17-016",
+          "dmr22-002",
+          "dmex08-003",
+          "dmr23-031",
+          "dmr20-s02",
+          "promoy14-014",
+          "dmex12-s06",
+          "dmx20-002",
+          "dmx22b-117",
+          "dmr17-s03",
+          "dmr18-s02"
+        ],
+        "allExactPrints": [
+          "dmr20-014",
+          "dm23rp2-TF04",
+          "dm23rp2x-TF04",
+          "dm23rp3-TF01",
+          "dm23rp2-T04",
+          "dm23rp3-T01",
+          "dmex12-029"
+        ],
+        "excluded": [
+          {
+            "id": "dmart10-005",
+            "name": "チーター [奇天烈 シャッフ]"
+          },
+          {
+            "id": "dmr18-050",
+            "name": "奇天烈 コイコイ"
+          },
+          {
+            "id": "dmx20-010",
+            "name": "奇天烈 サイコロン"
+          },
+          {
+            "id": "dm26rp2-TR008",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmbd15-se8",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmr19-004",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dm26ex1-035",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmrp18-a18",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmrp18-b18",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmbd10-005",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dm22bd2-013",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmbd19-005",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmr20-049",
+            "name": "奇天烈 ダンダーツ"
+          },
+          {
+            "id": "dmr18-031",
+            "name": "奇天烈 チャンG"
+          },
+          {
+            "id": "dmr17-038",
+            "name": "奇天烈 ディーラー"
+          },
+          {
+            "id": "dmr17-018",
+            "name": "奇天烈 ベガス"
+          },
+          {
+            "id": "dmr18-015",
+            "name": "奇天烈 ベルセブン"
+          },
+          {
+            "id": "dmr17-004",
+            "name": "奇天烈 ポーカード"
+          },
+          {
+            "id": "dmrp11-074",
+            "name": "奇天烈 ヤックマン"
+          },
+          {
+            "id": "dmr17-016",
+            "name": "奇天烈 レイズ"
+          },
+          {
+            "id": "dmr22-002",
+            "name": "奇天烈X グランドダイス"
+          },
+          {
+            "id": "dmex08-003",
+            "name": "奇天烈X グランドダイス"
+          },
+          {
+            "id": "dmr23-031",
+            "name": "奇天烈X ネオベガス"
+          },
+          {
+            "id": "dmr20-s02",
+            "name": "超奇天烈 ガチダイオー"
+          },
+          {
+            "id": "promoy14-014",
+            "name": "超奇天烈 ギャブル"
+          },
+          {
+            "id": "dmex12-s06",
+            "name": "超奇天烈 ギャブル"
+          },
+          {
+            "id": "dmx20-002",
+            "name": "超奇天烈 ダイスダイス"
+          },
+          {
+            "id": "dmx22b-117",
+            "name": "超奇天烈 ダイスダイス"
+          },
+          {
+            "id": "dmr17-s03",
+            "name": "超奇天烈 ベガスダラー"
+          },
+          {
+            "id": "dmr18-s02",
+            "name": "超奇天烈 マスターG"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T17:19:40.618Z",
+        "sha256": "f3a6bfba9e5bc0a1b5738813b6d159960eca998f7bdee480d2eed1d801e7b3f9",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dm23rp3-TF01",
+      "name": "奇天烈 ガチダイブ",
+      "canonicalId": "dmr20-014",
+      "printId": "dm23rp3-TF01",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp3-TF01",
+      "faces": [
+        {
+          "name": "奇天烈 ガチダイブ",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "進化：水のクリーチャー１体の上に置く。\n侵略：水のコスト３以上のクリーチャー（自分の水のコスト３以上のクリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時、自分の手札からクリーチャーを１体、このクリーチャーの下に置いてもよい。そうしたら、カードを２枚引く。",
+          "race": "マジック・コマンド/グレートメカオー/侵略者",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "civilization": "水"
+        },
+        "invasion": {
+          "colors": [
+            "水"
+          ],
+          "origins": [
+            "hand"
+          ],
+          "min": 3,
+          "anyCreature": true
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "HandUnder1131",
+            "filter": {
+              "creature": true
+            },
+            "afterUnder1131": [
+              {
+                "op": "Draw",
+                "n": 2
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp3-TF01.jpg",
+      "imageSha256": "5efcf888f0c2879c319a66f646d0b234c2ae3fb50007d842eb132228b495abad",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp3-TF01-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "66d1d9def33d24c3d9f708f2369771c6674d3a269627a2e91131cb6c63d82e9d",
+        "allSearchIds": [
+          "dmart10-005",
+          "dm23rp2-TF04",
+          "dm23rp2x-TF04",
+          "dm23rp3-TF01",
+          "dm23rp2-T04",
+          "dm23rp3-T01",
+          "dmr20-014",
+          "dmex12-029",
+          "dmr18-050",
+          "dmx20-010",
+          "dm26rp2-TR008",
+          "dmbd15-se8",
+          "dmr19-004",
+          "dm26ex1-035",
+          "dmrp18-a18",
+          "dmrp18-b18",
+          "dmbd10-005",
+          "dm22bd2-013",
+          "dmbd19-005",
+          "dmr20-049",
+          "dmr18-031",
+          "dmr17-038",
+          "dmr17-018",
+          "dmr18-015",
+          "dmr17-004",
+          "dmrp11-074",
+          "dmr17-016",
+          "dmr22-002",
+          "dmex08-003",
+          "dmr23-031",
+          "dmr20-s02",
+          "promoy14-014",
+          "dmex12-s06",
+          "dmx20-002",
+          "dmx22b-117",
+          "dmr17-s03",
+          "dmr18-s02"
+        ],
+        "allExactPrints": [
+          "dmr20-014",
+          "dm23rp2-TF04",
+          "dm23rp2x-TF04",
+          "dm23rp3-TF01",
+          "dm23rp2-T04",
+          "dm23rp3-T01",
+          "dmex12-029"
+        ],
+        "excluded": [
+          {
+            "id": "dmart10-005",
+            "name": "チーター [奇天烈 シャッフ]"
+          },
+          {
+            "id": "dmr18-050",
+            "name": "奇天烈 コイコイ"
+          },
+          {
+            "id": "dmx20-010",
+            "name": "奇天烈 サイコロン"
+          },
+          {
+            "id": "dm26rp2-TR008",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmbd15-se8",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmr19-004",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dm26ex1-035",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmrp18-a18",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmrp18-b18",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmbd10-005",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dm22bd2-013",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmbd19-005",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmr20-049",
+            "name": "奇天烈 ダンダーツ"
+          },
+          {
+            "id": "dmr18-031",
+            "name": "奇天烈 チャンG"
+          },
+          {
+            "id": "dmr17-038",
+            "name": "奇天烈 ディーラー"
+          },
+          {
+            "id": "dmr17-018",
+            "name": "奇天烈 ベガス"
+          },
+          {
+            "id": "dmr18-015",
+            "name": "奇天烈 ベルセブン"
+          },
+          {
+            "id": "dmr17-004",
+            "name": "奇天烈 ポーカード"
+          },
+          {
+            "id": "dmrp11-074",
+            "name": "奇天烈 ヤックマン"
+          },
+          {
+            "id": "dmr17-016",
+            "name": "奇天烈 レイズ"
+          },
+          {
+            "id": "dmr22-002",
+            "name": "奇天烈X グランドダイス"
+          },
+          {
+            "id": "dmex08-003",
+            "name": "奇天烈X グランドダイス"
+          },
+          {
+            "id": "dmr23-031",
+            "name": "奇天烈X ネオベガス"
+          },
+          {
+            "id": "dmr20-s02",
+            "name": "超奇天烈 ガチダイオー"
+          },
+          {
+            "id": "promoy14-014",
+            "name": "超奇天烈 ギャブル"
+          },
+          {
+            "id": "dmex12-s06",
+            "name": "超奇天烈 ギャブル"
+          },
+          {
+            "id": "dmx20-002",
+            "name": "超奇天烈 ダイスダイス"
+          },
+          {
+            "id": "dmx22b-117",
+            "name": "超奇天烈 ダイスダイス"
+          },
+          {
+            "id": "dmr17-s03",
+            "name": "超奇天烈 ベガスダラー"
+          },
+          {
+            "id": "dmr18-s02",
+            "name": "超奇天烈 マスターG"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T17:19:40.618Z",
+        "sha256": "b0f2205107aac197d079e927fcd787b9dc64de51cf2b7299d200be029f5520fa",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dm23rp2-T04",
+      "name": "奇天烈 ガチダイブ",
+      "canonicalId": "dmr20-014",
+      "printId": "dm23rp2-T04",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp2-T04",
+      "faces": [
+        {
+          "name": "奇天烈 ガチダイブ",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "進化：水のクリーチャー１体の上に置く。\n侵略：水のコスト３以上のクリーチャー（自分の水のコスト３以上のクリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時、自分の手札からクリーチャーを１体、このクリーチャーの下に置いてもよい。そうしたら、カードを２枚引く。",
+          "race": "マジック・コマンド/グレートメカオー/侵略者",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "civilization": "水"
+        },
+        "invasion": {
+          "colors": [
+            "水"
+          ],
+          "origins": [
+            "hand"
+          ],
+          "min": 3,
+          "anyCreature": true
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "HandUnder1131",
+            "filter": {
+              "creature": true
+            },
+            "afterUnder1131": [
+              {
+                "op": "Draw",
+                "n": 2
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp2-T04.jpg",
+      "imageSha256": "a9c9c282216e976d5b4c4bd43b7cba531c9f04fb5adfcec076345bfaaa674b66",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp2-T04-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "66d1d9def33d24c3d9f708f2369771c6674d3a269627a2e91131cb6c63d82e9d",
+        "allSearchIds": [
+          "dmart10-005",
+          "dm23rp2-TF04",
+          "dm23rp2x-TF04",
+          "dm23rp3-TF01",
+          "dm23rp2-T04",
+          "dm23rp3-T01",
+          "dmr20-014",
+          "dmex12-029",
+          "dmr18-050",
+          "dmx20-010",
+          "dm26rp2-TR008",
+          "dmbd15-se8",
+          "dmr19-004",
+          "dm26ex1-035",
+          "dmrp18-a18",
+          "dmrp18-b18",
+          "dmbd10-005",
+          "dm22bd2-013",
+          "dmbd19-005",
+          "dmr20-049",
+          "dmr18-031",
+          "dmr17-038",
+          "dmr17-018",
+          "dmr18-015",
+          "dmr17-004",
+          "dmrp11-074",
+          "dmr17-016",
+          "dmr22-002",
+          "dmex08-003",
+          "dmr23-031",
+          "dmr20-s02",
+          "promoy14-014",
+          "dmex12-s06",
+          "dmx20-002",
+          "dmx22b-117",
+          "dmr17-s03",
+          "dmr18-s02"
+        ],
+        "allExactPrints": [
+          "dmr20-014",
+          "dm23rp2-TF04",
+          "dm23rp2x-TF04",
+          "dm23rp3-TF01",
+          "dm23rp2-T04",
+          "dm23rp3-T01",
+          "dmex12-029"
+        ],
+        "excluded": [
+          {
+            "id": "dmart10-005",
+            "name": "チーター [奇天烈 シャッフ]"
+          },
+          {
+            "id": "dmr18-050",
+            "name": "奇天烈 コイコイ"
+          },
+          {
+            "id": "dmx20-010",
+            "name": "奇天烈 サイコロン"
+          },
+          {
+            "id": "dm26rp2-TR008",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmbd15-se8",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmr19-004",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dm26ex1-035",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmrp18-a18",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmrp18-b18",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmbd10-005",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dm22bd2-013",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmbd19-005",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmr20-049",
+            "name": "奇天烈 ダンダーツ"
+          },
+          {
+            "id": "dmr18-031",
+            "name": "奇天烈 チャンG"
+          },
+          {
+            "id": "dmr17-038",
+            "name": "奇天烈 ディーラー"
+          },
+          {
+            "id": "dmr17-018",
+            "name": "奇天烈 ベガス"
+          },
+          {
+            "id": "dmr18-015",
+            "name": "奇天烈 ベルセブン"
+          },
+          {
+            "id": "dmr17-004",
+            "name": "奇天烈 ポーカード"
+          },
+          {
+            "id": "dmrp11-074",
+            "name": "奇天烈 ヤックマン"
+          },
+          {
+            "id": "dmr17-016",
+            "name": "奇天烈 レイズ"
+          },
+          {
+            "id": "dmr22-002",
+            "name": "奇天烈X グランドダイス"
+          },
+          {
+            "id": "dmex08-003",
+            "name": "奇天烈X グランドダイス"
+          },
+          {
+            "id": "dmr23-031",
+            "name": "奇天烈X ネオベガス"
+          },
+          {
+            "id": "dmr20-s02",
+            "name": "超奇天烈 ガチダイオー"
+          },
+          {
+            "id": "promoy14-014",
+            "name": "超奇天烈 ギャブル"
+          },
+          {
+            "id": "dmex12-s06",
+            "name": "超奇天烈 ギャブル"
+          },
+          {
+            "id": "dmx20-002",
+            "name": "超奇天烈 ダイスダイス"
+          },
+          {
+            "id": "dmx22b-117",
+            "name": "超奇天烈 ダイスダイス"
+          },
+          {
+            "id": "dmr17-s03",
+            "name": "超奇天烈 ベガスダラー"
+          },
+          {
+            "id": "dmr18-s02",
+            "name": "超奇天烈 マスターG"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T17:19:40.618Z",
+        "sha256": "5d77a4f408dd974d47fafc5fa52a62334a382ca432bad2915b4decfa1a0d05a7",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dm23rp3-T01",
+      "name": "奇天烈 ガチダイブ",
+      "canonicalId": "dmr20-014",
+      "printId": "dm23rp3-T01",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp3-T01",
+      "faces": [
+        {
+          "name": "奇天烈 ガチダイブ",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "進化：水のクリーチャー１体の上に置く。\n侵略：水のコスト３以上のクリーチャー（自分の水のコスト３以上のクリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時、自分の手札からクリーチャーを１体、このクリーチャーの下に置いてもよい。そうしたら、カードを２枚引く。",
+          "race": "マジック・コマンド/グレートメカオー/侵略者",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "civilization": "水"
+        },
+        "invasion": {
+          "colors": [
+            "水"
+          ],
+          "origins": [
+            "hand"
+          ],
+          "min": 3,
+          "anyCreature": true
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "HandUnder1131",
+            "filter": {
+              "creature": true
+            },
+            "afterUnder1131": [
+              {
+                "op": "Draw",
+                "n": 2
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp3-T01.jpg",
+      "imageSha256": "a5b0e019a85eaeb22cbe0aaa3dd05a4cec8a4cbefb9c4d11251e79cfdd28e50b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp3-T01-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "66d1d9def33d24c3d9f708f2369771c6674d3a269627a2e91131cb6c63d82e9d",
+        "allSearchIds": [
+          "dmart10-005",
+          "dm23rp2-TF04",
+          "dm23rp2x-TF04",
+          "dm23rp3-TF01",
+          "dm23rp2-T04",
+          "dm23rp3-T01",
+          "dmr20-014",
+          "dmex12-029",
+          "dmr18-050",
+          "dmx20-010",
+          "dm26rp2-TR008",
+          "dmbd15-se8",
+          "dmr19-004",
+          "dm26ex1-035",
+          "dmrp18-a18",
+          "dmrp18-b18",
+          "dmbd10-005",
+          "dm22bd2-013",
+          "dmbd19-005",
+          "dmr20-049",
+          "dmr18-031",
+          "dmr17-038",
+          "dmr17-018",
+          "dmr18-015",
+          "dmr17-004",
+          "dmrp11-074",
+          "dmr17-016",
+          "dmr22-002",
+          "dmex08-003",
+          "dmr23-031",
+          "dmr20-s02",
+          "promoy14-014",
+          "dmex12-s06",
+          "dmx20-002",
+          "dmx22b-117",
+          "dmr17-s03",
+          "dmr18-s02"
+        ],
+        "allExactPrints": [
+          "dmr20-014",
+          "dm23rp2-TF04",
+          "dm23rp2x-TF04",
+          "dm23rp3-TF01",
+          "dm23rp2-T04",
+          "dm23rp3-T01",
+          "dmex12-029"
+        ],
+        "excluded": [
+          {
+            "id": "dmart10-005",
+            "name": "チーター [奇天烈 シャッフ]"
+          },
+          {
+            "id": "dmr18-050",
+            "name": "奇天烈 コイコイ"
+          },
+          {
+            "id": "dmx20-010",
+            "name": "奇天烈 サイコロン"
+          },
+          {
+            "id": "dm26rp2-TR008",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmbd15-se8",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmr19-004",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dm26ex1-035",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmrp18-a18",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmrp18-b18",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmbd10-005",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dm22bd2-013",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmbd19-005",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmr20-049",
+            "name": "奇天烈 ダンダーツ"
+          },
+          {
+            "id": "dmr18-031",
+            "name": "奇天烈 チャンG"
+          },
+          {
+            "id": "dmr17-038",
+            "name": "奇天烈 ディーラー"
+          },
+          {
+            "id": "dmr17-018",
+            "name": "奇天烈 ベガス"
+          },
+          {
+            "id": "dmr18-015",
+            "name": "奇天烈 ベルセブン"
+          },
+          {
+            "id": "dmr17-004",
+            "name": "奇天烈 ポーカード"
+          },
+          {
+            "id": "dmrp11-074",
+            "name": "奇天烈 ヤックマン"
+          },
+          {
+            "id": "dmr17-016",
+            "name": "奇天烈 レイズ"
+          },
+          {
+            "id": "dmr22-002",
+            "name": "奇天烈X グランドダイス"
+          },
+          {
+            "id": "dmex08-003",
+            "name": "奇天烈X グランドダイス"
+          },
+          {
+            "id": "dmr23-031",
+            "name": "奇天烈X ネオベガス"
+          },
+          {
+            "id": "dmr20-s02",
+            "name": "超奇天烈 ガチダイオー"
+          },
+          {
+            "id": "promoy14-014",
+            "name": "超奇天烈 ギャブル"
+          },
+          {
+            "id": "dmex12-s06",
+            "name": "超奇天烈 ギャブル"
+          },
+          {
+            "id": "dmx20-002",
+            "name": "超奇天烈 ダイスダイス"
+          },
+          {
+            "id": "dmx22b-117",
+            "name": "超奇天烈 ダイスダイス"
+          },
+          {
+            "id": "dmr17-s03",
+            "name": "超奇天烈 ベガスダラー"
+          },
+          {
+            "id": "dmr18-s02",
+            "name": "超奇天烈 マスターG"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T17:19:40.618Z",
+        "sha256": "b7ae2d6ec4175987c2c0bdca4ed179998a27f48ce533c389273704e384f13832",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmex12-029",
+      "name": "奇天烈 ガチダイブ",
+      "canonicalId": "dmr20-014",
+      "printId": "dmex12-029",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex12-029",
+      "faces": [
+        {
+          "name": "奇天烈 ガチダイブ",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "進化：自分の水のクリーチャー１体の上に置く。\n侵略：水のコスト３以上のクリーチャー（自分の水のコスト３以上のクリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、自分の手札からクリーチャーを１体、このクリーチャーの下に重ねてもよい。そうしたら、カードを２枚引く。",
+          "race": "マジック・コマンド/グレートメカオー/侵略者",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "civilization": "水"
+        },
+        "invasion": {
+          "colors": [
+            "水"
+          ],
+          "origins": [
+            "hand"
+          ],
+          "min": 3,
+          "anyCreature": true
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "HandUnder1131",
+            "filter": {
+              "creature": true
+            },
+            "afterUnder1131": [
+              {
+                "op": "Draw",
+                "n": 2
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex12-029.jpg",
+      "imageSha256": "ec82adb6733be8da178b65021aae6ca6d88825f06ca34c6f332da7e40f95e3ea",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex12-029-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "66d1d9def33d24c3d9f708f2369771c6674d3a269627a2e91131cb6c63d82e9d",
+        "allSearchIds": [
+          "dmart10-005",
+          "dm23rp2-TF04",
+          "dm23rp2x-TF04",
+          "dm23rp3-TF01",
+          "dm23rp2-T04",
+          "dm23rp3-T01",
+          "dmr20-014",
+          "dmex12-029",
+          "dmr18-050",
+          "dmx20-010",
+          "dm26rp2-TR008",
+          "dmbd15-se8",
+          "dmr19-004",
+          "dm26ex1-035",
+          "dmrp18-a18",
+          "dmrp18-b18",
+          "dmbd10-005",
+          "dm22bd2-013",
+          "dmbd19-005",
+          "dmr20-049",
+          "dmr18-031",
+          "dmr17-038",
+          "dmr17-018",
+          "dmr18-015",
+          "dmr17-004",
+          "dmrp11-074",
+          "dmr17-016",
+          "dmr22-002",
+          "dmex08-003",
+          "dmr23-031",
+          "dmr20-s02",
+          "promoy14-014",
+          "dmex12-s06",
+          "dmx20-002",
+          "dmx22b-117",
+          "dmr17-s03",
+          "dmr18-s02"
+        ],
+        "allExactPrints": [
+          "dmr20-014",
+          "dm23rp2-TF04",
+          "dm23rp2x-TF04",
+          "dm23rp3-TF01",
+          "dm23rp2-T04",
+          "dm23rp3-T01",
+          "dmex12-029"
+        ],
+        "excluded": [
+          {
+            "id": "dmart10-005",
+            "name": "チーター [奇天烈 シャッフ]"
+          },
+          {
+            "id": "dmr18-050",
+            "name": "奇天烈 コイコイ"
+          },
+          {
+            "id": "dmx20-010",
+            "name": "奇天烈 サイコロン"
+          },
+          {
+            "id": "dm26rp2-TR008",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmbd15-se8",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmr19-004",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dm26ex1-035",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmrp18-a18",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmrp18-b18",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmbd10-005",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dm22bd2-013",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmbd19-005",
+            "name": "奇天烈 シャッフ"
+          },
+          {
+            "id": "dmr20-049",
+            "name": "奇天烈 ダンダーツ"
+          },
+          {
+            "id": "dmr18-031",
+            "name": "奇天烈 チャンG"
+          },
+          {
+            "id": "dmr17-038",
+            "name": "奇天烈 ディーラー"
+          },
+          {
+            "id": "dmr17-018",
+            "name": "奇天烈 ベガス"
+          },
+          {
+            "id": "dmr18-015",
+            "name": "奇天烈 ベルセブン"
+          },
+          {
+            "id": "dmr17-004",
+            "name": "奇天烈 ポーカード"
+          },
+          {
+            "id": "dmrp11-074",
+            "name": "奇天烈 ヤックマン"
+          },
+          {
+            "id": "dmr17-016",
+            "name": "奇天烈 レイズ"
+          },
+          {
+            "id": "dmr22-002",
+            "name": "奇天烈X グランドダイス"
+          },
+          {
+            "id": "dmex08-003",
+            "name": "奇天烈X グランドダイス"
+          },
+          {
+            "id": "dmr23-031",
+            "name": "奇天烈X ネオベガス"
+          },
+          {
+            "id": "dmr20-s02",
+            "name": "超奇天烈 ガチダイオー"
+          },
+          {
+            "id": "promoy14-014",
+            "name": "超奇天烈 ギャブル"
+          },
+          {
+            "id": "dmex12-s06",
+            "name": "超奇天烈 ギャブル"
+          },
+          {
+            "id": "dmx20-002",
+            "name": "超奇天烈 ダイスダイス"
+          },
+          {
+            "id": "dmx22b-117",
+            "name": "超奇天烈 ダイスダイス"
+          },
+          {
+            "id": "dmr17-s03",
+            "name": "超奇天烈 ベガスダラー"
+          },
+          {
+            "id": "dmr18-s02",
+            "name": "超奇天烈 マスターG"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T17:19:40.618Z",
+        "sha256": "484a7e63b169ae46d4c91b891fe3551d0dd904acbb40d99fbce3f8b6b1b38b0d",
+        "facesMatched": true
+      }
+    }
+  ],
+  "rulingVerification": [],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmr05-010",
+      "dmr19-017",
+      "dmrp22-015"
+    ],
+    "rulingScope": "Full native paid bodies, evolution/invasion/ManaV constraints, independent optional full shield Plus with physical conservation, Wave counts both players and returns only Wave, Samurai aura boundaries and free gear generate. Choice continuations tested across AES restore. No official QAs linked across all exact prints.",
+    "resolvedAttempts": "Corrected native specs (anyCreature invasion, Select grave recovery), guarded successful under-placement draw, and multi-base/discard selection fixtures. Final all checked."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T17:19:40.618Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmr04-002": 4,
+      "dmr20-014": 4,
+      "dmc45-015": 4,
+      "promoy3-012": 4,
+      "dm28-s01": 4,
+      "dm23rp2-TF04": 4,
+      "dm23rp2x-TF04": 4,
+      "dm23rp3-TF01": 4,
+      "dm23rp2-T04": 4,
+      "dm23rp3-T01": 4,
+      "dmex12-029": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

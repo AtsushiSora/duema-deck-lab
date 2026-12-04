@@ -1,0 +1,1609 @@
+{
+  "phase": 2388,
+  "baseline": "f8076a0cce147e8388d34d915903b95642c65c15",
+  "checkedAt": "2026-12-02T01:57:49.122Z",
+  "baseCount": 11291,
+  "target": 11355,
+  "description": "Helfuez, FanPai and DeadAxe complete Dragheart families",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/38724/",
+    "https://dm.takaratomy.co.jp/rule/qa/48114/",
+    "https://dm.takaratomy.co.jp/rule/qa/48113/",
+    "https://dm.takaratomy.co.jp/rule/qa/43947/",
+    "https://dm.takaratomy.co.jp/rule/qa/43949/",
+    "https://dm.takaratomy.co.jp/rule/qa/43948/",
+    "https://dm.takaratomy.co.jp/rule/qa/43951/",
+    "https://dm.takaratomy.co.jp/rule/qa/44096/",
+    "https://dm.takaratomy.co.jp/rule/qa/44097/"
+  ],
+  "cards": [
+    {
+      "id": "dmx18-011",
+      "name": "煉獄刃 ヘルフエズ",
+      "canonicalId": "dmx18-011",
+      "printId": "dmx18-011",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx18-011",
+      "faces": [
+        {
+          "name": "煉獄刃 ヘルフエズ",
+          "typeText": "ドラグハート・ウエポン",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "これを装備したクリーチャーが攻撃する時、バトルゾーンにある相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーは-6000される。（パワー０以下のクリーチャーは破壊される）\n龍解：自分のターンの終わりに、そのターン、相手のクリーチャーが破壊されていれば、このドラグハートをフォートレス側に裏返してもよい。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        },
+        {
+          "name": "煉獄宮殿 ヘルクライム",
+          "typeText": "ドラグハート・フォートレス",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "自分の闇のクリーチャーが攻撃する時、自分の他のクリーチャーを１体破壊してもよい。そうした場合、バトルゾーンにある相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーは-6000される。\n龍解：相手のクリーチャーが破壊された時、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        },
+        {
+          "name": "大殺壊 ヘルセカイ",
+          "typeText": "ドラグハート・クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 10,
+          "costText": "10",
+          "abilityText": "このクリーチャーが攻撃する時、自分のクリーチャーを好きな数、破壊してもよい。こうして破壊したクリーチャー１体につき、相手のクリーチャーを１体、破壊する。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）\n龍回避：このクリーチャーがバトルゾーンを離れる時、バトルゾーンに自分の他のクリーチャーが１体もなければ、かわりにこのドラグハートをフォートレス側に裏返す。",
+          "race": "デーモン・コマンド・ドラゴン",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "weapon",
+        "dragheart": true,
+        "manaValue": 0,
+        "effect": "sixPhoto",
+        "g174End": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g2388EnemyDestroyed": true
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "defs": [
+                  {
+                    "op": "StageStep2387",
+                    "to": "field"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "g2387Fortress": {
+          "name": "煉獄宮殿 ヘルクライム",
+          "type": "field",
+          "cost": 7,
+          "power": 0,
+          "race": "",
+          "civ": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-011b.jpg",
+          "g34Tasks": [],
+          "g174Start": [],
+          "g174End": [],
+          "g2302WeaponAttack": null,
+          "g252AttackWatch": {
+            "who": "self",
+            "filter": {
+              "creature": true,
+              "color": "闇"
+            },
+            "defs": [
+              {
+                "op": "SacrificeAlly413",
+                "other": true,
+                "defs": [
+                  {
+                    "op": "Target",
+                    "power": -6000,
+                    "filter": {
+                      "creature": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "g303DeathWatch": {
+            "opponent": true,
+            "defs": [
+              {
+                "op": "Offer",
+                "defs": [
+                  {
+                    "op": "StageStep2387",
+                    "to": "creature"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "dragheartBack": {
+          "name": "大殺壊 ヘルセカイ",
+          "type": "creature",
+          "cost": 10,
+          "power": 12000,
+          "race": "デーモン・コマンド・ドラゴン",
+          "civ": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-011c.jpg",
+          "g34Tasks": [],
+          "g174Start": [],
+          "g174End": [],
+          "g2302WeaponAttack": null,
+          "g252AttackWatch": null,
+          "breaker": 3,
+          "g34Attack": [
+            {
+              "op": "Helsekai2388"
+            }
+          ],
+          "g2385Evasion": true,
+          "g2388NoOtherEvasion": true
+        },
+        "g2302WeaponAttack": [
+          {
+            "op": "Target",
+            "power": -6000,
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-011a.jpg",
+      "imageSha256": "11ca5db06ad77cc734192d6eb845a26547e08d29722501ad9fffaaf7682f9123",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx18-011-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "a43f75a55e5db11612cdf82c7899e62fc3f775341ff54ac90de737d909fbaaa7",
+        "allSearchIds": [
+          "dmx18-011",
+          "dmbd14-003"
+        ],
+        "allExactPrints": [
+          "dmx18-011",
+          "dmbd14-003"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T01:57:49.122Z",
+        "sha256": "a9c51bfa804b86e260e5fa42a5f344728301d5247f13ced57b0c8f6d717ad167",
+        "facesMatched": true,
+        "imageSha256": "11ca5db06ad77cc734192d6eb845a26547e08d29722501ad9fffaaf7682f9123"
+      }
+    },
+    {
+      "id": "dmx18-026",
+      "name": "龍芭扇 ファンパイ",
+      "canonicalId": "dmx18-026",
+      "printId": "dmx18-026",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx18-026",
+      "faces": [
+        {
+          "name": "龍芭扇 ファンパイ",
+          "typeText": "ドラグハート・ウエポン",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "これを装備したクリーチャーが攻撃する時、相手は自身の山札の上から１枚目を墓地に置く。それが呪文であれば、自分がコストを支払わずに唱えてもよい。そうした場合、その後、その呪文を相手の墓地に戻す。\n龍解：自分のターンの終わりに、相手の墓地にカードが５枚以上あれば、このドラグハートをフォートレス側に裏返してもよい。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        },
+        {
+          "name": "龍脈空船 トンナンシャーペ",
+          "typeText": "ドラグハート・フォートレス",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "自分の水のクリーチャーが攻撃する時、相手は自身の山札の上から１枚目を墓地に置く。それが呪文であれば、自分がコストを支払わずに唱えてもよい。そうした場合、その後、その呪文を相手の墓地に置く。\n龍解：自分のターンのはじめに、相手の墓地にカードが10枚以上あれば、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        },
+        {
+          "name": "亜空艦 ダイスーシドラ",
+          "typeText": "ドラグハート・クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "このクリーチャーが攻撃する時、いずれかのプレイヤーの墓地から呪文を１枚、コストを支払わずに唱えてもよい。そうした場合、その後、その呪文を持ち主に墓地に置く。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+          "race": "クリスタル・コマンド・ドラゴン",
+          "powerText": "11000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "weapon",
+        "dragheart": true,
+        "manaValue": 0,
+        "effect": "sixPhoto",
+        "g174End": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g2388EnemyGrave": 5
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "defs": [
+                  {
+                    "op": "StageStep2387",
+                    "to": "field"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "g2387Fortress": {
+          "name": "龍脈空船 トンナンシャーペ",
+          "type": "field",
+          "cost": 5,
+          "power": 0,
+          "race": "",
+          "civ": "水",
+          "civilizations": [
+            "水"
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-026b.jpg",
+          "g34Tasks": [],
+          "g174Start": [
+            {
+              "op": "IfOwn",
+              "filter": {
+                "g2388EnemyGrave": 10
+              },
+              "defs": [
+                {
+                  "op": "Offer",
+                  "defs": [
+                    {
+                      "op": "StageStep2387",
+                      "to": "creature"
+                    }
+                  ]
+                }
+              ]
+            }
+          ],
+          "g174End": [],
+          "g2302WeaponAttack": null,
+          "g252AttackWatch": {
+            "who": "self",
+            "filter": {
+              "creature": true,
+              "color": "水"
+            },
+            "defs": [
+              {
+                "op": "FanPaiMill2388"
+              }
+            ]
+          }
+        },
+        "dragheartBack": {
+          "name": "亜空艦 ダイスーシドラ",
+          "type": "creature",
+          "cost": 8,
+          "power": 11000,
+          "race": "クリスタル・コマンド・ドラゴン",
+          "civ": "水",
+          "civilizations": [
+            "水"
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-026c.jpg",
+          "g34Tasks": [],
+          "g174Start": [],
+          "g174End": [],
+          "g2302WeaponAttack": null,
+          "g252AttackWatch": null,
+          "breaker": 2,
+          "g34Attack": [
+            {
+              "op": "GraveSpell594",
+              "max": 999,
+              "g2388AnyCost": true,
+              "g2388ReturnGrave": true,
+              "optional": true
+            }
+          ]
+        },
+        "g2302WeaponAttack": [
+          {
+            "op": "FanPaiMill2388"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-026a.jpg",
+      "imageSha256": "0dc87ff72221f60d7b4afe6d61cbdb1397c4594ebf3f2cbf45c694d25b9e0fa9",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx18-026-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "b7594e8766086891d8a89ba7961523f4c9c412dfa99b704d8f42021f1ed163b1",
+        "allSearchIds": [
+          "dmx18-026"
+        ],
+        "allExactPrints": [
+          "dmx18-026"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T01:57:49.122Z",
+        "sha256": "9244719608b7a09fa97b517d122dbac00d981db245efd1e4b2c229279128eac7",
+        "facesMatched": true,
+        "imageSha256": "0dc87ff72221f60d7b4afe6d61cbdb1397c4594ebf3f2cbf45c694d25b9e0fa9"
+      }
+    },
+    {
+      "id": "dm23ex2-014",
+      "name": "邪帝斧 デッドアックス",
+      "canonicalId": "dm23ex2-014",
+      "printId": "dm23ex2-014",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex2-014",
+      "faces": [
+        {
+          "name": "邪帝斧 デッドアックス",
+          "typeText": "ドラグハート・ウエポン",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "これを装備したクリーチャーに「マッハファイター」を与え、パワーを２倍にする。\nこれを装備したクリーチャーがバトルに勝った時、負けたクリーチャーと同じ文明を持つクリーチャーではないカードを１枚、自分の超次元ゾーンから出してもよい。\n龍解：自分のターンの終わりに、自分のすべてのドラグハートのコストの合計が20以上であれば、このドラグハートをクリーチャー側に裏返してもよい。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーが離れた場合、そこに戻す）",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        },
+        {
+          "name": "真なる邪悪 ザ=デッドマン",
+          "typeText": "ドラグハート・クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 10,
+          "costText": "10",
+          "abilityText": "T・ブレイカー\nこのクリーチャーが龍解した時、自分のドラグハートをすべてクリーチャー側に裏返す。\n自分のドラグハート・クリーチャーが攻撃する時、相手のクリーチャーを１体選び、マナゾーンに置く。",
+          "race": "ジュラシック・コマンド・ドラゴン/ドラグナー",
+          "powerText": "15000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "weapon",
+        "dragheart": true,
+        "manaValue": 0,
+        "effect": "sixPhoto",
+        "g174End": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g2388DragheartCost": 20
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "defs": [
+                  {
+                    "op": "FortressRelease1480"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "dragheartBack": {
+          "name": "真なる邪悪 ザ=デッドマン",
+          "type": "creature",
+          "cost": 10,
+          "power": 15000,
+          "race": "ジュラシック・コマンド・ドラゴン/ドラグナー",
+          "civ": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex2-014b.jpg",
+          "g34Tasks": [],
+          "g174Start": [],
+          "g174End": [],
+          "g2302WeaponAttack": null,
+          "g252AttackWatch": {
+            "who": "self",
+            "filter": {
+              "creature": true,
+              "g1451Dragheart": true
+            },
+            "defs": [
+              {
+                "op": "Target",
+                "to": "mana",
+                "filter": {
+                  "creature": true
+                }
+              }
+            ]
+          },
+          "breaker": 3,
+          "g2383ReleaseDefs": [
+            {
+              "op": "AllDragheartCreature2388"
+            }
+          ]
+        },
+        "g2388Axe": true,
+        "g1475WeaponGrants": {
+          "machFighter": true
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex2-014a.jpg",
+      "imageSha256": "f245f87f5cce2b149415855dee9d51b30ff6e52fcf1e27a492a8f9c1ab0a308e",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23ex2-014-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "70338fb45d000f2171b8317e6520876f05585f3ec3f0f47a348b3a734445f096",
+        "allSearchIds": [
+          "dm25ex2-ChoG08",
+          "dm25ex4-SP5",
+          "dm23ex2-014",
+          "dmart15-002",
+          "dmx18-016",
+          "dmx22b-061"
+        ],
+        "allExactPrints": [
+          "dm23ex2-014",
+          "dm25ex2-ChoG08",
+          "dm25ex4-SP5"
+        ],
+        "excluded": [
+          {
+            "id": "dmart15-002",
+            "name": "邪帝斧 ボアロアックス"
+          },
+          {
+            "id": "dmx18-016",
+            "name": "邪帝斧 ボアロアックス"
+          },
+          {
+            "id": "dmx22b-061",
+            "name": "邪帝斧 ボアロアックス"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T01:57:49.122Z",
+        "sha256": "a1214645b3686e4e5bd9a01141c07185f1e24840bc5bfc5796c21975741dec81",
+        "facesMatched": true,
+        "imageSha256": "f245f87f5cce2b149415855dee9d51b30ff6e52fcf1e27a492a8f9c1ab0a308e"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmbd14-003",
+      "name": "煉獄刃 ヘルフエズ",
+      "canonicalId": "dmx18-011",
+      "printId": "dmbd14-003",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd14-003",
+      "faces": [
+        {
+          "name": "煉獄刃 ヘルフエズ",
+          "typeText": "ドラグハート・ウエポン",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "これを装備したクリーチャーが攻撃する時、相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーを－6000する。（パワー０以下のクリーチャーは破壊される）\n龍解：自分のターンの終わりに、そのターン中に、相手のクリーチャーが破壊されていれば、このドラグハートをフォートレス側に裏返してもよい。\n（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        },
+        {
+          "name": "煉獄宮殿 ヘルクライム",
+          "typeText": "ドラグハート・フォートレス",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "自分の闇のクリーチャーが攻撃する時、自分の他のクリーチャーを１体破壊してもよい。そうしたら、相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーを －6000する。\n龍解：相手のクリーチャーが破壊された時、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        },
+        {
+          "name": "大殺壊 ヘルセカイ",
+          "typeText": "ドラグハート・クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 10,
+          "costText": "10",
+          "abilityText": "T・ブレイカー\nこのクリーチャーが攻撃する時、自分のクリーチャーを好きな数、破壊してもよい。こうして破壊したクリーチャー１体につき、相手のクリーチャーを１体破壊する。\n龍回避：このクリーチャーがバトルゾーンを離れる時、バトルゾーンに自分の他のクリーチャーが１体もなければ、かわりにこのドラグハートをフォートレス側に裏返す。",
+          "race": "デーモン・コマンド・ドラゴン",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "weapon",
+        "dragheart": true,
+        "manaValue": 0,
+        "effect": "sixPhoto",
+        "g174End": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g2388EnemyDestroyed": true
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "defs": [
+                  {
+                    "op": "StageStep2387",
+                    "to": "field"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "g2387Fortress": {
+          "name": "煉獄宮殿 ヘルクライム",
+          "type": "field",
+          "cost": 7,
+          "power": 0,
+          "race": "",
+          "civ": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-011b.jpg",
+          "g34Tasks": [],
+          "g174Start": [],
+          "g174End": [],
+          "g2302WeaponAttack": null,
+          "g252AttackWatch": {
+            "who": "self",
+            "filter": {
+              "creature": true,
+              "color": "闇"
+            },
+            "defs": [
+              {
+                "op": "SacrificeAlly413",
+                "other": true,
+                "defs": [
+                  {
+                    "op": "Target",
+                    "power": -6000,
+                    "filter": {
+                      "creature": true
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "g303DeathWatch": {
+            "opponent": true,
+            "defs": [
+              {
+                "op": "Offer",
+                "defs": [
+                  {
+                    "op": "StageStep2387",
+                    "to": "creature"
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        "dragheartBack": {
+          "name": "大殺壊 ヘルセカイ",
+          "type": "creature",
+          "cost": 10,
+          "power": 12000,
+          "race": "デーモン・コマンド・ドラゴン",
+          "civ": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-011c.jpg",
+          "g34Tasks": [],
+          "g174Start": [],
+          "g174End": [],
+          "g2302WeaponAttack": null,
+          "g252AttackWatch": null,
+          "breaker": 3,
+          "g34Attack": [
+            {
+              "op": "Helsekai2388"
+            }
+          ],
+          "g2385Evasion": true,
+          "g2388NoOtherEvasion": true
+        },
+        "g2302WeaponAttack": [
+          {
+            "op": "Target",
+            "power": -6000,
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd14-003a.jpg",
+      "imageSha256": "6f12f69a8a4ed7a7b9b479bac11ad14a1db4ef89ee5d9f71254adf6574f9490d",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmbd14-003-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "a43f75a55e5db11612cdf82c7899e62fc3f775341ff54ac90de737d909fbaaa7",
+        "allSearchIds": [
+          "dmx18-011",
+          "dmbd14-003"
+        ],
+        "allExactPrints": [
+          "dmx18-011",
+          "dmbd14-003"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T01:57:49.122Z",
+        "sha256": "06fa3ab798315a9f4c6eb8dab56807733231e7d9c6a6e1f80d8c274e07130f74",
+        "facesMatched": true,
+        "imageSha256": "6f12f69a8a4ed7a7b9b479bac11ad14a1db4ef89ee5d9f71254adf6574f9490d"
+      }
+    },
+    {
+      "id": "dm25ex2-ChoG08",
+      "name": "邪帝斧 デッドアックス",
+      "canonicalId": "dm23ex2-014",
+      "printId": "dm25ex2-ChoG08",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-ChoG08",
+      "faces": [
+        {
+          "name": "邪帝斧 デッドアックス",
+          "typeText": "ドラグハート・ウエポン",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "これを装備したクリーチャーに「マッハファイター」を与え、パワーを２倍にする。\nこれを装備したクリーチャーがバトルに勝った時、負けたクリーチャーと同じ文明を持つ、クリーチャーではないエレメントを１つ、自分の超次元ゾーンから出してもよい。こうしてウエポンを出したら、これを装備したクリーチャーに装備する。\n龍解：自分のターンの終わりに、自分のすべてのドラグハートのコストの合計が20以上であれば、このドラグハートをクリーチャー側に裏返してもよい。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        },
+        {
+          "name": "真なる邪悪 ザ=デッドマン",
+          "typeText": "ドラグハート・クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 10,
+          "costText": "10",
+          "abilityText": "T・ブレイカー\nこのクリーチャーが龍解した時、自分のドラグハートをすべてクリーチャー側に裏返す。\n自分のドラグハートが攻撃する時、相手のクリーチャーを１体選び、マナゾーンに置く。",
+          "race": "ジュラシック・コマンド・ドラゴン/ドラグナー",
+          "powerText": "15000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "weapon",
+        "dragheart": true,
+        "manaValue": 0,
+        "effect": "sixPhoto",
+        "g174End": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g2388DragheartCost": 20
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "defs": [
+                  {
+                    "op": "FortressRelease1480"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "dragheartBack": {
+          "name": "真なる邪悪 ザ=デッドマン",
+          "type": "creature",
+          "cost": 10,
+          "power": 15000,
+          "race": "ジュラシック・コマンド・ドラゴン/ドラグナー",
+          "civ": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex2-014b.jpg",
+          "g34Tasks": [],
+          "g174Start": [],
+          "g174End": [],
+          "g2302WeaponAttack": null,
+          "g252AttackWatch": {
+            "who": "self",
+            "filter": {
+              "creature": true,
+              "g1451Dragheart": true
+            },
+            "defs": [
+              {
+                "op": "Target",
+                "to": "mana",
+                "filter": {
+                  "creature": true
+                }
+              }
+            ]
+          },
+          "breaker": 3,
+          "g2383ReleaseDefs": [
+            {
+              "op": "AllDragheartCreature2388"
+            }
+          ]
+        },
+        "g2388Axe": true,
+        "g1475WeaponGrants": {
+          "machFighter": true
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex2-ChoG08a.jpg",
+      "imageSha256": "75dde148c47145ecd832b4aeda3b2e07d808db926ad4859e7c56f5c8a65c3b96",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex2-ChoG08-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "70338fb45d000f2171b8317e6520876f05585f3ec3f0f47a348b3a734445f096",
+        "allSearchIds": [
+          "dm25ex2-ChoG08",
+          "dm25ex4-SP5",
+          "dm23ex2-014",
+          "dmart15-002",
+          "dmx18-016",
+          "dmx22b-061"
+        ],
+        "allExactPrints": [
+          "dm23ex2-014",
+          "dm25ex2-ChoG08",
+          "dm25ex4-SP5"
+        ],
+        "excluded": [
+          {
+            "id": "dmart15-002",
+            "name": "邪帝斧 ボアロアックス"
+          },
+          {
+            "id": "dmx18-016",
+            "name": "邪帝斧 ボアロアックス"
+          },
+          {
+            "id": "dmx22b-061",
+            "name": "邪帝斧 ボアロアックス"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T01:57:49.122Z",
+        "sha256": "39b6709fcd166a24bf355eb9fb868974803a9a5853ed6ee527aee62b5d2b457e",
+        "facesMatched": true,
+        "imageSha256": "75dde148c47145ecd832b4aeda3b2e07d808db926ad4859e7c56f5c8a65c3b96"
+      }
+    },
+    {
+      "id": "dm25ex4-SP5",
+      "name": "邪帝斧 デッドアックス",
+      "canonicalId": "dm23ex2-014",
+      "printId": "dm25ex4-SP5",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-SP5",
+      "faces": [
+        {
+          "name": "邪帝斧 デッドアックス",
+          "typeText": "ドラグハート・ウエポン",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "これを装備したクリーチャーに「マッハファイター」を与え、パワーを２倍にする。\nこれを装備したクリーチャーがバトルに勝った時、負けたクリーチャーと同じ文明を持つ、クリーチャーではないエレメントを１つ、自分の超次元ゾーンから出してもよい。こうしてウエポンを出したら、これを装備したクリーチャーに装備する。\n龍解：自分のターンの終わりに、自分のドラグハートのコストの合計が20以上なら、このドラグハートをクリーチャー側に裏返してもよい。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        },
+        {
+          "name": "真なる邪悪 ザ=デッドマン",
+          "typeText": "ドラグハート・クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 10,
+          "costText": "10",
+          "abilityText": "T・ブレイカー\nこのクリーチャーが龍解した時、自分のドラグハートをすべてクリーチャー側に裏返す。\n自分のドラグハートが攻撃する時、相手のクリーチャーを１体選び、マナゾーンに置く。",
+          "race": "ジュラシック・コマンド・ドラゴン/ドラグナー",
+          "powerText": "15000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "weapon",
+        "dragheart": true,
+        "manaValue": 0,
+        "effect": "sixPhoto",
+        "g174End": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g2388DragheartCost": 20
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "defs": [
+                  {
+                    "op": "FortressRelease1480"
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "dragheartBack": {
+          "name": "真なる邪悪 ザ=デッドマン",
+          "type": "creature",
+          "cost": 10,
+          "power": 15000,
+          "race": "ジュラシック・コマンド・ドラゴン/ドラグナー",
+          "civ": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex2-014b.jpg",
+          "g34Tasks": [],
+          "g174Start": [],
+          "g174End": [],
+          "g2302WeaponAttack": null,
+          "g252AttackWatch": {
+            "who": "self",
+            "filter": {
+              "creature": true,
+              "g1451Dragheart": true
+            },
+            "defs": [
+              {
+                "op": "Target",
+                "to": "mana",
+                "filter": {
+                  "creature": true
+                }
+              }
+            ]
+          },
+          "breaker": 3,
+          "g2383ReleaseDefs": [
+            {
+              "op": "AllDragheartCreature2388"
+            }
+          ]
+        },
+        "g2388Axe": true,
+        "g1475WeaponGrants": {
+          "machFighter": true
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-SP5a.jpg",
+      "imageSha256": "30696de81ac1e41af1c8a4fa7ad237a54b927652e1bca86c68f56348d52e6209",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex4-SP5-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "70338fb45d000f2171b8317e6520876f05585f3ec3f0f47a348b3a734445f096",
+        "allSearchIds": [
+          "dm25ex2-ChoG08",
+          "dm25ex4-SP5",
+          "dm23ex2-014",
+          "dmart15-002",
+          "dmx18-016",
+          "dmx22b-061"
+        ],
+        "allExactPrints": [
+          "dm23ex2-014",
+          "dm25ex2-ChoG08",
+          "dm25ex4-SP5"
+        ],
+        "excluded": [
+          {
+            "id": "dmart15-002",
+            "name": "邪帝斧 ボアロアックス"
+          },
+          {
+            "id": "dmx18-016",
+            "name": "邪帝斧 ボアロアックス"
+          },
+          {
+            "id": "dmx22b-061",
+            "name": "邪帝斧 ボアロアックス"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T01:57:49.122Z",
+        "sha256": "a26a0136781020c7648e993840ab0e1271da86fd9a4b5c17b3f1e1a85b5ca7df",
+        "facesMatched": true,
+        "imageSha256": "30696de81ac1e41af1c8a4fa7ad237a54b927652e1bca86c68f56348d52e6209"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/38724/",
+      "sha256": "1e316ec417ddae4ec9e13579475b3d92a243c2d8d865c7c580c9089c7ecd1df4",
+      "checkedAt": "2026-12-02T01:57:49.122Z",
+      "reproduced": true,
+      "tests": "tests/standard2388-effects.test.mjs",
+      "ruling": "よくある質問 Q自分のターンに、相手のクリーチャーを《デーモン・ハンド》で破壊した後、そのターン中に《煉獄刃 ヘルフエズ》をバトルゾーンに出しました。この《煉獄刃 ヘルフエズ》は、自分のターンの終わりに≪煉獄宮殿ヘルクライム≫へ「龍解」しますか？ Aはい、≪煉獄宮殿 ヘルクライム≫へ龍解することができます。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/48114/",
+      "sha256": "817591a242afa4259f68a69d7e127d3f09e8f9afbfd62b9b1e84f57c8863a840",
+      "checkedAt": "2026-12-02T01:57:49.122Z",
+      "reproduced": true,
+      "tests": "tests/standard2388-effects.test.mjs",
+      "ruling": "よくある質問 Q《邪帝斧 デッドアックス》の「これを装備したクリーチャーがバトルに勝った時」の能力でドラグハート・ウエポンを出す場合、どのクリーチャーに装備して出しますか？ A《邪帝斧 デッドアックス》を装備しているクリーチャーに装備して出します。 この能力の解決時に《邪帝斧 デッドアックス》を装備していたクリーチャーが離れていた場合、ウエポンはバトルゾーンに単独で出た後、状況起因処理によって墓地に置かれ、その後超次元ゾーンに戻ります。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/48113/",
+      "sha256": "9a6dec5bd19265af558597a439ae27a286b43f73e8cb045ffd5685cf8a3652cc",
+      "checkedAt": "2026-12-02T01:57:49.122Z",
+      "reproduced": false,
+      "tests": "tests/standard2388-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の《超楽識 フミビロム》の「出た時」の能力で、相手のドラグハート・ウエポンが装備されたクリーチャーやクロスギアをクロスしたクリーチャーを別のクリーチャーの下に置く場合、ウエポンやクロスギアはどうなりますか？ 参照：《超銀河弓 ANOTHER》《邪帝斧 デッドアックス》《六番龍 シックスフォール Par滝》 Aウエポンを装備したクリーチャーを下に置く場合、ウエポンは外れ、装備していたクリーチャーのみが下に置かれます。その後、ウエポンは単独でバトルゾーンに存在できないため、墓地に置かれた後超次元ゾーンに戻ります。 クロスギアをクロスしたクリーチャーを下に置く場合も、クロスギアは外れ、クロスしていたクリーチャーのみが下に置かれます。クロスギアはどのクリーチャーにもクロスされていない状態でバトルゾーンに残ります。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43947/",
+      "sha256": "58422277ae2eac1dbf65fee3924e80bbf5ddf9ad87bfd40b6a1c54c4839426d2",
+      "checkedAt": "2026-12-02T02:06:48.256Z",
+      "reproduced": true,
+      "tests": "tests/standard2388-effects.test.mjs",
+      "ruling": "よくある質問 Q自分は《最終龍覇 グレンモルト》を出し、その「出た時」の能力で《邪帝斧 デッドアックス》を装備しました。 バトルゾーンに他のドラグハートは１つもない状況ですが、《最終龍覇 グレンモルト》のパワーはどうなりますか？ Aパワーは18000になります。 デュエル・マスターズのゲームで数字の増減が行われる場合、足す、引く、掛ける、割るの順番で行います。 （総合ルール 108.2.） "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43949/",
+      "sha256": "f6c1230f0de930fa195f44303f569e299ec189e36eb5feb992beb6dafd6c2a78",
+      "checkedAt": "2026-12-02T02:06:48.260Z",
+      "reproduced": true,
+      "tests": "tests/standard2388-effects.test.mjs",
+      "ruling": "よくある質問 Q前のターンからバトルゾーンにいる自分の《仙界一の天才 ミロク》に、自身の「自分のターンのはじめに」の能力で《邪帝斧 デッドアックス》を装備しました。 この《仙界一の天才 ミロク》は「マッハファイター」によって、アンタップしている相手のクリーチャーを攻撃できますか？ Aいいえ、攻撃できません。「マッハファイター」は、その能力を持つクリーチャーが出たターン中のみ、タップまたはアンタップしているクリーチャーを攻撃できるようになる能力です。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43948/",
+      "sha256": "0d1be8d0628a973e26fe0615afb39d85dbb4084459e078fd557bd2a2823d8987",
+      "checkedAt": "2026-12-02T02:06:48.260Z",
+      "reproduced": true,
+      "tests": "tests/standard2388-effects.test.mjs",
+      "ruling": "よくある質問 Q相手のターン中、自分の《邪帝斧 デッドアックス》を装備したクリーチャーと相手の《玉男》がバトルし、バトルの結果《玉男》が破壊されました。《邪帝斧 デッドアックス》の「これを装備したクリーチャーがバトルに勝った時」の能力と、《玉男》の「破壊された時」の能力と「スレイヤー」の解決はどの順番で行いますか？ A「バトルに勝った時」と「破壊された時」の能力は同時にトリガーし待機しますが、ターン・プレイヤーの能力から解決するため、まず《玉男》の「破壊された時」の能力から解決されます。その後、《邪帝斧 デッドアックス》の「これを装備したクリーチャーがバトルに勝った時」の能力を解決します。これにより「出た時」の能力を持つカードを超次元ゾーンから出した場合、続けてそれを解決します。 これらの解決が終わった後、「スレイヤー」を解決し、《邪帝斧 デッドアックス》を装備したクリーチャーが破壊されます。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43951/",
+      "sha256": "664a80b97e604dd4a3ab19e77cdbc50de68567369aba4f520f3e17d79509510f",
+      "checkedAt": "2026-12-02T02:06:48.260Z",
+      "reproduced": true,
+      "tests": "tests/standard2388-effects.test.mjs",
+      "ruling": "よくある質問 Q《邪帝斧 デッドアックス》の「バトルに勝った時」の能力で出せるのはどんなカードですか？ Aバトルに負けたクリーチャーと同じ文明を持つ、クリーチャーではないエレメントなら何でも出せます。 例えば、《邪帝斧 デッドアックス》を装備したクリーチャーが相手の《凶戦士ブレイズ・クロー》とのバトルに勝った場合、火文明を持つドラグハート・ウエポンやフォートレス、フィールドなどを出せます。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44096/",
+      "sha256": "be67d6e9994599f31cef05fcead37835e2ca564ac7067805db71c0f015a832bf",
+      "checkedAt": "2026-12-02T02:06:48.260Z",
+      "reproduced": true,
+      "tests": "tests/standard2388-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の、前のターンから《邪帝斧 デッドアックス》を装備しているクリーチャーがバトルゾーンにいる状況です。 このクリーチャーの上に別のクリーチャーが進化した場合、進化したクリーチャーは「マッハファイター」で相手のアンタップ状態のクリーチャーを攻撃できますか？ Aはい、攻撃できます。 進化したクリーチャーは、このターン出たクリーチャーとして扱います。そのため、「マッハファイター」で相手のアンタップ状態のクリーチャーを攻撃できます。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44097/",
+      "sha256": "b749ef222473f19e04bf592ad5ff77c6aa3ca96dddaf6cb18e7986e43d6022ca",
+      "checkedAt": "2026-12-02T02:06:48.260Z",
+      "reproduced": false,
+      "tests": "tests/standard2388-effects.test.mjs",
+      "ruling": "よくある質問 Q自分のターンの終わりに、《邪帝斧 デッドアックス》と《邪帝斧 ボアロアックス》が両方「龍解」の条件を満たしました。 先に《邪帝斧 デッドアックス》の「龍解」を解決して裏返し、続けて≪真なる邪悪 ザ=デッドマン≫の「このクリーチャーが龍解した時」の能力で《邪帝斧 ボアロアックス》を≪我臥牙 ヴェロキボアロス≫に裏返しました。 その後、待機していた《邪帝斧 ボアロアックス》の「龍解」を解決し、≪我臥牙 ヴェロキボアロス≫を≪邪帝遺跡 ボアロパゴス≫に裏返せますか？ Aはい、裏返せます。《邪帝斧 ボアロアックス》と≪我臥牙 ヴェロキボアロス≫は同じカードですので、待機していた《邪帝斧 ボアロアックス》の効果で≪我臥牙 ヴェロキボアロス≫も裏返せます。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmr09-025",
+      "name": "減退の魔将スクリューマー",
+      "reason": "Official text/image file and no linked QA obtained. Need precise top-of-deck provenance, not every deck-to-mana move; hold before implementation."
+    },
+    {
+      "id": "dm22rp1-024",
+      "name": "２番ウッドのタイガーくん",
+      "reason": "Official text/image file and QA42145 reviewed; battle-to-mana replacement stays in battle without re-entry, while nonbattle origins must enter. Requires full zone replacement integration before counting."
+    },
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Official original/reprint text and QAold35021 obtained, images not yet reviewed. Literal simultaneous Aqua Soldier hand-return then discard cost requires ordered replacement payment before counting; do not reuse return-then-discard code."
+    },
+    {
+      "id": "dm13-034",
+      "name": "剛勇傀儡ガシガシ",
+      "reason": "Official original text and QAold35273 obtained, image not yet reviewed. Losing/tie replacement moves both physical creatures simultaneously, including competing leave replacements and prohibitions; hold before partial implementation."
+    },
+    {
+      "id": "dm30-s02",
+      "name": "蒼神龍チェンジ・ザ・ワールド",
+      "reason": "Official originals/reprint and QAold35725 researched, images not yet reviewed. Need exact actual discarded-hand count after replacements, all shields to hand without ST, new-shield count and native castle detachment before counting."
+    },
+    {
+      "id": "dm32-089",
+      "name": "死神戦鬼ベル・ヘル・デ・バラン",
+      "reason": "Official3 prints researched, images not yet reviewed. Must implement attack-ready optional own-creature destruction activation independently of declared attacks, full Samurai/Knight/Shinobi untapped-target permissions, nonEvolution grant until-end and no-player-attack restriction."
+    },
+    {
+      "id": "promoy15-078",
+      "name": "終断デルタ ドルハカバ",
+      "reason": "Official promo name spelling differs from supported dmr23-043 終断Δ ドルハカバ; image has same Δ name and same abilities. Duplicate printing, not a new supported type; do not count."
+    },
+    {
+      "id": "dm22rp2-007",
+      "name": "あるまじきモンジロー",
+      "reason": "All5 images/full texts reviewed. QA42472/42474 plus official42473/42475 show substring comparison must include ruby and matching Kanji readings. Existing name-only catalogue lacks a complete reading representation; hold before partial count."
+    },
+    {
+      "id": "promoy17-047",
+      "name": "S.Q.QX/5.S.U.",
+      "reason": "Official twinpact image viewed; spell Nature confirmed from image though official HTML civilization omitted. Need complete actor-sensitive own-library-to-grave prohibition across all move routes, not only mill; hold before partial count."
+    },
+    {
+      "id": "dmx17-v01",
+      "name": "獅子頂龍 ライオネル",
+      "reason": "Both official images/full texts/reprints and QA45570 reviewed. Need whole optional leave replacement with opponent shield chooser and shield break as a replacement, including complete-duel break prohibition (101.5a), concurrent departures, zero-power repeated state actions and ST declaration order. Native Escape forbids ST and own-chooses, so cannot substitute it or count partial support."
+    },
+    {
+      "id": "dmrp17-s10",
+      "name": "偽槍縫合 ヴィルジャベリン",
+      "reason": "Full text/basic info/all3 print images and QA42930 reviewed. Physical battle card, mana and blind hand must be selected before one simultaneous grave move; Jashin leave-replacement may spend the same selected hand card. Existing physicalSweep supports mana but not complete hand discard replacement/declaration transaction; hold without partial registration.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/42930/"
+      ]
+    },
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Full official current/reprint text and archived QA35021 fetched. Archived same-batch AquaSoldier return followed by discard differs from current native reserved replacement ordering. Reconcile current comprehensive replacement rules and old QA before counting.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa_old/35021/"
+      ]
+    },
+    {
+      "id": "dmr20-036",
+      "name": "音速 ライドン",
+      "reason": "Full official original text/basic info/image and exact-name no-reprint search reviewed. Entry stacks an untapped battlefield creature and its entire unit under an existing creature, then grants first attack-end untap. Complete God/Psychic/Aura component treatment and same-zone unit identity need a dedicated transaction; do not register a top-card-only shortcut.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-036"
+      ]
+    },
+    {
+      "id": "dm23ex3-008",
+      "name": "偽りの名 ワスプメリサ",
+      "reason": "Full official text/basic info/image and QA45055 reviewed. Printed-prefix-only entry suppression must preserve Voljaak once-per-turn self-entry watcher; broad native selfEntrySilence suppresses those too. Requires exact per-ability entry classification plus copies/entry doubling; do not count broad substitute.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/45055/"
+      ]
+    },
+    {
+      "id": "dm23bd4-002",
+      "name": "ガルチェンソ・ドラゴン",
+      "reason": "Full official text/basic info/image and QA44361 reviewed. Need independent entrant-based optional fight once per turn, including self-entry and copying both triggered abilities with Akashick Z. Native watcher choices require complete captured entrant reference and self-entry classification before counting.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/44361/"
+      ]
+    },
+    {
+      "id": "dmsd17-001",
+      "name": "ボルシャック・大和・モモキング",
+      "reason": "Full originals/reprint images, text and QA40501/39543/39565/39568/39570 reviewed. QA39568 requires attached top Aura rather than evolved root to leave under Star replacement. Current generic reconstruction moves the Star root; complete shared Aura/Star transaction plus exact cost-sum mill including replacement and Twinpact chosen costs must be verified before registration. Not partially counted.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/39543/",
+        "https://dm.takaratomy.co.jp/rule/qa/39565/",
+        "https://dm.takaratomy.co.jp/rule/qa/39568/",
+        "https://dm.takaratomy.co.jp/rule/qa/39570/"
+      ]
+    },
+    {
+      "id": "dm30-s02",
+      "name": "蒼神龍チェンジ・ザ・ワールド",
+      "reason": "Both original/reprint images reviewed. Official DMC63 HTML says shields may be added, but both printed images say mandatory add. Resolve official text/image mismatch and fixed pre-discard count/replacement interpretation before claiming full support. All-shield hand move must retain no-ST, GS/SBack and castle-fall QA35725.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/card/detail/?id=dm30-s02",
+        "https://dm.takaratomy.co.jp/card/detail/?id=dmc63-007",
+        "https://dm.takaratomy.co.jp/rule/qa_old/35725/"
+      ]
+    },
+    {
+      "id": "dmr09-025",
+      "name": "減退の魔将スクリューマー",
+      "reason": "Official full text/basic info/single print/image reviewed. Existing mana-origin1653 records deck origin but not top/bottom/selected-search provenance. Need precise from-top source including looked top subset and after JSON resume; must not substitute any-deck mana addition.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/card/detail/?id=dmr09-025"
+      ]
+    },
+    {
+      "id": "dm22-s04",
+      "name": "超神星アポロヌス・ドラゲリオン",
+      "reason": "All5 official images/full text and QA39789/39790 reviewed. Permanent stacking power-attacker/world-breaker requires precise until-leave grants, and opponent choosing-time all-mana penalty needs full pre-selection timing across replacement/cost/implicit owner choices. Existing post-selection trigger is not equivalent; hold before partial support."
+    },
+    {
+      "id": "dm25ex1-016",
+      "name": "愛銀河ヴィーナス・コズミックノヴァ",
+      "reason": "Official original image/full text and analogous QA46960 reviewed. Need complete shield-GV3 physical cards including stacks/hidden identities, group-exit triggers and no-ST evolution base attachment; current generic grave/mana GV is not a substitute. Hold, no partial count."
+    },
+    {
+      "id": "dmrp20-s03",
+      "name": "ゲンムエンペラー ＜バロム.Star＞",
+      "reason": "Original official image/full text and QA40652 reviewed. Native optional2 discount and inherited end destruction available, but attack requires full simultaneous own up-to-hand discard actual count + opponent mixed creature/hand grave transaction including discard replacements/watchers; generic raw hand-to-grave move is not equivalent. Hold before partial support."
+    },
+    {
+      "id": "dmex12-018",
+      "name": "アカシック・ファイナル",
+      "reason": "All3 original/reprint images/full texts and QA40156 reviewed. Complete optional multicolorDragon discount minimum2 combinations and literal attack invasion->revolution-change weapon timing require currently unsupported FinalGlennMol/BatogaiBlade verification fixtures; hold as a complete future Dragonheart group rather than mark partial support."
+    },
+    {
+      "id": "dmbd14-007",
+      "name": "最終龍覇 グレンモルト",
+      "reason": "Full text/6 print metadata and official QA47681 reviewed. Optional any-Dragheart leave replacement and literal GaiLEGEND direct attack-removal ruling need complete related legendary weapon support; not registered partially."
+    },
+    {
+      "id": "dmex06-001",
+      "name": "爆銀王剣 バトガイ刃斗",
+      "reason": "Both face full texts/7 print metadata and official QA47684 reviewed. Second-Dragon entry history/weapon source departure plus literal GaiLEGEND newly-equipped direct attack ruling require full related implementation; move to a separate Dragonheart group."
+    },
+    {
+      "id": "promoy17-011",
+      "name": "フット坊主",
+      "reason": "Original official image/full text reviewed, but search/detail incorrectly labels a different Star evolution promoy21-002 with the same title and existing catalogue aliases already map that distinct ID to this original. Hold whole card until official/image-grounded separate name/ID compatibility and Star text verification are complete; no incomplete support or duplicate count."
+    },
+    {
+      "id": "dm34-007",
+      "name": "創聖神 EVE",
+      "reason": "All2 original/reprint images/full texts and QA35901 reviewed. Linked evolution bases are stored beneath multiple physical God parts; existing one-host meteor replacement does not yet cover all God-part bases. Hold complete EVE/ADAM family until that shared source selection is verified."
+    },
+    {
+      "id": "dm34-009",
+      "name": "蒼世神 ADAM",
+      "reason": "All2 images/full texts and QA32475 reviewed. Five-source meteor across linked evolution parts and literal NamelessGod360 naming/evolution ruling need complete related support. No partial registration."
+    },
+    {
+      "id": "dmx21-018",
+      "name": "破壊神デスペラード",
+      "reason": "Official image/full text and QA37767 reviewed. Existing original HDM center role is keyed to Death; a different legal center must not acquire Death worldbreaker/untargetability or wrong unlink/relink behavior. Hold for full center-generalization regression."
+    },
+    {
+      "id": "dm25-012",
+      "name": "戦神アロロ",
+      "reason": "Official image/full text reviewed. Pair with Paroro mandatory own-start mana-to-grave and its optional replacement must be verified together; paired card is not implemented yet."
+    },
+    {
+      "id": "dm23ex2-036",
+      "name": "魅惑のロイヤル・エイリアン",
+      "reason": "Official full text/3 print metadata and Pandora1 colorless verified in research. Extra-zone Alien entry trigger with simultaneous two-base evolution plus exact actual hand->extra count to draw/break needs full independent validation; not partially registered."
+    },
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Official original and EX08 reprint differ: grave movement vs destruction replacement; old QA35021 allows simultaneous AquaSoldier return paid as discard, requires modern replacement sequencing audit. Not registered from an inferred legacy ruling."
+    },
+    {
+      "id": "dm16-006",
+      "name": "円舞の使徒ラストル",
+      "reason": "Official full text and QA35342 checked; whole-event multi-card discard protection requires native grouped discard replacement, not per-card sacrifice. No partial registration."
+    },
+    {
+      "ids": [
+        "dmr12-004",
+        "dm13-035",
+        "dm22rp1-024",
+        "dm25rp3-029"
+      ],
+      "reason": "Official full texts/reprints/QAs researched; all-zone grave/mana replacement and deck-to-nonhand prohibition must preserve actual provenance and spell-resolution origin, including QA47358. Implement as complete shared family in later batch; no partial data."
+    },
+    {
+      "id": "dm13-034",
+      "name": "剛勇傀儡ガシガシ",
+      "reason": "Full official text and QA35273 tie with PreachTomato researched; mandatory replacement of BOTH battle participants must coexist with other departure replacements as one event. Existing g1834BattleLossMana is a post-loss trigger and cannot stand in for this replacement. No partial registration/image claim."
+    },
+    {
+      "id": "dm26-026",
+      "name": "剛勇霊騎エシャロット",
+      "reason": "Official ODrive and QA35592 researched; optional hand/battle grave-to-mana replacement must persist entire summon turn even source leaves and preserve event provenance across grouped discard/physical evolution sources. Not approximated by battlefield-only or mandatory graveToMana. Image not yet reviewed."
+    },
+    {
+      "id": "dmrp15-019",
+      "name": "鬼槍の一撃",
+      "reason": "Official text/image metadata and QA34212 fetched. Turn-wide suppression must cover every existing cannot-leave replacement including Escape payments, while preserving unrelated abilities. Native broad ability ignore or ignoring current creatures only would be partial; defer without registration/image-reviewed claim."
+    },
+    {
+      "id": "dm25-s02",
+      "name": "鎧亜の凄技ジョゼ・ウィルバート",
+      "reason": "Both original/reprint full images and text reviewed. Destruction-time mandatory RPS replacement needs native declaration/choice ordering with other departure replacements; attack-only implementation would be partial. Defer without registration."
+    },
+    {
+      "id": "dm24rp4-026",
+      "name": "「双斬」の鬼 ウコン大丸＆サコン大丸",
+      "reason": "Official full text/basic/reprint metadata researched. Optional one physical handcard plus one shieldcard beforemana payment must count actual grave movement and handle groupedshield protected cards/discard replacements. Existing separate hand-only cost cannot stand in for complete mixed cost; images not yet reviewed, not registered."
+    },
+    {
+      "id": "dm25ex2-052",
+      "name": "ボルメテウス・ミリオン・ブレイン",
+      "reason": "Full official researched; grave-to-extra physical optional cost payment with minimum2 needs complete transaction path; not counted."
+    },
+    {
+      "id": "dm22rp2-007",
+      "name": "あるまじきモンジロー",
+      "reason": "Official5 prints and QAs42472/42474 researched. Full substring-of-battle-name and printed-ruby matching needed; current generic exact matcher cannot reproduce DonJungle StronG7 ruby. Not implemented/counted."
+    },
+    {
+      "id": "dmr09-025",
+      "name": "減退の魔将スクリューマー",
+      "reason": "Official full info researched; exact own-deck-top-to-mana provenance must distinguish all-deck search, and survive saved pending choices. Current generic mana zone provenance alone is insufficient. Not implemented/counted."
+    },
+    {
+      "id": "dmx21-018",
+      "name": "破壊神デスペラード",
+      "reason": "Official full print and oldQA researched; native HDM linker currently identifies only original Death center, needs full independent Desperado slot/partner topology and linked-card-count extra-break. Not implemented/counted."
+    },
+    {
+      "id": "promoy20-cp13",
+      "name": "王の思念",
+      "reason": "Official costless KingCell / combined KingCreature needs both physical KingCell parts with full linked-face image/basic information and native combination implementation. Not a GS vanilla; not registered or counted."
+    },
+    {
+      "id": "dmx22b-136",
+      "name": "レアリティ・レジスタンス",
+      "reason": "Effect refers to actual physical printing rarity in battle and mana, including alternate printings; current canonical definitions do not supply all per-print rarity evidence. Must establish complete official rarity metadata and physical print matching before implementing; not counted."
+    },
+    {
+      "id": "dmex17-001",
+      "name": "勝利のヴォルグ・サンダー",
+      "reason": "Front psychic ability is complete in official research, but linked back HTML omits type/power. Need official composite back image, compatible link partners and original/new variant linking verified before counting. Not registered."
+    },
+    {
+      "id": "dmx19-s22",
+      "name": "知識の破壊者デストルツィオーネ",
+      "reason": "Full official4-print research obtained; images not yet reviewed. Empty-hand optional reveal must destroy before draw enters hand per rule114.5, including interrupted draws and replacement destruction. Do not queue a post-draw target and count it complete."
+    },
+    {
+      "id": "dm28-022",
+      "name": "死皇帝ベルフェギウス",
+      "reason": "Full official original research obtained; image not yet reviewed. Owner optional decline must apply to every untap timing and every effect, followed by pre-untap destruction for each other creature. Requires shared untap continuation before registering."
+    },
+    {
+      "id": "dmex18-051",
+      "name": "計略の手 / 陰謀の手",
+      "reason": "ワンダブルは両呪文を唱える前の両方のコスト決定・支払いと、効果による支払い実行にも対応が必要。片面のみの登録を避けて保留。"
+    },
+    {
+      "id": "dm24rp3-S11",
+      "name": "鬼火と魍魎の決断",
+      "reason": "代替コストのシールド移動を効果選択より先に完了させる必要があり、既存のマナのみの代替支払いでは不足。全体の支払い継続処理を別バッチで検証する。"
+    },
+    {
+      "id": "dm22rp2-007",
+      "name": "あるまじきモンジロー",
+      "reason": "公式QAのルビを含めた名前参照（トロン→ドンジャングルS7）を通常の完全一致判定だけでは再現できない。名前とルビの公式対応を整理してから実装する。"
+    },
+    {
+      "id": "dmrp10-m03",
+      "name": "大卍罪 ド・ラガンザーク 卍",
+      "reason": "All3 images/fulltexts reviewed; new reprints say destruction replacement while original says battlefield-to-own-grave. Need complete attached Aura replacement including Sigma32455 and zero-discount Sin32006 (native amount0 currently suppressed), plus opponent-end grave self-top before counting."
+    },
+    {
+      "id": "dmbd12-k01",
+      "name": "時卍龍 ミラダゲンム",
+      "reason": "Official sole image/fulltext and related39336 reviewed. Requires complete other-aura attach watcher and actual host-leave reattachment from all destination zones, including deck shuffle loss of physical visit information. Hold before partial registration."
+    },
+    {
+      "id": "dmex02-036",
+      "name": "ドンドド・ドラ息子",
+      "reason": "All3 full texts and QA33326/31765 researched; images not yet reviewed. Must add stackable granted JOE2 and optional use count, including Kirifuda alternate paid summons; single alternative discount is not complete. Hold until shared paid-summon path integrated."
+    },
+    {
+      "id": "dm25ex4-024",
+      "name": "時空のネビュラ マティーニ",
+      "reason": "Full original official research and QA48286 obtained, two images not yet reviewed. First mana event is a simultaneous multi-card batch, not a per-card counter; must integrate full all-zone actual mana batch replacement and exact bounce-cost lock before counting."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "BoaroAxe full three-stage and Fumivirom for exact pending interactions",
+      "Continue11355"
+    ],
+    "rulingScope": "All15 original/reprint face images reviewed. Full three-stage Helfuez/FanPai and two-stage DeadAxe; actual destruction counts after replacements, grave spell ownership, current cost and loser civilization, equipment and native Dragon Release. Exact Miroku43949 and Glend43947 interactions required; Fumivirom48113 remains pending without actual named creature. Literal38724/48114/43947/43949/43948/43951/44096 reproduced. 48113 and44097 exact references remain explicitly pending. Ordinary grave finish retains native Charger own replacement to OWNER mana (609.8a); no forced grave override.",
+    "resolvedAttempts": "Focused failures corrected: fixture card type, exact costs, evolution/block/effect choices; real Helclimb opponent-watch key corrected and isolated regression added; real DeadAxe simultaneous death/win priority fixed via native pending trigger queue (actual Tam男 then Axe then Slayer). Charger test expectation corrected to native own replacement precedence after official609.8a verification, not forced grave. Final focused verifies all printed abilities, saves and encrypted ownership."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-02T01:57:49.122Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmx18-011": 4,
+      "dmx18-026": 4,
+      "dm23ex2-014": 4,
+      "dmbd14-003": 4,
+      "dm25ex2-ChoG08": 4,
+      "dm25ex4-SP5": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2278,
+      "id": "dm29-s03",
+      "name": "邪眼皇アレクサンドルIII世",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47358/",
+      "reason": "手札・墓地の条件、他のナイト、同名の両面呪文・検索・シャッフル前後・無料実行は検証済み。公式の試算の妖精との山札保持位置の相互作用は、未対応dm25rp3-029を次バッチで追加して厳密再現する。",
+      "tests": "tests/standard2278-effects.test.mjs"
+    },
+    {
+      "id": "dmbd14-007",
+      "name": "最終龍覇 グレンモルト",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40158/",
+      "reason": "Literal Leozawald unregistered. Native replacement:true guard tested in related replacement regressions; not claimed as original combo."
+    },
+    {
+      "id": "dmbd14-007",
+      "name": "最終龍覇 グレンモルト",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40231/",
+      "reason": "Literal evolved Code1500/AdamuStar remains unregistered, normal Code1500 is a different card and cannot substitute."
+    },
+    {
+      "id": "dmbd14-007",
+      "name": "最終龍覇 グレンモルト",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/38733/",
+      "reason": "Literal three-face Batorai remains unregistered; native extra-return replacement is not destruction and does not chain, but original triple-face avoid not reproduced."
+    },
+    {
+      "id": "dmbd14-007",
+      "name": "最終龍覇 グレンモルト",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/46513/",
+      "reason": "Literal EyeEmperor/originalMolto exact-name end trigger combination not yet replayed; do not mark original ruling passed."
+    },
+    {
+      "id": "dmbd14-007",
+      "name": "最終龍覇 グレンモルト",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44359/",
+      "reason": "Literal AcashickZet unregistered; own-source automatic equipment restrictions verified but no fabricated Zet substitution."
+    },
+    {
+      "id": "dmr15-004",
+      "name": "二刀龍覇 グレンモルト 「王」",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40232/",
+      "reason": "Exact evolved Code1500/AdamuStar remains unregistered (normal Code1500 different). Equipment and all full printed abilities tested; exact named-card prohibition reference not falsely counted."
+    },
+    {
+      "id": "dm24ex2-008",
+      "name": "夢双龍覇 モルトDREAM",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47468/",
+      "reason": "Exact RushGigaheart/GaiaOuburn/MoltWORLD combined evolution remains unregistered. Complete printed DREAM mechanics verified; do not fabricate combined release or count this exact reference as reproduced."
+    },
+    {
+      "id": "dm24ex2-008",
+      "name": "夢双龍覇 モルトDREAM",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47469/",
+      "reason": "Exact RushGigaheart/GaiaOuburn/MoltWORLD combined evolution remains unregistered. Complete printed DREAM mechanics verified; do not fabricate combined release or count this exact reference as reproduced."
+    },
+    {
+      "id": "dm26ex4-023",
+      "name": "大偽我罪 ド・ラグオンザーク",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Exact RisingNEX/Endless links remain unregistered as already recorded for other registered reference cards; no claim of exact named combined evolution. Aura is not an evolution base; full printed Giga/Sin4/power/attack-end behavior separately verified."
+    },
+    {
+      "id": "dm23ex2-014",
+      "name": "邪帝斧 デッドアックス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/48113/",
+      "reason": "Exact named Fumivirom is unregistered; native equipment orphan cleanup verified, but do not claim exact Fumivirom under-stack reproduction. Resume full Fumivirom registration."
+    },
+    {
+      "id": "dm23ex2-014",
+      "name": "邪帝斧 デッドアックス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44097/",
+      "reason": "BoaroAxe full three-stage family is unregistered. Deadman flips registered three-stage weapons directly to creature side preserving identity/tap; exact Boaro pending-END reverse transformation awaits full Boaro registration."
+    }
+  ],
+  "preexistingTestFailures": [
+    {
+      "phase": 2345,
+      "evidence": "tools/blocker-removal-baseline-2345.json",
+      "failures": [
+        {
+          "file": "tests/gospel-effects.test.mjs",
+          "test": "multiple extra turns are preserved, with active player turns before opponent turns from the same turn",
+          "observed": "1 !== 0",
+          "status": "pre-existing, unresolved; excluded only from scoped related pass"
+        },
+        {
+          "file": "tests/standard212-effects.test.mjs",
+          "test": "extra reductions, the one-mana minimum and an active no-reduction effect are respected",
+          "observed": "2 !== 1",
+          "status": "pre-existing, unresolved; excluded only from scoped related pass"
+        }
+      ]
+    },
+    {
+      "phase": 2371,
+      "evidence": "tools/registration-baseline-2371.json",
+      "failures": [
+        {
+          "file": "tests/standard277-effects.test.mjs",
+          "test": "Niji casting prohibition takes priority over the New World permission for a real magic spell",
+          "observed": "true !== false",
+          "status": "pre-existing, unresolved; excluded only from scoped related pass"
+        }
+      ],
+      "resolution": {
+        "phase": 2373,
+        "status": "resolved-outdated-test-expectation",
+        "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp08-005",
+        "reason": "Official text explicitly ignores abilities prohibiting Mado or Dolsuzaku spells. Existing product early permission is correct; standard277 expected false incorrectly.",
+        "test": "New World explicitly ignores Niji casting prohibition for a real magic spell",
+        "run": {
+          "name": "related-2373",
+          "command": [
+            "node",
+            "--test",
+            "--test-skip-pattern=CPU|forty|game|match|random|worker|No.?22|compiler|No.?27|AI|no additional name|strict|recognition|initiatives",
+            "tests/standard277-effects.test.mjs",
+            "tests/standard1730-effects.test.mjs",
+            "tests/standard2372-effects.test.mjs",
+            "tests/standard1528-effects.test.mjs",
+            "tests/standard1670-effects.test.mjs",
+            "tests/standard204-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 10.619,
+          "log": "tmp/duema-target-10000/related-2373.log"
+        },
+        "logSha256": "acaa7037c6674ba137bdf8273f3915c88b6366faaa371f93420df5f74a0b5832"
+      }
+    }
+  ],
+  "incompleteVerification": []
+}

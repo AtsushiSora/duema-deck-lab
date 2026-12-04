@@ -1,0 +1,186 @@
+{
+  "phase": 2061,
+  "checkedAt": "2026-11-29T07:51:04.892Z",
+  "baseline": "9af56baed918bc64bf4c02be396e66ec56c4f57a",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10404,
+  "currentNames": 10407,
+  "remainingNames": 448,
+  "added": [
+    {
+      "id": "dmr22-064",
+      "name": "ベイB ソーター"
+    },
+    {
+      "id": "dmex08-207",
+      "name": "ベイB アカリンヒオリン"
+    },
+    {
+      "id": "dmr22-038",
+      "name": "ベイB ポレポレ"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2061,
+    "baseline": "9af56baed918bc64bf4c02be396e66ec56c4f57a",
+    "originalDefinitionsUnchanged": 10404,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10407,
+    "uniqueIds": 10407,
+    "added": 3,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10404,
+    "existingImageReferenceRowsUnchanged": 13348,
+    "officialPrintsReviewed": 3,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2061": {
+      "name": "official-2061",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2061.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.396,
+      "log": "tmp/duema-target-10000/official-2061.log",
+      "passed": 0,
+      "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+    },
+    "focused-2061-final": {
+      "name": "focused-2061-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2061-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.551,
+      "log": "tmp/duema-target-10000/focused-2061-final.log",
+      "passed": 59,
+      "logSha256": "02cee155d5efc748a65bcf61a908911b30fcd25cf6648b581923979614149339"
+    },
+    "related-2061": {
+      "name": "related-2061",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related2061.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 7.615,
+      "log": "tmp/duema-target-10000/related-2061.log",
+      "passed": 204,
+      "logSha256": "04f4a0ac435a01e815e96f4649a7995005e4fb5a265313a9da9fae4a3bc37051"
+    },
+    "check-2061": {
+      "name": "check-2061",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.482,
+      "log": "tmp/duema-target-10000/check-2061.log",
+      "passed": 0,
+      "logSha256": "74cc842fa9dd2ea463b5e3322a8149b0074b11d730c37aa62aadc78b87f9c48c"
+    },
+    "audit-2061": {
+      "name": "audit-2061",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 6.624,
+      "log": "tmp/duema-target-10000/audit-2061.log",
+      "passed": 0,
+      "logSha256": "84e918cd4193d921091a390b9859173280d912671dda9e1395516eb302cd46b4"
+    },
+    "invariants-2061": {
+      "name": "invariants-2061",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2061"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.245,
+      "log": "tmp/duema-target-10000/invariants-2061.log",
+      "passed": 0,
+      "logSha256": "deea54188d2a9c2920ea050c9dcee32f6b7c66122a4938a2f43dcd85eb321d15"
+    },
+    "related-online-2061": {
+      "name": "related-online-2061",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.876,
+      "log": "tmp/duema-target-10000/related-online-2061.log",
+      "passed": 6,
+      "logSha256": "72f2b45e5f6e001e07860e29fc174e197fabddb01d8939dd583e63b1b56cd4d8"
+    }
+  },
+  "totalTestsPassed": 269,
+  "manifest": "tools/support-phase-2061.json",
+  "supported": 10407,
+  "pending": 1442,
+  "engineVersion": "0.602.585",
+  "held": [
+    {
+      "id": "dmr23-005",
+      "reason": "Jack has a distinct after-EVERY-actual-draw trigger plus global creature-as-mana cost permission, unlike these3 BEFORE-first-draw abilities. It will be implemented separately; not counted or partially registered."
+    }
+  ],
+  "nextCandidates": [
+    "dmr23-005",
+    "dmrp03-042",
+    "dm13-034"
+  ],
+  "verificationScope": "Three BayB full soleprint images/stats/Nature1/mana1/limits verified, Sauter+Akari6000 W2, Polepole4000 mandatory own mana D2Field1 recovery then actual CIP SelfTap314; missing D2 does not prevent self tap, nonD2 field excluded. All three CIP tap is not tapped-entry replacement, own start does not untap. First draw of own turn (not every draw, not only start draw) permits exactly3/3/2 physical actual mana cards to tap, optional then source untap. Existing replayable DrawSelection transaction used so paid spell/turn start/Draw2 resumes entire originating action atomically, no continuation lost or double payment; no schema change. Multiple sources owner chooses resolution order, exact manual mana selection toggle/confirm/skip, hidden mana card front absent, no resource reuse. Untap callback only on actual untap, source already untapped can pay but AI skips wasted payment; real tapped Footonda lock prevents untap while allowing attempted mana tap, actual physical seal suppresses ability. Opponent turn/second draw/insufficient/ignored no offer; real turn-start preview has untapped mana available even while original saved action is uncommitted. Actual Babylon replacement first draw into2 does not prompt twice, still discards and draws correctly. Native AI completes selection without toggle loop. Eight encrypted native service flows (six turnstart, two actual manual-paid EnergyLight3 then distinct Bay3 mana then Draw2) retain schema1/private hidden mana/physical UID conservation and AES restore at every relevant decision. Related7 draw/replacement/Vivid/startUntap modules, online and npmcheck passed. No official direct QA attached to these3 exact prints.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2061-development",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2061-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.665,
+      "log": "tmp/duema-target-10000/focused-2061-development.log",
+      "reason": "Corrected new card specification/fixture before final verification: TapLock flag, sequential shield allocation, public look representation, UID-shaped target values, JSON omission of undefined and second real entry after Galaxyshield."
+    }
+  ],
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+  "verifiedCodeCommit": "bcb8f4a8dfbfbc9a8d68bc5cc1f6cd0250f439d6"
+}

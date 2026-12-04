@@ -1,0 +1,345 @@
+{
+  "phase": 2172,
+  "baseline": "120585dc1561addd71fb988b440f54c2ddcc9f05",
+  "checkedAt": "2026-11-30T13:35:32.080Z",
+  "baseCount": 10701,
+  "target": 10855,
+  "description": "OniEnd snapshot power, first attack forcing and Rebirth Chain full native effects",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/34229/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36610/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36611/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36612/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36101/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36102/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp15-038",
+      "name": "百鬼の天邪閣",
+      "canonicalId": "dmrp15-038",
+      "printId": "dmrp15-038",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp15-038",
+      "faces": [
+        {
+          "name": "百鬼の天邪閣",
+          "typeText": "呪文",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "鬼エンド：クリーチャーが攻撃する時、シールドが１つもないプレイヤーがいて、自分のマナゾーンに闇のカードと火のカードがそれぞれ１枚以上あれば、この呪文を自分の手札からコストを支払わずに唱えてもよい。\nこのターン、相手のクリーチャーすべてのパワーを－2000する。（パワー０以下のクリーチャーは破壊される）",
+          "race": "鬼札王国",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "oniCast": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "GroupPower",
+            "owner": "opponent",
+            "filter": {
+              "creature": true
+            },
+            "power": -2000
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp15-038.jpg",
+      "imageSha256": "502017dc1adce012132bcc1eec082e15542af564ce41bf9827982f0dc55ede87",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp15-038-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "258c09e3dc71c80dd36933027acbb9634fde57f1b7addec939ea3ac7c0848f85",
+        "allSearchIds": [
+          "dmrp15-038"
+        ],
+        "allExactPrints": [
+          "dmrp15-038"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T13:35:32.080Z",
+        "sha256": "d4a95f1fbf67bfedbe14ec8e7b636f4d39e9cbfaf6714d53cd85d75d1131d314",
+        "facesMatched": true,
+        "imageSha256": "502017dc1adce012132bcc1eec082e15542af564ce41bf9827982f0dc55ede87"
+      }
+    },
+    {
+      "id": "dmr05-042",
+      "name": "偽りの名オラオラ・レオーネ",
+      "canonicalId": "dmr05-042",
+      "printId": "dmr05-042",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr05-042",
+      "faces": [
+        {
+          "name": "偽りの名オラオラ・レオーネ",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "ブロッカー(相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする)\n相手のターンに、クリーチャーがそのターンまだ一度も攻撃していなければ、相手のクリーチャーは可能であれば攻撃する。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+          "race": "エンジェル・コマンド/アンノウン",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "breaker": 2,
+        "g224ForceAttack": {
+          "owner": "opponent",
+          "opponentTurn": true,
+          "g2172FirstOverall": true
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr05-042.jpg",
+      "imageSha256": "5593adac7f01d756e944243086323ebb486cc7a73464642db18994acb3e383c8",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr05-042-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "c20a35b02f8ba4285625730b9db9d9b680d37219ed38021b03c00a714e02caad",
+        "allSearchIds": [
+          "dmr05-042",
+          "dmr05-042M"
+        ],
+        "allExactPrints": [
+          "dmr05-042",
+          "dmr05-042M"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T13:35:32.080Z",
+        "sha256": "aa250343c0a11ecb5dab1d133453bb0892e4004aec3d606c8d657cb0e1a3601b",
+        "facesMatched": true,
+        "imageSha256": "5593adac7f01d756e944243086323ebb486cc7a73464642db18994acb3e383c8"
+      }
+    },
+    {
+      "id": "dm37-001",
+      "name": "電脳大河バタフライ・ブランデ",
+      "canonicalId": "dm37-001",
+      "printId": "dm37-001",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm37-001",
+      "faces": [
+        {
+          "name": "電脳大河バタフライ・ブランデ",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "転生連鎖(このクリーチャーをバトルゾーンに出した時、またはこのクリーチャーが破壊された時、自分の山札の上から１枚目を見る。そのカードが、このクリーチャーよりコストが小さいクリーチャーであれば、バトルゾーンに出してもよい)\nバトルゾーンにある自分の他の、「連鎖」能力を持つクリーチャーすべてのパワーは+1000される。",
+          "race": "サイバー・コマンド/リキッド・ピープル",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g84Effect": "Chain",
+        "g1243ChainPeek": true,
+        "g205Aura": {
+          "power": 1000,
+          "other": true,
+          "filter": {
+            "g2172Chain": true
+          }
+        },
+        "g303DeathWatch": {
+          "self": true,
+          "g2172SelfOnly": true,
+          "defs": [
+            {
+              "op": "LookDeploy530",
+              "n": 1,
+              "limit": 1,
+              "rest": "top",
+              "g841DeckPeek": true,
+              "g1634VictimCost": true,
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        },
+        "effect": "champion"
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm37-001.jpg",
+      "imageSha256": "166c6fb7adaba1cbb3dd0989683638c2acdfdd1c9d1a0e8fd95dfa002c5c2d6f",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm37-001-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "f4a5473f17f5fd0dcf50c80d2f9fb926f3ab8a931860e5644c60551a13c05678",
+        "allSearchIds": [
+          "dm37-001"
+        ],
+        "allExactPrints": [
+          "dm37-001"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T13:35:32.080Z",
+        "sha256": "5dd1e268929290a593bc815c8b0e4b7711e955d6851702ebfce5bf607c0b1f03",
+        "facesMatched": true,
+        "imageSha256": "166c6fb7adaba1cbb3dd0989683638c2acdfdd1c9d1a0e8fd95dfa002c5c2d6f"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmr05-042M",
+      "name": "偽りの名オラオラ・レオーネ",
+      "canonicalId": "dmr05-042",
+      "printId": "dmr05-042M",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr05-042M",
+      "faces": [
+        {
+          "name": "偽りの名オラオラ・レオーネ",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "ブロッカー ブロッカー（相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする）\n相手のターンに、クリーチャーがそのターンまだ一度も攻撃していなければ、相手のクリーチャーは可能であれば攻撃する。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+          "race": "エンジェル・コマンド/アンノウン",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "breaker": 2,
+        "g224ForceAttack": {
+          "owner": "opponent",
+          "opponentTurn": true,
+          "g2172FirstOverall": true
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr05-042M.jpg",
+      "imageSha256": "d8d7bc9a9a4144788dad41b5b810425d427a9b1764b4307074f97144e9f60884",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr05-042M-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "c20a35b02f8ba4285625730b9db9d9b680d37219ed38021b03c00a714e02caad",
+        "allSearchIds": [
+          "dmr05-042",
+          "dmr05-042M"
+        ],
+        "allExactPrints": [
+          "dmr05-042",
+          "dmr05-042M"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T13:35:32.080Z",
+        "sha256": "32350f0f9fc802fb408adc7612d9c81e0166de65a4e913724ca96b9d611cdeca",
+        "facesMatched": true,
+        "imageSha256": "d8d7bc9a9a4144788dad41b5b810425d427a9b1764b4307074f97144e9f60884"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/34229/",
+      "sha256": "8eb18d4130e532d78bfaae660e0959e5c2c020956012a24f9e01bc5e084ebdfd",
+      "checkedAt": "2026-11-30T13:35:32.080Z",
+      "reproduced": true,
+      "tests": "tests/standard2172-effects.test.mjs",
+      "ruling": "よくある質問 Q自分が《百鬼の天邪閣》を唱えた後、同じターン中に相手が「ニンジャ・ストライク」や「S・トリガー」でクリーチャーをバトルゾーンに出した場合、そのクリーチャーのパワーも–2000されますか？ Aいいえ、《百鬼の天邪閣》の効果は、唱えた時にバトルゾーンにいたクリーチャのみに影響を及ぼします。唱えた後に出たクリーチャーのパワーはマイナスされません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36610/",
+      "sha256": "be0d84b7f6fd986db1b2ee0a4f8e777af3ece587ec44952535ec26b74c5cf9ad",
+      "checkedAt": "2026-11-30T13:35:32.080Z",
+      "reproduced": true,
+      "tests": "tests/standard2172-effects.test.mjs",
+      "ruling": "よくある質問 Q《偽りの名オラオラ・レオーネ》の能力、「相手のクリーチャーは可能であれば攻撃する」は、どのようにプレイしますか？ Aこれは、相手のターン中、相手のクリーチャーがまだ１体も攻撃していなければ攻撃を強制する能力です。 １体でも攻撃を行ったらその他のクリーチャーは攻撃しなくてもかまいません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36611/",
+      "sha256": "2ab86c1656c5e5791deae4ddb94dc1708cdd0be3a54e34d8162d00687c0c40cf",
+      "checkedAt": "2026-11-30T13:35:32.080Z",
+      "reproduced": true,
+      "tests": "tests/standard2172-effects.test.mjs",
+      "ruling": "よくある質問 Q《偽りの名オラオラ・レオーネ》の能力で、相手のクリーチャーは、私を攻撃しなければなりませんか？ Aいいえ、攻撃の対象は、プレイヤー（あなた）でも、あなたのクリーチャーでもかまいません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36612/",
+      "sha256": "c992ae85dd006e1161544493e6c29419c37191d2251466ed5370675bd30354d4",
+      "checkedAt": "2026-11-30T13:35:32.080Z",
+      "reproduced": true,
+      "tests": "tests/standard2172-effects.test.mjs",
+      "ruling": "よくある質問 Q《偽りの名オラオラ・レオーネ》の能力は、タップ状態であったり、召喚酔いしていたり、あるいは「攻撃できない」能力付きであるなど、 攻撃できる相手のクリーチャーが１体もない場合、どうなりますか？ A《偽りの名オラオラ・レオーネ》の能力は、攻撃可能な場合にだけ強制となります。攻撃できない場合は何も起こりません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36101/",
+      "sha256": "0075e4df7f2896804890dd8e3a6e0893e971e470bc2161d8c752842f2d9784fb",
+      "checkedAt": "2026-11-30T13:35:32.080Z",
+      "reproduced": true,
+      "tests": "tests/standard2172-effects.test.mjs",
+      "ruling": "よくある質問 Q《電脳大河バタフライ・ブランデ》の「転生連鎖」はどのようにプレイしますか？ A「転生連鎖」は「連鎖」能力の一種です。《電脳大河バタフライ・ブランデ》をバトルゾーンに出した時、「連鎖」と同じように、自分の山札の上から１枚目を見て、《電脳大河バタフライ・ブランデ》よりコストが小さいクリーチャーであれば、バトルゾーンに出せる、というものです。唯一の違いは、「転生連鎖」はこのクリーチャーが破壊された時にも発動するという点です。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36102/",
+      "sha256": "1ffa7f5bdb6c52384118663f7e1ae97ece484165698a7917958ce9c6a357ec51",
+      "checkedAt": "2026-11-30T13:35:32.080Z",
+      "reproduced": true,
+      "tests": "tests/standard2172-effects.test.mjs",
+      "ruling": "よくある質問 Q《電脳大河バタフライ・ブランデ》のふたつめの能力は、バトルゾーンにある自分の他の「連鎖」能力を持つクリーチャーだけが対象となりますか、それとも「転生連鎖」や「激流連鎖」を持つクリーチャーも対象に含めますか？ A「転生連鎖」や「激流連鎖」を持つクリーチャーも対象になります。つまり、バトルゾーンに《電脳大河バタフライ・ブランデ》を何体も持っていた場合、お互いに効果を与え合うことになります。 "
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmrp04m-002",
+      "dmrp07-s04",
+      "dmrp11-s05"
+    ],
+    "rulingScope": "OniEnd full native free casting and existing-creature-only -2000; Leone first overall attack rule, optional target, cannot-force-illegal attackers; Brande private optional strictly smaller top deployment on entry and own destruction with last-known effective cost; all Chain/Rebirth/Torrent ability auras exclude self and ignored/hidden sources. All six direct and linked official QAs reproduced with actual supported cards.",
+    "resolvedAttempts": "Initial Brande spec omitted champion dispatch; added effect:champion to native Chain entry handler, reran full focused and related suites successfully."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T13:35:32.080Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmrp15-038": 4,
+      "dmr05-042": 4,
+      "dm37-001": 4,
+      "dmr05-042M": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

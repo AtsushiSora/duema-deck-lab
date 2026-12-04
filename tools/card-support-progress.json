@@ -827626,7 +827626,17 @@
         "source": "https://dm.takaratomy.co.jp/rule/qa_old/36512/",
         "status": "requires-official-order-review"
       }
-    ]
+    ],
+    "repositoryIndexRecovery": {
+      "checkedAt": "2026-12-04T06:07:49.101897+00:00",
+      "accidentalMetadataCommit": "19a6a877614a658ea7405157ff3dbc694a94b957",
+      "lastVerifiedCodeCommit": "d514b103e19c816ce13ae17d0e2f9fccc9b2bcd0",
+      "observation": "Metadata git add/commit unexpectedly had only2 index paths and removed8220 other tracked paths from commit; physical working files remained. No concurrent repository process or installed active git hook found. Root cause not established; index conflict copies exist.",
+      "recovery": "Restore exact verified code commit tree using isolated index outside Documents, retain current2 progress/checkpoint files; do not modify or delete working files. Atomic HEAD update guarded by expected bad commit.",
+      "registrationCount": 11637,
+      "remainingTargetNames": 212,
+      "publication": false
+    }
   },
   "registeredCardVerification": {
     "checkedAt": "2026-11-20",

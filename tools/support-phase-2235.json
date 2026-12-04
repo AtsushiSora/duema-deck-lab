@@ -1,0 +1,186 @@
+{
+  "phase": 2235,
+  "baseline": "a8af9eff2df14feb1d3c387ccd18fc4e1a9adbae",
+  "checkedAt": "2026-12-01T00:22:59.684Z",
+  "baseCount": 10910,
+  "target": 11355,
+  "description": "Full Last Propose optional shield conversion and Dark-creature discard destruction replacement",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "cards": [
+    {
+      "id": "promoy11-040",
+      "name": "偽りの星夜 ラスト・プロポーズ",
+      "canonicalId": "promoy11-040",
+      "printId": "promoy11-040",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy11-040",
+      "faces": [
+        {
+          "name": "偽りの星夜 ラスト・プロポーズ",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "このクリーチャーが攻撃する時、自分のシールドをひとつ墓地に置いてもよい。そうした場合、自分の墓地から闇のコマンドを２体まで、新しいシールドとして自分のシールドゾーンに裏向きにして加える。\nW・ブレイカー\nこのクリーチャーが破壊される時、墓地に置くかわりに自分の手札にある闇のクリーチャーを１体捨ててもよい。",
+          "race": "エンジェル・コマンド/アンノウン",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "g1695DestroyDiscardRace": {
+          "color": "闇"
+        },
+        "g34Attack": [
+          {
+            "op": "ShieldGrave",
+            "optional": true,
+            "then": [
+              {
+                "op": "Select",
+                "origin": "grave",
+                "to": "shields",
+                "n": 2,
+                "optional": true,
+                "filter": {
+                  "creature": true,
+                  "color": "闇",
+                  "race": "コマンド"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy11-040.jpg",
+      "imageSha256": "16f876a9315427c260f0822d15f1fdbda815029cce1274ce3f79746c4c0af3f6",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy11-040-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "3ecf46b39b4837895c3b385f3296a1fe1c7c72e1c8fadceb4033ad0fb8972492",
+        "allSearchIds": [
+          "dmd08-018",
+          "dmr07-012",
+          "dmx11-023",
+          "dmx11-022",
+          "dmex03-012",
+          "dmd08-017",
+          "dmx11-024",
+          "dmr07-s03",
+          "promoy11-039",
+          "dmr06-012",
+          "promoy11-040"
+        ],
+        "allExactPrints": [
+          "promoy11-040"
+        ],
+        "excluded": [
+          {
+            "id": "dmd08-018",
+            "name": "偽りの星夜 エンゲージ・リングXX"
+          },
+          {
+            "id": "dmr07-012",
+            "name": "偽りの星夜 オレオレ・ダークネス"
+          },
+          {
+            "id": "dmx11-023",
+            "name": "偽りの星夜 コングラチュレーション"
+          },
+          {
+            "id": "dmx11-022",
+            "name": "偽りの星夜 ジューン・ブライド"
+          },
+          {
+            "id": "dmex03-012",
+            "name": "偽りの星夜 スター・イン・ザ・ラブ"
+          },
+          {
+            "id": "dmd08-017",
+            "name": "偽りの星夜 スター・イン・ザ・ラブ"
+          },
+          {
+            "id": "dmx11-024",
+            "name": "偽りの星夜 ブーケトス"
+          },
+          {
+            "id": "dmr07-s03",
+            "name": "偽りの星夜 ブラック・オブ・ライオネル"
+          },
+          {
+            "id": "promoy11-039",
+            "name": "偽りの星夜 ライス・シャワー"
+          },
+          {
+            "id": "dmr06-012",
+            "name": "偽りの星夜 ライス・シャワー"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T00:22:59.684Z",
+        "sha256": "19b6f4e5e1d406de71a1c7a9066cd1381037110e626c926faa3e66ca1e66aad3",
+        "facesMatched": true,
+        "imageSha256": "16f876a9315427c260f0822d15f1fdbda815029cce1274ce3f79746c4c0af3f6"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [],
+  "held": [
+    {
+      "id": "dm10-039",
+      "name": "腐敗勇騎ドルマークス",
+      "reason": "Original versus latest official print text requires current-print destruction semantics; official promo promoy3-001 HTML civilization is Water/Fire versus canonical Dark/Fire. Require original promo image/official correction and full print consistency before registration; no partial alias counted."
+    },
+    {
+      "id": "dm34-012",
+      "name": "ギガジャドウ",
+      "reason": "Current QA43333 confirms simultaneous remaining shield breaks while old QA34905 describes repeated replacement-protected sacrifices. Need authoritative current treatment of simultaneous sacrifice and replacement/prohibition before implementing; old QA is not treated as proof of current behavior."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "Additional complete native card families"
+    ],
+    "rulingScope": "Shield-group grave attempt then up to two own Dark Command creature cards hidden as separate shields; optional decline, stacked shields, newly discarded shield eligibility, native zone locks and replacement ordering; discard only a Dark creature face, true destruction only and encrypted continuation.",
+    "resolvedAttempts": "Initial dedicated run had two battle fixtures still in noBlock window; explicitly resolved noBlock before replacement. No engine behavior changed for this fixture correction."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T00:22:59.684Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "promoy11-040": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    }
+  ],
+  "incompleteVerification": []
+}

@@ -1,0 +1,190 @@
+{
+  "phase": 2018,
+  "checkedAt": "2026-11-29T00:44:45.916Z",
+  "baseline": "3fdfb85bdd49fa2de65cb8209bc9eebd32cdf11f",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10323,
+  "currentNames": 10325,
+  "remainingNames": 530,
+  "added": [
+    {
+      "id": "dmrp18-018",
+      "name": "ゴルドーザ ＜ドラギリア.Star＞"
+    },
+    {
+      "id": "dmx24-s02",
+      "name": "サファイア・ウィズダム"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2018,
+    "baseline": "3fdfb85bdd49fa2de65cb8209bc9eebd32cdf11f",
+    "originalDefinitionsUnchanged": 10323,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10325,
+    "uniqueIds": 10325,
+    "added": 2,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10323,
+    "existingImageReferenceRowsUnchanged": 13184,
+    "officialPrintsReviewed": 6,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2018": {
+      "name": "official-2018",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2018.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.364,
+      "log": "tmp/duema-target-10000/official-2018.log",
+      "passed": 0,
+      "logSha256": "afdf4fbbaf257ed7e774102825f34bdc579af0f375d2da775328ac7bfe32f132"
+    },
+    "focused-2018-final": {
+      "name": "focused-2018-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2018-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 8.325,
+      "log": "tmp/duema-target-10000/focused-2018-final.log",
+      "passed": 45,
+      "logSha256": "270fc05aa8ba936759999d95179bbce9946f6b2325a134ae2bab1d538b300e80"
+    },
+    "related-2018": {
+      "name": "related-2018",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related2018.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 10.54,
+      "log": "tmp/duema-target-10000/related-2018.log",
+      "passed": 326,
+      "logSha256": "fa398de7df990bee040ff535cad215f09e4111383244fa81ecd076194b03daf2"
+    },
+    "check-2018": {
+      "name": "check-2018",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.835,
+      "log": "tmp/duema-target-10000/check-2018.log",
+      "passed": 0,
+      "logSha256": "1075b404a104aa7e6de0428751e0eeb99ce4af34cb5b6100419ef906c51dc8c0"
+    },
+    "audit-2018": {
+      "name": "audit-2018",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 6.938,
+      "log": "tmp/duema-target-10000/audit-2018.log",
+      "passed": 0,
+      "logSha256": "46a5b2b7e6a962013e4c5f003b7a2561e7837ecc501a51681c0ab43ca5016097"
+    },
+    "invariants-2018": {
+      "name": "invariants-2018",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2018"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.002,
+      "log": "tmp/duema-target-10000/invariants-2018.log",
+      "passed": 0,
+      "logSha256": "2add432dc073d88bb209251a7efb05c6fa6a60e6dd4d4cb66e769f22f93ca091"
+    },
+    "related-online-2018": {
+      "name": "related-online-2018",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.887,
+      "log": "tmp/duema-target-10000/related-online-2018.log",
+      "passed": 6,
+      "logSha256": "d21e02320c4af9005d9886651016e6e0f55a1dfc3a34f5f180f6c31ac98fc5b9"
+    }
+  },
+  "totalTestsPassed": 377,
+  "manifest": "tools/support-phase-2018.json",
+  "supported": 10325,
+  "pending": 1524,
+  "engineVersion": "0.602.542",
+  "held": [
+    {
+      "id": "dmrp19-008",
+      "name": "ゴリオ・ブゴリ <バイラス・ゲイル.Star>",
+      "reason": "Full official image shows required Star suffix. Current local details and old official HTML parser drop unescaped <バイラス・ゲイル.Star> from h3. No card registered or counted under truncated name. Need canonical-name repair with official evidence and ID/legacy-name resolution preserved; similar held MeteoShower suffix issue. Full ability and QA40267 additionally require triggered per-battle power multiplier handling with arithmetic order.",
+      "imageReviewed": true
+    },
+    {
+      "id": "dmrp04s-050",
+      "name": "ヤッタレ総長",
+      "reason": "Official full text,4 prints and QA32439 researched. Images not yet reviewed. Requires full physical battle->own library-bottom arrival watcher incl evolution bases/seals, LKI self departure and Psychic/GR immediate returns; no partial declaration/count.",
+      "imageReviewed": false
+    }
+  ],
+  "nextCandidates": [
+    "promoy16-084",
+    "dmrp04s-m01",
+    "dmx24-004"
+  ],
+  "verificationScope": "Two full cards,6 exact print images reviewed. Goldoza Fire5/7000 StarEvolution RexStars/Fire, powered breaker, optional+7000 until attack end then destruction; native g50Canbero untaps original remaining base when top leaves. Attack boost gets serializable scoped token and unit layer/incarnation references. End cleanup removes only this attack boost and destroys surviving same unit even if StarEvolution top was removed by shield trigger; whole reentry does not share stale incarnation. Decline has no cost/destruction; ignored ability no attack offer; native evolution/payment. Sapphire LightWater9/15000/T3 AngelCommand evolution, mandatory controller draw2 per opposing summon/spell including free, excludes pure deployment/own use. Dynamic printed-cost<=Sapphire-controller hand count prohibits enemy creature summons/spells from all origins; cost reduction does not change printed references, other card types unaffected. Draw after already committed summon cannot retroactively forbid its entry. Multiple sources draw4, source ignored/sealed/gone disables both abilities, opposite TwinSpell faces independently checked. Both seats, encrypted schema1 restore and4 complete service evolution/attack paths. All existing IDs/definitions/decks/schema retained.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2018-first",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2018-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.718,
+      "log": "tmp/duema-target-10000/focused-2018-first.log",
+      "reason": "Initial focused helper attempted second evolution after test execution helper switched phase to attack; explicitly reset fixture main before normal evolution. No runtime change was needed after initial implementation. Final45 focused,326 related,6 online and check pass. Original old pending preserved/full suite interrupted unchanged."
+    }
+  ],
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+  "verifiedCodeCommit": "496f6332ea24885bc848512e3842a99b48bb0449"
+}

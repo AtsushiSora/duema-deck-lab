@@ -1,0 +1,135 @@
+{
+  "phase": 2418,
+  "baseline": "34735c87b4e30146bd97526ab29495ffa52d622d",
+  "checkedAt": "2026-12-02T07:51:25.072Z",
+  "baseCount": 11369,
+  "target": 11849,
+  "description": "Bolmeteus Cycle: two independent optional once-per-turn enemy grave arrivals and exact foreign free spell execution.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/45914/",
+    "https://dm.takaratomy.co.jp/rule/qa/45589/"
+  ],
+  "cards": [
+    {
+      "id": "dm24ex2-035",
+      "name": "復活の竜炎 ボルメテウス・サイクル",
+      "canonicalId": "dm24ex2-035",
+      "printId": "dm24ex2-035",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex2-035",
+      "faces": [
+        {
+          "name": "復活の竜炎 ボルメテウス・サイクル",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/闇",
+          "civilizations": [
+            "水",
+            "闇"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "W・ブレイカー\nこのクリーチャーが出た時、各プレイヤーは、自身の山札の上から２枚を墓地に置く。\n各ターンに一度、呪文がどこからでも相手の墓地へ置かれた時、自分がその呪文をコストを支払わずに唱えてもよい。\n各ターンに一度、クリーチャーがどこからでも相手の墓地へ置かれた時、自分はカードを１枚引いてもよい。",
+          "race": "ミリオン・フレイム・ドラゴン",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "creature",
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "EachMill1534",
+            "n": 2,
+            "g1042Together": true
+          }
+        ],
+        "g2418Cycle": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24ex2-035.jpg",
+      "imageSha256": "e78886a2815fd8881ac219d71ab0c33f27be0f6f0d70491447f01362cbba664c",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24ex2-035-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "df37da70958a5603c6b65044f07cd695023831cbb11d772e1545fedc73a33511",
+        "allSearchIds": [
+          "dm24ex2-035"
+        ],
+        "allExactPrints": [
+          "dm24ex2-035"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T07:51:25.072Z",
+        "sha256": "87938c2e3565c373b26089c7def043a7cdc5ccd14b402c43fa911d15f2fc8af8",
+        "facesMatched": true,
+        "imageSha256": "e78886a2815fd8881ac219d71ab0c33f27be0f6f0d70491447f01362cbba664c"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/45914/",
+      "sha256": "43247389291309ff8287cb4d105bb721e1660ab63c2624bd0e0196a99d095d90",
+      "checkedAt": "2026-12-02T07:51:25.072Z",
+      "reproduced": true,
+      "tests": "tests/standard2418-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の《電磁賢者シリックス》がバトルゾーンにいる状況で、自分は《復活の竜炎 ボルメテウス・サイクル》の「呪文がどこからでも相手の墓地へ置かれた時」の能力で、相手の墓地から呪文を唱えました。 この時、《電磁賢者シリックス》の「各ターンに一度、自分が呪文を唱えた時」の能力はトリガーしますか？ Aはい、トリガーします。 相手の呪文を自分が唱えた場合でも、自分が呪文を唱えた扱いになります。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/45589/",
+      "sha256": "6b711eb28f0d99dc16d82c84f82158da5d47c01dc16e7586bb87a4c068511e1f",
+      "checkedAt": "2026-12-02T07:51:25.072Z",
+      "reproduced": true,
+      "tests": "tests/standard2418-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の《復活の竜炎 ボルメテウス・サイクル》がバトルゾーンにいる状況で、相手のツインパクト・クリーチャーが破壊され、墓地に置かれました。 この時、「各ターンに一度、呪文がどこからでも相手の墓地へ置かれた時」の能力で、そのツインパクト・クリーチャーの呪文側を唱えられますか？ Aはい、唱えられます。「どこからでも墓地に置かれた時」の能力は、元あったゾーンの状態に関わらず、カードが墓地に置かれたタイミングでトリガーします。 ツインパクト・クリーチャーはバトルゾーンではクリーチャーとしてのみ扱いますが、墓地では常に呪文でもありますので、クリーチャーと呪文の両方が墓地に置かれた扱いになります。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Official QA_old35021 allows simultaneous Aqua Soldier return to provide the discard cost before Giga Stand grave-to-hand replacement. Current leave planning resolves all replacement choices before movement; return-then-discard would also wrongly allow discarding Giga itself. Hold until full ordering supports the literal ruling."
+    },
+    {
+      "id": "dm16-006",
+      "name": "円舞の使徒ラストル",
+      "reason": "Official QA_old35342 protects an entire opponent-turn discard batch with one destruction replacement. Requires full batch replacement and actual destruction-cost ordering; no partial single-card implementation."
+    },
+    {
+      "id": "dm22rp1-024",
+      "name": "２番ウッドのタイガーくん",
+      "reason": "Official QA42145: battle-to-mana replacement must leave Tiger in place with no departure or new entry, while all other non-hand origins enter battle. A late addZone hook would incorrectly replay entry/leave."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmx25-l01",
+      "dm23ex1-020",
+      "dm26rp1-027"
+    ],
+    "rulingScope": "Complete official image/text/stats/exact print search and regulation; each-player entry mill2; separate per-physical-source spell/creature once-per-turn triggers from all zones, twinpact both faces and native ordering, decline preserves use, exact grave incarnation and foreign ownership/finish replacement, real Sylix QA45914 and twinpact QA45589, ignored/sealed/source departure, encrypted save/communication and casting restrictions.",
+    "additionalRuns": [
+      "online-2418"
+    ],
+    "resolvedAttempts": "Only new suppression fixture failed: g35Ignored is a turn marker (not boolean) and sealing is stored in own.seals with sealOf (not on the body). Corrected fixture to actual engine representations. All31 tests pass; same-zone foreign cast does not create false grave arrival."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-02T07:51:25.072Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm24ex2-035": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

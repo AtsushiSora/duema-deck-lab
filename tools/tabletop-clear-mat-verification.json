@@ -1,0 +1,135 @@
+{
+  "checkedAt": "2026-11-30T07:26:51.678676+00:00",
+  "baseline": "f18f422615c5edbde0520073f5817f648667099a",
+  "status": "verified-local",
+  "changes": [
+    "Remove black zone fills and heading strips in tabletop mode, retaining text shadows and zone boundaries.",
+    "Rotate opponent shield backs and face-up artwork 180 degrees; keep numbers, controls and target hit areas upright.",
+    "Retain own shield orientation, card sizing, one-screen fit and deck-specific mat shade settings."
+  ],
+  "results": [
+    {
+      "name": "tabletop-clear-regression",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "^(local tabletop|equal-size mana|online tabletop|tabletop retains)",
+        "tests/tabletop-view.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 12.5,
+      "log": "tmp/duema-target-10000/tabletop-clear-regression.log",
+      "passed": 6,
+      "sha256": "63b2934f905ee5831626f09653a8100901d4e82371c100afbaad9f8ffd50d161"
+    },
+    {
+      "name": "tabletop-clear-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 20.753,
+      "log": "tmp/duema-target-10000/tabletop-clear-check.log",
+      "passed": 0,
+      "sha256": "9c555f7571f100eeaaf9fc9e38052a377eedd3d4041c527ac7638c2c03a7625f"
+    }
+  ],
+  "browser": {
+    "checks": {
+      "allZoneFillsTransparent": true,
+      "opponentShieldArtRotated180": true,
+      "numbersUpright": true,
+      "wholeBoardFits": true
+    },
+    "viewports": [
+      {
+        "width": 390,
+        "height": 650,
+        "zoneBackgrounds": [
+          "rgba(0, 0, 0, 0)"
+        ],
+        "zoneImages": [
+          "none"
+        ],
+        "pageOverflow": 0,
+        "boardOverflow": 0,
+        "state": "状態変更なし",
+        "opponentBack": "matrix(-1, 0, 0, -1, 0, 0)",
+        "opponentFaceUp": "matrix(-1, 0, 0, -1, 0, 0)",
+        "ownBack": "none"
+      },
+      {
+        "width": 390,
+        "height": 650,
+        "zoneBackgrounds": [
+          "rgba(0, 0, 0, 0)"
+        ],
+        "zoneImages": [
+          "none"
+        ],
+        "pageOverflow": 0,
+        "boardOverflow": 0,
+        "state": "状態変更なし",
+        "opponentBack": "matrix(-1, 0, 0, -1, 0, 0)",
+        "opponentFaceUp": null,
+        "ownBack": "none"
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "zoneBackgrounds": [
+          "rgba(0, 0, 0, 0)"
+        ],
+        "zoneImages": [
+          "none"
+        ],
+        "pageOverflow": 0,
+        "boardOverflow": 0,
+        "state": "状態変更なし",
+        "opponentBack": "matrix(-1, 0, 0, -1, 0, 0)",
+        "opponentFaceUp": null,
+        "ownBack": "none"
+      }
+    ]
+  },
+  "artifacts": [
+    {
+      "file": "tmp/tabletop-clear/browser.json",
+      "sha256": "05200f664da63ba14aaa512a33f1cb0f76bdcbd1592866fe06d5f0b9c5e839f9"
+    },
+    {
+      "file": "tmp/tabletop-clear/phone.jpg",
+      "sha256": "9d80d858ebcf779c3c41b267a6cca190c5a483b72efe5f91639eeb90ff08e81d"
+    }
+  ],
+  "sourceSha256": {
+    "dist/tabletop-view.css": "9ebb87301258397ab3e40ad089a99a5ca2b26465fc287fe68b3ded666eab9722",
+    "dist/index.html": "a03f562cd823884ab71f3403a0adb25502d3dfa5c8a7e4b75940fad3149f5a0d"
+  },
+  "compatibility": {
+    "unchangedFiles": [
+      "dist/cards.json",
+      "dist/engine.js",
+      "dist/playmat.js",
+      "dist/playmat.css",
+      "dist/manual-ui.js",
+      "dist/online-ui.js",
+      "tools/card-support-progress.json"
+    ],
+    "cardIdsBattleDataSettingsAndActionsUnchanged": true
+  },
+  "limitations": [
+    "No full npm test or historical long groups rerun; older interrupted/unconfirmed records are unchanged.",
+    "Browser evidence uses local native and projected online fixtures, not a new production two-account session."
+  ],
+  "publication": {
+    "push": false,
+    "pages": false,
+    "netlify": false
+  }
+}

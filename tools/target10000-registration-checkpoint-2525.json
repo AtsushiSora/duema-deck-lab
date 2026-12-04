@@ -1,0 +1,178 @@
+{
+  "phase": 2525,
+  "checkedAt": "2026-12-03T12:07:44.802Z",
+  "baseline": "a71165693ba66ebe25fe5e16c65d0939f51da583",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add494",
+  "target": 11849,
+  "before": 11546,
+  "currentNames": 11547,
+  "remainingNames": 302,
+  "added": [
+    {
+      "id": "dmr10-s03",
+      "name": "神託の王 ゴスペル"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2525,
+    "baseline": "a71165693ba66ebe25fe5e16c65d0939f51da583",
+    "originalDefinitionsUnchanged": 11546,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11547,
+    "uniqueIds": 11547,
+    "added": 1,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11855,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "verifiedMalformedNameAliasesCorrected": 0,
+    "verifiedPrintNameAliasesCorrected": 0,
+    "canonicalNameCountDelta": 0,
+    "existingImageUrlsUnchanged": 11546,
+    "existingImageReferenceRowsUnchanged": 15566,
+    "officialPrintsReviewed": 1,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2525": {
+      "name": "official-2525",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2525.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.639,
+      "log": "tmp/duema-target-10000/official-2525.log",
+      "passed": 0,
+      "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+    },
+    "focused-2525-all": {
+      "name": "focused-2525-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2525-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.466,
+      "log": "tmp/duema-target-10000/focused-2525-all.log",
+      "passed": 43,
+      "logSha256": "e03f2bc2d2b15dcbc031d73d6166d92e07629b5208096d058d132396ee3884ad"
+    },
+    "related-2525": {
+      "name": "related-2525",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Vacuum|spell resolves before its cast watcher|multiple cast watchers",
+        "tests/standard2510-effects.test.mjs",
+        "tests/standard204-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.518,
+      "log": "tmp/duema-target-10000/related-2525.log",
+      "passed": 14,
+      "logSha256": "46b1325a72e4f657e95dbfef7d3c648637e335749f26e2b1a2f38a9f7fc6cbb4"
+    },
+    "check-2525": {
+      "name": "check-2525",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 21.705,
+      "log": "tmp/duema-target-10000/check-2525.log",
+      "passed": 0,
+      "logSha256": "3917d6f0141b014c36b003489d66d141e1e50b614828e4defb75dd796b86ee9d"
+    },
+    "audit-2525": {
+      "name": "audit-2525",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.871,
+      "log": "tmp/duema-target-10000/audit-2525.log",
+      "passed": 0,
+      "logSha256": "44a85f5698700137034b9d962a6dec5167e63df3a6b2228ae8513d68b78d4e66"
+    },
+    "invariants-2525": {
+      "name": "invariants-2525",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2525"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.553,
+      "log": "tmp/duema-target-10000/invariants-2525.log",
+      "passed": 0,
+      "logSha256": "04d298d1f7d2f8ceba0b0a8d9fa786b7cac45a800b61f62f58a56cf0b50990ee"
+    }
+  },
+  "totalTestsPassed": 57,
+  "manifest": "tools/support-phase-2525.json",
+  "supported": 11547,
+  "pending": 300,
+  "engineVersion": "0.603.50",
+  "held": [
+    {
+      "id": "dm33-002",
+      "name": "蒼神龍スペル・サモニオン",
+      "reason": "Official front/image and multiplayer QA42904 checked. Full two-top comparison needs combined Twinpact cost/type choice semantics and opponent-owned optional paid-as-free creature summon including evolution; not register only normal single-face comparisons. Shared public top execution considered; defer ambiguous comparison rather than block Gospel."
+    }
+  ],
+  "nextCandidates": [
+    "dmr09-025",
+    "dm22rp1-024",
+    "dm26-026"
+  ],
+  "verificationScope": "Original Gospel full text/stats/one print and image reviewed. QAold36910 all Gospel steps including its optional draws precede queued Leopole spellcast draws. Reveal actual enemy top first, finish nested borrowed spell into owner grave before reading current own top; own normal Charger goes mana, enemy borrowed Charger forced owner grave; decline/uncastable leaves exact physical top, not counted as nonspell. Twinpact spell face qualifies, only no-spell physical cards counted;0..n draws optional. Entry/attack, suppression, locks, no hidden reveal under library prohibition, nested source removal, encrypted account/restore and physical IDs/save format maintained. No publication or full suite.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2525-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2525-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.281,
+      "log": "tmp/duema-target-10000/focused-2525-all-previous-1796299587718530000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2525-all.log",
+      "reason": "First fixtures assumed BrainCharger draws2; official registered full text is draw1. Corrected expected hand count and next-own-top physical reference in local/encrypted tests. Focused43 and related tests pass; no functional code failures."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+  "verifiedCodeCommit": "f86c39122cf500dd9446fa9c4d24a7ea97482dc1",
+  "localCommit": "f86c39122cf500dd9446fa9c4d24a7ea97482dc1"
+}

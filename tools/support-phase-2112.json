@@ -1,0 +1,1008 @@
+{
+  "phase": 2112,
+  "checkedAt": "2026-11-29T20:06:42.496Z",
+  "baseline": "f20c615f18579219ad110c8b7c5b3e032a4d1ec0",
+  "baseCount": 10530,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/39073/",
+    "https://dm.takaratomy.co.jp/rule/qa/40836/",
+    "https://dm.takaratomy.co.jp/rule/qa/45217/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp16-005",
+      "name": "未謎の鎖 ブリタネッコ",
+      "canonicalId": "dmrp16-005",
+      "printId": "dmrp16-005",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp16-005",
+      "faces": [
+        {
+          "name": "未謎の鎖 ブリタネッコ",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "このクリーチャーがバトルゾーンに出た時、自分のクリーチャーを１体マナゾーンに置いてもよい。そうしたら、相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。\nアバレチェーン：自分のクリーチャーが攻撃する時、それがこのターン最初の攻撃なら、自分の山札の上から１枚目をマナゾーンに置く。その後、カードを１枚、自分のマナゾーンから手札に戻してもよい。",
+          "race": "ビーストフォーク/暴拳王国",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "to": "mana",
+            "toOwnerMana": true,
+            "optional": true,
+            "g587AfterSelection": true,
+            "after": [
+              {
+                "op": "Target",
+                "to": "mana",
+                "toOwnerMana": true
+              }
+            ]
+          }
+        ],
+        "g252AttackWatch": {
+          "who": "self",
+          "g2109FirstOverall": true,
+          "defs": [
+            {
+              "op": "Ramp",
+              "n": 1
+            },
+            {
+              "op": "Select",
+              "origin": "mana",
+              "to": "hand",
+              "n": 1,
+              "optional": true
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp16-005.jpg",
+      "imageSha256": "f9689c63ebe6d977d9f467316a318b69e5fa78d94fc4cbc409a7a69240ceb1b8",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp16-005-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmrp16-005"
+        ],
+        "allSearchIds": [
+          "dmrp22-023",
+          "dmrp16-005"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T20:06:42.496Z",
+        "sha256": "b9d2fc9f7a7e24904956ecf65e43c66b32eb18b998f5fa5c80e95fce5ea9ebd7",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmr15-005",
+      "name": "連鎖類転生目 ブロントヴェノム",
+      "canonicalId": "dmr15-005",
+      "printId": "dmr15-005",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr15-005",
+      "faces": [
+        {
+          "name": "連鎖類転生目 ブロントヴェノム",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "W・ブレイカー\nこのクリーチャーまたは自分の他の自然のドラゴンが破壊された時、そのクリーチャーよりコストが小さいクリーチャーを１体、自分のマナゾーンからバトルゾーンに出してもよい。\nこのクリーチャーが、このクリーチャーよりパワーの大きいクリーチャーとのバトルに負けた時、相手クリーチャーを持ち主のマナゾーンに置く。",
+          "race": "ジュラシック・コマンド・ドラゴン",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "g968LossToLarger": true,
+        "g303DeathWatch": {
+          "self": true,
+          "race": "ドラゴン",
+          "colorsAny": [
+            "自然"
+          ],
+          "defs": [
+            {
+              "op": "Select",
+              "origin": "mana",
+              "n": 1,
+              "deploy": true,
+              "optional": true,
+              "filter": {
+                "creature": true
+              },
+              "g1634VictimCost": true
+            }
+          ],
+          "g2112SelfAlways": true
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr15-005.jpg",
+      "imageSha256": "3a9392e1972d25fdf8e13e9633dd14c0854e0b770136bb2fbee861269a124f9d",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr15-005-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr15-005"
+        ],
+        "allSearchIds": [
+          "dmr15-005"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T20:06:42.496Z",
+        "sha256": "dcae9dcadb389b3fc266882714b16a94771c0ec46739c67047492c153a43b4e2",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmex16-051",
+      "name": "未来の法皇 ミラダンテSF",
+      "canonicalId": "dmex16-051",
+      "printId": "dmex16-051",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex16-051",
+      "faces": [
+        {
+          "name": "未来の法皇 ミラダンテSF",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水",
+          "civilizations": [
+            "光",
+            "水"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "革命チェンジ：光または水のコスト５以上のドラゴン（自分の光または水のコスト５以上のドラゴンが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nT・ブレイカー\nファイナル革命：このクリーチャーが「革命チェンジ」によって出た時、そのターン中に他の「ファイナル革命」をまだ使っていなければ、カードを１枚引いてもよい。そうしたら、光か水のコスト６以下の呪文を、自分の手札からコストを支払わずに唱えてもよい。",
+          "race": "エンジェル・コマンド・ドラゴン/革命軍/ドレミ団",
+          "powerText": "12500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "rev": {
+          "race": "ドラゴン",
+          "colors": [
+            "光",
+            "水"
+          ],
+          "min": 5,
+          "g486Current": true
+        },
+        "breaker": 3,
+        "finalRev": "sf2112"
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex16-051.jpg",
+      "imageSha256": "22de364f6e7fbb7e3240239a288b764d126ca6720c416cbcba4bb94bff401c93",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex16-051-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmex16-051",
+          "dm22rp1-TR2"
+        ],
+        "allSearchIds": [
+          "dm22rp1-TR2",
+          "dmex16-051"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T20:06:42.496Z",
+        "sha256": "24462b27b3a01a23b8df4f0fd1fd8d8540cde476c5212fb69e9428b744bb09f1",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmc34-004",
+      "name": "翔竜提督ザークピッチ",
+      "canonicalId": "dmc34-004",
+      "printId": "dmc34-004",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc34-004",
+      "faces": [
+        {
+          "name": "翔竜提督ザークピッチ",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から３枚を表向きにする。その中からアーマード・ドラゴンとファイアー・バードをすべて手札に加え、残りを好きな順序で山札の一番下に戻す。表向きにしたカードがすべてドラゴンだった場合、そのターンの終わりまでこのクリーチャーは「スピードアタッカー」を得る。\n相手のターン中に、このクリーチャーが自分の手札から捨てられる時、墓地に置くかわりにバトルゾーンに置いてもよい。\nW・ブレイカー",
+          "race": "アーマード・ドラゴン/ファイアー・バード",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 3,
+            "public": true,
+            "g1826PublicReveal": true,
+            "g1660PublicReveal": true,
+            "g2112Zaak": true,
+            "rest": "bottom",
+            "stages": [
+              {
+                "n": "all",
+                "to": "hand",
+                "allMatches": true,
+                "filter": {
+                  "raceAny": [
+                    "アーマード・ドラゴン",
+                    "ファイアー・バード"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "discardDeploy": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmc34-004.jpg",
+      "imageSha256": "bcf59e30085f925744d7707a7aaca7aa7191db4b93c69c4ee652f89434f80b79",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmc34-004-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmc34-004",
+          "dmc45-023",
+          "dmc62-011",
+          "sp-025",
+          "dm23sd1-004",
+          "dmx09-003",
+          "dmc65-002"
+        ],
+        "allSearchIds": [
+          "dmc34-004",
+          "dmc45-023",
+          "dmc62-011",
+          "sp-025",
+          "dm23sd1-004",
+          "dmx09-003",
+          "dmc65-002"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T20:06:42.496Z",
+        "sha256": "f93d981f28f6a7f894e08c74aba276eb2980baaf1913985eae41d578f02d51ac",
+        "facesMatched": true
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm22rp1-TR2",
+      "name": "未来の法皇 ミラダンテSF",
+      "canonicalId": "dmex16-051",
+      "printId": "dm22rp1-TR2",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22rp1-TR2",
+      "faces": [
+        {
+          "name": "未来の法皇 ミラダンテSF",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水",
+          "civilizations": [
+            "光",
+            "水"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "革命チェンジ：光または水のコスト５以上のドラゴン（自分の光または水のコスト５以上のドラゴンが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nT・ブレイカー\nファイナル革命：このクリーチャーが「革命チェンジ」によって出た時、そのターン中に他の「ファイナル革命」をまだ使っていなければ、カードを１枚引いてもよい。そうしたら、光か水のコスト６以下の呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。",
+          "race": "エンジェル・コマンド・ドラゴン/革命軍/ドレミ団",
+          "powerText": "12500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "rev": {
+          "race": "ドラゴン",
+          "colors": [
+            "光",
+            "水"
+          ],
+          "min": 5,
+          "g486Current": true
+        },
+        "breaker": 3,
+        "finalRev": "sf2112"
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm22rp1-TR2.jpg",
+      "imageSha256": "567159b05a9dbc54912800aff83dd8e59e10f1cf4be873a5b3e2a10e987ee15d",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm22rp1-TR2-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmex16-051",
+          "dm22rp1-TR2"
+        ],
+        "allSearchIds": [
+          "dm22rp1-TR2",
+          "dmex16-051"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T20:06:42.496Z",
+        "sha256": "d1adcf4db5ecb64a7c097b21e75978c74e8712f7a540c298ec50e71d09d9bdcf",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmc45-023",
+      "name": "翔竜提督ザークピッチ",
+      "canonicalId": "dmc34-004",
+      "printId": "dmc45-023",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc45-023",
+      "faces": [
+        {
+          "name": "翔竜提督ザークピッチ",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から３枚を表向きにする。その中からアーマード・ドラゴンとファイアー・バードをすべて手札に加え、残りを好きな順序で山札の一番下に戻す。表向きにしたカードがすべてドラゴンだった場合、そのターンの終わりまでこのクリーチャーは「スピードアタッカー」を得る。\n相手のターン中に、このクリーチャーが自分の手札から捨てられる時、墓地に置くかわりにバトルゾーンに置いてもよい。\nW・ブレイカー",
+          "race": "アーマード・ドラゴン/ファイアー・バード",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 3,
+            "public": true,
+            "g1826PublicReveal": true,
+            "g1660PublicReveal": true,
+            "g2112Zaak": true,
+            "rest": "bottom",
+            "stages": [
+              {
+                "n": "all",
+                "to": "hand",
+                "allMatches": true,
+                "filter": {
+                  "raceAny": [
+                    "アーマード・ドラゴン",
+                    "ファイアー・バード"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "discardDeploy": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmc45-023.jpg",
+      "imageSha256": "be7a8d4e240877bd807fc91707d9cb3d23bf596b55c4ca14ac38c8add42a410a",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmc45-023-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmc34-004",
+          "dmc45-023",
+          "dmc62-011",
+          "sp-025",
+          "dm23sd1-004",
+          "dmx09-003",
+          "dmc65-002"
+        ],
+        "allSearchIds": [
+          "dmc34-004",
+          "dmc45-023",
+          "dmc62-011",
+          "sp-025",
+          "dm23sd1-004",
+          "dmx09-003",
+          "dmc65-002"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T20:06:42.496Z",
+        "sha256": "1a363c194371619d8f2c63a843af247d32fe10a1c0fcd7a6ffbd0e30ca03c03f",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmc62-011",
+      "name": "翔竜提督ザークピッチ",
+      "canonicalId": "dmc34-004",
+      "printId": "dmc62-011",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc62-011",
+      "faces": [
+        {
+          "name": "翔竜提督ザークピッチ",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から３枚を表向きにする。その中からアーマード・ドラゴンとファイアー・バードをすべて手札に加え、残りを好きな順序で山札の一番下に戻す。表向きにしたカードがすべてドラゴンだった場合、そのターンの終わりまでこのクリーチャーは「スピードアタッカー」を得る。\n相手のターン中に、このクリーチャーが自分の手札から捨てられる時、墓地に置くかわりにバトルゾーンに置いてもよい。\nW・ブレイカー",
+          "race": "アーマード・ドラゴン/ファイアー・バード",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 3,
+            "public": true,
+            "g1826PublicReveal": true,
+            "g1660PublicReveal": true,
+            "g2112Zaak": true,
+            "rest": "bottom",
+            "stages": [
+              {
+                "n": "all",
+                "to": "hand",
+                "allMatches": true,
+                "filter": {
+                  "raceAny": [
+                    "アーマード・ドラゴン",
+                    "ファイアー・バード"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "discardDeploy": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmc62-011.jpg",
+      "imageSha256": "6ec28a65552b269db47b224774a11c4b4eab66e7a04313466f7559efc5895eb8",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmc62-011-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmc34-004",
+          "dmc45-023",
+          "dmc62-011",
+          "sp-025",
+          "dm23sd1-004",
+          "dmx09-003",
+          "dmc65-002"
+        ],
+        "allSearchIds": [
+          "dmc34-004",
+          "dmc45-023",
+          "dmc62-011",
+          "sp-025",
+          "dm23sd1-004",
+          "dmx09-003",
+          "dmc65-002"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T20:06:42.496Z",
+        "sha256": "1068a625541ea53d5b24e5d02b9f03285db1d40def1fe9f3db3691ed789a7449",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "sp-025",
+      "name": "翔竜提督ザークピッチ",
+      "canonicalId": "dmc34-004",
+      "printId": "sp-025",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=sp-025",
+      "faces": [
+        {
+          "name": "翔竜提督ザークピッチ",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から３枚を表向きにする。その中からアーマード・ドラゴンとファイアー・バードをすべて手札に加え、残りを好きな順序で山札の一番下に戻す。表向きにしたカードがすべてドラゴンだった場合、そのターンの終わりまでこのクリーチャーは「スピードアタッカー」を得る。\n相手のターン中に、このクリーチャーが自分の手札から捨てられる時、墓地に置くかわりにバトルゾーンに置いてもよい。\nW・ブレイカー",
+          "race": "アーマード・ドラゴン/ファイアー・バード",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 3,
+            "public": true,
+            "g1826PublicReveal": true,
+            "g1660PublicReveal": true,
+            "g2112Zaak": true,
+            "rest": "bottom",
+            "stages": [
+              {
+                "n": "all",
+                "to": "hand",
+                "allMatches": true,
+                "filter": {
+                  "raceAny": [
+                    "アーマード・ドラゴン",
+                    "ファイアー・バード"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "discardDeploy": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/sp-025.jpg",
+      "imageSha256": "86e072c4916b48c3fbb5a1694e6c95fc173eb6b668369ef5c72e1bd6cdb7d14a",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/sp-025-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmc34-004",
+          "dmc45-023",
+          "dmc62-011",
+          "sp-025",
+          "dm23sd1-004",
+          "dmx09-003",
+          "dmc65-002"
+        ],
+        "allSearchIds": [
+          "dmc34-004",
+          "dmc45-023",
+          "dmc62-011",
+          "sp-025",
+          "dm23sd1-004",
+          "dmx09-003",
+          "dmc65-002"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T20:06:42.496Z",
+        "sha256": "85e0318efbded309d4b19f21893a4d72ab7a36d096cfd7deb911725cac1cd6c7",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dm23sd1-004",
+      "name": "翔竜提督ザークピッチ",
+      "canonicalId": "dmc34-004",
+      "printId": "dm23sd1-004",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23sd1-004",
+      "faces": [
+        {
+          "name": "翔竜提督ザークピッチ",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時、自分の山札の上から３枚を表向きにする。その中からアーマード・ドラゴンとファイアー・バードをすべて手札に加え、残りを好きな順序で山札の下に置く。表向きにしたカードがすべてドラゴンなら、このターン、このクリーチャーに「スピードアタッカー」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない）\n相手のターン中に、このクリーチャーが自分の手札から捨てられる時、墓地に置くかわりに出しても良い。",
+          "race": "アーマード・ドラゴン/ファイアー・バード",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 3,
+            "public": true,
+            "g1826PublicReveal": true,
+            "g1660PublicReveal": true,
+            "g2112Zaak": true,
+            "rest": "bottom",
+            "stages": [
+              {
+                "n": "all",
+                "to": "hand",
+                "allMatches": true,
+                "filter": {
+                  "raceAny": [
+                    "アーマード・ドラゴン",
+                    "ファイアー・バード"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "discardDeploy": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23sd1-004.jpg",
+      "imageSha256": "e1f5ef572abbea01faeeab8c6be0a65ede6cebf9b78030a07c1f643ecb7e3072",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23sd1-004-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmc34-004",
+          "dmc45-023",
+          "dmc62-011",
+          "sp-025",
+          "dm23sd1-004",
+          "dmx09-003",
+          "dmc65-002"
+        ],
+        "allSearchIds": [
+          "dmc34-004",
+          "dmc45-023",
+          "dmc62-011",
+          "sp-025",
+          "dm23sd1-004",
+          "dmx09-003",
+          "dmc65-002"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T20:06:42.496Z",
+        "sha256": "3db97b784b6df00a1f67a497aa1ab243bbfb82bba3af248ef70f5dcb25fb817d",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmx09-003",
+      "name": "翔竜提督ザークピッチ",
+      "canonicalId": "dmc34-004",
+      "printId": "dmx09-003",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx09-003",
+      "faces": [
+        {
+          "name": "翔竜提督ザークピッチ",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から３枚をすべてのプレイヤーに見せる。その中からアーマード・ドラゴンとファイアー・バードをすべて手札に加え、残りを好きな順序で山札の一番下に戻す。表向きにしたカードがすべてドラゴンだった場合、そのターンの終わりまでこのクリーチャーは「スピードアタッカー」を得る。\n相手のターン中に、このクリーチャーが自分の手札から捨てられる時、墓地に置くかわりにバトルゾーンに置いてもよい。\nW・ブレイカー",
+          "race": "アーマード・ドラゴン/ファイアー・バード",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 3,
+            "public": true,
+            "g1826PublicReveal": true,
+            "g1660PublicReveal": true,
+            "g2112Zaak": true,
+            "rest": "bottom",
+            "stages": [
+              {
+                "n": "all",
+                "to": "hand",
+                "allMatches": true,
+                "filter": {
+                  "raceAny": [
+                    "アーマード・ドラゴン",
+                    "ファイアー・バード"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "discardDeploy": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx09-003.jpg",
+      "imageSha256": "587caaf12dfaeab0b54dccb85187b4b9b4355f17d4e78fd7532e4c5373da4cf0",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx09-003-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmc34-004",
+          "dmc45-023",
+          "dmc62-011",
+          "sp-025",
+          "dm23sd1-004",
+          "dmx09-003",
+          "dmc65-002"
+        ],
+        "allSearchIds": [
+          "dmc34-004",
+          "dmc45-023",
+          "dmc62-011",
+          "sp-025",
+          "dm23sd1-004",
+          "dmx09-003",
+          "dmc65-002"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T20:06:42.496Z",
+        "sha256": "7a0af7dbc5de150f5226c1a2f82635a96d710c1af91acecfd05cd98ed3b6cc66",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmc65-002",
+      "name": "翔竜提督ザークピッチ",
+      "canonicalId": "dmc34-004",
+      "printId": "dmc65-002",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc65-002",
+      "faces": [
+        {
+          "name": "翔竜提督ザークピッチ",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から３枚をすべてのプレイヤーに見せる。その中からアーマード・ドラゴンとファイアー・バードをすべて手札に加え、残りを好きな順序で山札の一番下に戻す。見せたカードがすべてドラゴンだった場合、そのターン、このクリーチャーは「スピードアタッカー」を得る。\n相手のターン中に、このクリーチャーが自分の手札から捨てられる時、墓地に置くかわりにバトルゾーンに置いてもよい。\nＷ・ブレイカー",
+          "race": "アーマード・ドラゴン/ファイアー・バード",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 3,
+            "public": true,
+            "g1826PublicReveal": true,
+            "g1660PublicReveal": true,
+            "g2112Zaak": true,
+            "rest": "bottom",
+            "stages": [
+              {
+                "n": "all",
+                "to": "hand",
+                "allMatches": true,
+                "filter": {
+                  "raceAny": [
+                    "アーマード・ドラゴン",
+                    "ファイアー・バード"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "discardDeploy": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmc65-002.jpg",
+      "imageSha256": "d252f6a2c59551335e3ef21c3ab55b9fb3c1511056f7793a5ced3f5dddc2a6a4",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmc65-002-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmc34-004",
+          "dmc45-023",
+          "dmc62-011",
+          "sp-025",
+          "dm23sd1-004",
+          "dmx09-003",
+          "dmc65-002"
+        ],
+        "allSearchIds": [
+          "dmc34-004",
+          "dmc45-023",
+          "dmc62-011",
+          "sp-025",
+          "dm23sd1-004",
+          "dmx09-003",
+          "dmc65-002"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T20:06:42.496Z",
+        "sha256": "86e334ac8e4c4a1d637ef34059584fa9a24c8e97ad758d2fb3007940ef89a604",
+        "facesMatched": true
+      }
+    }
+  ],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39073/",
+      "sha256": "e9ccb6319a9cb2cb9db7796b08a7fda7de37e267372cff07fc3cce2a546753d6",
+      "checkedAt": "2026-11-29T20:06:42.496Z",
+      "reproduced": true,
+      "tests": "tests/standard2112-effects.test.mjs",
+      "reproduction": "Both seats actual Britaneko entered after first own attack, second attack produces neither ramp nor optional mana return. First next-turn attack resets and both effects work.",
+      "result": "Both seats actual Britaneko entered after first own attack, second attack produces neither ramp nor optional mana return. First next-turn attack resets and both effects work."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40836/",
+      "sha256": "51626a83301dbc971bff492f58a45390821a6109ff6f7c5dc602c2512388d5d9",
+      "checkedAt": "2026-11-29T20:06:42.496Z",
+      "reproduced": true,
+      "tests": "tests/standard2112-effects.test.mjs",
+      "reproduction": "Both seats actual SF attacks with two actual RedZoneBuster dmex18-s03 extra copies. Resolve PInvasion first, then queued second copy PRevchange; current attacker is Light psychic nonDragon, fails recheck, second stays Extra and front remains attacker.",
+      "result": "Both seats actual SF attacks with two actual RedZoneBuster dmex18-s03 extra copies. Resolve PInvasion first, then queued second copy PRevchange; current attacker is Light psychic nonDragon, fails recheck, second stays Extra and front remains attacker."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/45217/",
+      "sha256": "9b45ddb963b93564c248fa4bf796b1381785434eff4625e3a061d35c0b8caece",
+      "checkedAt": "2026-11-29T20:06:42.496Z",
+      "reproduced": true,
+      "tests": "tests/standard2112-effects.test.mjs",
+      "reproduction": "Both seats actual AliceInterview dm24ex1-033 ST on enemy turn discards actual Zaark. Choosing deployment replacement makes no actual grave discard, so neither enemy destroy nor cost5 grave revival is offered, though Zaark CIP resolves. Declining replacement actually discards, enemy2destroy and graveN revival work. Two encrypted-service scenarios verify saved discard decision and no leaked/invalid payoff choices.",
+      "result": "Both seats actual AliceInterview dm24ex1-033 ST on enemy turn discards actual Zaark. Choosing deployment replacement makes no actual grave discard, so neither enemy destroy nor cost5 grave revival is offered, though Zaark CIP resolves. Declining replacement actually discards, enemy2destroy and graveN revival work. Two encrypted-service scenarios verify saved discard decision and no leaked/invalid payoff choices."
+    }
+  ],
+  "held": [],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-29T20:06:42.496Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmrp16-005": 4,
+      "dmr15-005": 4,
+      "dmex16-051": 4,
+      "dmc34-004": 4,
+      "dm22rp1-TR2": 4,
+      "dmc45-023": 4,
+      "dmc62-011": 4,
+      "sp-025": 4,
+      "dm23sd1-004": 4,
+      "dmx09-003": 4,
+      "dmc65-002": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dmrp16-005",
+      "searchSha256": "d2d48e03d8ff5b136c9db66f942757c9d8cc297c47f4db1d35486c9dbed1a5a2",
+      "totalResults": 2,
+      "allSearchIds": [
+        "dmrp22-023",
+        "dmrp16-005"
+      ],
+      "exactPrints": [
+        "dmrp16-005"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmr15-005",
+      "searchSha256": "586b50d65e124162a9d7f02daa27a0fe4e9dee900eb3151bb3edf82a2b923af1",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dmr15-005"
+      ],
+      "exactPrints": [
+        "dmr15-005"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmex16-051",
+      "searchSha256": "ec2acb171c84a55bd4ecdd7afebc547005c5d049da4fc528834709e505174c74",
+      "totalResults": 2,
+      "allSearchIds": [
+        "dm22rp1-TR2",
+        "dmex16-051"
+      ],
+      "exactPrints": [
+        "dmex16-051",
+        "dm22rp1-TR2"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmc34-004",
+      "searchSha256": "8ae32a686c90aca81e2e21c25ff9f7f02dd98abac902d34818de5a7003e32d54",
+      "totalResults": 7,
+      "allSearchIds": [
+        "dmc34-004",
+        "dmc45-023",
+        "dmc62-011",
+        "sp-025",
+        "dm23sd1-004",
+        "dmx09-003",
+        "dmc65-002"
+      ],
+      "exactPrints": [
+        "dmc34-004",
+        "dmc45-023",
+        "dmc62-011",
+        "sp-025",
+        "dm23sd1-004",
+        "dmx09-003",
+        "dmc65-002"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Four complete distinct names, all11 exact official print images visually reviewed (Zaark sp-025 tiny original image supported by full same-wording print HTML and6full reprints). Britaneko4/4000 optional own creature toMana then enemy creature ownerMana; own creature first overallattack only, mandatory top mana then optionalManaHand includingnewcard/reset/lateentry. Bronto8/7000W2 native destroyedCreature cost snapshot strictlybelow mana deployment inclEvolution, self always and other own NaturalDragon filters, simultaneous self-only death lookback, native loss-to-strictly-larger ownerMana/tie/bounce/Apul. SF8/12500T3 exact Light/WaterDragon5 RevChange, shared Final only afterchange: optionalDraw1 then optionalHandLightWaterSpell<=6 includingnewdrawn card, none on paid entry/usedFinal/decline. Actual SF+2Buster literal40836. Zaark8/6000W2 publicreveal3 mandatoryallArmoredDragon/FireBirdHand/orderedbottom, ALLDragon temporarySA inclother Dragontribes; OPTIONALdiscardDeploy onopponentturn, noownturn. ActualAliceST literal45217 uncovered old Interview attempted-discard payoff bug: now native afterDiscardCount callback gates cost/race payoffs on actual discard only, preserves captured card info even if later moved; encrypted service/UID/actor/save tests. 55focused+168related+6online pass/check pass, exactIDs/schema1/pending maintained; no push/Pages/Netlify.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/39073/",
+        "reproduction": "Both seats actual Britaneko entered after first own attack, second attack produces neither ramp nor optional mana return. First next-turn attack resets and both effects work."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/40836/",
+        "reproduction": "Both seats actual SF attacks with two actual RedZoneBuster dmex18-s03 extra copies. Resolve PInvasion first, then queued second copy PRevchange; current attacker is Light psychic nonDragon, fails recheck, second stays Extra and front remains attacker."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/45217/",
+        "reproduction": "Both seats actual AliceInterview dm24ex1-033 ST on enemy turn discards actual Zaark. Choosing deployment replacement makes no actual grave discard, so neither enemy destroy nor cost5 grave revival is offered, though Zaark CIP resolves. Declining replacement actually discards, enemy2destroy and graveN revival work. Two encrypted-service scenarios verify saved discard decision and no leaked/invalid payoff choices."
+      }
+    ],
+    "held": [],
+    "nextCandidates": [
+      "dmd13-003",
+      "dm26-033",
+      "dm13-004",
+      "dmrp21-001"
+    ],
+    "resolvedAttempts": "Initial39/47: Zaark optional replacement spec incorrectly used mandatory g591 flag (corrected to native discardDeploy); Interview incorrectly snapshotted cost/race before actual discard (fixed actual count callback); fixture used Fish as Dragon and cost4Harmony as over6 (corrected actual Melgals/InvincibleAura). Final2 45/47 fixture decline is false not null. Final3 53/55 simultaneousSweep fixture targeted enemy only (corrected both:true). Final55 passed2.46s, related168 passed4.333s, online6 .725s, check20.711s. No unresolved new failures."
+  }
+}

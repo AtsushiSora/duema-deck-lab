@@ -1,0 +1,191 @@
+{
+  "phase": 2077,
+  "checkedAt": "2026-11-29T10:57:15.450Z",
+  "baseline": "1be2b07362a64b551f95f73edd69fc003cdd5983",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10448,
+  "currentNames": 10451,
+  "remainingNames": 404,
+  "added": [
+    {
+      "id": "dm25ex2-022",
+      "name": "真聖霊王アルカヴァイン"
+    },
+    {
+      "id": "dm25rp1-S09",
+      "name": "暴覇斬空SHIDEN-410"
+    },
+    {
+      "id": "dm25rp4-S06",
+      "name": "～そして覚醒へ…～"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2077,
+    "baseline": "1be2b07362a64b551f95f73edd69fc003cdd5983",
+    "originalDefinitionsUnchanged": 10448,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10451,
+    "uniqueIds": 10451,
+    "added": 3,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10448,
+    "existingImageReferenceRowsUnchanged": 13420,
+    "officialPrintsReviewed": 10,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2077": {
+      "name": "official-2077",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2077.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.902,
+      "log": "tmp/duema-target-10000/official-2077.log",
+      "passed": 0,
+      "logSha256": "78c74120aa54a3701784cd0350fa6e1759599cb29c51254f0268ed91c96ecc09"
+    },
+    "focused-2077-final": {
+      "name": "focused-2077-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2077-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.497,
+      "log": "tmp/duema-target-10000/focused-2077-final.log",
+      "passed": 61,
+      "logSha256": "e7e6160bdea15651253be65cf0439a7ad6950a5cee5d6d1905b2615d87aa5760"
+    },
+    "related-2077": {
+      "name": "related-2077",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related2077.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 7.461,
+      "log": "tmp/duema-target-10000/related-2077.log",
+      "passed": 220,
+      "logSha256": "9371306f7e2493307d3bcfdf274674170c9347d042f4da40a12e6042907304af"
+    },
+    "check-2077": {
+      "name": "check-2077",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 22.605,
+      "log": "tmp/duema-target-10000/check-2077.log",
+      "passed": 0,
+      "logSha256": "36dcdd91d996200f805d6efcd7bf85ffd0f97692e4efa581aeda61542dfc5425"
+    },
+    "audit-2077": {
+      "name": "audit-2077",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 6.586,
+      "log": "tmp/duema-target-10000/audit-2077.log",
+      "passed": 0,
+      "logSha256": "0cf9317e0f0858b0790539840b062b4134193c9ee1d59685144f2c309b3a3292"
+    },
+    "invariants-2077": {
+      "name": "invariants-2077",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2077"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.136,
+      "log": "tmp/duema-target-10000/invariants-2077.log",
+      "passed": 0,
+      "logSha256": "3b3aa7a939fede86933cdb1e6b17bd827dc7aef1d66181c765da11c260f15222"
+    },
+    "related-online-2077": {
+      "name": "related-online-2077",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.667,
+      "log": "tmp/duema-target-10000/related-online-2077.log",
+      "passed": 6,
+      "logSha256": "51d741d6456306f884a17e93254121dc6afdae74ea1a0a352d5cd59c4f7d1b90"
+    }
+  },
+  "totalTestsPassed": 287,
+  "manifest": "tools/support-phase-2077.json",
+  "supported": 10451,
+  "pending": 1398,
+  "engineVersion": "0.602.601",
+  "held": [
+    {
+      "id": "dm25rp1-016",
+      "reason": "Unregistered/not counted. Full official text/two exact print image URLs obtained, images not yet visually reviewed. Requires lower-power entry-tap based on before-entry power versus source current power. QA46505 must use actual already registered dm25rp1-003 IceKnight1000 before entry vs8000 after evolution/hand7, and enter tapped under7000 source."
+    },
+    {
+      "id": "dm25rp4-033",
+      "reason": "Unregistered/not counted. Full official text/sole image obtained, image not yet visually reviewed. Need all own CREATURE under-card actual grave arrivals, exact UID/zoneSerial optional recovery; existing2070 watch covers evolution hosts only. QA47903 requires under-card AquaKnight not triggering its own ability from beneath a G-NEO host."
+    }
+  ],
+  "nextCandidates": [
+    "dm25rp1-016",
+    "dm25rp4-033",
+    "dm25rp3-S05",
+    "dmrp19-006"
+  ],
+  "verificationScope": "Three distinct full G-NEO names, all ten exact official print images, full text/basic metadata, restrictions and complete print search reviewed. AlcaVine uses native optional Light NEO base, W2, both-player all-element hand-only restriction and mandatory Light creature summon discount1 floor1. Both current/source-ignore cases and noncreature elements covered. SHIDEN uses optional Light/Fire/Nature base, powered breaker and current physical under-card power+2000 each; attack offer occurs before public top2 reveal, then both mandatory cards are ordered below existing under cards. Decline reveals nothing; accepted look cannot be cancelled. Entire G-NEO underlying stack mana replacement and restored choices tested. Awaken uses optional Light/Water/Dark base, W2, CIP and attack mandatory ShieldTop then optional own shield break with real trigger handling. New shield-trigger grant checks actual current executed face: cost<=9 spell or Knight, valid active provider only. Actual Wozrec and Fernando twins expose only spell face1, actual casts resolve to grave; actual AquaBlade Knight summon and LostSoul free spell cast, overcost/nonKnight/ignored-source rejection. Both seats and AES restoration/schema1 preserved. No newly registered pending, older pending unchanged.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2077",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2077-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 0.621,
+      "log": "tmp/duema-target-10000/focused-2077.log",
+      "reason": "Initial fixture initialization rejected AlcaVine NEO selector object. Corrected config, all canonical/alias pins, manifest and actual data to native neoEvolution.any array, no broad validator change. All61 focused final, related, check and online tests passed."
+    }
+  ],
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+  "verifiedCodeCommit": "e33e0c29dc8bfc93e82617fe145e96507d85b9d8"
+}

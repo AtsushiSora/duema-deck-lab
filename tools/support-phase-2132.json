@@ -1,0 +1,114 @@
+{
+  "phase": 2132,
+  "checkedAt": "2026-11-29T22:27:55.064Z",
+  "baseline": "f28d2c3fd04c278c22e043a6692673a6cf533f20",
+  "baseCount": 10569,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp11-s11",
+      "name": "ジャガライガーV7",
+      "canonicalId": "dmrp11-s11",
+      "printId": "dmrp11-s11",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp11-s11",
+      "faces": [
+        {
+          "name": "ジャガライガーV7",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "マッハファイター（このクリーチャーは、バトルゾーンに出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nW・ブレイカー\nこのクリーチャーがバトルに勝った時、GR召喚する。\n自分のマナゾーンでカードをタップする時、バトルゾーンに自分のGRクリーチャーが３体以上あれば、タップする好きな枚数のカードのマナの数字を２にしてもよい。",
+          "race": "ジョーカーズ/ワンダフォース",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "machFighter": true,
+        "breaker": 2,
+        "g189BattleWin": [
+          {
+            "op": "AuraGr1353"
+          }
+        ],
+        "g260Self": {
+          "filter": {
+            "g1471GrCount": 3
+          },
+          "grants": {
+            "g2020OptionalMana": "all"
+          }
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp11-s11.jpg",
+      "imageSha256": "f7f6070df1f0ebf04c15b63f47ef58395fe0d3f551fe80b66a219b304f766345",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp11-s11-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmrp11-s11"
+        ],
+        "allSearchIds": [
+          "dmrp11-s11"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T22:27:55.064Z",
+        "sha256": "df0b05904ce94959cee7713a4282d93abc49a65dc5fc75efc9674b7d0dfa68dd",
+        "facesMatched": true,
+        "imageSha256": "f7f6070df1f0ebf04c15b63f47ef58395fe0d3f551fe80b66a219b304f766345"
+      }
+    }
+  ],
+  "printAliases": [],
+  "existingCards": [],
+  "rulingVerification": [],
+  "held": [],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-29T22:27:55.064Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmrp11-s11": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dmrp11-s11",
+      "searchSha256": "cbbbba43224effb632620079eedeeef0b8552de9e3ba15e6bd574ed5ef626116",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dmrp11-s11"
+      ],
+      "exactPrints": [
+        "dmrp11-s11"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "One complete unique official name using existing native components, sole print image fully viewed. Jaguar V7 printed6/8000/Mach/W2, battle-win native AuraGr1353 summons1GR; own visible battleGR>=3 via existing1471 condition grants existing2020 optional-all-mana mode. Conditional grant disappears immediately below3, excludes own Extra and enemy GR/sealed/Tamaseed; outside payment mana numbers stay printed, five-color0 may be chosen2 while unprinted forbidden-core number excluded. Actual manual all2/all1/mixed costs, toggle1->2, multiple-source nonstacking, no same-card payment of two civilization requirements, normal6/fresh Mach, thirdGR actual victory enabling immediate payment, both-seat AES and encrypted service. Original IDs/schema1/historical pending preserved, no runtime changes. No push/publication/Netlify.",
+    "rulings": [],
+    "held": [],
+    "nextCandidates": [
+      "dm24ex2-039",
+      "dmex18-031",
+      "dmrp14-s10"
+    ],
+    "resolvedAttempts": "Initial wrong hypothetical GR op fixed to existing AuraGr1353 (ordinary GR summon without Aura), including pin/data, then final25 pass. GR fixture replaced three identical cards with distinct native vanilla GRs; core zero-number color contribution separated from single physical five-color card cannot-pay-two-colors assertion. Mana value2 is default, so UI offers alternate1 until switched; test toggles1->2 explicitly rather than requiring duplicate current-value action. No unresolved implementation failure."
+  }
+}

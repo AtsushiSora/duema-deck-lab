@@ -1,0 +1,406 @@
+{
+  "phase": 2282,
+  "baseline": "b4fdcfe2380320574f9354a558bbbc5b682cf17d",
+  "checkedAt": "2026-12-01T07:37:50.084Z",
+  "baseCount": 11002,
+  "target": 11355,
+  "description": "Jogirasta complete grouped before-break and first break replacement, and actual Final Fever counterspell",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/40369/",
+    "https://dm.takaratomy.co.jp/rule/qa/33077/",
+    "https://dm.takaratomy.co.jp/rule/qa/39782/",
+    "https://dm.takaratomy.co.jp/rule/rulechange/31625/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp12-m02",
+      "name": "ジョギラスタ・ザ・ジョニー",
+      "canonicalId": "dmrp12-m02",
+      "printId": "dmrp12-m02",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp12-m02",
+      "faces": [
+        {
+          "name": "ジョギラスタ・ザ・ジョニー",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/火/自然",
+          "civilizations": [
+            "水",
+            "火",
+            "自然"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "スピードアタッカー\nマッハファイター\nT・ブレイカー\nこのクリーチャーがバトルに勝った時、GR召喚する。その後、カードを１枚引いてもよい。\nマスターJGR：このクリーチャーがシールドを１つ以上ブレイクする前に、GR召喚を２回する。その後、カードを２枚引いてもよい。\n各ターンはじめて自分のシールドが１つ以上ブレイクされる時、かわりに相手のシールドを１つブレイクする。",
+          "race": "ジョーカーズ/ワンダフォース",
+          "powerText": "15000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "machFighter": true,
+        "breaker": 3,
+        "g2282Jogi": true,
+        "g189BattleWin": [
+          {
+            "op": "AuraGr1353"
+          },
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ],
+        "g2282BeforeBreak": [
+          {
+            "op": "AuraGr1353"
+          },
+          {
+            "op": "AuraGr1353"
+          },
+          {
+            "op": "Offer",
+            "title": "カードを2枚引く？",
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 2
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp12-m02.jpg",
+      "imageSha256": "233ea7d960aef1423c5e78bcc58ae5824e3a501d0f9387bb0790055fcb951b32",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp12-m02-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "8881cdb69f4067083efd5b5ae0e52490cdbcfd9cd154471e2ddfc25ea796342b",
+        "allSearchIds": [
+          "dmex19-ms09",
+          "dmrp12-m02"
+        ],
+        "allExactPrints": [
+          "dmrp12-m02",
+          "dmex19-ms09"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T07:37:50.084Z",
+        "sha256": "8caa5cab66fd23c1fada59a4efe360ea0249985a3c2bdb69f6ab85dafb3cced5",
+        "facesMatched": true,
+        "imageSha256": "233ea7d960aef1423c5e78bcc58ae5824e3a501d0f9387bb0790055fcb951b32"
+      }
+    },
+    {
+      "id": "promoy18-077",
+      "name": "ジョギライド・ファイナルフィーバー",
+      "canonicalId": "promoy18-077",
+      "printId": "promoy18-077",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy18-077",
+      "faces": [
+        {
+          "name": "ジョギライド・ファイナルフィーバー",
+          "typeText": "呪文",
+          "civilizationText": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "相手のクリーチャーが自分を攻撃する時、バトルゾーンに自分の《ジョギラスタ・ザ・ジョニー》があれば、この呪文をコストを支払わずに唱えてもよい。\nクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを+2000 する。\n自分と相手のクリーチャーを１体ずつ選び、その２体をバトルさせる。",
+          "race": "ジョーカーズ",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g2282Fever": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "anyOwner": true,
+            "power": 2000,
+            "g419Boost": true,
+            "spell": true
+          },
+          {
+            "op": "Fight240",
+            "optional": false
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy18-077.jpg",
+      "imageSha256": "93b98892cc19f482a6780d5f17b3c020582b771d062a140754f602eda17bfbc6",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy18-077-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "8ef4dad38250e8d77e0bc6b160a251693f7e2de691dd71b4a6a0bb5cc332b4fe",
+        "allSearchIds": [
+          "promoy18-077"
+        ],
+        "allExactPrints": [
+          "promoy18-077"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T07:37:50.084Z",
+        "sha256": "2d25a09d7c6a7b3e6659f4367ada23be8b4e10dc595180d0d43b89f92274335d",
+        "facesMatched": true,
+        "imageSha256": "93b98892cc19f482a6780d5f17b3c020582b771d062a140754f602eda17bfbc6"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmex19-ms09",
+      "name": "ジョギラスタ・ザ・ジョニー",
+      "canonicalId": "dmrp12-m02",
+      "printId": "dmex19-ms09",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex19-ms09",
+      "faces": [
+        {
+          "name": "ジョギラスタ・ザ・ジョニー",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/火/自然",
+          "civilizations": [
+            "水",
+            "火",
+            "自然"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "スピードアタッカー\nマッハファイター\nT・ブレイカー\nこのクリーチャーがバトルに勝った時、GR召喚する。その後、カードを１枚引いてもよい。\nマスターJGR：このクリーチャーがシールドを１つ以上ブレイクする前に、GR召喚を２回する。その後、カードを２枚引いてもよい。\n各ターンはじめて自分のシールドが１つ以上ブレイクされる時、かわりにこのクリーチャーは相手のシールドを１つブレイクする。",
+          "race": "ジョーカーズ/ワンダフォース",
+          "powerText": "15000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "machFighter": true,
+        "breaker": 3,
+        "g2282Jogi": true,
+        "g189BattleWin": [
+          {
+            "op": "AuraGr1353"
+          },
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ],
+        "g2282BeforeBreak": [
+          {
+            "op": "AuraGr1353"
+          },
+          {
+            "op": "AuraGr1353"
+          },
+          {
+            "op": "Offer",
+            "title": "カードを2枚引く？",
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 2
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex19-ms09.jpg",
+      "imageSha256": "b15f4aff02a46e91ee5b8561421bc5356c150b11de95fae63827f48902b7544d",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex19-ms09-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "8881cdb69f4067083efd5b5ae0e52490cdbcfd9cd154471e2ddfc25ea796342b",
+        "allSearchIds": [
+          "dmex19-ms09",
+          "dmrp12-m02"
+        ],
+        "allExactPrints": [
+          "dmrp12-m02",
+          "dmex19-ms09"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T07:37:50.084Z",
+        "sha256": "61478052947d55fbf2115e7e4bdbe4314fe0c248fea2a56e6e89949898cd501b",
+        "facesMatched": true,
+        "imageSha256": "b15f4aff02a46e91ee5b8561421bc5356c150b11de95fae63827f48902b7544d"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40369/",
+      "sha256": "670731547a69995510ed52e7de9e2deffed20cd9fe0930c397769ea60a209302",
+      "checkedAt": "2026-12-01T07:37:50.084Z",
+      "reproduced": true,
+      "tests": "tests/standard2282-effects.test.mjs literal QA40369 both seats",
+      "ruling": "よくある質問 Q相手の《ジョギラスタ・ザ・ジョニー》がバトルゾーンにいる状況で、自分の《煌龍 サッヴァーク》で攻撃しました。相手のシールドを２つブレイクしようとした際に《ジョギラスタ・ザ・ジョニー》の置換効果が適用された場合、処理はどうなりますか？ 類似能力：マスター・Ｗ・ブレイカー Aシールドを２つブレイクしようとしているので、ブレイクの前に「ドラゴン・W・ブレイカー」の「自分の山札の上から１枚目を、シールド化するか、表向きにして自分のシールド１つの上に置く。」効果を２回解決します。その後、ブレイクする際に《ジョギラスタ・ザ・ジョニー》の置換効果が適用され、相手のシールドはブレイクされず、自分のシールドが１つブレイクされます。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/33077/",
+      "sha256": "c7ec7aa64473b1618ece665d2e24d093d2cf7a75a7236513e1b41a6150160585",
+      "checkedAt": "2026-12-01T07:37:50.084Z",
+      "reproduced": true,
+      "tests": "tests/standard2282-effects.test.mjs literal QA33077 both seats",
+      "ruling": "よくある質問 Q《ジョギラスタ・ザ・ジョニー》が持つ「各ターンはじめて自分のシールドが1つ以上ブレイクされる時」の能力で相手のシールドをブレイクする時、「マスターJGR」を使用することは出来ますか？ Aはい、出来ます。「各ターンはじめて自分のシールドが1つ以上ブレイクされる時」の能力は、《ジョギラスタ・ザ・ジョニー》自身が相手のシールドをブレイクする能力です。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39782/",
+      "sha256": "acfc4e8d4ed27b8ca48ccc481653e6848931ec30ebd78d88f97c20462c7a77f8",
+      "checkedAt": "2026-12-01T07:37:50.084Z",
+      "reproduced": true,
+      "tests": "tests/standard2282-effects.test.mjs literal QA39782 both seats",
+      "ruling": "よくある質問 Q自分が《白騎士の聖霊王アルカディアス / 完全決闘》の呪文側を使っている状況で、相手のクリーチャーが自分を攻撃しました。自分は《ジョギラスタ・ザ・ジョニー》の「ブレイクされる時、かわりに」の効果で「マスターJGR」を使えますか？ Aいいえ、使えません。ブレイクすることができないので、《ジョギラスタ・ザ・ジョニー》の置換効果は何もしません。 "
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "Trial Fairy destination-aware library prohibition",
+      "Larsa Holy Field resolution",
+      "Gasigasi simultaneous battle-loss replacement"
+    ],
+    "rulingScope": "Latest reprint corrected wording and original official erratum31625: Jogirasta itself breaks the replacement shield and MasterJGR triggers once per simultaneous break, QA33077/40369/39782. First break timing tracked even when other replacement prevents it, turn-player replacement priority and competing shield protection preserved; replacement break cannot chain another replacement. Full GR summon and optional all-or-none draws, win-battle GR1+draw1. Final Fever normal paid3 and precise hand serial counter on enemy creature attack to player while own named Jogirasta is present at trigger/resolution, ignored hand ability and unpaid execution restrictions. All printed abilities, both seats AES and service and physical IDs.",
+    "resolvedAttempts": "Initial test fixture omitted finish helper; native Draw(optional1) uses numeric0/1 not Offer, mach-fighter requires entered current turn, next turn uses actual end/start cleanup, DragonW intentionally chooses new shields instead of AI stack, dmc27-004 is T breaker3 not W2. Corrected fixtures without relaxing printed behavior. Expansion was attempted before official verification and rejected with no card mutation; rebuilt in correct verified order.",
+    "erratum": {
+      "source": "https://dm.takaratomy.co.jp/rule/rulechange/31625/",
+      "sha256": "c79f26fabcf723787033046de93dc205881eed4fe72dd1f591c8ee5609afa74f",
+      "text": " 掲載日：2021年3月16日 対象カード：弩闘！桃天守閣 (DMEX14 40/110) (DMEX14 ㊙11/㊙12) DMEX-14に収録されている《弩闘！桃天守閣》のテキストに不備が見つかりました。 訂正のお知らせと共にお詫び申し上げます。 訂正内容） ＊自分のクリーチャーがブロックされた時、相手のシールドを１つブレイクする。 ↓ ＊自分のクリーチャーがブロックされた時、そのクリーチャーは相手のシールドを１つブレイクする。 また、上記カードのテキスト変更に伴いまして、以下のカードのテキストを変更いたします。 対象カード：ジョギラスタ・ザ・ジョニー (DMRP12 M2/M2) (DMRP12 M2㊙/M2) 訂正内容） ＊各ターンはじめて自分のシールドが１つ以上ブレイクされる時、かわりに相手のシールドを１つブレイクする。 ↓ ＊各ターンはじめて自分のシールドが１つ以上ブレイクされる時、かわりに、このクリーチャーは相手のシールドを１つブレイクする。 テキスト変更によって、上記カードの裁定が変更になることはございません。 ※現在、誤植カードの修正の予定はございません。そのままご使用ください。 今後とも「デュエル・マスターズ」をよろしくお願い致します。 総合ルールのトップに戻る カードの種類 文明 レアリティ パワー コスト マナ 種族 イラストレーター 特殊能力 フレーバー 商品情報 このカードのよくある質問 Twitter LINE share LINEポスト LINELINEで送る PAGE TOP &copy;ANYCOLOR, Inc. TM and &copy;2026 Wizards of the Coast/Shogakukan/WHC/ShoPro &copy;TOMY FOLLOW US ! タカラトミー公式YouTube タカラトミー公式X タカラトミー公式Instagram タカラトミー公式Facebook タカラトミー公式LINE タカラトミー公式LinkedIn タカラトミー公式SNS一覧 キミのだいすき、みつかる タカラトミーモール公式ショッピングサイト トップページ 商品情報 商品情報トップ 商品リリース 商品一覧 新商品一覧 シーズンサイト おもちゃショー2024 クリスマスのおもちゃ2024 ブランドからさがす ブランドからさがすトップ トミカ プラレール アニア リカちゃん トランスフォーマー デュエル・マスターズ ディズニー ポケットモンスター ZOIDS ベイブレード パウ・パトロール ひみつのアイプリ プリンセッション・オーケストラ ぷにるんず 新幹線変形ロボ シンカリオン ダイアクロン T-SPARK 黒ひげ危機一発 人生ゲーム ゴー!ゴー!びーくるずー タカラトミーベビー きかんしゃトーマス 名探偵コナン ギャビーのドールハウス ボトルマン バトル昆虫カブトボーグ マジカルプレイタイム オムニボット wixoss すみっコぐらし ジュラシック・ワールド 鬼滅の刃 人機一体ブットバスター マジカパーティ 「好き」をさがす ジャンルからさがす ジャンルからさがすトップ くるま でんしゃ 人形 知育玩具・教育玩具 ロボット カードゲーム ゲーム ぬいぐるみ フィギュア・アクションフィギュア おしゃれ プログラミング ブロック 対戦 エデュテイメント なりきりアイテム おままごと 変形・合体 おせわ おえかき メイキングトイ シール トレーディングカード（TCG） アプリゲーム コミュニケーション コレクション 英語 ごっこ遊び ミニカー パーティー スマホトイ パソコントイ 共遊玩具：盲導犬マーク 共遊玩具：うさぎマーク エコトイ 対象年齢からさがす 対象年齢からさがすトップ ベビー・プリスクール 3歳以上 4歳以上 5歳以上 6歳以上 10歳以上 小学生 中学生 15歳以上 18歳以上 50音順からさがす 50音順からさがすトップ あ行 か行 さ行 た行 な行 は行 ま行 や行 ら行 わ行 会社情報 会社情報トップ 会社概要 採用情報 サステナビリティ 社会貢献活動 エコトイ 共遊玩具 法人のお客様 公式ショッピングサイト・店舗のご紹介 投資家情報 投資家情報トップ トップメッセージ 中",
+      "reviewed": true,
+      "applied": "Corrected wording from reprint dmex19-ms09: this creature performs the replacement break; Master JGR QA33077 reproduced."
+    }
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T07:37:50.084Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmrp12-m02": 4,
+      "promoy18-077": 4,
+      "dmex19-ms09": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dm23ex1-048"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
+      "reason": "Full Cotton reveal, blocker, no-unlinked-attack and physical pair links verified. Literal Kiki Sea Phantom entering with Cotton/Izumo requires real Central G Link currently unimplemented; not replaced with a fabricated test."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2253,
+      "id": "dmr09-002",
+      "name": "聖霊左神ジャスティス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43486/",
+      "reason": "公式裁定の機械神類ヨミによる攻撃中の中央Gリンクとパワード・ブレイカー選択は、未対応ヨミの実装が必要。通常の左右Gリンク両根・追加ブレイク・出た時全文は固有テストで検証済み。裁定の厳密な再現は未完。",
+      "tests": "tests/standard2253-effects.test.mjs"
+    },
+    {
+      "phase": 2278,
+      "id": "dm29-s03",
+      "name": "邪眼皇アレクサンドルIII世",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47358/",
+      "reason": "手札・墓地の条件、他のナイト、同名の両面呪文・検索・シャッフル前後・無料実行は検証済み。公式の試算の妖精との山札保持位置の相互作用は、未対応dm25rp3-029を次バッチで追加して厳密再現する。",
+      "tests": "tests/standard2278-effects.test.mjs"
+    }
+  ],
+  "incompleteVerification": []
+}

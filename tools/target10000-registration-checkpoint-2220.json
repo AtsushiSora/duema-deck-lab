@@ -1,0 +1,214 @@
+{
+  "phase": 2220,
+  "checkedAt": "2026-11-30T21:32:41.708Z",
+  "baseline": "7bb5db3c536d8ef31ab9f0ce09ffa22164d109b3",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add500",
+  "target": 11355,
+  "before": 10872,
+  "currentNames": 10875,
+  "remainingNames": 480,
+  "added": [
+    {
+      "id": "dmrp03-009",
+      "name": "絶対音 カーン"
+    },
+    {
+      "id": "dmrp21-031",
+      "name": "一番星 ザエッサ"
+    },
+    {
+      "id": "dmr10-017",
+      "name": "呼ぶ者 サリックス"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2220,
+    "baseline": "7bb5db3c536d8ef31ab9f0ce09ffa22164d109b3",
+    "originalDefinitionsUnchanged": 10872,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10875,
+    "uniqueIds": 10875,
+    "added": 3,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10872,
+    "existingImageReferenceRowsUnchanged": 14263,
+    "officialPrintsReviewed": 4,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2220": {
+      "name": "official-2220",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2220.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.377,
+      "log": "tmp/duema-target-10000/official-2220.log",
+      "passed": 0,
+      "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+    },
+    "focused-2220-all": {
+      "name": "focused-2220-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2220-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.653,
+      "log": "tmp/duema-target-10000/focused-2220-all.log",
+      "passed": 43,
+      "logSha256": "03e7bbf5ca22c0c3eca0214025c33b3f2223cc59bef0ae679b7d1f7cf26e5502"
+    },
+    "related-2220": {
+      "name": "related-2220",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "--test-name-pattern=^(all optional effects can decline without discarding or drawing|an empty hand still allows the full fixed draw, while Lapis draws nothing|own Baiken cannot turn self-inflicted discard into opponent-caused discard replacement|Blazehorn triggers independently on entry and its own attack and retains double breaker|Baku shield trigger draws for the defender without paying mana and only discards that defender hand|all-creature permissions still reject spells and do not grant access to the other zone|other existing mana-summon rights remain available after the restricted right was used|paid summon waits without tapping, moving cards, logging or advancing RNG; toggles are reversible and cancellable)$|^(Paper Pilot optional JOE payment, bottom-deck return and subsequent draw |Canis faceUP shield grants own PA5000 stacks but external extra break survives ignored recipient, future allies and wrong-owner unaffected |Canis paid5 weaker blockers only, destruction mandatory ShieldGo then faceup shield exit goes grave not hand; save/network |Canis stacked physical shields count individually from public observation, mute disables aura and external break |Giiga canceled manual payment consumes no permit and explicit mana confirmation survives AES, Twin chooses spell only )",
+        "tests/standard244-effects.test.mjs",
+        "tests/standard450-effects.test.mjs",
+        "tests/standard336-effects.test.mjs",
+        "tests/standard2211-effects.test.mjs",
+        "tests/standard2219-effects.test.mjs",
+        "tests/mana-payment.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.8,
+      "log": "tmp/duema-target-10000/related-2220.log",
+      "passed": 22,
+      "logSha256": "57e7f90a919f992bb58f996fccb093a6e97fa90388282dad362cd08fdad324ec"
+    },
+    "check-2220": {
+      "name": "check-2220",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 20.785,
+      "log": "tmp/duema-target-10000/check-2220.log",
+      "passed": 0,
+      "logSha256": "0f4837f4151b29f629c1535265ba4cc025f483153bb6bac82066104f58f95b0a"
+    },
+    "audit-2220": {
+      "name": "audit-2220",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.68,
+      "log": "tmp/duema-target-10000/audit-2220.log",
+      "passed": 0,
+      "logSha256": "56d996395d5bafd2ff0cd2d9cd668b338e918477355565f1a666f7750ef35191"
+    },
+    "invariants-2220": {
+      "name": "invariants-2220",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2220"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.244,
+      "log": "tmp/duema-target-10000/invariants-2220.log",
+      "passed": 0,
+      "logSha256": "f8e96f72f8c7d6911821eae23ce2e64f2da5c4f4f83e931b2ebde86154d44611"
+    }
+  },
+  "totalTestsPassed": 65,
+  "manifest": "tools/support-phase-2220.json",
+  "supported": 10875,
+  "pending": 974,
+  "engineVersion": "0.602.744",
+  "held": [
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Original says any own grave move while latest print says destruction; literal QA35021 additionally requires returning Aqua Soldier first to pay a simultaneous replacement. Do not register until exact errata and sequential replacement payment are reconciled."
+    },
+    {
+      "id": "dmrp04m-s07",
+      "name": "スペリオル・シルキード",
+      "reason": "The prohibition against putting any card on top requires complete route handling and literal QA46956 using Baragiara revolution0; not partially implemented."
+    },
+    {
+      "id": "dmex18-047",
+      "name": "「カレーパンを食ってやるぜぇ！」",
+      "reason": "Alternative physical hand-to-extra payment must be atomic with additional mana costs and all permitted execution origins, including actual QA40855. Deferred full implementation; no partial registration."
+    }
+  ],
+  "nextCandidates": [
+    "Baradios",
+    "Rydon",
+    "Remaining supported-mechanism families"
+  ],
+  "verificationScope": "Both seats. Kahn paid/JOE, delayed both-player independent optional entire-hand discard/draw even after source departure, true originating controller and replacements. Zaessa each turn first noncreature discount optional 0..providers, current types including seed/creature QA42483, own-turn optional draw, prior use before entry, ignored/sealed sources, manual mana and AES. Salix unlimited eligible Exile mana summons including literal QA36934 tapping the summoned physical card, normal mana cost and locks, Shield Go complete route and own shield faceup-only Exile +3000 aura, shield mute and stacks.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2220-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2220-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.774,
+      "log": "tmp/duema-target-10000/focused-2220-all-previous-1796074254773109000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2220-all.log",
+      "reason": "Registered JOE using existing joeDiscount=2. Added the no-information Zaessa reduction decision to cancellable manual-mana decisions; cancellation leaves all cards and first-use counter untouched. Corrected fixtures for real breakChoice, numeric draw amount, and opponent entire-hand discard before its fixed3 draw. All 43 focused tests and related tests subsequently passed."
+    },
+    {
+      "name": "focused-2220-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2220-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.037,
+      "log": "tmp/duema-target-10000/focused-2220-all-previous-1796074289272062000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2220-all.log",
+      "reason": "Registered JOE using existing joeDiscount=2. Added the no-information Zaessa reduction decision to cancellable manual-mana decisions; cancellation leaves all cards and first-use counter untouched. Corrected fixtures for real breakChoice, numeric draw amount, and opponent entire-hand discard before its fixed3 draw. All 43 focused tests and related tests subsequently passed."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+  "verifiedCodeCommit": "4379c60f6111efaa9943c0dadb389659a290caa9"
+}

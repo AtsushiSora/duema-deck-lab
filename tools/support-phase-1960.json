@@ -1,0 +1,969 @@
+{
+  "phase": 1960,
+  "checkedAt": "2026-11-28T14:38:24.266Z",
+  "baseline": "87f22ba66475f117b7387f5d3e7b34317c70456c",
+  "baseCount": 10145,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "cards": [
+    {
+      "id": "dm36-060",
+      "name": "爆竜フレームシヴァXX",
+      "canonicalId": "dm36-060",
+      "printId": "dm36-060",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm36-060",
+      "faces": [
+        {
+          "name": "爆竜フレームシヴァXX",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "バトルゾーンにある自分の、コスト５以下のサイキック・クリーチャーはブロックされない。\nこのクリーチャーが攻撃する時、自分の山札を見る。その中から名前に《超次元》とある呪文を１枚選び、相手に見せてから自分の手札に加えてもよい。その後、山札をシャッフルする。",
+          "race": "アーマード・ドラゴン/フレイム・コマンド",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g208Auras": [
+          {
+            "filter": {
+              "g1085Psychic": true,
+              "g562MaxCost": 5
+            },
+            "grants": {
+              "unblockable": true
+            }
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Look",
+            "g201Search": true,
+            "g841DeckPeek": true,
+            "n": "all",
+            "rest": "shuffle",
+            "stages": [
+              {
+                "n": 1,
+                "to": "hand",
+                "optional": true,
+                "filter": {
+                  "g228Face": {
+                    "type": "spell",
+                    "nameAny": [
+                      "超次元"
+                    ]
+                  }
+                },
+                "reveal": true
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm36-060.jpg",
+      "imageSha256": "10acd28c782f6a8db3d9b0fcf39925edf9f16e3c7193d1a9703d620dfa972e6b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm36-060-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm36-060",
+          "dmc65-010",
+          "dm36-060VC"
+        ],
+        "allSearchIds": [
+          "dmc65-010",
+          "dm36-060",
+          "dm36-060VC"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T14:38:24.266Z",
+        "sha256": "8db532b750aa697233ab4a7851c9694afeaba7d4fcab714b02494943a8cb7aa5",
+        "facesMatched": true,
+        "imageSha256": "10acd28c782f6a8db3d9b0fcf39925edf9f16e3c7193d1a9703d620dfa972e6b"
+      }
+    },
+    {
+      "id": "promoy15-053",
+      "name": "スクランブル・チェンジ",
+      "canonicalId": "promoy15-053",
+      "printId": "promoy15-053",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy15-053",
+      "faces": [
+        {
+          "name": "スクランブル・チェンジ",
+          "typeText": "呪文",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "このターン、次に自分が召喚する火のドラゴンのコストを最大５少なくしてもよい。ただし、コストは０以下にならない。そのクリーチャーがバトルゾーンに出た時、そのクリーチャーに「スピードアタッカー」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない）",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "NextReduction456",
+            "type": "creature",
+            "amount": 5,
+            "filter": {
+              "race": "ドラゴン",
+              "color": "火"
+            },
+            "g1305Speed": true
+          }
+        ],
+        "text": "このターン、次に召喚する自分の火のドラゴン・クリーチャーのコストを５少なくする。ただしコストは０以下にならない。そのクリーチャーが出た時、そのターン、そのクリーチャーに「スピードアタッカー」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない）"
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy15-053.jpg",
+      "imageSha256": "09f319bd8dd03f3b618d7dcc74707446e924c06b11ebe2e7e617cbdca69a7e80",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy15-053-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "promoy15-053",
+          "dm23rp4-TF02",
+          "dm23rp4x-TF02",
+          "dm23rp4-T02",
+          "dmr22-019",
+          "dm26ex3-065"
+        ],
+        "allSearchIds": [
+          "promoy15-053",
+          "dm23rp4-TF02",
+          "dm23rp4x-TF02",
+          "dm23rp4-T02",
+          "dmr22-019",
+          "dm26ex3-065"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T14:38:24.266Z",
+        "sha256": "3f371dbf7df4acb799c4399133004891b2d12371ad534334b5b73e62900aa154",
+        "facesMatched": true,
+        "imageSha256": "09f319bd8dd03f3b618d7dcc74707446e924c06b11ebe2e7e617cbdca69a7e80"
+      }
+    },
+    {
+      "id": "promoy13-090",
+      "name": "爆勝 グレンモルト「魂」",
+      "canonicalId": "promoy13-090",
+      "printId": "promoy13-090",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy13-090",
+      "faces": [
+        {
+          "name": "爆勝 グレンモルト「魂」",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "スピードアタッカー（このクリーチャーは召喚酔いしない）\n各ターン、このクリーチャーがはじめてタップした時、アンタップする。\nマナ武装 ５：このクリーチャーがバトル中、自分のマナゾーンに火のカードが５枚以上あれば、このクリーチャーのパワーを+13000する。",
+          "race": "ヒューマノイド爆",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "g191FirstTapUntap": true,
+        "g260Self": {
+          "filter": {
+            "g267Mana": {
+              "color": "火",
+              "n": 5
+            }
+          },
+          "grants": {
+            "g209BattlePower": {
+              "amount": 13000
+            }
+          }
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy13-090.jpg",
+      "imageSha256": "591c073301456031b4984efce2f3e24725dd85809af90a494ba8de726f00e05c",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy13-090-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "promoy13-090",
+          "dmx24-021"
+        ],
+        "allSearchIds": [
+          "promoy13-090",
+          "dmx24-021"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T14:38:24.266Z",
+        "sha256": "b38662fb1d45f36c50ff7e5f939a0260b9b4c444c56aeb7a6568b59ee826a319",
+        "facesMatched": true,
+        "imageSha256": "591c073301456031b4984efce2f3e24725dd85809af90a494ba8de726f00e05c"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmc65-010",
+      "name": "爆竜フレームシヴァXX",
+      "canonicalId": "dm36-060",
+      "printId": "dmc65-010",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc65-010",
+      "faces": [
+        {
+          "name": "爆竜フレームシヴァXX",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "バトルゾーンにある自分の、コスト５以下のサイキック・クリーチャーはブロックされない。\nこのクリーチャーが攻撃する時、自分の山札を見る。その中から名前に《超次元》とある呪文を１枚選び、相手に見せてから自分の手札に加えてもよい。その後、山札をシャッフルする。",
+          "race": "アーマード・ドラゴン/フレイム・コマンド",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g208Auras": [
+          {
+            "filter": {
+              "g1085Psychic": true,
+              "g562MaxCost": 5
+            },
+            "grants": {
+              "unblockable": true
+            }
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Look",
+            "g201Search": true,
+            "g841DeckPeek": true,
+            "n": "all",
+            "rest": "shuffle",
+            "stages": [
+              {
+                "n": 1,
+                "to": "hand",
+                "optional": true,
+                "filter": {
+                  "g228Face": {
+                    "type": "spell",
+                    "nameAny": [
+                      "超次元"
+                    ]
+                  }
+                },
+                "reveal": true
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmc65-010.jpg",
+      "imageSha256": "fe825c4902934f0b480aba0f64b8ecb0b082f4ebf2d303050dd0a7e13dd6d41e",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmc65-010-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm36-060",
+          "dmc65-010",
+          "dm36-060VC"
+        ],
+        "allSearchIds": [
+          "dmc65-010",
+          "dm36-060",
+          "dm36-060VC"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T14:38:24.266Z",
+        "sha256": "b82e0e5034d9e33769673f94cede4e4fe91888fda925e859dbcd9c7f71adc325",
+        "facesMatched": true,
+        "imageSha256": "fe825c4902934f0b480aba0f64b8ecb0b082f4ebf2d303050dd0a7e13dd6d41e"
+      }
+    },
+    {
+      "id": "dm36-060VC",
+      "name": "爆竜フレームシヴァXX",
+      "canonicalId": "dm36-060",
+      "printId": "dm36-060VC",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm36-060VC",
+      "faces": [
+        {
+          "name": "爆竜フレームシヴァXX",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "バトルゾーンにある自分の、コスト５以下のサイキック・クリーチャーはブロックされない。\nこのクリーチャーが攻撃する時、自分の山札を見る。その中から名前に《超次元》とある呪文を１枚選び、相手に見せてから自分の手札に加えてもよい。その後、山札をシャッフルする。",
+          "race": "アーマード・ドラゴン/フレイム・コマンド",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g208Auras": [
+          {
+            "filter": {
+              "g1085Psychic": true,
+              "g562MaxCost": 5
+            },
+            "grants": {
+              "unblockable": true
+            }
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Look",
+            "g201Search": true,
+            "g841DeckPeek": true,
+            "n": "all",
+            "rest": "shuffle",
+            "stages": [
+              {
+                "n": 1,
+                "to": "hand",
+                "optional": true,
+                "filter": {
+                  "g228Face": {
+                    "type": "spell",
+                    "nameAny": [
+                      "超次元"
+                    ]
+                  }
+                },
+                "reveal": true
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm36-060VC.jpg",
+      "imageSha256": "579ddea51154cd66470979ea2dc252db50003fe9271df3c638386340fd8516c8",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm36-060VC-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm36-060",
+          "dmc65-010",
+          "dm36-060VC"
+        ],
+        "allSearchIds": [
+          "dmc65-010",
+          "dm36-060",
+          "dm36-060VC"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T14:38:24.266Z",
+        "sha256": "35becd0a5ff120ce545153b66cd5208e05c630d39256386a2704a398b84f880d",
+        "facesMatched": true,
+        "imageSha256": "579ddea51154cd66470979ea2dc252db50003fe9271df3c638386340fd8516c8"
+      }
+    },
+    {
+      "id": "dm23rp4-TF02",
+      "name": "スクランブル・チェンジ",
+      "canonicalId": "promoy15-053",
+      "printId": "dm23rp4-TF02",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4-TF02",
+      "faces": [
+        {
+          "name": "スクランブル・チェンジ",
+          "typeText": "呪文",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "このターン、次に自分が召喚する火のドラゴン・クリーチャーのコストを最大５少なくしてもよい。ただし、コストは０以下にはならない。そのクリーチャーが出た時、そのターン、そのクリーチャーに「スピードアタッカー」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない）",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "NextReduction456",
+            "type": "creature",
+            "amount": 5,
+            "filter": {
+              "race": "ドラゴン",
+              "color": "火"
+            },
+            "g1305Speed": true
+          }
+        ],
+        "text": "このターン、次に召喚する自分の火のドラゴン・クリーチャーのコストを５少なくする。ただしコストは０以下にならない。そのクリーチャーが出た時、そのターン、そのクリーチャーに「スピードアタッカー」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない）"
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp4-TF02.jpg",
+      "imageSha256": "e41d2b3b8651a19e14c9188be913e776930eb8bd754032cdff16d33bc67fc1e1",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp4-TF02-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "promoy15-053",
+          "dm23rp4-TF02",
+          "dm23rp4x-TF02",
+          "dm23rp4-T02",
+          "dmr22-019",
+          "dm26ex3-065"
+        ],
+        "allSearchIds": [
+          "promoy15-053",
+          "dm23rp4-TF02",
+          "dm23rp4x-TF02",
+          "dm23rp4-T02",
+          "dmr22-019",
+          "dm26ex3-065"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T14:38:24.266Z",
+        "sha256": "fc705b24689df863e7bbd13248590ef891bcb77ae146cacc4137fea91c8f5b5d",
+        "facesMatched": true,
+        "imageSha256": "e41d2b3b8651a19e14c9188be913e776930eb8bd754032cdff16d33bc67fc1e1"
+      }
+    },
+    {
+      "id": "dm23rp4x-TF02",
+      "name": "スクランブル・チェンジ",
+      "canonicalId": "promoy15-053",
+      "printId": "dm23rp4x-TF02",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4x-TF02",
+      "faces": [
+        {
+          "name": "スクランブル・チェンジ",
+          "typeText": "呪文",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "このターン、次に自分が召喚する火のドラゴン・クリーチャーのコストを最大５少なくしてもよい。ただし、コストは０以下にはならない。そのクリーチャーが出た時、そのターン、そのクリーチャーに「スピードアタッカー」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない）",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "NextReduction456",
+            "type": "creature",
+            "amount": 5,
+            "filter": {
+              "race": "ドラゴン",
+              "color": "火"
+            },
+            "g1305Speed": true
+          }
+        ],
+        "text": "このターン、次に召喚する自分の火のドラゴン・クリーチャーのコストを５少なくする。ただしコストは０以下にならない。そのクリーチャーが出た時、そのターン、そのクリーチャーに「スピードアタッカー」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない）"
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp4x-TF02.jpg",
+      "imageSha256": "e41d2b3b8651a19e14c9188be913e776930eb8bd754032cdff16d33bc67fc1e1",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp4x-TF02-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "promoy15-053",
+          "dm23rp4-TF02",
+          "dm23rp4x-TF02",
+          "dm23rp4-T02",
+          "dmr22-019",
+          "dm26ex3-065"
+        ],
+        "allSearchIds": [
+          "promoy15-053",
+          "dm23rp4-TF02",
+          "dm23rp4x-TF02",
+          "dm23rp4-T02",
+          "dmr22-019",
+          "dm26ex3-065"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T14:38:24.266Z",
+        "sha256": "0323768004eb86bdc85488f62995ae02114c7886526a933005dba62ff7949b35",
+        "facesMatched": true,
+        "imageSha256": "e41d2b3b8651a19e14c9188be913e776930eb8bd754032cdff16d33bc67fc1e1"
+      }
+    },
+    {
+      "id": "dm23rp4-T02",
+      "name": "スクランブル・チェンジ",
+      "canonicalId": "promoy15-053",
+      "printId": "dm23rp4-T02",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4-T02",
+      "faces": [
+        {
+          "name": "スクランブル・チェンジ",
+          "typeText": "呪文",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "このターン、次に自分が召喚する火のドラゴン・クリーチャーのコストを最大５少なくしてもよい。ただし、コストは０以下にはならない。そのクリーチャーが出た時、そのターン、そのクリーチャーに「スピードアタッカー」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない）",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "NextReduction456",
+            "type": "creature",
+            "amount": 5,
+            "filter": {
+              "race": "ドラゴン",
+              "color": "火"
+            },
+            "g1305Speed": true
+          }
+        ],
+        "text": "このターン、次に召喚する自分の火のドラゴン・クリーチャーのコストを５少なくする。ただしコストは０以下にならない。そのクリーチャーが出た時、そのターン、そのクリーチャーに「スピードアタッカー」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない）"
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp4-T02.jpg",
+      "imageSha256": "00f59509b196de26fae4b54b27003a4a91d10467eaf6268739a4e3714592f9fd",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp4-T02-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "promoy15-053",
+          "dm23rp4-TF02",
+          "dm23rp4x-TF02",
+          "dm23rp4-T02",
+          "dmr22-019",
+          "dm26ex3-065"
+        ],
+        "allSearchIds": [
+          "promoy15-053",
+          "dm23rp4-TF02",
+          "dm23rp4x-TF02",
+          "dm23rp4-T02",
+          "dmr22-019",
+          "dm26ex3-065"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T14:38:24.266Z",
+        "sha256": "d5914a26b00f0a1a1ab3ef7f469ed5ca116fa031ec750b412b1ac91f28fb9c4a",
+        "facesMatched": true,
+        "imageSha256": "00f59509b196de26fae4b54b27003a4a91d10467eaf6268739a4e3714592f9fd"
+      }
+    },
+    {
+      "id": "dmr22-019",
+      "name": "スクランブル・チェンジ",
+      "canonicalId": "promoy15-053",
+      "printId": "dmr22-019",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr22-019",
+      "faces": [
+        {
+          "name": "スクランブル・チェンジ",
+          "typeText": "呪文",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "このターン、次に自分が召喚する火のドラゴンのコストを最大５少なくしてもよい。ただし、コストは０以下にならない。そのクリーチャーがバトルゾーンに出た時、そのクリーチャーに「スピードアタッカー」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない）",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "NextReduction456",
+            "type": "creature",
+            "amount": 5,
+            "filter": {
+              "race": "ドラゴン",
+              "color": "火"
+            },
+            "g1305Speed": true
+          }
+        ],
+        "text": "このターン、次に召喚する自分の火のドラゴン・クリーチャーのコストを５少なくする。ただしコストは０以下にならない。そのクリーチャーが出た時、そのターン、そのクリーチャーに「スピードアタッカー」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない）"
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr22-019.jpg",
+      "imageSha256": "462e37d5c5186f088b6ff14bfd0a3ab4d9d0c25f5c2630d2b4692c2a174f1a0b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr22-019-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "promoy15-053",
+          "dm23rp4-TF02",
+          "dm23rp4x-TF02",
+          "dm23rp4-T02",
+          "dmr22-019",
+          "dm26ex3-065"
+        ],
+        "allSearchIds": [
+          "promoy15-053",
+          "dm23rp4-TF02",
+          "dm23rp4x-TF02",
+          "dm23rp4-T02",
+          "dmr22-019",
+          "dm26ex3-065"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T14:38:24.266Z",
+        "sha256": "8b3c89636d5037ba76f1a1d73c10f61a6fb8c6dabd1c1b238a7b702bc2eba10f",
+        "facesMatched": true,
+        "imageSha256": "462e37d5c5186f088b6ff14bfd0a3ab4d9d0c25f5c2630d2b4692c2a174f1a0b"
+      }
+    },
+    {
+      "id": "dm26ex3-065",
+      "name": "スクランブル・チェンジ",
+      "canonicalId": "promoy15-053",
+      "printId": "dm26ex3-065",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-065",
+      "faces": [
+        {
+          "name": "スクランブル・チェンジ",
+          "typeText": "呪文",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "このターン、次に召喚する自分の火のドラゴン・クリーチャーのコストを５少なくする。ただしコストは０以下にならない。そのクリーチャーが出た時、そのターン、そのクリーチャーに「スピードアタッカー」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない）",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "NextReduction456",
+            "type": "creature",
+            "amount": 5,
+            "filter": {
+              "race": "ドラゴン",
+              "color": "火"
+            },
+            "g1305Speed": true
+          }
+        ],
+        "text": "このターン、次に召喚する自分の火のドラゴン・クリーチャーのコストを５少なくする。ただしコストは０以下にならない。そのクリーチャーが出た時、そのターン、そのクリーチャーに「スピードアタッカー」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない）"
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex3-065.jpg",
+      "imageSha256": "8c2d0ab7819f0335d8160aa3b0cdbc63afbc15799dacc2f90ff86e2bda611312",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex3-065-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "promoy15-053",
+          "dm23rp4-TF02",
+          "dm23rp4x-TF02",
+          "dm23rp4-T02",
+          "dmr22-019",
+          "dm26ex3-065"
+        ],
+        "allSearchIds": [
+          "promoy15-053",
+          "dm23rp4-TF02",
+          "dm23rp4x-TF02",
+          "dm23rp4-T02",
+          "dmr22-019",
+          "dm26ex3-065"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T14:38:24.266Z",
+        "sha256": "58d84b6ec54b433a281498452682d56cbe1e9b769443f38d5677aabee166be7a",
+        "facesMatched": true,
+        "imageSha256": "8c2d0ab7819f0335d8160aa3b0cdbc63afbc15799dacc2f90ff86e2bda611312"
+      }
+    },
+    {
+      "id": "dmx24-021",
+      "name": "爆勝 グレンモルト「魂」",
+      "canonicalId": "promoy13-090",
+      "printId": "dmx24-021",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx24-021",
+      "faces": [
+        {
+          "name": "爆勝 グレンモルト「魂」",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "スピードアタッカー（このクリーチャーは召喚酔いしない）\n各ターン、このクリーチャーがはじめてタップした時、アンタップする。\nマナ武装 ５：このクリーチャーがバトル中、自分のマナゾーンに火のカードが５枚以上あれば、このクリーチャーのパワーを+13000する。",
+          "race": "ヒューマノイド爆",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "g191FirstTapUntap": true,
+        "g260Self": {
+          "filter": {
+            "g267Mana": {
+              "color": "火",
+              "n": 5
+            }
+          },
+          "grants": {
+            "g209BattlePower": {
+              "amount": 13000
+            }
+          }
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx24-021.jpg",
+      "imageSha256": "44b01c20a514388e2e42f1706d1569b7f3b4fa97ca1a1b276871a3d08b59f1af",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx24-021-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "promoy13-090",
+          "dmx24-021"
+        ],
+        "allSearchIds": [
+          "promoy13-090",
+          "dmx24-021"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T14:38:24.266Z",
+        "sha256": "e69758bdcd2c064ee740ca75da7b930f3ca2d28b1315768cf1f08e3746003327",
+        "facesMatched": true,
+        "imageSha256": "44b01c20a514388e2e42f1706d1569b7f3b4fa97ca1a1b276871a3d08b59f1af"
+      }
+    }
+  ],
+  "existingCards": [],
+  "rulingVerification": [],
+  "held": [
+    {
+      "id": "dmrp03-024",
+      "name": "“必駆”蛮触礼亞",
+      "reason": "Full7print images reviewed, wholeBADS text andQAs researched. Unimplemented/notcounted: BADS requires mana payment THENforcedownhanddiscard BEFOREopponentcounter; currentpreManaDiscard reduction isnotcorrect. NativeoptionaldeployFight alsohasoptionalFight whereasprintedbattlemandatory. NeedactualOramach andDREAMcounter QA49553 prerequisites, nativeholds/payment/counter, exactdelay/battle/additionalturnQA34397; deferwholegroup ratherthanpartialpin.",
+      "research": "tmp/duema-target-10000/research-batch1960.json"
+    },
+    {
+      "id": "dmrp04s-051",
+      "name": "最終“罰怒”梵破",
+      "reason": "Completeofficialimage reviewed. Shares unresolvedBADS exactpayment/discard/opponentcounter timing above, plus battle-only+10000 andmandatorywinuntap. Unimplemented/notcounted."
+    },
+    {
+      "id": "dmrp08-m01",
+      "name": "オラマッハ・ザ・ジョニー",
+      "reason": "Bothofficialprint images reviewed. Requires fullanyfaceJoker matchingcost spell-effectnegation (notcastprohibition), exactentryturn MasterMachFighter winuntap/break andCIPmana return; direct49553 literalDREAM fullprerequisite. Unimplemented/notcounted.",
+      "research": "tmp/duema-target-10000/research-dmrp08-m01.json"
+    },
+    {
+      "id": "dm26ex4-015",
+      "name": "DREAMの逆転撃",
+      "reason": "Exactofficialimage reviewed. Needfull4civilization5mana futureReverseCastdebt, ignorecasting/executionlocks, <=7extraELEMENT mandatoryinclWeapons hostselection andoptionalown/enemybattle; nativeDark3debt/dragheart host helper cannot approximate fullcard. Direct49552/49553 researched. Unimplemented/notcounted.",
+      "research": "tmp/duema-target-10000/research-dm26ex4-015.json"
+    }
+  ],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-28T14:38:24.266Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm36-060": 4,
+      "promoy15-053": 4,
+      "promoy13-090": 4,
+      "dmc65-010": 4,
+      "dm36-060VC": 4,
+      "dm23rp4-TF02": 4,
+      "dm23rp4x-TF02": 4,
+      "dm23rp4-T02": 4,
+      "dmr22-019": 4,
+      "dm26ex3-065": 4,
+      "dmx24-021": 4
+    }
+  },
+  "rulesEvidence": [
+    {
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+      "sha256": "5e48112937d947d3302603361920c18969c4a276b6d9701a0c41d294804d79b3",
+      "evidenceFile": "tmp/duema-target-10000/research/rules-20261106.pdf",
+      "sections": [
+        "109.1"
+      ],
+      "reviewedAt": "2026-11-28T14:43:18.596Z",
+      "scope": "AllScramble exactprintIDs retained; currentDM26EX3 fullprintedtext mandatory5 replacesoldoptionalupto5, perlatesttext109.1. UI/runtime showslatestwholeability andtests mandatoryreduction/floor1."
+    }
+  ],
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dm36-060",
+      "searchSha256": "fb2d54440fce208a8bd06af77c280ac5bb585b4fe5a2957cf0aaa989110b7e4f",
+      "totalResults": 3,
+      "allSearchIds": [
+        "dmc65-010",
+        "dm36-060",
+        "dm36-060VC"
+      ],
+      "exactPrints": [
+        "dm36-060",
+        "dmc65-010",
+        "dm36-060VC"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "promoy15-053",
+      "searchSha256": "f375db43a7a166525d83986ea5d8fa4e44c3f8e409c53a427637fb72cee236d2",
+      "totalResults": 6,
+      "allSearchIds": [
+        "promoy15-053",
+        "dm23rp4-TF02",
+        "dm23rp4x-TF02",
+        "dm23rp4-T02",
+        "dmr22-019",
+        "dm26ex3-065"
+      ],
+      "exactPrints": [
+        "promoy15-053",
+        "dm23rp4-TF02",
+        "dm23rp4x-TF02",
+        "dm23rp4-T02",
+        "dmr22-019",
+        "dm26ex3-065"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "promoy13-090",
+      "searchSha256": "4babc497f71213bd5908011af286067d40612152501b1c924eb6bc66ff3e34b6",
+      "totalResults": 2,
+      "allSearchIds": [
+        "promoy13-090",
+        "dmx24-021"
+      ],
+      "exactPrints": [
+        "promoy13-090",
+        "dmx24-021"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Three full Fire cards and all11 official print images verified. FrameShiva: owncurrentpsychic-creatures cost<=5 only, actualblocking/awakening/sourceignored/sealed/recipientignored, realattack fullprivate search for HyperSpatial SPELLface, optionaldecline, shuffle, emptydeck andQXlook/shufflelock, encryptedprivacy. Scramble: currentDM26EX3 mandatory5 reduction percomprehensive109.1, originalID preserved andoldprint aliases, exactnextFireDragonSUMMON only, unrelatedsummons/directputs, floor1, realentryhaste, duration, ignoredspell/noCostReduction/evolvedGGentrymute, stackeddiscount andmanualpayment/cancel serialized. Glenn: SAactualentry, realfirsttap mandatoryuntap thensecondtap, opposingturn firsttap, ignoredfirsttap history, exactly4/5Firemana, multicolorcountsone andfacedownnotFire, liveignored condition, power5000outsidebattle/18000inside andactualbattle outcome. Service moves/manualmana preserveallUIDs bothseats. 41focused+185related+5onlinePASS; no fullsuite/oldlonggroups rerun.",
+    "resolvedAttempts": "Initial25/41 exposed trueaura filter issue: genericg208Aura doesnotinterpret arbitrarymax orpsychic filters. Reused existingg562MaxCost and added explicit g1085Psychic discriminator to aura matching; noexistingdefinitionsaffected. Correctedfixtures that guessedQX/multicolor IDs, expectedMetor7minus5=1 ratherthan2, usedwrongmatchupPower signature, omittedGGNEObase, suppliedTarget ownerstringopponent (nativeexpectsdefault/numeric), triedtapalreadytappedGlenn andexpectedgrantedabilitytoescape recipientignore. QXactualnative prohibition preventslookandshuffle; emptydecknativecheck loses normally. Final41PASS and185relatedPASS afterthose corrections. No unfinished testprocesses.",
+    "rulings": [],
+    "held": [
+      {
+        "id": "dmrp03-024",
+        "name": "“必駆”蛮触礼亞",
+        "reason": "Full7print images reviewed, wholeBADS text andQAs researched. Unimplemented/notcounted: BADS requires mana payment THENforcedownhanddiscard BEFOREopponentcounter; currentpreManaDiscard reduction isnotcorrect. NativeoptionaldeployFight alsohasoptionalFight whereasprintedbattlemandatory. NeedactualOramach andDREAMcounter QA49553 prerequisites, nativeholds/payment/counter, exactdelay/battle/additionalturnQA34397; deferwholegroup ratherthanpartialpin.",
+        "research": "tmp/duema-target-10000/research-batch1960.json"
+      },
+      {
+        "id": "dmrp04s-051",
+        "name": "最終“罰怒”梵破",
+        "reason": "Completeofficialimage reviewed. Shares unresolvedBADS exactpayment/discard/opponentcounter timing above, plus battle-only+10000 andmandatorywinuntap. Unimplemented/notcounted."
+      },
+      {
+        "id": "dmrp08-m01",
+        "name": "オラマッハ・ザ・ジョニー",
+        "reason": "Bothofficialprint images reviewed. Requires fullanyfaceJoker matchingcost spell-effectnegation (notcastprohibition), exactentryturn MasterMachFighter winuntap/break andCIPmana return; direct49553 literalDREAM fullprerequisite. Unimplemented/notcounted.",
+        "research": "tmp/duema-target-10000/research-dmrp08-m01.json"
+      },
+      {
+        "id": "dm26ex4-015",
+        "name": "DREAMの逆転撃",
+        "reason": "Exactofficialimage reviewed. Needfull4civilization5mana futureReverseCastdebt, ignorecasting/executionlocks, <=7extraELEMENT mandatoryinclWeapons hostselection andoptionalown/enemybattle; nativeDark3debt/dragheart host helper cannot approximate fullcard. Direct49552/49553 researched. Unimplemented/notcounted.",
+        "research": "tmp/duema-target-10000/research-dm26ex4-015.json"
+      }
+    ],
+    "officialMetadataNotes": [
+      {
+        "id": "promoy15-053",
+        "currentPrint": "dm26ex3-065",
+        "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-065",
+        "reason": "Newestfullofficialimage says mandatorycostminus5; older2016/2023 exactprints sayupto5optional. Comprehensive109.1 latesttextgoverns allprints. Runtimeusesmandatory5 andshowslatestfulltext; preservesoriginalcanonicalID andalloldfaces/rawproof, all6printsverified."
+      }
+    ],
+    "nextCandidates": [
+      "dmr22-016",
+      "dmx17-007",
+      "dm29-013",
+      "dm34-014"
+    ]
+  }
+}

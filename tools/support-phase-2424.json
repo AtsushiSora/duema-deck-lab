@@ -1,0 +1,443 @@
+{
+  "phase": 2424,
+  "baseline": "3f4d11c393eb4e98faa716f02ddc96bbdd942921",
+  "checkedAt": "2026-12-02T10:14:32.068Z",
+  "baseCount": 11383,
+  "target": 11849,
+  "description": "Dondodo and Dramatic Son Joker JOE grants, deck-top creature permission, native Dash/Mugen paid-summon combinations. Added actual Gekiatsu Pon prerequisite for official zero-cost JOE QA49424; reuse Joker mana colors and per-enemy-shield-card optional draw.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/33326/",
+    "https://dm.takaratomy.co.jp/rule/qa/49543/",
+    "https://dm.takaratomy.co.jp/rule/qa/49424/",
+    "https://dm.takaratomy.co.jp/rule/qa/49423/",
+    "https://dm.takaratomy.co.jp/rule/qa/49425/"
+  ],
+  "cards": [
+    {
+      "id": "dmex02-036",
+      "name": "ドンドド・ドラ息子",
+      "canonicalId": "dmex02-036",
+      "printId": "dmex02-036",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex02-036",
+      "faces": [
+        {
+          "name": "ドンドド・ドラ息子",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "自分の手札にある火のジョーカーズ・クリーチャーすべてに「Ｊ・Ｏ・Ｅ ２」を与える。 (「Ｊ・Ｏ・Ｅ ２」を持つクリーチャーを、コストを２少なくして召喚してもよい。そうしたら、このターンの終わりに、それを自分の山札の一番下に置く。下に置いたら、カードを１枚引く)\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から４枚を表向きにする。その中からジョーカーズを１枚、自分の手札に加えてもよい。その後、残りを好きな順序で山札の一番下に置く。",
+          "race": "ジョーカーズ",
+          "powerText": "2000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "creature",
+        "g2424JoeGrant": {
+          "fireOnly": true
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 4,
+            "public": true,
+            "stages": [
+              {
+                "to": "hand",
+                "n": 1,
+                "filter": {
+                  "anyFaceRace": "ジョーカーズ"
+                },
+                "optional": true
+              }
+            ],
+            "g1660PublicReveal": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex02-036.jpg",
+      "imageSha256": "919fad11cce47bf6725757ba28759c9ed0a8e3c73620f90e05b02f33b53ecdf9",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex02-036-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "9d264ad2620a03342cddca0203fe3e121172afe808c48e4357b40725cebe2fe1",
+        "allSearchIds": [
+          "dmex02-036",
+          "dm25ex2-009",
+          "dmex08-084"
+        ],
+        "allExactPrints": [
+          "dmex02-036",
+          "dm25ex2-009",
+          "dmex08-084"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T10:14:32.068Z",
+        "sha256": "90e05342082182f96970eb6130481425d7b5dc43b82d2f0247126548e0dd64ca",
+        "facesMatched": true,
+        "imageSha256": "919fad11cce47bf6725757ba28759c9ed0a8e3c73620f90e05b02f33b53ecdf9"
+      }
+    },
+    {
+      "id": "dm26rp3-003",
+      "name": "ドラマチック息子",
+      "canonicalId": "dm26rp3-003",
+      "printId": "dm26rp3-003",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp3-003",
+      "faces": [
+        {
+          "name": "ドラマチック息子",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "自分のターン中、自分の山札の上から１枚をいつでも見てもよい。\n自分のターン中、ジョーカーズ・クリーチャーを自分の山札の上から召喚してもよい。（コストは支払う）\n自分の手札または山札の上にあるジョーカーズ・クリーチャーすべてに「Ｊ・Ｏ・Ｅ ２」を与える。 (「Ｊ・Ｏ・Ｅ ２」を持つクリーチャーを、コストを２少なくして召喚してもよい。こうして出したら、このターンの終わりに、それを自分の山札の下に置く。そうしたら、カードを１枚引く)\n自分のジョーカーズすべてに「スピードアタッカー」を与える。",
+          "race": "ジョーカーズ",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "creature",
+        "g1332Vision": true,
+        "g2424JokerVision": true,
+        "g2424JoeGrant": {
+          "deck": true
+        },
+        "g2424JokerSpeed": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26rp3-003.jpg",
+      "imageSha256": "92863751060a15c86a1800214f2260e6b80b7cc3447b68c9bd6b00a9b3dca458",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26rp3-003-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "eaefa086cbbc5176a34f487a2859d78a9ce0a2b7aa20c3c4440558ffb593de03",
+        "allSearchIds": [
+          "dm26rp3-003"
+        ],
+        "allExactPrints": [
+          "dm26rp3-003"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T10:14:32.068Z",
+        "sha256": "fa93ccab1601e7acea44a76ad2a7d92c6619890d693bc9859c0b0141ff460951",
+        "facesMatched": true,
+        "imageSha256": "92863751060a15c86a1800214f2260e6b80b7cc3447b68c9bd6b00a9b3dca458"
+      }
+    },
+    {
+      "id": "dm26rp3-012",
+      "name": "激アツポンの助",
+      "canonicalId": "dm26rp3-012",
+      "printId": "dm26rp3-012",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp3-012",
+      "faces": [
+        {
+          "name": "激アツポンの助",
+          "typeText": "クリーチャー",
+          "civilizationText": "ゼロ",
+          "civilizations": [
+            "無色"
+          ],
+          "cost": 1,
+          "costText": "1",
+          "abilityText": "{GS} G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nこのクリーチャーは攻撃できない。\n自分のジョーカーズ・カードを実行する時、自分のマナゾーンにあるカードをすべての文明を持つかのようにタップしてもよい。\nカードが相手のシールドゾーンに置かれた時、自分はカードを１枚引いてもよい。",
+          "race": "ジョーカーズ",
+          "powerText": "3000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "creature",
+        "gStrike": true,
+        "cannotAttack": true,
+        "g1737OpponentShieldAdded": [
+          {
+            "op": "DrawUpTo",
+            "n": 1
+          }
+        ],
+        "g2424JokerPaymentColors": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26rp3-012.jpg",
+      "imageSha256": "ceb1bcdd982d6f140d4953b479e51436d32d796d44809ae037da07d2c3afb067",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26rp3-012-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "7f0daee172dec20a0a2efcfb95bed523c9b44f693f96d58493d6bb75541f8e9f",
+        "allSearchIds": [
+          "dm26rp3-012"
+        ],
+        "allExactPrints": [
+          "dm26rp3-012"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T10:14:32.068Z",
+        "sha256": "7ab5a26501738a264749247e7555c0b0b30eb1f5bca78dc6c7c2eb80834149f3",
+        "facesMatched": true,
+        "imageSha256": "ceb1bcdd982d6f140d4953b479e51436d32d796d44809ae037da07d2c3afb067"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm25ex2-009",
+      "name": "ドンドド・ドラ息子",
+      "canonicalId": "dmex02-036",
+      "printId": "dm25ex2-009",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-009",
+      "faces": [
+        {
+          "name": "ドンドド・ドラ息子",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "自分の手札にある火のジョーカーズ・クリーチャーすべてに「J･O･E ２」を与える。 (「J･O･E ２」を持つクリーチャーを、コストを２少なくして召喚してもよい。こうして出したら、このターンの終わりに、それを自分の山札の下に置く。そうしたら、カードを１枚引く)\nこのクリーチャーが出た時、自分の山札の上から４枚を表向きにする。その中からジョーカーズ・カードを１枚、自分の手札に加えてもよい。その後、残りを好きな順序で山札の下に置く。",
+          "race": "ジョーカーズ",
+          "powerText": "2000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "creature",
+        "g2424JoeGrant": {
+          "fireOnly": true
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 4,
+            "public": true,
+            "stages": [
+              {
+                "to": "hand",
+                "n": 1,
+                "filter": {
+                  "anyFaceRace": "ジョーカーズ"
+                },
+                "optional": true
+              }
+            ],
+            "g1660PublicReveal": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex2-009.jpg",
+      "imageSha256": "97e9d9ff25486e941b0dada31d37772ab3212e4c8c40fdc7b0663d4e401cc11b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex2-009-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "9d264ad2620a03342cddca0203fe3e121172afe808c48e4357b40725cebe2fe1",
+        "allSearchIds": [
+          "dmex02-036",
+          "dm25ex2-009",
+          "dmex08-084"
+        ],
+        "allExactPrints": [
+          "dmex02-036",
+          "dm25ex2-009",
+          "dmex08-084"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T10:14:32.068Z",
+        "sha256": "9638c1251ed35cd25005933fa7bfe5ac3d7c8f1629a2def74e87e47c078fdc28",
+        "facesMatched": true,
+        "imageSha256": "97e9d9ff25486e941b0dada31d37772ab3212e4c8c40fdc7b0663d4e401cc11b"
+      }
+    },
+    {
+      "id": "dmex08-084",
+      "name": "ドンドド・ドラ息子",
+      "canonicalId": "dmex02-036",
+      "printId": "dmex08-084",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-084",
+      "faces": [
+        {
+          "name": "ドンドド・ドラ息子",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "自分の手札にある火のジョーカーズ・クリーチャーすべてに「Ｊ・Ｏ・Ｅ ２」を与える。 (「Ｊ・Ｏ・Ｅ ２」を持つクリーチャーを、コストを２少なくして召喚してもよい。そうしたら、このターンの終わりに、それを自分の山札の一番下に置く。下に置いたら、カードを１枚引く)\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から４枚を表向きにする。その中からジョーカーズを１枚、自分の手札に加えてもよい。その後、残りを好きな順序で山札の一番下に置く。",
+          "race": "ジョーカーズ",
+          "powerText": "2000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "creature",
+        "g2424JoeGrant": {
+          "fireOnly": true
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 4,
+            "public": true,
+            "stages": [
+              {
+                "to": "hand",
+                "n": 1,
+                "filter": {
+                  "anyFaceRace": "ジョーカーズ"
+                },
+                "optional": true
+              }
+            ],
+            "g1660PublicReveal": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-084.jpg",
+      "imageSha256": "3497e83bc075c14feb48cce7d4120a687e13aac5c457b3a7be2af97a3852a10d",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex08-084-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "9d264ad2620a03342cddca0203fe3e121172afe808c48e4357b40725cebe2fe1",
+        "allSearchIds": [
+          "dmex02-036",
+          "dm25ex2-009",
+          "dmex08-084"
+        ],
+        "allExactPrints": [
+          "dmex02-036",
+          "dm25ex2-009",
+          "dmex08-084"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T10:14:32.068Z",
+        "sha256": "83a210d45f4114c2eb84acb1f34feb5c0c0b2495bec33981091fb7ca11b4a461",
+        "facesMatched": true,
+        "imageSha256": "3497e83bc075c14feb48cce7d4120a687e13aac5c457b3a7be2af97a3852a10d"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/33326/",
+      "sha256": "63257201c2a187eb839bf55cf4aaad3627dcb9b87c6670bc21dadfeb4e287b07",
+      "checkedAt": "2026-12-02T10:14:32.068Z",
+      "reproduced": true,
+      "tests": "tests/standard2424-effects.test.mjs",
+      "ruling": "よくある質問 Q自分のバトルゾーンに《ドンドド・ドラ息子》がいる時に、《勝熱龍 モモキング》を「キリフダッシュ」で召喚しようとしました。この際、「J・O・E 2」を使って2コスト少なく召喚することはできますか？ Aはい、できます。「キリフダッシュ」はコストを支払う召喚なので、「J・O・E 2」でコストを少なくすることができます。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49543/",
+      "sha256": "37841d590b76f547efacc6203144f8cfeb214b21e83bcebf5e5e97b963cdbb6c",
+      "checkedAt": "2026-12-02T10:14:32.068Z",
+      "reproduced": true,
+      "tests": "tests/standard2424-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の《ドラマチック息子》がバトルゾーンにいる状況です。 自分は《切札電融 モモムゲン》を「Ｊ・Ｏ・Ｅ ２」を使って召喚しました。 この《切札電融 モモムゲン》はこのターンの終わりに山札の下に置きますか？また、カードを１枚引きますか？ Aはい、《切札電融 モモムゲン》はこのターンの終わりに山札の下に置き、カードを１枚引きます。 《切札電融 モモムゲン》の能力により、バトルゾーンの《ドラマチック息子》は能力が無視されますが、出る前に使用した「Ｊ・Ｏ・Ｅ ２」の効果は無視されません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49424/",
+      "sha256": "c9d34f02eb991603ced25691fc43f4c53dace141c4c3090c2f2f401a8a1bc2b4",
+      "checkedAt": "2026-12-02T10:28:48.939Z",
+      "reproduced": true,
+      "tests": "tests/standard2424-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の《ドラマチック息子》がバトルゾーンにいる状況です。 自分が手札や山札の上から《激アツポンの助》や《ビーチボーイズ・Ⅱ・メン》を召喚する際、「Ｊ・Ｏ・Ｅ ２」を使い、それぞれコストを支払わずに召喚できますか？ 類似例：《Dの隕石 デンジャラス・コメット》 A無色である《激アツポンの助》は、「Ｊ・Ｏ・Ｅ ２」を使えば支払うコストが０になるため、コストを支払わずに召喚できます。 水文明の《ビーチボーイズ・Ⅱ・メン》は召喚する際に文明を支払う必要があるため、「Ｊ・Ｏ・Ｅ ２」を使っても水文明のカードを１枚タップしなければ召喚できません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49423/",
+      "file": "tmp/duema-target-10000/research/qa-49423.html",
+      "sha256": "e678e0c6dc17401fe0fa81d13327a8f89389b26e8f6a70ebd0fade74b72c3582",
+      "checkedAt": "2026-12-02T10:14:32.068Z",
+      "ruling": "",
+      "reproduced": true,
+      "tests": "tests/standard2424-effects.test.mjs"
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49425/",
+      "file": "tmp/duema-target-10000/research/qa-49425.html",
+      "sha256": "f2d88dff042d48ed23550641a457e1979408c0b1ec0e6deb62e7db3df5c70df1",
+      "checkedAt": "2026-12-02T10:14:32.068Z",
+      "ruling": "",
+      "reproduced": true,
+      "tests": "tests/standard2424-effects.test.mjs"
+    }
+  ],
+  "held": [
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Both official prints and QAold35021 are cached/reviewed. Current DMEX08 requires paying hand-to-grave BEFORE returning Gigastand; QAold35021 permits first returning simultaneously destroyed AquaSoldier to supply that payment, whereas current609.9a requires replacement-affected cards chosen before applying simultaneous replacements. Do not invent a partial return-first rule; retain unverified until this interaction is reconciled and implemented in native departure batches."
+    },
+    {
+      "id": "dm13-034",
+      "name": "剛勇傀儡ガシガシ",
+      "reason": "Official QA35273/35274/35275 reviewed. Needs complete paired owner-mana battle-loss replacement, including tied battle, competing replacements and linked physical parts; not an on-death or targeted after-battle substitute."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmr09-025",
+      "dm13-034",
+      "dm02-044"
+    ],
+    "rulingScope": "All four official images/prints/searches, full face stats/text and current restrictions. Actual QA33326 Dondodo grants JOE2 alongside Momoking KirifudaDash5; actual QA49543 Dramatic and MomoMugen paid MugenCrime5 with JOE2 still schedules bottom/draw after ignoring donor. Multiple grants do not add, distinct printed/granted JOE can be chosen, source ignore/seal/departure, exact hand/top-only eligibility, Dramatic own-turn peek and Joker-creature-only execution, all current Joker creatures gain speed, ordered/public top4 optional Joker-card search, native reduction prohibition and exact evolution/leave/resume/account identities. Actual QA49424 Gekiatsu Pon zero cost and BeachBoys one water, QA49425 mandatory Yattare minimum, QA49423 no second-top disclosure before JOE declaration. Gekiatsu full GS/no-attack, execution-only as-if colors for own Joker cards, optional draw per enemy shield physical card including Plus and both turns. MomoMugen EXLife shield consumed variant separately and literal no-EX-shield delayed-bottom reproduction. Granted JOE NEO/Star evolution takes the native base-selection path with reduced-cost legality/quotes and final-commit-only delayed records; cancelled evolution marks nothing, inherited records merge by key, attempted Star departure and pre-end bounce preserve native identity.",
+    "additionalRuns": [
+      "online-2424",
+      "evolution-2424"
+    ],
+    "resolvedAttempts": "Focused failures corrected before final pass: native helpers exported via ExtendedRules, public Look inspection flag and all reprint pins, native g34_Order final card auto-order test, exact multicolor payment minimum labels, JOE zero-cost official ruling, actual EXLife departure replacement separately from shieldless literal QA, Joker-execution as-if colors distinct from mana-race recoloring, correct ShieldPlus operation and opponent-turn-only Fuujin restriction fixture. No failing change is counted as verified. Evolution expansion caught and corrected a new grant-path defect: NEO bypassed base choice; native evolution selection and reduced payment are now connected. An empty inherited JOE array can no longer overwrite the newly paid record. Star expected payment corrected to actual printed6 minus2. Earlier333 related assertions precede this tightly scoped evolution fix; evolution-2424 reruns affected JOE/inheritance/paid choices and ordinary evolution controls on final source."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-02T10:14:32.068Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmex02-036": 4,
+      "dm26rp3-003": 4,
+      "dm26rp3-012": 4,
+      "dm25ex2-009": 4,
+      "dmex08-084": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

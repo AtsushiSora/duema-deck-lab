@@ -1,0 +1,495 @@
+{
+  "phase": 2073,
+  "checkedAt": "2026-11-29T10:10:30.005Z",
+  "baseline": "6d312560c2978501b92f7c063d6b63d684657398",
+  "baseCount": 10434,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35208/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35209/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35210/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35211/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35212/",
+    "https://dm.takaratomy.co.jp/rule/qa/45224/"
+  ],
+  "cards": [
+    {
+      "id": "dm11-031",
+      "name": "守護と偶然の象徴",
+      "canonicalId": "dm11-031",
+      "printId": "dm11-031",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm11-031",
+      "faces": [
+        {
+          "name": "守護と偶然の象徴",
+          "typeText": "呪文",
+          "civilizationText": "光/水",
+          "civilizations": [
+            "光",
+            "水"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "S・トリガー(この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい)\nマナゾーンに置く時、このカードはタップして置く。\n自分の山札の上から４枚を表向きにする。その中から「ブロッカー」を持つカードを自分の手札に加え、他の３枚を好きな順番で自分の山札の一番下に戻す。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 4,
+            "public": true,
+            "g1660PublicReveal": true,
+            "stages": [
+              {
+                "n": 1,
+                "filter": {
+                  "blocker": true
+                },
+                "to": "hand"
+              }
+            ],
+            "rest": "bottom"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm11-031.jpg",
+      "imageSha256": "8c452b684806910412e8a70a451dea86cd4a010c2f2cd189d9cf3ea157882356",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm11-031-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm11-031"
+        ],
+        "allSearchIds": [
+          "dm11-031"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T10:10:30.005Z",
+        "sha256": "d6df514acacfecfa45c203d7341cc426cbdec7a103828e641cd112dc32eb9b95",
+        "facesMatched": true,
+        "imageSha256": "8c452b684806910412e8a70a451dea86cd4a010c2f2cd189d9cf3ea157882356"
+      }
+    },
+    {
+      "id": "dmrp01-010",
+      "name": "自然星人",
+      "canonicalId": "dmrp01-010",
+      "printId": "dmrp01-010",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp01-010",
+      "faces": [
+        {
+          "name": "自然星人",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "T・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分のマナゾーンにあるカードを数える。それと同じ枚数のカードを、自分の山札の上からマナゾーンにタップして置いてもよい。\n自分のターンの終わりに、自然のパワー12000以上のクリーチャーを１体、自分のマナゾーンから手札に戻してもよい。",
+          "race": "グランセクト/スペシャルズ",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "NaturalAlien2073"
+          }
+        ],
+        "g174End": [
+          {
+            "op": "Select",
+            "origin": "mana",
+            "to": "hand",
+            "n": 1,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "color": "自然",
+              "minPower": 12000
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp01-010.jpg",
+      "imageSha256": "57d7b634ae073da0c3cce0c6d494f47a7ad1c3d9e033c0f41114a2470b374bc3",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp01-010-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmrp01-010"
+        ],
+        "allSearchIds": [
+          "dmrp01-010"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T10:10:30.005Z",
+        "sha256": "7a218a9e195990c3ea2f3d93cb4a4bf5f0fe5784d99caa339bbe00289f3d3749",
+        "facesMatched": true,
+        "imageSha256": "57d7b634ae073da0c3cce0c6d494f47a7ad1c3d9e033c0f41114a2470b374bc3"
+      }
+    },
+    {
+      "id": "dmr02-008",
+      "name": "転生スイッチ",
+      "canonicalId": "dmr02-008",
+      "printId": "dmr02-008",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr02-008",
+      "faces": [
+        {
+          "name": "転生スイッチ",
+          "typeText": "呪文",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "S・トリガー(この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい)\nバトルゾーンにあるクリーチャーを１体選び、持ち主の手札に戻す。その後、そのプレイヤーは、選ばれたクリーチャーよりコストが小さいクリーチャーを１体自身の手札から選び、バトルゾーンに出してもよい。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "anyOwner": true,
+            "to": "hand",
+            "g2073TransSwitch": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr02-008.jpg",
+      "imageSha256": "4e21c8c24b84267701727ce67c7b919a5d1138441b85632d55693e33b3f23dd1",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr02-008-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr02-008",
+          "dm23ex2-Cho018",
+          "dmex06-061"
+        ],
+        "allSearchIds": [
+          "dm23ex2-Cho018",
+          "dmex06-061",
+          "dmr02-008"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T10:10:30.005Z",
+        "sha256": "ef97545474f77078a19a5340219910611357d1fe3c683831f495d59e82c04a98",
+        "facesMatched": true,
+        "imageSha256": "4e21c8c24b84267701727ce67c7b919a5d1138441b85632d55693e33b3f23dd1"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm23ex2-Cho018",
+      "name": "転生スイッチ",
+      "canonicalId": "dmr02-008",
+      "printId": "dm23ex2-Cho018",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex2-Cho018",
+      "faces": [
+        {
+          "name": "転生スイッチ",
+          "typeText": "呪文",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\nクリーチャーを１体選び、持ち主の手札に戻す。その後、そのプレイヤーは、選ばれたクリーチャーよりコストが小さいクリーチャーを１体、自身の手札から出してもよい。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "anyOwner": true,
+            "to": "hand",
+            "g2073TransSwitch": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex2-Cho018.jpg",
+      "imageSha256": "1be57f08a52fd9271ecdb107db37802dd6f1fbd2d4ee5de07438dfedbcdca700",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23ex2-Cho018-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr02-008",
+          "dm23ex2-Cho018",
+          "dmex06-061"
+        ],
+        "allSearchIds": [
+          "dm23ex2-Cho018",
+          "dmex06-061",
+          "dmr02-008"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T10:10:30.005Z",
+        "sha256": "c12c532308b67237ba0dbba9845175a6159e5ff8107f4abf81f173b8247db33a",
+        "facesMatched": true,
+        "imageSha256": "1be57f08a52fd9271ecdb107db37802dd6f1fbd2d4ee5de07438dfedbcdca700"
+      }
+    },
+    {
+      "id": "dmex06-061",
+      "name": "転生スイッチ",
+      "canonicalId": "dmr02-008",
+      "printId": "dmex06-061",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex06-061",
+      "faces": [
+        {
+          "name": "転生スイッチ",
+          "typeText": "呪文",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\nクリーチャーを１体選び、持ち主の手札に戻す。その後、そのプレイヤーは、選ばれたクリーチャーよりコストが小さいクリーチャーを１体、自身の手札からバトルゾーンに出してもよい。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "anyOwner": true,
+            "to": "hand",
+            "g2073TransSwitch": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex06-061.jpg",
+      "imageSha256": "7b51aa999706c060ae1602a579b091832fb5618e037078f871ddb2a9b3b6878c",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex06-061-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr02-008",
+          "dm23ex2-Cho018",
+          "dmex06-061"
+        ],
+        "allSearchIds": [
+          "dm23ex2-Cho018",
+          "dmex06-061",
+          "dmr02-008"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T10:10:30.005Z",
+        "sha256": "ca1baa120c82c3a2b282d8697ea81bbe57f3c02023f7f543966c7d87fb3d0d7d",
+        "facesMatched": true,
+        "imageSha256": "7b51aa999706c060ae1602a579b091832fb5618e037078f871ddb2a9b3b6878c"
+      }
+    }
+  ],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35208/",
+      "sha256": "8ab708c8aea9f8c0e91c870903ff4503327a3857d1ba8e95b52c33381a169e2f",
+      "checkedAt": "2026-11-29T10:10:30.005Z",
+      "reproduced": true,
+      "tests": "tests/standard2073-effects.test.mjs",
+      "reproduction": "Both seats actual Alcadeias in battle allows paid Light/Water Symbol.",
+      "result": "Both seats actual Alcadeias in battle allows paid Light/Water Symbol."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35209/",
+      "sha256": "37fe23cd34e37dd46c6c6de891b4028c1e21a7099b7c5006e6887250991ed873",
+      "checkedAt": "2026-11-29T10:10:30.005Z",
+      "reproduced": true,
+      "tests": "tests/standard2073-effects.test.mjs",
+      "reproduction": "No blockers among revealed top4: all four returned in chosen bottom order, both seats; short library also exercised.",
+      "result": "No blockers among revealed top4: all four returned in chosen bottom order, both seats; short library also exercised."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35210/",
+      "sha256": "f90b72ea179439d0b5bd8626e8c771aa4568f35e499a3f85914bd037eb41387a",
+      "checkedAt": "2026-11-29T10:10:30.005Z",
+      "reproduced": true,
+      "tests": "tests/standard2073-effects.test.mjs",
+      "reproduction": "Two printed blockers including Sasha: exactly one must be selected; all others ordered below library, both seats.",
+      "result": "Two printed blockers including Sasha: exactly one must be selected; all others ordered below library, both seats."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35211/",
+      "sha256": "66e01300ec34f705e11473186a326dddced5108f278943de840a730098a985a6",
+      "checkedAt": "2026-11-29T10:10:30.005Z",
+      "reproduced": true,
+      "tests": "tests/standard2073-effects.test.mjs",
+      "reproduction": "No blockers among revealed top4: no hand addition, all four ordered bottom, both seats.",
+      "result": "No blockers among revealed top4: no hand addition, all four ordered bottom, both seats."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35212/",
+      "sha256": "b1d847be24715358389e154376de475cf32e7fea7cdfc5018990f3af4a55c084",
+      "checkedAt": "2026-11-29T10:10:30.005Z",
+      "reproduced": true,
+      "tests": "tests/standard2073-effects.test.mjs",
+      "reproduction": "Two WaveStrikers already in battle; actual Sasha and Arthra revealed. Only Sasha can be selected; Arthra has no blocker outside battlefield, both seats.",
+      "result": "Two WaveStrikers already in battle; actual Sasha and Arthra revealed. Only Sasha can be selected; Arthra has no blocker outside battlefield, both seats."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/45224/",
+      "sha256": "d357920e693375d76e7f19f1711a365038e7662acbe1f3581261d66a93778214",
+      "checkedAt": "2026-11-29T10:10:30.005Z",
+      "reproduced": true,
+      "tests": "tests/standard2073-effects.test.mjs",
+      "reproduction": "Actual paid MarshallPrincess enters and receives its own all-player choice protection; own TransmigrationSwitch cannot select it. No bounce/deploy; both seats.",
+      "result": "Actual paid MarshallPrincess enters and receives its own all-player choice protection; own TransmigrationSwitch cannot select it. No bounce/deploy; both seats."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmr18-s04",
+      "reason": "Unregistered/not counted. Official sole full image and text/reprints reviewed. Need faithful tapped-state LKI and condition resolution when self or another creature destroyed, plus invasion/death watcher tests; proceed separately instead of approximating with an unconditional death watcher."
+    }
+  ],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-29T10:10:30.005Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm11-031": 4,
+      "dmrp01-010": 4,
+      "dmr02-008": 4,
+      "dm23ex2-Cho018": 4,
+      "dmex06-061": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dm11-031",
+      "searchSha256": "ddf1538262235fbad0ffd7578b02e565a109cfecd99bd940cf47249e002a2bf6",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dm11-031"
+      ],
+      "exactPrints": [
+        "dm11-031"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmrp01-010",
+      "searchSha256": "f9699d4594dc93908847e9b08256d65498924fd3d42b91a0fba65e048452721c",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dmrp01-010"
+      ],
+      "exactPrints": [
+        "dmrp01-010"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmr02-008",
+      "searchSha256": "1f50f2480274117b864fddba3567eea5f478bf08987654f88b60388495c47079",
+      "totalResults": 3,
+      "allSearchIds": [
+        "dm23ex2-Cho018",
+        "dmex06-061",
+        "dmr02-008"
+      ],
+      "exactPrints": [
+        "dmr02-008",
+        "dm23ex2-Cho018",
+        "dmex06-061"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Full official text/basic information and all five exact print images reviewed for three distinct names. Symbol: public top4, exactly one printed blocker mandatory if available, rest arbitrary bottom order; no blockers all4 bottom, short library, dragon-blocker accepted while outside-battle conditional WaveStriker not granted; paid Light/Water spell allowed under actual Alcadeias, multicolor mana tapped, actual free shield trigger. NaturalAlien: native triple breaker, new tiny NaturalAlien2073 task counts physical own mana cards on effect resolution and offers ALL/NONE tapped ramp; zero mana no ramp, real eight-mana payment, optional end own Nature creature printed/current-zone power>=12000 mana-to-hand; live ignored source no end recovery, actual MomoMugen ignores mono body CIP. TransmigrationSwitch: native chooseable any-player creature, owner hand bounce of entire evolution stack; snapshot owner/current creature cost before move, then queue native optional Select hand deploy with existing strict belowCost (Infinity serializes as string), recipient chooses its own hidden hand, equal/higher excluded, free put not summon, legal evolution base supported. Actual MarshallPrincess protects own creature from this explicitly choosing spell (QA45224); no targets/no followup, Genmu effect-ignore. Both-seat encrypted service moves for opponent hand choice and all-or-none ramp preserve UIDs and schema1. No newly registered pending; old incomplete validation preserved.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/35208/",
+        "reproduction": "Both seats actual Alcadeias in battle allows paid Light/Water Symbol."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/35209/",
+        "reproduction": "No blockers among revealed top4: all four returned in chosen bottom order, both seats; short library also exercised."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/35210/",
+        "reproduction": "Two printed blockers including Sasha: exactly one must be selected; all others ordered below library, both seats."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/35211/",
+        "reproduction": "No blockers among revealed top4: no hand addition, all four ordered bottom, both seats."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/35212/",
+        "reproduction": "Two WaveStrikers already in battle; actual Sasha and Arthra revealed. Only Sasha can be selected; Arthra has no blocker outside battlefield, both seats."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/45224/",
+        "reproduction": "Actual paid MarshallPrincess enters and receives its own all-player choice protection; own TransmigrationSwitch cannot select it. No bounce/deploy; both seats."
+      }
+    ],
+    "held": [
+      {
+        "id": "dmr18-s04",
+        "reason": "Unregistered/not counted. Official sole full image and text/reprints reviewed. Need faithful tapped-state LKI and condition resolution when self or another creature destroyed, plus invasion/death watcher tests; proceed separately instead of approximating with an unconditional death watcher."
+      }
+    ],
+    "nextCandidates": [
+      "dmr18-s04",
+      "dm22rp1-024",
+      "dmrp14-040",
+      "dmx19-s19"
+    ],
+    "resolvedAttempts": "Initial ten fixture failures fixed: native bottom ordering automatically places final remaining card, shield-trigger action is useTrigger, actual Alcadeias prevented the deliberately Water spell in evolution fixture so switched to CrystalLancer. Two Infinity fixture failures were native Genmu still suppressing cast spell despite synthetic ignore marker; used real InfinitySirius without spell suppression. Final49 focused pass; no runtime fixes beyond original new scoped tasks."
+  }
+}

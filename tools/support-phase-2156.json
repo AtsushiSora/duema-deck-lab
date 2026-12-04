@@ -1,0 +1,251 @@
+{
+  "phase": 2156,
+  "baseline": "5b84d58c539f62fbc5250940fdd16cbd42ea2c63",
+  "checkedAt": "2026-11-30T11:35:23.514Z",
+  "baseCount": 10649,
+  "target": 10855,
+  "description": "Gene upward-arrow canonical-name reconciliation and FORBIDDEN dynamic lower-power destruction/reanimation",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "cards": [
+    {
+      "id": "dmr23-023",
+      "name": "【問３】ジーン&#x2934",
+      "canonicalId": "dmr23-023",
+      "printId": "dmr23-023",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr23-023",
+      "faces": [
+        {
+          "name": "【問３】ジーン&#x2934",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/闇",
+          "civilizations": [
+            "水",
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\n革命チェンジ：水または闇のクリーチャー（自分の水または闇のクリーチャーが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から２枚を表向きにする。そのうちの１枚を相手に選ばせ、手札に加える。もう１枚を自分の墓地に置く。",
+          "race": "クリスタル・ドラゴン/革命軍/テック団",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "name": "【問３】ジーン⤴",
+        "rev": {
+          "any": true,
+          "colors": [
+            "水",
+            "闇"
+          ]
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 2,
+            "public": true,
+            "g1660PublicReveal": true,
+            "stages": [
+              {
+                "n": 1,
+                "to": "hand",
+                "g1660OpponentChooses": true
+              }
+            ],
+            "rest": "grave"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr23-023.jpg",
+      "imageSha256": "98e2f7559d4f1258de15061743bb00c746a9b8cc5ef6b2f2c1752805bbecc5e6",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr23-023-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "16b058529503f19827be74d528162fb92a4d8c0dd4b1859b5ad0882a41cb2741",
+        "allSearchIds": [
+          "dmr23-023"
+        ],
+        "allExactPrints": [
+          "dmr23-023"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T11:35:23.514Z",
+        "sha256": "b06ca8957342501c96ee02d830158802a1a7468eafc524d2f481fcd0c7ba5551",
+        "facesMatched": true,
+        "imageSha256": "98e2f7559d4f1258de15061743bb00c746a9b8cc5ef6b2f2c1752805bbecc5e6"
+      }
+    },
+    {
+      "id": "dmr22-s07",
+      "name": "FORBIDDEN ～禁断の星～",
+      "canonicalId": "dmr22-s07",
+      "printId": "dmr22-s07",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr22-s07",
+      "faces": [
+        {
+          "name": "FORBIDDEN ～禁断の星～",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 9,
+          "costText": "9",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーが攻撃する時、このクリーチャーよりパワーが小さい相手のクリーチャーを１体破壊する。その後、このクリーチャーよりパワーが小さいクリーチャーを１体、自分の墓地からバトルゾーンに出す。\nバトルゾーンに自分の禁断フィールドがあれば、このクリーチャーのパワーを+90000し、「T・ブレイカー」を与える。",
+          "race": "",
+          "powerText": "9999",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "breaker": 2,
+        "g260Self": {
+          "filter": {
+            "g2156ForbiddenField": true
+          },
+          "grants": {
+            "power": 90000,
+            "breaker": 3
+          }
+        },
+        "g34Attack": [
+          {
+            "op": "TargetBelowSource692",
+            "to": "grave",
+            "g199Power": true
+          },
+          {
+            "op": "TargetBelowSource692",
+            "g2156ReviveBelow": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr22-s07.jpg",
+      "imageSha256": "4cc62987771837b8d10fa855e85e7520130db7694d2a60cf5f1e9d6cee6627ff",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr22-s07-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "bc60ffa69d5d9f345cb36a8576725f80393d2d9f4a39b00e9844170c285bb3cb",
+        "allSearchIds": [
+          "dmr22-s07",
+          "promoy25-047",
+          "dm26rp2-072",
+          "dmr23-ffl01",
+          "dmbd21-001",
+          "dmr23-ffl01SEC",
+          "promoy25-037",
+          "dm25ex3-TF30",
+          "dm25rp3-T08",
+          "dm26rp2-T009",
+          "dmart16-005",
+          "dmex17-103"
+        ],
+        "allExactPrints": [
+          "dmr22-s07"
+        ],
+        "excluded": [
+          {
+            "id": "promoy25-047",
+            "name": "FORBIDDEN RAGE ～禁断の怒り～"
+          },
+          {
+            "id": "dm26rp2-072",
+            "name": "FORBIDDEN RAGE ～禁断の怒り～"
+          },
+          {
+            "id": "dmr23-ffl01",
+            "name": "FORBIDDEN STAR ～世界最後の日～"
+          },
+          {
+            "id": "dmbd21-001",
+            "name": "FORBIDDEN STAR ～世界最後の日～"
+          },
+          {
+            "id": "dmr23-ffl01SEC",
+            "name": "FORBIDDEN STAR ～世界最後の日～"
+          },
+          {
+            "id": "promoy25-037",
+            "name": "FORBIDDEN SUNRISE ～禁断の夜明け～"
+          },
+          {
+            "id": "dm25ex3-TF30",
+            "name": "FORBIDDEN SUNRISE ～禁断の夜明け～"
+          },
+          {
+            "id": "dm25rp3-T08",
+            "name": "FORBIDDEN SUNRISE ～禁断の夜明け～"
+          },
+          {
+            "id": "dm26rp2-T009",
+            "name": "FORBIDDEN SUNRISE ～禁断の夜明け～"
+          },
+          {
+            "id": "dmart16-005",
+            "name": "FORBIDDEN SUNRISE ～禁断の夜明け～"
+          },
+          {
+            "id": "dmex17-103",
+            "name": "FORBIDDEN SUNRISE ～禁断の夜明け～"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T11:35:23.514Z",
+        "sha256": "74441d84f152a8567f5e0f0cd6dc9a82395df4f2c38749cc1d52d53d58a56ff2",
+        "facesMatched": true,
+        "imageSha256": "4cc62987771837b8d10fa855e85e7520130db7694d2a60cf5f1e9d6cee6627ff"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [],
+  "held": [
+    {
+      "id": "dmex17-103",
+      "reason": "Forbidden Sunrise noncreature seal entry/removal, full cost aura and last-seal self-shuffle recovery need dedicated field/seal implementation. No partial registration."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "promoy24-003",
+      "dmex17-103",
+      "dm22rp2-007"
+    ],
+    "rulingScope": "Full printed abilities with native revolution change, opponent public-library choice, strict current source-power comparison and pending-source last-known information; actual Forbidden field vs ordinary fields, both seats and encrypted restore. Existing raw HTML title and base Gene remain distinct without ID changes.",
+    "resolvedAttempts": "Native revolution change has an effect-order window after declaration when FORBIDDEN attack ability is also waiting. The test now chooses the real Gene change before the pending comparison. Both comparisons retain last-known99999 after physical source returns to hand."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T11:35:23.514Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmr23-023": 4,
+      "dmr22-s07": 4
+    }
+  },
+  "verifiedNameAlias": {
+    "id": "dmr23-023",
+    "raw": "【問３】ジーン&#x2934",
+    "canonical": "【問３】ジーン⤴",
+    "evidence": "https://dm.takaratomy.co.jp/card/detail/?id=dmr23-023",
+    "reason": "Official image upward-arrow reading and official title, distinct cost5/power5000 from base Gene6/6000. Original ID and old raw-name decks remain resolvable."
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

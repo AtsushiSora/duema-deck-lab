@@ -1,0 +1,2114 @@
+{
+  "phase": 2213,
+  "baseline": "4836a36e5053803c423a20a2dc4ac88f42fab4ab",
+  "checkedAt": "2026-11-30T18:55:39.660Z",
+  "baseCount": 10845,
+  "target": 10855,
+  "description": "Complete Bolshack search evolution, Leo revolution, Zero power transfer, Kiyo upkeep and category search supports",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/44344/",
+    "https://dm.takaratomy.co.jp/rule/qa/40244/"
+  ],
+  "cards": [
+    {
+      "id": "promoy10-021",
+      "name": "激竜ガイアール・Ｂ",
+      "canonicalId": "promoy10-021",
+      "printId": "promoy10-021",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy10-021",
+      "faces": [
+        {
+          "name": "激竜ガイアール・Ｂ",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "進化-自分の、名前に《ボルシャック》とあるクリーチャー１体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、名前に《ボルシャック》とある進化ではないクリーチャーが出るまで、自分の山札の上からカードをすべてのプレイヤーに見せる。そのクリーチャーをバトルゾーンに出し、残りを自分の墓地に置く。\nW・ブレイカー",
+          "race": "レッド・コマンド・ドラゴン/ハンター",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "nameIncludes": "ボルシャック"
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "BolshackSearch2213"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy10-021.jpg",
+      "imageSha256": "8aa5964260cee46e558896df35db63c4f3d060247685f8bc06c9abdddca679f8",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy10-021-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "8c49c0875672b10c1c558409c1aa488c67f1311fb5e2c5d3c3c568e33b772dc9",
+        "allSearchIds": [
+          "promoy10-021",
+          "dmex08-029"
+        ],
+        "allExactPrints": [
+          "promoy10-021",
+          "dmex08-029"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:55:39.660Z",
+        "sha256": "b2cb4425da6c6c13636a3d3227f3c0b6f8bfd70d65b1ef9290da0ab9004f393c",
+        "facesMatched": true,
+        "imageSha256": "8aa5964260cee46e558896df35db63c4f3d060247685f8bc06c9abdddca679f8"
+      }
+    },
+    {
+      "id": "dmex08-162",
+      "name": "レオ",
+      "canonicalId": "dmex08-162",
+      "printId": "dmex08-162",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-162",
+      "faces": [
+        {
+          "name": "レオ",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/自然",
+          "civilizations": [
+            "光",
+            "自然"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "革命０：このクリーチャーがバトルゾーンに出た時、自分のシールドが０枚なら、自分の山札の上から２枚を裏向きのまま、それぞれ新しいシールドとして自分のシールドゾーンに置いてもよい。\n革命２：自分のシールドが２枚以下なら、自分の手札に加えるシールドカードすべてに「S・トリガー」を与える。\nこのクリーチャーが破壊される時、墓地に置くかわりにマナゾーンに置く。",
+          "race": "",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "destroyToMana": true,
+        "g1303AllShieldTrigger": true,
+        "g2213Rev2": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g265ShieldsMax": 0
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "defs": [
+                  {
+                    "op": "ShieldTop",
+                    "n": 2,
+                    "g779Simultaneous": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-162.jpg",
+      "imageSha256": "3e5d28c009d349354b28de666d03097738dd58f78844fc07ba01d0a54650ca90",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex08-162-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "4b0daa738ba8150b52ad731428311849513ca7079e9beccc15cd213776e185fa",
+        "allSearchIds": [
+          "dm25ex2-036",
+          "dmc61-009",
+          "dm24-005",
+          "dmx19-s07",
+          "dmr08s-002",
+          "promoy11-058",
+          "dmr14-011",
+          "dmr01-096",
+          "dm35-020",
+          "dmx10-002",
+          "dmrp13-014",
+          "dmr03-040",
+          "dm23bd5-034",
+          "dmex15-b048",
+          "dmex08-162",
+          "promoy4-024",
+          "dmc42-001",
+          "dmrp03-053",
+          "dm32-032",
+          "dm23-003",
+          "dmx14-036",
+          "dmx10-001",
+          "dmr05-042",
+          "dmr05-042M",
+          "dmr05-s03",
+          "dmd06-001",
+          "dmr07-012",
+          "dm26rp1-006",
+          "dm25-041",
+          "dm21-028",
+          "dmc55-039",
+          "dm21-016",
+          "dmrp14-080",
+          "dmc48-034",
+          "dmx03-027",
+          "dm28-080",
+          "dm22rp1-TF16",
+          "dm22rp2-TF16",
+          "dm22rp2x-TF16",
+          "dm23rp3-TF09",
+          "dm22rp1-T16",
+          "dm22rp2-T16",
+          "dm23rp3-T09",
+          "dm26ex2-071",
+          "dm23bd6-054",
+          "dmex17-111",
+          "dmrp17-016",
+          "promoy10-041",
+          "dmr16s-036",
+          "dm33-021",
+          "dmx18-006",
+          "dmbd14-002",
+          "dmd08-001",
+          "dmex08-281",
+          "dm24ex3-rp1TR01",
+          "dm24rp1-TR01",
+          "dmex19-m15",
+          "dmrp20-km2",
+          "dmartkiwami02-001",
+          "dmrp20-b02",
+          "dm26sd1-t003",
+          "dm16-005",
+          "dmrp20-059",
+          "dm23rp4x-007",
+          "dm23rp4x-007X",
+          "dm23rp4-007",
+          "dm29-034",
+          "dmrp02-090",
+          "dm28-040",
+          "dm28-040HC"
+        ],
+        "allExactPrints": [
+          "dmex08-162",
+          "dm23bd5-034",
+          "dmex15-b048"
+        ],
+        "excluded": [
+          {
+            "id": "dm25ex2-036",
+            "name": "Disレオポル"
+          },
+          {
+            "id": "dmc61-009",
+            "name": "G・E・レオパルド"
+          },
+          {
+            "id": "dm24-005",
+            "name": "G・E・レオパルド"
+          },
+          {
+            "id": "dmx19-s07",
+            "name": "アイドルマスター レオ"
+          },
+          {
+            "id": "dmr08s-002",
+            "name": "アイドルマスター レオ"
+          },
+          {
+            "id": "promoy11-058",
+            "name": "アイドルマスターレオ"
+          },
+          {
+            "id": "dmr14-011",
+            "name": "アクア大尉 ガリレオ・ガリレイ"
+          },
+          {
+            "id": "dmr01-096",
+            "name": "ギル・アルビレオ・ドラクーン"
+          },
+          {
+            "id": "dm35-020",
+            "name": "サーガ・レオシェルター"
+          },
+          {
+            "id": "dmx10-002",
+            "name": "ビビラ精霊オッソ・レオーネ"
+          },
+          {
+            "id": "dmrp13-014",
+            "name": "ファボレオン"
+          },
+          {
+            "id": "dmr03-040",
+            "name": "ヤミノレオール"
+          },
+          {
+            "id": "promoy4-024",
+            "name": "レオパルド・グローリーソード"
+          },
+          {
+            "id": "dmc42-001",
+            "name": "レオパルド・グローリーソード"
+          },
+          {
+            "id": "dmrp03-053",
+            "name": "レオレンジ"
+          },
+          {
+            "id": "dm32-032",
+            "name": "レオンザード・ドラゴン"
+          },
+          {
+            "id": "dm23-003",
+            "name": "九龍騎神ドラン・ギレオス"
+          },
+          {
+            "id": "dmx14-036",
+            "name": "偽りの名 ビルド・レオーネ"
+          },
+          {
+            "id": "dmx10-001",
+            "name": "偽りの名 ビルド・レオーネ"
+          },
+          {
+            "id": "dmr05-042",
+            "name": "偽りの名オラオラ・レオーネ"
+          },
+          {
+            "id": "dmr05-042M",
+            "name": "偽りの名オラオラ・レオーネ"
+          },
+          {
+            "id": "dmr05-s03",
+            "name": "偽りの名オレオレ・ライオネル"
+          },
+          {
+            "id": "dmd06-001",
+            "name": "偽りの名オレワレオ"
+          },
+          {
+            "id": "dmr07-012",
+            "name": "偽りの星夜 オレオレ・ダークネス"
+          },
+          {
+            "id": "dm26rp1-006",
+            "name": "圧倒するレオパルズ・ホーン"
+          },
+          {
+            "id": "dm25-041",
+            "name": "封魔カメレオス"
+          },
+          {
+            "id": "dm21-028",
+            "name": "封魔ザレオス"
+          },
+          {
+            "id": "dmc55-039",
+            "name": "楯神の賢者レオルド"
+          },
+          {
+            "id": "dm21-016",
+            "name": "楯神の賢者レオルド"
+          },
+          {
+            "id": "dmrp14-080",
+            "name": "樹蟲トレオーム"
+          },
+          {
+            "id": "dmc48-034",
+            "name": "氷牙レオポル・ディーネ公"
+          },
+          {
+            "id": "dmx03-027",
+            "name": "氷牙レオポル・ディーネ公"
+          },
+          {
+            "id": "dm28-080",
+            "name": "氷牙レオポル・ディーネ公"
+          },
+          {
+            "id": "dm22rp1-TF16",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm22rp2-TF16",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm22rp2x-TF16",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm23rp3-TF09",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm22rp1-T16",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm22rp2-T16",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm23rp3-T09",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm26ex2-071",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm23bd6-054",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dmex17-111",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dmrp17-016",
+            "name": "氷砲混成 レオボルテルネ"
+          },
+          {
+            "id": "promoy10-041",
+            "name": "獅子王レオン・ディエス"
+          },
+          {
+            "id": "dmr16s-036",
+            "name": "白撃の翼 ヴェニレオ"
+          },
+          {
+            "id": "dm33-021",
+            "name": "白騎士の精霊レオニダス"
+          },
+          {
+            "id": "dmx18-006",
+            "name": "百獣槍 ジャベレオン"
+          },
+          {
+            "id": "dmbd14-002",
+            "name": "百獣槍 ジャベレオン"
+          },
+          {
+            "id": "dmd08-001",
+            "name": "真実の聖霊王 レオ・ザ・スター"
+          },
+          {
+            "id": "dmex08-281",
+            "name": "真実の聖霊王 レオ・ザ・スター"
+          },
+          {
+            "id": "dm24ex3-rp1TR01",
+            "name": "終末縫合王 ミカドレオ"
+          },
+          {
+            "id": "dm24rp1-TR01",
+            "name": "終末縫合王 ミカドレオ"
+          },
+          {
+            "id": "dmex19-m15",
+            "name": "終末縫合王 ミカドレオ"
+          },
+          {
+            "id": "dmrp20-km2",
+            "name": "終末縫合王 ミカドレオ"
+          },
+          {
+            "id": "dmartkiwami02-001",
+            "name": "終末縫合王 ミカドレオ"
+          },
+          {
+            "id": "dmrp20-b02",
+            "name": "終末縫合王 ミカドレオ"
+          },
+          {
+            "id": "dm26sd1-t003",
+            "name": "終末縫合王 ミカドレオ"
+          },
+          {
+            "id": "dm16-005",
+            "name": "統率するレオパルド・ホーン"
+          },
+          {
+            "id": "dmrp20-059",
+            "name": "聖霊 レオニダ-２"
+          },
+          {
+            "id": "dm23rp4x-007",
+            "name": "芸魔獅子 レオジンロ / ♪限りなく 透明に近い このワタシ"
+          },
+          {
+            "id": "dm23rp4x-007X",
+            "name": "芸魔獅子 レオジンロ / ♪限りなく 透明に近い このワタシ"
+          },
+          {
+            "id": "dm23rp4-007",
+            "name": "芸魔獅子 レオジンロ / ♪限りなく 透明に近い このワタシ"
+          },
+          {
+            "id": "dm29-034",
+            "name": "装刃 レオ・インパクト"
+          },
+          {
+            "id": "dmrp02-090",
+            "name": "霊騎ドナ・レオナルド"
+          },
+          {
+            "id": "dm28-040",
+            "name": "魔光神レオパルドII世"
+          },
+          {
+            "id": "dm28-040HC",
+            "name": "魔光神レオパルドII世"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:55:39.660Z",
+        "sha256": "010d5f6f99c6f48f4b490c905ba376fafc349f74085cc2748aad4908a6d1e05c",
+        "facesMatched": true,
+        "imageSha256": "3e5d28c009d349354b28de666d03097738dd58f78844fc07ba01d0a54650ca90"
+      }
+    },
+    {
+      "id": "dmrp11-zs01",
+      "name": "零",
+      "canonicalId": "dmrp11-zs01",
+      "printId": "dmrp11-zs01",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp11-zs01",
+      "faces": [
+        {
+          "name": "零",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "パワード・ブレイカー\nこのクリーチャーが攻撃する時、相手のクリーチャーを１体選ぶ。そのターン、そのパワーをこのクリーチャーに追加し、選んだクリーチャーのパワーを０にする。\n自分のターンの終わりに、相手は自身の手札を１枚選んで捨てる。\nバトルゾーンに自分の零龍があれば、自分の闇のカードのコストを１少なくしてもよい。ただし、コストは０以下にはならない。",
+          "race": "ドラゴンズ・ゼロ",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "poweredBreaker": true,
+        "g34Attack": [
+          {
+            "op": "Target",
+            "g2213Absorb": true
+          }
+        ],
+        "g174End": [
+          {
+            "op": "Discard",
+            "n": 1
+          }
+        ],
+        "g2213ZeroDiscount": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp11-zs01.jpg",
+      "imageSha256": "081232d64bbef2ab09515a293ca9dd38c687967833d8bcb5de475cebd7f3b18a",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp11-zs01-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "ae93fb57044592538be6c45c9a8c57150a92477b6457ddeac0d79013849376a0",
+        "allSearchIds": [
+          "dmbd12-k05",
+          "dmex05-073",
+          "dmex19-061",
+          "dmsd09-017",
+          "dmrp09-077",
+          "dmex05-008",
+          "dmsd09-007",
+          "dmex19-044",
+          "dmbd12-h05",
+          "dmex05-072",
+          "dmrp09-076",
+          "promoy10-011",
+          "dmx06-009",
+          "dm25ex4-T26",
+          "promoy10-010",
+          "dm25ex4-T05",
+          "dmx06-004",
+          "dmrp12-s07",
+          "dmbd22-008",
+          "dm26ex4-SEC018",
+          "dm26ex4-036",
+          "dmrp12-mz3",
+          "dmbd22-003",
+          "dmex17-106",
+          "dmrp12-mz5",
+          "dmbd22-005",
+          "dmrp12-mz2",
+          "dmbd22-002",
+          "dmrp12-mz1",
+          "dmbd22-001",
+          "dm26ex3-027",
+          "dmrp12-mz4",
+          "dmbd22-004",
+          "promoy19-058",
+          "promoy19-059",
+          "dmrp15-025",
+          "dmex14-030",
+          "dmrp11-zs01",
+          "dmex14-070",
+          "dmex14-014",
+          "dmrp12-048",
+          "promoy18-072",
+          "dmrp12-049",
+          "dmrp12-086",
+          "promoy18-047",
+          "dmrp12-087",
+          "dmd17-002",
+          "dmex19-m14",
+          "dmrp19-km3",
+          "dm23bd5-012",
+          "dmrp19-b03",
+          "dmrp19-010",
+          "dmrp08-043",
+          "dmex13-048",
+          "dmrp19-078",
+          "dm26rp2-005",
+          "dm23ex2-Cho003",
+          "dm24rp1-SP1",
+          "dm26ex2-PR002",
+          "dm26ex2-PR002CHO",
+          "dmbd22-015"
+        ],
+        "allExactPrints": [
+          "dmrp11-zs01"
+        ],
+        "excluded": [
+          {
+            "id": "dmbd12-k05",
+            "name": "*/零幻チュパカル/*"
+          },
+          {
+            "id": "dmex05-073",
+            "name": "*/零幻チュパカル/*"
+          },
+          {
+            "id": "dmex19-061",
+            "name": "*/零幻チュパカル/*"
+          },
+          {
+            "id": "dmsd09-017",
+            "name": "*/零幻チュパカル/*"
+          },
+          {
+            "id": "dmrp09-077",
+            "name": "*/零幻チュパカル/*"
+          },
+          {
+            "id": "dmex05-008",
+            "name": "*/零幻トリムナー/*"
+          },
+          {
+            "id": "dmsd09-007",
+            "name": "*/零幻トリムナー/*"
+          },
+          {
+            "id": "dmex19-044",
+            "name": "*/零幻ノギューゾ/*"
+          },
+          {
+            "id": "dmbd12-h05",
+            "name": "*/零幻ルタチノ/*"
+          },
+          {
+            "id": "dmex05-072",
+            "name": "*/零幻ルタチノ/*"
+          },
+          {
+            "id": "dmrp09-076",
+            "name": "*/零幻ルタチノ/*"
+          },
+          {
+            "id": "promoy10-011",
+            "name": "ガチンコ・ピッピー"
+          },
+          {
+            "id": "dmx06-009",
+            "name": "ガチンコ・ピッピー"
+          },
+          {
+            "id": "dm25ex4-T26",
+            "name": "ガチンコ・ピッピー"
+          },
+          {
+            "id": "promoy10-010",
+            "name": "ゼロ・カイザー"
+          },
+          {
+            "id": "dm25ex4-T05",
+            "name": "ゼロ・カイザー"
+          },
+          {
+            "id": "dmx06-004",
+            "name": "ゼロ・カイザー"
+          },
+          {
+            "id": "dmrp12-s07",
+            "name": "ヘルエグリゴリ-零式"
+          },
+          {
+            "id": "dmbd22-008",
+            "name": "ヘルエグリゴリ-零式"
+          },
+          {
+            "id": "dm26ex4-SEC018",
+            "name": "切札縫合 零災"
+          },
+          {
+            "id": "dm26ex4-036",
+            "name": "切札縫合 零災"
+          },
+          {
+            "id": "dmrp12-mz3",
+            "name": "墓地の儀"
+          },
+          {
+            "id": "dmbd22-003",
+            "name": "墓地の儀"
+          },
+          {
+            "id": "dmex17-106",
+            "name": "夢幻なる零龍"
+          },
+          {
+            "id": "dmrp12-mz5",
+            "name": "復活の儀"
+          },
+          {
+            "id": "dmbd22-005",
+            "name": "復活の儀"
+          },
+          {
+            "id": "dmrp12-mz2",
+            "name": "手札の儀"
+          },
+          {
+            "id": "dmbd22-002",
+            "name": "手札の儀"
+          },
+          {
+            "id": "dmrp12-mz1",
+            "name": "滅亡の起源 零無"
+          },
+          {
+            "id": "dmbd22-001",
+            "name": "滅亡の起源 零無"
+          },
+          {
+            "id": "dm26ex3-027",
+            "name": "玖伍零壱"
+          },
+          {
+            "id": "dmrp12-mz4",
+            "name": "破壊の儀"
+          },
+          {
+            "id": "dmbd22-004",
+            "name": "破壊の儀"
+          },
+          {
+            "id": "promoy19-058",
+            "name": "罪恐！零MAX"
+          },
+          {
+            "id": "promoy19-059",
+            "name": "罪恐！零MAX"
+          },
+          {
+            "id": "dmrp15-025",
+            "name": "罪恐！零MAX"
+          },
+          {
+            "id": "dmex14-030",
+            "name": "罪恐！零MAX"
+          },
+          {
+            "id": "dmex14-070",
+            "name": "零の伝説"
+          },
+          {
+            "id": "dmex14-014",
+            "name": "零分後の世界"
+          },
+          {
+            "id": "dmrp12-048",
+            "name": "零星アステル"
+          },
+          {
+            "id": "promoy18-072",
+            "name": "零星アンバラン"
+          },
+          {
+            "id": "dmrp12-049",
+            "name": "零星アンバラン"
+          },
+          {
+            "id": "dmrp12-086",
+            "name": "零星シェダス"
+          },
+          {
+            "id": "promoy18-047",
+            "name": "零星セブホール"
+          },
+          {
+            "id": "dmrp12-087",
+            "name": "零星セブホール"
+          },
+          {
+            "id": "dmd17-002",
+            "name": "零次龍程式 トライグラマ"
+          },
+          {
+            "id": "dmex19-m14",
+            "name": "零獄接続王 ロマノグリラ０世"
+          },
+          {
+            "id": "dmrp19-km3",
+            "name": "零獄接続王 ロマノグリラ０世"
+          },
+          {
+            "id": "dm23bd5-012",
+            "name": "零獄接続王 ロマノグリラ０世"
+          },
+          {
+            "id": "dmrp19-b03",
+            "name": "零獄接続王 ロマノグリラ０世"
+          },
+          {
+            "id": "dmrp19-010",
+            "name": "零獄王秘伝 ZERO×STRIKE"
+          },
+          {
+            "id": "dmrp08-043",
+            "name": "零王の円卓"
+          },
+          {
+            "id": "dmex13-048",
+            "name": "零王の円卓"
+          },
+          {
+            "id": "dmrp19-078",
+            "name": "零魔幻争"
+          },
+          {
+            "id": "dm26rp2-005",
+            "name": "零黒の絆"
+          },
+          {
+            "id": "dm23ex2-Cho003",
+            "name": "龍頭星雲人 / 零誕祭"
+          },
+          {
+            "id": "dm24rp1-SP1",
+            "name": "龍頭星雲人 / 零誕祭"
+          },
+          {
+            "id": "dm26ex2-PR002",
+            "name": "龍頭星雲人 / 零誕祭"
+          },
+          {
+            "id": "dm26ex2-PR002CHO",
+            "name": "龍頭星雲人 / 零誕祭"
+          },
+          {
+            "id": "dmbd22-015",
+            "name": "龍頭星雲人 / 零誕祭"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:55:39.660Z",
+        "sha256": "a21545427330d3f857231f2f62a4d7d5005280c0afa05da861fee84deeec6f1b",
+        "facesMatched": true,
+        "imageSha256": "081232d64bbef2ab09515a293ca9dd38c687967833d8bcb5de475cebd7f3b18a"
+      }
+    },
+    {
+      "id": "dm24rp3-S06",
+      "name": "幽幻人形キヨ＆ヨン＆シー",
+      "canonicalId": "dm24rp3-S06",
+      "printId": "dm24rp3-S06",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp3-S06",
+      "faces": [
+        {
+          "name": "幽幻人形キヨ＆ヨン＆シー",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "自分のターンのはじめに、自分のマナゾーンに闇文明があり、相手の手札または相手のシールドゾーンのどちらかにカードが６枚以上あり、このターン中に自分の《幽幻人形キヨ＆ヨン＆シー》が出ていなければ、このクリーチャーを自分の手札または墓地から出してもよい。\nW・ブレイカー\nこのクリーチャーが出た時、相手の手札を２枚見ないで選び、捨てさせる。",
+          "race": "デスパペット",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "BlindDiscard773",
+            "n": 2
+          }
+        ],
+        "g2213Kiyo": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24rp3-S06.jpg",
+      "imageSha256": "1017148d6bb5e1bc5f6bbd1218a61384295a07a921542dcba204b3a465af0a3b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24rp3-S06-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "ebd33b3b44bc2e166dcc4f020e33edff63087756b05083ee46732b3b180ad0e9",
+        "allSearchIds": [
+          "dm24ex3-rp3Sec07",
+          "dm24rp3-Sec007",
+          "dm24ex3-rp3S06",
+          "dm24rp3-S06"
+        ],
+        "allExactPrints": [
+          "dm24rp3-S06",
+          "dm24ex3-rp3Sec07",
+          "dm24rp3-Sec007",
+          "dm24ex3-rp3S06"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:55:39.660Z",
+        "sha256": "b2d979c4c7151377d4ef7a0108dbb0be52c4a84aeee1b1a5499fa33b8f12a460",
+        "facesMatched": true,
+        "imageSha256": "1017148d6bb5e1bc5f6bbd1218a61384295a07a921542dcba204b3a465af0a3b"
+      }
+    },
+    {
+      "id": "dmx17-031",
+      "name": "龍素遊戯",
+      "canonicalId": "dmx17-031",
+      "printId": "dmx17-031",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx17-031",
+      "faces": [
+        {
+          "name": "龍素遊戯",
+          "typeText": "呪文",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n自分の山札の上から３枚をすべてのプレイヤーに見せる。その中からドラゴン、ドラゴン以外のクリーチャー、または呪文をそれぞれ１枚ずつ、好きな組み合わせで自分の手札に加えてもよい。その後、残りのカードを好きな順序で自分の山札の一番下に置く。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 3,
+            "public": true,
+            "g1660PublicReveal": true,
+            "stages": [
+              {
+                "to": "hand",
+                "n": 3,
+                "optional": true,
+                "filter": {},
+                "g2213Categories": true
+              }
+            ],
+            "rest": "bottom"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx17-031.jpg",
+      "imageSha256": "ff4492c16212c980c8850acdd03db2437b58a867f0bbf135fa17dda2b22f2b30",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx17-031-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "7b5269f089bed213874bd68ea853593e9c67cfba1b23e1e4d40a64b6ed8213e6",
+        "allSearchIds": [
+          "dmx17-031"
+        ],
+        "allExactPrints": [
+          "dmx17-031"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:55:39.660Z",
+        "sha256": "43c23f69c45d7edb1d2f03c9e589aa081a6d48a481221f10b67693ec23d394d1",
+        "facesMatched": true,
+        "imageSha256": "ff4492c16212c980c8850acdd03db2437b58a867f0bbf135fa17dda2b22f2b30"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmex08-029",
+      "name": "激竜ガイアール・Ｂ",
+      "canonicalId": "promoy10-021",
+      "printId": "dmex08-029",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-029",
+      "faces": [
+        {
+          "name": "激竜ガイアール・Ｂ",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "進化：自分の、名前に≪ボルシャック≫とあるクリーチャー１体の上に置く。\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーがバトルゾーンに出た時、名前に≪ボルシャック≫とある進化ではないクリーチャーが出るまで、自分の山札の上からカードを表向きにする。そのクリーチャーをバトルゾーンに出し、表向きにした残りのカードを自分の墓地に置く。",
+          "race": "レッド・コマンド・ドラゴン/ハンター",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "nameIncludes": "ボルシャック"
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "BolshackSearch2213"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-029.jpg",
+      "imageSha256": "efd1551b380b120a907489f50b325546d8f14c3d25df7c954ce1a1c0b2839272",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex08-029-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "8c49c0875672b10c1c558409c1aa488c67f1311fb5e2c5d3c3c568e33b772dc9",
+        "allSearchIds": [
+          "promoy10-021",
+          "dmex08-029"
+        ],
+        "allExactPrints": [
+          "promoy10-021",
+          "dmex08-029"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:55:39.660Z",
+        "sha256": "6476b76a59fdaf8ac51bfd2a6dd1f0e6d3748dace305c8c16b8273447831b984",
+        "facesMatched": true,
+        "imageSha256": "efd1551b380b120a907489f50b325546d8f14c3d25df7c954ce1a1c0b2839272"
+      }
+    },
+    {
+      "id": "dm23bd5-034",
+      "name": "レオ",
+      "canonicalId": "dmex08-162",
+      "printId": "dm23bd5-034",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23bd5-034",
+      "faces": [
+        {
+          "name": "レオ",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/自然",
+          "civilizations": [
+            "光",
+            "自然"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "革命０：このクリーチャーが出た時、自分のシールドが１つもなければ、自分の山札の上から２枚をそれぞれシールド化してもよい。\n革命２：自分のシールドが２つ以下なら、自分のシールドゾーンにあるカードすべてに「S・トリガー」を与える。\nこのクリーチャーが破壊される時、墓地に置くかわりにマナゾーンに置く。",
+          "race": "",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "destroyToMana": true,
+        "g1303AllShieldTrigger": true,
+        "g2213Rev2": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g265ShieldsMax": 0
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "defs": [
+                  {
+                    "op": "ShieldTop",
+                    "n": 2,
+                    "g779Simultaneous": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23bd5-034.jpg",
+      "imageSha256": "911d2e39b9fe04a759b261ae5ae5662d10e57e78a9ec2cb5e6c523e925d92a36",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23bd5-034-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "4b0daa738ba8150b52ad731428311849513ca7079e9beccc15cd213776e185fa",
+        "allSearchIds": [
+          "dm25ex2-036",
+          "dmc61-009",
+          "dm24-005",
+          "dmx19-s07",
+          "dmr08s-002",
+          "promoy11-058",
+          "dmr14-011",
+          "dmr01-096",
+          "dm35-020",
+          "dmx10-002",
+          "dmrp13-014",
+          "dmr03-040",
+          "dm23bd5-034",
+          "dmex15-b048",
+          "dmex08-162",
+          "promoy4-024",
+          "dmc42-001",
+          "dmrp03-053",
+          "dm32-032",
+          "dm23-003",
+          "dmx14-036",
+          "dmx10-001",
+          "dmr05-042",
+          "dmr05-042M",
+          "dmr05-s03",
+          "dmd06-001",
+          "dmr07-012",
+          "dm26rp1-006",
+          "dm25-041",
+          "dm21-028",
+          "dmc55-039",
+          "dm21-016",
+          "dmrp14-080",
+          "dmc48-034",
+          "dmx03-027",
+          "dm28-080",
+          "dm22rp1-TF16",
+          "dm22rp2-TF16",
+          "dm22rp2x-TF16",
+          "dm23rp3-TF09",
+          "dm22rp1-T16",
+          "dm22rp2-T16",
+          "dm23rp3-T09",
+          "dm26ex2-071",
+          "dm23bd6-054",
+          "dmex17-111",
+          "dmrp17-016",
+          "promoy10-041",
+          "dmr16s-036",
+          "dm33-021",
+          "dmx18-006",
+          "dmbd14-002",
+          "dmd08-001",
+          "dmex08-281",
+          "dm24ex3-rp1TR01",
+          "dm24rp1-TR01",
+          "dmex19-m15",
+          "dmrp20-km2",
+          "dmartkiwami02-001",
+          "dmrp20-b02",
+          "dm26sd1-t003",
+          "dm16-005",
+          "dmrp20-059",
+          "dm23rp4x-007",
+          "dm23rp4x-007X",
+          "dm23rp4-007",
+          "dm29-034",
+          "dmrp02-090",
+          "dm28-040",
+          "dm28-040HC"
+        ],
+        "allExactPrints": [
+          "dmex08-162",
+          "dm23bd5-034",
+          "dmex15-b048"
+        ],
+        "excluded": [
+          {
+            "id": "dm25ex2-036",
+            "name": "Disレオポル"
+          },
+          {
+            "id": "dmc61-009",
+            "name": "G・E・レオパルド"
+          },
+          {
+            "id": "dm24-005",
+            "name": "G・E・レオパルド"
+          },
+          {
+            "id": "dmx19-s07",
+            "name": "アイドルマスター レオ"
+          },
+          {
+            "id": "dmr08s-002",
+            "name": "アイドルマスター レオ"
+          },
+          {
+            "id": "promoy11-058",
+            "name": "アイドルマスターレオ"
+          },
+          {
+            "id": "dmr14-011",
+            "name": "アクア大尉 ガリレオ・ガリレイ"
+          },
+          {
+            "id": "dmr01-096",
+            "name": "ギル・アルビレオ・ドラクーン"
+          },
+          {
+            "id": "dm35-020",
+            "name": "サーガ・レオシェルター"
+          },
+          {
+            "id": "dmx10-002",
+            "name": "ビビラ精霊オッソ・レオーネ"
+          },
+          {
+            "id": "dmrp13-014",
+            "name": "ファボレオン"
+          },
+          {
+            "id": "dmr03-040",
+            "name": "ヤミノレオール"
+          },
+          {
+            "id": "promoy4-024",
+            "name": "レオパルド・グローリーソード"
+          },
+          {
+            "id": "dmc42-001",
+            "name": "レオパルド・グローリーソード"
+          },
+          {
+            "id": "dmrp03-053",
+            "name": "レオレンジ"
+          },
+          {
+            "id": "dm32-032",
+            "name": "レオンザード・ドラゴン"
+          },
+          {
+            "id": "dm23-003",
+            "name": "九龍騎神ドラン・ギレオス"
+          },
+          {
+            "id": "dmx14-036",
+            "name": "偽りの名 ビルド・レオーネ"
+          },
+          {
+            "id": "dmx10-001",
+            "name": "偽りの名 ビルド・レオーネ"
+          },
+          {
+            "id": "dmr05-042",
+            "name": "偽りの名オラオラ・レオーネ"
+          },
+          {
+            "id": "dmr05-042M",
+            "name": "偽りの名オラオラ・レオーネ"
+          },
+          {
+            "id": "dmr05-s03",
+            "name": "偽りの名オレオレ・ライオネル"
+          },
+          {
+            "id": "dmd06-001",
+            "name": "偽りの名オレワレオ"
+          },
+          {
+            "id": "dmr07-012",
+            "name": "偽りの星夜 オレオレ・ダークネス"
+          },
+          {
+            "id": "dm26rp1-006",
+            "name": "圧倒するレオパルズ・ホーン"
+          },
+          {
+            "id": "dm25-041",
+            "name": "封魔カメレオス"
+          },
+          {
+            "id": "dm21-028",
+            "name": "封魔ザレオス"
+          },
+          {
+            "id": "dmc55-039",
+            "name": "楯神の賢者レオルド"
+          },
+          {
+            "id": "dm21-016",
+            "name": "楯神の賢者レオルド"
+          },
+          {
+            "id": "dmrp14-080",
+            "name": "樹蟲トレオーム"
+          },
+          {
+            "id": "dmc48-034",
+            "name": "氷牙レオポル・ディーネ公"
+          },
+          {
+            "id": "dmx03-027",
+            "name": "氷牙レオポル・ディーネ公"
+          },
+          {
+            "id": "dm28-080",
+            "name": "氷牙レオポル・ディーネ公"
+          },
+          {
+            "id": "dm22rp1-TF16",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm22rp2-TF16",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm22rp2x-TF16",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm23rp3-TF09",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm22rp1-T16",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm22rp2-T16",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm23rp3-T09",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm26ex2-071",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm23bd6-054",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dmex17-111",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dmrp17-016",
+            "name": "氷砲混成 レオボルテルネ"
+          },
+          {
+            "id": "promoy10-041",
+            "name": "獅子王レオン・ディエス"
+          },
+          {
+            "id": "dmr16s-036",
+            "name": "白撃の翼 ヴェニレオ"
+          },
+          {
+            "id": "dm33-021",
+            "name": "白騎士の精霊レオニダス"
+          },
+          {
+            "id": "dmx18-006",
+            "name": "百獣槍 ジャベレオン"
+          },
+          {
+            "id": "dmbd14-002",
+            "name": "百獣槍 ジャベレオン"
+          },
+          {
+            "id": "dmd08-001",
+            "name": "真実の聖霊王 レオ・ザ・スター"
+          },
+          {
+            "id": "dmex08-281",
+            "name": "真実の聖霊王 レオ・ザ・スター"
+          },
+          {
+            "id": "dm24ex3-rp1TR01",
+            "name": "終末縫合王 ミカドレオ"
+          },
+          {
+            "id": "dm24rp1-TR01",
+            "name": "終末縫合王 ミカドレオ"
+          },
+          {
+            "id": "dmex19-m15",
+            "name": "終末縫合王 ミカドレオ"
+          },
+          {
+            "id": "dmrp20-km2",
+            "name": "終末縫合王 ミカドレオ"
+          },
+          {
+            "id": "dmartkiwami02-001",
+            "name": "終末縫合王 ミカドレオ"
+          },
+          {
+            "id": "dmrp20-b02",
+            "name": "終末縫合王 ミカドレオ"
+          },
+          {
+            "id": "dm26sd1-t003",
+            "name": "終末縫合王 ミカドレオ"
+          },
+          {
+            "id": "dm16-005",
+            "name": "統率するレオパルド・ホーン"
+          },
+          {
+            "id": "dmrp20-059",
+            "name": "聖霊 レオニダ-２"
+          },
+          {
+            "id": "dm23rp4x-007",
+            "name": "芸魔獅子 レオジンロ / ♪限りなく 透明に近い このワタシ"
+          },
+          {
+            "id": "dm23rp4x-007X",
+            "name": "芸魔獅子 レオジンロ / ♪限りなく 透明に近い このワタシ"
+          },
+          {
+            "id": "dm23rp4-007",
+            "name": "芸魔獅子 レオジンロ / ♪限りなく 透明に近い このワタシ"
+          },
+          {
+            "id": "dm29-034",
+            "name": "装刃 レオ・インパクト"
+          },
+          {
+            "id": "dmrp02-090",
+            "name": "霊騎ドナ・レオナルド"
+          },
+          {
+            "id": "dm28-040",
+            "name": "魔光神レオパルドII世"
+          },
+          {
+            "id": "dm28-040HC",
+            "name": "魔光神レオパルドII世"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:55:39.660Z",
+        "sha256": "ff6581617c26a0c6ccc05adb3eb40d80d2b14fdb3ed040924108911811f66f5f",
+        "facesMatched": true,
+        "imageSha256": "911d2e39b9fe04a759b261ae5ae5662d10e57e78a9ec2cb5e6c523e925d92a36"
+      }
+    },
+    {
+      "id": "dmex15-b048",
+      "name": "レオ",
+      "canonicalId": "dmex08-162",
+      "printId": "dmex15-b048",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex15-b048",
+      "faces": [
+        {
+          "name": "レオ",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/自然",
+          "civilizations": [
+            "光",
+            "自然"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "革命０：このクリーチャーが出た時、自分のシールドが１つもなければ、自分の山札の上から２枚をそれぞれシールド化してもよい。\n革命２：自分のシールドが２つ以下なら、自分の手札に加えるシールドカードすべてに「S・トリガー」を与える。\nこのクリーチャーが破壊される時、墓地に置くかわりにマナゾーンに置く。",
+          "race": "",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "destroyToMana": true,
+        "g1303AllShieldTrigger": true,
+        "g2213Rev2": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g265ShieldsMax": 0
+            },
+            "defs": [
+              {
+                "op": "Offer",
+                "defs": [
+                  {
+                    "op": "ShieldTop",
+                    "n": 2,
+                    "g779Simultaneous": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex15-b048.jpg",
+      "imageSha256": "4a63ac8927e2c99da3bf58dc072645f6dbaf1debdc69d4bbd2c784698ee6de20",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex15-b048-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "4b0daa738ba8150b52ad731428311849513ca7079e9beccc15cd213776e185fa",
+        "allSearchIds": [
+          "dm25ex2-036",
+          "dmc61-009",
+          "dm24-005",
+          "dmx19-s07",
+          "dmr08s-002",
+          "promoy11-058",
+          "dmr14-011",
+          "dmr01-096",
+          "dm35-020",
+          "dmx10-002",
+          "dmrp13-014",
+          "dmr03-040",
+          "dm23bd5-034",
+          "dmex15-b048",
+          "dmex08-162",
+          "promoy4-024",
+          "dmc42-001",
+          "dmrp03-053",
+          "dm32-032",
+          "dm23-003",
+          "dmx14-036",
+          "dmx10-001",
+          "dmr05-042",
+          "dmr05-042M",
+          "dmr05-s03",
+          "dmd06-001",
+          "dmr07-012",
+          "dm26rp1-006",
+          "dm25-041",
+          "dm21-028",
+          "dmc55-039",
+          "dm21-016",
+          "dmrp14-080",
+          "dmc48-034",
+          "dmx03-027",
+          "dm28-080",
+          "dm22rp1-TF16",
+          "dm22rp2-TF16",
+          "dm22rp2x-TF16",
+          "dm23rp3-TF09",
+          "dm22rp1-T16",
+          "dm22rp2-T16",
+          "dm23rp3-T09",
+          "dm26ex2-071",
+          "dm23bd6-054",
+          "dmex17-111",
+          "dmrp17-016",
+          "promoy10-041",
+          "dmr16s-036",
+          "dm33-021",
+          "dmx18-006",
+          "dmbd14-002",
+          "dmd08-001",
+          "dmex08-281",
+          "dm24ex3-rp1TR01",
+          "dm24rp1-TR01",
+          "dmex19-m15",
+          "dmrp20-km2",
+          "dmartkiwami02-001",
+          "dmrp20-b02",
+          "dm26sd1-t003",
+          "dm16-005",
+          "dmrp20-059",
+          "dm23rp4x-007",
+          "dm23rp4x-007X",
+          "dm23rp4-007",
+          "dm29-034",
+          "dmrp02-090",
+          "dm28-040",
+          "dm28-040HC"
+        ],
+        "allExactPrints": [
+          "dmex08-162",
+          "dm23bd5-034",
+          "dmex15-b048"
+        ],
+        "excluded": [
+          {
+            "id": "dm25ex2-036",
+            "name": "Disレオポル"
+          },
+          {
+            "id": "dmc61-009",
+            "name": "G・E・レオパルド"
+          },
+          {
+            "id": "dm24-005",
+            "name": "G・E・レオパルド"
+          },
+          {
+            "id": "dmx19-s07",
+            "name": "アイドルマスター レオ"
+          },
+          {
+            "id": "dmr08s-002",
+            "name": "アイドルマスター レオ"
+          },
+          {
+            "id": "promoy11-058",
+            "name": "アイドルマスターレオ"
+          },
+          {
+            "id": "dmr14-011",
+            "name": "アクア大尉 ガリレオ・ガリレイ"
+          },
+          {
+            "id": "dmr01-096",
+            "name": "ギル・アルビレオ・ドラクーン"
+          },
+          {
+            "id": "dm35-020",
+            "name": "サーガ・レオシェルター"
+          },
+          {
+            "id": "dmx10-002",
+            "name": "ビビラ精霊オッソ・レオーネ"
+          },
+          {
+            "id": "dmrp13-014",
+            "name": "ファボレオン"
+          },
+          {
+            "id": "dmr03-040",
+            "name": "ヤミノレオール"
+          },
+          {
+            "id": "promoy4-024",
+            "name": "レオパルド・グローリーソード"
+          },
+          {
+            "id": "dmc42-001",
+            "name": "レオパルド・グローリーソード"
+          },
+          {
+            "id": "dmrp03-053",
+            "name": "レオレンジ"
+          },
+          {
+            "id": "dm32-032",
+            "name": "レオンザード・ドラゴン"
+          },
+          {
+            "id": "dm23-003",
+            "name": "九龍騎神ドラン・ギレオス"
+          },
+          {
+            "id": "dmx14-036",
+            "name": "偽りの名 ビルド・レオーネ"
+          },
+          {
+            "id": "dmx10-001",
+            "name": "偽りの名 ビルド・レオーネ"
+          },
+          {
+            "id": "dmr05-042",
+            "name": "偽りの名オラオラ・レオーネ"
+          },
+          {
+            "id": "dmr05-042M",
+            "name": "偽りの名オラオラ・レオーネ"
+          },
+          {
+            "id": "dmr05-s03",
+            "name": "偽りの名オレオレ・ライオネル"
+          },
+          {
+            "id": "dmd06-001",
+            "name": "偽りの名オレワレオ"
+          },
+          {
+            "id": "dmr07-012",
+            "name": "偽りの星夜 オレオレ・ダークネス"
+          },
+          {
+            "id": "dm26rp1-006",
+            "name": "圧倒するレオパルズ・ホーン"
+          },
+          {
+            "id": "dm25-041",
+            "name": "封魔カメレオス"
+          },
+          {
+            "id": "dm21-028",
+            "name": "封魔ザレオス"
+          },
+          {
+            "id": "dmc55-039",
+            "name": "楯神の賢者レオルド"
+          },
+          {
+            "id": "dm21-016",
+            "name": "楯神の賢者レオルド"
+          },
+          {
+            "id": "dmrp14-080",
+            "name": "樹蟲トレオーム"
+          },
+          {
+            "id": "dmc48-034",
+            "name": "氷牙レオポル・ディーネ公"
+          },
+          {
+            "id": "dmx03-027",
+            "name": "氷牙レオポル・ディーネ公"
+          },
+          {
+            "id": "dm28-080",
+            "name": "氷牙レオポル・ディーネ公"
+          },
+          {
+            "id": "dm22rp1-TF16",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm22rp2-TF16",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm22rp2x-TF16",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm23rp3-TF09",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm22rp1-T16",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm22rp2-T16",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm23rp3-T09",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm26ex2-071",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dm23bd6-054",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dmex17-111",
+            "name": "氷牙レオポル・ディーネ公 / エマージェンシー・タイフーン"
+          },
+          {
+            "id": "dmrp17-016",
+            "name": "氷砲混成 レオボルテルネ"
+          },
+          {
+            "id": "promoy10-041",
+            "name": "獅子王レオン・ディエス"
+          },
+          {
+            "id": "dmr16s-036",
+            "name": "白撃の翼 ヴェニレオ"
+          },
+          {
+            "id": "dm33-021",
+            "name": "白騎士の精霊レオニダス"
+          },
+          {
+            "id": "dmx18-006",
+            "name": "百獣槍 ジャベレオン"
+          },
+          {
+            "id": "dmbd14-002",
+            "name": "百獣槍 ジャベレオン"
+          },
+          {
+            "id": "dmd08-001",
+            "name": "真実の聖霊王 レオ・ザ・スター"
+          },
+          {
+            "id": "dmex08-281",
+            "name": "真実の聖霊王 レオ・ザ・スター"
+          },
+          {
+            "id": "dm24ex3-rp1TR01",
+            "name": "終末縫合王 ミカドレオ"
+          },
+          {
+            "id": "dm24rp1-TR01",
+            "name": "終末縫合王 ミカドレオ"
+          },
+          {
+            "id": "dmex19-m15",
+            "name": "終末縫合王 ミカドレオ"
+          },
+          {
+            "id": "dmrp20-km2",
+            "name": "終末縫合王 ミカドレオ"
+          },
+          {
+            "id": "dmartkiwami02-001",
+            "name": "終末縫合王 ミカドレオ"
+          },
+          {
+            "id": "dmrp20-b02",
+            "name": "終末縫合王 ミカドレオ"
+          },
+          {
+            "id": "dm26sd1-t003",
+            "name": "終末縫合王 ミカドレオ"
+          },
+          {
+            "id": "dm16-005",
+            "name": "統率するレオパルド・ホーン"
+          },
+          {
+            "id": "dmrp20-059",
+            "name": "聖霊 レオニダ-２"
+          },
+          {
+            "id": "dm23rp4x-007",
+            "name": "芸魔獅子 レオジンロ / ♪限りなく 透明に近い このワタシ"
+          },
+          {
+            "id": "dm23rp4x-007X",
+            "name": "芸魔獅子 レオジンロ / ♪限りなく 透明に近い このワタシ"
+          },
+          {
+            "id": "dm23rp4-007",
+            "name": "芸魔獅子 レオジンロ / ♪限りなく 透明に近い このワタシ"
+          },
+          {
+            "id": "dm29-034",
+            "name": "装刃 レオ・インパクト"
+          },
+          {
+            "id": "dmrp02-090",
+            "name": "霊騎ドナ・レオナルド"
+          },
+          {
+            "id": "dm28-040",
+            "name": "魔光神レオパルドII世"
+          },
+          {
+            "id": "dm28-040HC",
+            "name": "魔光神レオパルドII世"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:55:39.660Z",
+        "sha256": "8a208c234654aa785b99a1f0b1d27b0506e93bf7758157207baaa84c6dcadd5e",
+        "facesMatched": true,
+        "imageSha256": "4a63ac8927e2c99da3bf58dc072645f6dbaf1debdc69d4bbd2c784698ee6de20"
+      }
+    },
+    {
+      "id": "dm24ex3-rp3Sec07",
+      "name": "幽幻人形キヨ＆ヨン＆シー",
+      "canonicalId": "dm24rp3-S06",
+      "printId": "dm24ex3-rp3Sec07",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex3-rp3Sec07",
+      "faces": [
+        {
+          "name": "幽幻人形キヨ＆ヨン＆シー",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "自分のターンのはじめに、自分のマナゾーンに闇文明があり、相手の手札または相手のシールドゾーンのどちらかにカードが６枚以上あり、このターン中に自分の《幽幻人形キヨ＆ヨン＆シー》が出ていなければ、このクリーチャーを自分の手札または墓地から出してもよい。\nW・ブレイカー\nこのクリーチャーが出た時、相手の手札を２枚見ないで選び、捨てさせる。",
+          "race": "デスパペット",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "BlindDiscard773",
+            "n": 2
+          }
+        ],
+        "g2213Kiyo": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24ex3-rp3Sec07.jpg",
+      "imageSha256": "b7d5076023b34a9d6e5529c16222c9e0a7b85560e58094b37220041df5effdbb",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24ex3-rp3Sec07-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "ebd33b3b44bc2e166dcc4f020e33edff63087756b05083ee46732b3b180ad0e9",
+        "allSearchIds": [
+          "dm24ex3-rp3Sec07",
+          "dm24rp3-Sec007",
+          "dm24ex3-rp3S06",
+          "dm24rp3-S06"
+        ],
+        "allExactPrints": [
+          "dm24rp3-S06",
+          "dm24ex3-rp3Sec07",
+          "dm24rp3-Sec007",
+          "dm24ex3-rp3S06"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:55:39.660Z",
+        "sha256": "ecdce7c181f261362816972bb87df62fe356668870a1abfb0eb0d2b6f565eed2",
+        "facesMatched": true,
+        "imageSha256": "b7d5076023b34a9d6e5529c16222c9e0a7b85560e58094b37220041df5effdbb"
+      }
+    },
+    {
+      "id": "dm24rp3-Sec007",
+      "name": "幽幻人形キヨ＆ヨン＆シー",
+      "canonicalId": "dm24rp3-S06",
+      "printId": "dm24rp3-Sec007",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp3-Sec007",
+      "faces": [
+        {
+          "name": "幽幻人形キヨ＆ヨン＆シー",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "自分のターンのはじめに、自分のマナゾーンに闇文明があり、相手の手札または相手のシールドゾーンのどちらかにカードが６枚以上あり、このターン中に自分の《幽幻人形キヨ＆ヨン＆シー》が出ていなければ、このクリーチャーを自分の手札または墓地から出してもよい。\nW・ブレイカー\nこのクリーチャーが出た時、相手の手札を２枚見ないで選び、捨てさせる。",
+          "race": "デスパペット",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "BlindDiscard773",
+            "n": 2
+          }
+        ],
+        "g2213Kiyo": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24rp3-Sec007.jpg",
+      "imageSha256": "d30eac79fc16e034f08f254bbc6b0fa55434caf3a0c7c5f80c4407fb9a5cacd7",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24rp3-Sec007-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "ebd33b3b44bc2e166dcc4f020e33edff63087756b05083ee46732b3b180ad0e9",
+        "allSearchIds": [
+          "dm24ex3-rp3Sec07",
+          "dm24rp3-Sec007",
+          "dm24ex3-rp3S06",
+          "dm24rp3-S06"
+        ],
+        "allExactPrints": [
+          "dm24rp3-S06",
+          "dm24ex3-rp3Sec07",
+          "dm24rp3-Sec007",
+          "dm24ex3-rp3S06"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:55:39.660Z",
+        "sha256": "dcf6b43c43743ab74e2d73d1f34b710636b8ed418d8644959bf9405d3efd7daa",
+        "facesMatched": true,
+        "imageSha256": "d30eac79fc16e034f08f254bbc6b0fa55434caf3a0c7c5f80c4407fb9a5cacd7"
+      }
+    },
+    {
+      "id": "dm24ex3-rp3S06",
+      "name": "幽幻人形キヨ＆ヨン＆シー",
+      "canonicalId": "dm24rp3-S06",
+      "printId": "dm24ex3-rp3S06",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex3-rp3S06",
+      "faces": [
+        {
+          "name": "幽幻人形キヨ＆ヨン＆シー",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "自分のターンのはじめに、自分のマナゾーンに闇文明があり、相手の手札または相手のシールドゾーンのどちらかにカードが６枚以上あり、このターン中に自分の《幽幻人形キヨ＆ヨン＆シー》が出ていなければ、このクリーチャーを自分の手札または墓地から出してもよい。\nW・ブレイカー\nこのクリーチャーが出た時、相手の手札を２枚見ないで選び、捨てさせる。",
+          "race": "デスパペット",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "BlindDiscard773",
+            "n": 2
+          }
+        ],
+        "g2213Kiyo": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24ex3-rp3S06.jpg",
+      "imageSha256": "fdc39ea01c0054965d6c13c5da412ab52ed0cdfef1d5cfe7694898b30da753ea",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24ex3-rp3S06-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "ebd33b3b44bc2e166dcc4f020e33edff63087756b05083ee46732b3b180ad0e9",
+        "allSearchIds": [
+          "dm24ex3-rp3Sec07",
+          "dm24rp3-Sec007",
+          "dm24ex3-rp3S06",
+          "dm24rp3-S06"
+        ],
+        "allExactPrints": [
+          "dm24rp3-S06",
+          "dm24ex3-rp3Sec07",
+          "dm24rp3-Sec007",
+          "dm24ex3-rp3S06"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:55:39.660Z",
+        "sha256": "1a6e1f4f2b7321dc06d61781a54a48789543120799a11fd644d329513b37bbc7",
+        "facesMatched": true,
+        "imageSha256": "fdc39ea01c0054965d6c13c5da412ab52ed0cdfef1d5cfe7694898b30da753ea"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44344/",
+      "sha256": "2eced957539512492dd2f1a27dd1ce7ca46bcc4aeffc3dd84f262b736fc6151c",
+      "checkedAt": "2026-11-30T18:55:39.660Z",
+      "reproduced": true,
+      "tests": "tests/standard2213-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の《レオ》がバトルゾーンにいて、自分のシールドが３つの状況です。 この状況で相手の「T・ブレイカー」を持つクリーチャーが自分に攻撃し、自分のシールドが３つ同時にブレイクされたのですが、これらのシールドは「革命２」で「S・トリガー」を得ますか？ Aいいえ、得ません。《レオ》の「革命２」は、シールドが２つ以下の状況でブレイクされたシールドに「S・トリガー」を与えます。 「T・ブレイカー」や「Ｗ・ブレイカー」で複数のシールドがブレイクされる際、それらのシールドは同時にブレイクされます。 今回の場合、シールドが３つあり、「革命２」の条件を満たしていない状況で自分のシールドが３つ同時にブレイクされるので、どのシールドのカードも「S・トリガー」を得ません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40244/",
+      "sha256": "a3d1725251e9dd173df74c1c3cf7e36b1fc01b9cf3754f343d7e9a97720aa9b9",
+      "checkedAt": "2026-11-30T18:55:39.660Z",
+      "reproduced": true,
+      "tests": "tests/standard2213-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の「マナ武装」が発動している《爆霊魔 タイガニトロ》と、《霊刑連結 ジゴク・パルテノン》がバトルゾーンにいる状況です。ターンの終わりに、先に《爆霊魔 タイガニトロ》の効果で相手の手札を１枚残して捨てさせ、その後《霊刑連結 ジゴク・パルテノン》の効果で残りの１枚を捨てさせられますか？ 類似例：《零》 Aはい、捨てさせられます。「ターンの終わりに」の能力が同時にトリガーするので、好きな順番で解決できます。 （総合ルール 605.1） "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmx19-v03",
+      "reason": "Official QA49534 literal Gaiasei/Ryuseal dual face remains unsupported; defer final candidate to RoseCastle without partial registration."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmr12-028",
+      "dmrp04m-s07",
+      "dmx19-v03"
+    ],
+    "rulingScope": "Gaial B paid7 exact Bolshack evolution W2 reveals until FIRST named Bolshack NONevo creature, mandatory put and rest grave not whole deck skip. Leo4 destroyMana native; Revolution0 own0 optional2shield; Revolution2 allshieldcards ST SNAPSHOT <=2 before departure incl literal QA44344 three broken from3 yields none. Zero5 poweredbreaker mandatory enemy power transfer including serialized infinity then fixed0 cleanup, ownend enemychoice discard native simultaneous ordering actualTigerNitro QA40244; actual transformed own Zeroryu enables OPTIONAL Dark-card execution cost -1 each source min1, paid selection/no reduction/cancel. Kiyo6 W2 blind discard2 CIP; ownstart hand/grave optional put only DarkMana and enemyhand>=6 OR physicalshieldcards>=6 and no actual Kiyo name entered currentturn; recheck eligibility and exact source serial, bothplayers/newturn/save. DragonSlot ST4 publictop3 assigns up to one physical card per DragonCreature/nonDragonCreature/Spell category with flexible Twin reassignment, optional any subset and ordered bottom rest.",
+    "resolvedAttempts": "Corrected missing parenthesis before compatibility build; Leo uses native simultaneous shield count and updated every reprint pin. Trigger eligibility verified for all cards in one-at-a-time declaration UI; final enemy turn draw distinguished from discarded original hand; Look auto-finishes when no eligible category remains. All focused, related and check pass."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T18:55:39.660Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "promoy10-021": 4,
+      "dmex08-162": 4,
+      "dmrp11-zs01": 4,
+      "dm24rp3-S06": 4,
+      "dmx17-031": 4,
+      "dmex08-029": 4,
+      "dm23bd5-034": 4,
+      "dmex15-b048": 4,
+      "dm24ex3-rp3Sec07": 4,
+      "dm24rp3-Sec007": 4,
+      "dm24ex3-rp3S06": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

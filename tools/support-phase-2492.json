@@ -1,0 +1,1564 @@
+{
+  "phase": 2492,
+  "baseline": "a92243ec5774e2913dde23a575f371ee15da003a",
+  "checkedAt": "2026-12-03T04:51:09.018Z",
+  "baseCount": 11477,
+  "target": 11849,
+  "description": "メンチ斬ルゾウの3体を既存の覚醒リンク・ハンティング・複数ゾーン展開で対応する。勝利時コストと覚醒リンク時能力を保存可能な既存タスクへ接続する。",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "cards": [
+    {
+      "id": "dmx06-v01",
+      "name": "紅蓮の怒 鬼流院 刃",
+      "canonicalId": "dmx06-v01",
+      "printId": "dmx06-v01",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx06-v01",
+      "faces": [
+        {
+          "name": "紅蓮の怒 鬼流院 刃",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "自分の自然または火のハンターがバトルに勝った時、それよりコストが小さいハンターを１体、自分の超次元ゾーンまたはマナゾーンからバトルゾーンに出してもよい。\nW・ブレイカー (ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)",
+          "race": "ビースト・コマンド/ハンター",
+          "powerText": "7000",
+          "missingFields": []
+        },
+        {
+          "name": "バンカラ大親分 メンチ斬ルゾウ",
+          "typeText": "サイキック・スーパー・クリーチャー",
+          "civilizationText": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "cost": 24,
+          "costText": "24",
+          "abilityText": "このクリーチャーが覚醒リンクした時、好きな数のハンター・クリーチャーを、自分の超次元ゾーンまたはマナゾーンからバトルゾーンに出す。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\n※覚醒リンクするために必要なカード(紅蓮の怒 鬼流院 刃/魂の大番長「四つ牙」/カチコミの哲)",
+          "race": "ビースト・コマンド/ハンター",
+          "powerText": "17000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "psychic": true,
+        "manaValue": 0,
+        "g1355LinkedFace": {
+          "name": "バンカラ大親分 メンチ斬ルゾウ",
+          "type": "creature",
+          "cost": 24,
+          "civ": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "race": "ビースト・コマンド/ハンター",
+          "power": 17000,
+          "breaker": 3,
+          "g2492PsychicLinkTasks": [
+            {
+              "op": "Select",
+              "zones": [
+                "extra",
+                "mana"
+              ],
+              "n": "all",
+              "deploy": true,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "race": "ハンター"
+              }
+            }
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx06-v01b.jpg"
+        },
+        "breaker": 2,
+        "g252WinWatch": {
+          "winner": true,
+          "g2492WinnerCost": true,
+          "filter": {
+            "creature": true,
+            "race": "ハンター",
+            "any": [
+              {
+                "color": "自然"
+              },
+              {
+                "color": "火"
+              }
+            ]
+          },
+          "defs": [
+            {
+              "op": "HunterWinDeploy2492"
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx06-v01a.jpg",
+      "imageSha256": "99cd47d661e53c6fb84a410069fb186638cf12d5f878fb99c29c46b352bf58ce",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx06-v01-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "52336c2870c9261f63aceed72d7f89b9d1c0819da1f3bd2bee25f3039d7b7c4e",
+        "allSearchIds": [
+          "dmrp02-008",
+          "dm24ex1-SP1",
+          "dm23ex1-007",
+          "dm26sd1-l001",
+          "dm26sd1-l001SEC",
+          "dm26sd1-l001STAR",
+          "promoy14-049",
+          "promoy14-052",
+          "dmx25-v03",
+          "dmx13-v01",
+          "dm23ex1-001",
+          "dmbd09-001",
+          "dmex17-002",
+          "dmex14-084",
+          "dm25ex4-T16",
+          "dmex17-099",
+          "dmbd13-014",
+          "promoy6-041",
+          "promoy6-042",
+          "dmc45-007",
+          "dmc49-005",
+          "dm23bd4-040",
+          "dm23bd6-040",
+          "dmex17-071",
+          "dmrp03-073",
+          "dmr03-s03",
+          "dm25ex4-S05",
+          "dmr16g-045",
+          "dmr16s-044",
+          "promoy19-062",
+          "dmc55-053",
+          "dm29-027",
+          "dm29-027HC",
+          "dmrp02-070",
+          "dm06-056",
+          "dm24-055",
+          "dmrp09-s07",
+          "dmex05-s06",
+          "dm22ex1-068",
+          "dm24-039",
+          "dmr09-046",
+          "dmr09-003",
+          "dmd34-001",
+          "dm17-054",
+          "dmr13-v03",
+          "dm25ex4-SP3",
+          "dm22ex1-002",
+          "dm23ex1-079",
+          "dm28-102",
+          "dm23-034",
+          "dmex18-065",
+          "dm23ex2-100",
+          "dmr10-015",
+          "dmr10-015M",
+          "dmx18-011",
+          "dmbd14-003",
+          "dm26rp2-048",
+          "promoy25-045",
+          "dm26rp2-022",
+          "promoy24-117",
+          "dmx18-001",
+          "dmbd14-001",
+          "dmex08-148",
+          "dm24ex2-Cho002",
+          "dm25ex4-SP4",
+          "dm22bd1-BE9",
+          "dmex06-001",
+          "dmbd14-005",
+          "dm25bd3-004",
+          "dm22bd1-005",
+          "dmex12-013",
+          "dmrp21-TR1",
+          "dmd19-002",
+          "dmr16g-SEC002D",
+          "dmr16g-SEC2D",
+          "dmr16s-013",
+          "dmx06-v01",
+          "dmrp22-TR3",
+          "dmrp20-001",
+          "dmr02-003",
+          "dm26ex1-040",
+          "dm29-034",
+          "dm25ex4-PR1",
+          "dm06-071",
+          "dmc45-009",
+          "dm10-087",
+          "dmc45-008",
+          "dmart26-003",
+          "dmrp22-076",
+          "dm23-045",
+          "dm24-028",
+          "dmc45-017"
+        ],
+        "allExactPrints": [
+          "dmx06-v01",
+          "dmrp22-TR3"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp02-008",
+            "name": "“魔刃”戦車 ゴーディオ"
+          },
+          {
+            "id": "dm24ex1-SP1",
+            "name": "「勝利」の頂カイザー「刃鬼」"
+          },
+          {
+            "id": "dm23ex1-007",
+            "name": "「勝利」の頂カイザー「刃鬼」"
+          },
+          {
+            "id": "dm26sd1-l001",
+            "name": "「勝利」の頂カイザー「刃鬼」"
+          },
+          {
+            "id": "dm26sd1-l001SEC",
+            "name": "「勝利」の頂カイザー「刃鬼」"
+          },
+          {
+            "id": "dm26sd1-l001STAR",
+            "name": "「勝利」の頂カイザー「刃鬼」"
+          },
+          {
+            "id": "promoy14-049",
+            "name": "「必勝」の頂 カイザー「刃鬼」"
+          },
+          {
+            "id": "promoy14-052",
+            "name": "「必勝」の頂 カイザー「刃鬼」"
+          },
+          {
+            "id": "dmx25-v03",
+            "name": "「必勝」の頂 カイザー「刃鬼」"
+          },
+          {
+            "id": "dmx13-v01",
+            "name": "「必勝」の頂 カイザー「刃鬼」"
+          },
+          {
+            "id": "dm23ex1-001",
+            "name": "「必勝」の頂 カイザー「刃鬼」"
+          },
+          {
+            "id": "dmbd09-001",
+            "name": "「必勝」の頂 カイザー「刃鬼」"
+          },
+          {
+            "id": "dmex17-002",
+            "name": "「必勝」の頂 カイザー「刃鬼」"
+          },
+          {
+            "id": "dmex14-084",
+            "name": "「黒刃の機士」"
+          },
+          {
+            "id": "dm25ex4-T16",
+            "name": "The 大親分 鬼流院 刃 / 「アンノウンがナンボのモンじゃ！」"
+          },
+          {
+            "id": "dmex17-099",
+            "name": "The 大親分 鬼流院 刃 / 「アンノウンがナンボのモンじゃ！」"
+          },
+          {
+            "id": "dmbd13-014",
+            "name": "The 大親分 鬼流院 刃 / 「アンノウンがナンボのモンじゃ！」"
+          },
+          {
+            "id": "promoy6-041",
+            "name": "インフィニティ・刃隠・ドラゴン"
+          },
+          {
+            "id": "promoy6-042",
+            "name": "インフィニティ・刃隠・ドラゴン"
+          },
+          {
+            "id": "dmc45-007",
+            "name": "インフィニティ・刃隠・ドラゴン"
+          },
+          {
+            "id": "dmc49-005",
+            "name": "インフィニティ・刃隠・ドラゴン"
+          },
+          {
+            "id": "dm23bd4-040",
+            "name": "ベイビー「刃鬼」 / 「俺たちも必ず勝つ!!」"
+          },
+          {
+            "id": "dm23bd6-040",
+            "name": "ベイビー「刃鬼」 / 「俺たちも必ず勝つ!!」"
+          },
+          {
+            "id": "dmex17-071",
+            "name": "ベイビー「刃鬼」 / 「俺たちも必ず勝つ!!」"
+          },
+          {
+            "id": "dmrp03-073",
+            "name": "両刃怪人ティボーン"
+          },
+          {
+            "id": "dmr03-s03",
+            "name": "仁義なき戦争 鬼流院 刃"
+          },
+          {
+            "id": "dm25ex4-S05",
+            "name": "仁義の超刃"
+          },
+          {
+            "id": "dmr16g-045",
+            "name": "共倒れの刃"
+          },
+          {
+            "id": "dmr16s-044",
+            "name": "共倒れの刃"
+          },
+          {
+            "id": "promoy19-062",
+            "name": "凶刻の刃狼ガル・ヴォルフ"
+          },
+          {
+            "id": "dmc55-053",
+            "name": "凶刻の刃狼ガル・ヴォルフ"
+          },
+          {
+            "id": "dm29-027",
+            "name": "凶刻の刃狼ガル・ヴォルフ"
+          },
+          {
+            "id": "dm29-027HC",
+            "name": "凶刻の刃狼ガル・ヴォルフ"
+          },
+          {
+            "id": "dmrp02-070",
+            "name": "刃の御家人 タチ・ウォー"
+          },
+          {
+            "id": "dm06-056",
+            "name": "刃滅人形ポール"
+          },
+          {
+            "id": "dm24-055",
+            "name": "千刃の武象ギリトラワンガ"
+          },
+          {
+            "id": "dmrp09-s07",
+            "name": "卍魔刃 キ・ルジャック"
+          },
+          {
+            "id": "dmex05-s06",
+            "name": "卍魔刃 キ・ルジャック"
+          },
+          {
+            "id": "dm22ex1-068",
+            "name": "呪術と脈動の刃"
+          },
+          {
+            "id": "dm24-039",
+            "name": "呪術と脈動の刃"
+          },
+          {
+            "id": "dmr09-046",
+            "name": "宇宙刃 ニケ"
+          },
+          {
+            "id": "dmr09-003",
+            "name": "宇宙美刃 ミケランジェロ"
+          },
+          {
+            "id": "dmd34-001",
+            "name": "宿命のドギラゴン銀刃"
+          },
+          {
+            "id": "dm17-054",
+            "name": "戦乱の闘刃"
+          },
+          {
+            "id": "dmr13-v03",
+            "name": "滅殺刃 ゴー・トゥ・ヘル"
+          },
+          {
+            "id": "dm25ex4-SP3",
+            "name": "滅殺刃 ゴー・トゥ・ヘル"
+          },
+          {
+            "id": "dm22ex1-002",
+            "name": "滅殺刃 ゴー・トゥ・ヘル"
+          },
+          {
+            "id": "dm23ex1-079",
+            "name": "炎刃 イダテン・アクセラー"
+          },
+          {
+            "id": "dm28-102",
+            "name": "炎刃ズバット・アクセラー"
+          },
+          {
+            "id": "dm23-034",
+            "name": "無垢なる刃ビャッコ"
+          },
+          {
+            "id": "dmex18-065",
+            "name": "無礼な刃 ラッシュα"
+          },
+          {
+            "id": "dm23ex2-100",
+            "name": "無礼な刃 ラッシュα"
+          },
+          {
+            "id": "dmr10-015",
+            "name": "無限の銃刃 ダン・クローリー"
+          },
+          {
+            "id": "dmr10-015M",
+            "name": "無限の銃刃 ダン・クローリー"
+          },
+          {
+            "id": "dmx18-011",
+            "name": "煉獄刃 ヘルフエズ"
+          },
+          {
+            "id": "dmbd14-003",
+            "name": "煉獄刃 ヘルフエズ"
+          },
+          {
+            "id": "dm26rp2-048",
+            "name": "熱血刃 ニケ"
+          },
+          {
+            "id": "promoy25-045",
+            "name": "熱血美刃 ミケランジェロ"
+          },
+          {
+            "id": "dm26rp2-022",
+            "name": "熱血美刃 ミケランジェロ"
+          },
+          {
+            "id": "promoy24-117",
+            "name": "爆熱剣 バトライ刃"
+          },
+          {
+            "id": "dmx18-001",
+            "name": "爆熱剣 バトライ刃"
+          },
+          {
+            "id": "dmbd14-001",
+            "name": "爆熱剣 バトライ刃"
+          },
+          {
+            "id": "dmex08-148",
+            "name": "爆熱剣 バトライ刃"
+          },
+          {
+            "id": "dm24ex2-Cho002",
+            "name": "爆銀王剣 バトガイ刃斗"
+          },
+          {
+            "id": "dm25ex4-SP4",
+            "name": "爆銀王剣 バトガイ刃斗"
+          },
+          {
+            "id": "dm22bd1-BE9",
+            "name": "爆銀王剣 バトガイ刃斗"
+          },
+          {
+            "id": "dmex06-001",
+            "name": "爆銀王剣 バトガイ刃斗"
+          },
+          {
+            "id": "dmbd14-005",
+            "name": "爆銀王剣 バトガイ刃斗"
+          },
+          {
+            "id": "dm25bd3-004",
+            "name": "爆銀王剣 バトガイ刃斗"
+          },
+          {
+            "id": "dm22bd1-005",
+            "name": "爆銀王剣 バトガイ刃斗"
+          },
+          {
+            "id": "dmex12-013",
+            "name": "特攻隊長 鬼流院 刃"
+          },
+          {
+            "id": "dmrp21-TR1",
+            "name": "獄龍刃 ディアボロス"
+          },
+          {
+            "id": "dmd19-002",
+            "name": "獄龍刃 ディアボロス"
+          },
+          {
+            "id": "dmr16g-SEC002D",
+            "name": "王・龍覇 グレンモルト「刃」"
+          },
+          {
+            "id": "dmr16g-SEC2D",
+            "name": "王・龍覇 グレンモルト「刃」"
+          },
+          {
+            "id": "dmr16s-013",
+            "name": "王・龍覇 グレンモルト「刃」"
+          },
+          {
+            "id": "dmrp20-001",
+            "name": "終刃混成 ミケラトレス"
+          },
+          {
+            "id": "dmr02-003",
+            "name": "若頭 鬼流院 刃"
+          },
+          {
+            "id": "dm26ex1-040",
+            "name": "若頭 鬼流院 刃"
+          },
+          {
+            "id": "dm29-034",
+            "name": "装刃 レオ・インパクト"
+          },
+          {
+            "id": "dm25ex4-PR1",
+            "name": "金河刃 ニケ"
+          },
+          {
+            "id": "dm06-071",
+            "name": "鋭刃の使徒グーレ・チェーン"
+          },
+          {
+            "id": "dmc45-009",
+            "name": "雷刃 ブシドー・スピリット"
+          },
+          {
+            "id": "dm10-087",
+            "name": "頭刃怪人グレイブクック"
+          },
+          {
+            "id": "dmc45-008",
+            "name": "風刃 カミカゼ・スピリット"
+          },
+          {
+            "id": "dmart26-003",
+            "name": "鬼丸装備【双剣】vs.鎖刃竜 偽りの希望 鬼丸「終斗」"
+          },
+          {
+            "id": "dmrp22-076",
+            "name": "鬼流院の地版"
+          },
+          {
+            "id": "dm23-045",
+            "name": "魔刃のガーリィペイ"
+          },
+          {
+            "id": "dm24-028",
+            "name": "黄金の三刃"
+          },
+          {
+            "id": "dmc45-017",
+            "name": "龍刃 ヤマト・スピリット"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "backImage": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx06-v01b.jpg",
+      "backImageEvidence": {
+        "reviewedAt": "2026-12-03T04:51:09.018Z",
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx06-v01b.jpg",
+        "sha256": "f6c57a87afc0699671ffa02599ecd9295ff027f7a66d799539aa7965ec273cf0",
+        "file": "tmp/duema-target-10000/research/dmx06-v01-1.jpg",
+        "allAbilitiesMatched": true,
+        "combinedFaceReference": "https://dm.takaratomy.co.jp/card/detail/?id=dmx06-006",
+        "reason": "三分割の各サイキック・セルの表裏を目視。全体能力・基本情報は公式原版DMX06の合成面で照合。再録HTMLの空欄は原文のまま保存する。"
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T04:51:09.018Z",
+        "sha256": "1ec200a6e1c2e13e52c7a9d192c9391a655b27a44b713aca8ee468d8cb08b7a9",
+        "facesMatched": true,
+        "imageSha256": "99cd47d661e53c6fb84a410069fb186638cf12d5f878fb99c29c46b352bf58ce"
+      }
+    },
+    {
+      "id": "dmx06-006",
+      "name": "魂の大番長「四つ牙」",
+      "canonicalId": "dmx06-006",
+      "printId": "dmx06-006",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx06-006",
+      "faces": [
+        {
+          "name": "魂の大番長「四つ牙」",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "自分のターンのはじめに、自分の山札の上から１枚目をマナゾーンに置いてもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする) (ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)",
+          "race": "ビーストフォーク/ハンター",
+          "powerText": "6000",
+          "missingFields": []
+        },
+        {
+          "name": "バンカラ大親分 メンチ斬ルゾウ",
+          "typeText": "サイキック・スーパー・クリーチャー",
+          "civilizationText": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "cost": 24,
+          "costText": "24",
+          "abilityText": "このクリーチャーが覚醒リンクした時、好きな数のハンター・クリーチャーを、自分の超次元ゾーンまたはマナゾーンからバトルゾーンに出す。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\n※覚醒リンクするために必要なカード(紅蓮の怒 鬼流院 刃/魂の大番長「四つ牙」/カチコミの哲)",
+          "race": "ビースト・コマンド/ハンター",
+          "powerText": "17000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "psychic": true,
+        "manaValue": 0,
+        "g1355LinkedFace": {
+          "name": "バンカラ大親分 メンチ斬ルゾウ",
+          "type": "creature",
+          "cost": 24,
+          "civ": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "race": "ビースト・コマンド/ハンター",
+          "power": 17000,
+          "breaker": 3,
+          "g2492PsychicLinkTasks": [
+            {
+              "op": "Select",
+              "zones": [
+                "extra",
+                "mana"
+              ],
+              "n": "all",
+              "deploy": true,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "race": "ハンター"
+              }
+            }
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx06-006b.jpg"
+        },
+        "breaker": 2,
+        "g174Start": [
+          {
+            "op": "Ramp",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx06-006a.jpg",
+      "imageSha256": "9c617fff47f889f20cc5ea19a4ca539c1efe0d1a69aa61cc3baaf8b8eb82ae11",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx06-006-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "1a5c1b86a7fbc43a4a41faaefad9537b3a04aea80bbbe48f5fca6c1472894af3",
+        "allSearchIds": [
+          "dmx25-032",
+          "dmx06-006"
+        ],
+        "allExactPrints": [
+          "dmx06-006",
+          "dmx25-032"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "backImage": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx06-006b.jpg",
+      "backImageEvidence": {
+        "reviewedAt": "2026-12-03T04:51:09.018Z",
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx06-006b.jpg",
+        "sha256": "54936ef4531415d3de8bdf0d963d0a92dadfd727af43cbb2c9d41560486cd27b",
+        "file": "tmp/duema-target-10000/research/dmx06-006-1.jpg",
+        "allAbilitiesMatched": true,
+        "combinedFaceReference": "https://dm.takaratomy.co.jp/card/detail/?id=dmx06-006",
+        "reason": "三分割の各サイキック・セルの表裏を目視。全体能力・基本情報は公式原版DMX06の合成面で照合。再録HTMLの空欄は原文のまま保存する。"
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T04:51:09.018Z",
+        "sha256": "d2994e8457ad895090c56293d9fe2c1c121f2f6fbc526395339427c8d5d57e82",
+        "facesMatched": true,
+        "imageSha256": "9c617fff47f889f20cc5ea19a4ca539c1efe0d1a69aa61cc3baaf8b8eb82ae11"
+      }
+    },
+    {
+      "id": "dmx06-011",
+      "name": "カチコミの哲",
+      "canonicalId": "dmx06-011",
+      "printId": "dmx06-011",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx06-011",
+      "faces": [
+        {
+          "name": "カチコミの哲",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "覚醒 (サイキック)リンク - 自分のターンのはじめに、バトルゾーンに自分の《紅蓮の怒 鬼流院 刃》と《魂の大番長「四つ牙」》があれば、そのクリーチャーとこのクリーチャーを裏返しリンクさせる。\nハンティング(バトル中、このクリーチャーのパワーは、バトルゾーンにある自分のハンター１体につき+1000される) (ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)",
+          "race": "ビーストフォーク/ハンター",
+          "powerText": "2000",
+          "missingFields": []
+        },
+        {
+          "name": "バンカラ大親分 メンチ斬ルゾウ",
+          "typeText": "サイキック・スーパー・クリーチャー",
+          "civilizationText": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "cost": 24,
+          "costText": "24",
+          "abilityText": "このクリーチャーが覚醒リンクした時、好きな数のハンター・クリーチャーを、自分の超次元ゾーンまたはマナゾーンからバトルゾーンに出す。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\n※覚醒リンクするために必要なカード(紅蓮の怒 鬼流院 刃/魂の大番長「四つ牙」/カチコミの哲)",
+          "race": "ビースト・コマンド/ハンター",
+          "powerText": "17000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "psychic": true,
+        "manaValue": 0,
+        "g1355LinkedFace": {
+          "name": "バンカラ大親分 メンチ斬ルゾウ",
+          "type": "creature",
+          "cost": 24,
+          "civ": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "race": "ビースト・コマンド/ハンター",
+          "power": 17000,
+          "breaker": 3,
+          "g2492PsychicLinkTasks": [
+            {
+              "op": "Select",
+              "zones": [
+                "extra",
+                "mana"
+              ],
+              "n": "all",
+              "deploy": true,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "race": "ハンター"
+              }
+            }
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx06-011b.jpg"
+        },
+        "g166Hunting": true,
+        "g174Start": [
+          {
+            "op": "PsychicLink1355",
+            "partners": [
+              "dmx06-v01",
+              "dmx06-006"
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx06-011a.jpg",
+      "imageSha256": "ac4c5c586515824462ce998f7a3e0764eff5775866d4c3a8925595dfec823254",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx06-011-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "b86087ae01f50f1a6c9d130bb0604fc57e359c63d0e4e1aea5ab26e65b2f692b",
+        "allSearchIds": [
+          "dmx06-011"
+        ],
+        "allExactPrints": [
+          "dmx06-011"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "backImage": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx06-011b.jpg",
+      "backImageEvidence": {
+        "reviewedAt": "2026-12-03T04:51:09.018Z",
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx06-011b.jpg",
+        "sha256": "90d0e6919730f0a58413b69bf66be308e6cca5c07eca324fc69b99c163d40e85",
+        "file": "tmp/duema-target-10000/research/dmx06-011-1.jpg",
+        "allAbilitiesMatched": true,
+        "combinedFaceReference": "https://dm.takaratomy.co.jp/card/detail/?id=dmx06-006",
+        "reason": "三分割の各サイキック・セルの表裏を目視。全体能力・基本情報は公式原版DMX06の合成面で照合。再録HTMLの空欄は原文のまま保存する。"
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T04:51:09.018Z",
+        "sha256": "294c9494edf261f16348b1df940e2e168ca3df803f1f9cc972d9afbcbe799022",
+        "facesMatched": true,
+        "imageSha256": "ac4c5c586515824462ce998f7a3e0764eff5775866d4c3a8925595dfec823254"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmrp22-TR3",
+      "name": "紅蓮の怒 鬼流院 刃",
+      "canonicalId": "dmx06-v01",
+      "printId": "dmrp22-TR3",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp22-TR3",
+      "faces": [
+        {
+          "name": "紅蓮の怒 鬼流院 刃",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "自分の自然または火のハンターがバトルに勝った時、それよりコストが小さいハンターを１体、自分の超次元ゾーンまたはマナゾーンから出してもよい。\nW・ブレイカー\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）",
+          "race": "ビースト・コマンド/ハンター",
+          "powerText": "7000",
+          "missingFields": []
+        },
+        {
+          "name": "バンカラ大親分 メンチ斬ルゾウ",
+          "typeText": "",
+          "civilizationText": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "cost": 24,
+          "costText": "24",
+          "abilityText": "",
+          "race": "ビースト・コマンド/ハンター",
+          "powerText": "",
+          "missingFields": [
+            "type"
+          ]
+        }
+      ],
+      "spec": {
+        "psychic": true,
+        "manaValue": 0,
+        "g1355LinkedFace": {
+          "name": "バンカラ大親分 メンチ斬ルゾウ",
+          "type": "creature",
+          "cost": 24,
+          "civ": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "race": "ビースト・コマンド/ハンター",
+          "power": 17000,
+          "breaker": 3,
+          "g2492PsychicLinkTasks": [
+            {
+              "op": "Select",
+              "zones": [
+                "extra",
+                "mana"
+              ],
+              "n": "all",
+              "deploy": true,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "race": "ハンター"
+              }
+            }
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx06-v01b.jpg"
+        },
+        "breaker": 2,
+        "g252WinWatch": {
+          "winner": true,
+          "g2492WinnerCost": true,
+          "filter": {
+            "creature": true,
+            "race": "ハンター",
+            "any": [
+              {
+                "color": "自然"
+              },
+              {
+                "color": "火"
+              }
+            ]
+          },
+          "defs": [
+            {
+              "op": "HunterWinDeploy2492"
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp22-TR3a.jpg",
+      "imageSha256": "ec4335316d2fc5763c833ea09aeae0bdd07f5e462ad220470c34b52127c63e39",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp22-TR3-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "52336c2870c9261f63aceed72d7f89b9d1c0819da1f3bd2bee25f3039d7b7c4e",
+        "allSearchIds": [
+          "dmrp02-008",
+          "dm24ex1-SP1",
+          "dm23ex1-007",
+          "dm26sd1-l001",
+          "dm26sd1-l001SEC",
+          "dm26sd1-l001STAR",
+          "promoy14-049",
+          "promoy14-052",
+          "dmx25-v03",
+          "dmx13-v01",
+          "dm23ex1-001",
+          "dmbd09-001",
+          "dmex17-002",
+          "dmex14-084",
+          "dm25ex4-T16",
+          "dmex17-099",
+          "dmbd13-014",
+          "promoy6-041",
+          "promoy6-042",
+          "dmc45-007",
+          "dmc49-005",
+          "dm23bd4-040",
+          "dm23bd6-040",
+          "dmex17-071",
+          "dmrp03-073",
+          "dmr03-s03",
+          "dm25ex4-S05",
+          "dmr16g-045",
+          "dmr16s-044",
+          "promoy19-062",
+          "dmc55-053",
+          "dm29-027",
+          "dm29-027HC",
+          "dmrp02-070",
+          "dm06-056",
+          "dm24-055",
+          "dmrp09-s07",
+          "dmex05-s06",
+          "dm22ex1-068",
+          "dm24-039",
+          "dmr09-046",
+          "dmr09-003",
+          "dmd34-001",
+          "dm17-054",
+          "dmr13-v03",
+          "dm25ex4-SP3",
+          "dm22ex1-002",
+          "dm23ex1-079",
+          "dm28-102",
+          "dm23-034",
+          "dmex18-065",
+          "dm23ex2-100",
+          "dmr10-015",
+          "dmr10-015M",
+          "dmx18-011",
+          "dmbd14-003",
+          "dm26rp2-048",
+          "promoy25-045",
+          "dm26rp2-022",
+          "promoy24-117",
+          "dmx18-001",
+          "dmbd14-001",
+          "dmex08-148",
+          "dm24ex2-Cho002",
+          "dm25ex4-SP4",
+          "dm22bd1-BE9",
+          "dmex06-001",
+          "dmbd14-005",
+          "dm25bd3-004",
+          "dm22bd1-005",
+          "dmex12-013",
+          "dmrp21-TR1",
+          "dmd19-002",
+          "dmr16g-SEC002D",
+          "dmr16g-SEC2D",
+          "dmr16s-013",
+          "dmx06-v01",
+          "dmrp22-TR3",
+          "dmrp20-001",
+          "dmr02-003",
+          "dm26ex1-040",
+          "dm29-034",
+          "dm25ex4-PR1",
+          "dm06-071",
+          "dmc45-009",
+          "dm10-087",
+          "dmc45-008",
+          "dmart26-003",
+          "dmrp22-076",
+          "dm23-045",
+          "dm24-028",
+          "dmc45-017"
+        ],
+        "allExactPrints": [
+          "dmx06-v01",
+          "dmrp22-TR3"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp02-008",
+            "name": "“魔刃”戦車 ゴーディオ"
+          },
+          {
+            "id": "dm24ex1-SP1",
+            "name": "「勝利」の頂カイザー「刃鬼」"
+          },
+          {
+            "id": "dm23ex1-007",
+            "name": "「勝利」の頂カイザー「刃鬼」"
+          },
+          {
+            "id": "dm26sd1-l001",
+            "name": "「勝利」の頂カイザー「刃鬼」"
+          },
+          {
+            "id": "dm26sd1-l001SEC",
+            "name": "「勝利」の頂カイザー「刃鬼」"
+          },
+          {
+            "id": "dm26sd1-l001STAR",
+            "name": "「勝利」の頂カイザー「刃鬼」"
+          },
+          {
+            "id": "promoy14-049",
+            "name": "「必勝」の頂 カイザー「刃鬼」"
+          },
+          {
+            "id": "promoy14-052",
+            "name": "「必勝」の頂 カイザー「刃鬼」"
+          },
+          {
+            "id": "dmx25-v03",
+            "name": "「必勝」の頂 カイザー「刃鬼」"
+          },
+          {
+            "id": "dmx13-v01",
+            "name": "「必勝」の頂 カイザー「刃鬼」"
+          },
+          {
+            "id": "dm23ex1-001",
+            "name": "「必勝」の頂 カイザー「刃鬼」"
+          },
+          {
+            "id": "dmbd09-001",
+            "name": "「必勝」の頂 カイザー「刃鬼」"
+          },
+          {
+            "id": "dmex17-002",
+            "name": "「必勝」の頂 カイザー「刃鬼」"
+          },
+          {
+            "id": "dmex14-084",
+            "name": "「黒刃の機士」"
+          },
+          {
+            "id": "dm25ex4-T16",
+            "name": "The 大親分 鬼流院 刃 / 「アンノウンがナンボのモンじゃ！」"
+          },
+          {
+            "id": "dmex17-099",
+            "name": "The 大親分 鬼流院 刃 / 「アンノウンがナンボのモンじゃ！」"
+          },
+          {
+            "id": "dmbd13-014",
+            "name": "The 大親分 鬼流院 刃 / 「アンノウンがナンボのモンじゃ！」"
+          },
+          {
+            "id": "promoy6-041",
+            "name": "インフィニティ・刃隠・ドラゴン"
+          },
+          {
+            "id": "promoy6-042",
+            "name": "インフィニティ・刃隠・ドラゴン"
+          },
+          {
+            "id": "dmc45-007",
+            "name": "インフィニティ・刃隠・ドラゴン"
+          },
+          {
+            "id": "dmc49-005",
+            "name": "インフィニティ・刃隠・ドラゴン"
+          },
+          {
+            "id": "dm23bd4-040",
+            "name": "ベイビー「刃鬼」 / 「俺たちも必ず勝つ!!」"
+          },
+          {
+            "id": "dm23bd6-040",
+            "name": "ベイビー「刃鬼」 / 「俺たちも必ず勝つ!!」"
+          },
+          {
+            "id": "dmex17-071",
+            "name": "ベイビー「刃鬼」 / 「俺たちも必ず勝つ!!」"
+          },
+          {
+            "id": "dmrp03-073",
+            "name": "両刃怪人ティボーン"
+          },
+          {
+            "id": "dmr03-s03",
+            "name": "仁義なき戦争 鬼流院 刃"
+          },
+          {
+            "id": "dm25ex4-S05",
+            "name": "仁義の超刃"
+          },
+          {
+            "id": "dmr16g-045",
+            "name": "共倒れの刃"
+          },
+          {
+            "id": "dmr16s-044",
+            "name": "共倒れの刃"
+          },
+          {
+            "id": "promoy19-062",
+            "name": "凶刻の刃狼ガル・ヴォルフ"
+          },
+          {
+            "id": "dmc55-053",
+            "name": "凶刻の刃狼ガル・ヴォルフ"
+          },
+          {
+            "id": "dm29-027",
+            "name": "凶刻の刃狼ガル・ヴォルフ"
+          },
+          {
+            "id": "dm29-027HC",
+            "name": "凶刻の刃狼ガル・ヴォルフ"
+          },
+          {
+            "id": "dmrp02-070",
+            "name": "刃の御家人 タチ・ウォー"
+          },
+          {
+            "id": "dm06-056",
+            "name": "刃滅人形ポール"
+          },
+          {
+            "id": "dm24-055",
+            "name": "千刃の武象ギリトラワンガ"
+          },
+          {
+            "id": "dmrp09-s07",
+            "name": "卍魔刃 キ・ルジャック"
+          },
+          {
+            "id": "dmex05-s06",
+            "name": "卍魔刃 キ・ルジャック"
+          },
+          {
+            "id": "dm22ex1-068",
+            "name": "呪術と脈動の刃"
+          },
+          {
+            "id": "dm24-039",
+            "name": "呪術と脈動の刃"
+          },
+          {
+            "id": "dmr09-046",
+            "name": "宇宙刃 ニケ"
+          },
+          {
+            "id": "dmr09-003",
+            "name": "宇宙美刃 ミケランジェロ"
+          },
+          {
+            "id": "dmd34-001",
+            "name": "宿命のドギラゴン銀刃"
+          },
+          {
+            "id": "dm17-054",
+            "name": "戦乱の闘刃"
+          },
+          {
+            "id": "dmr13-v03",
+            "name": "滅殺刃 ゴー・トゥ・ヘル"
+          },
+          {
+            "id": "dm25ex4-SP3",
+            "name": "滅殺刃 ゴー・トゥ・ヘル"
+          },
+          {
+            "id": "dm22ex1-002",
+            "name": "滅殺刃 ゴー・トゥ・ヘル"
+          },
+          {
+            "id": "dm23ex1-079",
+            "name": "炎刃 イダテン・アクセラー"
+          },
+          {
+            "id": "dm28-102",
+            "name": "炎刃ズバット・アクセラー"
+          },
+          {
+            "id": "dm23-034",
+            "name": "無垢なる刃ビャッコ"
+          },
+          {
+            "id": "dmex18-065",
+            "name": "無礼な刃 ラッシュα"
+          },
+          {
+            "id": "dm23ex2-100",
+            "name": "無礼な刃 ラッシュα"
+          },
+          {
+            "id": "dmr10-015",
+            "name": "無限の銃刃 ダン・クローリー"
+          },
+          {
+            "id": "dmr10-015M",
+            "name": "無限の銃刃 ダン・クローリー"
+          },
+          {
+            "id": "dmx18-011",
+            "name": "煉獄刃 ヘルフエズ"
+          },
+          {
+            "id": "dmbd14-003",
+            "name": "煉獄刃 ヘルフエズ"
+          },
+          {
+            "id": "dm26rp2-048",
+            "name": "熱血刃 ニケ"
+          },
+          {
+            "id": "promoy25-045",
+            "name": "熱血美刃 ミケランジェロ"
+          },
+          {
+            "id": "dm26rp2-022",
+            "name": "熱血美刃 ミケランジェロ"
+          },
+          {
+            "id": "promoy24-117",
+            "name": "爆熱剣 バトライ刃"
+          },
+          {
+            "id": "dmx18-001",
+            "name": "爆熱剣 バトライ刃"
+          },
+          {
+            "id": "dmbd14-001",
+            "name": "爆熱剣 バトライ刃"
+          },
+          {
+            "id": "dmex08-148",
+            "name": "爆熱剣 バトライ刃"
+          },
+          {
+            "id": "dm24ex2-Cho002",
+            "name": "爆銀王剣 バトガイ刃斗"
+          },
+          {
+            "id": "dm25ex4-SP4",
+            "name": "爆銀王剣 バトガイ刃斗"
+          },
+          {
+            "id": "dm22bd1-BE9",
+            "name": "爆銀王剣 バトガイ刃斗"
+          },
+          {
+            "id": "dmex06-001",
+            "name": "爆銀王剣 バトガイ刃斗"
+          },
+          {
+            "id": "dmbd14-005",
+            "name": "爆銀王剣 バトガイ刃斗"
+          },
+          {
+            "id": "dm25bd3-004",
+            "name": "爆銀王剣 バトガイ刃斗"
+          },
+          {
+            "id": "dm22bd1-005",
+            "name": "爆銀王剣 バトガイ刃斗"
+          },
+          {
+            "id": "dmex12-013",
+            "name": "特攻隊長 鬼流院 刃"
+          },
+          {
+            "id": "dmrp21-TR1",
+            "name": "獄龍刃 ディアボロス"
+          },
+          {
+            "id": "dmd19-002",
+            "name": "獄龍刃 ディアボロス"
+          },
+          {
+            "id": "dmr16g-SEC002D",
+            "name": "王・龍覇 グレンモルト「刃」"
+          },
+          {
+            "id": "dmr16g-SEC2D",
+            "name": "王・龍覇 グレンモルト「刃」"
+          },
+          {
+            "id": "dmr16s-013",
+            "name": "王・龍覇 グレンモルト「刃」"
+          },
+          {
+            "id": "dmrp20-001",
+            "name": "終刃混成 ミケラトレス"
+          },
+          {
+            "id": "dmr02-003",
+            "name": "若頭 鬼流院 刃"
+          },
+          {
+            "id": "dm26ex1-040",
+            "name": "若頭 鬼流院 刃"
+          },
+          {
+            "id": "dm29-034",
+            "name": "装刃 レオ・インパクト"
+          },
+          {
+            "id": "dm25ex4-PR1",
+            "name": "金河刃 ニケ"
+          },
+          {
+            "id": "dm06-071",
+            "name": "鋭刃の使徒グーレ・チェーン"
+          },
+          {
+            "id": "dmc45-009",
+            "name": "雷刃 ブシドー・スピリット"
+          },
+          {
+            "id": "dm10-087",
+            "name": "頭刃怪人グレイブクック"
+          },
+          {
+            "id": "dmc45-008",
+            "name": "風刃 カミカゼ・スピリット"
+          },
+          {
+            "id": "dmart26-003",
+            "name": "鬼丸装備【双剣】vs.鎖刃竜 偽りの希望 鬼丸「終斗」"
+          },
+          {
+            "id": "dmrp22-076",
+            "name": "鬼流院の地版"
+          },
+          {
+            "id": "dm23-045",
+            "name": "魔刃のガーリィペイ"
+          },
+          {
+            "id": "dm24-028",
+            "name": "黄金の三刃"
+          },
+          {
+            "id": "dmc45-017",
+            "name": "龍刃 ヤマト・スピリット"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "backImage": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp22-TR3b.jpg",
+      "backImageEvidence": {
+        "reviewedAt": "2026-12-03T04:51:09.018Z",
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp22-TR3b.jpg",
+        "sha256": "5a72dbc3d01c92d7229d00561a9c60fdf25d0b5efecad5ed685086611fb7dc23",
+        "file": "tmp/duema-target-10000/research/dmrp22-TR3-1.jpg",
+        "allAbilitiesMatched": true,
+        "combinedFaceReference": "https://dm.takaratomy.co.jp/card/detail/?id=dmx06-006",
+        "reason": "三分割の各サイキック・セルの表裏を目視。全体能力・基本情報は公式原版DMX06の合成面で照合。再録HTMLの空欄は原文のまま保存する。"
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T04:51:09.018Z",
+        "sha256": "b8f07d19e69fd62c6deb19fab0f07c94bb95b30a58a27ed35661b641de77feda",
+        "facesMatched": true,
+        "imageSha256": "ec4335316d2fc5763c833ea09aeae0bdd07f5e462ad220470c34b52127c63e39"
+      }
+    },
+    {
+      "id": "dmx25-032",
+      "name": "魂の大番長「四つ牙」",
+      "canonicalId": "dmx06-006",
+      "printId": "dmx25-032",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx25-032",
+      "faces": [
+        {
+          "name": "魂の大番長「四つ牙」",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "W・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）\n自分のターンのはじめに、自分の山札の上から１枚目をマナゾーンに置いてもよい。（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）",
+          "race": "ビーストフォーク/ハンター",
+          "powerText": "6000",
+          "missingFields": []
+        },
+        {
+          "name": "バンカラ大親分 メンチ斬ルゾウ",
+          "typeText": "",
+          "civilizationText": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "cost": null,
+          "costText": "",
+          "abilityText": "T・ブレイカー\nこのクリーチャーが覚醒リンクした時、好きな数のハンター・クリーチャーを、自分の超次元ゾーンまたはマナゾーンからバトルゾーンに出す。",
+          "race": "",
+          "powerText": "17000",
+          "missingFields": [
+            "type",
+            "cost"
+          ]
+        }
+      ],
+      "spec": {
+        "psychic": true,
+        "manaValue": 0,
+        "g1355LinkedFace": {
+          "name": "バンカラ大親分 メンチ斬ルゾウ",
+          "type": "creature",
+          "cost": 24,
+          "civ": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "race": "ビースト・コマンド/ハンター",
+          "power": 17000,
+          "breaker": 3,
+          "g2492PsychicLinkTasks": [
+            {
+              "op": "Select",
+              "zones": [
+                "extra",
+                "mana"
+              ],
+              "n": "all",
+              "deploy": true,
+              "optional": true,
+              "filter": {
+                "creature": true,
+                "race": "ハンター"
+              }
+            }
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx06-006b.jpg"
+        },
+        "breaker": 2,
+        "g174Start": [
+          {
+            "op": "Ramp",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx25-032a.jpg",
+      "imageSha256": "75c3da1f4fcf2beb700f2f3dcb0b1ae2a1505c39a7ae3cec9afb698169483dc0",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx25-032-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "1a5c1b86a7fbc43a4a41faaefad9537b3a04aea80bbbe48f5fca6c1472894af3",
+        "allSearchIds": [
+          "dmx25-032",
+          "dmx06-006"
+        ],
+        "allExactPrints": [
+          "dmx06-006",
+          "dmx25-032"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "backImage": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx25-032b.jpg",
+      "backImageEvidence": {
+        "reviewedAt": "2026-12-03T04:51:09.018Z",
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx25-032b.jpg",
+        "sha256": "1b477f119a75d8da4022b305b245aa1f84b78137240eef7a71de870024e01499",
+        "file": "tmp/duema-target-10000/research/dmx25-032-1.jpg",
+        "allAbilitiesMatched": true,
+        "combinedFaceReference": "https://dm.takaratomy.co.jp/card/detail/?id=dmx06-006",
+        "reason": "三分割の各サイキック・セルの表裏を目視。全体能力・基本情報は公式原版DMX06の合成面で照合。再録HTMLの空欄は原文のまま保存する。"
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T04:51:09.018Z",
+        "sha256": "750fb34f856f69ae9e799cb4667bab1eff9fce172066b91900c4fd6fae60579e",
+        "facesMatched": true,
+        "imageSha256": "75c3da1f4fcf2beb700f2f3dcb0b1ae2a1505c39a7ae3cec9afb698169483dc0"
+      }
+    }
+  ],
+  "rulingVerification": [],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmex14-s06",
+      "dm25ex4-013",
+      "dm25ex4-004"
+    ],
+    "rulingScope": "公式検索で再録5版、全両面画像を照合。各セルの不完全な裏面HTMLは原版の全体能力と印刷されたセル画像で照合し、HTMLを書き換えて一致させない。3枚物理IDを維持。",
+    "resolvedAttempts": "初回テストの既存カードIDの誤り（呪文をハンターとして配置）、任意ランプの0/1選択、厳密小コスト、同パワー相討ち、ギャイアのETB条件、スレイヤーの勝利時能力より後の順番を修正。製品の処理を弱めず、全38件を通過。",
+    "screenedReprints": {
+      "ids": [
+        "dmart10-002",
+        "dmart10-005",
+        "dmart10-006",
+        "dmart26-002"
+      ],
+      "reason": "別名行を持つコラボカードは公式総合ルール202.1の同名扱いを確認する必要があり、新規の種類数には加算しない。既存IDを維持する絵柄対応として別途照合する。",
+      "source": "https://dm.takaratomy.co.jp/rule/rulechange/316646/"
+    }
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-03T04:51:09.018Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmx06-v01": 4,
+      "dmx06-006": 4,
+      "dmx06-011": 4,
+      "dmrp22-TR3": 4,
+      "dmx25-032": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

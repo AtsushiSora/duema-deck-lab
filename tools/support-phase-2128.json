@@ -1,0 +1,749 @@
+{
+  "phase": 2128,
+  "checkedAt": "2026-11-29T21:59:43.838Z",
+  "baseline": "ea80eb6aeb1d4af4d6c8112f0213cd1a6c2c1d40",
+  "baseCount": 10561,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/44111/"
+  ],
+  "cards": [
+    {
+      "id": "dm10-021",
+      "name": "転生プログラム",
+      "canonicalId": "dm10-021",
+      "printId": "dm10-021",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm10-021",
+      "faces": [
+        {
+          "name": "転生プログラム",
+          "typeText": "呪文",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "S・トリガー\nクリーチャーを１体選び、破壊する。そうした場合、そのクリーチャーの持ち主は、自分自身の山札の上から進化クリーチャーでないクリーチャーが出るまでカードを表向きにする。そのプレイヤーは、出たクリーチャーをバトルゾーンに出し、表向きにしたそれ以外のカードを持ち主の墓地に置く。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "anyOwner": true,
+            "to": "grave",
+            "filter": {
+              "creature": true
+            },
+            "g1827OwnerAfter": [
+              {
+                "op": "LookDeploy530",
+                "g201Search": true,
+                "public": true,
+                "g1660PublicReveal": true,
+                "g1603UntilFilter": {
+                  "creature": true,
+                  "nonEvolution": true
+                },
+                "filter": {
+                  "creature": true,
+                  "nonEvolution": true
+                },
+                "limit": 1,
+                "g749Required": true,
+                "rest": "grave"
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm10-021.jpg",
+      "imageSha256": "f2f14ef3889abe3b8b9e438a2421afa13e9b3247a4adc2ede5cbb6df1abbd57c",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm10-021-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm10-021",
+          "dmc42-023",
+          "dmc55-034",
+          "dmx16-033",
+          "dmc44-024",
+          "dmx22b-137"
+        ],
+        "allSearchIds": [
+          "dmc42-023",
+          "dmc55-034",
+          "dmx16-033",
+          "dmc44-024",
+          "dm10-021",
+          "dmx22b-137"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T21:59:43.838Z",
+        "sha256": "f68043548aac97e9a99ee0767508dcb56e95b10866e2d28eeb98e4d2eb0cecd4",
+        "facesMatched": true,
+        "imageSha256": "f2f14ef3889abe3b8b9e438a2421afa13e9b3247a4adc2ede5cbb6df1abbd57c"
+      }
+    },
+    {
+      "id": "dm24-037",
+      "name": "猛菌霊樹レインバレル",
+      "canonicalId": "dm24-037",
+      "printId": "dm24-037",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-037",
+      "faces": [
+        {
+          "name": "猛菌霊樹レインバレル",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/自然",
+          "civilizations": [
+            "水",
+            "自然"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーがバトルする時、自分の山札の上から２枚を表向きにする。そのターン、このクリーチャーのパワーは、表向きにしたカードの中の多色カード１枚につき、+4000される。その後、表向きにしたカードを好きな順序で自分の山札の上に戻す。",
+          "race": "サイバー・ウイルス/ミステリー・トーテム",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g1305BattleTasks": [
+          {
+            "op": "Rainbarrel2128"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24-037.jpg",
+      "imageSha256": "709f008db8b15640d1dbef6f46c173ba574f7a5e18f56f4d7b2f1d38470e160e",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24-037-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm24-037",
+          "dm24-037CC"
+        ],
+        "allSearchIds": [
+          "dm24-037",
+          "dm24-037CC"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T21:59:43.838Z",
+        "sha256": "c9704b0feb6e65131eaa031408e9a218be0c27efa8cb1f623b4b446ee719a9db",
+        "facesMatched": true,
+        "imageSha256": "709f008db8b15640d1dbef6f46c173ba574f7a5e18f56f4d7b2f1d38470e160e"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmc42-023",
+      "name": "転生プログラム",
+      "canonicalId": "dm10-021",
+      "printId": "dmc42-023",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc42-023",
+      "faces": [
+        {
+          "name": "転生プログラム",
+          "typeText": "呪文",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "S・トリガー\nクリーチャーを１体破壊する。そうした場合、そのクリーチャーの持ち主は、自分自身の山札の上から進化以外のクリーチャーが出るまでカードを表向きにする。そのプレイヤーは、出たクリーチャーをバトルゾーンに出し、表向きにしたそれ以外のカードを持ち主の墓地に置く。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "anyOwner": true,
+            "to": "grave",
+            "filter": {
+              "creature": true
+            },
+            "g1827OwnerAfter": [
+              {
+                "op": "LookDeploy530",
+                "g201Search": true,
+                "public": true,
+                "g1660PublicReveal": true,
+                "g1603UntilFilter": {
+                  "creature": true,
+                  "nonEvolution": true
+                },
+                "filter": {
+                  "creature": true,
+                  "nonEvolution": true
+                },
+                "limit": 1,
+                "g749Required": true,
+                "rest": "grave"
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmc42-023.jpg",
+      "imageSha256": "47e5b9eee586e4727924a08c4a97d555363471386ac728537fc3da20a21b375e",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmc42-023-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm10-021",
+          "dmc42-023",
+          "dmc55-034",
+          "dmx16-033",
+          "dmc44-024",
+          "dmx22b-137"
+        ],
+        "allSearchIds": [
+          "dmc42-023",
+          "dmc55-034",
+          "dmx16-033",
+          "dmc44-024",
+          "dm10-021",
+          "dmx22b-137"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T21:59:43.838Z",
+        "sha256": "e20cbf5409bfa2583cea19d7952929643bd17856aa486a18081a9dfbaf4f6605",
+        "facesMatched": true,
+        "imageSha256": "47e5b9eee586e4727924a08c4a97d555363471386ac728537fc3da20a21b375e"
+      }
+    },
+    {
+      "id": "dmc55-034",
+      "name": "転生プログラム",
+      "canonicalId": "dm10-021",
+      "printId": "dmc55-034",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc55-034",
+      "faces": [
+        {
+          "name": "転生プログラム",
+          "typeText": "呪文",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "S・トリガー\nクリーチャーを１体選び、破壊する。そうした場合、そのクリーチャーの持ち主は、自身の山札の上から進化ではないクリーチャーが出るまでカードを表向きにする。\nそのプレイヤーは、出たクリーチャーをバトルゾーンに出し、表向きにしたそれ以外のカードを持ち主の墓地に置く。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "anyOwner": true,
+            "to": "grave",
+            "filter": {
+              "creature": true
+            },
+            "g1827OwnerAfter": [
+              {
+                "op": "LookDeploy530",
+                "g201Search": true,
+                "public": true,
+                "g1660PublicReveal": true,
+                "g1603UntilFilter": {
+                  "creature": true,
+                  "nonEvolution": true
+                },
+                "filter": {
+                  "creature": true,
+                  "nonEvolution": true
+                },
+                "limit": 1,
+                "g749Required": true,
+                "rest": "grave"
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmc55-034.jpg",
+      "imageSha256": "54b0225f6b057c58bbc2ce786d37bcf4c7a4ca98df0ed224b3805bbf58b60d43",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmc55-034-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm10-021",
+          "dmc42-023",
+          "dmc55-034",
+          "dmx16-033",
+          "dmc44-024",
+          "dmx22b-137"
+        ],
+        "allSearchIds": [
+          "dmc42-023",
+          "dmc55-034",
+          "dmx16-033",
+          "dmc44-024",
+          "dm10-021",
+          "dmx22b-137"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T21:59:43.838Z",
+        "sha256": "93031b7c0dd45a87530f17dce4c527a77968cf3f94e8e933a5af5e379a3bbd92",
+        "facesMatched": true,
+        "imageSha256": "54b0225f6b057c58bbc2ce786d37bcf4c7a4ca98df0ed224b3805bbf58b60d43"
+      }
+    },
+    {
+      "id": "dmx16-033",
+      "name": "転生プログラム",
+      "canonicalId": "dm10-021",
+      "printId": "dmx16-033",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx16-033",
+      "faces": [
+        {
+          "name": "転生プログラム",
+          "typeText": "呪文",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "S・トリガーS・トリガー\nクリーチャーを１体破壊する。そうした場合、そのクリーチャーの持ち主は、自身の山札の上から進化ではないクリーチャーが出るまでカードをすべてのプレイヤーに見せる。そのプレイヤーは、出たクリーチャーをバトルゾーンに出し、表向きにしたそれ以外のカードを持ち主の墓地に置く。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "anyOwner": true,
+            "to": "grave",
+            "filter": {
+              "creature": true
+            },
+            "g1827OwnerAfter": [
+              {
+                "op": "LookDeploy530",
+                "g201Search": true,
+                "public": true,
+                "g1660PublicReveal": true,
+                "g1603UntilFilter": {
+                  "creature": true,
+                  "nonEvolution": true
+                },
+                "filter": {
+                  "creature": true,
+                  "nonEvolution": true
+                },
+                "limit": 1,
+                "g749Required": true,
+                "rest": "grave"
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx16-033.jpg",
+      "imageSha256": "989dda62e2ff402f3ff74bc532887e19c4913e102eab105296c6b99b83550dc2",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx16-033-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm10-021",
+          "dmc42-023",
+          "dmc55-034",
+          "dmx16-033",
+          "dmc44-024",
+          "dmx22b-137"
+        ],
+        "allSearchIds": [
+          "dmc42-023",
+          "dmc55-034",
+          "dmx16-033",
+          "dmc44-024",
+          "dm10-021",
+          "dmx22b-137"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T21:59:43.838Z",
+        "sha256": "5e4217b7f64e41ed4ddec05f3d205ec65eebde1b27a3508e26cda98af97d12c8",
+        "facesMatched": true,
+        "imageSha256": "989dda62e2ff402f3ff74bc532887e19c4913e102eab105296c6b99b83550dc2"
+      }
+    },
+    {
+      "id": "dmc44-024",
+      "name": "転生プログラム",
+      "canonicalId": "dm10-021",
+      "printId": "dmc44-024",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc44-024",
+      "faces": [
+        {
+          "name": "転生プログラム",
+          "typeText": "呪文",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "S・トリガー\nクリーチャーを１体破壊する。そうした場合、そのクリーチャーの持ち主は、自分自身の山札の上から進化以外のクリーチャーが出るまでカードを表向きにする。そのプレイヤーは、出たクリーチャーをバトルゾーンに出し、表向きにしたそれ以外のカードを持ち主の墓地に置く。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "anyOwner": true,
+            "to": "grave",
+            "filter": {
+              "creature": true
+            },
+            "g1827OwnerAfter": [
+              {
+                "op": "LookDeploy530",
+                "g201Search": true,
+                "public": true,
+                "g1660PublicReveal": true,
+                "g1603UntilFilter": {
+                  "creature": true,
+                  "nonEvolution": true
+                },
+                "filter": {
+                  "creature": true,
+                  "nonEvolution": true
+                },
+                "limit": 1,
+                "g749Required": true,
+                "rest": "grave"
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmc44-024.jpg",
+      "imageSha256": "0d116042d33d44a669461682df255801c4c8b6b378ced2f010147535289853d7",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmc44-024-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm10-021",
+          "dmc42-023",
+          "dmc55-034",
+          "dmx16-033",
+          "dmc44-024",
+          "dmx22b-137"
+        ],
+        "allSearchIds": [
+          "dmc42-023",
+          "dmc55-034",
+          "dmx16-033",
+          "dmc44-024",
+          "dm10-021",
+          "dmx22b-137"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T21:59:43.838Z",
+        "sha256": "43ae142ff3fbf6aa01dfc1fd48c02534f3d2217f17fc882293ac2a47f42188cb",
+        "facesMatched": true,
+        "imageSha256": "0d116042d33d44a669461682df255801c4c8b6b378ced2f010147535289853d7"
+      }
+    },
+    {
+      "id": "dmx22b-137",
+      "name": "転生プログラム",
+      "canonicalId": "dm10-021",
+      "printId": "dmx22b-137",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx22b-137",
+      "faces": [
+        {
+          "name": "転生プログラム",
+          "typeText": "呪文",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\nクリーチャーを１体、破壊する。そうしたら、そのクリーチャーの持ち主は、進化ではないクリーチャーが出るまで自身の山札の上から表向きにする。そのプレイヤーは、出たクリーチャーをバトルゾーンに出し、表向きにしたそれ以外のカードを墓地に置く。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "anyOwner": true,
+            "to": "grave",
+            "filter": {
+              "creature": true
+            },
+            "g1827OwnerAfter": [
+              {
+                "op": "LookDeploy530",
+                "g201Search": true,
+                "public": true,
+                "g1660PublicReveal": true,
+                "g1603UntilFilter": {
+                  "creature": true,
+                  "nonEvolution": true
+                },
+                "filter": {
+                  "creature": true,
+                  "nonEvolution": true
+                },
+                "limit": 1,
+                "g749Required": true,
+                "rest": "grave"
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx22b-137.jpg",
+      "imageSha256": "c5d49caf0c58c34124b3da3d83d6997d36452a2195c701f98b98fe0428f6ebf2",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx22b-137-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm10-021",
+          "dmc42-023",
+          "dmc55-034",
+          "dmx16-033",
+          "dmc44-024",
+          "dmx22b-137"
+        ],
+        "allSearchIds": [
+          "dmc42-023",
+          "dmc55-034",
+          "dmx16-033",
+          "dmc44-024",
+          "dm10-021",
+          "dmx22b-137"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T21:59:43.838Z",
+        "sha256": "c62f7908299c69673c5f827b0cacafbe39b1753327b5d1551a2ce5484664eda3",
+        "facesMatched": true,
+        "imageSha256": "c5d49caf0c58c34124b3da3d83d6997d36452a2195c701f98b98fe0428f6ebf2"
+      }
+    },
+    {
+      "id": "dm24-037CC",
+      "name": "猛菌霊樹レインバレル",
+      "canonicalId": "dm24-037",
+      "printId": "dm24-037CC",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-037CC",
+      "faces": [
+        {
+          "name": "猛菌霊樹レインバレル",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/自然",
+          "civilizations": [
+            "水",
+            "自然"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーがバトルする時、自分の山札の上から２枚を表向きにする。そのターン、このクリーチャーのパワーは、表向きにしたカードの中の多色カード１枚につき、+4000される。その後、表向きにしたカードを好きな順序で自分の山札の上に戻す。",
+          "race": "サイバー・ウイルス/ミステリー・トーテム",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g1305BattleTasks": [
+          {
+            "op": "Rainbarrel2128"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24-037CC.jpg",
+      "imageSha256": "814cd334981208fbf47270e14acce5c3320bdb97c72daf9a34c0de5cd9638d82",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24-037CC-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm24-037",
+          "dm24-037CC"
+        ],
+        "allSearchIds": [
+          "dm24-037",
+          "dm24-037CC"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T21:59:43.838Z",
+        "sha256": "e1e2ddc05a8efa1d1d3b63995daa36f3946c577527bee337e97bbbde25a6636e",
+        "facesMatched": true,
+        "imageSha256": "814cd334981208fbf47270e14acce5c3320bdb97c72daf9a34c0de5cd9638d82"
+      }
+    }
+  ],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44111/",
+      "sha256": "ce3e3205f304f02adfe5dbcfaac46847a0e3537092b74d42633fd2bd8fd86010",
+      "checkedAt": "2026-11-29T21:59:43.838Z",
+      "reproduced": true,
+      "tests": "tests/standard2128-effects.test.mjs",
+      "reproduction": "QA44111 literal actual Miracle&Mystery Door dm26-049 reveals actual Genmu dmrp15-km1; deploy then every remaining revealed card still goes bottom. Actual Tensei analog destroys target, reveals past actual Crystal Blader to Genmu, deploys Genmu and still sends previous revealed spells/evolution to grave. Both seats; in-progress spell body continues.",
+      "result": "QA44111 literal actual Miracle&Mystery Door dm26-049 reveals actual Genmu dmrp15-km1; deploy then every remaining revealed card still goes bottom. Actual Tensei analog destroys target, reveals past actual Crystal Blader to Genmu, deploys Genmu and still sends previous revealed spells/evolution to grave. Both seats; in-progress spell body continues."
+    }
+  ],
+  "held": [],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-29T21:59:43.838Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm10-021": 0,
+      "dm24-037": 4,
+      "dmc42-023": 0,
+      "dmc55-034": 0,
+      "dmx16-033": 0,
+      "dmc44-024": 0,
+      "dmx22b-137": 0,
+      "dm24-037CC": 4
+    }
+  },
+  "additionalValidation": [
+    {
+      "name": "focused-2128-final2",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2128-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.865,
+      "log": "tmp/duema-target-10000/focused-2128-final2.log",
+      "logSha256": "33ccb4e4b20bb53d79b1bbf30e5b8e9cff6e116fdac2428297a5e734008a192a"
+    }
+  ],
+  "generalRulesEvidence": {
+    "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+    "sha256": "5e48112937d947d3302603361920c18969c4a276b6d9701a0c41d294804d79b3",
+    "rules": [
+      "106.2b",
+      "810.3"
+    ],
+    "application": "A revealed library card is referenced as a card, not a battle creature or executed face. Rainbarrel counts one physical multicolor twin once, including distinct monochrome civilizations on its two faces. This application is inferred from the general civilization/card rules; tests use actual registered Yell twin."
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dm10-021",
+      "searchSha256": "10624f09c20d32e69f7c43f37b8979055a495ca1ef89dba8be70caefa08b817e",
+      "totalResults": 6,
+      "allSearchIds": [
+        "dmc42-023",
+        "dmc55-034",
+        "dmx16-033",
+        "dmc44-024",
+        "dm10-021",
+        "dmx22b-137"
+      ],
+      "exactPrints": [
+        "dm10-021",
+        "dmc42-023",
+        "dmc55-034",
+        "dmx16-033",
+        "dmc44-024",
+        "dmx22b-137"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dm24-037",
+      "searchSha256": "c6b5fba53ae6ad44ae9ffe2362b6d9af869d3364695a0bb8826a09e29688b11f",
+      "totalResults": 2,
+      "allSearchIds": [
+        "dm24-037",
+        "dm24-037CC"
+      ],
+      "exactPrints": [
+        "dm24-037",
+        "dm24-037CC"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Two complete unique names, all8 original/reprint images viewed. Tensei uses existing any-owner Target + captured actual cardOwner and native public-until-nonEvolution deployment, remainder grave, mandatory put. Destroy attempt continues despite EXlife replacement, existing Genmu ignores entire unstarted spell but a Genmu deployed during resolution cannot erase remainder. Actual shield-trigger zero mana, QQX no reveal, nohit all-to-grave/deckout, wrong creature-controller/owner. Rainbarrel native before-battle tasks plus one new public2-count physical multicolor cards, snapshot4000 each then native top ordering; applies in actual attacks/defense/effect fights, source power remains until end, ignored/QQX checks. Both seats AES and encrypted service public inspection; no hidden deck-tail leak. Corrected earlier2127 multi-layer fixture to actual evolution Crystal Blader instead of mistakenly identified Zeno Mantis; same physical-stack behavior passes. Existing IDs, schema1, older pending unchanged. No publication.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/44111/",
+        "reproduction": "QA44111 literal actual Miracle&Mystery Door dm26-049 reveals actual Genmu dmrp15-km1; deploy then every remaining revealed card still goes bottom. Actual Tensei analog destroys target, reveals past actual Crystal Blader to Genmu, deploys Genmu and still sends previous revealed spells/evolution to grave. Both seats; in-progress spell body continues."
+      }
+    ],
+    "held": [],
+    "nextCandidates": [
+      "dm07-s05",
+      "dm06-s06",
+      "dm13-034"
+    ],
+    "resolvedAttempts": "Initial failures were fixtures: dm02-005 is non-evolution Zeno Mantis, not Crystal Lancer; replaced with actual Crystal Blader dm10-017. Explicit noBlock advanced battle-start choice. Service public event whitelist intentionally excludes generic reveal logs, so assert actual public inspectedCards during decision and hidden deck-tail omission instead. Final27 focused pass plus2 added encrypted Rainbarrel passes; no runtime failure remained."
+  }
+}

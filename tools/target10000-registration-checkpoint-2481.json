@@ -1,0 +1,224 @@
+{
+  "phase": 2481,
+  "checkedAt": "2026-12-03T02:27:30.207Z",
+  "baseline": "ce84af7eee150d0c9614117fd65bea81d1c17268",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add494",
+  "target": 11849,
+  "before": 11457,
+  "currentNames": 11458,
+  "remainingNames": 391,
+  "added": [
+    {
+      "id": "dmx22b-136",
+      "name": "レアリティ・レジスタンス"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2481,
+    "baseline": "ce84af7eee150d0c9614117fd65bea81d1c17268",
+    "originalDefinitionsUnchanged": 11457,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11458,
+    "uniqueIds": 11458,
+    "added": 1,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11854,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "verifiedMalformedNameAliasesCorrected": 0,
+    "verifiedPrintNameAliasesCorrected": 0,
+    "canonicalNameCountDelta": 0,
+    "existingImageUrlsUnchanged": 11457,
+    "existingImageReferenceRowsUnchanged": 15393,
+    "officialPrintsReviewed": 1,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2481": {
+      "name": "official-2481",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2481.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.822,
+      "log": "tmp/duema-target-10000/official-2481.log",
+      "passed": 0,
+      "logSha256": "ef488ac54abcff64a20d79814e24d8c67c04b65cab6b219897fb01f56c72c640"
+    },
+    "focused-2481-verified": {
+      "name": "focused-2481-verified",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2481-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 14.499,
+      "log": "tmp/duema-target-10000/focused-2481-verified.log",
+      "passed": 49,
+      "logSha256": "9ea2704b0699d8257c1fc045d260a630536b9c8c80ce0ef204483be18b81d6c7"
+    },
+    "related-2481": {
+      "name": "related-2481",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=CPU|forty|ranking|^No01",
+        "tests/card-printings.test.mjs",
+        "tests/standard1802-effects.test.mjs",
+        "tests/standard1805-effects.test.mjs",
+        "tests/standard2033-effects.test.mjs",
+        "tests/standard2174-effects.test.mjs",
+        "tests/standard1357-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 17.571,
+      "log": "tmp/duema-target-10000/related-2481.log",
+      "passed": 231,
+      "logSha256": "403ad8ebeb15f14495fa1875eda6e25a0385e33b68ec3b628b01bda17751fed0"
+    },
+    "check-2481": {
+      "name": "check-2481",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 21.381,
+      "log": "tmp/duema-target-10000/check-2481.log",
+      "passed": 0,
+      "logSha256": "855050c57b6b693a23b85109929d91672f5a74721fc77ff1d3f6b7489f9be599"
+    },
+    "audit-2481": {
+      "name": "audit-2481",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.37,
+      "log": "tmp/duema-target-10000/audit-2481.log",
+      "passed": 0,
+      "logSha256": "96f8a1e82d89c4b6a633815251f9ea69b0d6d2377ba9fc85269c0f2aeba00fd4"
+    },
+    "invariants-2481": {
+      "name": "invariants-2481",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2481"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.79,
+      "log": "tmp/duema-target-10000/invariants-2481.log",
+      "passed": 0,
+      "logSha256": "893053ea887ec47f28cbeab057113429d723ebd4e6bcf8fb5d544fcd475adc2e"
+    }
+  },
+  "totalTestsPassed": 280,
+  "manifest": "tools/support-phase-2481.json",
+  "supported": 11458,
+  "pending": 389,
+  "engineVersion": "0.603.6",
+  "held": [
+    {
+      "id": "dmex08-308",
+      "name": "スパイク・スピーゲル",
+      "reason": "Official SR physical printing data now acquired. Full registration still requires self-only all-zone shuffle separate from Forever whole-grave shuffle and non-own-hand entry draw/battle-only bonus; not partially counted."
+    },
+    {
+      "id": "dmex03-023",
+      "name": "松本大大大先生",
+      "reason": "Correct dedicated illustrator275 printing data acquired. Full support requires physical execution UID/artId in all paid summon paths and optional stacked reduction with min1; no canonical-name or mandatory generic approximation."
+    }
+  ],
+  "nextCandidates": [
+    "dmex08-308",
+    "dmex03-023",
+    "dm22rp2-007"
+  ],
+  "verificationScope": "Official actual printing SR/VR membership used with validated existing artId or old-save cardId fallback. All both-player physical cards in battle (including evolution sources, linked components, gear/fields) and mana, face-down/sealed exclusions, no targeting selection, actual ownership, snapshot protection/replacements, no destruction, native simultaneous move and triggers, pure mana-only case, restore/communication and unchanged original IDs/schema.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2481-initial",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2481-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.43,
+      "log": "tmp/duema-target-10000/focused-2481-initial.log",
+      "reason": "Initial SR search mapping treated case-sensitive IDs as different and missed an unindexed foil SR. Corrected using full unfiltered24135-print index, normalized lookup only, and four directly reviewed official unlisted editions. Initial fixtures used a nonevolution top while expecting reconstruction and attempted an EXLife action after mandatory replacement had already completed. Corrected to actual Beastfolk evolution and observed native mandatory EXLife completion. No weakened expected rarity. Added linked-God scope checks exposed wrong all-return expectation; official QA40397 requires owner choice of one card. Added narrow global-card-return mode and applied it to actual TechGo, whose unchanged pre-fix branch reproduced4 failures; new tests choose either side at both seats. No change to explicit multi-card selection movement."
+    },
+    {
+      "name": "focused-2481-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2481-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 5.799,
+      "log": "tmp/duema-target-10000/focused-2481-final.log",
+      "reason": "Initial SR search mapping treated case-sensitive IDs as different and missed an unindexed foil SR. Corrected using full unfiltered24135-print index, normalized lookup only, and four directly reviewed official unlisted editions. Initial fixtures used a nonevolution top while expecting reconstruction and attempted an EXLife action after mandatory replacement had already completed. Corrected to actual Beastfolk evolution and observed native mandatory EXLife completion. No weakened expected rarity. Added linked-God scope checks exposed wrong all-return expectation; official QA40397 requires owner choice of one card. Added narrow global-card-return mode and applied it to actual TechGo, whose unchanged pre-fix branch reproduced4 failures; new tests choose either side at both seats. No change to explicit multi-card selection movement."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Current11458 (+103 since11355), literal11849 gap391; known pending389 plus2 genuine names outside catalogue required. Phase2481 Rarity Resistance dmx22b-136 complete, with official premium-ban limit0 retained. Focused49+related231=280 PASS; official/check/audit/invariants PASS. Shared physical metadata: official SR3443/VR2208 searches, full all-print index24135/483 pages, complete14637 runtime default/art rows,4 unlisted editions visually verified (OR/VIC/VIC/SR); normalized lookup only and new ongoing npm check coverage, saved IDs/artId/schema unchanged. Effective SR metadata3444. Actual physical rarity, both-side battlefield/mana simultaneous returns, old-save canonical fallback, no targeting, hidden/sealed exclusions, evolution sources, linked-God owner choice, field/weapon, copied characteristics, foreign owners, mana lock snapshot and EXLife verified. Exact official QA40397 TechGo/Extreme Aku+Zen failed4 pre-fix cases on unchanged legacy branch; fixed global-card-return flag now verifies both seats and both God choices; explicit multi-card-selection path unchanged. Spike full native self-only all-zone shuffle and non-own-hand draw/battle bonus still needed; Matsumoto needs physical executionUID and optional stacked min1 reduction. New metadata makes these next complete candidates possible, no partial count. Monji ruby mismatch hold and Gacha/Vulcan/other holds remain. Legacy registered21/full/long/No01 items unchanged; no full npm test or unchanged long group rerun. No push/Pages/Netlify; automation PAUSED.",
+  "registeredCardVerificationResolved": [
+    {
+      "id": "dmr23-024",
+      "name": "テック団の波壊Go！",
+      "phase": 2174,
+      "resolvedInPhase": 2481,
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40397/",
+      "status": "verified",
+      "tests": "tests/standard2481-effects.test.mjs",
+      "before": "qa40397-2481-before-fix:4/4 fail, direct current-tree execution of unchanged legacy all-card return branch",
+      "after": "Owner chooses one departing linked God and other remains; both seats/both choices. Original definition/IDs unchanged."
+    }
+  ],
+  "physicalMetadata": {
+    "standardAndSelectedPrintingRows": 14637,
+    "allOfficialIndexPrints": 24135,
+    "allIndexPages": 483,
+    "filteredSR": 3443,
+    "runtimeSRIncludingUnlisted": 3444,
+    "filteredVR": 2208,
+    "unlistedDirectEditions": 4,
+    "caseNormalizedLookupOnly": true,
+    "savedIDsPreserved": true,
+    "coverageCheck": "tools/check-physical-print-metadata2481.mjs"
+  },
+  "localCommit": "07f35bd34dbf37304dc26e0033655d358c1aae78",
+  "verifiedCodeCommit": "07f35bd34dbf37304dc26e0033655d358c1aae78"
+}

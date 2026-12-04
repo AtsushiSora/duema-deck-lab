@@ -1,0 +1,179 @@
+{
+  "phase": 2244,
+  "checkedAt": "2026-12-01T01:42:41.419Z",
+  "baseline": "cc6b6471e6017d52169275bdb2d8be8712c2380d",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add500",
+  "target": 11355,
+  "before": 10925,
+  "currentNames": 10926,
+  "remainingNames": 429,
+  "added": [
+    {
+      "id": "dmex18-033",
+      "name": "砕界の左手 スミス"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2244,
+    "baseline": "cc6b6471e6017d52169275bdb2d8be8712c2380d",
+    "originalDefinitionsUnchanged": 10925,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10926,
+    "uniqueIds": 10926,
+    "added": 1,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10925,
+    "existingImageReferenceRowsUnchanged": 14358,
+    "officialPrintsReviewed": 1,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2244": {
+      "name": "official-2244",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2244.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.508,
+      "log": "tmp/duema-target-10000/official-2244.log",
+      "passed": 0,
+      "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+    },
+    "focused-2244-all": {
+      "name": "focused-2244-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2244-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.957,
+      "log": "tmp/duema-target-10000/focused-2244-all.log",
+      "passed": 25,
+      "logSha256": "42aefc0f61bd6e0bcdecd8e622c7d91202e54da4e185132fccd4bdd3db72cb0b"
+    },
+    "related-2244": {
+      "name": "related-2244",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "--test-name-pattern=FIRSTFIELD|Alchemist waits for QQQX",
+        "tests/standard2123-effects.test.mjs",
+        "tests/standard1670-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.912,
+      "log": "tmp/duema-target-10000/related-2244.log",
+      "passed": 24,
+      "logSha256": "37b7d3e6b1f9b59be42522065dcb53889ea74f3d592195db266db466ec106ac8"
+    },
+    "check-2244": {
+      "name": "check-2244",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 20.785,
+      "log": "tmp/duema-target-10000/check-2244.log",
+      "passed": 0,
+      "logSha256": "2b866efa4713848bdd51afbdddfbeabd13bb0af82e5749b1c4a3c72cfdc670e4"
+    },
+    "audit-2244": {
+      "name": "audit-2244",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.667,
+      "log": "tmp/duema-target-10000/audit-2244.log",
+      "passed": 0,
+      "logSha256": "23360aa57caa8abfcaa22a62860fd68d2540b4c8233faddf4404b7b85d4e286e"
+    },
+    "invariants-2244": {
+      "name": "invariants-2244",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2244"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.295,
+      "log": "tmp/duema-target-10000/invariants-2244.log",
+      "passed": 0,
+      "logSha256": "f41abcb4c97f7096e1b61071fdffa9ff2b0d98a2a83d8c653292c4df60daef05"
+    }
+  },
+  "totalTestsPassed": 49,
+  "manifest": "tools/support-phase-2244.json",
+  "supported": 10926,
+  "pending": 923,
+  "engineVersion": "0.602.768",
+  "held": [],
+  "nextCandidates": [
+    "Further complete native families",
+    "Resolve static one versus conditional static two only with authoritative ruling"
+  ],
+  "verificationScope": "Optional initial hand Smith on first own start only for the second player. Physical self to extra must succeed, then all remaining hand shuffled into deck and five blind top cards added to hand, not drawn. Preserve per-card zone serial so a second declared Smith returned and re-added cannot resolve. Normal first draw follows; native QQ insertion, hand restrictions, privacy, game opening, and room continuation are tested.",
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    }
+  ],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+  "verifiedCodeCommit": "6ece6b46fa05daa051032127a81ebbc22ea5749c"
+}

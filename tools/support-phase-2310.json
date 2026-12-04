@@ -1,0 +1,1043 @@
+{
+  "phase": 2310,
+  "baseline": "3ba20770a5936f451337955072becadfd585f6fa",
+  "checkedAt": "2026-12-01T13:41:00.206Z",
+  "baseCount": 11079,
+  "target": 11355,
+  "description": "Complete IzanamiTerrace hand/mana evolution, AMeijin dynamic hand combat lock and BalsKaiser Hunter attack mill",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/46521/",
+    "https://dm.takaratomy.co.jp/rule/qa/43937/",
+    "https://dm.takaratomy.co.jp/rule/qa/43770/",
+    "https://dm.takaratomy.co.jp/rule/qa/43771/",
+    "https://dm.takaratomy.co.jp/rule/qa/43772/",
+    "https://dm.takaratomy.co.jp/rule/qa/43773/"
+  ],
+  "cards": [
+    {
+      "id": "dmbd18-004",
+      "name": "蒼狼の王妃 イザナミテラス",
+      "canonicalId": "dmbd18-004",
+      "printId": "dmbd18-004",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd18-004",
+      "faces": [
+        {
+          "name": "蒼狼の王妃 イザナミテラス",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/自然",
+          "civilizations": [
+            "水",
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "このクリーチャーが出た時、次のうちいずれか１つを選ぶ。\n▶相手のパワー3000以下のクリーチャーをすべて持ち主のマナゾーンに置く。\n▶自分の山札の上から１枚目を見て、手札に加えるかマナゾーンに置く。その後、このクリーチャーから進化できる、自分のマナゾーンにあるカードの枚数以下のコストを持つクリーチャーを１体、自分の手札またはマナゾーンから選び、このクリーチャーの上に置く。",
+          "race": "サムライ/オリジン/ポセイディア・ドラゴン",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "modes": [
+              {
+                "label": "相手のパワー3000以下をすべてマナへ",
+                "defs": [
+                  {
+                    "op": "Sweep",
+                    "to": "mana",
+                    "toOwnerMana": true,
+                    "filter": {
+                      "creature": true,
+                      "maxPower": 3000,
+                      "g199Power": true
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "山札の上を手札かマナへ、その後この上に進化",
+                "defs": [
+                  {
+                    "op": "Look",
+                    "n": 1,
+                    "stages": [
+                      {
+                        "n": 1,
+                        "g467Destinations": [
+                          "hand",
+                          "mana"
+                        ]
+                      }
+                    ],
+                    "rest": "bottom"
+                  },
+                  {
+                    "op": "IzanamiEvolution2310"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd18-004.jpg",
+      "imageSha256": "54f4a327a1214f85099040f5e5546698db4b8ba9ae39974aee56bac7c78cfeaf",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmbd18-004-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "a218b9c133fe10b52a2d9e033459e4ab28dd2b68837fcbc5fa19d383de037979",
+        "allSearchIds": [
+          "dm22ex1-067",
+          "dm24ex2-057",
+          "dmbd18-be03",
+          "dmbd18-004"
+        ],
+        "allExactPrints": [
+          "dmbd18-004",
+          "dm22ex1-067",
+          "dm24ex2-057",
+          "dmbd18-be03"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T13:41:00.206Z",
+        "sha256": "c64d17836d487014b18f32496ec3e4d70522862f8b6b1e173cbee6621b1da1c8",
+        "facesMatched": true,
+        "imageSha256": "54f4a327a1214f85099040f5e5546698db4b8ba9ae39974aee56bac7c78cfeaf"
+      }
+    },
+    {
+      "id": "dm23sd3-001",
+      "name": "芸魔龍王 アメイジン",
+      "canonicalId": "dm23sd3-001",
+      "printId": "dm23sd3-001",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23sd3-001",
+      "faces": [
+        {
+          "name": "芸魔龍王 アメイジン",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/火",
+          "civilizations": [
+            "水",
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "革命チェンジ：コスト５以上のマジック（自分のコスト５以上のマジックが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nW・ブレイカー\nこのクリーチャーが出た時、好きな枚数の呪文を自分の墓地から手札に戻してもよい。次の自分のターンのはじめまで、自分の手札の枚数以下のコストを持つ相手のクリーチャーはすべて、攻撃もブロックもできない。",
+          "race": "マジック・ドラゴン/ゲーム・コマンド",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "rev": {
+          "race": "マジック",
+          "min": 5,
+          "g486Current": true
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": "all",
+            "to": "hand",
+            "optional": true,
+            "filter": {
+              "spell": true
+            }
+          },
+          {
+            "op": "AMeijin2310"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23sd3-001.jpg",
+      "imageSha256": "ee520f22347328015955e7fe2586696254b98b6fc3e7d4c9fb09a0bd7b7846ca",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23sd3-001-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "ff7c4fc9eb5018c5f84d62743a2ad219ca74aa3fb33ac21ace5e04709d07fc1f",
+        "allSearchIds": [
+          "dmrp13-064",
+          "dm24ex3-rp3TR7",
+          "dm24rp3-TR07",
+          "dm23sd3-001"
+        ],
+        "allExactPrints": [
+          "dm23sd3-001",
+          "dm24ex3-rp3TR7",
+          "dm24rp3-TR07"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp13-064",
+            "name": "天鎧機装アメイジンガー"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T13:41:00.206Z",
+        "sha256": "f86e902987be67607393f8e3fa60f040e86a41217759e85194f6f7259f328d60",
+        "facesMatched": true,
+        "imageSha256": "ee520f22347328015955e7fe2586696254b98b6fc3e7d4c9fb09a0bd7b7846ca"
+      }
+    },
+    {
+      "id": "dmr01-008",
+      "name": "熱血ボス！バルス・カイザー",
+      "canonicalId": "dmr01-008",
+      "printId": "dmr01-008",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr01-008",
+      "faces": [
+        {
+          "name": "熱血ボス！バルス・カイザー",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "自分のハンターが攻撃する時、自分の山札の上から１枚目を墓地に置く。そのカードが、攻撃している自分のハンターよりコストが小さい、進化ではないハンター・クリーチャーであれば、バトルゾーンに出してもよい。\nハンティング(バトル中、このクリーチャーのパワーは、バトルゾーンにある自分のハンター１体につき+1000される)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+          "race": "レッド・コマンド・ドラゴン/ハンター",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "g166Hunting": true,
+        "g252AttackWatch": {
+          "who": "self",
+          "filter": {
+            "race": "ハンター"
+          },
+          "g399Attacker": true,
+          "defs": [
+            {
+              "op": "BalsMill2310"
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr01-008.jpg",
+      "imageSha256": "7df91a7304d99ad96f504bb942e04b7b438f99fb85999214d4e09fa7675d9f8b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr01-008-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "e2e132f5bef942753e492b09acb526fff9b96f8e8c248de8caef520c121e3aec",
+        "allSearchIds": [
+          "dmr01-008"
+        ],
+        "allExactPrints": [
+          "dmr01-008"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T13:41:00.206Z",
+        "sha256": "aff9a70fccd04c0541f56ce077afb5ade92cd18747a720cb3d90796110fb3ddc",
+        "facesMatched": true,
+        "imageSha256": "7df91a7304d99ad96f504bb942e04b7b438f99fb85999214d4e09fa7675d9f8b"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm22ex1-067",
+      "name": "蒼狼の王妃 イザナミテラス",
+      "canonicalId": "dmbd18-004",
+      "printId": "dm22ex1-067",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex1-067",
+      "faces": [
+        {
+          "name": "蒼狼の王妃 イザナミテラス",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/自然",
+          "civilizations": [
+            "水",
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "このクリーチャーが出た時、次のうちいずれか１つを選ぶ。\n▶相手のパワー3000以下のクリーチャーをすべて持ち主のマナゾーンに置く。\n▶自分の山札の上から１枚目を見て、手札に加えるかマナゾーンに置く。その後、このクリーチャーから進化できる、自分のマナゾーンにあるカードの枚数以下のコストを持つクリーチャーを１体、自分の手札またはマナゾーンから選び、このクリーチャーの上に置く。",
+          "race": "サムライ/オリジン/ポセイディア・ドラゴン",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "modes": [
+              {
+                "label": "相手のパワー3000以下をすべてマナへ",
+                "defs": [
+                  {
+                    "op": "Sweep",
+                    "to": "mana",
+                    "toOwnerMana": true,
+                    "filter": {
+                      "creature": true,
+                      "maxPower": 3000,
+                      "g199Power": true
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "山札の上を手札かマナへ、その後この上に進化",
+                "defs": [
+                  {
+                    "op": "Look",
+                    "n": 1,
+                    "stages": [
+                      {
+                        "n": 1,
+                        "g467Destinations": [
+                          "hand",
+                          "mana"
+                        ]
+                      }
+                    ],
+                    "rest": "bottom"
+                  },
+                  {
+                    "op": "IzanamiEvolution2310"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm22ex1-067.jpg",
+      "imageSha256": "827016b9e7b45bc910f8e9a12ebbb0d810b99faeae1e5d66963b5b440bdabed9",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm22ex1-067-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "a218b9c133fe10b52a2d9e033459e4ab28dd2b68837fcbc5fa19d383de037979",
+        "allSearchIds": [
+          "dm22ex1-067",
+          "dm24ex2-057",
+          "dmbd18-be03",
+          "dmbd18-004"
+        ],
+        "allExactPrints": [
+          "dmbd18-004",
+          "dm22ex1-067",
+          "dm24ex2-057",
+          "dmbd18-be03"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T13:41:00.206Z",
+        "sha256": "8a06bf0dce144fd8d8d6e46a363a39473e75e15cdb02860fd087523cad4ec110",
+        "facesMatched": true,
+        "imageSha256": "827016b9e7b45bc910f8e9a12ebbb0d810b99faeae1e5d66963b5b440bdabed9"
+      }
+    },
+    {
+      "id": "dm24ex2-057",
+      "name": "蒼狼の王妃 イザナミテラス",
+      "canonicalId": "dmbd18-004",
+      "printId": "dm24ex2-057",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex2-057",
+      "faces": [
+        {
+          "name": "蒼狼の王妃 イザナミテラス",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/自然",
+          "civilizations": [
+            "水",
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "このクリーチャーが出た時、次のうちいずれか１つを選ぶ。\n▶相手のパワー3000以下のクリーチャーをすべて持ち主のマナゾーンに置く。\n▶自分の山札の上から１枚目を見て、手札に加えるかマナゾーンに置く。その後、このクリーチャーから進化できる、自分のマナゾーンにあるカードの枚数以下のコストのクリーチャーを１体、自分の手札またはマナゾーンから選び、このクリーチャーの上に置く。",
+          "race": "サムライ/オリジン/ポセイディア・ドラゴン",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "modes": [
+              {
+                "label": "相手のパワー3000以下をすべてマナへ",
+                "defs": [
+                  {
+                    "op": "Sweep",
+                    "to": "mana",
+                    "toOwnerMana": true,
+                    "filter": {
+                      "creature": true,
+                      "maxPower": 3000,
+                      "g199Power": true
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "山札の上を手札かマナへ、その後この上に進化",
+                "defs": [
+                  {
+                    "op": "Look",
+                    "n": 1,
+                    "stages": [
+                      {
+                        "n": 1,
+                        "g467Destinations": [
+                          "hand",
+                          "mana"
+                        ]
+                      }
+                    ],
+                    "rest": "bottom"
+                  },
+                  {
+                    "op": "IzanamiEvolution2310"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24ex2-057.jpg",
+      "imageSha256": "d02a3daec87b1cef411a3609d67bd3c66693bfb6d369ed6abe9e1b07b4c3e06a",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24ex2-057-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "a218b9c133fe10b52a2d9e033459e4ab28dd2b68837fcbc5fa19d383de037979",
+        "allSearchIds": [
+          "dm22ex1-067",
+          "dm24ex2-057",
+          "dmbd18-be03",
+          "dmbd18-004"
+        ],
+        "allExactPrints": [
+          "dmbd18-004",
+          "dm22ex1-067",
+          "dm24ex2-057",
+          "dmbd18-be03"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T13:41:00.206Z",
+        "sha256": "d697b0faf64a54b4b47e6eff235555abf8b8677431c73ff36d9b048c34967f72",
+        "facesMatched": true,
+        "imageSha256": "d02a3daec87b1cef411a3609d67bd3c66693bfb6d369ed6abe9e1b07b4c3e06a"
+      }
+    },
+    {
+      "id": "dmbd18-be03",
+      "name": "蒼狼の王妃 イザナミテラス",
+      "canonicalId": "dmbd18-004",
+      "printId": "dmbd18-be03",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd18-be03",
+      "faces": [
+        {
+          "name": "蒼狼の王妃 イザナミテラス",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/自然",
+          "civilizations": [
+            "水",
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "このクリーチャーが出た時、次のうちいずれか１つを選ぶ。\n▶相手のパワー3000以下のクリーチャーをすべて持ち主のマナゾーンに置く。\n▶自分の山札の上から１枚目を見て、手札に加えるかマナゾーンに置く。その後、このクリーチャーから進化できる、自分のマナゾーンにあるカードの枚数以下のコストを持つクリーチャーを１体、自分の手札またはマナゾーンから選び、このクリーチャーの上に置く。",
+          "race": "サムライ/オリジン/ポセイディア・ドラゴン",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "modes": [
+              {
+                "label": "相手のパワー3000以下をすべてマナへ",
+                "defs": [
+                  {
+                    "op": "Sweep",
+                    "to": "mana",
+                    "toOwnerMana": true,
+                    "filter": {
+                      "creature": true,
+                      "maxPower": 3000,
+                      "g199Power": true
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "山札の上を手札かマナへ、その後この上に進化",
+                "defs": [
+                  {
+                    "op": "Look",
+                    "n": 1,
+                    "stages": [
+                      {
+                        "n": 1,
+                        "g467Destinations": [
+                          "hand",
+                          "mana"
+                        ]
+                      }
+                    ],
+                    "rest": "bottom"
+                  },
+                  {
+                    "op": "IzanamiEvolution2310"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd18-be03.jpg",
+      "imageSha256": "4073b69e7fab18d6f150ea638d433e19e7869023c875df412364d7c677dace87",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmbd18-be03-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "a218b9c133fe10b52a2d9e033459e4ab28dd2b68837fcbc5fa19d383de037979",
+        "allSearchIds": [
+          "dm22ex1-067",
+          "dm24ex2-057",
+          "dmbd18-be03",
+          "dmbd18-004"
+        ],
+        "allExactPrints": [
+          "dmbd18-004",
+          "dm22ex1-067",
+          "dm24ex2-057",
+          "dmbd18-be03"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T13:41:00.206Z",
+        "sha256": "8a36d8b08bd1cdd171436282bd3422ffcb55b239cc06424f85ebd59eae1b5f4f",
+        "facesMatched": true,
+        "imageSha256": "4073b69e7fab18d6f150ea638d433e19e7869023c875df412364d7c677dace87"
+      }
+    },
+    {
+      "id": "dm24ex3-rp3TR7",
+      "name": "芸魔龍王 アメイジン",
+      "canonicalId": "dm23sd3-001",
+      "printId": "dm24ex3-rp3TR7",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex3-rp3TR7",
+      "faces": [
+        {
+          "name": "芸魔龍王 アメイジン",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/火",
+          "civilizations": [
+            "水",
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "革命チェンジ：コスト５以上のマジック（自分のコスト５以上のマジックが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nW・ブレイカー\nこのクリーチャーが出た時、好きな枚数の呪文を自分の墓地から手札に戻してもよい。次の自分のターンのはじめまで、自分の手札の枚数以下のコストを持つ相手のクリーチャーはすべて、攻撃もブロックもできない。",
+          "race": "マジック・ドラゴン/ゲーム・コマンド",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "rev": {
+          "race": "マジック",
+          "min": 5,
+          "g486Current": true
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": "all",
+            "to": "hand",
+            "optional": true,
+            "filter": {
+              "spell": true
+            }
+          },
+          {
+            "op": "AMeijin2310"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24ex3-rp3TR7.jpg",
+      "imageSha256": "560bd6b046bd80bf1ea04ca756ec002a21911ee1b622ac4dfb679c94d0045f8d",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24ex3-rp3TR7-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "ff7c4fc9eb5018c5f84d62743a2ad219ca74aa3fb33ac21ace5e04709d07fc1f",
+        "allSearchIds": [
+          "dmrp13-064",
+          "dm24ex3-rp3TR7",
+          "dm24rp3-TR07",
+          "dm23sd3-001"
+        ],
+        "allExactPrints": [
+          "dm23sd3-001",
+          "dm24ex3-rp3TR7",
+          "dm24rp3-TR07"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp13-064",
+            "name": "天鎧機装アメイジンガー"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T13:41:00.206Z",
+        "sha256": "280734f2aa43bb0246fa76c26b404246394fcd0824a5bf622e4649f46d576e8e",
+        "facesMatched": true,
+        "imageSha256": "560bd6b046bd80bf1ea04ca756ec002a21911ee1b622ac4dfb679c94d0045f8d"
+      }
+    },
+    {
+      "id": "dm24rp3-TR07",
+      "name": "芸魔龍王 アメイジン",
+      "canonicalId": "dm23sd3-001",
+      "printId": "dm24rp3-TR07",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp3-TR07",
+      "faces": [
+        {
+          "name": "芸魔龍王 アメイジン",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/火",
+          "civilizations": [
+            "水",
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "革命チェンジ：コスト５以上のマジック（自分のコスト５以上のマジックが攻撃する時、そのクリーチャーと手札にあるこのクリーチャーを入れ替えてもよい）\nW・ブレイカー\nこのクリーチャーが出た時、好きな枚数の呪文を自分の墓地から手札に戻してもよい。次の自分のターンのはじめまで、自分の手札の枚数以下のコストを持つ相手のクリーチャーはすべて、攻撃もブロックもできない。",
+          "race": "マジック・ドラゴン/ゲーム・コマンド",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "rev": {
+          "race": "マジック",
+          "min": 5,
+          "g486Current": true
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": "all",
+            "to": "hand",
+            "optional": true,
+            "filter": {
+              "spell": true
+            }
+          },
+          {
+            "op": "AMeijin2310"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24rp3-TR07.jpg",
+      "imageSha256": "d139b5ffac755e620f84c4167e0e61245a7d599cec8dcd92c8da0c833521c32f",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24rp3-TR07-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "ff7c4fc9eb5018c5f84d62743a2ad219ca74aa3fb33ac21ace5e04709d07fc1f",
+        "allSearchIds": [
+          "dmrp13-064",
+          "dm24ex3-rp3TR7",
+          "dm24rp3-TR07",
+          "dm23sd3-001"
+        ],
+        "allExactPrints": [
+          "dm23sd3-001",
+          "dm24ex3-rp3TR7",
+          "dm24rp3-TR07"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp13-064",
+            "name": "天鎧機装アメイジンガー"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T13:41:00.206Z",
+        "sha256": "d985f700e96712b7ec64f40ebfe0b34ef53d51b797a646b37cf99e980211e110",
+        "facesMatched": true,
+        "imageSha256": "d139b5ffac755e620f84c4167e0e61245a7d599cec8dcd92c8da0c833521c32f"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/46521/",
+      "sha256": "0de8592dfaaf3c75cbfd615b5eeebab736a5b59708e90583a9e8bb456bc31643",
+      "checkedAt": "2026-12-01T13:41:00.206Z",
+      "reproduced": true,
+      "tests": "tests/standard2310-effects.test.mjs",
+      "ruling": "よくある質問 Q《魔光神官ルドルフ・アルカディア》の「出た時」の能力で、墓地から《～邪眼帝～》のような、《魔光神官ルドルフ・アルカディア》の上に重ねられるNEOクリーチャーやG-NEOクリーチャーを出せますか？ 類似例：《蒼狼の王妃 イザナミテラス》《フェリックス・ミザリィ》 Aはい、出せます。《魔光神官ルドルフ・アルカディア》の能力は「このクリーチャーから進化できるコスト８以下のクリーチャー」であれば進化クリーチャー以外でも出せます。 そのため、この能力でNEOクリーチャーやG-NEOクリーチャーも出せます。 ",
+      "evidence": "tests/standard2310-effects.test.mjs: both seats, actual named NEO/GNEO; crossed Crocogear cost0; actual shield-trigger Dooglass later block; later summoned ArmoredVal SA; actual LostReSoul7 and KingOrion7; source destruction"
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43937/",
+      "sha256": "35acd3a9c3828c602b9525e502c33935f4e525f9e1145aad85e0b45c46512c1f",
+      "checkedAt": "2026-12-01T13:41:00.206Z",
+      "reproduced": true,
+      "tests": "tests/standard2310-effects.test.mjs",
+      "ruling": "よくある質問 Q相手の《芸魔龍王 アメイジン》の「出た時」の能力が適用されている状況です。 相手の手札が０枚の場合、自分の《試作品 クロコギア》は攻撃できますか？ 類似例：《はずれポンの助》 Aいいえ、攻撃できません。 手札が１枚もない状況でも、コスト０のクリーチャーは攻撃できません。 ",
+      "evidence": "tests/standard2310-effects.test.mjs: both seats, actual named NEO/GNEO; crossed Crocogear cost0; actual shield-trigger Dooglass later block; later summoned ArmoredVal SA; actual LostReSoul7 and KingOrion7; source destruction"
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43770/",
+      "sha256": "cba027b7e380a15213328fbc7bed5fd0c04530b07b35e2e58ddbcdae96acb75c",
+      "checkedAt": "2026-12-01T13:41:00.206Z",
+      "reproduced": true,
+      "tests": "tests/standard2310-effects.test.mjs",
+      "ruling": "よくある質問 Q相手の《芸魔龍王 アメイジン》が出た後、そのターンに自分は「S・トリガー」でクリーチャーを出しました。 そのクリーチャーが「ブロッカー」を持つ場合、そのターン中にブロックできますか？ Aはい、ブロックできます。 《芸魔龍王 アメイジン》の能力で攻撃もブロックもできなくなるのは、その効果を解決した時点でバトルゾーンにいたクリーチャーだけです。 ",
+      "evidence": "tests/standard2310-effects.test.mjs: both seats, actual named NEO/GNEO; crossed Crocogear cost0; actual shield-trigger Dooglass later block; later summoned ArmoredVal SA; actual LostReSoul7 and KingOrion7; source destruction"
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43771/",
+      "sha256": "41d4e6f7c7c252f2a310ca4550007079b408ac7ccad4fdddd93a44c626aaf3b9",
+      "checkedAt": "2026-12-01T13:41:00.206Z",
+      "reproduced": true,
+      "tests": "tests/standard2310-effects.test.mjs",
+      "ruling": "よくある質問 Q相手の《芸魔龍王 アメイジン》が出た次の自分のターンに「スピードアタッカー」を持つクリーチャーを出した場合、そのクリーチャーは相手を攻撃できますか？ Aはい、攻撃できます。 《芸魔龍王 アメイジン》の能力で攻撃もブロックもできなくなるのは、その効果を解決した時点でバトルゾーンにいたクリーチャーだけです。 ",
+      "evidence": "tests/standard2310-effects.test.mjs: both seats, actual named NEO/GNEO; crossed Crocogear cost0; actual shield-trigger Dooglass later block; later summoned ArmoredVal SA; actual LostReSoul7 and KingOrion7; source destruction"
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43772/",
+      "sha256": "39e54ee9cb61233ee7dfb4cccff00f84f33112abc2ef6f5a213eeee1995d2263",
+      "checkedAt": "2026-12-01T13:41:00.206Z",
+      "reproduced": true,
+      "tests": "tests/standard2310-effects.test.mjs",
+      "ruling": "よくある質問 Q相手の手札が７枚ある状況です。 相手の《芸魔龍王 アメイジン》の「出た時」の能力を解決した次の自分のターンに、自分は《ロスト・Re:ソウル》を唱えて、相手は自身の手札７枚すべてを捨てました。 相手の手札は１枚もありませんが、自分はコスト７のクリーチャーで攻撃できますか？ 類似例：《♪ハイパーで ハイクがますます ハイクラス》 Aはい、相手の手札が１枚もなくなったので、自分のどのコストのクリーチャーでも攻撃できます。 ",
+      "evidence": "tests/standard2310-effects.test.mjs: both seats, actual named NEO/GNEO; crossed Crocogear cost0; actual shield-trigger Dooglass later block; later summoned ArmoredVal SA; actual LostReSoul7 and KingOrion7; source destruction"
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43773/",
+      "sha256": "543091503defc1fd917f752b03c14b9658a49100d7ea873c05a1895d8903b4a9",
+      "checkedAt": "2026-12-01T13:41:00.206Z",
+      "reproduced": true,
+      "tests": "tests/standard2310-effects.test.mjs",
+      "ruling": "よくある質問 Q相手の《芸魔龍王 アメイジン》の「出た時」の能力を解決した後、そのターン中に自分は《デーモン・ハンド》を唱えて《芸魔龍王 アメイジン》を破壊しました。 相手の手札は７枚ありますが、自分は《芸魔龍王 アメイジン》の効果を受けているコスト７のクリーチャーで攻撃やブロックできますか？ Aいいえ、攻撃もブロックもできません。 《芸魔龍王 アメイジン》が破壊されても、その効果は残っています。《芸魔龍王 アメイジン》の効果を解決した時点でバトルゾーンにいた、相手の手札の枚数以下のコストを持つ自分のクリーチャーは攻撃もブロックもできません。 ",
+      "evidence": "tests/standard2310-effects.test.mjs: both seats, actual named NEO/GNEO; crossed Crocogear cost0; actual shield-trigger Dooglass later block; later summoned ArmoredVal SA; actual LostReSoul7 and KingOrion7; source destruction"
+    }
+  ],
+  "held": [
+    {
+      "id": "dmr12-v01",
+      "name": "無法神類 G・イズモ",
+      "reason": "Official research complete, images not yet reviewed. Triple link cannot-leave is a prohibition, not a leave replacement; requires complete physical card move guards."
+    },
+    {
+      "id": "dmrp14-s11",
+      "name": "イッスン・スモールワールド",
+      "reason": "Official text/basic info/image and QA33597/33596 checked. Hold until printed-power references across linked multi-card creatures and Hyper mode are fully verified, including negative-power simultaneous state actions; no partial support counted."
+    },
+    {
+      "id": "dmr09-025",
+      "name": "減退の魔将スクリューマー",
+      "reason": "Official text/image file and no linked QA obtained. Need precise top-of-deck provenance, not every deck-to-mana move; hold before implementation."
+    },
+    {
+      "id": "dm22rp1-024",
+      "name": "２番ウッドのタイガーくん",
+      "reason": "Official text/image file and QA42145 reviewed; battle-to-mana replacement stays in battle without re-entry, while nonbattle origins must enter. Requires full zone replacement integration before counting."
+    },
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Official original/reprint text and QAold35021 obtained, images not yet reviewed. Literal simultaneous Aqua Soldier hand-return then discard cost requires ordered replacement payment before counting; do not reuse return-then-discard code."
+    },
+    {
+      "id": "dm13-034",
+      "name": "剛勇傀儡ガシガシ",
+      "reason": "Official original text and QAold35273 obtained, image not yet reviewed. Losing/tie replacement moves both physical creatures simultaneously, including competing leave replacements and prohibitions; hold before partial implementation."
+    },
+    {
+      "id": "dmr16s-vv01",
+      "name": "闘将銀河城 ハートバーン",
+      "reason": "All7 print texts and linked QA46968 researched,14 images not yet reviewed. Need complete dragon untap trigger and creature-to-fortress Dragon Evasion, including source return/tap state and exact DecoraRose rules, before counting."
+    },
+    {
+      "id": "dm30-s02",
+      "name": "蒼神龍チェンジ・ザ・ワールド",
+      "reason": "Official originals/reprint and QAold35725 researched, images not yet reviewed. Need exact actual discarded-hand count after replacements, all shields to hand without ST, new-shield count and native castle detachment before counting."
+    },
+    {
+      "id": "dm32-089",
+      "name": "死神戦鬼ベル・ヘル・デ・バラン",
+      "reason": "Official3 prints researched, images not yet reviewed. Must implement attack-ready optional own-creature destruction activation independently of declared attacks, full Samurai/Knight/Shinobi untapped-target permissions, nonEvolution grant until-end and no-player-attack restriction."
+    },
+    {
+      "id": "promoy15-078",
+      "name": "終断デルタ ドルハカバ",
+      "reason": "Official promo name spelling differs from supported dmr23-043 終断Δ ドルハカバ; image has same Δ name and same abilities. Duplicate printing, not a new supported type; do not count."
+    },
+    {
+      "id": "dm22rp2-007",
+      "name": "あるまじきモンジロー",
+      "reason": "All5 images/full texts reviewed. QA42472/42474 plus official42473/42475 show substring comparison must include ruby and matching Kanji readings. Existing name-only catalogue lacks a complete reading representation; hold before partial count."
+    },
+    {
+      "id": "promoy17-047",
+      "name": "S.Q.QX/5.S.U.",
+      "reason": "Official twinpact image viewed; spell Nature confirmed from image though official HTML civilization omitted. Need complete actor-sensitive own-library-to-grave prohibition across all move routes, not only mill; hold before partial count."
+    },
+    {
+      "id": "dmx17-v01",
+      "name": "獅子頂龍 ライオネル",
+      "reason": "Both official images/full texts/reprints and QA45570 reviewed. Need whole optional leave replacement with opponent shield chooser and shield break as a replacement, including complete-duel break prohibition (101.5a), concurrent departures, zero-power repeated state actions and ST declaration order. Native Escape forbids ST and own-chooses, so cannot substitute it or count partial support."
+    },
+    {
+      "id": "dmrp02-016",
+      "name": "第４新都市 ウツボイド",
+      "reason": "Both official print images/full text and QA31567 reviewed. QA answer opens いいえ to question whether same-cost summon is allowed after later NEO, but explains NEO is checked at bounce and later NEO irrelevant, inconsistent with answer polarity. Hold exact ruling conflict before counting; no partial implementation."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "More complete shared-effect cards toward11355",
+      "Filter remaining2308 actual IDs/nameKeys"
+    ],
+    "rulingScope": "All8 official print images reviewed with full text/basic information/reprints/restrictions. Izanami mandatory mode enemy<=3000 owner-mana or looktop1 hand/mana then mandatory compatible single-base evolution from own hand/mana at mana-card ceiling inclNEO/GNEO. AMeijin Magic>=5 revolutionchange/W2, optional any grave spells recover then lock only current enemy creatures until next ownstart, dynamic hand count includingzero, survives source leave and excludes laterentry. BalsHunter everyownHunterattack mill1 then optional actual milled nonEvolution Hunter strictly below attacker cost, Hunting/W2; both seats, saves/encrypted service and related regression.",
+    "resolvedAttempts": "Initial Bals mill used sequential helper without returned moved group; fixed together:true for exact physical milled UID. Corrected fixtures: wrong Fire Star evolution incompatible with WaterNature base; attacker with no-player-attack; wrong spell ID used as low-cost Magic; Crocogear requires valid cross ref {uid,incarnation} to survive. All final focused pass. Existing standard166 ignored AquaGuard blocker-removal failure repeated unchanged, previously baseline-proven tools/blocker-removal-baseline-2301.json; only that case excluded from selected passing related run and remains unresolved in progress.",
+    "preexistingRegressionFailure": {
+      "target": "tests/standard166-effects.test.mjs:50",
+      "evidence": "tools/blocker-removal-baseline-2301.json",
+      "status": "unresolved-preexisting",
+      "currentRun": {
+        "name": "related-2310",
+        "command": [
+          "node",
+          "--test",
+          "--test-skip-pattern=CPU|forty|game|match|random choices|production worker",
+          "tests/standard1701-effects.test.mjs",
+          "tests/standard1897-effects.test.mjs",
+          "tests/standard1356-effects.test.mjs",
+          "tests/standard166-effects.test.mjs",
+          "tests/standard252-effects.test.mjs",
+          "tests/standard728-effects.test.mjs",
+          "tests/standard2305-effects.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 18.528,
+        "log": "tmp/duema-target-10000/related-2310-previous-1796132881324929000.log",
+        "originalLog": "tmp/duema-target-10000/related-2310.log"
+      }
+    }
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T13:41:00.206Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmbd18-004": 4,
+      "dm23sd3-001": 4,
+      "dmr01-008": 4,
+      "dm22ex1-067": 4,
+      "dm24ex2-057": 4,
+      "dmbd18-be03": 4,
+      "dm24ex3-rp3TR7": 4,
+      "dm24rp3-TR07": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2278,
+      "id": "dm29-s03",
+      "name": "邪眼皇アレクサンドルIII世",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47358/",
+      "reason": "手札・墓地の条件、他のナイト、同名の両面呪文・検索・シャッフル前後・無料実行は検証済み。公式の試算の妖精との山札保持位置の相互作用は、未対応dm25rp3-029を次バッチで追加して厳密再現する。",
+      "tests": "tests/standard2278-effects.test.mjs"
+    }
+  ],
+  "olderIncompleteVerificationPreserved": [
+    {
+      "name": "extra-related-2295",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=random choices|production worker",
+        "tests/redzone-effects.test.mjs"
+      ],
+      "code": -9,
+      "timedout": true,
+      "seconds": 570.058,
+      "log": "tmp/duema-target-10000/extra-related-2295.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "No23 deterministic AI all27 ready opponents exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
+    },
+    {
+      "name": "ai-projection-2295",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=random choices",
+        "tests/redzone-effects.test.mjs"
+      ],
+      "code": -9,
+      "timedout": true,
+      "seconds": 570.009,
+      "log": "tmp/duema-target-10000/ai-projection-2295.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "No23 random JSON/AI loop20 seeds*800actions exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
+    },
+    {
+      "name": "extra-related-2297",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/standard190-effects.test.mjs",
+        "tests/standard606-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 75.078,
+      "log": "tmp/duema-target-10000/extra-related-2297.log",
+      "logSha256": "f9b836eba1cb33cc38b1426c4ab91a6c302d9e318644327bc7ec942e102b0f41",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "Additional standard190 run inadvertently included full three forty-card CPU match group; own process group9527 was intentionally terminated with SIGTERM at75.078s, no assertion failure. Short effect cases rerun separately excluding this long group and passed. Do not rerun unchanged long group."
+    }
+  ],
+  "incompleteVerification": []
+}

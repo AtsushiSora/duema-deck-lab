@@ -1,0 +1,196 @@
+{
+  "phase": 2515,
+  "checkedAt": "2026-12-03T10:25:33.970Z",
+  "baseline": "9bd10d82368ce729f60eaa381cfb4a6a2bb258b8",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add494",
+  "target": 11849,
+  "before": 11529,
+  "currentNames": 11531,
+  "remainingNames": 318,
+  "added": [
+    {
+      "id": "dmpcd03-b11",
+      "name": "邪眼銃士ディミトリ卿"
+    },
+    {
+      "id": "promoy12-029",
+      "name": "紺碧術者 フューチャー"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2515,
+    "baseline": "9bd10d82368ce729f60eaa381cfb4a6a2bb258b8",
+    "originalDefinitionsUnchanged": 11529,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11531,
+    "uniqueIds": 11531,
+    "added": 2,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11855,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "verifiedMalformedNameAliasesCorrected": 0,
+    "verifiedPrintNameAliasesCorrected": 0,
+    "canonicalNameCountDelta": 0,
+    "existingImageUrlsUnchanged": 11529,
+    "existingImageReferenceRowsUnchanged": 15523,
+    "officialPrintsReviewed": 3,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2515": {
+      "name": "official-2515",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2515.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.452,
+      "log": "tmp/duema-target-10000/official-2515.log",
+      "passed": 0,
+      "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+    },
+    "focused-2515-all": {
+      "name": "focused-2515-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2515-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.193,
+      "log": "tmp/duema-target-10000/focused-2515-all.log",
+      "passed": 43,
+      "logSha256": "044ac8de8b1aac82439ff1e548e9b2d3b68592fd0f4f54a1fb45dd08a31febda"
+    },
+    "related-2515": {
+      "name": "related-2515",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Sev |Neonx|Neon|mandatory mill|MillSpell",
+        "tests/standard1518-effects.test.mjs",
+        "tests/standard1578-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.482,
+      "log": "tmp/duema-target-10000/related-2515.log",
+      "passed": 8,
+      "logSha256": "1a8257b9049e0b894219b6bc2c244694db151cab8323af3794c40d9a2e7d5b36"
+    },
+    "check-2515": {
+      "name": "check-2515",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.716,
+      "log": "tmp/duema-target-10000/check-2515.log",
+      "passed": 0,
+      "logSha256": "1f9489a7fc96de4c133b191e133360b039d52dbb80d2bed6c63155b58bfcd918"
+    },
+    "audit-2515": {
+      "name": "audit-2515",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.387,
+      "log": "tmp/duema-target-10000/audit-2515.log",
+      "passed": 0,
+      "logSha256": "ff32e1e9ec129a51a043bd9dad41e1ad0befc872d6c7aaf03592fd065d0c1276"
+    },
+    "invariants-2515": {
+      "name": "invariants-2515",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2515"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.163,
+      "log": "tmp/duema-target-10000/invariants-2515.log",
+      "passed": 0,
+      "logSha256": "946e53cbdccfbe6f5076db1cd015b80eaa090a71395371526e7ac0b7a306e946"
+    },
+    "edge-2515": {
+      "name": "edge-2515",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2515-edge.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.943,
+      "log": "tmp/duema-target-10000/edge-2515.log",
+      "passed": 12,
+      "logSha256": "ba827cf33caf27dd31452c457f03f9412852dc222ff543732341a9fca2be7422"
+    }
+  },
+  "totalTestsPassed": 63,
+  "manifest": "tools/support-phase-2515.json",
+  "supported": 11531,
+  "pending": 316,
+  "engineVersion": "0.603.40",
+  "held": [
+    {
+      "id": "dmrp13-006",
+      "name": "仮面のマジン・クロスノーム",
+      "reason": "Full official image/text reviewed. Native g1739 attack freedom also bypasses own restrictions; exact ability must ignore only opponent card effects and preserve own effects, summoning sickness, tapped and costs. Requires complete provenance-aware attack legality, not broader freedom."
+    }
+  ],
+  "nextCandidates": [
+    "dmrp13-006",
+    "dmrp14-040",
+    "dm23bd7-009"
+  ],
+  "verificationScope": "All4 print images reviewed: Dimitri1 Future2 registered; Crossnorm1 held. Future uses existing MillSpell1578 physical top card actual grave exact-serial optional spell-face cast; deck-only Light is a self characteristic effect, conditional on own battle name including twin Sev creature face, no effect on hand/mana/grave/battle. Official38604 Joe Star always removes this Light even when Sev enters later. Dimitri checks any Romanov named card/face in own grave at resolution; mandatory mill if present, otherwise optional look, mandatory legal 1-card grave selection and shuffle even on miss; deck locks and grave placement replacement; blocker after actual battle destruction, both seats, saved/account and original definitions preserved.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2515-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2515-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.08,
+      "log": "tmp/duema-target-10000/focused-2515-all-previous-1796293350315610000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2515-all.log",
+      "reason": "Fixed implementation to use actual creature-front battle names for twinpact Sev (rather than whole-card exact face-name filter). Corrected fixtures: native shuffle changes deck order while s.rng seed stays immutable; next own start may draw normally when ending opponent turn; correct Joe Star ID dmex12-022 and native g1363JoePlayed fixture flag. Current focused passes all43cases."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+  "verifiedCodeCommit": "4cdab28d2e91a00b5bb33c5352925e018547d4a4",
+  "localCommit": "4cdab28d2e91a00b5bb33c5352925e018547d4a4"
+}

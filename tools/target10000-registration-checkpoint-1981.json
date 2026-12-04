@@ -1,0 +1,202 @@
+{
+  "phase": 1981,
+  "checkedAt": "2026-11-28T18:56:48.550Z",
+  "baseline": "f9a4c60119a48ec4ea05858b206887572b34ab2b",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10215,
+  "currentNames": 10217,
+  "remainingNames": 638,
+  "added": [
+    {
+      "id": "dm26rp1-006",
+      "name": "圧倒するレオパルズ・ホーン"
+    },
+    {
+      "id": "dmr20-007",
+      "name": "武家類武士目 ステージュラ"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 1981,
+    "baseline": "f9a4c60119a48ec4ea05858b206887572b34ab2b",
+    "originalDefinitionsUnchanged": 10215,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10217,
+    "uniqueIds": 10217,
+    "added": 2,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10215,
+    "existingImageReferenceRowsUnchanged": 13005,
+    "officialPrintsReviewed": 6,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-1981": {
+      "name": "official-1981",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-1981.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.357,
+      "log": "tmp/duema-target-10000/official-1981.log",
+      "passed": 0,
+      "logSha256": "afdf4fbbaf257ed7e774102825f34bdc579af0f375d2da775328ac7bfe32f132"
+    },
+    "focused-1981-final": {
+      "name": "focused-1981-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard1981-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.968,
+      "log": "tmp/duema-target-10000/focused-1981-final.log",
+      "passed": 53,
+      "logSha256": "546392f02336883586355ccfb33b5cede35d88129d432fd176f85660b9a07718"
+    },
+    "related-1981": {
+      "name": "related-1981",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related1981.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 6.59,
+      "log": "tmp/duema-target-10000/related-1981.log",
+      "passed": 306,
+      "logSha256": "0f8da622de7ebccfc12995a23d913cc822757bdbec6418c5dc3dcfd6b04aa265"
+    },
+    "check-1981": {
+      "name": "check-1981",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 22.618,
+      "log": "tmp/duema-target-10000/check-1981.log",
+      "passed": 0,
+      "logSha256": "6e5f777afca85bd3cd0dd5b09b0d8abae4266ced569c99e57f9b5733427380e6"
+    },
+    "audit-1981": {
+      "name": "audit-1981",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 7.44,
+      "log": "tmp/duema-target-10000/audit-1981.log",
+      "passed": 0,
+      "logSha256": "a8be2cd2f33159fc4342cfa50735987ea3f34ca464137ca4024a4090188c71de"
+    },
+    "invariants-1981": {
+      "name": "invariants-1981",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "1981"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.933,
+      "log": "tmp/duema-target-10000/invariants-1981.log",
+      "passed": 0,
+      "logSha256": "e24bb5e49d9bf9ae24181de3e25af78570889485437414745780133ec85415a4"
+    },
+    "related-online-1981": {
+      "name": "related-online-1981",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.615,
+      "log": "tmp/duema-target-10000/related-online-1981.log",
+      "passed": 5,
+      "logSha256": "7119ee48b9b90d97f7debb3ab9431446d32db40f84da8c93fb01139290e7e87a"
+    }
+  },
+  "totalTestsPassed": 364,
+  "manifest": "tools/support-phase-1981.json",
+  "supported": 10217,
+  "pending": 1632,
+  "engineVersion": "0.602.505",
+  "held": [
+    {
+      "id": "dmr12-s05",
+      "name": "決着のリュウセイ・ジ・エンド",
+      "reason": "Full Gzero needs ruby-aware Ryusei/Purin battlefield-name matching (e.g. 流星 cards), and its mandatory battle replacement must bounce the actual opposing participant and untap self even when the bounce is prevented. Existing returnOwn battle replacement has different semantics. Both official prints researched/downloaded, not visually reviewed or registered."
+    },
+    {
+      "id": "dmex15-b028",
+      "name": "「ひっくり返したれやぁぁぁ!!」",
+      "reason": "Requires the chosen extra-zone Fire creature to enter and perform its own shield break, including both psychic/Dragheart creature faces, evolution bases and entry replacements. Existing Texas1692 is a useful complete continuation model but the entire extra-face/entry path needs dedicated verification. All5 official print images downloaded, not visually reviewed or registered."
+    }
+  ],
+  "nextCandidates": [
+    "dmrp01-044",
+    "dm23ex2-023",
+    "dm36-052",
+    "dmrp04s-006"
+  ],
+  "verificationScope": "Two complete creatures and all six exact official print images visually reviewed; four Stage reprints are aliases, not extra types. Leopard reuses native both-player live-creature Gzero threshold7, MachFighter, per-own-mana power and PoweredBreaker. A scoped mana-type condition counts both printed Twin faces, dual tamaseed/creature types and ordinary card types; special evolution/G-NEO labels do not add types, Gcastle shares castle and D2/DG share field. Facedown mana contributes no type but receives the same native number2 as other mana while the condition holds, including a verified printed-five-color mana0 card. Native IceDriver mana-value/payment processing is reused unchanged. Power and mana numbers update immediately after mana departure; inactive/sealed/ignored/left source disables the aura. Actual PoweredBreaker shield counts verified at6000/12000 and actual same-turn MachFighter creature attack cannot attack a player. Literal official49031 uses actual existing Segare and actually cast DogiragonGoku's ExtremeFinalRevolution: unprotected Segare redirects the incoming Gzero Leopard and itself to mana, while protected Segare cannot apply its replacement and the free Leopard enters battle. Stage reuses native own-three-SnowFairy-creature Gzero (opponent fairies and Snow tamaseeds do not satisfy it), optional simultaneous multi-zone recovery of any SnowFairy cards including an actual tamaseed and SnowFairy-gathering spell, and native race-limited optional battle proxy on attack/defense. Native grave/mana locks and actual Atari suppression retained. Eight encrypted paid/Gzero service cases and serialized decisions preserve physical IDs/schema1. Existing definitions/pending/fullsuite unchanged.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-1981-first",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard1981-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.463,
+      "log": "tmp/duema-target-10000/focused-1981-first.log",
+      "reason": "Initial focused Stage failures used LoveElf dm02-054 as a SnowFairy fixture, but its actual registered race is TreeFolk. Replaced with verified existing SnowFairy Jasmine dmr01-109; production required no race exception. Corrected the claimed printed-mana0 fixture to actual five-color Roadlight dm27-055 and explicitly asserted its printed mana0. After the fixture correction, the Stage free-summon test expected a recovery prompt despite no eligible grave/mana cards; it now accepts the native no-choice completion. Final focused tests pass, including full literal protected/unprotected Segare ruling and dynamic power/break thresholds."
+    },
+    {
+      "name": "focused-1981-second",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard1981-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 4.895,
+      "log": "tmp/duema-target-10000/focused-1981-second.log",
+      "reason": "Initial focused Stage failures used LoveElf dm02-054 as a SnowFairy fixture, but its actual registered race is TreeFolk. Replaced with verified existing SnowFairy Jasmine dmr01-109; production required no race exception. Corrected the claimed printed-mana0 fixture to actual five-color Roadlight dm27-055 and explicitly asserted its printed mana0. After the fixture correction, the Stage free-summon test expected a recovery prompt despite no eligible grave/mana cards; it now accepts the native no-choice completion. Final focused tests pass, including full literal protected/unprotected Segare ruling and dynamic power/break thresholds."
+    }
+  ],
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+  "verifiedCodeCommit": "7bd90a408db12aed9d44712af11553532e40b8f9"
+}

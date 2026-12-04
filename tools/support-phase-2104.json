@@ -1,0 +1,1350 @@
+{
+  "phase": 2104,
+  "checkedAt": "2026-11-29T18:54:53.085Z",
+  "baseline": "db59787e3e32bfc26209917b7221cf7d9e13d9d7",
+  "baseCount": 10512,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/39799/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36575/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36576/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36718/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36719/"
+  ],
+  "cards": [
+    {
+      "id": "dmr08-s05",
+      "name": "希望の絆 鬼修羅",
+      "canonicalId": "dmr08-s05",
+      "printId": "dmr08-s05",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr08-s05",
+      "faces": [
+        {
+          "name": "希望の絆 鬼修羅",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "このクリーチャーをバトルゾーンに出した時、またはこのクリーチャーがバトルゾーンを離れた時、相手とガチンコ・ジャッジする。自分が勝ったら、次のうちいずれかひとつを選ぶ。\n▼(ビクトリー)を持つクリーチャーを１体、またはコスト10以上のクリーチャーを１体、自分の手札からバトルゾーンに出す。\n▼自分の山札を見る。その中から(ビクトリー)を持つクリーチャー１体、またはコスト10以上のクリーチャーを１体選び、相手に見せてから自分の手札に加える。その後、山札をシャッフルする。\nW・ブレイカー",
+          "race": "レッド・コマンド・ドラゴン/ヒューマノイド",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Judge318",
+            "defs": [
+              {
+                "op": "Choose",
+                "g184Modes": true,
+                "modes": [
+                  {
+                    "label": "ビクトリーまたはコスト10以上のクリーチャーを手札から出す",
+                    "defs": [
+                      {
+                        "op": "Select",
+                        "origin": "hand",
+                        "n": 1,
+                        "deploy": true,
+                        "filter": {
+                          "creature": true,
+                          "any": [
+                            {
+                              "g1686Victory": true
+                            },
+                            {
+                              "min": 10
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "label": "ビクトリーまたはコスト10以上のクリーチャーを山札から手札へ",
+                    "defs": [
+                      {
+                        "op": "Look",
+                        "n": "all",
+                        "g201Search": true,
+                        "g841DeckPeek": true,
+                        "rest": "shuffle",
+                        "stages": [
+                          {
+                            "n": 1,
+                            "to": "hand",
+                            "filter": {
+                              "creature": true,
+                              "any": [
+                                {
+                                  "g1686Victory": true
+                                },
+                                {
+                                  "min": 10
+                                }
+                              ]
+                            },
+                            "reveal": true
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "g172Leave": [
+          {
+            "op": "Judge318",
+            "defs": [
+              {
+                "op": "Choose",
+                "g184Modes": true,
+                "modes": [
+                  {
+                    "label": "ビクトリーまたはコスト10以上のクリーチャーを手札から出す",
+                    "defs": [
+                      {
+                        "op": "Select",
+                        "origin": "hand",
+                        "n": 1,
+                        "deploy": true,
+                        "filter": {
+                          "creature": true,
+                          "any": [
+                            {
+                              "g1686Victory": true
+                            },
+                            {
+                              "min": 10
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "label": "ビクトリーまたはコスト10以上のクリーチャーを山札から手札へ",
+                    "defs": [
+                      {
+                        "op": "Look",
+                        "n": "all",
+                        "g201Search": true,
+                        "g841DeckPeek": true,
+                        "rest": "shuffle",
+                        "stages": [
+                          {
+                            "n": 1,
+                            "to": "hand",
+                            "filter": {
+                              "creature": true,
+                              "any": [
+                                {
+                                  "g1686Victory": true
+                                },
+                                {
+                                  "min": 10
+                                }
+                              ]
+                            },
+                            "reveal": true
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr08-s05.jpg",
+      "imageSha256": "2a641206907e853d189ff8a6a9bac3d1b7259e0a5f6c940cd6a12f3f9bf4e3a7",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr08-s05-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr08-s05",
+          "promoy13-054",
+          "dm26ex4-CHO013",
+          "dmx25-s05",
+          "dmex17-017"
+        ],
+        "allSearchIds": [
+          "promoy13-054",
+          "dm26ex4-CHO013",
+          "dmr08-s05",
+          "dmx25-s05",
+          "dmex17-017",
+          "dm25ex4-S13"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T18:54:53.085Z",
+        "sha256": "f03f05c0f7de826fee5f4e5f03ebe14fba21e62b0bfa3208c18d31c7b74881af",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmr05-s03",
+      "name": "偽りの名オレオレ・ライオネル",
+      "canonicalId": "dmr05-s03",
+      "printId": "dmr05-s03",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr05-s03",
+      "faces": [
+        {
+          "name": "偽りの名オレオレ・ライオネル",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "ブロッカー\nこのクリーチャーが攻撃する時、相手とガチンコ・ジャッジする。自分が勝ったら、「ブロッカー」を持つクリーチャーが出るまで自分の山札の上からカードをすべてのプレイヤーに見せ、そのクリーチャーをバトルゾーンに出してもよい。その後山札をシャッフルする。(ガチンコ・ジャッジ：各プレイヤーは自身の山札の上から１枚目を見せ、それを一番下に置く。そのカードのコストが相手以上であれば、自分の勝ちとする)\nW・ブレイカー",
+          "race": "エンジェル・コマンド/アンノウン",
+          "powerText": "8500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "breaker": 2,
+        "g34Attack": [
+          {
+            "op": "Judge318",
+            "defs": [
+              {
+                "op": "OreoReveal2104"
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr05-s03.jpg",
+      "imageSha256": "8e007d65a70c077ec18c7bcf1a6552530ae81f472c7176227958ca64d7d26721",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr05-s03-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr05-s03"
+        ],
+        "allSearchIds": [
+          "dmr05-s03"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T18:54:53.085Z",
+        "sha256": "dcdd4fca7a5926d0d35ef9bf20a33b5b8e4ad470b847ad1159e7a8f9197b4532",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmr07-014",
+      "name": "獣鬼装甲トラマルGGG",
+      "canonicalId": "dmr07-014",
+      "printId": "dmr07-014",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr07-014",
+      "faces": [
+        {
+          "name": "獣鬼装甲トラマルGGG",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "進化-自分のヒューマノイド１体の上に置く。\nこのクリーチャーが攻撃する時、相手と３回ガチンコ・ジャッジする。自分が３回勝ったら、コスト12以下の進化ではないハンターを１体、召喚してもよい。自分が２回だけ勝ったら、コスト８以下の進化ではないハンターを１体、召喚してもよい。(ガチンコ・ジャッジ：各プレイヤーは自身の山札の上から１枚目を見せ、それを一番下に置く。そのカードのコストが相手以上であれば、自分の勝ちとする)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+          "race": "ヒューマノイド/ハンター/エイリアン",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "race": "ヒューマノイド"
+        },
+        "breaker": 2,
+        "g34Attack": [
+          {
+            "op": "TripleJudge2104",
+            "remaining": 3,
+            "wins": 0
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr07-014.jpg",
+      "imageSha256": "46767b4f3e9a5b2e08b1aac098f5407741aa629944e3a06fdf57e0c571017482",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr07-014-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr07-014",
+          "promoy11-057",
+          "dmr07-014M"
+        ],
+        "allSearchIds": [
+          "promoy11-057",
+          "dmr07-014",
+          "dmr07-014M"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T18:54:53.085Z",
+        "sha256": "a5e513a8736881635c5aee7d2c0c94a2f210340f2bc7b0ff2b8485268168fe39",
+        "facesMatched": true
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "promoy13-054",
+      "name": "希望の絆 鬼修羅",
+      "canonicalId": "dmr08-s05",
+      "printId": "promoy13-054",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy13-054",
+      "faces": [
+        {
+          "name": "希望の絆 鬼修羅",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "このクリーチャーをバトルゾーンに出した時、またはこのクリーチャーがバトルゾーンを離れた時、相手とガチンコ・ジャッジする。自分が勝ったら、次のうちいずれかひとつを選ぶ。\n▼{Vic Icon}（ビクトリー）を持つクリーチャーを１体、またはコスト10以上のクリーチャーを１体、自分の手札からバトルゾーンに出す。\n▼自分の山札を見る。その中から{Vic Icon}（ビクトリー）を持つクリーチャーを１体、またはコスト10以上のクリーチャーを１体選び、相手に見せてから自分の手札に加える。その後、山札をシャッフルする。\nW・ブレイカー",
+          "race": "レッド・コマンド・ドラゴン/ヒューマノイド",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Judge318",
+            "defs": [
+              {
+                "op": "Choose",
+                "g184Modes": true,
+                "modes": [
+                  {
+                    "label": "ビクトリーまたはコスト10以上のクリーチャーを手札から出す",
+                    "defs": [
+                      {
+                        "op": "Select",
+                        "origin": "hand",
+                        "n": 1,
+                        "deploy": true,
+                        "filter": {
+                          "creature": true,
+                          "any": [
+                            {
+                              "g1686Victory": true
+                            },
+                            {
+                              "min": 10
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "label": "ビクトリーまたはコスト10以上のクリーチャーを山札から手札へ",
+                    "defs": [
+                      {
+                        "op": "Look",
+                        "n": "all",
+                        "g201Search": true,
+                        "g841DeckPeek": true,
+                        "rest": "shuffle",
+                        "stages": [
+                          {
+                            "n": 1,
+                            "to": "hand",
+                            "filter": {
+                              "creature": true,
+                              "any": [
+                                {
+                                  "g1686Victory": true
+                                },
+                                {
+                                  "min": 10
+                                }
+                              ]
+                            },
+                            "reveal": true
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "g172Leave": [
+          {
+            "op": "Judge318",
+            "defs": [
+              {
+                "op": "Choose",
+                "g184Modes": true,
+                "modes": [
+                  {
+                    "label": "ビクトリーまたはコスト10以上のクリーチャーを手札から出す",
+                    "defs": [
+                      {
+                        "op": "Select",
+                        "origin": "hand",
+                        "n": 1,
+                        "deploy": true,
+                        "filter": {
+                          "creature": true,
+                          "any": [
+                            {
+                              "g1686Victory": true
+                            },
+                            {
+                              "min": 10
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "label": "ビクトリーまたはコスト10以上のクリーチャーを山札から手札へ",
+                    "defs": [
+                      {
+                        "op": "Look",
+                        "n": "all",
+                        "g201Search": true,
+                        "g841DeckPeek": true,
+                        "rest": "shuffle",
+                        "stages": [
+                          {
+                            "n": 1,
+                            "to": "hand",
+                            "filter": {
+                              "creature": true,
+                              "any": [
+                                {
+                                  "g1686Victory": true
+                                },
+                                {
+                                  "min": 10
+                                }
+                              ]
+                            },
+                            "reveal": true
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy13-054.jpg",
+      "imageSha256": "a57256a2f49288e17213518e6b4fb2d4522a7c38c15cf5af3d2f9deb238264f9",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy13-054-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr08-s05",
+          "promoy13-054",
+          "dm26ex4-CHO013",
+          "dmx25-s05",
+          "dmex17-017"
+        ],
+        "allSearchIds": [
+          "promoy13-054",
+          "dm26ex4-CHO013",
+          "dmr08-s05",
+          "dmx25-s05",
+          "dmex17-017",
+          "dm25ex4-S13"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T18:54:53.085Z",
+        "sha256": "dedea1b7059114a0225f48d2afafac7c895d4fdc0eefe5cd0b394b0acb331ba2",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dm26ex4-CHO013",
+      "name": "希望の絆 鬼修羅",
+      "canonicalId": "dmr08-s05",
+      "printId": "dm26ex4-CHO013",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex4-CHO013",
+      "faces": [
+        {
+          "name": "希望の絆 鬼修羅",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "W・ブレイカー\nこのクリーチャーが出た時または離れた時、相手とガチンコ・ジャッジする。自分が勝ったら、次の中から１回選ぶ。\n▶{Victory Icon}（ビクトリー）を持つクリーチャーまたはコスト10以上のクリーチャーを１体、自分の手札から出す。\n▶自分の山札を見る。その中から{Victory Icon}（ビクトリー）を持つクリーチャーまたはコスト10以上のクリーチャーを１体表向きにし、手札に加える。その後、山札をシャッフルする。",
+          "race": "レッド・コマンド・ドラゴン/ヒューマノイド",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Judge318",
+            "defs": [
+              {
+                "op": "Choose",
+                "g184Modes": true,
+                "modes": [
+                  {
+                    "label": "ビクトリーまたはコスト10以上のクリーチャーを手札から出す",
+                    "defs": [
+                      {
+                        "op": "Select",
+                        "origin": "hand",
+                        "n": 1,
+                        "deploy": true,
+                        "filter": {
+                          "creature": true,
+                          "any": [
+                            {
+                              "g1686Victory": true
+                            },
+                            {
+                              "min": 10
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "label": "ビクトリーまたはコスト10以上のクリーチャーを山札から手札へ",
+                    "defs": [
+                      {
+                        "op": "Look",
+                        "n": "all",
+                        "g201Search": true,
+                        "g841DeckPeek": true,
+                        "rest": "shuffle",
+                        "stages": [
+                          {
+                            "n": 1,
+                            "to": "hand",
+                            "filter": {
+                              "creature": true,
+                              "any": [
+                                {
+                                  "g1686Victory": true
+                                },
+                                {
+                                  "min": 10
+                                }
+                              ]
+                            },
+                            "reveal": true
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "g172Leave": [
+          {
+            "op": "Judge318",
+            "defs": [
+              {
+                "op": "Choose",
+                "g184Modes": true,
+                "modes": [
+                  {
+                    "label": "ビクトリーまたはコスト10以上のクリーチャーを手札から出す",
+                    "defs": [
+                      {
+                        "op": "Select",
+                        "origin": "hand",
+                        "n": 1,
+                        "deploy": true,
+                        "filter": {
+                          "creature": true,
+                          "any": [
+                            {
+                              "g1686Victory": true
+                            },
+                            {
+                              "min": 10
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "label": "ビクトリーまたはコスト10以上のクリーチャーを山札から手札へ",
+                    "defs": [
+                      {
+                        "op": "Look",
+                        "n": "all",
+                        "g201Search": true,
+                        "g841DeckPeek": true,
+                        "rest": "shuffle",
+                        "stages": [
+                          {
+                            "n": 1,
+                            "to": "hand",
+                            "filter": {
+                              "creature": true,
+                              "any": [
+                                {
+                                  "g1686Victory": true
+                                },
+                                {
+                                  "min": 10
+                                }
+                              ]
+                            },
+                            "reveal": true
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex4-CHO013.jpg",
+      "imageSha256": "add207f289ae99d1d9875ae1a3cbab40906ba07252b6b72d86474fa6bae95cb9",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex4-CHO013-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr08-s05",
+          "promoy13-054",
+          "dm26ex4-CHO013",
+          "dmx25-s05",
+          "dmex17-017"
+        ],
+        "allSearchIds": [
+          "promoy13-054",
+          "dm26ex4-CHO013",
+          "dmr08-s05",
+          "dmx25-s05",
+          "dmex17-017",
+          "dm25ex4-S13"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T18:54:53.085Z",
+        "sha256": "7727a6ceae19c07cdc38f8c6f43bc41b1c40384b8bfd900f7131da8be5578e5a",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmx25-s05",
+      "name": "希望の絆 鬼修羅",
+      "canonicalId": "dmr08-s05",
+      "printId": "dmx25-s05",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx25-s05",
+      "faces": [
+        {
+          "name": "希望の絆 鬼修羅",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "W・ブレイカー\nこのクリーチャーがバトルゾーンに出た時またはバトルゾーンを離れた時、相手とガチンコ・ジャッジする。自分が勝ったら、次のうちいずれか１つを選ぶ。▼{Victory Icon}（ビクトリー）を持つクリーチャーを１体、またはコスト10以上のクリーチャーを１体、自分の手札からバトルゾーンに出す。▼自分の山札を見る。その中から{Victory Icon}（ビクトリー）を持つクリーチャー１体、またはコスト10以上のクリーチャーを１体選び、相手に見せてから自分の手札に加える。その後、山札をシャッフルする。",
+          "race": "レッド・コマンド・ドラゴン/ヒューマノイド",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Judge318",
+            "defs": [
+              {
+                "op": "Choose",
+                "g184Modes": true,
+                "modes": [
+                  {
+                    "label": "ビクトリーまたはコスト10以上のクリーチャーを手札から出す",
+                    "defs": [
+                      {
+                        "op": "Select",
+                        "origin": "hand",
+                        "n": 1,
+                        "deploy": true,
+                        "filter": {
+                          "creature": true,
+                          "any": [
+                            {
+                              "g1686Victory": true
+                            },
+                            {
+                              "min": 10
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "label": "ビクトリーまたはコスト10以上のクリーチャーを山札から手札へ",
+                    "defs": [
+                      {
+                        "op": "Look",
+                        "n": "all",
+                        "g201Search": true,
+                        "g841DeckPeek": true,
+                        "rest": "shuffle",
+                        "stages": [
+                          {
+                            "n": 1,
+                            "to": "hand",
+                            "filter": {
+                              "creature": true,
+                              "any": [
+                                {
+                                  "g1686Victory": true
+                                },
+                                {
+                                  "min": 10
+                                }
+                              ]
+                            },
+                            "reveal": true
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "g172Leave": [
+          {
+            "op": "Judge318",
+            "defs": [
+              {
+                "op": "Choose",
+                "g184Modes": true,
+                "modes": [
+                  {
+                    "label": "ビクトリーまたはコスト10以上のクリーチャーを手札から出す",
+                    "defs": [
+                      {
+                        "op": "Select",
+                        "origin": "hand",
+                        "n": 1,
+                        "deploy": true,
+                        "filter": {
+                          "creature": true,
+                          "any": [
+                            {
+                              "g1686Victory": true
+                            },
+                            {
+                              "min": 10
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "label": "ビクトリーまたはコスト10以上のクリーチャーを山札から手札へ",
+                    "defs": [
+                      {
+                        "op": "Look",
+                        "n": "all",
+                        "g201Search": true,
+                        "g841DeckPeek": true,
+                        "rest": "shuffle",
+                        "stages": [
+                          {
+                            "n": 1,
+                            "to": "hand",
+                            "filter": {
+                              "creature": true,
+                              "any": [
+                                {
+                                  "g1686Victory": true
+                                },
+                                {
+                                  "min": 10
+                                }
+                              ]
+                            },
+                            "reveal": true
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx25-s05.jpg",
+      "imageSha256": "60c4dea6bcc9b78f093563de81f4ffc6d3af6351947423fa0d017805ddc17156",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx25-s05-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr08-s05",
+          "promoy13-054",
+          "dm26ex4-CHO013",
+          "dmx25-s05",
+          "dmex17-017"
+        ],
+        "allSearchIds": [
+          "promoy13-054",
+          "dm26ex4-CHO013",
+          "dmr08-s05",
+          "dmx25-s05",
+          "dmex17-017",
+          "dm25ex4-S13"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T18:54:53.085Z",
+        "sha256": "b084f1825ba6d3671458433717277931a56e59311a3580352269e3af13ad4f82",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmex17-017",
+      "name": "希望の絆 鬼修羅",
+      "canonicalId": "dmr08-s05",
+      "printId": "dmex17-017",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex17-017",
+      "faces": [
+        {
+          "name": "希望の絆 鬼修羅",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "W・ブレイカー\nこのクリーチャーが出た時または離れた時、相手とガチンコ・ジャッジする。自分が勝ったら、次のうちいずれか１つを選ぶ。\n▼{Victory Icon}（ビクトリー）を持つクリーチャーを１体、またはコスト10以上のクリーチャーを１体、自分の手札から出す。\n▼自分の山札を見る。その中から{Victory Icon}（ビクトリー）を持つクリーチャー１体、またはコスト10以上のクリーチャーを１体相手に見せ、手札に加える。その後、山札をシャッフルする。",
+          "race": "レッド・コマンド・ドラゴン/ヒューマノイド",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Judge318",
+            "defs": [
+              {
+                "op": "Choose",
+                "g184Modes": true,
+                "modes": [
+                  {
+                    "label": "ビクトリーまたはコスト10以上のクリーチャーを手札から出す",
+                    "defs": [
+                      {
+                        "op": "Select",
+                        "origin": "hand",
+                        "n": 1,
+                        "deploy": true,
+                        "filter": {
+                          "creature": true,
+                          "any": [
+                            {
+                              "g1686Victory": true
+                            },
+                            {
+                              "min": 10
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "label": "ビクトリーまたはコスト10以上のクリーチャーを山札から手札へ",
+                    "defs": [
+                      {
+                        "op": "Look",
+                        "n": "all",
+                        "g201Search": true,
+                        "g841DeckPeek": true,
+                        "rest": "shuffle",
+                        "stages": [
+                          {
+                            "n": 1,
+                            "to": "hand",
+                            "filter": {
+                              "creature": true,
+                              "any": [
+                                {
+                                  "g1686Victory": true
+                                },
+                                {
+                                  "min": 10
+                                }
+                              ]
+                            },
+                            "reveal": true
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "g172Leave": [
+          {
+            "op": "Judge318",
+            "defs": [
+              {
+                "op": "Choose",
+                "g184Modes": true,
+                "modes": [
+                  {
+                    "label": "ビクトリーまたはコスト10以上のクリーチャーを手札から出す",
+                    "defs": [
+                      {
+                        "op": "Select",
+                        "origin": "hand",
+                        "n": 1,
+                        "deploy": true,
+                        "filter": {
+                          "creature": true,
+                          "any": [
+                            {
+                              "g1686Victory": true
+                            },
+                            {
+                              "min": 10
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  },
+                  {
+                    "label": "ビクトリーまたはコスト10以上のクリーチャーを山札から手札へ",
+                    "defs": [
+                      {
+                        "op": "Look",
+                        "n": "all",
+                        "g201Search": true,
+                        "g841DeckPeek": true,
+                        "rest": "shuffle",
+                        "stages": [
+                          {
+                            "n": 1,
+                            "to": "hand",
+                            "filter": {
+                              "creature": true,
+                              "any": [
+                                {
+                                  "g1686Victory": true
+                                },
+                                {
+                                  "min": 10
+                                }
+                              ]
+                            },
+                            "reveal": true
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex17-017.jpg",
+      "imageSha256": "b3dc11565739201e6633f6c1edc607cc1944478b91ac9c8d9fce81fcbfbf56ba",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex17-017-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr08-s05",
+          "promoy13-054",
+          "dm26ex4-CHO013",
+          "dmx25-s05",
+          "dmex17-017"
+        ],
+        "allSearchIds": [
+          "promoy13-054",
+          "dm26ex4-CHO013",
+          "dmr08-s05",
+          "dmx25-s05",
+          "dmex17-017",
+          "dm25ex4-S13"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T18:54:53.085Z",
+        "sha256": "4fa141aa1187ed8c186e61df85122eccdb51035e45f99e0755f51718acf29cbf",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "promoy11-057",
+      "name": "獣鬼装甲トラマルGGG",
+      "canonicalId": "dmr07-014",
+      "printId": "promoy11-057",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy11-057",
+      "faces": [
+        {
+          "name": "獣鬼装甲トラマルGGG",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "進化-自分のヒューマノイド１体の上に置く。\nこのクリーチャーが攻撃する時、相手と３回ガチンコ・ジャッジする。自分が３回勝ったら、コスト12以下の進化ではないハンターを１体、召喚してもよい。自分が２回だけ勝ったら、コスト８以下の進化ではないハンターを１体、召喚してもよい。（ガチンコ・ジャッジ：各プレイヤーは自身の山札の上から１枚目を見せ、それを一番下に置く。そのカードのコストが相手以上であれば、自分の勝ちとする）\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+          "race": "ヒューマノイド/ハンター/エイリアン",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "race": "ヒューマノイド"
+        },
+        "breaker": 2,
+        "g34Attack": [
+          {
+            "op": "TripleJudge2104",
+            "remaining": 3,
+            "wins": 0
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy11-057.jpg",
+      "imageSha256": "74625c0f024a2d189d4c82b8d6fcf8eaec9b6c40091f3d226b425a59ecc12a13",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy11-057-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr07-014",
+          "promoy11-057",
+          "dmr07-014M"
+        ],
+        "allSearchIds": [
+          "promoy11-057",
+          "dmr07-014",
+          "dmr07-014M"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T18:54:53.085Z",
+        "sha256": "0303201e92290b719cd41e3128a76086d8aeda3d532fabb5235bda43fe1f04a6",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmr07-014M",
+      "name": "獣鬼装甲トラマルGGG",
+      "canonicalId": "dmr07-014",
+      "printId": "dmr07-014M",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr07-014M",
+      "faces": [
+        {
+          "name": "獣鬼装甲トラマルGGG",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "進化-自分のヒューマノイド１体の上に置く。\nこのクリーチャーが攻撃する時、相手と３回ガチンコ・ジャッジする。自分が３回勝ったら、コスト12以下の進化ではないハンターを１体、召喚してもよい。自分が２回だけ勝ったら、コスト８以下の進化ではないハンターを１体、召喚してもよい。（ガチンコ・ジャッジ：各プレイヤーは自身の山札の上から１枚目を見せ、それを一番下に置く。そのカードのコストが相手以上であれば、自分の勝ちとする）\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+          "race": "ヒューマノイド/ハンター/エイリアン",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "race": "ヒューマノイド"
+        },
+        "breaker": 2,
+        "g34Attack": [
+          {
+            "op": "TripleJudge2104",
+            "remaining": 3,
+            "wins": 0
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr07-014M.jpg",
+      "imageSha256": "d756d7f1eefbf7556f4f4f5ba2b71e7a4e444b5992a50c677110680f98da9176",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr07-014M-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr07-014",
+          "promoy11-057",
+          "dmr07-014M"
+        ],
+        "allSearchIds": [
+          "promoy11-057",
+          "dmr07-014",
+          "dmr07-014M"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T18:54:53.085Z",
+        "sha256": "5c1e99703632685dce3da070dac647d2e85484f2076a048dd4e67498967634db",
+        "facesMatched": true
+      }
+    }
+  ],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39799/",
+      "sha256": "b2faf02ef75c7fc46d6dd975fdb0aef48172929cd88d1b77bacc73de1297ff51",
+      "checkedAt": "2026-11-29T18:54:53.085Z",
+      "reproduced": true,
+      "tests": "tests/standard2104-effects.test.mjs",
+      "reproduction": "Both seats actualBoldogiRev0 uses actualOnishura asdeck entrant/evolutionbase; pendingCIP survives becomingunder. GachiJudge compares nextactualdeckcards, ownerchoosesmode afterevolution, putsactualcost10handcreature withoutsummoning; AESmidchoice retainslegalactionsandallUIDs.",
+      "result": "Both seats actualBoldogiRev0 uses actualOnishura asdeck entrant/evolutionbase; pendingCIP survives becomingunder. GachiJudge compares nextactualdeckcards, ownerchoosesmode afterevolution, putsactualcost10handcreature withoutsummoning; AESmidchoice retainslegalactionsandallUIDs."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36575/",
+      "sha256": "74f15204b622347d4105677525612a06219adaa49bde478462329c20b6e6d048",
+      "checkedAt": "2026-11-29T18:54:53.085Z",
+      "reproduced": true,
+      "tests": "tests/standard2104-effects.test.mjs",
+      "reproduction": "Both seats actualGranGureBlocker winsjudge androtatesbottomfirst; newOreo revealsthenstopsatdifferentfirstBlocker. WithGranGureonlyBlocker itisfoundlastandcanbeput; no redeploymentofjudgedcardbeforemandatoryrotation.",
+      "result": "Both seats actualGranGureBlocker winsjudge androtatesbottomfirst; newOreo revealsthenstopsatdifferentfirstBlocker. WithGranGureonlyBlocker itisfoundlastandcanbeput; no redeploymentofjudgedcardbeforemandatoryrotation."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36576/",
+      "sha256": "dd664c5d245e2149284d4e5a834c4a308a4c2a33729b7fd849025dceb25d7042",
+      "checkedAt": "2026-11-29T18:54:53.085Z",
+      "reproduced": true,
+      "tests": "tests/standard2104-effects.test.mjs",
+      "reproduction": "Both seats actualOreo withzeroBlockers revealsentiredeckthenshuffles, no cardsleave/noDeckLoss; optionaldecline stillshuffle; failedjudge nofollowupReveal.",
+      "result": "Both seats actualOreo withzeroBlockers revealsentiredeckthenshuffles, no cardsleave/noDeckLoss; optionaldecline stillshuffle; failedjudge nofollowupReveal."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36718/",
+      "sha256": "5e3a363dfa55704764503119d86f779f76469fb4d1a88d332660bff61cc2808d",
+      "checkedAt": "2026-11-29T18:54:53.085Z",
+      "reproduced": true,
+      "tests": "tests/standard2104-effects.test.mjs",
+      "reproduction": "Both seats actualTramaru evolvedforpaid5, thenzeroMana available. Two/threewins offeractualnonEvoHunter thresholds8/12 andfreeactualsummon marks summonedTurn. Native noEvolveflag allowsNEOHunterwithout evolutionbase; original andModeChange omission correctedbyofficialerrata andpromoimage.",
+      "result": "Both seats actualTramaru evolvedforpaid5, thenzeroMana available. Two/threewins offeractualnonEvoHunter thresholds8/12 andfreeactualsummon marks summonedTurn. Native noEvolveflag allowsNEOHunterwithout evolutionbase; original andModeChange omission correctedbyofficialerrata andpromoimage."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36719/",
+      "sha256": "1d810aa5f8050e9407dfa331b45f3cdf9b3c605f74676a7e722b171206cbd8de",
+      "checkedAt": "2026-11-29T19:01:10.572Z",
+      "reproduced": true,
+      "tests": "tests/standard2104-effects.test.mjs",
+      "reproduction": "Both seats exactlyone win outofthree actualjudges yieldsnoExecute/nohandHunter movement; allthreejudgesstillfinish evenwhenfirstorsecondisLoss.",
+      "result": "Both seats exactlyone win outofthree actualjudges yieldsnoExecute/nohandHunter movement; allthreejudgesstillfinish evenwhenfirstorsecondisLoss."
+    }
+  ],
+  "held": [
+    {
+      "id": "dm20-055",
+      "reason": "Unregistered/notcounted. Soleofficialprint/fulltext/QA33708 obtained; image notviewed. Literal ruling requires distinguishing KaeruBJack spell-cost tapping fromLauncherE tapping. KaeruBJack dmrp11-s05 stillunregisteredwithitsown pendingactualKingCells scenario; do not registerpartialcosttap orskipthedependency."
+    },
+    {
+      "id": "dm26ex3-012",
+      "reason": "Unregistered/notcounted. All3imagesviewed; preservephase2103hold forQA49214 originalattackerreference afterrevolutionchange; seephase2103 notes forcompleteRobinHood alternative/equivalent real supportedchanger reproduction."
+    }
+  ],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-29T18:54:53.085Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmr08-s05": 4,
+      "dmr05-s03": 4,
+      "dmr07-014": 4,
+      "promoy13-054": 4,
+      "dm26ex4-CHO013": 4,
+      "dmx25-s05": 4,
+      "dmex17-017": 4,
+      "promoy11-057": 4,
+      "dmr07-014M": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dmr08-s05",
+      "searchSha256": "b0f263ba3c5de99d57f7ba39161f9b19e38bf4c6cc260ec72c2470348e2e3429",
+      "totalResults": 6,
+      "allSearchIds": [
+        "promoy13-054",
+        "dm26ex4-CHO013",
+        "dmr08-s05",
+        "dmx25-s05",
+        "dmex17-017",
+        "dm25ex4-S13"
+      ],
+      "exactPrints": [
+        "dmr08-s05",
+        "promoy13-054",
+        "dm26ex4-CHO013",
+        "dmx25-s05",
+        "dmex17-017"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmr05-s03",
+      "searchSha256": "335a3f8efd63c1e310ad64d6d690b99435b0c06b4480cd10e06f50404fa89227",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dmr05-s03"
+      ],
+      "exactPrints": [
+        "dmr05-s03"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmr07-014",
+      "searchSha256": "f00fb4b719f34eab9628cb28738c76ee6a1c1c916a4a4a269445b0d7eb152e38",
+      "totalResults": 3,
+      "allSearchIds": [
+        "promoy11-057",
+        "dmr07-014",
+        "dmr07-014M"
+      ],
+      "exactPrints": [
+        "dmr07-014",
+        "promoy11-057",
+        "dmr07-014M"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Three complete distinct creatures, all9 exact original/reprint images viewed and official fulltext/stats/limits/QA checked. Oreo original official JPEG is137x190 lowresolution: card identity/art/basic layout matched; ability wording taken from complete officialHTML and explicitFAQ, without claiming image text is legible. Onishura8/8000/W2 native singleJudge onCIP andANYleave, win mandatorychoose handPUT orprivateDeckSearch VictorycreatureORcost>=10creature, exactnativeVictorycategory helper, revealchosen/shuffle, noeligible stillshuffle, Put notsummon. QA39799 actualBoldogi revolution0 putsOnishura underneath beforeitsqueuedCIP judge andmodechoice; abilityfullyresolves whileunder. Oreo7/8500 blockerW2 attack singleJudge then publiclyreveal throughfirstBlockercreature, optionalPut andshuffleall; QA36575 judgedblocker rotatesbottomBEFORElook, anotherblocker stopsfirst orsoleblockerfoundlast; QA36576 noblocker revealallshuffle noDeckLoss; decline/loss/QQX andactualBlock don'twrongtrigger ownattackjudge. Tramaru5/6000HumanoidEvolutionW2 attack EXACTthreejudges evenafterloss; native singleJudge extendedwithoptional serializedonLose continuation, oldonWin unaffected. Countwins afterallrounds, 0/1noSummon,2 upto8 or3 upto12 nonEvolutionHunter handfreeSUMMON. QA36718 erratafreecost implemented despiteoriginalHTMLomission; actualpromoimage explicitfreecostverified. QA36719 one win noeffect. ExistingnoEvolve Put flag keepsNEOHunter normal, excludesprintedEvolution. Both-seatTwinfacecost choice andAES saveonWin/onLose continuations, encryptedservice exact3judges/physicalUIDs/privateactions. 51focused+193related+6online passed/npmcheckpassed; oldpending andIDs/decks/history/schema preserved, no new registeredpending; no push/publication/Netlify.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/39799/",
+        "reproduction": "Both seats actualBoldogiRev0 uses actualOnishura asdeck entrant/evolutionbase; pendingCIP survives becomingunder. GachiJudge compares nextactualdeckcards, ownerchoosesmode afterevolution, putsactualcost10handcreature withoutsummoning; AESmidchoice retainslegalactionsandallUIDs."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/36575/",
+        "reproduction": "Both seats actualGranGureBlocker winsjudge androtatesbottomfirst; newOreo revealsthenstopsatdifferentfirstBlocker. WithGranGureonlyBlocker itisfoundlastandcanbeput; no redeploymentofjudgedcardbeforemandatoryrotation."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/36576/",
+        "reproduction": "Both seats actualOreo withzeroBlockers revealsentiredeckthenshuffles, no cardsleave/noDeckLoss; optionaldecline stillshuffle; failedjudge nofollowupReveal."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/36718/",
+        "reproduction": "Both seats actualTramaru evolvedforpaid5, thenzeroMana available. Two/threewins offeractualnonEvoHunter thresholds8/12 andfreeactualsummon marks summonedTurn. Native noEvolveflag allowsNEOHunterwithout evolutionbase; original andModeChange omission correctedbyofficialerrata andpromoimage."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/36719/",
+        "reproduction": "Both seats exactlyone win outofthree actualjudges yieldsnoExecute/nohandHunter movement; allthreejudgesstillfinish evenwhenfirstorsecondisLoss."
+      }
+    ],
+    "held": [
+      {
+        "id": "dm20-055",
+        "reason": "Unregistered/notcounted. Soleofficialprint/fulltext/QA33708 obtained; image notviewed. Literal ruling requires distinguishing KaeruBJack spell-cost tapping fromLauncherE tapping. KaeruBJack dmrp11-s05 stillunregisteredwithitsown pendingactualKingCells scenario; do not registerpartialcosttap orskipthedependency."
+      },
+      {
+        "id": "dm26ex3-012",
+        "reason": "Unregistered/notcounted. All3imagesviewed; preservephase2103hold forQA49214 originalattackerreference afterrevolutionchange; seephase2103 notes forcompleteRobinHood alternative/equivalent real supportedchanger reproduction."
+      }
+    ],
+    "nextCandidates": [
+      "dmx13-v01",
+      "dmr08-020",
+      "dmr08-002"
+    ],
+    "resolvedAttempts": "Initial27pass16fail: Tramaruevolutionfixture mustuse nativeevolve baseUid action ratherthan genericUIDpick. Oreo specification hadused Lookn:all withoutSearchflag, which gives0 genericlook; replacedwithscopedOreoReveal2104 using currentnumericdecklength thenexistinguntilFilter/publicLook/nativePut/shuffle. Final43passed. AddedTwinfaceAES/emptysearch/QQX/ignored/encryptedservice tests; emptysearchinitialrngfixturecapturedafter synchronousshufflehadalreadyfinished, movedcapturebeforemodechoice. Final51pass. Related193pass, online6pass andnpmcheckpass afterfinalruntime changes. No newpending."
+  }
+}

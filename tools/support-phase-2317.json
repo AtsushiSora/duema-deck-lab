@@ -1,0 +1,1134 @@
+{
+  "phase": 2317,
+  "baseline": "bfdfc2135856e1f874f3fd101f8c8e197e5de414",
+  "checkedAt": "2026-12-01T14:51:57.824Z",
+  "baseCount": 11097,
+  "target": 11355,
+  "description": "Gachidaio evolution/invasion conditional 1or3 bounce; Bidadaman first revealed enemy spell grave shuffle borrowed cast; GenmuMAX full native SMax and shield-group watch; Fifth independent SuperST stay/blocker duration",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37802/",
+    "https://dm.takaratomy.co.jp/rule/qa/41117/",
+    "https://dm.takaratomy.co.jp/rule/qa/44363/"
+  ],
+  "cards": [
+    {
+      "id": "dmr20-s02",
+      "name": "超奇天烈 ガチダイオー",
+      "canonicalId": "dmr20-s02",
+      "printId": "dmr20-s02",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-s02",
+      "faces": [
+        {
+          "name": "超奇天烈 ガチダイオー",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "進化―自分の水のクリーチャー１体の上に置く。\n侵略―水のコスト５以上のクリーチャー（自分の水のコスト５以上のクリーチャーが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、相手のクリーチャーを１体選び、持ち主の手札に戻してもよい。このクリーチャーの下にカードが３枚以上重ねてあれば、相手のクリーチャーを１体のかわりに３体まで選び、持ち主の手札に戻す。",
+          "race": "マジック・コマンド/グレートメカオー/侵略者",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "civilization": "水"
+        },
+        "invasion": {
+          "colors": [
+            "水"
+          ],
+          "min": 5,
+          "origins": [
+            "hand"
+          ],
+          "anyCreature": true
+        },
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g650SourceCards": 4
+            },
+            "defs": [
+              {
+                "op": "Select",
+                "owner": "opponent",
+                "origin": "battle",
+                "n": 3,
+                "optional": true,
+                "to": "hand",
+                "toOwnerHand": true,
+                "g173Targets": true,
+                "g193Select": true,
+                "filter": {
+                  "creature": true
+                }
+              }
+            ],
+            "elseDefs": [
+              {
+                "op": "Select",
+                "owner": "opponent",
+                "origin": "battle",
+                "n": 1,
+                "optional": true,
+                "to": "hand",
+                "toOwnerHand": true,
+                "g173Targets": true,
+                "g193Select": true,
+                "filter": {
+                  "creature": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr20-s02.jpg",
+      "imageSha256": "3bb6166c3dfacccded78126bb112c2e8a3853074670eca0d035e174312ccc2f7",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr20-s02-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "dab1402468c8e165eefa4ef0869a3c036e4a1042d451b99184f60f1d80b4a453",
+        "allSearchIds": [
+          "dmr20-s02",
+          "promoy14-014",
+          "dmex12-s06",
+          "dmx20-002",
+          "dmx22b-117",
+          "dmr17-s03",
+          "dmr18-s02"
+        ],
+        "allExactPrints": [
+          "dmr20-s02"
+        ],
+        "excluded": [
+          {
+            "id": "promoy14-014",
+            "name": "超奇天烈 ギャブル"
+          },
+          {
+            "id": "dmex12-s06",
+            "name": "超奇天烈 ギャブル"
+          },
+          {
+            "id": "dmx20-002",
+            "name": "超奇天烈 ダイスダイス"
+          },
+          {
+            "id": "dmx22b-117",
+            "name": "超奇天烈 ダイスダイス"
+          },
+          {
+            "id": "dmr17-s03",
+            "name": "超奇天烈 ベガスダラー"
+          },
+          {
+            "id": "dmr18-s02",
+            "name": "超奇天烈 マスターG"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T14:51:57.824Z",
+        "sha256": "2f978370ad7355508a11946c13df7b6c1c0b163ec36572fba77e2b4e1a213037",
+        "facesMatched": true,
+        "imageSha256": "3bb6166c3dfacccded78126bb112c2e8a3853074670eca0d035e174312ccc2f7"
+      }
+    },
+    {
+      "id": "dmex13-003",
+      "name": "不可思議 ビダダ魔ン",
+      "canonicalId": "dmex13-003",
+      "printId": "dmex13-003",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex13-003",
+      "faces": [
+        {
+          "name": "不可思議 ビダダ魔ン",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/闇",
+          "civilizations": [
+            "水",
+            "闇"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "ムゲンクライム ３（自分のクリーチャーを３体タップし、 [wd03]支払って、このクリーチャーを自分の手札または墓地から召喚してもよい）\nW・ブレイカー\nこのクリーチャーが攻撃する時、相手は自身の山札の上から呪文が出るまでカードを表向きにする。相手はその呪文を墓地に置き、その後、山札をシャッフルする。自分がその呪文をコストを支払わずに唱え、持ち主の墓地に置く。",
+          "race": "デーモン・コマンド/チーム零",
+          "powerText": "9000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "mugenCrime": 3,
+        "breaker": 2,
+        "g34Attack": [
+          {
+            "op": "Bidadaman2317"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex13-003.jpg",
+      "imageSha256": "3e38367c9964225b041f8e3726e9ca52e0c3b2a864d973ddb1cd6366f4f3e8f8",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex13-003-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "5e995966219a75da5fddab0c1f08f22649a60c049e3081fadcd855ef50d2d754",
+        "allSearchIds": [
+          "dmex13-003"
+        ],
+        "allExactPrints": [
+          "dmex13-003"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T14:51:57.824Z",
+        "sha256": "1a2649d9ae56304a661922e96ad168c8797dab428a50705397795720b48a4225",
+        "facesMatched": true,
+        "imageSha256": "3e38367c9964225b041f8e3726e9ca52e0c3b2a864d973ddb1cd6366f4f3e8f8"
+      }
+    },
+    {
+      "id": "dmrp21-4A",
+      "name": "ゲンム-MAX",
+      "canonicalId": "dmrp21-4A",
+      "printId": "dmrp21-4A",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-4A",
+      "faces": [
+        {
+          "name": "ゲンム-MAX",
+          "typeText": "S-MAX進化クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "S-MAX進化：自分がゲームに負ける時、かわりにこのクリーチャーを破壊するか、自分の手札から《ゲンム-MAX》を１枚捨てる。（このクリーチャーは進化元を必要としない。自分のS-MAX進化クリーチャーが２体以上あれば、そのうちの１体を残し、残りをすべて手札に戻す）\nパワード・ブレイカー\nスレイヤー\n自分のシールド１つにつき、このクリーチャーのパワーを-2000する。\nこのクリーチャーが出た時または攻撃する時、自分のシールドを１つブレイクしてもよい。\n自分のシールドが１つシールドゾーンを離れるたび、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを－4000する。",
+          "race": "∞・ドラゴン/レクスターズ",
+          "powerText": "15000-",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "sMax": true,
+        "g34SmaxLoss": true,
+        "poweredBreaker": true,
+        "slayer": true,
+        "g207CountPower": {
+          "zone": "shields",
+          "amount": -2000
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Break497",
+            "owner": "self",
+            "n": 1,
+            "optional": true,
+            "g1781UpTo": true
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Break497",
+            "owner": "self",
+            "n": 1,
+            "optional": true,
+            "g1781UpTo": true
+          }
+        ],
+        "g2317ShieldGroupLeft": [
+          {
+            "op": "Target",
+            "power": -4000,
+            "g242PowerMinus": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp21-4A.jpg",
+      "imageSha256": "3e1458820d9c72febe1df6c2817f285223c59afd142235a8910b35c847c49bfe",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp21-4A-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "f08b81cad51848851d7b017189c2d3ad9174bfeff95cfa368b67059f07fb4b91",
+        "allSearchIds": [
+          "dmrp21-S4",
+          "dmrp21-4A",
+          "dmrp21-6B"
+        ],
+        "allExactPrints": [
+          "dmrp21-4A",
+          "dmrp21-S4",
+          "dmrp21-6B"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T14:51:57.824Z",
+        "sha256": "d9fde6d348ba08b559012d5a01020bacda4f9897d519bfde2137d90ed6dedb6a",
+        "facesMatched": true,
+        "imageSha256": "3e1458820d9c72febe1df6c2817f285223c59afd142235a8910b35c847c49bfe"
+      }
+    },
+    {
+      "id": "dmrp04s-014",
+      "name": "龍装者 フィフス",
+      "canonicalId": "dmrp04s-014",
+      "printId": "dmrp04s-014",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp04s-014",
+      "faces": [
+        {
+          "name": "龍装者 フィフス",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "スーパー・S・トリガー スーパー・S・トリガー（このクリーチャーを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい。その時自分のシールドが１つもなければ、このクリーチャーにxB能力を与える）\nこのクリーチャーがバトルゾーンに出た時、コスト３以下の呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。xBこのクリーチャーがバトルゾーンに出た時、そのターン、自分のクリーチャーはバトルゾーンを離れず、次の自分のターンのはじめまで「ブロッカー」を得る。（「ブロッカー」を持つクリーチャーをタップして、相手クリーチャーの攻撃先をそのクリーチャーに変更してもよい）",
+          "race": "ドラゴンギルド/メタリカ",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "superTrigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Execute",
+            "origin": "hand",
+            "spellOnly": true,
+            "max": 3,
+            "optional": true
+          }
+        ],
+        "g493SuperEntry": [
+          {
+            "op": "GroupStay627",
+            "owner": "self",
+            "filter": {
+              "creature": true
+            },
+            "g2211UntilEnd": true
+          },
+          {
+            "op": "GroupGrant364",
+            "owner": "self",
+            "filter": {
+              "creature": true
+            },
+            "g521UntilStart": true,
+            "g1058FollowUnit": true,
+            "grant": {
+              "blocker": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp04s-014.jpg",
+      "imageSha256": "4f758ac69a80522fe3b715d228aad51853d16e60195a19eeb6e8ff9b08d8bf47",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp04s-014-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "50e8ddd5a191e8623dad38929a3c30141049991963d53ac24869a6fb74a5da64",
+        "allSearchIds": [
+          "dmrp11-025",
+          "dmrp04s-072",
+          "dmrp02-013",
+          "dmbd04-009",
+          "dmrp02-054",
+          "dmrp10-074",
+          "dmrp03-016",
+          "dm26rp3-056",
+          "dmrp01-042",
+          "dmrp06-009",
+          "dm25ex1-031",
+          "dm22ex1-034",
+          "dmrp02-041",
+          "promoy17-042",
+          "dmrp06-014",
+          "dmbd07-b-010",
+          "dmrp03-026",
+          "dmrp01-017",
+          "dmrp03-072",
+          "dmrp04s-066",
+          "dmrp07-s02",
+          "dm26rp3-058",
+          "dmrp07-021",
+          "dmrp01-014",
+          "dmex04-064",
+          "dmbd04-010",
+          "dmex16-087",
+          "dmex08-194",
+          "dmrp02-037",
+          "dmrp07-035",
+          "dmrp01-026",
+          "promoy19-028",
+          "promoy19-031",
+          "promoy17-079",
+          "dm24rp4-SP5",
+          "dm24ex4-PR032",
+          "dmex06-083",
+          "dmrp05-049",
+          "dm24bd1-018",
+          "dmbd15-017",
+          "dm23bd2-012",
+          "dmbd19-014",
+          "dm26sd1-w010",
+          "dm23ex2-077",
+          "dm24ex4-072",
+          "dmrp04s-014",
+          "dm26rp3-069",
+          "dmrp04s-087",
+          "dmrp04s-080",
+          "promoy22-051",
+          "dmrp10-053"
+        ],
+        "allExactPrints": [
+          "dmrp04s-014"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp11-025",
+            "name": "龍装者 “OGU”ヴァル/「静謐よ、世界に満ちよ」"
+          },
+          {
+            "id": "dmrp04s-072",
+            "name": "龍装者 アブゾード"
+          },
+          {
+            "id": "dmrp02-013",
+            "name": "龍装者 ヴァルハ"
+          },
+          {
+            "id": "dmbd04-009",
+            "name": "龍装者 ヴァルハ"
+          },
+          {
+            "id": "dmrp02-054",
+            "name": "龍装者 カカンロク"
+          },
+          {
+            "id": "dmrp10-074",
+            "name": "龍装者 ギアファン"
+          },
+          {
+            "id": "dmrp03-016",
+            "name": "龍装者 キリバイ"
+          },
+          {
+            "id": "dm26rp3-056",
+            "name": "龍装者 クシュトル"
+          },
+          {
+            "id": "dmrp01-042",
+            "name": "龍装者 グルド54号"
+          },
+          {
+            "id": "dmrp06-009",
+            "name": "龍装者 ジスタジオ"
+          },
+          {
+            "id": "dm25ex1-031",
+            "name": "龍装者 ジスタジオ"
+          },
+          {
+            "id": "dm22ex1-034",
+            "name": "龍装者 ジスタジオ"
+          },
+          {
+            "id": "dmrp02-041",
+            "name": "龍装者 ジバル84号"
+          },
+          {
+            "id": "promoy17-042",
+            "name": "龍装者 シャイニー/エッジ・スパーク"
+          },
+          {
+            "id": "dmrp06-014",
+            "name": "龍装者 シャイニー/エッジ・スパーク"
+          },
+          {
+            "id": "dmbd07-b-010",
+            "name": "龍装者 シャイニー/エッジ・スパーク"
+          },
+          {
+            "id": "dmrp03-026",
+            "name": "龍装者 ジュランジュ"
+          },
+          {
+            "id": "dmrp01-017",
+            "name": "龍装者 スペレート"
+          },
+          {
+            "id": "dmrp03-072",
+            "name": "龍装者 ダクマ65号"
+          },
+          {
+            "id": "dmrp04s-066",
+            "name": "龍装者 タルスーパ"
+          },
+          {
+            "id": "dmrp07-s02",
+            "name": "龍装者 デュオ・コマンドー"
+          },
+          {
+            "id": "dm26rp3-058",
+            "name": "龍装者 ドヘブン"
+          },
+          {
+            "id": "dmrp07-021",
+            "name": "龍装者 トラッシュ・ナック/ 「お前もやったれや！」"
+          },
+          {
+            "id": "dmrp01-014",
+            "name": "龍装者 バーナイン"
+          },
+          {
+            "id": "dmex04-064",
+            "name": "龍装者 バーナイン"
+          },
+          {
+            "id": "dmbd04-010",
+            "name": "龍装者 バーナイン"
+          },
+          {
+            "id": "dmex16-087",
+            "name": "龍装者 バーナイン"
+          },
+          {
+            "id": "dmex08-194",
+            "name": "龍装者 バーナイン"
+          },
+          {
+            "id": "dmrp02-037",
+            "name": "龍装者 バヴェール"
+          },
+          {
+            "id": "dmrp07-035",
+            "name": "龍装者 バタラス/ネプタラン・ウェイブ"
+          },
+          {
+            "id": "dmrp01-026",
+            "name": "龍装者 ババルガ"
+          },
+          {
+            "id": "promoy19-028",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "promoy19-031",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "promoy17-079",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dm24rp4-SP5",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dm24ex4-PR032",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dmex06-083",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dmrp05-049",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dm24bd1-018",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dmbd15-017",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dm23bd2-012",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dmbd19-014",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dm26sd1-w010",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dm23ex2-077",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dm24ex4-072",
+            "name": "龍装者 バルチュリス"
+          },
+          {
+            "id": "dm26rp3-069",
+            "name": "龍装者 プロチュリス / 「主役を目指すッス！」"
+          },
+          {
+            "id": "dmrp04s-087",
+            "name": "龍装者 ルガリゴゴ"
+          },
+          {
+            "id": "dmrp04s-080",
+            "name": "龍装者 レイバーン"
+          },
+          {
+            "id": "promoy22-051",
+            "name": "龍装者“JET”レミング / ローレンツ・タイフーン"
+          },
+          {
+            "id": "dmrp10-053",
+            "name": "龍装者“JET”レミング / ローレンツ・タイフーン"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T14:51:57.824Z",
+        "sha256": "c952ea6f6b04cdcb7a3a546cc801e1f709113ce30ab696ff69c22e2c494e59fb",
+        "facesMatched": true,
+        "imageSha256": "4f758ac69a80522fe3b715d228aad51853d16e60195a19eeb6e8ff9b08d8bf47"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmrp21-S4",
+      "name": "ゲンム-MAX",
+      "canonicalId": "dmrp21-4A",
+      "printId": "dmrp21-S4",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-S4",
+      "faces": [
+        {
+          "name": "ゲンム-MAX",
+          "typeText": "S-MAX進化クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "S-MAX進化：自分がゲームに負ける時、かわりにこのクリーチャーを破壊するか、自分の手札から《ゲンム-MAX》を１枚捨てる。（このクリーチャーは進化元を必要としない。自分のS-MAX進化クリーチャーが２体以上あれば、そのうちの１体を残し、残りをすべて手札に戻す）\nパワード・ブレイカー\nスレイヤー\n自分のシールド１つにつき、このクリーチャーのパワーを-2000する。\nこのクリーチャーが出た時または攻撃する時、自分のシールドを１つブレイクしてもよい。\n自分のシールドが１つシールドゾーンを離れるたび、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを－4000する。",
+          "race": "∞・ドラゴン/レクスターズ",
+          "powerText": "15000-",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "sMax": true,
+        "g34SmaxLoss": true,
+        "poweredBreaker": true,
+        "slayer": true,
+        "g207CountPower": {
+          "zone": "shields",
+          "amount": -2000
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Break497",
+            "owner": "self",
+            "n": 1,
+            "optional": true,
+            "g1781UpTo": true
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Break497",
+            "owner": "self",
+            "n": 1,
+            "optional": true,
+            "g1781UpTo": true
+          }
+        ],
+        "g2317ShieldGroupLeft": [
+          {
+            "op": "Target",
+            "power": -4000,
+            "g242PowerMinus": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp21-S4.jpg",
+      "imageSha256": "2acafeaeb5ec0382bd3b4daf0da4ec72ac32cd334ef83e4ff6d72ab71913fa08",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp21-S4-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "f08b81cad51848851d7b017189c2d3ad9174bfeff95cfa368b67059f07fb4b91",
+        "allSearchIds": [
+          "dmrp21-S4",
+          "dmrp21-4A",
+          "dmrp21-6B"
+        ],
+        "allExactPrints": [
+          "dmrp21-4A",
+          "dmrp21-S4",
+          "dmrp21-6B"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T14:51:57.824Z",
+        "sha256": "2db062b49ff3f5219cb22c80cfd06d33ed4cc8bb633fa8607ed9b50225cdc3f8",
+        "facesMatched": true,
+        "imageSha256": "2acafeaeb5ec0382bd3b4daf0da4ec72ac32cd334ef83e4ff6d72ab71913fa08"
+      }
+    },
+    {
+      "id": "dmrp21-6B",
+      "name": "ゲンム-MAX",
+      "canonicalId": "dmrp21-4A",
+      "printId": "dmrp21-6B",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-6B",
+      "faces": [
+        {
+          "name": "ゲンム-MAX",
+          "typeText": "S-MAX進化クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "S-MAX進化：自分がゲームに負ける時、かわりにこのクリーチャーを破壊するか、自分の手札から《ゲンム-MAX》を１枚捨てる。（このクリーチャーは進化元を必要としない。自分のS-MAX進化クリーチャーが２体以上あれば、そのうちの１体を残し、残りをすべて手札に戻す）\nパワード・ブレイカー\nスレイヤー\n自分のシールド１つにつき、このクリーチャーのパワーを-2000する。\nこのクリーチャーが出た時または攻撃する時、自分のシールドを１つブレイクしてもよい。\n自分のシールドが１つシールドゾーンを離れるたび、相手のクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを－4000する。",
+          "race": "∞・ドラゴン/レクスターズ",
+          "powerText": "15000-",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "sMax": true,
+        "g34SmaxLoss": true,
+        "poweredBreaker": true,
+        "slayer": true,
+        "g207CountPower": {
+          "zone": "shields",
+          "amount": -2000
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Break497",
+            "owner": "self",
+            "n": 1,
+            "optional": true,
+            "g1781UpTo": true
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Break497",
+            "owner": "self",
+            "n": 1,
+            "optional": true,
+            "g1781UpTo": true
+          }
+        ],
+        "g2317ShieldGroupLeft": [
+          {
+            "op": "Target",
+            "power": -4000,
+            "g242PowerMinus": true,
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp21-6B.jpg",
+      "imageSha256": "87372efa9406806a427bf4f2a67beae2526ea78f6962f08abad87aed45dd56bf",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp21-6B-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "f08b81cad51848851d7b017189c2d3ad9174bfeff95cfa368b67059f07fb4b91",
+        "allSearchIds": [
+          "dmrp21-S4",
+          "dmrp21-4A",
+          "dmrp21-6B"
+        ],
+        "allExactPrints": [
+          "dmrp21-4A",
+          "dmrp21-S4",
+          "dmrp21-6B"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T14:51:57.824Z",
+        "sha256": "ac83457936d1e900376d837416fa662c017aaba2a3a35883cd6bc12b9f37bd1f",
+        "facesMatched": true,
+        "imageSha256": "87372efa9406806a427bf4f2a67beae2526ea78f6962f08abad87aed45dd56bf"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37802/",
+      "sha256": "e2e60e7a2c26848cdafd10d4c02d921de376bb30beb50fa87869f98fb47abe75",
+      "checkedAt": "2026-12-01T14:51:57.824Z",
+      "reproduced": true,
+      "tests": "tests/standard2317-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の進化ではないコスト５の水のコマンドが攻撃した時、手札から《超奇天烈 ガチダイオー》を３体侵略しました。この時相手のクリーチャーを何体手札に戻すことができますか？ A９体戻すことができます。それぞれが侵略した時に「このクリーチャーがバトルゾーンに出た時」の能力がトリガーします。これはすべての侵略を行った後で解決するため、解決時にはすでに４枚のカードが重なったクリーチャーとなっています。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/41117/",
+      "sha256": "f791b5a3a6a0530c34d8859d318c8750e10cb06b73d4e3ebcb69fdf2d6fe0f03",
+      "checkedAt": "2026-12-01T14:51:57.824Z",
+      "reproduced": true,
+      "tests": "tests/standard2317-effects.test.mjs",
+      "ruling": "よくある質問 Qバトルゾーンに自分と相手それぞれ《卍 新世壊 卍》が1枚ずつある状況で、自分の《不可思議 ビダダ魔ン》の「攻撃する時」の能力で、相手の墓地に置かれた魔導具呪文を自分が唱えました。この場合、自分と相手どちらの《卍 新世壊 卍》の置換効果が適用されますか？ A相手です。《卍 新世壊 卍》の「唱えた時」の置換効果は、自分が所有している魔導具を持つ呪文を唱えた時にのみ適用されます。この場合、唱えたのは相手の所有している呪文なので、効果を使えるのは相手の《卍 新世壊 卍》だけになります。ですので、唱えた後、相手が相手の《卍 新世壊 卍》の下に置くか選びます。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmr12-v01",
+      "name": "無法神類 G・イズモ",
+      "reason": "Official research complete, images not yet reviewed. Triple link cannot-leave is a prohibition, not a leave replacement; requires complete physical card move guards."
+    },
+    {
+      "id": "dmrp14-s11",
+      "name": "イッスン・スモールワールド",
+      "reason": "Official text/basic info/image and QA33597/33596 checked. Hold until printed-power references across linked multi-card creatures and Hyper mode are fully verified, including negative-power simultaneous state actions; no partial support counted."
+    },
+    {
+      "id": "dmr09-025",
+      "name": "減退の魔将スクリューマー",
+      "reason": "Official text/image file and no linked QA obtained. Need precise top-of-deck provenance, not every deck-to-mana move; hold before implementation."
+    },
+    {
+      "id": "dm22rp1-024",
+      "name": "２番ウッドのタイガーくん",
+      "reason": "Official text/image file and QA42145 reviewed; battle-to-mana replacement stays in battle without re-entry, while nonbattle origins must enter. Requires full zone replacement integration before counting."
+    },
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Official original/reprint text and QAold35021 obtained, images not yet reviewed. Literal simultaneous Aqua Soldier hand-return then discard cost requires ordered replacement payment before counting; do not reuse return-then-discard code."
+    },
+    {
+      "id": "dm13-034",
+      "name": "剛勇傀儡ガシガシ",
+      "reason": "Official original text and QAold35273 obtained, image not yet reviewed. Losing/tie replacement moves both physical creatures simultaneously, including competing leave replacements and prohibitions; hold before partial implementation."
+    },
+    {
+      "id": "dmr16s-vv01",
+      "name": "闘将銀河城 ハートバーン",
+      "reason": "All7 print texts and linked QA46968 researched,14 images not yet reviewed. Need complete dragon untap trigger and creature-to-fortress Dragon Evasion, including source return/tap state and exact DecoraRose rules, before counting."
+    },
+    {
+      "id": "dm30-s02",
+      "name": "蒼神龍チェンジ・ザ・ワールド",
+      "reason": "Official originals/reprint and QAold35725 researched, images not yet reviewed. Need exact actual discarded-hand count after replacements, all shields to hand without ST, new-shield count and native castle detachment before counting."
+    },
+    {
+      "id": "dm32-089",
+      "name": "死神戦鬼ベル・ヘル・デ・バラン",
+      "reason": "Official3 prints researched, images not yet reviewed. Must implement attack-ready optional own-creature destruction activation independently of declared attacks, full Samurai/Knight/Shinobi untapped-target permissions, nonEvolution grant until-end and no-player-attack restriction."
+    },
+    {
+      "id": "promoy15-078",
+      "name": "終断デルタ ドルハカバ",
+      "reason": "Official promo name spelling differs from supported dmr23-043 終断Δ ドルハカバ; image has same Δ name and same abilities. Duplicate printing, not a new supported type; do not count."
+    },
+    {
+      "id": "dm22rp2-007",
+      "name": "あるまじきモンジロー",
+      "reason": "All5 images/full texts reviewed. QA42472/42474 plus official42473/42475 show substring comparison must include ruby and matching Kanji readings. Existing name-only catalogue lacks a complete reading representation; hold before partial count."
+    },
+    {
+      "id": "promoy17-047",
+      "name": "S.Q.QX/5.S.U.",
+      "reason": "Official twinpact image viewed; spell Nature confirmed from image though official HTML civilization omitted. Need complete actor-sensitive own-library-to-grave prohibition across all move routes, not only mill; hold before partial count."
+    },
+    {
+      "id": "dmx17-v01",
+      "name": "獅子頂龍 ライオネル",
+      "reason": "Both official images/full texts/reprints and QA45570 reviewed. Need whole optional leave replacement with opponent shield chooser and shield break as a replacement, including complete-duel break prohibition (101.5a), concurrent departures, zero-power repeated state actions and ST declaration order. Native Escape forbids ST and own-chooses, so cannot substitute it or count partial support."
+    },
+    {
+      "id": "dmrp02-016",
+      "name": "第４新都市 ウツボイド",
+      "reason": "Both official print images/full text and QA31567 reviewed. QA answer opens いいえ to question whether same-cost summon is allowed after later NEO, but explains NEO is checked at bounce and later NEO irrelevant, inconsistent with answer polarity. Hold exact ruling conflict before counting; no partial implementation."
+    },
+    {
+      "id": "dm25rp1-001",
+      "name": "回転の精霊ナイッショエル",
+      "reason": "Full official text/stats/both print images and QA46506 checked. Evolution destruction-to-shield replacement must let owner choose each former base/top individual shield position/order; current shield movement adds physical cards with fixed order. Hold until complete placement-choice framework, no partial implementation/count."
+    },
+    {
+      "id": "dmex18-027",
+      "name": "地震",
+      "reason": "Full text/basic information/all5 print images and QA40878 reviewed. Additional official QA42631 requires BOTH players shields to break simultaneously with all declarations before trigger resolution. Existing Break497 handles one defender at a time; do not implement as two sequential breaks. Hold until multi-player shield-break transaction is complete.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/42631/",
+        "https://dm.takaratomy.co.jp/rule/qa/40878/"
+      ]
+    },
+    {
+      "id": "dmrp17-s10",
+      "name": "偽槍縫合 ヴィルジャベリン",
+      "reason": "Full text/basic info/all3 print images and QA42930 reviewed. Physical battle card, mana and blind hand must be selected before one simultaneous grave move; Jashin leave-replacement may spend the same selected hand card. Existing physicalSweep supports mana but not complete hand discard replacement/declaration transaction; hold without partial registration.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/42930/"
+      ]
+    },
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Full official current/reprint text and archived QA35021 fetched. Archived same-batch AquaSoldier return followed by discard differs from current native reserved replacement ordering. Reconcile current comprehensive replacement rules and old QA before counting.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa_old/35021/"
+      ]
+    },
+    {
+      "id": "dmr20-036",
+      "name": "音速 ライドン",
+      "reason": "Full official original text/basic info/image and exact-name no-reprint search reviewed. Entry stacks an untapped battlefield creature and its entire unit under an existing creature, then grants first attack-end untap. Complete God/Psychic/Aura component treatment and same-zone unit identity need a dedicated transaction; do not register a top-card-only shortcut.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-036"
+      ]
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "Continue verified complete mechanics toward11355",
+      "Native spell/entry/shield-watch families"
+    ],
+    "rulingScope": "All6 original/reprint images reviewed, complete official basic information/text/reprints/restrictions, QA37802/41117 and current comprehensive rules113.2, engine QA48472 shield-group separation. Full printed abilities incl MugenCrime3, SMax loss replacements, powered breaker/slayer/power-shield count, own shield optional break and one watcher per actual shield group. Fifth paid/free entry spell<=3 and independent SuperST effect, stay only current turn and blocker until next own start. Both seats, genuine replacements/locks, exactUID, AES and encrypted service.",
+    "resolvedAttempts": "Fixed new Bidadaman reuse of GraveSpell594 default deck finish by narrow exact-reference grave destination. Found caster-versus-owner Apul prohibition gap; shared canCastSpell now checks caster for foreign grave/mana with explicit official QA44363, while NewWorld permission remains first and physical movement locks remain. Test fixture corrections: NewWorld key is UID@incarnation; cannot-leave is not untargetability; freshly paid Bidadaman has summoning sickness; decline native Genmu blocker explicitly. Existing phase594 fixture incorrectly used Apul as movement-only lock: preserve that original Charger/movement scenario using Genka, and add separate explicit QA44363 Apul prohibition regression. All focused69 and related regressions passed after correction."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T14:51:57.824Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmr20-s02": 4,
+      "dmex13-003": 4,
+      "dmrp21-4A": 4,
+      "dmrp04s-014": 4,
+      "dmrp21-S4": 4,
+      "dmrp21-6B": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2278,
+      "id": "dm29-s03",
+      "name": "邪眼皇アレクサンドルIII世",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47358/",
+      "reason": "手札・墓地の条件、他のナイト、同名の両面呪文・検索・シャッフル前後・無料実行は検証済み。公式の試算の妖精との山札保持位置の相互作用は、未対応dm25rp3-029を次バッチで追加して厳密再現する。",
+      "tests": "tests/standard2278-effects.test.mjs"
+    }
+  ],
+  "olderIncompleteVerificationPreserved": [
+    {
+      "name": "extra-related-2295",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=random choices|production worker",
+        "tests/redzone-effects.test.mjs"
+      ],
+      "code": -9,
+      "timedout": true,
+      "seconds": 570.058,
+      "log": "tmp/duema-target-10000/extra-related-2295.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "No23 deterministic AI all27 ready opponents exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
+    },
+    {
+      "name": "ai-projection-2295",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=random choices",
+        "tests/redzone-effects.test.mjs"
+      ],
+      "code": -9,
+      "timedout": true,
+      "seconds": 570.009,
+      "log": "tmp/duema-target-10000/ai-projection-2295.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "No23 random JSON/AI loop20 seeds*800actions exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
+    },
+    {
+      "name": "extra-related-2297",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/standard190-effects.test.mjs",
+        "tests/standard606-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 75.078,
+      "log": "tmp/duema-target-10000/extra-related-2297.log",
+      "logSha256": "f9b836eba1cb33cc38b1426c4ab91a6c302d9e318644327bc7ec942e102b0f41",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "Additional standard190 run inadvertently included full three forty-card CPU match group; own process group9527 was intentionally terminated with SIGTERM at75.078s, no assertion failure. Short effect cases rerun separately excluding this long group and passed. Do not rerun unchanged long group."
+    },
+    {
+      "phase": 2312,
+      "target": "tests/galaxy-effects.test.mjs No22 versus itself/tournament decks full simulation group",
+      "status": "中断・合否未確認",
+      "run": {
+        "name": "related-2312",
+        "command": [
+          "node",
+          "--test",
+          "--test-skip-pattern=CPU|forty|game|match|random choices|production worker",
+          "tests/standard408-effects.test.mjs",
+          "tests/standard577-effects.test.mjs",
+          "tests/standard1439-effects.test.mjs",
+          "tests/standard1939-effects.test.mjs",
+          "tests/standard1052-effects.test.mjs",
+          "tests/galaxy-effects.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 96.61,
+        "log": "tmp/duema-target-10000/related-2312-previous-1796134030335111000.log",
+        "originalLog": "tmp/duema-target-10000/related-2312.log"
+      },
+      "termination": {
+        "signal": "SIGTERM",
+        "processGroup": 29652,
+        "reason": "New broad related invocation accidentally included unchanged long No22 simulation; stopped own group only at96.61s, no preexisting process touched."
+      },
+      "resume": "Do not rerun this unchanged long group. Native individual galaxy entry-replacement and effect regressions passed in smaller exclusion-based partition; aggregate separately from unconfirmed No22 simulation."
+    }
+  ],
+  "additionalOfficialEvidence": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44363/",
+      "sha256": "5f65939e7e044777dc9b98858eb3baa07833e1e8d6d86dd15b819dde8fe41dbc",
+      "body": "自分の《アカシック・ゼット》と《若き大長老 アプル》がバトルゾーンにいる状況です。相手がターン中はじめて呪文を唱えた際、《アカシック・ゼット》の能力で自分もその呪文を相手の墓地から唱えられますか？また、自分ではなく相手の《若き大長老 アプル》がいる場合はどうなりますか？ | デュエル・マスターズ ロゴ：タカラトミー 検索 閉じる キーワード検索 検索 商品名やジャンル名などのキーワードを入力してください English Japanase 公式ショッピング サイト メニュー おもちゃをさがす ブランドからさがす ジャンルからさがす 「好き」をさがす トップページ 商品情報 商品情報 商品情報トップ 閉じる ブランドからさがす トミカ リカちゃん プラレール トランスフォーマー デュエルマスターズ ディズニー アニア ポケットモンスター その他の ブランドを 見る ジャンルからさがす くるま でんしゃ 人形 知育玩具・教育玩具 ロボット カードゲーム ゲーム ぬいぐるみ フィギュア・アクションフィギュア おしゃれ 「好き」をさがす 「好き」な項目を選んでおもちゃを発見しよう「好き」をさがす 対象年齢からさがす 50音順からさがす 商品リリース イベント・キャンペーン 会社情報 会社情報 会社情報トップ 閉じる トップメッセージ 会社概要 採用情報 公式ショッピングサイト・店舗紹介 共遊玩具 採用情報 投資家情報 サステナビリティ お客様相談室 お客様相談室 お客様相談室トップ 閉じる よくあるご質問 / お問い合わせ お客様へのお知らせ 取扱説明書 お客さまとのつながり 電池の正しい使い方 製品、部品の購入 修理のご案内 その他連絡先 取扱説明書をさがす よくあるご質問 キミのだいすき、みつかる タカラトミーモール公式ショッピングサイト FOLLOW US ! タカラトミー公式YouTube タカラトミー公式X タカラトミー公式Instagram タカラトミー公式Facebook タカラトミー公式LINE タカラトミー公式LinkedIn タカラトミー公式SNS一覧 デュエル・マスターズ メニュー はじめての方へ はじめての方へ はじめかた あそびかた もっとつよくなりたいキミへ イベント・大会 イベント・大会 イベント総合案内 デュエル・マスターズサポートアプリ 25周年ツアー 店頭特別大会 カジュアルイベント デュエパラ店舗 ＃デュエ募交流会 ファンフェスティバル ファンイベントサポート 競技イベント 全国大会 グランプリ 超CS チャンピオンシップ（CS） ガチデュエバトル DMPランキング 公式Discordサーバー イベントにご参加される方へ 商品情報 商品情報 商品情報 カードリスト ルール ルール 総合ルール よくある質問（Q&A） 殿堂レギュレーション デュエパーティー 罰則適用 認定ジャッジ試験 デュエル・マスターズからのお願い お問い合わせ アニメ・動画 アニメ・動画 アニメ デュエチューブリーグ デュエマ対戦動画 お家でデュエマ よみもの よみもの クリエイターズ・レター 大会記事（テキストカバレージ） マナ姉と学ぼう！ 謎解きページ デッキ開発部 リモートデュエマのススメ 20周年特設サイト アーカイブ 店舗の方へ 店舗の方へ 店舗の方へお願い 公認イベントを開催される方へ お問い合わせ 商品情報 カード検索カード検索 トップ よくある質問 よくある質問 Q自分の《アカシック・ゼット》と《若き大長老 アプル》がバトルゾーンにいる状況です。 相手がターン中はじめて呪文を唱えた際、《アカシック・ゼット》の能力で自分もその呪文を相手の墓地から唱えられますか？ また、自分ではなく相手の《若き大長老 アプル》がいる場合はどうなりますか？ Aはい、唱えられます。自分の《若き大長老 アプル》の能力で墓地から呪文を唱えられないのは相手のみです。自分が相手の墓地から呪文を唱えることは禁止されていません。 また、相手の《若き大長老 アプル》がいる場合は唱えられません。相手の《若き大長老 アプル》がいる場合、自分はどのプレイヤーの墓地からも呪文を唱えることはできません。 一覧へ戻る 関連する質問 相手の《若き大長老 アプル》がバトルゾーンにいる状況です。 自分の《鬼ヶ魔槍 ジャオウガ》の「出た時」の能力で自分の墓地のカードを２枚選び、山札の下に戻そうとして、結果的にそれらは《若き大長老 アプル》の効果で墓地にとどまりましたが、この場合でも相手のコスト２のクリーチャーを破壊できますか？ 類似例：《封鎖の誓い 玄渦》 2026.5.15 相手の《若き大長老 アプル》がバトルゾーンにいる状況で、自分の《轟速 ジャ・レッド》が攻撃しました。 この時、自分は手札にある《轟く邪道 レッドゾーン》の「D・D・D」と、墓地にある《禁断の超轟速 バイオレットゾーン》の「S級侵略 [超轟速]」の使用を宣言しました。 先に「D・D・D」で《轟く邪道 レッドゾーン》を召喚し、その「出た時」の能力で相手の《若き大長老 アプル》を破壊してから、続けて墓地の《禁断の超轟速 バイオレットゾーン》を《轟速 ジャ・レッド》の上に進化できますか？ 類似例：《禁断の轟速 ブラックゾーン》 2026.5.15 相手の《若き大長老 アプル》がいる状況で自分のサイキックやドラグハート、デュエルメイトが墓地に置かれました。 《若き大長老 アプル》の効果で自分のカードは墓地を離れないのですが、これらのカードは墓地から超次元ゾーンに戻りますか？ 類似例：《封鎖の誓い 玄渦》 2026.2.13 自分の墓地にカードが13枚あり、相手の《若き大長老 アプル》がバトルゾーンにいる状況です。 自分のクリーチャーが攻撃する時、自分は《危険深淵 デンジャラス＝ラッセル》の「D・D・D」の宣言しました。 自分の墓地のカードは相手の《若き大長老 アプル》の「相手のカードは、墓地またはマナゾーンを離れない」によって離れないのですが、この場合でも自分は《危険深淵 デンジャラス＝ラッセル》を召喚できますか？ 2025.12.19 相手の《とこしえの超人》がいる状況で、自分は《ボルシャック・セブンス / インビンシブル・サンバースト》の呪文側を唱えました。 マナゾーンから《ボルシャック・ドリーム・ドラゴン》を出そうとして、《とこしえの超人》の効果によってかわりにマナゾーンにとどまったのですが、この場合「そのクリーチャーよりパワーが小さい相手のクリーチャーをすべて破壊する」効果はどうなりますか？ 類似例：《若き大長老 アプル》 2025.8.8 自分の《十四番龍 アクロスラピュタズ Par青天井》と《若き大長老 アプル》がバトルゾーンにいる状況です。 《若き大長老 アプル》の能力で相手のマナゾーンのカードは離れませんが、《十四番龍 アクロスラピュタズ Par青天井》の「このクリーチャーが攻撃する時」の能力で、バトルゾーンの相手のエレメントをマナゾーンに置けますか？ 2025.6.20 相手の《若き大長老 アプル》がバトルゾーンにいる状況です。 自分の《邪龍 ジャジーブラッド》の「出た時」の能力でクリーチャーを１体、自分の墓地から手札に戻そうとした際、《若き大長老 アプル》の「相手のカードは、墓地またはマナゾーンを離れない」によって手札に戻りませんでした。 その場合でも、手札に加えようとしたクリーチャー以下のコストの相手のクリーチャーを１体選び、破壊できますか？ 類似例：《封鎖の誓い 玄渦》 2025.4.18 《魔誕の斬将オルゲイト》の能力で、相手の《ヨビニオン・マルル》の「ヨビニオン」も使えますか？ 類似例：《アカシック・ゼット》 2024.12.20 自分の《魔誕の斬将オルゲイト》がバトルゾーンにいる状況です。 相手が《超戦龍覇 モルトNEXT》をバトルゾーンに出した時、自分も《魔誕の斬将オルゲイト》の能力で《超戦龍覇 モルトNEXT》の「マナ武装５」を使って火のコスト５以下のドラグハートを出せますか？ 類似例：《アカシック・ゼット》 2024.12.20 相手の《若き大長老 アプル》がバトルゾーンにいる状況です。 自分の《龍后妖精エリカッチュX》の「各ターンの終わりに」の能力で、マナゾーンのカードを墓地に置こうとして、結果的に《若き大長老 アプル》の能力で墓地に置かれませんでしたが、この場合でも「スノーフェアリー・メクレイド５」はできますか？ 2024.7.19 《アカシック・ゼット》の能力で、《蒼き団長 ドギラゴン剣》の「ファイナル革命」や、《「勝利」の頂カイザー「刃鬼」》の「召喚によって出た時」の能力も使えますか？ 2024.1.19 相手が《凶星王ダーク・ヒドラ》を出して、その「自分のクリーチャーが出た時」の能力がトリガーし、その際に自分の《アカシック・ゼット》の能力がトリガーしました。 この時、墓地から手札に戻せるのはどの種族を持つクリーチャーですか？ 類似能力：《魔光蟲ヴィルジニア卿》の「出た時」の能力 2024.1.19 自分の《アカシック・ゼット》がバトルゾーンにいる状況です。 相手がターン中はじめてのクリーチャーとして《ガルチェンソ・ドラゴン》を出して、その「出た時」と「各ターンに一度、自分のドラゴン・クリーチャーが出た時」の能力がどちらもトリガーしたのですが、この時、《アカシック・ゼット》の能力で使えるのはどちらの能力ですか？ 2024.1.19 相手が《ボルシャック・ドギラゴン》を出して、その「出た時」の能力がトリガーし、その際に自分の《アカシック・ゼット》の能力がトリガーしました。 この時、その《アカシック・ゼット》の「各ターンはじめて、相手のクリーチャーが出て、そのクリーチャーの能力がトリガーした時」の能力で相手のクリーチャーとバトルするのはどのクリーチャーですか？ 2024.1.19 自分の《アカシック・ゼット》と《若き大長老 アプル》がバトルゾーンにいる状況です。 相手がターン中はじめて呪文を唱えた際、《アカシック・ゼット》の能力で自分もその呪文を相手の墓地から唱えられますか？ また、自分ではなく相手の《若き大長老 アプル》がいる場合はどうなりますか？ 2024.1.19 相手のシールドが１つもない状況です。 自分の《アカシック・ゼット》が相手を攻撃し、相手は「革命０トリガー」で《ボルシャック・ドギラゴン》の宣言をして、山札の上から《ボルシャック・決闘・ドラゴン》を出し、その上に《ボルシャック・ドギラゴン》を重ねました。 この《アカシック・ゼット》は《ボルシャック・決闘・ドラゴン》と《ボルシャック・ドギラゴン》のどちらの「出た時」の能力を使えますか？また、いつ使えますか？ 2024.1.19 自分の《アカシック・ゼット》がバトルゾーンにいる状況です。 自分のターン中、まず相手Aがターン中はじめて《バイナラドンデン》を出したので、《アカシック・ゼット》の「各ターンはじめて、相手のクリーチャーが出て、そのクリーチャーの能力がトリガーした時」の能力で自分も《バイナラドンデン》の「出た時」の能力を使いました。 その後、同じターン中に相手Bも《バイナラドンデン》を出したのですが、その「出た時」の能力も《アカシック・ゼット》の能力で使えますか？ 類似例：《アカシック・ゼット》の「各ターンはじめて、相手が呪文を唱えた時」の能力 2024.1.19 自分の《アカシック・ゼット》がバトルゾーンにいる状況です。 相手のターン中、相手は最初に出た時にトリガーする能力を持たないクリーチャーを出した後、次に出た時にトリガーする能力を持つクリーチャーを出しました。 この時、自分は《アカシック・ゼット》の能力で、２番目に出たクリーチャーの能力を使えますか？ 2024.1.19 相手の《アカシック・ゼット》がバトルゾーンにいる状況です。 自分のターン中、自分はこのターンはじめて《サイバー・I・チョイス》を出したのですが、手札に「S・トリガー」が無かったのでその「出た時」の能力を使いませんでした。 この場合でも、相手は《アカシック・ゼット》の能力で《サイバー・I・チョイス》の「出た時」の能力を使えますか？ 2024.1.19 自分の《アカシック・ゼット》と相手の《龍素記号wD サイクルペディア》がバトルゾーンにいる状況です。 相手がそのターン中はじめて手札から呪文を唱えた時、自分が《アカシック・ゼット》の「各ターンはじめて、相手が呪文を唱えた時」の能力を、相手が《龍素記号wD サイクルペディア》の「自分の手札から呪文を唱えた時」の能力をそれぞれ使いたい場合、どうなりますか？ 2024.1.19 ターン順：自分→相手A→相手B→相手C 相手Aの《アカシック・ゼット》と相手Bの《終末縫合王 ザ=キラー・キーナリー》、相手Cの《The邪悪 寄成ギョウ》がバトルゾーンにいる状況です。自分が《アクア・ハルカス》を出した場合、どのプレイヤーがカードを１枚引けますか？ 2024.1.19 ターン順：自分→相手A→相手B→相手C 相手Aの《アカシック・ゼット》と相手Bの《The邪悪 寄成ギョウ》、相手Cの《終末縫合王 ザ=キラー・キーナリー》がバトルゾーンにいる状況です。自分がこのターンはじめて出すクリーチャーとして《アクア・ハルカス》を出した場合、どのプレイヤーがカードを１枚引けますか？ 2024.1.19 ターン順：自分→相手A→相手B→相手C 相手Aの《アカシック・ゼット》と相手Bの《The邪悪 寄成ギョウ》がバトルゾーンにいる状況です。自分がこのターンはじめて出すクリーチャーとして《アクア・ハルカス》を出した場合、どのプレイヤーがカードを１枚引けますか？ 2024.1.19 自分のターン中、自分の《アカシック・ゼット》がいる状況で、相手がそのターン中はじめて出すクリーチャーとして《バイナラドンデン》を出しました。 相手の《バイナラドンデン》の「出た時」の能力と、自分の《アカシック・ゼット》の「各ターンはじめて、相手のクリーチャーが出て、そのクリーチャーの能力がトリガーした時」の能力は、どちらを先に解決しますか？ 2024.1.19 相手はこのターン中はじめて唱えた《デーモン・ハンド》で、自分の《アカシック・ゼット》を破壊しました。 この時、破壊された《アカシック・ゼット》の「各ターンはじめて、相手が呪文を唱えた時」の能力で、自分は相手の墓地から《デーモン・ハンド》を唱えられますか？ 2024.1.19 《アカシック・ゼット》の能力で、《蒼き団長 ドギラゴン剣》の「ファイナル革命」や、《「勝利」の頂カイザー「刃鬼」》の「召喚によって出た時」の能力も使えますか？ 類似例：《魔誕の斬将オルゲイト》 2024.1.19 自分の《アカシック・ゼット》がバトルゾーンにいる状況です。 相手のターン中、相手は最初に出た時にトリガーする能力を持たないクリーチャーを出した後、次に出た時にトリガーする能力を持つクリーチャーを出しました。 この時、自分は《アカシック・ゼット》の能力で、２番目に出たクリーチャーの能力を使えますか？ 2024.1.19 相手の《アカシック・ゼット》がバトルゾーンにいる状況です。 自分のターン中、自分はこのターンはじめて《サイバー・I・チョイス》を出したのですが、手札に「S・トリガー」が無かったのでその「出た時」の能力を使いませんでした。 この場合でも、相手は《アカシック・ゼット》の能力で《サイバー・I・チョイス》の「出た時」の能力を使えますか？ 類似例：《魔誕の斬将オルゲイト》 2024.1.19 自分の《アカシック・ゼット》と相手の《龍素記号wD サイクルペディア》がバトルゾーンにいる状況です。 相手がそのターン中はじめて手札から呪文を唱えた時、自分が《アカシック・ゼット》の「各ターンはじめて、相手が呪文を唱えた時」の能力を、相手が《龍素記号wD サイクルペディア》の「自分の手札から呪文を唱えた時」の能力をそれぞれ使いたい場合、どうなりますか？ 2024.1.19 自分の《アカシック・ゼット》と《終末縫合王 ザ=キラー・キーナリー》がバトルゾーンにいる状況です。 相手がターン中にはじめて、《アクア・ハルカス》のような出た時にトリガーする能力を持つクリーチャーを出した時、《アカシック・ゼット》の能力で、その出たクリーチャーの能力を自分だけ使えますか？ 類似例：《魔誕の斬将オルゲイト》 2024.1.19 相手がターン中はじめて《霞み妖精ジャスミン》を出して、その「出た時」の能力がトリガーし、その際に自分の《アカシック・ゼット》の能力がトリガーしました。 この時、自分が山札の上から１枚目をマナゾーンに置きたい場合、どうすればいいですか？ 類似例：《魔誕の斬将オルゲイト》 2024.1.19 相手が《最終龍覇 グレンモルト》を出して、その「出た時」の能力がトリガーし、その際に自分の《アカシック・ゼット》の能力がトリガーしました。 この時、《アカシック・ゼット》の能力でどのクリーチャーにウエポンを装備できますか？ 類似例：《魔誕の斬将オルゲイト》 2024.1.19 相手が《凶星王ダーク・ヒドラ》を出して、その「自分のクリーチャーが出た時」の能力がトリガーし、その際に自分の《アカシック・ゼット》の能力がトリガーしました。 この時、墓地から手札に戻せるのはどの種族を持つクリーチャーですか？ 類似能力：《魔光蟲ヴィルジニア卿》の「出た時」の能力、《魔誕の斬将オルゲイト》 2024.1.19 自分の《アカシック・ゼット》がバトルゾーンにいる状況です。 相手がターン中はじめてのクリーチャーとして《ガルチェンソ・ドラゴン》を出して、その「出た時」と「各ターンに一度、自分のドラゴン・クリーチャーが出た時」の能力がどちらもトリガーしたのですが、この時、《アカシック・ゼット》の能力で使えるのはどちらの能力ですか？ 類似例：《魔誕の斬将オルゲイト》《ボルシャック・ドリーム・ドラゴン》 2024.1.19 相手が《ボルシャック・ドギラゴン》を出して、その「出た時」の能力がトリガーし、その際に自分の《アカシック・ゼット》の能力がトリガーしました。 この時、その《アカシック・ゼット》の「各ターンはじめて、相手のクリーチャーが出て、そのクリーチャーの能力がトリガーした時」の能力で相手のクリーチャーとバトルするのはどのクリーチャーですか？ 類似例：《魔誕の斬将オルゲイト》 2024.1.19 相手のシールドが１つもない状況です。 自分の《アカシック・ゼット》が相手を攻撃し、相手は「革命０トリガー」で《ボルシャック・ドギラゴン》の宣言をして、山札の上から《ボルシャック・決闘・ドラゴン》を出し、その上に《ボルシャック・ドギラゴン》を重ねました。 この《アカシック・ゼット》は《ボルシャック・決闘・ドラゴン》と《ボルシャック・ドギラゴン》のどちらの「出た時」の能力を使えますか？また、いつ使えますか？ 2024.1.19 相手はこのターン中はじめて唱えた《デーモン・ハンド》で、自分の《アカシック・ゼット》を破壊しました。 この時、破壊された《アカシック・ゼット》の「各ターンはじめて、相手が呪文を唱えた時」の能力で、自分は相手の墓地から《デーモン・ハンド》を唱えられますか？ 2024.1.19 自分のターン中、自分の《アカシック・ゼット》がバトルゾーンにいる状況で、相手がそのターン中はじめて出すクリーチャーとして《バイナラドンデン》を出しました。 相手の《バイナラドンデン》の「出た時」の能力と、自分の《アカシック・ゼット》の「各ターンはじめて、相手のクリーチャーが出て、そのクリーチャーの能力がトリガーした時」の能力は、どちらを先に解決しますか？ 2024.1.19 相手の《若き大長老 アプル》がバトルゾーンにいる状況です。 自分の「メガ・ラスト・バースト」を持つクリーチャーが手札、マナゾーン、または墓地に置かれた時、その呪文側を唱えられますか？ 参照：《同期の妖精 / ド浮きの動悸》 類似例：《ポッピ・冠・ラッキー》 2023.10.11 相手の《若き大長老 アプル》がバトルゾーンにいる状況です。 自分の《チアスカーレット アカネ》の能力で、自分のマナゾーンからジャイアントを召喚する場合、《若き大長老 アプル》の能力でバトルゾーンに出すことはできませんが、召喚したことによって山札の上から１枚目をマナゾーンに置きますか？ 2023.4.21 相手の《若き大長老 アプル》がバトルゾーンにいて、自分の墓地にカードが４枚以上ある状況です。 自分の《ノラディ:ド:スルーザ》の「攻撃する時」の能力で墓地のカード４枚を山札の下に置こうとして、結果的に《若き大長老 アプル》の能力でカードが墓地にとどまったのですが、この場合でも「アビス・メクレイド８」できますか？ 類似例：《ド:スモンマー》 2023.4.21 自分の《空間型無限収納ストラトバッグ》と《環嵐！ホールインワン・ヘラクレス》、相手の《若き大長老 アプル》がバトルゾーンにいる状況です。 自分は《環嵐！ホールインワン・ヘラクレス》の「自分のターン中、クリーチャーを１体、自分のマナゾーンから召喚してもよい」の効果でマナゾーンからクリーチャーを召喚しましたが、《若き大長老 アプル》の効果で離れず、マナゾーンに残りました。この時、《空間型無限収納ストラトバッグ》の「各ターンはじめて、カードが自分のマナゾーンを離れた時」の能力はトリガーしますか？ 類似能力：「スペース・チャージ」 2023.4.10 相手の《若き大長老 アプル》がバトルゾーンにいる状況です。 自分の《コッコ・武・ルピア》の「出た時または攻撃する時」の能力で自分の墓地のカードを２枚選び、山札の下に戻そうとして、結果的にそれらは《若き大長老 アプル》の効果で墓地にとどまりましたが、この場合でも相手のコスト２以下のクリーチャーを破壊できますか？ 類似例：《封鎖の誓い 玄渦》 2023.4.10 相手の《若き大長老 アプル》がバトルゾーンにいる状況で、自分は墓地から「アビスラッシュ」を持つクリーチャーを召喚しました。バトルゾーンに出る際に墓地に残りますが、自分が《邪杯と魔術の決断》を唱えるコストは２少なくなりますか？ 参照：《ベル＝ゲルエール》 類似例：《ナーガの海黒環》の「各ターン、はじめてカードが自分の墓地から離れた時」の能力 2022.9.16 《かぼちゃうちゃうちゃう》がバトルゾーンにいる状況で、《卍 デ・スザーク 卍》を「無月の門」で手札から召喚できますか？ 類似例：《若き大長老 アプル》《封鎖の誓い 玄渦》《死神術士デスマーチ》の「墓地進化」 2021.12.17 《かぼちゃうちゃうちゃう》がバトルゾーンにいる状況で、自分の墓地にカードが１枚あります。自分の《悠久を統べる者 フォーエバー・プリンセス》が墓地に置かれる際、その「このクリーチャーがどこからでも自分の墓地に置かれる時、かわりに」の置換効果は適用できますか？ 類似例：《封鎖の誓い 玄渦》 《若き大長老 アプル》 2021.12.17 《かぼちゃうちゃうちゃう》がバトルゾーンにいる状況で、《海龍神の魔風》を唱えました。唱えた後、《海龍神の魔風》を手札に戻せますか？ 類似例：《若き大長老 アプル》 《ケンザン・チャージャー》 2021.12.17 《かぼちゃうちゃうちゃう》がバトルゾーンにいる状況です。自分は墓地から「ムゲンクライム」で呪文を唱えられますか？ 参照：《夢幻の無》《絶望と反魂と滅殺の決断》 《若き大長老 アプル》 2021.12.17 《かぼちゃうちゃうちゃう》がバトルゾーンにいる状況です。自分は墓地から「ムゲンクライム」でクリーチャーを召喚できますか？ 参照：《∞龍 ゲンムエンペラー》 類似例：《若き大長老 アプル》 《封鎖の誓い 玄渦》 2021.12.17 相手の《封鎖の誓い 玄渦》がバトルゾーンにいる状況で《缶隊長 サーディン》の「出た時」の能力で自分を選んだ場合、シャッフルだけしますか？ 類似例：《若き大長老 アプル》 2021.9.24 相手の《封鎖の誓い 玄渦》がバトルゾーンにいる時に、自分の墓地にある《大樹王 ギガンディダノス》の「フシギバース」を使用できますか？ 類似例：《若き大長老 アプル》 2021.9.24 相手の《封鎖の誓い 玄渦》がバトルゾーンにいる状況で、自分の《暗黒導師ブラックルシファー》がバトルゾーンが破壊される際、その「破壊される時」の置換効果は使えますか？ 類似例：《若き大長老 アプル》 2021.7.16 相手の《封鎖の誓い 玄渦》がバトルゾーンにいる状況で、自分は《闘争類拳嘩目 ステゴロ・カイザー / お清めシャラップ》の呪文側を唱えました。墓地にある自分のカードを選びましたが１枚も山札に加わらなかった場合、シャッフルはしますか？ 類似例：《若き大長老 アプル》 《凶鬼98号 ガシャゴン / 堕呪 ブラッドゥ》の呪文側 2021.7.16 自分の墓地にカードが２枚あり、相手の《封鎖の誓い 玄渦》がバトルゾーンにいる状況で、自分の《ビシャモンス 》が攻撃しました。攻撃の終わりに墓地のカードを山札の一番下に置けませんでしたが、この《ビシャモンス 》は破壊されますか？ 類似例：《若き大長老 アプル》 2021.6.25 バトルゾーンに自分の《FORBIDDEN STAR～世界最後の日～》があり、相手は《封鎖の誓い 玄渦》が1体います。自分が墓地にいる《恒河沙 ベゴマ壊ン》の「ムゲンクライム」能力を使用する場合、《封鎖の誓い 玄渦》の能力でバトルゾーンに出すことはできませんが、コマンドを持つ闇のクリーチャーを召喚したことによって、封印を1つ外しますか？ 類似例：《若き大長老 アプル》 《凶鬼09号 ギャリベータ》 《終断Δ ドルハカバ》 2020.9.18 《封鎖の誓い 玄渦》 がいる時に、相手の墓地にサイキック・クリーチャーが置かれた場合どうなりますか？ 類似例：《若き大長老 アプル》 2019.7.2 カードの種類 文明 レアリティ パワー コスト マナ 種族 イラストレーター 特殊能力 フレーバー 商品情報 このカードのよくある質問 Twitter LINE share LINEポスト LINELINEで送る PAGE TOP &copy;ANYCOLOR, Inc. TM and &copy;2026 Wizards of the Coast/Shogakukan/WHC/ShoPro &copy;TOMY FOLLOW US ! タカラトミー公式YouTube タカラトミー公式X タカラトミー公式Instagram タカラトミー公式Facebook タカラトミー公式LINE タカラトミー公式LinkedIn タカラトミー公式SNS一覧 キミのだいすき、みつかる タカラトミーモール公式ショッピングサイト トップページ 商品情報 商品情報トップ 商品リリース 商品一覧 新商品一覧 シーズンサイト おもちゃショー2024 クリスマスのおもちゃ2024 ブランドからさがす ブランドからさがすトップ トミカ プラレール アニア リカちゃん トランスフォーマー デュエル・マスターズ ディズニー ポケットモンスター ZOIDS ベイブレード パウ・パトロール ひみつのアイプリ プリンセッション・オーケストラ ぷにるんず 新幹線変形ロボ シンカリオン ダイアクロン T-SPARK 黒ひげ危機一発 人生ゲーム ゴー!ゴー!びーくるずー タカラトミーベビー きかんしゃトーマス 名探偵コナン ギャビーのドールハウス ボトルマン バトル昆虫カブトボーグ マジカルプレイタイム オムニボット wixoss すみっコぐらし ジュラシック・ワールド 鬼滅の刃 人機一体ブットバスター マジカパーティ 「好き」をさがす ジャンルからさがす ジャンルからさがすトップ くるま でんしゃ 人形 知育玩具・教育玩具 ロボット カードゲーム ゲーム ぬいぐるみ フィギュア・アクションフィギュア おしゃれ プログラミング ブロック 対戦 エデュテイメント なりきりアイテム おままごと 変形・合体 おせわ おえかき メイキングトイ シール トレーディングカード（TCG） アプリゲーム コミュニケーション コレクション 英語 ごっこ遊び ミニカー パーティー スマホトイ パソコントイ 共遊玩具：盲導犬マーク 共遊玩具：うさぎマーク エコトイ 対象年齢からさがす 対象年齢からさがすトップ ベビー・プリスクール 3歳以上 4歳以上 5歳以上 6歳以上 10歳以上 小学生 中学生 15歳以上 18歳以上 50音順からさがす 50音順からさがすトップ あ行 か行 さ行 た行 な行 は行 ま行 や行 ら行 わ行 会社情報 会社情報トップ 会社概要 採用情報 サステナビリティ 社会貢献活動 エコトイ 共遊玩具 法人のお客様 公式ショッピングサイト・店舗のご紹介 投資家情報 投資家情報トップ トップメッセージ 中期経営計画 個人投資家の皆様へ タカラトミーの紹介 財務・業績情報 IRライブラリー お客様相談室 お客様相談室トップ よくあるご質問 / お問い合わせ お客様へのお知らせ 電池の正しい使い方 製品、部品の購入 修理のご案内 その他連絡先 サステナビリティ お客様アンケート イベント・キャンペーン このサイトについて 個人情報保護方針 ブラウザ・OSの推奨環境 お問い合わせ ソーシャルメディアポリシー サイトマップ 株式会社タカラトミー &copy; TOMY"
+    }
+  ],
+  "incompleteVerification": []
+}

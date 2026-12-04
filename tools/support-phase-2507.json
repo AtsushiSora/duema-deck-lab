@@ -1,0 +1,436 @@
+{
+  "phase": 2507,
+  "baseline": "ffda7b1cb12c57b3d46b8dbbbb6cd79587a1fcca",
+  "checkedAt": "2026-12-03T08:06:14.770Z",
+  "baseCount": 11511,
+  "target": 11849,
+  "description": "Shield-departure awakening and full element shield/destroy modes on both Schteival faces; Sankaku end-turn hand-cost deployment and actual-untap labyrinth redirection; shared legal creature-target preference and nonduplicating turn hunting grant.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/48154/",
+    "https://dm.takaratomy.co.jp/rule/qa/31609/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36489/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36490/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36491/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36492/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36493/"
+  ],
+  "cards": [
+    {
+      "id": "dm25ex4-S06",
+      "name": "時空の停滞シュタイヴァル",
+      "canonicalId": "dm25ex4-S06",
+      "printId": "dm25ex4-S06",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-S06",
+      "faces": [
+        {
+          "name": "時空の停滞シュタイヴァル",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "光/闇",
+          "civilizations": [
+            "光",
+            "闇"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "このクリーチャーが出た時、相手のコスト３以下のエレメントを１つ選び、それをシールド化または破壊する。\n覚醒：カードが自分のシールドゾーンを離れた時、このクリーチャーをコストが大きいほうに裏返す。",
+          "race": "メカスタシオン/エンジェル・コマンド/デーモン・コマンド",
+          "powerText": "3500",
+          "missingFields": []
+        },
+        {
+          "name": "停滞の覚醒者シュタイヴェルト",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "光/闇",
+          "civilizations": [
+            "光",
+            "闇"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "W・ブレイカー\nこのクリーチャーが出た時または攻撃する時、自分の山札の上から１枚をシールド化する。\n自分のシールドがブレイクされた時、相手のコスト５以下のエレメントを１つ選び、シールド化または破壊する。",
+          "race": "メカスタシオン/エンジェル・コマンド/デーモン・コマンド",
+          "powerText": "6500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "psychic": true,
+        "manaValue": 0,
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "filter": {
+              "element": true,
+              "max": 3
+            },
+            "g467Destinations": [
+              "shields",
+              "grave"
+            ],
+            "g1129OwnerDestinations": true,
+            "element": true
+          }
+        ],
+        "g536ShieldLeft": [
+          {
+            "op": "Awaken1095",
+            "g1102DirectAwaken": true
+          }
+        ],
+        "g1085Back": {
+          "name": "停滞の覚醒者シュタイヴェルト",
+          "type": "creature",
+          "cost": 6,
+          "power": 6500,
+          "race": "メカスタシオン/エンジェル・コマンド/デーモン・コマンド",
+          "civ": "光",
+          "civilizations": [
+            "光",
+            "闇"
+          ],
+          "breaker": 2,
+          "g536ShieldLeft": null,
+          "g34Tasks": [
+            {
+              "op": "ShieldTop",
+              "n": 1
+            }
+          ],
+          "g34Attack": [
+            {
+              "op": "ShieldTop",
+              "n": 1
+            }
+          ],
+          "g1703OwnShieldBreak": [
+            {
+              "op": "Target",
+              "filter": {
+                "element": true,
+                "max": 5
+              },
+              "g467Destinations": [
+                "shields",
+                "grave"
+              ],
+              "g1129OwnerDestinations": true,
+              "element": true
+            }
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-S06b.jpg"
+        },
+        "effect": "sixPhoto"
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-S06a.jpg",
+      "imageSha256": "8118bcce45b6a18da6739b86592f4f57c833adbbe8f3af9d9c9122d537c21fc7",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex4-S06-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "9c5e5c71d645b78fbee60eedecb592a99884a6553d8109280d0269099dc726dd",
+        "allSearchIds": [
+          "dm25ex4-S06"
+        ],
+        "allExactPrints": [
+          "dm25ex4-S06"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "backImage": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-S06b.jpg",
+      "backImageEvidence": {
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-S06b.jpg",
+        "file": "tmp/duema-target-10000/research/dm25ex4-S06-1.jpg",
+        "sha256": "2ccdef197807ac9697498f38d08c5f28f20e5623cfc4f424387a67ce3fc14c44",
+        "reviewedAt": "2026-12-03T08:06:14.770Z",
+        "allAbilitiesMatched": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T08:06:14.770Z",
+        "sha256": "e7bc36ce51fa6b856195da73ac5fa5452c01efb04f009d15f5f462d0d81fbc92",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmrp03-003",
+      "name": "鬼の轟き 参角",
+      "canonicalId": "dmrp03-003",
+      "printId": "dmrp03-003",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp03-003",
+      "faces": [
+        {
+          "name": "鬼の轟き 参角",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "T・ブレイカー\n自分のターンの終わりに、次のうちいずれか１つを選ぶ。??カードを１枚引く。??自分の手札の枚数以下のコストを持つクリーチャーを１体、自分の手札からバトルゾーンに出す。\nラビリンス：相手のクリーチャーが攻撃する時、自分のシールドの数が相手より多ければ、自分のクリーチャーを１体アンタップしてもよい。そうしたら、相手クリーチャーの攻撃先をそのクリーチャーに変更する。",
+          "race": "メタリカ",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "g174End": [
+          {
+            "op": "Choose",
+            "modes": [
+              {
+                "label": "カードを1枚引く",
+                "defs": [
+                  {
+                    "op": "Draw",
+                    "n": 1
+                  }
+                ]
+              },
+              {
+                "label": "手札の枚数以下のコストのクリーチャーを出す",
+                "defs": [
+                  {
+                    "op": "HandCost262",
+                    "defs": [
+                      {
+                        "op": "Select",
+                        "origin": "hand",
+                        "n": 1,
+                        "deploy": true,
+                        "filter": {
+                          "creature": true
+                        }
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "g252AttackWatch": {
+          "who": "opponent",
+          "filter": {
+            "creature": true
+          },
+          "condition": {
+            "g334ZoneCount": {
+              "zone": "shields",
+              "moreThanOpponent": true
+            }
+          },
+          "g399Attacker": true,
+          "defs": [
+            {
+              "op": "IfOwn",
+              "filter": {
+                "g334ZoneCount": {
+                  "zone": "shields",
+                  "moreThanOpponent": true
+                }
+              },
+              "defs": [
+                {
+                  "op": "SankakuRedirect2507"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp03-003.jpg",
+      "imageSha256": "9507fa7e7bf6a794b60e726d6b5dee6c699bc12455654b660165baa32ff7bb5e",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp03-003-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "35c494cbf191232d2530c4ada6f8cbfbf06c9ad97be93545b7b7659942b6e66c",
+        "allSearchIds": [
+          "dmrp03-003"
+        ],
+        "allExactPrints": [
+          "dmrp03-003"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T08:06:14.770Z",
+        "sha256": "28e7e4ae50bae70bddb30aedfa8f035b192e58f3fcf49ff1a93690bf282b05ba",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmx06-005",
+      "name": "レッツ・ハンティング・カイザー",
+      "canonicalId": "dmx06-005",
+      "printId": "dmx06-005",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx06-005",
+      "faces": [
+        {
+          "name": "レッツ・ハンティング・カイザー",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "クリーチャーが攻撃する時、そのクリーチャーは可能であればクリーチャーを攻撃する。\n自分のハンターがバトルする時、そのクリーチャーが「ハンティング」を持っていなければ、そのターン中、「ハンティング」を得る。(バトル中、「ハンティング」を得たクリーチャーのパワーは、バトルゾーンにある自分のハンター１体につき+1000される)\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+          "race": "レッド・コマンド・ドラゴン/ハンター",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "g208Auras": [
+          {
+            "both": true,
+            "filter": {
+              "creature": true
+            },
+            "grants": {
+              "g1173AttackCreatureIfAble": true
+            }
+          }
+        ],
+        "g1932BattleTasks": {
+          "filter": {
+            "creature": true,
+            "race": "ハンター"
+          },
+          "defs": [
+            {
+              "op": "HuntingGrant2507"
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx06-005.jpg",
+      "imageSha256": "d0f0a2e07a5bfc1626bbd939f86aa5836a17fdcad9d3636542c8a65f99145b18",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx06-005-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "e385dc9b100de08d5aacbe02e1cec5359d87f65a142f09d38aba0168dde2fe2f",
+        "allSearchIds": [
+          "dmx06-005"
+        ],
+        "allExactPrints": [
+          "dmx06-005"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T08:06:14.770Z",
+        "sha256": "2b6068066fea3c7e1a625045efb51625258f564458705b40a20cc57b708271bf",
+        "facesMatched": true
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/48154/",
+      "sha256": "f32e89c9ee8e52bd370291243dfcf079af4565e4c9bac63d762545fd70545f23",
+      "checkedAt": "2026-12-03T08:06:14.770Z",
+      "reproduced": true,
+      "tests": "tests/standard2507-effects.test.mjs; tests/standard2507-edge.test.mjs",
+      "ruling": "よくある質問 Q「跳次元召喚」とはなんですか？ 参照：《轟く跳躍 テレポートゾーン》 A指定の数字以下のコストで、そのクリーチャーが持つ文明がすべて自分のマナゾーンにあるクリーチャーを１体、自分の超次元ゾーンからコストを支払ったものとして召喚できる能力です。 例えば「跳次元召喚４」と能力にある場合、コスト４以下で、その文明がすべて自分のマナゾーンにあるクリーチャーを１体、自分の超次元ゾーンからコストを支払ったものとして召喚できます。 自分のマナゾーンに光と闇のカードがある場合は《時空の停滞シュタイヴァル》を召喚できますが、光だけあり、闇がない場合は《時空の停滞シュタイヴァル》を召喚できません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/31609/",
+      "sha256": "99c5886743ac86089e0356ccdebbaf8f7fa119ab684112c97b1872d90b8092c0",
+      "checkedAt": "2026-12-03T08:06:14.770Z",
+      "reproduced": true,
+      "tests": "tests/standard2507-effects.test.mjs; tests/standard2507-edge.test.mjs",
+      "ruling": "よくある質問 Q自分のバトルゾーンにタップしているクリーチャーがいない場合、《鬼の轟き 参角》のラビリンスの能力は使えますか？ A使えません。自分のアンタップしているクリーチャーを選んでアンタップしようと試みることはできますが、タップ状態からアンタップ状態になるという位相変更に失敗するので、「そうしたら」以降の効果を使うことができません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36489/",
+      "sha256": "d0e8d13507e20818e6151531b1b17ae8a6a6787bf65669518f487f2d45791922",
+      "checkedAt": "2026-12-03T08:06:14.770Z",
+      "reproduced": true,
+      "tests": "tests/standard2507-effects.test.mjs; tests/standard2507-edge.test.mjs",
+      "ruling": "よくある質問 Q《レッツ・ハンティング・カイザー》の一番上の能力で、クリーチャーは攻撃しなければいけなくなりますか？ Aいいえ、攻撃するかどうかはプレイヤーが選ぶことができますが、攻撃するとなったら、可能であればクリーチャーを対象に攻撃しなければなりません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36490/",
+      "sha256": "fecde41b1750ee3a3550a072b480cd6f1424860b2a65262d1908a75c954a4a40",
+      "body": "よくある質問 Q《レッツ・ハンティング・カイザー》の能力は、攻撃の対象にできるクリーチャーを相手が1体も持っていない場合、自分のクリーチャーは攻撃することができますか？ A他に攻撃できるクリーチャーがいれば、それを対象にします。1体もない場合は、相手（シールド）を攻撃することができます。 ",
+      "checkedAt": "2026-12-03T08:06:14.770Z",
+      "reproduced": true,
+      "tests": "tests/standard2507-effects.test.mjs; tests/standard2507-edge.test.mjs",
+      "ruling": "よくある質問 Q《レッツ・ハンティング・カイザー》の能力は、攻撃の対象にできるクリーチャーを相手が1体も持っていない場合、自分のクリーチャーは攻撃することができますか？ A他に攻撃できるクリーチャーがいれば、それを対象にします。1体もない場合は、相手（シールド）を攻撃することができます。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36491/",
+      "sha256": "a1fcdab38555fb5af3b1f616ff0c2480eef8690c17a285ce6926c408b5fedcbf",
+      "body": "よくある質問 Q《レッツ・ハンティング・カイザー》が2体いて、自分のハンターがバトルする時、そのハンターは「ハンティング」を2度得ることになりますか？ Aいいえ。自分のハンターがバトルする時、《レッツ・ハンティング・カイザー》2体ともの能力がトリガーされますが、その能力はひとつずつ順番に実施します。「ハンティング」を持っていない場合、最初のトリガーで与えられ、2体目のトリガーを使う時にはすでに持っているので、能力は効果なしで終わります。 ",
+      "checkedAt": "2026-12-03T08:06:14.770Z",
+      "reproduced": true,
+      "tests": "tests/standard2507-effects.test.mjs; tests/standard2507-edge.test.mjs",
+      "ruling": "よくある質問 Q《レッツ・ハンティング・カイザー》が2体いて、自分のハンターがバトルする時、そのハンターは「ハンティング」を2度得ることになりますか？ Aいいえ。自分のハンターがバトルする時、《レッツ・ハンティング・カイザー》2体ともの能力がトリガーされますが、その能力はひとつずつ順番に実施します。「ハンティング」を持っていない場合、最初のトリガーで与えられ、2体目のトリガーを使う時にはすでに持っているので、能力は効果なしで終わります。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36492/",
+      "sha256": "2501657b6fda741c23e098134eda8a3881a1c94b558ed5d9f06b8a63fc7c8ea2",
+      "body": "よくある質問 Q《レッツ・ハンティング・カイザー》の一番上の能力で、相手のクリーチャーが攻撃する時も、可能ならクリーチャーを攻撃することになる？ Aなります。 ",
+      "checkedAt": "2026-12-03T08:06:14.770Z",
+      "reproduced": true,
+      "tests": "tests/standard2507-effects.test.mjs; tests/standard2507-edge.test.mjs",
+      "ruling": "よくある質問 Q《レッツ・ハンティング・カイザー》の一番上の能力で、相手のクリーチャーが攻撃する時も、可能ならクリーチャーを攻撃することになる？ Aなります。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36493/",
+      "sha256": "df63b16b05becba3d5b5014a7bd5ce87a88634c6792d5dfab2b895ca48d2354f",
+      "body": "よくある質問 Q《レッツ・ハンティング・カイザー》の一番上の能力で、アンタップしているクリーチャーを攻撃できるようになる？ Aなりません。 ",
+      "checkedAt": "2026-12-03T08:06:14.770Z",
+      "reproduced": true,
+      "tests": "tests/standard2507-effects.test.mjs; tests/standard2507-edge.test.mjs",
+      "ruling": "よくある質問 Q《レッツ・ハンティング・カイザー》の一番上の能力で、アンタップしているクリーチャーを攻撃できるようになる？ Aなりません。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmd34-001 / dmd35-002 and six related gacharange cards",
+      "name": "超ブラック・ボックス・パック型ガチャレンジ等",
+      "reason": "Official TCG product pages currently expose no six-result ability table; DM Plays FAQ is a different game and cannot establish TCG outcomes. Hold full implementation while continuing verified ordinary candidates."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm13-035",
+      "dmr12-004",
+      "dm26-026",
+      "dm22ex2-022"
+    ],
+    "rulingScope": "Four reviewed physical face images and all official exact-name prints; 48154 native teleport all-color legality, 31609 actual untap condition and two shield comparisons; 36489-36493 both players may decline attack, only legal creature targets preferred, existing hunting is not doubled. Cover source removal/ignored/sealed, element destinations, shield groups, temporal grants, pending choice save/account and physical UID conservation.",
+    "additionalRuns": [
+      "edge-2507"
+    ],
+    "resolvedAttempts": "Fixed missing sixPhoto entry dispatch and explicit element:true target-list enumeration in new Psychic definition. Corrected fixtures to use native tapLocks, noBlock legal action, attack phase, shieldStack and normal multi-shield selection before ability ordering. Failed runs retained; no older definitions changed."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-03T08:06:14.770Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm25ex4-S06": 4,
+      "dmrp03-003": 4,
+      "dmx06-005": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

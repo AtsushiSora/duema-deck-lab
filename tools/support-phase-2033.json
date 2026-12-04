@@ -1,0 +1,993 @@
+{
+  "phase": 2033,
+  "checkedAt": "2026-11-29T03:20:15.578Z",
+  "baseline": "18cb6186c15c432fbf886ac13cce9487e4b978c1",
+  "baseCount": 10354,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37924/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37925/",
+    "https://dm.takaratomy.co.jp/rule/qa/44664/"
+  ],
+  "cards": [
+    {
+      "id": "dmr23-017",
+      "name": "爆流忍法 不死鳥の術",
+      "canonicalId": "dmr23-017",
+      "printId": "dmr23-017",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr23-017",
+      "faces": [
+        {
+          "name": "爆流忍法 不死鳥の術",
+          "typeText": "呪文",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "バトルゾーンにある自分のカードを２枚選び、墓地に置く。その後、その中から火の進化ではないクリーチャーを１体選び、バトルゾーンに出す。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "PhysicalPick2033",
+            "owner": "self",
+            "n": 2,
+            "to": "grave",
+            "g2033Phoenix": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr23-017.jpg",
+      "imageSha256": "04e608f24f9f12837a2550b5f78ce708ac93a9b399d3d40906e44f94582d1b32",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr23-017-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr23-017",
+          "dm23rp4-TF01",
+          "dm23rp4x-TF01",
+          "dm23rp4-T01"
+        ],
+        "allSearchIds": [
+          "dm23rp4-TF01",
+          "dm23rp4x-TF01",
+          "dm23rp4-T01",
+          "dmr23-017"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T03:20:15.578Z",
+        "sha256": "cd28bac01dd79e238cc12fbfade21f16b71aa9865b98bcd34eb0eaa892cab457",
+        "facesMatched": true,
+        "imageSha256": "04e608f24f9f12837a2550b5f78ce708ac93a9b399d3d40906e44f94582d1b32"
+      }
+    },
+    {
+      "id": "dmrp12-s04",
+      "name": "堕悪の覇王 シャークウガ/闇の魔改造",
+      "canonicalId": "dmrp12-s04",
+      "printId": "dmrp12-s04",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp12-s04",
+      "faces": [
+        {
+          "name": "堕悪の覇王 シャークウガ",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "ブロッカーブロッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、バトルゾーンにある他のカードを２枚まで選び、持ち主の手札に戻す。",
+          "race": "ムートピア/サイバー・コマンド",
+          "powerText": "6000",
+          "missingFields": []
+        },
+        {
+          "name": "闇の魔改造",
+          "typeText": "呪文",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "S・トリガー S・トリガー\nこのターン、相手のクリーチャーすべてのパワーを－2000する。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "PhysicalPick2033",
+            "anyOwner": true,
+            "n": 2,
+            "to": "hand",
+            "optional": true,
+            "other": true
+          }
+        ],
+        "spellFace": {
+          "name": "闇の魔改造",
+          "type": "spell",
+          "civ": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 4,
+          "race": "",
+          "trigger": true,
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "GroupPower",
+              "g214GroupPower": true,
+              "owner": "opponent",
+              "power": -2000,
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp12-s04a.jpg",
+      "imageSha256": "268ffc2cef753d63b102e91d8d4e6f5b8226af0d63ac01754724e2ad02841b21",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp12-s04-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "faceImageEvidence": {
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp12-s04a.jpg",
+        "sha256": "268ffc2cef753d63b102e91d8d4e6f5b8226af0d63ac01754724e2ad02841b21",
+        "reviewedAt": "2026-11-29T03:20:15.578Z",
+        "reason": "Complete official image visually reviewed: spell civilization is 闇. Only its HTML civilization field is blank; all original metadata and ability text retained.",
+        "faces": [
+          {
+            "index": 1,
+            "civilizationText": "闇",
+            "civilizations": [
+              "闇"
+            ]
+          }
+        ]
+      },
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmrp12-s04"
+        ],
+        "allSearchIds": [
+          "dmrp12-s04",
+          "dmrp01-s04"
+        ],
+        "allImagesReviewed": true
+      },
+      "rawOfficialDetail": {
+        "status": "partial",
+        "faces": [
+          {
+            "name": "堕悪の覇王 シャークウガ",
+            "typeText": "クリーチャー",
+            "civilizationText": "水",
+            "civilizations": [
+              "水"
+            ],
+            "cost": 7,
+            "costText": "7",
+            "abilityText": "ブロッカーブロッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、バトルゾーンにある他のカードを２枚まで選び、持ち主の手札に戻す。",
+            "race": "ムートピア/サイバー・コマンド",
+            "powerText": "6000",
+            "missingFields": []
+          },
+          {
+            "name": "闇の魔改造",
+            "typeText": "呪文",
+            "civilizationText": "",
+            "civilizations": [],
+            "cost": 4,
+            "costText": "4",
+            "abilityText": "S・トリガー S・トリガー\nこのターン、相手のクリーチャーすべてのパワーを－2000する。",
+            "race": "",
+            "powerText": "",
+            "missingFields": [
+              "civilization"
+            ]
+          }
+        ]
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T03:20:15.578Z",
+        "sha256": "920f862c44022664fbe1bedaec7fd61452d7a5c8d228e13e6372ed1ac3ab71e6",
+        "facesMatched": true,
+        "imageSha256": "268ffc2cef753d63b102e91d8d4e6f5b8226af0d63ac01754724e2ad02841b21"
+      }
+    },
+    {
+      "id": "dmrp21-007",
+      "name": "インフェル星樹",
+      "canonicalId": "dmrp21-007",
+      "printId": "dmrp21-007",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-007",
+      "faces": [
+        {
+          "name": "インフェル星樹",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "{GS} G・ストライク\nW・ブレイカー\nこのクリーチャーが出た時、バトルゾーンにある、クリーチャーではないカードを２枚まで選ぶ。それらを持ち主のマナゾーンにタップして置く。\nバトルゾーンから自分のマナゾーンにカードが置かれた時、カードを１枚引く。",
+          "race": "ジャイアント・ドラゴン/レクスターズ",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gStrike": true,
+        "breaker": 2,
+        "g2033Infer": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "PhysicalPick2033",
+            "anyOwner": true,
+            "n": 2,
+            "to": "mana",
+            "optional": true,
+            "nonCreature": true,
+            "tapped": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp21-007.jpg",
+      "imageSha256": "b632d1ce9a47ca8e53cb6da4bb6f0eda3597fc52a1eafdebeac220764636b349",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp21-007-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmrp21-007",
+          "dm23ex2-ChoG010",
+          "dm23rp1-TR9",
+          "dm26ex3-DCR015",
+          "dm23bd4-018",
+          "dmart23-005"
+        ],
+        "allSearchIds": [
+          "dm23ex2-ChoG010",
+          "dm23rp1-TR9",
+          "dm26ex3-DCR015",
+          "dmrp21-007",
+          "dm23bd4-018",
+          "dmart23-005"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T03:20:15.578Z",
+        "sha256": "33db6d296e7fea30bfa27cb237d7e9f92a783032dd4c3e7059a6d97bf4c5ece9",
+        "facesMatched": true,
+        "imageSha256": "b632d1ce9a47ca8e53cb6da4bb6f0eda3597fc52a1eafdebeac220764636b349"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm23rp4-TF01",
+      "name": "爆流忍法 不死鳥の術",
+      "canonicalId": "dmr23-017",
+      "printId": "dm23rp4-TF01",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4-TF01",
+      "faces": [
+        {
+          "name": "爆流忍法 不死鳥の術",
+          "typeText": "呪文",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "バトルゾーンにある自分のカードを２枚選び、墓地に置く。その後、その中から火の進化ではないクリーチャーを１体選んで出す。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "PhysicalPick2033",
+            "owner": "self",
+            "n": 2,
+            "to": "grave",
+            "g2033Phoenix": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp4-TF01.jpg",
+      "imageSha256": "5b861917c608af648f7e974c6228347c09a766ee3472f00b78dd2a38504a19b0",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp4-TF01-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr23-017",
+          "dm23rp4-TF01",
+          "dm23rp4x-TF01",
+          "dm23rp4-T01"
+        ],
+        "allSearchIds": [
+          "dm23rp4-TF01",
+          "dm23rp4x-TF01",
+          "dm23rp4-T01",
+          "dmr23-017"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T03:20:15.578Z",
+        "sha256": "7a8d427371e244e26b559bf3e857cfedfaa86894f1e3ea5da7c42985ce4b790c",
+        "facesMatched": true,
+        "imageSha256": "5b861917c608af648f7e974c6228347c09a766ee3472f00b78dd2a38504a19b0"
+      }
+    },
+    {
+      "id": "dm23rp4x-TF01",
+      "name": "爆流忍法 不死鳥の術",
+      "canonicalId": "dmr23-017",
+      "printId": "dm23rp4x-TF01",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4x-TF01",
+      "faces": [
+        {
+          "name": "爆流忍法 不死鳥の術",
+          "typeText": "呪文",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "バトルゾーンにある自分のカードを２枚選び、墓地に置く。その後、その中から火の進化ではないクリーチャーを１体選んで出す。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "PhysicalPick2033",
+            "owner": "self",
+            "n": 2,
+            "to": "grave",
+            "g2033Phoenix": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp4x-TF01.jpg",
+      "imageSha256": "5b861917c608af648f7e974c6228347c09a766ee3472f00b78dd2a38504a19b0",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp4x-TF01-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr23-017",
+          "dm23rp4-TF01",
+          "dm23rp4x-TF01",
+          "dm23rp4-T01"
+        ],
+        "allSearchIds": [
+          "dm23rp4-TF01",
+          "dm23rp4x-TF01",
+          "dm23rp4-T01",
+          "dmr23-017"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T03:20:15.578Z",
+        "sha256": "c8062dcdbfc61bc568ddbfb6fc459d9d18510646269720c9c8045b78d1971761",
+        "facesMatched": true,
+        "imageSha256": "5b861917c608af648f7e974c6228347c09a766ee3472f00b78dd2a38504a19b0"
+      }
+    },
+    {
+      "id": "dm23rp4-T01",
+      "name": "爆流忍法 不死鳥の術",
+      "canonicalId": "dmr23-017",
+      "printId": "dm23rp4-T01",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4-T01",
+      "faces": [
+        {
+          "name": "爆流忍法 不死鳥の術",
+          "typeText": "呪文",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "バトルゾーンにある自分のカードを２枚選び、墓地に置く。その後、その中から火の進化ではないクリーチャーを１体選んで出す。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "PhysicalPick2033",
+            "owner": "self",
+            "n": 2,
+            "to": "grave",
+            "g2033Phoenix": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp4-T01.jpg",
+      "imageSha256": "3288c97994ecaa78e9009da335c35c410535f2b10836ef7202d0b0dc0a44040c",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp4-T01-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmr23-017",
+          "dm23rp4-TF01",
+          "dm23rp4x-TF01",
+          "dm23rp4-T01"
+        ],
+        "allSearchIds": [
+          "dm23rp4-TF01",
+          "dm23rp4x-TF01",
+          "dm23rp4-T01",
+          "dmr23-017"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T03:20:15.578Z",
+        "sha256": "4e37fe65cd4e443ef2763122d70b839a5a8b6e2a719a21df6febc781f1f1f95f",
+        "facesMatched": true,
+        "imageSha256": "3288c97994ecaa78e9009da335c35c410535f2b10836ef7202d0b0dc0a44040c"
+      }
+    },
+    {
+      "id": "dm23ex2-ChoG010",
+      "name": "インフェル星樹",
+      "canonicalId": "dmrp21-007",
+      "printId": "dm23ex2-ChoG010",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex2-ChoG010",
+      "faces": [
+        {
+          "name": "インフェル星樹",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "{GS} G・ストライク\nW・ブレイカー\nこのクリーチャーが出た時、バトルゾーンにある、クリーチャーではないカードを２枚まで選ぶ。それらを持ち主のマナゾーンにタップして置く。\nバトルゾーンから自分のマナゾーンにカードが置かれた時、カードを１枚引く。",
+          "race": "ジャイアント・ドラゴン/レクスターズ",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gStrike": true,
+        "breaker": 2,
+        "g2033Infer": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "PhysicalPick2033",
+            "anyOwner": true,
+            "n": 2,
+            "to": "mana",
+            "optional": true,
+            "nonCreature": true,
+            "tapped": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex2-ChoG010.jpg",
+      "imageSha256": "061df5cb1ab20e6ce2b7015245964c2d8fb7eedc3691eb68f3f564b89a219b87",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23ex2-ChoG010-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmrp21-007",
+          "dm23ex2-ChoG010",
+          "dm23rp1-TR9",
+          "dm26ex3-DCR015",
+          "dm23bd4-018",
+          "dmart23-005"
+        ],
+        "allSearchIds": [
+          "dm23ex2-ChoG010",
+          "dm23rp1-TR9",
+          "dm26ex3-DCR015",
+          "dmrp21-007",
+          "dm23bd4-018",
+          "dmart23-005"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T03:20:15.578Z",
+        "sha256": "b73e38023d272f8cb2c3b156fdfe3f317397f60b34a05faf45265df1813e8d79",
+        "facesMatched": true,
+        "imageSha256": "061df5cb1ab20e6ce2b7015245964c2d8fb7eedc3691eb68f3f564b89a219b87"
+      }
+    },
+    {
+      "id": "dm23rp1-TR9",
+      "name": "インフェル星樹",
+      "canonicalId": "dmrp21-007",
+      "printId": "dm23rp1-TR9",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp1-TR9",
+      "faces": [
+        {
+          "name": "インフェル星樹",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "{GS} G・ストライク\nW・ブレイカー\nこのクリーチャーが出た時、バトルゾーンにある、クリーチャーではないカードを２枚まで選ぶ。それらを持ち主のマナゾーンにタップして置く。\nバトルゾーンから自分のマナゾーンにカードが置かれた時、カードを１枚引く。",
+          "race": "ジャイアント・ドラゴン/レクスターズ",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gStrike": true,
+        "breaker": 2,
+        "g2033Infer": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "PhysicalPick2033",
+            "anyOwner": true,
+            "n": 2,
+            "to": "mana",
+            "optional": true,
+            "nonCreature": true,
+            "tapped": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp1-TR9.jpg",
+      "imageSha256": "de1b137325663e0212f5c65ae3127b55f827c9685babe9f689f0b5221567a94e",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp1-TR9-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmrp21-007",
+          "dm23ex2-ChoG010",
+          "dm23rp1-TR9",
+          "dm26ex3-DCR015",
+          "dm23bd4-018",
+          "dmart23-005"
+        ],
+        "allSearchIds": [
+          "dm23ex2-ChoG010",
+          "dm23rp1-TR9",
+          "dm26ex3-DCR015",
+          "dmrp21-007",
+          "dm23bd4-018",
+          "dmart23-005"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T03:20:15.578Z",
+        "sha256": "8b2b2c4e59bc26b9c550150b0b1354e57597e11f96c8349e2fc8f3442a8a035c",
+        "facesMatched": true,
+        "imageSha256": "de1b137325663e0212f5c65ae3127b55f827c9685babe9f689f0b5221567a94e"
+      }
+    },
+    {
+      "id": "dm26ex3-DCR015",
+      "name": "インフェル星樹",
+      "canonicalId": "dmrp21-007",
+      "printId": "dm26ex3-DCR015",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-DCR015",
+      "faces": [
+        {
+          "name": "インフェル星樹",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "{GS} G・ストライク\nW・ブレイカー\nこのクリーチャーが出た時、バトルゾーンにある、クリーチャーではないカードを２枚まで選ぶ。それらを持ち主のマナゾーンにタップして置く。\nバトルゾーンから自分のマナゾーンにカードが置かれた時、カードを１枚引く。",
+          "race": "ジャイアント・ドラゴン/レクスターズ",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gStrike": true,
+        "breaker": 2,
+        "g2033Infer": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "PhysicalPick2033",
+            "anyOwner": true,
+            "n": 2,
+            "to": "mana",
+            "optional": true,
+            "nonCreature": true,
+            "tapped": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex3-DCR015.jpg",
+      "imageSha256": "f9d87e9f0f8aa7b9347ca20c8b6487ea52a46e640896a928d757117750ee7523",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex3-DCR015-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmrp21-007",
+          "dm23ex2-ChoG010",
+          "dm23rp1-TR9",
+          "dm26ex3-DCR015",
+          "dm23bd4-018",
+          "dmart23-005"
+        ],
+        "allSearchIds": [
+          "dm23ex2-ChoG010",
+          "dm23rp1-TR9",
+          "dm26ex3-DCR015",
+          "dmrp21-007",
+          "dm23bd4-018",
+          "dmart23-005"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T03:20:15.578Z",
+        "sha256": "82e78f7dad7ea0ecdb293b1b9791d168fcd22b499f384d2c37d55614551493d5",
+        "facesMatched": true,
+        "imageSha256": "f9d87e9f0f8aa7b9347ca20c8b6487ea52a46e640896a928d757117750ee7523"
+      }
+    },
+    {
+      "id": "dm23bd4-018",
+      "name": "インフェル星樹",
+      "canonicalId": "dmrp21-007",
+      "printId": "dm23bd4-018",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23bd4-018",
+      "faces": [
+        {
+          "name": "インフェル星樹",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "{GS} G・ストライク\nW・ブレイカー\nこのクリーチャーが出た時、バトルゾーンにある、クリーチャーではないカードを２枚まで選ぶ。それらを持ち主のマナゾーンにタップして置く。\nバトルゾーンから自分のマナゾーンにカードが置かれた時、カードを１枚引く。",
+          "race": "ジャイアント・ドラゴン/レクスターズ",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gStrike": true,
+        "breaker": 2,
+        "g2033Infer": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "PhysicalPick2033",
+            "anyOwner": true,
+            "n": 2,
+            "to": "mana",
+            "optional": true,
+            "nonCreature": true,
+            "tapped": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23bd4-018.jpg",
+      "imageSha256": "f08ccfe2bb111c227ad292fcc00801b72a1c288204b7a841afbe0df3ef1dcf34",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23bd4-018-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmrp21-007",
+          "dm23ex2-ChoG010",
+          "dm23rp1-TR9",
+          "dm26ex3-DCR015",
+          "dm23bd4-018",
+          "dmart23-005"
+        ],
+        "allSearchIds": [
+          "dm23ex2-ChoG010",
+          "dm23rp1-TR9",
+          "dm26ex3-DCR015",
+          "dmrp21-007",
+          "dm23bd4-018",
+          "dmart23-005"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T03:20:15.578Z",
+        "sha256": "b5d7721f248b6bbfae4ff53c513d2facce33a8a484dcbc3320e596318ff5a6ee",
+        "facesMatched": true,
+        "imageSha256": "f08ccfe2bb111c227ad292fcc00801b72a1c288204b7a841afbe0df3ef1dcf34"
+      }
+    },
+    {
+      "id": "dmart23-005",
+      "name": "インフェル星樹",
+      "canonicalId": "dmrp21-007",
+      "printId": "dmart23-005",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmart23-005",
+      "faces": [
+        {
+          "name": "インフェル星樹",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "{GS} G・ストライク\nW・ブレイカー\nこのクリーチャーが出た時、バトルゾーンにある、クリーチャーではないカードを２枚まで選ぶ。それらを持ち主のマナゾーンにタップして置く。\nバトルゾーンから自分のマナゾーンにカードが置かれた時、カードを１枚引く。",
+          "race": "ジャイアント・ドラゴン/レクスターズ",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gStrike": true,
+        "breaker": 2,
+        "g2033Infer": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "PhysicalPick2033",
+            "anyOwner": true,
+            "n": 2,
+            "to": "mana",
+            "optional": true,
+            "nonCreature": true,
+            "tapped": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmart23-005.jpg",
+      "imageSha256": "b1e6173a3a0e1b5cd9f8709b31c08c28b9768af1677c09b65e188b5607312618",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmart23-005-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmrp21-007",
+          "dm23ex2-ChoG010",
+          "dm23rp1-TR9",
+          "dm26ex3-DCR015",
+          "dm23bd4-018",
+          "dmart23-005"
+        ],
+        "allSearchIds": [
+          "dm23ex2-ChoG010",
+          "dm23rp1-TR9",
+          "dm26ex3-DCR015",
+          "dmrp21-007",
+          "dm23bd4-018",
+          "dmart23-005"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T03:20:15.578Z",
+        "sha256": "77a8d6354d095f0adfcf45c5a0717e8e9267c93705502e97c7deaa880e36d151",
+        "facesMatched": true,
+        "imageSha256": "b1e6173a3a0e1b5cd9f8709b31c08c28b9768af1677c09b65e188b5607312618"
+      }
+    }
+  ],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37924/",
+      "sha256": "8d24b6760106a17d74efb00f116d83f89cb924398c745a94395ea2f421212f0a",
+      "checkedAt": "2026-11-29T03:20:15.578Z",
+      "reproduced": true,
+      "tests": "tests/standard2033-effects.test.mjs",
+      "reproduction": "Actual native sealed creature with own face-down Fire seal and D2 field; Phoenix selects seal and field as two physical cards, excludes ignored sealed creature, moves both then can revive former seal. Both seats; choice masks seal ID.",
+      "result": "Actual native sealed creature with own face-down Fire seal and D2 field; Phoenix selects seal and field as two physical cards, excludes ignored sealed creature, moves both then can revive former seal. Both seats; choice masks seal ID."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37925/",
+      "sha256": "6ca0926dd4c9a3a3b802f15e98b2ca5301fe1d5371ada5096d37038017aaa01c",
+      "checkedAt": "2026-11-29T03:20:15.578Z",
+      "reproduced": true,
+      "tests": "tests/standard2033-effects.test.mjs",
+      "reproduction": "Actual Fire mono-creature card in seal reaches grave, checked by exact selected UID and incremented zoneSerial after movement, mandatory Phoenix revival. Both seats with JSON/encrypted restore.",
+      "result": "Actual Fire mono-creature card in seal reaches grave, checked by exact selected UID and incremented zoneSerial after movement, mandatory Phoenix revival. Both seats with JSON/encrypted restore."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44664/",
+      "sha256": "7a8d35fc6cf35dab5142b9d5053f5be60e4a318beb1f74e195f9f157dd28cc92",
+      "checkedAt": "2026-11-29T03:20:15.578Z",
+      "reproduced": true,
+      "tests": "tests/standard2033-effects.test.mjs",
+      "reproduction": "Native createGame initializes actual FORBIDDEN STAR dmr23-ffl01 and all four core cards; fixture represents its actual exploded Dolmaggedon creature state, with removed seals preserved in grave. InferStar excludes all four unspent creature cores from non-creature choices, whole creature stays. Both seats.",
+      "result": "Native createGame initializes actual FORBIDDEN STAR dmr23-ffl01 and all four core cards; fixture represents its actual exploded Dolmaggedon creature state, with removed seals preserved in grave. InferStar excludes all four unspent creature cores from non-creature choices, whole creature stays. Both seats."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmrp05-s09",
+      "name": "ハイパー・ギガタック / ギガタック・ハイパー・トラップ",
+      "reason": "Official full sole image reviewed and all linked QA41320/40843/32406/31711 read. Requires full simultaneous all-physical battle-to-mana movement and literal Black Lotus QA40843; next batch also needs Black Lotus and its missing literal Abyssbel QA47936 prerequisite. Not registered or counted."
+    },
+    {
+      "id": "dmex08-020",
+      "name": "Black Lotus",
+      "reason": "All2 exact official images/full text reviewed; complete Artifact/seal lifecycle, optional next-execution reduction and last-seal simultaneous departure handling not yet implemented. Requires actual Abyssbel dm25rp4-018 for QA47936. Not registered or counted."
+    },
+    {
+      "id": "dmex18-051",
+      "name": "計略の手 / 陰謀の手",
+      "reason": "All official face text, sole image and QA40939/40850/40851/40852 reviewed. Needs native full two paid spells/forced front-first/two cast events and paid grave-use additional cost; no partial registration."
+    }
+  ],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-29T03:20:15.578Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmr23-017": 4,
+      "dmrp12-s04": 4,
+      "dmrp21-007": 4,
+      "dm23rp4-TF01": 4,
+      "dm23rp4x-TF01": 4,
+      "dm23rp4-T01": 4,
+      "dm23ex2-ChoG010": 4,
+      "dm23rp1-TR9": 4,
+      "dm26ex3-DCR015": 4,
+      "dm23bd4-018": 4,
+      "dmart23-005": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dmr23-017",
+      "searchSha256": "11894868db972700de6fef0a543be6a9b6ae90ad4e08a759153cf19bec632544",
+      "totalResults": 4,
+      "allSearchIds": [
+        "dm23rp4-TF01",
+        "dm23rp4x-TF01",
+        "dm23rp4-T01",
+        "dmr23-017"
+      ],
+      "exactPrints": [
+        "dmr23-017",
+        "dm23rp4-TF01",
+        "dm23rp4x-TF01",
+        "dm23rp4-T01"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmrp12-s04",
+      "searchSha256": "7a639568ab6d953264a17c8cbba53aa7d31972fcaaf02ae615437cbbb8715c89",
+      "totalResults": 2,
+      "allSearchIds": [
+        "dmrp12-s04",
+        "dmrp01-s04"
+      ],
+      "exactPrints": [
+        "dmrp12-s04"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmrp21-007",
+      "searchSha256": "464d5b5dccd6f580af316861bcebfd53b115939bdacbad9f4149a51af553defe",
+      "totalResults": 6,
+      "allSearchIds": [
+        "dm23ex2-ChoG010",
+        "dm23rp1-TR9",
+        "dm26ex3-DCR015",
+        "dmrp21-007",
+        "dm23bd4-018",
+        "dmart23-005"
+      ],
+      "exactPrints": [
+        "dmrp21-007",
+        "dm23ex2-ChoG010",
+        "dm23rp1-TR9",
+        "dm26ex3-DCR015",
+        "dm23bd4-018",
+        "dmart23-005"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Three complete cards using native physical-card movement. Phoenix all4 exact official images, Shark sole image and InferStar all6 exact official images reviewed; all original/reprint IDs retained as aliases, no duplicate types. Phoenix chooses two own physical battlefield cards before moving them simultaneously, then mandatory eligible selected Fire non-evolution creature from actual new grave visit; includes seals, buried cards, ordinary death triggers only actual top, leave replacements and ignored spell. Shark printed7/6000 Water blocker/W2 chooses0..2 other physical cards across both owners before native simultaneous return to their owners; dark4 S-trigger current enemy group power-2000 expires end and does not affect later entrants. Missing HTML spell civilization resolved only from reviewed full official image, raw evidence retained. InferStar printed5/6000 G-strike/W2 chooses0..2 non-creature physical cards, including seals/buried ignored seed cards but excluding assembled creature cores, to owners tapped mana; every other physical battle-to-own-mana arrival mandatory draw, including simultaneous source departure through scoped true-LKI snapshot. Existing origin observer handles other origins/no false self trigger; scoped new selection/physical-move fields preserve old native helpers and schema. Both seats, all 3 card full paid encrypted manual-mana service paths, physical UID invariants and restore covered.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/37924/",
+        "reproduction": "Actual native sealed creature with own face-down Fire seal and D2 field; Phoenix selects seal and field as two physical cards, excludes ignored sealed creature, moves both then can revive former seal. Both seats; choice masks seal ID."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/37925/",
+        "reproduction": "Actual Fire mono-creature card in seal reaches grave, checked by exact selected UID and incremented zoneSerial after movement, mandatory Phoenix revival. Both seats with JSON/encrypted restore."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/44664/",
+        "reproduction": "Native createGame initializes actual FORBIDDEN STAR dmr23-ffl01 and all four core cards; fixture represents its actual exploded Dolmaggedon creature state, with removed seals preserved in grave. InferStar excludes all four unspent creature cores from non-creature choices, whole creature stays. Both seats."
+      }
+    ],
+    "held": [
+      {
+        "id": "dmrp05-s09",
+        "name": "ハイパー・ギガタック / ギガタック・ハイパー・トラップ",
+        "reason": "Official full sole image reviewed and all linked QA41320/40843/32406/31711 read. Requires full simultaneous all-physical battle-to-mana movement and literal Black Lotus QA40843; next batch also needs Black Lotus and its missing literal Abyssbel QA47936 prerequisite. Not registered or counted."
+      },
+      {
+        "id": "dmex08-020",
+        "name": "Black Lotus",
+        "reason": "All2 exact official images/full text reviewed; complete Artifact/seal lifecycle, optional next-execution reduction and last-seal simultaneous departure handling not yet implemented. Requires actual Abyssbel dm25rp4-018 for QA47936. Not registered or counted."
+      },
+      {
+        "id": "dmex18-051",
+        "name": "計略の手 / 陰謀の手",
+        "reason": "All official face text, sole image and QA40939/40850/40851/40852 reviewed. Needs native full two paid spells/forced front-first/two cast events and paid grave-use additional cost; no partial registration."
+      }
+    ],
+    "nextCandidates": [
+      "dmrp05-s09",
+      "dmex08-020",
+      "dm25rp4-018",
+      "dmex18-051"
+    ],
+    "resolvedAttempts": "Fixed fixture createGame both decks to actual advance format for native FORBIDDEN STAR setup. G-strike fixture initially used common finish helper which deliberately skips optional target selection; changed to explicitly declare and choose actual attacker, then confirmed attack lock. Added actual death-trigger vs ignored buried-card distinction and all6 complete paid encrypted service paths. No full suite or prior interrupted groups rerun."
+  }
+}

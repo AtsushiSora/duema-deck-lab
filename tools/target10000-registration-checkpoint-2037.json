@@ -1,0 +1,185 @@
+{
+  "phase": 2037,
+  "checkedAt": "2026-11-29T04:16:43.743Z",
+  "baseline": "0d6d758012c20ab905d7bd1438463c7540e9be86",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10363,
+  "currentNames": 10364,
+  "remainingNames": 491,
+  "added": [
+    {
+      "id": "dm25ex1-032",
+      "name": "献身の決闘"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2037,
+    "baseline": "0d6d758012c20ab905d7bd1438463c7540e9be86",
+    "originalDefinitionsUnchanged": 10363,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10364,
+    "uniqueIds": 10364,
+    "added": 1,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10363,
+    "existingImageReferenceRowsUnchanged": 13265,
+    "officialPrintsReviewed": 1,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2037": {
+      "name": "official-2037",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2037.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.352,
+      "log": "tmp/duema-target-10000/official-2037.log",
+      "passed": 0,
+      "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+    },
+    "focused-2037-final": {
+      "name": "focused-2037-final-service",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2037-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.422,
+      "log": "tmp/duema-target-10000/focused-2037-final-service.log",
+      "passed": 21,
+      "logSha256": "e2911308299edda86b209c58b2ec8f2d6742be9ec580f7ed7fe64520009ad703"
+    },
+    "related-2037": {
+      "name": "related-2037",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related2037.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.837,
+      "log": "tmp/duema-target-10000/related-2037.log",
+      "passed": 203,
+      "logSha256": "0a20649651dd5c35f4d7502eb5a69d7e298b585fbef646562e9ba0cb7a316267"
+    },
+    "check-2037": {
+      "name": "check-2037",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 22.862,
+      "log": "tmp/duema-target-10000/check-2037.log",
+      "passed": 0,
+      "logSha256": "35c055ce3a9a139f2bbde4659b9978f9282496a2abdf72ffd456419fdc15a2bb"
+    },
+    "audit-2037": {
+      "name": "audit-2037",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 6.908,
+      "log": "tmp/duema-target-10000/audit-2037.log",
+      "passed": 0,
+      "logSha256": "1eef6ca3bdc6386447fb682e15601abe5c354beba5509108f911999675c8d0a1"
+    },
+    "invariants-2037": {
+      "name": "invariants-2037",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2037"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.97,
+      "log": "tmp/duema-target-10000/invariants-2037.log",
+      "passed": 0,
+      "logSha256": "3007407cbc5caeee2931e4627e6cf58e632827e94a21f40f2cee64be902ef701"
+    },
+    "related-online-2037": {
+      "name": "related-online-2037",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.484,
+      "log": "tmp/duema-target-10000/related-online-2037.log",
+      "passed": 6,
+      "logSha256": "195260c7fd699f982021fb555c9febc4410b9e78a749ccec60d667242f9972d9"
+    }
+  },
+  "totalTestsPassed": 230,
+  "manifest": "tools/support-phase-2037.json",
+  "supported": 10364,
+  "pending": 1485,
+  "engineVersion": "0.602.561",
+  "held": [
+    {
+      "id": "dm11-033",
+      "name": "崩壊と灼熱の牙",
+      "reason": "Official full sole print/image downloaded and QA35215 read; requires whole-turn genuine enemy destruction watcher, multiple simultaneous triggers, enemy own mana/shield choice and death-replacement non-event distinction per related ShamanBroccoli. Image not yet visually reviewed; not registered/count."
+    },
+    {
+      "id": "dm19-s07",
+      "name": "爆竜凰ドラギリアス",
+      "reason": "Full sole print/image downloaded and QA35440 read; needs continuous multiplicative power for all own TyrannoDrakes including self, stacking sources and external power while recipient ignored, plus live >=6000 W2. Image not yet visually reviewed; not registered/count."
+    }
+  ],
+  "nextCandidates": [
+    "dm11-033",
+    "dm19-s07",
+    "dmrp19-008",
+    "dmrp19-009"
+  ],
+  "verificationScope": "Complete sole official image/basic/full text/one exact print/limits verified. Nature8 GransectWord G-strike spell; native own-source G-strike revealed hook optionally moves ALL enemy current-power<=3000 creatures to owner mana simultaneously, not destruction and not target selection. Native ordinary G-strike lock is independent; actual Onikamas-only or empty enemy board may use it even no ordinary target. Native spell cost8 asks yes/no once to ramp exactly current mana-count ALL tapped, not up-to selection; counts actual mana at effect resolution. Both seats, true Onikamas QA,3000 vs3500 current-power boundary, own creatures/seeds excluded, actual AppoChuris no death draw, optional decline, real shield declarations and paid8 executions through four encrypted schema1 service paths, UID preservation and restore.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2037-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2037-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.037,
+      "log": "tmp/duema-target-10000/focused-2037-final.log",
+      "reason": "Initial fixture used wrong Onikamas ID (dmrp01-040 is Jimmyshi); corrected using actual supported catalogue dm rp01-041 and asserted real name. W2 attacker needed both shield groups to break without a separate breakChoice, changed to actual2shield setup. Native GS decline uses false, ordinary optional Offer uses null; corrected these exact interfaces. No runtime failure, no old pending cleared, no full suite or old interrupted group restarted."
+    }
+  ],
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+  "verifiedCodeCommit": "a81741e298654477183fa93b6935cf00259f988f"
+}

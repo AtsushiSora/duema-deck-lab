@@ -1,0 +1,213 @@
+{
+  "phase": 2121,
+  "checkedAt": "2026-11-29T21:16:36.004Z",
+  "baseline": "56856a748da665c55037ef97d7054b8fb7fcf18a",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10552,
+  "currentNames": 10553,
+  "remainingNames": 302,
+  "added": [
+    {
+      "id": "dmrp05-041",
+      "name": "連続魔導技術 ミタマ"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2121,
+    "baseline": "56856a748da665c55037ef97d7054b8fb7fcf18a",
+    "originalDefinitionsUnchanged": 10552,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10553,
+    "uniqueIds": 10553,
+    "added": 1,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10552,
+    "existingImageReferenceRowsUnchanged": 13640,
+    "officialPrintsReviewed": 1,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2121": {
+      "name": "official-2121-final",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2121.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.662,
+      "log": "tmp/duema-target-10000/official-2121-final.log",
+      "passed": 0,
+      "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+    },
+    "focused-2121-final": {
+      "name": "focused-2121-final3",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2121-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.925,
+      "log": "tmp/duema-target-10000/focused-2121-final3.log",
+      "passed": 23,
+      "logSha256": "4eb1f2f0677739a3b8333d4c7afa852c9ec373b3bc7c3805816720a4f5bdbc2b"
+    },
+    "related-2121": {
+      "name": "related-2121",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related2121.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.202,
+      "log": "tmp/duema-target-10000/related-2121.log",
+      "passed": 122,
+      "logSha256": "67c243d9cc050aec3b2c744a34a497277c47443119f989484a433541b87b619b"
+    },
+    "check-2121": {
+      "name": "check-2121",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 21.139,
+      "log": "tmp/duema-target-10000/check-2121.log",
+      "passed": 0,
+      "logSha256": "b4c9447ea9e2956b77f4791eeba82d04666da788185600ed1e8ac82ea41b2387"
+    },
+    "audit-2121": {
+      "name": "audit-2121",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 6.089,
+      "log": "tmp/duema-target-10000/audit-2121.log",
+      "passed": 0,
+      "logSha256": "0a65942eada72d7e1f7a0c3a14edd2328d929c831d1bc5a49eeccf7230912d09"
+    },
+    "invariants-2121": {
+      "name": "invariants-2121",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2121"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.117,
+      "log": "tmp/duema-target-10000/invariants-2121.log",
+      "passed": 0,
+      "logSha256": "28ea1ce6731082c50e4a7a6ae3d99387174b95a186e3ba3baab440cafd2bc103"
+    },
+    "related-online-2121": {
+      "name": "related-online-2121",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.717,
+      "log": "tmp/duema-target-10000/related-online-2121.log",
+      "passed": 6,
+      "logSha256": "e1572e296f4b3034c800a072970dbac23d19bb2f6a9d9a31a5430739e0e65c6a"
+    }
+  },
+  "totalTestsPassed": 151,
+  "manifest": "tools/support-phase-2121.json",
+  "supported": 10553,
+  "pending": 1296,
+  "engineVersion": "0.602.645",
+  "held": [
+    {
+      "id": "dmex18-049",
+      "reason": "Full official metadata and sole image viewed; QA40853 no printed mana number on Forbidden Cores verified. Mana-value-setting priority against existing value2/zero effects still needs complete implementation; unregistered."
+    },
+    {
+      "id": "dmrp12-001",
+      "reason": "Full official text/image and QA33060 checked. Need simultaneous physical battle/hand selection and opponent-private ordering before complete implementation; unregistered."
+    },
+    {
+      "id": "dm23rp4-032",
+      "reason": "Both official print images viewed, full text checked. Optional shield-grave summon discount plus native Abyss Rush permit needs implementation and tests; unregistered."
+    }
+  ],
+  "nextCandidates": [
+    "dm23rp4-032",
+    "dmrp12-001",
+    "dmex18-049"
+  ],
+  "verificationScope": "One complete unique name: Mitama all official text/stat/image/print/regulation checks. Native freeze selector, actual own-turn spell counter and exact ongoing spell frame distinguish self from uncast copied body. Own previous spells including ignored spells count; opponent and prior-turn casts do not. Mandatory distinct creature selections, fewer/zero candidates, no tamaseeds, current incarnation, attack/block locks expire at caster next start, real shield trigger with no mana, both seats and AES/encrypted service validated. No existing ID/schema changes. Full suite remains interrupted/unknown; no push/Pages/Netlify.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2121",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2121-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.697,
+      "log": "tmp/duema-target-10000/focused-2121.log",
+      "reason": "Fixed new specification sTrigger to native trigger after real shield-trigger test caught absence. Fixed fixtures to use native useTrigger action and enough colored mana across repeated spell casts; automatic spending of water on generic costs made mixed fixture unable to pay subsequent spells. Final 23 focused tests pass, related regressions and online 6 pass."
+    },
+    {
+      "name": "focused-2121-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2121-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.416,
+      "log": "tmp/duema-target-10000/focused-2121-final.log",
+      "reason": "Fixed new specification sTrigger to native trigger after real shield-trigger test caught absence. Fixed fixtures to use native useTrigger action and enough colored mana across repeated spell casts; automatic spending of water on generic costs made mixed fixture unable to pay subsequent spells. Final 23 focused tests pass, related regressions and online 6 pass."
+    },
+    {
+      "name": "focused-2121-final2",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2121-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.217,
+      "log": "tmp/duema-target-10000/focused-2121-final2.log",
+      "reason": "Fixed new specification sTrigger to native trigger after real shield-trigger test caught absence. Fixed fixtures to use native useTrigger action and enough colored mana across repeated spell casts; automatic spending of water on generic costs made mixed fixture unable to pay subsequent spells. Final 23 focused tests pass, related regressions and online 6 pass."
+    }
+  ],
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+  "verifiedCodeCommit": "655224e4efb90f23fdda5eb56bf498bf1ed02720"
+}

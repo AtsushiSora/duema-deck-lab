@@ -1,0 +1,185 @@
+{
+  "phase": 2011,
+  "checkedAt": "2026-11-28T23:29:16.292Z",
+  "baseline": "68425985b543019d658342d2cce776f26c107ca1",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10305,
+  "currentNames": 10309,
+  "remainingNames": 546,
+  "added": [
+    {
+      "id": "dmr05-004",
+      "name": "サイバー・B・バック"
+    },
+    {
+      "id": "dmr22-006",
+      "name": "ジャッジメント・タイム"
+    },
+    {
+      "id": "dmpcd02-a03",
+      "name": "ボルバルザーク・紫電・ドラゴンP'S"
+    },
+    {
+      "id": "dmx21-034",
+      "name": "ホワイトアウト"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2011,
+    "baseline": "68425985b543019d658342d2cce776f26c107ca1",
+    "originalDefinitionsUnchanged": 10305,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10309,
+    "uniqueIds": 10309,
+    "added": 4,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10305,
+    "existingImageReferenceRowsUnchanged": 13159,
+    "officialPrintsReviewed": 4,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2011": {
+      "name": "official-2011",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2011.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.419,
+      "log": "tmp/duema-target-10000/official-2011.log",
+      "passed": 0,
+      "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+    },
+    "focused-2011-final": {
+      "name": "focused-2011-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2011-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 9.898,
+      "log": "tmp/duema-target-10000/focused-2011-final.log",
+      "passed": 61,
+      "logSha256": "c312a739f3dac52950fca46fb2a68398a69c797ae930a632299c8c44a4b9a47e"
+    },
+    "related-2011": {
+      "name": "related-2011",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related2011.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 10.188,
+      "log": "tmp/duema-target-10000/related-2011.log",
+      "passed": 295,
+      "logSha256": "9566f4dea79e445036e4f7d06368a0fc902268c2fbff7e2cdeb36ac8344fa888"
+    },
+    "check-2011": {
+      "name": "check-2011",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.612,
+      "log": "tmp/duema-target-10000/check-2011.log",
+      "passed": 0,
+      "logSha256": "0a9cf975425b04a47968707d1d9c2b0cc12578fb6d09c773bfcb413617abf22a"
+    },
+    "audit-2011": {
+      "name": "audit-2011",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 7.03,
+      "log": "tmp/duema-target-10000/audit-2011.log",
+      "passed": 0,
+      "logSha256": "367c6a963fe2c297c06da630f1c2e410e1f6810eccccd5961e4aa2d8c5ef5b78"
+    },
+    "invariants-2011": {
+      "name": "invariants-2011",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2011"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.998,
+      "log": "tmp/duema-target-10000/invariants-2011.log",
+      "passed": 0,
+      "logSha256": "d088eb54c49da42871b4f532fd0472997edb3bc5a52c22191801fb968c18bb47"
+    },
+    "related-online-2011": {
+      "name": "related-online-2011",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.067,
+      "log": "tmp/duema-target-10000/related-online-2011.log",
+      "passed": 5,
+      "logSha256": "16566e7189fd3d131c1f6e04f4dfac872000e15dc68abff54ea5b5ba4df4ad32"
+    }
+  },
+  "totalTestsPassed": 361,
+  "manifest": "tools/support-phase-2011.json",
+  "supported": 10309,
+  "pending": 1540,
+  "engineVersion": "0.602.535",
+  "held": [],
+  "nextCandidates": [
+    "dm25rp4-S05",
+    "dmrp12-001",
+    "dmrp11-072"
+  ],
+  "verificationScope": "Four complete cards and4 exact official images reviewed (CyberBBack official old image is low resolution; full stats/text independently from official HTML). CyberBBack optional exact3 draw then exact2discard, Wbreak and destruction-only optional3 Cyber-creature grave payment followed by full-library shuffle; reserved payments cannot be reused during simultaneous destruction. JudgementTime entire current/future opposing creature attack/block/untap ban through next opponent end including casting during opponent turn via actual grantedST, laterGenmu-ignore metadata, optional Lightspell<=4 and physical parent finishes bottom. ShidenP samuraiGenerate, firsttap-only own untap followed by Samurai5 including gears condition/groupother untap, resets each turn/ignored source. Whiteout both-sided nonLight/nonEvolution whole units to owner facedown shields then exact actual-arrival count; EXlife/GR/Psychic/shield-addition bans/foreign owner do not inflate counts. Both seats,8 encrypted-service full normal plays, UID/schema1 preserved.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2011-first",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2011-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 4.504,
+      "log": "tmp/duema-target-10000/focused-2011-first.log",
+      "reason": "First fixtures expected single-card discard task for actual two-card discardSelect and mislabeled dm06-067 creature as a Lightspell. Corrected task assertion and used actual four-cost FinalStop dmr22-012. Final61 focused cases pass. No older pending or interrupted suite cleared."
+    }
+  ],
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+  "verifiedCodeCommit": "606e9a4ff04629f7e671285f76648cf4a846b0dc"
+}

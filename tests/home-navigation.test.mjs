@@ -1,0 +1,157 @@
+import * as championLibrary from '../dist/champions.js';
+import * as starterLibrary from '../dist/starter25.js';
+import * as appFeatures from './app-features-fixture.mjs';
+import * as characterRoster from '../dist/character-roster.js';
+import * as extraCharacters from '../dist/character-challenge.js';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {readFile} from 'node:fs/promises';
+import {e,PRESETS,data,details,snapshot} from './target-fixture.mjs';
+import * as progress from '../dist/opponent-progress.js';
+import * as tournament from '../dist/local-tournament.js';
+import * as info from '../dist/card-info.js';
+import * as manual from '../dist/manual-ui.js';
+import * as environment from '../dist/environment.js';
+import * as updates from '../dist/app-updates.js';
+import * as deckHistory from '../dist/deck-history.js';
+import * as insights from '../dist/battle-insights.js';
+import * as playback from '../dist/ai-playback.js';
+import * as accountUI from '../dist/account-ui.js';
+import {createCatalogue} from '../dist/catalogue.js';
+import {createCardArt} from '../dist/card-art.js';
+import {prepareDeckCopy} from '../dist/deck-copy.js';
+const championData=JSON.parse(await readFile(new URL('../dist/champion-decks.json',import.meta.url),'utf8'));
+const app=(await readFile(new URL('../dist/app.js',import.meta.url),'utf8')).replace(/^import .*;\n/gm,'').replace(/\bboot\(\);\s*$/,'').replaceAll('import.meta.url',JSON.stringify(new URL('../dist/app.js',import.meta.url).href));
+function harness({empty=false}={}){
+ const root={innerHTML:''},dialog={open:false,innerHTML:'',addEventListener(){},showModal(){this.open=true;},close(){this.open=false;}},toast={textContent:'',classList:{add(){},remove(){}}},listeners={},writes=[],errors=[],fields={};
+ const ctx=vm.createContext({...championLibrary,...starterLibrary,...appFeatures,...characterRoster,...extraCharacters,...e,...tournament,...progress,...info,...manual,...environment,...updates,...accountUI,...playback,...insights,...deckHistory,battleCard:e.card,PRESETS,createCatalogue,createCardArt,prepareDeckCopy,PHOTO_RECENT_DECKS:[],PHOTO_OCTOBER_DECKS:[],PHOTO_OCTOBER_28_DECKS:[],fixtureRegistry:createCatalogue(snapshot,data.cards,details),fixtureData:data,fetch:async url=>{assert.match(url,/champion-decks\.json/);return {ok:true,json:async()=>structuredClone(championData)};},empty,structuredClone,crypto:globalThis.crypto,Date,Intl,URL,TextEncoder,TextDecoder,console:{error:e=>errors.push(e)},setTimeout:()=>1,clearTimeout(){},setInterval:()=>1,clearInterval(){},localStorage:{getItem:()=>null,setItem:(_k,v)=>writes.push(JSON.parse(v))},document:{querySelector:s=>s==='#app'?root:s==='#dialog'?dialog:s==='#toast'?toast:fields[s]||null,querySelectorAll:()=>[],body:{classList:{toggle(){}}},addEventListener:(name,fn)=>listeners[name]=fn},window:{addEventListener(){},scrollTo(){}},location:{origin:'https://atsushisora.github.io',pathname:'/',hash:''},history:{replaceState(){}}});
+ vm.runInContext(app,ctx);const read=s=>vm.runInContext(s,ctx);read("registry=fixtureRegistry;cards=registry.cards;battleCards=fixtureData.cards;metadata=fixtureData;environmentDecks=resolveEnvironmentDecks(registry);saved={decks:empty?[]:[{...structuredClone(PRESETS[0]),id:'own',name:'自分の40枚'}],friends:[],history:[],selected:'own'};initAccount=async()=>{};initOnline=async()=>{};scheduleAI=()=>{};render()");
+ return {read,root,dialog,fields,writes,errors,async change(id,value){await listeners.change({target:{id,value,checked:!!value,matches:()=>false}});assert.deepEqual(errors,[]);},async click(action,extra={}){const html=dialog.open?dialog.innerHTML:root.innerHTML;assert.ok([...html.matchAll(/<button\b([^>]*)>/g)].some(([,a])=>a.includes(`data-action="${action}"`)&&Object.entries(extra).every(([k,v])=>a.includes(`data-${k}="${v}"`))&&!/\bdisabled\b/.test(a)),`available ${action} ${JSON.stringify(extra)}`);await listeners.click({target:{closest:()=>({dataset:{action,...extra},closest:()=>null})}});assert.deepEqual(errors,[]);}};
+}
+test('fresh entry is the four-action home with no persistent bottom navigation or sidebar and no saved-data changes',()=>{const h=harness();assert.equal(h.read('view'),'home');for(const target of ['duel','decks','records','account'])assert.match(h.root.innerHTML,new RegExp('data-view="'+target+'"'));assert.ok(!h.root.innerHTML.includes('class="bottom-nav"'));assert.ok(!h.root.innerHTML.includes('class="sidebar"'));assert.equal(h.writes.length,0);assert.match(h.root.innerHTML,/メニューを開く/);});
+test('home opens the battle modes and choosing manual or simulation retains deck choices while removing repeated mode controls',async()=>{const h=harness();await h.click('nav',{view:'duel'});assert.match(h.root.innerHTML,/CPUと手動で対戦/);assert.match(h.root.innerHTML,/tournament-open/);assert.match(h.root.innerHTML,/data-view="challenge"/);assert.match(h.root.innerHTML,/data-view="online"/);const before=h.read('JSON.stringify(saved)');await h.click('prepare-match',{mode:'manual'});assert.equal(h.read('view'),'battle');assert.equal(h.read('mode'),'manual');assert.ok(!h.root.innerHTML.includes('match-mode-switch'));assert.ok(!h.root.innerHTML.includes('tournament-entry'));assert.ok(!h.root.innerHTML.includes('online-lobby'));assert.match(h.root.innerHTML,/<details[^>]*match-options/);assert.ok(!/<details[^>]*match-options[^>]*\bopen/.test(h.root.innerHTML));await h.click('nav',{view:'duel'});await h.click('prepare-match',{mode:'auto'});assert.equal(h.read('mode'),'auto');assert.match(h.root.innerHTML,/id="match-count"/);assert.equal(h.read('JSON.stringify(saved)'),before);});
+test('header menu reaches each major destination, closes on navigation and gives each child a meaningful parent',async()=>{const h=harness();for(const view of ['decks','duel','records','account','home']){await h.click('app-menu');assert.ok(h.dialog.open);await h.click('nav',{view});assert.equal(h.read('view'),view);assert.equal(h.dialog.open,false);assert.ok(!h.root.innerHTML.includes('bottom-nav'));}h.read("view='battle';render()");assert.equal(h.read('navigationParent()'),'duel');h.read("view='history';render()");assert.equal(h.read('navigationParent()'),'records');h.read("view='editor';editorReturnView='deck'");assert.equal(h.read('navigationParent()'),'deck');});
+test('empty users can choose a deck source and still reach all-CPU tournaments through the battle hub',async()=>{const h=harness({empty:true});await h.click('nav',{view:'duel'});assert.match(h.root.innerHTML,/tournament-open/);await h.click('prepare-match',{mode:'manual'});assert.match(h.root.innerHTML,/使うデッキを選ぶ/);assert.ok(/data-action="start-match"[^>]*disabled/.test(h.root.innerHTML));await h.click('select-my-deck');assert.match(h.dialog.innerHTML,/choose-environment/);assert.match(h.dialog.innerHTML,/choose-starter25/);});
+test('opponent selection first offers categories then saved decks, preserving marks, selection and the original forty-card deck',async()=>{const h=harness();h.read("saved.friends=[{...structuredClone(PRESETS[1]),id:'friend',name:'相手ドラゴン'}];view='battle';render()");await h.click('choose-opponent');for(const action of ['random-opponent','opponent-saved','choose-environment','choose-champions','choose-starter25'])assert.match(h.dialog.innerHTML,new RegExp('data-action="'+action+'"'));assert.ok(!h.dialog.innerHTML.includes('data-action="pick-opponent"'));const before=h.read('JSON.stringify(saved.decks)');await h.click('opponent-saved');assert.match(h.dialog.innerHTML,/id="opponent-search"/);await h.click('pick-opponent',{id:'friend'});assert.equal(h.read('selectedOpponent().id'),'friend');assert.equal(h.dialog.open,false);assert.equal(h.read('JSON.stringify(saved.decks)'),before);assert.ok(!/data-action="start-match"[^>]*disabled/.test(h.root.innerHTML));});
+test('home resume links refer only to actual unfinished matches and tournaments; visiting home preserves decisions and receipts',()=>{const h=harness();h.read("battle={state:createGame([saved.decks[0],saved.decks[0]],{seed:4}),decks:structuredClone([saved.decks[0],saved.decks[0]]),manualGame:'ongoing'};saved.localTournament=createLocalTournament({id:'cup',deck:saved.decks[0],opponents:environmentDecks,size:4,seed:9});const before=JSON.stringify(battle);renderHome()");assert.match(h.root.innerHTML,/中断した対戦を再開/);assert.match(h.root.innerHTML,/トーナメントの続きから/);assert.equal(h.read('JSON.stringify(battle)===before'),true);h.read('battle.state.winner=0;saved.localTournament.champion="done";renderHome()');assert.ok(!h.root.innerHTML.includes('中断した対戦を再開'));assert.ok(!h.root.innerHTML.includes('トーナメントの続きから'));});
+test('records aggregate normal and legacy character manual totals once and keep CPU simulation summaries separate',async()=>{const h=harness();h.read("saved.manualResults={normal:{wins:2,losses:1},'character:shobu':{wins:1,losses:1}};saved.heroProgress={shobu:{wins:4,losses:3}};saved.history=[{stats:{total:100}}]");await h.click('nav',{view:'records'});assert.equal(h.read('manualRecordTotals().wins'),6);assert.equal(h.read('manualRecordTotals().losses'),4);assert.match(h.root.innerHTML,/10戦/);assert.match(h.root.innerHTML,/保存中 100戦/);assert.match(h.root.innerHTML,/data-view="analysis"/);assert.match(h.root.innerHTML,/data-view="history"/);});
+test('opening navigation while editing does not discard a draft, and cancelling navigation leaves it intact',async()=>{const h=harness();await h.click('nav',{view:'decks'});await h.click('new-deck');h.read("edit.name='編集中の40枚';const before=JSON.stringify(edit)");await h.click('app-menu');await h.click('nav',{view:'home'});assert.equal(h.read('view'),'editor');assert.match(h.dialog.innerHTML,/編集を終了しますか/);await h.click('close-dialog');assert.equal(h.read('JSON.stringify(edit)===before'),true);});
+test('app-update backups accept all new landing views without changing saved data or a paused match',()=>{for(const view of ['home','duel','records']){let encoded;const storage={setItem:(_k,v)=>encoded=v,getItem:()=>encoded};updates.saveUpdateResume(storage,{view,engineVersion:e.ENGINE_VERSION});assert.equal(updates.readUpdateResume(storage).view,view);}});
+test('changing detailed settings preserves the open panel and the chosen first player and practice preference',async()=>{const h=harness();await h.click('nav',{view:'duel'});await h.click('prepare-match',{mode:'manual'});h.fields['.match-options']={open:true};await h.change('match-first','second');assert.equal(h.read('first'),'second');assert.equal(h.read('matchOptionsOpen'),true);assert.match(h.root.innerHTML,/<details[^>]*match-options[^>]* open>/);await h.change('practice-mode',false);assert.equal(h.read('practice'),false);await h.click('nav',{view:'duel'});await h.click('prepare-match',{mode:'auto'});assert.equal(h.read('matchOptionsOpen'),false);});
+
+
+test('CPU observation has two selectable decks, no bulk/practice fields, and never records personal wins',async()=>{
+ const h=harness();h.read("saved.decks.push({...structuredClone(PRESETS[1]),id:'own2',name:'CPU用の40枚'});saved.friends=[{...structuredClone(PRESETS[0]),id:'cpu2',name:'CPU 2の40枚'}]");
+ await h.click('nav',{view:'duel'});await h.click('prepare-match',{mode:'spectate'});assert.equal(h.read('mode'),'spectate');assert.match(h.root.innerHTML,/CPU 1のデッキ/);assert.match(h.root.innerHTML,/CPU 2のデッキ/);assert.ok(!h.root.innerHTML.includes('id="match-count"'));assert.ok(!h.root.innerHTML.includes('id="practice-mode"'));
+ await h.click('select-my-deck');await h.click('pick-my-deck',{id:'own2'});await h.click('choose-opponent');await h.click('opponent-saved');await h.click('pick-opponent',{id:'cpu2'});
+ h.read("renderManual=()=>{};first='first'");await h.click('start-match');assert.equal(h.read('battle.spectator'),true);assert.equal(h.read('battle.practice'),false);assert.equal(h.read('battle.decks[0].id'),'own2');assert.equal(h.read('battle.decks[1].id'),'cpu2');
+ const before=h.read('JSON.stringify(saved)');h.read('const beforeState=JSON.stringify(battle.state);humanAction(0)');assert.equal(h.read('JSON.stringify(battle.state)===beforeState'),true);
+ h.read('battle.state.winner=0;recordManualOutcome()');assert.equal(h.read('JSON.stringify(saved)'),before);h.read('retryManualBattle(battle.decks[0])');assert.equal(h.read('battle.spectator'),true);assert.equal(h.read('battle.state.winner'),null);assert.equal(h.read('battle.practice'),false);
+});
+test('switching from observation to a manual match restores human play and practice preferences',async()=>{
+ const h=harness();h.read("saved.friends=[{...structuredClone(PRESETS[1]),id:'cpu',name:'CPU'}];selectedOpp='cpu';mode='spectate';view='battle';render();renderManual=()=>{};first='first'");await h.click('start-match');assert.equal(h.read('battle.spectator'),true);h.read("view='duel';render()");await h.click('prepare-match',{mode:'manual'});await h.click('start-match');assert.equal(h.read('battle.spectator'),false);assert.equal(h.read('battle.practice'),true);
+});
+
+test('spectator card status stays read only and replay identifies both CPUs',()=>{
+ const h=harness();h.read("renderManual=()=>{};first='first';beginManualBattle(PRESETS[0],PRESETS[1],{spectator:true});scheduleAI=()=>{};manualUI.spectator=true;const piece=battle.state.players[0].hand.shift();battle.state.players[0].battle.push(piece);const stateBeforeInspect=JSON.stringify(battle.state);showManualStatus(0,piece.uid)");
+ assert.ok(!h.dialog.innerHTML.includes('data-action="battle-step"'));assert.ok(!h.dialog.innerHTML.includes('data-action="manual-creature"'));assert.equal(h.read('JSON.stringify(battle.state)===stateBeforeInspect'),true);
+ h.read("replayData={spectator:true,state:battle.state,title:'CPUの観戦記録'};replayIndex=0;renderReplay()");assert.match(h.root.innerHTML,/CPU [12]/);assert.ok(!/自分：|相手：| · 自分<| · 相手</.test(h.root.innerHTML));
+});
+
+
+test('saving a changed deck archives the previous list, previews differences and restoring preserves the newer list',async()=>{
+ const h=harness();h.read("view='deck';deckViewId='own';render();const oldCards=JSON.stringify(saved.decks[0].cards);startEdit(saved.decks[0]);edit.name='新しい構成';edit.cards=structuredClone(PRESETS[1].cards)");await h.click('save-deck');assert.equal(h.read('saved.decks[0].name'),'新しい構成');assert.equal(h.read("deckRevisions(saved,'mine','own').length"),1);
+ const revision=h.read("deckRevisions(saved,'mine','own')[0].id");await h.click('deck-history',{role:'mine',id:'own'});assert.match(h.dialog.innerHTML,/以前の構成/);await h.click('deck-revision-preview',{revision});assert.match(h.dialog.innerHTML,/いまの構成との差/);await h.click('deck-revision-apply',{revision});assert.equal(h.read('saved.decks[0].name'),'自分の40枚');assert.equal(h.read('JSON.stringify(saved.decks[0].cards)===oldCards'),true);assert.equal(h.read("deckRevisions(saved,'mine','own')[0].deck.name"),'新しい構成');assert.equal(h.writes.at(-1).decks[0].name,'自分の40枚');
+});
+test('deck save failure keeps the original deck, its revisions and the unsaved editor intact',async()=>{
+ const h=harness();h.read("startEdit(saved.decks[0]);edit.name='保存前';const originalSaved=JSON.stringify(saved);localStorage.setItem=()=>{throw Error('quota')}");await h.click('save-deck');assert.equal(h.read('JSON.stringify(saved)===originalSaved'),true);assert.equal(h.read('edit.name'),'保存前');assert.equal(h.read('view'),'editor');assert.equal(h.read('storageOK'),false);
+});
+test('opening a saved revision from the editor changes only the draft until the user saves',async()=>{
+ const h=harness();h.read("startEdit(saved.decks[0]);edit.name='変更後';edit.cards=structuredClone(PRESETS[1].cards);saveDeck();startEdit(saved.decks[0]);const savedBeforePreview=JSON.stringify(saved);edit.name='未保存の編集'");const revision=h.read("deckRevisions(saved,'mine','own')[0].id");await h.click('deck-history',{role:'mine',id:'own'});await h.click('deck-revision-preview',{revision});assert.match(h.dialog.innerHTML,/この構成で編集/);await h.click('deck-revision-apply',{revision});assert.equal(h.read('JSON.stringify(saved)===savedBeforePreview'),true);assert.equal(h.read('edit.name'),'自分の40枚');assert.equal(h.read('editHistory.length'),1);assert.equal(h.read('view'),'editor');
+});
+
+test('editor draft survives leaving and resuming without replacing the registered deck and clears only after save',async()=>{
+ const h=harness();h.read("const draftStore={};localStorage.getItem=k=>draftStore[k]||null;localStorage.setItem=(k,v)=>draftStore[k]=v;localStorage.removeItem=k=>delete draftStore[k];const initialDeck=JSON.stringify(saved.decks[0]);startEdit(saved.decks[0]);edit.name='再開する下書き';edit.cards=structuredClone(PRESETS[1].cards);render()");
+ await h.click('app-menu');await h.click('nav',{view:'home'});await h.click('leave-edit-draft',{view:'home'});assert.equal(h.read('JSON.stringify(saved.decks[0])===initialDeck'),true);assert.equal(h.read('edit'),null);assert.match(h.root.innerHTML,/編集中のデッキを再開/);
+ await h.click('resume-editor-draft');assert.equal(h.read('edit.name'),'再開する下書き');assert.equal(h.read('view'),'editor');await h.click('save-deck');assert.equal(h.read('saved.decks[0].name'),'再開する下書き');assert.equal(h.read('localStorage.getItem(EDITOR_DRAFT_KEY)'),null);
+});
+test('failed draft write keeps editing open and choosing a different deck does not silently overwrite the existing draft',async()=>{
+ const h=harness();h.read("const draftStore={};localStorage.getItem=k=>draftStore[k]||null;localStorage.setItem=(k,v)=>draftStore[k]=v;localStorage.removeItem=k=>delete draftStore[k];startEdit(saved.decks[0]);edit.name='保護する下書き';render();edit=null;view='decks';render();startEdit(null)");assert.match(h.dialog.innerHTML,/保管中の下書き/);assert.equal(h.read('readEditorDraft(localStorage,registry).deck.name'),'保護する下書き');await h.click('resume-editor-draft');
+ h.read("edit.name='保存失敗';localStorage.setItem=()=>{throw Error('quota')};draftBaseline=''");await h.click('app-menu');await h.click('nav',{view:'home'});await h.click('leave-edit-draft',{view:'home'});assert.equal(h.read('view'),'editor');assert.equal(h.read('edit.name'),'保存失敗');assert.equal(h.read('readEditorDraft(localStorage,registry).deck.name'),'保護する下書き');
+});
+test('deck lists reflect verified account copies and new edits while ignoring device-only history',()=>{
+ const h=harness();h.read("accountState={user:{uid:'one'},loaded:true,cloud:{snapshot:{decks:structuredClone(saved.decks),friends:[]}}};view='decks';render()");assert.match(h.root.innerHTML,/アカウントにも保存済み/);h.read("saved.deckRevisions={'mine:own':[]};render()");assert.match(h.root.innerHTML,/アカウントにも保存済み/);h.read("saved.decks[0].name='変更した';render()");assert.match(h.root.innerHTML,/アカウントには未保存の変更あり/);h.read("accountState={user:{uid:'two'},loaded:false};render()");assert.match(h.root.innerHTML,/確認できていません/);
+});
+
+test('tag editing is saved with the deck and filtering tags does not change the deck list',async()=>{
+ const h=harness();h.read("saved.decks.push({...structuredClone(PRESETS[1]),id:'other',name:'別デッキ',tags:['完成']});startEdit(saved.decks[0]);edit.tags=normalizeDeckTags('調整中、友達用');edit.name='タグ付き';saveDeck();view='decks';render()");assert.match(h.root.innerHTML,/deck-tags/);const before=h.read('JSON.stringify(saved.decks)');await h.click('filter-deck-tag',{tag:'完成'});assert.ok(!h.root.innerHTML.includes('data-action="view-deck" data-id="own"'));assert.match(h.root.innerHTML,/別デッキ/);assert.equal(h.read('JSON.stringify(saved.decks)'),before);
+});
+test('last match shortcut restores preparation without executing or replacing an unfinished game',async()=>{
+ const h=harness();h.read("saved.friends=[{...structuredClone(PRESETS[1]),id:'friend',name:'前回の相手'}];selectedOpp='friend';mode='manual';first='second';practice=false;rememberMatchSetup(saved.decks[0],saved.friends[0]);battle={state:createGame([saved.decks[0],saved.friends[0]],{seed:4}),decks:structuredClone([saved.decks[0],saved.friends[0]])};const gameBefore=JSON.stringify(battle);view='home';render()");await h.click('last-match');assert.match(h.dialog.innerHTML,/前回の相手/);assert.match(h.dialog.innerHTML,/中断中/);await h.click('prepare-last-match');assert.equal(h.read('view'),'battle');assert.equal(h.read('first'),'second');assert.equal(h.read('practice'),false);assert.equal(h.read('selectedOpponent().name'),'前回の相手');assert.equal(h.read('JSON.stringify(battle)===gameBefore'),true);
+});
+test('release notes remain available after acknowledgment without repeatedly showing a home banner',async()=>{
+ const h=harness();assert.match(h.root.innerHTML,/更新内容を見る/);await h.click('release-notes');assert.ok(h.dialog.innerHTML.includes(appFeatures.RELEASE_NOTES.title));await h.click('release-notes-seen');assert.equal(h.read('saved.seenRelease===APP_VERSION'),true);assert.ok(!h.root.innerHTML.includes('更新内容を見る'));await h.click('app-menu');await h.click('release-notes');assert.match(h.dialog.innerHTML,/今回の更新内容/);
+});
+
+test('strongest CPU mode builds against selected contents, reuses only matching caches and automatically rebuilds changed cards',async()=>{
+ const h=harness();await h.click('nav',{view:'duel'});assert.match(h.root.innerHTML,/最強CPU戦/);await h.click('nav',{view:'strongest'});assert.match(h.root.innerHTML,/自分のデッキを選択/);assert.match(h.root.innerHTML,/data-action="strongest-start"[^>]*>対戦<\/button>/);assert.doesNotMatch(h.root.innerHTML,/CPUが有利な特別モード|strongest-flow|対策方針|CPUの40枚を見る|対策デッキを再構築/);const oldKey=h.read('saved.strongestCPUBuilds[0].key');h.read("saved.decks[0].name='名前だけ変更';render()");assert.equal(h.read('saved.strongestCPUBuilds[0].key'),oldKey);h.read('saved.decks[0].cards=structuredClone(PRESETS[1].cards);render()');await Promise.resolve();await Promise.resolve();assert.notEqual(h.read('saved.strongestCPUBuilds[0].key'),oldKey);assert.equal(h.read('saved.strongestCPUBuilds.length'),2);
+});
+test('strongest CPU games keep ordinary results and unlocks intact and record the special result only once',async()=>{
+ const h=harness();await h.click('nav',{view:'duel'});await h.click('nav',{view:'strongest'});h.read("renderManual=()=>{};const ordinaryBefore=JSON.stringify([saved.manualResults,saved.heroProgress,saved.defeatedDecks,saved.characterUnlocks])");await h.click('strongest-start');assert.equal(h.read('!!battle.strongestCPU'),true);assert.equal(h.read('battle.practice'),false);assert.equal(h.read('battle.state.strongestCPU.orderAdjusted'),true);h.read('battle.state.winner=0;recordManualOutcome();recordManualOutcome()');assert.equal(h.read('saved.strongestCPUResults[battle.strongestCPU.key].wins'),1);assert.equal(h.read('JSON.stringify([saved.manualResults,saved.heroProgress,saved.defeatedDecks,saved.characterUnlocks])===ordinaryBefore'),true);
+});
+
+for(const [label,id] of [
+ ['environment','env-gp2026-grimoire'],
+ ['champion','champion-dmgp2026b-0-original'],
+ ['starter','starter25-01']
+])test(`strongest CPU selects a saved ${label} deck without preset source choices and starts the counterbattle`,async()=>{
+ const h=harness();h.read('starterDecks=resolveStarter25Decks(registry);const originalDeck=JSON.stringify(saved.decks[0])');
+ const expression=label==='environment'?`environmentDecks.find(d=>d.id==='${id}')`:label==='starter'?`starterDecks.find(d=>d.id==='${id}')`:`resolveChampions(${JSON.stringify(championData)},registry).records.find(r=>r.id==='${id}').deck`;
+ h.read(`saveCopiedDeck(${expression},'mine');const importedId=saved.selected;saved.selected='own';view='duel';render()`);await h.click('nav',{view:'strongest'});const oldKey=h.read('strongestDeckKey(myDeck())');
+ await h.click('select-my-deck');assert.doesNotMatch(h.dialog.innerHTML,/data-action="choose-(?:environment|champions|starter25)"/);await h.click('pick-my-deck',{id:h.read('importedId')});
+ assert.equal(h.read('view'),'strongest');assert.equal(h.dialog.open,false);assert.equal(h.read('myDeck().templateId||myDeck().historicalId'),id);assert.notEqual(h.read('strongestDeckKey(myDeck())'),oldKey);assert.equal(h.read('!!strongestBuildFor(myDeck())'),true);assert.equal(h.read('JSON.stringify(saved.decks[0])===originalDeck'),true);assert.doesNotMatch(h.root.innerHTML,/data-action="start-match"/);
+ const selected=h.read('saved.selected'),length=h.read('saved.decks.length');
+ await h.click('select-my-deck');await h.click('pick-my-deck',{id:selected});assert.equal(h.read('view'),'strongest');assert.equal(h.read('saved.selected'),selected);assert.equal(h.read('saved.decks.length'),length);
+ h.read('renderManual=()=>{}');await h.click('strongest-start');assert.equal(h.read('!!battle.strongestCPU'),true);assert.equal(h.read('battle.state.strongestCPU.orderAdjusted'),true);assert.equal(h.read('battle.decks[0].id'),selected);assert.equal(h.read('battle.practice'),false);
+});
+
+test('a CPU defeat is learned once, rebuilds on the result screen and rematches with the improved persisted forty',async()=>{
+ const h=harness();await h.click('nav',{view:'duel'});await h.click('nav',{view:'strongest'});h.read('renderManual=()=>{};const normalBefore=JSON.stringify([saved.manualResults,saved.heroProgress,saved.defeatedDecks]);const initialCPU=JSON.stringify(strongestBuildFor(myDeck()).deck.cards)');await h.click('strongest-start');
+ h.read("battle.state.winner=0;battle.state.metrics[0].played[myDeck().cards[0].id]=3;battle.state.metrics[0].turns=3;recordManualOutcome();recordManualOutcome()");await Promise.resolve();await Promise.resolve();
+ assert.equal(h.read('strongestLearningFor(myDeck()).revision'),1);assert.equal(h.read('strongestLearningFor(myDeck()).losses'),1);assert.equal(h.read('strongestBuildFor(myDeck()).learningRevision'),1);assert.notEqual(h.read('JSON.stringify(strongestBuildFor(myDeck()).deck.cards)'),h.read('initialCPU'));assert.equal(h.read('saved.strongestCPUResults[strongestDeckKey(myDeck())].wins'),1);assert.equal(h.read('JSON.stringify([saved.manualResults,saved.heroProgress,saved.defeatedDecks])===normalBefore'),true);
+ h.read('rematchStrongestBattle()');assert.equal(h.read('battle.strongestCPU.learningRevision'),1);assert.equal(h.read('battle.state.strongestCPU.orderAdjusted'),true);assert.equal(h.read('battle.state.winner'),null);
+ h.read('battle.state.winner=1;recordManualOutcome()');assert.equal(h.read('strongestLearningFor(myDeck()).revision'),1);
+ h.read("battle=null;strongestJob=null;view='strongest';render()");assert.equal(h.read('strongestBuildFor(myDeck()).learningRevision'),1);assert.match(h.root.innerHTML,/data-action="strongest-start"/);assert.ok(h.writes.some(saved=>Object.values(saved.strongestCPULearning||{}).some(x=>x.revision===1)));
+ h.read('saved.decks[0].cards=structuredClone(PRESETS[1].cards);render()');await Promise.resolve();await Promise.resolve();assert.equal(h.read('strongestLearningFor(myDeck()).revision'),0);assert.equal(h.read('strongestBuildFor(myDeck()).learningRevision'),0);
+});
+test('leaving a pending improvement cancels the job, keeps its feedback and rebuilds when returning instead of using a stale deck',async()=>{
+ const h=harness();await h.click('nav',{view:'duel'});await h.click('nav',{view:'strongest'});h.read('renderManual=()=>{}');await h.click('strongest-start');h.read("battle.state.winner=0;recordManualOutcome();view='home';render()");await Promise.resolve();assert.equal(h.read('strongestJob.status'),'cancelled');assert.equal(h.read('strongestBuildFor(myDeck())'),null);assert.equal(h.read('strongestLearningFor(myDeck()).revision'),1);
+ await h.click('nav',{view:'duel'});await h.click('nav',{view:'strongest'});assert.equal(h.read('strongestBuildFor(myDeck()).learningRevision'),1);
+});
+
+test('an unfinished or failed improvement cannot rematch with the old cache and stale worker replies cannot overwrite a retry',async()=>{
+ const h=harness();await h.click('nav',{view:'duel'});await h.click('nav',{view:'strongest'});h.read('renderManual=()=>{}');await h.click('strongest-start');h.read("let workerHandle;globalThis.Worker=class{constructor(){workerHandle=this;}postMessage(){}terminate(){this.stopped=true;}};battle.state.winner=0;recordManualOutcome()");await Promise.resolve();
+ assert.equal(h.read('strongestPreparing(battle.decks[0])'),true);assert.equal(h.read('strongestBuildFor(battle.decks[0])'),null);h.read('rematchStrongestBattle()');assert.equal(h.read('battle.state.winner'),0);
+ h.read('const firstHandle=workerHandle;workerHandle.onerror()');assert.equal(h.read('strongestJob.status'),'error');h.read('rematchStrongestBattle()');assert.equal(h.read('view'),'strongest');assert.match(h.root.innerHTML,/読み込めませんでした/);assert.doesNotMatch(h.root.innerHTML,/data-action="strongest-start"/);
+ await h.click('strongest-build');assert.equal(h.read('strongestJob.status'),'building');h.read("firstHandle.onmessage({data:{type:'done',build:battle.strongestCPU}})");assert.equal(h.read('strongestJob.status'),'building');assert.equal(h.read('strongestBuildFor(myDeck())'),null);
+ h.read("const improved=buildStrongestCPU(strongestJob.target,PRESETS,battleCards,{learning:strongestJob.learning,previousBuild:strongestJob.previousBuild});workerHandle.onmessage({data:{type:'done',build:improved}})");assert.equal(h.read('strongestBuildFor(myDeck()).learningRevision'),1);assert.match(h.root.innerHTML,/data-action="strongest-start"/);
+});
+
+
+test('deleting the previous match persists only that removal and keeps decks, records, tournaments and unfinished games',async()=>{
+ const h=harness();h.read("saved.friends=[{...structuredClone(PRESETS[1]),id:'friend',name:'前回の相手'}];saved.history=[{id:'record',results:[]}];rememberMatchSetup(saved.decks[0],saved.friends[0]);battle={state:createGame([saved.decks[0],saved.friends[0]],{seed:4}),decks:structuredClone([saved.decks[0],saved.friends[0]])};saved.localTournament=createLocalTournament({id:'cup',deck:saved.decks[0],opponents:environmentDecks,size:4,seed:9});const retainedSaved=structuredClone(saved);delete retainedSaved.lastMatch;const gameBefore=JSON.stringify(battle);view='home';render()");
+ assert.match(h.root.innerHTML,/aria-label="前回の対戦条件を削除"/);
+ assert.match(h.root.innerHTML,/<\/button><button class="last-match-delete"/);
+ await h.click('delete-last-match');
+ assert.equal(h.dialog.open,false);assert.equal(h.read('view'),'home');
+ assert.equal(h.read('JSON.stringify(saved)===JSON.stringify(retainedSaved)'),true);
+ assert.equal(h.read('JSON.stringify(battle)===gameBefore'),true);
+ assert.deepEqual(h.writes.at(-1),JSON.parse(h.read('JSON.stringify(retainedSaved)')));
+ assert.doesNotMatch(h.root.innerHTML,/data-action="(?:last-match|delete-last-match)"/);
+ assert.match(h.root.innerHTML,/中断した対戦を再開/);assert.match(h.root.innerHTML,/トーナメントの続きから/);
+ h.read(`saved=JSON.parse(${JSON.stringify(JSON.stringify(h.writes.at(-1)))});render()`);
+ assert.doesNotMatch(h.root.innerHTML,/data-action="(?:last-match|delete-last-match)"/);
+ h.read('rememberMatchSetup(saved.decks[0],saved.friends[0]);render()');
+ await h.click('last-match');assert.match(h.dialog.innerHTML,/前回の相手/);
+});

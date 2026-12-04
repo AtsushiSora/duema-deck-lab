@@ -1,0 +1,544 @@
+{
+  "phase": 2303,
+  "baseline": "7ea5593c10e78bbae73d31a1d23e160891d7cbbe",
+  "checkedAt": "2026-12-01T12:18:32.808Z",
+  "baseCount": 11059,
+  "target": 11355,
+  "description": "Rabbit complete NEO all-mana colors, DeepPurple water-choice protection and bounce reveal, PegasaStar all-entry borrowing",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36071/",
+    "https://dm.takaratomy.co.jp/rule/qa/39847/",
+    "https://dm.takaratomy.co.jp/rule/qa/39845/",
+    "https://dm.takaratomy.co.jp/rule/qa/39846/"
+  ],
+  "cards": [
+    {
+      "id": "dmex19-019",
+      "name": "そのウサギ、クセ者につき",
+      "canonicalId": "dmex19-019",
+      "printId": "dmex19-019",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex19-019",
+      "faces": [
+        {
+          "name": "そのウサギ、クセ者につき",
+          "typeText": "NEOクリーチャー",
+          "civilizationText": "闇/自然",
+          "civilizations": [
+            "闇",
+            "自然"
+          ],
+          "cost": 2,
+          "costText": "2",
+          "abilityText": "NEO進化：多色クリーチャー１体の上に置いてもよい。（カードが下にあれば、これをNEO進化クリーチャーとして扱う）\nこのクリーチャーが出た時、自分の手札を１枚、マナゾーンに置いてもよい。\n自分のマナゾーンにあるカードを、すべての文明のカードとして扱う。\nこれがNEO進化クリーチャーなら、このクリーチャーに「パワード・ブレイカー」を与え、バトルゾーンにある自分の文明１つにつき、このクリーチャーのパワーを+2000する。",
+          "race": "ドリームメイト/ヒューマノイド/ハンター",
+          "powerText": "2000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "neoEvolution": {
+          "any": [
+            {
+              "multicolor": true
+            }
+          ]
+        },
+        "g51Courtney": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "hand",
+            "to": "mana",
+            "n": 1,
+            "optional": true
+          }
+        ],
+        "g260Self": {
+          "filter": {
+            "g563Neo": true
+          },
+          "grants": {
+            "poweredBreaker": true,
+            "g207CountPower": {
+              "zone": "battle",
+              "civilizations": true,
+              "g561Battle": true,
+              "amount": 2000
+            }
+          }
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex19-019.jpg",
+      "imageSha256": "0e10d1904d8ac4c662406ac97d9d4e517796e12798560da255ae4385b31e6062",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex19-019-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "28b16afadb4ee9829fc09264b2698af957bca7f5b001eca70d93907e09b792c3",
+        "allSearchIds": [
+          "dmex19-019"
+        ],
+        "allExactPrints": [
+          "dmex19-019"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T12:18:32.808Z",
+        "sha256": "f93556fc7851ea03792c27e2ab090febb87f11f09fbf44292c8ca68d6bd50e8f",
+        "facesMatched": true,
+        "imageSha256": "0e10d1904d8ac4c662406ac97d9d4e517796e12798560da255ae4385b31e6062"
+      }
+    },
+    {
+      "id": "dm36-s08",
+      "name": "ディープ・パープルドラゴン",
+      "canonicalId": "dm36-s08",
+      "printId": "dm36-s08",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm36-s08",
+      "faces": [
+        {
+          "name": "ディープ・パープルドラゴン",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "W・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\n水の呪文または水のクリーチャーの能力によって、相手がバトルゾーンにあるクリーチャーを選ぶ時、このクリーチャーを選ぶことはできない。\nこのクリーチャーまたは自分の他のクリーチャーがバトルゾーンから自分の手札に戻された時、自分の山札の上から１枚目を表向きにする。それが火のクリーチャーであれば、バトルゾーンに出してもよい。",
+          "race": "アーマード・ドラゴン",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "g2303Purple": true,
+        "g1676BounceLeaves": true,
+        "g891OwnCreatureLeaves": [
+          {
+            "op": "RevealTop514",
+            "filter": {
+              "g228Face": {
+                "type": "creature",
+                "color": "火"
+              }
+            },
+            "to": "battle",
+            "optional": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm36-s08.jpg",
+      "imageSha256": "acf4f85d688ca6b68e2b92c15ea236b9d615dea6ac619c7c9b0a7b1d8d7e1799",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm36-s08-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "da2da928c355a279eefa9ed39ee0b19af6ef8d58f3e77a27b92c0689c2b4b41e",
+        "allSearchIds": [
+          "dm36-s08"
+        ],
+        "allExactPrints": [
+          "dm36-s08"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T12:18:32.808Z",
+        "sha256": "db75b7dd8e5e932aba6986eb38548149e8c20773bc47897fbffe433927c65cd1",
+        "facesMatched": true,
+        "imageSha256": "acf4f85d688ca6b68e2b92c15ea236b9d615dea6ac619c7c9b0a7b1d8d7e1799"
+      }
+    },
+    {
+      "id": "dmrp18-s06",
+      "name": "アアルカイト ＜ペガサ.Star＞",
+      "canonicalId": "dmrp18-s06",
+      "printId": "dmrp18-s06",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp18-s06",
+      "faces": [
+        {
+          "name": "アアルカイト ＜ペガサ.Star＞",
+          "typeText": "スター進化クリーチャー",
+          "civilizationText": "水/自然",
+          "civilizations": [
+            "水",
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "スター進化：レクスターズ、水のクリーチャー、または自然のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nT・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から１枚目を表向きにする。それが進化ではないクリーチャーなら出し、それ以外なら手札に加える。\nこのクリーチャーが攻撃する時、自分の他のクリーチャー１体の、そのクリーチャーが出ることによってトリガーする能力を使ってもよい。",
+          "race": "トリックス/ペガサス/レクスターズ",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "any": [
+            {
+              "category": "レクスターズ"
+            },
+            {
+              "civilization": "水"
+            },
+            {
+              "civilization": "自然"
+            }
+          ]
+        },
+        "starEvolution": true,
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "RevealTop514",
+            "filter": {
+              "creature": true,
+              "nonEvolution": true
+            },
+            "to": "battle",
+            "elseTo": "hand"
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "PegasaBorrow2303"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp18-s06.jpg",
+      "imageSha256": "aeead558060041012703354eec38abaa8e4d423c1dc91cc85b5c48cb531421d4",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp18-s06-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "dee2e3671251164c091f092a8a37664c03a7c6a60de909f3f18f16698cb7cc7e",
+        "allSearchIds": [
+          "dmex19-m27",
+          "dmrp10-m01",
+          "dmex07-m04",
+          "dmrp18-003",
+          "dmrp18-s06",
+          "dmex19-026",
+          "promoy25-088",
+          "dm26rp3-SEC019",
+          "dm26rp3-035"
+        ],
+        "allExactPrints": [
+          "dmrp18-s06"
+        ],
+        "excluded": [
+          {
+            "id": "dmex19-m27",
+            "name": "C.A.P. アアルカイト"
+          },
+          {
+            "id": "dmrp10-m01",
+            "name": "C.A.P. アアルカイト"
+          },
+          {
+            "id": "dmex07-m04",
+            "name": "FZゲイザー feat. アアルカイト"
+          },
+          {
+            "id": "dmrp18-003",
+            "name": "R.S.S. アアルカイト"
+          },
+          {
+            "id": "dmex19-026",
+            "name": "アアルカイト 次元間航行モード"
+          },
+          {
+            "id": "promoy25-088",
+            "name": "アアルカイトの電影"
+          },
+          {
+            "id": "dm26rp3-SEC019",
+            "name": "アアルカイトの電影"
+          },
+          {
+            "id": "dm26rp3-035",
+            "name": "アアルカイトの電影"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T12:18:32.808Z",
+        "sha256": "1c482ae3bd7a2ac4de4359c44757afdd24b96eca9f7034c1ec0f1b3390d956a1",
+        "facesMatched": true,
+        "imageSha256": "aeead558060041012703354eec38abaa8e4d423c1dc91cc85b5c48cb531421d4"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36071/",
+      "sha256": "c82c9ee9e33342ca2734c342e5aa506a86aaf672be29c3ddbbf015a2a13b9c08",
+      "checkedAt": "2026-12-01T12:18:32.808Z",
+      "reproduced": true,
+      "tests": "tests/standard2303-effects.test.mjs",
+      "ruling": "よくある質問 Q《ディープ・パープルドラゴン》の一番下の能力は、このクリーチャーがバトルゾーンから自分の手札に戻された時、発動するのですか？ Aはい、自分のクリーチャーどれでも、バトルゾーンから手札に戻された時、この能力は発動します。どれでも、なので、《ディープ・パープルドラゴン》も含まれます。 ",
+      "evidence": "Completed standard2303 test suite: actual own SpiralGate self bounce; VV8/Pegasa seals; SasorisRage two native abilities both orders; all five named QA39847 donors, both seats."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39847/",
+      "sha256": "c3a94c33b34ff9dcddc88fcf300dfcd3d3c37237aef545b4fc73a307710d4b06",
+      "checkedAt": "2026-12-01T12:18:32.808Z",
+      "reproduced": true,
+      "tests": "tests/standard2303-effects.test.mjs",
+      "ruling": "よくある質問 Q《アアルカイト ＜ペガサ.Star＞》の「攻撃する時」の能力は、どういう能力ですか？ A自分のクリーチャーを１体選び、そのクリーチャーが持つ、そのクリーチャーが出ることによってトリガーする能力をすべて使える能力です。《青銅の鎧》の「出た時」や、《SSS級天災 デッドダムド》の「上に重ねた時」、《キング・マニフェスト》の「バズレンダ」など、そのクリーチャーが出ることによってトリガーする能力であれば、どれでも使えます。 なお、《蒼き団長 ドギラゴン剣》の「ファイナル革命」や《「修羅」の頂 VAN・ベートーベン》の「召喚によってバトルゾーンに出た時」の能力のように、特定の条件下で出た時にしかトリガーしない能力も使えます。 ",
+      "evidence": "Completed standard2303 test suite: actual own SpiralGate self bounce; VV8/Pegasa seals; SasorisRage two native abilities both orders; all five named QA39847 donors, both seats."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39845/",
+      "sha256": "ad9b94fecd546f9af9819937a4104fbe9ff2582fbdc2db513f851c718b94cc86",
+      "checkedAt": "2026-12-01T12:18:32.808Z",
+      "reproduced": true,
+      "tests": "tests/standard2303-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の《アアルカイト ＜ペガサ.Star＞》の「攻撃する時」の能力で、《禁断機関 VV-8》の「出た時」の能力を使った場合、「このクリーチャーに封印を３つ付ける。」の能力はどうなりますか？ A能力の発生源である《アアルカイト ＜ペガサ.Star＞》に封印が３つ付きます。封印のついたクリーチャーは無視されますので、攻撃は中止になります。 ",
+      "evidence": "Completed standard2303 test suite: actual own SpiralGate self bounce; VV8/Pegasa seals; SasorisRage two native abilities both orders; all five named QA39847 donors, both seats."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39846/",
+      "sha256": "bd5eddd3a3495b21fd070c99b2975ad11d660f0f7aa9b81e819171d59c225025",
+      "checkedAt": "2026-12-01T12:18:32.808Z",
+      "reproduced": true,
+      "tests": "tests/standard2303-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の《アアルカイト ＜ペガサ.Star＞》の「攻撃する時」の能力で、「出た時」の能力が２つある《恐・龍覇 サソリスレイジ》を選んだ場合、両方使えますか？ Aはい、両方を好きな順番で１回ずつ使えます。 なお、ドラグハートを出す能力でドラグハート・ウエポンを出す場合は、能力の発生源である《アアルカイト ＜ペガサ.Star＞》に装備します。 ",
+      "evidence": "Completed standard2303 test suite: actual own SpiralGate self bounce; VV8/Pegasa seals; SasorisRage two native abilities both orders; all five named QA39847 donors, both seats."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmr12-v01",
+      "name": "無法神類 G・イズモ",
+      "reason": "Official research complete, images not yet reviewed. Triple link cannot-leave is a prohibition, not a leave replacement; requires complete physical card move guards."
+    },
+    {
+      "id": "dmrp14-s11",
+      "name": "イッスン・スモールワールド",
+      "reason": "Official text/basic info/image and QA33597/33596 checked. Hold until printed-power references across linked multi-card creatures and Hyper mode are fully verified, including negative-power simultaneous state actions; no partial support counted."
+    },
+    {
+      "id": "dmr09-025",
+      "name": "減退の魔将スクリューマー",
+      "reason": "Official text/image file and no linked QA obtained. Need precise top-of-deck provenance, not every deck-to-mana move; hold before implementation."
+    },
+    {
+      "id": "dm22rp1-024",
+      "name": "２番ウッドのタイガーくん",
+      "reason": "Official text/image file and QA42145 reviewed; battle-to-mana replacement stays in battle without re-entry, while nonbattle origins must enter. Requires full zone replacement integration before counting."
+    },
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Official original/reprint text and QAold35021 obtained, images not yet reviewed. Literal simultaneous Aqua Soldier hand-return then discard cost requires ordered replacement payment before counting; do not reuse return-then-discard code."
+    },
+    {
+      "id": "dm13-034",
+      "name": "剛勇傀儡ガシガシ",
+      "reason": "Official original text and QAold35273 obtained, image not yet reviewed. Losing/tie replacement moves both physical creatures simultaneously, including competing leave replacements and prohibitions; hold before partial implementation."
+    },
+    {
+      "id": "dmr16s-vv01",
+      "name": "闘将銀河城 ハートバーン",
+      "reason": "All7 print texts and linked QA46968 researched,14 images not yet reviewed. Need complete dragon untap trigger and creature-to-fortress Dragon Evasion, including source return/tap state and exact DecoraRose rules, before counting."
+    },
+    {
+      "id": "dm30-s02",
+      "name": "蒼神龍チェンジ・ザ・ワールド",
+      "reason": "Official originals/reprint and QAold35725 researched, images not yet reviewed. Need exact actual discarded-hand count after replacements, all shields to hand without ST, new-shield count and native castle detachment before counting."
+    },
+    {
+      "id": "dm32-089",
+      "name": "死神戦鬼ベル・ヘル・デ・バラン",
+      "reason": "Official3 prints researched, images not yet reviewed. Must implement attack-ready optional own-creature destruction activation independently of declared attacks, full Samurai/Knight/Shinobi untapped-target permissions, nonEvolution grant until-end and no-player-attack restriction."
+    },
+    {
+      "id": "promoy15-078",
+      "name": "終断デルタ ドルハカバ",
+      "reason": "Official promo name spelling differs from supported dmr23-043 終断Δ ドルハカバ; image has same Δ name and same abilities. Duplicate printing, not a new supported type; do not count."
+    },
+    {
+      "id": "dm22rp2-007",
+      "name": "あるまじきモンジロー",
+      "reason": "All5 images/full texts reviewed. QA42472/42474 plus official42473/42475 show substring comparison must include ruby and matching Kanji readings. Existing name-only catalogue lacks a complete reading representation; hold before partial count."
+    },
+    {
+      "id": "promoy17-047",
+      "name": "S.Q.QX/5.S.U.",
+      "reason": "Official twinpact image viewed; spell Nature confirmed from image though official HTML civilization omitted. Need complete actor-sensitive own-library-to-grave prohibition across all move routes, not only mill; hold before partial count."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "AkasickFinal multicolor dragon invasion / exact QA40156 dependencies",
+      "Other complete cards toward11355"
+    ],
+    "rulingScope": "All3 physical official images reviewed; originals only and restriction search. Rabbit2 DarkNature NEO onto any multicolor creature; optional hand mana; all five mana civilizations without changing printed mana value; NEO-only poweredBreaker and+2000 per distinct own battlefield civilization. Purple7 Fire6000 W2 opponent choice protection from Water spells/creature abilities; own or other own creature bounce to own hand triggers top reveal and optional Fire creature entry; QAold36071, self and simultaneous departures, no false hand entry. Pegasa6 WaterNature12000 star evolution Rexstar/Water/Nature, mandatory reveal/nonevolution deployment else hand, T3; attack optional choose another own creature then use all its entry abilities with Pegasa as source and free ordering (QA39847/39845/39846), including VV8 sealing, SasorisRage two abilities, DeadDamd, KingManifest, final revolution and summon-only qualifiers. Two seats/AES/service/IDs/formats.",
+    "resolvedAttempts": "Fixture corrections: optional hand-to-mana automatically ends if Rabbit is the only hand card; decline only when a decision exists. Stolen creature owner-hand test uses native ExactMove toOwnerHand. Water-creature targeting is now tested using actual AquaSurfer dm05-024 with a positive control for the other enemy, instead of Dark SwampWorm. No production error was hidden."
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2278,
+      "id": "dm29-s03",
+      "name": "邪眼皇アレクサンドルIII世",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47358/",
+      "reason": "手札・墓地の条件、他のナイト、同名の両面呪文・検索・シャッフル前後・無料実行は検証済み。公式の試算の妖精との山札保持位置の相互作用は、未対応dm25rp3-029を次バッチで追加して厳密再現する。",
+      "tests": "tests/standard2278-effects.test.mjs"
+    }
+  ],
+  "olderIncompleteVerificationPreserved": [
+    {
+      "name": "extra-related-2295",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=random choices|production worker",
+        "tests/redzone-effects.test.mjs"
+      ],
+      "code": -9,
+      "timedout": true,
+      "seconds": 570.058,
+      "log": "tmp/duema-target-10000/extra-related-2295.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "No23 deterministic AI all27 ready opponents exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
+    },
+    {
+      "name": "ai-projection-2295",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=random choices",
+        "tests/redzone-effects.test.mjs"
+      ],
+      "code": -9,
+      "timedout": true,
+      "seconds": 570.009,
+      "log": "tmp/duema-target-10000/ai-projection-2295.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "No23 random JSON/AI loop20 seeds*800actions exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
+    },
+    {
+      "name": "extra-related-2297",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/standard190-effects.test.mjs",
+        "tests/standard606-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 75.078,
+      "log": "tmp/duema-target-10000/extra-related-2297.log",
+      "logSha256": "f9b836eba1cb33cc38b1426c4ab91a6c302d9e318644327bc7ec942e102b0f41",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "Additional standard190 run inadvertently included full three forty-card CPU match group; own process group9527 was intentionally terminated with SIGTERM at75.078s, no assertion failure. Short effect cases rerun separately excluding this long group and passed. Do not rerun unchanged long group."
+    }
+  ],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T12:18:32.808Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmex19-019": 4,
+      "dm36-s08": 4,
+      "dmrp18-s06": 4
+    }
+  },
+  "incompleteVerification": []
+}

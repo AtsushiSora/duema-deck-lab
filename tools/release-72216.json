@@ -1,0 +1,812 @@
+{
+  "version": "0.722.16",
+  "checkedAt": "2026-11-22T18:50:44.632Z",
+  "baseCommit": "ff762b5bfa1bdca45eb3af668e8bae8b90040d88",
+  "scope": "Publish verified phase 1680 and 1681 with synchronized frontend and friend-battle server. Phase 1682 research is not included.",
+  "actualCards": {
+    "uniqueNames": 9283,
+    "uniqueIds": 9283,
+    "duplicateNames": 0,
+    "normalization": "dist/catalogue.js nameKey"
+  },
+  "validation": {
+    "runs": [
+      {
+        "name": "check",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 25.904,
+        "log": "tmp/duema-publish-72216/check.log",
+        "sha256": "8b3bba6427bc82a6ed029f8ade579115158d6756688a4a90cd2d37fd594a85a0"
+      },
+      {
+        "name": "added-cards",
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=2",
+          "tests/standard1680-effects.test.mjs",
+          "tests/standard1681-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 29.162,
+        "log": "tmp/duema-publish-72216/added-cards.log",
+        "passed": 197,
+        "sha256": "4d95c3a3b0553315edcabc0fa6d90d93f497d309d99de5751c2f69deacd5b45f"
+      },
+      {
+        "name": "server-filtered",
+        "command": [
+          "node",
+          "--test",
+          "--test-skip-pattern=a complete two-account game|new No[0-9]+|No08 accepts|No04 accepts",
+          "tests/online-server.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 66.282,
+        "log": "tmp/duema-publish-72216/server-filtered.log",
+        "passed": 48,
+        "sha256": "e54597ce2023d4874efc68d2be6f41dccf29598476bc2c591e27e49cc9775eae"
+      },
+      {
+        "name": "release-ui",
+        "command": [
+          "node",
+          "--test",
+          "tests/online-ui.test.mjs",
+          "tests/online-app.test.mjs",
+          "tests/mana-summon-ui.test.mjs",
+          "tests/online-feedback.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 9.238,
+        "log": "tmp/duema-publish-72216/release-ui.log",
+        "passed": 141,
+        "sha256": "572c7fbb75e0c9abec0c06f6b349eacf7443224cfc44cda196b39a8cd70dbba0"
+      },
+      {
+        "name": "live-sync",
+        "command": [
+          "node",
+          "--test",
+          "tests/online-live.test.mjs",
+          "tests/online-feedback.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.199,
+        "log": "tmp/duema-publish-72216/live-sync.log",
+        "passed": 30,
+        "sha256": "6a7f9c9285d9565f5605b600c5ed8c10009a6c9b12b7c6ee0bad080d5f1970af"
+      },
+      {
+        "name": "runtime-and-cache",
+        "command": [
+          "node",
+          "--test",
+          "tests/online-runtime.test.mjs",
+          "tests/online-client.test.mjs",
+          "tests/app-updates.test.mjs",
+          "tests/mana-payment.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.969,
+        "log": "tmp/duema-publish-72216/runtime-and-cache.log",
+        "passed": 66,
+        "sha256": "3458bcc60ade48c8691178a6a78d30ce227c8a3761e8f79f10b9f6e98660ea34"
+      },
+      {
+        "name": "support-audit",
+        "command": [
+          "node",
+          "tools/audit-card-support.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 12.098,
+        "log": "tmp/duema-publish-72216/support-audit.log",
+        "sha256": "c4fdc2bb42529c2ad135048a05dcd8f0e766a6aeb6d650f54ffd085dfa5a4311"
+      },
+      {
+        "name": "target9500",
+        "command": [
+          "node",
+          "tools/verify-target9500.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.317,
+        "log": "tmp/duema-publish-72216/target9500.log",
+        "sha256": "4b9d7ceda81e02a3b95a81b556ab5598ac22ff3a73d829e15b27ab172bdd6aa4"
+      },
+      {
+        "name": "function-build",
+        "command": [
+          "node",
+          "/Users/soratokushi/.npm/_npx/c3606cf56203ffbf/node_modules/netlify-cli/bin/run.js",
+          "functions:build",
+          "--src=netlify/functions",
+          "--functions=/private/tmp/duema-release-72216-built-functions"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 4.634,
+        "log": "tmp/duema-publish-72216/function-build.log",
+        "sha256": "8144883789f8584154a1df4b278084fe35242ed17a3500fc489df323a9db30bf"
+      },
+      {
+        "name": "packaged-function",
+        "command": [
+          "node",
+          "tmp/duema-publish-72216/verify-package.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.368,
+        "log": "tmp/duema-publish-72216/packaged-function.log",
+        "sha256": "ce117ee6d7e605b4841bcef28f0099e28a5464ca87ac5d5cff7092d11130195e"
+      }
+    ],
+    "testsPassed": 482,
+    "cardBatches": [
+      {
+        "phase": 1680,
+        "artifact": "tools/target9500-registration-checkpoint-1680.json",
+        "passed": 382
+      },
+      {
+        "phase": 1681,
+        "artifact": "tools/target9500-registration-checkpoint-1681.json",
+        "passed": 376
+      }
+    ],
+    "noWholeNpmTest": true,
+    "cacheModules": [
+      "ai-decision-worker.js",
+      "ai-decision.js",
+      "ai-playback.js",
+      "app-updates.js",
+      "app.js",
+      "battle-insights.js",
+      "battle-visuals.js",
+      "card-art.js",
+      "card-images.js",
+      "choice-summary.js",
+      "draw.js",
+      "engine.js",
+      "extended-rules.js",
+      "hand-ui.js",
+      "hunter-rules.js",
+      "log-card-links.js",
+      "manual-ui.js",
+      "online-compatibility.js",
+      "online.js",
+      "release-notes.js",
+      "screenshot-report.js",
+      "six-photo-rules.js",
+      "strongest-cpu-worker.js",
+      "strongest-cpu.js",
+      "tournament-simulation.js",
+      "tournament-worker.js",
+      "worker.js"
+    ]
+  },
+  "historicalVerificationPending": {
+    "fullSuite": "中断・合否未確認",
+    "registeredCardExactRuling": [
+      {
+        "target": "Crim-QA39975-exact-source",
+        "cardIds": [
+          "dmex16-026"
+        ],
+        "source": "https://dm.takaratomy.co.jp/rule/qa/39975/",
+        "reason": "QA39975の公式本文とphase1651の同時Sweepは検証済み。テック団の波壊Go！の全カード一括移動には進化元・付属・封印・リンク構成を含む移動前状態の禁止・置換評価が必要なため、phase1652では部分登録をせず専用バッチへ保留。固有実装のないものを対応済みには数えない。",
+        "status": "pending-exact-source-reproduction",
+        "lastReviewedPhase": 1652
+      }
+    ],
+    "longRuns": [
+      {
+        "phase": 1619,
+        "status": "中断・合否未確認",
+        "reason": "多数対戦相手・多数seedを含む2モジュールの一括実行を123.466秒で中止。関連する決定的61件は別分割で通過。旧全体npm test・長時間群の合格を推定しない。",
+        "log": "tmp/duema-phase-1619/final-related.log",
+        "scope": "tmp/duema-phase-1619/long-regression-scope.json",
+        "completedDeterministic": 61
+      },
+      {
+        "phase": 1635,
+        "status": "interrupted-unconfirmed",
+        "targets": [
+          {
+            "file": "tests/abyss-effects.test.mjs",
+            "names": [
+              "No13 AI matches all28 ready opponents with deterministic replay and80 physical cards",
+              "No13 random choices preserve80 unique cards and legal decisions through JSON",
+              "every supported borrowed entry ability preserves physical cards and resolves serializable decisions"
+            ]
+          }
+        ],
+        "reason": "負の先読みを用いた除外指定が親のファイル名に一致し、意図しない長時間群まで実行。240.198秒で今回のプロセスグループだけを強制終了。合否は数えない。新規カードと必要な共通回帰は related-core 286件、related-borrow 4件、固有44件で別に検証。",
+        "execution": {
+          "name": "final-related",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=4",
+            "--test-name-pattern=^(?!every supported borrowed entry|No13 AI matches|No13 random choices)",
+            "tests/standard1275-effects.test.mjs",
+            "tests/standard1451-effects.test.mjs",
+            "tests/standard560-effects.test.mjs",
+            "tests/standard1613-effects.test.mjs",
+            "tests/abyss-effects.test.mjs",
+            "tests/standard1634-effects.test.mjs"
+          ],
+          "code": -9,
+          "timedout": false,
+          "seconds": 240.198,
+          "log": "tmp/duema-phase-1635/final-related.log"
+        },
+        "resume": "この一括実行は繰り返さない。全件の借用はoriginal IDとability label、No13は相手デッキ・seed・先後単位で対象一覧を固定し、独立に分割して実測結果を集約する。",
+        "newCardSpecificValidationPending": false
+      },
+      {
+        "phase": 1636,
+        "status": "interrupted-unconfirmed",
+        "targets": [
+          {
+            "file": "tests/kiyonaga-effects.test.mjs",
+            "names": [
+              "No21 AI replay: <opponent id> (6 seeds each)",
+              "No21 random legal choices: seed 1..40",
+              "No21 production worker: <opponent id> (20 games each)"
+            ]
+          }
+        ],
+        "reason": "既存No21の長時間群を含む回帰モジュールを実行してしまったため、今回のプロセスグループだけを61.059秒で強制終了。どの長時間ケースまで進行したかは確定できず合否を数えない。必要な短いケースは名前を明示して33件を独立に通過、ほか共通回帰86件と新規固有40件も通過。",
+        "execution": {
+          "name": "final-related",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=4",
+            "tests/standard1114-effects.test.mjs",
+            "tests/standard1526-effects.test.mjs",
+            "tests/standard208-effects.test.mjs",
+            "tests/standard987-effects.test.mjs",
+            "tests/kiyonaga-effects.test.mjs"
+          ],
+          "code": -9,
+          "timedout": false,
+          "seconds": 61.059,
+          "log": "tmp/duema-phase-1636/final-related.log"
+        },
+        "resume": "一括実行を繰り返さない。相手ID・seed・先後・ワーカーゲーム数を小さい単位で固定し、実行時間とカード保存の検証結果を集約する。",
+        "newCardSpecificValidationPending": false
+      }
+    ],
+    "userDeferredOfficial": [
+      {
+        "id": "dm22rp1-2B",
+        "name": "ドラン・ゴルギーニ",
+        "reason": "金箔2Sの個別公式ページと公式画像を特定できなかった。2BとOR2の個別ページと画像は照合済み。"
+      }
+    ],
+    "publicationDoesNotResolveHistoricalItems": true
+  },
+  "packagingVerification": {
+    "zip": "/private/tmp/duema-release-72216-built-functions/duel.zip",
+    "sha256": "ef426d6e9e7b883bf13acce978550448e05f25edc375d3e850c4d489ebafe575",
+    "status": 401,
+    "rulesHash": "37f83038a118333861de4ac6ab726f33a4f45da89667f595e02c4a94028ec4de",
+    "passed": true,
+    "invocationMode": "stream",
+    "dependencies": "firebase-admin included in extracted package"
+  },
+  "publication": {
+    "status": "published-verified",
+    "pages": "https://atsushisora.github.io/duema-deck-lab/",
+    "netlify": "https://duema-deck-lab.netlify.app",
+    "explicitUserInstruction": "プッシュして公開して、Netlifyも公開して",
+    "automaticNetlifyUpdatesStopped": true,
+    "sourceCommit": "eea048173f511ec5d7aa527e9a21f01f2cd4594a",
+    "checkedAt": "2026-11-22T18:53:29.541Z",
+    "pushed": true,
+    "pagesWorkflow": {
+      "id": 45057406666,
+      "conclusion": "success",
+      "url": "https://github.com/AtsushiSora/duema-deck-lab/actions/runs/45057406666"
+    },
+    "netlifyDeploy": {
+      "id": "6b0339a3c70a75ba4e6a5808",
+      "state": "ready",
+      "url": "https://duema-deck-lab.netlify.app",
+      "logs": "https://app.netlify.com/projects/duema-deck-lab/deploys/6b0339a3c70a75ba4e6a5808"
+    }
+  },
+  "sourceCommit": "eea048173f511ec5d7aa527e9a21f01f2cd4594a",
+  "publishedAt": "2026-11-22T18:51:24.628Z",
+  "publicFiles": [
+    {
+      "site": "pages",
+      "file": "account.js",
+      "sha256": "44c4cdde58946d22248b64323e42c1f531cf80b28e6a019fbf4cef929d505351",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "ai-decision-worker.js",
+      "sha256": "f1fecf847c46496622a110c9b7148570d13b931dbc1c0741894908aa58fb288f",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "ai-decision.js",
+      "sha256": "583f08bd0b42463591defc7666821ff7cc225f9eea8b2ae9ded5e047a2984078",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "ai-playback.js",
+      "sha256": "0dbd70b630b3e998a611cb5bb4db379bec337139a512a7dcc3b27812fe371e36",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "app-updates.js",
+      "sha256": "1f84e782741fa39888d7dfc226644e9f5687deefe1804c7143a84c90cd3654b7",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "app.js",
+      "sha256": "9c09c377b6984a60aa695235bdaa9c9af1f313d9d1b1c253fb4ae605bd9c95c4",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "battle-insights.js",
+      "sha256": "35f12ac9889e5d109271156f1619d638040ac260a97146378b297669db4f961e",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "battle-visuals.js",
+      "sha256": "7fd7da3e5e3aed81c11d09e740bef7ea900610fa279f365ee12a31763277f5a7",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "card-art.js",
+      "sha256": "bf0340e95962ab4341d3b9b00d5ac9ae07310d697a7585c1c25b2817b5a450a2",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "card-images.js",
+      "sha256": "8bde52aa05fbce786798f7e11ce3c30da15f2b8d20198a43d7292b748c7ff4ad",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "cards.json",
+      "sha256": "37f83038a118333861de4ac6ab726f33a4f45da89667f595e02c4a94028ec4de",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "choice-summary.js",
+      "sha256": "6fccc86f388d06d69308e092b16c3aa81aad11238766aa33f0bb57503c3ce91c",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "draw.js",
+      "sha256": "e8f13c262e14b28fa67b3df138888507ccfbe0f5a0b8e71d1cc77514eda86ee3",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "engine.js",
+      "sha256": "d492db79fc6ed818c582b0de7debebd84db93e310703540c231111120d7909ac",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "extended-rules.js",
+      "sha256": "bd93dc70147c92ef177330f4d28720cb2aefa3282cfd92d382ab7b0546e6818a",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "hand-ui.js",
+      "sha256": "89e8c007aa443a3be749a732b308b13704fab737603021a492fa7f0e1efad30c",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "hunter-rules.js",
+      "sha256": "5df6218c7c416f58dbb38d66050ad91672102905b0c421c10f449393f2c810c2",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "index.html",
+      "sha256": "abe273f2fdf0dffdf5c64247a574721c51c41f2fbf02064861d3641c4f39ffc0",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "log-card-links.js",
+      "sha256": "20f2aacd132a34a7f7b8da78a21d2db89c9d5bc62997496e39dd545e4506d25b",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "manual-ui.js",
+      "sha256": "c5dc6c64a3eb4be80fa903ce44bdb36d3743a738254cabfb0aaab6cf13bfd116",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "online-compatibility.js",
+      "sha256": "0faa9dcff42c276c483a9a7d12bd343d4cb2c1274efa7dd02de3dd037c70922f",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "online-ui.js",
+      "sha256": "2e44b6830f8a1324e23226d48303ab9f3b50ac1f88e51588ecaa72104c7f9b0b",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "online.css",
+      "sha256": "2f7c0bccfc9c9327009ad370deac71fa9d825195a5a828c367fd651131d67bac",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "online.js",
+      "sha256": "457baaef1d58f171d154d1ccbd255fd1041bd0a1a54544c90b13a2b7fb32e2ae",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "release-notes.js",
+      "sha256": "9f8a6274a4db2a3a11cafd3c6428c6b89e9b1e94eac3e9ca7e0bdb7b96d60e31",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "release.json",
+      "sha256": "ae1ba548429fdaa582151da63bf07717aaa60467f0dd7563091b69fcc5448790",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "screenshot-report.js",
+      "sha256": "fd3dc4fc34151f85dd389e6f097b22322ab91895295ae4e6f0f66de14921ce73",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "six-photo-rules.js",
+      "sha256": "533e81f15e4001daa466685183b14422ccc586792b9341cde252746fe117a94c",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "strongest-cpu-worker.js",
+      "sha256": "7464722142bb3edcca4479725c703d617195c01e2d3792745f7aef65e3a7ddd9",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "strongest-cpu.js",
+      "sha256": "f3a4c3113ca6480fe915aea2cc9c70c59712cce069dbfb2760d12648ec7d9bd4",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "tournament-simulation.js",
+      "sha256": "80644c061fbb65ffb013d01b94e1abbc84d56ac5a77855d6039376f606229a25",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "tournament-worker.js",
+      "sha256": "43af14ffe80437558ac4dd5b0fb843057f3a14a6b337528ff24e695188c65b3b",
+      "matches": true
+    },
+    {
+      "site": "pages",
+      "file": "worker.js",
+      "sha256": "7b4ec46861eb61ff7d8e927cdb8fdee8f2c5a3388b706324b6fa7e46366fbc53",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "account.js",
+      "sha256": "44c4cdde58946d22248b64323e42c1f531cf80b28e6a019fbf4cef929d505351",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "ai-decision-worker.js",
+      "sha256": "f1fecf847c46496622a110c9b7148570d13b931dbc1c0741894908aa58fb288f",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "ai-decision.js",
+      "sha256": "583f08bd0b42463591defc7666821ff7cc225f9eea8b2ae9ded5e047a2984078",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "ai-playback.js",
+      "sha256": "0dbd70b630b3e998a611cb5bb4db379bec337139a512a7dcc3b27812fe371e36",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "app-updates.js",
+      "sha256": "1f84e782741fa39888d7dfc226644e9f5687deefe1804c7143a84c90cd3654b7",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "app.js",
+      "sha256": "9c09c377b6984a60aa695235bdaa9c9af1f313d9d1b1c253fb4ae605bd9c95c4",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "battle-insights.js",
+      "sha256": "35f12ac9889e5d109271156f1619d638040ac260a97146378b297669db4f961e",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "battle-visuals.js",
+      "sha256": "7fd7da3e5e3aed81c11d09e740bef7ea900610fa279f365ee12a31763277f5a7",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "card-art.js",
+      "sha256": "bf0340e95962ab4341d3b9b00d5ac9ae07310d697a7585c1c25b2817b5a450a2",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "card-images.js",
+      "sha256": "8bde52aa05fbce786798f7e11ce3c30da15f2b8d20198a43d7292b748c7ff4ad",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "cards.json",
+      "sha256": "37f83038a118333861de4ac6ab726f33a4f45da89667f595e02c4a94028ec4de",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "choice-summary.js",
+      "sha256": "6fccc86f388d06d69308e092b16c3aa81aad11238766aa33f0bb57503c3ce91c",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "draw.js",
+      "sha256": "e8f13c262e14b28fa67b3df138888507ccfbe0f5a0b8e71d1cc77514eda86ee3",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "engine.js",
+      "sha256": "d492db79fc6ed818c582b0de7debebd84db93e310703540c231111120d7909ac",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "extended-rules.js",
+      "sha256": "bd93dc70147c92ef177330f4d28720cb2aefa3282cfd92d382ab7b0546e6818a",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "hand-ui.js",
+      "sha256": "89e8c007aa443a3be749a732b308b13704fab737603021a492fa7f0e1efad30c",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "hunter-rules.js",
+      "sha256": "5df6218c7c416f58dbb38d66050ad91672102905b0c421c10f449393f2c810c2",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "index.html",
+      "sha256": "abe273f2fdf0dffdf5c64247a574721c51c41f2fbf02064861d3641c4f39ffc0",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "log-card-links.js",
+      "sha256": "20f2aacd132a34a7f7b8da78a21d2db89c9d5bc62997496e39dd545e4506d25b",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "manual-ui.js",
+      "sha256": "c5dc6c64a3eb4be80fa903ce44bdb36d3743a738254cabfb0aaab6cf13bfd116",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "online-compatibility.js",
+      "sha256": "0faa9dcff42c276c483a9a7d12bd343d4cb2c1274efa7dd02de3dd037c70922f",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "online-ui.js",
+      "sha256": "2e44b6830f8a1324e23226d48303ab9f3b50ac1f88e51588ecaa72104c7f9b0b",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "online.css",
+      "sha256": "2f7c0bccfc9c9327009ad370deac71fa9d825195a5a828c367fd651131d67bac",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "online.js",
+      "sha256": "457baaef1d58f171d154d1ccbd255fd1041bd0a1a54544c90b13a2b7fb32e2ae",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "release-notes.js",
+      "sha256": "9f8a6274a4db2a3a11cafd3c6428c6b89e9b1e94eac3e9ca7e0bdb7b96d60e31",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "release.json",
+      "sha256": "ae1ba548429fdaa582151da63bf07717aaa60467f0dd7563091b69fcc5448790",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "screenshot-report.js",
+      "sha256": "fd3dc4fc34151f85dd389e6f097b22322ab91895295ae4e6f0f66de14921ce73",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "six-photo-rules.js",
+      "sha256": "533e81f15e4001daa466685183b14422ccc586792b9341cde252746fe117a94c",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "strongest-cpu-worker.js",
+      "sha256": "7464722142bb3edcca4479725c703d617195c01e2d3792745f7aef65e3a7ddd9",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "strongest-cpu.js",
+      "sha256": "f3a4c3113ca6480fe915aea2cc9c70c59712cce069dbfb2760d12648ec7d9bd4",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "tournament-simulation.js",
+      "sha256": "80644c061fbb65ffb013d01b94e1abbc84d56ac5a77855d6039376f606229a25",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "tournament-worker.js",
+      "sha256": "43af14ffe80437558ac4dd5b0fb843057f3a14a6b337528ff24e695188c65b3b",
+      "matches": true
+    },
+    {
+      "site": "netlify",
+      "file": "worker.js",
+      "sha256": "7b4ec46861eb61ff7d8e927cdb8fdee8f2c5a3388b706324b6fa7e46366fbc53",
+      "matches": true
+    }
+  ],
+  "serverVerification": {
+    "status": 401,
+    "rulesHash": "37f83038a118333861de4ac6ab726f33a4f45da89667f595e02c4a94028ec4de",
+    "expectedRulesHash": "37f83038a118333861de4ac6ab726f33a4f45da89667f595e02c4a94028ec4de",
+    "matches": true,
+    "body": "{\"error\":\"auth/required\",\"message\":\"Googleアカウントでログインしてください。\"}",
+    "realTwoAccountMatchRepeated": false
+  },
+  "browserVerification": {
+    "version": "0.722.16",
+    "supportedNames": 9283,
+    "netlifyObserved": "Home displayed v0.722.16 and 9,283 supported names; authenticated friend-battle lobby rendered deck selection, create/join controls and recent matches without a server error.",
+    "pagesObserved": "GitHub Pages home displayed v0.722.16 update notice and 9,283 supported names.",
+    "realTwoAccountMatchRepeated": false
+  },
+  "automaticUpdatesAfter": {
+    "stop_builds": true,
+    "githubNetlifyHookActive": false,
+    "deploy": "6b0339a3c70a75ba4e6a5808"
+  },
+  "finalFunctionMetadata": {
+    "id": "6b0339a3c70a75ba4e6a5808",
+    "state": "ready",
+    "functions": [
+      {
+        "n": "duel",
+        "d": "ef426d6e9e7b883bf13acce978550448e05f25edc375d3e850c4d489ebafe575",
+        "dn": null,
+        "g": null,
+        "bd": {
+          "bootstrapVersion": "2.24.0",
+          "runtimeAPIVersion": 2
+        },
+        "ro": [
+          {
+            "p": "/api/duel",
+            "l": "/api/duel",
+            "e": null,
+            "m": null,
+            "ps": false
+          }
+        ],
+        "p": 10,
+        "tr": {
+          "action": {
+            "type": "rate_limit",
+            "config": {
+              "rate_limit_config": {
+                "algorithm": "sliding_window",
+                "window_size": 60,
+                "window_limit": 180
+              },
+              "aggregate": {
+                "keys": [
+                  {
+                    "type": "domain"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "id": "d314ce83d7a4b0af199f0548523fb35c0fded019f970952b605c8b5f194f361b",
+        "a": "099096387579",
+        "c": "2026-11-22T18:51:23.841Z",
+        "im": "stream",
+        "m": 1024,
+        "obl": "netlify-observability-extension",
+        "oblv": 32,
+        "oid": "aa92a0132239e8c1a12f36876d3a80f58d91c6e637489518da3f4d80381cdca4",
+        "r": "nodejs24.x",
+        "rg": "us-east-2",
+        "s": 3918750
+      }
+    ]
+  }
+}

@@ -1,0 +1,185 @@
+{
+  "phase": 2048,
+  "checkedAt": "2026-11-29T05:52:52.204Z",
+  "baseline": "66d1154ad9737d3ed81aa37a9b3d43c1e1c629b9",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10380,
+  "currentNames": 10381,
+  "remainingNames": 474,
+  "added": [
+    {
+      "id": "dmex07-m09",
+      "name": "“魔神轟怒”万軍投"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2048,
+    "baseline": "66d1154ad9737d3ed81aa37a9b3d43c1e1c629b9",
+    "originalDefinitionsUnchanged": 10380,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10381,
+    "uniqueIds": 10381,
+    "added": 1,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10380,
+    "existingImageReferenceRowsUnchanged": 13303,
+    "officialPrintsReviewed": 2,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2048": {
+      "name": "official-2048-final-extraqa",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2048.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.402,
+      "log": "tmp/duema-target-10000/official-2048-final-extraqa.log",
+      "passed": 0,
+      "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+    },
+    "focused-2048-final": {
+      "name": "focused-2048-final-mainphase",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2048-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.809,
+      "log": "tmp/duema-target-10000/focused-2048-final-mainphase.log",
+      "passed": 35,
+      "logSha256": "a326c2130545495bc945bbc4c0d24893fec575830b0a4c96e8104981fd3ebba1"
+    },
+    "related-2048": {
+      "name": "related-2048",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related2048.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.883,
+      "log": "tmp/duema-target-10000/related-2048.log",
+      "passed": 160,
+      "logSha256": "752b8923f4e41dfd51ad2c183ec352d561ea2912f6cfb91bfb9af8f200d825ae"
+    },
+    "check-2048": {
+      "name": "check-2048",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.995,
+      "log": "tmp/duema-target-10000/check-2048.log",
+      "passed": 0,
+      "logSha256": "1db3a4ddf5d82b625ef62e5314138563cc2e32f979e3166567420ecbf9c33428"
+    },
+    "audit-2048": {
+      "name": "audit-2048",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 6.931,
+      "log": "tmp/duema-target-10000/audit-2048.log",
+      "passed": 0,
+      "logSha256": "eb5f28527b1e722bd2cee199b29c6553a2e02b3b9c602e960378cc84cc1245bf"
+    },
+    "invariants-2048": {
+      "name": "invariants-2048",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2048"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.134,
+      "log": "tmp/duema-target-10000/invariants-2048.log",
+      "passed": 0,
+      "logSha256": "26de9db5e4d407fa457a7f829c1f53f8cf7c6839e531ebad233e26abdfdd65b3"
+    },
+    "related-online-2048": {
+      "name": "related-online-2048",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.838,
+      "log": "tmp/duema-target-10000/related-online-2048.log",
+      "passed": 6,
+      "logSha256": "6cc26ccbb703ffb307f1b59e6bda3ab7e6b6951595f454f5e2420edfc9295f4d"
+    }
+  },
+  "totalTestsPassed": 201,
+  "manifest": "tools/support-phase-2048.json",
+  "supported": 10381,
+  "pending": 1468,
+  "engineVersion": "0.602.572",
+  "held": [
+    {
+      "id": "dm32-015",
+      "name": "ポジトロン・サイン",
+      "reason": "Literal47359 requires TrialFairy typed deck-to-nonhand restriction and exact selected-spell frame/rest order. Not implemented or counted."
+    },
+    {
+      "id": "dmex18-049",
+      "name": "大雪原だョ！全員集合！",
+      "reason": "Mana number set-to1 interactions, no printed mana number40853 and ordering of competing modifiers require complete payment-path verification before counting."
+    }
+  ],
+  "nextCandidates": [
+    "dm24rp4-025",
+    "dm26ex4-075",
+    "dm25rp3-029",
+    "dm29-s03"
+  ],
+  "verificationScope": "Both exact full official prints/images and limits verified. Fire6 spell reuses native three sequential GR summons and existing optional discard-before-manual-payment infrastructure. Only when MasterGODS is chosen, credit is TWO per actual current-turn own hand discard, including the new discard and earlier actual discards, floor1; decline pays6, cancel preserves state. Existing g1235 actual-discard counter is maintained after native replacements. Credit is recomputed after the selected discard replacement, not taken from selected-card cost or mere attempt. Actual Carol return and Amodegoras mana replacements grant no new credit. Reduced-only legal actions and choices exclude mandatory Carol replacement when resulting payment is unaffordable, while keeping Carol available if six mana can be paid. Opponent DiamondStar disables discount. Actual Cyclepedia repeats exact physical spell freely from grave without another discard, three more GR summons then bottoms spell. Native depleted GR correctly summons0/1/2 available; original metadata6 unchanged. Both seats, encrypted restore, two full paid/manual-mana encrypted service paths, UIDs and schema1 preserved.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2048-final-affordability",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2048-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.708,
+      "log": "tmp/duema-target-10000/focused-2048-final-affordability.log",
+      "reason": "Initial27 focused passed; reduced-only affordability edge found mandatory Carol return must not be assumed a real discard for payment availability. Added actual-discard-aware affordability and per-candidate payment filtering while leaving existing fixed/variable native discard reductions unchanged. Final35 focused passes. Low-mana fixture initially remained in attack after setup discard task; reset to actual main phase before inspecting play actions. No full suite or old interrupted group rerun."
+    }
+  ],
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+  "verifiedCodeCommit": "18d1687753cbafea5104c87df7f13801b53f1e4b"
+}

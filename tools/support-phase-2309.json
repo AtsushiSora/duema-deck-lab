@@ -1,0 +1,645 @@
+{
+  "phase": 2309,
+  "baseline": "6a24b89830383ba32c311924f0e3b7700e3e0a7e",
+  "checkedAt": "2026-12-01T13:29:30.047Z",
+  "baseCount": 11076,
+  "target": 11355,
+  "description": "Complete Mephisto lost prism and death search, GiantMack strict power comparisons, GratefulFutoilegg no-real-mana tapped entry",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36633/"
+  ],
+  "cards": [
+    {
+      "id": "dm24-s09",
+      "name": "鎧亜の氷爪メフィスト",
+      "canonicalId": "dm24-s09",
+      "printId": "dm24-s09",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-s09",
+      "faces": [
+        {
+          "name": "鎧亜の氷爪メフィスト",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/自然",
+          "civilizations": [
+            "水",
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nロスト・プリズム (このクリーチャーをバトルゾーンに出した時、自分の山札の上から１枚目を表向きにしてもよい。それが多色カードであれば、手札に加える)\nこのクリーチャーが破壊された時、自分の山札を見る。その中から自然または水の、コスト３以下のクリーチャーを２体まで選び、バトルゾーンに出してもよい。その後、山札をシャッフルする。",
+          "race": "ロスト・クルセイダー",
+          "powerText": "2000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Offer",
+            "g359RevealAll": true,
+            "title": "山札の一番上を公開する？",
+            "defs": [
+              {
+                "op": "Look",
+                "n": 1,
+                "public": true,
+                "stages": [
+                  {
+                    "n": 1,
+                    "to": "hand",
+                    "filter": {
+                      "g223Multicolor": true
+                    }
+                  }
+                ],
+                "rest": "top"
+              }
+            ]
+          }
+        ],
+        "g172Death": [
+          {
+            "op": "LookDeploy530",
+            "g201Search": true,
+            "limit": 2,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "max": 3,
+              "any": [
+                {
+                  "color": "水"
+                },
+                {
+                  "color": "自然"
+                }
+              ]
+            },
+            "rest": "shuffle"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24-s09.jpg",
+      "imageSha256": "1e543122c4464b46f18815c820c25b5570c083c220b68669b83520ab29423df8",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24-s09-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "317d1171b0ae21266b760fe217e4b8d4f6ea71cf77a75e7b9138d82ba57216dc",
+        "allSearchIds": [
+          "dm24-s09"
+        ],
+        "allExactPrints": [
+          "dm24-s09"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T13:29:30.047Z",
+        "sha256": "04594ab75f29aff81269099bf02b110354eb52c01bff6783914d9ddd33c050e7",
+        "facesMatched": true,
+        "imageSha256": "1e543122c4464b46f18815c820c25b5570c083c220b68669b83520ab29423df8"
+      }
+    },
+    {
+      "id": "dm25ex4-S14",
+      "name": "死命接続 グレイトフ・ル・フトイレグ",
+      "canonicalId": "dm25ex4-S14",
+      "printId": "dm25ex4-S14",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-S14",
+      "faces": [
+        {
+          "name": "死命接続 グレイトフ・ル・フトイレグ",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/闇/自然",
+          "civilizations": [
+            "光",
+            "闇",
+            "自然"
+          ],
+          "cost": 9,
+          "costText": "9",
+          "abilityText": "EXライフ（このクリーチャーを出す時、自分の山札の上から１枚をシールド化する。このクリーチャーが離れる時、かわりにそのシールドを墓地に置く）\nブロッカー ブロッカー\nT・ブレイカー\nこのクリーチャーが出た時または攻撃する時、相手のクリーチャーを１体選び、持ち主の超次元ゾーンに置いてもよい。\n相手のマナゾーンにあるカードをタップせずに出る相手のクリーチャーは、タップして出る。",
+          "race": "ディスペクター/デーモン・コマンド/ガイア・コマンド",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "exLife": true,
+        "blocker": true,
+        "breaker": 3,
+        "g2309UnpaidTap": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "extra",
+            "toOwnerExtra": true,
+            "optional": true
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Target",
+            "to": "extra",
+            "toOwnerExtra": true,
+            "optional": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-S14.jpg",
+      "imageSha256": "ca961f8c15eedad3d76d57ef479603396194ffed137360cf41362c04501a9e6d",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex4-S14-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "81cbb9c30dbbd0c9352b3508f16c91b577b2364e2f10c6ab8917d4b5d7c2a72c",
+        "allSearchIds": [
+          "dm25ex4-S14"
+        ],
+        "allExactPrints": [
+          "dm25ex4-S14"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T13:29:30.047Z",
+        "sha256": "86f4d9246c49b835ae4b51041fa2dc8ddca1d3316720dfaa8bcd3902270409b7",
+        "facesMatched": true,
+        "imageSha256": "ca961f8c15eedad3d76d57ef479603396194ffed137360cf41362c04501a9e6d"
+      }
+    },
+    {
+      "id": "dmr06-004",
+      "name": "真実の名 ジャイアント・マック",
+      "canonicalId": "dmr06-004",
+      "printId": "dmr06-004",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr06-004",
+      "faces": [
+        {
+          "name": "真実の名 ジャイアント・マック",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 9,
+          "costText": "9",
+          "abilityText": "このクリーチャーをバトルゾーンに出した時、バトルゾーンにある、このクリーチャーよりパワーの小さい相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、その選んだクリーチャーよりパワーの小さい、進化ではないジャイアントを１体、自分のマナゾーンからバトルゾーンに出してもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+          "race": "ジャイアント/アンノウン",
+          "powerText": "11000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "TargetBelowSource692",
+            "g2309Giant": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr06-004.jpg",
+      "imageSha256": "0abc7938df371490dfa3a212a04d5878d0ee80ee3c9452abc52c77258a3d444b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr06-004-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "0583be30d3677222a6657ad35596ac31480ec5f56a13dfd3450254f9e885be7b",
+        "allSearchIds": [
+          "dmr07-002",
+          "dmx13-005",
+          "dmd12-007",
+          "dmx12a-s01",
+          "promoy11-061",
+          "dmx11-036",
+          "dmx13-001",
+          "dmr06-004",
+          "dmr07-003",
+          "dm22rp2-TR9",
+          "dm22rp2x-TR9",
+          "dmr08-002",
+          "dmr07-017",
+          "dmr08-017",
+          "dmx16-011",
+          "dmx20-007",
+          "dmx23-032",
+          "dmd08-002",
+          "dmbd06-013",
+          "dmx13-010",
+          "dmr07-024",
+          "dmr08-s04",
+          "dmx13-002",
+          "dmr07-s02",
+          "dmx13-003",
+          "dmr07-004",
+          "dmr06-s03",
+          "dmx13-007",
+          "dmd12-008",
+          "dmr07-001",
+          "dm23ex3-TF02",
+          "dmx14-009",
+          "dmx13-006",
+          "dmx13-004"
+        ],
+        "allExactPrints": [
+          "dmr06-004"
+        ],
+        "excluded": [
+          {
+            "id": "dmr07-002",
+            "name": "真実の名 アカデミー・マスター"
+          },
+          {
+            "id": "dmx13-005",
+            "name": "真実の名 アカデミアン"
+          },
+          {
+            "id": "dmd12-007",
+            "name": "真実の名 アカデミアン"
+          },
+          {
+            "id": "dmx12a-s01",
+            "name": "真実の名 アラシ・タイガー"
+          },
+          {
+            "id": "promoy11-061",
+            "name": "真実の名 オレコソ・フォックスター"
+          },
+          {
+            "id": "dmx11-036",
+            "name": "真実の名 オレコソ・フォックスター"
+          },
+          {
+            "id": "dmx13-001",
+            "name": "真実の名 サイバー・O・ホーリー"
+          },
+          {
+            "id": "dmr07-003",
+            "name": "真実の名 ゼッキョウ・サイキョウ"
+          },
+          {
+            "id": "dm22rp2-TR9",
+            "name": "真実の名 タイガー・レジェンド"
+          },
+          {
+            "id": "dm22rp2x-TR9",
+            "name": "真実の名 タイガー・レジェンド"
+          },
+          {
+            "id": "dmr08-002",
+            "name": "真実の名 タイガー・レジェンド"
+          },
+          {
+            "id": "dmr07-017",
+            "name": "真実の名 ナッツ・スパゲッティーノ"
+          },
+          {
+            "id": "dmr08-017",
+            "name": "真実の名 ニドギリ・ラゴン"
+          },
+          {
+            "id": "dmx16-011",
+            "name": "真実の名 バウライオン"
+          },
+          {
+            "id": "dmx20-007",
+            "name": "真実の名 バウライオン"
+          },
+          {
+            "id": "dmx23-032",
+            "name": "真実の名 バウライオン"
+          },
+          {
+            "id": "dmd08-002",
+            "name": "真実の名 バウライオン"
+          },
+          {
+            "id": "dmbd06-013",
+            "name": "真実の名 バウライオン"
+          },
+          {
+            "id": "dmx13-010",
+            "name": "真実の名 ハデスギル・スキル"
+          },
+          {
+            "id": "dmr07-024",
+            "name": "真実の名 ビスマルク"
+          },
+          {
+            "id": "dmr08-s04",
+            "name": "真実の名 ビバ・ラ・レヴォリューション"
+          },
+          {
+            "id": "dmx13-002",
+            "name": "真実の名 ボルメテウス・ゼロ・ドラゴン"
+          },
+          {
+            "id": "dmr07-s02",
+            "name": "真実の名 ホワイト・オブ・ライオネル"
+          },
+          {
+            "id": "dmx13-003",
+            "name": "真実の名 メガパウンダー・マック"
+          },
+          {
+            "id": "dmr07-004",
+            "name": "真実の名 ラゴン・NEX"
+          },
+          {
+            "id": "dmr06-s03",
+            "name": "真実の名 ラララ・ライオネル"
+          },
+          {
+            "id": "dmx13-007",
+            "name": "真実の名 リアーナ・グローリー"
+          },
+          {
+            "id": "dmd12-008",
+            "name": "真実の名 リアーナ・グローリー"
+          },
+          {
+            "id": "dmr07-001",
+            "name": "真実の名 ワクワク・チャップルン"
+          },
+          {
+            "id": "dm23ex3-TF02",
+            "name": "真実の名 修羅丸"
+          },
+          {
+            "id": "dmx14-009",
+            "name": "真実の名 修羅丸"
+          },
+          {
+            "id": "dmx13-006",
+            "name": "真実の名 修羅丸"
+          },
+          {
+            "id": "dmx13-004",
+            "name": "真実の名 白金の鎧"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T13:29:30.047Z",
+        "sha256": "d6808d2de012811227369a6ba0d9dc73e97bf66e60e0e095083584eb81576531",
+        "facesMatched": true,
+        "imageSha256": "0abc7938df371490dfa3a212a04d5878d0ee80ee3c9452abc52c77258a3d444b"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36633/",
+      "sha256": "3f7b27e0e36c8fec0a4e5a62a62677c18a4d0a8d63431fe450ca5d42b1718020",
+      "checkedAt": "2026-12-01T13:29:30.047Z",
+      "reproduced": true,
+      "tests": "tests/standard2309-effects.test.mjs",
+      "ruling": "よくある質問 Q《真実の名 ジャイアント・マック》を出した時、相手のバトルゾーンにドラゴンが１体いて、そのパワーが他の能力によって6000から7000になっています。 そのドラゴンをマナゾーンに置くとしたら、場に出すジャイアントのパワーは「7000より小さい」ですか、それとも「6000より小さい」ですか？ Aバトルゾーンにいたときのパワーを参照しますので、「7000より小さい」となります。 ",
+      "reproduction": "Both seats actual Mack with actual BolshackDragonGS6000 buffed by native powerModifier+1000 to7000; selectable own mana TyrantQuazari6000, excluded Formica7000. Target loses buff in mana but6000 Giant remains legal. Replacement case actual originalLionel13000-7000->hand, optional Giant2000 still deploys."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmr12-v01",
+      "name": "無法神類 G・イズモ",
+      "reason": "Official research complete, images not yet reviewed. Triple link cannot-leave is a prohibition, not a leave replacement; requires complete physical card move guards."
+    },
+    {
+      "id": "dmrp14-s11",
+      "name": "イッスン・スモールワールド",
+      "reason": "Official text/basic info/image and QA33597/33596 checked. Hold until printed-power references across linked multi-card creatures and Hyper mode are fully verified, including negative-power simultaneous state actions; no partial support counted."
+    },
+    {
+      "id": "dmr09-025",
+      "name": "減退の魔将スクリューマー",
+      "reason": "Official text/image file and no linked QA obtained. Need precise top-of-deck provenance, not every deck-to-mana move; hold before implementation."
+    },
+    {
+      "id": "dm22rp1-024",
+      "name": "２番ウッドのタイガーくん",
+      "reason": "Official text/image file and QA42145 reviewed; battle-to-mana replacement stays in battle without re-entry, while nonbattle origins must enter. Requires full zone replacement integration before counting."
+    },
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Official original/reprint text and QAold35021 obtained, images not yet reviewed. Literal simultaneous Aqua Soldier hand-return then discard cost requires ordered replacement payment before counting; do not reuse return-then-discard code."
+    },
+    {
+      "id": "dm13-034",
+      "name": "剛勇傀儡ガシガシ",
+      "reason": "Official original text and QAold35273 obtained, image not yet reviewed. Losing/tie replacement moves both physical creatures simultaneously, including competing leave replacements and prohibitions; hold before partial implementation."
+    },
+    {
+      "id": "dmr16s-vv01",
+      "name": "闘将銀河城 ハートバーン",
+      "reason": "All7 print texts and linked QA46968 researched,14 images not yet reviewed. Need complete dragon untap trigger and creature-to-fortress Dragon Evasion, including source return/tap state and exact DecoraRose rules, before counting."
+    },
+    {
+      "id": "dm30-s02",
+      "name": "蒼神龍チェンジ・ザ・ワールド",
+      "reason": "Official originals/reprint and QAold35725 researched, images not yet reviewed. Need exact actual discarded-hand count after replacements, all shields to hand without ST, new-shield count and native castle detachment before counting."
+    },
+    {
+      "id": "dm32-089",
+      "name": "死神戦鬼ベル・ヘル・デ・バラン",
+      "reason": "Official3 prints researched, images not yet reviewed. Must implement attack-ready optional own-creature destruction activation independently of declared attacks, full Samurai/Knight/Shinobi untapped-target permissions, nonEvolution grant until-end and no-player-attack restriction."
+    },
+    {
+      "id": "promoy15-078",
+      "name": "終断デルタ ドルハカバ",
+      "reason": "Official promo name spelling differs from supported dmr23-043 終断Δ ドルハカバ; image has same Δ name and same abilities. Duplicate printing, not a new supported type; do not count."
+    },
+    {
+      "id": "dm22rp2-007",
+      "name": "あるまじきモンジロー",
+      "reason": "All5 images/full texts reviewed. QA42472/42474 plus official42473/42475 show substring comparison must include ruby and matching Kanji readings. Existing name-only catalogue lacks a complete reading representation; hold before partial count."
+    },
+    {
+      "id": "promoy17-047",
+      "name": "S.Q.QX/5.S.U.",
+      "reason": "Official twinpact image viewed; spell Nature confirmed from image though official HTML civilization omitted. Need complete actor-sensitive own-library-to-grave prohibition across all move routes, not only mill; hold before partial count."
+    },
+    {
+      "id": "dmx17-v01",
+      "name": "獅子頂龍 ライオネル",
+      "reason": "Both official images/full texts/reprints and QA45570 reviewed. Need whole optional leave replacement with opponent shield chooser and shield break as a replacement, including complete-duel break prohibition (101.5a), concurrent departures, zero-power repeated state actions and ST declaration order. Native Escape forbids ST and own-chooses, so cannot substitute it or count partial support."
+    },
+    {
+      "id": "dmrp02-016",
+      "name": "第４新都市 ウツボイド",
+      "reason": "Both official print images/full text and QA31567 reviewed. QA answer opens いいえ to question whether same-cost summon is allowed after later NEO, but explains NEO is checked at bounce and later NEO irrelevant, inconsistent with answer polarity. Hold exact ruling conflict before counting; no partial implementation."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "More fully covered shared effects toward11355",
+      "Saved remaining2308 candidate list; filter actual IDs/nameKeys before choosing"
+    ],
+    "rulingScope": "All3 registered images reviewed plus2 Utsuboid images held, full official basic information/text/reprints/restrictions. Mephisto6 WaterNature2000 mandatory multi tapped mana; optional LostPrism reveals top1, multicolor hand otherwise top, death upTo2 Water/Nature creature<=3 deck entry then shuffle. Mack9Nature11000 W2 CIP mandatory enemy strictly below current source power owner-mana, then optional own mana nonEvolution Giant strictly below selected enemy battle power BEFORE move, even native replacement; exactQAold36633 buffed6000->7000 permits6000 Giant. Futo9LightDarkNature12000 EXLife/blocker/T3, CIP/attack optional enemy owner-extra, enemy creatures entering without tapping actual own mana tapped; intrinsic entry timing, paid mana birds/zero/free/normal, active/ignored and nonCreature. Both seats, save/online regression and IDs/formats.",
+    "resolvedAttempts": "Corrected Mephisto spec filter from unsupported colorsAny to native any:[colorWater,colorNature]; initial color-negative test caught Fire wrongly offered, final test excludes it. Fixture power buff changed from attack-only buff to native powerModifiers, Giant6000 corrected to actual dm17-033, and LostPrism positive uses real multicolor whole twin Benzo/Dark and StarDragon/Light plus Mephisto itself; e.civilizations main-face only is not the whole-twin count. Final focused/related/check pass; logs preserve failed attempts."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T13:29:30.047Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm24-s09": 4,
+      "dm25ex4-S14": 4,
+      "dmr06-004": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2278,
+      "id": "dm29-s03",
+      "name": "邪眼皇アレクサンドルIII世",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47358/",
+      "reason": "手札・墓地の条件、他のナイト、同名の両面呪文・検索・シャッフル前後・無料実行は検証済み。公式の試算の妖精との山札保持位置の相互作用は、未対応dm25rp3-029を次バッチで追加して厳密再現する。",
+      "tests": "tests/standard2278-effects.test.mjs"
+    }
+  ],
+  "olderIncompleteVerificationPreserved": [
+    {
+      "name": "extra-related-2295",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=random choices|production worker",
+        "tests/redzone-effects.test.mjs"
+      ],
+      "code": -9,
+      "timedout": true,
+      "seconds": 570.058,
+      "log": "tmp/duema-target-10000/extra-related-2295.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "No23 deterministic AI all27 ready opponents exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
+    },
+    {
+      "name": "ai-projection-2295",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=random choices",
+        "tests/redzone-effects.test.mjs"
+      ],
+      "code": -9,
+      "timedout": true,
+      "seconds": 570.009,
+      "log": "tmp/duema-target-10000/ai-projection-2295.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "No23 random JSON/AI loop20 seeds*800actions exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
+    },
+    {
+      "name": "extra-related-2297",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/standard190-effects.test.mjs",
+        "tests/standard606-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 75.078,
+      "log": "tmp/duema-target-10000/extra-related-2297.log",
+      "logSha256": "f9b836eba1cb33cc38b1426c4ab91a6c302d9e318644327bc7ec942e102b0f41",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "Additional standard190 run inadvertently included full three forty-card CPU match group; own process group9527 was intentionally terminated with SIGTERM at75.078s, no assertion failure. Short effect cases rerun separately excluding this long group and passed. Do not rerun unchanged long group."
+    }
+  ],
+  "incompleteVerification": []
+}

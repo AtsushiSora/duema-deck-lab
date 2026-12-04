@@ -1,0 +1,769 @@
+{
+  "phase": 1998,
+  "checkedAt": "2026-11-28T21:57:26.829Z",
+  "baseline": "2c7e0aa0f3dbc723f61584f28b42c5bb8aad48e4",
+  "baseCount": 10268,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/49604/",
+    "https://dm.takaratomy.co.jp/rule/qa/49604/",
+    "https://dm.takaratomy.co.jp/rule/qa/49604/"
+  ],
+  "cards": [
+    {
+      "id": "dm26ex4-057",
+      "name": "アカシック・ゼノン Mk.7 / 「攻めるか守るか…悩ましいわね」",
+      "canonicalId": "dm26ex4-057",
+      "printId": "dm26ex4-057",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex4-057",
+      "faces": [
+        {
+          "name": "アカシック・ゼノン Mk.7",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水/火",
+          "civilizations": [
+            "光",
+            "水",
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "ブロッカー ブロッカー\n各ターンに１度、相手が呪文を唱えた時、自分のツインパクトクリーチャー１体の呪文側を、バトルゾーンに置いたままコストを支払わずに唱えてもよい。\nこのクリーチャーが破壊された時、コスト７以下のツインパクトクリーチャーを１体、自分の手札から出してもよい。",
+          "race": "サイバーロード/ジ・アンサー",
+          "powerText": "5000",
+          "missingFields": []
+        },
+        {
+          "name": "「攻めるか守るか…悩ましいわね」",
+          "typeText": "呪文",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "S・トリガー S・トリガー\n次の中から１回選ぶ。\n▶相手のクリーチャーを２体まで選び、タップする。\n▶自分のクリーチャーをすべてアンタップする。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "g204SpellWatch": {
+          "who": "opponent",
+          "defs": [
+            {
+              "op": "CastBattleTwin1175",
+              "g792Once": "xenon1998"
+            }
+          ]
+        },
+        "g172Death": [
+          {
+            "op": "Select",
+            "origin": "hand",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "twin": true,
+              "max": 7
+            }
+          }
+        ],
+        "spellFace": {
+          "type": "spell",
+          "name": "「攻めるか守るか…悩ましいわね」",
+          "civ": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 3,
+          "race": "",
+          "trigger": true,
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "Choose",
+              "modes": [
+                {
+                  "label": "相手を2体までタップ",
+                  "defs": [
+                    {
+                      "op": "Select",
+                      "owner": "opponent",
+                      "origin": "battle",
+                      "n": 2,
+                      "filter": {
+                        "creature": true
+                      },
+                      "g173Targets": true,
+                      "optional": true,
+                      "g193Select": true,
+                      "g193Tap": true
+                    }
+                  ]
+                },
+                {
+                  "label": "自分のクリーチャーをすべてアンタップ",
+                  "defs": [
+                    {
+                      "op": "GroupUntap",
+                      "owner": "self",
+                      "filter": {
+                        "creature": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex4-057a.jpg",
+      "imageSha256": "55e1dfc76cb933a5f86139fec4f98e631bce94ed0df23a231e6a6c46af1d094a",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex4-057-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm26ex4-057"
+        ],
+        "allSearchIds": [
+          "dm24ex3-rp4TR7",
+          "dm24rp4-TR07",
+          "dm23bd6-001",
+          "dm26sd1-u005",
+          "dm26ex4-058",
+          "dm26ex4-059",
+          "dm26ex4-057"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T21:57:26.829Z",
+        "sha256": "0c475bdae86d9762d66a28f00bfcf296284b1346e7cf18aa20686239ccfc750b",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dm26ex4-058",
+      "name": "アカシック・ゼノン Mk.7 / 「Q.白金の縛り？A.怪しい」",
+      "canonicalId": "dm26ex4-058",
+      "printId": "dm26ex4-058",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex4-058",
+      "faces": [
+        {
+          "name": "アカシック・ゼノン Mk.7",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水/火",
+          "civilizations": [
+            "光",
+            "水",
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "ブロッカー ブロッカー\n各ターンに１度、相手が呪文を唱えた時、自分のツインパクトクリーチャー１体の呪文側を、バトルゾーンに置いたままコストを支払わずに唱えてもよい。\nこのクリーチャーが破壊された時、コスト７以下のツインパクトクリーチャーを１体、自分の手札から出してもよい。",
+          "race": "サイバーロード/ジ・アンサー",
+          "powerText": "5000",
+          "missingFields": []
+        },
+        {
+          "name": "「Q.白金の縛り？A.怪しい」",
+          "typeText": "呪文",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "S・トリガー S・トリガー\n次の中から１回選ぶ。\n▶相手のクリーチャーを３体まで選ぶ。このターンそれらは攻撃もブロックもできない。\n▶カードを２枚引く。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "g204SpellWatch": {
+          "who": "opponent",
+          "defs": [
+            {
+              "op": "CastBattleTwin1175",
+              "g792Once": "xenon1998"
+            }
+          ]
+        },
+        "g172Death": [
+          {
+            "op": "Select",
+            "origin": "hand",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "twin": true,
+              "max": 7
+            }
+          }
+        ],
+        "spellFace": {
+          "type": "spell",
+          "name": "「Q.白金の縛り？A.怪しい」",
+          "civ": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "race": "",
+          "trigger": true,
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "Choose",
+              "modes": [
+                {
+                  "label": "相手を3体まで攻撃・ブロック不可にする",
+                  "defs": [
+                    {
+                      "op": "Select",
+                      "owner": "opponent",
+                      "origin": "battle",
+                      "n": 3,
+                      "filter": {
+                        "creature": true
+                      },
+                      "g173Targets": true,
+                      "optional": true,
+                      "g190Freeze": "end",
+                      "spell": true
+                    }
+                  ]
+                },
+                {
+                  "label": "カードを2枚引く",
+                  "defs": [
+                    {
+                      "op": "Draw",
+                      "n": 2
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex4-058a.jpg",
+      "imageSha256": "2fba3a9adfc88a6e91e1cf78f3dccb9b0d72679a1d22d0a5f3f2167d23bbc048",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex4-058-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm26ex4-058"
+        ],
+        "allSearchIds": [
+          "dm24ex3-rp4TR7",
+          "dm24rp4-TR07",
+          "dm23bd6-001",
+          "dm26sd1-u005",
+          "dm26ex4-058",
+          "dm26ex4-059",
+          "dm26ex4-057"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T21:57:26.829Z",
+        "sha256": "74717fbae8987d57599eadeb184be15ee8ca684b3f895274137330fa9a271b22",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dm26ex4-059",
+      "name": "アカシック・ゼノン Mk.7 / 「勇気と愛があれば私たちは変わらない！」",
+      "canonicalId": "dm26ex4-059",
+      "printId": "dm26ex4-059",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex4-059",
+      "faces": [
+        {
+          "name": "アカシック・ゼノン Mk.7",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水/火",
+          "civilizations": [
+            "光",
+            "水",
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "ブロッカー ブロッカー\n各ターンに１度、相手が呪文を唱えた時、自分のツインパクトクリーチャー１体の呪文側を、バトルゾーンに置いたままコストを支払わずに唱えてもよい。\nこのクリーチャーが破壊された時、コスト７以下のツインパクトクリーチャーを１体、自分の手札から出してもよい。",
+          "race": "サイバーロード/ジ・アンサー",
+          "powerText": "5000",
+          "missingFields": []
+        },
+        {
+          "name": "「勇気と愛があれば私たちは変わらない！」",
+          "typeText": "呪文",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 2,
+          "costText": "2",
+          "abilityText": "S・トリガー S・トリガー\n次の中から１回選ぶ。\n▶自分の手札を１枚捨て、カードを２枚引く。\n▶相手のパワー2000以下のクリーチャーを１体選び、破壊する。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "g204SpellWatch": {
+          "who": "opponent",
+          "defs": [
+            {
+              "op": "CastBattleTwin1175",
+              "g792Once": "xenon1998"
+            }
+          ]
+        },
+        "g172Death": [
+          {
+            "op": "Select",
+            "origin": "hand",
+            "n": 1,
+            "deploy": true,
+            "optional": true,
+            "filter": {
+              "creature": true,
+              "twin": true,
+              "max": 7
+            }
+          }
+        ],
+        "spellFace": {
+          "type": "spell",
+          "name": "「勇気と愛があれば私たちは変わらない！」",
+          "civ": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 2,
+          "race": "",
+          "trigger": true,
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "Choose",
+              "modes": [
+                {
+                  "label": "手札を1枚捨てて2枚引く",
+                  "defs": [
+                    {
+                      "op": "Discard",
+                      "owner": "self",
+                      "n": 1
+                    },
+                    {
+                      "op": "Draw",
+                      "n": 2
+                    }
+                  ]
+                },
+                {
+                  "label": "パワー2000以下を1体破壊",
+                  "defs": [
+                    {
+                      "op": "Target",
+                      "to": "grave",
+                      "filter": {
+                        "creature": true,
+                        "maxPower": 2000,
+                        "g199Power": true
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex4-059a.jpg",
+      "imageSha256": "d3c9cbad7d6ed98660670a35c3fd63cd762555ae624c142158b6201b0e2dce57",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex4-059-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm26ex4-059"
+        ],
+        "allSearchIds": [
+          "dm24ex3-rp4TR7",
+          "dm24rp4-TR07",
+          "dm23bd6-001",
+          "dm26sd1-u005",
+          "dm26ex4-058",
+          "dm26ex4-059",
+          "dm26ex4-057"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T21:57:26.829Z",
+        "sha256": "c9ca516c20f61c6c4e7733b7da138e2c3422559f2f28318e63228212bf592e37",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dm26ex4-078",
+      "name": "闇鎧亜ジャック・アルカディアス / 執拗なる鎧亜の牢獄",
+      "canonicalId": "dm26ex4-078",
+      "printId": "dm26ex4-078",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex4-078",
+      "faces": [
+        {
+          "name": "闇鎧亜ジャック・アルカディアス",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "S・トリガー S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nスレイヤー（このクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\nこのクリーチャーが出た時、バトルゾーンにある相手のコスト４以下のカードを１枚選び、破壊する。",
+          "race": "スピリット・クォーツ/ロスト・クルセイダー",
+          "powerText": "1000",
+          "missingFields": []
+        },
+        {
+          "name": "執拗なる鎧亜の牢獄",
+          "typeText": "呪文",
+          "civilizationText": "水/闇/火",
+          "civilizations": [
+            "水",
+            "闇",
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "相手のクリーチャーを１体選び、持ち主の手札に戻す。その後、相手の手札を１枚見ないで選び、捨てさせる。その捨てたカードが手札に戻したクリーチャーと同じ名前なら、相手のシールドを１つ選び、持ち主の墓地に置く。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "slayer": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "BattleCardMove579",
+            "to": "grave",
+            "max": 4
+          }
+        ],
+        "spellFace": {
+          "type": "spell",
+          "name": "執拗なる鎧亜の牢獄",
+          "civ": "水/闇/火",
+          "civilizations": [
+            "水",
+            "闇",
+            "火"
+          ],
+          "cost": 5,
+          "race": "",
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "Prison1652"
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex4-078a.jpg",
+      "imageSha256": "17d87ded2323966ea0a0c23728b3dd9e6142c81257df37123450b0c3cb00b081",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex4-078-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm26ex4-078",
+          "dm26ex5-030"
+        ],
+        "allSearchIds": [
+          "promoy19-069",
+          "dm24bd6-060",
+          "dm24ex2-097",
+          "dmex06-052",
+          "dmbd01-008",
+          "dmsd21-006",
+          "dmsd15-008",
+          "dm26ex4-078",
+          "dm26ex5-030"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T21:57:26.829Z",
+        "sha256": "5048f06ce7f418d70c53fdfc022526ed8bda85a5dda891aa5bddbceb091e5566",
+        "facesMatched": true
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm26ex5-030",
+      "name": "闇鎧亜ジャック・アルカディアス / 執拗なる鎧亜の牢獄",
+      "canonicalId": "dm26ex4-078",
+      "printId": "dm26ex5-030",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex5-030",
+      "faces": [
+        {
+          "name": "闇鎧亜ジャック・アルカディアス",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "S・トリガー S・トリガー\nスレイヤー（このクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\nこのクリーチャーが出た時、バトルゾーンにある相手のコスト４以下のカードを１枚選び、破壊する。",
+          "race": "スピリット・クォーツ/ロスト・クルセイダー",
+          "powerText": "1000",
+          "missingFields": []
+        },
+        {
+          "name": "執拗なる鎧亜の牢獄",
+          "typeText": "呪文",
+          "civilizationText": "水/闇/火",
+          "civilizations": [
+            "水",
+            "闇",
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "相手のクリーチャーを１体選び、持ち主の手札に戻す。その後、相手の手札を１枚見ないで選び、捨てさせる。その捨てたカードが手札に戻したクリーチャーと同じ名前なら、相手のシールドを１つ選び、持ち主の墓地に置く。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "slayer": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "BattleCardMove579",
+            "to": "grave",
+            "max": 4
+          }
+        ],
+        "spellFace": {
+          "type": "spell",
+          "name": "執拗なる鎧亜の牢獄",
+          "civ": "水/闇/火",
+          "civilizations": [
+            "水",
+            "闇",
+            "火"
+          ],
+          "cost": 5,
+          "race": "",
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "Prison1652"
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex5-030a.jpg",
+      "imageSha256": "6a5aeab9eb9190663494168b9dc374836fb1e35e978be12e233eff8a3bc732a8",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex5-030-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm26ex4-078",
+          "dm26ex5-030"
+        ],
+        "allSearchIds": [
+          "promoy19-069",
+          "dm24bd6-060",
+          "dm24ex2-097",
+          "dmex06-052",
+          "dmbd01-008",
+          "dmsd21-006",
+          "dmsd15-008",
+          "dm26ex4-078",
+          "dm26ex5-030"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T21:57:26.829Z",
+        "sha256": "d6cb5f8cbeceacd5daf7768cd0700bbf3b0d8b3f2ae67500ca42a7cd6a83b406",
+        "facesMatched": true
+      }
+    }
+  ],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49604/",
+      "sha256": "df7b37b42e7d041b9f36880c13c09baeafd988de254673e95eb61935a6082ba0",
+      "checkedAt": "2026-11-28T21:57:26.829Z",
+      "reproduced": true,
+      "tests": "tests/standard1998-effects.test.mjs",
+      "reproduction": "Both seats use actual Jack/Prison Twin spell against actual XenonMk7/AttackOrDefend on battlefield, with actual XenonMk7/Platinum in hand. Deterministic blind discard selects the latter after bounce. Actual shared creature-name choice burns one enemy shield; actual different spell-name choice does not. Both branches restore encrypted room state between the name choice and continuation; bounced and discarded physical cards remain accounted for.",
+      "result": "Both seats use actual Jack/Prison Twin spell against actual XenonMk7/AttackOrDefend on battlefield, with actual XenonMk7/Platinum in hand. Deterministic blind discard selects the latter after bounce. Actual shared creature-name choice burns one enemy shield; actual different spell-name choice does not. Both branches restore encrypted room state between the name choice and continuation; bounced and discarded physical cards remain accounted for."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49604/",
+      "sha256": "df7b37b42e7d041b9f36880c13c09baeafd988de254673e95eb61935a6082ba0",
+      "checkedAt": "2026-11-28T21:57:26.829Z",
+      "reproduced": true,
+      "tests": "tests/standard1998-effects.test.mjs",
+      "reproduction": "Both seats use actual Jack/Prison Twin spell against actual XenonMk7/AttackOrDefend on battlefield, with actual XenonMk7/Platinum in hand. Deterministic blind discard selects the latter after bounce. Actual shared creature-name choice burns one enemy shield; actual different spell-name choice does not. Both branches restore encrypted room state between the name choice and continuation; bounced and discarded physical cards remain accounted for.",
+      "result": "Both seats use actual Jack/Prison Twin spell against actual XenonMk7/AttackOrDefend on battlefield, with actual XenonMk7/Platinum in hand. Deterministic blind discard selects the latter after bounce. Actual shared creature-name choice burns one enemy shield; actual different spell-name choice does not. Both branches restore encrypted room state between the name choice and continuation; bounced and discarded physical cards remain accounted for."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49604/",
+      "sha256": "df7b37b42e7d041b9f36880c13c09baeafd988de254673e95eb61935a6082ba0",
+      "checkedAt": "2026-11-28T21:57:26.829Z",
+      "reproduced": true,
+      "tests": "tests/standard1998-effects.test.mjs",
+      "reproduction": "Both seats use actual Jack/Prison Twin spell against actual XenonMk7/AttackOrDefend on battlefield, with actual XenonMk7/Platinum in hand. Deterministic blind discard selects the latter after bounce. Actual shared creature-name choice burns one enemy shield; actual different spell-name choice does not. Both branches restore encrypted room state between the name choice and continuation; bounced and discarded physical cards remain accounted for.",
+      "result": "Both seats use actual Jack/Prison Twin spell against actual XenonMk7/AttackOrDefend on battlefield, with actual XenonMk7/Platinum in hand. Deterministic blind discard selects the latter after bounce. Actual shared creature-name choice burns one enemy shield; actual different spell-name choice does not. Both branches restore encrypted room state between the name choice and continuation; bounced and discarded physical cards remain accounted for."
+    }
+  ],
+  "held": [],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-28T21:57:26.829Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm26ex4-057": 4,
+      "dm26ex4-058": 4,
+      "dm26ex4-059": 4,
+      "dm26ex4-078": 4,
+      "dm26ex5-030": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dm26ex4-057",
+      "searchSha256": "d3bc8f008145064d404c80201d923bebb1484fc806ea4ac65298d2249ff1344f",
+      "totalResults": 7,
+      "allSearchIds": [
+        "dm24ex3-rp4TR7",
+        "dm24rp4-TR07",
+        "dm23bd6-001",
+        "dm26sd1-u005",
+        "dm26ex4-058",
+        "dm26ex4-059",
+        "dm26ex4-057"
+      ],
+      "exactPrints": [
+        "dm26ex4-057"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dm26ex4-058",
+      "searchSha256": "d3bc8f008145064d404c80201d923bebb1484fc806ea4ac65298d2249ff1344f",
+      "totalResults": 7,
+      "allSearchIds": [
+        "dm24ex3-rp4TR7",
+        "dm24rp4-TR07",
+        "dm23bd6-001",
+        "dm26sd1-u005",
+        "dm26ex4-058",
+        "dm26ex4-059",
+        "dm26ex4-057"
+      ],
+      "exactPrints": [
+        "dm26ex4-058"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dm26ex4-059",
+      "searchSha256": "d3bc8f008145064d404c80201d923bebb1484fc806ea4ac65298d2249ff1344f",
+      "totalResults": 7,
+      "allSearchIds": [
+        "dm24ex3-rp4TR7",
+        "dm24rp4-TR07",
+        "dm23bd6-001",
+        "dm26sd1-u005",
+        "dm26ex4-058",
+        "dm26ex4-059",
+        "dm26ex4-057"
+      ],
+      "exactPrints": [
+        "dm26ex4-059"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dm26ex4-078",
+      "searchSha256": "4ee771a0dbee7bce70557d77d3d4e4ef7b8cc79c04e95fcea79cf45f52df45d5",
+      "totalResults": 9,
+      "allSearchIds": [
+        "promoy19-069",
+        "dm24bd6-060",
+        "dm24ex2-097",
+        "dmex06-052",
+        "dmbd01-008",
+        "dmsd21-006",
+        "dmsd15-008",
+        "dm26ex4-078",
+        "dm26ex5-030"
+      ],
+      "exactPrints": [
+        "dm26ex4-078",
+        "dm26ex5-030"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Four complete Twinpacts, both faces and all five exact official original/reprint images reviewed. Three XenonMk7 variants share5000 blocker: opponent spell reaction can cast any own real unsealed Twin creature spell face in place once per physical source per turn, decline does not consume use, free-cast restriction remains native, opposing counter chains terminate after each source use. Death optionally deploys one hand Twin creature printedcost<=7, not non-Twin orcost9, and bounce/ignore do not fake death. All six spell modes and their exact printed costs, own-only untap versus mana/enemy, up-to unique targets, turn-end freeze expiry, discard-before-draw even zero hand, strict2000 burn and genuine zero-mana Shield Trigger spell backs are tested. Jack front is a real creature ST/slayer with full physical opposingcardcost<=4 destruction including a genuine seed; back uses native bounce then blind discard and conditionalshieldgrave. QA49604 fixes shared Prison name comparison: each Twin face can be chosen as the name, while all simultaneous linked-God names still apply. Updated the old Twin regression to explicitly choose its creature name; linked-God mandatory-name behavior is preserved. Seventy-three focused,151 related and5 online tests pass, including eight encrypted service cases and repeated encrypted counter-chain choices. ExistingIDs, saved schema1 and protected pending kept.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/49604/",
+        "reproduction": "Both seats use actual Jack/Prison Twin spell against actual XenonMk7/AttackOrDefend on battlefield, with actual XenonMk7/Platinum in hand. Deterministic blind discard selects the latter after bounce. Actual shared creature-name choice burns one enemy shield; actual different spell-name choice does not. Both branches restore encrypted room state between the name choice and continuation; bounced and discarded physical cards remain accounted for."
+      }
+    ],
+    "held": [],
+    "nextCandidates": [
+      "dmrp06-015",
+      "dm23ex2-040",
+      "dm25ex4-063"
+    ],
+    "resolvedAttempts": "First focused run exposed the spellA whole-field untap spec wrongly using source-only Untap; corrected to native GroupUntap and reverified official manifest. Corrected fixture selection from action discard to native extended discard choice, ordered independent simultaneous source reactions, and represented actual seals in player.seals rather than an unsupported per-creature fixture field. Added free native creature ShieldTrigger test with an attack-capable TriHorn, not GrandGure which cannot attack. Related regression detected too-broad name-choice freedom for linked Gods; corrected comparison to alternatives only for each Twin face, preserving all simultaneous linked-God names. Updated the preexisting Twin same-physical-card regression to explicitly choose the matching creature face per QA49604. Final73 focused and151 related pass; all earlier failed attempts resolved."
+  }
+}

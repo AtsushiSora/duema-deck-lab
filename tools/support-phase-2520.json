@@ -1,0 +1,602 @@
+{
+  "phase": 2520,
+  "baseline": "7f0de712a378ff7fde8ca9660f3bf739ab55b2fe",
+  "checkedAt": "2026-12-03T11:06:38.975Z",
+  "baseCount": 11538,
+  "target": 11849,
+  "description": "Amamori Mamori complete GStrike/blocker/SuperGuardman/Qbreaker/forced targeting/optional destruction shield; Perfect Volzhel complete conditional ST and repeated two preselected modes.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "cards": [
+    {
+      "id": "dm26ex3-088",
+      "name": "雨森まもり",
+      "canonicalId": "dm26ex3-088",
+      "printId": "dm26ex3-088",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex3-088",
+      "faces": [
+        {
+          "name": "雨森まもり",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水/自然",
+          "civilizations": [
+            "光",
+            "水",
+            "自然"
+          ],
+          "cost": 12,
+          "costText": "12",
+          "abilityText": "{GS} G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nブロッカー ブロッカー\nスーパーガードマン（自分の他のクリーチャーがバトルする時、かわりにこのクリーチャーをタップしてバトルさせてもよい）\nQ・ブレイカー\n相手がクリーチャーを選ぶなら、可能ならこのクリーチャーを選ぶ。\nこのクリーチャーが破壊される時、墓地に置くかわりにシールド化してもよい。",
+          "race": "ガーディアン・ドラゴン",
+          "powerText": "18000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gStrike": true,
+        "blocker": true,
+        "superGuardman": true,
+        "breaker": 4,
+        "forceTarget": true,
+        "g842OptionalDestroyShield": {
+          "g334ZoneCount": {
+            "zone": "shields",
+            "min": 0
+          }
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex3-088.jpg",
+      "imageSha256": "27a6d83ed98ad43310303d5d512d4d2ed012bfa5194c44b6e237ed3acd57a449",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex3-088-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "74d263ebd127e538a2606167041744921fc09537efb486370455d700e9277ab6",
+        "allSearchIds": [
+          "dm26ex3-088"
+        ],
+        "allExactPrints": [
+          "dm26ex3-088"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T11:06:38.975Z",
+        "sha256": "6090b720edf5ecba3c25ef51dbfd1bb1ad5afb9b5996d82a0ce744b4d4ebf166",
+        "facesMatched": true,
+        "imageSha256": "27a6d83ed98ad43310303d5d512d4d2ed012bfa5194c44b6e237ed3acd57a449"
+      }
+    },
+    {
+      "id": "dm25rp4-S09",
+      "name": "皇天闘と炎天華の決断",
+      "canonicalId": "dm25rp4-S09",
+      "printId": "dm25rp4-S09",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-S09",
+      "faces": [
+        {
+          "name": "皇天闘と炎天華の決断",
+          "typeText": "呪文",
+          "civilizationText": "光/火/自然",
+          "civilizations": [
+            "光",
+            "火",
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "バトルゾーンとマナゾーンに、自分のクリーチャーが合計５体以上あれば、自分のシールドゾーンにあるこの呪文に「S・トリガー」を与える。\n次の中から２回選ぶ。（同じものを選んでもよい）\n▶自分の山札の上から２枚を表向きにする。その中から好きな枚数のクリーチャーを手札に加え、残りを好きな順序で山札の下に置く。\n▶自分の手札を１枚捨てる。こうして捨てたカード以下のコストの相手のクリーチャーを１体選び、破壊する。\n▶自分の手札を１枚シールド化する。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g876ShieldTriggerCondition": {
+          "g2520BattleManaCreatures": 5
+        },
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "g184Modes": true,
+            "g1045Preselect": 2,
+            "modes": [
+              {
+                "label": "上から2枚公開し、クリーチャーを好きな枚数手札へ",
+                "defs": [
+                  {
+                    "op": "Look",
+                    "n": 2,
+                    "public": true,
+                    "g1660PublicReveal": true,
+                    "rest": "bottom",
+                    "stages": [
+                      {
+                        "n": "all",
+                        "to": "hand",
+                        "optional": true,
+                        "filter": {
+                          "g228Face": {
+                            "type": "creature"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "手札を1枚捨て、それ以下のコストの相手クリーチャーを破壊",
+                "defs": [
+                  {
+                    "op": "DiscardFor248",
+                    "required": true,
+                    "defs": [
+                      {
+                        "op": "DiscardCost655",
+                        "g835Creature": true,
+                        "g1048AnyDiscardedFace": true,
+                        "inclusive": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "手札を1枚シールド化",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "origin": "hand",
+                    "to": "shields",
+                    "n": 1,
+                    "optional": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25rp4-S09.jpg",
+      "imageSha256": "3fadd87f32592747fa50f65c47db68dd0165afbdfa58ccb2048d4506c05c6652",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25rp4-S09-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "8017eb43803aa86458b44c6eea20e34c94a30e517f194b02f2deea6f8522ac3c",
+        "allSearchIds": [
+          "dm25ex3-rp4Sec10",
+          "dm25rp4-Sec10",
+          "dm25ex3-rp4S09",
+          "dm25rp4-S09"
+        ],
+        "allExactPrints": [
+          "dm25rp4-S09",
+          "dm25ex3-rp4Sec10",
+          "dm25rp4-Sec10",
+          "dm25ex3-rp4S09"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T11:06:38.975Z",
+        "sha256": "a90548ed21c2ea2649b33182d09be01368116c5f70fcf57a6a5b06633e746b69",
+        "facesMatched": true,
+        "imageSha256": "3fadd87f32592747fa50f65c47db68dd0165afbdfa58ccb2048d4506c05c6652"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm25ex3-rp4Sec10",
+      "name": "皇天闘と炎天華の決断",
+      "canonicalId": "dm25rp4-S09",
+      "printId": "dm25ex3-rp4Sec10",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex3-rp4Sec10",
+      "faces": [
+        {
+          "name": "皇天闘と炎天華の決断",
+          "typeText": "呪文",
+          "civilizationText": "光/火/自然",
+          "civilizations": [
+            "光",
+            "火",
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "バトルゾーンとマナゾーンに、自分のクリーチャーが合計５体以上あれば、自分のシールドゾーンにあるこの呪文に「S・トリガー」を与える。\n次の中から２回選ぶ。（同じものを選んでもよい）\n▶自分の山札の上から２枚を表向きにする。その中から好きな枚数のクリーチャーを手札に加え、残りを好きな順序で山札の下に置く。\n▶自分の手札を１枚捨てる。こうして捨てたカード以下のコストの相手のクリーチャーを１体選び、破壊する。\n▶自分の手札を１枚シールド化する。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g876ShieldTriggerCondition": {
+          "g2520BattleManaCreatures": 5
+        },
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "g184Modes": true,
+            "g1045Preselect": 2,
+            "modes": [
+              {
+                "label": "上から2枚公開し、クリーチャーを好きな枚数手札へ",
+                "defs": [
+                  {
+                    "op": "Look",
+                    "n": 2,
+                    "public": true,
+                    "g1660PublicReveal": true,
+                    "rest": "bottom",
+                    "stages": [
+                      {
+                        "n": "all",
+                        "to": "hand",
+                        "optional": true,
+                        "filter": {
+                          "g228Face": {
+                            "type": "creature"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "手札を1枚捨て、それ以下のコストの相手クリーチャーを破壊",
+                "defs": [
+                  {
+                    "op": "DiscardFor248",
+                    "required": true,
+                    "defs": [
+                      {
+                        "op": "DiscardCost655",
+                        "g835Creature": true,
+                        "g1048AnyDiscardedFace": true,
+                        "inclusive": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "手札を1枚シールド化",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "origin": "hand",
+                    "to": "shields",
+                    "n": 1,
+                    "optional": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex3-rp4Sec10.jpg",
+      "imageSha256": "c15430c5feda2c202a78a46faa6beb7d6a829eaf92e09d0da9673bb11c2e5fe7",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex3-rp4Sec10-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "8017eb43803aa86458b44c6eea20e34c94a30e517f194b02f2deea6f8522ac3c",
+        "allSearchIds": [
+          "dm25ex3-rp4Sec10",
+          "dm25rp4-Sec10",
+          "dm25ex3-rp4S09",
+          "dm25rp4-S09"
+        ],
+        "allExactPrints": [
+          "dm25rp4-S09",
+          "dm25ex3-rp4Sec10",
+          "dm25rp4-Sec10",
+          "dm25ex3-rp4S09"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T11:06:38.975Z",
+        "sha256": "ff3835438c92a1847039ec62bf974cf7a22ff6203529110c2bda50f9affc8746",
+        "facesMatched": true,
+        "imageSha256": "c15430c5feda2c202a78a46faa6beb7d6a829eaf92e09d0da9673bb11c2e5fe7"
+      }
+    },
+    {
+      "id": "dm25rp4-Sec10",
+      "name": "皇天闘と炎天華の決断",
+      "canonicalId": "dm25rp4-S09",
+      "printId": "dm25rp4-Sec10",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-Sec10",
+      "faces": [
+        {
+          "name": "皇天闘と炎天華の決断",
+          "typeText": "呪文",
+          "civilizationText": "光/火/自然",
+          "civilizations": [
+            "光",
+            "火",
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "バトルゾーンとマナゾーンに、自分のクリーチャーが合計５体以上あれば、自分のシールドゾーンにあるこの呪文に「S・トリガー」を与える。\n次の中から２回選ぶ。（同じものを選んでもよい）\n▶自分の山札の上から２枚を表向きにする。その中から好きな枚数のクリーチャーを手札に加え、残りを好きな順序で山札の下に置く。\n▶自分の手札を１枚捨てる。こうして捨てたカード以下のコストの相手のクリーチャーを１体選び、破壊する。\n▶自分の手札を１枚シールド化する。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g876ShieldTriggerCondition": {
+          "g2520BattleManaCreatures": 5
+        },
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "g184Modes": true,
+            "g1045Preselect": 2,
+            "modes": [
+              {
+                "label": "上から2枚公開し、クリーチャーを好きな枚数手札へ",
+                "defs": [
+                  {
+                    "op": "Look",
+                    "n": 2,
+                    "public": true,
+                    "g1660PublicReveal": true,
+                    "rest": "bottom",
+                    "stages": [
+                      {
+                        "n": "all",
+                        "to": "hand",
+                        "optional": true,
+                        "filter": {
+                          "g228Face": {
+                            "type": "creature"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "手札を1枚捨て、それ以下のコストの相手クリーチャーを破壊",
+                "defs": [
+                  {
+                    "op": "DiscardFor248",
+                    "required": true,
+                    "defs": [
+                      {
+                        "op": "DiscardCost655",
+                        "g835Creature": true,
+                        "g1048AnyDiscardedFace": true,
+                        "inclusive": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "手札を1枚シールド化",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "origin": "hand",
+                    "to": "shields",
+                    "n": 1,
+                    "optional": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25rp4-Sec10.jpg",
+      "imageSha256": "d6a6b7b2178d0cd103d5a1b0907f0005fd9a395fb7ba6bc9fc4bb1f75b0af231",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25rp4-Sec10-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "8017eb43803aa86458b44c6eea20e34c94a30e517f194b02f2deea6f8522ac3c",
+        "allSearchIds": [
+          "dm25ex3-rp4Sec10",
+          "dm25rp4-Sec10",
+          "dm25ex3-rp4S09",
+          "dm25rp4-S09"
+        ],
+        "allExactPrints": [
+          "dm25rp4-S09",
+          "dm25ex3-rp4Sec10",
+          "dm25rp4-Sec10",
+          "dm25ex3-rp4S09"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T11:06:38.975Z",
+        "sha256": "3707dfb77785ddee83c39a94da0fba70e1e8a6de51cb6931693876e408fb4d06",
+        "facesMatched": true,
+        "imageSha256": "d6a6b7b2178d0cd103d5a1b0907f0005fd9a395fb7ba6bc9fc4bb1f75b0af231"
+      }
+    },
+    {
+      "id": "dm25ex3-rp4S09",
+      "name": "皇天闘と炎天華の決断",
+      "canonicalId": "dm25rp4-S09",
+      "printId": "dm25ex3-rp4S09",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex3-rp4S09",
+      "faces": [
+        {
+          "name": "皇天闘と炎天華の決断",
+          "typeText": "呪文",
+          "civilizationText": "光/火/自然",
+          "civilizations": [
+            "光",
+            "火",
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "バトルゾーンとマナゾーンに、自分のクリーチャーが合計５体以上あれば、自分のシールドゾーンにあるこの呪文に「S・トリガー」を与える。\n次の中から２回選ぶ。（同じものを選んでもよい）\n▶自分の山札の上から２枚を表向きにする。その中から好きな枚数のクリーチャーを手札に加え、残りを好きな順序で山札の下に置く。\n▶自分の手札を１枚捨てる。こうして捨てたカード以下のコストの相手のクリーチャーを１体選び、破壊する。\n▶自分の手札を１枚シールド化する。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g876ShieldTriggerCondition": {
+          "g2520BattleManaCreatures": 5
+        },
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "g184Modes": true,
+            "g1045Preselect": 2,
+            "modes": [
+              {
+                "label": "上から2枚公開し、クリーチャーを好きな枚数手札へ",
+                "defs": [
+                  {
+                    "op": "Look",
+                    "n": 2,
+                    "public": true,
+                    "g1660PublicReveal": true,
+                    "rest": "bottom",
+                    "stages": [
+                      {
+                        "n": "all",
+                        "to": "hand",
+                        "optional": true,
+                        "filter": {
+                          "g228Face": {
+                            "type": "creature"
+                          }
+                        }
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "手札を1枚捨て、それ以下のコストの相手クリーチャーを破壊",
+                "defs": [
+                  {
+                    "op": "DiscardFor248",
+                    "required": true,
+                    "defs": [
+                      {
+                        "op": "DiscardCost655",
+                        "g835Creature": true,
+                        "g1048AnyDiscardedFace": true,
+                        "inclusive": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "手札を1枚シールド化",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "origin": "hand",
+                    "to": "shields",
+                    "n": 1,
+                    "optional": false
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex3-rp4S09.jpg",
+      "imageSha256": "13b71f10b7370aba538bcc5abaeabadbcccba3517bad586d581e2118b99d0666",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex3-rp4S09-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "8017eb43803aa86458b44c6eea20e34c94a30e517f194b02f2deea6f8522ac3c",
+        "allSearchIds": [
+          "dm25ex3-rp4Sec10",
+          "dm25rp4-Sec10",
+          "dm25ex3-rp4S09",
+          "dm25rp4-S09"
+        ],
+        "allExactPrints": [
+          "dm25rp4-S09",
+          "dm25ex3-rp4Sec10",
+          "dm25rp4-Sec10",
+          "dm25ex3-rp4S09"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T11:06:38.975Z",
+        "sha256": "30e123989b38c3fea507de79ce0ae9a573cb43ccf35b7a596773f705070fb974",
+        "facesMatched": true,
+        "imageSha256": "13b71f10b7370aba538bcc5abaeabadbcccba3517bad586d581e2118b99d0666"
+      }
+    }
+  ],
+  "rulingVerification": [],
+  "held": [
+    {
+      "id": "dm37-s04",
+      "name": "龍聖大河・L・デストラーデ",
+      "reason": "Official36139 and full image verified; requires own-turn first creature arrival including non-summon, selectable inapplicable branch and current/LKI entered creature cost with ordered private top inspection. Implement as a later grouped entry-watch extension, not approximated by summon-only watch."
+    },
+    {
+      "id": "dm23ex1-020",
+      "name": "ボルシャック・大和・ドラゴン「開眼」",
+      "reason": "Full official face/image verified; additional destruction must retain owner and 武者-name source of actual card effect, exclude battle and unrelated replacements. Existing generic death watch alone is not sufficient."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm37-s04",
+      "dmrp14-040",
+      "dmrp13-006"
+    ],
+    "rulingScope": "All5 original/reprint images for two registered types reviewed. Mamori native optional destruction-only replacement, suppression, shield locks, forced selection and SuperGuardman vs blocking, native Qbreaker/GStrike, account save. Perfect Volzhel physical own mana creature cards (either Twinpact creature face, not facedown) plus own current creature roots, not undercards/seed/noncreature/sealed/enemy; check at shield trigger availability. Two modes preselected with repeat allowed, full revealed top2 and any creature selection/ordered remaining bottom, mandatory actual discard and any printed Twinpact face inclusive cost, mandatory hand shield; no extra optionality. Other two research candidates not counted.",
+    "resolvedAttempts": "Only fixture assumptions corrected: sealed object is not a targetable creature; SuperGuardman is native actual-battle replacement g393SG_Battle rather than attack redirection guardman; selecting every eligible revealed creature auto-commits the stage, so do not skip the following second-mode look. Shield-lock fixture uses direct own-turn native Target sequence. Final43 focused and relevant regression cases passed; no production behavior was changed to satisfy fixture errors."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-03T11:06:38.975Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm26ex3-088": 4,
+      "dm25rp4-S09": 4,
+      "dm25ex3-rp4Sec10": 4,
+      "dm25rp4-Sec10": 4,
+      "dm25ex3-rp4S09": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

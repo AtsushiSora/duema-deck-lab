@@ -1,0 +1,130 @@
+{
+  "phase": 2562,
+  "baseline": "cdd5383a0af5d22af44a6d311643b785c32f1c58",
+  "checkedAt": "2026-12-03T22:58:26.250Z",
+  "baseCount": 11604,
+  "target": 11849,
+  "description": "Greatest Earth full five-color zero-mana-value tapped entry, pre-attack power6000 compulsory target, Slayer and ordered death tap/bounce.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36931/"
+  ],
+  "cards": [
+    {
+      "id": "dm27+1d-003",
+      "name": "星龍グレイテスト・アース",
+      "canonicalId": "dm27+1d-003",
+      "printId": "dm27+1d-003",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm27+1d-003",
+      "faces": [
+        {
+          "name": "星龍グレイテスト・アース",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水/闇/火/自然",
+          "civilizations": [
+            "光",
+            "水",
+            "闇",
+            "火",
+            "自然"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーをバトルゾーンに出す時、タップして置く。\n相手のパワー6000以上のクリーチャーは、可能であればこのクリーチャーを攻撃する。\nパワーアタッカー+4000\nスレイヤー\nT・ブレイカー\nこのクリーチャーが破壊された時、バトルゾーンにある相手のクリーチャーを１体選んでタップし、その後、クリーチャーを１体、バトルゾーンから持ち主の手札に戻してもよい。",
+          "race": "ワールド・ドラゴン",
+          "powerText": "9000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "manaValue": 0,
+        "g295EnterTapped": true,
+        "g2562PowerLure": 6000,
+        "attackBonus": 4000,
+        "slayer": true,
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g172Death": [
+          {
+            "op": "Target",
+            "tap": true
+          },
+          {
+            "op": "Target",
+            "anyOwner": true,
+            "to": "hand",
+            "toOwnerHand": true,
+            "optional": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm27+1d-003.jpg",
+      "imageSha256": "4f04a1819bb2b79f51953774a50bb3890ded5c0f92e03546fca2daabeab6b2e1",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm27+1d-003-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "2d0bb08457c36531b2296465fc5e649de1e71417f380ad911be9367456eee776",
+        "allSearchIds": [
+          "dm27+1d-003"
+        ],
+        "allExactPrints": [
+          "dm27+1d-003"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T22:58:26.250Z",
+        "sha256": "46345d2674c71412cd38ab66e50b315eee0d80ce1ce396fc6305b1b98460aa3d",
+        "facesMatched": true,
+        "imageSha256": "4f04a1819bb2b79f51953774a50bb3890ded5c0f92e03546fca2daabeab6b2e1"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36931/",
+      "sha256": "d55816693b8bdb9de37b19397c60986a545a6136a652b28a3bf59ccb9367ff0a",
+      "checkedAt": "2026-12-03T23:01:04.237Z",
+      "reproduced": true,
+      "tests": "tests/standard2562-effects.test.mjs",
+      "ruling": "よくある質問 Q自分のシールドゾーンに《死にたがりの ゼロヨン》が表向きであり、パワー4000で「パワーアタッカー+4000」を持ち、クリーチャーを攻撃できるクリーチャーを相手が持っています。相手はそのクリーチャーで攻撃しなければなりませんか？ Aはい、攻撃しなければなりません。パワーは、攻撃する前の数字を見ます。相手のそのクリーチャーは攻撃前はパワー4000なので、《死にたがりの ゼロヨン》の能力で攻撃しなければなりません。 ",
+      "scope": "Analogous power-limited compulsory attack: pre-declaration power; actual Honoo1000+PA5000 remains belowGreatest6000 threshold."
+    }
+  ],
+  "held": [
+    {
+      "id": "dm12-005",
+      "reason": "Official QA requires complete multi-base reconstruction, including reassigning an evolved base or burying it if invalid. Single-base Star evolution replacement is insufficient."
+    },
+    {
+      "id": "dm28-s09",
+      "reason": "Official QA35666 requires zero through three mana bases, power from all underlying printed creatures and exact 0-power death. Native manaEvolution only supports one required base; held without partial registration."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmr09-025",
+      "dmr12-004",
+      "dm26-026"
+    ],
+    "rulingScope": "Full original image read; one official exact-name print. WorldDragon8/9000, five colors and printed mana0. Existing tapped entry, PA4000, Slayer, T3 and two independent ordered death tasks. New narrow forced-target predicate reads effective PRE-ATTACK power per official analogous QA36931; only legal attacks create mandatory obligation, no permission to attack untapped/protected bodies. No invented before-attack PA. No registered definitions modified.",
+    "focusedRun": "coverage-2562",
+    "resolvedAttempts": "Initial Slayer fixture used default AI which legitimately bounced the attacking creature via death ability before lateSlayer, so expecting grave was wrong. Explicitly declined optional bounce for Slayer isolation. New positive bounce case initially read noBlock decision as a target choice; advanced native blocking window before checking death choices. Only failed/new cases rerun. Runtime unchanged after first run."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-03T22:58:26.250Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm27+1d-003": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

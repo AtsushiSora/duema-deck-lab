@@ -1,0 +1,1332 @@
+{
+  "phase": 2335,
+  "baseline": "885dfc22ceb8d158394f69a92c156f86a62b2299",
+  "checkedAt": "2026-12-01T17:49:39.303Z",
+  "baseCount": 11148,
+  "target": 11355,
+  "description": "ChrisZeBub global cost battle and CrystalSoul/Kappa, CAPAalkite complete GR fever, AnyakuYasha both-player hand attack declarations",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/39348/",
+    "https://dm.takaratomy.co.jp/rule/qa/39093/",
+    "https://dm.takaratomy.co.jp/rule/qa/32005/",
+    "https://dm.takaratomy.co.jp/rule/qa/39094/"
+  ],
+  "cards": [
+    {
+      "id": "dm23ex3-009",
+      "name": "「異形」の頂天 クリス=ゼ=ブブ",
+      "canonicalId": "dm23ex3-009",
+      "printId": "dm23ex3-009",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex3-009",
+      "faces": [
+        {
+          "name": "「異形」の頂天 クリス=ゼ=ブブ",
+          "typeText": "クリーチャー",
+          "civilizationText": "ゼロ",
+          "civilizations": [
+            "無色"
+          ],
+          "cost": 12,
+          "costText": "12",
+          "abilityText": "水晶ソウル３（このクリーチャーを召喚する時、自分のマナゾーンにある裏向きのカードのマナの数字は３になる）\nT・ブレイカー\n自分のクリーチャーが出た時、相手のクリーチャーを１体選んでもよい。その２体をバトルさせる。\nクリーチャーは、パワーではなくコストの大きさを比べてバトルする。\nエターナル・Κ（このクリーチャーが離れる時、かわりに自分のマナゾーンにある裏向きのカードを３枚、表向きにしてもよい）",
+          "race": "ゼニス・セレス",
+          "powerText": "13579",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g434CrystalSoul": 3,
+        "g1603Kappa": true,
+        "breaker": 3,
+        "g2335CostBattle": true,
+        "g468EntryWatch": {
+          "filter": {
+            "creature": true
+          },
+          "mode": "optionalFight"
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex3-009.jpg",
+      "imageSha256": "f6590eddf00c8e80e1b4ae4b005df2fac08a7a87d550fba78b329b7e988f0d51",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23ex3-009-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "dffd76ae5a6cfd095643ba1ec0d0f39da09a38d1ff51ac77ccbe3537b43f7e0f",
+        "allSearchIds": [
+          "dm23ex3-009",
+          "dm24bd6-024"
+        ],
+        "allExactPrints": [
+          "dm23ex3-009",
+          "dm24bd6-024"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T17:49:39.303Z",
+        "sha256": "ae8617445bed0b8fdc0d1edee0dc5ebb2fe20506cb99c984eb58b239e01dca50",
+        "facesMatched": true,
+        "imageSha256": "f6590eddf00c8e80e1b4ae4b005df2fac08a7a87d550fba78b329b7e988f0d51"
+      }
+    },
+    {
+      "id": "dmrp10-m01",
+      "name": "C.A.P. アアルカイト",
+      "canonicalId": "dmrp10-m01",
+      "printId": "dmrp10-m01",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp10-m01",
+      "faces": [
+        {
+          "name": "C.A.P. アアルカイト",
+          "typeText": "GRクリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "バトルゾーンに自分の水のGRクリーチャーが４体以上あれば、このクリーチャーのパワーを+7000し、「W・ブレイカー」を与える。\n超天フィーバー：相手のクリーチャーが攻撃する時、バトルゾーンに自分の水のGRクリーチャーが５体以上あれば、自分の他の水のGRクリーチャーを４体、自分の超GRの一番下に好きな順序で置いてもよい。そうしたら、そのターンの残りをとばす。",
+          "race": "トリックス/ワンダフォース",
+          "powerText": "2000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gr": true,
+        "manaValue": 0,
+        "g260Self": {
+          "filter": {
+            "g370BattleCount": {
+              "filter": {
+                "creature": true,
+                "color": "水",
+                "g1428Gr": true
+              },
+              "min": 4
+            }
+          },
+          "grants": {
+            "power": 7000,
+            "breaker": 2
+          }
+        },
+        "g252AttackWatch": {
+          "who": "opponent",
+          "defs": [
+            {
+              "op": "IfOwn",
+              "filter": {
+                "g370BattleCount": {
+                  "filter": {
+                    "creature": true,
+                    "color": "水",
+                    "g1428Gr": true
+                  },
+                  "min": 5
+                }
+              },
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "battle",
+                  "owner": "self",
+                  "to": "gr",
+                  "n": 4,
+                  "optional": true,
+                  "exactOptional": true,
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g179Other": true,
+                  "filter": {
+                    "creature": true,
+                    "color": "水",
+                    "g1428Gr": true
+                  },
+                  "after": [
+                    {
+                      "op": "Custom",
+                      "name": "endTurn"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp10-m01.jpg",
+      "imageSha256": "86c85d2f69934d18dbb2fe6c4b4e666eb339a17450322b419ed86c6274dfdded",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp10-m01-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "b820ab3eeca8b567cd3792245db947b51e8b211dc4535d02e3c0f8eb73705db8",
+        "allSearchIds": [
+          "dmex19-m27",
+          "dmrp10-m01",
+          "promoy18-024",
+          "dmsd11-006",
+          "dmex07-m04",
+          "dmrp18-003",
+          "dmrp18-s06",
+          "dmex19-026",
+          "promoy25-088",
+          "dm26rp3-SEC019",
+          "dm26rp3-035"
+        ],
+        "allExactPrints": [
+          "dmrp10-m01",
+          "dmex19-m27"
+        ],
+        "excluded": [
+          {
+            "id": "promoy18-024",
+            "name": "C.A.P. カイト"
+          },
+          {
+            "id": "dmsd11-006",
+            "name": "C.A.P. センサー"
+          },
+          {
+            "id": "dmex07-m04",
+            "name": "FZゲイザー feat. アアルカイト"
+          },
+          {
+            "id": "dmrp18-003",
+            "name": "R.S.S. アアルカイト"
+          },
+          {
+            "id": "dmrp18-s06",
+            "name": "アアルカイト ＜ペガサ.Star＞"
+          },
+          {
+            "id": "dmex19-026",
+            "name": "アアルカイト 次元間航行モード"
+          },
+          {
+            "id": "promoy25-088",
+            "name": "アアルカイトの電影"
+          },
+          {
+            "id": "dm26rp3-SEC019",
+            "name": "アアルカイトの電影"
+          },
+          {
+            "id": "dm26rp3-035",
+            "name": "アアルカイトの電影"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T17:49:39.303Z",
+        "sha256": "9dd3f990aba9fcb5259b87e24f9c00fa4ae3d6b8c87bba843f86ad3d005cc9af",
+        "facesMatched": true,
+        "imageSha256": "86c85d2f69934d18dbb2fe6c4b4e666eb339a17450322b419ed86c6274dfdded"
+      }
+    },
+    {
+      "id": "dmrp16-018",
+      "name": "アンヤク夜叉",
+      "canonicalId": "dmrp16-018",
+      "printId": "dmrp16-018",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp16-018",
+      "faces": [
+        {
+          "name": "アンヤク夜叉",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "クリーチャーが攻撃する時、自分のマナゾーンに闇のカードと火のカードがそれぞれ１枚以上あれば、このクリーチャーを自分の手札から相手に見せ、山札の下に置いてもよい。そうしたら、相手のパワー3000以下のクリーチャーを１体破壊する。\n鬼エンド：このクリーチャーがバトルゾーンに出た時、シールドが１つもないプレイヤーがいれば、相手のパワー6000以下のクリーチャーを１体破壊する。",
+          "race": "デモニオ/鬼札王国",
+          "powerText": "3000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g2335Anyaku": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g590AnyEmptyShields": true
+            },
+            "defs": [
+              {
+                "op": "Target",
+                "to": "grave",
+                "filter": {
+                  "creature": true,
+                  "maxPower": 6000,
+                  "g199Power": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp16-018.jpg",
+      "imageSha256": "152e040a230c76fa217f4bda9f05af37dd0d256306dbefdd422ba46d9cd7014c",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp16-018-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "de0e1118d3c5974a18a1d8d4e1a575c0a4c343daa684df7bbe6f44b5681b39ad",
+        "allSearchIds": [
+          "promoy19-091",
+          "promoy19-092",
+          "dm24ex3-TF11",
+          "dm24rp4-T01",
+          "dmrp16-018"
+        ],
+        "allExactPrints": [
+          "dmrp16-018",
+          "promoy19-091",
+          "promoy19-092",
+          "dm24ex3-TF11",
+          "dm24rp4-T01"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T17:49:39.303Z",
+        "sha256": "d858d45e353114aa131f0a4992fd056908de25bfc7bc8273744b9477bec31a3d",
+        "facesMatched": true,
+        "imageSha256": "152e040a230c76fa217f4bda9f05af37dd0d256306dbefdd422ba46d9cd7014c"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm24bd6-024",
+      "name": "「異形」の頂天 クリス=ゼ=ブブ",
+      "canonicalId": "dm23ex3-009",
+      "printId": "dm24bd6-024",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24bd6-024",
+      "faces": [
+        {
+          "name": "「異形」の頂天 クリス=ゼ=ブブ",
+          "typeText": "クリーチャー",
+          "civilizationText": "ゼロ",
+          "civilizations": [
+            "無色"
+          ],
+          "cost": 12,
+          "costText": "12",
+          "abilityText": "水晶ソウル３（このクリーチャーを召喚する時、自分のマナゾーンにある裏向きのカードのマナの数字は３になる）\nT・ブレイカー\n自分のクリーチャーが出た時、相手のクリーチャーを１体選んでもよい。その２体をバトルさせる。\nクリーチャーは、パワーではなくコストの大きさを比べてバトルする。\nエターナル・Κ（このクリーチャーが離れる時、かわりに自分のマナゾーンにある裏向きのカードを３枚、表向きにしてもよい）",
+          "race": "ゼニス・セレス",
+          "powerText": "13579",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g434CrystalSoul": 3,
+        "g1603Kappa": true,
+        "breaker": 3,
+        "g2335CostBattle": true,
+        "g468EntryWatch": {
+          "filter": {
+            "creature": true
+          },
+          "mode": "optionalFight"
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24bd6-024.jpg",
+      "imageSha256": "7135296431e6b4355d80905a22ee46fd972eb83812c82849de4f40aa25e5453f",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24bd6-024-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "dffd76ae5a6cfd095643ba1ec0d0f39da09a38d1ff51ac77ccbe3537b43f7e0f",
+        "allSearchIds": [
+          "dm23ex3-009",
+          "dm24bd6-024"
+        ],
+        "allExactPrints": [
+          "dm23ex3-009",
+          "dm24bd6-024"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T17:49:39.303Z",
+        "sha256": "a1cb6c04822ebe8982e6bdca39fca77e79853d4bb5ce23cea97534b663f39c83",
+        "facesMatched": true,
+        "imageSha256": "7135296431e6b4355d80905a22ee46fd972eb83812c82849de4f40aa25e5453f"
+      }
+    },
+    {
+      "id": "dmex19-m27",
+      "name": "C.A.P. アアルカイト",
+      "canonicalId": "dmrp10-m01",
+      "printId": "dmex19-m27",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex19-m27",
+      "faces": [
+        {
+          "name": "C.A.P. アアルカイト",
+          "typeText": "GRクリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "自分の水のGRクリーチャーが４体以上あれば、このクリーチャーのパワーを+7000し、「W・ブレイカー」を与える。\n超天フィーバー：相手のクリーチャーが攻撃する時、自分の水のGRクリーチャーが５体以上あれば、自分の他の水のGRクリーチャーを４体、自分の超GRの下に好きな順序で置いてもよい。そうしたら、そのターンの残りをとばす。",
+          "race": "トリックス/ワンダフォース",
+          "powerText": "2000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gr": true,
+        "manaValue": 0,
+        "g260Self": {
+          "filter": {
+            "g370BattleCount": {
+              "filter": {
+                "creature": true,
+                "color": "水",
+                "g1428Gr": true
+              },
+              "min": 4
+            }
+          },
+          "grants": {
+            "power": 7000,
+            "breaker": 2
+          }
+        },
+        "g252AttackWatch": {
+          "who": "opponent",
+          "defs": [
+            {
+              "op": "IfOwn",
+              "filter": {
+                "g370BattleCount": {
+                  "filter": {
+                    "creature": true,
+                    "color": "水",
+                    "g1428Gr": true
+                  },
+                  "min": 5
+                }
+              },
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "battle",
+                  "owner": "self",
+                  "to": "gr",
+                  "n": 4,
+                  "optional": true,
+                  "exactOptional": true,
+                  "g173Targets": true,
+                  "g193Select": true,
+                  "g179Other": true,
+                  "filter": {
+                    "creature": true,
+                    "color": "水",
+                    "g1428Gr": true
+                  },
+                  "after": [
+                    {
+                      "op": "Custom",
+                      "name": "endTurn"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex19-m27.jpg",
+      "imageSha256": "2d84b1bdd8dbb68fdbf1e6fe0d5eb4e4aca44049d9c4ced54915114ea82f1a49",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex19-m27-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "b820ab3eeca8b567cd3792245db947b51e8b211dc4535d02e3c0f8eb73705db8",
+        "allSearchIds": [
+          "dmex19-m27",
+          "dmrp10-m01",
+          "promoy18-024",
+          "dmsd11-006",
+          "dmex07-m04",
+          "dmrp18-003",
+          "dmrp18-s06",
+          "dmex19-026",
+          "promoy25-088",
+          "dm26rp3-SEC019",
+          "dm26rp3-035"
+        ],
+        "allExactPrints": [
+          "dmrp10-m01",
+          "dmex19-m27"
+        ],
+        "excluded": [
+          {
+            "id": "promoy18-024",
+            "name": "C.A.P. カイト"
+          },
+          {
+            "id": "dmsd11-006",
+            "name": "C.A.P. センサー"
+          },
+          {
+            "id": "dmex07-m04",
+            "name": "FZゲイザー feat. アアルカイト"
+          },
+          {
+            "id": "dmrp18-003",
+            "name": "R.S.S. アアルカイト"
+          },
+          {
+            "id": "dmrp18-s06",
+            "name": "アアルカイト ＜ペガサ.Star＞"
+          },
+          {
+            "id": "dmex19-026",
+            "name": "アアルカイト 次元間航行モード"
+          },
+          {
+            "id": "promoy25-088",
+            "name": "アアルカイトの電影"
+          },
+          {
+            "id": "dm26rp3-SEC019",
+            "name": "アアルカイトの電影"
+          },
+          {
+            "id": "dm26rp3-035",
+            "name": "アアルカイトの電影"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T17:49:39.303Z",
+        "sha256": "7ff956d44843031eedee014f5aaab6f2a34adcf63b36369a5677d3180a43683c",
+        "facesMatched": true,
+        "imageSha256": "2d84b1bdd8dbb68fdbf1e6fe0d5eb4e4aca44049d9c4ced54915114ea82f1a49"
+      }
+    },
+    {
+      "id": "promoy19-091",
+      "name": "アンヤク夜叉",
+      "canonicalId": "dmrp16-018",
+      "printId": "promoy19-091",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy19-091",
+      "faces": [
+        {
+          "name": "アンヤク夜叉",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "クリーチャーが攻撃する時、自分のマナゾーンに闇のカードと火のカードがそれぞれ１枚以上あれば、このクリーチャーを自分の手札から相手に見せ、山札の下に置いてもよい。そうしたら、相手のパワー3000以下のクリーチャーを１体破壊する。\n鬼エンド：このクリーチャーがバトルゾーンに出た時、シールドが１つもないプレイヤーがいれば、相手のパワー6000以下のクリーチャーを１体破壊する。",
+          "race": "デモニオ/鬼札王国",
+          "powerText": "3000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g2335Anyaku": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g590AnyEmptyShields": true
+            },
+            "defs": [
+              {
+                "op": "Target",
+                "to": "grave",
+                "filter": {
+                  "creature": true,
+                  "maxPower": 6000,
+                  "g199Power": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy19-091.jpg",
+      "imageSha256": "9a2b7831ca3898ff7d7c4e53804df513a8b150499f94091455f9ca72e4760c4f",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy19-091-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "de0e1118d3c5974a18a1d8d4e1a575c0a4c343daa684df7bbe6f44b5681b39ad",
+        "allSearchIds": [
+          "promoy19-091",
+          "promoy19-092",
+          "dm24ex3-TF11",
+          "dm24rp4-T01",
+          "dmrp16-018"
+        ],
+        "allExactPrints": [
+          "dmrp16-018",
+          "promoy19-091",
+          "promoy19-092",
+          "dm24ex3-TF11",
+          "dm24rp4-T01"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T17:49:39.303Z",
+        "sha256": "ec6eed156c92f9e6f4fa158324d82fc095dfa299caf544588883e3cba14b4ad3",
+        "facesMatched": true,
+        "imageSha256": "9a2b7831ca3898ff7d7c4e53804df513a8b150499f94091455f9ca72e4760c4f"
+      }
+    },
+    {
+      "id": "promoy19-092",
+      "name": "アンヤク夜叉",
+      "canonicalId": "dmrp16-018",
+      "printId": "promoy19-092",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy19-092",
+      "faces": [
+        {
+          "name": "アンヤク夜叉",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "クリーチャーが攻撃する時、自分のマナゾーンに闇のカードと火のカードがそれぞれ１枚以上あれば、このクリーチャーを自分の手札から相手に見せ、山札の下に置いてもよい。そうしたら、相手のパワー3000以下のクリーチャーを１体破壊する。\n鬼エンド：このクリーチャーがバトルゾーンに出た時、シールドが１つもないプレイヤーがいれば、相手のパワー6000以下のクリーチャーを１体破壊する。",
+          "race": "デモニオ/鬼札王国",
+          "powerText": "3000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g2335Anyaku": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g590AnyEmptyShields": true
+            },
+            "defs": [
+              {
+                "op": "Target",
+                "to": "grave",
+                "filter": {
+                  "creature": true,
+                  "maxPower": 6000,
+                  "g199Power": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy19-092.jpg",
+      "imageSha256": "965d7adca1cc54015077e6d84f26694be54c1f08080842a51cc6fbaec6366f53",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy19-092-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "de0e1118d3c5974a18a1d8d4e1a575c0a4c343daa684df7bbe6f44b5681b39ad",
+        "allSearchIds": [
+          "promoy19-091",
+          "promoy19-092",
+          "dm24ex3-TF11",
+          "dm24rp4-T01",
+          "dmrp16-018"
+        ],
+        "allExactPrints": [
+          "dmrp16-018",
+          "promoy19-091",
+          "promoy19-092",
+          "dm24ex3-TF11",
+          "dm24rp4-T01"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T17:49:39.303Z",
+        "sha256": "d0ac3287b77de7da80738fccab63f75f11c2f14c33c32cab162876ba1819ef34",
+        "facesMatched": true,
+        "imageSha256": "965d7adca1cc54015077e6d84f26694be54c1f08080842a51cc6fbaec6366f53"
+      }
+    },
+    {
+      "id": "dm24ex3-TF11",
+      "name": "アンヤク夜叉",
+      "canonicalId": "dmrp16-018",
+      "printId": "dm24ex3-TF11",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex3-TF11",
+      "faces": [
+        {
+          "name": "アンヤク夜叉",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "クリーチャーが攻撃する時、自分のマナゾーンに闇文明と火文明があれば、自分の手札にあるこのクリーチャーを表向きにし、山札の下に置いてもよい。そうしたら、相手のパワー3000以下のクリーチャーを１体選び、破壊する。\n鬼エンド：このクリーチャーが出た時、シールドが１つもないプレイヤーがいれば、相手のパワー6000以下のクリーチャーを１体選び、破壊する。",
+          "race": "デモニオ/鬼札王国",
+          "powerText": "3000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g2335Anyaku": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g590AnyEmptyShields": true
+            },
+            "defs": [
+              {
+                "op": "Target",
+                "to": "grave",
+                "filter": {
+                  "creature": true,
+                  "maxPower": 6000,
+                  "g199Power": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24ex3-TF11.jpg",
+      "imageSha256": "89727c9e3b1e7fd40e8e7826c684b02559329f1fbe19dc0b2e26b846f5124b7c",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24ex3-TF11-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "de0e1118d3c5974a18a1d8d4e1a575c0a4c343daa684df7bbe6f44b5681b39ad",
+        "allSearchIds": [
+          "promoy19-091",
+          "promoy19-092",
+          "dm24ex3-TF11",
+          "dm24rp4-T01",
+          "dmrp16-018"
+        ],
+        "allExactPrints": [
+          "dmrp16-018",
+          "promoy19-091",
+          "promoy19-092",
+          "dm24ex3-TF11",
+          "dm24rp4-T01"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T17:49:39.303Z",
+        "sha256": "1b416626e7917f47f6919d00dc9f34ae1afc4fc9bce35d35bb7ab53c374fe686",
+        "facesMatched": true,
+        "imageSha256": "89727c9e3b1e7fd40e8e7826c684b02559329f1fbe19dc0b2e26b846f5124b7c"
+      }
+    },
+    {
+      "id": "dm24rp4-T01",
+      "name": "アンヤク夜叉",
+      "canonicalId": "dmrp16-018",
+      "printId": "dm24rp4-T01",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp4-T01",
+      "faces": [
+        {
+          "name": "アンヤク夜叉",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "クリーチャーが攻撃する時、自分のマナゾーンに闇文明と火文明があれば、自分の手札にあるこのクリーチャーを表向きにし、山札の下に置いてもよい。そうしたら、相手のパワー3000以下のクリーチャーを１体選び、破壊する。\n鬼エンド：このクリーチャーが出た時、シールドが１つもないプレイヤーがいれば、相手のパワー6000以下のクリーチャーを１体選び、破壊する。",
+          "race": "デモニオ/鬼札王国",
+          "powerText": "3000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g2335Anyaku": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g590AnyEmptyShields": true
+            },
+            "defs": [
+              {
+                "op": "Target",
+                "to": "grave",
+                "filter": {
+                  "creature": true,
+                  "maxPower": 6000,
+                  "g199Power": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24rp4-T01.jpg",
+      "imageSha256": "0dc7e6ca730713a7ba606bd5138d63348de4055d61792d10d81d3eefef05719f",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24rp4-T01-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "de0e1118d3c5974a18a1d8d4e1a575c0a4c343daa684df7bbe6f44b5681b39ad",
+        "allSearchIds": [
+          "promoy19-091",
+          "promoy19-092",
+          "dm24ex3-TF11",
+          "dm24rp4-T01",
+          "dmrp16-018"
+        ],
+        "allExactPrints": [
+          "dmrp16-018",
+          "promoy19-091",
+          "promoy19-092",
+          "dm24ex3-TF11",
+          "dm24rp4-T01"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T17:49:39.303Z",
+        "sha256": "5f711ae7d24d338f883eca2cdbf3be38d001f2fc0966d334b2d792eee3b93b45",
+        "facesMatched": true,
+        "imageSha256": "0dc7e6ca730713a7ba606bd5138d63348de4055d61792d10d81d3eefef05719f"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39348/",
+      "sha256": "3334bce17d3285b5564c985cfd32d74ccc8d951e9ffca16f7a5894c5aed23f2a",
+      "checkedAt": "2026-12-01T17:49:39.303Z",
+      "reproduced": true,
+      "tests": "tests/standard2335-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の《C.A.P. アアルカイト》を含む水のGRクリーチャー5体と《大審絆官 イマムーグ》がバトルゾーンにいる状況です。相手のクリーチャーが攻撃する時、《C.A.P. アアルカイト》の「超天フィーバー」能力を解決する際に、《大審絆官 イマムーグ》の置換効果によって、自分のクリーチャーはバトルゾーンを離れるかわりにとどまりますが、ターンの残りを飛ばせますか？ Aはい、《C.A.P. アアルカイト》の「超天フィーバー」能力は、実際に水のGRクリーチャーを4体、超GRの下に置こうとすれば解決できます。《大審絆官 イマムーグ》の置換効果によって、GRクリーチャーが4体バトルゾーンに残った場合でも、ターンの残りを飛ばせます。 （総合ルール 101.3a） ",
+      "scope": "Literal registered Imamug and CAP plusfour WaterGR: all four stay but attempted return skips current turn, both seats."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39093/",
+      "sha256": "7feab6a70084cda5c47e9d9b58fdd5c07f9aaba749a476e78e0fd723c34be615",
+      "checkedAt": "2026-12-01T17:49:39.303Z",
+      "reproduced": true,
+      "tests": "tests/standard2335-effects.test.mjs",
+      "ruling": "よくある質問 Qマナゾーンに火と闇のカードが1枚もない状況で、自分の《抹茶ップリン》が攻撃しました。自分は《アンヤク夜叉》の誘発型能力の宣言はできますか？ Aはい、誘発型能力の宣言ができます。自分の《抹茶ップリン》の「攻撃する時」の能力を解決したが、マナゾーンに闇のカードと火のカードがそれぞれ1枚以上なかった場合、解決できずに手札に残ります。 ",
+      "scope": "Literal registered MatchaPudding ramp supplies missing Fire/Dark before previously declared Anyaku resolves; inverse order keeps Anyaku in hand, both seats."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/32005/",
+      "sha256": "b5dfa1bf6b2719e2dcec2e3b3cdb6864e9a80d2fcff5ba35a487a13ad88377d5",
+      "checkedAt": "2026-12-01T17:52:51.553Z",
+      "reproduced": true,
+      "tests": "tests/standard2335-effects.test.mjs",
+      "ruling": "よくある質問 Q《C.A.P. アアルカイト》の超天フィーバーの能力でオーラが付いたGRクリーチャーを自分の超GRの一番下に置くとき、それについていたオーラはどうなりますか？ A墓地に置かれます。超GRにはGRクリーチャーしか存在できません。通常のカードが超GRに行った場合、墓地に置かれます。 ",
+      "scope": "Literal attached DesSpider aura goes grave and GR host goes actual superGR bottom, not main deck; both seats."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39094/",
+      "sha256": "05432a711bb2b71136f1c4cf5bca30ae4159d2e326d1060a52c0aa2121e2dfb6",
+      "checkedAt": "2026-12-01T17:52:52.156Z",
+      "reproduced": true,
+      "tests": "tests/standard2335-effects.test.mjs",
+      "ruling": "よくある質問 Q相手の《ニコル・ボーラス》が自分のクリーチャーを攻撃し、「攻撃する時」の能力を解決してその攻撃されていたクリーチャーを破壊しました。その後、自分は手札から《アンヤク夜叉》を相手に見せ、「クリーチャーが攻撃する時」の能力を使えますか？ Aいいえ、使えません。攻撃ステップ中に攻撃クリーチャー、もしくは攻撃先のクリーチャーがいなくなった場合、即座に攻撃終了ステップに移行します。新たに能力の使用を宣言することもできません。 （総合ルール 505.6a） ",
+      "scope": "Literal registered NicolBolas kills attacked body after Anyaku declaration declined; no new declaration after attack ends, both seats."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmr12-v01",
+      "name": "無法神類 G・イズモ",
+      "reason": "Official research complete, images not yet reviewed. Triple link cannot-leave is a prohibition, not a leave replacement; requires complete physical card move guards."
+    },
+    {
+      "id": "dmrp14-s11",
+      "name": "イッスン・スモールワールド",
+      "reason": "Official text/basic info/image and QA33597/33596 checked. Hold until printed-power references across linked multi-card creatures and Hyper mode are fully verified, including negative-power simultaneous state actions; no partial support counted."
+    },
+    {
+      "id": "dmr09-025",
+      "name": "減退の魔将スクリューマー",
+      "reason": "Official text/image file and no linked QA obtained. Need precise top-of-deck provenance, not every deck-to-mana move; hold before implementation."
+    },
+    {
+      "id": "dm22rp1-024",
+      "name": "２番ウッドのタイガーくん",
+      "reason": "Official text/image file and QA42145 reviewed; battle-to-mana replacement stays in battle without re-entry, while nonbattle origins must enter. Requires full zone replacement integration before counting."
+    },
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Official original/reprint text and QAold35021 obtained, images not yet reviewed. Literal simultaneous Aqua Soldier hand-return then discard cost requires ordered replacement payment before counting; do not reuse return-then-discard code."
+    },
+    {
+      "id": "dm13-034",
+      "name": "剛勇傀儡ガシガシ",
+      "reason": "Official original text and QAold35273 obtained, image not yet reviewed. Losing/tie replacement moves both physical creatures simultaneously, including competing leave replacements and prohibitions; hold before partial implementation."
+    },
+    {
+      "id": "dmr16s-vv01",
+      "name": "闘将銀河城 ハートバーン",
+      "reason": "All7 print texts and linked QA46968 researched,14 images not yet reviewed. Need complete dragon untap trigger and creature-to-fortress Dragon Evasion, including source return/tap state and exact DecoraRose rules, before counting."
+    },
+    {
+      "id": "dm30-s02",
+      "name": "蒼神龍チェンジ・ザ・ワールド",
+      "reason": "Official originals/reprint and QAold35725 researched, images not yet reviewed. Need exact actual discarded-hand count after replacements, all shields to hand without ST, new-shield count and native castle detachment before counting."
+    },
+    {
+      "id": "dm32-089",
+      "name": "死神戦鬼ベル・ヘル・デ・バラン",
+      "reason": "Official3 prints researched, images not yet reviewed. Must implement attack-ready optional own-creature destruction activation independently of declared attacks, full Samurai/Knight/Shinobi untapped-target permissions, nonEvolution grant until-end and no-player-attack restriction."
+    },
+    {
+      "id": "promoy15-078",
+      "name": "終断デルタ ドルハカバ",
+      "reason": "Official promo name spelling differs from supported dmr23-043 終断Δ ドルハカバ; image has same Δ name and same abilities. Duplicate printing, not a new supported type; do not count."
+    },
+    {
+      "id": "dm22rp2-007",
+      "name": "あるまじきモンジロー",
+      "reason": "All5 images/full texts reviewed. QA42472/42474 plus official42473/42475 show substring comparison must include ruby and matching Kanji readings. Existing name-only catalogue lacks a complete reading representation; hold before partial count."
+    },
+    {
+      "id": "promoy17-047",
+      "name": "S.Q.QX/5.S.U.",
+      "reason": "Official twinpact image viewed; spell Nature confirmed from image though official HTML civilization omitted. Need complete actor-sensitive own-library-to-grave prohibition across all move routes, not only mill; hold before partial count."
+    },
+    {
+      "id": "dmx17-v01",
+      "name": "獅子頂龍 ライオネル",
+      "reason": "Both official images/full texts/reprints and QA45570 reviewed. Need whole optional leave replacement with opponent shield chooser and shield break as a replacement, including complete-duel break prohibition (101.5a), concurrent departures, zero-power repeated state actions and ST declaration order. Native Escape forbids ST and own-chooses, so cannot substitute it or count partial support."
+    },
+    {
+      "id": "dmrp02-016",
+      "name": "第４新都市 ウツボイド",
+      "reason": "Both official print images/full text and QA31567 reviewed. QA answer opens いいえ to question whether same-cost summon is allowed after later NEO, but explains NEO is checked at bounce and later NEO irrelevant, inconsistent with answer polarity. Hold exact ruling conflict before counting; no partial implementation."
+    },
+    {
+      "id": "dm25rp1-001",
+      "name": "回転の精霊ナイッショエル",
+      "reason": "Full official text/stats/both print images and QA46506 checked. Evolution destruction-to-shield replacement must let owner choose each former base/top individual shield position/order; current shield movement adds physical cards with fixed order. Hold until complete placement-choice framework, no partial implementation/count."
+    },
+    {
+      "id": "dmex18-027",
+      "name": "地震",
+      "reason": "Full text/basic information/all5 print images and QA40878 reviewed. Additional official QA42631 requires BOTH players shields to break simultaneously with all declarations before trigger resolution. Existing Break497 handles one defender at a time; do not implement as two sequential breaks. Hold until multi-player shield-break transaction is complete.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/42631/",
+        "https://dm.takaratomy.co.jp/rule/qa/40878/"
+      ]
+    },
+    {
+      "id": "dmrp17-s10",
+      "name": "偽槍縫合 ヴィルジャベリン",
+      "reason": "Full text/basic info/all3 print images and QA42930 reviewed. Physical battle card, mana and blind hand must be selected before one simultaneous grave move; Jashin leave-replacement may spend the same selected hand card. Existing physicalSweep supports mana but not complete hand discard replacement/declaration transaction; hold without partial registration.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/42930/"
+      ]
+    },
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Full official current/reprint text and archived QA35021 fetched. Archived same-batch AquaSoldier return followed by discard differs from current native reserved replacement ordering. Reconcile current comprehensive replacement rules and old QA before counting.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa_old/35021/"
+      ]
+    },
+    {
+      "id": "dmr20-036",
+      "name": "音速 ライドン",
+      "reason": "Full official original text/basic info/image and exact-name no-reprint search reviewed. Entry stacks an untapped battlefield creature and its entire unit under an existing creature, then grants first attack-end untap. Complete God/Psychic/Aura component treatment and same-zone unit identity need a dedicated transaction; do not register a top-card-only shortcut.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-036"
+      ]
+    },
+    {
+      "id": "dm23ex3-008",
+      "name": "偽りの名 ワスプメリサ",
+      "reason": "Full official text/basic info/image and QA45055 reviewed. Printed-prefix-only entry suppression must preserve Voljaak once-per-turn self-entry watcher; broad native selfEntrySilence suppresses those too. Requires exact per-ability entry classification plus copies/entry doubling; do not count broad substitute.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/45055/"
+      ]
+    },
+    {
+      "id": "dm23bd4-002",
+      "name": "ガルチェンソ・ドラゴン",
+      "reason": "Full official text/basic info/image and QA44361 reviewed. Need independent entrant-based optional fight once per turn, including self-entry and copying both triggered abilities with Akashick Z. Native watcher choices require complete captured entrant reference and self-entry classification before counting.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/44361/"
+      ]
+    },
+    {
+      "id": "dmsd17-001",
+      "name": "ボルシャック・大和・モモキング",
+      "reason": "Full originals/reprint images, text and QA40501/39543/39565/39568/39570 reviewed. QA39568 requires attached top Aura rather than evolved root to leave under Star replacement. Current generic reconstruction moves the Star root; complete shared Aura/Star transaction plus exact cost-sum mill including replacement and Twinpact chosen costs must be verified before registration. Not partially counted.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/39543/",
+        "https://dm.takaratomy.co.jp/rule/qa/39565/",
+        "https://dm.takaratomy.co.jp/rule/qa/39568/",
+        "https://dm.takaratomy.co.jp/rule/qa/39570/"
+      ]
+    },
+    {
+      "id": "dm30-s02",
+      "name": "蒼神龍チェンジ・ザ・ワールド",
+      "reason": "Both original/reprint images reviewed. Official DMC63 HTML says shields may be added, but both printed images say mandatory add. Resolve official text/image mismatch and fixed pre-discard count/replacement interpretation before claiming full support. All-shield hand move must retain no-ST, GS/SBack and castle-fall QA35725.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/card/detail/?id=dm30-s02",
+        "https://dm.takaratomy.co.jp/card/detail/?id=dmc63-007",
+        "https://dm.takaratomy.co.jp/rule/qa_old/35725/"
+      ]
+    },
+    {
+      "id": "dmr09-025",
+      "name": "減退の魔将スクリューマー",
+      "reason": "Official full text/basic info/single print/image reviewed. Existing mana-origin1653 records deck origin but not top/bottom/selected-search provenance. Need precise from-top source including looked top subset and after JSON resume; must not substitute any-deck mana addition.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/card/detail/?id=dmr09-025"
+      ]
+    },
+    {
+      "id": "dm22-s04",
+      "name": "超神星アポロヌス・ドラゲリオン",
+      "reason": "All5 official images/full text and QA39789/39790 reviewed. Permanent stacking power-attacker/world-breaker requires precise until-leave grants, and opponent choosing-time all-mana penalty needs full pre-selection timing across replacement/cost/implicit owner choices. Existing post-selection trigger is not equivalent; hold before partial support."
+    },
+    {
+      "id": "dm25ex1-016",
+      "name": "愛銀河ヴィーナス・コズミックノヴァ",
+      "reason": "Official original image/full text and analogous QA46960 reviewed. Need complete shield-GV3 physical cards including stacks/hidden identities, group-exit triggers and no-ST evolution base attachment; current generic grave/mana GV is not a substitute. Hold, no partial count."
+    },
+    {
+      "id": "dmrp20-s03",
+      "name": "ゲンムエンペラー ＜バロム.Star＞",
+      "reason": "Original official image/full text and QA40652 reviewed. Native optional2 discount and inherited end destruction available, but attack requires full simultaneous own up-to-hand discard actual count + opponent mixed creature/hand grave transaction including discard replacements/watchers; generic raw hand-to-grave move is not equivalent. Hold before partial support."
+    },
+    {
+      "id": "dmex12-018",
+      "name": "アカシック・ファイナル",
+      "reason": "All3 original/reprint images/full texts and QA40156 reviewed. Complete optional multicolorDragon discount minimum2 combinations and literal attack invasion->revolution-change weapon timing require currently unsupported FinalGlennMol/BatogaiBlade verification fixtures; hold as a complete future Dragonheart group rather than mark partial support."
+    },
+    {
+      "id": "dmbd14-007",
+      "name": "最終龍覇 グレンモルト",
+      "reason": "Full text/6 print metadata and official QA47681 reviewed. Optional any-Dragheart leave replacement and literal GaiLEGEND direct attack-removal ruling need complete related legendary weapon support; not registered partially."
+    },
+    {
+      "id": "dmex06-001",
+      "name": "爆銀王剣 バトガイ刃斗",
+      "reason": "Both face full texts/7 print metadata and official QA47684 reviewed. Second-Dragon entry history/weapon source departure plus literal GaiLEGEND newly-equipped direct attack ruling require full related implementation; move to a separate Dragonheart group."
+    },
+    {
+      "id": "promoy17-011",
+      "name": "フット坊主",
+      "reason": "Original official image/full text reviewed, but search/detail incorrectly labels a different Star evolution promoy21-002 with the same title and existing catalogue aliases already map that distinct ID to this original. Hold whole card until official/image-grounded separate name/ID compatibility and Star text verification are complete; no incomplete support or duplicate count."
+    },
+    {
+      "id": "dm34-007",
+      "name": "創聖神 EVE",
+      "reason": "All2 original/reprint images/full texts and QA35901 reviewed. Linked evolution bases are stored beneath multiple physical God parts; existing one-host meteor replacement does not yet cover all God-part bases. Hold complete EVE/ADAM family until that shared source selection is verified."
+    },
+    {
+      "id": "dm34-009",
+      "name": "蒼世神 ADAM",
+      "reason": "All2 images/full texts and QA32475 reviewed. Five-source meteor across linked evolution parts and literal NamelessGod360 naming/evolution ruling need complete related support. No partial registration."
+    },
+    {
+      "id": "dmx21-018",
+      "name": "破壊神デスペラード",
+      "reason": "Official image/full text and QA37767 reviewed. Existing original HDM center role is keyed to Death; a different legal center must not acquire Death worldbreaker/untargetability or wrong unlink/relink behavior. Hold for full center-generalization regression."
+    },
+    {
+      "id": "dm25-012",
+      "name": "戦神アロロ",
+      "reason": "Official image/full text reviewed. Pair with Paroro mandatory own-start mana-to-grave and its optional replacement must be verified together; paired card is not implemented yet."
+    },
+    {
+      "id": "dm23ex2-036",
+      "name": "魅惑のロイヤル・エイリアン",
+      "reason": "Official full text/3 print metadata and Pandora1 colorless verified in research. Extra-zone Alien entry trigger with simultaneous two-base evolution plus exact actual hand->extra count to draw/break needs full independent validation; not partially registered."
+    },
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Official original and EX08 reprint differ: grave movement vs destruction replacement; old QA35021 allows simultaneous AquaSoldier return paid as discard, requires modern replacement sequencing audit. Not registered from an inferred legacy ruling."
+    },
+    {
+      "id": "dm16-006",
+      "name": "円舞の使徒ラストル",
+      "reason": "Official full text and QA35342 checked; whole-event multi-card discard protection requires native grouped discard replacement, not per-card sacrifice. No partial registration."
+    },
+    {
+      "ids": [
+        "dmr12-004",
+        "dm13-035",
+        "dm22rp1-024",
+        "dm25rp3-029"
+      ],
+      "reason": "Official full texts/reprints/QAs researched; all-zone grave/mana replacement and deck-to-nonhand prohibition must preserve actual provenance and spell-resolution origin, including QA47358. Implement as complete shared family in later batch; no partial data."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "Continue complete native families toward11355",
+      "Royal Alien evolution and grave/deck replacement families after full official ruling fixtures"
+    ],
+    "rulingScope": "All9 original/reprint images reviewed/full ability+basic+reprint searches. Actual global cost comparison preserves real battle power for power-dependent abilities. CAP exact own4 otherWaterGR bottom selected order including aura separation and QA39348 Imamug replacement stillskips. Anyaku declares without currentmana as QA39093; resolve checks livecolors and exacthandvisit; actual MatchaRamp adds missingcolors. Both seats, own/opponent attack, hidden projections, saved/service.",
+    "resolvedAttempts": "Corrected fixture wrong Slayer ID, insufficient remaining mana after paying12, exact chooseKappaMana action name and Nicol ID. Actual CAP bug: proxy main-deck return incorrectly put attached Aura into main deck. Use actual superGR destination; nonGR cards there are moved to grave by zone rule QA32005. Legacy states missing optional superGR array are initialized only when a GR actually arrives. All76 focused tests pass including literal official scenarios, encrypted service and arbitrary exact4 order; power comparisons preserve real power for other effects.",
+    "additionalResults": [
+      {
+        "name": "official-qa2335",
+        "command": [
+          "node",
+          "tmp/duema-target-10000/qa2335.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.544,
+        "log": "tmp/duema-target-10000/official-qa2335.log"
+      },
+      {
+        "name": "related-2335-gr",
+        "command": [
+          "node",
+          "--test",
+          "--test-skip-pattern=CPU|forty|game|match|random|worker|No22",
+          "tests/standard1807-effects.test.mjs",
+          "tests/standard1352-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 12.77,
+        "log": "tmp/duema-target-10000/related-2335-gr.log"
+      }
+    ]
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T17:49:39.303Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm23ex3-009": 4,
+      "dmrp10-m01": 4,
+      "dmrp16-018": 4,
+      "dm24bd6-024": 4,
+      "dmex19-m27": 4,
+      "promoy19-091": 4,
+      "promoy19-092": 4,
+      "dm24ex3-TF11": 4,
+      "dm24rp4-T01": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2278,
+      "id": "dm29-s03",
+      "name": "邪眼皇アレクサンドルIII世",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47358/",
+      "reason": "手札・墓地の条件、他のナイト、同名の両面呪文・検索・シャッフル前後・無料実行は検証済み。公式の試算の妖精との山札保持位置の相互作用は、未対応dm25rp3-029を次バッチで追加して厳密再現する。",
+      "tests": "tests/standard2278-effects.test.mjs"
+    }
+  ],
+  "olderIncompleteVerificationPreserved": [
+    {
+      "name": "extra-related-2295",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=random choices|production worker",
+        "tests/redzone-effects.test.mjs"
+      ],
+      "code": -9,
+      "timedout": true,
+      "seconds": 570.058,
+      "log": "tmp/duema-target-10000/extra-related-2295.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "No23 deterministic AI all27 ready opponents exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
+    },
+    {
+      "name": "ai-projection-2295",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=random choices",
+        "tests/redzone-effects.test.mjs"
+      ],
+      "code": -9,
+      "timedout": true,
+      "seconds": 570.009,
+      "log": "tmp/duema-target-10000/ai-projection-2295.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "No23 random JSON/AI loop20 seeds*800actions exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
+    },
+    {
+      "name": "extra-related-2297",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/standard190-effects.test.mjs",
+        "tests/standard606-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 75.078,
+      "log": "tmp/duema-target-10000/extra-related-2297.log",
+      "logSha256": "f9b836eba1cb33cc38b1426c4ab91a6c302d9e318644327bc7ec942e102b0f41",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "Additional standard190 run inadvertently included full three forty-card CPU match group; own process group9527 was intentionally terminated with SIGTERM at75.078s, no assertion failure. Short effect cases rerun separately excluding this long group and passed. Do not rerun unchanged long group."
+    },
+    {
+      "phase": 2312,
+      "target": "tests/galaxy-effects.test.mjs No22 versus itself/tournament decks full simulation group",
+      "status": "中断・合否未確認",
+      "run": {
+        "name": "related-2312",
+        "command": [
+          "node",
+          "--test",
+          "--test-skip-pattern=CPU|forty|game|match|random choices|production worker",
+          "tests/standard408-effects.test.mjs",
+          "tests/standard577-effects.test.mjs",
+          "tests/standard1439-effects.test.mjs",
+          "tests/standard1939-effects.test.mjs",
+          "tests/standard1052-effects.test.mjs",
+          "tests/galaxy-effects.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 96.61,
+        "log": "tmp/duema-target-10000/related-2312-previous-1796134030335111000.log",
+        "originalLog": "tmp/duema-target-10000/related-2312.log"
+      },
+      "termination": {
+        "signal": "SIGTERM",
+        "processGroup": 29652,
+        "reason": "New broad related invocation accidentally included unchanged long No22 simulation; stopped own group only at96.61s, no preexisting process touched."
+      },
+      "resume": "Do not rerun this unchanged long group. Native individual galaxy entry-replacement and effect regressions passed in smaller exclusion-based partition; aggregate separately from unconfirmed No22 simulation."
+    }
+  ],
+  "incompleteVerification": []
+}

@@ -1,0 +1,151 @@
+{
+  "phase": 2481,
+  "baseline": "ce84af7eee150d0c9614117fd65bea81d1c17268",
+  "checkedAt": "2026-12-03T02:08:08.728Z",
+  "baseCount": 11457,
+  "target": 11849,
+  "description": "Rarity Resistance complete bilateral battle/mana physical-card return with actual selected printing rarity, reuse native physicalCardSweep/manaReturns transaction.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=31",
+    "https://dm.takaratomy.co.jp/rule/qa/40397/"
+  ],
+  "cards": [
+    {
+      "id": "dmx22b-136",
+      "name": "レアリティ・レジスタンス",
+      "canonicalId": "dmx22b-136",
+      "printId": "dmx22b-136",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx22b-136",
+      "faces": [
+        {
+          "name": "レアリティ・レジスタンス",
+          "typeText": "呪文",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "バトルゾーンとマナゾーンにあるベリーレアとスーパーレアのカードをすべて、持ち主の手札に戻す。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "RarityReturn2481"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx22b-136.jpg",
+      "imageSha256": "6c7c009570193be68cf242e934f9a707794533a23097c691d679b7c0c9cee9f2",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx22b-136-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "f849da35133f562ebb1da4808c01b1de5a1a0069f73f1eafadcf16fa3545b1e1",
+        "allSearchIds": [
+          "dmx22b-136"
+        ],
+        "allExactPrints": [
+          "dmx22b-136"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T02:08:08.728Z",
+        "sha256": "d660192c0260e42a8534f6de05ddc0766e1bf159d77b612ab505dcfd4ffc3f5b",
+        "facesMatched": true,
+        "imageSha256": "6c7c009570193be68cf242e934f9a707794533a23097c691d679b7c0c9cee9f2"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+      "rule": "208.1a",
+      "checkedAt": "2026-12-03T02:21:31.788Z",
+      "sha256": "5e48112937d947d3302603361920c18969c4a276b6d9701a0c41d294804d79b3",
+      "ruling": "Rarity symbols and other printed cosmetic information can be referenced by card effects. The selected physical printing determines its rarity; physical card IDs/artId remain separate from copied battle characteristics.",
+      "reproduced": true,
+      "reproductionKind": "general-rule-and-physical-print-evidence",
+      "tests": "tests/standard2481-effects.test.mjs",
+      "scope": "Actual alternate print membership, physical copy identity, face-down/sealed exclusions, no live network access in battle. Does not claim a global rules-version update."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40397/",
+      "sha256": "3c401f32ea7211e55ac3fa52fe7b47d791ae9d8da703d3c08599df164fb143e6",
+      "checkedAt": "2026-12-03T02:25:48.530Z",
+      "ruling": "よくある質問 Q自分のリンク状態の《極限究極神アク》《極限超絶神ゼン》がバトルゾーンにいる状況で、相手が《テック団の波壊Go！》を唱えて、「バトルゾーンにある相手のコスト５以下のカードをすべて、持ち主の手札に戻す。」を選択し、効果を解決した場合、どうなりますか？ A結果的に、自分は《極限究極神アク》《極限超絶神ゼン》のうち、好きな方を手札に戻します。 リンク状態の《極限究極神アク》《極限超絶神ゼン》はコスト８のクリーチャーですが、カードとして参照される場合にはどちらもコスト４のカードであるため《テック団の波壊Go！》の効果で両方が同時に手札に戻ろうとします。その際、状況起因処理によって自分は《極限究極神アク》《極限超絶神ゼン》のうち1枚を選び、手札に戻します。 （総合ルール 803.7） ",
+      "reproduced": true,
+      "tests": "tests/standard2481-effects.test.mjs",
+      "scope": "Literal TechGo and Extreme Aku/Zen both seats and both owner choices; apply same all-card simultaneous return rule to rarity-based return. Mixed eligible/ineligible printing components keep explicit card filtering."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmex08-308",
+      "name": "スパイク・スピーゲル",
+      "reason": "Official SR physical printing data now acquired. Full registration still requires self-only all-zone shuffle separate from Forever whole-grave shuffle and non-own-hand entry draw/battle-only bonus; not partially counted."
+    },
+    {
+      "id": "dmex03-023",
+      "name": "松本大大大先生",
+      "reason": "Correct dedicated illustrator275 printing data acquired. Full support requires physical execution UID/artId in all paid summon paths and optional stacked reduction with min1; no canonical-name or mandatory generic approximation."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmex08-308",
+      "dmex03-023",
+      "dm22rp2-007"
+    ],
+    "rulingScope": "Official actual printing SR/VR membership used with validated existing artId or old-save cardId fallback. All both-player physical cards in battle (including evolution sources, linked components, gear/fields) and mana, face-down/sealed exclusions, no targeting selection, actual ownership, snapshot protection/replacements, no destruction, native simultaneous move and triggers, pure mana-only case, restore/communication and unchanged original IDs/schema.",
+    "focusedRun": "focused-2481-verified",
+    "resolvedAttempts": "Initial SR search mapping treated case-sensitive IDs as different and missed an unindexed foil SR. Corrected using full unfiltered24135-print index, normalized lookup only, and four directly reviewed official unlisted editions. Initial fixtures used a nonevolution top while expecting reconstruction and attempted an EXLife action after mandatory replacement had already completed. Corrected to actual Beastfolk evolution and observed native mandatory EXLife completion. No weakened expected rarity. Added linked-God scope checks exposed wrong all-return expectation; official QA40397 requires owner choice of one card. Added narrow global-card-return mode and applied it to actual TechGo, whose unchanged pre-fix branch reproduced4 failures; new tests choose either side at both seats. No change to explicit multi-card selection movement.",
+    "physicalMetadata": {
+      "standardAndSelectedPrintingRows": 14637,
+      "allOfficialIndexPrints": 24135,
+      "allIndexPages": 483,
+      "filteredSR": 3443,
+      "runtimeSRIncludingUnlisted": 3444,
+      "filteredVR": 2208,
+      "unlistedDirectEditions": 4,
+      "caseNormalizedLookupOnly": true,
+      "savedIDsPreserved": true,
+      "coverageCheck": "tools/check-physical-print-metadata2481.mjs"
+    }
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-03T02:08:08.728Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmx22b-136": 0
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "registeredCardVerificationResolved": [
+    {
+      "id": "dmr23-024",
+      "name": "テック団の波壊Go！",
+      "phase": 2174,
+      "resolvedInPhase": 2481,
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40397/",
+      "status": "verified",
+      "tests": "tests/standard2481-effects.test.mjs",
+      "before": "qa40397-2481-before-fix:4/4 fail, direct current-tree execution of unchanged legacy all-card return branch",
+      "after": "Owner chooses one departing linked God and other remains; both seats/both choices. Original definition/IDs unchanged."
+    }
+  ],
+  "incompleteVerification": []
+}

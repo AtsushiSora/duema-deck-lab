@@ -1,0 +1,124 @@
+{
+  "phase": 2477,
+  "baseline": "3ed7849c873c93a843e6ecaf8e4f70e59947956c",
+  "checkedAt": "2026-12-03T00:50:01.969Z",
+  "baseCount": 11452,
+  "target": 11849,
+  "description": "Complete King Romanov with native simultaneous each-player keep-one owner-mana movement and force attack. First shield GROUP history predates watcher entry; defender chooses shield before controller decides to break. No save schema or multiplayer changes.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/44402/",
+    "https://dm.takaratomy.co.jp/rule/qa/44403/"
+  ],
+  "cards": [
+    {
+      "id": "dm23bd5-001",
+      "name": "煉獄大帝 キング・ロマノフ",
+      "canonicalId": "dm23bd5-001",
+      "printId": "dm23bd5-001",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23bd5-001",
+      "faces": [
+        {
+          "name": "煉獄大帝 キング・ロマノフ",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/闇/自然",
+          "civilizations": [
+            "光",
+            "闇",
+            "自然"
+          ],
+          "cost": 10,
+          "costText": "10",
+          "abilityText": "EXライフ\nブロッカー\nT・ブレイカー\nこのクリーチャーが出た時、各プレイヤーは自身のクリーチャーを１体選び、残りの自身のクリーチャーをすべて持ち主のマナゾーンに置く。\n各ターン、はじめて自分のシールドがシールドゾーンを離れた時、各相手は、それぞれ自身のシールドを１つ選ぶ。これにより選ばれたシールドをすべてブレイクしてもよい。\n相手のクリーチャーは可能なら攻撃する。",
+          "race": "ディスペクター/ドラゴン・ゾンビ/ダークロード/ナイト",
+          "powerText": "14000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "exLife": true,
+        "blocker": true,
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "EachPlayer459",
+            "origin": "battle",
+            "to": "mana",
+            "keep": true,
+            "toOwnerMana": true
+          }
+        ],
+        "g224ForceAttack": {
+          "owner": "opponent"
+        },
+        "g2477King": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23bd5-001.jpg",
+      "imageSha256": "67f85ec8482d99739825db68b35ccac8a857b6dce282092b89d8e3740c42c909",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23bd5-001-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "b97c19d6ec2e64e0581b0a6df0cfa8c41df0ad06fb5b416a53327604925e15d5",
+        "allSearchIds": [
+          "dm23bd5-001"
+        ],
+        "allExactPrints": [
+          "dm23bd5-001"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T00:50:01.969Z",
+        "sha256": "7a474d241a9dd7db85b0bacb0333e2d61fe38609a51bdc65c4862d144892f5f2",
+        "facesMatched": true,
+        "imageSha256": "67f85ec8482d99739825db68b35ccac8a857b6dce282092b89d8e3740c42c909"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44402/",
+      "sha256": "4209cb6c0d96acf1ab3cbf7069a6f28c3369156eacee1552b95c71a8f61b34ae",
+      "checkedAt": "2026-12-03T00:50:01.969Z",
+      "reproduced": true,
+      "tests": "tests/standard2477-effects.test.mjs",
+      "ruling": " Qターン順：自分→相手A→相手B→相手C ４人で対戦している時、《煉獄大帝 キング・ロマノフ》の「各ターン、はじめて自分のシールドがシールドゾーンを離れた時」の能力はどのように処理しますか？ Aターン・プレイヤーにターン順が近いプレイヤーからターン順に、相手は自身のシールドを１つ選びます。例えば、相手Bのターン中なら、相手B、C、Aの順番で自身のシールドを選びます。 すべての相手がシールドを選んだ後、自分は選ばれたシールドをブレイクするかどうか決めます。ブレイクする場合はそれらのシールドをすべて同時にブレイクします。 この時、相手が「S・トリガー」を使う場合、ターン・プレイヤーにターン順が近いプレイヤーからターン順に「Ｓ・トリガー」の使用の宣言をします。すべての相手が宣言を終えたら、ターン順にその効果を解決していきます。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44403/",
+      "sha256": "9ad6f00eb809d7266bf04ffdf6d388b2d6b2a834fb3e7c6e9a1442124c93a959",
+      "checkedAt": "2026-12-03T00:52:05.990Z",
+      "ruling": "ターン順：自分→相手A→相手B→相手C４人で対戦している時、《煉獄大帝 キング・ロマノフ》の「出た時」の能力はどのように処理しますか？ | デュエル・マスターズ ロゴ：タカラトミー 検索 閉じる キーワード検索 検索 商品名やジャンル名などのキーワードを入力してください English Japanase 公式ショッピング サイト メニュー おもちゃをさがす ブランドからさがす ジャンルからさがす 「好き」をさがす トップページ 商品情報 商品情報 商品情報トップ 閉じる ブランドからさがす トミカ リカちゃん プラレール トランスフォーマー デュエルマスターズ ディズニー アニア ポケットモンスター その他の ブランドを 見る ジャンルからさがす くるま でんしゃ 人形 知育玩具・教育玩具 ロボット カードゲーム ゲーム ぬいぐるみ フィギュア・アクションフィギュア おしゃれ 「好き」をさがす 「好き」な項目を選んでおもちゃを発見しよう「好き」をさがす 対象年齢からさがす 50音順からさがす 商品リリース イベント・キャンペーン 会社情報 会社情報 会社情報トップ 閉じる トップメッセージ 会社概要 採用情報 公式ショッピングサイト・店舗紹介 共遊玩具 採用情報 投資家情報 サステナビリティ お客様相談室 お客様相談室 お客様相談室トップ 閉じる よくあるご質問 / お問い合わせ お客様へのお知らせ 取扱説明書 お客さまとのつながり 電池の正しい使い方 製品、部品の購入 修理のご案内 その他連絡先 取扱説明書をさがす よくあるご質問 キミのだいすき、みつかる タカラトミーモール公式ショッピングサイト FOLLOW US ! タカラトミー公式YouTube タカラトミー公式X タカラトミー公式Instagram タカラトミー公式Facebook タカラトミー公式LINE タカラトミー公式LinkedIn タカラトミー公式SNS一覧 デュエル・マスターズ メニュー はじめての方へ はじめての方へ はじめかた あそびかた もっとつよくなりたいキミへ イベント・大会 イベント・大会 イベント総合案内 デュエル・マスターズサポートアプリ 25周年ツアー 店頭特別大会 カジュアルイベント デュエパラ店舗 ＃デュエ募交流会 ファンフェスティバル ファンイベントサポート 競技イベント 全国大会 グランプリ 超CS チャンピオンシップ（CS） ガチデュエバトル DMPランキング 公式Discordサーバー イベントにご参加される方へ 商品情報 商品情報 商品情報 カードリスト ルール ルール 総合ルール よくある質問（Q&A） 殿堂レギュレーション デュエパーティー 罰則適用 認定ジャッジ試験 デュエル・マスターズからのお願い お問い合わせ アニメ・動画 アニメ・動画 アニメ デュエチューブリーグ デュエマ対戦動画 お家でデュエマ よみもの よみもの クリエイターズ・レター 大会記事（テキストカバレージ） マナ姉と学ぼう！ 謎解きページ デッキ開発部 リモートデュエマのススメ 20周年特設サイト アーカイブ 店舗の方へ 店舗の方へ 店舗の方へお願い 公認イベントを開催される方へ お問い合わせ 商品情報 カード検索カード検索 トップ よくある質問 よくある質問 （デュエパーティー） Qターン順：自分→相手A→相手B→相手C ４人で対戦している時、《煉獄大帝 キング・ロマノフ》の「出た時」の能力はどのように処理しますか？ Aターン・プレイヤーからターン順に自身のクリーチャーを１体選びます。全員がクリーチャーを選んだら、選ばれなかったクリーチャーをすべて同時に持ち主のマナゾーンに置きます。 ",
+      "reproduced": true,
+      "tests": "tests/standard2477-effects.test.mjs"
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmr11-s01",
+      "dmr12-028",
+      "dmr12-004"
+    ],
+    "rulingScope": "Both seats paid summon/EXLife/blocker/T3, simultaneous each-player kept creature selection with original ownership, forced attack constraints. First shield-group departure including prior loss before entering, partial bundled shield excluded, simultaneous departures, source suppression/absence and pending trigger persistence. Defender selects then controller optionally breaks fixed one shield with native trigger/replacement/last-known characteristics; encrypted restore and account choice service.",
+    "focusedRun": "focused-2477-verified",
+    "resolvedAttempts": "Initial47 cases21 PASS: production shieldLeft bridge omitted optional context and was fixed; other failures were fixture mistakes (under-card original owner omitted, wrong noAttack card, nonexistent SelfZone operation). Fixed47 had45 PASS with only wrong noAttack fixture. Expanded59 had57 PASS, wrong STrigger card was NaturalTrap rather than FaerieLife. Final59 PASS; related391 PASS, no runtime changes after these fixture corrections."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-03T00:50:01.969Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm23bd5-001": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

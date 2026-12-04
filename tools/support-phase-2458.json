@@ -1,0 +1,128 @@
+{
+  "phase": 2458,
+  "baseline": "b1aae604a673aa24479fde2652efdf7f40b1e903",
+  "checkedAt": "2026-12-02T19:14:33.044Z",
+  "baseCount": 11426,
+  "target": 11849,
+  "description": "Goldonov full entry discard-or-self-destruction and own grave spell Dark addition across native zone consumers.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/40777/"
+  ],
+  "cards": [
+    {
+      "id": "promoy7-014",
+      "name": "邪眼死龍ゴルドノフV世",
+      "canonicalId": "promoy7-014",
+      "printId": "promoy7-014",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy7-014",
+      "faces": [
+        {
+          "name": "邪眼死龍ゴルドノフV世",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "ブロッカーブロッカー（相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする）\nこのクリーチャーをバトルゾーンに出した時、自分の手札を１枚捨てる。そうしない場合、このクリーチャーを破壊する。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）\n自分の墓地にある呪文はすべて、文明に闇を追加する。",
+          "race": "ドラゴン・ゾンビ/ナイト",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "blocker": true,
+        "breaker": 2,
+        "g2458Goldonov": true,
+        "g34Tasks": [
+          {
+            "op": "Discard",
+            "owner": "self",
+            "n": 1,
+            "g1308DiscardElse": [
+              {
+                "op": "SelfDestroy"
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy7-014.jpg",
+      "imageSha256": "99c890414db0d448c6616b02acfad73bc027e8ab55189ea0daf38686460137c1",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy7-014-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "6aaee316ff19d77882a81d17d52210aa8f4379af22b591840aee1aa19192891c",
+        "allSearchIds": [
+          "promoy7-014"
+        ],
+        "allExactPrints": [
+          "promoy7-014"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T19:14:33.044Z",
+        "sha256": "5919f6a8bbb7143adac39509ebf838c40b6c2ab43c2df820e5dee14444b2e620",
+        "facesMatched": true,
+        "imageSha256": "99c890414db0d448c6616b02acfad73bc027e8ab55189ea0daf38686460137c1"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40777/",
+      "sha256": "42eb0be5d1b83611f26c334792106c213a7ce799e4130401ce338f13c33128d9",
+      "checkedAt": "2026-12-02T19:14:33.044Z",
+      "reproduced": true,
+      "tests": "tests/standard2458-effects.test.mjs",
+      "ruling": "よくある質問 Q相手の《聖鎧亜クイーン・アルカディアス》と、自分の《邪眼死龍ゴルドノフV世》と《》がバトルゾーンにいて、自分の墓地には《魔弾オープン・ブレイン》がある状況です。《》の「攻撃する時」の能力で、自分の墓地の《魔弾オープン・ブレイン》を唱えることはできますか？ Aはい、唱えられます。墓地にある《魔弾オープン・ブレイン》は《邪眼死龍ゴルドノフV世》の能力により闇文明が追加されていますので、水闇の多色呪文として扱われます。 ",
+      "questionFromOfficialHtmlTitle": "相手の《聖鎧亜クイーン・アルカディアス》と、自分の《邪眼死龍ゴルドノフV世》と《邪眼皇ロマノフ I 世》がバトルゾーンにいて、自分の墓地には《魔弾オープン・ブレイン》がある状況です。《邪眼皇ロマノフ I 世》の「攻撃する時」の能力で、自分の墓地の《魔弾オープン・ブレイン》を唱えることはできますか？",
+      "participants": [
+        "dm27-005",
+        "promoy7-014",
+        "dm28-s06",
+        "dm28-085"
+      ],
+      "evidence": "Both seats actual native Romano attack selects and casts OpenBrain under enemy Queen; full physical card returns to own deck and Knight Magic draws resolve. Separate twin spell face and account AES tests pass."
+    }
+  ],
+  "held": [
+    {
+      "id": "dm28-022",
+      "reason": "Optional untap must interrupt every native untap before continuation and destruction triggers."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm28-022",
+      "dmx15-002"
+    ],
+    "rulingScope": "Dark6/7000 DragonZombie/Knight, blocker and W2. Mandatory one-card self discard or self destruction when unavailable; native discard replacements/prohibitions preserved. Own grave spells and twinpact spell faces gain Dark while source active, not other zones/opponent/creatures; physical rules reads share origin characteristics across Execute, native Romano/Zadan, recovery/count/color checks and cast bans; timestamp order versus Joe Star and ignored/sealed/copied sources. Literal40777 actual Queen+Romano+OpenBrain, saved choices and account AES inventory.",
+    "additionalRuns": [
+      "extra-related-2458",
+      "color-order-related-2458"
+    ],
+    "resolvedAttempts": "Initial test fixtures corrected: native seal refresh needed an actual action, legacy N uses civ rather than civilizations, typed twin recovery uses g228Face rather than front-only color, foreign GraveSpell594 defaults to owner deck. Actual production issues fixed: Goldonov source must respect full ability ignoring including Momomugen; foreign grave casting reads original grave owner before execution; Joe ordering preserved during canCastSpell so later Gold Dark participates in Maxwell prohibition. Final47 focused tests pass.",
+    "existingNativeConsumers": "Physical card reads during synchronous rules evaluation and explicit zoneCard grave reads share one Dark-addition helper. Printed ID reads stay printed. Existing Romano, Six Execute, Zadan, arbitrary-owner GraveSpell594, twin recovery/count, canCastSpell Queen/Maxwell, copy and Joe timestamp paths exercised. Non-Dark source cannot escape actual Momomugen ignoring."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-02T19:14:33.044Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "promoy7-014": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

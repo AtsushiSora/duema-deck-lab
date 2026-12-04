@@ -1,0 +1,1233 @@
+{
+  "phase": 2159,
+  "baseline": "d55439e4dc320eea61aeb228c4477fb6aca0c7b7",
+  "checkedAt": "2026-11-30T11:51:20.916Z",
+  "baseCount": 10658,
+  "target": 10855,
+  "description": "Samurai grave gear and crossed Slayer, Oni Time modal spell, Kignasion temporary shield triggers",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/40221/"
+  ],
+  "cards": [
+    {
+      "id": "dmc64-002",
+      "name": "邪将グレイト・アシカガ",
+      "canonicalId": "dmc64-002",
+      "printId": "dmc64-002",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc64-002",
+      "faces": [
+        {
+          "name": "邪将グレイト・アシカガ",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の山札の上から３枚まで、墓地に置いてもよい。その後、自分の墓地からクロスギアを１枚バトルゾーンに出してもよい。\nこのクリーチャーにクロスギアがクロスされていなければ、このクリーチャーはクリーチャーを攻撃できない。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+          "race": "ダークロード/サムライ",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "noCreatureAttack": true,
+        "g260Self": {
+          "filter": {
+            "g436Crossed": true
+          },
+          "grants": {
+            "noCreatureAttack": false
+          }
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "modes": [
+              {
+                "label": "墓地に置かない",
+                "defs": [
+                  {
+                    "op": "Mill",
+                    "n": 0,
+                    "g1042Together": true
+                  },
+                  {
+                    "op": "Select",
+                    "origin": "grave",
+                    "n": 1,
+                    "deploy": true,
+                    "optional": true,
+                    "filter": {
+                      "g201Gear": true
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "山札の上から1枚を墓地に置く",
+                "condition": {
+                  "g334ZoneCount": {
+                    "zone": "deck",
+                    "min": 1
+                  }
+                },
+                "defs": [
+                  {
+                    "op": "Mill",
+                    "n": 1,
+                    "g1042Together": true
+                  },
+                  {
+                    "op": "Select",
+                    "origin": "grave",
+                    "n": 1,
+                    "deploy": true,
+                    "optional": true,
+                    "filter": {
+                      "g201Gear": true
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "山札の上から2枚を墓地に置く",
+                "condition": {
+                  "g334ZoneCount": {
+                    "zone": "deck",
+                    "min": 2
+                  }
+                },
+                "defs": [
+                  {
+                    "op": "Mill",
+                    "n": 2,
+                    "g1042Together": true
+                  },
+                  {
+                    "op": "Select",
+                    "origin": "grave",
+                    "n": 1,
+                    "deploy": true,
+                    "optional": true,
+                    "filter": {
+                      "g201Gear": true
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "山札の上から3枚を墓地に置く",
+                "condition": {
+                  "g334ZoneCount": {
+                    "zone": "deck",
+                    "min": 3
+                  }
+                },
+                "defs": [
+                  {
+                    "op": "Mill",
+                    "n": 3,
+                    "g1042Together": true
+                  },
+                  {
+                    "op": "Select",
+                    "origin": "grave",
+                    "n": 1,
+                    "deploy": true,
+                    "optional": true,
+                    "filter": {
+                      "g201Gear": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmc64-002.jpg",
+      "imageSha256": "3e7c0f0e1cb50f372047ff60e815caa5e4a5038156390012f1c0594f5552a5cd",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmc64-002-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "bfa5e0590d1d3d413c8660b3b65b05113070e7356f8ba7ceb30040afa75eaa60",
+        "allSearchIds": [
+          "dmc64-002"
+        ],
+        "allExactPrints": [
+          "dmc64-002"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T11:51:20.916Z",
+        "sha256": "882b42a81d9df716784fa1b148d84d5194366bc1e2b52aff3df0a8e4133eab88",
+        "facesMatched": true,
+        "imageSha256": "3e7c0f0e1cb50f372047ff60e815caa5e4a5038156390012f1c0594f5552a5cd"
+      }
+    },
+    {
+      "id": "dm31-027",
+      "name": "邪戦将ヒゲマロ",
+      "canonicalId": "dm31-027",
+      "printId": "dm31-027",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm31-027",
+      "faces": [
+        {
+          "name": "邪戦将ヒゲマロ",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "侍流ジェネレート(このクリーチャーをバトルゾーンに出した時、自分の手札にあるクロスギアを１枚、コストを支払わずにジェネレートしてもよい)\nクロスギアをクロスしている自分のクリーチャーはすべて「スレイヤー」を得る。(「スレイヤー」を得たクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する)",
+          "race": "サムライ/ダークロード",
+          "powerText": "3000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "samuraiGenerate": true,
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true,
+              "g436Crossed": true
+            },
+            "grants": {
+              "slayer": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm31-027.jpg",
+      "imageSha256": "4bc7ff24581cc10015ceeb22e47a4c7c9785617849e51c039fbf07ce19557f19",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm31-027-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "9c39081352322a66452e27f6c01bf676194316c5e0e7426c633b415ce2b7d462",
+        "allSearchIds": [
+          "dm31-027"
+        ],
+        "allExactPrints": [
+          "dm31-027"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T11:51:20.916Z",
+        "sha256": "d31d0565bfaa79ee6115481dab3739f36b4fec8a44eff526b55b80eb38588557",
+        "facesMatched": true,
+        "imageSha256": "4bc7ff24581cc10015ceeb22e47a4c7c9785617849e51c039fbf07ce19557f19"
+      }
+    },
+    {
+      "id": "dmsd15-010",
+      "name": "襲来、鬼札王国！",
+      "canonicalId": "dmsd15-010",
+      "printId": "dmsd15-010",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmsd15-010",
+      "faces": [
+        {
+          "name": "襲来、鬼札王国！",
+          "typeText": "呪文",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。\n▶相手のコスト８以下のクリーチャーを１体破壊する。\n▶コスト８以下のクリーチャーを１体、自分の墓地からバトルゾーンに出す。\n鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、１つのかわりに両方選んでもよい。",
+          "race": "鬼札王国",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "modes": [
+              {
+                "label": "コスト8以下を1体破壊する",
+                "defs": [
+                  {
+                    "op": "Target",
+                    "to": "grave",
+                    "filter": {
+                      "max": 8
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "墓地からコスト8以下を1体出す",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "origin": "grave",
+                    "n": 1,
+                    "deploy": true,
+                    "filter": {
+                      "creature": true,
+                      "max": 8
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "両方を選ぶ",
+                "condition": {
+                  "g334ZoneCount": {
+                    "zone": "shields",
+                    "sumBoth": true,
+                    "max": 6
+                  }
+                },
+                "defs": [
+                  {
+                    "op": "Target",
+                    "to": "grave",
+                    "filter": {
+                      "max": 8
+                    }
+                  },
+                  {
+                    "op": "Select",
+                    "origin": "grave",
+                    "n": 1,
+                    "deploy": true,
+                    "filter": {
+                      "creature": true,
+                      "max": 8
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmsd15-010.jpg",
+      "imageSha256": "63b71af4e1141aa0b542f0fbab983e7f99a19c6f36311c735f036b47e3994c63",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmsd15-010-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "838038ce73857edb0f9ec12f747bc025b30264de50784cdd7c16325bda5e2327",
+        "allSearchIds": [
+          "promoy19-072",
+          "dmrp21-SP4",
+          "dmrp13-027",
+          "dm22ex2-028",
+          "dmart01-004",
+          "dmsd15-010"
+        ],
+        "allExactPrints": [
+          "dmsd15-010",
+          "promoy19-072",
+          "dmrp21-SP4",
+          "dmrp13-027",
+          "dm22ex2-028",
+          "dmart01-004"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T11:51:20.916Z",
+        "sha256": "83e1b08605e009e343f8fe5b0e672c374713547e163f30281cffd3f862c79b8c",
+        "facesMatched": true,
+        "imageSha256": "63b71af4e1141aa0b542f0fbab983e7f99a19c6f36311c735f036b47e3994c63"
+      }
+    },
+    {
+      "id": "dmr12-021",
+      "name": "純白の翼 キグナシオン",
+      "canonicalId": "dmr12-021",
+      "printId": "dmr12-021",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr12-021",
+      "faces": [
+        {
+          "name": "純白の翼 キグナシオン",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 2,
+          "costText": "2",
+          "abilityText": "ブロッカー ブロッカー（相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする）\nこのクリーチャーは、相手プレイヤーを攻撃できない。\n相手のターン中に、このクリーチャーが破壊された時、そのターン自分が手札に加えるシールドカードはすべて「S・トリガー」を得る。",
+          "race": "ジャスティス・ウイング",
+          "powerText": "2000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "noPlayerAttack": true,
+        "g172Death": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g1114OpponentTurn": true
+            },
+            "defs": [
+              {
+                "op": "AllShieldsTrigger2008",
+                "g2159UntilEnd": true,
+                "g2159CreatureEffect": true
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr12-021.jpg",
+      "imageSha256": "772f486182303a4d51560cb87091e6b3a69934a3f4315dd89924ae4bc3cfa78a",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr12-021-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "72455fc3c33384590b43b1cbf8f4f1c4cb9c8f68052376624a79c7e90bef0d71",
+        "allSearchIds": [
+          "dmr12-021",
+          "dmr12-021M",
+          "dmx18-024"
+        ],
+        "allExactPrints": [
+          "dmr12-021",
+          "dmr12-021M",
+          "dmx18-024"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T11:51:20.916Z",
+        "sha256": "7d7f7544e96889e5d83c8cfa624948a44ca1865afd183482e579cbc5c03a38bb",
+        "facesMatched": true,
+        "imageSha256": "772f486182303a4d51560cb87091e6b3a69934a3f4315dd89924ae4bc3cfa78a"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "promoy19-072",
+      "name": "襲来、鬼札王国！",
+      "canonicalId": "dmsd15-010",
+      "printId": "promoy19-072",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy19-072",
+      "faces": [
+        {
+          "name": "襲来、鬼札王国！",
+          "typeText": "呪文",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。\n▶︎相手のコスト８以下のクリーチャーを１体破壊する。\n▶︎コスト８以下のクリーチャーを１体、自分の墓地からバトルゾーンに出す。\n鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、１つのかわりに両方選んでもよい。",
+          "race": "鬼札王国",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "modes": [
+              {
+                "label": "コスト8以下を1体破壊する",
+                "defs": [
+                  {
+                    "op": "Target",
+                    "to": "grave",
+                    "filter": {
+                      "max": 8
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "墓地からコスト8以下を1体出す",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "origin": "grave",
+                    "n": 1,
+                    "deploy": true,
+                    "filter": {
+                      "creature": true,
+                      "max": 8
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "両方を選ぶ",
+                "condition": {
+                  "g334ZoneCount": {
+                    "zone": "shields",
+                    "sumBoth": true,
+                    "max": 6
+                  }
+                },
+                "defs": [
+                  {
+                    "op": "Target",
+                    "to": "grave",
+                    "filter": {
+                      "max": 8
+                    }
+                  },
+                  {
+                    "op": "Select",
+                    "origin": "grave",
+                    "n": 1,
+                    "deploy": true,
+                    "filter": {
+                      "creature": true,
+                      "max": 8
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy19-072.jpg",
+      "imageSha256": "0e40fd9e902df5a1317da72e5960fe3aba61f7fd1547673a6055c3bc9030461e",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy19-072-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "838038ce73857edb0f9ec12f747bc025b30264de50784cdd7c16325bda5e2327",
+        "allSearchIds": [
+          "promoy19-072",
+          "dmrp21-SP4",
+          "dmrp13-027",
+          "dm22ex2-028",
+          "dmart01-004",
+          "dmsd15-010"
+        ],
+        "allExactPrints": [
+          "dmsd15-010",
+          "promoy19-072",
+          "dmrp21-SP4",
+          "dmrp13-027",
+          "dm22ex2-028",
+          "dmart01-004"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T11:51:20.916Z",
+        "sha256": "0d04c41a5db4cce6188ce020b694d8619ac35e753bec68d4be9cf366134dfde4",
+        "facesMatched": true,
+        "imageSha256": "0e40fd9e902df5a1317da72e5960fe3aba61f7fd1547673a6055c3bc9030461e"
+      }
+    },
+    {
+      "id": "dmrp21-SP4",
+      "name": "襲来、鬼札王国！",
+      "canonicalId": "dmsd15-010",
+      "printId": "dmrp21-SP4",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-SP4",
+      "faces": [
+        {
+          "name": "襲来、鬼札王国！",
+          "typeText": "呪文",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。\n▶︎相手のコスト８以下のクリーチャーを１体破壊する。\n▶︎コスト８以下のクリーチャーを１体、自分の墓地から出す。\n鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、１つのかわりに両方選んでもよい。",
+          "race": "鬼札王国",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "modes": [
+              {
+                "label": "コスト8以下を1体破壊する",
+                "defs": [
+                  {
+                    "op": "Target",
+                    "to": "grave",
+                    "filter": {
+                      "max": 8
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "墓地からコスト8以下を1体出す",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "origin": "grave",
+                    "n": 1,
+                    "deploy": true,
+                    "filter": {
+                      "creature": true,
+                      "max": 8
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "両方を選ぶ",
+                "condition": {
+                  "g334ZoneCount": {
+                    "zone": "shields",
+                    "sumBoth": true,
+                    "max": 6
+                  }
+                },
+                "defs": [
+                  {
+                    "op": "Target",
+                    "to": "grave",
+                    "filter": {
+                      "max": 8
+                    }
+                  },
+                  {
+                    "op": "Select",
+                    "origin": "grave",
+                    "n": 1,
+                    "deploy": true,
+                    "filter": {
+                      "creature": true,
+                      "max": 8
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp21-SP4.jpg",
+      "imageSha256": "a2c0164d9e6d2fabc0e134dc70de7127d4943dd7c39250ed3768853bac3f4b09",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp21-SP4-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "838038ce73857edb0f9ec12f747bc025b30264de50784cdd7c16325bda5e2327",
+        "allSearchIds": [
+          "promoy19-072",
+          "dmrp21-SP4",
+          "dmrp13-027",
+          "dm22ex2-028",
+          "dmart01-004",
+          "dmsd15-010"
+        ],
+        "allExactPrints": [
+          "dmsd15-010",
+          "promoy19-072",
+          "dmrp21-SP4",
+          "dmrp13-027",
+          "dm22ex2-028",
+          "dmart01-004"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T11:51:20.916Z",
+        "sha256": "c0cdbdf199caa5a47f0f19cc6f2c19be76f56218c351b23299582074ad5e0c33",
+        "facesMatched": true,
+        "imageSha256": "a2c0164d9e6d2fabc0e134dc70de7127d4943dd7c39250ed3768853bac3f4b09"
+      }
+    },
+    {
+      "id": "dmrp13-027",
+      "name": "襲来、鬼札王国！",
+      "canonicalId": "dmsd15-010",
+      "printId": "dmrp13-027",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp13-027",
+      "faces": [
+        {
+          "name": "襲来、鬼札王国！",
+          "typeText": "呪文",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。\n▶︎相手のコスト８以下のクリーチャーを１体破壊する。\n▶︎コスト８以下のクリーチャーを１体、自分の墓地からバトルゾーンに出す。\n鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、１つのかわりに両方選んでもよい。",
+          "race": "鬼札王国",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "modes": [
+              {
+                "label": "コスト8以下を1体破壊する",
+                "defs": [
+                  {
+                    "op": "Target",
+                    "to": "grave",
+                    "filter": {
+                      "max": 8
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "墓地からコスト8以下を1体出す",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "origin": "grave",
+                    "n": 1,
+                    "deploy": true,
+                    "filter": {
+                      "creature": true,
+                      "max": 8
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "両方を選ぶ",
+                "condition": {
+                  "g334ZoneCount": {
+                    "zone": "shields",
+                    "sumBoth": true,
+                    "max": 6
+                  }
+                },
+                "defs": [
+                  {
+                    "op": "Target",
+                    "to": "grave",
+                    "filter": {
+                      "max": 8
+                    }
+                  },
+                  {
+                    "op": "Select",
+                    "origin": "grave",
+                    "n": 1,
+                    "deploy": true,
+                    "filter": {
+                      "creature": true,
+                      "max": 8
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp13-027.jpg",
+      "imageSha256": "55713f698e24fdbec4ec00daf223f59b7b831104c02e5f0943c97c12a2818f7e",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp13-027-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "838038ce73857edb0f9ec12f747bc025b30264de50784cdd7c16325bda5e2327",
+        "allSearchIds": [
+          "promoy19-072",
+          "dmrp21-SP4",
+          "dmrp13-027",
+          "dm22ex2-028",
+          "dmart01-004",
+          "dmsd15-010"
+        ],
+        "allExactPrints": [
+          "dmsd15-010",
+          "promoy19-072",
+          "dmrp21-SP4",
+          "dmrp13-027",
+          "dm22ex2-028",
+          "dmart01-004"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T11:51:20.916Z",
+        "sha256": "33a95e59b48af320345e4a9d18b6899f88222087cc92588f54e4449daa01448b",
+        "facesMatched": true,
+        "imageSha256": "55713f698e24fdbec4ec00daf223f59b7b831104c02e5f0943c97c12a2818f7e"
+      }
+    },
+    {
+      "id": "dm22ex2-028",
+      "name": "襲来、鬼札王国！",
+      "canonicalId": "dmsd15-010",
+      "printId": "dm22ex2-028",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex2-028",
+      "faces": [
+        {
+          "name": "襲来、鬼札王国！",
+          "typeText": "呪文",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次のうちいずれか１つを選ぶ。\n▶︎相手のコスト８以下のクリーチャーを１体破壊する。\n▶︎コスト８以下のクリーチャーを１体、自分の墓地から出す。\n鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、１つのかわりに両方選んでもよい。",
+          "race": "鬼札王国",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "modes": [
+              {
+                "label": "コスト8以下を1体破壊する",
+                "defs": [
+                  {
+                    "op": "Target",
+                    "to": "grave",
+                    "filter": {
+                      "max": 8
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "墓地からコスト8以下を1体出す",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "origin": "grave",
+                    "n": 1,
+                    "deploy": true,
+                    "filter": {
+                      "creature": true,
+                      "max": 8
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "両方を選ぶ",
+                "condition": {
+                  "g334ZoneCount": {
+                    "zone": "shields",
+                    "sumBoth": true,
+                    "max": 6
+                  }
+                },
+                "defs": [
+                  {
+                    "op": "Target",
+                    "to": "grave",
+                    "filter": {
+                      "max": 8
+                    }
+                  },
+                  {
+                    "op": "Select",
+                    "origin": "grave",
+                    "n": 1,
+                    "deploy": true,
+                    "filter": {
+                      "creature": true,
+                      "max": 8
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm22ex2-028.jpg",
+      "imageSha256": "3158c4808068a0090e8a22e1922369dd098b337e5a623dc87d79f386f4e2cb11",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm22ex2-028-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "838038ce73857edb0f9ec12f747bc025b30264de50784cdd7c16325bda5e2327",
+        "allSearchIds": [
+          "promoy19-072",
+          "dmrp21-SP4",
+          "dmrp13-027",
+          "dm22ex2-028",
+          "dmart01-004",
+          "dmsd15-010"
+        ],
+        "allExactPrints": [
+          "dmsd15-010",
+          "promoy19-072",
+          "dmrp21-SP4",
+          "dmrp13-027",
+          "dm22ex2-028",
+          "dmart01-004"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T11:51:20.916Z",
+        "sha256": "23d7dbb9833a3b6ce1c2f2fcc0b0bf00e187b0ff161510b590be3bd0902c1d85",
+        "facesMatched": true,
+        "imageSha256": "3158c4808068a0090e8a22e1922369dd098b337e5a623dc87d79f386f4e2cb11"
+      }
+    },
+    {
+      "id": "dmart01-004",
+      "name": "襲来、鬼札王国！",
+      "canonicalId": "dmsd15-010",
+      "printId": "dmart01-004",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmart01-004",
+      "faces": [
+        {
+          "name": "襲来、鬼札王国！",
+          "typeText": "呪文",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "S・トリガー S・トリガー\n次のうちいずれか１つを選ぶ。\n▶︎相手のコスト８以下のクリーチャーを１体破壊する。\n▶︎コスト８以下のクリーチャーを１体、自分の墓地から出す。\n鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、１つのかわりに両方選んでもよい。",
+          "race": "鬼札王国",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "modes": [
+              {
+                "label": "コスト8以下を1体破壊する",
+                "defs": [
+                  {
+                    "op": "Target",
+                    "to": "grave",
+                    "filter": {
+                      "max": 8
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "墓地からコスト8以下を1体出す",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "origin": "grave",
+                    "n": 1,
+                    "deploy": true,
+                    "filter": {
+                      "creature": true,
+                      "max": 8
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "両方を選ぶ",
+                "condition": {
+                  "g334ZoneCount": {
+                    "zone": "shields",
+                    "sumBoth": true,
+                    "max": 6
+                  }
+                },
+                "defs": [
+                  {
+                    "op": "Target",
+                    "to": "grave",
+                    "filter": {
+                      "max": 8
+                    }
+                  },
+                  {
+                    "op": "Select",
+                    "origin": "grave",
+                    "n": 1,
+                    "deploy": true,
+                    "filter": {
+                      "creature": true,
+                      "max": 8
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmart01-004.jpg",
+      "imageSha256": "ee30c2d55b15a778b35d0f311f333c55e0b3dc6690490e48a68e292635f5d77a",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmart01-004-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "838038ce73857edb0f9ec12f747bc025b30264de50784cdd7c16325bda5e2327",
+        "allSearchIds": [
+          "promoy19-072",
+          "dmrp21-SP4",
+          "dmrp13-027",
+          "dm22ex2-028",
+          "dmart01-004",
+          "dmsd15-010"
+        ],
+        "allExactPrints": [
+          "dmsd15-010",
+          "promoy19-072",
+          "dmrp21-SP4",
+          "dmrp13-027",
+          "dm22ex2-028",
+          "dmart01-004"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T11:51:20.916Z",
+        "sha256": "94547f87b925ab5b072456a99386aa7353e5a648ecd77902db2e09287ac44532",
+        "facesMatched": true,
+        "imageSha256": "ee30c2d55b15a778b35d0f311f333c55e0b3dc6690490e48a68e292635f5d77a"
+      }
+    },
+    {
+      "id": "dmr12-021M",
+      "name": "純白の翼 キグナシオン",
+      "canonicalId": "dmr12-021",
+      "printId": "dmr12-021M",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr12-021M",
+      "faces": [
+        {
+          "name": "純白の翼 キグナシオン",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 2,
+          "costText": "2",
+          "abilityText": "ブロッカー ブロッカー（相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする）\nこのクリーチャーは、相手プレイヤーを攻撃できない。\n相手のターン中に、このクリーチャーが破壊された時、そのターン自分が手札に加えるシールドカードはすべて「S・トリガー」を得る。",
+          "race": "ジャスティス・ウイング",
+          "powerText": "2000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "noPlayerAttack": true,
+        "g172Death": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g1114OpponentTurn": true
+            },
+            "defs": [
+              {
+                "op": "AllShieldsTrigger2008",
+                "g2159UntilEnd": true,
+                "g2159CreatureEffect": true
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr12-021M.jpg",
+      "imageSha256": "777ca694cd1e6660ae22836c9fca12542339a89b39f36a1452a69aae757c8dc1",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr12-021M-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "72455fc3c33384590b43b1cbf8f4f1c4cb9c8f68052376624a79c7e90bef0d71",
+        "allSearchIds": [
+          "dmr12-021",
+          "dmr12-021M",
+          "dmx18-024"
+        ],
+        "allExactPrints": [
+          "dmr12-021",
+          "dmr12-021M",
+          "dmx18-024"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T11:51:20.916Z",
+        "sha256": "d44a97950f95ffcd28963a13cded62516773d8551bc2fb804c50d76303f37e05",
+        "facesMatched": true,
+        "imageSha256": "777ca694cd1e6660ae22836c9fca12542339a89b39f36a1452a69aae757c8dc1"
+      }
+    },
+    {
+      "id": "dmx18-024",
+      "name": "純白の翼 キグナシオン",
+      "canonicalId": "dmr12-021",
+      "printId": "dmx18-024",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx18-024",
+      "faces": [
+        {
+          "name": "純白の翼 キグナシオン",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 2,
+          "costText": "2",
+          "abilityText": "ブロッカー ブロッカー（相手クリーチャーが攻撃する時、このクリーチャーをタップして、その攻撃を阻止してもよい。その後、その相手クリーチャーとバトルする）\nこのクリーチャーは、相手プレイヤーを攻撃できない。\n相手のターン中に、このクリーチャーが破壊された時、そのターン自分が手札に加えるシールドカードはすべて「S・トリガー」を得る。",
+          "race": "ジャスティス・ウイング",
+          "powerText": "2000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "noPlayerAttack": true,
+        "g172Death": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g1114OpponentTurn": true
+            },
+            "defs": [
+              {
+                "op": "AllShieldsTrigger2008",
+                "g2159UntilEnd": true,
+                "g2159CreatureEffect": true
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx18-024.jpg",
+      "imageSha256": "16777431a5b4aef4a3bf05cd23ae80136269760cbdb37b162ef93e5b50803577",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx18-024-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "72455fc3c33384590b43b1cbf8f4f1c4cb9c8f68052376624a79c7e90bef0d71",
+        "allSearchIds": [
+          "dmr12-021",
+          "dmr12-021M",
+          "dmx18-024"
+        ],
+        "allExactPrints": [
+          "dmr12-021",
+          "dmr12-021M",
+          "dmx18-024"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T11:51:20.916Z",
+        "sha256": "e2463a82a65d2870ccbf69c6d32fa2f0c4037da1351c0d5548b2103c84042cb3",
+        "facesMatched": true,
+        "imageSha256": "16777431a5b4aef4a3bf05cd23ae80136269760cbdb37b162ef93e5b50803577"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40221/",
+      "sha256": "304725b6cd0b5ef73362c787f7310114fe769017def1dc9f1e8bfb39d623e042",
+      "checkedAt": "2026-11-30T11:51:20.916Z",
+      "reproduced": true,
+      "tests": "tests/standard2159-effects.test.mjs",
+      "ruling": "よくある質問 Q自分は《襲来、鬼札王国！》を唱え、「コスト８以下のクリーチャーを１体、自分の墓地からバトルゾーンに出す。」を選択し、効果で墓地から《戦霊混成 ウルボランス》をバトルゾーンに出しました。その後、自分のクリーチャーを召喚してバトルゾーンに出した場合、「各ターン、自分の最初のクリーチャーが召喚によって出た時」の能力はトリガーしますか？ Aいいえ、トリガーしません。《戦霊混成 ウルボランス》の5つ目の能力は、各ターン最初に出るクリーチャーが召喚によって出ていた場合のみ、トリガーします。最初に出すクリーチャーが召喚以外の方法で出ていた場合、そのターン中は能力を使用できません。 ",
+      "result": "Actual Ulborance effect-entry followed by native Fortein summon does not activate free-spell ability; both seats and encrypted restore."
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "promoy24-003",
+      "dmex17-103",
+      "dmrp15-024"
+    ],
+    "rulingScope": "Full native abilities including information-safe0–3 mill choice, grave Gear deployment and crossing restrictions; Samurai Generate and only crossed-creature Slayer; Oni Time three legal mode choices and printed order; actual Ulborance QA40221; opponent-turn death grant applies for current turn after source leaves, all shield cards, no spell-source misclassification."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T11:51:20.916Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmc64-002": 4,
+      "dm31-027": 4,
+      "dmsd15-010": 4,
+      "dmr12-021": 4,
+      "promoy19-072": 4,
+      "dmrp21-SP4": 4,
+      "dmrp13-027": 4,
+      "dm22ex2-028": 4,
+      "dmart01-004": 4,
+      "dmr12-021M": 4,
+      "dmx18-024": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

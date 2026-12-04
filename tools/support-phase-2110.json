@@ -1,0 +1,135 @@
+{
+  "phase": 2110,
+  "checkedAt": "2026-11-29T19:46:13.504Z",
+  "baseline": "0945998a38628e3f942cd91044aeb80afb9ded78",
+  "baseCount": 10527,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/rulechange/31661/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp03-042",
+      "name": "凶鬼68号 ボンスケ",
+      "canonicalId": "dmrp03-042",
+      "printId": "dmrp03-042",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp03-042",
+      "faces": [
+        {
+          "name": "凶鬼68号 ボンスケ",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 2,
+          "costText": "2",
+          "abilityText": "このクリーチャーは、タップしてバトルゾーンに出る。\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーは、自分の他のクリーチャーを１体破壊しなければ、自分のターンのはじめにアンタップしない。",
+          "race": "マフィ・ギャング",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "g2110Bonsuke": true,
+        "g295EnterTapped": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp03-042.jpg",
+      "imageSha256": "a9548879d41c39cab8571e234f9dd7f0f2b5dd720f68e84f036aefd86afffb24",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp03-042-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmrp03-042"
+        ],
+        "allSearchIds": [
+          "dmrp03-042"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T19:46:13.504Z",
+        "sha256": "b5b218797d3509b1c3fbccea601944074d1a17d17fff2c98eec9a6bec486bbc7",
+        "facesMatched": true,
+        "imageSha256": "a9548879d41c39cab8571e234f9dd7f0f2b5dd720f68e84f036aefd86afffb24"
+      }
+    }
+  ],
+  "printAliases": [],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/rulechange/31661/",
+      "sha256": "4119694839ccb44dd9af475860afd2b20c620e25766ffb3c54111ce324b1ec26",
+      "checkedAt": "2026-11-29T19:49:28.402Z",
+      "reproduced": true,
+      "tests": "tests/standard2110-effects.test.mjs",
+      "reproduction": "General destruction keyword ruling applied to Bonsuke: native destroy attempt pays its start condition even when actual AquaSoldier returns to hand or actual COMPLEX remains on battlefield. Both seats tested; these are inference-based applications of the general official ruling, not a Bonsuke-specific Q&A.",
+      "result": "General destruction keyword ruling applied to Bonsuke: native destroy attempt pays its start condition even when actual AquaSoldier returns to hand or actual COMPLEX remains on battlefield. Both seats tested; these are inference-based applications of the general official ruling, not a Bonsuke-specific Q&A."
+    }
+  ],
+  "held": [
+    {
+      "id": "dm16-006",
+      "reason": "Official image/text/QA35342 reviewed. QA35343 requires offer before opponent selects hidden hand card, QA34833 allows self-destruction even with zero hand. Needs complete whole-discard-event interception across native/modules before selection, rather than late batch-only replacement; proposal removed before registration, not counted."
+    },
+    {
+      "id": "dm02-044",
+      "reason": "Official two prints/QA35021 researched; images not yet visually reviewed. Must discard before self-return and permit AquaSoldier return resolution first after simultaneous destruction. Current batch leave-replacement planning requires ordering extension; unimplemented/not counted."
+    }
+  ],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-29T19:46:13.504Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmrp03-042": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dmrp03-042",
+      "searchSha256": "fdc01f97e6a2477af1b86ab721621d12354b119ad49fffa98efd6f918e0df0fa",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dmrp03-042"
+      ],
+      "exactPrints": [
+        "dmrp03-042"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "One complete distinct Bonsuke. Sole full official print/image, text/stats/restrictions/reprints verified. Mandatory tapped entry and W2; at own start each eligible tapped Bonsuke requires destroying another own creature before any ordinary untap/draw. Owner chooses source ordering and may decline; current UID/incarnation/ignore/seals, silent skills and untap caps retained. Native destruction attempt pays even if replaced, using official rulechange31661. Both seats, staged encrypted service/actor/privacy/UID and save/resume verified. 39 focused+310 related+6 online passed; npmcheck passed. Older pending, original IDs and schema1 retained; no push/Pages/Netlify.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/rulechange/31661/",
+        "reproduction": "General destruction keyword ruling applied to Bonsuke: native destroy attempt pays its start condition even when actual AquaSoldier returns to hand or actual COMPLEX remains on battlefield. Both seats tested; these are inference-based applications of the general official ruling, not a Bonsuke-specific Q&A."
+      }
+    ],
+    "held": [
+      {
+        "id": "dm16-006",
+        "reason": "Official image/text/QA35342 reviewed. QA35343 requires offer before opponent selects hidden hand card, QA34833 allows self-destruction even with zero hand. Needs complete whole-discard-event interception across native/modules before selection, rather than late batch-only replacement; proposal removed before registration, not counted."
+      },
+      {
+        "id": "dm02-044",
+        "reason": "Official two prints/QA35021 researched; images not yet visually reviewed. Must discard before self-return and permit AquaSoldier return resolution first after simultaneous destruction. Current batch leave-replacement planning requires ordering extension; unimplemented/not counted."
+      }
+    ],
+    "nextCandidates": [
+      "dmex04-021",
+      "dmex04-061"
+    ],
+    "resolvedAttempts": "Initial31 focused passed. Added untap-cap/actual Genmu/SilentSkill tests; two fixture failures assumed GigaMente draws, corrected to its actual grave-creature recovery including itself after Bonsuke sacrifice. Runtime unchanged for those corrections. Final39 focused passed1.815s, related310 passed14.255s, online6 passed3.747s, check28.302s. No unresolved new failure."
+  }
+}

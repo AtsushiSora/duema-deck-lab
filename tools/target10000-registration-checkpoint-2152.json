@@ -1,0 +1,224 @@
+{
+  "phase": 2152,
+  "checkedAt": "2026-11-30T11:04:03.981Z",
+  "baseline": "363f1cd7c47c16b28ffb60bbcf475240140e2637",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10637,
+  "currentNames": 10640,
+  "remainingNames": 215,
+  "added": [
+    {
+      "id": "dm23rp4-029",
+      "name": "助招！Mogi林檎&無双"
+    },
+    {
+      "id": "dm23bd1-008",
+      "name": "真槍電融 ソウル・ヴァイラックス"
+    },
+    {
+      "id": "dmx17-006",
+      "name": "龍素記号 Og アマテ・ラジアル"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2152,
+    "baseline": "363f1cd7c47c16b28ffb60bbcf475240140e2637",
+    "originalDefinitionsUnchanged": 10637,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10640,
+    "uniqueIds": 10640,
+    "added": 3,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10637,
+    "existingImageReferenceRowsUnchanged": 13790,
+    "officialPrintsReviewed": 7,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2152": {
+      "name": "official-2152",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2152.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.867,
+      "log": "tmp/duema-target-10000/official-2152.log",
+      "passed": 0,
+      "logSha256": "dee30b240bfdb6cf62bc73d37a94eb6ff294090cad529caf2fad39d6cb257e27"
+    },
+    "focused-2152-final5": {
+      "name": "focused-2152-final5",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2152-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.283,
+      "log": "tmp/duema-target-10000/focused-2152-final5.log",
+      "passed": 31,
+      "logSha256": "0baa3eecf3880e701d8be5052145a77bb8e8b7f6d94e5caba692451be27daaf5"
+    },
+    "related-2152": {
+      "name": "related-2152",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=CPU",
+        "tests/original-champion-effects.test.mjs",
+        "tests/standard1293-effects.test.mjs",
+        "tests/standard1641-effects.test.mjs",
+        "tests/standard1880-effects.test.mjs",
+        "tests/standard464-effects.test.mjs",
+        "tests/standard1439-effects.test.mjs",
+        "tests/standard209-effects.test.mjs",
+        "tests/card-art.test.mjs",
+        "tests/card-printings.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 69.96,
+      "log": "tmp/duema-target-10000/related-2152.log",
+      "passed": 285,
+      "logSha256": "c223dd88c75acc044a352458399031cef2af42ed6c0cb47a651e8cf7c59ac519"
+    },
+    "check-2152-final5": {
+      "name": "check-2152-final5",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 20.398,
+      "log": "tmp/duema-target-10000/check-2152-final5.log",
+      "passed": 0,
+      "logSha256": "2f795c77ca0fcc2137ba549abad75e3fba7e553470c64c7ede717d8e0820ba24"
+    },
+    "audit-2152": {
+      "name": "audit-2152",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 6.12,
+      "log": "tmp/duema-target-10000/audit-2152.log",
+      "passed": 0,
+      "logSha256": "fe3391879a6e9c441c9320364830074056e5500ecd2b0de2012901a5995e146b"
+    },
+    "invariants-2152": {
+      "name": "invariants-2152",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2152"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.263,
+      "log": "tmp/duema-target-10000/invariants-2152.log",
+      "passed": 0,
+      "logSha256": "d4dcdf1c25eb4a76545ccef30ee1ca1428eea93d225edc2ffcea991116c68cfa"
+    }
+  },
+  "totalTestsPassed": 316,
+  "manifest": "tools/support-phase-2152.json",
+  "supported": 10640,
+  "pending": 1209,
+  "engineVersion": "0.602.676",
+  "held": [
+    {
+      "id": "dm25rp3-029",
+      "reason": "Needed for literal QA47358: DDD/NEO/Blocker plus opponent deck-to-nonhand prevention must all be implemented; do not add just a test stub."
+    }
+  ],
+  "nextCandidates": [
+    "dm25rp3-029",
+    "dmrp19-002",
+    "dm22rp2-007"
+  ],
+  "verificationScope": "Both seats: full/reduced ordinary mana costs, correct physical return and continuation before payment, combined Sasage distinct donors, single-Alice QA43763, EX Life/Mach/SA/T/entry unblock expiry, powered blocker battle, private full-library search, Water spell <=4, native shuffle then free cast. QA47358 named Fairy unavailable, literal interaction remains pending.",
+  "registeredCardVerificationPending": [
+    {
+      "id": "dmx17-006",
+      "target": "QA47358 with actual dm25rp3-029 Shisan Fairy",
+      "reason": "Helper is unsupported; its deck-to-nonhand prohibition must cover all routes, not a fixture stub.",
+      "status": "literal interaction pending"
+    }
+  ],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [
+    {
+      "id": "dmx17-006",
+      "target": "QA47358 with actual dm25rp3-029 Shisan Fairy",
+      "reason": "Helper is unsupported; its deck-to-nonhand prohibition must cover all routes, not a fixture stub.",
+      "status": "literal interaction pending"
+    }
+  ],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2152",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2152-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.99,
+      "log": "tmp/duema-target-10000/focused-2152.log"
+    },
+    {
+      "name": "focused-2152-final2",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2152-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.796,
+      "log": "tmp/duema-target-10000/focused-2152-final2.log"
+    },
+    {
+      "name": "focused-2152-final3",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2152-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.184,
+      "log": "tmp/duema-target-10000/focused-2152-final3.log"
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+  "verifiedCodeCommit": "95249051a2cb3de839562382bb68088205c120cb"
+}

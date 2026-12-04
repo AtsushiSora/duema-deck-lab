@@ -1,0 +1,305 @@
+{
+  "phase": 2155,
+  "baseline": "80de0c00a7a0282285b0fa5add09fa6ee7489cb5",
+  "checkedAt": "2026-11-30T11:29:21.125Z",
+  "baseCount": 10646,
+  "target": 10855,
+  "description": "Nero attack/block tap watches, Asmosis actual sacrifice discard and Buinbee Psychic-conditioned power/battle untap",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36614/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp19-s09",
+      "name": "恐帝接続 ネロ・グウルピオ",
+      "canonicalId": "dmrp19-s09",
+      "printId": "dmrp19-s09",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp19-s09",
+      "faces": [
+        {
+          "name": "恐帝接続 ネロ・グウルピオ",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/闇/自然",
+          "civilizations": [
+            "光",
+            "闇",
+            "自然"
+          ],
+          "cost": 9,
+          "costText": "9",
+          "abilityText": "EXライフ\nT・ブレイカー\nこのクリーチャーが出た時、このターン、相手のクリーチャーすべてのパワーを－5000する。\n相手のクリーチャーが攻撃またはブロックした時、相手は自身のアンタップしているクリーチャーを１体選びタップする。\nこのクリーチャーを自分のマナゾーンから召喚してもよい。",
+          "race": "ディスペクター/エンジェル・コマンド/ジュラシック・コマンド・ドラゴン/ナイト",
+          "powerText": "12500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "exLife": true,
+        "breaker": 3,
+        "manaSummon": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "GroupPower",
+            "owner": "opponent",
+            "filter": {
+              "creature": true
+            },
+            "power": -5000
+          }
+        ],
+        "g252AttackWatch": {
+          "who": "opponent",
+          "filter": {
+            "creature": true
+          },
+          "defs": [
+            {
+              "op": "OpponentSelect",
+              "n": 1,
+              "filter": {
+                "untapped": true
+              },
+              "g193Tap": true,
+              "title": "タップする自分のアンタップしたクリーチャーを1体選ぶ"
+            }
+          ]
+        },
+        "g946BlockWatch": {
+          "opponent": true,
+          "filter": {
+            "creature": true
+          },
+          "defs": [
+            {
+              "op": "OpponentSelect",
+              "n": 1,
+              "filter": {
+                "untapped": true
+              },
+              "g193Tap": true,
+              "title": "タップする自分のアンタップしたクリーチャーを1体選ぶ"
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp19-s09.jpg",
+      "imageSha256": "ad3c9c9bad1447fc4c94a65b9fd40cb41b6ea2a2970fc050080b73fc8877d617",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp19-s09-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "37b7b521f1cbc264841959702707e80c73af4705f02a6d1ddd410b01d5b1a103",
+        "allSearchIds": [
+          "dmrp19-s09"
+        ],
+        "allExactPrints": [
+          "dmrp19-s09"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T11:29:21.125Z",
+        "sha256": "f7c2d4a01bd124ff81b30f2ca3d16209ea346f9beb5b908c1668f8914574769a",
+        "facesMatched": true,
+        "imageSha256": "ad3c9c9bad1447fc4c94a65b9fd40cb41b6ea2a2970fc050080b73fc8877d617"
+      }
+    },
+    {
+      "id": "dmr15-s03",
+      "name": "渇望の悪魔龍 アスモシス",
+      "canonicalId": "dmr15-s03",
+      "printId": "dmr15-s03",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr15-s03",
+      "faces": [
+        {
+          "name": "渇望の悪魔龍 アスモシス",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "このクリーチャーをバトルゾーンに出した時、自分の他のクリーチャーを好きな数、破壊してもよい。こうして破壊したクリーチャー１体につき、相手は自身の手札を１枚選び、捨てる。\nこのクリーチャーまたは自分の他のクリーチャーが破壊された時、相手は自身のクリーチャーを１体選び、破壊する。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+          "race": "デーモン・コマンド・ドラゴン",
+          "powerText": "9000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "SacrificeDiscard2155"
+          }
+        ],
+        "g303DeathWatch": {
+          "self": true,
+          "defs": [
+            {
+              "op": "OpponentSelect",
+              "n": 1,
+              "to": "grave"
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr15-s03.jpg",
+      "imageSha256": "fcb1f312b784658daf66cc54251cd12ee0e6bd35f31ec6b3a91508704c1371d4",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr15-s03-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "23007a471a80795944c0afd97cb19b8c2f66f7df7c5bc995efa3c009568ad6a2",
+        "allSearchIds": [
+          "dmr15-s03"
+        ],
+        "allExactPrints": [
+          "dmr15-s03"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T11:29:21.125Z",
+        "sha256": "0b5b45461d2cb5ccaec5b3ce67c79c43e66cce50ff8b19a8d4f3721e845087e1",
+        "facesMatched": true,
+        "imageSha256": "fcb1f312b784658daf66cc54251cd12ee0e6bd35f31ec6b3a91508704c1371d4"
+      }
+    },
+    {
+      "id": "dmr05-044",
+      "name": "空域の守護者ブインビー",
+      "canonicalId": "dmr05-044",
+      "printId": "dmr05-044",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr05-044",
+      "faces": [
+        {
+          "name": "空域の守護者ブインビー",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "ブロッカー\nこのクリーチャーは、相手プレイヤーを攻撃できない。\nこのクリーチャーをバトルゾーンに出した時、カードを１枚引いてもよい。\n相手のサイキック・クリーチャーがバトルゾーンにある時、このクリーチャーのパワーは+15000される。\nこのクリーチャーがサイキック・クリーチャーとバトルする時、このクリーチャーをアンタップする。",
+          "race": "ガーディアン/ハンター",
+          "powerText": "2000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "noPlayerAttack": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ],
+        "g260Self": {
+          "filter": {
+            "g370BattleCount": {
+              "opponent": true,
+              "filter": {
+                "g1085Psychic": true
+              },
+              "min": 1
+            }
+          },
+          "grants": {
+            "power": 15000
+          }
+        },
+        "g1305BattleTasks": [
+          {
+            "op": "Untap"
+          }
+        ],
+        "g2155BattleOpponentFilter": {
+          "g1085Psychic": true
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr05-044.jpg",
+      "imageSha256": "cceede4351878aa77019eeabadbb5b4be0d0d9373835238156088a41e084db9f",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr05-044-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "7fcb1435bd80c34716de8629b9ee8d2cd6a422a9e522d440763647f4eec7cb51",
+        "allSearchIds": [
+          "dmr05-044"
+        ],
+        "allExactPrints": [
+          "dmr05-044"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T11:29:21.125Z",
+        "sha256": "f47af463fa9f871ae8bf11ce9f5024a8676afb18c4d837674a0501ef25502731",
+        "facesMatched": true,
+        "imageSha256": "cceede4351878aa77019eeabadbb5b4be0d0d9373835238156088a41e084db9f"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36614/",
+      "sha256": "df7c00c9270ffff17011734f35b0600a254b92d94267b4be39dfefa16ec84ccb",
+      "checkedAt": "2026-11-30T11:29:21.125Z",
+      "reproduced": true,
+      "tests": "tests/standard2155-effects.test.mjs",
+      "ruling": "よくある質問 Q相手のサイキック・クリーチャーが２体バトルゾーンにある時、《空域の守護者ブインビー》のパワーはどうなりますか？ A相手のサイキック・クリーチャーが何体あっても関係ないので、パワーは17000になります。 ",
+      "status": "verified-native-action-space",
+      "result": "Both seats: actual opposing Psychic count0/1/2 gives printed2000 or17000 once, never stacks; own Psychic alone does not qualify. Native attack and blocking untap only against Psychic."
+    }
+  ],
+  "held": [
+    {
+      "id": "promoy24-003",
+      "reason": "Single entry ability recovery-then-grave-origin destruction needs origin captured across the whole entry ability, including delayed/borrowed entry cases; do not split into independently orderable entry triggers."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "promoy24-003",
+      "dmr23-023",
+      "dmr22-s07"
+    ],
+    "rulingScope": "Native full abilities both seats, source and entry timing, actual destruction versus replacements, optional entry draw, Psychic power boolean rather than per-creature, battle before-power untap against Psychic only, mana summon and EX Life. Save/communication privacy and physical IDs retained.",
+    "resolvedAttempts": "Initial tests expected legacy single-card discard decision but discard2 uses extended discardSelect; corrected fixture. Selecting the only remaining sacrifice auto-finishes selection, so removed redundant null pick. All29 focused cases passed.",
+    "generalRuleEvidence": {
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+      "version": "1.54",
+      "section": "603.5d",
+      "verified": "A leaving source sees only its own leave event; reviewed against existing shared death-watch handling."
+    }
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T11:29:21.125Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmrp19-s09": 4,
+      "dmr15-s03": 4,
+      "dmr05-044": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

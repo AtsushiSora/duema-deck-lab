@@ -1,0 +1,423 @@
+{
+  "phase": 2189,
+  "baseline": "cb4ce3736522ad8809b09e8954bb876ba2be9e6e",
+  "checkedAt": "2026-11-30T16:09:14.221Z",
+  "baseCount": 10758,
+  "target": 10855,
+  "description": "Complete OniTime repeated native power reduction, Shingen Samurai generate/self cross and Fiona special-element discount/NEO entry ramp",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp13-019",
+      "name": "鬼札ヶ島 百鬼夜城",
+      "canonicalId": "dmrp13-019",
+      "printId": "dmrp13-019",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp13-019",
+      "faces": [
+        {
+          "name": "鬼札ヶ島 百鬼夜城",
+          "typeText": "呪文",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n次の能力を２回行う。\n▶相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーを－4000する。（パワー０以下のクリーチャーは破壊される）\n鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、この能力を２回のかわりに４回行う。",
+          "race": "鬼札王国",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g334ZoneCount": {
+                "zone": "shields",
+                "sumBoth": true,
+                "max": 6
+              }
+            },
+            "defs": [
+              {
+                "op": "Target",
+                "power": -4000,
+                "g242PowerMinus": true
+              },
+              {
+                "op": "Target",
+                "power": -4000,
+                "g242PowerMinus": true
+              },
+              {
+                "op": "Target",
+                "power": -4000,
+                "g242PowerMinus": true
+              },
+              {
+                "op": "Target",
+                "power": -4000,
+                "g242PowerMinus": true
+              }
+            ],
+            "elseDefs": [
+              {
+                "op": "Target",
+                "power": -4000,
+                "g242PowerMinus": true
+              },
+              {
+                "op": "Target",
+                "power": -4000,
+                "g242PowerMinus": true
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp13-019.jpg",
+      "imageSha256": "3f088510e5f983e55db2d6176c49c273a1c1089946e6d83b87089e5f58220614",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp13-019-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "0f4d1ef065dc19145b9ad1012df218ae169cf3d54ca38c06f2868cb86d0b18cb",
+        "allSearchIds": [
+          "dmrp13-019"
+        ],
+        "allExactPrints": [
+          "dmrp13-019"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T16:09:14.221Z",
+        "sha256": "7ef12266a69e74087f861203edb4ef41af1bd78f0b574c49ad5fcb0d2632666c",
+        "facesMatched": true,
+        "imageSha256": "3f088510e5f983e55db2d6176c49c273a1c1089946e6d83b87089e5f58220614"
+      }
+    },
+    {
+      "id": "dm28-028",
+      "name": "竜将ボルベルグ・信玄",
+      "canonicalId": "dm28-028",
+      "printId": "dm28-028",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm28-028",
+      "faces": [
+        {
+          "name": "竜将ボルベルグ・信玄",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "侍流ジェネレート(このクリーチャーをバトルゾーンに出した時、自分の手札にあるクロスギアを１枚、コストを支払わずにジェネレートしてもよい)\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分のサムライ・クロスギアを１枚、コストを支払わずにこのクリーチャーにクロスしてもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+          "race": "アーマード・ドラゴン/ヒューマノイド/サムライ",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "samuraiGenerate": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "BazagaCross1707",
+            "g2189SamuraiOnly": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm28-028.jpg",
+      "imageSha256": "74ea5b05c17ebd0ebdd41bed4e29f56d065f4ab87b8d51fd004c2351a34cc282",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm28-028-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "a86ac1a88a419ed46d15ba42f6d82654129bd0d678024cab91b889b328c793d4",
+        "allSearchIds": [
+          "dm28-028",
+          "dm28-028HC",
+          "dmex16-044"
+        ],
+        "allExactPrints": [
+          "dm28-028",
+          "dm28-028HC",
+          "dmex16-044"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T16:09:14.221Z",
+        "sha256": "160007bc09db684320334f9b5bef7d8fe816c57fb6f663758581fcf819b55acc",
+        "facesMatched": true,
+        "imageSha256": "74ea5b05c17ebd0ebdd41bed4e29f56d065f4ab87b8d51fd004c2351a34cc282"
+      }
+    },
+    {
+      "id": "dm25ex4-014",
+      "name": "「友情」の樹極 フィオナ・シャングリラ",
+      "canonicalId": "dm25ex4-014",
+      "printId": "dm25ex4-014",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-014",
+      "faces": [
+        {
+          "name": "「友情」の樹極 フィオナ・シャングリラ",
+          "typeText": "NEOクリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 10,
+          "costText": "10",
+          "abilityText": "カードタイプにサイキックまたは禁断とあるエレメントがあれば、このクリーチャーの召喚コストを４少なくする。\nNEO進化：光、火または自然のクリーチャー１体の上に置いてもよい。（カードが下にあれば、これをNEO進化クリーチャーとして扱う）\nマッハファイター\nT・ブレイカー\n自分のNEOクリーチャーが出た時、自分の山札の上から２枚をマナゾーンに置いてもよい。",
+          "race": "フィオナ・ガーディアン/ソニック・コマンド",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g261Discount": {
+          "amount": 4,
+          "filter": {
+            "g2189SpecialElement": true
+          }
+        },
+        "neoEvolution": {
+          "any": [
+            {
+              "civilization": "光"
+            },
+            {
+              "civilization": "火"
+            },
+            {
+              "civilization": "自然"
+            }
+          ]
+        },
+        "machFighter": true,
+        "breaker": 3,
+        "g314OtherEntry": {
+          "who": "self",
+          "g1324IncludeSelf": true,
+          "filter": {
+            "g556Neo": true
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "Ramp",
+                  "n": 2
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-014.jpg",
+      "imageSha256": "39eb03022751d9cc539b83b092d8af664eb1a31f16f7ae8f37ac588c304f9917",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex4-014-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "9543fd08cdbb96fb859414e088c5c01d6187ee4d072271e341b3695cbadfef63",
+        "allSearchIds": [
+          "dm25ex4-014"
+        ],
+        "allExactPrints": [
+          "dm25ex4-014"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T16:09:14.221Z",
+        "sha256": "94b5aa5938b96d41c19c006a91a8a853e65bf6b1dc167616331da2444b38ce97",
+        "facesMatched": true,
+        "imageSha256": "39eb03022751d9cc539b83b092d8af664eb1a31f16f7ae8f37ac588c304f9917"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm28-028HC",
+      "name": "竜将ボルベルグ・信玄",
+      "canonicalId": "dm28-028",
+      "printId": "dm28-028HC",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm28-028HC",
+      "faces": [
+        {
+          "name": "竜将ボルベルグ・信玄",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "侍流ジェネレート（このクリーチャーをバトルゾーンに出した時、自分の手札にあるクロスギアを１枚、コストを支払わずにジェネレートしてもよい）\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある自分のサムライ・クロスギアを１枚、コストを支払わずにこのクリーチャーにクロスしてもよい。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+          "race": "アーマード・ドラゴン/ヒューマノイド/サムライ",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "samuraiGenerate": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "BazagaCross1707",
+            "g2189SamuraiOnly": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm28-028HC.jpg",
+      "imageSha256": "1648ac87875eb4a7b4e247d6504688c2400fd76320376129b5b2c4e8a74d61d1",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm28-028HC-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "a86ac1a88a419ed46d15ba42f6d82654129bd0d678024cab91b889b328c793d4",
+        "allSearchIds": [
+          "dm28-028",
+          "dm28-028HC",
+          "dmex16-044"
+        ],
+        "allExactPrints": [
+          "dm28-028",
+          "dm28-028HC",
+          "dmex16-044"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T16:09:14.221Z",
+        "sha256": "7c5303056d9667cec7cd7e60db1bb8bb68b4b9db7f0c7a5f22a8a1d574965e3c",
+        "facesMatched": true,
+        "imageSha256": "1648ac87875eb4a7b4e247d6504688c2400fd76320376129b5b2c4e8a74d61d1"
+      }
+    },
+    {
+      "id": "dmex16-044",
+      "name": "竜将ボルベルグ・信玄",
+      "canonicalId": "dm28-028",
+      "printId": "dmex16-044",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex16-044",
+      "faces": [
+        {
+          "name": "竜将ボルベルグ・信玄",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\n侍流ジェネレート（このクリーチャーが出た時、自分の手札にあるクロスギアを１枚、コストを支払わずにジェネレートしてもよい）\nこのクリーチャーが出た時、自分のサムライ・クロスギアを１枚、コストを支払わずにこのクリーチャーにクロスしてもよい。",
+          "race": "アーマード・ドラゴン/ヒューマノイド/サムライ",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "samuraiGenerate": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "BazagaCross1707",
+            "g2189SamuraiOnly": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex16-044.jpg",
+      "imageSha256": "cb6be6c7128b8540d857cef48d271f57000acd09b0fcb8bc085d340ce26a6337",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex16-044-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "a86ac1a88a419ed46d15ba42f6d82654129bd0d678024cab91b889b328c793d4",
+        "allSearchIds": [
+          "dm28-028",
+          "dm28-028HC",
+          "dmex16-044"
+        ],
+        "allExactPrints": [
+          "dm28-028",
+          "dm28-028HC",
+          "dmex16-044"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T16:09:14.221Z",
+        "sha256": "e3bc071317e81b380f86c50801a645085a00578d69ddc8a23f91ce290550a377",
+        "facesMatched": true,
+        "imageSha256": "cb6be6c7128b8540d857cef48d271f57000acd09b0fcb8bc085d340ce26a6337"
+      }
+    }
+  ],
+  "rulingVerification": [],
+  "held": [
+    {
+      "id": "dmex18-031",
+      "reason": "Official full text and QA40867 researched; generic paid extra summon also enables native NinjaStrike/StrikeBack/GalaxyShield from extra. Must integrate all declaration windows before complete registration."
+    },
+    {
+      "id": "dmex16-031",
+      "reason": "Official text and QA44593 researched; dynamic all-card deck/battle civilization affects revealed/ramped multi tap and face-down mana exception. Requires common zone characteristic integration."
+    },
+    {
+      "id": "dmr15-002",
+      "reason": "Official text/image previously checked; optional any-count grave-spell shuffle during summon payment still needs dedicated payment support."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm23rp4-S08",
+      "dm34-s05",
+      "dm25-s03",
+      "dm39-003",
+      "dmx15-001"
+    ],
+    "rulingScope": "NightCity native paid7/ST, choose two or four sequential mandatory enemy -4000 power targets with OniTime live check at effect resolution (sum both shield groups <=6). Shingen native7W2 independent SamuraiGenerate and optional self-cross one current own SAMURAI gear, choosing resolution order allows crossing newly generated gear; old generic self cross unchanged. Fiona native10 or6 only with face-up unsealed Psychic/Forbidden ELEMENT on either side; exact existing Forbidden types four canonical IDs, not name matching. Native NEO L/F/N optional base, MF/T3, own NEO actual entry including itself optional all2 ramp; no enemy/nonNEO trigger. Original IDs, pending records, AES.",
+    "resolvedAttempts": "Fixture corrections only: SamuraiGenerate and the ordinary sixPhoto CIP are separate pending effect records, and the gear used for printed-cost proof must not be Takion (its existing Samurai reduction correctly makes Shingen cost6). Replaced that fixture with native AllYes and tested both independent resolution orders. Final 55 focused tests pass. Fiona classification uses all four existing canonical official Forbidden card types, not a name substring; update this exact type list if another Forbidden card type is registered."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T16:09:14.221Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmrp13-019": 4,
+      "dm28-028": 4,
+      "dm25ex4-014": 4,
+      "dm28-028HC": 4,
+      "dmex16-044": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

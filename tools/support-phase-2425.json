@@ -1,0 +1,142 @@
+{
+  "phase": 2425,
+  "baseline": "7019400e60218e75112055ee23dde5a4a0c88884",
+  "checkedAt": "2026-12-02T10:49:44.856Z",
+  "baseCount": 11386,
+  "target": 11849,
+  "description": "DREAM reversal: protected casting, native extra element faces with choice of weapon host, optional effect battle, multicolor five-mana deferred debt.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/49552/"
+  ],
+  "cards": [
+    {
+      "id": "dm26ex4-015",
+      "name": "DREAMの逆転撃",
+      "canonicalId": "dm26ex4-015",
+      "printId": "dm26ex4-015",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex4-015",
+      "faces": [
+        {
+          "name": "DREAMの逆転撃",
+          "typeText": "呪文",
+          "civilizationText": "光/水/火/自然",
+          "civilizations": [
+            "光",
+            "水",
+            "火",
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "この呪文を唱えられなくする効果を無視する。\n逆転撃 {lwfn05}：クリーチャーが自分を攻撃する時、その攻撃中に「逆転撃」を使っていなければ、この呪文を自分の手札からコストを支払わずに唱えてもよい。そうしたら、次の自分のターンのはじめに{lwfn05}を支払う。支払えなければ、自分はゲームに負ける。\nコスト７以下のエレメントを１つ、自分の超次元ゾーンから出す。それがウエポンなら、自分のクリーチャーに装備する。その後、自分と相手のクリーチャーを１体ずつ選んでもよい。その２体をバトルさせる。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "spell",
+        "g1977IgnoreCastProhibitions": true,
+        "reverseCast": {
+          "cost": 5,
+          "civilization": [
+            "光",
+            "水",
+            "火",
+            "自然"
+          ]
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "ExtraElement1990",
+            "max": 7,
+            "g2167ChooseHost": true
+          },
+          {
+            "op": "FightPair586",
+            "g2425OwnEnemy": true,
+            "optional": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26ex4-015.jpg",
+      "imageSha256": "47912dcaf32c13fa26b57064c026b77f7b55bc7fbfcf36d5d240b5390f4c5639",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26ex4-015-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "81f135bdc9a4be4f861258ded26e55841c4458d7d7be49d6b3f6e351aa1ea33c",
+        "allSearchIds": [
+          "dm26ex4-015"
+        ],
+        "allExactPrints": [
+          "dm26ex4-015"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T10:49:44.856Z",
+        "sha256": "5da33ef8c3ebd50a090e0fd14e2a76c3dec163231c79047ff6b4898f3a63ec1e",
+        "facesMatched": true,
+        "imageSha256": "47912dcaf32c13fa26b57064c026b77f7b55bc7fbfcf36d5d240b5390f4c5639"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49552/",
+      "sha256": "329a190f309314448ef5c42872baa081324ac58958d6cc16977bdcb74625aaa3",
+      "checkedAt": "2026-12-02T10:49:44.856Z",
+      "reproduced": true,
+      "tests": "tests/standard2425-effects.test.mjs",
+      "ruling": "よくある質問 Q相手が《DREAMの逆転撃》を唱える際、自分は《世界竜皇 ボルシャック・ヒカリスマ》の置換効果「相手がクリーチャーではないカードを実行する時、かわりに自分のシールドゾーンにある表向きのカードを１枚裏向きにし、その実行するカードを持ち主の墓地に置いてもよい」を使って、唱えるかわりに墓地に置けますか？ 類似例：《うららかもも＆ミノマル ー献身のヒロインー》《超神星マーキュリー・ギガブリザード》 Aいいえ、《世界竜皇 ボルシャック・ヒカリスマ》の置換効果は適用できません。 「この呪文を唱えられなくする効果を無視する」という効果は、《世界竜皇 ボルシャック・ヒカリスマ》などが持つ実行を置換する効果も無視します。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dm23bd4-002",
+      "name": "ガルチェンソ・ドラゴン",
+      "reason": "Official full text/search/QA44361 fetched. Literal ruling requires currently unsupported Akashic Z to copy BOTH source self-entry and once-per-turn Dragon-entry abilities, with APNAP ordering. Existing g998DragonEntryFight excludes self and has no once-per-turn gate; do not count partial reuse. Research retained in research-dm26ex4-015.json; image not yet reviewed."
+    },
+    {
+      "id": "dmex08-169",
+      "name": "緊急プレミアム殿堂",
+      "reason": "Full official face/search and image reviewed. Needs all-declared-name creature entry ban, spell-face casting ban and ignored creatures for BOTH players until next own start, including copied/additional/twin names and active spell-effect suppression. Existing per-player named creature lock alone omits spell ban/ignore; do not count partial support."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm13-034",
+      "dm22rp1-024",
+      "dmr09-025"
+    ],
+    "rulingScope": "Full official face/basic/image/current restriction/reprint search and literal QA49552 actual Hikarishima spell-execution replacement cannot replace DREAM; native cast-prohibition permission, printed7 four-color normal payment, enemy-player-attack-only reversal with common once-per-attack limit, paid next-own-start four-color5 debt and exact encrypted/manual payment, all extra eligible element faces <=7, weapon host protection, optional own/enemy pair battle and entry-trigger ordering.",
+    "additionalRuns": [
+      "online-2425"
+    ],
+    "resolvedAttempts": "Corrected shieldPhoto native execution replacement to honor the existing spell-casting-freedom permission, reproducing actual Hikarishima QA49552 for DREAM and same-wording Urza control; ordinary SpiralGate still countered. Restored extra-face choice now selected by exact uid/face after AES rather than stale object identity. Actual Alcadias ID corrected to dm04-001 (dm04-s01 is Rimuel). Existing g2167 host choice and all extra face/type/prohibition/state-action paths reused; new effect battle flag prevents choosing two same-owner creatures. Four-color reverse debt has an explicit owner action so server manual mana selection occurs under correct player.",
+    "implementationEvidence": {
+      "literalQA49552": "actual dm26ex2-SPR002 plus face-up shield; protected DREAM/Urza bypass while ordinary SpiralGate remains replaceable",
+      "deferredPayment": "reverseCast cost5 L/W/F/N, fixed next-owner-start explicit obligation and encrypted manual selection; missing civilization/amount/physical multicolor tests",
+      "extra": "all native extra faces <=7, weapon any-own-host, no-host state action, noncreature elements, no summon metrics; entry-lock still allows later optional battle",
+      "holds": "Galchenso QA44361 needs currently unsupported Akashic Z first-entry multi-trigger copy; Emergency Premium Hall requires full all-name both-player continuous ban. Neither counted."
+    }
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-02T10:49:44.856Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm26ex4-015": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

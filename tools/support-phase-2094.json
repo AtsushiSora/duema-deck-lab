@@ -1,0 +1,1126 @@
+{
+  "phase": 2094,
+  "checkedAt": "2026-11-29T17:15:55.531Z",
+  "baseline": "2ed1fecfb66fe252919db674c73e9779a9a927c0",
+  "baseCount": 10485,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/46142/",
+    "https://dm.takaratomy.co.jp/rule/qa/46142/",
+    "https://dm.takaratomy.co.jp/rule/qa/46126/",
+    "https://dm.takaratomy.co.jp/rule/qa/46127/",
+    "https://dm.takaratomy.co.jp/rule/qa/46143/"
+  ],
+  "cards": [
+    {
+      "id": "dm24bd5-005",
+      "name": "執着妖精クロッカス",
+      "canonicalId": "dm24bd5-005",
+      "printId": "dm24bd5-005",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24bd5-005",
+      "faces": [
+        {
+          "name": "執着妖精クロッカス",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "ガードマン（このクリーチャーをタップして、相手クリーチャーの攻撃先を、自分の他のクリーチャーからこのクリーチャーに変更してもよい）\n各ターンに一度、自分のマナゾーンからスノーフェアリー・クリーチャーを１体召喚してもよい。そうしたら、自分の山札の上から１枚目をマナゾーンに置く。\n自分のスノーフェアリーが５つ以上あれば、自分のクリーチャーすべてのパワーを+6000し、「パワード・ブレイカー」を与える。（「パワード・ブレイカー」を持つクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）",
+          "race": "スノーフェアリー",
+          "powerText": "5000+",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "guardman": true,
+        "g450ZoneSummon": {
+          "origin": "mana",
+          "g2094AnyTurn": true,
+          "filter": {
+            "race": "スノーフェアリー"
+          },
+          "afterUse": [
+            {
+              "op": "Ramp",
+              "n": 1
+            }
+          ]
+        },
+        "g260Self": {
+          "filter": {
+            "g258Civil": 5,
+            "race": "スノーフェアリー"
+          },
+          "grants": {
+            "g205Aura": {
+              "power": 6000,
+              "filter": {}
+            }
+          }
+        },
+        "g208Auras": [
+          {
+            "filter": {},
+            "g557Condition": {
+              "g258Civil": 5,
+              "race": "スノーフェアリー"
+            },
+            "grants": {
+              "poweredBreaker": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24bd5-005.jpg",
+      "imageSha256": "70246515d16be3f18e62a579c80d00169ed22b16fe74e462949b8b601b02178b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24bd5-005-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm24bd5-005"
+        ],
+        "allSearchIds": [
+          "dm24bd5-005"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T17:15:55.531Z",
+        "sha256": "a534fea3a961402773410f13c8783fd7016453d1cc26ba253e9af929451c7aa7",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dm24bd5-003",
+      "name": "幼夢妖精プロフェッサー・キャロット",
+      "canonicalId": "dm24bd5-003",
+      "printId": "dm24bd5-003",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24bd5-003",
+      "faces": [
+        {
+          "name": "幼夢妖精プロフェッサー・キャロット",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水/自然",
+          "civilizations": [
+            "光",
+            "水",
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "相手のターンの終わりに、そのターン、自分のクリーチャーが４体以上離れていれば、このクリーチャーをコストを支払わずに召喚してもよい。\nブロッカー ブロッカー\nこのクリーチャーが出た時、このターン中にバトルゾーンから、墓地またはマナゾーンに置かれた自分のカードを好きな枚数、手札に戻す。\nこのクリーチャーが攻撃する時、コストの合計が４以下になるようクリーチャーを好きな数、自分の手札から出す。",
+          "race": "スノーフェアリー",
+          "powerText": "5500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "g2094Carrot": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "CarrotRecover2094"
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Select",
+            "origin": "hand",
+            "n": 99,
+            "optional": true,
+            "deploy": true,
+            "g550CostBudget": 4,
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24bd5-003.jpg",
+      "imageSha256": "0f55b81e68c40a8a456184b60ed7bac742a56b8bb88762cad45cac48dc325d53",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24bd5-003-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm24bd5-003"
+        ],
+        "allSearchIds": [
+          "dm24bd5-003"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T17:15:55.531Z",
+        "sha256": "80c26b5db9b252ff45cc6ad9360a6ba6c5d8e8eb28f405ba9d0ea4b38c42677e",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmx04-016",
+      "name": "父なる大地",
+      "canonicalId": "dmx04-016",
+      "printId": "dmx04-016",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx04-016",
+      "faces": [
+        {
+          "name": "父なる大地",
+          "typeText": "呪文",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "S・トリガー(この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい)\nバトルゾーンにある相手のクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。その後、相手のマナゾーンから進化ではないクリーチャーを１体選び、相手はこれをバトルゾーンに出す。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "toOwnerMana": true
+          },
+          {
+            "op": "Select",
+            "origin": "mana",
+            "owner": "opponent",
+            "n": 1,
+            "deploy": true,
+            "g803DeployForOwner": true,
+            "optional": false,
+            "filter": {
+              "creature": true,
+              "nonEvolution": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx04-016.jpg",
+      "imageSha256": "67bf34aff420cbca38d96d091710a08aa4bd47fa88abe6d9470b28a0738d791d",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx04-016-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmx04-016",
+          "promoy13-059",
+          "dmex02-020",
+          "dmex13-039",
+          "dmr18-042",
+          "dmsd12-013",
+          "dmx16-077",
+          "dmx09-053",
+          "dmbd07-a-013"
+        ],
+        "allSearchIds": [
+          "promoy13-059",
+          "dmex02-020",
+          "dmex13-039",
+          "dmr18-042",
+          "dmsd12-013",
+          "dmx16-077",
+          "dmx09-053",
+          "dmx04-016",
+          "dmbd07-a-013"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T17:15:55.531Z",
+        "sha256": "b9ddf9abbb5054ba725a022343ffd73c27d92b60cb3ce81e1ff451d862e6d6b9",
+        "facesMatched": true
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "promoy13-059",
+      "name": "父なる大地",
+      "canonicalId": "dmx04-016",
+      "printId": "promoy13-059",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy13-059",
+      "faces": [
+        {
+          "name": "父なる大地",
+          "typeText": "呪文",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\nバトルゾーンにある相手のクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。その後、相手のマナゾーンから進化ではないクリーチャーを１体選び、相手はこれをバトルゾーンに出す。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "toOwnerMana": true
+          },
+          {
+            "op": "Select",
+            "origin": "mana",
+            "owner": "opponent",
+            "n": 1,
+            "deploy": true,
+            "g803DeployForOwner": true,
+            "optional": false,
+            "filter": {
+              "creature": true,
+              "nonEvolution": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy13-059.jpg",
+      "imageSha256": "3a9da1c30872f965276ab971a9fa26037cf3c719ca957c63e133088e7b6383a3",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy13-059-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmx04-016",
+          "promoy13-059",
+          "dmex02-020",
+          "dmex13-039",
+          "dmr18-042",
+          "dmsd12-013",
+          "dmx16-077",
+          "dmx09-053",
+          "dmbd07-a-013"
+        ],
+        "allSearchIds": [
+          "promoy13-059",
+          "dmex02-020",
+          "dmex13-039",
+          "dmr18-042",
+          "dmsd12-013",
+          "dmx16-077",
+          "dmx09-053",
+          "dmx04-016",
+          "dmbd07-a-013"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T17:15:55.531Z",
+        "sha256": "ef98c32756900ef087574c6c8497e1210f58867773d27b1ceecd7b584dc485c5",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmex02-020",
+      "name": "父なる大地",
+      "canonicalId": "dmx04-016",
+      "printId": "dmex02-020",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex02-020",
+      "faces": [
+        {
+          "name": "父なる大地",
+          "typeText": "呪文",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、進化ではないクリーチャーを１体、相手のマナゾーンから選び、相手はこれをバトルゾーンに出す。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "toOwnerMana": true
+          },
+          {
+            "op": "Select",
+            "origin": "mana",
+            "owner": "opponent",
+            "n": 1,
+            "deploy": true,
+            "g803DeployForOwner": true,
+            "optional": false,
+            "filter": {
+              "creature": true,
+              "nonEvolution": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex02-020.jpg",
+      "imageSha256": "d6d1b968128c0f4eae25e983762a8edad52ae5181043c19facefeb4e3599ce8c",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex02-020-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmx04-016",
+          "promoy13-059",
+          "dmex02-020",
+          "dmex13-039",
+          "dmr18-042",
+          "dmsd12-013",
+          "dmx16-077",
+          "dmx09-053",
+          "dmbd07-a-013"
+        ],
+        "allSearchIds": [
+          "promoy13-059",
+          "dmex02-020",
+          "dmex13-039",
+          "dmr18-042",
+          "dmsd12-013",
+          "dmx16-077",
+          "dmx09-053",
+          "dmx04-016",
+          "dmbd07-a-013"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T17:15:55.531Z",
+        "sha256": "04a90e82a10a566ae9dd4ae6921ccbb0429156505666d8afe56996e2ca873d66",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmex13-039",
+      "name": "父なる大地",
+      "canonicalId": "dmx04-016",
+      "printId": "dmex13-039",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex13-039",
+      "faces": [
+        {
+          "name": "父なる大地",
+          "typeText": "呪文",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、進化ではないクリーチャーを１体、相手のマナゾーンから選び、相手はこれをバトルゾーンに出す。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "toOwnerMana": true
+          },
+          {
+            "op": "Select",
+            "origin": "mana",
+            "owner": "opponent",
+            "n": 1,
+            "deploy": true,
+            "g803DeployForOwner": true,
+            "optional": false,
+            "filter": {
+              "creature": true,
+              "nonEvolution": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex13-039.jpg",
+      "imageSha256": "690a9534755a38f1f1fd03123c2db52a8a391c1933b05ff7ee7e742106d72ae4",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex13-039-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmx04-016",
+          "promoy13-059",
+          "dmex02-020",
+          "dmex13-039",
+          "dmr18-042",
+          "dmsd12-013",
+          "dmx16-077",
+          "dmx09-053",
+          "dmbd07-a-013"
+        ],
+        "allSearchIds": [
+          "promoy13-059",
+          "dmex02-020",
+          "dmex13-039",
+          "dmr18-042",
+          "dmsd12-013",
+          "dmx16-077",
+          "dmx09-053",
+          "dmx04-016",
+          "dmbd07-a-013"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T17:15:55.531Z",
+        "sha256": "08bb1a77758f17f426efdb95eabe5a169e4d1f4a65e820cde2013d81b03dab23",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmr18-042",
+      "name": "父なる大地",
+      "canonicalId": "dmx04-016",
+      "printId": "dmr18-042",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr18-042",
+      "faces": [
+        {
+          "name": "父なる大地",
+          "typeText": "呪文",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、進化ではないクリーチャーを１体、相手のマナゾーンから選び、相手はこれをバトルゾーンに出す。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "toOwnerMana": true
+          },
+          {
+            "op": "Select",
+            "origin": "mana",
+            "owner": "opponent",
+            "n": 1,
+            "deploy": true,
+            "g803DeployForOwner": true,
+            "optional": false,
+            "filter": {
+              "creature": true,
+              "nonEvolution": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr18-042.jpg",
+      "imageSha256": "b7170e289de26ad00439f2efe00a83f051501e0c0e80e7e6113e513fb83b84a2",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr18-042-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmx04-016",
+          "promoy13-059",
+          "dmex02-020",
+          "dmex13-039",
+          "dmr18-042",
+          "dmsd12-013",
+          "dmx16-077",
+          "dmx09-053",
+          "dmbd07-a-013"
+        ],
+        "allSearchIds": [
+          "promoy13-059",
+          "dmex02-020",
+          "dmex13-039",
+          "dmr18-042",
+          "dmsd12-013",
+          "dmx16-077",
+          "dmx09-053",
+          "dmx04-016",
+          "dmbd07-a-013"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T17:15:55.531Z",
+        "sha256": "603ef648f26c07147b81707478d8af8ea61d66f9fce507dd599575324dcb03f0",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmsd12-013",
+      "name": "父なる大地",
+      "canonicalId": "dmx04-016",
+      "printId": "dmsd12-013",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmsd12-013",
+      "faces": [
+        {
+          "name": "父なる大地",
+          "typeText": "呪文",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、進化ではないクリーチャーを１体、相手のマナゾーンから選び、相手はこれをバトルゾーンに出す。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "toOwnerMana": true
+          },
+          {
+            "op": "Select",
+            "origin": "mana",
+            "owner": "opponent",
+            "n": 1,
+            "deploy": true,
+            "g803DeployForOwner": true,
+            "optional": false,
+            "filter": {
+              "creature": true,
+              "nonEvolution": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmsd12-013.jpg",
+      "imageSha256": "caaccf7037ef5f92d8976a496d8532fd9cd114d6ee3ad0464dd3ad68dd5acd23",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmsd12-013-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmx04-016",
+          "promoy13-059",
+          "dmex02-020",
+          "dmex13-039",
+          "dmr18-042",
+          "dmsd12-013",
+          "dmx16-077",
+          "dmx09-053",
+          "dmbd07-a-013"
+        ],
+        "allSearchIds": [
+          "promoy13-059",
+          "dmex02-020",
+          "dmex13-039",
+          "dmr18-042",
+          "dmsd12-013",
+          "dmx16-077",
+          "dmx09-053",
+          "dmx04-016",
+          "dmbd07-a-013"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T17:15:55.531Z",
+        "sha256": "b1dcc4d84297db4dcb15e0da5cf682c284a825db0a1dc86eff35a0997c827cd7",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmx16-077",
+      "name": "父なる大地",
+      "canonicalId": "dmx04-016",
+      "printId": "dmx16-077",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx16-077",
+      "faces": [
+        {
+          "name": "父なる大地",
+          "typeText": "呪文",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\nバトルゾーンにある相手のクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。その後、相手のマナゾーンから進化ではないクリーチャーを１体選び、相手はこれをバトルゾーンに出す。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "toOwnerMana": true
+          },
+          {
+            "op": "Select",
+            "origin": "mana",
+            "owner": "opponent",
+            "n": 1,
+            "deploy": true,
+            "g803DeployForOwner": true,
+            "optional": false,
+            "filter": {
+              "creature": true,
+              "nonEvolution": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx16-077.jpg",
+      "imageSha256": "2399d3335518aedffddff2ac133932aee92cb571bdbd7c2047e008db552c58a7",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx16-077-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmx04-016",
+          "promoy13-059",
+          "dmex02-020",
+          "dmex13-039",
+          "dmr18-042",
+          "dmsd12-013",
+          "dmx16-077",
+          "dmx09-053",
+          "dmbd07-a-013"
+        ],
+        "allSearchIds": [
+          "promoy13-059",
+          "dmex02-020",
+          "dmex13-039",
+          "dmr18-042",
+          "dmsd12-013",
+          "dmx16-077",
+          "dmx09-053",
+          "dmx04-016",
+          "dmbd07-a-013"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T17:15:55.531Z",
+        "sha256": "8966be9e653acabf5cb88c04eb24437c76b3c236ff953122c33e8e3abc18c2b3",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmx09-053",
+      "name": "父なる大地",
+      "canonicalId": "dmx04-016",
+      "printId": "dmx09-053",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx09-053",
+      "faces": [
+        {
+          "name": "父なる大地",
+          "typeText": "呪文",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "S・トリガー(この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい)\nバトルゾーンにある相手のクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。その後、相手のマナゾーンから進化ではないクリーチャーを１体選び、相手はこれをバトルゾーンに出す。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "toOwnerMana": true
+          },
+          {
+            "op": "Select",
+            "origin": "mana",
+            "owner": "opponent",
+            "n": 1,
+            "deploy": true,
+            "g803DeployForOwner": true,
+            "optional": false,
+            "filter": {
+              "creature": true,
+              "nonEvolution": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx09-053.jpg",
+      "imageSha256": "8a6d342eeac8de65ef6b8548e22ac449e33f95e0b0f3158838640240211c9629",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx09-053-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmx04-016",
+          "promoy13-059",
+          "dmex02-020",
+          "dmex13-039",
+          "dmr18-042",
+          "dmsd12-013",
+          "dmx16-077",
+          "dmx09-053",
+          "dmbd07-a-013"
+        ],
+        "allSearchIds": [
+          "promoy13-059",
+          "dmex02-020",
+          "dmex13-039",
+          "dmr18-042",
+          "dmsd12-013",
+          "dmx16-077",
+          "dmx09-053",
+          "dmx04-016",
+          "dmbd07-a-013"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T17:15:55.531Z",
+        "sha256": "67f649c1bb7e7d6a48fb4d85f0b411268cd6f7346adb7ebc35bd1adba301304f",
+        "facesMatched": true
+      }
+    },
+    {
+      "id": "dmbd07-a-013",
+      "name": "父なる大地",
+      "canonicalId": "dmx04-016",
+      "printId": "dmbd07-a-013",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd07-a-013",
+      "faces": [
+        {
+          "name": "父なる大地",
+          "typeText": "呪文",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。その後、進化ではないクリーチャーを１体、相手のマナゾーンから選び、相手はこれをバトルゾーンに出す。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "toOwnerMana": true
+          },
+          {
+            "op": "Select",
+            "origin": "mana",
+            "owner": "opponent",
+            "n": 1,
+            "deploy": true,
+            "g803DeployForOwner": true,
+            "optional": false,
+            "filter": {
+              "creature": true,
+              "nonEvolution": true
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd07-a-013.jpg",
+      "imageSha256": "6b9628b8baca600c806b320a3df3925dbf3f1f1d38aede52a245bc27358ab3b4",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmbd07-a-013-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmx04-016",
+          "promoy13-059",
+          "dmex02-020",
+          "dmex13-039",
+          "dmr18-042",
+          "dmsd12-013",
+          "dmx16-077",
+          "dmx09-053",
+          "dmbd07-a-013"
+        ],
+        "allSearchIds": [
+          "promoy13-059",
+          "dmex02-020",
+          "dmex13-039",
+          "dmr18-042",
+          "dmsd12-013",
+          "dmx16-077",
+          "dmx09-053",
+          "dmx04-016",
+          "dmbd07-a-013"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-29T17:15:55.531Z",
+        "sha256": "bf60f33c9499878d300e1f2d331e94c1f537e2878cc5e493ed937f0ce37e71ed",
+        "facesMatched": true
+      }
+    }
+  ],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/46142/",
+      "sha256": "7f9d056412ee8a4e3ceb6141212b6b0545911457fae7a9cce85cf16e2eae80b1",
+      "checkedAt": "2026-11-29T17:15:55.531Z",
+      "reproduced": true,
+      "tests": "tests/standard2094-effects.test.mjs",
+      "reproduction": "Actual Croccus permits actual Carrot in mana to be freely summoned on opponent end after four real creature departures; consumes that provider once and ramps one. Hand case, three leaves/own end/no permit/used/ignored/sealed negatives; both seats/AES and encrypted real service.",
+      "result": "Actual Croccus permits actual Carrot in mana to be freely summoned on opponent end after four real creature departures; consumes that provider once and ramps one. Hand case, three leaves/own end/no permit/used/ignored/sealed negatives; both seats/AES and encrypted real service."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/46142/",
+      "sha256": "7f9d056412ee8a4e3ceb6141212b6b0545911457fae7a9cce85cf16e2eae80b1",
+      "checkedAt": "2026-11-29T17:15:55.531Z",
+      "reproduced": true,
+      "tests": "tests/standard2094-effects.test.mjs",
+      "reproduction": "Actual Croccus permits actual Carrot in mana to be freely summoned on opponent end after four real creature departures; consumes that provider once and ramps one. Hand case, three leaves/own end/no permit/used/ignored/sealed negatives; both seats/AES and encrypted real service.",
+      "result": "Actual Croccus permits actual Carrot in mana to be freely summoned on opponent end after four real creature departures; consumes that provider once and ramps one. Hand case, three leaves/own end/no permit/used/ignored/sealed negatives; both seats/AES and encrypted real service."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/46126/",
+      "sha256": "bc33c4b215760c22f7e0b8df574ca9c048010f27cc4f701f553c39aa607a6520",
+      "checkedAt": "2026-11-29T17:15:55.531Z",
+      "reproduced": true,
+      "tests": "tests/standard2094-effects.test.mjs",
+      "reproduction": "Actual DokiTwin and three other creatures destroyed in a real native Sweep on opponent turn; actual MegaLastBurst spell side resolves from grave. Carrot free end summon then retrieves that same physical grave Doki card, which did not change zones when its spell face was cast.",
+      "result": "Actual DokiTwin and three other creatures destroyed in a real native Sweep on opponent turn; actual MegaLastBurst spell side resolves from grave. Carrot free end summon then retrieves that same physical grave Doki card, which did not change zones when its spell face was cast."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/46127/",
+      "sha256": "bff632ebe7436f299ef3cb6a96cef6fb9809e30c47c0fd5a05ea981c7bc5e380",
+      "checkedAt": "2026-11-29T17:15:55.531Z",
+      "reproduced": true,
+      "tests": "tests/standard2094-effects.test.mjs",
+      "reproduction": "Actual FairyReLife paid from hand and finished in grave: Carrot cannot retrieve it, as it never left battle.",
+      "result": "Actual FairyReLife paid from hand and finished in grave: Carrot cannot retrieve it, as it never left battle."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/46143/",
+      "sha256": "7c12a080168ca36587662df3688bdc8e80831f125c53b77042cabaf3445f2263",
+      "checkedAt": "2026-11-29T17:15:55.531Z",
+      "reproduced": true,
+      "tests": "tests/standard2094-effects.test.mjs",
+      "reproduction": "Actual FatherEarth sends actual Carrot battle->mana and chooses that same physical card for enemy mana->battle. Carrot CIP cannot return itself: exact previous destination and zoneSerial no longer match. Both seats.",
+      "result": "Actual FatherEarth sends actual Carrot battle->mana and chooses that same physical card for enemy mana->battle. Carrot CIP cannot return itself: exact previous destination and zoneSerial no longer match. Both seats."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/46141/",
+      "sha256": "13b1bd2e59851454513d94ec3db52a5d6c06eac820fc6da042b7fd9251619004",
+      "checkedAt": "2026-11-29T17:15:55.531Z",
+      "reproduced": true,
+      "tests": "tests/standard2094-effects.test.mjs",
+      "reproduction": "Actual Casablanca gives all five civilizations to actual mana Poregon. Croccus summon action costs five, paying five mana despite printed cost1; physical creature deploys and Croccus ramps.",
+      "result": "Actual Casablanca gives all five civilizations to actual mana Poregon. Croccus summon action costs five, paying five mana despite printed cost1; physical creature deploys and Croccus ramps."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39834/",
+      "sha256": "507932d4db31b7c88b6fd30e2fbf0fd76dad9331918820d110c3cea65198ac9b",
+      "checkedAt": "2026-11-29T17:15:55.531Z",
+      "reproduced": true,
+      "tests": "tests/standard2094-effects.test.mjs",
+      "reproduction": "Actual GratefulBen and actual mana Hayabusamaru: required NinjaStrike declaration then optional free summon, exact Ben permission consumed. Croccus analogous actual mana Yurikama tested, once-per-attack use and native end-bottom. Existing hand NinjaStrike regressions passed.",
+      "result": "Actual GratefulBen and actual mana Hayabusamaru: required NinjaStrike declaration then optional free summon, exact Ben permission consumed. Croccus analogous actual mana Yurikama tested, once-per-attack use and native end-bottom. Existing hand NinjaStrike regressions passed."
+    }
+  ],
+  "held": [
+    {
+      "id": "dm23-023",
+      "reason": "Unregistered/not counted. Official3 image URLs/fulltext/QA35505 obtained, images not visually reviewed. Optional opponent-caused mana->grave replacement must use cause/controller independent of chooser, preserve same-zone no-departure event across all native modules."
+    },
+    {
+      "id": "dm02-044",
+      "reason": "Unregistered/not counted. Official2 images/QA35021 obtained, images not viewed. Needs discard-before-self-return with simultaneous AquaSoldier replacement ordering."
+    },
+    {
+      "id": "dmrp03-042",
+      "reason": "Unregistered/not counted. Officialfulltext/soleimage URL obtained, image not viewed. Own start untap-step destruction payment must interact correctly with silent/GRcap/untap locks."
+    },
+    {
+      "id": "dm22rp2-007",
+      "reason": "Still unregistered/not counted; universal verified ruby-aware name containment unresolved."
+    }
+  ],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-29T17:15:55.531Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm24bd5-005": 4,
+      "dm24bd5-003": 4,
+      "dmx04-016": 4,
+      "promoy13-059": 4,
+      "dmex02-020": 4,
+      "dmex13-039": 4,
+      "dmr18-042": 4,
+      "dmsd12-013": 4,
+      "dmx16-077": 4,
+      "dmx09-053": 4,
+      "dmbd07-a-013": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dm24bd5-005",
+      "searchSha256": "f406fa06898bfc0a8a3736380a7664aa6eb8bdf11db0351620457534b4b89417",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dm24bd5-005"
+      ],
+      "exactPrints": [
+        "dm24bd5-005"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dm24bd5-003",
+      "searchSha256": "0c3165404ba30dfb921d421391337290f69895ec84dbf6771e0e2ecef45e75b1",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dm24bd5-003"
+      ],
+      "exactPrints": [
+        "dm24bd5-003"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmx04-016",
+      "searchSha256": "a2e238c1f03ac0d694424cb7eb56b20f8436f7696b641d8be75b68c3f7066c2d",
+      "totalResults": 9,
+      "allSearchIds": [
+        "promoy13-059",
+        "dmex02-020",
+        "dmex13-039",
+        "dmr18-042",
+        "dmsd12-013",
+        "dmx16-077",
+        "dmx09-053",
+        "dmx04-016",
+        "dmbd07-a-013"
+      ],
+      "exactPrints": [
+        "dmx04-016",
+        "promoy13-059",
+        "dmex02-020",
+        "dmex13-039",
+        "dmr18-042",
+        "dmsd12-013",
+        "dmx16-077",
+        "dmx09-053",
+        "dmbd07-a-013"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Three complete distinct types; all11 exact full official print images/text/basic/mana/limits/reprint searches reviewed. Croccus4/5000 guardman, once-per-provider each-turn mana SnowFairy summon then mandatory Ramp1; five SnowFairy elements including Tamaseed grants all own creatures +6000 and poweredBreaker, live/ignored/sealed tested. Existing g450 permissions extended by explicit g2094AnyTurn flag; older own-turn permissions preserved. New native non-hand NinjaStrike declaration and summon use real origin/serial/permit, consume once and native end bottom; actual Ben/Hayabusa and Croccus/Yurikama reproduced. Carrot7/5500/blocker, actual creature departures counted independently of source, opponent-end optional true free SUMMON with native zone permissions; CIP recover any currently grave/mana physical cards moved from battle this turn only, including evolution bases and virtual MegaLastBurst same-zone cards; attack native cost-budget4 preselect/deploy supports future evolution and preserves order/cost. Shared transient zone tracker records serializable public destination history on committed battle->grave/mana; this adds optional engine state fields within existing schema1, no card IDs or saved-deck/history formats changed. FatherEarth ST3 mandatory enemy creature->ownerMana, caster selects nonEvolution enemyMana and enemy puts it. Original optional first-move wording retained as official evidence; current corrected wording from dmex02-020/dmex13-039/dmr18-042/dmsd12-013/dmbd07-a-013 governs implementation. Actual Apul prevents mana deployment, and actual STrigger free cast verified. 57 focused+388 related+6 online tests pass; npm run check passes. No newly registered pending. No publication/Netlify.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/46142/",
+        "reproduction": "Actual Croccus permits actual Carrot in mana to be freely summoned on opponent end after four real creature departures; consumes that provider once and ramps one. Hand case, three leaves/own end/no permit/used/ignored/sealed negatives; both seats/AES and encrypted real service."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/46142/",
+        "reproduction": "Actual Croccus permits actual Carrot in mana to be freely summoned on opponent end after four real creature departures; consumes that provider once and ramps one. Hand case, three leaves/own end/no permit/used/ignored/sealed negatives; both seats/AES and encrypted real service."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/46126/",
+        "reproduction": "Actual DokiTwin and three other creatures destroyed in a real native Sweep on opponent turn; actual MegaLastBurst spell side resolves from grave. Carrot free end summon then retrieves that same physical grave Doki card, which did not change zones when its spell face was cast."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/46127/",
+        "reproduction": "Actual FairyReLife paid from hand and finished in grave: Carrot cannot retrieve it, as it never left battle."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/46143/",
+        "reproduction": "Actual FatherEarth sends actual Carrot battle->mana and chooses that same physical card for enemy mana->battle. Carrot CIP cannot return itself: exact previous destination and zoneSerial no longer match. Both seats."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/46141/",
+        "reproduction": "Actual Casablanca gives all five civilizations to actual mana Poregon. Croccus summon action costs five, paying five mana despite printed cost1; physical creature deploys and Croccus ramps."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/39834/",
+        "reproduction": "Actual GratefulBen and actual mana Hayabusamaru: required NinjaStrike declaration then optional free summon, exact Ben permission consumed. Croccus analogous actual mana Yurikama tested, once-per-attack use and native end-bottom. Existing hand NinjaStrike regressions passed."
+      }
+    ],
+    "held": [
+      {
+        "id": "dm23-023",
+        "reason": "Unregistered/not counted. Official3 image URLs/fulltext/QA35505 obtained, images not visually reviewed. Optional opponent-caused mana->grave replacement must use cause/controller independent of chooser, preserve same-zone no-departure event across all native modules."
+      },
+      {
+        "id": "dm02-044",
+        "reason": "Unregistered/not counted. Official2 images/QA35021 obtained, images not viewed. Needs discard-before-self-return with simultaneous AquaSoldier replacement ordering."
+      },
+      {
+        "id": "dmrp03-042",
+        "reason": "Unregistered/not counted. Officialfulltext/soleimage URL obtained, image not viewed. Own start untap-step destruction payment must interact correctly with silent/GRcap/untap locks."
+      },
+      {
+        "id": "dm22rp2-007",
+        "reason": "Still unregistered/not counted; universal verified ruby-aware name containment unresolved."
+      }
+    ],
+    "nextCandidates": [
+      "dmrp19-022",
+      "dm35-s03",
+      "dm02-044"
+    ],
+    "resolvedAttempts": "Initial native aura condition recursed; replaced with existing guarded g258Civil race count, retaining Tamaseed eligibility. Test fixtures corrected: shield/UID fields after AES must reference restored card, native end advances to next turn and draws one; actual CrystalPaladin rather than nonEvolution AquaSniper for negative; selecting all recovery candidates auto-finishes without extra null. Actual Apul leaves no legal deploy candidates, so assert physical no-entry outcome rather than demand an unavailable choice. Shared helper/provenance/origin changes covered by 388 related tests and encrypted schema1 service. All failures resolved; final57 pass."
+  }
+}

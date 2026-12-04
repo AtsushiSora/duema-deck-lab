@@ -1,0 +1,195 @@
+{
+  "phase": 2008,
+  "checkedAt": "2026-11-28T23:11:52.562Z",
+  "baseline": "b0785a11a377230e6e8e0080bd940c6cfceca962",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10298,
+  "currentNames": 10301,
+  "remainingNames": 554,
+  "added": [
+    {
+      "id": "dm25rp3-S04",
+      "name": "悪魔誕グレイトフル・デッド"
+    },
+    {
+      "id": "dm25rp4-032",
+      "name": "♪離れても 周りが廻り 離回りなり"
+    },
+    {
+      "id": "dm25rp3-011",
+      "name": "弐闘路と轟点火の決断"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2008,
+    "baseline": "b0785a11a377230e6e8e0080bd940c6cfceca962",
+    "originalDefinitionsUnchanged": 10298,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10301,
+    "uniqueIds": 10301,
+    "added": 3,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10298,
+    "existingImageReferenceRowsUnchanged": 13143,
+    "officialPrintsReviewed": 10,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2008": {
+      "name": "official-2008",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2008.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.891,
+      "log": "tmp/duema-target-10000/official-2008.log",
+      "passed": 0,
+      "logSha256": "78c74120aa54a3701784cd0350fa6e1759599cb29c51254f0268ed91c96ecc09"
+    },
+    "focused-2008-final": {
+      "name": "focused-2008-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2008-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.291,
+      "log": "tmp/duema-target-10000/focused-2008-final.log",
+      "passed": 43,
+      "logSha256": "417ad7822c89018f63372884ffda0a99ed8d96795ee13a01f6a6dd8c7592b22d"
+    },
+    "related-2008": {
+      "name": "related-2008",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related2008.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.966,
+      "log": "tmp/duema-target-10000/related-2008.log",
+      "passed": 185,
+      "logSha256": "a104cb5ecc3a23a57c2bc7bf0a9c3031b8b3b3ccfef4c1af8aa2b1c0adf9ba2f"
+    },
+    "check-2008": {
+      "name": "check-2008",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 21.64,
+      "log": "tmp/duema-target-10000/check-2008.log",
+      "passed": 0,
+      "logSha256": "1532791b8606f96640e988bd716ca8d84c2b2df2dd123872dde8732316478595"
+    },
+    "audit-2008": {
+      "name": "audit-2008",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 7.08,
+      "log": "tmp/duema-target-10000/audit-2008.log",
+      "passed": 0,
+      "logSha256": "5ae19bc750caf250f9426681e087985647b032027adaf852bf9cb7b6cf021f94"
+    },
+    "invariants-2008": {
+      "name": "invariants-2008",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2008"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.998,
+      "log": "tmp/duema-target-10000/invariants-2008.log",
+      "passed": 0,
+      "logSha256": "5eb0a0661b1878aa16bcbceb3d833108ebfea19b66f69361bd18147ef011268e"
+    },
+    "related-online-2008": {
+      "name": "related-online-2008",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.317,
+      "log": "tmp/duema-target-10000/related-online-2008.log",
+      "passed": 5,
+      "logSha256": "ff28bfe5ec75f47c46dc5da9701ed2b7a2577e8cc5f214485a297fb1a8077987"
+    }
+  },
+  "totalTestsPassed": 233,
+  "manifest": "tools/support-phase-2008.json",
+  "supported": 10301,
+  "pending": 1548,
+  "engineVersion": "0.602.532",
+  "held": [
+    {
+      "id": "dmex18-067",
+      "name": "ケングレンオー 〜出発〜",
+      "reason": "Apparent ready candidate duplicates existing canonical dm32-101 ケングレンオー ～出発～ with different wave-dash spelling. No new type counted; keep existing ID. Official print/search normalization needs alias-specific reconciliation before changing catalogue.",
+      "research": "tmp/duema-target-10000/research-dmex18-067.json",
+      "imageReviewed": false
+    },
+    {
+      "id": "dmex18-031",
+      "name": "スリヴァーの女王",
+      "reason": "Official QA40867 requires NinjaStrike/SBack/Galaxyshield from extra zone, beyond ordinary paid extra summoning. Do not register a partial permission; complete all origin routes together.",
+      "research": "tmp/duema-target-10000/research-dmex18-067.json",
+      "imageReviewed": false
+    }
+  ],
+  "nextCandidates": [
+    "dm25rp4-015",
+    "dm09-009"
+  ],
+  "verificationScope": "Three complete DDD cards with10 exact official print images reviewed. Grateful GNEO/normal/DDD costs, blocker destruction, one public reveal per simultaneous Wbreak, <=6 creature native entry/CIP versus other hand, QQQX public reveal and Tokoshie; Hanare normal shieldtop versus DDD all current/future shield-card ST through next own start and later Genmu ignoring; Nitouro choose2 repeats/preselect-before-resolution versus DDD optional allonce printed order, firstattackend untap, mandatory4mana untap, mill3 then mandatory creature recovery. Both seats and6 encrypted-service actualDDD tests preserve physical UIDs/schema1. Native RevealTop514 preserves distinction between printed-condition match and failed entry. Shared sixPhoto effect optionally chooses explicit DDD tasks and duration-limited allshield flag with spell-ignore metadata.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2008-first",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2008-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.054,
+      "log": "tmp/duema-target-10000/focused-2008-first.log",
+      "reason": "Fixtures corrected payment assertion after NEO base selection, native instant Grateful reveal followed by Hulcus draw before enemy Surfer CIP, actual effect action for DemonHand, DDD setup existing attacker count, and choosing tapped mana for mandatory four-card untap. Final focused, related and online pass; no runtime failure hidden or older pending removed."
+    }
+  ],
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+  "verifiedCodeCommit": "5e73d2a23f1eea2abff188eff12f4c52ebe301b1"
+}

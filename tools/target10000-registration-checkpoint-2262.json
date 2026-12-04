@@ -1,0 +1,274 @@
+{
+  "phase": 2262,
+  "checkedAt": "2026-12-01T04:18:34.619Z",
+  "baseline": "eceb399b9a1f94fdbbd6d9b242ff5390ea7eeb32",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add500",
+  "target": 11355,
+  "before": 10963,
+  "currentNames": 10964,
+  "remainingNames": 391,
+  "added": [
+    {
+      "id": "dm32-s03",
+      "name": "エンペラー・キリコ"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2262,
+    "baseline": "eceb399b9a1f94fdbbd6d9b242ff5390ea7eeb32",
+    "originalDefinitionsUnchanged": 10963,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10964,
+    "uniqueIds": 10964,
+    "added": 1,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10963,
+    "existingImageReferenceRowsUnchanged": 14422,
+    "officialPrintsReviewed": 4,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2262": {
+      "name": "official-2262",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2262.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.359,
+      "log": "tmp/duema-target-10000/official-2262.log",
+      "passed": 0,
+      "logSha256": "00acde7546941c5dc1107207880753a2e683d5b7253951c869cef120003e134c"
+    },
+    "focused-2262-all": {
+      "name": "focused-2262-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2262-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.766,
+      "log": "tmp/duema-target-10000/focused-2262-all.log",
+      "passed": 31,
+      "logSha256": "ca5c52cebc98d0904966ea3896f5c96202afafea49d25187fb508b680459cb6c"
+    },
+    "related-2262": {
+      "name": "related-2262",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "--test-name-pattern=Look|look|reveal|Reveal|shuffle|Shuffle|return|bottom|Bottom|Schumacher|Popcorn|Maximum|NEO|evolution",
+        "tests/standard530-effects.test.mjs",
+        "tests/standard2182-effects.test.mjs",
+        "tests/standard2260-effects.test.mjs",
+        "tests/standard2261-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 11.58,
+      "log": "tmp/duema-target-10000/related-2262.log",
+      "passed": 98,
+      "logSha256": "40b4f4aa560488ea9c8215de922ca168354ab92f12f67cdd2c87e56d47f3102d"
+    },
+    "check-2262": {
+      "name": "check-2262",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 21.791,
+      "log": "tmp/duema-target-10000/check-2262.log",
+      "passed": 0,
+      "logSha256": "81409d93b6a2b2ffb392a165e49313cc776a44b33663ba5420e2118ca8abe1a2"
+    },
+    "audit-2262": {
+      "name": "audit-2262",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.743,
+      "log": "tmp/duema-target-10000/audit-2262.log",
+      "passed": 0,
+      "logSha256": "4c51f3324ad1b97a0ef1286fb85e837367abaa947b63b5576512bc39d34d1774"
+    },
+    "invariants-2262": {
+      "name": "invariants-2262",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2262"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.36,
+      "log": "tmp/duema-target-10000/invariants-2262.log",
+      "passed": 0,
+      "logSha256": "5b397427b1d97253340a7eb0e04d3ed1d9acd3ac6589f3ea27c97924387fc98b"
+    }
+  },
+  "totalTestsPassed": 129,
+  "manifest": "tools/support-phase-2262.json",
+  "supported": 10964,
+  "pending": 885,
+  "engineVersion": "0.602.786",
+  "held": [
+    {
+      "id": "dmr07-016",
+      "name": "おやすみヒッポポさん",
+      "reason": "Official48931 requires both normal and power Gachinko; existing normal judge moves revealed cards before evaluating result while power judge uses a separate workflow. Full victory-conditioned bottom-move replacement and competing replacements need common integration."
+    },
+    {
+      "id": "dmc55-002",
+      "name": "暗黒導師ブラック・ルシファー",
+      "reason": "Destruction replacement optionally recovers an evolution Demon Command from grave to hand while source stays; need correct shared replacement/cost reservation and reconcile no-middle-dot near-identical dm29+1d-001 name before any extra count."
+    }
+  ],
+  "nextCandidates": [
+    "Hippo normal/power judge replacement",
+    "Black Lucifer grave recovery destruction replacement",
+    "Other legacy reveal effects"
+  ],
+  "verificationScope": "Complete Cyber-category or Origin native evolution, T breaker, all other own creatures to ordered bottom including actual attached Aura arrivals, public reveal until exactly three non-evolution creatures, mandatory deployment in chosen order then shuffle remainder; entry restrictions, replacements, pending CIP timing and encrypted authoritative saves. Every print image and current restriction checked. 31 focused cases pass; actual 49533 Fire Bird identities and selected reverse order, shuffle-before-CIP;31530/31608 NEO basis; source Kinari suppression, Tokoshie redirection, native Star top-only replacement and attached Aura/GR actual bottom arrivals; all IDs and serial reservations conserved. No unrelated literal-source case claimed completed.",
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dm23ex1-048"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
+      "reason": "Full Cotton reveal, blocker, no-unlinked-attack and physical pair links verified. Literal Kiki Sea Phantom entering with Cotton/Izumo requires real Central G Link currently unimplemented; not replaced with a fabricated test."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2253,
+      "id": "dmr09-002",
+      "name": "聖霊左神ジャスティス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43486/",
+      "reason": "公式裁定の機械神類ヨミによる攻撃中の中央Gリンクとパワード・ブレイカー選択は、未対応ヨミの実装が必要。通常の左右Gリンク両根・追加ブレイク・出た時全文は固有テストで検証済み。裁定の厳密な再現は未完。",
+      "tests": "tests/standard2253-effects.test.mjs"
+    }
+  ],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2262-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2262-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 4.488,
+      "log": "tmp/duema-target-10000/focused-2262-all-previous-1796098652817157000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2262-all.log",
+      "reason": "Star return replacement is automatic for library moves, so fixture was corrected to inspect actual top-only return instead of expecting an optional replaceStar action. All 31 focused cases now pass."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+  "verifiedCodeCommit": "42bfc4b5fe3f22554ca1a1a5574ddf357173278f"
+}

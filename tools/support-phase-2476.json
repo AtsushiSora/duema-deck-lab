@@ -1,0 +1,213 @@
+{
+  "phase": 2476,
+  "baseline": "130f2e3fae4dde7b89d0a753ed21c0e3644e25b0",
+  "checkedAt": "2026-12-03T00:36:08.855Z",
+  "baseCount": 11450,
+  "target": 11849,
+  "description": "Complete two-player Sapphire Pendat and Braytan Geist, shared native attack/selection/use watchers and dynamic power. Capture original attacking card owner for optional draw while shield boost remains source controller. Record actual used-face cost>=8 once per execution and optional own hand spell<=7. No multiplayer/save-format expansion.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/44380/",
+    "https://dm.takaratomy.co.jp/rule/rulechange/31661/"
+  ],
+  "cards": [
+    {
+      "id": "dm23bd7-001",
+      "name": "サファイア・ペンダット",
+      "canonicalId": "dm23bd7-001",
+      "printId": "dm23bd7-001",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23bd7-001",
+      "faces": [
+        {
+          "name": "サファイア・ペンダット",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水/闇",
+          "civilizations": [
+            "光",
+            "水",
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "ブロッカー ブロッカー\nスレイヤー\nW・ブレイカー\n相手がこのクリーチャーを選んだ時、相手は自身の手札を１枚捨てる。\n各ターン、クリーチャーがはじめて自分以外のプレイヤーを攻撃する時、自分の山札の上から１枚目をシールド化してもよい。その後、攻撃クリーチャーの持ち主はカードを１枚引いてもよい。\n自分のシールドゾーンにある呪文すべてに「S・トリガー」を与える。",
+          "race": "スターノイド/エンジェル・コマンド/デーモン・コマンド",
+          "powerText": "7500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "slayer": true,
+        "breaker": 2,
+        "elizabeth": true,
+        "g447Selected": [
+          {
+            "op": "Discard",
+            "n": 1
+          }
+        ],
+        "g252AttackWatch": {
+          "who": "self",
+          "g799FirstPlayer": true,
+          "g2476AttackerOwner": true,
+          "filter": {
+            "creature": true
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "ShieldTop",
+                  "n": 1
+                }
+              ]
+            },
+            {
+              "op": "SapphireDraw2476"
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23bd7-001.jpg",
+      "imageSha256": "a0fe7ad64e889a6a096bd0bc6dec15fcdccfd0739328ca2ab6edae1bff86925b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23bd7-001-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "ebbd5f51383d6655f0e42526909ae1df10e65e24db73927b1e9fa91ebb2a7724",
+        "allSearchIds": [
+          "dm23bd7-001"
+        ],
+        "allExactPrints": [
+          "dm23bd7-001"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T00:36:08.855Z",
+        "sha256": "7c4a628159b644bb43c23d035f7a0197c2e504c9a6bbae5d361dae35da5dc46f",
+        "facesMatched": true,
+        "imageSha256": "a0fe7ad64e889a6a096bd0bc6dec15fcdccfd0739328ca2ab6edae1bff86925b"
+      }
+    },
+    {
+      "id": "dm23bd7-002",
+      "name": "衒龍 ブレイタン・ガイスト",
+      "canonicalId": "dm23bd7-002",
+      "printId": "dm23bd7-002",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23bd7-002",
+      "faces": [
+        {
+          "name": "衒龍 ブレイタン・ガイスト",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水/闇",
+          "civilizations": [
+            "光",
+            "水",
+            "闇"
+          ],
+          "cost": 9,
+          "costText": "9",
+          "abilityText": "ブロッカー ブロッカー\nパワード・ブレイカー\n自分の手札にあるカード１枚につき、このクリーチャーのパワーを+3000する。\nこのクリーチャーが出た時、各相手は自身の手札を１枚選んで捨てる。こうして捨てられたカード１枚につき、自分はカードを１枚引く。\n相手がコスト８以上のカードを使った時、自分はコスト７以下の呪文を１枚、自分の手札からコストを支払わずに唱えてもよい。",
+          "race": "トゥルース・ドラゴン",
+          "powerText": "9000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "poweredBreaker": true,
+        "g207CountPower": {
+          "zone": "hand",
+          "amount": 3000
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Discard",
+            "n": 1,
+            "afterDiscardCount": {
+              "op": "g34_Draw"
+            }
+          }
+        ],
+        "g2476Braytan": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23bd7-002.jpg",
+      "imageSha256": "cf43b7b3d092663b9e50e8971afe7d12cb91ac8266cd404721046baf9daf21b1",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23bd7-002-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "24a6ea874440267ae28626f2fadbd955983cc8121dd4f917c6216bbf397ec682",
+        "allSearchIds": [
+          "dm23bd7-002"
+        ],
+        "allExactPrints": [
+          "dm23bd7-002"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T00:36:08.855Z",
+        "sha256": "91baebe8f1706c68456c3c30be162872a4dec151902238eafd269c60aa0317f1",
+        "facesMatched": true,
+        "imageSha256": "cf43b7b3d092663b9e50e8971afe7d12cb91ac8266cd404721046baf9daf21b1"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44380/",
+      "sha256": "c73e47386fc6760071e9cfefeaab998db797fc73278c9250c883ead0d615bb36",
+      "checkedAt": "2026-12-03T00:36:08.855Z",
+      "reproduced": true,
+      "tests": "tests/standard2476-effects.test.mjs",
+      "ruling": " Qターン順：自分→相手A→相手B→相手C 自分の《サファイア・ペンダット》がバトルゾーンにいる状況です。相手Aが相手Bを攻撃した時、自分はシールド化をしませんでしたが、相手Aはカードを１枚引きました。続けて相手Aが相手Cを攻撃する時、自分は自分の山札の上から１枚目をシールド化できますか？ Aいいえ、シールド化できませんし、相手Aはカードを引けません。 この能力は、自分以外のプレイヤーが最初に攻撃された時にしかトリガーしません。自分以外のプレイヤー１人につき１回ずつトリガーするわけではありません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/rulechange/31661/",
+      "sha256": "4119694839ccb44dd9af475860afd2b20c620e25766ffb3c54111ce324b1ec26",
+      "checkedAt": "2026-12-03T00:41:44.182Z",
+      "ruling": "Explicit result references such as discarded cards are not satisfied by replacement; distinguish generic subsequent reference それ. Braytan count follows explicit こうして捨てられたカード. Application to Carol is an inference from this general official rule, reproduced by focused tests, not a card-specific Braytan QA.",
+      "reproduced": true,
+      "tests": "tests/standard2476-effects.test.mjs"
+    }
+  ],
+  "held": [
+    {
+      "id": "dm26ex5-S005",
+      "name": "超神星ヴァルカン・アンチャンス",
+      "reason": "New genuine official name discovered on refreshed2026-12-03 latest12 pages. Full official image/text/QA49603 researched and viewed. Multiple entry-trigger replacements must pay one underlying card per ability and move all paid cards simultaneously; existing per-effect entryReplacement1364 consumes sequentially and is insufficient. Unregistered and uncounted."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmr12-004",
+      "dm26-026",
+      "dm26ex5-S005"
+    ],
+    "rulingScope": "Current engine is two players. QA44380 first qualifying player attack is consumed by history even if shield/draw declined; creature-target attacks and opponent attacks against source owner do not count. Original physical owner optional draw independent of source controller; source suppression/absence and all-shield spell S Trigger native. Braytan actual discard count includes replacement semantics; dynamic hand power/powered breakers; opponent printed used-face8 boundary/own uses/failed or replaced uses, optional hand spell7 threshold. Encrypted state/actions and physical inventory; canonical IDs/reprints/restrictions.",
+    "focusedRun": "focused-2476-verified",
+    "resolvedAttempts": "First59-case run:10 fixture/expectation failures (sealed flag missing, powered breaker9000 breaks2, helper already unwraps UID). Fixed59 PASS. Added16 deeper cases;4 failures were expectations: mana payment taps rather than removes8 cards, and explicit discarded-card result is0 when Carol replaces grave arrival per general official rulechange31661. Corrected with official evidence; final75 PASS. Runtime implementation unchanged across these attempts."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-03T00:36:08.855Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm23bd7-001": 4,
+      "dm23bd7-002": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

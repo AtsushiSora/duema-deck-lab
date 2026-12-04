@@ -1,0 +1,941 @@
+{
+  "phase": 2322,
+  "baseline": "840f44e6545821f6ddc348f3b6f6123928f862ff",
+  "checkedAt": "2026-12-01T15:45:38.246Z",
+  "baseCount": 11114,
+  "target": 11355,
+  "description": "CodeMAX full SMax native optional draw and seed-or-spell hand execution; Sunmax exact Nature3 evolution and hand/mana invasion, count-conditioned additive power/T3 and optional end mana removal; Turi MugenCrime4 Slayer aura one-untap death draw and13+13 win",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/43291/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp21-2A",
+      "name": "Code:-MAX",
+      "canonicalId": "dmrp21-2A",
+      "printId": "dmrp21-2A",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-2A",
+      "faces": [
+        {
+          "name": "Code:-MAX",
+          "typeText": "S-MAX進化クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "S-MAX進化：自分がゲームに負ける時、かわりにこのクリーチャーを破壊するか、自分の手札から《Code:-MAX》を１枚捨てる。（このクリーチャーは進化元を必要としない。自分のS-MAX進化クリーチャーが２体以上あれば、そのうちの１体を残し、残りをすべて手札に戻す）\nW・ブレイカー\nこのクリーチャーが出た時、カードを２枚引いてもよい。\nこのクリーチャーが攻撃する時、自分の手札からコストを支払わずに、コスト４以下のタマシードを１枚使うか、コスト４以下の呪文を１枚唱えてもよい。",
+          "race": "ドラゴン・コード/トリックス/レクスターズ",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "sMax": true,
+        "g34SmaxLoss": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 2
+              }
+            ]
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Execute",
+            "origin": "hand",
+            "max": 4,
+            "optional": true,
+            "g2322SeedOrSpell": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp21-2A.jpg",
+      "imageSha256": "4fb367bad143f7879b27a67d41096515b7b8939f1917ceaac74366f6bc78ab2e",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp21-2A-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "ea1fc3c9757576afa37be5e9cf13cd104d1029de52207689e5b8971679858a5c",
+        "allSearchIds": [
+          "dmrp21-S2",
+          "dmrp21-2A",
+          "dmrp21-4B"
+        ],
+        "allExactPrints": [
+          "dmrp21-2A",
+          "dmrp21-S2",
+          "dmrp21-4B"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T15:45:38.246Z",
+        "sha256": "ecf7aa5466d29aa1579a17045f03a1f8e717e3b0c8fca4e354114cf1190b158f",
+        "facesMatched": true,
+        "imageSha256": "4fb367bad143f7879b27a67d41096515b7b8939f1917ceaac74366f6bc78ab2e"
+      }
+    },
+    {
+      "id": "dmex06-012",
+      "name": "S級原始 サンマックス",
+      "canonicalId": "dmex06-012",
+      "printId": "dmex06-012",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex06-012",
+      "faces": [
+        {
+          "name": "S級原始 サンマックス",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "進化：自分の自然のコスト３のクリーチャー１体の上に置く。\nS級侵略 [原始] ：自然のコスト３のクリーチャー（自分の自然のコスト３のクリーチャーが攻撃する時、自分の手札かマナゾーンにあるこのクリーチャーをその上に重ねてもよい）\nバトルゾーンに自分のクリーチャーが３体以上あれば、このクリーチャーはパワーを+9000され、「T・ブレイカー」を得る。\n自分のターンの終わりに、このクリーチャーを自分のマナゾーンに置いてもよい。そうしたら、相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。",
+          "race": "ゲリラ・コマンド/S級侵略者",
+          "powerText": "3000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "all": [
+            {
+              "civilization": "自然"
+            },
+            {
+              "g1806CurrentCost": 3
+            }
+          ]
+        },
+        "invasion": {
+          "colors": [
+            "自然"
+          ],
+          "exactCost": 3,
+          "anyCreature": true,
+          "origins": [
+            "hand",
+            "mana"
+          ]
+        },
+        "g260Self": {
+          "filter": {
+            "g370BattleCount": {
+              "filter": {
+                "creature": true
+              },
+              "min": 3
+            }
+          },
+          "grants": {
+            "g2322PowerBonus": 9000,
+            "breaker": 3
+          }
+        },
+        "g174End": [
+          {
+            "op": "SelfManaFollow1468",
+            "defs": [
+              {
+                "op": "Target",
+                "to": "mana",
+                "toOwnerMana": true,
+                "filter": {
+                  "creature": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex06-012.jpg",
+      "imageSha256": "def83f9aa5a408aff20aa9550904a005f46feb458c571b01c667e81e10ea5eec",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex06-012-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "be8053fdf81a880252b2be720098a2fd8c63d85c3432a03117769cb5971338a6",
+        "allSearchIds": [
+          "dm26rp2-TR006",
+          "dmex06-012",
+          "dmr19-s09",
+          "dm26ex2-015"
+        ],
+        "allExactPrints": [
+          "dmex06-012",
+          "dm26rp2-TR006"
+        ],
+        "excluded": [
+          {
+            "id": "dmr19-s09",
+            "name": "S級原始 サンマッド"
+          },
+          {
+            "id": "dm26ex2-015",
+            "name": "S級原始 レッドマッド"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T15:45:38.246Z",
+        "sha256": "3fc00e922909fe1f04f20dc2b25e172e4d55d47ed57953e3fcda9220b87bb680",
+        "facesMatched": true,
+        "imageSha256": "def83f9aa5a408aff20aa9550904a005f46feb458c571b01c667e81e10ea5eec"
+      }
+    },
+    {
+      "id": "dmrp16-s08",
+      "name": "無量大龍 トゥリナーツァッチ",
+      "canonicalId": "dmrp16-s08",
+      "printId": "dmrp16-s08",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp16-s08",
+      "faces": [
+        {
+          "name": "無量大龍 トゥリナーツァッチ",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/闇",
+          "civilizations": [
+            "水",
+            "闇"
+          ],
+          "cost": 13,
+          "costText": "13",
+          "abilityText": "ムゲンクライム ４（自分のクリーチャーを４体タップし、 [wd04]支払って、このクリーチャーを自分の手札または墓地から召喚してもよい）\nT・ブレイカー\n自分のクリーチャーすべてに「スレイヤー」を与える。\n相手は、自身のターンのはじめに、クリーチャーを１体しかアンタップできない。\n自分のクリーチャーが破壊された時、カードを１枚引いてもよい。\n自分のターンの終わりに、バトルゾーンと墓地に自分のクリーチャーがそれぞれ13体以上あれば、自分はゲームに勝つ。",
+          "race": "ゼロ・ドラゴン/チーム零",
+          "powerText": "13000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "mugenCrime": 4,
+        "breaker": 3,
+        "g208Auras": [
+          {
+            "filter": {},
+            "grants": {
+              "slayer": true
+            }
+          }
+        ],
+        "g2177StartUntapCap": true,
+        "g303DeathWatch": {
+          "self": true,
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "Draw",
+                  "n": 1
+                }
+              ]
+            }
+          ]
+        },
+        "g174End": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "all": [
+                {
+                  "g370BattleCount": {
+                    "filter": {
+                      "creature": true
+                    },
+                    "min": 13
+                  }
+                },
+                {
+                  "g273Grave": {
+                    "n": 13,
+                    "filter": {
+                      "creature": true
+                    }
+                  }
+                }
+              ]
+            },
+            "defs": [
+              {
+                "op": "Win871",
+                "reason": "自分の場と墓地にクリーチャーがそれぞれ13体以上"
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp16-s08.jpg",
+      "imageSha256": "24bbbf3429af5d9c00b8d37ecc1ea8e98eee062b227f39c39bad378b4298bb37",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp16-s08-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "bcc0cfa049438257734d23e2909b6759e0528d0d3089c40503ba5191024441e3",
+        "allSearchIds": [
+          "dmrp21-015",
+          "dmex14-s05",
+          "dmex13-s02",
+          "dmrp15-s08",
+          "dmrp16-s08",
+          "dmrp16-003",
+          "dmrp15-002"
+        ],
+        "allExactPrints": [
+          "dmrp16-s08"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp21-015",
+            "name": "トゥリナーツァッチ ＜エンパペ.Star＞"
+          },
+          {
+            "id": "dmex14-s05",
+            "name": "無量大龍 グーゴルプレックス"
+          },
+          {
+            "id": "dmex13-s02",
+            "name": "無量大龍 ツェン・ミリアルデン"
+          },
+          {
+            "id": "dmrp15-s08",
+            "name": "無量大龍 ドゥエ・ミリオーニ"
+          },
+          {
+            "id": "dmrp16-003",
+            "name": "無量大龍 ヌンラーン"
+          },
+          {
+            "id": "dmrp15-002",
+            "name": "無量大龍 ノヴェ・シエントス"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T15:45:38.246Z",
+        "sha256": "464625b935cb1494b0e929a27e56fd1de1eded59f8d0bdad55502fab4f693acf",
+        "facesMatched": true,
+        "imageSha256": "24bbbf3429af5d9c00b8d37ecc1ea8e98eee062b227f39c39bad378b4298bb37"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmrp21-S2",
+      "name": "Code:-MAX",
+      "canonicalId": "dmrp21-2A",
+      "printId": "dmrp21-S2",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-S2",
+      "faces": [
+        {
+          "name": "Code:-MAX",
+          "typeText": "S-MAX進化クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "S-MAX進化：自分がゲームに負ける時、かわりにこのクリーチャーを破壊するか、自分の手札から《Code:-MAX》を１枚捨てる。（このクリーチャーは進化元を必要としない。自分のS-MAX進化クリーチャーが２体以上あれば、そのうちの１体を残し、残りをすべて手札に戻す）\nW・ブレイカー\nこのクリーチャーが出た時、カードを２枚引いてもよい。\nこのクリーチャーが攻撃する時、自分の手札からコストを支払わずに、コスト４以下のタマシードを１枚使うか、コスト４以下の呪文を１枚唱えてもよい。",
+          "race": "ドラゴン・コード/トリックス/レクスターズ",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "sMax": true,
+        "g34SmaxLoss": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 2
+              }
+            ]
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Execute",
+            "origin": "hand",
+            "max": 4,
+            "optional": true,
+            "g2322SeedOrSpell": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp21-S2.jpg",
+      "imageSha256": "9a32b77ff68e3b5dc7ed7740ec1d17701482ec83f48448297b28411d8a9713ad",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp21-S2-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "ea1fc3c9757576afa37be5e9cf13cd104d1029de52207689e5b8971679858a5c",
+        "allSearchIds": [
+          "dmrp21-S2",
+          "dmrp21-2A",
+          "dmrp21-4B"
+        ],
+        "allExactPrints": [
+          "dmrp21-2A",
+          "dmrp21-S2",
+          "dmrp21-4B"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T15:45:38.246Z",
+        "sha256": "f447aa019c6b5e3f7ca5a2d75d07281cb7d1cb18c6963bb4d072f83b09fc9a1f",
+        "facesMatched": true,
+        "imageSha256": "9a32b77ff68e3b5dc7ed7740ec1d17701482ec83f48448297b28411d8a9713ad"
+      }
+    },
+    {
+      "id": "dmrp21-4B",
+      "name": "Code:-MAX",
+      "canonicalId": "dmrp21-2A",
+      "printId": "dmrp21-4B",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-4B",
+      "faces": [
+        {
+          "name": "Code:-MAX",
+          "typeText": "S-MAX進化クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "S-MAX進化：自分がゲームに負ける時、かわりにこのクリーチャーを破壊するか、自分の手札から《Code:-MAX》を１枚捨てる。（このクリーチャーは進化元を必要としない。自分のS-MAX進化クリーチャーが２体以上あれば、そのうちの１体を残し、残りをすべて手札に戻す）\nW・ブレイカー\nこのクリーチャーが出た時、カードを２枚引いてもよい。\nこのクリーチャーが攻撃する時、自分の手札からコストを支払わずに、コスト４以下のタマシードを１枚使うか、コスト４以下の呪文を１枚唱えてもよい。",
+          "race": "ドラゴン・コード/トリックス/レクスターズ",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "sMax": true,
+        "g34SmaxLoss": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 2
+              }
+            ]
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Execute",
+            "origin": "hand",
+            "max": 4,
+            "optional": true,
+            "g2322SeedOrSpell": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp21-4B.jpg",
+      "imageSha256": "686195ebe9414b83b6c1233c38480dbc340376bd83f46222049acd688df93a25",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp21-4B-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "ea1fc3c9757576afa37be5e9cf13cd104d1029de52207689e5b8971679858a5c",
+        "allSearchIds": [
+          "dmrp21-S2",
+          "dmrp21-2A",
+          "dmrp21-4B"
+        ],
+        "allExactPrints": [
+          "dmrp21-2A",
+          "dmrp21-S2",
+          "dmrp21-4B"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T15:45:38.246Z",
+        "sha256": "286b694877d5288e9e566c69a76967ec3cf618f3ca579ab14fb52f3f755a3aa8",
+        "facesMatched": true,
+        "imageSha256": "686195ebe9414b83b6c1233c38480dbc340376bd83f46222049acd688df93a25"
+      }
+    },
+    {
+      "id": "dm26rp2-TR006",
+      "name": "S級原始 サンマックス",
+      "canonicalId": "dmex06-012",
+      "printId": "dm26rp2-TR006",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26rp2-TR006",
+      "faces": [
+        {
+          "name": "S級原始 サンマックス",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "進化：自然のコスト３のクリーチャー１体の上に置く。\nS級侵略 [原始] ：自然のコスト３のクリーチャー\n自分のクリーチャーが３体以上あれば、このクリーチャーのパワーを+9000し、「T・ブレイカー」を与える。\n自分のターンの終わりに、このクリーチャーを自分のマナゾーンに置いてもよい。そうしたら、相手のクリーチャーを１体選び、持ち主のマナゾーンに置く。",
+          "race": "ゲリラ・コマンド/S級侵略者",
+          "powerText": "3000+",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "all": [
+            {
+              "civilization": "自然"
+            },
+            {
+              "g1806CurrentCost": 3
+            }
+          ]
+        },
+        "invasion": {
+          "colors": [
+            "自然"
+          ],
+          "exactCost": 3,
+          "anyCreature": true,
+          "origins": [
+            "hand",
+            "mana"
+          ]
+        },
+        "g260Self": {
+          "filter": {
+            "g370BattleCount": {
+              "filter": {
+                "creature": true
+              },
+              "min": 3
+            }
+          },
+          "grants": {
+            "g2322PowerBonus": 9000,
+            "breaker": 3
+          }
+        },
+        "g174End": [
+          {
+            "op": "SelfManaFollow1468",
+            "defs": [
+              {
+                "op": "Target",
+                "to": "mana",
+                "toOwnerMana": true,
+                "filter": {
+                  "creature": true
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26rp2-TR006.jpg",
+      "imageSha256": "5234906ae53b5b9b2f876d4764d42adf4616799e3459a51d278111e384d3e634",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm26rp2-TR006-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "be8053fdf81a880252b2be720098a2fd8c63d85c3432a03117769cb5971338a6",
+        "allSearchIds": [
+          "dm26rp2-TR006",
+          "dmex06-012",
+          "dmr19-s09",
+          "dm26ex2-015"
+        ],
+        "allExactPrints": [
+          "dmex06-012",
+          "dm26rp2-TR006"
+        ],
+        "excluded": [
+          {
+            "id": "dmr19-s09",
+            "name": "S級原始 サンマッド"
+          },
+          {
+            "id": "dm26ex2-015",
+            "name": "S級原始 レッドマッド"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T15:45:38.246Z",
+        "sha256": "54038a68b1ad44cee3e7c632f5daf2bc883a330d199dc541a9ecf9a9ab114ae3",
+        "facesMatched": true,
+        "imageSha256": "5234906ae53b5b9b2f876d4764d42adf4616799e3459a51d278111e384d3e634"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43291/",
+      "sha256": "08850a0301743dff028ffceab2abaaa55ca045daeb59622a3b59ce38c446e77d",
+      "checkedAt": "2026-12-01T15:45:38.246Z",
+      "reproduced": true,
+      "tests": "tests/standard2322-effects.test.mjs",
+      "ruling": "よくある質問 Q自分のクリーチャーがバトルゾーンに１体もいない状況です。 《キユリのASMラジオ》を唱えて、見た山札の上５枚の中に《天災 デドダム》と《S級原始 サンマックス》があったのですが、先に《天災 デドダム》を出して、その上に《S級原始 サンマックス》を進化することはできますか？ Aはい、進化できます。進化元がいない状況でも進化クリーチャーを出すクリーチャーとして選べます。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmr12-v01",
+      "name": "無法神類 G・イズモ",
+      "reason": "Official research complete, images not yet reviewed. Triple link cannot-leave is a prohibition, not a leave replacement; requires complete physical card move guards."
+    },
+    {
+      "id": "dmrp14-s11",
+      "name": "イッスン・スモールワールド",
+      "reason": "Official text/basic info/image and QA33597/33596 checked. Hold until printed-power references across linked multi-card creatures and Hyper mode are fully verified, including negative-power simultaneous state actions; no partial support counted."
+    },
+    {
+      "id": "dmr09-025",
+      "name": "減退の魔将スクリューマー",
+      "reason": "Official text/image file and no linked QA obtained. Need precise top-of-deck provenance, not every deck-to-mana move; hold before implementation."
+    },
+    {
+      "id": "dm22rp1-024",
+      "name": "２番ウッドのタイガーくん",
+      "reason": "Official text/image file and QA42145 reviewed; battle-to-mana replacement stays in battle without re-entry, while nonbattle origins must enter. Requires full zone replacement integration before counting."
+    },
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Official original/reprint text and QAold35021 obtained, images not yet reviewed. Literal simultaneous Aqua Soldier hand-return then discard cost requires ordered replacement payment before counting; do not reuse return-then-discard code."
+    },
+    {
+      "id": "dm13-034",
+      "name": "剛勇傀儡ガシガシ",
+      "reason": "Official original text and QAold35273 obtained, image not yet reviewed. Losing/tie replacement moves both physical creatures simultaneously, including competing leave replacements and prohibitions; hold before partial implementation."
+    },
+    {
+      "id": "dmr16s-vv01",
+      "name": "闘将銀河城 ハートバーン",
+      "reason": "All7 print texts and linked QA46968 researched,14 images not yet reviewed. Need complete dragon untap trigger and creature-to-fortress Dragon Evasion, including source return/tap state and exact DecoraRose rules, before counting."
+    },
+    {
+      "id": "dm30-s02",
+      "name": "蒼神龍チェンジ・ザ・ワールド",
+      "reason": "Official originals/reprint and QAold35725 researched, images not yet reviewed. Need exact actual discarded-hand count after replacements, all shields to hand without ST, new-shield count and native castle detachment before counting."
+    },
+    {
+      "id": "dm32-089",
+      "name": "死神戦鬼ベル・ヘル・デ・バラン",
+      "reason": "Official3 prints researched, images not yet reviewed. Must implement attack-ready optional own-creature destruction activation independently of declared attacks, full Samurai/Knight/Shinobi untapped-target permissions, nonEvolution grant until-end and no-player-attack restriction."
+    },
+    {
+      "id": "promoy15-078",
+      "name": "終断デルタ ドルハカバ",
+      "reason": "Official promo name spelling differs from supported dmr23-043 終断Δ ドルハカバ; image has same Δ name and same abilities. Duplicate printing, not a new supported type; do not count."
+    },
+    {
+      "id": "dm22rp2-007",
+      "name": "あるまじきモンジロー",
+      "reason": "All5 images/full texts reviewed. QA42472/42474 plus official42473/42475 show substring comparison must include ruby and matching Kanji readings. Existing name-only catalogue lacks a complete reading representation; hold before partial count."
+    },
+    {
+      "id": "promoy17-047",
+      "name": "S.Q.QX/5.S.U.",
+      "reason": "Official twinpact image viewed; spell Nature confirmed from image though official HTML civilization omitted. Need complete actor-sensitive own-library-to-grave prohibition across all move routes, not only mill; hold before partial count."
+    },
+    {
+      "id": "dmx17-v01",
+      "name": "獅子頂龍 ライオネル",
+      "reason": "Both official images/full texts/reprints and QA45570 reviewed. Need whole optional leave replacement with opponent shield chooser and shield break as a replacement, including complete-duel break prohibition (101.5a), concurrent departures, zero-power repeated state actions and ST declaration order. Native Escape forbids ST and own-chooses, so cannot substitute it or count partial support."
+    },
+    {
+      "id": "dmrp02-016",
+      "name": "第４新都市 ウツボイド",
+      "reason": "Both official print images/full text and QA31567 reviewed. QA answer opens いいえ to question whether same-cost summon is allowed after later NEO, but explains NEO is checked at bounce and later NEO irrelevant, inconsistent with answer polarity. Hold exact ruling conflict before counting; no partial implementation."
+    },
+    {
+      "id": "dm25rp1-001",
+      "name": "回転の精霊ナイッショエル",
+      "reason": "Full official text/stats/both print images and QA46506 checked. Evolution destruction-to-shield replacement must let owner choose each former base/top individual shield position/order; current shield movement adds physical cards with fixed order. Hold until complete placement-choice framework, no partial implementation/count."
+    },
+    {
+      "id": "dmex18-027",
+      "name": "地震",
+      "reason": "Full text/basic information/all5 print images and QA40878 reviewed. Additional official QA42631 requires BOTH players shields to break simultaneously with all declarations before trigger resolution. Existing Break497 handles one defender at a time; do not implement as two sequential breaks. Hold until multi-player shield-break transaction is complete.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/42631/",
+        "https://dm.takaratomy.co.jp/rule/qa/40878/"
+      ]
+    },
+    {
+      "id": "dmrp17-s10",
+      "name": "偽槍縫合 ヴィルジャベリン",
+      "reason": "Full text/basic info/all3 print images and QA42930 reviewed. Physical battle card, mana and blind hand must be selected before one simultaneous grave move; Jashin leave-replacement may spend the same selected hand card. Existing physicalSweep supports mana but not complete hand discard replacement/declaration transaction; hold without partial registration.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/42930/"
+      ]
+    },
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Full official current/reprint text and archived QA35021 fetched. Archived same-batch AquaSoldier return followed by discard differs from current native reserved replacement ordering. Reconcile current comprehensive replacement rules and old QA before counting.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa_old/35021/"
+      ]
+    },
+    {
+      "id": "dmr20-036",
+      "name": "音速 ライドン",
+      "reason": "Full official original text/basic info/image and exact-name no-reprint search reviewed. Entry stacks an untapped battlefield creature and its entire unit under an existing creature, then grants first attack-end untap. Complete God/Psychic/Aura component treatment and same-zone unit identity need a dedicated transaction; do not register a top-card-only shortcut.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/card/detail/?id=dmr20-036"
+      ]
+    },
+    {
+      "id": "dm23ex3-008",
+      "name": "偽りの名 ワスプメリサ",
+      "reason": "Full official text/basic info/image and QA45055 reviewed. Printed-prefix-only entry suppression must preserve Voljaak once-per-turn self-entry watcher; broad native selfEntrySilence suppresses those too. Requires exact per-ability entry classification plus copies/entry doubling; do not count broad substitute.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/45055/"
+      ]
+    },
+    {
+      "id": "dm23bd4-002",
+      "name": "ガルチェンソ・ドラゴン",
+      "reason": "Full official text/basic info/image and QA44361 reviewed. Need independent entrant-based optional fight once per turn, including self-entry and copying both triggered abilities with Akashick Z. Native watcher choices require complete captured entrant reference and self-entry classification before counting.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/44361/"
+      ]
+    },
+    {
+      "id": "dmsd17-001",
+      "name": "ボルシャック・大和・モモキング",
+      "reason": "Full originals/reprint images, text and QA40501/39543/39565/39568/39570 reviewed. QA39568 requires attached top Aura rather than evolved root to leave under Star replacement. Current generic reconstruction moves the Star root; complete shared Aura/Star transaction plus exact cost-sum mill including replacement and Twinpact chosen costs must be verified before registration. Not partially counted.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/39543/",
+        "https://dm.takaratomy.co.jp/rule/qa/39565/",
+        "https://dm.takaratomy.co.jp/rule/qa/39568/",
+        "https://dm.takaratomy.co.jp/rule/qa/39570/"
+      ]
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "Continue complete native families toward11355",
+      "Resolve precise Star/Aura shared departure before Yamato; do not partially count"
+    ],
+    "rulingScope": "All6 original/reprint images/full text/basic info/print searches/restrictions reviewed. QA43291 literal ASMRadio no preexisting base choose Dedodam then Sunmax evolution. CodeMAX Execute filters each Twin face so a cheap creature face cannot slip through a spell/seed-only choice. Sunmax conditional additive power preserves copied base power. Turi win counts actual creature units and grave creature cards separately; self death draw included. Both seats, paid/free, ignored/sealed, native declaration, loss replacement, AES and online.",
+    "resolvedAttempts": "QA43291 native ASMRadio selected candidates incorrectly required a preexisting evolution base. Radio selection now permits evolution creatures before placement; placement rechecks actual legal base, as proven with literal Dedodam/Sunmax and isolated no-base selection. Shared regression complete in135.571s. Focused failures were fixtures: CyberBrain costs4 and is eligible, use actual cost6 Sniper as negative; Target.owner accepts numeric owner or self, not string opponent. Final85 focused pass."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T15:45:38.246Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmrp21-2A": 4,
+      "dmex06-012": 4,
+      "dmrp16-s08": 4,
+      "dmrp21-S2": 4,
+      "dmrp21-4B": 4,
+      "dm26rp2-TR006": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2278,
+      "id": "dm29-s03",
+      "name": "邪眼皇アレクサンドルIII世",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47358/",
+      "reason": "手札・墓地の条件、他のナイト、同名の両面呪文・検索・シャッフル前後・無料実行は検証済み。公式の試算の妖精との山札保持位置の相互作用は、未対応dm25rp3-029を次バッチで追加して厳密再現する。",
+      "tests": "tests/standard2278-effects.test.mjs"
+    }
+  ],
+  "olderIncompleteVerificationPreserved": [
+    {
+      "name": "extra-related-2295",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=random choices|production worker",
+        "tests/redzone-effects.test.mjs"
+      ],
+      "code": -9,
+      "timedout": true,
+      "seconds": 570.058,
+      "log": "tmp/duema-target-10000/extra-related-2295.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "No23 deterministic AI all27 ready opponents exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
+    },
+    {
+      "name": "ai-projection-2295",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=random choices",
+        "tests/redzone-effects.test.mjs"
+      ],
+      "code": -9,
+      "timedout": true,
+      "seconds": 570.009,
+      "log": "tmp/duema-target-10000/ai-projection-2295.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "No23 random JSON/AI loop20 seeds*800actions exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
+    },
+    {
+      "name": "extra-related-2297",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/standard190-effects.test.mjs",
+        "tests/standard606-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 75.078,
+      "log": "tmp/duema-target-10000/extra-related-2297.log",
+      "logSha256": "f9b836eba1cb33cc38b1426c4ab91a6c302d9e318644327bc7ec942e102b0f41",
+      "passed": 0,
+      "status": "中断・合否未確認",
+      "reason": "Additional standard190 run inadvertently included full three forty-card CPU match group; own process group9527 was intentionally terminated with SIGTERM at75.078s, no assertion failure. Short effect cases rerun separately excluding this long group and passed. Do not rerun unchanged long group."
+    },
+    {
+      "phase": 2312,
+      "target": "tests/galaxy-effects.test.mjs No22 versus itself/tournament decks full simulation group",
+      "status": "中断・合否未確認",
+      "run": {
+        "name": "related-2312",
+        "command": [
+          "node",
+          "--test",
+          "--test-skip-pattern=CPU|forty|game|match|random choices|production worker",
+          "tests/standard408-effects.test.mjs",
+          "tests/standard577-effects.test.mjs",
+          "tests/standard1439-effects.test.mjs",
+          "tests/standard1939-effects.test.mjs",
+          "tests/standard1052-effects.test.mjs",
+          "tests/galaxy-effects.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 96.61,
+        "log": "tmp/duema-target-10000/related-2312-previous-1796134030335111000.log",
+        "originalLog": "tmp/duema-target-10000/related-2312.log"
+      },
+      "termination": {
+        "signal": "SIGTERM",
+        "processGroup": 29652,
+        "reason": "New broad related invocation accidentally included unchanged long No22 simulation; stopped own group only at96.61s, no preexisting process touched."
+      },
+      "resume": "Do not rerun this unchanged long group. Native individual galaxy entry-replacement and effect regressions passed in smaller exclusion-based partition; aggregate separately from unconfirmed No22 simulation."
+    }
+  ],
+  "incompleteVerification": []
+}

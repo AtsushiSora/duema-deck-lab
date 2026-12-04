@@ -1,0 +1,785 @@
+{
+  "phase": 2258,
+  "baseline": "f9d1ad1b789823cb247f8086b21b97e860cff008",
+  "checkedAt": "2026-12-01T03:33:10.650Z",
+  "baseCount": 10954,
+  "target": 11355,
+  "description": "Remaining Blue/Dark SP tap summons and both Hogan psychic faces",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36239/"
+  ],
+  "cards": [
+    {
+      "id": "dm39-040",
+      "name": "ケロディSP",
+      "canonicalId": "dm39-040",
+      "printId": "dm39-040",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-040",
+      "faces": [
+        {
+          "name": "ケロディSP",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "【M・ソウル】\nこのクリーチャーが破壊される時、墓地に置くかわりに手札に戻す。\nこのクリーチャーで攻撃するかわりに、このクリーチャーと自分のマナゾーンのタップされていないカードを５枚タップして次の t 能力を使ってもよい。 t バトルゾーンに自分の、名前に《G・ホーガン》とあるサイキック・クリーチャーがなければ、《時空のスター・G・ホーガン》を１体、自分の超次元ゾーンからバトルゾーンに出す。",
+          "race": "ゲル・フィッシュ",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g736AttackInstead": true,
+        "g804ManaTapCost": 5,
+        "g439Tap": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g370BattleCount": {
+                "max": 0,
+                "filter": {
+                  "creature": true,
+                  "g1085Psychic": true,
+                  "g819CreatureNameIncludes": "G・ホーガン"
+                }
+              }
+            },
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "extra",
+                "n": 1,
+                "deploy": true,
+                "filter": {
+                  "creature": true,
+                  "g1085Psychic": true,
+                  "g201ExactName": "時空のスター・G・ホーガン"
+                }
+              }
+            ]
+          }
+        ],
+        "g558Souls": [
+          "M"
+        ],
+        "destroyToHand": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-040.jpg",
+      "imageSha256": "bdc768298d0fd1d37093fc5901fceecb36f59e22c274570df447561d0f5283bf",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm39-040-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "bc562f43578eb06250b59fa319c62889dfadf172216ebc622e4bd78111a171e9",
+        "allSearchIds": [
+          "dm39-040",
+          "dm39-040VC"
+        ],
+        "allExactPrints": [
+          "dm39-040",
+          "dm39-040VC"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T03:33:10.650Z",
+        "sha256": "b2358afc963a0f30e8f51d2049d732d5211d7aa439f1c01ab5fa116931bfeced",
+        "facesMatched": true,
+        "imageSha256": "bdc768298d0fd1d37093fc5901fceecb36f59e22c274570df447561d0f5283bf"
+      }
+    },
+    {
+      "id": "dm39-045",
+      "name": "ヤミノ・ストライクSP",
+      "canonicalId": "dm39-045",
+      "printId": "dm39-045",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-045",
+      "faces": [
+        {
+          "name": "ヤミノ・ストライクSP",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "【B・ソウル】\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある相手のクリーチャーを１体選ぶ。次の相手のターン、そのクリーチャーは可能であれば攻撃する。\nこのクリーチャーで攻撃するかわりに、このクリーチャーと自分のマナゾーンのタップされていないカードを４枚タップして次の t 能力を使ってもよい。 t バトルゾーンに自分の、名前に《ガンヴィート》とあるサイキック・クリーチャーがなければ、《時空の凶兵ブラック・ガンヴィート》を１体、自分の超次元ゾーンからバトルゾーンに出す。",
+          "race": "ダーク・モンスター",
+          "powerText": "3000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g736AttackInstead": true,
+        "g804ManaTapCost": 4,
+        "g439Tap": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g370BattleCount": {
+                "max": 0,
+                "filter": {
+                  "creature": true,
+                  "g1085Psychic": true,
+                  "g819CreatureNameIncludes": "ガンヴィート"
+                }
+              }
+            },
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "extra",
+                "n": 1,
+                "deploy": true,
+                "filter": {
+                  "creature": true,
+                  "g1085Psychic": true,
+                  "g201ExactName": "時空の凶兵ブラック・ガンヴィート"
+                }
+              }
+            ]
+          }
+        ],
+        "g558Souls": [
+          "B"
+        ],
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "g546Force": "nextOpponent",
+            "g1106NoTapInstead": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-045.jpg",
+      "imageSha256": "cabd8b8673eca18eef6c3e1a1f54cb2a508fe930d7a9fa86a51eb171b97bedfc",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm39-045-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "c9d2088fa00bf6ecbbb590a028677d896876014caba2c6d9c0f0ca46d6dc1210",
+        "allSearchIds": [
+          "dm39-045",
+          "dm39-045VC"
+        ],
+        "allExactPrints": [
+          "dm39-045",
+          "dm39-045VC"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T03:33:10.650Z",
+        "sha256": "aa289f675e3fe9f600695fadaeca4813b00c07d88eb1a98d2df1d1c63f923325",
+        "facesMatched": true,
+        "imageSha256": "cabd8b8673eca18eef6c3e1a1f54cb2a508fe930d7a9fa86a51eb171b97bedfc"
+      }
+    },
+    {
+      "id": "dm39-008",
+      "name": "時空のスター・G・ホーガン",
+      "canonicalId": "dm39-008",
+      "printId": "dm39-008",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-008",
+      "faces": [
+        {
+          "name": "時空のスター・G・ホーガン",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "【M・ソウル】\n自分の水のクリーチャーの召喚コストを１少なくしてもよい。ただし、コストは１より少なくならない。\n覚醒 - 自分のターンの終わりに、そのターン、自分のクリーチャーを３体以上召喚していた場合、このクリーチャーをコストの大きいほうに裏返す。\nW・ブレイカー (ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)",
+          "race": "サイバー・コマンド",
+          "powerText": "7000",
+          "missingFields": []
+        },
+        {
+          "name": "イチバンの覚醒者オーシャン・G・ホーガン",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 15,
+          "costText": "15",
+          "abilityText": "【M・ソウル】\n自分のクリーチャーを召喚した時、自分の山札の上から１枚目を見る。そのカードがクリーチャーであれば、バトルゾーンに出してもよい。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+          "race": "サイバー・コマンド",
+          "powerText": "11000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "psychic": true,
+        "manaValue": 0,
+        "g558Souls": [
+          "M"
+        ],
+        "breaker": 2,
+        "g174End": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g2258SummonsMin": 3
+            },
+            "defs": [
+              {
+                "op": "Awaken1095",
+                "g1102DirectAwaken": true
+              }
+            ]
+          }
+        ],
+        "g1085Back": {
+          "name": "イチバンの覚醒者オーシャン・G・ホーガン",
+          "type": "creature",
+          "civ": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 15,
+          "power": 11000,
+          "race": "サイバー・コマンド",
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-008b.jpg",
+          "g558Souls": [
+            "M"
+          ],
+          "breaker": 2,
+          "g174End": null,
+          "g808SummonWatch": {
+            "who": "self",
+            "defs": [
+              {
+                "op": "LookDeploy530",
+                "n": 1,
+                "limit": 1,
+                "filter": {
+                  "creature": true
+                },
+                "g841DeckPeek": true,
+                "rest": "top"
+              }
+            ]
+          },
+          "g349SummonAuras": null
+        },
+        "g349SummonAuras": [
+          {
+            "filter": {
+              "color": "水"
+            },
+            "amount": 1,
+            "g560Optional": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-008a.jpg",
+      "imageSha256": "c1eabbf8f8c842b41723d293c351720a71d659d1dedab2225aa6fc127f7fbf53",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm39-008-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "b76a9a54e8a7c777f9013588445c68c22899a39ea57e674c97e95e2ef810652a",
+        "allSearchIds": [
+          "dm39-008",
+          "dm39-008VC"
+        ],
+        "allExactPrints": [
+          "dm39-008",
+          "dm39-008VC"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T03:33:10.650Z",
+        "sha256": "80fde4edc4d1800ca3399e179a133aba6351dc11588adc87d8f29f85b78c299d",
+        "facesMatched": true,
+        "imageSha256": "c1eabbf8f8c842b41723d293c351720a71d659d1dedab2225aa6fc127f7fbf53"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm39-040VC",
+      "name": "ケロディSP",
+      "canonicalId": "dm39-040",
+      "printId": "dm39-040VC",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-040VC",
+      "faces": [
+        {
+          "name": "ケロディSP",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "{M-souls} 【M・ソウル】\nこのクリーチャーが破壊される時、墓地に置くかわりに手札に戻す。\nこのクリーチャーで攻撃するかわりに、このクリーチャーと自分のマナゾーンのタップされていないカードを５枚タップして次の {TT} 能力を使ってもよい。\n{TT} バトルゾーンに自分の、名前に《G・ホーガン》とあるサイキック・クリーチャーがなければ、《時空のスター・G・ホーガン》を１体、自分の超次元ゾーンからバトルゾーンに出す。",
+          "race": "ゲル・フィッシュ",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g736AttackInstead": true,
+        "g804ManaTapCost": 5,
+        "g439Tap": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g370BattleCount": {
+                "max": 0,
+                "filter": {
+                  "creature": true,
+                  "g1085Psychic": true,
+                  "g819CreatureNameIncludes": "G・ホーガン"
+                }
+              }
+            },
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "extra",
+                "n": 1,
+                "deploy": true,
+                "filter": {
+                  "creature": true,
+                  "g1085Psychic": true,
+                  "g201ExactName": "時空のスター・G・ホーガン"
+                }
+              }
+            ]
+          }
+        ],
+        "g558Souls": [
+          "M"
+        ],
+        "destroyToHand": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-040VC.jpg",
+      "imageSha256": "867d8ed2da68119d9638c9058e8d334d40d312ed11cc81ff6682f4c9710f062f",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm39-040VC-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "bc562f43578eb06250b59fa319c62889dfadf172216ebc622e4bd78111a171e9",
+        "allSearchIds": [
+          "dm39-040",
+          "dm39-040VC"
+        ],
+        "allExactPrints": [
+          "dm39-040",
+          "dm39-040VC"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T03:33:10.650Z",
+        "sha256": "32d500e4bb99bbd7796b8e2daf7c212b950078b63af4b2bc43bb45f4ec5b0883",
+        "facesMatched": true,
+        "imageSha256": "867d8ed2da68119d9638c9058e8d334d40d312ed11cc81ff6682f4c9710f062f"
+      }
+    },
+    {
+      "id": "dm39-045VC",
+      "name": "ヤミノ・ストライクSP",
+      "canonicalId": "dm39-045",
+      "printId": "dm39-045VC",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-045VC",
+      "faces": [
+        {
+          "name": "ヤミノ・ストライクSP",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "{B-souls} 【B・ソウル】\nこのクリーチャーをバトルゾーンに出した時、バトルゾーンにある相手のクリーチャーを１体選ぶ。次の相手のターン、そのクリーチャーは可能であれば攻撃する。\nこのクリーチャーで攻撃するかわりに、このクリーチャーと自分のマナゾーンのタップされていないカードを４枚タップして次の {TT} 能力を使ってもよい。\n{TT} バトルゾーンに自分の、名前に《ガンヴィート》とあるサイキック・クリーチャーがなければ、《時空の凶兵ブラック・ガンヴィート》を１体、自分の超次元ゾーンからバトルゾーンに出す。",
+          "race": "ダーク・モンスター",
+          "powerText": "3000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g736AttackInstead": true,
+        "g804ManaTapCost": 4,
+        "g439Tap": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g370BattleCount": {
+                "max": 0,
+                "filter": {
+                  "creature": true,
+                  "g1085Psychic": true,
+                  "g819CreatureNameIncludes": "ガンヴィート"
+                }
+              }
+            },
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "extra",
+                "n": 1,
+                "deploy": true,
+                "filter": {
+                  "creature": true,
+                  "g1085Psychic": true,
+                  "g201ExactName": "時空の凶兵ブラック・ガンヴィート"
+                }
+              }
+            ]
+          }
+        ],
+        "g558Souls": [
+          "B"
+        ],
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "g546Force": "nextOpponent",
+            "g1106NoTapInstead": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-045VC.jpg",
+      "imageSha256": "28544292c8e741718b109cfefa8e2a42b14ff7309f51181c41a99ab9eed5f872",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm39-045VC-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "c9d2088fa00bf6ecbbb590a028677d896876014caba2c6d9c0f0ca46d6dc1210",
+        "allSearchIds": [
+          "dm39-045",
+          "dm39-045VC"
+        ],
+        "allExactPrints": [
+          "dm39-045",
+          "dm39-045VC"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T03:33:10.650Z",
+        "sha256": "2949317c08de6d8704a2924cca2f07074e10757c48f5ccc05d441826c65b267f",
+        "facesMatched": true,
+        "imageSha256": "28544292c8e741718b109cfefa8e2a42b14ff7309f51181c41a99ab9eed5f872"
+      }
+    },
+    {
+      "id": "dm39-008VC",
+      "name": "時空のスター・G・ホーガン",
+      "canonicalId": "dm39-008",
+      "printId": "dm39-008VC",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-008VC",
+      "faces": [
+        {
+          "name": "時空のスター・G・ホーガン",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "{M-souls} 【M・ソウル】\n自分の水のクリーチャーの召喚コストを１少なくしてもよい。ただし、コストは１より少なくならない。\n覚醒：自分のターンの終わりに、そのターン、自分のクリーチャーを３体以上召喚していた場合、このクリーチャーをコストの大きいほうに裏返す。\nW・ブレイカー\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）",
+          "race": "サイバー・コマンド",
+          "powerText": "7000",
+          "missingFields": []
+        },
+        {
+          "name": "イチバンの覚醒者オーシャン・G・ホーガン",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 15,
+          "costText": "15",
+          "abilityText": "{M-souls} 【M・ソウル】\n自分のクリーチャーを召喚した時、自分の山札の上から１枚目を見る。そのカードがクリーチャーであれば、バトルゾーンに出してもよい。\nW・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）",
+          "race": "サイバー・コマンド",
+          "powerText": "11000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "psychic": true,
+        "manaValue": 0,
+        "g558Souls": [
+          "M"
+        ],
+        "breaker": 2,
+        "g174End": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g2258SummonsMin": 3
+            },
+            "defs": [
+              {
+                "op": "Awaken1095",
+                "g1102DirectAwaken": true
+              }
+            ]
+          }
+        ],
+        "g1085Back": {
+          "name": "イチバンの覚醒者オーシャン・G・ホーガン",
+          "type": "creature",
+          "civ": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 15,
+          "power": 11000,
+          "race": "サイバー・コマンド",
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-008b.jpg",
+          "g558Souls": [
+            "M"
+          ],
+          "breaker": 2,
+          "g174End": null,
+          "g808SummonWatch": {
+            "who": "self",
+            "defs": [
+              {
+                "op": "LookDeploy530",
+                "n": 1,
+                "limit": 1,
+                "filter": {
+                  "creature": true
+                },
+                "g841DeckPeek": true,
+                "rest": "top"
+              }
+            ]
+          },
+          "g349SummonAuras": null
+        },
+        "g349SummonAuras": [
+          {
+            "filter": {
+              "color": "水"
+            },
+            "amount": 1,
+            "g560Optional": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-008VCa.jpg",
+      "imageSha256": "e099d36b6cdf74f7c7cec8383d6432878f2690dbc27452fcef4b930c005e22d5",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm39-008VC-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "b76a9a54e8a7c777f9013588445c68c22899a39ea57e674c97e95e2ef810652a",
+        "allSearchIds": [
+          "dm39-008",
+          "dm39-008VC"
+        ],
+        "allExactPrints": [
+          "dm39-008",
+          "dm39-008VC"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T03:33:10.650Z",
+        "sha256": "93596cf19fc058258957956afe65a3afa259e1bcd83467e1814f14793cc07afe",
+        "facesMatched": true,
+        "imageSha256": "e099d36b6cdf74f7c7cec8383d6432878f2690dbc27452fcef4b930c005e22d5"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36239/",
+      "sha256": "22d38c013ff877d1daacaaf7878d329fd5b509d70fff6fcc9e1cf84a46277242",
+      "checkedAt": "2026-12-01T03:33:10.650Z",
+      "reproduced": true,
+      "tests": "tests/standard2258-effects.test.mjs",
+      "ruling": "よくある質問 Qタップされていたり、「攻撃できない」などの能力が付いているなどの理由で、《ヤミノ・ストライクSP》の能力で選ばれたクリーチャーが相手の次のターン中に攻撃できない場合、どうなりますか？ A攻撃できない場合は、攻撃しません。他に何も起こらず、その次のターンで攻撃しなければいけないということもありません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36237/",
+      "sha256": "a17aed47a45c218f0b39512ff83ef0da6ee19019a8df0384c73ab885583ac393",
+      "checkedAt": "2026-12-01T03:34:04.403Z",
+      "reproduced": true,
+      "tests": "tests/standard2258-effects.test.mjs",
+      "ruling": "よくある質問 Q《ヤミノ・ストライクSP》をバトルゾーンに出し、バトルゾーンにある相手のクリーチャーを１体選びました。 次のターンに相手がそのクリーチャーで攻撃できるようになる前に、《ヤミノ・ストライクSP》はバトルゾーンを離れることになりました。選ばれたクリーチャーはそれでも、可能であれば攻撃しなければなりませんか？ Aはい、しなければなりません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36238/",
+      "sha256": "9677cd2fc292ae4d6f3f3819b10424d8d385279acce76d221b4f4c65ff7de2b9",
+      "checkedAt": "2026-12-01T03:34:05.035Z",
+      "reproduced": true,
+      "tests": "tests/standard2258-effects.test.mjs",
+      "ruling": "よくある質問 Q攻撃は、まず《ヤミノ・ストライクSP》の能力で選ばれたクリーチャーでしなければなりませんか？ Aいいえ。ただし、選ばれたクリーチャーで攻撃せずにターンを終えることはできません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36240/",
+      "sha256": "c21f9a102146e145395596a368c7179a0f934c6d7b99b5ea876dab7a0c8f6204",
+      "checkedAt": "2026-12-01T03:34:06.533Z",
+      "reproduced": true,
+      "tests": "tests/standard2258-effects.test.mjs",
+      "ruling": "よくある質問 Q《ヤミノ・ストライクSP》の能力で選ばれたクリーチャーは、プレイヤーを攻撃しなければなりませんか？ Aいいえ、攻撃対象はプレイヤーでもクリーチャーでも選ぶことができます。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36241/",
+      "sha256": "240d93cdc0bd6892a7b8b398873873c3d8d36e64cec5f59487c6d9b406df947d",
+      "checkedAt": "2026-12-01T03:34:07.070Z",
+      "reproduced": true,
+      "tests": "tests/standard2258-effects.test.mjs",
+      "ruling": "よくある質問 Q《ヤミノ・ストライクSP》の能力で選ばれたクリーチャーは、攻撃するかわりにタップ能力を使ってもいいですか？ Aいいえ、攻撃できる場合は、攻撃しなければなりません。 "
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "BearSP and both Kankurou faces",
+      "Further short complete legacy ability cards"
+    ],
+    "rulingScope": "Full five-mana/four-mana native attack-instead costs; own psychic name condition and exact front-only deployment. Kerody mandatory destruction-to-hand replacement and M Soul. Yamino B Soul and mandatory choice giving next opponent turn attack obligation with no evasion via tap-instead. Front Hogan optional Water summon reduction min1, three executed summons this turn awakening at own end including summons before entry, back M Soul/W2 with each own creature summon private top-one optional creature deployment preserving nonchosen top.",
+    "resolvedAttempts": "Initial focused tests caught missing optional flag on front Hogan summon aura: g560Optional enabled and real native reduction choice tested including decline, suppression, floor. Later service test required consuming actual manual mana choices between three summons; fixed fixture to send all authoritative legal actions, no synthetic counter remains.",
+    "relatedScope": "Positive name filter selects actual Ganvito entries/awakening/attack, optional summon aura payment and mana floor, manual payment, KurtSP/Laurel integration and exact old HTML snapshot handling; legacy full CPU runs excluded.",
+    "researchedNextBatch": {
+      "ids": [
+        "dm39-053",
+        "dm39-017"
+      ],
+      "fullPrintImagesReviewed": true,
+      "reason": "Separate verified batch will implement power-dependent spell targeting protection and whole-turn power7000 entry awakening history."
+    }
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T03:33:10.650Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm39-040": 4,
+      "dm39-045": 4,
+      "dm39-008": 4,
+      "dm39-040VC": 4,
+      "dm39-045VC": 4,
+      "dm39-008VC": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dm23ex1-048"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
+      "reason": "Full Cotton reveal, blocker, no-unlinked-attack and physical pair links verified. Literal Kiki Sea Phantom entering with Cotton/Izumo requires real Central G Link currently unimplemented; not replaced with a fabricated test."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2253,
+      "id": "dmr09-002",
+      "name": "聖霊左神ジャスティス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43486/",
+      "reason": "公式裁定の機械神類ヨミによる攻撃中の中央Gリンクとパワード・ブレイカー選択は、未対応ヨミの実装が必要。通常の左右Gリンク両根・追加ブレイク・出た時全文は固有テストで検証済み。裁定の厳密な再現は未完。",
+      "tests": "tests/standard2253-effects.test.mjs"
+    }
+  ],
+  "incompleteVerification": []
+}

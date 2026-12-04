@@ -1,0 +1,193 @@
+{
+  "phase": 2215,
+  "checkedAt": "2026-11-30T20:46:58.039Z",
+  "baseline": "2e431e5c477bd2d8cc4871c9473a588cf6b177b9",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add500",
+  "target": 11355,
+  "before": 10855,
+  "currentNames": 10858,
+  "remainingNames": 497,
+  "added": [
+    {
+      "id": "dmrp06-013",
+      "name": "久遠の戦い 蒸解"
+    },
+    {
+      "id": "dmex03-027",
+      "name": "キノコ将軍"
+    },
+    {
+      "id": "dmr13-017",
+      "name": "龍素記号Bs ボラパール"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2215,
+    "baseline": "2e431e5c477bd2d8cc4871c9473a588cf6b177b9",
+    "originalDefinitionsUnchanged": 10855,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10858,
+    "uniqueIds": 10858,
+    "added": 3,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10855,
+    "existingImageReferenceRowsUnchanged": 14233,
+    "officialPrintsReviewed": 3,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2215": {
+      "name": "official-2215",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2215.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.651,
+      "log": "tmp/duema-target-10000/official-2215.log",
+      "passed": 0,
+      "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+    },
+    "focused-2215-all": {
+      "name": "focused-2215-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2215-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.846,
+      "log": "tmp/duema-target-10000/focused-2215-all.log",
+      "passed": 43,
+      "logSha256": "4988d0534e90fa0e75f77fc6296815a135bfd10367ab3f858d10108c294a6936"
+    },
+    "related-2215": {
+      "name": "related-2215",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "--test-name-pattern=^(Yara replaces only destruction of other allied non-evolution Guardians|Yara shields each eligible Guardian face down in the same destruction batch|Yara cannot create a shield when adding shields is prohibited|Illusion Fish gains Turbo Rush from a different friendly creature and loses it next turn|a spell break, a replacement to the grave and the opponent’s break do not enable Turbo Rush|a creature effect that actually breaks a shield enables Turbo Rush on an allied Fish|Jaguar grants speed to all own creatures while Turbo Rush is active, including fresh arrivals|Viola mandatory destruction→faceDOWN shield)",
+        "tests/standard877-effects.test.mjs",
+        "tests/standard756-effects.test.mjs",
+        "tests/standard1447-effects.test.mjs",
+        "tests/standard2193-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.711,
+      "log": "tmp/duema-target-10000/related-2215.log",
+      "passed": 13,
+      "logSha256": "43a3d9a3ea072ce0f74e0cb023d286f2ba2e9c4cf0d3c4cb12e3e694dcc0cf78"
+    },
+    "check-2215": {
+      "name": "check-2215",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 21.194,
+      "log": "tmp/duema-target-10000/check-2215.log",
+      "passed": 0,
+      "logSha256": "842bce1aa67ce2474a01265702a728900857672a208516522f6cc6a31d7053fd"
+    },
+    "audit-2215": {
+      "name": "audit-2215",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.219,
+      "log": "tmp/duema-target-10000/audit-2215.log",
+      "passed": 0,
+      "logSha256": "f16652ba40c520edc38dd0d08251f879c25dfddee7f62aec871c90c6f50ca622"
+    },
+    "invariants-2215": {
+      "name": "invariants-2215",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2215"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.257,
+      "log": "tmp/duema-target-10000/invariants-2215.log",
+      "passed": 0,
+      "logSha256": "8dddc7d23b57654b743f195eede1da5d688a4f5bf687407b08115103f0dadf79"
+    }
+  },
+  "totalTestsPassed": 56,
+  "manifest": "tools/support-phase-2213.json",
+  "supported": 10858,
+  "pending": 991,
+  "engineVersion": "0.602.739",
+  "held": [
+    {
+      "id": "dmrp02-016",
+      "name": "第４新都市 ウツボイド",
+      "reason": "Official QA31567 starts with いいえ although its stated precondition and follow-up explanation imply yes. Full conditional summon restriction is deferred until this contradiction is resolved.",
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/31567/"
+    },
+    {
+      "id": "dmrp21-005",
+      "name": "センメツ邪鬼 ＜ソルフェニ.鬼＞",
+      "reason": "Literal official QA41979 needs the unsupported ウシミツ童子 ＜マルバス.鬼＞ and complete seed-evolution retarget rules; grouped research retained for a later complete batch."
+    }
+  ],
+  "nextCandidates": [
+    "センメツ邪鬼 ＜ソルフェニ.鬼＞ with ウシミツ童子 ＜マルバス.鬼＞",
+    "超竜アバレ・ムゲン",
+    "流星アーシュ＜私が主役⁉＞"
+  ],
+  "verificationScope": "Both players; source ignore and removal; strict creature-count destruction guard, non-destruction, shield prohibition; public spell/Twin/miss/empty reveal and optional bounce; Turbo Rush self vs ally breaks, stack, fresh arrivals, expiration; encrypted restore and physical identity.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2215-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2215-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 4.545,
+      "log": "tmp/duema-target-10000/focused-2215-all-previous-1796071542501617000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2215-all.log",
+      "reason": "First focused run: corrected fixtures for ordinary summon sickness, used the actual Kedokedo shield-placement prohibition, and native BattleCardMove for non-destruction burial. All 43 final focused tests passed; no runtime weakening."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,355 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+  "verifiedCodeCommit": "1e1f1c4bc8d1582b3971e67ae8116b0f93f98d51"
+}

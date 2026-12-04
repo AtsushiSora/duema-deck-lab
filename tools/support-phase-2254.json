@@ -1,0 +1,737 @@
+{
+  "phase": 2254,
+  "baseline": "06996bd64c31947878ff61814f804005ff87af7b",
+  "checkedAt": "2026-12-01T02:55:24.647Z",
+  "baseCount": 10947,
+  "target": 11355,
+  "description": "Bolbalzark bound extra-turn loss and Momoginga/Solpheni star evolution abilities",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35174/",
+    "https://dm.takaratomy.co.jp/rule/qa/41979/",
+    "https://dm.takaratomy.co.jp/rule/qa/39062/"
+  ],
+  "cards": [
+    {
+      "id": "dm10-009",
+      "name": "無双竜機ボルバルザーク",
+      "canonicalId": "dm10-009",
+      "printId": "dm10-009",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm10-009",
+      "faces": [
+        {
+          "name": "無双竜機ボルバルザーク",
+          "typeText": "クリーチャー",
+          "civilizationText": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーをバトルゾーンに出した時、他のパワー6000のクリーチャーをすべて破壊する。その後、このターンの後にもう一度自分のターンを行う。そのターンの終わりに、自分はゲームに負ける。\nスピードアタッカー(このクリーチャーは召喚酔いしない)\nW・ブレイカー",
+          "race": "アーマード・ドラゴン/アース・ドラゴン",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Sweep",
+            "both": true,
+            "g179Other": true,
+            "filter": {
+              "creature": true,
+              "minPower": 6000,
+              "maxPower": 6000,
+              "g199Power": true
+            }
+          },
+          {
+            "op": "BolbalTurn2254"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm10-009.jpg",
+      "imageSha256": "cbd0d07b9dd7ae345ca5cc9f88f501945da220c0a181092c6187d2c6f8c2e34f",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm10-009-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "97ba79022bc670afa4dd1d21c414343addb3d7f37c69bb028c812204609e3a2b",
+        "allSearchIds": [
+          "dmex17-w02",
+          "dm10-009",
+          "dmex08-236",
+          "dmx12b-062"
+        ],
+        "allExactPrints": [
+          "dm10-009",
+          "dmex17-w02",
+          "dmex08-236",
+          "dmx12b-062"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T02:55:24.647Z",
+        "sha256": "eb2a82a226b3f7d3fd9912ba8e8663cc0715d8fcf003f0290fbdb708b4067b93",
+        "facesMatched": true,
+        "imageSha256": "cbd0d07b9dd7ae345ca5cc9f88f501945da220c0a181092c6187d2c6f8c2e34f"
+      }
+    },
+    {
+      "id": "dmex16-011",
+      "name": "熱血英雄 モモギンガ",
+      "canonicalId": "dmex16-011",
+      "printId": "dmex16-011",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex16-011",
+      "faces": [
+        {
+          "name": "熱血英雄 モモギンガ",
+          "typeText": "スター進化クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "スター進化：レクスターズまたは火のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nW・ブレイカー\nこのクリーチャーが攻撃する時、相手のパワー7000以下のクリーチャーを１体破壊する。\n相手のターン中にこのカードが離れた時、このターンの後に自分のターンを追加する。",
+          "race": "ジョーカーズ/ガイアール・コマンド・ドラゴン/レクスターズ",
+          "powerText": "9000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "any": [
+            {
+              "race": "レクスターズ"
+            },
+            {
+              "civilization": "火"
+            }
+          ]
+        },
+        "starEvolution": true,
+        "breaker": 2,
+        "g34Attack": [
+          {
+            "op": "Target",
+            "to": "grave",
+            "filter": {
+              "creature": true,
+              "maxPower": 7000,
+              "g199Power": true
+            }
+          }
+        ],
+        "g601OpponentLeave": true,
+        "g172Leave": [
+          {
+            "op": "Custom",
+            "name": "extraTurn"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex16-011.jpg",
+      "imageSha256": "11da4486ac4cddcfc40ed367151fa88c6adb550c214fb08bf93b38ac2b2267b7",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex16-011-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "a92181fe911ada567084379d05123bbd515166d4ac0f9b7226d112eace46412e",
+        "allSearchIds": [
+          "dmex16-011"
+        ],
+        "allExactPrints": [
+          "dmex16-011"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T02:55:24.647Z",
+        "sha256": "727734a5d2677b5dd7891450cfe011e7df8e2d48366a542b699ee7f00d0ede36",
+        "facesMatched": true,
+        "imageSha256": "11da4486ac4cddcfc40ed367151fa88c6adb550c214fb08bf93b38ac2b2267b7"
+      }
+    },
+    {
+      "id": "dmrp21-005",
+      "name": "センメツ邪鬼 ＜ソルフェニ.鬼＞",
+      "canonicalId": "dmrp21-005",
+      "printId": "dmrp21-005",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-005",
+      "faces": [
+        {
+          "name": "センメツ邪鬼 ＜ソルフェニ.鬼＞",
+          "typeText": "スター進化クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "スター進化：レクスターズまたは火のクリーチャー１体の上に置く。\nW・ブレイカー\nこのクリーチャーが出た時、タマシードから進化していれば、相手は自身のコストが一番小さい、クリーチャーとタマシードをすべて破壊する。\nこのクリーチャーが攻撃する時またはこのカードが離れた時、自分の手札を１枚捨て、カードを２枚引く。",
+          "race": "フェニックス/鬼レクスターズ",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "any": [
+            {
+              "race": "レクスターズ"
+            },
+            {
+              "civilization": "火"
+            }
+          ]
+        },
+        "starEvolution": true,
+        "breaker": 2,
+        "g1052TamaseedEntry": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "SolpheniSweep2254"
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Discard",
+            "owner": "self",
+            "n": 1
+          },
+          {
+            "op": "Draw",
+            "n": 2
+          }
+        ],
+        "g172Leave": [
+          {
+            "op": "Discard",
+            "owner": "self",
+            "n": 1
+          },
+          {
+            "op": "Draw",
+            "n": 2
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp21-005.jpg",
+      "imageSha256": "7359e541f5a0d410ddd7348b27e58858a29e068fc7d695d1b89d576a6686b854",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp21-005-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "d2b8e4653cf2e93489bda5e0839d6a3faf4dc970c024f8e5a2d5666e60942276",
+        "allSearchIds": [
+          "dmrp21-005",
+          "dmrp21-10A"
+        ],
+        "allExactPrints": [
+          "dmrp21-005",
+          "dmrp21-10A"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T02:55:24.647Z",
+        "sha256": "584acc67f69fc53b94f2239b9474d3cb8ef78ba7fb078541c3a9add7be1810bd",
+        "facesMatched": true,
+        "imageSha256": "7359e541f5a0d410ddd7348b27e58858a29e068fc7d695d1b89d576a6686b854"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmex17-w02",
+      "name": "無双竜機ボルバルザーク",
+      "canonicalId": "dm10-009",
+      "printId": "dmex17-w02",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex17-w02",
+      "faces": [
+        {
+          "name": "無双竜機ボルバルザーク",
+          "typeText": "クリーチャー",
+          "civilizationText": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーが出た時、他のパワー6000のクリーチャーをすべて破壊する。その後、このターンの後に自分のターンを追加する。そのターンの終わりに、自分はゲームに負ける。",
+          "race": "アーマード・ドラゴン/アース・ドラゴン",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Sweep",
+            "both": true,
+            "g179Other": true,
+            "filter": {
+              "creature": true,
+              "minPower": 6000,
+              "maxPower": 6000,
+              "g199Power": true
+            }
+          },
+          {
+            "op": "BolbalTurn2254"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex17-w02.jpg",
+      "imageSha256": "8def7637fc1d5b5a207da445263cab191558a74de4f64b6a96fbc9d46a283d1e",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex17-w02-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "97ba79022bc670afa4dd1d21c414343addb3d7f37c69bb028c812204609e3a2b",
+        "allSearchIds": [
+          "dmex17-w02",
+          "dm10-009",
+          "dmex08-236",
+          "dmx12b-062"
+        ],
+        "allExactPrints": [
+          "dm10-009",
+          "dmex17-w02",
+          "dmex08-236",
+          "dmx12b-062"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T02:55:24.647Z",
+        "sha256": "21aab2b85d5a534afb93bb299d8a51de28f4fe12200f13a3b3e80b840802ecb0",
+        "facesMatched": true,
+        "imageSha256": "8def7637fc1d5b5a207da445263cab191558a74de4f64b6a96fbc9d46a283d1e"
+      }
+    },
+    {
+      "id": "dmex08-236",
+      "name": "無双竜機ボルバルザーク",
+      "canonicalId": "dm10-009",
+      "printId": "dmex08-236",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-236",
+      "faces": [
+        {
+          "name": "無双竜機ボルバルザーク",
+          "typeText": "クリーチャー",
+          "civilizationText": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、他のパワー6000のクリーチャーをすべて破壊する。その後、このターンの後にもう一度自分のターンを行う。そのターンの終わりに、自分はゲームに負ける。",
+          "race": "アーマード・ドラゴン/アース・ドラゴン",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Sweep",
+            "both": true,
+            "g179Other": true,
+            "filter": {
+              "creature": true,
+              "minPower": 6000,
+              "maxPower": 6000,
+              "g199Power": true
+            }
+          },
+          {
+            "op": "BolbalTurn2254"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-236.jpg",
+      "imageSha256": "6d2ce73ec4c16f9fc22bd06ccce6deac262ec84f011ef0629de3d83ebc33e653",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex08-236-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "97ba79022bc670afa4dd1d21c414343addb3d7f37c69bb028c812204609e3a2b",
+        "allSearchIds": [
+          "dmex17-w02",
+          "dm10-009",
+          "dmex08-236",
+          "dmx12b-062"
+        ],
+        "allExactPrints": [
+          "dm10-009",
+          "dmex17-w02",
+          "dmex08-236",
+          "dmx12b-062"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T02:55:24.647Z",
+        "sha256": "e1210a18f82a378cd66c384dd5cfb0a6c7a282a5c7ee02528dfd39b37b88aac5",
+        "facesMatched": true,
+        "imageSha256": "6d2ce73ec4c16f9fc22bd06ccce6deac262ec84f011ef0629de3d83ebc33e653"
+      }
+    },
+    {
+      "id": "dmx12b-062",
+      "name": "無双竜機ボルバルザーク",
+      "canonicalId": "dm10-009",
+      "printId": "dmx12b-062",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx12b-062",
+      "faces": [
+        {
+          "name": "無双竜機ボルバルザーク",
+          "typeText": "クリーチャー",
+          "civilizationText": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーをバトルゾーンに出した時、他のパワー6000のクリーチャーをすべて破壊する。その後、このターンの後にもう一度自分のターンを行う。そのターンの終わりに、自分はゲームに負ける。\nスピードアタッカー(このクリーチャーは召喚酔いしない）\nW・ブレイカー",
+          "race": "アーマード・ドラゴン/アース・ドラゴン",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Sweep",
+            "both": true,
+            "g179Other": true,
+            "filter": {
+              "creature": true,
+              "minPower": 6000,
+              "maxPower": 6000,
+              "g199Power": true
+            }
+          },
+          {
+            "op": "BolbalTurn2254"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx12b-062.jpg",
+      "imageSha256": "b028d303a90a3bd151d427c107f2ca8615ba1011a149827c3165ed44ad411771",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx12b-062-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "97ba79022bc670afa4dd1d21c414343addb3d7f37c69bb028c812204609e3a2b",
+        "allSearchIds": [
+          "dmex17-w02",
+          "dm10-009",
+          "dmex08-236",
+          "dmx12b-062"
+        ],
+        "allExactPrints": [
+          "dm10-009",
+          "dmex17-w02",
+          "dmex08-236",
+          "dmx12b-062"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T02:55:24.647Z",
+        "sha256": "82cc3de74d491fbb9193c468c1e8b8653e1d332aaa448ed3881c4b629f33505f",
+        "facesMatched": true,
+        "imageSha256": "b028d303a90a3bd151d427c107f2ca8615ba1011a149827c3165ed44ad411771"
+      }
+    },
+    {
+      "id": "dmrp21-10A",
+      "name": "センメツ邪鬼 ＜ソルフェニ.鬼＞",
+      "canonicalId": "dmrp21-005",
+      "printId": "dmrp21-10A",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-10A",
+      "faces": [
+        {
+          "name": "センメツ邪鬼 ＜ソルフェニ.鬼＞",
+          "typeText": "スター進化クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "スター進化：レクスターズまたは火のクリーチャー１体の上に置く。\nW・ブレイカー\nこのクリーチャーが出た時、タマシードから進化していれば、相手は自身のコストが一番小さい、クリーチャーとタマシードをすべて破壊する。\nこのクリーチャーが攻撃する時またはこのカードが離れた時、自分の手札を１枚捨て、カードを２枚引く。",
+          "race": "フェニックス/鬼レクスターズ",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "any": [
+            {
+              "race": "レクスターズ"
+            },
+            {
+              "civilization": "火"
+            }
+          ]
+        },
+        "starEvolution": true,
+        "breaker": 2,
+        "g1052TamaseedEntry": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "SolpheniSweep2254"
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Discard",
+            "owner": "self",
+            "n": 1
+          },
+          {
+            "op": "Draw",
+            "n": 2
+          }
+        ],
+        "g172Leave": [
+          {
+            "op": "Discard",
+            "owner": "self",
+            "n": 1
+          },
+          {
+            "op": "Draw",
+            "n": 2
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp21-10A.jpg",
+      "imageSha256": "7eb95e8bb2738642e1b864dcc2b743dafe69103b249326e3f73a238d6dca0e5f",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp21-10A-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "d2b8e4653cf2e93489bda5e0839d6a3faf4dc970c024f8e5a2d5666e60942276",
+        "allSearchIds": [
+          "dmrp21-005",
+          "dmrp21-10A"
+        ],
+        "allExactPrints": [
+          "dmrp21-005",
+          "dmrp21-10A"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T02:55:24.647Z",
+        "sha256": "27bf2de6da1bbd38a39846dea865e7d98f33f13a9c5fbc45f2220d84ae6a73ee",
+        "facesMatched": true,
+        "imageSha256": "7eb95e8bb2738642e1b864dcc2b743dafe69103b249326e3f73a238d6dca0e5f"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35174/",
+      "sha256": "6ed3086677ef8fba1c24d52e4f806d4273e26ac4ac756264e6f86c60017e2daa",
+      "checkedAt": "2026-12-01T02:55:24.647Z",
+      "reproduced": true,
+      "tests": "tests/standard2254-effects.test.mjs",
+      "ruling": "よくある質問 Q《無双竜機ボルバルザーク》をバトルゾーンに出し、2回自分のターンを行う効果中に、《超竜バジュラ》などの進化ドラゴンになりました。2回目の自分のターン後に負けるという効果は消えるでしょうか？ Aいいえ。このターン終了時にあなたはゲームに負けます。 あなたが《無双竜機ボルバルザーク》をバトルゾーンに出した時、その能力がトリガーされます。 その全ての能力は、解決中に《無双竜機ボルバルザーク》がバトルゾーンを離れようとも、全て解決されます。 ",
+      "evidence": "Literal35174 actual Bajura evolution over Bolbal, both seats and encrypted resume; loss occurs at the added turn end."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/41979/",
+      "sha256": "24ac0a05c1f92b1418bf15a7af0774cc70dcb7a02cb94a9fd92abc8f4bfcfa28",
+      "checkedAt": "2026-12-01T02:55:24.647Z",
+      "reproduced": false,
+      "tests": "tests/standard2254-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の《ウシミツ童子 ＜マルバス.鬼＞》がバトルゾーンにいる状況で、自分は《シラズ死鬼の封》を出しました。先に《シラズ死鬼の封》の「出た時」の能力を解決し、《シラズ死鬼の封》の上に《センメツ邪鬼 ＜ソルフェニ.鬼＞》を進化したのですが、その後《ウシミツ童子 ＜マルバス.鬼＞》の「タマシードが出た時」の能力で、さらに《センメツ邪鬼 ＜ソルフェニ.鬼＞》の上に進化クリーチャーを重ねられますか？ Aはい、重ねられます。重ねられる進化クリーチャーは《シラズ死鬼の封》と《センメツ邪鬼 ＜ソルフェニ.鬼＞》両方の上に置ける進化クリーチャーだけです。 《ウシミツ童子 ＜マルバス.鬼＞》の能力で重ねられるのは、出したタマシードから進化できる進化クリーチャーだけです。ですが、出した《シラズ死鬼の封》はすでに《センメツ邪鬼 ＜ソルフェニ.鬼＞》に進化しています。その上にさらに進化クリーチャーを重ねる必要があるので、《シラズ死鬼の封》から進化でき、かつ《センメツ邪鬼 ＜ソルフェニ.鬼＞》からも進化できるクリーチャーである必要があります。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39062/",
+      "sha256": "ea724a278b49caf508a034b39393d5df7ea8a3276fcb2808b09d57df4c802e05",
+      "checkedAt": "2026-12-01T03:00:52.611Z",
+      "reproduced": true,
+      "tests": "tests/standard2254-effects.test.mjs",
+      "ruling": "よくある質問 Q相手のターン中に自分が《鬼ヶ王魔 エンド・ジャオウガ》をバトルゾーンに出し、「鬼エンド」能力で追加ターンを得ました。次に行われるターンは自分の追加ターンですか？自分の通常のターンですか？ A自分の追加ターンから行います。追加ターンの終了時、自分の通常のターンを行います。 （総合ルール 500.5） ",
+      "evidence": "General turn-order consequence of QA39062 reproduced with actual Momoginga, both seats, nested added turns, skip counts and encrypted continuation. The referenced End-Jaouga card itself is unregistered; this verifies the shared turn-order rule, not its Oni End ability."
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "Full top-deck mana provenance for Screamer",
+      "Wood2 competing replacement context",
+      "Monjiro exact ruby name matching"
+    ],
+    "rulingScope": "All seven official prints visually reviewed. Bolbalzark exact current-power6000 other-creature sweep and mandatory extra turn, loss bound only to the actual added turn (including token ordering/skip), current premium hall-of-fame limit maintained. Momoginga and Solpheni normal star evolution bases, attack effects, actual card-only departure and suppression; Solpheni seed-entry union-minimum creature/tamaseed sweep, mandatory discard then draw2. Physical UIDs and encrypted service/save continuation verified.",
+    "resolvedAttempts": "Initial tests expected evolution decision name evolve instead of native evolution, used an incorrect fixed power modifier on the real dm01-108 power2000 card, and read extended choice targets through the wrong field. Corrected fixtures. Focused Rule500.5 regression then exposed an existing production bug: opponent-earned extra turns consumed the normal next turn. Fixed native nextTurn continuation with optional state, specific skip handling and AI public projection. Hypothetical planner test harness APIs completed; source card IDs/definitions and saved deck schemas remain unchanged.",
+    "commonEngineFixes": [
+      {
+        "issue": "Opponent-earned additional turn previously erased the regular next turn",
+        "evidence": "https://dm.takaratomy.co.jp/rule/qa/39062/",
+        "before": "focused-2254-resume-before.log failed both seats",
+        "after": "Rule500.5 native Momoginga, both-seat nested turn queues, exact skip counts and encrypted continuation pass",
+        "compatibility": "Optional g2254OrdinaryNext state; old saved extra turns lacking this information retain their previous fallback, since their former normal continuation was never recorded. No existing key or schema is deleted or renamed."
+      }
+    ]
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T02:55:24.647Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm10-009": 0,
+      "dmex16-011": 4,
+      "dmrp21-005": 4,
+      "dmex17-w02": 0,
+      "dmex08-236": 0,
+      "dmx12b-062": 0,
+      "dmrp21-10A": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dm23ex1-048"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
+      "reason": "Full Cotton reveal, blocker, no-unlinked-attack and physical pair links verified. Literal Kiki Sea Phantom entering with Cotton/Izumo requires real Central G Link currently unimplemented; not replaced with a fabricated test."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2253,
+      "id": "dmr09-002",
+      "name": "聖霊左神ジャスティス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43486/",
+      "reason": "公式裁定の機械神類ヨミによる攻撃中の中央Gリンクとパワード・ブレイカー選択は、未対応ヨミの実装が必要。通常の左右Gリンク両根・追加ブレイク・出た時全文は固有テストで検証済み。裁定の厳密な再現は未完。",
+      "tests": "tests/standard2253-effects.test.mjs"
+    },
+    {
+      "phase": 2254,
+      "id": "dmrp21-005",
+      "name": "センメツ邪鬼 ＜ソルフェニ.鬼＞",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/41979/",
+      "reason": "公式QA41979のウシミツ童子＜マルバス.鬼＞によるタマシード起点の再進化は、未対応ウシミツ童子の実装が必要。通常のタマシード/火/レクスターズ進化と、出た時・攻撃時・カードが離れた時の全文は検証済み。厳密な関連組合せ再現は未完。",
+      "tests": "tests/standard2254-effects.test.mjs"
+    }
+  ],
+  "incompleteVerification": []
+}

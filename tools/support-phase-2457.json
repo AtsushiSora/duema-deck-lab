@@ -1,0 +1,108 @@
+{
+  "phase": 2457,
+  "baseline": "110e62bfb0f48397c041e1bf842bd077b27c08c6",
+  "checkedAt": "2026-12-02T18:56:35.267Z",
+  "baseCount": 11425,
+  "target": 11849,
+  "description": "LastAvatar full both-player per-card shield placement trigger and mandatory last-shield break replacement with changed breaker identity.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35536/"
+  ],
+  "cards": [
+    {
+      "id": "dm24-006",
+      "name": "海王龍聖ラスト・アヴァタール",
+      "canonicalId": "dm24-006",
+      "printId": "dm24-006",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24-006",
+      "faces": [
+        {
+          "name": "海王龍聖ラスト・アヴァタール",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水",
+          "civilizations": [
+            "光",
+            "水"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nシールドゾーンにカードが加えられた時、そのプレイヤーは自分自身のシールドの中から１枚選び、墓地に置く。\nW・ブレイカー\n自分の最後のシールドがブレイクされる時、カードを１枚引いてから、そのシールドをブレイクする。そのターン、クリーチャーは自分を攻撃できない。",
+          "race": "アポロニア・ドラゴン/ポセイディア・ドラゴン",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g2457Avatar": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24-006.jpg",
+      "imageSha256": "8a4dc200910a3e122e474dde15fce307229b557a7fd2f4d2781c7ff2c567625e",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24-006-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "28db4ba4ea85255614455c4b8b40426b2ca493b699cb2c4b331e66b2f60c60eb",
+        "allSearchIds": [
+          "dm24-006"
+        ],
+        "allExactPrints": [
+          "dm24-006"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-02T18:56:35.267Z",
+        "sha256": "9df8d3c84d0445bec7a42f7322dbbe5f8510ecacb239731f0c833190c63fe0b8",
+        "facesMatched": true,
+        "imageSha256": "8a4dc200910a3e122e474dde15fce307229b557a7fd2f4d2781c7ff2c567625e"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35536/",
+      "sha256": "ee0044df861fb276eb1602b500365475df3c106089ea09f40614d19dc87a4e4b",
+      "checkedAt": "2026-12-02T18:56:35.267Z",
+      "reproduced": true,
+      "tests": "tests/standard2457-effects.test.mjs",
+      "ruling": "よくある質問 Q《海王龍聖ラスト・アヴァタール》の能力で、自分の最後のシールドがブレイクされるのを防ぐことはできますか？ Aいいえ、できません。 自分の最後のシールドは、どうしてもブレイクされてしまいます。ただし、カードが１枚引けて、そのターン自分への攻撃は起こらないので、そのターンに負けることはありません。また、最後のシールドをブレイクするのは相手クリーチャーではなく、《海王龍聖ラスト・アヴァタール》自身の能力によってです。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dm28-022",
+      "reason": "All-path optional untap must precede untap and its destruction trigger."
+    },
+    {
+      "id": "promoy7-014",
+      "reason": "All native grave consumers must honor on-grave characteristics."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm28-022",
+      "promoy7-014"
+    ],
+    "rulingScope": "Single original official printing, full stats/text/image/restrictions, Light/Water7/7000W2 and tapped multimana. Every physical shield addition to either player triggers mandatory shield GROUP grave by that shield owner; no peek/ST, stacks/castles, multiple watchers, queued triggers and ignored/sealed. True last-shield break replacement changes source to Avatar; mandatory draw1 before break and turn-long player attack stop, simultaneous all-shield W-break once, multiple avatars no chain, own and opposing turns/source, native optional saver/castle/Neme/Gaia and active-player source-replacement precedence. Child break fixed selected original groups, not doubled/reduced again, no inherited original burn/noST, S-trigger declarations/owner choices and saved/account inventory. Ordinary attacker replacements, incoming shield/no-break prohibitions, copied carrier and departed source. Existing Adamski self-break destination corrected to opponent deck and no replacement chains.",
+    "resolvedAttempts": "Initial fixture failures fixed without production workaround: actual Sapphire dmc27-004 rather than Clauze, native selected-uids break, g779Simultaneous shield addition, native ShieldHand task. Final96 focused tests pass.",
+    "interpretationCorrection": "Prior phase2454 held wording physical shield sacrifice was imprecise. Old printed shield1枚 selects one shield GROUP, including its stacked cards/castles; each physical added card triggers separately. Actual ShieldPlus and castle tests verify this. Simultaneously breaking all remaining shields triggers one replacement and one draw, inferred from printed last-shield wording and simultaneous-break rules; not claimed as a separate card-specific FAQ."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-02T18:56:35.267Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm24-006": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

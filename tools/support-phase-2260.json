@@ -1,0 +1,268 @@
+{
+  "phase": 2260,
+  "baseline": "8dc92d7adc6c745c7a12fb6846b8ccd1336b7e89",
+  "checkedAt": "2026-12-01T03:48:53.097Z",
+  "baseCount": 10959,
+  "target": 11355,
+  "description": "Gayou Schumacher Star full discard followup and former-base untap",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp18-s03",
+      "name": "ガヨウ神 ＜シューマッハ.Star＞",
+      "canonicalId": "dmrp18-s03",
+      "printId": "dmrp18-s03",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp18-s03",
+      "faces": [
+        {
+          "name": "ガヨウ神 ＜シューマッハ.Star＞",
+          "typeText": "スター進化クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "スター進化：レクスターズまたは火のクリーチャー１体の上に置く。（このクリーチャーが離れる時、かわりに一番上のカードが離れる）\nW・ブレイカー\nこのクリーチャーが出た時、自分の手札を１枚捨て、その後、カードを２枚引く。こうして捨てた手札がジョーカーズなら、相手のパワー6000以下のクリーチャーを１体破壊する。\nこのカードが離れた時、下にあったクリーチャーをアンタップする。",
+          "race": "ジョーカーズ/アウトレイジMAX/レクスターズ",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "any": [
+            {
+              "race": "レクスターズ"
+            },
+            {
+              "civilization": "火"
+            }
+          ]
+        },
+        "starEvolution": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "HandFollow584",
+            "owner": "self",
+            "filter": {
+              "race": "ジョーカーズ"
+            },
+            "always": [
+              {
+                "op": "Draw",
+                "n": 2
+              }
+            ],
+            "then": [
+              {
+                "op": "Target",
+                "to": "grave",
+                "filter": {
+                  "maxPower": 6000,
+                  "g199Power": true
+                }
+              }
+            ]
+          }
+        ],
+        "g172Leave": [
+          {
+            "op": "UntapBase2260"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp18-s03.jpg",
+      "imageSha256": "9b877ece8efdc3da7af7847fdc12775c807905af24852661d90081f3595d1796",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp18-s03-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "fd065fce2080d03fa4c37c10c9f45d5997cc435e87df27267c63141114a70219",
+        "allSearchIds": [
+          "dm23rp1-TR2",
+          "dm23rp2-TR02",
+          "dm23rp2x-TR02",
+          "dmrp05-s01",
+          "dm24bd2-006",
+          "dmrp18-s03"
+        ],
+        "allExactPrints": [
+          "dmrp18-s03"
+        ],
+        "excluded": [
+          {
+            "id": "dm23rp1-TR2",
+            "name": "ガヨウ神"
+          },
+          {
+            "id": "dm23rp2-TR02",
+            "name": "ガヨウ神"
+          },
+          {
+            "id": "dm23rp2x-TR02",
+            "name": "ガヨウ神"
+          },
+          {
+            "id": "dmrp05-s01",
+            "name": "ガヨウ神"
+          },
+          {
+            "id": "dm24bd2-006",
+            "name": "ガヨウ神"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T03:48:53.097Z",
+        "sha256": "23e10810d6eae466dcf424b57ff31d0965402ed73747c94cbf9a34379651ca5a",
+        "facesMatched": true,
+        "imageSha256": "9b877ece8efdc3da7af7847fdc12775c807905af24852661d90081f3595d1796"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [],
+  "held": [
+    {
+      "id": "dmrp20-007",
+      "name": "ディダノス ＜デスフェニ.Star＞",
+      "reason": "Official QA explicitly covers competing own-turn shield-to-grave and shield-to-mana replacements plus EX-life/ShieldGo; native single-destination shield replacement must support controller choice before complete implementation."
+    },
+    {
+      "id": "dmrp04s-008",
+      "name": "ニクジール・ブッシャー",
+      "reason": "Atomic alternative summon payment must choose own creature/entire shield group/another hand card and freely order all physical cards at deck bottom, with replacement restrictions; no partial implementation."
+    },
+    {
+      "id": "dmrp06-052",
+      "name": "バニャーニャ・タンク",
+      "reason": "Global prohibition covers every battle creature to shields, alongside selecting one actual face-up physical card in either shield group. Need central movement prohibitions, not just normal removal."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "Other complete legacy evolution effects",
+      "Niku multi-zone alternative cost",
+      "Maximum Johnny reveal cost sweep"
+    ],
+    "rulingScope": "Full Fire/RexStar star evolution, W breaker, mandatory own discard1 then draw2 even empty hand; destroy current enemy power6000 or less only if the actually discarded card is a Joker. Native discard replacements and encrypted continuation. Physical departing source captures its previous immediately-under base identity, untaps only surviving current creature host and honors untap restrictions; no trigger from ignored buried source.",
+    "resolvedAttempts": "Initial fixture used a Nature-only non-Rex Joker as evolution base (replaced with actual RexStar YorokoVIP), wrong native discard-replacement task label, and a manually set derived no-untap flag reset by dynamic state (replaced with persistent native tapLocks on the current host). Later IdeaParadox test omitted its mandatory mode; selected actual cost4+ return-to-hand mode and checked buried source remains ignored. Production ability unchanged; corrected native fixtures pass.",
+    "testScope": "Both seats, actual paid native evolution, Fire/Rex/Shinkalize, mandatory discard/draw2 empty-hand and true Joker actual discard, native Amodegoras mana replacement and Carol stay, actual DemonHand top departure, grave/hand/mana/shield/deck top, ignored/buried source, persistent untap lock, noncreature seed, source identity across leave/reentry, actual IdeaParadox mode, current-power6000 boundary, authoritative encrypted manual mana4 and full effect chain."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T03:48:53.097Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmrp18-s03": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dm23ex1-048"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
+      "reason": "Full Cotton reveal, blocker, no-unlinked-attack and physical pair links verified. Literal Kiki Sea Phantom entering with Cotton/Izumo requires real Central G Link currently unimplemented; not replaced with a fabricated test."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2253,
+      "id": "dmr09-002",
+      "name": "聖霊左神ジャスティス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43486/",
+      "reason": "公式裁定の機械神類ヨミによる攻撃中の中央Gリンクとパワード・ブレイカー選択は、未対応ヨミの実装が必要。通常の左右Gリンク両根・追加ブレイク・出た時全文は固有テストで検証済み。裁定の厳密な再現は未完。",
+      "tests": "tests/standard2253-effects.test.mjs"
+    }
+  ],
+  "commonEngineChanges": [
+    {
+      "kind": "source-specific-former-base-reference",
+      "source": "dmrp18-s03",
+      "meaning": "Departure snapshot stores only the physical immediately-under source UID/incarnation for this leave ability; serializable queued task searches surviving current creature containing that original identity, respects no-untap, and cannot follow a departed/reentered base. Existing leave defs unchanged; new optional metadata only on this card."
+    }
+  ],
+  "incompleteVerification": []
+}

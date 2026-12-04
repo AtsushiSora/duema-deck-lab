@@ -1,0 +1,110 @@
+{
+  "kind": "registered-card-verification-resolution",
+  "baseline": "3467379e04915e3f55e3a7fdb4d17c62975ac25e",
+  "checkedAt": "2026-12-01T11:35:50.831Z",
+  "supportedNames": 11052,
+  "addedNames": 0,
+  "cardId": "dmrp18-s09",
+  "cardName": "砕慄接続 グレイトフル・ベン",
+  "status": "verified-local",
+  "engineVersion": "0.602.824",
+  "rules": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40606/",
+      "sha256": "9c89fdea303c125821efd76317ea41b88e0228a35d6247a8a58a8d8c13a53d62",
+      "body": "よくある質問 Q《砕慄接続 グレイトフル・ベン》の「各ターンに一度、クリーチャーを１体、自分のマナゾーンから召喚してもよい」の効果で、マナゾーンから《「絶対の楯騎士」》を「ギャラクシールド」コストを支払って、表向きにシールド化できますか？ Aはい、できます。「ギャラクシールド」は自分が召喚できるゾーンからならどこからでも能力を使用できます。《砕慄接続 グレイトフル・ベン》によってマナゾーンから召喚できるようになっている場合、マナゾーンから「ギャラクシールド」を使えます。 ",
+      "reproduced": true,
+      "scope": "Literal GratefulBen and AbsoluteShieldKnight mana GalaxyShield both seats/native service."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40824/",
+      "sha256": "6831219d114d73a56f23627d22bdddca42af113751deb0d42ce45e0a350ecff6",
+      "body": "よくある質問 Q《砕慄接続 グレイトフル・ベン》の「各ターンに一度、クリーチャーを１体、自分のマナゾーンから召喚してもよい」の効果で、マナゾーンから《超次元の王家》を「パンドラ・シフト」コストを支払って、超次元ゾーンに置きました。 「パンドラ・シフト」はカードを使うかわりに超次元ゾーンに置く効果ですが、このターン、《砕慄接続 グレイトフル・ベン》のマナゾーンから召喚する効果をもう一度使えますか？ 類似例：《「絶対の楯騎士」》の「ギャラクシールド」 Aいいえ、使えません。「パンドラ・シフト」や「ギャラクシールド」などの能力を使い、クリーチャーが結果的に召喚されなかった場合も、《砕慄接続 グレイトフル・ベン》の能力をもう一度使えるようにはなりません。 ",
+      "reproduced": true,
+      "scope": "Official expressly listed GalaxyShield analogous case: one-use Ben permission consumed despite no summon, both seats/native service."
+    }
+  ],
+  "results": {
+    "ben-galaxy-focused": {
+      "name": "ben-galaxy-focused",
+      "command": [
+        "node",
+        "--test",
+        "tests/ben-galaxy-shield-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.528,
+      "log": "tmp/duema-target-10000/ben-galaxy-focused.log",
+      "logSha256": "a7a66e4bde8223cb71fead9503fc26b6a9350f986035f6fb027288bc5fd81c12",
+      "passed": 10
+    },
+    "ben-galaxy-related": {
+      "name": "ben-galaxy-related",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-skip-pattern=CPU|forty|game|match|random choices|production worker",
+        "tests/photo167-effects.test.mjs",
+        "tests/standard1412-effects.test.mjs",
+        "tests/standard2295-effects.test.mjs",
+        "tests/dispector-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 8.71,
+      "log": "tmp/duema-target-10000/ben-galaxy-related.log",
+      "logSha256": "0ebff0562389273203ebab60ea8b07e138db38c2c7c2059f06fb6878986ad903",
+      "passed": 112
+    },
+    "ben-galaxy-check": {
+      "name": "ben-galaxy-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 20.939,
+      "log": "tmp/duema-target-10000/ben-galaxy-check.log",
+      "logSha256": "fbeb90035bda95498e1e295270580c265fa01b9fcd1dc57d678b19172ad5bb94",
+      "passed": 0
+    },
+    "ben-galaxy-audit": {
+      "name": "ben-galaxy-audit",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.153,
+      "log": "tmp/duema-target-10000/ben-galaxy-audit.log",
+      "logSha256": "c0aeb9bddb71c9cf04dcc6449d515253ca30be8b46a47057047023960ebf20b0",
+      "passed": 0
+    },
+    "ben-galaxy-invariants": {
+      "name": "ben-galaxy-invariants",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2299"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.42,
+      "log": "tmp/duema-target-10000/ben-galaxy-invariants.log",
+      "logSha256": "5ab4ecc530c240378fe229c1b869069b494e18101d5c49d781a2ceecfe399273",
+      "passed": 0
+    }
+  },
+  "totalTestsPassed": 122,
+  "scope": "Add only the currently identified Ben mana-origin GalaxyShield permission route; consume that physical provider once without invoking summon/spell played hooks. Existing hand/extra GS paths preserved; this is not a claim that all other legacy mana/grave permissions have been generalized. Existing card definitions/IDs/decks/history/save formats unchanged; no added name counted.",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  }
+}

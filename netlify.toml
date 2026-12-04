@@ -1,0 +1,15 @@
+[build]
+  command = "node tools/check.mjs"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    X-Content-Type-Options = "nosniff"
+
+[functions]
+  node_bundler = "esbuild"

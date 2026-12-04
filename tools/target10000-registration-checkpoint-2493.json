@@ -1,0 +1,184 @@
+{
+  "phase": 2493,
+  "checkedAt": "2026-12-03T05:07:26.886Z",
+  "baseline": "28c95ddb2a48fa0bd74cd31d2429d539a3ac2932",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add494",
+  "target": 11849,
+  "before": 11480,
+  "currentNames": 11481,
+  "remainingNames": 368,
+  "added": [
+    {
+      "id": "dm25rp4-026",
+      "name": "コアラ大佐の虹勲章"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2493,
+    "baseline": "28c95ddb2a48fa0bd74cd31d2429d539a3ac2932",
+    "originalDefinitionsUnchanged": 11480,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11481,
+    "uniqueIds": 11481,
+    "added": 1,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11854,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "verifiedMalformedNameAliasesCorrected": 0,
+    "verifiedPrintNameAliasesCorrected": 0,
+    "canonicalNameCountDelta": 0,
+    "existingImageUrlsUnchanged": 11480,
+    "existingImageReferenceRowsUnchanged": 15448,
+    "officialPrintsReviewed": 2,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2493": {
+      "name": "official-2493",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2493.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.901,
+      "log": "tmp/duema-target-10000/official-2493.log",
+      "passed": 0,
+      "logSha256": "dee30b240bfdb6cf62bc73d37a94eb6ff294090cad529caf2fad39d6cb257e27"
+    },
+    "focused-2493-all": {
+      "name": "focused-2493-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2493-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 8.352,
+      "log": "tmp/duema-target-10000/focused-2493-all.log",
+      "passed": 28,
+      "logSha256": "954d1667473a4d5a5084781c5f452680e66c13b5be8157ae16114e47477c5c0e"
+    },
+    "related-2493": {
+      "name": "related-2493",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "^(?!.*(?:classifier|classification|official|CPU|legal forty|forty-card|prior standard)).*",
+        "tests/standard2146-effects.test.mjs",
+        "tests/standard1863-effects.test.mjs",
+        "tests/standard1558-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.913,
+      "log": "tmp/duema-target-10000/related-2493.log",
+      "passed": 116,
+      "logSha256": "8128215d83a46ad2988ccad6505e7ef0278b294d101ded3290faebe76dc6fa98"
+    },
+    "check-2493": {
+      "name": "check-2493",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 21.936,
+      "log": "tmp/duema-target-10000/check-2493.log",
+      "passed": 0,
+      "logSha256": "6aec05123d2bcf264ba42fb589d4007bdd3f7f49127a972c055e84ba039df9e5"
+    },
+    "audit-2493": {
+      "name": "audit-2493",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.375,
+      "log": "tmp/duema-target-10000/audit-2493.log",
+      "passed": 0,
+      "logSha256": "f9d20fe56f9be2d47e1c440d21f23c8c78e41781f24473c34db0441e5f8215b9"
+    },
+    "invariants-2493": {
+      "name": "invariants-2493",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2493"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.482,
+      "log": "tmp/duema-target-10000/invariants-2493.log",
+      "passed": 0,
+      "logSha256": "ff092ffa90b563b94794ed5aab5682093dee85615a0c3fde75e3a1938b59e988"
+    }
+  },
+  "totalTestsPassed": 144,
+  "manifest": "tools/support-phase-2493.json",
+  "supported": 11481,
+  "pending": 365,
+  "engineVersion": "0.603.18",
+  "held": [
+    {
+      "id": "dmex18-051",
+      "reason": "両呪文の片側/両側の文明付き支払いと有料効果使用（QA40939）を同時に満たすワンダブル支払い基盤が必要。片側のみでは登録しない。公式調査はresearch-dm25rp4-026.jsonに保存。"
+    },
+    {
+      "id": "dm22rp2-007",
+      "reason": "QA42474のルビによる包含一致を全既存カードへ適用するには、公式画像に基づく読みデータの補完が必要。ドンジャングルS7等の既存定義に読みが無く、個別QAだけ特例扱いして完全対応と数えない。通常の名前だけを処理する部分実装は登録から除いた。",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42474/"
+    }
+  ],
+  "nextCandidates": [
+    "dm25ex4-013",
+    "dm25ex4-004",
+    "dmex14-s06"
+  ],
+  "verificationScope": "Koala公式QA47904、種族付きタマシードのシンカライズ、最大2体合計4の山札展開、超魂による常在能力の継承を両席・保存再開・通信で確認。",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2493-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2493-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 8.002,
+      "log": "tmp/duema-target-10000/focused-2493-all-previous-1796274377317715000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2493-all.log",
+      "reason": "固有テストの2コスト/3コストカードID、無料展開の進化元選択、封印はクリーチャーにのみ付く点、ブラッキオがタマシードETBを停止しない点を修正。製品の効果を緩和せず28件全通過。"
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+  "localCommit": "3205e4e01bf870fa2796546a005114dbd6a8d58c",
+  "verifiedCodeCommit": "3205e4e01bf870fa2796546a005114dbd6a8d58c"
+}

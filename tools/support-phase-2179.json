@@ -1,0 +1,500 @@
+{
+  "phase": 2179,
+  "baseline": "7b782429aa4449ce98724bc0d0c8f7085995c48e",
+  "checkedAt": "2026-11-30T14:40:54.207Z",
+  "baseCount": 10725,
+  "target": 10855,
+  "description": "Six Origins literal enemy CIP borrowing on every departure, Ov DG shield replenishment labyrinth, Barafiol Dragon attack reveal and death world breakers, Glen ordered rest before battle",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/47942/",
+    "https://dm.takaratomy.co.jp/rule/qa/40826/"
+  ],
+  "cards": [
+    {
+      "id": "dm25rp3-007",
+      "name": "～神核の六起源～",
+      "canonicalId": "dm25rp3-007",
+      "printId": "dm25rp3-007",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp3-007",
+      "faces": [
+        {
+          "name": "～神核の六起源～",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水/闇",
+          "civilizations": [
+            "光",
+            "水",
+            "闇"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "S・トリガー S・トリガー\nブロッカー ブロッカー\nこのクリーチャーが出た時、クリーチャーを１体選び、破壊してもよい。\nこのクリーチャーが離れた時、相手のクリーチャーを１体選んでもよい。そうしたら、そのクリーチャーの「このクリーチャーが出た時」で始まる能力をすべて、自分が使う。",
+          "race": "ゴッド/スチーム・ナイト",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "blocker": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "anyOwner": true,
+            "to": "grave",
+            "optional": true
+          }
+        ],
+        "g172Leave": [
+          {
+            "op": "SixBorrow2179"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25rp3-007.jpg",
+      "imageSha256": "34c16b92d9387cabcbe6fd85b9349c2fe8845dfa9a5126ef4114e24ec05a042c",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25rp3-007-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "8b164832942c8d7247199503f52b2ec769acbe8ba1424354898a7bbba66112d0",
+        "allSearchIds": [
+          "dm25ex3-rp3007",
+          "dm25rp3-007"
+        ],
+        "allExactPrints": [
+          "dm25rp3-007",
+          "dm25ex3-rp3007"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T14:40:54.207Z",
+        "sha256": "f2cbf1954807c14ff113f00fc974337ad15d411e62c83a6252567c3efd267e80",
+        "facesMatched": true,
+        "imageSha256": "34c16b92d9387cabcbe6fd85b9349c2fe8845dfa9a5126ef4114e24ec05a042c"
+      }
+    },
+    {
+      "id": "dmbd04-001",
+      "name": "オヴ・シディアDG",
+      "canonicalId": "dmbd04-001",
+      "printId": "dmbd04-001",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd04-001",
+      "faces": [
+        {
+          "name": "オヴ・シディアDG",
+          "typeText": "クリーチャー",
+          "civilizationText": "ゼロ",
+          "civilizations": [
+            "無色"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "T・ブレイカー\n相手のターンのはじめに、自分のシールドを１つ手札に加え、その後、自分の山札の上から２枚を裏向きのまま新しいシールドとしてシールドゾーンに置く。（こうして手札に加えたシールドカードの「S・トリガー」を使ってもよい）\nラビリンス：自分のシールドの数が相手より多ければ、自分のメタリカのパワーを+5000する。",
+          "race": "メタリカ",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "g179OpponentStart": [
+          {
+            "op": "ShieldHand",
+            "g1562PrintedST": true
+          },
+          {
+            "op": "ShieldTop",
+            "n": 2,
+            "g779Simultaneous": true
+          }
+        ],
+        "g260Self": {
+          "filter": {
+            "g334ZoneCount": {
+              "zone": "shields",
+              "moreThanOpponent": true
+            }
+          },
+          "grants": {
+            "g205Aura": {
+              "power": 5000,
+              "filter": {
+                "race": "メタリカ"
+              }
+            }
+          }
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd04-001.jpg",
+      "imageSha256": "bed3b756cbe0457b1a8100aaf19acbd7605a09b109b91b62fa7dcbfadb02f9c0",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmbd04-001-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "b9a6d5ef1928144e12e4d9d1587f4d5917c416f1170e7d4a1db9c0e5b5d91f7e",
+        "allSearchIds": [
+          "promoy16-119",
+          "dmbd04-001"
+        ],
+        "allExactPrints": [
+          "dmbd04-001",
+          "promoy16-119"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T14:40:54.207Z",
+        "sha256": "c3934b132d5b3332663d0981219388fbe85314fc798665ff0f1c3d916a317dcf",
+        "facesMatched": true,
+        "imageSha256": "bed3b756cbe0457b1a8100aaf19acbd7605a09b109b91b62fa7dcbfadb02f9c0"
+      }
+    },
+    {
+      "id": "dmex18-s11",
+      "name": "地龍神バラフィオル",
+      "canonicalId": "dmex18-s11",
+      "printId": "dmex18-s11",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex18-s11",
+      "faces": [
+        {
+          "name": "地龍神バラフィオル",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 10,
+          "costText": "10",
+          "abilityText": "マッハファイター\nQ・ブレイカー\n自分のドラゴンが相手プレイヤーを攻撃する時、自分の山札の上から３枚を表向きにする。その中からドラゴンを１体出してもよい。その後、残りを好きな順序で山札の下に置く。\nこのクリーチャーが破壊された時、次の自分のターンの終わりまで、自分のクリーチャーすべてに「ワールド・ブレイカー」を与える。",
+          "race": "ファイブ・オリジン・ドラゴン",
+          "powerText": "22000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "machFighter": true,
+        "breaker": 4,
+        "g252AttackWatch": {
+          "who": "self",
+          "playerAttack": true,
+          "filter": {
+            "race": "ドラゴン"
+          },
+          "defs": [
+            {
+              "op": "LookDeploy530",
+              "n": 3,
+              "limit": 1,
+              "public": true,
+              "g1660PublicReveal": true,
+              "rest": "bottom",
+              "filter": {
+                "race": "ドラゴン"
+              }
+            }
+          ]
+        },
+        "g172Death": [
+          {
+            "op": "World2179"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex18-s11.jpg",
+      "imageSha256": "cd64f18eb1b49bd87488fb4aa61fd36475b342507ea2b0808a5703ad2457cc3f",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex18-s11-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "c7a3bc433c4228b6752eb996db71f35694ccda1178f30b4e1de7011391c6f563",
+        "allSearchIds": [
+          "dmex18-s11"
+        ],
+        "allExactPrints": [
+          "dmex18-s11"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T14:40:54.207Z",
+        "sha256": "5264ae1c7bbd843637fde2e00d383923e0a4f4344ab8b02095c84797c7bc02bf",
+        "facesMatched": true,
+        "imageSha256": "cd64f18eb1b49bd87488fb4aa61fd36475b342507ea2b0808a5703ad2457cc3f"
+      }
+    },
+    {
+      "id": "dm22ex1-069",
+      "name": "龍覇陣 グレン・エントリー",
+      "canonicalId": "dm22ex1-069",
+      "printId": "dm22ex1-069",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm22ex1-069",
+      "faces": [
+        {
+          "name": "龍覇陣 グレン・エントリー",
+          "typeText": "呪文",
+          "civilizationText": "火/自然",
+          "civilizations": [
+            "火",
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n自分の山札の上から４枚を見る。その中からコスト８以下のドラグナーを１体出してもよい。残りを好きな順番で山札の下に置く。こうしてドラグナーを出したら、相手のクリーチャーを１体選んでもよい。その２体をバトルさせる。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "LookDeploy530",
+            "n": 4,
+            "limit": 1,
+            "rest": "bottom",
+            "g841DeckPeek": true,
+            "g2179AfterOrderFight": true,
+            "filter": {
+              "creature": true,
+              "race": "ドラグナー",
+              "max": 8
+            }
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm22ex1-069.jpg",
+      "imageSha256": "08e97808b2a4da51d1d0ab12d9f1bc8468a6a169503668428b893330787d3154",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm22ex1-069-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "19263a630265f1d89041e1fd57d5b8e31175b21fdb3c3ce247d5f05403d78082",
+        "allSearchIds": [
+          "dm22ex1-069"
+        ],
+        "allExactPrints": [
+          "dm22ex1-069"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T14:40:54.207Z",
+        "sha256": "a7341e582ecc32521ccba6f906f98c37379144ff43de7fec05926125cf373fd9",
+        "facesMatched": true,
+        "imageSha256": "08e97808b2a4da51d1d0ab12d9f1bc8468a6a169503668428b893330787d3154"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm25ex3-rp3007",
+      "name": "～神核の六起源～",
+      "canonicalId": "dm25rp3-007",
+      "printId": "dm25ex3-rp3007",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex3-rp3007",
+      "faces": [
+        {
+          "name": "～神核の六起源～",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水/闇",
+          "civilizations": [
+            "光",
+            "水",
+            "闇"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "S・トリガー S・トリガー\nブロッカー ブロッカー\nこのクリーチャーが出た時、クリーチャーを１体選び、破壊してもよい。\nこのクリーチャーが離れた時、相手のクリーチャーを１体選んでもよい。そうしたら、そのクリーチャーの「このクリーチャーが出た時」で始まる能力をすべて、自分が使う。",
+          "race": "ゴッド/スチーム・ナイト",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "blocker": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "anyOwner": true,
+            "to": "grave",
+            "optional": true
+          }
+        ],
+        "g172Leave": [
+          {
+            "op": "SixBorrow2179"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex3-rp3007.jpg",
+      "imageSha256": "34c16b92d9387cabcbe6fd85b9349c2fe8845dfa9a5126ef4114e24ec05a042c",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex3-rp3007-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "8b164832942c8d7247199503f52b2ec769acbe8ba1424354898a7bbba66112d0",
+        "allSearchIds": [
+          "dm25ex3-rp3007",
+          "dm25rp3-007"
+        ],
+        "allExactPrints": [
+          "dm25rp3-007",
+          "dm25ex3-rp3007"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T14:40:54.207Z",
+        "sha256": "0ae4385ea7a7baa256c7d08713a95eb4115eee2fd3d8c0fa6f6d3833f6a672b4",
+        "facesMatched": true,
+        "imageSha256": "34c16b92d9387cabcbe6fd85b9349c2fe8845dfa9a5126ef4114e24ec05a042c"
+      }
+    },
+    {
+      "id": "promoy16-119",
+      "name": "オヴ・シディアDG",
+      "canonicalId": "dmbd04-001",
+      "printId": "promoy16-119",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy16-119",
+      "faces": [
+        {
+          "name": "オヴ・シディアDG",
+          "typeText": "クリーチャー",
+          "civilizationText": "ゼロ",
+          "civilizations": [
+            "無色"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "T・ブレイカー\n相手のターンのはじめに、自分のシールドを１つ手札に加え、その後、自分の山札の上から２枚を裏向きのまま新しいシールドとしてシールドゾーンに置く。（こうして手札に加えたシールドカードの「S・トリガー」を使ってもよい）\nラビリンス：自分のシールドの数が相手より多ければ、自分のメタリカのパワーを+5000する。",
+          "race": "メタリカ",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "g179OpponentStart": [
+          {
+            "op": "ShieldHand",
+            "g1562PrintedST": true
+          },
+          {
+            "op": "ShieldTop",
+            "n": 2,
+            "g779Simultaneous": true
+          }
+        ],
+        "g260Self": {
+          "filter": {
+            "g334ZoneCount": {
+              "zone": "shields",
+              "moreThanOpponent": true
+            }
+          },
+          "grants": {
+            "g205Aura": {
+              "power": 5000,
+              "filter": {
+                "race": "メタリカ"
+              }
+            }
+          }
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy16-119.jpg",
+      "imageSha256": "cff32a73bb55e36d9c539f5cf954748edf06e9b4e3f38fc54ad117db5d0c9f19",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy16-119-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "b9a6d5ef1928144e12e4d9d1587f4d5917c416f1170e7d4a1db9c0e5b5d91f7e",
+        "allSearchIds": [
+          "promoy16-119",
+          "dmbd04-001"
+        ],
+        "allExactPrints": [
+          "dmbd04-001",
+          "promoy16-119"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T14:40:54.207Z",
+        "sha256": "476daeebd33da826af5094cff2c2075e6a2d591d830048d5f9b745cb704a35e0",
+        "facesMatched": true,
+        "imageSha256": "cff32a73bb55e36d9c539f5cf954748edf06e9b4e3f38fc54ad117db5d0c9f19"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47942/",
+      "sha256": "a4f3bfa620c2f8d12655a938744eeeae0cbc69c4c0299fa37fa0c49cb62eee71",
+      "checkedAt": "2026-11-30T14:40:54.207Z",
+      "reproduced": true,
+      "tests": "tests/standard2179-effects.test.mjs",
+      "ruling": "よくある質問 Q《アビスラブ=ジャシン帝》の「攻撃する時」の能力で「離れた時」の能力を持つクリーチャーを深淵ゾーンに置いた場合、その「離れた時」の能力はトリガーしますか？ 参照：《～神核の六起源～》の「離れた時」の能力 Aはい、トリガーして、通常通り効果を解決します。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40826/",
+      "sha256": "06fcf9f1a684ad5b7cc6580ebd9a2c96794256f875c549fd13667448e5d47679",
+      "checkedAt": "2026-11-30T14:40:54.207Z",
+      "reproduced": true,
+      "tests": "tests/standard2179-effects.test.mjs",
+      "ruling": "よくある質問 Q自分のターン中に《地龍神バラフィオル》が破壊された場合、この「破壊された時」の能力はいつまで継続しますか？ 類似例：《星龍の記憶》 Aそのターンの終わりまで継続します。「次の自分のターンの終わりまで」という効果は、自分のターン中に適用された場合、そのターンの終わりまでしか効果を発揮しません。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmr22-s05",
+      "reason": "Research complete; D2 field entry lock must apply globally to both players only while its controller has a D2 field. Requires shared noncreature entry guard, held without partial spec."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmr09-025",
+      "dmr04-017",
+      "dmr22-s05"
+    ],
+    "rulingScope": "Six Origins full optional own/enemy entry destruction and all departure triggers including actual Abyss move QA47942; optional target, literal CIP only all borrowed abilities using source-controller references, no phantom entry. OvDG mandatory own group return with native ST then two shield additions on opponent start, dynamic own Metallica +5000 only strictly more own shield groups. Barafiol native Mach/Q4, each own Dragon player attack public top3 optional Dragon put then ordered rest, death snapshot grants World until next own end with own-turn QA40826. Glen private top4 <=8 Dragner optional put, order rest before optional target battle, no arrival means no phantom fight, native ST/locks/replacements/AES.",
+    "resolvedAttempts": "Initial fixtures corrected invalid both-owner selection to anyOwner; simultaneous two-shield flag added; deck return plus borrowed draw net count and post-attack shield breaks accounted; sealed creatures excluded from selection. Final focused 57 and related 255 pass."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T14:40:54.207Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm25rp3-007": 4,
+      "dmbd04-001": 4,
+      "dmex18-s11": 4,
+      "dm22ex1-069": 4,
+      "dm25ex3-rp3007": 4,
+      "promoy16-119": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

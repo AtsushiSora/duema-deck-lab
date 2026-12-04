@@ -1,0 +1,194 @@
+{
+  "phase": 2025,
+  "checkedAt": "2026-11-29T01:58:21.767Z",
+  "baseline": "168fa7d8b18bc13f2df4f1df7d1a8de36c5f1a19",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10338,
+  "currentNames": 10341,
+  "remainingNames": 514,
+  "added": [
+    {
+      "id": "dmrp22-006",
+      "name": "カンゼン邪器 ＜不明.鬼＞"
+    },
+    {
+      "id": "dmrp21-032",
+      "name": "シャッフの海幻"
+    },
+    {
+      "id": "dmx07-s02",
+      "name": "ガロウズ・極楽・カイザー"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2025,
+    "baseline": "168fa7d8b18bc13f2df4f1df7d1a8de36c5f1a19",
+    "originalDefinitionsUnchanged": 10338,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10341,
+    "uniqueIds": 10341,
+    "added": 3,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10338,
+    "existingImageReferenceRowsUnchanged": 13216,
+    "officialPrintsReviewed": 3,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2025": {
+      "name": "official-2025",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2025.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.534,
+      "log": "tmp/duema-target-10000/official-2025.log",
+      "passed": 0,
+      "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+    },
+    "focused-2025-final": {
+      "name": "focused-2025-final-arrival",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2025-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.024,
+      "log": "tmp/duema-target-10000/focused-2025-final-arrival.log",
+      "passed": 47,
+      "logSha256": "a50d9610cae0d38a8a992f1c80cf4cb1326c783902154c8130fe8a0e34f0a5b4"
+    },
+    "related-2025": {
+      "name": "related-2025-final-hand-arrival",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related2025.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 9.226,
+      "log": "tmp/duema-target-10000/related-2025-final-hand-arrival.log",
+      "passed": 280,
+      "logSha256": "1d4c20e57f40f3a1407cbcda0ca3b1fe3b7396b72ac96750addd4b7cb7c4e4ae"
+    },
+    "check-2025": {
+      "name": "check-2025-final-hand-arrival",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.571,
+      "log": "tmp/duema-target-10000/check-2025-final-hand-arrival.log",
+      "passed": 0,
+      "logSha256": "1d466d30b4647a97e5d5ef628d397146215a0f077f644396b7d7a07f35efe850"
+    },
+    "audit-2025": {
+      "name": "audit-2025",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 6.891,
+      "log": "tmp/duema-target-10000/audit-2025.log",
+      "passed": 0,
+      "logSha256": "08cc77b673b1a78885d3271c0de067dd51b0c48924bf0b815f05fda8ace61e52"
+    },
+    "invariants-2025": {
+      "name": "invariants-2025",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2025"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.312,
+      "log": "tmp/duema-target-10000/invariants-2025.log",
+      "passed": 0,
+      "logSha256": "be0c2b3f99080c1d8cb3f07b5f8db49ae242fcc553a2695edab607fd7dde01e5"
+    },
+    "related-online-2025-final-hand-arrival": {
+      "name": "related-online-2025-final-hand-arrival",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.49,
+      "log": "tmp/duema-target-10000/related-online-2025-final-hand-arrival.log",
+      "passed": 6,
+      "logSha256": "e572fc01d22396d1ca44dfd1cf0d164269e11f4bfd9670a8be48ee02f7191b3d"
+    },
+    "related-hand-2025": {
+      "name": "related-hand-2025",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related-hand2025.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.331,
+      "log": "tmp/duema-target-10000/related-hand-2025.log",
+      "passed": 100,
+      "logSha256": "ce6424d764b8333379bff60ac2d78f4f9bb56fe5e77b15a9e84d842640420472"
+    }
+  },
+  "totalTestsPassed": 433,
+  "manifest": "tools/support-phase-2025.json",
+  "supported": 10341,
+  "pending": 1508,
+  "engineVersion": "0.602.549",
+  "held": [],
+  "nextCandidates": [
+    "dm33-049",
+    "dmrp12-s06",
+    "dm32-008"
+  ],
+  "verificationScope": "Three full cards; all3 exact official print images reviewed, no extra reprints. Kanzen Nature6/8000 StarEvolution on Rex or Nature, W2; every opponent creature entry on either turn optionally deploy one own mana creature or Tamaseed of any civilization up to current entrant outer-evolution cost or true last-known cost. Reuses scoped serialized entrant2023 references without Verbena draw/paid-mana restriction. Shuff Water3 Tamaseed Shinkalize mandatory enemy creature bounce; only actual return of multicolor creature creates same-name CREATURE ENTRY ban until next own start, not combat ban. EXLife stay and Star peel do not create a returned-creature lock. Scoped hand-arrival observer preserves a real returned Psychic arrival before mandatory return to extra. Gallows WF6/6000 W2; own-turn hand cast Water or Fire spell triggers private whole-deck search for exact same SPELL FACE with no maximum cost, shuffle before free cast; optional decline, wrong source/turn/color/ignored/deck-look locks, no chaining on deck casts. Multiple sources trigger separately. Six encrypted full paid service paths, both seats, physicalUIDs/schema1 preserved.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2025-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2025-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.16,
+      "log": "tmp/duema-target-10000/focused-2025-final.log",
+      "reason": "Initial newly added fixtures expected an explicit EXLife leaveReplace decision although only native mandatory replacement auto-resolves; corrected to accept native auto-resolution and assert actual source stays. Gallows paid summon fixture incorrectly tried attacking immediately without speed; corrected by advancing actual turns before W2 attack. Expanded hand-arrival coverage exposed immediate Psychic return-to-extra edge before commit; added narrowly scoped actual hand-arrival capture and tests. Final focused47 tests pass, including6 encrypted service paths. Relevant former entry/cost/LKI, Star/EXLife, exact spell-face search and hand-arrival regressions, online6 and npm check; all protected pending and interrupted full suite preserved."
+    }
+  ],
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+  "verifiedCodeCommit": "7f7b0a479e67eb35926b2040b23b39947e98f9dc"
+}

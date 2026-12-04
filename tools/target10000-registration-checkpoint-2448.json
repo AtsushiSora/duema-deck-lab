@@ -1,0 +1,207 @@
+{
+  "phase": 2448,
+  "checkedAt": "2026-12-02T17:03:28.339Z",
+  "baseline": "37be6ce53288eb3b0fd8b624102c096375b0b6a4",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add494",
+  "target": 11849,
+  "before": 11415,
+  "currentNames": 11415,
+  "remainingNames": 434,
+  "added": [],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2448,
+    "baseline": "37be6ce53288eb3b0fd8b624102c096375b0b6a4",
+    "originalDefinitionsUnchanged": 11414,
+    "existingDefinitionsCorrected": 1,
+    "uniqueNames": 11415,
+    "uniqueIds": 11415,
+    "added": 0,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11854,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "verifiedMalformedNameAliasesCorrected": 0,
+    "verifiedPrintNameAliasesCorrected": 1,
+    "canonicalNameCountDelta": -1,
+    "existingImageUrlsUnchanged": 11415,
+    "existingImageReferenceRowsUnchanged": 15307,
+    "officialPrintsReviewed": 9,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2448": {
+      "name": "official-2448",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2448.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 6.548,
+      "log": "tmp/duema-target-10000/official-2448.log",
+      "passed": 0,
+      "logSha256": "2adf640a74028d788134296807f432536b3516581669312ce410a0d31ca81425"
+    },
+    "focused-2448-all": {
+      "name": "focused-2448-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2448-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.09,
+      "log": "tmp/duema-target-10000/focused-2448-all.log",
+      "passed": 60,
+      "logSha256": "f6fe66b45fb8ecca2c2e0dafc63015eed1454a44e6432ed6f5fb185737016d78"
+    },
+    "related-2448": {
+      "name": "related-2448",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=CPU|worker|simulation|random|all registered|allregistered",
+        "tests/standard2284-effects.test.mjs",
+        "tests/standard1365-effects.test.mjs",
+        "tests/standard1202-effects.test.mjs",
+        "tests/standard955-effects.test.mjs",
+        "tests/standard957-effects.test.mjs",
+        "tests/card-printings.test.mjs",
+        "tests/card-name-aliases.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 10.286,
+      "log": "tmp/duema-target-10000/related-2448.log",
+      "passed": 115,
+      "logSha256": "1e630e9e1c5e62773b97609ca8272e060acb2a96133877624281a71fd53592d5"
+    },
+    "check-2448": {
+      "name": "check-2448",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 21.173,
+      "log": "tmp/duema-target-10000/check-2448.log",
+      "passed": 0,
+      "logSha256": "8756c4cf2ea7f55e8850263bde7f2bf84a103d0b58c7ed6b6d1a9bf8aba70b9c"
+    },
+    "audit-2448": {
+      "name": "audit-2448",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.6,
+      "log": "tmp/duema-target-10000/audit-2448.log",
+      "passed": 0,
+      "logSha256": "4e58565bad897a65817337e55cdde4ac837eeceb11019ee413ccfe380c95aaad"
+    },
+    "invariants-2448": {
+      "name": "invariants-2448",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2448"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.759,
+      "log": "tmp/duema-target-10000/invariants-2448.log",
+      "passed": 0,
+      "logSha256": "9f8f31049e6658241a771ca444b2885cddfc27b58da92d4c80ce792428931b51"
+    }
+  },
+  "totalTestsPassed": 175,
+  "manifest": "tools/support-phase-2448.json",
+  "supported": 11415,
+  "pending": 432,
+  "engineVersion": "0.602.973",
+  "held": [
+    {
+      "id": "dmx15-002",
+      "reason": "ADAM literal QA32475 requires central G-link360 dynamic name graph; previous pending retained."
+    },
+    {
+      "id": "dmrp13-006",
+      "reason": "Enemy-only card-effect attack permission needs controller provenance, not unrestricted attack bypass; research2447."
+    }
+  ],
+  "nextCandidates": [
+    "dm22rp1-024",
+    "dmx15-002",
+    "dmrp13-006"
+  ],
+  "verificationScope": "Full existing Black Lucifer abilities, nine print identities, combined copy limit, mandatory simultaneous top5 including Forever first/middle/last, grave count power, W breaker, eligible evolution Demon hand cost and actual Genku/Apul QA39964, repeated/simultaneous replacement, ignored entry and physically sealed creature ignored as zero-power/nonattacker, encrypted account/save inventory. Preserve all original fields with one explicit simultaneous metadata flag. No new name.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2448-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2448-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.042,
+      "log": "tmp/duema-target-10000/focused-2448-all-previous-1796230897844278000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2448-all.log",
+      "reason": "Supplemental sealed fixture initially attempted to summon an already sealed hand card (illegal), then incorrectly expected a sealed ignored card to retain printed6000 power, and forced ExactMove bypassed normal creature targeting. Corrected to actual seal in battle + zero power/no attack; ignored paid-entry tested separately. No production behavior was changed for these fixture corrections. Final60 focused tests pass."
+    },
+    {
+      "name": "focused-2448-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2448-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 4.817,
+      "log": "tmp/duema-target-10000/focused-2448-all-previous-1796230930227071000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2448-all.log",
+      "reason": "Supplemental sealed fixture initially attempted to summon an already sealed hand card (illegal), then incorrectly expected a sealed ignored card to retain printed6000 power, and forced ExactMove bypassed normal creature targeting. Corrected to actual seal in battle + zero power/no attack; ignored paid-entry tested separately. No production behavior was changed for these fixture corrections. Final60 focused tests pass."
+    },
+    {
+      "name": "focused-2448-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2448-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.171,
+      "log": "tmp/duema-target-10000/focused-2448-all-previous-1796230975634187000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2448-all.log",
+      "reason": "Supplemental sealed fixture initially attempted to summon an already sealed hand card (illegal), then incorrectly expected a sealed ignored card to retain printed6000 power, and forced ExactMove bypassed normal creature targeting. Corrected to actual seal in battle + zero power/no attack; ignored paid-entry tested separately. No production behavior was changed for these fixture corrections. Final60 focused tests pass."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+}

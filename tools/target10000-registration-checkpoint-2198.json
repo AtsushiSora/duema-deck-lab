@@ -1,0 +1,189 @@
+{
+  "phase": 2198,
+  "checkedAt": "2026-11-30T17:26:17.207Z",
+  "baseline": "0a0329aa20cb768b42034e0d7e2a8890b3fd4af8",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10793,
+  "currentNames": 10797,
+  "remainingNames": 58,
+  "added": [
+    {
+      "id": "dmr07-004",
+      "name": "真実の名 ラゴン・NEX"
+    },
+    {
+      "id": "dmsp02-009",
+      "name": "武闘将軍 カツキング GS"
+    },
+    {
+      "id": "dmex14-044",
+      "name": "虹・望・一・体"
+    },
+    {
+      "id": "dmrp10-060",
+      "name": "難攻の超人"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2198,
+    "baseline": "0a0329aa20cb768b42034e0d7e2a8890b3fd4af8",
+    "originalDefinitionsUnchanged": 10793,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10797,
+    "uniqueIds": 10797,
+    "added": 4,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10793,
+    "existingImageReferenceRowsUnchanged": 14128,
+    "officialPrintsReviewed": 4,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2198": {
+      "name": "official-2198",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2198.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.743,
+      "log": "tmp/duema-target-10000/official-2198.log",
+      "passed": 0,
+      "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+    },
+    "focused-2198-all": {
+      "name": "focused-2198-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2198-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.95,
+      "log": "tmp/duema-target-10000/focused-2198-all.log",
+      "passed": 27,
+      "logSha256": "452ef3787ce44cc904faf30bf8690782d7ace30ac2e9eb0bbc43dcddb3deebd9"
+    },
+    "related-2198": {
+      "name": "related-2198",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "--test-name-pattern=^(Katsuking pays8|Black native|Black GStrike|Tactics affects|Both forced|Corteo)",
+        "tests/standard2150-effects.test.mjs",
+        "tests/standard587-effects.test.mjs",
+        "tests/standard1264-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.795,
+      "log": "tmp/duema-target-10000/related-2198.log",
+      "passed": 10,
+      "logSha256": "b9e010e243acd63d9cc792b894841c86df8b4f1dfdf3d918b1a389a698ee61e3"
+    },
+    "check-2198": {
+      "name": "check-2198",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 20.946,
+      "log": "tmp/duema-target-10000/check-2198.log",
+      "passed": 0,
+      "logSha256": "81fc2739f7c5d9e9109b638991cfcd615d722c84c6635fdc7d5a2f7f14130f7c"
+    },
+    "audit-2198": {
+      "name": "audit-2198",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.465,
+      "log": "tmp/duema-target-10000/audit-2198.log",
+      "passed": 0,
+      "logSha256": "38ebb7bfeb669e32f4280a605c60fdb4c106f66f19779ad9fcb85efc965933f0"
+    },
+    "invariants-2198": {
+      "name": "invariants-2198",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2198"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.287,
+      "log": "tmp/duema-target-10000/invariants-2198.log",
+      "passed": 0,
+      "logSha256": "fb84486586401c18c9d4878570de1c5fa54e9d5131838c7570d694347688ad3d"
+    }
+  },
+  "totalTestsPassed": 37,
+  "manifest": "tools/support-phase-2198.json",
+  "supported": 10797,
+  "pending": 1052,
+  "engineVersion": "0.602.722",
+  "held": [
+    {
+      "id": "dmr05-010",
+      "reason": "Official linked QA36589 currently redirects to generic Takara site, body unavailable. Holding full Hot Springs until actual ruling can be confirmed."
+    }
+  ],
+  "nextCandidates": [
+    "dmr19-017",
+    "dmr21-s07",
+    "dm29-019"
+  ],
+  "verificationScope": "Ragon full native named deck search, optional one deployment and hunting; KatsuGS permanent untapped attack, infinity only while attacking, mandatory win shield break and GS; Rainbow spell mandatory own creature chosen, blocker until next own start, win-all-battles only if current own multi; Nanko ST optional any OTHER untapped creatures actual tap count temporary power then separate optional fight, either effect order, source/held/tap hooks/AES.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2198-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2198-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.699,
+      "log": "tmp/duema-target-10000/focused-2198-all-previous-1796059503792334000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2198-all.log",
+      "reason": "GStrike key corrected before verification; Hunting test now asserts actual battle-only power through native battle rather than using attack power as battle power. All 27 pass."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+  "verifiedCodeCommit": "a962ce2bc42392182852ddafe2c4a206a082beee"
+}

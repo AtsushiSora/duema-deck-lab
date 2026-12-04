@@ -1,0 +1,205 @@
+{
+  "phase": 1997,
+  "checkedAt": "2026-11-28T21:55:24.522Z",
+  "baseline": "995c1515bdddc1d735b63af276bc92e9595da199",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10266,
+  "currentNames": 10268,
+  "remainingNames": 587,
+  "added": [
+    {
+      "id": "dm16-041",
+      "name": "ルナ・エクリプス"
+    },
+    {
+      "id": "dm29-013",
+      "name": "邪眼皇弟アウグストIII世"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 1997,
+    "baseline": "995c1515bdddc1d735b63af276bc92e9595da199",
+    "originalDefinitionsUnchanged": 10266,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10268,
+    "uniqueIds": 10268,
+    "added": 2,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10266,
+    "existingImageReferenceRowsUnchanged": 13096,
+    "officialPrintsReviewed": 3,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-1997": {
+      "name": "official-1997-final-spec",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-1997.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.249,
+      "log": "tmp/duema-target-10000/official-1997-final-spec.log",
+      "passed": 0,
+      "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+    },
+    "focused-1997-final": {
+      "name": "focused-1997-third",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard1997-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 8.123,
+      "log": "tmp/duema-target-10000/focused-1997-third.log",
+      "passed": 59,
+      "logSha256": "b3e14811d431130cbf434149e7a477f2f9cb2935a7d4e88670d4fc119f096c56"
+    },
+    "related-1997": {
+      "name": "related-1997",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related1997.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 7.852,
+      "log": "tmp/duema-target-10000/related-1997.log",
+      "passed": 276,
+      "logSha256": "dfe853f406936628e78329bba87d1da40021878a472052fbbe05cb4e5d2f3303"
+    },
+    "check-1997": {
+      "name": "check-1997",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.081,
+      "log": "tmp/duema-target-10000/check-1997.log",
+      "passed": 0,
+      "logSha256": "bd3f85b37f972049eaeed22b37c74ada9b1017b92e3a077249a07ae95cfb8903"
+    },
+    "audit-1997": {
+      "name": "audit-1997",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 7.228,
+      "log": "tmp/duema-target-10000/audit-1997.log",
+      "passed": 0,
+      "logSha256": "47c2395ed64d54e097a1c0ac5edd76a0f0fb46a6c8e18e66ca22aa60d783e2ba"
+    },
+    "invariants-1997": {
+      "name": "invariants-1997",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "1997"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.986,
+      "log": "tmp/duema-target-10000/invariants-1997.log",
+      "passed": 0,
+      "logSha256": "742ea891b89bff0c54003dedcb5b6d49ab46c2fe2ff7e867822b366eb9042d55"
+    },
+    "related-online-1997": {
+      "name": "related-online-1997",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.15,
+      "log": "tmp/duema-target-10000/related-online-1997.log",
+      "passed": 5,
+      "logSha256": "8d2f32eecc63db90099b4f01a7fe302e853f35a38e3a7f9477bba6f3101c3bce"
+    }
+  },
+  "totalTestsPassed": 340,
+  "manifest": "tools/support-phase-1997.json",
+  "supported": 10268,
+  "pending": 1581,
+  "engineVersion": "0.602.521",
+  "held": [
+    {
+      "id": "dm02-044",
+      "name": "ギガスタンド",
+      "reason": "Full official research found QA35021 requiring one simultaneous destroy replacement to return AquaSoldier before paying Gigastand discard with an initially empty hand. Existing batch departure replacement plans are collected before moves; implement sequential replacement payment and literal ruling before registration. No partial support or count increase.",
+      "officialResearch": "tmp/duema-target-10000/research-dm02-044.json",
+      "imageReview": "Original and reprint images downloaded, not visually reviewed."
+    },
+    {
+      "id": "dm07-s05",
+      "name": "金剛の超人",
+      "reason": "Full official text, both original/reprint images visually reviewed. Mandatory discard must be an attack requirement paid before declaration, with native discard replacements and cannot-attack override interactions. Do not substitute an attack trigger. Deferred while registering the fully verified entry pair.",
+      "officialResearch": "tmp/duema-target-10000/research-dm02-044.json",
+      "allImagesReviewed": true
+    }
+  ],
+  "nextCandidates": [
+    "dm26ex4-057",
+    "dm26ex4-058",
+    "dm26ex4-059"
+  ],
+  "verificationScope": "Two complete creature abilities with all three exact official print images reviewed. Eclipse is a6000 blocker that cannot attack; only other own actual creature entry triggers mandatory owner-hand return, including free entry from all ordinary zones. Its own entry, enemy entry and noncreature entry do not. Auguste obligatorily destroys one enemy with the entrant current power; resolve-time buffs and last-known power after actual Jasmine destruction are preserved. Exact Infinity power survives encrypted choice. Its own spell casts privately inspect all enemy hand and optionally discard one matching printed spell-face cost, including Twins and no-match acknowledgement. Native discard, targeting, own/other trigger suppression, Waldo vs Brakkio distinction, original IDs and schema1 are retained.59 focused tests and276 related regressions plus5 online tests pass.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "official-1997",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-1997.json"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 0.151,
+      "log": "tmp/duema-target-10000/official-1997.log",
+      "reason": "First official check failed DNS in restricted network; permitted official-only read succeeded. Expansion/apply stopped at missing regulation evidence before mutation; resumed after official pass and regenerated online compatibility. First focused fixtures incorrectly used an unregistered GG ID and an actual creature as a noncreature negative; replaced with registered evolved GG001 and actual Kareiko tamaseed. Final59 focused tests pass. No failure is attributed to previous pending items or concealed."
+    },
+    {
+      "name": "focused-1997-first",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard1997-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.913,
+      "log": "tmp/duema-target-10000/focused-1997-first.log",
+      "reason": "First official check failed DNS in restricted network; permitted official-only read succeeded. Expansion/apply stopped at missing regulation evidence before mutation; resumed after official pass and regenerated online compatibility. First focused fixtures incorrectly used an unregistered GG ID and an actual creature as a noncreature negative; replaced with registered evolved GG001 and actual Kareiko tamaseed. Final59 focused tests pass. No failure is attributed to previous pending items or concealed."
+    }
+  ],
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+  "verifiedCodeCommit": "2c7e0aa0f3dbc723f61584f28b42c5bb8aad48e4"
+}

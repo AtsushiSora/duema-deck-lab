@@ -1,0 +1,158 @@
+{
+  "phase": 2560,
+  "baseline": "35ef7a51ba0abd3a2caf8da67a442d0d79064273",
+  "checkedAt": "2026-12-03T22:27:53.271Z",
+  "baseCount": 11602,
+  "target": 11849,
+  "description": "Complete Helrush M Cyber/Origin evolution and independently resolved break-bonus other-creature sacrifice followed by optional first-creature deployment and shuffle.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35866/"
+  ],
+  "cards": [
+    {
+      "id": "dm33-010",
+      "name": "超電磁ヘルラッシュM",
+      "canonicalId": "dm33-010",
+      "printId": "dm33-010",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm33-010",
+      "faces": [
+        {
+          "name": "超電磁ヘルラッシュM",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "進化-自分の「サイバー」と種族にあるクリーチャーまたはオリジン１体の上に置く。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)\nブレイク・ボーナス(このクリーチャーの攻撃が終わった時、このクリーチャーがまだバトルゾーンにあれば、その攻撃中にブレイクしたシールド１枚につき、次の能力を１回使ってもよい) 自分の他のクリーチャーを１体破壊する。そうした場合、自分の山札の上から、クリーチャーが出るまでカードを表向きにする。そのクリーチャーをバトルゾーンに出してもよい。その後、表向きにしたそれ以外のカードをすべて山札に戻し、シャッフルする。",
+          "race": "サイバー・コマンド",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "any": [
+            {
+              "category": "サイバー"
+            },
+            {
+              "race": "オリジン"
+            }
+          ]
+        },
+        "breaker": 2,
+        "g1271BreakBonus": {
+          "op": "SacrificeAlly413",
+          "n": 1,
+          "other": true,
+          "mandatory": true,
+          "defs": [
+            {
+              "op": "LookDeploy530",
+              "g201Search": true,
+              "public": true,
+              "g1660PublicReveal": true,
+              "g1603UntilFilter": {
+                "creature": true
+              },
+              "filter": {
+                "creature": true
+              },
+              "limit": 1,
+              "rest": "shuffle"
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm33-010.jpg",
+      "imageSha256": "e754f1effdf2f3bfcadafe0c1e122261fb4d8c920e372942f2de0684f40f7fa1",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm33-010-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "0f9fa4bd48655b08652d242dcda4b6937f0fa359f3dd9c0a0899b3593deccb7d",
+        "allSearchIds": [
+          "dm33-010"
+        ],
+        "allExactPrints": [
+          "dm33-010"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T22:27:53.271Z",
+        "sha256": "a0274417527d0d8c6b2923505f9d23aebc1232c89e932b625da4fe8460b966ee",
+        "facesMatched": true,
+        "imageSha256": "e754f1effdf2f3bfcadafe0c1e122261fb4d8c920e372942f2de0684f40f7fa1"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35866/",
+      "sha256": "3549a486aa21e2cfbeb9b9aaffb8e134f8ae87ce98a80e4f0f6a00d5b9d66913",
+      "checkedAt": "2026-12-03T22:27:53.271Z",
+      "reproduced": true,
+      "tests": "tests/standard2560-effects.test.mjs",
+      "ruling": "よくある質問 Q《超電磁ヘルラッシュＭ》がシールドを2枚ブレイクしました。ブレイク・ボーナス能力で自分の他のクリーチャーを1体破壊し、山札から表向きにしたクリーチャーをバトルゾーンに出しました。もう一度このクリーチャーのブレイク・ボーナス能力を使いたいのですが、最初のブレイク・ボーナスでバトルゾーンに出したクリーチャーを破壊してもいいですか？ Aはい、このクリーチャー自身を除き、バトルゾーンにある自分のクリーチャーはどれでも破壊することができます。ブレイク・ボーナス能力は2回行う場合でもそれぞれ個別に実行するので、2回目を行う前に最初の実行分は完結しているのです。 ",
+      "reproductionScope": "QA_old35866 actual first-bonus Fire creature is sacrificed for the second, after complete first reveal/deployment/shuffle. Encrypted restore between bonuses; both seats and exact physical conservation."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmr03-008",
+      "reason": "Official HTML and SpaceCharge color ruling read; copying only q ability definitions from every other differently named own Alien requires full borrowed-trigger source/color handling and target-choice watcher. Full image not yet reviewed; not registered."
+    },
+    {
+      "id": "dm33-002",
+      "reason": "Official HTML and compare-like-Gachinko ruling read. Both physical Twinpacts may satisfy spell and creature comparisons independently; must preserve whole-card comparison/visit refs and correct winning player execution. Full image unreviewed; not approximated as a single duel."
+    },
+    {
+      "id": "dmx12a-014",
+      "reason": "Official HTML and three reprints found. Must reuse ANY other creature tap ability without tapping original target, including opponent, exact source/controller parameters. Full images unreviewed; not registered."
+    },
+    {
+      "id": "dmr12-004",
+      "reason": "Official HTML read. Mandatory any-zone own OTHER creature-card grave-to-tapped-mana replacement includes spell-side Twinpact finish, discards, mills and replacement non-chaining. No complete generic grave destination primitive confirmed; image unreviewed."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm33-s04",
+      "dmx12b-013",
+      "dmr09-025"
+    ],
+    "rulingScope": "One full official image and QA_old35866 reviewed. Water6/7000 CyberCommand evolution over any Cyber category or Origin, W-breaker. Entire break-bonus uses existing1271+413+530 with no new runtime: each actual broken shield at attack END gives separately optional use; accepted use mandates choosing other own creature if available, attempt semantics101.3a, public top-until-firstCreature, optional valid deployment, rest shuffle. Stop at unusable evolution, do not skip it or reveal further. QA35866 actual new first-bonus entrant can be chosen by second bonus after first fully resolves. Physical IDs, own/enemy choices, source absence, saved authority and related regressions required.",
+    "focusedRun": "coverage-2560",
+    "relatedRun": "related-2560",
+    "resolvedAttempts": "No runtime changes. S-Trigger fixture originally used helper that prefers skipTrigger; explicit single-trigger target attempt then found next declaration rather than resolved spell. Corrected to complete native declarations/resolution. Evolution fixture used wrong original ID dm01-024 (Chimera GigaVelos), corrected verified AquaHulcus dm01-080. Only failed/new cases rerun.",
+    "implementationScope": "Pure verified card data: reused1271 break counts/independent optional bonus,413 other sacrifice and530 public until-first-creature optional deployment/rest shuffle. 36 distinct focused +16 relevant old regression cases, all passed. Covers actual later bonus sacrificing first entrant, no other own victim, opponent/self/seed/seal exclusion, optional deployment, both valid/invalid evolution stop, no-creature whole library and actual last-card deck loss, blocking and actual shield-trigger source destruction, ability ignoring, encrypted authority. No shared effect runtime changed, old definitions/IDs/images and pending preserved."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-03T22:27:53.271Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm33-010": 4
+    }
+  },
+  "generalRuleVerification": {
+    "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+    "version": "1.54",
+    "sha256": "5e48112937d947d3302603361920c18969c4a276b6d9701a0c41d294804d79b3",
+    "sections": [
+      "101.3a"
+    ],
+    "scope": "Reused attempt-based sacrifice primitive; no whole-engine rule-version compliance claim."
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

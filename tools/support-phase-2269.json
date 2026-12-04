@@ -1,0 +1,582 @@
+{
+  "phase": 2269,
+  "baseline": "0924bd49f191942eb51933b1453b7df8b6216865",
+  "checkedAt": "2026-12-01T05:14:49.661Z",
+  "baseCount": 10975,
+  "target": 11355,
+  "description": "Gaiguren Dragheart and Dragner raid, Fate Phoenix protection, Curry alternative hand-to-extra cost",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/46957/",
+    "https://dm.takaratomy.co.jp/rule/qa/40855/",
+    "https://dm.takaratomy.co.jp/rule/qa/49025/"
+  ],
+  "cards": [
+    {
+      "id": "dm25bd3-012",
+      "name": "伝説事変 ガイグレン",
+      "canonicalId": "dm25bd3-012",
+      "printId": "dm25bd3-012",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25bd3-012",
+      "faces": [
+        {
+          "name": "伝説事変 ガイグレン",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 12,
+          "costText": "12",
+          "abilityText": "{GS} G・ストライク\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーが出た時、火のコスト６以下のドラグハートを１つ、自分の超次元ゾーンから出す。それがウエポンなら、このクリーチャーに装備する。\n龍マナ武装７：このクリーチャーが攻撃する時、自分のマナゾーンに火のドラゴン・クリーチャーが７体以上あれば、ドラグナー・メクレイド10する。",
+          "race": "ガイアール・コマンド・ドラゴン/ヒューマノイド爆/ドラグナー",
+          "powerText": "10000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gStrike": true,
+        "speedAttacker": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "DeployDragheart1361",
+            "options": [
+              {
+                "color": "火",
+                "max": 6
+              }
+            ],
+            "g2269Gaiguren": true
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g267Mana": {
+                "n": 7,
+                "filter": {
+                  "creature": true,
+                  "race": "ドラゴン",
+                  "color": "火"
+                }
+              }
+            },
+            "defs": [
+              {
+                "op": "MagicRaid764",
+                "race": "ドラグナー",
+                "max": 10
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25bd3-012.jpg",
+      "imageSha256": "5ec50a1263529b6d673c52c5cf408827f72e37d65c58d2226df07431822c3624",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25bd3-012-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "cd72e27584c7a3eb75c5efd1c6aa1222bcfcd7fd12a6f1d49dc8a9899ff868c7",
+        "allSearchIds": [
+          "dm25bd3-SP3",
+          "dm25bd3-012",
+          "dmr14-v02",
+          "dmr14-V2SEC1",
+          "dmr14-V2SEC2",
+          "dmart13-005"
+        ],
+        "allExactPrints": [
+          "dm25bd3-012",
+          "dm25bd3-SP3"
+        ],
+        "excluded": [
+          {
+            "id": "dmr14-v02",
+            "name": "暴龍事変 ガイグレン"
+          },
+          {
+            "id": "dmr14-V2SEC1",
+            "name": "暴龍事変 ガイグレン"
+          },
+          {
+            "id": "dmr14-V2SEC2",
+            "name": "暴龍事変 ガイグレン"
+          },
+          {
+            "id": "dmart13-005",
+            "name": "暴龍事変 ガイグレン"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T05:14:49.661Z",
+        "sha256": "fc2e6d74237e240f96fc452b83f5f73e4c3b4c2bbd29680b8a45d55d6df216dd",
+        "facesMatched": true,
+        "imageSha256": "5ec50a1263529b6d673c52c5cf408827f72e37d65c58d2226df07431822c3624"
+      }
+    },
+    {
+      "id": "dm25ex1-028",
+      "name": "運命の決闘",
+      "canonicalId": "dm25ex1-028",
+      "printId": "dm25ex1-028",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex1-028",
+      "faces": [
+        {
+          "name": "運命の決闘",
+          "typeText": "呪文",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "アタック・チャンス：フェニックス（自分のフェニックスが攻撃する時、このカードをコストを支払わずに実行してもよい）\n自分の墓地にある好きな数のクリーチャーを、好きな数のフェニックス・クリーチャーの下に置いてもよい。\n次の自分のターンのはじめまで、自分のフェニックス・クリーチャーがあれば、自分はゲームに負けない。",
+          "race": "ファイアー・バード・ワード",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "FateUnder2269"
+          },
+          {
+            "op": "FateProtect2269"
+          }
+        ],
+        "g417Chance": {
+          "creature": true,
+          "race": "フェニックス"
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex1-028.jpg",
+      "imageSha256": "033dc9e8e449ab5093d772a72d5514e8f19fa851c218c9447b612b4979a04124",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex1-028-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "97ee0e54f1bb8bcac5286413e61b3a3c65d46700ebcaf936a67ca2ab2afe6a00",
+        "allSearchIds": [
+          "dm25ex1-028"
+        ],
+        "allExactPrints": [
+          "dm25ex1-028"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T05:14:49.661Z",
+        "sha256": "f5eb3f817fdf314f2b4c44d1f7844d6195fea2624663043c8d140773e5cb0e13",
+        "facesMatched": true,
+        "imageSha256": "033dc9e8e449ab5093d772a72d5514e8f19fa851c218c9447b612b4979a04124"
+      }
+    },
+    {
+      "id": "dmex18-047",
+      "name": "「カレーパンを食ってやるぜぇ！」",
+      "canonicalId": "dmex18-047",
+      "printId": "dmex18-047",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex18-047",
+      "faces": [
+        {
+          "name": "「カレーパンを食ってやるぜぇ！」",
+          "typeText": "呪文",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "自分のマナゾーンに自然のカードがあれば、コストを支払うかわりに、自然のカードを１枚、自分の手札から超次元ゾーンに置いて、この呪文を唱えてもよい。\nこのターン、自分のクリーチャー１体のパワーを+6000し、「パワード・ブレイカー」を与える。（「パワード・ブレイカー」を持つクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g2269Curry": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "power": 6000,
+            "grant": {
+              "poweredBreaker": true
+            },
+            "spell": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex18-047.jpg",
+      "imageSha256": "51d301beb7c3929244f91d9441baf77f2b57664208e3148b22d708360847c4ce",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex18-047-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "b121d63a1ae050aab9127c907dacd1614b396d880f8959e92ce8d0de845885f6",
+        "allSearchIds": [
+          "dmex18-047",
+          "dm25ex2-080"
+        ],
+        "allExactPrints": [
+          "dmex18-047",
+          "dm25ex2-080"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T05:14:49.661Z",
+        "sha256": "fde2bff175cbb58f900a9f89ba337f73e6ed1a02093e5340a19b1a2c7212021b",
+        "facesMatched": true,
+        "imageSha256": "51d301beb7c3929244f91d9441baf77f2b57664208e3148b22d708360847c4ce"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm25bd3-SP3",
+      "name": "伝説事変 ガイグレン",
+      "canonicalId": "dm25bd3-012",
+      "printId": "dm25bd3-SP3",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25bd3-SP3",
+      "faces": [
+        {
+          "name": "伝説事変 ガイグレン",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 12,
+          "costText": "12",
+          "abilityText": "{GS} G・ストライク\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーが出た時、火のコスト６以下のドラグハートを１つ、自分の超次元ゾーンから出す。それがウエポンなら、このクリーチャーに装備する。\n龍マナ武装７：このクリーチャーが攻撃する時、自分のマナゾーンに火のドラゴン・クリーチャーが７体以上あれば、ドラグナー・メクレイド10する。",
+          "race": "ガイアール・コマンド・ドラゴン/ヒューマノイド爆/ドラグナー",
+          "powerText": "10000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gStrike": true,
+        "speedAttacker": true,
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "DeployDragheart1361",
+            "options": [
+              {
+                "color": "火",
+                "max": 6
+              }
+            ],
+            "g2269Gaiguren": true
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g267Mana": {
+                "n": 7,
+                "filter": {
+                  "creature": true,
+                  "race": "ドラゴン",
+                  "color": "火"
+                }
+              }
+            },
+            "defs": [
+              {
+                "op": "MagicRaid764",
+                "race": "ドラグナー",
+                "max": 10
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25bd3-SP3.jpg",
+      "imageSha256": "885d5ca505261619db7e77eabe49dc14a1d4f0b9c9a8c6ab75942c66b2bca4a1",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25bd3-SP3-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "cd72e27584c7a3eb75c5efd1c6aa1222bcfcd7fd12a6f1d49dc8a9899ff868c7",
+        "allSearchIds": [
+          "dm25bd3-SP3",
+          "dm25bd3-012",
+          "dmr14-v02",
+          "dmr14-V2SEC1",
+          "dmr14-V2SEC2",
+          "dmart13-005"
+        ],
+        "allExactPrints": [
+          "dm25bd3-012",
+          "dm25bd3-SP3"
+        ],
+        "excluded": [
+          {
+            "id": "dmr14-v02",
+            "name": "暴龍事変 ガイグレン"
+          },
+          {
+            "id": "dmr14-V2SEC1",
+            "name": "暴龍事変 ガイグレン"
+          },
+          {
+            "id": "dmr14-V2SEC2",
+            "name": "暴龍事変 ガイグレン"
+          },
+          {
+            "id": "dmart13-005",
+            "name": "暴龍事変 ガイグレン"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T05:14:49.661Z",
+        "sha256": "b00c864c6bb299b8e3bd5c0c240986e7fed9f407771276beb09428b2121379a9",
+        "facesMatched": true,
+        "imageSha256": "885d5ca505261619db7e77eabe49dc14a1d4f0b9c9a8c6ab75942c66b2bca4a1"
+      }
+    },
+    {
+      "id": "dm25ex2-080",
+      "name": "「カレーパンを食ってやるぜぇ！」",
+      "canonicalId": "dmex18-047",
+      "printId": "dm25ex2-080",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-080",
+      "faces": [
+        {
+          "name": "「カレーパンを食ってやるぜぇ！」",
+          "typeText": "呪文",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "自分のマナゾーンに自然文明があれば、コストを支払うかわりに自然のカードを１枚自分の手札から超次元ゾーンに置いて、この呪文を唱えてもよい。\nこのターン、自分のクリーチャー１体のパワーを+6000し、「パワード・ブレイカー」を与える。（「パワード・ブレイカー」を持つクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g2269Curry": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "power": 6000,
+            "grant": {
+              "poweredBreaker": true
+            },
+            "spell": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex2-080.jpg",
+      "imageSha256": "685c57bcf076ad897d646f4c645d7c726bde93e234d69b8f2e0eca66f87dce90",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex2-080-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "b121d63a1ae050aab9127c907dacd1614b396d880f8959e92ce8d0de845885f6",
+        "allSearchIds": [
+          "dmex18-047",
+          "dm25ex2-080"
+        ],
+        "allExactPrints": [
+          "dmex18-047",
+          "dm25ex2-080"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-01T05:14:49.661Z",
+        "sha256": "0f368ca30c09df30652ca27da44218066cf1f01a7de9dbe278b4e6e5f741a2f3",
+        "facesMatched": true,
+        "imageSha256": "685c57bcf076ad897d646f4c645d7c726bde93e234d69b8f2e0eca66f87dce90"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/46957/",
+      "sha256": "1a5b951363cc88f00f09da65d5e395ae25381bb5ced4b7dfbc171ca25e183a91",
+      "checkedAt": "2026-12-01T05:14:49.661Z",
+      "reproduced": true,
+      "tests": "tests/standard2269-effects.test.mjs",
+      "ruling": "よくある質問 Q自分のフェニックス・クリーチャーが１体バトルゾーンにいる状況で、自分は《運命の決闘》を唱えました。 その後、次の自分のターンのはじめまでに、このフェニックス・クリーチャーがバトルゾーンから離れて自分のフェニックス・クリーチャーが１体もいなくなった場合、「自分はゲームに負けない」効果はどうなりますか？ また、一度フェニックスが１体もいなくなった後、再び自分のフェニックス・クリーチャーがバトルゾーンに出た場合はどうなりますか？ 参照：《超愛銀河クエーサー・ラブエクスパンジョン》 Aフェニックス・クリーチャーが１体もいない状況になった場合、「自分はゲームに負けない」効果も発揮しなくなります。 その後、再び自分のフェニックス・クリーチャーがバトルゾーンにいる状況になった場合、再度「自分はゲームに負けない」効果が発揮します。 この呪文を唱えた際、次の自分のターンのはじめまで継続する「自分のフェニックス・クリーチャーがあれば、自分はゲームに負けない」という効果が生成されます。 この呪文を唱えた時点でフェニックス・クリーチャーがいるかどうかは関係なく、次の自分のターンのはじめまで、常に自分のフェニックス・クリーチャーがいる場合のみ自分がゲームに負けなくなります。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40855/",
+      "sha256": "a22463606f41cfeb41ea88fdc97c223a14eb8b76bd74307dd5b0bddc33e265d4",
+      "checkedAt": "2026-12-01T05:14:49.661Z",
+      "reproduced": true,
+      "tests": "tests/standard2269-effects.test.mjs",
+      "ruling": "よくある質問 Q相手の《偽Re:の王 ナンバーナイン》がいる状況で、自分は《「カレーパンを食ってやるぜぇ！」》の代替コストを支払って、自然のカードを超次元ゾーンに置けますか？ Aいいえ、置けません。呪文を唱えられない状況ではカードの使用宣言ができませんので、超次元ゾーンに置くこともできません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49025/",
+      "sha256": "18a4ca84bd0d64c19e160a7d1020eaa427706867a2020bed978d19ff849e148a",
+      "checkedAt": "2026-12-01T05:23:16.463Z",
+      "reproduced": true,
+      "tests": "tests/standard2269-effects.test.mjs",
+      "ruling": "よくある質問 Q《∞龍 ゲンムエンペラー》がいる状況で、自分は《「カレーパンを食ってやるぜぇ！」》の代替コストを支払って、自然のカードを超次元ゾーンに置けますか？ Aいいえ、置けません。 効果が無視されているため、代替コストも使えません。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmr16g-s01",
+      "name": "罪英雄 クロノパギャラ",
+      "reason": "Replacement must reserve five existing grave physical cards before any simultaneous creature deaths QA37213; no sequential grave-count shortcut."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "Chronopagyara grave-five leave replacement",
+      "Wood2 nonhand mana replacement",
+      "Imen library color snapshots"
+    ],
+    "rulingScope": "Full12-mana Gaiguren SA/W2/GS and mandatory FireDragheart<=6 deployment plus seven FireDragon mana conditional private DragnerRaid10; Fate AttackChancePhoenix, simultaneous grave creature placement under chosen Phoenix hosts and dynamic conditional loss-only prevention until own start; Curry paid3 and Nature-hand-to-extra alternative including final mana-payment replacement unaffected by spell-cost increases and nonhand legal casting, +6000 and powered breaker until end. Five official print images reviewed.",
+    "resolvedAttempts": "Initial fixtures corrected: Glenaera free entry ramps a new tapped mana, not actual paid mana; complete Fate assignment auto-commits when all grave creatures selected; noNatureMana also blocks normal Nature3 cast; replaced placeholder grave cast with real AbisjS once-per-turn grave permission. Initial Curry code wrongly retained a civilization mana requirement and cost-tax/minimum handling; corrected to replace entire final mana payment, preserving normal pay choice and disabling alternative under ignored spell effect QA49025. Later focused run covers all fixes. GStrike test must explicitly use and select its target; AI correctly declined to stop only an already tapped attacker. Nonmana Curry replacement is applied to the entire already calculated mana payment; previous intermediate cost0/civilization and tax approximation was removed, using native free-cast path only after actual hand-card cost payment. QA49025 supplemental official evidence added and normal paid3 remains legal under Genmu.",
+    "primaryRuleEvidence": {
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+      "rules": [
+        "601.1a",
+        "601.1b",
+        "601.1d",
+        "601.1e",
+        "601.1f"
+      ],
+      "scope": "Determine mana-cost changes before paying. Curry replaces that payment with moving a different Nature hand card; do not add a separate mana tax after replacement."
+    }
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-01T05:14:49.661Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm25bd3-012": 4,
+      "dm25ex1-028": 4,
+      "dmex18-047": 4,
+      "dm25bd3-SP3": 4,
+      "dm25ex2-080": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "cards": [
+        "dm27-027",
+        "dm27-009",
+        "dm27-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42632/",
+      "reason": "Literal QA42632 remains unverified: the required Blue Poseidon/Shine Valkyrie are next candidates, and Yomi/Izumo Plan additionally requires complete Central G Link to reproduce its own QA43473. All three newly registered God abilities and their physical left/right link, unlink, attack and death behavior are covered by dedicated tests. No substitute scenario is marked as the literal QA."
+    },
+    {
+      "cards": [
+        "dmrp04s-050"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=59",
+      "reason": "Current rule 603.5d needs audit against legacy YATTARE TWOwatchers simultaneousSELFandALLYbottom triggersEACHphysicalevent. That prior test expects each leaving watcher to see every simultaneous departure; current source-leaves rule limits a leaving watcher to itself. Not rerun or marked resolved. New Shumanumage same case is tested with both leaving and surviving sources."
+    },
+    {
+      "cards": [
+        "dmex18-049",
+        "dmex08-163"
+      ],
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=63",
+      "reason": "Ordinary figures and payment-time optional overrides are verified, including native Safari analogy39746. Exact interaction between simultaneous static mana-one field and conditional static mana-two Fairy is not established by a card-specific official ruling; pre-existing mana-two precedence remains unchanged and requires separate verification."
+    },
+    {
+      "cards": [
+        "dmr09-040",
+        "dmr09-041"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Ordinary pair linking, independent enter-and-link events and both physical root orders are verified. Literal Project God plus two G Izumos and simultaneous central unlink/relink QA43749/43751 await complete real Central G Link cards. No substitute is marked as the literal central-link scenario."
+    },
+    {
+      "cards": [
+        "dm23ex1-049"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Full printed Frill CIP and native right link are verified. Literal simultaneous central links across Milk, Izumo, Black Curtain and Cotton requires those currently unsupported cards; not reproduced by a fabricated unit."
+    },
+    {
+      "cards": [
+        "dm23ex1-048"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43754/",
+      "reason": "Full Cotton reveal, blocker, no-unlinked-attack and physical pair links verified. Literal Kiki Sea Phantom entering with Cotton/Izumo requires real Central G Link currently unimplemented; not replaced with a fabricated test."
+    },
+    {
+      "cards": [
+        "dmr11-003"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43749/",
+      "reason": "Full Electraglide enemy spell and ordinary link mill abilities verified. Literal Project God deploying two G Izumos requires complete Central G Link with actual Izumo; the two sequential central re-links remain pending."
+    },
+    {
+      "cards": [
+        "dm23ex1-031"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43752/",
+      "reason": "Printed S trigger, physical left links and linked-only God shield grants to creatures/tamaseeds/spells verified. Literal multi-source central unlink and simultaneous link reconfiguration requires Izumo/Black Curtain currently unimplemented."
+    },
+    {
+      "cards": [
+        "dm26ex2-053"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49602/",
+      "reason": "Full Delete opponent-entry and right G Link verified, including two physical roots and GR treated paid. Literal evolution of Rising NEX on Endless/Delete pair awaits currently unsupported Endless; the physical two-card God layout is tested but is not claimed as that literal scenario."
+    },
+    {
+      "cards": [
+        "dm26ex2-081"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49094/",
+      "reason": "Full speed attacker, optional linked entry battle and native physical left G Link verified. Literal Endless moving RRR/M Romanov under the Heavy/Metal pair requires both unimplemented Endless and RRR; no analogous pair is counted as the literal ruling."
+    },
+    {
+      "cards": [
+        "dm26ex2-077"
+      ],
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49097/",
+      "reason": "Full G Strike, exact optional self mill2 and right G Link with physical half departure verified. Literal three-card RRR/M/C unit under All Delete awaits real RRR/central-link implementation; no fabricated central card used."
+    },
+    {
+      "phase": 2253,
+      "id": "dmr09-002",
+      "name": "聖霊左神ジャスティス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43486/",
+      "reason": "公式裁定の機械神類ヨミによる攻撃中の中央Gリンクとパワード・ブレイカー選択は、未対応ヨミの実装が必要。通常の左右Gリンク両根・追加ブレイク・出た時全文は固有テストで検証済み。裁定の厳密な再現は未完。",
+      "tests": "tests/standard2253-effects.test.mjs"
+    }
+  ],
+  "incompleteVerification": []
+}

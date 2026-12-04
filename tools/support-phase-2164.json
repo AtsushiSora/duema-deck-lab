@@ -1,0 +1,365 @@
+{
+  "phase": 2164,
+  "baseline": "9b4b52fd817aa1cf812ba6a04d607c6792c04c8f",
+  "checkedAt": "2026-11-30T12:21:27.900Z",
+  "baseCount": 10675,
+  "target": 10855,
+  "description": "Grand March Spark guardian-only player attack freedom and Kanzen Fumei turn skipping",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/42658/"
+  ],
+  "cards": [
+    {
+      "id": "dmx11-066",
+      "name": "大行進・スパーク",
+      "canonicalId": "dmx11-066",
+      "printId": "dmx11-066",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx11-066",
+      "faces": [
+        {
+          "name": "大行進・スパーク",
+          "typeText": "呪文",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "S・トリガー(この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい)\nバトルゾーンにある相手のクリーチャーをすべてタップする。\nこのターン、自分のガーディアンが相手プレイヤーを攻撃することができない効果はすべて無効になる。(ただし、召喚酔いは無効にならない。また、この効果でクリーチャーを攻撃することはできない)",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "TapAll"
+          },
+          {
+            "op": "GroupGrant364",
+            "owner": "self",
+            "filter": {
+              "creature": true,
+              "race": "ガーディアン"
+            },
+            "grant": {
+              "g1739AttackFreedom": "player"
+            },
+            "g1106ExternalUntilEnd": true,
+            "spell": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx11-066.jpg",
+      "imageSha256": "84500b43e36cb61a62f299a94c19bcb7f46b8c1018a556439fbdcae1317f38b8",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx11-066-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "3727a955fc0e5a3038c91bac413312e4bc97ba7d973ead74bde611e2c2770ff6",
+        "allSearchIds": [
+          "dmx11-066"
+        ],
+        "allExactPrints": [
+          "dmx11-066"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T12:21:27.900Z",
+        "sha256": "d48db1e3b230f0c441d10d51b2bdd5791ac98530d6bc0f1934f13035dd04cae7",
+        "facesMatched": true,
+        "imageSha256": "84500b43e36cb61a62f299a94c19bcb7f46b8c1018a556439fbdcae1317f38b8"
+      }
+    },
+    {
+      "id": "dmr19-s04",
+      "name": "完全不明",
+      "canonicalId": "dmr19-s04",
+      "printId": "dmr19-s04",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr19-s04",
+      "faces": [
+        {
+          "name": "完全不明",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 11,
+          "costText": "11",
+          "abilityText": "T・ブレイカー\n相手のターン中、相手がマナゾーンにカードを置いた時またはカードを使った時、相手はターンの残りをとばす。\n相手のクリーチャーが攻撃する時、その攻撃の後、相手はターンの残りをとばす。",
+          "race": "???",
+          "powerText": "16000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "g2164OpponentUseEnd": true,
+        "g1653ManaWatch": "fumei2164",
+        "g252AttackWatch": {
+          "who": "opponent",
+          "filter": {
+            "creature": true
+          },
+          "defs": [
+            {
+              "op": "AfterAttack542",
+              "defs": [
+                {
+                  "op": "Custom",
+                  "name": "endTurn"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr19-s04.jpg",
+      "imageSha256": "16f3bd2727630844e0e40a55c636bd9c1192991860764addaa47844a701f7ccf",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr19-s04-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "88f30159d8a49eeb9d97848b11ef2217408e08c1664d562c5ea3c7006b13948a",
+        "allSearchIds": [
+          "dm24rp4-SP1",
+          "dmr19-s04",
+          "dmex09-s01"
+        ],
+        "allExactPrints": [
+          "dmr19-s04",
+          "dm24rp4-SP1",
+          "dmex09-s01"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T12:21:27.900Z",
+        "sha256": "edd3e9869db992cb64058dad806eca60d896470e6a41b752a6320991b47b7cd2",
+        "facesMatched": true,
+        "imageSha256": "16f3bd2727630844e0e40a55c636bd9c1192991860764addaa47844a701f7ccf"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm24rp4-SP1",
+      "name": "完全不明",
+      "canonicalId": "dmr19-s04",
+      "printId": "dm24rp4-SP1",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp4-SP1",
+      "faces": [
+        {
+          "name": "完全不明",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 11,
+          "costText": "11",
+          "abilityText": "T・ブレイカー\n相手のターン中に、相手がマナゾーンにカードを置いた時またはカードを使った時、ターンの残りをとばす。\n相手のクリーチャーが攻撃する時、その攻撃の後、ターンの残りをとばす。",
+          "race": "???",
+          "powerText": "16000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "g2164OpponentUseEnd": true,
+        "g1653ManaWatch": "fumei2164",
+        "g252AttackWatch": {
+          "who": "opponent",
+          "filter": {
+            "creature": true
+          },
+          "defs": [
+            {
+              "op": "AfterAttack542",
+              "defs": [
+                {
+                  "op": "Custom",
+                  "name": "endTurn"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24rp4-SP1.jpg",
+      "imageSha256": "1756d42ec1cd6aa2cbcb0397a8b88870ffa0b23eb2e32028d24eb9d926a794ce",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24rp4-SP1-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "88f30159d8a49eeb9d97848b11ef2217408e08c1664d562c5ea3c7006b13948a",
+        "allSearchIds": [
+          "dm24rp4-SP1",
+          "dmr19-s04",
+          "dmex09-s01"
+        ],
+        "allExactPrints": [
+          "dmr19-s04",
+          "dm24rp4-SP1",
+          "dmex09-s01"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T12:21:27.900Z",
+        "sha256": "67c7817cb232d8e90144551f8c79c53f34dd554001d14a04bc35a3c5f5820e10",
+        "facesMatched": true,
+        "imageSha256": "1756d42ec1cd6aa2cbcb0397a8b88870ffa0b23eb2e32028d24eb9d926a794ce"
+      }
+    },
+    {
+      "id": "dmex09-s01",
+      "name": "完全不明",
+      "canonicalId": "dmr19-s04",
+      "printId": "dmex09-s01",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex09-s01",
+      "faces": [
+        {
+          "name": "完全不明",
+          "typeText": "クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 11,
+          "costText": "11",
+          "abilityText": "T・ブレイカー\n相手のターン中、相手がマナゾーンにカードを置いた時またはカードを使った時、相手はターンの残りをとばす。\n相手のクリーチャーが攻撃する時、その攻撃の後、相手はターンの残りをとばす。",
+          "race": "???",
+          "powerText": "16000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "g2164OpponentUseEnd": true,
+        "g1653ManaWatch": "fumei2164",
+        "g252AttackWatch": {
+          "who": "opponent",
+          "filter": {
+            "creature": true
+          },
+          "defs": [
+            {
+              "op": "AfterAttack542",
+              "defs": [
+                {
+                  "op": "Custom",
+                  "name": "endTurn"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex09-s01.jpg",
+      "imageSha256": "c9b02973e9168120b10badeaf8595fbaebd3d51d4023671d595604d02a5549ed",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex09-s01-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "88f30159d8a49eeb9d97848b11ef2217408e08c1664d562c5ea3c7006b13948a",
+        "allSearchIds": [
+          "dm24rp4-SP1",
+          "dmr19-s04",
+          "dmex09-s01"
+        ],
+        "allExactPrints": [
+          "dmr19-s04",
+          "dm24rp4-SP1",
+          "dmex09-s01"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T12:21:27.900Z",
+        "sha256": "5508f0867687de70a1d39fa1458322352a2149ccf1abd723c71b8c4b97731d6b",
+        "facesMatched": true,
+        "imageSha256": "c9b02973e9168120b10badeaf8595fbaebd3d51d4023671d595604d02a5549ed"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42658/",
+      "sha256": "46e95a93a25b1841ec4b6697510f85e9f8e349c10a99b7622cb7ce0046f217a3",
+      "checkedAt": "2026-11-30T12:21:27.900Z",
+      "reproduced": true,
+      "tests": "tests/standard2164-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の《闇鎧亜グランド・アルカディアス》の「攻撃する時」の能力で、相手の《完全不明》を選びました。その攻撃の後、自分はターンの残りを飛ばしますか？ Aはい、ターンの残りを飛ばします。攻撃した時点ですでに《完全不明》の能力はトリガーして、効果が待機しています。能力を無視したとしても、待機中の効果は無視されません。 （総合ルール 603.2） ",
+      "result": "Literal native Grand Arcadias attack mutes Kanzen Fumei after declaration; after attack completes3 shield breaks, queued skip still ends opponent turn. Both seats encrypted restoration. Native own-turn charge/use paths, spell+mana duplicate trigger skip only once, Aura attachment, gear, seed, D2 and opposing ST on source own turn tested."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmex18-049",
+      "reason": "Fixed multicolor mana number1 must reconcile printed no-number Forbidden Cores QA40853 and timestamp interactions with existing fixed mana2/zero effects; defer rather than assume priority."
+    },
+    {
+      "id": "dmrp04s-008",
+      "reason": "Three-zone alternative summon needs full material selection, bottom ordering, replacements and manual-payment validation; deferred."
+    },
+    {
+      "id": "dmrp05-087",
+      "reason": "Official research completed, ID already fully supported; spelling whitespace differences do not make a new type; not added/count unchanged."
+    },
+    {
+      "id": "dmrp07-005",
+      "reason": "Official research completed, ID already fully supported; spelling whitespace differences do not make a new type; not added/count unchanged."
+    },
+    {
+      "id": "dmrp08-082",
+      "reason": "Official research completed, ID already fully supported; spelling whitespace differences do not make a new type; not added/count unchanged."
+    },
+    {
+      "id": "dmrp08-055",
+      "reason": "Official research completed, ID already fully supported; spelling whitespace differences do not make a new type; not added/count unchanged."
+    },
+    {
+      "id": "dmex07-008",
+      "reason": "Official research completed, ID already fully supported; spelling whitespace differences do not make a new type; not added/count unchanged."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm08-s05",
+      "dm25rp3-015",
+      "dm13-034"
+    ],
+    "rulingScope": "Full Guardian-only player attack permission ignores attack prohibition but not summoning sickness and does not enable creature attacks; expires with current creatures. Kanzen Fumei observes all actual card execution types once, own-turn-only opposing mana placement, enemy attack schedules skip AFTER attack and queued effect survives actual Grand Arcadias mute QA42658.",
+    "resolvedAttempts": "Fixtures corrected nonGuardian helper and actual required Angel Command evolution base; no source implementation relaxed. Previously researched five Twins were found by exact registered IDs and excluded from new count."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T12:21:27.900Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmx11-066": 4,
+      "dmr19-s04": 4,
+      "dm24rp4-SP1": 4,
+      "dmex09-s01": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

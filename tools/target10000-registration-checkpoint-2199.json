@@ -1,0 +1,204 @@
+{
+  "phase": 2199,
+  "checkedAt": "2026-11-30T17:31:50.601Z",
+  "baseline": "a962ce2bc42392182852ddafe2c4a206a082beee",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10797,
+  "currentNames": 10800,
+  "remainingNames": 55,
+  "added": [
+    {
+      "id": "dmr11-008",
+      "name": "天空美麗 ミケラ・ジェンヌ"
+    },
+    {
+      "id": "dmx23-043",
+      "name": "禁断の影 ードキンダム・ソウルー"
+    },
+    {
+      "id": "dmr19-017",
+      "name": "S級不死 デッドダラー"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2199,
+    "baseline": "a962ce2bc42392182852ddafe2c4a206a082beee",
+    "originalDefinitionsUnchanged": 10797,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10800,
+    "uniqueIds": 10800,
+    "added": 3,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10797,
+    "existingImageReferenceRowsUnchanged": 14132,
+    "officialPrintsReviewed": 3,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2199": {
+      "name": "official-2199",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2199.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.68,
+      "log": "tmp/duema-target-10000/official-2199.log",
+      "passed": 0,
+      "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+    },
+    "focused-2199-all": {
+      "name": "focused-2199-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2199-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.568,
+      "log": "tmp/duema-target-10000/focused-2199-all.log",
+      "passed": 21,
+      "logSha256": "770d41342b38d99c8b4658533a42d5c52b8bc18c6d300418f0f9ea5fbf6fe58c"
+    },
+    "related-2199": {
+      "name": "related-2199",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "--test-name-pattern=^(Wisdom seals|Katsuking Exile|MUSOU STgrant|TENMA paidFIVE)",
+        "tests/standard631-effects.test.mjs",
+        "tests/standard2150-effects.test.mjs",
+        "tests/standard2056-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.16,
+      "log": "tmp/duema-target-10000/related-2199.log",
+      "passed": 11,
+      "logSha256": "ea833c5adfe6ba1805ef07d8017161507ca35d5cc4bc2f9c5f3fb9d8a96bea19"
+    },
+    "check-2199": {
+      "name": "check-2199",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 20.654,
+      "log": "tmp/duema-target-10000/check-2199.log",
+      "passed": 0,
+      "logSha256": "54c6a0a64e4acfa3cbeb7c7bcede4bc8f1f6f7a14596db0cdbf2a42cefff6b80"
+    },
+    "audit-2199": {
+      "name": "audit-2199",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.404,
+      "log": "tmp/duema-target-10000/audit-2199.log",
+      "passed": 0,
+      "logSha256": "bd5cbcb637f3acc9c71d17304f6240a59f5397463e0d433386faf161633c88a9"
+    },
+    "invariants-2199": {
+      "name": "invariants-2199",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2199"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.283,
+      "log": "tmp/duema-target-10000/invariants-2199.log",
+      "passed": 0,
+      "logSha256": "a71a85abd0b62700d7de92bedcfdbbc6c9282eda870547eb820b1efb367307b7"
+    }
+  },
+  "totalTestsPassed": 32,
+  "manifest": "tools/support-phase-2199.json",
+  "supported": 10800,
+  "pending": 1049,
+  "engineVersion": "0.602.723",
+  "held": [
+    {
+      "id": "dm28-s09",
+      "reason": "Official QA35666 requires 0–3 Mana evolution sources and dynamic sum of all cards under body. Current generic multi-base evolution requires >=1 or fixed count; hold for complete zero-source and power support."
+    },
+    {
+      "id": "dmrp04m-017",
+      "reason": "QA41316 requires current attack as well as future player attacks destroyed after attack through next own start. Need exact attack-target and after-attack-window treatment, not partial static watcher."
+    }
+  ],
+  "nextCandidates": [
+    "dmr21-s07",
+    "dm29-019",
+    "dmrp05-017"
+  ],
+  "verificationScope": "Mikera native6 Exile namespace exclusion and mandatory shield whole stack to hand with ST interruption then facedown new shield; ForbiddenSoul native4 entry3 own seals, attack target2 enemy seals, Command removes only one per entry, ignores/unseals native; DeadDollar native7 DarkEvo and unpaid hand/grave DarkCommand invasion, enemy native top mill then mandatory recover ALL own grave cards matching chosen cost; explicit per-Twinpact face cost choice rule201.2b, no recovery if actual deck empty/shuffled. AES pending choices and physical IDs.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2199-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2199-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.263,
+      "log": "tmp/duema-target-10000/focused-2199-all-previous-1796059732579747000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2199-all.log",
+      "reason": "Corrected fixture Command race, AquaVehicle printed cost2, and summon sickness after unsealing. Implemented explicit per-Twin cost choice rather than incorrectly unioning both costs. All21 focused pass."
+    },
+    {
+      "name": "focused-2199-all",
+      "command": [
+        "node",
+        "--test",
+        "--test-isolation=none",
+        "tests/standard2199-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.21,
+      "log": "tmp/duema-target-10000/focused-2199-all-previous-1796059798216136000.log",
+      "originalLog": "tmp/duema-target-10000/focused-2199-all.log",
+      "reason": "Corrected fixture Command race, AquaVehicle printed cost2, and summon sickness after unsealing. Implemented explicit per-Twin cost choice rather than incorrectly unioning both costs. All21 focused pass."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+  "verifiedCodeCommit": "cd1265c6ae90242c1a37285d17db745c7c00294e"
+}

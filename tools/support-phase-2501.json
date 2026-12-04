@@ -1,0 +1,798 @@
+{
+  "phase": 2501,
+  "baseline": "b5bb2617ca2853dcc57b3c39a6d81463ce186222",
+  "checkedAt": "2026-12-03T06:45:06.471Z",
+  "baseCount": 11495,
+  "target": 11849,
+  "description": "Reppi physical four-mana tap activation and GENJI end awakening, blocker sweep and mandatory Fire Bird mill-stay using shared native replacement.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36252/"
+  ],
+  "cards": [
+    {
+      "id": "dm39-030",
+      "name": "レッピ SP アイニー",
+      "canonicalId": "dm39-030",
+      "printId": "dm39-030",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-030",
+      "faces": [
+        {
+          "name": "レッピ SP アイニー",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "このクリーチャーで攻撃するかわりに、このクリーチャーと自分のマナゾーンのタップされていないカードを４枚タップして次の能力を使ってもよい。\nバトルゾーンに自分の、名前に《GENJI・XX》とあるサイキック・クリーチャーがなければ、《時空の剣士GENJI・XX》を１体、自分の超次元ゾーンからバトルゾーンに出す。\nこのクリーチャーが破壊される時、墓地に置くかわりに自分の山札の一番上に置いてもよい。",
+          "race": "ファイアー・バード",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g736AttackInstead": true,
+        "g804ManaTapCost": 4,
+        "g439Tap": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g2501NoGenji": true
+            },
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "extra",
+                "n": 1,
+                "deploy": true,
+                "filter": {
+                  "creature": true,
+                  "g201ExactName": "時空の剣士GENJI・XX"
+                }
+              }
+            ]
+          }
+        ],
+        "g846DestroyToTop": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-030.jpg",
+      "imageSha256": "d155e61a2eade8dded9b98f3b24d82a4972b6c0643b91cf03e20be0a0a129379",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm39-030-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "c9ac85301cc0711352ff38d3ae725154862a53d190a895b177e9872547058a70",
+        "allSearchIds": [
+          "dmrp02-049",
+          "promoy20-039",
+          "dm23rp1-TF4",
+          "dm23rp1-T4",
+          "dm39-016",
+          "dm25ex3-040",
+          "dm25rp3-037",
+          "dmx14-028",
+          "dmx16-042",
+          "dm23bd4-055",
+          "dmx23-012",
+          "dmx09-048",
+          "dm38-055",
+          "dmx06-019",
+          "dm39-021",
+          "dm39-021VC",
+          "dm39-040",
+          "dm39-040VC",
+          "dmc65-003",
+          "dmx12b-018",
+          "dm38-048",
+          "dm38-048VC",
+          "dm36-097",
+          "dm37-047",
+          "dm39-053",
+          "dm39-045",
+          "dm39-045VC",
+          "dmx09-034",
+          "dm39-031",
+          "dm24rp4-070",
+          "promoy22-024",
+          "dm23ex1-078",
+          "dm39-050",
+          "dm39-050VC",
+          "dm39-030",
+          "dm39-030VC",
+          "dmx02-034",
+          "dmc67-018",
+          "dmc65-004",
+          "dmrp02-009",
+          "dmex07-007",
+          "promoy9-056",
+          "dm38-027",
+          "dm38-027VC",
+          "dm37-032",
+          "dm37-032VC",
+          "dmc67-010"
+        ],
+        "allExactPrints": [
+          "dm39-030",
+          "dm39-030VC"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp02-049",
+            "name": "“SPK”のコンセント"
+          },
+          {
+            "id": "promoy20-039",
+            "name": "20thSP じーさん"
+          },
+          {
+            "id": "dm23rp1-TF4",
+            "name": "20thSP じーさん"
+          },
+          {
+            "id": "dm23rp1-T4",
+            "name": "20thSP じーさん"
+          },
+          {
+            "id": "dm39-016",
+            "name": "G・アイニー"
+          },
+          {
+            "id": "dm25ex3-040",
+            "name": "NEW ECHO WHISPER"
+          },
+          {
+            "id": "dm25rp3-037",
+            "name": "NEW ECHO WHISPER"
+          },
+          {
+            "id": "dmx14-028",
+            "name": "エコ・アイニー"
+          },
+          {
+            "id": "dmx16-042",
+            "name": "エコ・アイニー"
+          },
+          {
+            "id": "dm23bd4-055",
+            "name": "エコ・アイニー"
+          },
+          {
+            "id": "dmx23-012",
+            "name": "エコ・アイニー"
+          },
+          {
+            "id": "dmx09-048",
+            "name": "エコ・アイニー"
+          },
+          {
+            "id": "dm38-055",
+            "name": "エコ・アイニー"
+          },
+          {
+            "id": "dmx06-019",
+            "name": "エコ・アイニー"
+          },
+          {
+            "id": "dm39-021",
+            "name": "クルトSP"
+          },
+          {
+            "id": "dm39-021VC",
+            "name": "クルトSP"
+          },
+          {
+            "id": "dm39-040",
+            "name": "ケロディSP"
+          },
+          {
+            "id": "dm39-040VC",
+            "name": "ケロディSP"
+          },
+          {
+            "id": "dmc65-003",
+            "name": "ショーブ・アイニー"
+          },
+          {
+            "id": "dmx12b-018",
+            "name": "ショーブ・アイニー"
+          },
+          {
+            "id": "dm38-048",
+            "name": "チェン・アイニー XX"
+          },
+          {
+            "id": "dm38-048VC",
+            "name": "チェン・アイニー XX"
+          },
+          {
+            "id": "dm36-097",
+            "name": "チャイ・アイニー"
+          },
+          {
+            "id": "dm37-047",
+            "name": "ピッチュ・アイニー"
+          },
+          {
+            "id": "dm39-053",
+            "name": "ベア子姫SP"
+          },
+          {
+            "id": "dm39-045",
+            "name": "ヤミノ・ストライクSP"
+          },
+          {
+            "id": "dm39-045VC",
+            "name": "ヤミノ・ストライクSP"
+          },
+          {
+            "id": "dmx09-034",
+            "name": "ライラ・アイニー"
+          },
+          {
+            "id": "dm39-031",
+            "name": "ライラ・アイニー"
+          },
+          {
+            "id": "dm24rp4-070",
+            "name": "ライラ・理・アイニー"
+          },
+          {
+            "id": "promoy22-024",
+            "name": "レクタ・アイニー"
+          },
+          {
+            "id": "dm23ex1-078",
+            "name": "レクタ・アイニー"
+          },
+          {
+            "id": "dm39-050",
+            "name": "レクタ・アイニー"
+          },
+          {
+            "id": "dm39-050VC",
+            "name": "レクタ・アイニー"
+          },
+          {
+            "id": "dmx02-034",
+            "name": "レッピ・アイニー"
+          },
+          {
+            "id": "dmc67-018",
+            "name": "レッピ・アイニー"
+          },
+          {
+            "id": "dmc65-004",
+            "name": "レッピ・アイニー"
+          },
+          {
+            "id": "dmrp02-009",
+            "name": "ロック“SPK”スピーカー"
+          },
+          {
+            "id": "dmex07-007",
+            "name": "ロック“SPK”スピーカー"
+          },
+          {
+            "id": "promoy9-056",
+            "name": "凰翔竜機 G・クロス・アイニー"
+          },
+          {
+            "id": "dm38-027",
+            "name": "火之鳥カイザー・アイニー"
+          },
+          {
+            "id": "dm38-027VC",
+            "name": "火之鳥カイザー・アイニー"
+          },
+          {
+            "id": "dm37-032",
+            "name": "爆翔イーグル・アイニー"
+          },
+          {
+            "id": "dm37-032VC",
+            "name": "爆翔イーグル・アイニー"
+          },
+          {
+            "id": "dmc67-010",
+            "name": "爆翔イーグル・アイニー"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T06:45:06.471Z",
+        "sha256": "bcb120426b0f442572ea78586c6914af9314749f1a7ccec97709761bcd4c43b6",
+        "facesMatched": true,
+        "imageSha256": "d155e61a2eade8dded9b98f3b24d82a4972b6c0643b91cf03e20be0a0a129379"
+      }
+    },
+    {
+      "id": "dm39-004",
+      "name": "時空の剣士GENJI・XX",
+      "canonicalId": "dm39-004",
+      "printId": "dm39-004",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-004",
+      "faces": [
+        {
+          "name": "時空の剣士GENJI・XX",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "覚醒 - 自分のターンの終わりに、バトルゾーンにある自分のクリーチャーがすべてタップされている場合、このクリーチャーをコストの大きいほうに裏返す。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする) (ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す)",
+          "race": "アーマード・ドラゴン/フレイム・コマンド/サムライ",
+          "powerText": "7000",
+          "missingFields": []
+        },
+        {
+          "name": "剣豪の覚醒者クリムゾンGENJI・XX",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 14,
+          "costText": "14",
+          "abilityText": "このクリーチャーが攻撃する時、「ブロッカー」を持つ相手のクリーチャーをすべて破壊する。\nW・ブレイカー\nこのクリーチャーがバトルゾーンを離れる時、自分の山札の上から１枚目を墓地に置く。そのカードがファイアー・バードであれば、このクリーチャーはバトルゾーンを離れるかわりにとどまり、コスト７以下の火のサイキック・クリーチャーを１体、自分の超次元ゾーンからバトルゾーンに出してもよい。",
+          "race": "アーマード・ドラゴン/フレイム・コマンド/サムライ",
+          "powerText": "11000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "psychic": true,
+        "manaValue": 0,
+        "breaker": 2,
+        "g1037ConditionalAnyEnd": {
+          "filter": {
+            "all": [
+              {
+                "g1629OwnTurn": true
+              },
+              {
+                "g2501AllTapped": true
+              }
+            ]
+          },
+          "defs": [
+            {
+              "op": "IfOwn",
+              "filter": {
+                "all": [
+                  {
+                    "g1629OwnTurn": true
+                  },
+                  {
+                    "g2501AllTapped": true
+                  }
+                ]
+              },
+              "defs": [
+                {
+                  "op": "Awaken1095",
+                  "g1102DirectAwaken": true
+                }
+              ]
+            }
+          ]
+        },
+        "g1085Back": {
+          "name": "剣豪の覚醒者クリムゾンGENJI・XX",
+          "cost": 14,
+          "power": 11000,
+          "g1037ConditionalAnyEnd": null,
+          "g34Attack": [
+            {
+              "op": "Sweep",
+              "filter": {
+                "creature": true,
+                "blocker": true
+              }
+            }
+          ],
+          "g2102MillRaceStay": {
+            "race": "ファイアー・バード",
+            "mandatory": true,
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "extra",
+                "n": 1,
+                "deploy": true,
+                "optional": true,
+                "g1104PsychicFaces": true,
+                "filter": {
+                  "creature": true,
+                  "g1085Psychic": true,
+                  "color": "火",
+                  "max": 7
+                }
+              }
+            ]
+          },
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-004b.jpg"
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-004a.jpg",
+      "imageSha256": "ffd374fdbf474596ecde5ec1b15ed10dab472b2596bd7292da17665dbc422aec",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm39-004-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "4f152a7e00500b7823500329b4b5352806359b3f6bedfc6648383ae7d0d9b1eb",
+        "allSearchIds": [
+          "dm39-004"
+        ],
+        "allExactPrints": [
+          "dm39-004"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "backImage": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-004b.jpg",
+      "backImageEvidence": {
+        "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-004b.jpg",
+        "file": "tmp/duema-target-10000/research/dm39-004-1.jpg",
+        "sha256": "75e6479d8896e8062ca1fe7f5c9088d1bd347fbbbbb2405822068b0cce061c29",
+        "reviewed": true,
+        "allAbilitiesMatched": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T06:45:06.471Z",
+        "sha256": "2e3a450c20df9cd0107d5004613aafa7708e63253abfb085d987c1836bfec288",
+        "facesMatched": true,
+        "imageSha256": "ffd374fdbf474596ecde5ec1b15ed10dab472b2596bd7292da17665dbc422aec"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm39-030VC",
+      "name": "レッピ SP アイニー",
+      "canonicalId": "dm39-030",
+      "printId": "dm39-030VC",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm39-030VC",
+      "faces": [
+        {
+          "name": "レッピ SP アイニー",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "このクリーチャーで攻撃するかわりに、このクリーチャーと自分のマナゾーンのタップされていないカードを４枚タップして次の {TT} 能力を使ってもよい。\n{TT} バトルゾーンに自分の、名前に《GENJI・XX》とあるサイキック・クリーチャーがなければ、《時空の剣士GENJI・XX》を１体、自分の超次元ゾーンからバトルゾーンに出す。\nこのクリーチャーが破壊される時、墓地に置くかわりに自分の山札の一番上に置いてもよい。",
+          "race": "ファイアー・バード",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g736AttackInstead": true,
+        "g804ManaTapCost": 4,
+        "g439Tap": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "g2501NoGenji": true
+            },
+            "defs": [
+              {
+                "op": "Select",
+                "origin": "extra",
+                "n": 1,
+                "deploy": true,
+                "filter": {
+                  "creature": true,
+                  "g201ExactName": "時空の剣士GENJI・XX"
+                }
+              }
+            ]
+          }
+        ],
+        "g846DestroyToTop": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm39-030VC.jpg",
+      "imageSha256": "9a6b52c6f276f198a4ea9c532649969f154ac5fe6a8f269598a0248a2c9b2184",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm39-030VC-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "c9ac85301cc0711352ff38d3ae725154862a53d190a895b177e9872547058a70",
+        "allSearchIds": [
+          "dmrp02-049",
+          "promoy20-039",
+          "dm23rp1-TF4",
+          "dm23rp1-T4",
+          "dm39-016",
+          "dm25ex3-040",
+          "dm25rp3-037",
+          "dmx14-028",
+          "dmx16-042",
+          "dm23bd4-055",
+          "dmx23-012",
+          "dmx09-048",
+          "dm38-055",
+          "dmx06-019",
+          "dm39-021",
+          "dm39-021VC",
+          "dm39-040",
+          "dm39-040VC",
+          "dmc65-003",
+          "dmx12b-018",
+          "dm38-048",
+          "dm38-048VC",
+          "dm36-097",
+          "dm37-047",
+          "dm39-053",
+          "dm39-045",
+          "dm39-045VC",
+          "dmx09-034",
+          "dm39-031",
+          "dm24rp4-070",
+          "promoy22-024",
+          "dm23ex1-078",
+          "dm39-050",
+          "dm39-050VC",
+          "dm39-030",
+          "dm39-030VC",
+          "dmx02-034",
+          "dmc67-018",
+          "dmc65-004",
+          "dmrp02-009",
+          "dmex07-007",
+          "promoy9-056",
+          "dm38-027",
+          "dm38-027VC",
+          "dm37-032",
+          "dm37-032VC",
+          "dmc67-010"
+        ],
+        "allExactPrints": [
+          "dm39-030",
+          "dm39-030VC"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp02-049",
+            "name": "“SPK”のコンセント"
+          },
+          {
+            "id": "promoy20-039",
+            "name": "20thSP じーさん"
+          },
+          {
+            "id": "dm23rp1-TF4",
+            "name": "20thSP じーさん"
+          },
+          {
+            "id": "dm23rp1-T4",
+            "name": "20thSP じーさん"
+          },
+          {
+            "id": "dm39-016",
+            "name": "G・アイニー"
+          },
+          {
+            "id": "dm25ex3-040",
+            "name": "NEW ECHO WHISPER"
+          },
+          {
+            "id": "dm25rp3-037",
+            "name": "NEW ECHO WHISPER"
+          },
+          {
+            "id": "dmx14-028",
+            "name": "エコ・アイニー"
+          },
+          {
+            "id": "dmx16-042",
+            "name": "エコ・アイニー"
+          },
+          {
+            "id": "dm23bd4-055",
+            "name": "エコ・アイニー"
+          },
+          {
+            "id": "dmx23-012",
+            "name": "エコ・アイニー"
+          },
+          {
+            "id": "dmx09-048",
+            "name": "エコ・アイニー"
+          },
+          {
+            "id": "dm38-055",
+            "name": "エコ・アイニー"
+          },
+          {
+            "id": "dmx06-019",
+            "name": "エコ・アイニー"
+          },
+          {
+            "id": "dm39-021",
+            "name": "クルトSP"
+          },
+          {
+            "id": "dm39-021VC",
+            "name": "クルトSP"
+          },
+          {
+            "id": "dm39-040",
+            "name": "ケロディSP"
+          },
+          {
+            "id": "dm39-040VC",
+            "name": "ケロディSP"
+          },
+          {
+            "id": "dmc65-003",
+            "name": "ショーブ・アイニー"
+          },
+          {
+            "id": "dmx12b-018",
+            "name": "ショーブ・アイニー"
+          },
+          {
+            "id": "dm38-048",
+            "name": "チェン・アイニー XX"
+          },
+          {
+            "id": "dm38-048VC",
+            "name": "チェン・アイニー XX"
+          },
+          {
+            "id": "dm36-097",
+            "name": "チャイ・アイニー"
+          },
+          {
+            "id": "dm37-047",
+            "name": "ピッチュ・アイニー"
+          },
+          {
+            "id": "dm39-053",
+            "name": "ベア子姫SP"
+          },
+          {
+            "id": "dm39-045",
+            "name": "ヤミノ・ストライクSP"
+          },
+          {
+            "id": "dm39-045VC",
+            "name": "ヤミノ・ストライクSP"
+          },
+          {
+            "id": "dmx09-034",
+            "name": "ライラ・アイニー"
+          },
+          {
+            "id": "dm39-031",
+            "name": "ライラ・アイニー"
+          },
+          {
+            "id": "dm24rp4-070",
+            "name": "ライラ・理・アイニー"
+          },
+          {
+            "id": "promoy22-024",
+            "name": "レクタ・アイニー"
+          },
+          {
+            "id": "dm23ex1-078",
+            "name": "レクタ・アイニー"
+          },
+          {
+            "id": "dm39-050",
+            "name": "レクタ・アイニー"
+          },
+          {
+            "id": "dm39-050VC",
+            "name": "レクタ・アイニー"
+          },
+          {
+            "id": "dmx02-034",
+            "name": "レッピ・アイニー"
+          },
+          {
+            "id": "dmc67-018",
+            "name": "レッピ・アイニー"
+          },
+          {
+            "id": "dmc65-004",
+            "name": "レッピ・アイニー"
+          },
+          {
+            "id": "dmrp02-009",
+            "name": "ロック“SPK”スピーカー"
+          },
+          {
+            "id": "dmex07-007",
+            "name": "ロック“SPK”スピーカー"
+          },
+          {
+            "id": "promoy9-056",
+            "name": "凰翔竜機 G・クロス・アイニー"
+          },
+          {
+            "id": "dm38-027",
+            "name": "火之鳥カイザー・アイニー"
+          },
+          {
+            "id": "dm38-027VC",
+            "name": "火之鳥カイザー・アイニー"
+          },
+          {
+            "id": "dm37-032",
+            "name": "爆翔イーグル・アイニー"
+          },
+          {
+            "id": "dm37-032VC",
+            "name": "爆翔イーグル・アイニー"
+          },
+          {
+            "id": "dmc67-010",
+            "name": "爆翔イーグル・アイニー"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T06:45:06.471Z",
+        "sha256": "f66a035b18ac92694889e8390945ef6a07d9718e89da87d6875f48c84c8335b9",
+        "facesMatched": true,
+        "imageSha256": "9a6b52c6f276f198a4ea9c532649969f154ac5fe6a8f269598a0248a2c9b2184"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36252/",
+      "sha256": "374ce5e364c752f00330d58e5e599e1aca070bb43db8bcd91181145127635d3a",
+      "checkedAt": "2026-12-03T06:45:06.471Z",
+      "reproduced": true,
+      "tests": "tests/standard2501-integration.test.mjs",
+      "ruling": "よくある質問 Q《光器エカテリーナ》も「このクリーチャーが破壊される時、このクリーチャーを墓地に置くかわりに山札の一番上に置いてもよい。」という能力を持っています。《レッピ SP アイニー》と《光器エカテリーナ》を両方バトルゾーンに持っていて、何かの効果で両方同時に破壊されることになった場合、どうなりますか？ A両方同時に墓地に置く、または、《光器エカテリーナ》を墓地に置いて《レッピ SP アイニー》を山札の上に置く、《レッピ SP アイニー》を墓地に置いて《光器エカテリーナ》を山札の上に置く、あるいは両方を好きな順序で山札の一番上に置く、など、自分で選ぶことができます。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmc58-005",
+      "reason": "Target R Romanov needs complete multi-part God linking including existing M and missing C forms; deferred to a shared God batch."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmc58-005",
+      "dmc58-004",
+      "dmc58-001"
+    ],
+    "rulingScope": "All four front/back/reprint images; QA36252 with Ekaterina simultaneous top order; native four-card mana tapping, no Genji matching psychic on battle, all own creatures tapped at end with condition recheck, mandatory non-optional mill conditional replacement and optional Fire psychic<=7 placement, ignored Blockers still sweep, physical conservation and encrypted continuation.",
+    "additionalRuns": [
+      "edge-2501"
+    ],
+    "resolvedAttempts": "比較用の非火サイキックにシンカイヤヌスを使ったが裏面は火コスト4で合法だったため両面自然のエヴォーテムへ変更。山札上置換の既存アクション名はreplaceDeckTop846に修正。能力実装の失敗なし。"
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-03T06:45:06.471Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm39-030": 4,
+      "dm39-004": 4,
+      "dm39-030VC": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

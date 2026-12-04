@@ -1,0 +1,135 @@
+{
+  "phase": 2491,
+  "baseline": "8d64387388ed7c92f66dd4380400706f33122929",
+  "checkedAt": "2026-12-03T04:35:32.692Z",
+  "baseCount": 11476,
+  "target": 11849,
+  "description": "Momodango complete native Yobinion, next-own-start blocker/SA grant, actual Joker entry self-mana finish",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/47465/"
+  ],
+  "cards": [
+    {
+      "id": "dm25ex2-064",
+      "name": "激ウマ！王道じるしのモモダンゴ",
+      "canonicalId": "dm25ex2-064",
+      "printId": "dm25ex2-064",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-064",
+      "faces": [
+        {
+          "name": "激ウマ！王道じるしのモモダンゴ",
+          "typeText": "呪文",
+          "civilizationText": "光/火/自然",
+          "civilizations": [
+            "光",
+            "火",
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "S・トリガー S・トリガー\nヨビニオン（自分の山札の上から、この呪文よりコストが小さいクリーチャーが出るまで表向きにしてもよい。そのクリーチャーを出す。残りをシャッフルし、山札の下に置く）\n自分のクリーチャーを１体選ぶ。次の自分のターンのはじめまで、そのクリーチャーに「ブロッカー」と「スピードアタッカー」を与える。\nこの呪文の「ヨビニオン」で出したのがジョーカーズなら、この呪文を唱えた後、墓地のかわりにマナゾーンに置く。",
+          "race": "ジョーカーズ/チーム切札",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "MomoYobi2491"
+          },
+          {
+            "op": "Target",
+            "owner": "self",
+            "filter": {
+              "creature": true
+            },
+            "grant": {
+              "blocker": true,
+              "speedAttacker": true
+            },
+            "g521UntilStart": true,
+            "spell": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex2-064.jpg",
+      "imageSha256": "b4219762f8ddc1aa3caeeefa57e7d7940b955e0d875cf1b4bd2780e8e4cbe20b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex2-064-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "d154353a6f0c7bb90f7bda85c89e4bd99f3b8331950323d2414648726c9c5c81",
+        "allSearchIds": [
+          "dm25ex2-064"
+        ],
+        "allExactPrints": [
+          "dm25ex2-064"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-03T04:35:32.692Z",
+        "sha256": "ee40309fbdf9677fe0f99d91f733df73dd5eb0f1c38ac6221f850966e884dddb",
+        "facesMatched": true,
+        "imageSha256": "b4219762f8ddc1aa3caeeefa57e7d7940b955e0d875cf1b4bd2780e8e4cbe20b"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47465/",
+      "sha256": "aef567f8f156bdf9135ac345b244b8ba342e49542404d263bda10451a8909099",
+      "checkedAt": "2026-12-03T04:35:32.692Z",
+      "reproduced": true,
+      "tests": "tests/standard2491-effects.test.mjs",
+      "ruling": "よくある質問 Q相手の《地封龍 ギャイア》がバトルゾーンにいる状況です。 自分が《激ウマ！王道じるしのモモダンゴ》を唱えて「ヨビニオン」を解決した際、表向きになったのが《王道ダチ キャンベロ》でした。 《王道ダチ キャンベロ》は「このクリーチャーが出た時」で始まる能力を持っているので《地封龍 ギャイア》の効果で出るかわりにマナゾーンに置かれたのですが、その後「この呪文の「ヨビニオン」で出したのがジョーカーズなら、この呪文を唱えた後、墓地のかわりにマナゾーンに置く」の効果で《激ウマ！王道じるしのモモダンゴ》はマナゾーンに置かれますか？ Aいいえ、マナゾーンには置けず、墓地に置かれます。 この効果は、「ヨビニオン」で表向きにしたクリーチャーが実際にバトルゾーンに出なければ適用できません。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmex14-s06",
+      "reason": "Shared Vivid Draw available, but conditional Vivid-summon entry draw3 must remain a separately orderable ETB ability from hand-size free execution, including copied/borrowed entry semantics. Full entry metadata still to implement."
+    },
+    {
+      "id": "dm23ex3-005",
+      "reason": "Shared start flip exists; spell-only conditional mana-civilization/cost reduction and first opposing card-use targeting protection still need complete scope."
+    },
+    {
+      "id": "dm24bd6-001",
+      "reason": "Needs hand crystal-soul aura and optional two-mana face-up leave replacement, not a battlefield power aura."
+    },
+    {
+      "id": "dm26ex3-027",
+      "reason": "Enemy grave spell bottom finish and end-attack optional physical return/re-NEO require exact UID tracking and opponent-owner handling."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmx06-v01",
+      "dmx06-006",
+      "dmx06-011",
+      "dmex14-s06"
+    ],
+    "rulingScope": "Single native Yobinion candidate selected from grouped four-card screen; scoped callback after actual entry preserves legacy Yobinion and Gyou/Gyai/entry replacements. QA47465 requires actual Joker entry, including optional decline, no qualifying creature, full/split reveal bottom shuffle, same-cost boundary, own mandatory next-start blocker/SA grant, shield trigger, paid6/multicolor tap, JSON and encrypted room. Original21/full/long/No01 pending unchanged.",
+    "resolvedAttempts": "Focused test incorrectly treated Apul as a deck-entry prohibition. Replaced that negative fixture with Senno and added the positive Apul deck-Yobinion counterexample; all27 focused cases pass. Existing production behavior was not changed to match the incorrect fixture."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-03T04:35:32.692Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm25ex2-064": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

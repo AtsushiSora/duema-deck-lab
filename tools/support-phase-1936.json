@@ -1,0 +1,635 @@
+{
+  "phase": 1936,
+  "checkedAt": "2026-11-28T10:45:41.091Z",
+  "baseline": "e5f4a63fe8794cf79ced1a6bf7cf3ac650f2b77e",
+  "baseCount": 10064,
+  "target": 10855,
+  "description": "Complete official full abilities implemented with existing common rules; original IDs preserved; exact reprints and all print images checked.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
+    "https://dm.takaratomy.co.jp/rule/qa/33221/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37339/"
+  ],
+  "cards": [
+    {
+      "id": "dm27+1d-002",
+      "name": "ウルトラ・ミラクルッピー",
+      "canonicalId": "dm27+1d-002",
+      "printId": "dm27+1d-002",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm27+1d-002",
+      "faces": [
+        {
+          "name": "ウルトラ・ミラクルッピー",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水/闇/火/自然",
+          "civilizations": [
+            "光",
+            "水",
+            "闇",
+            "火",
+            "自然"
+          ],
+          "cost": 9,
+          "costText": "9",
+          "abilityText": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーが攻撃する時、相手プレイヤーとジャンケンで勝敗を決めてもよい。自分が勝った場合、自分の山札の上から１枚目を裏向きのままシールドに加え、カードを１枚引き、相手のクリーチャーを１体破壊し、相手のマナゾーンからカードを１枚選んで持ち主の墓地に置き、その後、自分の山札の上から１枚目をマナゾーンに置く。\nT・ブレイカー",
+          "race": "ワールド・バード",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "manaValue": 0,
+        "breaker": 3,
+        "g34Attack": [
+          {
+            "op": "Offer",
+            "title": "相手とジャンケンする？",
+            "defs": [
+              {
+                "op": "Rps1934",
+                "winDefs": [
+                  {
+                    "op": "ShieldTop",
+                    "n": 1
+                  },
+                  {
+                    "op": "Draw",
+                    "n": 1
+                  },
+                  {
+                    "op": "Target",
+                    "to": "grave",
+                    "filter": {
+                      "creature": true
+                    }
+                  },
+                  {
+                    "op": "Select",
+                    "owner": "opponent",
+                    "origin": "mana",
+                    "to": "grave",
+                    "n": 1,
+                    "toOwnerGrave": true
+                  },
+                  {
+                    "op": "Ramp",
+                    "n": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm27+1d-002.jpg",
+      "imageSha256": "2b7a1518e7bb7f37826c6387212fa97efa44e23c4783e6d57c87212ec20bcbfc",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm27+1d-002-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm27+1d-002",
+          "dmex08-180"
+        ],
+        "allSearchIds": [
+          "dm27+1d-002",
+          "dmex08-180"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T10:45:41.091Z",
+        "sha256": "33c20214bab9432620ff1bec1456d5ad98aa15a414434c3f8f5d569ce583c911",
+        "facesMatched": true,
+        "imageSha256": "2b7a1518e7bb7f37826c6387212fa97efa44e23c4783e6d57c87212ec20bcbfc"
+      }
+    },
+    {
+      "id": "dm29-035",
+      "name": "JK兜 パッパラ・ベンケイ",
+      "canonicalId": "dm29-035",
+      "printId": "dm29-035",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm29-035",
+      "faces": [
+        {
+          "name": "JK兜 パッパラ・ベンケイ",
+          "typeText": "クロスギア",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "クロスギア：このカードをバトルゾーンに置く。クリーチャーにクロスするには、このカードのコストをもう一度支払う。そのクリーチャーがバトルゾーンを離れても、このカードはバトルゾーンに残る。\nこれをクロスしたクリーチャーが攻撃する時、相手とジャンケンで勝敗を決める。自分が勝った場合、自分のマナゾーンにあるカードの枚数以下のコストを持つサムライを１体、自分のマナゾーンからバトルゾーンに出してもよい。\n相手がジャンケンで「チョキ」を出した時、自分の山札の上から１枚目をマナゾーンに置いてもよい。",
+          "race": "サムライ",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "gear",
+        "g931CrossAttack": [
+          {
+            "op": "Rps1934",
+            "winDefs": [
+              {
+                "op": "ManaDeploy523",
+                "origin": "mana",
+                "optional": true,
+                "filter": {
+                  "creature": true,
+                  "race": "サムライ"
+                }
+              }
+            ]
+          }
+        ],
+        "g1934ThrowWatch": {
+          "hand": 1,
+          "defs": [
+            {
+              "op": "Ramp",
+              "n": 1,
+              "optional": true
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm29-035.jpg",
+      "imageSha256": "d15c61784c15c42a3f46ed8458cbb624522856a2581fa672aca38a30766985f5",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm29-035-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm29-035",
+          "dm29-035HC"
+        ],
+        "allSearchIds": [
+          "dm29-035",
+          "dm29-035HC"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T10:45:41.091Z",
+        "sha256": "e74bd908bacc80347aea07433aada7e7f908b1d8e87448ac3024563545199edb",
+        "facesMatched": true,
+        "imageSha256": "d15c61784c15c42a3f46ed8458cbb624522856a2581fa672aca38a30766985f5"
+      }
+    },
+    {
+      "id": "dmex08-164",
+      "name": "ウソつきニュースペーパー",
+      "canonicalId": "dmex08-164",
+      "printId": "dmex08-164",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-164",
+      "faces": [
+        {
+          "name": "ウソつきニュースペーパー",
+          "typeText": "NEOクリーチャー",
+          "civilizationText": "光/水",
+          "civilizations": [
+            "光",
+            "水"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "NEO進化：自分の、テキストに「ジャンケン」とあるクリーチャー１体の上に置いてもよい。\nこのクリーチャーが攻撃する時、相手プレイヤーとジャンケンで勝敗を決める。自分が勝ったら、カードを３枚まで引く。負けたら、自分の手札を１枚捨てる。",
+          "race": "エンジェル・コマンド/サイバーロード/ハンター",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "neoEvolution": {
+          "any": [
+            {
+              "g1936Text": "ジャンケン"
+            }
+          ]
+        },
+        "g34Attack": [
+          {
+            "op": "Rps1934",
+            "winDefs": [
+              {
+                "op": "DrawUpTo",
+                "n": 3
+              }
+            ],
+            "loseDefs": [
+              {
+                "op": "Discard",
+                "owner": "self",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-164.jpg",
+      "imageSha256": "5cc7bf53c54be0d0985a05cae44ad5e0b049821bdfe9aeb158cb15d9937176ea",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex08-164-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmex08-164"
+        ],
+        "allSearchIds": [
+          "dmex08-164"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T10:45:41.091Z",
+        "sha256": "b3b8fa26278bd5eac075acc217aa4481956df64a5bd77a44f5c440942434399a",
+        "facesMatched": true,
+        "imageSha256": "5cc7bf53c54be0d0985a05cae44ad5e0b049821bdfe9aeb158cb15d9937176ea"
+      }
+    },
+    {
+      "id": "dmex08-140",
+      "name": "Eのスポーツ JKスタジアム",
+      "canonicalId": "dmex08-140",
+      "printId": "dmex08-140",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-140",
+      "faces": [
+        {
+          "name": "Eのスポーツ JKスタジアム",
+          "typeText": "D2フィールド",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "自分のターンの終わりに、相手プレイヤーとジャンケンで勝敗を決める。自分が勝った場合、テキストに「ジャンケン」とあるクリーチャーを１体、自分の手札からバトルゾーンに出してもよい。このようにしてクリーチャーをバトルゾーンに出さなかった場合、カードを１枚引く。\n（他のD２フィールドがバトルゾーンに出た時、このD２フィールドを自分の墓地に置く）",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "field",
+        "d2Field": true,
+        "g174End": [
+          {
+            "op": "Rps1934",
+            "winDefs": [
+              {
+                "op": "StadiumDeploy1936"
+              }
+            ],
+            "loseDefs": [
+              {
+                "op": "Draw",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-140.jpg",
+      "imageSha256": "763c2f7d0773c46e642dc4a485414cdec86b60a72db4838f4db75f4833def304",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex08-140-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dmex08-140"
+        ],
+        "allSearchIds": [
+          "dmex08-140"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T10:45:41.091Z",
+        "sha256": "234b3cf361fd9b877513de22720dea8773f1b5ef244334d70237128be1d21e47",
+        "facesMatched": true,
+        "imageSha256": "763c2f7d0773c46e642dc4a485414cdec86b60a72db4838f4db75f4833def304"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmex08-180",
+      "name": "ウルトラ・ミラクルッピー",
+      "canonicalId": "dm27+1d-002",
+      "printId": "dmex08-180",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-180",
+      "faces": [
+        {
+          "name": "ウルトラ・ミラクルッピー",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水/闇/火/自然",
+          "civilizations": [
+            "光",
+            "水",
+            "闇",
+            "火",
+            "自然"
+          ],
+          "cost": 9,
+          "costText": "9",
+          "abilityText": "T・ブレイカー\nこのクリーチャーが攻撃する時、相手プレイヤーとジャンケンしてもよい。自分が勝ったら、自分の山札の上から１枚目を裏向きのまま、新しいシールドとしてシールドゾーンに置き、カードを１枚引き、相手のクリーチャーを１体破壊し、相手のマナゾーンからカードを１枚選んで持ち主の墓地に置き、その後、自分の山札の上から１枚目をマナゾーンに置く。",
+          "race": "ワールド・バード",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "manaValue": 0,
+        "breaker": 3,
+        "g34Attack": [
+          {
+            "op": "Offer",
+            "title": "相手とジャンケンする？",
+            "defs": [
+              {
+                "op": "Rps1934",
+                "winDefs": [
+                  {
+                    "op": "ShieldTop",
+                    "n": 1
+                  },
+                  {
+                    "op": "Draw",
+                    "n": 1
+                  },
+                  {
+                    "op": "Target",
+                    "to": "grave",
+                    "filter": {
+                      "creature": true
+                    }
+                  },
+                  {
+                    "op": "Select",
+                    "owner": "opponent",
+                    "origin": "mana",
+                    "to": "grave",
+                    "n": 1,
+                    "toOwnerGrave": true
+                  },
+                  {
+                    "op": "Ramp",
+                    "n": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-180.jpg",
+      "imageSha256": "4c872a5ff7a971fc2a8bc6898cc6ce9e11905728c8f13b346192f0f06fd019ee",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex08-180-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm27+1d-002",
+          "dmex08-180"
+        ],
+        "allSearchIds": [
+          "dm27+1d-002",
+          "dmex08-180"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T10:45:41.091Z",
+        "sha256": "74daaf22049e6b91819ef3c4083e18c0b1f17abe4a7f2544bddf33648c61eb96",
+        "facesMatched": true,
+        "imageSha256": "4c872a5ff7a971fc2a8bc6898cc6ce9e11905728c8f13b346192f0f06fd019ee"
+      }
+    },
+    {
+      "id": "dm29-035HC",
+      "name": "JK兜 パッパラ・ベンケイ",
+      "canonicalId": "dm29-035",
+      "printId": "dm29-035HC",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm29-035HC",
+      "faces": [
+        {
+          "name": "JK兜 パッパラ・ベンケイ",
+          "typeText": "クロスギア",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "クロスギア：このカードをバトルゾーンに置く。クリーチャーにクロスするには、このカードのコストをもう一度支払う。そのクリーチャーがバトルゾーンを離れても、このカードはバトルゾーンに残る。\nこれをクロスしたクリーチャーが攻撃する時、相手とジャンケンで勝敗を決める。自分が勝った場合、自分のマナゾーンにあるカードの枚数以下のコストを持つサムライを１枚、自分のマナゾーンからバトルゾーンに出してもよい。\n相手がジャンケンで「チョキ」を出した時、自分の山札の上から１枚目をマナゾーンに置いてもよい。",
+          "race": "サムライ",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "gear",
+        "g931CrossAttack": [
+          {
+            "op": "Rps1934",
+            "winDefs": [
+              {
+                "op": "ManaDeploy523",
+                "origin": "mana",
+                "optional": true,
+                "filter": {
+                  "creature": true,
+                  "race": "サムライ"
+                }
+              }
+            ]
+          }
+        ],
+        "g1934ThrowWatch": {
+          "hand": 1,
+          "defs": [
+            {
+              "op": "Ramp",
+              "n": 1,
+              "optional": true
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm29-035HC.jpg",
+      "imageSha256": "f3d84e37240ad005dcef226b4f3e71acc26a29aa4c1487a915183dbc44ad1d77",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm29-035HC-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "allExactPrints": [
+          "dm29-035",
+          "dm29-035HC"
+        ],
+        "allSearchIds": [
+          "dm29-035",
+          "dm29-035HC"
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-28T10:45:41.091Z",
+        "sha256": "3cbb1fcf233d88785eb9d8415ab1899e23f83678bfb4b0c27ad79a2d429ae4ae",
+        "facesMatched": true,
+        "imageSha256": "f3d84e37240ad005dcef226b4f3e71acc26a29aa4c1487a915183dbc44ad1d77"
+      }
+    }
+  ],
+  "existingCards": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
+      "sha256": "46336858abebaa2afae11e015e88bbb8af8211c5fcc9b680fa882ca6a002ede0",
+      "checkedAt": "2026-11-28T10:45:41.091Z",
+      "reproduced": true,
+      "tests": "tests/standard1936-effects.test.mjs",
+      "reproduction": "Related1934 literalBokkoTAP→OTHERChokkiopponentROCKManaGrave. New1936 Benkei GEAR watchesANYRPS includingOTHERBokkoTAP whileuncrossed/crossed andignoredCreatureenvironment, opponentSCISSORS→optionalRamp1. Bothseats/UIDs.",
+      "result": "Related1934 literalBokkoTAP→OTHERChokkiopponentROCKManaGrave. New1936 Benkei GEAR watchesANYRPS includingOTHERBokkoTAP whileuncrossed/crossed andignoredCreatureenvironment, opponentSCISSORS→optionalRamp1. Bothseats/UIDs."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
+      "sha256": "46336858abebaa2afae11e015e88bbb8af8211c5fcc9b680fa882ca6a002ede0",
+      "checkedAt": "2026-11-28T10:45:41.091Z",
+      "reproduced": true,
+      "tests": "tests/standard1936-effects.test.mjs",
+      "reproduction": "Related1934 literalBokkoTAP→OTHERChokkiopponentROCKManaGrave. New1936 Benkei GEAR watchesANYRPS includingOTHERBokkoTAP whileuncrossed/crossed andignoredCreatureenvironment, opponentSCISSORS→optionalRamp1. Bothseats/UIDs.",
+      "result": "Related1934 literalBokkoTAP→OTHERChokkiopponentROCKManaGrave. New1936 Benkei GEAR watchesANYRPS includingOTHERBokkoTAP whileuncrossed/crossed andignoredCreatureenvironment, opponentSCISSORS→optionalRamp1. Bothseats/UIDs."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
+      "sha256": "46336858abebaa2afae11e015e88bbb8af8211c5fcc9b680fa882ca6a002ede0",
+      "checkedAt": "2026-11-28T10:45:41.091Z",
+      "reproduced": true,
+      "tests": "tests/standard1936-effects.test.mjs",
+      "reproduction": "Related1934 literalBokkoTAP→OTHERChokkiopponentROCKManaGrave. New1936 Benkei GEAR watchesANYRPS includingOTHERBokkoTAP whileuncrossed/crossed andignoredCreatureenvironment, opponentSCISSORS→optionalRamp1. Bothseats/UIDs.",
+      "result": "Related1934 literalBokkoTAP→OTHERChokkiopponentROCKManaGrave. New1936 Benkei GEAR watchesANYRPS includingOTHERBokkoTAP whileuncrossed/crossed andignoredCreatureenvironment, opponentSCISSORS→optionalRamp1. Bothseats/UIDs."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/33221/",
+      "sha256": "9246fe976d5502b008ad4b86c236adf587f72fdabbcbeede05f8ed7ac591777d",
+      "checkedAt": "2026-11-28T10:45:41.091Z",
+      "reproduced": true,
+      "tests": "tests/standard1936-effects.test.mjs",
+      "reproduction": "tests/standard1936-effects.test.mjs Literal33221 Stadium actualownEND RPS loss→mandatoryDraw1. WINdecline/noeligible→Draw1, successfulPut→noDraw, nativeD2replacement, NEOwithoutbase, nestedGuChoppaCIPRPS nofalsefallbackDraw. Bothseats/serializedchoices.",
+      "result": "tests/standard1936-effects.test.mjs Literal33221 Stadium actualownEND RPS loss→mandatoryDraw1. WINdecline/noeligible→Draw1, successfulPut→noDraw, nativeD2replacement, NEOwithoutbase, nestedGuChoppaCIPRPS nofalsefallbackDraw. Bothseats/serializedchoices."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
+      "sha256": "46336858abebaa2afae11e015e88bbb8af8211c5fcc9b680fa882ca6a002ede0",
+      "checkedAt": "2026-11-28T10:45:41.091Z",
+      "reproduced": true,
+      "tests": "tests/standard1936-effects.test.mjs",
+      "reproduction": "Related1934 literalBokkoTAP→OTHERChokkiopponentROCKManaGrave. New1936 Benkei GEAR watchesANYRPS includingOTHERBokkoTAP whileuncrossed/crossed andignoredCreatureenvironment, opponentSCISSORS→optionalRamp1. Bothseats/UIDs.",
+      "result": "Related1934 literalBokkoTAP→OTHERChokkiopponentROCKManaGrave. New1936 Benkei GEAR watchesANYRPS includingOTHERBokkoTAP whileuncrossed/crossed andignoredCreatureenvironment, opponentSCISSORS→optionalRamp1. Bothseats/UIDs."
+    }
+  ],
+  "held": [],
+  "originalPrintingEvidence": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-28T10:45:41.091Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dm27+1d-002": 4,
+      "dm29-035": 4,
+      "dmex08-164": 4,
+      "dmex08-140": 4,
+      "dmex08-180": 4,
+      "dm29-035HC": 4
+    }
+  },
+  "officialPrintSearchEvidence": [
+    {
+      "id": "dm27+1d-002",
+      "searchSha256": "e5ed72cb06b858c2f0cfbf85505b0c5f4e6862832cb05bb10a10f2429387e5b8",
+      "totalResults": 2,
+      "allSearchIds": [
+        "dm27+1d-002",
+        "dmex08-180"
+      ],
+      "exactPrints": [
+        "dm27+1d-002",
+        "dmex08-180"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dm29-035",
+      "searchSha256": "cc92373ff69ea79f9e93149762cb2f42349881e67efff8595db8f69872b9a49e",
+      "totalResults": 2,
+      "allSearchIds": [
+        "dm29-035",
+        "dm29-035HC"
+      ],
+      "exactPrints": [
+        "dm29-035",
+        "dm29-035HC"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmex08-164",
+      "searchSha256": "02606e5d6846db5a6b9f330839f0a414dfa84d1f476247da02b6b4dcabb96586",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dmex08-164"
+      ],
+      "exactPrints": [
+        "dmex08-164"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    },
+    {
+      "id": "dmex08-140",
+      "searchSha256": "a81f94bc24cab65030ebc26b471738da9f9a7fd706ea7866aad0e3dc65fc2f9f",
+      "totalResults": 1,
+      "allSearchIds": [
+        "dmex08-140"
+      ],
+      "exactPrints": [
+        "dmex08-140"
+      ],
+      "allImagesReviewed": true,
+      "pagination": "All search results enumerated and all exact print images visually reviewed; same-name aliases not counted as types."
+    }
+  ],
+  "validationNotes": {
+    "rulingScope": "Four completeabilitysets andall6exactofficialprintimages reviewed. UltraMiracle five-colorManaZERO verifiedonBOTHprints (notHTMLmissingcase), T3 optionalATTACKRPS WINShieldTop1 THENDraw1 THENenemyCreatureDestroy THENcasterchoosesenemyManaCARDGrave THENownRamp1, decline/loseNONE. Benkei actualgenerate/CROSS onhostAttack mandatoryRPS winoptionalMANA SamuraiCREATURE cost<=actualManaCARDcount including0value; SamuraiGEARexcluded, boundary4/5; secondaryopSCISSORSoptionalRamp worksUNCROSSED andunderGenmu (GEARability). SharedRPSwatchers broadenedfromcreatures toallfaceupunsealedBattleELEMENTS onlyopt-inproperty. NewsPaper optionalNEO requiresJANKENtextCREATUREbase, printedtextqualification survivesGenmu; evolvedandnonevolved/freshattack, ATTACKRPS WINDrawUPTO3 LOSEownDiscard1. NarrowNEOconditiong1936Text literalvalidated andmatchesfirstprintedCreatureface notTwinspellhalf. StadiumD2FIELD mandatoryownENDRPS WINoptionalHANDJankenCreaturePut, decline/noeligible/actualSennoillegalentryDraw1, LOSSalsoDraw1 literalQA33221. NativePutfollow-up comparesphysicalUIDincarnation acrossallzones soactualentrycounts eveniflaterleaves; nestedCIPRPSbody nofalseDraw. NativeNEOentrychoice, actualD2replacement, enemyENDnegative, fieldabilitynotignoredbyGenmu. EncryptedserviceStadiumRPS+privateHandPut/UIDs, relatedRPS1934/1935/Cross931/NEO1351/entrytap1933/online. OldIDs/saveformats/allolderpending/fullsuite retained; no publication.",
+    "resolvedAttempts": "All51initialfocusedpassed. ClarifiedfixturetitlewhichmentionedSennoalthoughinitialcaseonlytestedGenmuLoss, thenaddedactualSennoWINentryprohibition test andprintedtextignoredNEObase/ManaSamplerboundary/encryptedservice. All59finalfocusedpassed. No longgroups/fullnpmtest rerun.",
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/33221/",
+        "reproduction": "tests/standard1936-effects.test.mjs Literal33221 Stadium actualownEND RPS loss→mandatoryDraw1. WINdecline/noeligible→Draw1, successfulPut→noDraw, nativeD2replacement, NEOwithoutbase, nestedGuChoppaCIPRPS nofalsefallbackDraw. Bothseats/serializedchoices.",
+        "reproduced": true
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/37339/",
+        "reproduction": "Related1934 literalBokkoTAP→OTHERChokkiopponentROCKManaGrave. New1936 Benkei GEAR watchesANYRPS includingOTHERBokkoTAP whileuncrossed/crossed andignoredCreatureenvironment, opponentSCISSORS→optionalRamp1. Bothseats/UIDs.",
+        "reproduced": true
+      }
+    ],
+    "held": [],
+    "nextCandidates": [
+      "dm24-102",
+      "dm24-029",
+      "dm24-017",
+      "dm20-005",
+      "sp-017"
+    ]
+  }
+}

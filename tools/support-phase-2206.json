@@ -1,0 +1,312 @@
+{
+  "phase": 2206,
+  "baseline": "7dfd45f92fadb0a0b09ac93faf50e038f5488c87",
+  "checkedAt": "2026-11-30T18:10:24.414Z",
+  "baseCount": 10822,
+  "target": 10855,
+  "description": "Three complete Outrage snapshot buffs, actual-tap lure and civilization-slot attacks",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36966/",
+    "https://dm.takaratomy.co.jp/rule/qa/45554/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/36948/"
+  ],
+  "cards": [
+    {
+      "id": "dmx15-016",
+      "name": "必殺！ワイの龍炎",
+      "canonicalId": "dmx15-016",
+      "printId": "dmx15-016",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx15-016",
+      "faces": [
+        {
+          "name": "必殺！ワイの龍炎",
+          "typeText": "呪文",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "バトルゾーンに自分のアウトレイジが７体以上あれば、このターン、バトルゾーンにある自分のアウトレイジすべてのパワーは+77777され、シールドをさらに７枚ブレイクする。バトルゾーンに自分のアウトレイジが７体なければ、このターン、バトルゾーンにある自分のアウトレイジすべてのパワーは+3000され、シールドをさらに１枚ブレイクする。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "creature": true,
+              "race": "アウトレイジ",
+              "g258Civil": 7
+            },
+            "defs": [
+              {
+                "op": "GroupPower",
+                "owner": "self",
+                "filter": {
+                  "creature": true,
+                  "race": "アウトレイジ"
+                },
+                "power": 77777,
+                "spell": true
+              },
+              {
+                "op": "GroupLasting412",
+                "owner": "self",
+                "filter": {
+                  "creature": true,
+                  "race": "アウトレイジ"
+                },
+                "extraBreak": 7,
+                "spell": true
+              }
+            ],
+            "elseDefs": [
+              {
+                "op": "GroupPower",
+                "owner": "self",
+                "filter": {
+                  "creature": true,
+                  "race": "アウトレイジ"
+                },
+                "power": 3000,
+                "spell": true
+              },
+              {
+                "op": "GroupLasting412",
+                "owner": "self",
+                "filter": {
+                  "creature": true,
+                  "race": "アウトレイジ"
+                },
+                "extraBreak": 1,
+                "spell": true
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx15-016.jpg",
+      "imageSha256": "a765c7c56846cc8527734804831c658d999ea115704a4fc1bcaea850bd710f81",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx15-016-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "c60b09ca7f3f446de23c00eb914f86d178817b528bc68c5af80a1f04073c5c9c",
+        "allSearchIds": [
+          "dmx15-016"
+        ],
+        "allExactPrints": [
+          "dmx15-016"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:10:24.414Z",
+        "sha256": "5d49c571ed310d99f897229c1acd6a8ee6508b57b171ace10fa113c56fe06d6f",
+        "facesMatched": true,
+        "imageSha256": "a765c7c56846cc8527734804831c658d999ea115704a4fc1bcaea850bd710f81"
+      }
+    },
+    {
+      "id": "dmr03-029",
+      "name": "ドンドン打つべしナウ",
+      "canonicalId": "dmr03-029",
+      "printId": "dmr03-029",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr03-029",
+      "faces": [
+        {
+          "name": "ドンドン打つべしナウ",
+          "typeText": "呪文",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 1,
+          "costText": "1",
+          "abilityText": "S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\nバトルゾーンにある自分のクリーチャーを１体、タップする。次の自分のターンのはじめまで、相手のクリーチャーが攻撃するたび、そのクリーチャーは可能であればこのようにしてタップしたクリーチャーを攻撃する。このようにしてタップしたクリーチャーが水または闇のクリーチャーであれば、カードを１枚引いてもよい。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "tap": true,
+            "g2206Dondon": true,
+            "spell": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr03-029.jpg",
+      "imageSha256": "5f8bf7e618b13a38d75b23b0313504e7a5864ea8429b7f678acff8597af11dbb",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr03-029-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "1930e91dbb2a79b28754242a3ab6edae6d70a617f3ffbbb2f820e6a5f06af0c7",
+        "allSearchIds": [
+          "dmr03-029"
+        ],
+        "allExactPrints": [
+          "dmr03-029"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:10:24.414Z",
+        "sha256": "831f8b928ea325dca23fba324270ea90b67de2d8a59652f2a401bcae03a3edf7",
+        "facesMatched": true,
+        "imageSha256": "5f8bf7e618b13a38d75b23b0313504e7a5864ea8429b7f678acff8597af11dbb"
+      }
+    },
+    {
+      "id": "dmx15-s01",
+      "name": "聖忌祭 レイヴ・ディアボロス",
+      "canonicalId": "dmx15-s01",
+      "printId": "dmx15-s01",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx15-s01",
+      "faces": [
+        {
+          "name": "聖忌祭 レイヴ・ディアボロス",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "ゼロ",
+          "civilizations": [
+            "無色"
+          ],
+          "cost": 10,
+          "costText": "10",
+          "abilityText": "進化-自分のオラクリオン１体の上に置く。\nこのクリーチャーが攻撃する時、相手の光のクリーチャー、水のクリーチャー、闇のクリーチャー、火のクリーチャー、自然のクリーチャーを１体ずつ破壊する。\nQ・ブレイカー（このクリーチャーはシールドを４枚ブレイクする）\nエターナル・Ω（このクリーチャーがバトルゾーンを離れる時、かわりに手札に戻す）",
+          "race": "オラクリオン/ワールド・コマンド",
+          "powerText": "23000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "race": "オラクリオン"
+        },
+        "breaker": 4,
+        "g34Omega": true,
+        "g34Attack": [
+          {
+            "op": "Select",
+            "owner": "opponent",
+            "origin": "battle",
+            "n": 5,
+            "to": "grave",
+            "filter": {
+              "creature": true
+            },
+            "g1989ColorSlots": [
+              "光",
+              "水",
+              "闇",
+              "火",
+              "自然"
+            ],
+            "g173Targets": true,
+            "g193Select": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx15-s01.jpg",
+      "imageSha256": "39343e1e851285242b382c57b2513d82fc1b70530a75b075c9345247f40a82e5",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx15-s01-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "8c598d4ca5c744409d1fc83790d26fb61a28c525339ce6d5f5fe24f24885f5e0",
+        "allSearchIds": [
+          "dmx15-s01"
+        ],
+        "allExactPrints": [
+          "dmx15-s01"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-11-30T18:10:24.414Z",
+        "sha256": "2b805960f2683f4018037a21980dff281b80538adb315c30830c7af51f427441",
+        "facesMatched": true,
+        "imageSha256": "39343e1e851285242b382c57b2513d82fc1b70530a75b075c9345247f40a82e5"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36966/",
+      "sha256": "02f310af6bfd6b5735683b7fc61913c3600f7d6aa62d943f92f1ed0cdaca2a22",
+      "checkedAt": "2026-11-30T18:10:24.414Z",
+      "reproduced": true,
+      "tests": "tests/standard2206-effects.test.mjs",
+      "ruling": "よくある質問 Q《必殺！ワイの龍炎》を唱えた時、バトルゾーンに自分のアウトレイジが７体ありました。その後、そのうちの１体が場を離れました。どうなりますか？ A《必殺！ワイの龍炎》を唱えた時にバトルゾーンにあった自分のアウトレイジの数で、効果が決まります。その後でアウトレイジの数が変わっても、ターン中、その効果はそのまま継続します。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/45554/",
+      "sha256": "c097e734326d2403e9ed96882565ee72f9e078c5215879791de3cded81d32bed",
+      "checkedAt": "2026-11-30T18:10:24.414Z",
+      "reproduced": true,
+      "tests": "tests/standard2206-effects.test.mjs",
+      "ruling": "よくある質問 Q《ドンドン打つべしナウ》を唱え、自分のタップ状態の《DARK MATERIAL COMPLEX》をタップしようとした場合、どうなりますか？ Aすでにタップしているクリーチャーを《ドンドン打つべしナウ》でタップしようとしても、実際にはタップされないため「このようにしてタップしたクリーチャー」として扱えません。 相手は《DARK MATERIAL COMPLEX》以外を攻撃できますし、自分はカードを引けません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/36948/",
+      "sha256": "b1c56c49f09b5e78b630f7f58095f5818686d159b7a91ff0e70ae0bb639340ad",
+      "checkedAt": "2026-11-30T18:10:24.414Z",
+      "reproduced": true,
+      "tests": "tests/standard2206-effects.test.mjs",
+      "ruling": "よくある質問 Qバトルゾーンに相手が多色クリーチャーを持っている場合、《聖忌祭 レイヴ・ディアボロス》の「攻撃する時」能力は、どのように使えますか？ A《聖忌祭 レイヴ・ディアボロス》の能力では相手のクリーチャーを１文明１体、合計５体まで破壊できることになっています。例えば、相手が光１体、光/水１体、光/水/闇１体を持っていたとしましょう。この場合、最初のクリーチャーを光、２体目は水、３体目は闇、と考えて、この３体全部を破壊することができます。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dm25ex2-066",
+      "reason": "Opponent public top3 then one optional target per revealed physical card and combined bottom order needs full native reserved-card flow, including twin cost choice; not partial registration."
+    },
+    {
+      "id": "dmrp13-019",
+      "reason": "Existing supported ID and phase2189 pin found despite stale catalogue name spelling in candidate scan; duplicate excluded and not counted. Existing complete implementation preserved."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm25-006",
+      "dm25-019",
+      "dmr09-006"
+    ],
+    "rulingScope": "Wai paid5 snapshots current own Outrage >=7 at resolve, +77777/extra7 else+3000/extra1, persists after count changes QA36966, only then-present own Outrage, external power and extra break. Dondon paid1 ST native mandatory own creature tap; ONLY newly tapped creates native compulsory target through next own start and optional draw iff actual tapped creature Water/Dark; already-tapped actualCOMPLEX does neither QA45554. Rave paid10 OraclionEvo Q4 Omega; attack mandatory max one enemy per civilization slot up to5 simultaneousdestroy, reassign multi colors QA36948, no duplicate same physical or colorless.",
+    "resolvedAttempts": "Excluded already supported ID dmrp13-019 before preparation/count; stale display-name spelling in candidates did not create a duplicate. Corrected fixture Benbe printed power2019 assertion. Final25 pass includes all5 Rave slots/Omega physical evolution and ignored-recipient static buff."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-11-30T18:10:24.414Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments",
+    "limits": {
+      "dmx15-016": 4,
+      "dmr03-029": 4,
+      "dmx15-s01": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

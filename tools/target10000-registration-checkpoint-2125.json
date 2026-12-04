@@ -1,0 +1,183 @@
+{
+  "phase": 2125,
+  "checkedAt": "2026-11-29T21:40:35.900Z",
+  "baseline": "cdefb265a92908328817f425f0256e1414ca6278",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add854",
+  "target": 10855,
+  "before": 10558,
+  "currentNames": 10559,
+  "remainingNames": 296,
+  "added": [
+    {
+      "id": "dm20-025",
+      "name": "封魔ボルティス"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2125,
+    "baseline": "cdefb265a92908328817f425f0256e1414ca6278",
+    "originalDefinitionsUnchanged": 10558,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 10559,
+    "uniqueIds": 10559,
+    "added": 1,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11853,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 10558,
+    "existingImageReferenceRowsUnchanged": 13648,
+    "officialPrintsReviewed": 1,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2125": {
+      "name": "official-2125",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2125.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.334,
+      "log": "tmp/duema-target-10000/official-2125.log",
+      "passed": 0,
+      "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+    },
+    "focused-2125-final": {
+      "name": "focused-2125-final2",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2125-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.341,
+      "log": "tmp/duema-target-10000/focused-2125-final2.log",
+      "passed": 19,
+      "logSha256": "7c5be8a68fbd1385fdaf385c4c1fd67d96e9561fc362868ff887c8ed1cc1afad"
+    },
+    "related-2125": {
+      "name": "related-2125",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/related2125.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 6.826,
+      "log": "tmp/duema-target-10000/related-2125.log",
+      "passed": 168,
+      "logSha256": "78f764ca7798f60bc6923fa9219c6cfe30b80b777f0fc59fd259182f6ce6c762"
+    },
+    "check-2125": {
+      "name": "check-2125",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 21.812,
+      "log": "tmp/duema-target-10000/check-2125.log",
+      "passed": 0,
+      "logSha256": "903fc464ab9db16cc3cdf89ce2f1b13f8aa97b6face93380572647465d5e47c9"
+    },
+    "audit-2125": {
+      "name": "audit-2125",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 6.023,
+      "log": "tmp/duema-target-10000/audit-2125.log",
+      "passed": 0,
+      "logSha256": "1da4fc24ddcc3f2c4812ddc53b70dce30ec3ac5fede38f2187a39430222fb977"
+    },
+    "invariants-2125": {
+      "name": "invariants-2125",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2125"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.039,
+      "log": "tmp/duema-target-10000/invariants-2125.log",
+      "passed": 0,
+      "logSha256": "d3f50cb19f32c7b0fe5dbfb12dd9792b1d82c2d94424b331f0b179624a7fd02d"
+    },
+    "related-online-2125": {
+      "name": "related-online-2125",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern",
+        "^(room storage|creating, joining|the server validates|a repeated move request|HTTP server rejects mismatched|online stacked shields expose)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.315,
+      "log": "tmp/duema-target-10000/related-online-2125.log",
+      "passed": 6,
+      "logSha256": "26f39be9e95e830767b1460b1c40bf569e61ab2350eb481bcfa7338f255b87a9"
+    }
+  },
+  "totalTestsPassed": 193,
+  "manifest": "tools/support-phase-2125.json",
+  "supported": 10559,
+  "pending": 1290,
+  "engineVersion": "0.602.649",
+  "held": [
+    {
+      "id": "dm07-s05",
+      "reason": "Both exact official images fully viewed, full text verified. Attack requires hand discard before declaring attack; generic attack-trigger discard would be partial. Need native attack-cost/payment stage, not registered."
+    },
+    {
+      "id": "dmrp07-020",
+      "reason": "Full official text and sole image fully viewed. Need independent hand-cast trigger, optional exact2Dark discard, then exact physical original grave re-cast without recursion. Reuse native recast1245 and DiscardFor248 in next batch; not yet registered."
+    }
+  ],
+  "nextCandidates": [
+    "dmrp07-020",
+    "dm07-s05",
+    "dm13-034"
+  ],
+  "verificationScope": "One complete unique name Boltis, sole full official image viewed. Entire ability uses existing native g466ProtectOpponent with Blocker/noAttack. Real blocking and effect fights, either seat and same-owner fights, own win/tie/loss; opponent loser remains while winner/loss events preserve actual outcome. Actual Kakannabu battle-win watcher proves only Boltis wins; actual Genmu removes protection and actual Slayer destroys Boltis independently. Paid3, permanent no attack after own start, encrypted blocking tie and all UIDs/schema1 checked. Existing data/old pending retained. Full npm test interrupted/unknown. No push/publication/Netlify.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2125",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2125-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.154,
+      "log": "tmp/duema-target-10000/focused-2125.log",
+      "reason": "Initial focused13/17 failed fixture tried to attack with Revolver Fish (cannot attack). Replaced tie fixture with actual vanilla TriHorn5000. Added actual win watcher and permanent no-attack after two turn transitions. Final19 pass; related/online/check pass. No runtime rule changes needed."
+    }
+  ],
+  "next": "Continue manually toward 10,855 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify.",
+  "verifiedCodeCommit": "5176382bf2eafb4312a9315998cba51d60817a54"
+}
