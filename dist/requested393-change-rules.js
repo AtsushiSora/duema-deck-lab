@@ -11,12 +11,13 @@ export function createRequested393ChangeRules(api){
  function mandatoryReplacement(s,p,x,origin){const c=effective(x,s);if(c.g34Omega||c.gNeo&&x.under?.length||card(x).starEvolution)return true;if(c.exLife){const ids=new Set(api.allLayers(x).flatMap(y=>[...(y.exLifeShieldUids||[]),...(y.exLifeShieldUid?[y.exLifeShieldUid]:[])]));if(s.players[p].shields.some(y=>ids.has(api.shieldGroup(y))))return true;}return origin==='grave'&&!!(c.graveToHand||c.destroyToHand||c.graveToMana||c.destroyToMana||c.destroyToDeck||c.death||c.caddy||api.destroyToHand393?.(s,p,x));}
  function canSwap(s,t,x){const old=live(s,t);return !!old&&(!t.g1651Oni||api.oniTime1303(s,t.p))&&!mandatoryReplacement(s,t.p,old,t.origin)&&api.canLeave(s,t.p,old,{destroy:t.origin==='grave'})&&api.canMoveZone(s,t.p,t.origin)&&!card(old).starEvolution&&eligible(s,t,x)&&(!card(x).evolution||bases(s,t,x).length>0)&&!api.entryWouldReplace393?.(s,t.p,card(x),t.origin);}
  function beginSwap(s,t){const old=live(s,t),x=incoming(s,t);if(!old||!x||!canSwap(s,t,x))return;const c=card(x);if((c.evolution||c.neoEvolution)&&t.baseUid!==null&&!bases(s,t,x).some(y=>y.uid===t.baseUid))return;if(c.evolution&&!t.baseUid)return;
+  if(api.beginSwap2603?.(s,t.p,c,t.origin,{...t,op:'g393C_SwapBegin2603'}))return;
   const outgoing=api.allLayers(old).map(y=>({uid:y.uid,serial:y.zoneSerial||0})),attack=structuredClone(s.attack);put(s,{...t,op:'g393C_SwapFinish',outgoing,attack,tapped:old.tapped});
   move(s,[{player:t.p,uid:old.uid,to:t.origin,destroy:t.origin==='grave',exchange:true,controller:t.p}]);
  }
  function finish(s,t){const own=s.players[t.p],x=incoming(s,t);if(!x||!t.outgoing.every(r=>own[t.origin].some(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial+1)||api.ruleReturnedGR1975?.(s,t.p,r,t.origin))||own.battle.some(y=>y.uid===t.uid)||!eligible(s,t,x)||api.entryWouldReplace393?.(s,t.p,card(x),t.origin))return;
   if(t.baseUid&&!api.evolutionBases(s,t.p,card(x)).some(y=>y.uid===t.baseUid))return;
-  remove(own[t.origin],x.uid);clear(x,'battle');enter(s,t.p,x,t.baseUid||null,{origin:t.origin,execution:false});
+  remove(own[t.origin],x.uid);clear(x,'battle');enter(s,t.p,x,t.baseUid||null,{origin:t.origin,execution:false,g2603Declined:t.g2603SwapDeclined});
   if(own.battle.includes(x))resume(s,{...t,targetIncarnation:x.incarnation||0});
   else afterEntry(s,t.p,x,{...t,op:'g393C_SwapResume'},put);
  }
@@ -27,6 +28,7 @@ export function createRequested393ChangeRules(api){
  function run(s,t){if(!t.op.startsWith('g393C_'))return false;const own=s.players[t.p];switch(t.op){
   case'g393C_Swap':{if(!live(s,t))break;const rows=own[t.origin].filter(x=>canSwap(s,t,x));if(rows.length)choice(s,t,t.g1651Oni?'鬼タイム：入れ替えるコスト8以下の進化ではないクリーチャーを選ぶ':(t.origin==='grave'?'Jクライム':'Jチェンジ')+t.max+'：入れ替えるジョーカーズを選ぶ',[...rows.map(x=>opt(card(x).name,{uid:x.uid,serial:x.zoneSerial||0},20+cost(card(x)),x.cardId)),skip()]);break;}
   case'g393C_Base':{const x=incoming(s,t);if(x&&canSwap(s,t,x))choice(s,t,'入れ替えて出すクリーチャーの進化元を選ぶ',[...(!card(x).evolution?[opt('進化させずに出す',null,0)]:[]),...bases(s,t,x).map(y=>opt(card(y).name,y.uid,10,y.cardId))]);break;}
+  case'g393C_SwapBegin2603':beginSwap(s,t);break;
   case'g393C_SwapFinish':finish(s,t);break;
   case'g393C_SwapResume':resume(s,t);break;
   case'g393C_Smash':{const row=smashSource(s,t),face=faces(card(t.source))[1];if(row&&face&&api.canCast(s,t.p,face,row.origin))choice(s,t,'スマッシュ・バーストで「'+face.name+'」を唱える？',[opt('呪文側を唱える',true,own.deck.length<=1?-1000:20,t.source),skip()]);break;}

@@ -31,7 +31,9 @@ export function createGalaxyRules(api){
   case'g22ManaPermit':choice(s,t,'このターン、マナから召喚できるクリーチャーを選ぶ',own.mana.filter(x=>card(x).type==='creature').map(x=>opt(card(x).name,x.uid,cost(card(x)),card(x).id)));break;
   case'g22Speed':if(own.mana.some(x=>api.manaColors(card(x),s,t.p).includes('火')))choice(s,t,'スピードアタッカーを与える他のクリーチャーを選ぶ',creatures(s,t.p).filter(x=>x.uid!==t.uid).map(x=>opt(card(x).name,x.uid,x.entered===s.turn?20:0,x.cardId)));break;
   case'g22BounceEnd':{const x=own.battle.find(x=>x.uid===t.uid&&(x.incarnation||0)===t.incarnation);if(x)move(s,[{player:t.p,uid:x.uid,to:'hand'}]);break;}
-  case'g22Replace':{const e=t.entryUid?s.g22Entries?.find(e=>e.inst.uid===t.entryUid):s.g22Entry;if(!e)break;choice(s,t,'バトルゾーンに出ることを置き換える効果を選ぶ',e.choices.map((x,i)=>opt(card(x.source).name+'：'+(x.to==='mana'?'マナへ':x.to==='hand'?'手札へ':x.to==='extra'?'超次元へ':x.to==='untap1619'?'アンタップして出す':'墓地へ'),i,x.to==='grave'?5:10,x.source)));break;}
+  case'g22ManaSwap2603':api.beginManaExchange753(s,{...t.exchange,g2603SwapDeclined:t.g2603SwapDeclined},t.baseUid);break;
+  case'g22Swap2603':choice(s,t,'入れ替えを登場の置換で失敗させる？',[...t.choices.map((x,i)=>opt(card(x.source).name+'の置換を適用する',i,15,x.source)),opt('適用しない',null,0)]);break;
+  case'g22Replace':{const e=t.entryUid?s.g22Entries?.find(e=>e.inst.uid===t.entryUid):s.g22Entry;if(!e)break;choice(s,t,'バトルゾーンに出ることを置き換える効果を選ぶ',[...e.choices.map((x,i)=>opt(card(x.source).name+'：'+(x.to==='mana'?'マナへ':x.to==='hand'?'手札へ':x.to==='extra'?'超次元へ':x.to==='untap1619'?'アンタップして出す':'墓地へ'),i,x.to==='grave'?5:10,x.source)),...(e.choices.every(x=>x.g2603Key)?[opt('適用しない',null,0)]:[])]);break;}
   default:throw Error('未実装のギャラクシー効果：'+t.op);
  }return true;}
  function chosen(s,t,value){if(!t.op.startsWith('g22'))return false;const own=s.players[t.p];switch(t.op){
@@ -39,7 +41,8 @@ export function createGalaxyRules(api){
   case'g22Shuffle':if(value!==null)shuffleGrave(s,t,value);break;
   case'g22ManaPermit':{const x=own.mana.find(x=>x.uid===value);if(x)x.g22ManaAllowed=s.turn;break;}
   case'g22Speed':{const x=own.battle.find(x=>x.uid===value);if(x)x.gospelSpeed=s.turn;break;}
-  case'g22Replace':applyReplacement(s,value,t.entryUid);break;
+  case'g22Replace':if(value===null)declineEntry2603(s,t.entryUid);else applyReplacement(s,value,t.entryUid);break;
+  case'g22Swap2603':if(value===null)put(s,{...t.resume,g2603SwapDeclined:[...(t.resume.g2603SwapDeclined||[]),...t.choices.map(x=>x.g2603Key)]});else log(s,t.entryPlayer,'swapFailed',card(t.choices[value].source).name+'の登場置換を選んだため入れ替えは実行されない',{cardId:t.source});break;
   default:throw Error('未実装のギャラクシー選択：'+t.op);
  }return true;}
  // QA45461: a conditional consequence of alternative payment does not start with an entry trigger.
@@ -59,9 +62,48 @@ export function createGalaxyRules(api){
  const d=effective(x,s),rule=d.g1452NonSummonGrave;
  if(rule&&!x.sealed&&!x.faceDown&&!api.ignored(s,x)&&(rule==='both'||owner!==p))list.push({source:x.cardId,owner,to:'grave',toOwnerGrave:true});
  }return list;}
+ // These are optional creature-entry replacements, before entry events are created.
+ function entryText2603(c,options={}){
+  // 44197: conditional ST bonuses exist before entry only when activated.
+  let text=c.text||'';
+  if(c.triggerPlus&&!options.plus)text=text.replace(/\{x\+\}[^\n]*/g,'');
+  if(c.superTrigger&&!options.super)text=text.replace(/xB[^\n]*/g,'');
+  // Includes equivalent legacy wording and keyword reminder entry abilities (46861).
+  return gaiaEntryText({...c,text});
+ }
+ function optionalEntries2603(s,p,c,declined=[],options={}){
+  if(!api.wouldEnterCreature(s,p,c))return [];
+  return creatures(s,1-p).flatMap(x=>{
+   const d=effective(x,s),r=d.g2603Entry,k='g2603Entry:'+key(x);
+   if(!r||x.sealed||x.faceDown||api.ignored(s,x)||(s.once||{})[k]===s.turn||declined.includes(k)||
+    r.ownTurn&&s.active!==1-p||r.handMax!==undefined&&s.players[1-p].hand.length>r.handMax||
+    r.startText&&!entryText2603(c,options))return [];
+   return [{source:x.cardId,owner:1-p,to:r.to,g2603Key:k,g2603Creature:true,...(r.to==='mana'?{toOwnerMana:true}:{toOwnerGrave:true})}];
+  });
+ }
+ function priorEntries2603(s,p,c){
+  if(c.type!=='creature')return [];
+  const owner=1-p,rows=s.players[owner].battle,out=[];
+  if(s.active===p&&(s.players[p].enteredThisTurn||0)>=2)for(const x of rows)if(!api.ignored(s,x)&&effective(x,s).g47Manhattan)out.push({source:x.cardId,owner,to:'mana',g2603Creature:true});
+  if(s.active!==p)for(const x of rows)if(card(x).g49Red&&!api.ignored(s,x)&&creatures(s,owner).some(y=>y.uid!==x.uid&&colors(effective(y,s)).includes('火')&&String(effective(y,s).race).includes('コマンド')))out.push({source:x.cardId,owner,to:'grave',g2603Creature:true});
+  return out;
+ }
+ function declineEntry2603(s,uid){
+  const e=s.g22Entries?.find(e=>e.inst.uid===uid);if(!e)return;
+  s.g22Entries=s.g22Entries.filter(x=>x!==e);if(!s.g22Entries.length)delete s.g22Entries;
+  api.enter(s,e.p,e.inst,e.baseUid,{...e.options,g2603Declined:[...(e.options.g2603Declined||[]),...e.choices.map(x=>x.g2603Key)]});
+ }
+ function beginSwap2603(s,p,c,origin,resume){
+  // A mandatory replacement already makes an exchange impossible. No optional use occurs.
+  if(replacementOptions(s,p,c,origin,false).length||priorEntries2603(s,p,c).length)return false;
+  const choices=optionalEntries2603(s,p,c,resume.g2603SwapDeclined);
+  if(!choices.length)return false;
+  put(s,task('g22Swap2603',1-p,c.id,{entryPlayer:p,choices,resume}));return true;
+ }
  function applyReplacement(s,index,uid=null,immediate=null){
   const e=immediate||(uid?s.g22Entries?.find(e=>e.inst.uid===uid):s.g22Entry);if(!e)return;
   const r=e.choices[index],own=s.players[e.p],x=e.inst,origins=new Map([[x.uid,{zone:e.options.origin,...(e.options.originState1693||{serial:x.zoneSerial,tapped:x.tapped})}]]);
+  if(r.g2603Key)(s.once??={})[r.g2603Key]=s.turn;
   if(r.to==='untap1619'){
    if(s.g22Entry===e)delete s.g22Entry;
    if(s.g22Entries){s.g22Entries=s.g22Entries.filter(v=>v!==e);if(!s.g22Entries.length)delete s.g22Entries;}
@@ -84,10 +126,10 @@ export function createGalaxyRules(api){
    }
   }
   // Hand-evolution material moves with the creature under Gaia or Zoro (QA39125, QA48906).
-  if(card(x).g827HandWaterEvolution&&(card(r.source).gaiaEntry||card(r.source).g2290Kent||card(r.source).g2227NoManaEntry||card(r.source).g2353Glassa||card(r.source).g2353Alice||r.g35Role==='zoro'))
+  if(card(x).g827HandWaterEvolution&&(card(r.source).gaiaEntry||card(r.source).g2290Kent||card(r.source).g2227NoManaEntry||card(r.source).g2353Glassa||card(r.source).g2353Alice||r.g2603Creature||r.g35Role==='zoro'))
    api.attachHandEvolution(s,e.p,x,e.baseUid);
   // Creature replacements move the grave-evolution stack together (QA39123, QA48906).
-  if((card(r.source).gaiaEntry||card(r.source).g2290Kent||card(r.source).g2227NoManaEntry||card(r.source).g2353Glassa||card(r.source).g2353Alice||r.g35Role==='zoro')&&Array.isArray(e.baseUid)&&
+  if((card(r.source).gaiaEntry||card(r.source).g2290Kent||card(r.source).g2227NoManaEntry||card(r.source).g2353Glassa||card(r.source).g2353Alice||r.g2603Creature||r.g35Role==='zoro')&&Array.isArray(e.baseUid)&&
    (card(x).g31Evolution?.zone==='grave'||card(x).graveEvolution)){
    const bases=e.baseUid.map(uid=>own.grave.find(y=>y.uid===uid));
    if(bases.some(y=>!y))throw Error('墓地進化元がありません');
@@ -108,9 +150,11 @@ export function createGalaxyRules(api){
    const base=e.options.g45MDeckBase;delete x.under;
    clear(base,'grave');api.addDeckZone1365(s,e.p,'grave',base);
   }
-  const all=api.layers(x),moved=[];for(const y of all){const old=origins.get(y.uid);clear(y,r.to);if(old?.zone===r.to&&(!r.toOwnerGrave||(y.cardOwner??e.p)===e.p)){if(old.serial===undefined)delete y.zoneSerial;else y.zoneSerial=old.serial;y.tapped=old.tapped;own[r.to].push(y);}else moved.push(y);}
+  const all=api.layers(x),moved=[];for(const y of all){const old=origins.get(y.uid);clear(y,r.to);if(old?.zone===r.to&&(!(r.toOwnerGrave||r.toOwnerMana)||(y.cardOwner??e.p)===e.p)){if(old.serial===undefined)delete y.zoneSerial;else y.zoneSerial=old.serial;y.tapped=old.tapped;own[r.to].push(y);}else moved.push(y);}
   if(r.toOwnerHand||r.toOwnerExtra){
    for(const owner of[0,1])api.addAfterDeckReplacement1365(s,owner,r.to,...moved.filter(y=>(y.cardOwner??e.p)===owner));
+  }else if(r.toOwnerMana){
+   for(const owner of [0,1])api.addAfterDeckReplacement1365(s,owner,'mana',...moved.filter(y=>(y.cardOwner??e.p)===owner));
   }else if(r.toOwnerGrave){
    for(const owner of [0,1])api.addAfterDeckReplacement1365(s,owner,'grave',...moved.filter(y=>(y.cardOwner??e.p)===owner));
   }else if(moved.length)api.addAfterDeckReplacement1365(s,e.p,r.to,...moved);
@@ -122,25 +166,27 @@ export function createGalaxyRules(api){
 
  function variants(s,p,c){const list=reducers(s,p,c).map(key),subsets=list.reduce((all,x)=>[...all,...all.map(a=>[...a,x])],[[]]);return subsets.filter(x=>x.length!==list.length);}
  function playAllowed(s,p,c,origin){return api.canCast(s,p,c)&&api.canEnter(s,p,c,{origin,execution:true})&&(!c.evolution||api.evolutionBases(s,p,c).length);}
- return {run,chosen,reductionVariants:variants,manaPermits(s,p,x){return [...(x.g22ManaAllowed===s.turn?[null]:[]),...manaAuthorities(s,p).map(key)];},
+ return {run,chosen,beginSwap2603,hasOptional2603:(s,p,c,options)=>optionalEntries2603(s,p,c,options?.g2603Declined,options).length>0,reductionVariants:variants,manaPermits(s,p,x){return [...(x.g22ManaAllowed===s.turn?[null]:[]),...manaAuthorities(s,p).map(key)];},
   effect(s,p,c){switch(c.effect){case'destroy6000':put(s,task('destroyPower',p,c.id,{max:6000}));break;case'masterGGGLoot':put(s,task('g22Master',p,c.id));break;case'untapTwoMana':put(s,task('g22UntapMana',p,c.id,{selected:[]}));break;case'fairyDiscard6000':put(s,task('g22FairySpell',p,c.id));break;case'graveShuffle':put(s,task('g22Shuffle',p,c.id));break;case'permitManaSummon':put(s,task('g22ManaPermit',p,c.id));break;default:return false;}return true;},
   discount:(s,p,c)=>chosenReducers(s,p,c).length,
   played(s,p,c,inst,origin,permit){for(const x of chosenReducers(s,p,c))(s.g22UsedDiscount??={})[key(x)]=s.turn;if(origin==='mana'){delete inst.g22ManaAllowed;if(permit)(s.g22UsedMana??={})[permit]=s.turn;}},
   discarded(s,t,x,actual){if(t.galaxyKey&&actual)s.g22Discards[t.galaxyKey].push(x.cardId);},
   attack(s,p,x){const d=effective(x,s);if(api.selfStopped(s,p))return;if(d.giveSpeedOnAttack)effect(s,p,x.cardId,'g22Speed',{uid:x.uid});if(d.blazeLoot)effect(s,p,x.cardId,'g22Blaze');},
   end(s){return creatures(s,s.active).filter(x=>effective(x,s).bounceUntappedEnd&&!x.tapped).map(x=>({player:s.active,source:x.cardId,effect:'extended',task:task('g22BounceEnd',s.active,x.cardId,{uid:x.uid,incarnation:x.incarnation||0})}));},
-  entryWouldReplace:(s,p,c,origin='hand',execution=true)=>replacementOptions(s,p,c,origin,execution).length>0,
+  entryWouldReplace:(s,p,c,origin='hand',execution=true)=>replacementOptions(s,p,c,origin,execution).length>0||priorEntries2603(s,p,c).length>0,
   replaceEntry(s,p,inst,baseUid,options){
    const c=card(inst),mana=s.players[p].mana;
    const manaCount=mana.length-(c.manaEvolution&&mana.some(x=>x.uid===baseUid)?1:0);
    const all=api.withEffect(s,options.effectController??api.effectActor(s),()=>
     replacementOptions(s,p,{...c,g34FreeCast:options.costPaid===false},options.origin||'hand',options.execution,manaCount,!!options.paidMana));
+   const optional2603=optionalEntries2603(s,p,c,options.g2603Declined,options);
+   all.push(...optional2603,...(optional2603.length?priorEntries2603(s,p,c):[]));
    const peach=options.g1619InitialTap&&api.wouldEnterCreature(s,p,c)&&api.peachCastle1619(s,p);
    if(peach)all.push({source:peach.cardId,owner:p,to:'untap1619'});
    if(!all.length)return false;
    const owner=all.some(x=>x.owner===s.active)?s.active:1-s.active,choices=all.filter(x=>x.owner===owner);
-   const entry={p,inst,baseUid,options,choices};
-   if(choices.length===1)applyReplacement(s,0,null,entry);
+   const entry={p,inst,baseUid,options:optional2603.length?{...options,effectController:options.effectController??api.effectActor(s)}:options,choices};
+   if(choices.length===1&&!choices[0].g2603Key)applyReplacement(s,0,null,entry);
    else{(s.g22Entries??=[]).push(entry);put(s,task('g22Replace',owner,inst.cardId,{entryUid:inst.uid}));}
    return true;
   },

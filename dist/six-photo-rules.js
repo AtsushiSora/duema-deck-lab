@@ -357,6 +357,7 @@ export function createSixPhotoRules(api){
  function countDiscountMax499(s,p,c){
   const t=c.g212CountDiscount;
   if(!t)return 0;
+  if(t.g2603Attackers)return countDraw(s,p,{g1842AttackingCreatures:true})*t.amount;
   if(t.g1869ShieldDeficit!==undefined)return Math.max(0,t.g1869ShieldDeficit-s.players[p].shields.length);
   if(t.g1864ManaNotAhead&&s.players[p].mana.length>s.players[1-p].mana.length)return 0;
   if(t.g1838AllMultiMana&&!s.players[p].mana.every(x=>!x.faceDown&&api.manaColors(api.zoneCard(s,p,x,'mana'),s,p).length>1))return 0;

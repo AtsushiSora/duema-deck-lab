@@ -1,0 +1,1101 @@
+{
+  "phase": 2603,
+  "baseline": "73b9166ac491c55181faa21b865c5230ff65469b",
+  "checkedAt": "2026-12-04T11:53:08.481Z",
+  "baseCount": 11656,
+  "target": 11849,
+  "description": "Optional once-per-turn pre-entry creature replacements for Aniiomakua and Fumigard, atomic exchanges and native DDD distinct attacker reduction",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/45220/",
+    "https://dm.takaratomy.co.jp/rule/qa/47928/",
+    "https://dm.takaratomy.co.jp/rule/qa/44197/",
+    "https://dm.takaratomy.co.jp/rule/qa/44212/",
+    "https://dm.takaratomy.co.jp/rule/qa/46861/",
+    "https://dm.takaratomy.co.jp/rule/qa/38690/"
+  ],
+  "cards": [
+    {
+      "id": "dm23rp4-S04",
+      "name": "ア:ニーオ:マクア",
+      "canonicalId": "dm23rp4-S04",
+      "printId": "dm23rp4-S04",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4-S04",
+      "faces": [
+        {
+          "name": "ア:ニーオ:マクア",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "T・ブレイカー\n各ターンに一度、相手の「このクリーチャーが出た時」で始まる能力を持つクリーチャーが出る時、かわりに、そのクリーチャーを持ち主のマナゾーンに置かせてもよい。\nこのクリーチャーが離れた時、相手のアンタップしているクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。",
+          "race": "ヴェールアビス",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "g2603Entry": {
+          "to": "mana",
+          "startText": true
+        },
+        "g172Leave": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "filter": {
+              "untapped": true
+            },
+            "optional": true,
+            "toOwnerMana": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp4-S04.jpg",
+      "imageSha256": "507a17cc1147fd342f89ea37751c5f5c6902023382f23dac1fc867b1f22284ea",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp4-S04-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "998dface9748b67ff693ae0145fdd1c7b4d3ab32cda1b2c0ec378e3ab40a087e",
+        "allSearchIds": [
+          "dm23rp4-S04",
+          "dm23rp4x-S04",
+          "dm23rp4x-S04X",
+          "dm23rp4-06B",
+          "dm23rp4x-06B",
+          "dm23rp4-04A",
+          "dm23rp4x-04A"
+        ],
+        "allExactPrints": [
+          "dm23rp4-S04",
+          "dm23rp4x-S04",
+          "dm23rp4x-S04X",
+          "dm23rp4-06B",
+          "dm23rp4x-06B",
+          "dm23rp4-04A",
+          "dm23rp4x-04A"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T11:53:08.481Z",
+        "sha256": "604dad2e890358d183c5c3a2b1041cf5873931eae754bda518a3e9c9bea885b2",
+        "facesMatched": true,
+        "imageSha256": "507a17cc1147fd342f89ea37751c5f5c6902023382f23dac1fc867b1f22284ea"
+      }
+    },
+    {
+      "id": "dm25rp4-S04",
+      "name": "楽蛇の虚 フミガルド",
+      "canonicalId": "dm25rp4-S04",
+      "printId": "dm25rp4-S04",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-S04",
+      "faces": [
+        {
+          "name": "楽蛇の虚 フミガルド",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "このターン攻撃したクリーチャー１体につき、このクリーチャーの召喚コストを２少なくする。ただし、コストは０以下にはならない。\nD・D・D [ff05]\nスピードアタッカー\nW・ブレイカー\n自分のターンに１度、相手のクリーチャーが出る時、自分の手札が１枚以下なら、かわりにそのクリーチャーを墓地に置いてもよい。",
+          "race": "デーモン・コマンド",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "breaker": 2,
+        "ddd": {
+          "cost": 5,
+          "civilizations": [
+            "火",
+            "火"
+          ]
+        },
+        "g212CountDiscount": {
+          "g2603Attackers": true,
+          "amount": 2
+        },
+        "g2603Entry": {
+          "to": "grave",
+          "ownTurn": true,
+          "handMax": 1
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25rp4-S04.jpg",
+      "imageSha256": "62ec07236cc2cab231488d6d866a469163540bfe4e099a51ab350003144f1991",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25rp4-S04-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "fed0bfbbaaea69084f992e35a267d95d1450194c41d8df081089ccd0be7acfb3",
+        "allSearchIds": [
+          "dm25ex3-rp4Sec05",
+          "dm25rp4-Sec05",
+          "dm25ex3-rp4S04",
+          "dm25rp4-S04"
+        ],
+        "allExactPrints": [
+          "dm25rp4-S04",
+          "dm25ex3-rp4Sec05",
+          "dm25rp4-Sec05",
+          "dm25ex3-rp4S04"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T11:53:08.481Z",
+        "sha256": "dcbf05b8cdd30b17470648de718d3aa5af200f93f45daa7934c165c90c18215c",
+        "facesMatched": true,
+        "imageSha256": "62ec07236cc2cab231488d6d866a469163540bfe4e099a51ab350003144f1991"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm23rp4x-S04",
+      "name": "ア:ニーオ:マクア",
+      "canonicalId": "dm23rp4-S04",
+      "printId": "dm23rp4x-S04",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4x-S04",
+      "faces": [
+        {
+          "name": "ア:ニーオ:マクア",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "T・ブレイカー\n各ターンに一度、相手の「このクリーチャーが出た時」で始まる能力を持つクリーチャーが出る時、かわりに、そのクリーチャーを持ち主のマナゾーンに置かせてもよい。\nこのクリーチャーが離れた時、相手のアンタップしているクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。",
+          "race": "ヴェールアビス",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "g2603Entry": {
+          "to": "mana",
+          "startText": true
+        },
+        "g172Leave": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "filter": {
+              "untapped": true
+            },
+            "optional": true,
+            "toOwnerMana": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp4x-S04.jpg",
+      "imageSha256": "50852c95e62f40ca4c8874fb48bb191dd92ad55379ccb242d1c119cf3aeca27e",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp4x-S04-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "998dface9748b67ff693ae0145fdd1c7b4d3ab32cda1b2c0ec378e3ab40a087e",
+        "allSearchIds": [
+          "dm23rp4-S04",
+          "dm23rp4x-S04",
+          "dm23rp4x-S04X",
+          "dm23rp4-06B",
+          "dm23rp4x-06B",
+          "dm23rp4-04A",
+          "dm23rp4x-04A"
+        ],
+        "allExactPrints": [
+          "dm23rp4-S04",
+          "dm23rp4x-S04",
+          "dm23rp4x-S04X",
+          "dm23rp4-06B",
+          "dm23rp4x-06B",
+          "dm23rp4-04A",
+          "dm23rp4x-04A"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T11:53:08.481Z",
+        "sha256": "bd863b70bc7b03b53046506a12bdcceba657652ecb83671111402072a24e4ea6",
+        "facesMatched": true,
+        "imageSha256": "50852c95e62f40ca4c8874fb48bb191dd92ad55379ccb242d1c119cf3aeca27e"
+      }
+    },
+    {
+      "id": "dm23rp4x-S04X",
+      "name": "ア:ニーオ:マクア",
+      "canonicalId": "dm23rp4-S04",
+      "printId": "dm23rp4x-S04X",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4x-S04X",
+      "faces": [
+        {
+          "name": "ア:ニーオ:マクア",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "T・ブレイカー\n各ターンに一度、相手の「このクリーチャーが出た時」で始まる能力を持つクリーチャーが出る時、かわりに、そのクリーチャーを持ち主のマナゾーンに置かせてもよい。\nこのクリーチャーが離れた時、相手のアンタップしているクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。",
+          "race": "ヴェールアビス",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "g2603Entry": {
+          "to": "mana",
+          "startText": true
+        },
+        "g172Leave": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "filter": {
+              "untapped": true
+            },
+            "optional": true,
+            "toOwnerMana": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp4x-S04X.jpg",
+      "imageSha256": "6c1b4062828eac497960888611b9f78553be9d487f86f2c1549c7f6eb6753760",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp4x-S04X-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "998dface9748b67ff693ae0145fdd1c7b4d3ab32cda1b2c0ec378e3ab40a087e",
+        "allSearchIds": [
+          "dm23rp4-S04",
+          "dm23rp4x-S04",
+          "dm23rp4x-S04X",
+          "dm23rp4-06B",
+          "dm23rp4x-06B",
+          "dm23rp4-04A",
+          "dm23rp4x-04A"
+        ],
+        "allExactPrints": [
+          "dm23rp4-S04",
+          "dm23rp4x-S04",
+          "dm23rp4x-S04X",
+          "dm23rp4-06B",
+          "dm23rp4x-06B",
+          "dm23rp4-04A",
+          "dm23rp4x-04A"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T11:53:08.481Z",
+        "sha256": "fb5a470a0171760f5541dc7f13ceb7c3471382e584fccf3ff149955657598c49",
+        "facesMatched": true,
+        "imageSha256": "6c1b4062828eac497960888611b9f78553be9d487f86f2c1549c7f6eb6753760"
+      }
+    },
+    {
+      "id": "dm23rp4-06B",
+      "name": "ア:ニーオ:マクア",
+      "canonicalId": "dm23rp4-S04",
+      "printId": "dm23rp4-06B",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4-06B",
+      "faces": [
+        {
+          "name": "ア:ニーオ:マクア",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "T・ブレイカー\n各ターンに一度、相手の「このクリーチャーが出た時」で始まる能力を持つクリーチャーが出る時、かわりに、そのクリーチャーを持ち主のマナゾーンに置かせてもよい。\nこのクリーチャーが離れた時、相手のアンタップしているクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。",
+          "race": "ヴェールアビス",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "g2603Entry": {
+          "to": "mana",
+          "startText": true
+        },
+        "g172Leave": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "filter": {
+              "untapped": true
+            },
+            "optional": true,
+            "toOwnerMana": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp4-06B.jpg",
+      "imageSha256": "6d675dae1d4d6b5ec19c192bf27922d930afe46f7ec8d2fb0bf44abb39f138dc",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp4-06B-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "998dface9748b67ff693ae0145fdd1c7b4d3ab32cda1b2c0ec378e3ab40a087e",
+        "allSearchIds": [
+          "dm23rp4-S04",
+          "dm23rp4x-S04",
+          "dm23rp4x-S04X",
+          "dm23rp4-06B",
+          "dm23rp4x-06B",
+          "dm23rp4-04A",
+          "dm23rp4x-04A"
+        ],
+        "allExactPrints": [
+          "dm23rp4-S04",
+          "dm23rp4x-S04",
+          "dm23rp4x-S04X",
+          "dm23rp4-06B",
+          "dm23rp4x-06B",
+          "dm23rp4-04A",
+          "dm23rp4x-04A"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T11:53:08.481Z",
+        "sha256": "7b7d06eb1893aceede44dfff8531262f4ff811e8566a1edcb7ea30cec4ab8d07",
+        "facesMatched": true,
+        "imageSha256": "6d675dae1d4d6b5ec19c192bf27922d930afe46f7ec8d2fb0bf44abb39f138dc"
+      }
+    },
+    {
+      "id": "dm23rp4x-06B",
+      "name": "ア:ニーオ:マクア",
+      "canonicalId": "dm23rp4-S04",
+      "printId": "dm23rp4x-06B",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4x-06B",
+      "faces": [
+        {
+          "name": "ア:ニーオ:マクア",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "T・ブレイカー\n各ターンに一度、相手の「このクリーチャーが出た時」で始まる能力を持つクリーチャーが出る時、かわりに、そのクリーチャーを持ち主のマナゾーンに置かせてもよい。\nこのクリーチャーが離れた時、相手のアンタップしているクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。",
+          "race": "ヴェールアビス",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "g2603Entry": {
+          "to": "mana",
+          "startText": true
+        },
+        "g172Leave": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "filter": {
+              "untapped": true
+            },
+            "optional": true,
+            "toOwnerMana": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp4x-06B.jpg",
+      "imageSha256": "6d675dae1d4d6b5ec19c192bf27922d930afe46f7ec8d2fb0bf44abb39f138dc",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp4x-06B-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "998dface9748b67ff693ae0145fdd1c7b4d3ab32cda1b2c0ec378e3ab40a087e",
+        "allSearchIds": [
+          "dm23rp4-S04",
+          "dm23rp4x-S04",
+          "dm23rp4x-S04X",
+          "dm23rp4-06B",
+          "dm23rp4x-06B",
+          "dm23rp4-04A",
+          "dm23rp4x-04A"
+        ],
+        "allExactPrints": [
+          "dm23rp4-S04",
+          "dm23rp4x-S04",
+          "dm23rp4x-S04X",
+          "dm23rp4-06B",
+          "dm23rp4x-06B",
+          "dm23rp4-04A",
+          "dm23rp4x-04A"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T11:53:08.481Z",
+        "sha256": "a19f0f5246d89010fcd0db0c8c2946a08a79e1b6cfefb88f354ec16a446df8ba",
+        "facesMatched": true,
+        "imageSha256": "6d675dae1d4d6b5ec19c192bf27922d930afe46f7ec8d2fb0bf44abb39f138dc"
+      }
+    },
+    {
+      "id": "dm23rp4-04A",
+      "name": "ア:ニーオ:マクア",
+      "canonicalId": "dm23rp4-S04",
+      "printId": "dm23rp4-04A",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4-04A",
+      "faces": [
+        {
+          "name": "ア:ニーオ:マクア",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "T・ブレイカー\n各ターンに一度、相手の「このクリーチャーが出た時」で始まる能力を持つクリーチャーが出る時、かわりに、そのクリーチャーを持ち主のマナゾーンに置かせてもよい。\nこのクリーチャーが離れた時、相手のアンタップしているクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。",
+          "race": "ヴェールアビス",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "g2603Entry": {
+          "to": "mana",
+          "startText": true
+        },
+        "g172Leave": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "filter": {
+              "untapped": true
+            },
+            "optional": true,
+            "toOwnerMana": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp4-04A.jpg",
+      "imageSha256": "e496b5a35b32e8c380ddc78a6b85f5c6051c49c23b4a7cabf8c765664208956d",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp4-04A-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "998dface9748b67ff693ae0145fdd1c7b4d3ab32cda1b2c0ec378e3ab40a087e",
+        "allSearchIds": [
+          "dm23rp4-S04",
+          "dm23rp4x-S04",
+          "dm23rp4x-S04X",
+          "dm23rp4-06B",
+          "dm23rp4x-06B",
+          "dm23rp4-04A",
+          "dm23rp4x-04A"
+        ],
+        "allExactPrints": [
+          "dm23rp4-S04",
+          "dm23rp4x-S04",
+          "dm23rp4x-S04X",
+          "dm23rp4-06B",
+          "dm23rp4x-06B",
+          "dm23rp4-04A",
+          "dm23rp4x-04A"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T11:53:08.481Z",
+        "sha256": "3b0e1b21e9a7fd507d65fe93f8ed9116e881fc26b202b682a08693c9ae920dc4",
+        "facesMatched": true,
+        "imageSha256": "e496b5a35b32e8c380ddc78a6b85f5c6051c49c23b4a7cabf8c765664208956d"
+      }
+    },
+    {
+      "id": "dm23rp4x-04A",
+      "name": "ア:ニーオ:マクア",
+      "canonicalId": "dm23rp4-S04",
+      "printId": "dm23rp4x-04A",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4x-04A",
+      "faces": [
+        {
+          "name": "ア:ニーオ:マクア",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "T・ブレイカー\n各ターンに一度、相手の「このクリーチャーが出た時」で始まる能力を持つクリーチャーが出る時、かわりに、そのクリーチャーを持ち主のマナゾーンに置かせてもよい。\nこのクリーチャーが離れた時、相手のアンタップしているクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。",
+          "race": "ヴェールアビス",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 3,
+        "g2603Entry": {
+          "to": "mana",
+          "startText": true
+        },
+        "g172Leave": [
+          {
+            "op": "Target",
+            "to": "mana",
+            "filter": {
+              "untapped": true
+            },
+            "optional": true,
+            "toOwnerMana": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23rp4x-04A.jpg",
+      "imageSha256": "e496b5a35b32e8c380ddc78a6b85f5c6051c49c23b4a7cabf8c765664208956d",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23rp4x-04A-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "998dface9748b67ff693ae0145fdd1c7b4d3ab32cda1b2c0ec378e3ab40a087e",
+        "allSearchIds": [
+          "dm23rp4-S04",
+          "dm23rp4x-S04",
+          "dm23rp4x-S04X",
+          "dm23rp4-06B",
+          "dm23rp4x-06B",
+          "dm23rp4-04A",
+          "dm23rp4x-04A"
+        ],
+        "allExactPrints": [
+          "dm23rp4-S04",
+          "dm23rp4x-S04",
+          "dm23rp4x-S04X",
+          "dm23rp4-06B",
+          "dm23rp4x-06B",
+          "dm23rp4-04A",
+          "dm23rp4x-04A"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T11:53:08.481Z",
+        "sha256": "9be51302167072e7323f1c617939edb682945fc5d675988e7c95954b68244996",
+        "facesMatched": true,
+        "imageSha256": "e496b5a35b32e8c380ddc78a6b85f5c6051c49c23b4a7cabf8c765664208956d"
+      }
+    },
+    {
+      "id": "dm25ex3-rp4Sec05",
+      "name": "楽蛇の虚 フミガルド",
+      "canonicalId": "dm25rp4-S04",
+      "printId": "dm25ex3-rp4Sec05",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex3-rp4Sec05",
+      "faces": [
+        {
+          "name": "楽蛇の虚 フミガルド",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "このターン攻撃したクリーチャー１体につき、このクリーチャーの召喚コストを２少なくする。ただし、コストは０以下にはならない。\nD・D・D [ff05]\nスピードアタッカー\nW・ブレイカー\n自分のターンに１度、相手のクリーチャーが出る時、自分の手札が１枚以下なら、かわりにそのクリーチャーを墓地に置いてもよい。",
+          "race": "デーモン・コマンド",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "breaker": 2,
+        "ddd": {
+          "cost": 5,
+          "civilizations": [
+            "火",
+            "火"
+          ]
+        },
+        "g212CountDiscount": {
+          "g2603Attackers": true,
+          "amount": 2
+        },
+        "g2603Entry": {
+          "to": "grave",
+          "ownTurn": true,
+          "handMax": 1
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex3-rp4Sec05.jpg",
+      "imageSha256": "9affa1b29fb2020a9e0d896f02b3986dd93349e36bc69e24c6123f22c6379965",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex3-rp4Sec05-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "fed0bfbbaaea69084f992e35a267d95d1450194c41d8df081089ccd0be7acfb3",
+        "allSearchIds": [
+          "dm25ex3-rp4Sec05",
+          "dm25rp4-Sec05",
+          "dm25ex3-rp4S04",
+          "dm25rp4-S04"
+        ],
+        "allExactPrints": [
+          "dm25rp4-S04",
+          "dm25ex3-rp4Sec05",
+          "dm25rp4-Sec05",
+          "dm25ex3-rp4S04"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T11:53:08.481Z",
+        "sha256": "287748ee382818b3e95e32ef27d9563920063183213aeea5c7b34352ef9b473a",
+        "facesMatched": true,
+        "imageSha256": "9affa1b29fb2020a9e0d896f02b3986dd93349e36bc69e24c6123f22c6379965"
+      }
+    },
+    {
+      "id": "dm25rp4-Sec05",
+      "name": "楽蛇の虚 フミガルド",
+      "canonicalId": "dm25rp4-S04",
+      "printId": "dm25rp4-Sec05",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-Sec05",
+      "faces": [
+        {
+          "name": "楽蛇の虚 フミガルド",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "このターン攻撃したクリーチャー１体につき、このクリーチャーの召喚コストを２少なくする。ただし、コストは０以下にはならない。\nD・D・D [ff05]\nスピードアタッカー\nW・ブレイカー\n自分のターンに１度、相手のクリーチャーが出る時、自分の手札が１枚以下なら、かわりにそのクリーチャーを墓地に置いてもよい。",
+          "race": "デーモン・コマンド",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "breaker": 2,
+        "ddd": {
+          "cost": 5,
+          "civilizations": [
+            "火",
+            "火"
+          ]
+        },
+        "g212CountDiscount": {
+          "g2603Attackers": true,
+          "amount": 2
+        },
+        "g2603Entry": {
+          "to": "grave",
+          "ownTurn": true,
+          "handMax": 1
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25rp4-Sec05.jpg",
+      "imageSha256": "07b8d1fa2dc68cef8563919226eaccaf4e4a0f8f1dda0880190fb3a92f0e0df2",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25rp4-Sec05-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "fed0bfbbaaea69084f992e35a267d95d1450194c41d8df081089ccd0be7acfb3",
+        "allSearchIds": [
+          "dm25ex3-rp4Sec05",
+          "dm25rp4-Sec05",
+          "dm25ex3-rp4S04",
+          "dm25rp4-S04"
+        ],
+        "allExactPrints": [
+          "dm25rp4-S04",
+          "dm25ex3-rp4Sec05",
+          "dm25rp4-Sec05",
+          "dm25ex3-rp4S04"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T11:53:08.481Z",
+        "sha256": "c4a2af8aefe28b497c2af11b10185b4ff60ba38219ba4b3ab5616ecf3552bea4",
+        "facesMatched": true,
+        "imageSha256": "07b8d1fa2dc68cef8563919226eaccaf4e4a0f8f1dda0880190fb3a92f0e0df2"
+      }
+    },
+    {
+      "id": "dm25ex3-rp4S04",
+      "name": "楽蛇の虚 フミガルド",
+      "canonicalId": "dm25rp4-S04",
+      "printId": "dm25ex3-rp4S04",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex3-rp4S04",
+      "faces": [
+        {
+          "name": "楽蛇の虚 フミガルド",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "このターン攻撃したクリーチャー１体につき、このクリーチャーの召喚コストを２少なくする。ただし、コストは０以下にはならない。\nD・D・D [ff05]\nスピードアタッカー\nW・ブレイカー\n自分のターンに１度、相手のクリーチャーが出る時、自分の手札が１枚以下なら、かわりにそのクリーチャーを墓地に置いてもよい。",
+          "race": "デーモン・コマンド",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "breaker": 2,
+        "ddd": {
+          "cost": 5,
+          "civilizations": [
+            "火",
+            "火"
+          ]
+        },
+        "g212CountDiscount": {
+          "g2603Attackers": true,
+          "amount": 2
+        },
+        "g2603Entry": {
+          "to": "grave",
+          "ownTurn": true,
+          "handMax": 1
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex3-rp4S04.jpg",
+      "imageSha256": "8f438c3ac8dfe2b20850a7b5c4722b5be2fa9456f9f7fb75f47926ad46d2d433",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex3-rp4S04-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "fed0bfbbaaea69084f992e35a267d95d1450194c41d8df081089ccd0be7acfb3",
+        "allSearchIds": [
+          "dm25ex3-rp4Sec05",
+          "dm25rp4-Sec05",
+          "dm25ex3-rp4S04",
+          "dm25rp4-S04"
+        ],
+        "allExactPrints": [
+          "dm25rp4-S04",
+          "dm25ex3-rp4Sec05",
+          "dm25rp4-Sec05",
+          "dm25ex3-rp4S04"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-04T11:53:08.481Z",
+        "sha256": "c364db168fe85eac749bf80ba72357e40693c19b5cfe2129a8eec2e93d60d34e",
+        "facesMatched": true,
+        "imageSha256": "8f438c3ac8dfe2b20850a7b5c4722b5be2fa9456f9f7fb75f47926ad46d2d433"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/45220/",
+      "sha256": "04d0f0bdc54d666814f658f4aa22d66eed8f7bf1056681f211cfa86e7d30135e",
+      "checkedAt": "2026-12-04T11:53:08.481Z",
+      "reproduced": true,
+      "tests": "tests/standard2603-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の、このターン置換効果を適用していない《ア:ニーオ:マクア》がバトルゾーンにいる状況です。 相手の《AQvibrato》が攻撃する時、相手は《芸魔隠狐 カラクリバーシ》の「革命チェンジ」を宣言しました。この時、自分は《ア:ニーオ:マクア》の「各ターンに一度、相手の「このクリーチャーが出た時」で始まる能力を持つクリーチャーが出る時」の置換効果を適用して入れ替えを失敗させました。 《ア:ニーオ:マクア》の置換効果には「各ターンに一度」とあるので、このターンはもう適用できなくなりますか？ 類似例：《聖鎧亜キング・アルカディアスP'S》 Aいいえ、「革命チェンジ」の入れ替えが失敗したので、《ア:ニーオ:マクア》の置換効果も適用したことになりません。そのため、このターン中はまだ一度《ア:ニーオ:マクア》の置換効果を適用できる状態です。 今回のように、置換効果などでカードの移動が正常に行われない場合、入れ替えは失敗し、カードの移動や状態の変化は一切しません。そのため、置換効果も適用されたことになりません。 同ターン中、《ア:ニーオ:マクア》の置換効果が他で適用されていない限り、相手が再度《芸魔隠狐 カラクリバーシ》の「革命チェンジ」を使おうとしたとしても、その入れ替えを何度でも失敗させることができます。 （総合ルール 701.26b） ",
+      "scope": "Literal actual AQvibrato/Karakuribashi atomic RevolutionChange, can repeatedly fail without consuming per-turn use."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47928/",
+      "sha256": "1583f29b60fdcb5d724f412ee1d4e22a08f225523e8d6302d30c970d33b92228",
+      "checkedAt": "2026-12-04T11:53:08.481Z",
+      "reproduced": true,
+      "tests": "tests/standard2603-effects.test.mjs",
+      "ruling": "よくある質問 Qこのターン、《魔誕戦鬼デュランザメス》がはじめて攻撃し、「このクリーチャーの最初の攻撃の終わりに」の能力でアンタップしました。 その後、アンタップした《魔誕戦鬼デュランザメス》で再度攻撃し、《楽蛇の虚 フミガルド》の「D・D・D」の宣言をしたのですが、「このターン攻撃したクリーチャー１体につき、このクリーチャーの召喚コストを２少なくする」の効果で、召喚コストはいくつ少なくなりますか？ A召喚するコストは２だけ少なくなります。 この効果は攻撃した回数ではなく、攻撃したクリーチャーの体数を数えます。 攻撃したのは《魔誕戦鬼デュランザメス》１体だけなので、少なくなるのは２コストです。 ",
+      "scope": "Literal actual Duranzames repeated attacks count one body, native DDD FireFire3 cost."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44197/",
+      "sha256": "2aa6e35d935b9b4fdc0373aa534f97abd5966bbdac6e97e5187c8258e9b32db9",
+      "reproduced": true,
+      "tests": "tests/standard2603-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の《ア:ニーオ:マクア》がバトルゾーンにいる状況です。 自分のターン中、相手のシールドを２つブレイクした時、相手は「S・トリガー・プラス」で《水雲の聖沌 5u170n》を召喚しました。 《水雲の聖沌 5u170n》は通常は「このクリーチャーが出た時」の能力は持ちませんが、「S・トリガー・プラス」で「このクリーチャーが出た時」の能力を持ちます。 この時、《ア:ニーオ:マクア》の「相手の「このクリーチャーが出た時」で始まる能力を持つクリーチャーが出る時」の置換効果を適用し、《水雲の聖沌 5u170n》をマナゾーンに置かせることはできますか？ 類似例：《地封龍 ギャイア》《黒豆だんしゃく / 白米男しゃく》 類似能力：「スーパー・S・トリガー」 Aはい、できます。 「S・トリガー・プラス」の条件を満たしている状況で《水雲の聖沌 5u170n》が出ようとしている場合、それは「このクリーチャーが出た時」の能力を持つクリーチャーとして扱われます。 ",
+      "scope": "Literal actual Suiton STriggerPlus or Ririn SuperSoulRaid cases, both seats; semantic entry-trigger condition."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44212/",
+      "sha256": "569a71da89e76c6704f2ade307d365abebce5c583c37ff91fed13489465c1470",
+      "reproduced": true,
+      "tests": "tests/standard2603-effects.test.mjs",
+      "ruling": "よくある質問 Q《ボルシャック・ヴォルジャアク》の能力には「各ターンに一度」とありますが、これはどういうことですか？ 類似例：《ア:ニーオ:マクア》 A各ターン、トリガー条件を満たすたびに能力がトリガーし、１ターン中に１回だけその効果を使えるということです。 例えば《ボルシャック・ヴォルジャアク》の「各ターンに一度、クリーチャーが出た時、自分の山札の上から１枚目をシールド化してもよい」の場合、ターン中クリーチャーが出るたびにこの能力を使うかどうかを選択できます。 ターン中最初にクリーチャーが出た時にこの能力を使ってもいいですし、最初に出した時には使わず、次にクリーチャーが出た時に能力を使うこともできます。 また、この能力はそれを持つカード１枚につき１回使えます。《ボルシャック・ヴォルジャアク》が２体バトルゾーンにいる場合、１ターン中にそれぞれ１回ずつ、合計２回能力を使えます。 ",
+      "scope": "Direct per-source once/decline/nextturn/newincarnation tests; original question Voljaku, listed analogy Anima."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/46861/",
+      "sha256": "6e8176d5659e55d7444f75b2347d8a0edbeeccb5f4959829ff82f2ff1d0ae90e",
+      "reproduced": true,
+      "tests": "tests/standard2603-effects.test.mjs",
+      "ruling": "よくある質問 Q相手の《地封龍 ギャイア》がバトルゾーンにいる状況です。 自分が「超魂レイド」を持つ《深淵の侵鈴 リリン＝リリンカーン》をバトルゾーンに出す時、かわりにマナゾーンに置かれますか？ Aはい、かわりにマナゾーンに置きます。 キーワード能力の注釈文が「このクリーチャーが出た時」で始まっている場合も《地封龍 ギャイア》の置換効果が適用されます。 ",
+      "scope": "Literal actual Suiton STriggerPlus or Ririn SuperSoulRaid cases, both seats; semantic entry-trigger condition."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/38690/",
+      "sha256": "42925596208992ae8e163fadb8a4155a43f6105be5c92639c84318923988b811",
+      "reproduced": true,
+      "tests": "tests/standard2603-effects.test.mjs",
+      "ruling": "よくある質問 Qバトルゾーンに自分の《黒豆だんしゃく / 白米男しゃく》がいます。相手が《龍の極限 ドギラゴールデン》をバトルゾーンに出した時、自分の≪黒豆だんしゃく≫の能力は発動しますか？ Aはい、《龍の極限 ドギラゴールデン》は「このクリーチャーがバトルゾーンに出た時」の能力ですので、例え「革命チェンジ」によってバトルゾーンに出した場合でも、《黒豆だんしゃく / 白米男しゃく》の能力は発動します。 ",
+      "scope": "Equivalent legacy-entry-wording analogy only; tested actual legacy AquaHulcus, not a literal replay of BlackBean/DogiGolden."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmd34-003",
+      "name": "超DX ブリキンジェット",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "e86b3395aabb9806d17e087e1650c28fb112c5a76c50f7dec1e0126ef7aacb8d"
+    },
+    {
+      "id": "dmd34-008",
+      "name": "運命の新星 クシカーツ",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "a96be07039cd5a46c7770f82d7187f1dee09d59dc63f4b655d514821a4fcda6f"
+    },
+    {
+      "id": "dmd34-004",
+      "name": "ドギラゴン・チャンス",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "298742385f025d7e05ab5750857366c7b0905dcf5ad1c1892bf50195eebc5176"
+    },
+    {
+      "id": "dmd34-001",
+      "name": "宿命のドギラゴン銀刃",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "78816de8d43e41e4864311771bc446df01d34a507f52e94c0e83fbdf5fecca3e"
+    },
+    {
+      "id": "dmd35-006",
+      "name": "轟烈X ベガスダラー",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "31ba5e483fa32d2084d165ae5a45123e90e13a727083b7f7296c8a35bf6910ec"
+    },
+    {
+      "id": "dmd35-005",
+      "name": "ドキンダム・チャンス",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "4771edceffa4f44c9fa5b2417cec6b79e53384c40635a90eebf615b0ca293323"
+    },
+    {
+      "id": "dmd35-003",
+      "name": "轟獣X ゲリランチャー",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "19cfbfc931dfb966070178441cf1014304791465347b8add604d0c0c98399608"
+    },
+    {
+      "id": "dmd35-002",
+      "name": "ドキンダムBLACK",
+      "reason": "Official original card/one-print search/basic data and image reviewed. Full TCG gacha figure effect table and non-card source context still need primary evidence and implementation; Play’s list is materially different (e.g. its shield break vs TCG extra break) and must not substitute. No partial registration.",
+      "research": "tmp/duema-target-10000/research-dmd34-003.json",
+      "imageSha256": "cd675cbc30c8f70ed562d7095daca9e8fa231a3c972713704890a209d4baeb85"
+    },
+    {
+      "id": "dm22rp1-024",
+      "name": "２番ウッドのタイガーくん",
+      "reason": "All-zone mandatory mana-destination replacement except own hand; battle-only stay would be partial. Official full text and QA42145 checked; preserve for shared all-zone movement work.",
+      "research": "tmp/duema-target-10000/research-dm23rp4-S04.json"
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmr12-004 神々の地 ディオニソス",
+      "dm26-026 剛勇霊騎エシャロット",
+      "dm13-035 生命と霊力の変換"
+    ],
+    "rulingScope": "Complete two-card original text/basic/image/currentrestrictions and all11 exact print variants; no duplicate-name increase. Literal45220,47928,44197,46861, same-rule44212 per-source once, qualified38690 legacy-template analogy. Semantic innate entry-trigger matching reuses established Gaia parser for legacy wording and keyword reminders; conditional ST bonus clauses omitted unless active. Native optional replacement before arrival including EXLife/entry counters, physical owner destination, source copy/mute/once lifecycle. Source/controller selection serialized in existing entries/tasks; no schema-format change. Failed Revolution/J/Laputa swaps do not move either card or consume once; spent Anima plus native mandatory Manhattan regression fixed in shared atomic entry predicate. Native DDD FireFire5 with distinct attacked bodies reduction min1, actual first/repeated attacks, noCostReduction, source hand/ownturn conditions. Old g25 Pegasus/TrueHeavens/Meisei registered verification holds remain unchanged.",
+    "focusedRun": "focused-2603-coverage",
+    "relatedRun": "related-2603",
+    "relatedEvidenceRuns": [
+      "related-2603"
+    ],
+    "additionalRuns": [
+      "focused-2603-complete",
+      "focused-2603-first-ddd",
+      "focused-2603-literal-raid",
+      "focused-2603-swap-final",
+      "related-2603-entry",
+      "related-2603-swaps-final"
+    ],
+    "batchSizeReason": "Two candidates share optional once-per-turn pre-entry replacement; full abilities include semantic innate entry triggers, activated ST bonuses, native owner/physical-visit handling, exact pending swaps before either card moves and DDD attack-body reduction. Tiger all-zone mana replacement kept held; no partial third candidate added to inflate count.",
+    "resolvedAttempts": "Initial load exposed missing native DDD FireFire5 whitelist; added exact supported shape. Fixture errors corrected: const state reassignment after AES, stale pre-AES body pointer for untap, wrong modern-Joker ID, trying explicit break choice when single-shield break already auto-resolved, Akashic itself has entry ability so first Anima replacement deliberately declined before copying. Legacy Romanov text was a normal entry ability, not summon-only; use real summoned-only Zenith nonsummon Put. Additional official44197/46861 established activated conditional bonus and keyword reminder behavior; reused Gaia parser with ST bonus filtering. New spent-Anima+Manhattan JChange diagnostic reproduced half-swap; shared mandatory pre-entry predicate fixed and all affected swap cases49 regression rerun, passed. All raw failures retained and superseded by complete116 distinct successful focused evidence,136 related. No failed/interrupted run counted as passed.",
+    "atomicPredicateFix": {
+      "diagnostic": "tmp/duema-target-10000/focused-2603-mandatory-diagnostic.log",
+      "fixed": "Mandatory Manhattan/Red pre-entry replacements now reject native exchanges regardless of optional-source availability; before neither card moves. Existing physical IDs/formats unchanged.",
+      "verifiedRuns": [
+        "focused-2603-swap-final",
+        "related-2603-swaps-final"
+      ]
+    }
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-04T11:53:08.481Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm23rp4-S04": 4,
+      "dm25rp4-S04": 4,
+      "dm23rp4x-S04": 4,
+      "dm23rp4x-S04X": 4,
+      "dm23rp4-06B": 4,
+      "dm23rp4x-06B": 4,
+      "dm23rp4-04A": 4,
+      "dm23rp4x-04A": 4,
+      "dm25ex3-rp4Sec05": 4,
+      "dm25rp4-Sec05": 4,
+      "dm25ex3-rp4S04": 4
+    }
+  },
+  "registeredCardVerificationPending": [
+    {
+      "id": "dmex16-076",
+      "name": "超神羅ギュンター・ペガサス",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47923/",
+      "reason": "Existing g25DeployBatch suppresses Smax cleanup until all chosen creatures enter. Bounded diagnostic existing test explicitly confirmed two CRYMAX plus later creature arrive before Smax keep choice, contrary to official immediate interruption. This is not a normative passing regression; K9 uses no batch guard and its immediate interruption passed both seats. Requires separately scoped shared simultaneous-deployment fix; not silently resolved.",
+      "evidence": "tmp/duema-target-10000/diagnostic-2572-legacy-smax.log",
+      "tests": "tests/kenji-interactions.test.mjs:8",
+      "status": "reproduced-existing-rule-discrepancy"
+    },
+    {
+      "id": "dmr06-008",
+      "name": "トゥルー・ヘブンズ",
+      "status": "existing-baseline-owner-destination-failure-recorded",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr06-008",
+      "reason": "Its unchanged Target/Select definitions omit toOwnerShields for printed owner-destination text. A stolen physical card controlled by1 butowned0 goes to1 shields, expected0. Reproduced in both baseline0.604.20/b0b3c879 and currentengine; independent of newDydanos implementation. Keep this registered-card followup visible; do not claim it resolved.",
+      "evidence": {
+        "checkedAt": "2026-12-04T09:16:13.254Z",
+        "id": "dmr06-008",
+        "name": "トゥルー・ヘブンズ",
+        "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr06-008",
+        "printedText": "S・トリガー\nバトルゾーンにある相手の進化ではないクリーチャーを１体選ぶ。バトルゾーンに自分のエンジェル・コマンドが５体以上あれば、バトルゾーンにある相手の進化ではないクリーチャーをかわりに３体まで選ぶ。相手はその選ばれたクリーチャーを新しいシールドとして持ち主のシールドゾーンに裏向きにして加える。",
+        "unchangedDefinition": true,
+        "baselineEngineSha256": "d5b814dcdeb0fafacb36a7b20ae7472fada087c4711bbf630fe5cb4a5dc144b1",
+        "cases": [
+          {
+            "engine": "0.604.21",
+            "baseline": null,
+            "physicalOwner": 0,
+            "formerController": 1,
+            "expectedShieldOwner": 0,
+            "actualShieldOwner": 1,
+            "physicalUid": "complete-170"
+          },
+          {
+            "engine": "0.604.20",
+            "baseline": "b0b3c879029f6cd03a4b1124e18ac8ae7806a218",
+            "physicalOwner": 0,
+            "formerController": 1,
+            "expectedShieldOwner": 0,
+            "actualShieldOwner": 1,
+            "physicalUid": "complete-341"
+          }
+        ],
+        "note": "Read-only diagnostic, no effecttest passcount. Reproducible on the last verified baselineengine and currentengine with the unchanged registered card definition. Baselineengine loaded with absolute imports to currentdependencies; current six-rules change is additive battlegrave2595 unused by this case. ExactTarget shield move stillroutes tocontroller, contrary to printed owner destination. Keep registered-card followup; no card deletion, ID change, source mutation or publication."
+      }
+    },
+    {
+      "id": "dm23rp2-018",
+      "name": "冥逝邪夢",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43351/",
+      "status": "reproduced-existing-baseline-entry-rule-suppression",
+      "reason": "QA43351 says command entry fromMeisei removesonefireseal asSBA even though itsCIP triggers aresuppressed. Existing Meisei1991 uses g1684IgnoreEntry, whichnowalso suppressescommandSBA toserveQA47927 for fullentry-rule-ignoringK9/Heavens. Bothseats expect5 remainingseals butactual6. Samefail reproducedon clean f8d76a5188bc67235404a18405cb6bd40e7a3593 oldengine/extended/six/armored/carddata. No newNightmare flags executed. Do notcount these2 aspassed orchangeolder cardID/data; needsseparatelyscoped trigger-only vsall-entry-rule distinction.",
+      "relatedSource": "https://dm.takaratomy.co.jp/rule/qa/47927/",
+      "evidence": {
+        "name": "diagnostic-2598-baseline-seal",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=spec",
+          "--test-name-pattern=literalQA43351",
+          "tmp/duema-target-10000/baseline2598/standard1991-effects.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 0.862,
+        "log": "tmp/duema-target-10000/diagnostic-2598-baseline-seal.log",
+        "logSha256": "e2f23cfb463681d5050d99ea103498543cb5fb62d7c120a6d6f091d791004b08",
+        "sourceSha256": {
+          "engine.js": "3a3bab09ea963dbaa99475ae6e3f057776e7c998487c763d0ee8161088ac0a17",
+          "extended-rules.js": "9895b5a42ffcc26f7d6ab988425c3cb5481225231baa93a585ca9bea96f51c24",
+          "six-photo-rules.js": "82a681e7f48d24bd4a4648a2e058ea83937939288c4a764305a39ebea2e5b0f9",
+          "armored-rules.js": "360b932f4c4187bd02d6f2c362fa54637e7e324be195ab08384cff40f5b436d9",
+          "cards.json": "7cd900dca0b2819b0e61d3f877bf4347d700bf465d1c57546112ea858923aae1"
+        }
+      },
+      "tests": "tests/standard1991-effects.test.mjs:16",
+      "currentEvidence": "tmp/duema-target-10000/related-2598-selection.log",
+      "officialEvidence": [
+        {
+          "source": "https://dm.takaratomy.co.jp/rule/qa/43351/",
+          "file": "tmp/duema-target-10000/research/qa-43351.html",
+          "sha256": "bf03e640c31f6a6cf3a2651a6c7f12626bdfab17187faaa0ea201051f87860e3"
+        },
+        {
+          "source": "https://dm.takaratomy.co.jp/rule/qa/47927/",
+          "file": "tmp/duema-target-10000/research/qa-47927.html",
+          "sha256": "e119b9c7e3265c6b76af33ce7f0137dbfe758150ab633e4046815d260065710a"
+        }
+      ]
+    }
+  ],
+  "incompleteVerification": []
+}

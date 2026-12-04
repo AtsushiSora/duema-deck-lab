@@ -395036,18 +395036,89 @@
       ],
       "supportBatch": "phase-2602",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm23rp4-S04",
+      "name": "ア:ニーオ:マクア",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 12000,
+      "race": "ヴェールアビス",
+      "text": "T・ブレイカー\n各ターンに一度、相手の「このクリーチャーが出た時」で始まる能力を持つクリーチャーが出る時、かわりに、そのクリーチャーを持ち主のマナゾーンに置かせてもよい。\nこのクリーチャーが離れた時、相手のアンタップしているクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23rp4-S04",
+      "limit": 4,
+      "breaker": 3,
+      "g2603Entry": {
+        "to": "mana",
+        "startText": true
+      },
+      "g172Leave": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "filter": {
+            "untapped": true
+          },
+          "optional": true,
+          "toOwnerMana": true
+        }
+      ],
+      "supportBatch": "phase-2603",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm25rp4-S04",
+      "name": "楽蛇の虚 フミガルド",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "デーモン・コマンド",
+      "text": "このターン攻撃したクリーチャー１体につき、このクリーチャーの召喚コストを２少なくする。ただし、コストは０以下にはならない。\nD・D・D [ff05]\nスピードアタッカー\nW・ブレイカー\n自分のターンに１度、相手のクリーチャーが出る時、自分の手札が１枚以下なら、かわりにそのクリーチャーを墓地に置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25rp4-S04",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 2,
+      "ddd": {
+        "cost": 5,
+        "civilizations": [
+          "火",
+          "火"
+        ]
+      },
+      "g212CountDiscount": {
+        "g2603Attackers": true,
+        "amount": 2
+      },
+      "g2603Entry": {
+        "to": "grave",
+        "ownTurn": true,
+        "handMax": 1
+      },
+      "supportBatch": "phase-2603",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2602,
-    "checkedAt": "2026-12-04T11:21:20.408Z",
-    "baseCount": 11655,
-    "newEffectCards": 1,
+    "phase": 2603,
+    "checkedAt": "2026-12-04T11:53:08.481Z",
+    "baseCount": 11656,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11656,
+    "totalCount": 11658,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36571/"
+      "https://dm.takaratomy.co.jp/rule/qa/45220/",
+      "https://dm.takaratomy.co.jp/rule/qa/47928/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -437083,6 +437154,21 @@
         "totalCount": 11655,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2602,
+        "checkedAt": "2026-12-04T11:21:20.408Z",
+        "baseCount": 11655,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11656,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36571/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
