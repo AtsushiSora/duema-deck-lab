@@ -7059,7 +7059,7 @@ export function createSixPhotoRules(api){
   ]);
   break;
  }
- case'g34_GraveArmy':{const ids=t.ids??own.grave.map(y=>y.uid),selected=t.selected||[],rows=list(s,{...t,origin:'grave',deploy:true,selected}).filter(r=>ids.includes(r.x.uid));if(selected.length>=t.n||!rows.length){put(s,task('g34_Custom',t.p,t.source,{name:'finishBatch'}));break;}beginElementEntryBatch(s,'g34DeployBatch');choice(s,{...t,ids,selected},t.title||'墓地から出す闇のクリーチャーを選ぶ（'+selected.length+'/'+t.n+'体）',[...rows.map(({x})=>opt(card(x).name,{uid:x.uid,origin:'grave',p:t.p},15+cost(card(x)),x.cardId)),...(t.g1675All?[]:[opt('ここまでで確定',null,0)])]);break;}
+ case'g34_GraveArmy':{const ids=t.ids??own.grave.map(y=>y.uid),selected=t.selected||[],rows=list(s,{...t,origin:'grave',deploy:true,selected}).filter(r=>ids.includes(r.x.uid));if(selected.length>=t.n||!rows.length){put(s,task('g34_Custom',t.p,t.source,{name:t.g2602Batch?'finishOnimaruBatch2602':'finishBatch'}));break;}beginElementEntryBatch(s,t.g2602Batch?'g2602DeployBatch':'g34DeployBatch');choice(s,{...t,ids,selected},t.title||'墓地から出す闇のクリーチャーを選ぶ（'+selected.length+'/'+t.n+'体）',[...rows.map(({x})=>opt(card(x).name,{uid:x.uid,origin:'grave',p:t.p},15+cost(card(x)),x.cardId)),...(t.g1675All?[]:[opt('ここまでで確定',null,0)])]);break;}
  // A resolved delayed move follows the same creature through evolution and control changes.
  case'g34_ReturnGroup785':{
   const moves=new Map();
@@ -9502,6 +9502,11 @@ export function createSixPhotoRules(api){
   if(x)zoneMove(s,owner,'deck',x.uid,'grave',t);
   api.shuffleLibrary(s,owner);api.deckCheck(s,owner);
   if(s.winner===null&&ref)start(s,t,[{op:'GraveSpell594',g2248EnemyGrave:true,g2317Ref:ref,optional:false}]);
+  break;
+ }
+ case'g34_OnimaruBases2602':{
+  const refs=(t.g960FormerBases||[]).filter(r=>own.grave.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial&&matches(s,t.p,x,{creature:true})));
+  if(refs.length)choice(s,{...t,g960FormerBases:refs},'元の進化元だったクリーチャーをすべて出す？',[opt('すべて出す',true,20),skip()]);
   break;
  }
  case'g34_GeoRevive2316':{
@@ -14053,6 +14058,7 @@ export function createSixPhotoRules(api){
   cast(s,t.p,t.uid,true,null,t.face,null,origin,c.g417Chance.g1548ChanceR?'アタック・チャンスR':c.g417Chance.label||'アタック・チャンス');
  }break;
  case'g34_FairyManaExchange828':if(v)put(s,{...t,accepted:true});break;
+ case'g34_OnimaruBases2602':if(v){const refs=t.g960FormerBases;start(s,t,[{op:'GraveArmy',filter:{creature:true},ids:refs.map(r=>r.uid),n:refs.length,g960FormerBases:refs,g1675All:true,g2602Batch:true,title:'元の進化元をすべて出す順序を選ぶ'}]);}break;
  case'g34_HaridelReturn1675':if(v){const selection=haridelSelection1675(s,t),refs=selection.g960FormerBases;start(s,t,[{op:'GraveArmy',filter:{creature:true},ids:refs.map(r=>r.uid),n:refs.length,g960FormerBases:refs,g1675All:true,title:'戻すクリーチャーの順番を選ぶ（すべて戻す）'}]);}break;
  case'g34_NemeBreak1698':{
   const uids=t.uids.filter(uid=>uid!==v);
@@ -15655,6 +15661,7 @@ export function createSixPhotoRules(api){
  const modeUse1170=(t,i)=>({g792Once:'mode:'+t.source+':'+i});
  const parottaKey747=x=>'parotta:'+key(x),parottaUsed747=(s,x)=>s.once?.[parottaKey747(x)]===s.turn;
  function custom(s,t){const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.name){
+ case'finishOnimaruBatch2602':endElementEntryBatch(s,'g2602DeployBatch');break;
  case'finishBatch':endElementEntryBatch(s,'g34DeployBatch');delete own.g34ManaHeld;break;
  case'endTurn':if(!t.ownTurnOnly||s.active===t.p)api.skipTurn(s,t.p,t.source);break;
  case'emrakulMove':api.moveBattleCard(s,t.p,t.target,'grave');break;
