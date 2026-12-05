@@ -1,0 +1,397 @@
+{
+  "phase": 2664,
+  "baseline": "dee0e11de29b5205c85b70cc6281962505dca8c8",
+  "checkedAt": "2026-12-05T05:19:26.615Z",
+  "baseCount": 11725,
+  "target": 11849,
+  "description": "Complete separate two-sided Batorai fortress and DX Bujin, reusing verified three-stage Batorai behavior.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "cards": [
+    {
+      "id": "dmex08-149",
+      "name": "爆熱天守 バトライ閣",
+      "canonicalId": "dmex08-149",
+      "printId": "dmex08-149",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-149",
+      "faces": [
+        {
+          "name": "爆熱天守 バトライ閣",
+          "typeText": "ドラグハート・フォートレス",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "自分の火のドラゴンまたは火のヒューマノイドが攻撃する時、自分の山札の上から１枚目を表向きにしてもよい。それが進化ではないドラゴンか進化ではないヒューマノイドなら、バトルゾーンに出す。それ以外なら、山札の一番下に置く。\n龍解：自分のターン中、自分のドラゴンをバトルゾーンに出した時、それがそのターンに出た最初のドラゴンでなければ、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        },
+        {
+          "name": "爆熱DX バトライ武神",
+          "typeText": "ドラグハート・クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "このクリーチャーが攻撃する時、自分の山札の上から３枚を表向きにする。その中の進化ではないドラゴンと進化ではないヒューマノイドをすべてバトルゾーンに出す。こうして見せたカードが３枚ともドラゴンなら、そのターン、自分のクリーチャーすべてに「スピードアタッカー」を与える。残りを好きな順序で自分の山札の一番下に置く。\nT・ブレイカー\n龍回避：このクリーチャーがバトルゾーンを離れる時、バトルゾーンを離れるかわりに、フォートレス側に裏返す。",
+          "race": "ガイアール・コマンド・ドラゴン",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "field",
+        "dragheart": true,
+        "manaValue": 0,
+        "g34Tasks": [],
+        "g2355Batogai": true,
+        "g252AttackWatch": {
+          "who": "self",
+          "filter": {
+            "color": "火",
+            "raceAny": [
+              "ドラゴン",
+              "ヒューマノイド"
+            ]
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "title": "山札の上を公開する？",
+              "defs": [
+                {
+                  "op": "RevealTop514",
+                  "filter": {
+                    "nonEvolution": true,
+                    "raceAny": [
+                      "ドラゴン",
+                      "ヒューマノイド"
+                    ]
+                  },
+                  "to": "battle",
+                  "elseTo": "deck"
+                }
+              ]
+            }
+          ]
+        },
+        "dragheartBack": {
+          "name": "爆熱DX バトライ武神",
+          "type": "creature",
+          "cost": 8,
+          "power": 12000,
+          "race": "ガイアール・コマンド・ドラゴン",
+          "civ": "火",
+          "civilizations": [
+            "火"
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-149b.jpg",
+          "g34Tasks": [],
+          "g174Start": [],
+          "g174End": [],
+          "g2302WeaponAttack": null,
+          "g252AttackWatch": null,
+          "g1475WeaponGrants": null,
+          "g2355Batogai": false,
+          "breaker": 3,
+          "g2385Evasion": true,
+          "g34Attack": [
+            {
+              "op": "LookDeploy530",
+              "n": 3,
+              "limit": "all",
+              "public": true,
+              "g1660PublicReveal": true,
+              "g749Required": true,
+              "g2391Batorai": true,
+              "filter": {
+                "nonEvolution": true,
+                "raceAny": [
+                  "ドラゴン",
+                  "ヒューマノイド"
+                ]
+              },
+              "rest": "bottom"
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-149a.jpg",
+      "imageSha256": "560666354d608101bf62c4d4f2ff61cedf238d91dbfbdd489806ec01543a5e6b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex08-149-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "5ecfc4cde9b91afa6a7cf6bc29c84947282e471d104ba9ec92095544cf1b957e",
+        "allSearchIds": [
+          "promoy24-117",
+          "dmx18-001",
+          "dmbd14-001",
+          "dmex08-148",
+          "dmex08-149",
+          "dmex08-150"
+        ],
+        "allExactPrints": [
+          "dmex08-149",
+          "dmex08-150"
+        ],
+        "excluded": [
+          {
+            "id": "promoy24-117",
+            "name": "爆熱剣 バトライ刃"
+          },
+          {
+            "id": "dmx18-001",
+            "name": "爆熱剣 バトライ刃"
+          },
+          {
+            "id": "dmbd14-001",
+            "name": "爆熱剣 バトライ刃"
+          },
+          {
+            "id": "dmex08-148",
+            "name": "爆熱剣 バトライ刃"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-05T05:19:26.615Z",
+        "sha256": "1194b05316f7a107058e51d73feb95b021ef461e9176e2c4575da4fa22ce38f6",
+        "facesMatched": true,
+        "imageSha256": "560666354d608101bf62c4d4f2ff61cedf238d91dbfbdd489806ec01543a5e6b"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmex08-150",
+      "name": "爆熱天守 バトライ閣",
+      "canonicalId": "dmex08-149",
+      "printId": "dmex08-150",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-150",
+      "faces": [
+        {
+          "name": "爆熱天守 バトライ閣",
+          "typeText": "ドラグハート・フォートレス",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "自分の火のドラゴンまたは火のヒューマノイドが攻撃する時、自分の山札の上から１枚目を表向きにしてもよい。それが進化ではないドラゴンか進化ではないヒューマノイドなら、バトルゾーンに出す。それ以外なら、山札の一番下に置く。\n龍解：自分のターン中、自分のドラゴンをバトルゾーンに出した時、それがそのターンに出た最初のドラゴンでなければ、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        },
+        {
+          "name": "爆熱DX バトライ武神",
+          "typeText": "ドラグハート・クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "このクリーチャーが攻撃する時、自分の山札の上から３枚を表向きにする。その中の進化ではないドラゴンと進化ではないヒューマノイドをすべてバトルゾーンに出す。こうして見せたカードが３枚ともドラゴンなら、そのターン、自分のクリーチャーすべてに「スピードアタッカー」を与える。残りを好きな順序で自分の山札の一番下に置く。\nT・ブレイカー\n龍回避：このクリーチャーがバトルゾーンを離れる時、バトルゾーンを離れるかわりに、フォートレス側に裏返す。",
+          "race": "ガイアール・コマンド・ドラゴン",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "field",
+        "dragheart": true,
+        "manaValue": 0,
+        "g34Tasks": [],
+        "g2355Batogai": true,
+        "g252AttackWatch": {
+          "who": "self",
+          "filter": {
+            "color": "火",
+            "raceAny": [
+              "ドラゴン",
+              "ヒューマノイド"
+            ]
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "title": "山札の上を公開する？",
+              "defs": [
+                {
+                  "op": "RevealTop514",
+                  "filter": {
+                    "nonEvolution": true,
+                    "raceAny": [
+                      "ドラゴン",
+                      "ヒューマノイド"
+                    ]
+                  },
+                  "to": "battle",
+                  "elseTo": "deck"
+                }
+              ]
+            }
+          ]
+        },
+        "dragheartBack": {
+          "name": "爆熱DX バトライ武神",
+          "type": "creature",
+          "cost": 8,
+          "power": 12000,
+          "race": "ガイアール・コマンド・ドラゴン",
+          "civ": "火",
+          "civilizations": [
+            "火"
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-149b.jpg",
+          "g34Tasks": [],
+          "g174Start": [],
+          "g174End": [],
+          "g2302WeaponAttack": null,
+          "g252AttackWatch": null,
+          "g1475WeaponGrants": null,
+          "g2355Batogai": false,
+          "breaker": 3,
+          "g2385Evasion": true,
+          "g34Attack": [
+            {
+              "op": "LookDeploy530",
+              "n": 3,
+              "limit": "all",
+              "public": true,
+              "g1660PublicReveal": true,
+              "g749Required": true,
+              "g2391Batorai": true,
+              "filter": {
+                "nonEvolution": true,
+                "raceAny": [
+                  "ドラゴン",
+                  "ヒューマノイド"
+                ]
+              },
+              "rest": "bottom"
+            }
+          ]
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-150a.jpg",
+      "imageSha256": "560666354d608101bf62c4d4f2ff61cedf238d91dbfbdd489806ec01543a5e6b",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex08-150-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "5ecfc4cde9b91afa6a7cf6bc29c84947282e471d104ba9ec92095544cf1b957e",
+        "allSearchIds": [
+          "promoy24-117",
+          "dmx18-001",
+          "dmbd14-001",
+          "dmex08-148",
+          "dmex08-149",
+          "dmex08-150"
+        ],
+        "allExactPrints": [
+          "dmex08-149",
+          "dmex08-150"
+        ],
+        "excluded": [
+          {
+            "id": "promoy24-117",
+            "name": "爆熱剣 バトライ刃"
+          },
+          {
+            "id": "dmx18-001",
+            "name": "爆熱剣 バトライ刃"
+          },
+          {
+            "id": "dmbd14-001",
+            "name": "爆熱剣 バトライ刃"
+          },
+          {
+            "id": "dmex08-148",
+            "name": "爆熱剣 バトライ刃"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-05T05:19:26.615Z",
+        "sha256": "adfa841f964f22bda6ab4481b8e1adbc1295d25f1e8eaaa323828df2d6caea40",
+        "facesMatched": true,
+        "imageSha256": "560666354d608101bf62c4d4f2ff61cedf238d91dbfbdd489806ec01543a5e6b"
+      }
+    }
+  ],
+  "rulingVerification": [],
+  "held": [
+    {
+      "id": "dmrp22-5A",
+      "reason": "New official QA41657 allows sacrificing the only evolution base and evolving on its reconstructed valid remainder; invalid remainder leaves source in original zone and mana paid. Earlier proposed exclusion of evolution base is incorrect and must not be implemented. QA41450 requires all cost choices before simultaneous moves; keep all5 image files researched, not fully reviewed in this continuation."
+    },
+    {
+      "id": "dmrp10-m03",
+      "reason": "All3 full images reviewed, destruction-only current errata. Need independent attached Aura destruction replacement across host redirections including Sigma32455 and zero-discount Sin32006. No partial registration."
+    },
+    {
+      "id": "dmex18-051",
+      "reason": "Official40939/40850/40851/40852 confirm paid WonderFull2 separate casts in front-to-back order and no double when free. Need full combined payment and execution frame, not concatenated effects."
+    },
+    {
+      "id": "dmr09-025",
+      "reason": "Official full image and sole print verified; requires exact top-of-library provenance, excluding arbitrary deck search, across native ramp/reveal/restore paths. Do not treat every deck-to-mana event as top ramp."
+    },
+    {
+      "id": "dmrp13-006",
+      "reason": "Official full image and sole print verified. Opposing attack-effect immunity must not remove own restrictions; existing blanket global immunity/attackFreedom is too broad. Need consistent origin-specific checks through attack, player/creature targets, entry locks and delayed effects."
+    },
+    {
+      "id": "dmrp14-040",
+      "reason": "Typed opposing deck-stay protection requires native choice among competing replacements (e.g. Tokoshie versus own mandatory stay), before hidden moves/reveals and with 101.5 nonchaining. An automatic canMoveZone/block shortcut is incomplete; trial runtime diff fully removed, no partial card registered."
+    },
+    {
+      "id": "dm23rp2-025",
+      "reason": "Both original and RP2X full images reviewed; QA43348 requires entire replacement Mechraid execution including spell/seed/creature to be nonchainable by entry replacements. Do not approximate with battle-win trigger."
+    },
+    {
+      "id": "dm23bd7-009",
+      "reason": "Full image and official44378 reviewed. Requires exact spell reused by alternating opponents before physical final destination; recursive virtual-copy shortcut not yet verified."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm25ex2-055",
+      "dm25ex2-061",
+      "dm23rp2-025"
+    ],
+    "rulingScope": "Original149 and reprint150 front/back full official artwork reviewed. Independent two-sided fortress physical ID, not three-sided Blade ID; same names on faces do not add more than1 new original name. Own Fire Dragon/Humanoid attack optional mandatory matched top deployment elsebottom; own second Dragon entry optional release untap no reentry; DX mandatory top3 nonevolution Dragon/Humanoid all entries, SA to current own creatures only when all3 revealed cards Dragon incl evolution, ordered rest; mandatory any-leave Evasion flips to original FIELD (not weapon) preserving tap/UID. Existing2391/2355 logic reused unchanged; official restriction separately verified.",
+    "focusedRun": "focused-2664-metadata-fixed",
+    "relatedRun": "related-2664-three-stage-batrai",
+    "relatedEvidenceRuns": [
+      "related-2664-three-stage-batrai"
+    ],
+    "resolvedAttempts": "Initial47 behavioral/metadata cases passed; one exact-spec metadata assertion caught a stale unused g2387Field:null in reprint alias pin after canonical cleanup. Removed same unused field from alias pin and manifest; metadata2 passed. No runtime change or repeated behavioral suite."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-05T05:19:26.615Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmex08-149": 4,
+      "dmex08-150": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

@@ -398367,21 +398367,111 @@
       ],
       "supportBatch": "phase-2663",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-149",
+      "name": "爆熱天守 バトライ閣",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "field",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "自分の火のドラゴンまたは火のヒューマノイドが攻撃する時、自分の山札の上から１枚目を表向きにしてもよい。それが進化ではないドラゴンか進化ではないヒューマノイドなら、バトルゾーンに出す。それ以外なら、山札の一番下に置く。\n龍解：自分のターン中、自分のドラゴンをバトルゾーンに出した時、それがそのターンに出た最初のドラゴンでなければ、このドラグハートをクリーチャー側に裏返し、アンタップしてもよい。\n【龍解面】\nこのクリーチャーが攻撃する時、自分の山札の上から３枚を表向きにする。その中の進化ではないドラゴンと進化ではないヒューマノイドをすべてバトルゾーンに出す。こうして見せたカードが３枚ともドラゴンなら、そのターン、自分のクリーチャーすべてに「スピードアタッカー」を与える。残りを好きな順序で自分の山札の一番下に置く。\nT・ブレイカー\n龍回避：このクリーチャーがバトルゾーンを離れる時、バトルゾーンを離れるかわりに、フォートレス側に裏返す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-149",
+      "limit": 4,
+      "dragheart": true,
+      "g34Tasks": [],
+      "g2355Batogai": true,
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "color": "火",
+          "raceAny": [
+            "ドラゴン",
+            "ヒューマノイド"
+          ]
+        },
+        "defs": [
+          {
+            "op": "Offer",
+            "title": "山札の上を公開する？",
+            "defs": [
+              {
+                "op": "RevealTop514",
+                "filter": {
+                  "nonEvolution": true,
+                  "raceAny": [
+                    "ドラゴン",
+                    "ヒューマノイド"
+                  ]
+                },
+                "to": "battle",
+                "elseTo": "deck"
+              }
+            ]
+          }
+        ]
+      },
+      "dragheartBack": {
+        "name": "爆熱DX バトライ武神",
+        "type": "creature",
+        "cost": 8,
+        "power": 12000,
+        "race": "ガイアール・コマンド・ドラゴン",
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-149b.jpg",
+        "g34Tasks": [],
+        "g174Start": [],
+        "g174End": [],
+        "g2302WeaponAttack": null,
+        "g252AttackWatch": null,
+        "g1475WeaponGrants": null,
+        "g2355Batogai": false,
+        "breaker": 3,
+        "g2385Evasion": true,
+        "g34Attack": [
+          {
+            "op": "LookDeploy530",
+            "n": 3,
+            "limit": "all",
+            "public": true,
+            "g1660PublicReveal": true,
+            "g749Required": true,
+            "g2391Batorai": true,
+            "filter": {
+              "nonEvolution": true,
+              "raceAny": [
+                "ドラゴン",
+                "ヒューマノイド"
+              ]
+            },
+            "rest": "bottom"
+          }
+        ]
+      },
+      "supportBatch": "phase-2664",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2663,
-    "checkedAt": "2026-12-05T05:12:30.690Z",
-    "baseCount": 11724,
+    "phase": 2664,
+    "checkedAt": "2026-12-05T05:19:26.615Z",
+    "baseCount": 11725,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11725,
+    "totalCount": 11726,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/32465/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
-      "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -441358,6 +441448,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/48156/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2663,
+        "checkedAt": "2026-12-05T05:12:30.690Z",
+        "baseCount": 11724,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11725,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/32465/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
