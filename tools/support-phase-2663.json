@@ -1,0 +1,151 @@
+{
+  "phase": 2663,
+  "baseline": "1f5cbd4d309bcbdb1b66c1666a47ecacb13d8fcc",
+  "checkedAt": "2026-12-05T05:12:30.690Z",
+  "baseCount": 11724,
+  "target": 11849,
+  "description": "Complete Tarse Guardian evolution, shared death-under replacement and exact base-to-top deployment.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/32465/"
+  ],
+  "cards": [
+    {
+      "id": "dmr05-001",
+      "name": "守護聖天タース・ケルケルヨ",
+      "canonicalId": "dmr05-001",
+      "printId": "dmr05-001",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr05-001",
+      "faces": [
+        {
+          "name": "守護聖天タース・ケルケルヨ",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "進化-自分のガーディアン１体の上に置く。\n自分の他のガーディアンが破壊される時、墓地に置くかわりにこのクリーチャーの下に置いてもよい。\nこのクリーチャーが攻撃する時、このクリーチャーの下にあるクリーチャーを１体選び、表向きにして自分の山札の上に置いてもよい。そうした場合、そのクリーチャーをバトルゾーンに出す。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+          "race": "ガーディアン",
+          "powerText": "9500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "race": "ガーディアン"
+        },
+        "breaker": 2,
+        "g1802DeathUnder": {
+          "filter": {
+            "creature": true,
+            "race": "ガーディアン"
+          }
+        },
+        "g34Attack": [
+          {
+            "op": "TarseTop2663"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr05-001.jpg",
+      "imageSha256": "508bc499c04156de7413176e305bde8c9430a087dbb3fe76c241603ead9dd983",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr05-001-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "09ff99a3b55d354cfda3a3c783b59db88a548b23863c76531cfe36eab3c0c83a",
+        "allSearchIds": [
+          "dmr05-001"
+        ],
+        "allExactPrints": [
+          "dmr05-001"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-05T05:12:30.690Z",
+        "sha256": "cc9564c31dcd60dccd0199af4ef05dd31f7aa0a96a185a8395a76ed66962c529",
+        "facesMatched": true,
+        "imageSha256": "508bc499c04156de7413176e305bde8c9430a087dbb3fe76c241603ead9dd983"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/32465/",
+      "sha256": "b01eccd975ff1e588c51f40ddfa875fa303ea34f2f03e68551507a6c22002110",
+      "checkedAt": "2026-12-05T05:12:30.690Z",
+      "reproduced": true,
+      "tests": "tests/standard2663-effects.test.mjs",
+      "ruling": "よくある質問 Q《守護聖天タース・ケルケルヨ》の「このクリーチャーが攻撃する時～」の能力で、下にあるサイキック・クリーチャー（ドラグハート・クリーチャー）を選んだ場合、そのサイキック・クリーチャー（ドラグハート・クリーチャー）は山札を経て超次元ゾーンに置かれますが、その後バトルゾーンに出すことはできますか？ Aいいえ、出せません。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmrp22-5A",
+      "reason": "New official QA41657 allows sacrificing the only evolution base and evolving on its reconstructed valid remainder; invalid remainder leaves source in original zone and mana paid. Earlier proposed exclusion of evolution base is incorrect and must not be implemented. QA41450 requires all cost choices before simultaneous moves; keep all5 image files researched, not fully reviewed in this continuation."
+    },
+    {
+      "id": "dmrp10-m03",
+      "reason": "All3 full images reviewed, destruction-only current errata. Need independent attached Aura destruction replacement across host redirections including Sigma32455 and zero-discount Sin32006. No partial registration."
+    },
+    {
+      "id": "dmex18-051",
+      "reason": "Official40939/40850/40851/40852 confirm paid WonderFull2 separate casts in front-to-back order and no double when free. Need full combined payment and execution frame, not concatenated effects."
+    },
+    {
+      "id": "dmr09-025",
+      "reason": "Official full image and sole print verified; requires exact top-of-library provenance, excluding arbitrary deck search, across native ramp/reveal/restore paths. Do not treat every deck-to-mana event as top ramp."
+    },
+    {
+      "id": "dmrp13-006",
+      "reason": "Official full image and sole print verified. Opposing attack-effect immunity must not remove own restrictions; existing blanket global immunity/attackFreedom is too broad. Need consistent origin-specific checks through attack, player/creature targets, entry locks and delayed effects."
+    },
+    {
+      "id": "dmrp14-040",
+      "reason": "Typed opposing deck-stay protection requires native choice among competing replacements (e.g. Tokoshie versus own mandatory stay), before hidden moves/reveals and with 101.5 nonchaining. An automatic canMoveZone/block shortcut is incomplete; trial runtime diff fully removed, no partial card registered."
+    },
+    {
+      "id": "dm23rp2-025",
+      "reason": "Both original and RP2X full images reviewed; QA43348 requires entire replacement Mechraid execution including spell/seed/creature to be nonchainable by entry replacements. Do not approximate with battle-win trigger."
+    },
+    {
+      "id": "dm23bd7-009",
+      "reason": "Full image and official44378 reviewed. Requires exact spell reused by alternating opponents before physical final destination; recursive virtual-copy shortcut not yet verified."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm23rp2-025",
+      "dmr09-025",
+      "dmrp10-m03"
+    ],
+    "rulingScope": "Full sole print image and official text, Guardian evolution6/9500/W2. Shared g1802DeathUnder only OTHER own actual Guardians destroyed, excludes non-destruction and replacement-of-replacement. Attack optional exactly1 currently under creature→actual decktop→mandatory nonsummon deployment of SAME physical card if still library; native evolution bases, own-top extra return32465, replacements, source visit and hidden noncreatures. Existing IDs and formats retained.",
+    "focusedRun": "focused-2663-initial",
+    "relatedRun": "related-2663-under-replacement",
+    "relatedEvidenceRuns": [
+      "related-2663-under-replacement"
+    ],
+    "additionalRuns": [
+      "focused-2663-evolution-fixture-fixed"
+    ],
+    "resolvedAttempts": "Two no-base evolution fixture assertions initially used non-evolution DeathCruiser. Replaced with actual LiquidPeople CrystalPaladin and passed both seats. Four additional Dragheart/ignored-Guardian encrypted edge cases passed in initial edge run. 48 distinct final focused cases pass; partial implementations never counted."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-05T05:12:30.690Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmr05-001": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

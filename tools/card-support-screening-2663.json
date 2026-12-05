@@ -1,0 +1,128 @@
+{
+  "phase": 2663,
+  "baseline": "1f5cbd4d309bcbdb1b66c1666a47ecacb13d8fcc",
+  "checkedAt": "2026-12-05T05:00:58.134Z",
+  "baseCount": 11724,
+  "target": 11849,
+  "description": "Complete Dragu Henka outside-hand entry mill and typed opposing deck departure replacement.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/33624/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp14-040",
+      "name": "ドラグ変怪",
+      "canonicalId": "dmrp14-040",
+      "printId": "dmrp14-040",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp14-040",
+      "faces": [
+        {
+          "name": "ドラグ変怪",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "相手のクリーチャーが手札以外のどこからでもバトルゾーンに出た時、自分は、相手の山札の上から５枚を墓地に置いてもよい。\n相手の呪文の効果またはクリーチャーの能力によって、カードが自分の山札から離れる時、離れるかわりにとどまる。",
+          "race": "ティラノ・ドレイク/鬼札王国",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g314OtherEntry": {
+          "who": "opponent",
+          "g1175OutsideHand": true,
+          "defs": [
+            {
+              "op": "Mill",
+              "n": 5,
+              "opponent": true,
+              "optional": true
+            }
+          ]
+        },
+        "g2663OwnDeckStay": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp14-040.jpg",
+      "imageSha256": "d6158b2d04b728307e86e6c6446b9c479ec380a62ccb88e96710bfc11a0305df",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp14-040-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "d9e3577cece2fa683bf014ee7fe433a596334c71834cf6d853a824636fe6f7f9",
+        "allSearchIds": [
+          "dmrp14-040"
+        ],
+        "allExactPrints": [
+          "dmrp14-040"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-05T05:00:58.134Z",
+        "sha256": "bd3e692eb84ea4a23f3d3f5a7d9398342f6d1bba1a3b87cce37321470bb8b5d5",
+        "facesMatched": true
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/33624/",
+      "sha256": "3aecdb295ab75ec9693949b322a7099a77d4c57b1cd332242302f8b20cf1b0f7",
+      "checkedAt": "2026-12-05T05:00:58.134Z",
+      "reproduced": false,
+      "tests": "tests/standard2663-effects.test.mjs",
+      "ruling": "よくある質問 Qバトルゾーンに自分の《ドラグ変怪》がいる状況で、相手は《S級宇宙 アダムスキー》で自分を攻撃しました。 《S級宇宙 アダムスキー》がシールドをブレイクする際、置換効果によって自分の山札は墓地に置かれますか？ Aはい、置換効果は連鎖しないので、ブレイクされるシールド1枚につき山札の上から2枚を墓地に置きます。 （総合ルール 101.5） "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmrp22-5A",
+      "reason": "New official QA41657 allows sacrificing the only evolution base and evolving on its reconstructed valid remainder; invalid remainder leaves source in original zone and mana paid. Earlier proposed exclusion of evolution base is incorrect and must not be implemented. QA41450 requires all cost choices before simultaneous moves; keep all5 image files researched, not fully reviewed in this continuation."
+    },
+    {
+      "id": "dmrp10-m03",
+      "reason": "All3 full images reviewed, destruction-only current errata. Need independent attached Aura destruction replacement across host redirections including Sigma32455 and zero-discount Sin32006. No partial registration."
+    },
+    {
+      "id": "dmex18-051",
+      "reason": "Official40939/40850/40851/40852 confirm paid WonderFull2 separate casts in front-to-back order and no double when free. Need full combined payment and execution frame, not concatenated effects."
+    },
+    {
+      "id": "dmr09-025",
+      "reason": "Official full image and sole print verified; requires exact top-of-library provenance, excluding arbitrary deck search, across native ramp/reveal/restore paths. Do not treat every deck-to-mana event as top ramp."
+    },
+    {
+      "id": "dmrp13-006",
+      "reason": "Official full image and sole print verified. Opposing attack-effect immunity must not remove own restrictions; existing blanket global immunity/attackFreedom is too broad. Need consistent origin-specific checks through attack, player/creature targets, entry locks and delayed effects."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmr09-025",
+      "dmrp13-006",
+      "dmrp10-m03"
+    ],
+    "rulingScope": "Full original image, official full abilities/stats and exact search/reprints. Native enemy outside-hand creature-entry optional top5 mill; hand summons/seed/enemy source/inactive watchers excluded. Own library departure replacement limited to opponent-owned spell effect or creature-carried ability, excludes own actions/turn draw/noncreature elements; native replacement nonchaining33624, enemy Zaruba no draw33621, HD2 no reveal/orderchange33622, GachinkoJudge normal33623. All IDs and saved formats unchanged."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-05T05:00:58.134Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmrp14-040": 4
+    }
+  },
+  "status": "held-not-registered",
+  "implementationVerified": false,
+  "reason": "Typed opposing deck-stay protection requires native choice among competing replacements (e.g. Tokoshie versus own mandatory stay), before hidden moves/reveals and with 101.5 nonchaining. An automatic canMoveZone/block shortcut is incomplete; trial runtime diff fully removed, no partial card registered."
+}

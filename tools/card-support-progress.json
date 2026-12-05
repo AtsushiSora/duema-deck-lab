@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-05",
   "catalogueNames": 11845,
-  "supportedNames": 11724,
-  "pendingNames": 121,
-  "phase": 2662,
+  "supportedNames": 11725,
+  "pendingNames": 120,
+  "phase": 2663,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -109,7 +109,7 @@
   ],
   "pendingByType": {
     "クリーチャー": 63,
-    "進化クリーチャー": 7,
+    "進化クリーチャー": 6,
     "ルール・プラス": 1,
     "呪文": 22,
     "スター進化クリーチャー": 2,
@@ -128,7 +128,7 @@
     "ドラグハート・ウエポン": 2
   },
   "reasons": {
-    "未対応の能力文": 90,
+    "未対応の能力文": 89,
     "複数面・特殊カードタイプまたは情報不足": 29,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
@@ -882311,16 +882311,603 @@
       },
       "verifiedCodeCommit": "d810586cd24e11b856da8ea845cdf78f3a7086f4",
       "localCommit": "d810586cd24e11b856da8ea845cdf78f3a7086f4"
+    },
+    {
+      "phase": 2663,
+      "checkedAt": "2026-12-05T05:16:02.734Z",
+      "baseline": "1f5cbd4d309bcbdb1b66c1666a47ecacb13d8fcc",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11724,
+      "currentNames": 11725,
+      "remainingNames": 124,
+      "added": [
+        {
+          "id": "dmr05-001",
+          "name": "守護聖天タース・ケルケルヨ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2663,
+        "baseline": "1f5cbd4d309bcbdb1b66c1666a47ecacb13d8fcc",
+        "originalDefinitionsUnchanged": 11724,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11725,
+        "uniqueIds": 11725,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11724,
+        "existingImageReferenceRowsUnchanged": 15926,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2663": {
+          "name": "official-2663",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2663.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.356,
+          "log": "tmp/duema-target-10000/official-2663.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2663-initial": {
+          "name": "focused-2663-initial",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard2663-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.798,
+          "log": "tmp/duema-target-10000/focused-2663-initial.log",
+          "passed": 42,
+          "logSha256": "008c0fd85bc79a805e6412150077e700c87d0f5c53d25d6600fb8f9dc4c205a0"
+        },
+        "related-2663-under-replacement": {
+          "name": "related-2663-under-replacement",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=optional destruction replacement|can be declined|non-destruction|multiple destruction-under|another replacement|310.8b",
+            "tests/standard1802-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.329,
+          "log": "tmp/duema-target-10000/related-2663-under-replacement.log",
+          "passed": 22,
+          "logSha256": "1b731484ed68f8c6ceb5d20295dfce55a646638f01582c63f405d239cd2fa354"
+        },
+        "check-2663": {
+          "name": "check-2663",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.39,
+          "log": "tmp/duema-target-10000/check-2663.log",
+          "passed": 0,
+          "logSha256": "8c737522f5d92112aa5184c1111c68b8a27ae8b84812b5e676407ba15eba81af"
+        },
+        "audit-2663": {
+          "name": "audit-2663",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.329,
+          "log": "tmp/duema-target-10000/audit-2663.log",
+          "passed": 0,
+          "logSha256": "808c93d0b5621327067bdf86e81299544f1a7d8b12220f5a8e458720b7e6aca5"
+        },
+        "invariants-2663": {
+          "name": "invariants-2663",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2663"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.764,
+          "log": "tmp/duema-target-10000/invariants-2663.log",
+          "passed": 0,
+          "logSha256": "b36fabe48e005bf7ecd927110eba5bbbce0dc7ed546e9fc9b66bbc98662374e2"
+        },
+        "focused-2663-evolution-fixture-fixed": {
+          "name": "focused-2663-evolution-fixture-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=no remaining legal",
+            "tests/standard2663-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.842,
+          "log": "tmp/duema-target-10000/focused-2663-evolution-fixture-fixed.log",
+          "passed": 2,
+          "logSha256": "09049be73dc44bfb4576b835ae539f2070645fc87bc382f4e9e5f10bef3ce26d"
+        }
+      },
+      "totalTestsPassed": 66,
+      "manifest": "tools/support-phase-2663.json",
+      "supported": 11725,
+      "pending": 120,
+      "engineVersion": "0.604.91",
+      "held": [
+        {
+          "id": "dmrp22-5A",
+          "reason": "New official QA41657 allows sacrificing the only evolution base and evolving on its reconstructed valid remainder; invalid remainder leaves source in original zone and mana paid. Earlier proposed exclusion of evolution base is incorrect and must not be implemented. QA41450 requires all cost choices before simultaneous moves; keep all5 image files researched, not fully reviewed in this continuation."
+        },
+        {
+          "id": "dmrp10-m03",
+          "reason": "All3 full images reviewed, destruction-only current errata. Need independent attached Aura destruction replacement across host redirections including Sigma32455 and zero-discount Sin32006. No partial registration."
+        },
+        {
+          "id": "dmex18-051",
+          "reason": "Official40939/40850/40851/40852 confirm paid WonderFull2 separate casts in front-to-back order and no double when free. Need full combined payment and execution frame, not concatenated effects."
+        },
+        {
+          "id": "dmr09-025",
+          "reason": "Official full image and sole print verified; requires exact top-of-library provenance, excluding arbitrary deck search, across native ramp/reveal/restore paths. Do not treat every deck-to-mana event as top ramp."
+        },
+        {
+          "id": "dmrp13-006",
+          "reason": "Official full image and sole print verified. Opposing attack-effect immunity must not remove own restrictions; existing blanket global immunity/attackFreedom is too broad. Need consistent origin-specific checks through attack, player/creature targets, entry locks and delayed effects."
+        },
+        {
+          "id": "dmrp14-040",
+          "reason": "Typed opposing deck-stay protection requires native choice among competing replacements (e.g. Tokoshie versus own mandatory stay), before hidden moves/reveals and with 101.5 nonchaining. An automatic canMoveZone/block shortcut is incomplete; trial runtime diff fully removed, no partial card registered."
+        },
+        {
+          "id": "dm23rp2-025",
+          "reason": "Both original and RP2X full images reviewed; QA43348 requires entire replacement Mechraid execution including spell/seed/creature to be nonchainable by entry replacements. Do not approximate with battle-win trigger."
+        },
+        {
+          "id": "dm23bd7-009",
+          "reason": "Full image and official44378 reviewed. Requires exact spell reused by alternating opponents before physical final destination; recursive virtual-copy shortcut not yet verified."
+        }
+      ],
+      "nextCandidates": [
+        "dm23rp2-025",
+        "dmr09-025",
+        "dmrp10-m03"
+      ],
+      "verificationScope": "Full sole print image and official text, Guardian evolution6/9500/W2. Shared g1802DeathUnder only OTHER own actual Guardians destroyed, excludes non-destruction and replacement-of-replacement. Attack optional exactly1 currently under creature→actual decktop→mandatory nonsummon deployment of SAME physical card if still library; native evolution bases, own-top extra return32465, replacements, source visit and hidden noncreatures. Existing IDs and formats retained.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2663-edges",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=flipped Dragheart|ignored abilities still|no remaining legal",
+            "tests/standard2663-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.192,
+          "log": "tmp/duema-target-10000/focused-2663-edges.log",
+          "reason": "Two no-base evolution fixture assertions initially used non-evolution DeathCruiser. Replaced with actual LiquidPeople CrystalPaladin and passed both seats. Four additional Dragheart/ignored-Guardian encrypted edge cases passed in initial edge run. 48 distinct final focused cases pass; partial implementations never counted."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 70,
+      "successfulEffectTestExecutions": 70,
+      "testCountInterpretation": "48 distinct focused and22 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2663,
+        "distinctPassed": 48,
+        "inputs": [
+          {
+            "name": "focused-2663-initial",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "tests/standard2663-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 4.798,
+            "log": "tmp/duema-target-10000/focused-2663-initial.log",
+            "passedCases": [
+              "phase2663 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2663 original full official artwork hash and Guardian evolution6/9500 W2",
+              "phase2663 paid normal evolution only own Guardian and retains original base physical ID 0",
+              "phase2663 no base cannot summon, enemy Guardian not usable 0",
+              "phase2663 other own Guardian destruction may place whole evolution stack underneath 0 false",
+              "phase2663 other own Guardian destruction may place whole evolution stack underneath 0 true",
+              "phase2663 death-under excludes invalid source victim event 0 nonGuardian",
+              "phase2663 death-under excludes invalid source victim event 0 self",
+              "phase2663 death-under excludes invalid source victim event 0 enemy",
+              "phase2663 death-under excludes invalid source victim event 0 ignored",
+              "phase2663 death-under excludes invalid source victim event 0 sealed",
+              "phase2663 death-under excludes invalid source victim event 0 bounce",
+              "phase2663 death-under excludes invalid source victim event 0 mana",
+              "phase2663 attack optional exact base creature goes decktop then mandatory nonsummon entry 0 false",
+              "phase2663 attack optional exact base creature goes decktop then mandatory nonsummon entry 0 true",
+              "phase2663 actual chosen creature entry resolves its own ability but not other top card 0",
+              "phase2663 chosen real evolution uses native base selection instead of free base-less entry 0",
+              "phase2663 actual Tokoshie redirects chosen base from deck to mana, it never counts as summon 0",
+              "phase2663 official32465 Psychic base returns extra after deck then cannot be deployed from there 0",
+              "phase2663 face-down or spell base cannot be chosen, inactive attack ability offers nothing 0",
+              "phase2663 stale source after chosen ability cannot move former bases on a different visit 0",
+              "phase2663 encrypted optional base choice preserves original UID through deck and nonsummon entry 0",
+              "phase2663 paid normal evolution only own Guardian and retains original base physical ID 1",
+              "phase2663 no base cannot summon, enemy Guardian not usable 1",
+              "phase2663 other own Guardian destruction may place whole evolution stack underneath 1 false",
+              "phase2663 other own Guardian destruction may place whole evolution stack underneath 1 true",
+              "phase2663 death-under excludes invalid source victim event 1 nonGuardian",
+              "phase2663 death-under excludes invalid source victim event 1 self",
+              "phase2663 death-under excludes invalid source victim event 1 enemy",
+              "phase2663 death-under excludes invalid source victim event 1 ignored",
+              "phase2663 death-under excludes invalid source victim event 1 sealed",
+              "phase2663 death-under excludes invalid source victim event 1 bounce",
+              "phase2663 death-under excludes invalid source victim event 1 mana",
+              "phase2663 attack optional exact base creature goes decktop then mandatory nonsummon entry 1 false",
+              "phase2663 attack optional exact base creature goes decktop then mandatory nonsummon entry 1 true",
+              "phase2663 actual chosen creature entry resolves its own ability but not other top card 1",
+              "phase2663 chosen real evolution uses native base selection instead of free base-less entry 1",
+              "phase2663 actual Tokoshie redirects chosen base from deck to mana, it never counts as summon 1",
+              "phase2663 official32465 Psychic base returns extra after deck then cannot be deployed from there 1",
+              "phase2663 face-down or spell base cannot be chosen, inactive attack ability offers nothing 1",
+              "phase2663 stale source after chosen ability cannot move former bases on a different visit 1",
+              "phase2663 encrypted optional base choice preserves original UID through deck and nonsummon entry 1"
+            ],
+            "logSha256": "008c0fd85bc79a805e6412150077e700c87d0f5c53d25d6600fb8f9dc4c205a0"
+          },
+          {
+            "name": "focused-2663-edges",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=flipped Dragheart|ignored abilities still|no remaining legal",
+              "tests/standard2663-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 1.192,
+            "log": "tmp/duema-target-10000/focused-2663-edges.log",
+            "passedCases": [
+              "phase2663 official32465 actual flipped Dragheart base returns extra and never enters from extra 0",
+              "phase2663 Guardian victim with ignored abilities still can be attached; encrypted replacement owns its choice 0",
+              "phase2663 official32465 actual flipped Dragheart base returns extra and never enters from extra 1",
+              "phase2663 Guardian victim with ignored abilities still can be attached; encrypted replacement owns its choice 1"
+            ],
+            "logSha256": "e2402a363fe8dbd443161e997a63d0e6d56bbbebc602b07b8b575ab7a4112c26"
+          },
+          {
+            "name": "focused-2663-evolution-fixture-fixed",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=no remaining legal",
+              "tests/standard2663-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 0.842,
+            "log": "tmp/duema-target-10000/focused-2663-evolution-fixture-fixed.log",
+            "passedCases": [
+              "phase2663 no remaining legal Guardian base leaves chosen evolution on actual library top 0",
+              "phase2663 no remaining legal Guardian base leaves chosen evolution on actual library top 1"
+            ],
+            "logSha256": "09049be73dc44bfb4576b835ae539f2070645fc87bc382f4e9e5f10bef3ce26d"
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2663 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2663 original full official artwork hash and Guardian evolution6/9500 W2",
+            "passed": true
+          },
+          {
+            "name": "phase2663 paid normal evolution only own Guardian and retains original base physical ID 0",
+            "passed": true
+          },
+          {
+            "name": "phase2663 no base cannot summon, enemy Guardian not usable 0",
+            "passed": true
+          },
+          {
+            "name": "phase2663 other own Guardian destruction may place whole evolution stack underneath 0 false",
+            "passed": true
+          },
+          {
+            "name": "phase2663 other own Guardian destruction may place whole evolution stack underneath 0 true",
+            "passed": true
+          },
+          {
+            "name": "phase2663 death-under excludes invalid source victim event 0 nonGuardian",
+            "passed": true
+          },
+          {
+            "name": "phase2663 death-under excludes invalid source victim event 0 self",
+            "passed": true
+          },
+          {
+            "name": "phase2663 death-under excludes invalid source victim event 0 enemy",
+            "passed": true
+          },
+          {
+            "name": "phase2663 death-under excludes invalid source victim event 0 ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2663 death-under excludes invalid source victim event 0 sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2663 death-under excludes invalid source victim event 0 bounce",
+            "passed": true
+          },
+          {
+            "name": "phase2663 death-under excludes invalid source victim event 0 mana",
+            "passed": true
+          },
+          {
+            "name": "phase2663 attack optional exact base creature goes decktop then mandatory nonsummon entry 0 false",
+            "passed": true
+          },
+          {
+            "name": "phase2663 attack optional exact base creature goes decktop then mandatory nonsummon entry 0 true",
+            "passed": true
+          },
+          {
+            "name": "phase2663 actual chosen creature entry resolves its own ability but not other top card 0",
+            "passed": true
+          },
+          {
+            "name": "phase2663 chosen real evolution uses native base selection instead of free base-less entry 0",
+            "passed": true
+          },
+          {
+            "name": "phase2663 actual Tokoshie redirects chosen base from deck to mana, it never counts as summon 0",
+            "passed": true
+          },
+          {
+            "name": "phase2663 official32465 Psychic base returns extra after deck then cannot be deployed from there 0",
+            "passed": true
+          },
+          {
+            "name": "phase2663 face-down or spell base cannot be chosen, inactive attack ability offers nothing 0",
+            "passed": true
+          },
+          {
+            "name": "phase2663 stale source after chosen ability cannot move former bases on a different visit 0",
+            "passed": true
+          },
+          {
+            "name": "phase2663 encrypted optional base choice preserves original UID through deck and nonsummon entry 0",
+            "passed": true
+          },
+          {
+            "name": "phase2663 paid normal evolution only own Guardian and retains original base physical ID 1",
+            "passed": true
+          },
+          {
+            "name": "phase2663 no base cannot summon, enemy Guardian not usable 1",
+            "passed": true
+          },
+          {
+            "name": "phase2663 other own Guardian destruction may place whole evolution stack underneath 1 false",
+            "passed": true
+          },
+          {
+            "name": "phase2663 other own Guardian destruction may place whole evolution stack underneath 1 true",
+            "passed": true
+          },
+          {
+            "name": "phase2663 death-under excludes invalid source victim event 1 nonGuardian",
+            "passed": true
+          },
+          {
+            "name": "phase2663 death-under excludes invalid source victim event 1 self",
+            "passed": true
+          },
+          {
+            "name": "phase2663 death-under excludes invalid source victim event 1 enemy",
+            "passed": true
+          },
+          {
+            "name": "phase2663 death-under excludes invalid source victim event 1 ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2663 death-under excludes invalid source victim event 1 sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2663 death-under excludes invalid source victim event 1 bounce",
+            "passed": true
+          },
+          {
+            "name": "phase2663 death-under excludes invalid source victim event 1 mana",
+            "passed": true
+          },
+          {
+            "name": "phase2663 attack optional exact base creature goes decktop then mandatory nonsummon entry 1 false",
+            "passed": true
+          },
+          {
+            "name": "phase2663 attack optional exact base creature goes decktop then mandatory nonsummon entry 1 true",
+            "passed": true
+          },
+          {
+            "name": "phase2663 actual chosen creature entry resolves its own ability but not other top card 1",
+            "passed": true
+          },
+          {
+            "name": "phase2663 chosen real evolution uses native base selection instead of free base-less entry 1",
+            "passed": true
+          },
+          {
+            "name": "phase2663 actual Tokoshie redirects chosen base from deck to mana, it never counts as summon 1",
+            "passed": true
+          },
+          {
+            "name": "phase2663 official32465 Psychic base returns extra after deck then cannot be deployed from there 1",
+            "passed": true
+          },
+          {
+            "name": "phase2663 face-down or spell base cannot be chosen, inactive attack ability offers nothing 1",
+            "passed": true
+          },
+          {
+            "name": "phase2663 stale source after chosen ability cannot move former bases on a different visit 1",
+            "passed": true
+          },
+          {
+            "name": "phase2663 encrypted optional base choice preserves original UID through deck and nonsummon entry 1",
+            "passed": true
+          },
+          {
+            "name": "phase2663 official32465 actual flipped Dragheart base returns extra and never enters from extra 0",
+            "passed": true
+          },
+          {
+            "name": "phase2663 Guardian victim with ignored abilities still can be attached; encrypted replacement owns its choice 0",
+            "passed": true
+          },
+          {
+            "name": "phase2663 no remaining legal Guardian base leaves chosen evolution on actual library top 0",
+            "passed": true
+          },
+          {
+            "name": "phase2663 official32465 actual flipped Dragheart base returns extra and never enters from extra 1",
+            "passed": true
+          },
+          {
+            "name": "phase2663 Guardian victim with ignored abilities still can be attached; encrypted replacement owns its choice 1",
+            "passed": true
+          },
+          {
+            "name": "phase2663 no remaining legal Guardian base leaves chosen evolution on actual library top 1",
+            "passed": true
+          }
+        ],
+        "relatedInputs": [
+          {
+            "name": "related-2663-under-replacement",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=optional destruction replacement|can be declined|non-destruction|multiple destruction-under|another replacement|310.8b",
+              "tests/standard1802-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 5.329,
+            "log": "tmp/duema-target-10000/related-2663-under-replacement.log",
+            "passedCases": [
+              "optional destruction replacement uses the other allied live host and retains the whole physical evolution stack dm22-s02:0",
+              "optional destruction replacement uses the other allied live host and retains the whole physical evolution stack dm22-s02:1",
+              "optional destruction replacement uses the other allied live host and retains the whole physical evolution stack dm34-003:0",
+              "optional destruction replacement uses the other allied live host and retains the whole physical evolution stack dm34-003:1",
+              "optional destruction replacement uses the other allied live host and retains the whole physical evolution stack dmr13-s01:0",
+              "optional destruction replacement uses the other allied live host and retains the whole physical evolution stack dmr13-s01:1",
+              "destruction-under replacement can be declined dm22-s02",
+              "destruction-under replacement can be declined dm34-003",
+              "destruction-under replacement can be declined dmr13-s01",
+              "non-destruction movement never offers destruction-under replacement dm22-s02:hand",
+              "non-destruction movement never offers destruction-under replacement dm22-s02:mana",
+              "non-destruction movement never offers destruction-under replacement dm34-003:hand",
+              "non-destruction movement never offers destruction-under replacement dm34-003:mana",
+              "non-destruction movement never offers destruction-under replacement dmr13-s01:hand",
+              "non-destruction movement never offers destruction-under replacement dmr13-s01:mana",
+              "multiple destruction-under sources offer distinct destinations and do not trigger death draw or battlefield-departure draw",
+              "A destruction paid as another replacement cannot be replaced again by a Peter source ability",
+              "310.8b Peter replacement lets its owner order the complete GR and two Auras before simultaneous movement 0:false",
+              "310.8b Peter replacement lets its owner order the complete GR and two Auras before simultaneous movement 0:true",
+              "310.8b Peter replacement lets its owner order the complete GR and two Auras before simultaneous movement 1:false",
+              "310.8b Peter replacement lets its owner order the complete GR and two Auras before simultaneous movement 1:true",
+              "310.8b the physical creature owner chooses the Aura order even when another player controls it"
+            ],
+            "logSha256": "1b731484ed68f8c6ceb5d20295dfce55a646638f01582c63f405d239cd2fa354"
+          }
+        ],
+        "relatedDistinctPassed": 22,
+        "relatedSuccessfulExecutions": 22,
+        "testSourceSha256": "b689598da3f45ba64039f6d0ee7550ac5156835b34aacd793e6090d50e25cfd3",
+        "scope": "All official text/artwork and sole print; Guardian paid evolution with real base. Existing destruction-under whole stack replacement races, other-controller/self/ignore/seal/non-destruction negatives; exact current under-creature optional choice→native physical decktop→same UID mandatory nonsummon entry including own CIP, real evolution bases/no valid base, Tokoshie redirected entry, Psychic and flipped Dragheart actual32465 return-extra no follow, stale source. AES saves and encrypted under replacement/choice, physical conservation. No partial Dragu/CrossNome/Humai counted; held reasons retained. Fixed test fixture actual CrystalPaladin evolution replacing guessed non-evolution DeathCruiser; no rules weakened."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11725,
+        "addedNames": 249,
+        "remaining": 124,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2663,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 370,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2662,
-    "nextPhase": 2663,
+    "lastVerifiedPhase": 2663,
+    "nextPhase": 2664,
     "workInProgress": null,
     "nextCandidates": [
-      "dmrp10-m03",
-      "dm24rp4-026",
-      "dmex18-051"
+      "dm23rp2-025",
+      "dmr09-025",
+      "dmrp10-m03"
     ],
     "steps": "Current11689,target11849 remaining160; current373 request added213. Known pending156 plus4 genuinely distinct discoveries beyond catalogue required. Verified2627 adds complete World dm23ex2-021 and Wataru dmex08-304, both original-only, all4 front/back images and World evolution type erratum316653. General47468 existing-element flip/evolution not new entry; current807 source retained. Both p actual paid extra weapon equip, battle-start source instances, existing battle continuation through new top+base, no original ID/schema changes. Exact current weapon UID/incarnation, source ignore and release lock/noBattle, independent double weapon sequence, correct tap/unit grants/other attachments and evolution placement observers, no new entry count or Tokoshie/entry cap, power7000+70000 only vs0/1 opponent colors, ordinary W2, ordered mandatory draw/ramp/grave creature return/shield, all nonbattle departures owner extra and bases, AES and encrypted service. Above prohibition blocks stacking separately from permitted flip under general partial resolution; source release lock blocks flip. All112 focused+51 related distinct, check/audit/invariants passed; old pending/full/long arrays unchanged. Previous2626 artist teacher exact275prints,2625 super-survivors,2624Todomatsu fully committed. Latest research-only Momo dm24ex2-016+dm24ex2-ChoG08 and49216: images fetched but not reviewed, still unregistered; first own attack can reuse g252AttackWatch.first, end-of-own-attack with actual broke requires once-instance paid hand creature summon preserving all alternate payment options and borrowed attack ability49216. Other joint framework candidates WonderDouble40939 or simultaneous costs41450/group discard44821. No repeated old long/full suite, push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -883223,12 +883810,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2662,
-      "baseline": "aa6c2cefb11d400c5d0ca1b33bdc9db170c6b546",
-      "supportedNames": 11724,
-      "artifact": "tools/target10000-registration-checkpoint-2662.json",
-      "checkedAt": "2026-12-05T04:55:21.205Z",
-      "localCommit": "d810586cd24e11b856da8ea845cdf78f3a7086f4"
+      "phase": 2663,
+      "baseline": "1f5cbd4d309bcbdb1b66c1666a47ecacb13d8fcc",
+      "supportedNames": 11725,
+      "artifact": "tools/target10000-registration-checkpoint-2663.json",
+      "checkedAt": "2026-12-05T05:16:02.734Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -886347,8 +886933,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11724,
-      "remaining": 125,
+      "currentNames": 11725,
+      "remaining": 124,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -886357,19 +886943,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2662,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2662.json",
+      "lastPhase": 2663,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2663.json",
       "nextCandidates": [
-        "dmrp10-m03",
-        "dm24rp4-026",
-        "dmex18-051"
+        "dm23rp2-025",
+        "dmr09-025",
+        "dmrp10-m03"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "d810586cd24e11b856da8ea845cdf78f3a7086f4",
-      "lastVerifiedCommit": "d810586cd24e11b856da8ea845cdf78f3a7086f4",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11724 plus known pending 121 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11725 plus known pending 120 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -886380,25 +886966,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 248,
-      "knownPendingNames": 121,
+      "addedNames": 249,
+      "knownPendingNames": 120,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11723,
-        "addedNames": 247,
-        "remaining": 126,
+        "currentNames": 11724,
+        "addedNames": 248,
+        "remaining": 125,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2661,
-        "lastVerifiedCodeCommit": "11ffb732447e996c9a40667d6b743f9d558c131a",
+        "lastVerifiedPhase": 2662,
+        "lastVerifiedCodeCommit": "d810586cd24e11b856da8ea845cdf78f3a7086f4",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 368,
+          "addedNames": 369,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -918767,7 +919353,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2662,
+      "phase": 2663,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -919305,8 +919891,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11724,
-      "remaining": 125,
+      "currentNames": 11725,
+      "remaining": 124,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -919315,19 +919901,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2662,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2662.json",
+      "lastPhase": 2663,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2663.json",
       "nextCandidates": [
-        "dmrp10-m03",
-        "dm24rp4-026",
-        "dmex18-051"
+        "dm23rp2-025",
+        "dmr09-025",
+        "dmrp10-m03"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "d810586cd24e11b856da8ea845cdf78f3a7086f4",
-      "lastVerifiedCommit": "d810586cd24e11b856da8ea845cdf78f3a7086f4",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11724 plus known pending 121 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11725 plus known pending 120 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -919338,25 +919924,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 369,
-      "knownPendingNames": 121,
+      "addedNames": 370,
+      "knownPendingNames": 120,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11724,
-        "addedNames": 248,
-        "remaining": 125,
+        "currentNames": 11725,
+        "addedNames": 249,
+        "remaining": 124,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2662,
-        "lastVerifiedCodeCommit": "d810586cd24e11b856da8ea845cdf78f3a7086f4",
+        "lastVerifiedPhase": 2663,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 369,
+          "addedNames": 370,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -920195,17 +920781,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11724,
-      "addedNames": 248,
-      "remaining": 125,
+      "currentNames": 11725,
+      "addedNames": 249,
+      "remaining": 124,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2662,
-      "lastVerifiedCodeCommit": "d810586cd24e11b856da8ea845cdf78f3a7086f4",
+      "lastVerifiedPhase": 2663,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 369,
+        "addedNames": 370,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -920457,6 +921043,45 @@
       "status": "中断・合否未確認",
       "artifact": "tools/target10000-registration-checkpoint-2653.json",
       "next": "Do not rerun full standard401 historical scan/CPU group. Seven relevant saver tests passed via explicit positive name filter. Remaining whole-file outcome remains unknown along with full npm test."
+    },
+    "candidateScreening2663": {
+      "artifact": "tools/card-support-screening-2663.json",
+      "fullyRegistered": false,
+      "supportedNames": 11724,
+      "holds": [
+        {
+          "id": "dmrp22-5A",
+          "reason": "New official QA41657 allows sacrificing the only evolution base and evolving on its reconstructed valid remainder; invalid remainder leaves source in original zone and mana paid. Earlier proposed exclusion of evolution base is incorrect and must not be implemented. QA41450 requires all cost choices before simultaneous moves; keep all5 image files researched, not fully reviewed in this continuation."
+        },
+        {
+          "id": "dmrp10-m03",
+          "reason": "All3 full images reviewed, destruction-only current errata. Need independent attached Aura destruction replacement across host redirections including Sigma32455 and zero-discount Sin32006. No partial registration."
+        },
+        {
+          "id": "dmex18-051",
+          "reason": "Official40939/40850/40851/40852 confirm paid WonderFull2 separate casts in front-to-back order and no double when free. Need full combined payment and execution frame, not concatenated effects."
+        },
+        {
+          "id": "dmr09-025",
+          "reason": "Official full image and sole print verified; requires exact top-of-library provenance, excluding arbitrary deck search, across native ramp/reveal/restore paths. Do not treat every deck-to-mana event as top ramp."
+        },
+        {
+          "id": "dmrp13-006",
+          "reason": "Official full image and sole print verified. Opposing attack-effect immunity must not remove own restrictions; existing blanket global immunity/attackFreedom is too broad. Need consistent origin-specific checks through attack, player/creature targets, entry locks and delayed effects."
+        },
+        {
+          "id": "dmrp14-040",
+          "reason": "Typed opposing deck-stay protection requires native choice among competing replacements (e.g. Tokoshie versus own mandatory stay), before hidden moves/reveals and with 101.5 nonchaining. An automatic canMoveZone/block shortcut is incomplete; trial runtime diff fully removed, no partial card registered."
+        }
+      ],
+      "latestOfficialDiscovery": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "evidence": "tmp/duema-target-10000/current-dec05/discovery.json",
+        "latestPages": 12,
+        "newNames": 0,
+        "unknownPrints": 1,
+        "reprints": 1
+      }
     }
   },
   "registeredCardVerification": {
@@ -972330,10 +972955,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2662,
+    "phase": 2663,
     "threshold": 11849,
-    "supportedNames": 11724,
-    "pendingNames": 121,
+    "supportedNames": 11725,
+    "pendingNames": 120,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -972342,7 +972967,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2662.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2663.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

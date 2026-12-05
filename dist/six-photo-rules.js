@@ -8181,6 +8181,17 @@ export function createSixPhotoRules(api){
   if(x&&card(x).g2498StormExtra&&!api.handAbilityIgnored(s,x)&&api.canEnter(s,t.p,card(x),{origin:'extra',execution:false})&&api.evolutionBases(s,t.p,card(x)).length)start(s,t,[{op:'Offer',defs:[{op:'Put',origin:'extra',target:x.uid,g2002Serial:x.zoneSerial||0}]}]);
   break;
  }
+ case'g34_TarseDeploy2663':{
+  const x=own.deck.find(x=>x.uid===t.target&&(x.zoneSerial||0)===t.g2002Serial);
+  if(x)start(s,t,[{op:'Put',origin:'deck',target:x.uid,g2002Serial:x.zoneSerial||0}]);
+  break;
+ }
+ case'g34_TarseTop2663':{
+  const host=sourceHost474(s,t),under=host&&!host.x.sealed&&api.isCreature(s,host.x)?(host.x.under||[]).flatMap(api.allLayers):[];
+  const rows=under.filter(x=>!x.faceDown&&card(x).type==='creature');
+  if(rows.length)choice(s,t,'下にあるクリーチャー1体を山札の上に置いて出しますか？',[...rows.map(x=>opt(card(x).name,{uid:x.uid,incarnation:x.incarnation||0},20,x.cardId)),skip()]);
+  break;
+ }
  case'g34_MeteorSources1796':{
   const host=sourceHost474(s,t),picked=t.picked||[];
   const under=host&&!host.x.sealed&&api.isCreature(s,host.x)?(t.g2436GodUnder?[host.x,...(host.x.godLinks||[])].flatMap(part=>(part.under||[]).flatMap(api.allLayers)):(host.x.under||[]).flatMap(api.allLayers)):[];
@@ -12685,6 +12696,14 @@ export function createSixPhotoRules(api){
   const x=v&&(own[v.origin]||[]).find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial&&t.refs.some(r=>r.uid===x.uid&&r.serial===v.serial));
   if(x&&api.zoneCard(s,t.p,x,v.origin).type==='creature'&&cost(api.zoneCard(s,t.p,x,v.origin))<own.mana.length&&canPut(s,t.p,x,v.origin))
    put(s,{...t,op:'g34_Put',origin:v.origin,target:x.uid,face:0});
+  break;
+ }
+ case'g34_TarseTop2663':{
+  const host=sourceHost474(s,t),x=host&&(host.x.under||[]).flatMap(api.allLayers).find(x=>x.uid===v?.uid&&(x.incarnation||0)===v.incarnation&&!x.faceDown&&card(x).type==='creature');
+  if(!x||host.x.sealed||!api.isCreature(s,host.x))break;
+  const serial=(x.zoneSerial||0)+1;
+  if(api.moveMeteorSources1796(s,host.p,{uid:host.x.uid,incarnation:host.x.incarnation||0},[{uid:x.uid,to:'deckTop'}],t.p))
+   put(s,{...t,op:'g34_TarseDeploy2663',target:x.uid,g2002Serial:serial});
   break;
  }
  case'g34_RecoverUnder2078':
