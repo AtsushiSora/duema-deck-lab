@@ -293,7 +293,7 @@ function recordStrongestOutcome(){
 function pageHead(title,sub,actions='',eyebrow='DECK LAB'){return `<div class="page-head"><div class="page-title"><div class="eyebrow">${eyebrow}</div><h1>${title}</h1>${sub?`<p>${sub}</p>`:''}</div>${actions}</div>`;}
 const cardArt=createCardArt();cardArt.bind(document);bindPrintingImages(document);
 function art(id,options={}){
- const c=card(id),back=options.dragheartField?c?.g2387Fortress:options.awakened&&(c?.g1085Back||c?.startCard?.back||c?.g1355LinkedFace||c?.dragheartBack);
+ const c=card(id),back=c?.g2658Faces&&options.psychicStage!==undefined?c.g2658Faces[options.psychicStage]:options.dragheartField?c?.g2387Fortress:options.awakened&&(c?.g1085Back||c?.startCard?.back||c?.g1355LinkedFace||c?.dragheartBack);
  return cardArt.html(back?{...c,...back,faces:[],imageOverride:back.image,artId:options.artId,artBack:true}:{...c,artId:options.artId,...(c?.ritual||c?.forbiddenCore?{imageOverride:options.artId?undefined:c.image}:{})},options);
 }
 function miniDeck(d){const ids=[...d.cards].filter(r=>card(r.id)).sort((a,b)=>(card(a.id).type==='creature'?0:1)-(card(b.id).type==='creature'?0:1)).slice(0,3);return `<span class="mini-deck">${ids.map(r=>art(r.id,{mini:true,artId:deckCardArt(d,r.id)})).join('')}</span>`;}

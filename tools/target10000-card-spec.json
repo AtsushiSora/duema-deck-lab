@@ -204435,5 +204435,200 @@
         }
       ]
     }
+  },
+  "dm25ex4-PR1": {
+    "phase": 2658,
+    "faces": [
+      {
+        "name": "金河刃 ニケ",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "ブロッカー ブロッカー\nこのクリーチャーがタップした時、自分の手札を１枚、シールド化してもよい。\n覚醒：各ターンの終わりに、そのターン、自分のシールドゾーンにカードが２枚以上置かれていれば、このクリーチャーをコストが次に大きいほうに裏返す。",
+        "race": "アウトレイジMAX",
+        "powerText": "4500",
+        "missingFields": []
+      },
+      {
+        "name": "金河美刃 ミケランジェロ",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "ブロッカー ブロッカー\nW・ブレイカー\nこのクリーチャーがタップした時、自分の山札の上から２枚をシールド化してもよい。\n自分のシールドがブレイクされた時、相手のエレメントを１つ選び、シールド化してもよい。\n覚醒：各ターンの終わりに、自分のシールドが７つ以上あれば、このクリーチャーをコストが大きいほうに裏返す。\n解除（このクリーチャーが離れる時、かわりにコストが小さいほうに裏返す）",
+        "race": "アウトレイジMAX",
+        "powerText": "9000",
+        "missingFields": []
+      },
+      {
+        "name": "最終金河 アヴァンギャルド",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 15,
+        "costText": "15",
+        "abilityText": "ブロッカー ブロッカー\nT・ブレイカー\nファイナル・ドロン：このクリーチャーが覚醒した時、このゲーム中に自分が「ファイナル・ドロン」をまだ使っていなければ、カードを３枚まで引いてもよい。そうしたら、自分の手札を３枚までシールド化する。\n自分のシールドがあれば、自分はゲームに負けない。\n解除（このクリーチャーが離れる時、かわりにコストが次に小さいほうに裏返す）",
+        "race": "アウトレイジMAX",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "g188Tapped": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "to": "shields",
+          "optional": true
+        }
+      ],
+      "g2658EndAwaken": "shieldAdds",
+      "psychic": true,
+      "manaValue": 0,
+      "g2658Faces": [
+        {
+          "name": "金河刃 ニケ",
+          "type": "creature",
+          "cost": 4,
+          "power": 4500,
+          "civilizations": [
+            "光"
+          ],
+          "civ": "光",
+          "race": "アウトレイジMAX",
+          "text": "ブロッカー ブロッカー\nこのクリーチャーがタップした時、自分の手札を１枚、シールド化してもよい。\n覚醒：各ターンの終わりに、そのターン、自分のシールドゾーンにカードが２枚以上置かれていれば、このクリーチャーをコストが次に大きいほうに裏返す。",
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-PR1a.jpg",
+          "psychic": true,
+          "manaValue": 0,
+          "blocker": true,
+          "g188Tapped": [
+            {
+              "op": "Select",
+              "origin": "hand",
+              "n": 1,
+              "to": "shields",
+              "optional": true
+            }
+          ],
+          "g2658EndAwaken": "shieldAdds"
+        },
+        {
+          "name": "金河美刃 ミケランジェロ",
+          "type": "creature",
+          "cost": 6,
+          "power": 9000,
+          "civilizations": [
+            "光"
+          ],
+          "civ": "光",
+          "race": "アウトレイジMAX",
+          "text": "ブロッカー ブロッカー\nW・ブレイカー\nこのクリーチャーがタップした時、自分の山札の上から２枚をシールド化してもよい。\n自分のシールドがブレイクされた時、相手のエレメントを１つ選び、シールド化してもよい。\n覚醒：各ターンの終わりに、自分のシールドが７つ以上あれば、このクリーチャーをコストが大きいほうに裏返す。\n解除（このクリーチャーが離れる時、かわりにコストが小さいほうに裏返す）",
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-PR1b.jpg",
+          "psychic": true,
+          "manaValue": 0,
+          "blocker": true,
+          "breaker": 2,
+          "g1085Release": true,
+          "g188Tapped": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "ShieldTop",
+                  "n": 2,
+                  "g779Simultaneous": true
+                }
+              ]
+            }
+          ],
+          "g1703OwnShieldBreak": [
+            {
+              "op": "Target",
+              "element": true,
+              "to": "shields",
+              "toOwnerShields": true,
+              "optional": true
+            }
+          ],
+          "g2658EndAwaken": "shieldGroups"
+        },
+        {
+          "name": "最終金河 アヴァンギャルド",
+          "type": "creature",
+          "cost": 15,
+          "power": 15000,
+          "civilizations": [
+            "光"
+          ],
+          "civ": "光",
+          "race": "アウトレイジMAX",
+          "text": "ブロッカー ブロッカー\nT・ブレイカー\nファイナル・ドロン：このクリーチャーが覚醒した時、このゲーム中に自分が「ファイナル・ドロン」をまだ使っていなければ、カードを３枚まで引いてもよい。そうしたら、自分の手札を３枚までシールド化する。\n自分のシールドがあれば、自分はゲームに負けない。\n解除（このクリーチャーが離れる時、かわりにコストが次に小さいほうに裏返す）",
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-PR1c.jpg",
+          "psychic": true,
+          "manaValue": 0,
+          "blocker": true,
+          "breaker": 3,
+          "g1085Release": true,
+          "g2658ShieldNoLose": true,
+          "g1730WhenAwaken": [
+            {
+              "op": "FinalDoron2658",
+              "kind": "light"
+            }
+          ]
+        }
+      ],
+      "g1085Back": {
+        "name": "金河美刃 ミケランジェロ",
+        "type": "creature",
+        "cost": 6,
+        "power": 9000,
+        "civilizations": [
+          "光"
+        ],
+        "civ": "光",
+        "race": "アウトレイジMAX",
+        "text": "ブロッカー ブロッカー\nW・ブレイカー\nこのクリーチャーがタップした時、自分の山札の上から２枚をシールド化してもよい。\n自分のシールドがブレイクされた時、相手のエレメントを１つ選び、シールド化してもよい。\n覚醒：各ターンの終わりに、自分のシールドが７つ以上あれば、このクリーチャーをコストが大きいほうに裏返す。\n解除（このクリーチャーが離れる時、かわりにコストが小さいほうに裏返す）",
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-PR1b.jpg",
+        "psychic": true,
+        "manaValue": 0,
+        "blocker": true,
+        "breaker": 2,
+        "g1085Release": true,
+        "g188Tapped": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "ShieldTop",
+                "n": 2,
+                "g779Simultaneous": true
+              }
+            ]
+          }
+        ],
+        "g1703OwnShieldBreak": [
+          {
+            "op": "Target",
+            "element": true,
+            "to": "shields",
+            "toOwnerShields": true,
+            "optional": true
+          }
+        ],
+        "g2658EndAwaken": "shieldGroups"
+      }
+    }
   }
 }

@@ -397558,17 +397558,181 @@
       ],
       "supportBatch": "phase-2657",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-PR1",
+      "name": "金河刃 ニケ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 4,
+      "power": 4500,
+      "race": "アウトレイジMAX",
+      "text": "ブロッカー ブロッカー\nこのクリーチャーがタップした時、自分の手札を１枚、シールド化してもよい。\n覚醒：各ターンの終わりに、そのターン、自分のシールドゾーンにカードが２枚以上置かれていれば、このクリーチャーをコストが次に大きいほうに裏返す。\n【覚醒面】\nブロッカー ブロッカー\nW・ブレイカー\nこのクリーチャーがタップした時、自分の山札の上から２枚をシールド化してもよい。\n自分のシールドがブレイクされた時、相手のエレメントを１つ選び、シールド化してもよい。\n覚醒：各ターンの終わりに、自分のシールドが７つ以上あれば、このクリーチャーをコストが大きいほうに裏返す。\n解除（このクリーチャーが離れる時、かわりにコストが小さいほうに裏返す）\n【覚醒面】\nブロッカー ブロッカー\nT・ブレイカー\nファイナル・ドロン：このクリーチャーが覚醒した時、このゲーム中に自分が「ファイナル・ドロン」をまだ使っていなければ、カードを３枚まで引いてもよい。そうしたら、自分の手札を３枚までシールド化する。\n自分のシールドがあれば、自分はゲームに負けない。\n解除（このクリーチャーが離れる時、かわりにコストが次に小さいほうに裏返す）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-PR1",
+      "limit": 4,
+      "blocker": true,
+      "g188Tapped": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "to": "shields",
+          "optional": true
+        }
+      ],
+      "g2658EndAwaken": "shieldAdds",
+      "psychic": true,
+      "g2658Faces": [
+        {
+          "name": "金河刃 ニケ",
+          "type": "creature",
+          "cost": 4,
+          "power": 4500,
+          "civilizations": [
+            "光"
+          ],
+          "civ": "光",
+          "race": "アウトレイジMAX",
+          "text": "ブロッカー ブロッカー\nこのクリーチャーがタップした時、自分の手札を１枚、シールド化してもよい。\n覚醒：各ターンの終わりに、そのターン、自分のシールドゾーンにカードが２枚以上置かれていれば、このクリーチャーをコストが次に大きいほうに裏返す。",
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-PR1a.jpg",
+          "psychic": true,
+          "manaValue": 0,
+          "blocker": true,
+          "g188Tapped": [
+            {
+              "op": "Select",
+              "origin": "hand",
+              "n": 1,
+              "to": "shields",
+              "optional": true
+            }
+          ],
+          "g2658EndAwaken": "shieldAdds"
+        },
+        {
+          "name": "金河美刃 ミケランジェロ",
+          "type": "creature",
+          "cost": 6,
+          "power": 9000,
+          "civilizations": [
+            "光"
+          ],
+          "civ": "光",
+          "race": "アウトレイジMAX",
+          "text": "ブロッカー ブロッカー\nW・ブレイカー\nこのクリーチャーがタップした時、自分の山札の上から２枚をシールド化してもよい。\n自分のシールドがブレイクされた時、相手のエレメントを１つ選び、シールド化してもよい。\n覚醒：各ターンの終わりに、自分のシールドが７つ以上あれば、このクリーチャーをコストが大きいほうに裏返す。\n解除（このクリーチャーが離れる時、かわりにコストが小さいほうに裏返す）",
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-PR1b.jpg",
+          "psychic": true,
+          "manaValue": 0,
+          "blocker": true,
+          "breaker": 2,
+          "g1085Release": true,
+          "g188Tapped": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "ShieldTop",
+                  "n": 2,
+                  "g779Simultaneous": true
+                }
+              ]
+            }
+          ],
+          "g1703OwnShieldBreak": [
+            {
+              "op": "Target",
+              "element": true,
+              "to": "shields",
+              "toOwnerShields": true,
+              "optional": true
+            }
+          ],
+          "g2658EndAwaken": "shieldGroups"
+        },
+        {
+          "name": "最終金河 アヴァンギャルド",
+          "type": "creature",
+          "cost": 15,
+          "power": 15000,
+          "civilizations": [
+            "光"
+          ],
+          "civ": "光",
+          "race": "アウトレイジMAX",
+          "text": "ブロッカー ブロッカー\nT・ブレイカー\nファイナル・ドロン：このクリーチャーが覚醒した時、このゲーム中に自分が「ファイナル・ドロン」をまだ使っていなければ、カードを３枚まで引いてもよい。そうしたら、自分の手札を３枚までシールド化する。\n自分のシールドがあれば、自分はゲームに負けない。\n解除（このクリーチャーが離れる時、かわりにコストが次に小さいほうに裏返す）",
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-PR1c.jpg",
+          "psychic": true,
+          "manaValue": 0,
+          "blocker": true,
+          "breaker": 3,
+          "g1085Release": true,
+          "g2658ShieldNoLose": true,
+          "g1730WhenAwaken": [
+            {
+              "op": "FinalDoron2658",
+              "kind": "light"
+            }
+          ]
+        }
+      ],
+      "g1085Back": {
+        "name": "金河美刃 ミケランジェロ",
+        "type": "creature",
+        "cost": 6,
+        "power": 9000,
+        "civilizations": [
+          "光"
+        ],
+        "civ": "光",
+        "race": "アウトレイジMAX",
+        "text": "ブロッカー ブロッカー\nW・ブレイカー\nこのクリーチャーがタップした時、自分の山札の上から２枚をシールド化してもよい。\n自分のシールドがブレイクされた時、相手のエレメントを１つ選び、シールド化してもよい。\n覚醒：各ターンの終わりに、自分のシールドが７つ以上あれば、このクリーチャーをコストが大きいほうに裏返す。\n解除（このクリーチャーが離れる時、かわりにコストが小さいほうに裏返す）",
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-PR1b.jpg",
+        "psychic": true,
+        "manaValue": 0,
+        "blocker": true,
+        "breaker": 2,
+        "g1085Release": true,
+        "g188Tapped": [
+          {
+            "op": "Offer",
+            "defs": [
+              {
+                "op": "ShieldTop",
+                "n": 2,
+                "g779Simultaneous": true
+              }
+            ]
+          }
+        ],
+        "g1703OwnShieldBreak": [
+          {
+            "op": "Target",
+            "element": true,
+            "to": "shields",
+            "toOwnerShields": true,
+            "optional": true
+          }
+        ],
+        "g2658EndAwaken": "shieldGroups"
+      },
+      "supportBatch": "phase-2658",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2657,
-    "checkedAt": "2026-12-05T03:18:16.554Z",
-    "baseCount": 11718,
+    "phase": 2658,
+    "checkedAt": "2026-12-05T03:38:03.973Z",
+    "baseCount": 11719,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11719,
+    "totalCount": 11720,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/48156/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -440455,6 +440619,20 @@
         "newEffectCards": 1,
         "newVanillaCards": 0,
         "totalCount": 11718,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2657,
+        "checkedAt": "2026-12-05T03:18:16.554Z",
+        "baseCount": 11718,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11719,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
