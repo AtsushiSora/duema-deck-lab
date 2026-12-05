@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-05",
   "catalogueNames": 11845,
-  "supportedNames": 11731,
-  "pendingNames": 114,
-  "phase": 2666,
-  "added": 4,
+  "supportedNames": 11732,
+  "pendingNames": 113,
+  "phase": 2667,
+  "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
   "nextAbilityGroups": [
@@ -110,7 +110,7 @@
     "ドラグハート・フォートレス": 1,
     "タマシード": 1,
     "禁断クリーチャー": 1,
-    "禁断の鼓動": 2,
+    "禁断の鼓動": 1,
     "GRクリーチャー": 2,
     "幸せのフィールド": 1,
     "オレガ・オーラ": 2,
@@ -120,7 +120,7 @@
   },
   "reasons": {
     "未対応の能力文": 88,
-    "複数面・特殊カードタイプまたは情報不足": 24,
+    "複数面・特殊カードタイプまたは情報不足": 23,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
   },
@@ -884597,16 +884597,478 @@
       },
       "verifiedCodeCommit": "870550db592a617f42e219fcc8653f10bcb64f1c",
       "localCommit": "870550db592a617f42e219fcc8653f10bcb64f1c"
+    },
+    {
+      "phase": 2667,
+      "checkedAt": "2026-12-05T06:30:41.701Z",
+      "baseline": "a795c5be7e7ae7ea65f6b22be8a3d5fd110f9df1",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11731,
+      "currentNames": 11732,
+      "remainingNames": 117,
+      "added": [
+        {
+          "id": "dmex17-014",
+          "name": "禁断 ～解放せしX～"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2667,
+        "baseline": "a795c5be7e7ae7ea65f6b22be8a3d5fd110f9df1",
+        "originalDefinitionsUnchanged": 11731,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11732,
+        "uniqueIds": 11732,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11731,
+        "existingImageReferenceRowsUnchanged": 15941,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2667": {
+          "name": "official-2667",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2667.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.322,
+          "log": "tmp/duema-target-10000/official-2667.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2667-edge": {
+          "name": "focused-2667-edge",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=owner foreign|actual BaromSpawn|actual AllDelete|source CIP|zero eligible",
+            "tests/standard2667-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.765,
+          "log": "tmp/duema-target-10000/focused-2667-edge.log",
+          "passed": 10,
+          "logSha256": "8d65b053638f7eea27532e5ef007fe614ef73eefe2aa8c0a6562ca70da66084d"
+        },
+        "related-2667": {
+          "name": "related-2667",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=entry four|entry.*four|Last seal|Ignored field|hand-only Kira|Creature-only|Actual opposing Barom|Foreign owned|Short|short",
+            "tests/standard2541-effects.test.mjs",
+            "tests/standard2541-edges.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 10.78,
+          "log": "tmp/duema-target-10000/related-2667.log",
+          "passed": 15,
+          "logSha256": "8d97d03f84d7ffc42e1683634ddc92c2dabe33f0fd1dfff57a5fe4f937022119"
+        },
+        "check-2667": {
+          "name": "check-2667",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.364,
+          "log": "tmp/duema-target-10000/check-2667.log",
+          "passed": 0,
+          "logSha256": "2da537a1ca1e51d1602af9f35f0d334a6f8c575ce83bd2535226dda4003c8ce4"
+        },
+        "audit-2667": {
+          "name": "audit-2667",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.278,
+          "log": "tmp/duema-target-10000/audit-2667.log",
+          "passed": 0,
+          "logSha256": "47390526563ce24047737517c3cb6aee1effcc92994bf9bfb260042264e797d2"
+        },
+        "invariants-2667": {
+          "name": "invariants-2667",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2667"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.719,
+          "log": "tmp/duema-target-10000/invariants-2667.log",
+          "passed": 0,
+          "logSha256": "5f24e298520d3c33b1a83957aba851415f55011b465ef0eafd03f044b9c0dc01"
+        },
+        "focused-2667-source-final": {
+          "name": "focused-2667-source-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=source CIP",
+            "tests/standard2667-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.861,
+          "log": "tmp/duema-target-10000/focused-2667-source-final.log",
+          "passed": 2,
+          "logSha256": "573ea448b90d4e55704430744d98910196cffcdac46e6b9371e947abade0889a"
+        },
+        "coverage-2667": {
+          "name": "coverage-2667",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/coverage2667.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.091,
+          "log": "tmp/duema-target-10000/coverage-2667.log",
+          "passed": 0,
+          "logSha256": "47669ae1d39bf62d66b30c7db78d9dcb94860c339d48ca7ebf792d89fbda7ac3"
+        }
+      },
+      "totalTestsPassed": 27,
+      "manifest": "tools/support-phase-2667.json",
+      "supported": 11732,
+      "pending": 113,
+      "engineVersion": "0.604.92",
+      "held": [
+        {
+          "id": "dmrp22-5A",
+          "reason": "New official QA41657 allows sacrificing the only evolution base and evolving on its reconstructed valid remainder; invalid remainder leaves source in original zone and mana paid. Earlier proposed exclusion of evolution base is incorrect and must not be implemented. QA41450 requires all cost choices before simultaneous moves; keep all5 image files researched, not fully reviewed in this continuation."
+        },
+        {
+          "id": "dmrp10-m03",
+          "reason": "All3 full images reviewed, destruction-only current errata. Need independent attached Aura destruction replacement across host redirections including Sigma32455 and zero-discount Sin32006. No partial registration."
+        },
+        {
+          "id": "dmex18-051",
+          "reason": "Official40939/40850/40851/40852 confirm paid WonderFull2 separate casts in front-to-back order and no double when free. Need full combined payment and execution frame, not concatenated effects."
+        },
+        {
+          "id": "dmr09-025",
+          "reason": "Official full image and sole print verified; requires exact top-of-library provenance, excluding arbitrary deck search, across native ramp/reveal/restore paths. Do not treat every deck-to-mana event as top ramp."
+        },
+        {
+          "id": "dmrp13-006",
+          "reason": "Official full image and sole print verified. Opposing attack-effect immunity must not remove own restrictions; existing blanket global immunity/attackFreedom is too broad. Need consistent origin-specific checks through attack, player/creature targets, entry locks and delayed effects."
+        },
+        {
+          "id": "dmrp14-040",
+          "reason": "Typed opposing deck-stay protection requires native choice among competing replacements (e.g. Tokoshie versus own mandatory stay), before hidden moves/reveals and with 101.5 nonchaining. An automatic canMoveZone/block shortcut is incomplete; trial runtime diff fully removed, no partial card registered."
+        },
+        {
+          "id": "dm23rp2-025",
+          "reason": "Both original and RP2X full images reviewed; QA43348 requires entire replacement Mechraid execution including spell/seed/creature to be nonchainable by entry replacements. Do not approximate with battle-win trigger."
+        },
+        {
+          "id": "dm23bd7-009",
+          "reason": "Full image and official44378 reviewed. Requires exact spell reused by alternating opponents before physical final destination; recursive virtual-copy shortcut not yet verified."
+        },
+        {
+          "id": "dmx26-007",
+          "reason": "OfficialQA41266 requires simultaneous seal placement on both sides and both players lose when both libraries empty. Current winner is null/0/1; simultaneous dual-loss needs coordinated outcome/UI/server/save design, not sequential seal loops or invented -1 winner. No partial registration."
+        }
+      ],
+      "nextCandidates": [
+        "promoy14-037",
+        "dm26rp3-S011",
+        "dm23rp4-S01"
+      ],
+      "verificationScope": "Original EX17 and EX1 reprint both full official images reviewed, Fire2 zero power normal mana1 ForbiddenPulse subtype; native paid deploy, entry6seals then draw1, field never ignored by seals, cannot leave while ability active. Last actual seal move of any kind queues independent release, full own deck inspected privately, optional1 legal creature from deck/mana/grave with native evolution and entry replacement, then library shuffle even decline. Source owner seal library and controller draw/selection preserved; no fake initial seals burst, prior IDs and saves unchanged.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2667-initial",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard2667-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 27.555,
+          "log": "tmp/duema-target-10000/focused-2667-initial.log",
+          "reason": "Initial54/58 valid cases. Removed an invented unused reseal op in fixture, replaced with real Target seal; EVO now both baseless rejection and actual second-release evolution. Foreign-owner seal-grave fixture now uses literal matching Command unseal, not generic selected battle-card effect with different destination semantics. Passed revised2 EVO,2 native foreign-owner,8 new edge cases plus strengthened2 source-CIP. Source code needed no correction after initial implementation. 66 distinct cases proven in coverage2667."
+        },
+        {
+          "name": "focused-2667-corrections",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=evolutionary creature|owner foreign",
+            "tests/standard2667-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.754,
+          "log": "tmp/duema-target-10000/focused-2667-corrections.log",
+          "reason": "Initial54/58 valid cases. Removed an invented unused reseal op in fixture, replaced with real Target seal; EVO now both baseless rejection and actual second-release evolution. Foreign-owner seal-grave fixture now uses literal matching Command unseal, not generic selected battle-card effect with different destination semantics. Passed revised2 EVO,2 native foreign-owner,8 new edge cases plus strengthened2 source-CIP. Source code needed no correction after initial implementation. 66 distinct cases proven in coverage2667."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 81,
+      "successfulEffectTestExecutions": 83,
+      "testCountInterpretation": "66 distinct focused and15 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2667,
+        "distinctPassed": 66,
+        "inputs": [
+          {
+            "name": "focused-2667-initial",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "tests/standard2667-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 27.555,
+            "log": "tmp/duema-target-10000/focused-2667-initial.log",
+            "passedCases": [
+              "phase2667 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2667 both2 full official artworks hashed Fire2/0 normal mana1 forbidden pulse with no synthetic IDs",
+              "phase2667 paid2 entry exactly6 actual sealed top cards THEN controller draws next seventh 0",
+              "phase2667 pulse cannot leave even own effect any destination, all6 seals stay 0,grave",
+              "phase2667 pulse cannot leave even own effect any destination, all6 seals stay 0,hand",
+              "phase2667 pulse cannot leave even own effect any destination, all6 seals stay 0,mana",
+              "phase2667 pulse cannot leave even own effect any destination, all6 seals stay 0,deck",
+              "phase2667 pulse cannot leave even own effect any destination, all6 seals stay 0,shields",
+              "phase2667 ignored field can leave, all6 seals orphan grave; no false release 0",
+              "phase2667 matching own command removes one seal each and only final actually offers release 0",
+              "phase2667 wrong color command and opposing command do not remove pulse seals 0",
+              "phase2667 final seal optional ONE creature from mixed3 zones and native shuffle 0,deck",
+              "phase2667 final seal optional ONE creature from mixed3 zones and native shuffle 0,mana",
+              "phase2667 final seal optional ONE creature from mixed3 zones and native shuffle 0,grave",
+              "phase2667 optional decline deploys none but shuffles intact deck and retains field 0",
+              "phase2667 last seal movement to nongrave zone also releases once 0,hand",
+              "phase2667 last seal movement to nongrave zone also releases once 0,mana",
+              "phase2667 last seal movement to nongrave zone also releases once 0,deck",
+              "phase2667 ignored during final actual seal move does not trigger or retroactively release 0",
+              "phase2667 hand only can prevent seal placement but never false unseal; creature-only CIP silence ignores neither pulse nor draw 0,dmrp17-033",
+              "phase2667 hand only can prevent seal placement but never false unseal; creature-only CIP silence ignores neither pulse nor draw 0,dm23bd1-007",
+              "phase2667 hand only can prevent seal placement but never false unseal; creature-only CIP silence ignores neither pulse nor draw 0,dmrp15-km1",
+              "phase2667 Apul excludes mana grave but not legal deck choice; hand-only forbids all offhand deployment 0",
+              "phase2667 deck inspection lock suppresses hidden deck and still permits mana or grave creature 0",
+              "phase2667 creature-specific Tokoshie replacement redirects chosen deck card to mana 0",
+              "phase2667 printed pulse type counts as heartbeat distinct from field and creature, not normal field 0",
+              "phase2667 short owner deck seals last cards and loses before draw with physical conservation 0",
+              "phase2667 encrypted private full library inspection is visible only to chooser and native deployment preserves IDs 0",
+              "phase2667 paid2 entry exactly6 actual sealed top cards THEN controller draws next seventh 1",
+              "phase2667 pulse cannot leave even own effect any destination, all6 seals stay 1,grave",
+              "phase2667 pulse cannot leave even own effect any destination, all6 seals stay 1,hand",
+              "phase2667 pulse cannot leave even own effect any destination, all6 seals stay 1,mana",
+              "phase2667 pulse cannot leave even own effect any destination, all6 seals stay 1,deck",
+              "phase2667 pulse cannot leave even own effect any destination, all6 seals stay 1,shields",
+              "phase2667 ignored field can leave, all6 seals orphan grave; no false release 1",
+              "phase2667 matching own command removes one seal each and only final actually offers release 1",
+              "phase2667 wrong color command and opposing command do not remove pulse seals 1",
+              "phase2667 final seal optional ONE creature from mixed3 zones and native shuffle 1,deck",
+              "phase2667 final seal optional ONE creature from mixed3 zones and native shuffle 1,mana",
+              "phase2667 final seal optional ONE creature from mixed3 zones and native shuffle 1,grave",
+              "phase2667 optional decline deploys none but shuffles intact deck and retains field 1",
+              "phase2667 last seal movement to nongrave zone also releases once 1,hand",
+              "phase2667 last seal movement to nongrave zone also releases once 1,mana",
+              "phase2667 last seal movement to nongrave zone also releases once 1,deck",
+              "phase2667 ignored during final actual seal move does not trigger or retroactively release 1",
+              "phase2667 hand only can prevent seal placement but never false unseal; creature-only CIP silence ignores neither pulse nor draw 1,dmrp17-033",
+              "phase2667 hand only can prevent seal placement but never false unseal; creature-only CIP silence ignores neither pulse nor draw 1,dm23bd1-007",
+              "phase2667 hand only can prevent seal placement but never false unseal; creature-only CIP silence ignores neither pulse nor draw 1,dmrp15-km1",
+              "phase2667 Apul excludes mana grave but not legal deck choice; hand-only forbids all offhand deployment 1",
+              "phase2667 deck inspection lock suppresses hidden deck and still permits mana or grave creature 1",
+              "phase2667 creature-specific Tokoshie replacement redirects chosen deck card to mana 1",
+              "phase2667 printed pulse type counts as heartbeat distinct from field and creature, not normal field 1",
+              "phase2667 short owner deck seals last cards and loses before draw with physical conservation 1",
+              "phase2667 encrypted private full library inspection is visible only to chooser and native deployment preserves IDs 1"
+            ],
+            "logSha256": "067de8e0dd6fa2b33e4aed9745bfa9f6e8c552fd4d1b1a849e0800a22da716ca"
+          },
+          {
+            "name": "focused-2667-corrections",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=evolutionary creature|owner foreign",
+              "tests/standard2667-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 1.754,
+            "log": "tmp/duema-target-10000/focused-2667-corrections.log",
+            "passedCases": [
+              "phase2667 evolutionary creature obeys real native base selection and no baseless selection 0",
+              "phase2667 evolutionary creature obeys real native base selection and no baseless selection 1"
+            ],
+            "logSha256": "3d5068cc9ec10440081965b05596e101efb13971d19054ab2ea22d2048d83704"
+          },
+          {
+            "name": "focused-2667-edge",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=owner foreign|actual BaromSpawn|actual AllDelete|source CIP|zero eligible",
+              "tests/standard2667-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 21.765,
+            "log": "tmp/duema-target-10000/focused-2667-edge.log",
+            "passedCases": [
+              "phase2667 owner foreign seal library6 then controller draw1 and own selection zones 0",
+              "phase2667 owner foreign seal library6 then controller draw1 and own selection zones 1",
+              "phase2667 actual BaromSpawn destroys all6 seals simultaneously exactly one release while field cannot leave 0",
+              "phase2667 actual AllDelete cannot move field, does move6 seals, independent pending release still resolves 0",
+              "phase2667 source CIP already pending still draws if ignored field can leave before resolving seals 0",
+              "phase2667 zero eligible creature still privately shows entire library then confirmation and shuffle 0",
+              "phase2667 actual BaromSpawn destroys all6 seals simultaneously exactly one release while field cannot leave 1",
+              "phase2667 actual AllDelete cannot move field, does move6 seals, independent pending release still resolves 1",
+              "phase2667 source CIP already pending still draws if ignored field can leave before resolving seals 1",
+              "phase2667 zero eligible creature still privately shows entire library then confirmation and shuffle 1"
+            ],
+            "logSha256": "8d65b053638f7eea27532e5ef007fe614ef73eefe2aa8c0a6562ca70da66084d"
+          },
+          {
+            "name": "focused-2667-source-final",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=source CIP",
+              "tests/standard2667-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 0.861,
+            "log": "tmp/duema-target-10000/focused-2667-source-final.log",
+            "passedCases": [
+              "phase2667 source CIP already pending still draws if ignored field can leave before resolving seals 0",
+              "phase2667 source CIP already pending still draws if ignored field can leave before resolving seals 1"
+            ],
+            "logSha256": "573ea448b90d4e55704430744d98910196cffcdac46e6b9371e947abade0889a"
+          }
+        ],
+        "relatedInputs": [
+          {
+            "name": "related-2667",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=entry four|entry.*four|Last seal|Ignored field|hand-only Kira|Creature-only|Actual opposing Barom|Foreign owned|Short|short",
+              "tests/standard2541-effects.test.mjs",
+              "tests/standard2541-edges.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 10.78,
+            "log": "tmp/duema-target-10000/related-2667.log",
+            "passedCases": [
+              "Actual opposing Barom Spawn destroys all four seals simultaneously and queues one field burst 0",
+              "Last seal moved to hand rather than grave still bursts and recovers any spell 0",
+              "Ignored field when final seal leaves never retroactively triggers burst 0",
+              "Foreign owned field seals use actual owners deck and burst shuffles into owners deck, recovery stays controller 0",
+              "Actual hand-only Kira prevents all entry seals without false unseal burst; visible field discount remains 0",
+              "Actual opposing Barom Spawn destroys all four seals simultaneously and queues one field burst 1",
+              "Last seal moved to hand rather than grave still bursts and recovers any spell 1",
+              "Ignored field when final seal leaves never retroactively triggers burst 1",
+              "Foreign owned field seals use actual owners deck and burst shuffles into owners deck, recovery stays controller 1",
+              "Actual hand-only Kira prevents all entry seals without false unseal burst; visible field discount remains 1",
+              "Creature-only entry silence or Genmu ignores neither field CIP nor its sealed discount 0,dm23bd1-007",
+              "Creature-only entry silence or Genmu ignores neither field CIP nor its sealed discount 0,dmrp15-km1",
+              "Creature-only entry silence or Genmu ignores neither field CIP nor its sealed discount 1,dm23bd1-007",
+              "Creature-only entry silence or Genmu ignores neither field CIP nor its sealed discount 1,dmrp15-km1",
+              "tests/standard2541-effects.test.mjs"
+            ],
+            "logSha256": "8d97d03f84d7ffc42e1683634ddc92c2dabe33f0fd1dfff57a5fe4f937022119"
+          }
+        ],
+        "relatedDistinctPassed": 15,
+        "relatedSuccessfulExecutions": 15,
+        "sourceHashes": {
+          "dist/engine.js": "2a84c15d6812efb17961d7985204a4c912ec8dc20e18d4aa0c8dc37b65c16f20",
+          "dist/extended-rules.js": "8b5ccc065d855d2970b4ae8827c38fd84945e8c221245e5402d138268ed1fb7a",
+          "dist/six-photo-rules.js": "b24f536608c0f90ee56cc1c9d72c5e536640ca2f8b22f9225057331d79b6a9f2",
+          "tests/standard2667-effects.test.mjs": "c0270878c67ce51e49552471f68132d4a2be6406fce5e9e099f37ab8e67302c2"
+        },
+        "note": "54 initially valid full cases +2 corrected EVO negative/positive reseal +2 corrected native foreign-owner Command cases +8 new edge cases =66 unique; source-CIP strengthened to original UID/visit carrier and rerun2. Failed fixture attempts retained; no unchanged long group or full npm test rerun."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11732,
+        "addedNames": 256,
+        "remaining": 117,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2667,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 377,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2666,
-    "nextPhase": 2667,
+    "lastVerifiedPhase": 2667,
+    "nextPhase": 2668,
     "workInProgress": null,
     "nextCandidates": [
-      "dmex17-014",
       "promoy14-037",
-      "dm26rp3-S011"
+      "dm26rp3-S011",
+      "dm23rp4-S01"
     ],
     "steps": "Current11689,target11849 remaining160; current373 request added213. Known pending156 plus4 genuinely distinct discoveries beyond catalogue required. Verified2627 adds complete World dm23ex2-021 and Wataru dmex08-304, both original-only, all4 front/back images and World evolution type erratum316653. General47468 existing-element flip/evolution not new entry; current807 source retained. Both p actual paid extra weapon equip, battle-start source instances, existing battle continuation through new top+base, no original ID/schema changes. Exact current weapon UID/incarnation, source ignore and release lock/noBattle, independent double weapon sequence, correct tap/unit grants/other attachments and evolution placement observers, no new entry count or Tokoshie/entry cap, power7000+70000 only vs0/1 opponent colors, ordinary W2, ordered mandatory draw/ramp/grave creature return/shield, all nonbattle departures owner extra and bases, AES and encrypted service. Above prohibition blocks stacking separately from permitted flip under general partial resolution; source release lock blocks flip. All112 focused+51 related distinct, check/audit/invariants passed; old pending/full/long arrays unchanged. Previous2626 artist teacher exact275prints,2625 super-survivors,2624Todomatsu fully committed. Latest research-only Momo dm24ex2-016+dm24ex2-ChoG08 and49216: images fetched but not reviewed, still unregistered; first own attack can reuse g252AttackWatch.first, end-of-own-attack with actual broke requires once-instance paid hand creature summon preserving all alternate payment options and borrowed attack ability49216. Other joint framework candidates WonderDouble40939 or simultaneous costs41450/group discard44821. No repeated old long/full suite, push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -885509,12 +885971,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2666,
-      "baseline": "40833e9dc0892e9e14394f4bc3ca7eb441d22c97",
-      "supportedNames": 11731,
-      "artifact": "tools/target10000-registration-checkpoint-2666.json",
-      "checkedAt": "2026-12-05T06:20:46.247Z",
-      "localCommit": "870550db592a617f42e219fcc8653f10bcb64f1c"
+      "phase": 2667,
+      "baseline": "a795c5be7e7ae7ea65f6b22be8a3d5fd110f9df1",
+      "supportedNames": 11732,
+      "artifact": "tools/target10000-registration-checkpoint-2667.json",
+      "checkedAt": "2026-12-05T06:30:41.701Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -888633,8 +889094,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11731,
-      "remaining": 118,
+      "currentNames": 11732,
+      "remaining": 117,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -888643,19 +889104,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2666,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2666.json",
+      "lastPhase": 2667,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2667.json",
       "nextCandidates": [
-        "dmex17-014",
         "promoy14-037",
-        "dm26rp3-S011"
+        "dm26rp3-S011",
+        "dm23rp4-S01"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "870550db592a617f42e219fcc8653f10bcb64f1c",
-      "lastVerifiedCommit": "870550db592a617f42e219fcc8653f10bcb64f1c",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11731 plus known pending 114 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11732 plus known pending 113 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -888666,25 +889127,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 255,
-      "knownPendingNames": 114,
+      "addedNames": 256,
+      "knownPendingNames": 113,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11727,
-        "addedNames": 251,
-        "remaining": 122,
+        "currentNames": 11731,
+        "addedNames": 255,
+        "remaining": 118,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2665,
-        "lastVerifiedCodeCommit": "e10bccb58343b974b56dba69f0742415438b6f2e",
+        "lastVerifiedPhase": 2666,
+        "lastVerifiedCodeCommit": "870550db592a617f42e219fcc8653f10bcb64f1c",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 372,
+          "addedNames": 376,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -921053,7 +921514,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2666,
+      "phase": 2667,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -921591,8 +922052,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11731,
-      "remaining": 118,
+      "currentNames": 11732,
+      "remaining": 117,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -921601,19 +922062,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2666,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2666.json",
+      "lastPhase": 2667,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2667.json",
       "nextCandidates": [
-        "dmex17-014",
         "promoy14-037",
-        "dm26rp3-S011"
+        "dm26rp3-S011",
+        "dm23rp4-S01"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "870550db592a617f42e219fcc8653f10bcb64f1c",
-      "lastVerifiedCommit": "870550db592a617f42e219fcc8653f10bcb64f1c",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11731 plus known pending 114 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11732 plus known pending 113 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -921624,25 +922085,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 376,
-      "knownPendingNames": 114,
+      "addedNames": 377,
+      "knownPendingNames": 113,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11731,
-        "addedNames": 255,
-        "remaining": 118,
+        "currentNames": 11732,
+        "addedNames": 256,
+        "remaining": 117,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2666,
-        "lastVerifiedCodeCommit": "870550db592a617f42e219fcc8653f10bcb64f1c",
+        "lastVerifiedPhase": 2667,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 376,
+          "addedNames": 377,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -922481,17 +922942,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11731,
-      "addedNames": 255,
-      "remaining": 118,
+      "currentNames": 11732,
+      "addedNames": 256,
+      "remaining": 117,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2666,
-      "lastVerifiedCodeCommit": "870550db592a617f42e219fcc8653f10bcb64f1c",
+      "lastVerifiedPhase": 2667,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 376,
+        "addedNames": 377,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -974655,10 +975116,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2666,
+    "phase": 2667,
     "threshold": 11849,
-    "supportedNames": 11731,
-    "pendingNames": 114,
+    "supportedNames": 11732,
+    "pendingNames": 113,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -974667,7 +975128,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2666.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2667.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

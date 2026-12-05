@@ -783,7 +783,7 @@ export function createSixPhotoRules(api){
    const c=api.zoneCard(s,p,x,'battle'),base=card(x.cardId);
    const add=c=>{
     if(c.ritual||c.startCard?.kind==='zeroryu'){types.add(x.startFlipped?'creature':c.ritual?'nebula':'ritual');return;}
-    if(c.startCard?.kind==='dokindam'&&!x.startFlipped){types.add('heartbeat');return;}
+    if(c.g2667Pulse||c.startCard?.kind==='dokindam'&&!x.startFlipped){types.add('heartbeat');return;}
     if(c.forbiddenCore){types.add('core');return;}
     if(c.seedCreature||c.natureAce4||c.aceCivilization){types.add('seed');if(buried||api.isCreature(s,x))types.add('creature');return;}
     types.add(c.dragheart&&c.type==='field'?'fortress':c.type);
@@ -805,7 +805,7 @@ export function createSixPhotoRules(api){
   const types=new Set();
   for(const x of s.players[p].mana){if(x.faceDown)continue;for(const c of faces(api.zoneCard(s,p,x,'mana'))){
    if(c.seedCreature||c.natureAce4||c.aceCivilization){types.add('seed');types.add('creature');}
-   else types.add(c.forbiddenCore?'core':c.ritual?'nebula':c.startCard?.kind==='zeroryu'?'ritual':c.startCard?.kind==='dokindam'?'heartbeat':c.dragheart&&c.type==='field'?'fortress':c.type);
+   else types.add(c.forbiddenCore?'core':c.ritual?'nebula':c.startCard?.kind==='zeroryu'?'ritual':c.g2667Pulse||c.startCard?.kind==='dokindam'?'heartbeat':c.dragheart&&c.type==='field'?'fortress':c.type);
   }}
   types.delete(undefined);return types.size;
  }
@@ -4372,6 +4372,11 @@ export function createSixPhotoRules(api){
  }
  case'g34_CrystalRelease2542':{const rows=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown&&race(effective(x,s),'リキッド・ピープル')),groups=rows.map(x=>[x,...(x.godLinks||[])].map(y=>({uid:y.uid,serial:(y.zoneSerial||0)+1}))),before=s.g1672Destroyed?.turn===s.turn?s.g1672Destroyed.cards[t.p].length:0;put(s,{...t,op:'g34_CrystalDeploy2542',groups,before});if(rows.length)move(s,rows.map(x=>({player:t.p,uid:x.uid,to:'grave',destroy:true,controller:t.p})));break;}
  case'g34_CrystalDeploy2542':{const destroyed=s.g1672Destroyed?.turn===s.turn?s.g1672Destroyed.cards[t.p].slice(t.before):[],n=t.groups.filter(group=>group.some(r=>destroyed.some(d=>d.uid===r.uid&&d.serial===r.serial))).length;if(!n){start(s,t,[{op:'Shuffle405'}]);break;}const filter={creature:true,nonEvolution:true,race:'クリスタル・コマンド・ドラゴン'},ids=look(s,{...t,n:own.deck.length,public:true,g1660PublicReveal:true,g1826PublicReveal:true,g1603UntilFilter:filter,g2182UntilN:n});start(s,t,[{op:'Select',origin:'deck',g530Ids:ids,n:'all',allMatches:true,deploy:true,filter,after:[{op:'LookRest530',ids,rest:'shuffle'}]}]);break;}
+ case'g34_PulseSeal2667':{const host=sourceHost474(s,t);if(host)api.seal(s,host.p,[host.x.uid],6);break;}
+ case'g34_PulseRelease2667':{
+  const inspect=!api.deckLocked(s,t.p),peek=inspect?own.deck.map(x=>({id:x.cardId,label:'確認した自分の山札'})):[];
+  start(s,t,[{op:'Select',zones:[...(inspect?['deck']:[]),'mana','grave'],n:1,optional:true,deploy:true,filter:{creature:true},g405Search:true,g1114HandAndDeck:true,g585Peek:peek,title:'山札・マナ・墓地から出すクリーチャーを1体まで選ぶ',after:[{op:'Shuffle405'}]}]);break;
+ }
  case'g34_SunriseSeal2541':{const host=sourceHost474(s,t);if(host)api.seal(s,host.p,[host.x.uid],4);break;}
  case'g34_SunriseBurst2541':{const host=sourceHost474(s,t);start(s,t,[{op:'Select',origin:'grave',to:'hand',n:1}]);if(host)move(s,[{player:host.p,uid:host.x.uid,to:'deck',toOwnerDeck:true,g731Shuffling:true,destroy:false,controller:t.p}]);break;}
  case'g34_BarkDest2540':{if(t.remaining.length){const r=t.remaining[0],y=s.players[r.p].battle.find(x=>x.uid===r.uid&&(x.incarnation||0)===r.incarnation);if(y)choice(s,t,card(y).name+'の行き先を選ぶ',[opt('墓地に置く','grave',20),opt('マナゾーンに置く','mana',16)]);else put(s,{...t,remaining:t.remaining.slice(1)});}else{const rows=t.assigned.filter(r=>s.players[r.p].battle.some(x=>x.uid===r.uid&&(x.incarnation||0)===r.incarnation));if(rows.length)move(s,rows.map(r=>({player:r.p,uid:r.uid,to:r.to,toOwnerGrave:true,toOwnerMana:true,destroy:false,controller:t.controller??t.p})));}break;}
@@ -17096,6 +17101,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(root&&c.g876ShieldTriggerCondition&&ownCondition(s,p,c.g876ShieldTriggerCondition))return true;
   if(root&&c.type==='creature'&&c.g433SeedTrigger&&s.players[p].battle.some(y=>!y.sealed&&matches(s,p,y,{g295Tamaseed:true})))return true;return active(s,p,'fourJustice').length>0&&s.players[p].battle.some(y=>api.layers(y).some(z=>(z.exLifeShieldUids||[z.exLifeShieldUid]).includes(group)));},
  // Mana entry is independent of casting or battlefield entry (QA39403/39404).
+ pulseUnsealed2667(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid&&!x.faceDown&&card(x.cardId).g2667Pulse);if(x&&!api.ignored(s,x)&&!(s.players[p].seals||[]).some(y=>y.sealOf===uid))send(s,p,x,'PulseRelease2667');},
  sunriseUnsealed2541(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid&&!x.faceDown&&card(x.cardId).g2541ForbiddenSunrise);if(!x||api.ignored(s,x)||(s.players[p].seals||[]).some(y=>y.sealOf===uid))return;send(s,p,x,'SunriseBurst2541');},
  lotusUnsealed2034(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid&&!x.faceDown&&card(x.cardId).g2034Lotus);if(!x||(s.players[p].seals||[]).some(y=>y.sealOf===uid))return;const row=s.leaving?.rows.find(r=>r.player===p&&r.uid===uid);if(row?.plan?.kind==='leave')return;send(s,p,x,'LotusBloom2034');},
  manaAdded1653(s,p,cards,origins){const events=cards.flatMap((x,i)=>{const o=origins?.[i];return o?.zone&&!(o.zone==='mana'&&o.p===p)?[{...o,destination:p,cardOwner:x.cardOwner??o.p??p}]:[];});if(s.leaving&&s.g20LeavingUids)(s.leaving.g1653ManaArrivals??=[]).push(...events);else{manaWatch1653(s,events);inferMana2033(s,events);}},

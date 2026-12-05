@@ -1775,7 +1775,7 @@ export const visibleBattleCards=(s,p)=>[...s.players[p].battle.filter(x=>!x.seal
 // Seals ignore creatures, not crossgears (116.2). Use the current face even
 // when restoring an older state that already marked the gear as sealed.
 const gearFace2545=x=>card({...x,sealed:false})?.type==='gear';
-function refreshSeals(s){for(const own of s.players)for(const x of own.battle){if(!gearFace2545(x)&&card(x.cardId)?.type!=='artifact'&&!card(x.cardId)?.g2541ForbiddenSunrise&&(!card(x.cardId)?.startCard||x.startFlipped)&&(own.seals||[]).some(y=>y.sealOf===x.uid))x.sealed=true;else delete x.sealed;}}
+function refreshSeals(s){for(const own of s.players)for(const x of own.battle){if(!gearFace2545(x)&&card(x.cardId)?.type!=='artifact'&&!card(x.cardId)?.g2541ForbiddenSunrise&&!card(x.cardId)?.g2667Pulse&&(!card(x.cardId)?.startCard||x.startFlipped)&&(own.seals||[]).some(y=>y.sealOf===x.uid))x.sealed=true;else delete x.sealed;}}
 function finalForbiddenField(s,p){
  if(s.format!==ADVANCE)return null;
  return s.players[p].battle.find(x=>!x.startFlipped&&card(x.cardId)?.startCard?.kind==='finalForbidden'&&!abilitiesIgnored(s,x));
@@ -1819,7 +1819,7 @@ function moveSeal(s,p,uid,to='grave',shield=null,drawWatchers=null,forbidden=fal
  if(!intoShield)refreshSeals(s);
  if(toGrave&&own.grave.includes(x))extra.six.sealGrave1140(s,p,x,drawWatchers);
  extra.six.sealLeft1857(s,p,leftWatchers1857);
- extra.six.fifteen.unsealed(s,p,target);extra.six.lotusUnsealed2034(s,p,target);extra.six.sunriseUnsealed2541(s,p,target);
+ extra.six.fifteen.unsealed(s,p,target);extra.six.lotusUnsealed2034(s,p,target);extra.six.sunriseUnsealed2541(s,p,target);extra.six.pulseUnsealed2667(s,p,target);
  releaseForbidden(s,p,target);
  if(corner!==undefined)queueFinalForbiddenCorner(s,p,target,corner);
  log(s,p,'unseal',to==='grave'?'封印を墓地へ置く':'封印を'+
@@ -1938,7 +1938,7 @@ function seal(s,p,uids,n=1,{replacement=false,g2351Entering=false}={}){
     top.cardOwner??=deckOwner;
     clearBattleState(top,'seals');
     top.faceDown=true;top.sealOf=x.uid;if(!gear)delete x.g40Reckless;
-    (own.seals??=[]).push(top);if(!gear&&card(x.cardId)?.type!=='artifact'&&!card(x.cardId)?.g2541ForbiddenSunrise)x.sealed=true;else if(gear)delete x.sealed;
+    (own.seals??=[]).push(top);if(!gear&&card(x.cardId)?.type!=='artifact'&&!card(x.cardId)?.g2541ForbiddenSunrise&&!card(x.cardId)?.g2667Pulse)x.sealed=true;else if(gear)delete x.sealed;
     log(s,p,'seal',card(x.cardId).name+'に封印を付ける',{cardId:x.cardId});
    }
    deckCheck(s,deckOwner);

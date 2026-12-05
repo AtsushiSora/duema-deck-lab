@@ -225,7 +225,7 @@ export function createExtendedRules(api){
   const c=card(x);
   // Phase1715: mandatory bounce replacement; never apply after another replacement.
   if(context.to==='hand'&&!context.replacement&&s.active!==p&&!x.sealed&&api.isCreature(s,x)&&six.hasSoul(card(x),'H')&&creatures(s,p).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g1715HHandStay))return false;
-  if(!api.ignored(s,x)&&((c.ritual||c.startCard)&&!x.startFlipped||
+  if(!api.ignored(s,x)&&((c.ritual||c.startCard)&&!x.startFlipped||c.g2667Pulse||
      c.zeroryuBattle&&power(x,x.uid===s.attack?.attacker,s)<=0))return false;
   return x.g26Stay===undefined&&mecha.canLeave(s,p,x)&&photo.canLeave(s,p,x)&&six.canLeave(s,p,x,context)&&requested393J.canLeave(s,p,x)&&history.canLeave(s,p,x,context);
  };
