@@ -41,19 +41,24 @@ export function createPhoenixRules(api){
  }
  const matches=(s,x,condition,c)=>condition.g2211Spell?faces(card(x)).some(f=>f.type==='spell'):condition.creature||api.matchesEvolution(x,condition,s,c);
  const baseZoneLabel={battle:'場',grave:'墓地',mana:'マナ'};
- function completions(s,p,c,selected=[],options={}){const d=definition(c);if(d.g2586OptionalNeo&&!selected.length&&!options.g2577RequiredBase)return true;if(d.zone==='deck')return s.players[p].deck.length>0;const pool=candidates(s,p,c,options).filter(r=>r.x.uid!==options.exclude).sort((a,b)=>Number(selected.includes(b.x.uid))-Number(selected.includes(a.x.uid)));if(d.zones&&!d.g1739VariableZones){
+ function completions(s,p,c,selected=[],options={}){const d=definition(c);if(d.zone==='gr'){const gr=s.players[p].gr||[];return gr.length>0&&selected.every((uid,i)=>gr[i]?.uid===uid);}if(d.g2586OptionalNeo&&!selected.length&&!options.g2577RequiredBase)return true;if(d.zone==='deck')return s.players[p].deck.length>0;const pool=candidates(s,p,c,options).filter(r=>r.x.uid!==options.exclude).sort((a,b)=>Number(selected.includes(b.x.uid))-Number(selected.includes(a.x.uid)));if(d.zones&&!d.g1739VariableZones){
   const rows=pool.filter(({x})=>selected.includes(x.uid));
   return rows.length===selected.length&&new Set(rows.map(({zone})=>zone)).size===rows.length&&
    d.zones.every(zone=>pool.some(row=>row.zone===zone));
  }
  if(d.g2590BaseLimit)return selected.length<=d.g2590BaseLimit&&new Set(selected).size===selected.length&&selected.every(uid=>pool.some(r=>r.x.uid===uid&&colors(api.zoneCard(s,p,r.x,'mana')).includes('自然')));if(d.minCards||d.minTotalCost)return validCardCountBases(s,p,c,selected,options);if(d.variable)return selected.length>0&&new Set(selected).size===selected.length&&selected.every(uid=>pool.some(r=>r.x.uid===uid&&matches(s,r.x,d.conditions[0],c)));if(selected.length>d.conditions.length||new Set(selected).size!==selected.length||selected.some(uid=>!pool.some(r=>r.x.uid===uid)))return false;function visit(i,used){if(i===d.conditions.length)return selected.every(uid=>used.includes(uid));return pool.some(r=>!used.includes(r.x.uid)&&matches(s,r.x,d.conditions[i],c)&&visit(i+1,[...used,r.x.uid]));}return visit(0,[]);}
- function bases(s,p,c,options={}){const min=definition(c).minCards,total=definition(c).minTotalCost;if(min||total){const rows=cardCountPool(s,p,c,options);return (total?baseCost2498(s,rows)>=total:baseCardCount(rows)>=min)&&colorUnion2176(s,c,rows)?rows.map(r=>r.x):[];}if(!definition(c).variable&&!completions(s,p,c,[],options))return[];if(definition(c).zone==='deck')return s.players[p].deck.slice(0,3);return candidates(s,p,c,options).filter(r=>completions(s,p,c,[r.x.uid],options)).map(r=>r.x);}
+ function bases(s,p,c,options={}){if(definition(c).zone==='gr')return (s.players[p].gr||[]).slice();const min=definition(c).minCards,total=definition(c).minTotalCost;if(min||total){const rows=cardCountPool(s,p,c,options);return (total?baseCost2498(s,rows)>=total:baseCardCount(rows)>=min)&&colorUnion2176(s,c,rows)?rows.map(r=>r.x):[];}if(!definition(c).variable&&!completions(s,p,c,[],options))return[];if(definition(c).zone==='deck')return s.players[p].deck.slice(0,3);return candidates(s,p,c,options).filter(r=>completions(s,p,c,[r.x.uid],options)).map(r=>r.x);}
  function beginCast(s,p,args){const x=s.players[p][args[5]].find(x=>x.uid===args[0]);put(s,task('g31_Bases',p,x.cardId,{uid:x.uid,mode:'cast',args,selected:[]}));}
  function beginPut(s,p,x,base,options){const c=card(x);if((c.g31Evolution?.minCards||c.g31Evolution?.minTotalCost||c.g31Evolution?.zones)&&!bases(s,p,c,{...options,exclude:x.uid}).length){
   const origin=options.origin||'hand';clear(x,origin);api.addZone(s,s.players[p],origin,x);return;
  }(s.players[p].g31Holding??=[]).push(x);const selected=(c.g31Evolution?.variable||options.g2577RequiredBase)&&typeof base==='string'&&s.players[p].battle.some(y=>y.uid===base)?[base]:[];put(s,task('g31_Bases',p,x.cardId,{uid:x.uid,mode:'put',options,selected}));}
  function finishBases(s,t){const own=s.players[t.p];if(t.mode==='cast'){const a=[...t.args];a[2]=t.selected;cast(s,t.p,...a);}else if(t.mode==='sasage'){put(s,{...t.payment,base:t.selected});}else{const x=remove(own.g31Holding,t.uid);if(x)enter(s,t.p,x,t.selected,t.options);}}
  function attach(s,p,x,ids,options={}){const c=card(x),d=definition(c),own=s.players[p];if(d.g2586OptionalNeo&&Array.isArray(ids)&&!ids.length&&!options.g2577RequiredBase)return;if(options.g31Force){const b=own.battle.find(y=>y.uid===ids);if(!b)throw Error('強制進化元がありません');ids=[ids];}
+ if(d.zone==='gr'&&!options.g31Force){
+  const gr=own.gr||[];if(!Array.isArray(ids)||!ids.length||ids.length>gr.length||ids.some((uid,i)=>gr[i]?.uid!==uid))throw Error('超GRの上から1枚以上の進化元が必要です');
+  x.under=gr.splice(0,ids.length);for(const y of x.under){clear(y,'battle');y.faceDown=true;}
+  api.log(s,p,'evolve','超GRの上から'+x.under.length+'枚を裏向きの進化元にした',{cardId:c.id});return;
+ }
  if(d.zone==='deck'&&!options.g31Force){if(d.shuffle)api.shuffleLibrary(s,p);x.under=[];for(let i=0;i<d.count;i++){const y=api.takeTop(s,p);if(!y)break;y.faceDown=true;x.under.push(y);}api.deckCheck(s,p);return;}
  const rows=ids.map(uid=>{for(const zone of d.zones??(d.zone==='mana'?['mana']:['battle','grave'])){const y=own[zone].find(y=>y.uid===uid);if(y)return{x:y,zone};}return null;});if(!options.g31Force&&(!completions(s,p,c,ids,{...options,exclude:x.uid})||!d.variable&&ids.length!==(d.g1803BaseCount??(d.zones??d.conditions).length))||rows.some(r=>!r)||new Set(ids).size!==ids.length)throw Error('進化元が正しくありません');x.under=rows.map(r=>r.x);
  const field=rows.filter(r=>r.zone==='battle').map(r=>r.x);for(const b of field){if(!options.ignoreEntry)api.evolutionBase(s,p,b);api.inherit(s,b,x);if(s.attack?.attacker===b.uid)s.attack.attacker=x.uid;if(s.attack?.target===b.uid)s.attack.target=x.uid;}
@@ -86,6 +91,7 @@ export function createPhoenixRules(api){
   api.moveBattleCard(s,t.p,uid,to,{controller:t.p});
   if(t.follow825==='untap')api.untap(s,t.p,x);
   else if(t.follow825==='ramp')put(s,task('g34_Ramp',t.p,t.source,{n:1}));
+  else if(t.follow825==='gr2681')put(s,task('grSummon',t.p,t.source));
   else if(t.follow825==='destroy5000')put(s,task('g34_Sweep',t.p,t.source,{to:'grave',
    filter:{creature:true,maxPower:5000,g199Power:true}}));
   else if(t.follow825==='shuffleEnemy1739')put(s,task('g34_Target',t.p,t.source,{to:'deck',g1739Shuffle:true}));
@@ -197,6 +203,12 @@ export function createPhoenixRules(api){
   break;
  }
  case'g31_Bases':{
+  if(definition(card(t.source)).zone==='gr'){
+   const n=(own.gr||[]).length;if(n)choice(s,{...t,op:'g31_GRCount2681'},'超GRの上から進化元にする枚数を選ぶ（内容は非公開）',[
+    ...Array.from({length:n},(_,i)=>opt((i+1)+'枚',i+1,Math.min(i+1,3)*10)),
+    ...(t.mode==='cast'&&!t.args[1]?[opt('召喚をやめる','cancel',-100)]:[])
+   ]);break;
+  }
   if(t.g1369ChosenCount&&t.selected.length>=t.g1369ChosenCount){finishBases(s,t);break;}
   const c=card(t.source),d=definition(c),options={...(t.options||{}),exclude:t.uid},n=d.g1803BaseCount??(d.zones??d.conditions)?.length;
  if(d.minCards||d.minTotalCost){
@@ -288,6 +300,10 @@ export function createPhoenixRules(api){
  case'g31_MarsPick':{const x=live(s,{...t,p:t.owner}),under=x&&api.layers(x).slice(1).find(y=>y.uid===v);if(under){const serial=(under.zoneSerial||0)+1;api.moveBattleCard(s,t.owner,under.uid,'grave',{controller:t.owner});put(s,task('g31_MarsRevive',t.owner,t.source,{target:under.uid,serial,controller:t.owner}));}break;}
 
  case'g31_Reduce':{const a=[...t.args];a[4]={...(a[4]||{}),g31Reduction:v};cast(s,t.p,...a);break;}
+ case'g31_GRCount2681':if(v!=='cancel'){
+  const gr=own.gr||[];if(!Number.isInteger(v)||v<1||v>gr.length)throw Error('超GRの進化元枚数が正しくありません');
+  finishBases(s,{...t,selected:gr.slice(0,v).map(x=>x.uid)});
+ }break;
  case'g31_Bases':
   if(v==='reset')put(s,{...t,selected:t.options?.g2577RequiredBase?[t.options.g2577RequiredBase]:[]});
   else if(v&&v!=='cancel')put(s,{...t,selected:[...t.selected,v]});

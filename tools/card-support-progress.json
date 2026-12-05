@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-05",
   "catalogueNames": 11845,
-  "supportedNames": 11748,
-  "pendingNames": 97,
-  "phase": 2680,
+  "supportedNames": 11749,
+  "pendingNames": 96,
+  "phase": 2681,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -20,13 +20,8 @@
     },
     {
       "ability": "GR召喚",
-      "pendingNames": 1,
-      "examples": [
-        {
-          "id": "dmex08-108",
-          "name": "ガチャレンジ ガチャロボ"
-        }
-      ]
+      "pendingNames": 0,
+      "examples": []
     },
     {
       "ability": "革命チェンジ",
@@ -84,7 +79,7 @@
   ],
   "pendingByType": {
     "クリーチャー": 54,
-    "進化クリーチャー": 6,
+    "進化クリーチャー": 5,
     "呪文": 22,
     "スター進化クリーチャー": 2,
     "NEOクリーチャー": 2,
@@ -100,7 +95,7 @@
     "オレガ・オーラ": 1
   },
   "reasons": {
-    "未対応の能力文": 81,
+    "未対応の能力文": 80,
     "複数面・特殊カードタイプまたは情報不足": 14,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
@@ -893115,11 +893110,628 @@
       },
       "verifiedCodeCommit": "207c02870b98528153f63fbf865cf585116d7af7",
       "localCommit": "207c02870b98528153f63fbf865cf585116d7af7"
+    },
+    {
+      "phase": 2681,
+      "checkedAt": "2026-12-05T10:45:06.770Z",
+      "baseline": "26ec62ba0d731bf56113c47bbbc319c991fd3f8f",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11748,
+      "currentNames": 11749,
+      "remainingNames": 100,
+      "added": [
+        {
+          "id": "dmex08-108",
+          "name": "ガチャレンジ ガチャロボ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2681,
+        "baseline": "26ec62ba0d731bf56113c47bbbc319c991fd3f8f",
+        "originalDefinitionsUnchanged": 11748,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11749,
+        "uniqueIds": 11749,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11748,
+        "existingImageReferenceRowsUnchanged": 15973,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2681": {
+          "name": "official-2681",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2681.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.836,
+          "log": "tmp/duema-target-10000/official-2681.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2681-verified": {
+          "name": "focused-2681-verified",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/focused2681-verified.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.041,
+          "log": "tmp/duema-target-10000/focused-2681-verified.log",
+          "passed": 45,
+          "logSha256": "45c9e7b34fe3e834389305973b5973ec3fff9661f04c82403bc7b00806ac752e"
+        },
+        "related-2681": {
+          "name": "related-2681",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=evolution|Evolution|Meteor|meteor|GR|gr|blind|Blind|Encrypted|encrypted",
+            "tests/standard825-effects.test.mjs",
+            "tests/standard2140-effects.test.mjs",
+            "tests/standard1450-effects.test.mjs",
+            "tests/standard2523-effects.test.mjs",
+            "tests/standard2498-effects.test.mjs",
+            "tests/standard2586-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.342,
+          "log": "tmp/duema-target-10000/related-2681.log",
+          "passed": 142,
+          "logSha256": "6e26bc5e338f14724813c8f15c9b189be175429d6675fd9f952ca86e1d1fbbb4"
+        },
+        "check-2681": {
+          "name": "check-2681",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.7,
+          "log": "tmp/duema-target-10000/check-2681.log",
+          "passed": 0,
+          "logSha256": "02e5cf05d5504893badced5aac44033cc0c2afbd5a416bb1a6357cb423bb70da"
+        },
+        "audit-2681": {
+          "name": "audit-2681",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.321,
+          "log": "tmp/duema-target-10000/audit-2681.log",
+          "passed": 0,
+          "logSha256": "609f65533fd50804596fb3989c9bb929ffecfcbad39e9b9a74007163e44c9563"
+        },
+        "invariants-2681": {
+          "name": "invariants-2681",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2681"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.864,
+          "log": "tmp/duema-target-10000/invariants-2681.log",
+          "passed": 0,
+          "logSha256": "bcc1d263e7033560e65bee117207871eea1ba1975b357b56d9ea49efc6a524a5"
+        },
+        "focused-2681-fixed": {
+          "name": "focused-2681-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Native free hand|Encrypted service count|Existing own Aalkite",
+            "tests/standard2681-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.829,
+          "log": "tmp/duema-target-10000/focused-2681-fixed.log",
+          "passed": 6,
+          "logSha256": "a810a41a85c33cdadc0ec489b2e6eb3f2463f03dd7d083dddfc6db8e2a624705"
+        },
+        "focused-2681-extra": {
+          "name": "focused-2681-extra",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Free entry with empty|Grave free entry|Native Strato",
+            "tests/standard2681-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.241,
+          "log": "tmp/duema-target-10000/focused-2681-extra.log",
+          "passed": 6,
+          "logSha256": "26395973db983ffb503626475613a81e53d96971050a30540b6dd3172c22db51"
+        }
+      },
+      "totalTestsPassed": 199,
+      "manifest": "tools/support-phase-2681.json",
+      "supported": 11749,
+      "pending": 96,
+      "engineVersion": "0.604.92",
+      "held": [
+        {
+          "id": "dmrp22-5A",
+          "reason": "Official41450 requires all cross-zone costs chosen first and simultaneous moves;41657 requires reconstructed evolution base revalidation and paid-mana retention when evolution fails. Full5 prints reviewed, no partial registration."
+        },
+        {
+          "id": "dmrp10-m03",
+          "reason": "All3 full images reviewed, destruction-only current errata. Need independent attached Aura destruction replacement across host redirections including Sigma32455 and zero-discount Sin32006. No partial registration."
+        },
+        {
+          "id": "dmex18-051",
+          "reason": "Official40939/40850/40851/40852 confirm paid WonderFull2 separate casts in front-to-back order and no double when free. Need full combined payment and execution frame, not concatenated effects."
+        },
+        {
+          "id": "dmr09-025",
+          "reason": "Official full image and sole print verified; requires exact top-of-library provenance, excluding arbitrary deck search, across native ramp/reveal/restore paths. Do not treat every deck-to-mana event as top ramp."
+        },
+        {
+          "id": "dmrp13-006",
+          "reason": "Official full image and sole print verified. Opposing attack-effect immunity must not remove own restrictions; existing blanket global immunity/attackFreedom is too broad. Need consistent origin-specific checks through attack, player/creature targets, entry locks and delayed effects."
+        },
+        {
+          "id": "dmrp14-040",
+          "reason": "Typed opposing deck-stay protection requires native choice among competing replacements (e.g. Tokoshie versus own mandatory stay), before hidden moves/reveals and with 101.5 nonchaining. An automatic canMoveZone/block shortcut is incomplete; trial runtime diff fully removed, no partial card registered."
+        },
+        {
+          "id": "dm23rp2-025",
+          "reason": "Both original and RP2X full images reviewed; QA43348 requires entire replacement Mechraid execution including spell/seed/creature to be nonchainable by entry replacements. Do not approximate with battle-win trigger."
+        },
+        {
+          "id": "dm23bd7-009",
+          "reason": "Full image and official44378 reviewed. Requires exact spell reused by alternating opponents before physical final destination; recursive virtual-copy shortcut not yet verified."
+        },
+        {
+          "id": "dmx26-007",
+          "reason": "OfficialQA41266 requires simultaneous seal placement on both sides and both players lose when both libraries empty. Current winner is null/0/1; simultaneous dual-loss needs coordinated outcome/UI/server/save design, not sequential seal loops or invented -1 winner. No partial registration."
+        },
+        {
+          "id": "dm25ex1-016",
+          "reason": "Both ShieldEvolutionGV source movement and permitted-origin printed alternative cost require complete native integration. Image and exact sole print reviewed; do not reuse only-hand Mars alternative or count a partial shield-evolution implementation."
+        },
+        {
+          "id": "dmex08-005",
+          "reason": "Official33237/33239 and rulechange31470 require whole shield group evolution excluding fortified castle and pre-leave ST resolution before original leave. Native generic post-leave is insufficient; no partial registration."
+        },
+        {
+          "id": "promoy15-072",
+          "reason": "Official sole promo image reviewed. Actual printed title is 新時代の幕明け, identical to already supported dmx26-004; HTML/catalogue has 開 typo. Research search literal HTML name omitted other same printed-name reprints. Never add as distinct name or claim fresh support; canonical printed-name/alias audit remains for full print family."
+        },
+        {
+          "id": "dmex12-s05",
+          "reason": "Official sole full image reviewed, HTML xB is corrupted D-symbol? Need exact D-ability symbol identification and complete shield-to-grave/deck replacement without chaining. QA45581 GR Aura failure source preserved. Not registered partially."
+        },
+        {
+          "id": "dmbd07-b-001",
+          "reason": "Official sole full image/37972 reviewed: face-up card sympathy includes fortified castles. Need complete face-up single shield-group held execution, cannot ignore castle contribution or chain groups without official timing check."
+        },
+        {
+          "id": "promoy14-037",
+          "reason": "Official sole pair and48111 researched, images not reviewed yet. Need pregame hand inclusion and complete post-release illegal-zone grave correction with independent native release/PIG opponent shield chooser; do not treat as existing battlefield startCard or add partial support."
+        },
+        {
+          "id": "dm22rp2-007",
+          "name": "あるまじきモンジロー",
+          "reason": "Official42472–42475 require kanji AND corresponding ruby; current general name data omits ruby. Literal-only comparison would mis-handle トロン/ドンジャングルS7 and 零/ロマノグリラ; all5 prints reviewed but not registered."
+        },
+        {
+          "id": "dm24rp4-026",
+          "name": "「双斬」の鬼 ウコン大丸＆サコン大丸",
+          "reason": "Multi-zone optional reduction must preserve simultaneous selection/placement, actual grave arrival vs Carol/Shield replacements and native manual mana. Full2 prints reviewed; no partial cost implementation."
+        },
+        {
+          "id": "dm22rp1-024",
+          "name": "２番ウッドのタイガーくん",
+          "reason": "42145 requires battlefield-to-mana stay without leave/entry, and other-origin mandatory replacement must compete with Kiku/Ningyo/Tokoshie without chained replacements. Native deck redirect can currently happen before per-card mana processing; no partial addZone interception."
+        },
+        {
+          "id": "dm12-005",
+          "reason": "Original full image and35224 reviewed. Need top-only departure that reconstructs two independent evolution sources preserving effects and no entry, including modern reconstruction rulings; generic Star only leaves one combined root. Not partially registered."
+        },
+        {
+          "id": "dmex08-160",
+          "reason": "Official41303/41304 and701.26c require partial whole-zone exchange even with Zaha/empty shields; cannot reuse all-or-nothing battle exchange. Full sole print researched; incoming one shield group, fortification/EXLife merge identity and competing source/destination replacements require full integration, no partial registration."
+        },
+        {
+          "id": "dm25ex4-024",
+          "reason": "Official48286 requires first simultaneous mana batch all exempt. Must integrate nondeck and deck-origin replacement choices against Ningyo/Kaimeijin without chaining; ordinary per-card arrival hook insufficient. Both G-NEO faces researched; no partial registration."
+        },
+        {
+          "id": "promoy16-061",
+          "reason": "Full official238-page scan found this unknown ID, but its official detail page is empty except product/promo code. No card identity/basic information/image/ability can be verified; not registered or counted."
+        }
+      ],
+      "nextCandidates": [
+        "dmx15-v01",
+        "dm12-005",
+        "dmrp10-m03"
+      ],
+      "verificationScope": "Full sole image/basic information/current limit. Native paid8 and free entry consume1..all cards from own GR TOP without inspecting identity, remain faceDown evolution bases, no GR summons or creature entry for bases. T3, immediate evolution attack, optional blind source meteor to grave including replacements/physical return to GR then exactly1 native GR summon, stale/empty GR, existing summon prohibitions, death/saved/encrypted/conservation/hidden decision labels. Related deck/V/variable evolution and meteor/grave/GR regressions.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2681-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2681-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.561,
+          "log": "tmp/duema-target-10000/focused-2681-initial.log",
+          "reason": "New free Put initially used ordinary base identity choices; routed to native blind complex-evolution count. Encrypted fixture used detached local phase mutation; now sends toAttack. Aalkite fixture attached to actual GR host. Every failed logical case later passed."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "officialDiscoveryAudit": {
+        "checkedAt": "2026-12-05T10:43:29.049Z",
+        "officialResultCount": 11867,
+        "pages": 238,
+        "uniquePrints": 11867,
+        "unknownPrints": 2,
+        "failed": [
+          {
+            "id": "promoy16-061",
+            "error": "カード名を照合できません：promoy16-061"
+          }
+        ],
+        "newDistinctNames": 0,
+        "reprints": [
+          {
+            "id": "dm26bd1-ex019",
+            "name": "奇石 ミクセル / ジャミング・チャフ"
+          }
+        ],
+        "discoverySha256": "28179621c8f19453179a6535316779eb985300835dff0b0712a5fae750bcdaf1",
+        "run": "discovery-full-dec05",
+        "blankPageEvidence": {
+          "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy16-061",
+          "sha256": "41168eea97eec74ea588daa4718c36699a74b66239d60396cd8d8112526e24f3",
+          "observed": "Official page contains only product and promo code, no card name, basic stats, ability text or image; independently opened and verified. Do not invent or count."
+        }
+      },
+      "distinctTestsPassed": 187,
+      "successfulEffectTestExecutions": 189,
+      "testCountInterpretation": "45 distinct focused and142 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2681,
+        "distinctPassed": 45,
+        "inputs": [
+          {
+            "name": "focused-2681-initial",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2681-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 4.561,
+            "log": "tmp/duema-target-10000/focused-2681-initial.log",
+            "passedCases": [
+              "phase2681 full official faces, stats, images, restrictions and original/reprint IDs",
+              "Native paid8 blind top 1 GR evolution, no GR/base entry triggers and immediateT3 0,1",
+              "Native paid8 blind top 2 GR evolution, no GR/base entry triggers and immediateT3 0,2",
+              "Native paid8 blind top 3 GR evolution, no GR/base entry triggers and immediateT3 0,3",
+              "Count choice exposes only1..GRcount plus unpaid cancel, never identity or selecting nonprefix cards 0",
+              "Count decision AI does not depend on hidden GR identity or order 0",
+              "No GR means no legal paid evolution even with ordinary battlefield creature 0",
+              "Existing own Aalkite prohibits GR summon but does not prohibit GR evolution bases 0",
+              "Blind meteor can decline preserving all sources and GR 0",
+              "Blind meteor returns exact GR source to own GR bottom before native1GR summon 0",
+              "Using all GR for evolution then meteor returns last source and can summon that same card 0",
+              "Tokoshie does not redirect source attachment; subsequent nativeGR summon redirects to mana 0",
+              "Whole evolution leaves for grave and face-down sources return superGR, no generated identities 0,grave",
+              "Whole evolution leaves for hand and face-down sources return superGR, no generated identities 0,hand",
+              "Whole evolution leaves for mana and face-down sources return superGR, no generated identities 0,mana",
+              "Whole evolution leaves for deck and face-down sources return superGR, no generated identities 0,deck",
+              "Whole evolution leaves for shields and face-down sources return superGR, no generated identities 0,shields",
+              "Ignored attack source never uses meteor and keeps blind sources 0",
+              "Native paid8 blind top 1 GR evolution, no GR/base entry triggers and immediateT3 1,1",
+              "Native paid8 blind top 2 GR evolution, no GR/base entry triggers and immediateT3 1,2",
+              "Native paid8 blind top 3 GR evolution, no GR/base entry triggers and immediateT3 1,3",
+              "Count choice exposes only1..GRcount plus unpaid cancel, never identity or selecting nonprefix cards 1",
+              "Count decision AI does not depend on hidden GR identity or order 1",
+              "No GR means no legal paid evolution even with ordinary battlefield creature 1",
+              "Existing own Aalkite prohibits GR summon but does not prohibit GR evolution bases 1",
+              "Blind meteor can decline preserving all sources and GR 1",
+              "Blind meteor returns exact GR source to own GR bottom before native1GR summon 1",
+              "Using all GR for evolution then meteor returns last source and can summon that same card 1",
+              "Tokoshie does not redirect source attachment; subsequent nativeGR summon redirects to mana 1",
+              "Whole evolution leaves for grave and face-down sources return superGR, no generated identities 1,grave",
+              "Whole evolution leaves for hand and face-down sources return superGR, no generated identities 1,hand",
+              "Whole evolution leaves for mana and face-down sources return superGR, no generated identities 1,mana",
+              "Whole evolution leaves for deck and face-down sources return superGR, no generated identities 1,deck",
+              "Whole evolution leaves for shields and face-down sources return superGR, no generated identities 1,shields",
+              "Ignored attack source never uses meteor and keeps blind sources 1"
+            ],
+            "logSha256": "79280b8edbbfb747de388e69ddb51fab886ee51164ad1d327b1a58e9232e9900"
+          },
+          {
+            "name": "focused-2681-fixed",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=Native free hand|Encrypted service count|Existing own Aalkite",
+              "tests/standard2681-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 2.829,
+            "log": "tmp/duema-target-10000/focused-2681-fixed.log",
+            "passedCases": [
+              "Native free hand deployment uses blind GR count and spends no mana 0",
+              "Existing own Aalkite prohibits GR summon but does not prohibit GR evolution bases 0",
+              "Encrypted service count choice, blind source choice and native GR summon conserve all cards 0",
+              "Native free hand deployment uses blind GR count and spends no mana 1",
+              "Existing own Aalkite prohibits GR summon but does not prohibit GR evolution bases 1",
+              "Encrypted service count choice, blind source choice and native GR summon conserve all cards 1"
+            ],
+            "logSha256": "a810a41a85c33cdadc0ec489b2e6eb3f2463f03dd7d083dddfc6db8e2a624705"
+          },
+          {
+            "name": "focused-2681-extra",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=Free entry with empty|Grave free entry|Native Strato",
+              "tests/standard2681-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.241,
+            "log": "tmp/duema-target-10000/focused-2681-extra.log",
+            "passedCases": [
+              "Free entry with empty GR keeps exact card in hand without losing or inventing bases 0",
+              "Grave free entry with Tokoshie selects blind count but redirected top consumes no GR bases 0",
+              "Native Strato replaces blind meteor source move, GR return then summon still happens 0",
+              "Free entry with empty GR keeps exact card in hand without losing or inventing bases 1",
+              "Grave free entry with Tokoshie selects blind count but redirected top consumes no GR bases 1",
+              "Native Strato replaces blind meteor source move, GR return then summon still happens 1"
+            ],
+            "logSha256": "26395973db983ffb503626475613a81e53d96971050a30540b6dd3172c22db51"
+          }
+        ],
+        "relatedInputs": [
+          {
+            "name": "related-2681",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=evolution|Evolution|Meteor|meteor|GR|gr|blind|Blind|Encrypted|encrypted",
+              "tests/standard825-effects.test.mjs",
+              "tests/standard2140-effects.test.mjs",
+              "tests/standard1450-effects.test.mjs",
+              "tests/standard2523-effects.test.mjs",
+              "tests/standard2498-effects.test.mjs",
+              "tests/standard2586-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 23.342,
+            "log": "tmp/duema-target-10000/related-2681.log",
+            "passedCases": [
+              "GR batch 1450 full official text, image, zero mana, limits and saved forty-card/GR decks agree",
+              "予知 TE-20 actually GR summons from the top, remains a paid summon and conserves physical cards",
+              "ボボボ三坊主 actually GR summons from the top, remains a paid summon and conserves physical cards",
+              "アアルカイト 次元間航行モード actually GR summons from the top, remains a paid summon and conserves physical cards",
+              "aura 1450 definitions match complete official texts, power modifiers, images, limits and saved forty-card/GR decks",
+              "*/肆幻ノビアミール/* pays its cost and attaches to an existing GR without changing the host printed characteristics",
+              "*/肆幻ノビアミール/* newly GR summons and then attaches with exactly one extra physical card",
+              "*/肆幻ノビアミール/* cannot be played onto a normal creature without an available GR summon",
+              "*/肆幻ノビアミール/* follows the GR host to its actual destination: dm01-027",
+              "*/肆幻ノビアミール/* follows the GR host to its actual destination: dm01-086",
+              "*/肆幻ノビアミール/* follows the GR host to its actual destination: dm01-039",
+              "dmsd09-004 privately looks at gr and optionally bottoms exactly that top card: false",
+              "dmsd09-004 privately looks at gr and optionally bottoms exactly that top card: true",
+              "dmrp10-043 privately looks at gr and optionally bottoms exactly that top card: false",
+              "dmrp10-043 privately looks at gr and optionally bottoms exactly that top card: true",
+              "Bobobo reorders the remaining top three GR cards, leaves deeper cards in place, and preserves JSON",
+              "Aalkite prevents every GR summon including repeat spells but allows Auras on an existing GR",
+              "an opponents Aalkite does not prohibit your GR summon and removing your source restores it",
+              "URANUS MeteorONEoptionalbaseGRAVE thenMANDATORYenemyMANA actualWHOLEstack 0,true",
+              "URANUS MeteorONEoptionalbaseGRAVE thenMANDATORYenemyMANA actualWHOLEstack 0,false",
+              "URANUS MeteorONEoptionalbaseGRAVE thenMANDATORYenemyMANA actualWHOLEstack 1,true",
+              "URANUS MeteorONEoptionalbaseGRAVE thenMANDATORYenemyMANA actualWHOLEstack 1,false",
+              "URANUS MeteorgraveREPLACEMENT actualSTRATO stillpays selectedBASE andMANAremovesenemy 0",
+              "URANUS MeteorgraveREPLACEMENT actualSTRATO stillpays selectedBASE andMANAremovesenemy 1",
+              "URANUS twoCOPIEDMeteorabilities separateUNDERpayments andtwoENEMYtargets noMERGE 0",
+              "URANUS twoCOPIEDMeteorabilities separateUNDERpayments andtwoENEMYtargets noMERGE 1",
+              "BOJA HyperENERGY graveSUMMON distinctCOSTdonors TAPonlyonCONFIRM reduce9to3 0",
+              "BOJA HyperENERGY graveSUMMON distinctCOSTdonors TAPonlyonCONFIRM reduce9to3 1",
+              "BOJA nativeBLOCKER andW2 actualcombat; HyperCANCEL spendsnothing andgravePRINTED9option 0",
+              "BOJA nativeBLOCKER andW2 actualcombat; HyperCANCEL spendsnothing andgravePRINTED9option 1",
+              "ENCRYPTEDSERVICE BOJA graveHyperENERGY manualMANA opponentDISCARD thenMINUS bothSEATS schema1 0",
+              "ENCRYPTEDSERVICE BOJA graveHyperENERGY manualMANA opponentDISCARD thenMINUS bothSEATS schema1 1",
+              "HYPER nativeMANApermission actualBEN retainedANDconsumed once notcreatedbyownGRAVEflag 0",
+              "HYPER nativeMANApermission actualBEN retainedANDconsumed once notcreatedbyownGRAVEflag 1",
+              "HYPER choices andAIquery readONLY newgraveoption noSAVEDformatmutation 0",
+              "HYPER choices andAIquery readONLY newgraveoption noSAVEDformatmutation 1",
+              "HYPER graveMANUALmana CANCEL neverTAPSdonors neverMOVESsource norTRIGGERSdraw 0",
+              "HYPER graveMANUALmana CANCEL neverTAPSdonors neverMOVESsource norTRIGGERSdraw 1",
+              "HYPER noCOSTreduction andactualAPURU movementban rejectgraveEnergy 0",
+              "HYPER noCOSTreduction andactualAPURU movementban rejectgraveEnergy 1",
+              "placement over non-evolution requires discard then mandatory minus9000 even with an empty hand 0",
+              "placement over an evolution skips the non-evolution base ability 0",
+              "QA41755 mandatory all-under meteor awakening also works with zero bases 0,dmbd21-006,false",
+              "QA41755 mandatory all-under meteor awakening also works with zero bases 0,dmbd21-006,true",
+              "QA41755 mandatory all-under meteor awakening also works with zero bases 0,dm39-s03,false",
+              "QA41755 mandatory all-under meteor awakening also works with zero bases 0,dm39-s03,true",
+              "Meteor discards Psychic bases to extra, preserves every physical card and awakens source rather than entering 0",
+              "NX flips Red back into an evolution front without placing new bases or firing on-placement clause 0",
+              "encrypted native meteor awakening with all original IDs and no save schema change 0,dmbd21-006",
+              "encrypted native meteor awakening with all original IDs and no save schema change 0,dm39-s03",
+              "placement over non-evolution requires discard then mandatory minus9000 even with an empty hand 1",
+              "placement over an evolution skips the non-evolution base ability 1",
+              "QA41755 mandatory all-under meteor awakening also works with zero bases 1,dmbd21-006,false",
+              "QA41755 mandatory all-under meteor awakening also works with zero bases 1,dmbd21-006,true",
+              "QA41755 mandatory all-under meteor awakening also works with zero bases 1,dm39-s03,false",
+              "QA41755 mandatory all-under meteor awakening also works with zero bases 1,dm39-s03,true",
+              "Meteor discards Psychic bases to extra, preserves every physical card and awakens source rather than entering 1",
+              "NX flips Red back into an evolution front without placing new bases or firing on-placement clause 1",
+              "encrypted native meteor awakening with all original IDs and no save schema change 1,dmbd21-006",
+              "encrypted native meteor awakening with all original IDs and no save schema change 1,dm39-s03",
+              "GRQX paid3 stats and actual attack marks fourth only, QA40876 0,0",
+              "GRQX paid3 stats and actual attack marks fourth only, QA40876 0,3",
+              "GRQX paid3 stats and actual attack marks fourth only, QA40876 0,4",
+              "GRQX paid3 stats and actual attack marks fourth only, QA40876 0,6",
+              "GRQX sideways mark persists after source bounce QA40875 but no loss without source 0",
+              "GRQX actual sideways top GR departure loss or suppressed watcher 0,normal",
+              "GRQX actual sideways top GR departure loss or suppressed watcher 0,ignored",
+              "GRQX actual sideways top GR departure loss or suppressed watcher 0,sealed",
+              "GRQX QA40874 actual Dada mana-drive resolves in APNAP order 0,0",
+              "GRQX QA40874 actual Dada mana-drive resolves in APNAP order 0,1",
+              "GRQX native loss prevention permits marked GR leaving without ending game 0",
+              "GRQX mandatory end deck-or-GR then optional top ramp 0,0,false",
+              "GRQX mandatory end deck-or-GR then optional top ramp 0,0,true",
+              "GRQX mandatory end deck-or-GR then optional top ramp 0,1,false",
+              "GRQX mandatory end deck-or-GR then optional top ramp 0,1,true",
+              "GRQX end marked GR visits mana returns bottom but loss trigger still resolves 0",
+              "GRQX public marker projection exposes positions only and keeps hidden identities private 0",
+              "Hiryuto zero summons orders all3 to GR bottom without leave/loss 0",
+              "Hiryuto fewer than3 GR safe empty and exact remaining cards 0,0",
+              "Hiryuto fewer than3 GR safe empty and exact remaining cards 0,1",
+              "Hiryuto fewer than3 GR safe empty and exact remaining cards 0,2",
+              "Hiryuto conditional3 GR grants current GR haste only, not normal or later entries 0,2",
+              "Hiryuto conditional3 GR grants current GR haste only, not normal or later entries 0,3",
+              "Hiryuto selected GR summons respect Tokoshie replacement, no duplicate return/reorder 0",
+              "Hiryuto encrypted account top3 selection is public, ordered rest and identities persist 0",
+              "GRQX paid3 stats and actual attack marks fourth only, QA40876 1,0",
+              "GRQX paid3 stats and actual attack marks fourth only, QA40876 1,3",
+              "GRQX paid3 stats and actual attack marks fourth only, QA40876 1,4",
+              "GRQX paid3 stats and actual attack marks fourth only, QA40876 1,6",
+              "GRQX sideways mark persists after source bounce QA40875 but no loss without source 1",
+              "GRQX actual sideways top GR departure loss or suppressed watcher 1,normal",
+              "GRQX actual sideways top GR departure loss or suppressed watcher 1,ignored",
+              "GRQX actual sideways top GR departure loss or suppressed watcher 1,sealed",
+              "GRQX QA40874 actual Dada mana-drive resolves in APNAP order 1,1",
+              "GRQX QA40874 actual Dada mana-drive resolves in APNAP order 1,0",
+              "GRQX native loss prevention permits marked GR leaving without ending game 1",
+              "GRQX mandatory end deck-or-GR then optional top ramp 1,0,false",
+              "GRQX mandatory end deck-or-GR then optional top ramp 1,0,true",
+              "GRQX mandatory end deck-or-GR then optional top ramp 1,1,false",
+              "GRQX mandatory end deck-or-GR then optional top ramp 1,1,true",
+              "GRQX end marked GR visits mana returns bottom but loss trigger still resolves 1",
+              "GRQX public marker projection exposes positions only and keeps hidden identities private 1",
+              "Hiryuto zero summons orders all3 to GR bottom without leave/loss 1",
+              "Hiryuto fewer than3 GR safe empty and exact remaining cards 1,0",
+              "Hiryuto fewer than3 GR safe empty and exact remaining cards 1,1",
+              "Hiryuto fewer than3 GR safe empty and exact remaining cards 1,2",
+              "Hiryuto conditional3 GR grants current GR haste only, not normal or later entries 1,2",
+              "Hiryuto conditional3 GR grants current GR haste only, not normal or later entries 1,3",
+              "Hiryuto selected GR summons respect Tokoshie replacement, no duplicate return/reorder 1",
+              "Hiryuto encrypted account top3 selection is public, ordered rest and identities persist 1",
+              "Hiryuto honors actual GR lock/cap while GR counts as paid under Kedo 0,grLock",
+              "Hiryuto honors actual GR lock/cap while GR counts as paid under Kedo 0,kedo",
+              "Hiryuto honors actual GR lock/cap while GR counts as paid under Kedo 0,cap",
+              "Hiryuto existing3 GR grant expires on end of turn 0",
+              "GRQX loss replacement destroys actual Diehard and consumes no GR card 0",
+              "Hiryuto honors actual GR lock/cap while GR counts as paid under Kedo 1,grLock",
+              "Hiryuto honors actual GR lock/cap while GR counts as paid under Kedo 1,kedo",
+              "Hiryuto honors actual GR lock/cap while GR counts as paid under Kedo 1,cap",
+              "Hiryuto existing3 GR grant expires on end of turn 1",
+              "GRQX loss replacement destroys actual Diehard and consumes no GR card 1",
+              "GRQX already-triggered loss persists after actual Dada -> Surfer removes source 0",
+              "GRQX already-triggered loss persists after actual Dada -> Surfer removes source 1",
+              "Hiryuto new Aalkite GR restriction retains later selected GR and orders it at bottom 0",
+              "Hiryuto Radon actual required-mana summon lock retains all revealed GR 0",
+              "GRQX ignored attack does not mark the enemy GR 0",
+              "Hiryuto new Aalkite GR restriction retains later selected GR and orders it at bottom 1",
+              "Hiryuto Radon actual required-mana summon lock retains all revealed GR 1",
+              "GRQX ignored attack does not mark the enemy GR 1",
+              "phase2586 nested existing evolution counts every physical underneath card and powered breaker matches power 0",
+              "phase2586 selected earlier newly entering DemonCommand can be native evolution base for later revealed creature 0",
+              "phase2586 encrypted multiple-base selection resumes online without deleting or duplicating any physical cards 0",
+              "phase2586 encrypted public revealed selection resumes through native online service 0",
+              "phase2586 nested existing evolution counts every physical underneath card and powered breaker matches power 1",
+              "phase2586 selected earlier newly entering DemonCommand can be native evolution base for later revealed creature 1",
+              "phase2586 encrypted multiple-base selection resumes online without deleting or duplicating any physical cards 1",
+              "phase2586 encrypted public revealed selection resumes through native online service 1",
+              "paid evolution offers the printed tribe or an Origin: dm34-016",
+              "paid evolution offers the printed tribe or an Origin: dm34-011",
+              "Kinmon limits the battle mode to an opposing non-evolution creature with cost at most four",
+              "Kinmon keeps the hand mode blind and does not interrupt a normal attack: hidden hand",
+              "Kinmon keeps the hand mode blind and does not interrupt a normal attack: empty hand",
+              "Kinmon keeps the hand mode blind and does not interrupt a normal attack: ignored"
+            ],
+            "logSha256": "6e26bc5e338f14724813c8f15c9b189be175429d6675fd9f952ca86e1d1fbbb4"
+          }
+        ],
+        "relatedDistinctPassed": 142,
+        "relatedSuccessfulExecutions": 142,
+        "sourceHashes": {
+          "dist/phoenix-rules.js": "c6234fb91fdc39eecea590e710cab78ecb6b3310fcec428fb2f49717c6f48c5e",
+          "dist/six-photo-rules.js": "6324e936cc29e40f8fe707bea1c11f0ac1b2844b41300f38adc9643545007855",
+          "tests/standard2681-effects.test.mjs": "d72a5d1e7007eb78814ac633d35c3ce2a2ba13c33dcf7f37d6c16d21ddac2f85"
+        },
+        "note": "Complete sole full Gacharange Gacharobo print/limit. Native paid8/free Hand and Grave entry use blind numeric1..all top GR counts, exact prefix attachment stays faceDown, no base entry orGR summon, immediate evolvedT3; countAI invariant to hidden identities. Optional blind meteor uses exact source, native grave/GR return then1GR summon, own attached Aalkite prohibitions, Tokoshie, Strato replacement, all5 leave destinations and encrypted service. Generic free Put initially exposed ordinary evolution base choice; routed new GR evolution directly to existing complex-evolution count path and measured fixes. Encrypted fixture now sends native toAttack action instead of mutating a detached local view. Native Aura prohibition fixture uses an attached actual Aalkite. Every failed logical case later passed; shared old evolution/meteor/GR group passed, later Put branch addition only affects new GR tag."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11749,
+        "addedNames": 273,
+        "remaining": 100,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2681,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 394,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2680,
-    "nextPhase": 2681,
+    "lastVerifiedPhase": 2681,
+    "nextPhase": 2682,
     "workInProgress": null,
     "nextCandidates": [
       "dmx15-v01",
@@ -894027,12 +894639,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2680,
-      "baseline": "df2a994817635245bfbdcc0de82a9d7a6a11a6c6",
-      "supportedNames": 11748,
-      "artifact": "tools/target10000-registration-checkpoint-2680.json",
-      "checkedAt": "2026-12-05T10:29:45.628Z",
-      "localCommit": "207c02870b98528153f63fbf865cf585116d7af7"
+      "phase": 2681,
+      "baseline": "26ec62ba0d731bf56113c47bbbc319c991fd3f8f",
+      "supportedNames": 11749,
+      "artifact": "tools/target10000-registration-checkpoint-2681.json",
+      "checkedAt": "2026-12-05T10:45:06.770Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -897151,8 +897762,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11748,
-      "remaining": 101,
+      "currentNames": 11749,
+      "remaining": 100,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -897161,19 +897772,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2680,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2680.json",
+      "lastPhase": 2681,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2681.json",
       "nextCandidates": [
         "dmx15-v01",
         "dm12-005",
         "dmrp10-m03"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "207c02870b98528153f63fbf865cf585116d7af7",
-      "lastVerifiedCommit": "207c02870b98528153f63fbf865cf585116d7af7",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11748 plus known pending 97 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11749 plus known pending 96 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -897184,25 +897795,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 272,
-      "knownPendingNames": 97,
+      "addedNames": 273,
+      "knownPendingNames": 96,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11747,
-        "addedNames": 271,
-        "remaining": 102,
+        "currentNames": 11748,
+        "addedNames": 272,
+        "remaining": 101,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2679,
-        "lastVerifiedCodeCommit": "a3bccb246924cb4b61f333e0b20a0b86feb262b8",
+        "lastVerifiedPhase": 2680,
+        "lastVerifiedCodeCommit": "207c02870b98528153f63fbf865cf585116d7af7",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 392,
+          "addedNames": 393,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -929571,7 +930182,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2680,
+      "phase": 2681,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -930109,8 +930720,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11748,
-      "remaining": 101,
+      "currentNames": 11749,
+      "remaining": 100,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -930119,19 +930730,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2680,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2680.json",
+      "lastPhase": 2681,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2681.json",
       "nextCandidates": [
         "dmx15-v01",
         "dm12-005",
         "dmrp10-m03"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "207c02870b98528153f63fbf865cf585116d7af7",
-      "lastVerifiedCommit": "207c02870b98528153f63fbf865cf585116d7af7",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11748 plus known pending 97 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11749 plus known pending 96 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -930142,25 +930753,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 393,
-      "knownPendingNames": 97,
+      "addedNames": 394,
+      "knownPendingNames": 96,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11748,
-        "addedNames": 272,
-        "remaining": 101,
+        "currentNames": 11749,
+        "addedNames": 273,
+        "remaining": 100,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2680,
-        "lastVerifiedCodeCommit": "207c02870b98528153f63fbf865cf585116d7af7",
+        "lastVerifiedPhase": 2681,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 393,
+          "addedNames": 394,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -930999,17 +931610,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11748,
-      "addedNames": 272,
-      "remaining": 101,
+      "currentNames": 11749,
+      "addedNames": 273,
+      "remaining": 100,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2680,
-      "lastVerifiedCodeCommit": "207c02870b98528153f63fbf865cf585116d7af7",
+      "lastVerifiedPhase": 2681,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 393,
+        "addedNames": 394,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -931299,6 +931910,33 @@
         "newNames": 0,
         "unknownPrints": 1,
         "reprints": 1
+      }
+    },
+    "latestOfficialDiscoveryAudit": {
+      "checkedAt": "2026-12-05T10:43:29.049Z",
+      "officialResultCount": 11867,
+      "pages": 238,
+      "uniquePrints": 11867,
+      "unknownPrints": 2,
+      "failed": [
+        {
+          "id": "promoy16-061",
+          "error": "カード名を照合できません：promoy16-061"
+        }
+      ],
+      "newDistinctNames": 0,
+      "reprints": [
+        {
+          "id": "dm26bd1-ex019",
+          "name": "奇石 ミクセル / ジャミング・チャフ"
+        }
+      ],
+      "discoverySha256": "28179621c8f19453179a6535316779eb985300835dff0b0712a5fae750bcdaf1",
+      "run": "discovery-full-dec05",
+      "blankPageEvidence": {
+        "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy16-061",
+        "sha256": "41168eea97eec74ea588daa4718c36699a74b66239d60396cd8d8112526e24f3",
+        "observed": "Official page contains only product and promo code, no card name, basic stats, ability text or image; independently opened and verified. Do not invent or count."
       }
     }
   },
@@ -983173,10 +983811,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2680,
+    "phase": 2681,
     "threshold": 11849,
-    "supportedNames": 11748,
-    "pendingNames": 97,
+    "supportedNames": 11749,
+    "pendingNames": 96,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -983185,7 +983823,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2680.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2681.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
