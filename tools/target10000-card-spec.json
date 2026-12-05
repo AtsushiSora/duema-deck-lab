@@ -208041,5 +208041,109 @@
       "blocker": true,
       "g2683Keshiking": true
     }
+  },
+  "dm23ex3-OR2": {
+    "phase": 2684,
+    "faces": [
+      {
+        "name": "アビスベル=覇統=ジャシン帝",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/自然",
+        "civilizations": [
+          "闇",
+          "自然"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "革命チェンジ：コスト７以上のアビス\nT・ブレイカー\n相手のコスト10以上のクリーチャーがあれば、このクリーチャーは離れない。\n自分のシールドがブレイクされた時、相手のクリーチャーを１体選び、破壊する。\n終極宣言：自分のターンのはじめに、アビス・クリーチャーを好きな数、自分の墓地またはマナゾーンからコストを支払わずに召喚してもよい。ただし、それらが出た時にトリガーする能力は、トリガーしない。このターン、それらのクリーチャーは相手プレイヤーを攻撃できる。（「終極宣言」は、ゲーム中に一度だけ使える）",
+        "race": "アビスロイヤル",
+        "powerText": "17000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "rev": {
+        "category": "アビス",
+        "categories": [
+          "アビス"
+        ],
+        "min": 7
+      },
+      "breaker": 3,
+      "g619Stay": {
+        "g370BattleCount": {
+          "opponent": true,
+          "min": 1,
+          "filter": {
+            "creature": true,
+            "min": 10
+          }
+        }
+      },
+      "g1703OwnShieldBreak": [
+        {
+          "op": "Target",
+          "to": "grave"
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "SisTerminal2190",
+          "g2684Hato": true
+        }
+      ]
+    }
+  },
+  "dm23ex3-ORsec2": {
+    "phase": 2684,
+    "faces": [
+      {
+        "name": "アビスベル=覇統=ジャシン帝",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/自然",
+        "civilizations": [
+          "闇",
+          "自然"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "革命チェンジ：コスト７以上のアビス\nT・ブレイカー\n相手のコスト10以上のクリーチャーがあれば、このクリーチャーは離れない。\n自分のシールドがブレイクされた時、相手のクリーチャーを１体選び、破壊する。\n終極宣言：自分のターンのはじめに、アビス・クリーチャーを好きな数、自分の墓地またはマナゾーンからコストを支払わずに召喚してもよい。ただし、それらが出た時にトリガーする能力は、トリガーしない。このターン、それらのクリーチャーは相手プレイヤーを攻撃できる。（「終極宣言」は、ゲーム中に一度だけ使える）",
+        "race": "アビスロイヤル",
+        "powerText": "17000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "rev": {
+        "category": "アビス",
+        "categories": [
+          "アビス"
+        ],
+        "min": 7
+      },
+      "breaker": 3,
+      "g619Stay": {
+        "g370BattleCount": {
+          "opponent": true,
+          "min": 1,
+          "filter": {
+            "creature": true,
+            "min": 10
+          }
+        }
+      },
+      "g1703OwnShieldBreak": [
+        {
+          "op": "Target",
+          "to": "grave"
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "SisTerminal2190",
+          "g2684Hato": true
+        }
+      ]
+    }
   }
 }
