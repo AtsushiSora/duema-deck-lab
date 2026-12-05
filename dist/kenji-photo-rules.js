@@ -51,7 +51,7 @@ export function createKenjiPhotoRules(api){
  case'g32_ArcAttack2640':if(v&&x&&arcUnder2640(x).length>=7){const refs=arcUnder2640(x).map(y=>({player:t.p,uid:y.uid}));api.moveBattleCardSweep(s,refs,t.p,{g2033PhysicalMove:true,g2033To:'hand',g1805NotDestroyed:true,g2591Together:true,g2640ArcAfter:{...t,op:'g32_ArcAfter2640'}});}break;
  case'g32_ComplexAttack':if(v&&x){const y=x.under?.find(z=>z.uid===v);if(y){const all=layers(y);api.rememberEvolutionGraveSources?.(s,t.p,x,all);remove(x.under,v);for(const z of all)clear(z,'grave');api.addZone(s,own,'grave',...all);if(card(y).type==='creature'&&canPut(s,t.p,y,'grave'))put(s,{...t,op:'g32_Put',target:y.uid,origin:'grave'});}}break;
  case'g32_DrawChoice':if(v)api.draw(s,t.p,1);break;
- case'g32_LockMana':{const y=s.players[1-t.p].mana.find(y=>y.uid===v);if(y){y.tapped=true;(y.tapLocks??=[]).push({who:t.p,afterTurns:own.turns});}}break;
+ case'g32_LockMana':{const y=s.players[1-t.p].mana.find(y=>y.uid===v);if(y){api.tapMana2685(s,1-t.p,y);(y.tapLocks??=[]).push({who:t.p,afterTurns:own.turns});}}break;
  case'g32_SBBase':cast(s,t.p,t.target,true,v,t.face||0,null,t.origin||'hand','S・バック',false,t.permit??null);break;
  default:throw Error('未実装の画像ケンジ選択：'+t.op);
  }return true;}

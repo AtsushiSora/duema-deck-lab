@@ -1,0 +1,152 @@
+{
+  "phase": 2685,
+  "baseline": "9958b36b1278dc47de9de92de8f5e1d0dcca726e",
+  "checkedAt": "2026-12-05T13:57:03.118Z",
+  "baseCount": 11752,
+  "target": 11849,
+  "description": "大喰の超人：各マナを任意の2/3にする支払いと、コスト・効果・能力による実際のマナタップを監視する遅延誘発。",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/40174/",
+    "https://dm.takaratomy.co.jp/rule/qa/44108/",
+    "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
+  ],
+  "cards": [
+    {
+      "id": "dmx08-010",
+      "name": "大喰の超人",
+      "canonicalId": "dmx08-010",
+      "printId": "dmx08-010",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx08-010",
+      "faces": [
+        {
+          "name": "大喰の超人",
+          "typeText": "クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "自分のマナゾーンのカードをタップする時、そのうちの好きな枚数のカードの、マナの数字を２または３にしてもよい。\n自分のマナゾーンのカードをタップした時、そのカードを自分の墓地に置く。\nW・ブレイカー(このクリーチャーはシールドを２枚ブレイクする)",
+          "race": "ジャイアント/ハンター",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "g2020OptionalMana": "ogre2685",
+        "g2685TappedManaGrave": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx08-010.jpg",
+      "imageSha256": "00635ff1cea0cd2e767af91452849638fd1f8a9a8f68de0187268e1b607c891d",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx08-010-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "2d8345f46c31ebb3b49040eba41960dc9f54814387d6c6eb4f5a3da047d4820b",
+        "allSearchIds": [
+          "dmx08-010"
+        ],
+        "allExactPrints": [
+          "dmx08-010"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-05T13:57:03.118Z",
+        "sha256": "6887b1bcd445b5479f65f632dbdbac67a47eccbe001e1c54ee211fdef2d87f76",
+        "facesMatched": true,
+        "imageSha256": "00635ff1cea0cd2e767af91452849638fd1f8a9a8f68de0187268e1b607c891d"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40174/",
+      "sha256": "27e038a0d11794cef63540d1cada2adb465e87d5d009154f475b2a9435aa9051",
+      "checkedAt": "2026-12-05T13:57:03.118Z",
+      "reproduced": false,
+      "tests": "tests/standard2685-effects.test.mjs: Fushigibirth current rule601.1f both seats",
+      "ruling": "よくある質問 Q「フシギバース」で《大樹王 ギガンディダノス》を墓地から召喚する時、《大喰の超人》をマナゾーンに置いた場合、タップしたマナゾーンのカードは墓地に置かれますか？ A《大喰の超人》がマナゾーンに置かれてからコストを支払いますので、タップしたマナゾーンのカードは残ったままですし、その数字を２または３に変更することもできません。 ",
+      "status": "reviewed-historical-answer-not-applied-to-current-rules",
+      "currentRuleReproduced": true,
+      "interpretation": "The literal older answer says move the Fushigibirth base before mana payment. Current comprehensive rule601.1f (Ver1.54,2026-11-06) and later official QA44108 explicitly require mana payment first. Existing engine already follows current order; keep it. The conclusion that QA40174 is outdated is an inference from those newer primary sources, not a claim that Takara Tomy issued a specific withdrawal notice."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44108/",
+      "sha256": "8ab649403d056871f66e4e5eb276cbd227156ba06492e4e6d00dd8859ff9bb9d",
+      "file": "tmp/duema-target-10000/phase2685-qa44108.html",
+      "checkedAt": "2026-12-05T14:06:51.354Z",
+      "reproduced": true,
+      "tests": "tests/standard2685-effects.test.mjs",
+      "ruling": "QA44108 explicitly confirms mana is paid before moving the Fushigibirth base; preserve this current procedure and the existing mana-bird/Star interactions."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+      "sha256": "5e48112937d947d3302603361920c18969c4a276b6d9701a0c41d294804d79b3",
+      "file": "tmp/duema-target-10000/phase2685-rules154.pdf",
+      "checkedAt": "2026-12-05T14:06:51.357Z",
+      "reproduced": true,
+      "tests": "tests/standard2685-effects.test.mjs",
+      "ruling": "Current rule601.1f: mana payment precedes other execution procedures. Rules603.2/603.3: actual tap events create waiting triggers; tapped placement and already-tapped cards do not create a new tap event. Rule207: changing mana number preserves card and civilizations."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmex18-051",
+      "reason": "ワンダブルは両面コストの前払いと物理カード1枚を維持する連続実行が必要。部分実装しない。"
+    },
+    {
+      "id": "dm24rp4-026",
+      "reason": "手札・シールドの事前選択と同時コスト移動、実際に墓地へ到着した枚数による軽減が必要。"
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmex18-051",
+      "dm24rp4-026",
+      "dmrp22-5A"
+    ],
+    "rulingScope": "Manual and automatic mana-number choices, actual tap versus tapped placement, deferred triggers and object identity, all existing mana tap paths, source presence and ignores, original IDs and encrypted service; no full suite or unchanged long games.",
+    "focusedRun": "focused-2685-complete",
+    "relatedRun": "related-2685-numbers",
+    "additionalRuns": [
+      "related-2685-taps",
+      "related-2685-legacy-targeted"
+    ],
+    "relatedEvidenceRuns": [
+      "related-2685-numbers",
+      "related-2685-taps",
+      "related-2685-legacy-targeted"
+    ],
+    "resolvedAttempts": "Initial6 fixture failures: retained mutable mana array instead of copying, wrong real creature ID mistaken for a spell, wrong Carol printing. Expanded2 fixture failures selected Nature before required Fire color; corrected to native required-color order. No rules implementation failures after corrections. Added Bay, Maten and Apul coverage before final focused run.",
+    "interruptedExecutions": [
+      {
+        "run": "related-2685-legacy",
+        "status": "中断・合否未確認",
+        "seconds": 132.765,
+        "reason": "Own newly-started unfiltered legacy file group included unrelated long scenarios; stopped it before10min. Did not rerun the broad group. Relevant mana/tap/Fushigibirth cases were selected explicitly in related-2685-legacy-targeted and passed. No claim of a full legacy-file pass.",
+        "targetedReplacement": "related-2685-legacy-targeted",
+        "affectsCurrentChangeVerification": false
+      }
+    ],
+    "rulingDecision": "Current rule601.1f and later QA44108 control current behavior. Older conflicting QA40174 retained verbatim in research evidence with explicit inference note; never silently reversed existing Fushigibirth ordering."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-05T13:57:03.118Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmx08-010": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

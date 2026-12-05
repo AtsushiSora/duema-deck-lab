@@ -48,7 +48,7 @@ export function createDddStart2588(api,{start,host,neo}){
    break;
   case'g34_RussellMana2588':{
    const x=s.players[1-t.p].mana.find(x=>x.uid===v?.uid&&(x.zoneSerial||0)===v.serial);
-   if(x){x.tapped=true;(x.tapLocks??=[]).push(t.p);api.log(s,t.p,'tapMana',card(t.source).name+'で相手のマナをタップし、次の自分のターンのはじめまでアンタップを禁止',{cardId:x.cardId});}break;
+   if(x){api.tapMana2685(s,1-t.p,x);(x.tapLocks??=[]).push(t.p);api.log(s,t.p,'tapMana',card(t.source).name+'で相手のマナをタップし、次の自分のターンのはじめまでアンタップを禁止',{cardId:x.cardId});}break;
   }
   case'g9Number':
    if(t.family!=='ooparts2588')return false;

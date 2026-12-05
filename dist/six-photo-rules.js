@@ -4389,7 +4389,8 @@ export function createSixPhotoRules(api){
  case'g34_XenarchEmpty2406':put(s,task('g34_Break497',t.g2406Caster,t.source,{...t.g2406Host,n:1}));break;
  case'g34_BlackJohnny2406':{const ids=look(s,{...t,n:3,public:true}),n=ids.filter(uid=>{const x=own.deck.find(x=>x.uid===uid),c=x&&api.zoneCard(s,t.p,x,'deck');return c?.type==='creature'&&colors(c).length===0;}).length;put(s,...tasks(t.p,t.source,[{op:'SelfBoost313',power:n*5000,g536Source:true},{op:'SelfGrant754',grant:{g1702ExtraBreak:n}}],{uid:t.uid,incarnation:t.incarnation||0}),{...t,op:'g34_LookPick',ids,stage:0,chosen:[],stages:[],rest:'topAndBottom'});break;}
  case'g34_LunaMana2407':{const p=s.active,own=s.players[p],selected=t.selected||[],rows=own.mana.filter(x=>!x.tapped&&!selected.includes(x.uid));if(rows.length)choice(s,{...t,p},'タップするマナを2枚単位で選ぶ（'+selected.length+'枚）',[...rows.map(x=>opt(x.faceDown?'裏向きのマナ':card(x).name,x.uid,-1,x.faceDown?undefined:x.cardId)),...(selected.length%2?[]:[skip()])]);else put(s,{...t,p,op:'g34_LunaUntap2407'});break;}
- case'g34_LunaUntap2407':{let n=0;for(const uid of t.selected||[]){const x=own.mana.find(x=>x.uid===uid);if(x&&!x.tapped){x.tapped=true;n++;}}if(n)start(s,t,[{op:'Select',origin:'battle',n:Math.floor(n/2),filter:{creature:true,tapped:true},g510Untap:true}]);break;}
+ case'g34_OgreMana2685':{const x=own.mana.find(x=>x.uid===t.target&&(x.zoneSerial||0)===t.serial);if(x)zoneMove(s,t.p,'mana',x.uid,'grave',t);break;}
+ case'g34_LunaUntap2407':{let n=0;for(const uid of t.selected||[]){const x=own.mana.find(x=>x.uid===uid);if(x&&!x.tapped){api.tapMana2685(s,t.p,x);n++;}}if(n)start(s,t,[{op:'Select',origin:'battle',n:Math.floor(n/2),filter:{creature:true,tapped:true},g510Untap:true}]);break;}
  case'g34_AceMill2408':api.mill(s,1-t.p,2,{together:true});break;
  case'g34_ChrisUse2632':if(t.entries.length)choice(s,t,'選んだ登場時能力を解決する（残り'+t.entries.length+'個）',t.entries.map((e,i)=>opt(card(e.source).name+'：'+e.label,i,20,e.original||e.source)));break;
  case'g34_RymanUse2409':if(t.entries.length)choice(s,t,'借りた登場時能力を使う（残り'+t.entries.length+'個）',[...t.entries.map((e,i)=>opt(card(e.source).name+'：'+e.label,i,20,e.original||e.source)),skip()]);break;
@@ -5936,7 +5937,7 @@ export function createSixPhotoRules(api){
   const first=pending.findIndex(color=>rows.some(row=>row.civilizations.includes(color)));
   if(first<0){
    for(const x of opp.mana)if(selected.includes(x.uid)){
-    x.tapped=true;
+    api.tapMana2685(s,1-t.p,x);
     startUntapLock210(t,x);
    }
    break;
@@ -9657,7 +9658,7 @@ export function createSixPhotoRules(api){
   }
   break;
  }
- case'g34_BajuenMana2266':if(s.active!==t.p){for(const x of opp.mana){x.tapped=true;x.skipUntap=true;}api.log(s,t.p,'tapMana',card(t.source).name+'で相手のマナをすべてタップ（次のターン開始時にアンタップしない）',{cardId:t.source});}break;
+ case'g34_BajuenMana2266':if(s.active!==t.p){for(const x of opp.mana){api.tapMana2685(s,1-t.p,x);x.skipUntap=true;}api.log(s,t.p,'tapMana',card(t.source).name+'で相手のマナをすべてタップ（次のターン開始時にアンタップしない）',{cardId:t.source});}break;
  case'g34_NaosOrder2265':{
   const owner=1-t.p,rows=t.refs.flatMap(r=>s.players[owner].shields.flatMap(api.shieldCards).filter(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial)),left=rows.filter(x=>!t.ordered.includes(x.uid));
   if(left.length>1)choice(s,t,'確認したシールドを山札の下へ置く順番を選ぶ',left.map((x,i)=>opt(x.faceUp?card(x).name:'裏向きのカード '+(i+1),x.uid,0,x.faceUp?x.cardId:undefined)),owner);
@@ -11849,7 +11850,7 @@ export function createSixPhotoRules(api){
    creatures(s,1-t.p).filter(y=>!y.sealed&&matches(s,1-t.p,y,t.filter));
   for(const y of rows){
    if(t.g1019Tap){
-    if(t.zone==='mana')y.tapped=true;
+    if(t.zone==='mana')api.tapMana2685(s,1-t.p,y);
     else api.tap(s,1-t.p,y);
    }
    if(!t.g1054OwnTurnLock||s.active===t.p)startUntapLock210(t,y);
@@ -14146,7 +14147,7 @@ export function createSixPhotoRules(api){
   if(selected.length<t.n){put(s,{...t,selected});break;}
   const host=sourceHost474(s,t),mana=own.mana.filter(y=>!y.tapped&&selected.includes(y.uid));
   if(host?.p!==t.p||host.x.tapped||host.x.sealed||mana.length!==t.n)break;
-  for(const y of mana)y.tapped=true;
+  for(const y of mana)api.tapMana2685(s,t.p,y);
   api.tap(s,t.p,host.x);
   api.log(s,t.p,'ability',card(t.source).name+'のタップ能力を使った',{cardId:t.source});
   start(s,t,t.defs);
@@ -14154,7 +14155,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_Earthquake2342':if(v!==null)put(s,{...t,selected:[...t.selected,v]});else{
   const tapped=t.selected.map(uid=>own.mana.find(x=>x.uid===uid&&!x.tapped)).filter(Boolean);
-  for(const x of tapped)x.tapped=true;
+  for(const x of tapped)api.tapMana2685(s,t.p,x);
   const n=tapped.length,rows=[0,1].flatMap(player=>creatures(s,player).filter(x=>!x.sealed&&!x.faceDown&&!effective(x,s).flying&&api.power(x,x.uid===s.attack?.attacker,s)<=1000*n).map(x=>({player,uid:x.uid,to:'grave',destroy:true,controller:t.p})));
   if(n>=4)put(s,{...t,op:'g34_EarthquakeBreak2342',n:Math.floor(n/4),selected:[],owners:[t.p,1-t.p],rows:[]});
   move(s,rows);break;
@@ -14165,7 +14166,7 @@ export function createSixPhotoRules(api){
   if(selected.length<(t.n??t.colors.length)){put(s,{...t,selected});break;}
   const paid=selected.map(uid=>own.mana.find(x=>x.uid===uid&&!x.tapped));
   if(paid.every(Boolean)){
-   for(const x of paid)x.tapped=true;
+   for(const x of paid)api.tapMana2685(s,t.p,x);
    if(t.g2410Daikaizan){
     // Check every printed civilization after all three distinct mana cards were tapped (QA35597).
     const all=color=>paid.every(y=>api.manaColors(api.zoneCard(s,t.p,y,'mana'),s,t.p).includes(color));
