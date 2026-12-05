@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-05",
   "catalogueNames": 11845,
-  "supportedNames": 11721,
-  "pendingNames": 124,
-  "phase": 2659,
+  "supportedNames": 11722,
+  "pendingNames": 123,
+  "phase": 2660,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -72,7 +72,7 @@
     },
     {
       "ability": "覚醒",
-      "pendingNames": 7,
+      "pendingNames": 6,
       "examples": [
         {
           "id": "dmex08-109",
@@ -113,7 +113,7 @@
     "ルール・プラス": 1,
     "呪文": 22,
     "スター進化クリーチャー": 2,
-    "サイキック・クリーチャー": 8,
+    "サイキック・クリーチャー": 7,
     "NEOクリーチャー": 2,
     "ドラグハート・フォートレス": 2,
     "タマシード": 1,
@@ -129,7 +129,7 @@
   },
   "reasons": {
     "未対応の能力文": 90,
-    "複数面・特殊カードタイプまたは情報不足": 32,
+    "複数面・特殊カードタイプまたは情報不足": 31,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
   },
@@ -878921,14 +878921,764 @@
       },
       "verifiedCodeCommit": "37561b2bbe23bdc596269660768dffceac03d8cf",
       "localCommit": "37561b2bbe23bdc596269660768dffceac03d8cf"
+    },
+    {
+      "phase": 2660,
+      "checkedAt": "2026-12-05T04:16:44.430Z",
+      "baseline": "95ae679cddee965b74833c343cf3ca32cf110a84",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11721,
+      "currentNames": 11722,
+      "remainingNames": 127,
+      "added": [
+        {
+          "id": "dm25ex4-PR3",
+          "name": "豚葬槍 ブータン"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2660,
+        "baseline": "95ae679cddee965b74833c343cf3ca32cf110a84",
+        "originalDefinitionsUnchanged": 11721,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11722,
+        "uniqueIds": 11722,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11721,
+        "existingImageReferenceRowsUnchanged": 15923,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2660": {
+          "name": "official-2660",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2660.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.503,
+          "log": "tmp/duema-target-10000/official-2660.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2660-conditional": {
+          "name": "focused-2660-conditional",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=full official|three official artwork|hand-empty attack condition|already-queued conditional|all-grave attempted",
+            "tests/standard2660-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.475,
+          "log": "tmp/duema-target-10000/focused-2660-conditional.log",
+          "passed": 8,
+          "logSha256": "27f4bcb7dc88c1ad4c3f31d579984bae9bf9025c4fa82bbd6833bf2f5e16fa5d"
+        },
+        "related-2660-three-stage": {
+          "name": "related-2660-three-stage",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=other own creature entry|actual QA48159|middle only exact third|FinalDoron per-game|Fire FinalDoron optional|encrypted Fire|front any-end actual 2|middle any-end|native Release|final optional draw1|encrypted FinalDoron",
+            "tests/standard2658-effects.test.mjs",
+            "tests/standard2659-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 37.565,
+          "log": "tmp/duema-target-10000/related-2660-three-stage.log",
+          "passed": 46,
+          "logSha256": "89a702db3a3a55272079ad3cdca771b1275c5e3270e5f3492f200001da2ddfb4"
+        },
+        "check-2660": {
+          "name": "check-2660",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.743,
+          "log": "tmp/duema-target-10000/check-2660.log",
+          "passed": 0,
+          "logSha256": "f9afbe2f0c9ec90c5a248925c6f5ab4f20fa9324b4762041b3aa218ed54d3315"
+        },
+        "audit-2660": {
+          "name": "audit-2660",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.285,
+          "log": "tmp/duema-target-10000/audit-2660.log",
+          "passed": 0,
+          "logSha256": "3e8d68056f68c8e9d1c3cf631ee0295992d91a0b70c6fb568e682129bfcf894d"
+        },
+        "invariants-2660": {
+          "name": "invariants-2660",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2660"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.814,
+          "log": "tmp/duema-target-10000/invariants-2660.log",
+          "passed": 0,
+          "logSha256": "f61c13f3d07ebff7a415c0ef2ebb33dcf0859b38eb17f16d33bd187ca04379bf"
+        },
+        "focused-2660-fixes": {
+          "name": "focused-2660-fixes",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=front native attack|actual Slayer|middle loses Slayer|multiple middle|first execution while|Genmu ignored|own end condition|encrypted first execution",
+            "tests/standard2660-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 17.683,
+          "log": "tmp/duema-target-10000/focused-2660-fixes.log",
+          "passed": 20,
+          "logSha256": "7895b03ca5138e233507988def45abe46fa20cb747e0ebed67dd3a1cca2e9f55"
+        },
+        "related-2660-native-counters": {
+          "name": "related-2660-native-counters",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard1235-effects.test.mjs",
+            "tests/standard1670-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 82.353,
+          "log": "tmp/duema-target-10000/related-2660-native-counters.log",
+          "passed": 150,
+          "logSha256": "bccb3292befd97b610b4ab25c272e72d764e3c45abef486d46d8bf906f549224"
+        }
+      },
+      "totalTestsPassed": 224,
+      "manifest": "tools/support-phase-2660.json",
+      "supported": 11722,
+      "pending": 123,
+      "engineVersion": "0.604.88",
+      "held": [
+        {
+          "ids": [
+            "dm25ex4-PR2",
+            "dm25ex4-PR5"
+          ],
+          "reason": "All12 other full face images and ability texts now reviewed. Follow shared three-stage framework; no partial registrations. PR4 QA48159 permits two queued front Awaken abilities to advance all the way to final; generic framework tests next-stage resolution, literal native Pippee/Ryusei remains PR4 batch."
+        },
+        {
+          "id": "dmrp22-5A",
+          "reason": "New official QA41657 allows sacrificing the only evolution base and evolving on its reconstructed valid remainder; invalid remainder leaves source in original zone and mana paid. Earlier proposed exclusion of evolution base is incorrect and must not be implemented. QA41450 requires all cost choices before simultaneous moves; keep all5 image files researched, not fully reviewed in this continuation."
+        },
+        {
+          "id": "dmrp10-m03",
+          "reason": "All3 full images reviewed, destruction-only current errata. Need independent attached Aura destruction replacement across host redirections including Sigma32455 and zero-discount Sin32006. No partial registration."
+        },
+        {
+          "id": "dmex18-051",
+          "reason": "Official40939/40850/40851/40852 confirm paid WonderFull2 separate casts in front-to-back order and no double when free. Need full combined payment and execution frame, not concatenated effects."
+        }
+      ],
+      "nextCandidates": [
+        "dm25ex4-PR2",
+        "dm25ex4-PR5"
+      ],
+      "verificationScope": "All3 full original images reviewed. Front slayer/optional random enemy hand1; exact second ACTUAL enemy discard each turn (replacement is not discard, physical twins one count). Middle W2 first per-turn creature-or-spell execution including paid/free/GR, shared combined counter even before watcher enters; enemy chooses own hand1; own-end enemyHand0 awaken conditional. Final slayer/W2 optional all own grave→hand Dark FinalDoron shared per-player game right and empty all return preserves right; attack only if enemy hand0 enemy chooses one own shield GROUP→grave, no ST and correct all stacked physical cards. All faces/native Release/extra choice/AES/service preserve physical card and schemas.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2660-initial",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard2660-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 35.981,
+          "log": "tmp/duema-target-10000/focused-2660-initial.log",
+          "reason": "All6 initial failures were fixture expectations: broken shields add ordinary hand cards after the front attack; 9500-power Hanusa was weaker than final11000 and could not exercise final Slayer/Release. Corrected hand totals and tested both active Slayer faces against actual15000 Gladian. Native g1286TriggerCondition added to final conditional attack at declaration; actual AllYes later discard cannot create a missed trigger, and saved pending rechecks current hand. All final cases passed."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 284,
+      "successfulEffectTestExecutions": 288,
+      "testCountInterpretation": "88 distinct focused and196 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2660,
+        "distinctPassed": 88,
+        "inputs": [
+          {
+            "name": "focused-2660-initial",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "tests/standard2660-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 35.981,
+            "log": "tmp/duema-target-10000/focused-2660-initial.log",
+            "passedCases": [
+              "phase2660 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2660 full three official artwork hashes Dark4/4000 6/8000 15/11000 exact slayer faces one physical ID",
+              "phase2660 front exact second actual enemy discard in batch1 0",
+              "phase2660 front exact second actual enemy discard in batch2 0",
+              "phase2660 front exact second actual enemy discard in batch3 0",
+              "phase2660 front discard before source entered counts and native attack second discard awakens before damage 0",
+              "phase2660 front Carol replacement is not actual discard, physical twin still counts only1 0",
+              "phase2660 front self discard by enemy also counts, own discard and prior turn count do not 0",
+              "phase2660 front inactive watcher negative ignored 0",
+              "phase2660 front inactive watcher negative sealed 0",
+              "phase2660 front inactive watcher negative enemyOnly 0",
+              "phase2660 middle enemy first creature-or-spell uses shared turn counter 0 dm01-108",
+              "phase2660 middle enemy first creature-or-spell uses shared turn counter 0 dm06-110",
+              "phase2660 middle enemy chooses which hand card, source cannot select it, and prior first execution before entry counts 0",
+              "phase2660 middle seed execution and non-summon deployment do not consume creature-or-spell first 0",
+              "phase2660 middle first GR summon counts as creature execution without double event 0",
+              "phase2660 middle first paid-free execution still watches even when creature entry is redirected 0",
+              "phase2660 middle execute watcher negative ownExecution 0",
+              "phase2660 middle execute watcher negative ignored 0",
+              "phase2660 middle execute watcher negative sealed 0",
+              "phase2660 middle only own end enemy hand0 final Awakens 0,0,0",
+              "phase2660 middle only own end enemy hand0 final Awakens 0,0,1",
+              "phase2660 middle only own end enemy hand0 final Awakens 0,1,0",
+              "phase2660 middle only own end enemy hand0 final Awakens 0,1,1",
+              "phase2660 Dark FinalDoron optional all grave physical card types return together and shared use 0 false",
+              "phase2660 Dark FinalDoron optional all grave physical card types return together and shared use 0 true",
+              "phase2660 empty Dark FinalDoron does not consume right, later Nike can still draw 0",
+              "phase2660 used Dark FinalDoron prevents a later Nike FinalDoron 0",
+              "phase2660 final attack hand condition enemy chooses shield group into grave then ordinary WB2 0 0",
+              "phase2660 final attack hand condition enemy chooses shield group into grave then ordinary WB2 0 1",
+              "phase2660 actual Slayer defeats stronger opposing creature on active stage0 0",
+              "phase2660 final selected extra face never FinalDoron, release final→middle→front same physical visit 0",
+              "phase2660 encrypted Dark FinalDoron keeps grave and hand private to appropriate seat with physical inventory 0",
+              "phase2660 front exact second actual enemy discard in batch1 1",
+              "phase2660 front exact second actual enemy discard in batch2 1",
+              "phase2660 front exact second actual enemy discard in batch3 1",
+              "phase2660 front discard before source entered counts and native attack second discard awakens before damage 1",
+              "phase2660 front Carol replacement is not actual discard, physical twin still counts only1 1",
+              "phase2660 front self discard by enemy also counts, own discard and prior turn count do not 1",
+              "phase2660 front inactive watcher negative ignored 1",
+              "phase2660 front inactive watcher negative sealed 1",
+              "phase2660 front inactive watcher negative enemyOnly 1",
+              "phase2660 middle enemy first creature-or-spell uses shared turn counter 1 dm01-108",
+              "phase2660 middle enemy first creature-or-spell uses shared turn counter 1 dm06-110",
+              "phase2660 middle enemy chooses which hand card, source cannot select it, and prior first execution before entry counts 1",
+              "phase2660 middle seed execution and non-summon deployment do not consume creature-or-spell first 1",
+              "phase2660 middle first GR summon counts as creature execution without double event 1",
+              "phase2660 middle first paid-free execution still watches even when creature entry is redirected 1",
+              "phase2660 middle execute watcher negative ownExecution 1",
+              "phase2660 middle execute watcher negative ignored 1",
+              "phase2660 middle execute watcher negative sealed 1",
+              "phase2660 middle only own end enemy hand0 final Awakens 1,1,0",
+              "phase2660 middle only own end enemy hand0 final Awakens 1,1,1",
+              "phase2660 middle only own end enemy hand0 final Awakens 1,0,0",
+              "phase2660 middle only own end enemy hand0 final Awakens 1,0,1",
+              "phase2660 Dark FinalDoron optional all grave physical card types return together and shared use 1 false",
+              "phase2660 Dark FinalDoron optional all grave physical card types return together and shared use 1 true",
+              "phase2660 empty Dark FinalDoron does not consume right, later Nike can still draw 1",
+              "phase2660 used Dark FinalDoron prevents a later Nike FinalDoron 1",
+              "phase2660 final attack hand condition enemy chooses shield group into grave then ordinary WB2 1 0",
+              "phase2660 final attack hand condition enemy chooses shield group into grave then ordinary WB2 1 1",
+              "phase2660 actual Slayer defeats stronger opposing creature on active stage0 1",
+              "phase2660 final selected extra face never FinalDoron, release final→middle→front same physical visit 1",
+              "phase2660 encrypted Dark FinalDoron keeps grave and hand private to appropriate seat with physical inventory 1"
+            ],
+            "logSha256": "22e87528cacc11c3394b6519ec7a8b00f2eda078c877619e388caf702186e711"
+          },
+          {
+            "name": "focused-2660-fixes",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=front native attack|actual Slayer|middle loses Slayer|multiple middle|first execution while|Genmu ignored|own end condition|encrypted first execution",
+              "tests/standard2660-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 17.683,
+            "log": "tmp/duema-target-10000/focused-2660-fixes.log",
+            "passedCases": [
+              "phase2660 front native attack optional hidden random enemy discard1 0 false",
+              "phase2660 front native attack optional hidden random enemy discard1 0 true",
+              "phase2660 actual Slayer defeats stronger opposing creature on active stage0 0",
+              "phase2660 actual Slayer defeats stronger opposing creature on active stage2 0",
+              "phase2660 front native attack optional hidden random enemy discard1 1 false",
+              "phase2660 front native attack optional hidden random enemy discard1 1 true",
+              "phase2660 actual Slayer defeats stronger opposing creature on active stage0 1",
+              "phase2660 actual Slayer defeats stronger opposing creature on active stage2 1",
+              "phase2660 middle loses Slayer and Release to front does not retroactively give battle Slayer 0",
+              "phase2660 multiple middle watchers each force a discard but share only one first execution event 0",
+              "phase2660 first execution while watcher ignored still consumes global turn first before source resumes 0",
+              "phase2660 Genmu ignored spell still is first execution for active cost6 watcher 0",
+              "phase2660 own end condition saved pending rechecks nonempty enemy hand before final Awakening 0",
+              "phase2660 encrypted first execution enemy owns hidden hand choice, source seat sees no card identity 0",
+              "phase2660 middle loses Slayer and Release to front does not retroactively give battle Slayer 1",
+              "phase2660 multiple middle watchers each force a discard but share only one first execution event 1",
+              "phase2660 first execution while watcher ignored still consumes global turn first before source resumes 1",
+              "phase2660 Genmu ignored spell still is first execution for active cost6 watcher 1",
+              "phase2660 own end condition saved pending rechecks nonempty enemy hand before final Awakening 1",
+              "phase2660 encrypted first execution enemy owns hidden hand choice, source seat sees no card identity 1"
+            ],
+            "logSha256": "7895b03ca5138e233507988def45abe46fa20cb747e0ebed67dd3a1cca2e9f55"
+          },
+          {
+            "name": "focused-2660-conditional",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=full official|three official artwork|hand-empty attack condition|already-queued conditional|all-grave attempted",
+              "tests/standard2660-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 2.475,
+            "log": "tmp/duema-target-10000/focused-2660-conditional.log",
+            "passedCases": [
+              "phase2660 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2660 full three official artwork hashes Dark4/4000 6/8000 15/11000 exact slayer faces one physical ID",
+              "phase2660 final hand-empty attack condition checked at declaration before actual AllYes discard resolves 0",
+              "phase2660 final already-queued conditional attack rechecks newly nonempty opponent hand at resolution 0",
+              "phase2660 Dark all-grave attempted recovery obeys actual Apul grave lock without moving cards 0",
+              "phase2660 final hand-empty attack condition checked at declaration before actual AllYes discard resolves 1",
+              "phase2660 final already-queued conditional attack rechecks newly nonempty opponent hand at resolution 1",
+              "phase2660 Dark all-grave attempted recovery obeys actual Apul grave lock without moving cards 1"
+            ],
+            "logSha256": "27f4bcb7dc88c1ad4c3f31d579984bae9bf9025c4fa82bbd6833bf2f5e16fa5d"
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2660 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2660 full three official artwork hashes Dark4/4000 6/8000 15/11000 exact slayer faces one physical ID",
+            "passed": true
+          },
+          {
+            "name": "phase2660 front exact second actual enemy discard in batch1 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 front exact second actual enemy discard in batch2 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 front exact second actual enemy discard in batch3 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 front discard before source entered counts and native attack second discard awakens before damage 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 front Carol replacement is not actual discard, physical twin still counts only1 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 front self discard by enemy also counts, own discard and prior turn count do not 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 front inactive watcher negative ignored 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 front inactive watcher negative sealed 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 front inactive watcher negative enemyOnly 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle enemy first creature-or-spell uses shared turn counter 0 dm01-108",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle enemy first creature-or-spell uses shared turn counter 0 dm06-110",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle enemy chooses which hand card, source cannot select it, and prior first execution before entry counts 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle seed execution and non-summon deployment do not consume creature-or-spell first 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle first GR summon counts as creature execution without double event 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle first paid-free execution still watches even when creature entry is redirected 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle execute watcher negative ownExecution 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle execute watcher negative ignored 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle execute watcher negative sealed 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle only own end enemy hand0 final Awakens 0,0,0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle only own end enemy hand0 final Awakens 0,0,1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle only own end enemy hand0 final Awakens 0,1,0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle only own end enemy hand0 final Awakens 0,1,1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 Dark FinalDoron optional all grave physical card types return together and shared use 0 false",
+            "passed": true
+          },
+          {
+            "name": "phase2660 Dark FinalDoron optional all grave physical card types return together and shared use 0 true",
+            "passed": true
+          },
+          {
+            "name": "phase2660 empty Dark FinalDoron does not consume right, later Nike can still draw 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 used Dark FinalDoron prevents a later Nike FinalDoron 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 final attack hand condition enemy chooses shield group into grave then ordinary WB2 0 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 final attack hand condition enemy chooses shield group into grave then ordinary WB2 0 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 actual Slayer defeats stronger opposing creature on active stage0 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 final selected extra face never FinalDoron, release final→middle→front same physical visit 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 encrypted Dark FinalDoron keeps grave and hand private to appropriate seat with physical inventory 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 front exact second actual enemy discard in batch1 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 front exact second actual enemy discard in batch2 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 front exact second actual enemy discard in batch3 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 front discard before source entered counts and native attack second discard awakens before damage 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 front Carol replacement is not actual discard, physical twin still counts only1 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 front self discard by enemy also counts, own discard and prior turn count do not 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 front inactive watcher negative ignored 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 front inactive watcher negative sealed 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 front inactive watcher negative enemyOnly 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle enemy first creature-or-spell uses shared turn counter 1 dm01-108",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle enemy first creature-or-spell uses shared turn counter 1 dm06-110",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle enemy chooses which hand card, source cannot select it, and prior first execution before entry counts 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle seed execution and non-summon deployment do not consume creature-or-spell first 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle first GR summon counts as creature execution without double event 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle first paid-free execution still watches even when creature entry is redirected 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle execute watcher negative ownExecution 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle execute watcher negative ignored 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle execute watcher negative sealed 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle only own end enemy hand0 final Awakens 1,1,0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle only own end enemy hand0 final Awakens 1,1,1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle only own end enemy hand0 final Awakens 1,0,0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle only own end enemy hand0 final Awakens 1,0,1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 Dark FinalDoron optional all grave physical card types return together and shared use 1 false",
+            "passed": true
+          },
+          {
+            "name": "phase2660 Dark FinalDoron optional all grave physical card types return together and shared use 1 true",
+            "passed": true
+          },
+          {
+            "name": "phase2660 empty Dark FinalDoron does not consume right, later Nike can still draw 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 used Dark FinalDoron prevents a later Nike FinalDoron 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 final attack hand condition enemy chooses shield group into grave then ordinary WB2 1 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 final attack hand condition enemy chooses shield group into grave then ordinary WB2 1 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 actual Slayer defeats stronger opposing creature on active stage0 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 final selected extra face never FinalDoron, release final→middle→front same physical visit 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 encrypted Dark FinalDoron keeps grave and hand private to appropriate seat with physical inventory 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 front native attack optional hidden random enemy discard1 0 false",
+            "passed": true
+          },
+          {
+            "name": "phase2660 front native attack optional hidden random enemy discard1 0 true",
+            "passed": true
+          },
+          {
+            "name": "phase2660 actual Slayer defeats stronger opposing creature on active stage2 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 front native attack optional hidden random enemy discard1 1 false",
+            "passed": true
+          },
+          {
+            "name": "phase2660 front native attack optional hidden random enemy discard1 1 true",
+            "passed": true
+          },
+          {
+            "name": "phase2660 actual Slayer defeats stronger opposing creature on active stage2 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle loses Slayer and Release to front does not retroactively give battle Slayer 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 multiple middle watchers each force a discard but share only one first execution event 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 first execution while watcher ignored still consumes global turn first before source resumes 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 Genmu ignored spell still is first execution for active cost6 watcher 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 own end condition saved pending rechecks nonempty enemy hand before final Awakening 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 encrypted first execution enemy owns hidden hand choice, source seat sees no card identity 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 middle loses Slayer and Release to front does not retroactively give battle Slayer 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 multiple middle watchers each force a discard but share only one first execution event 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 first execution while watcher ignored still consumes global turn first before source resumes 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 Genmu ignored spell still is first execution for active cost6 watcher 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 own end condition saved pending rechecks nonempty enemy hand before final Awakening 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 encrypted first execution enemy owns hidden hand choice, source seat sees no card identity 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 final hand-empty attack condition checked at declaration before actual AllYes discard resolves 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 final already-queued conditional attack rechecks newly nonempty opponent hand at resolution 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 Dark all-grave attempted recovery obeys actual Apul grave lock without moving cards 0",
+            "passed": true
+          },
+          {
+            "name": "phase2660 final hand-empty attack condition checked at declaration before actual AllYes discard resolves 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 final already-queued conditional attack rechecks newly nonempty opponent hand at resolution 1",
+            "passed": true
+          },
+          {
+            "name": "phase2660 Dark all-grave attempted recovery obeys actual Apul grave lock without moving cards 1",
+            "passed": true
+          }
+        ],
+        "testSourceSha256": "a5b5f361c357a7b500a88a4580f6b09e2ebdc1b9a1499f6530f2aa3a55d804aa",
+        "scope": "All3 exact full images and metadata. Front actual second enemy physical discard including before source enters, self-discard/turnreset/Carol replacement/twin one card/ignored/sealed/wrong-owner. Optional blind attack discard and transformed WB damage; Slayer active only front/final native Release battle snapshot. Middle combined first creature-or-spell execution global turn history, paid/free/GR/replaced entry, excludes seed/nonSummon/own, counts before watcher enters/while ignored, multiple watchers, Genmu muted spell and owner-controlled private hand choice via AES/service. Own-end hand0 with queued recheck. Dark optional all grave incl seed/spell/twin, zero effect preserves right/Nike shared right, Apul lock, all-face extra choice/release. Final initial and resolution hand condition (actual AllYes trigger), enemy chooses whole stacked shield→grave noST then ordinary WB. Failed initial expectations omitted normal broken-shield hand additions and used weaker-than-final opponent; corrected fixtures all passed. Native g1286TriggerCondition added for declaration-time intervening condition; full metadata and conditional tests passed."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11722,
+        "addedNames": 246,
+        "remaining": 127,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2660,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 367,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2659,
-    "nextPhase": 2660,
+    "lastVerifiedPhase": 2660,
+    "nextPhase": 2661,
     "workInProgress": null,
     "nextCandidates": [
-      "dm25ex4-PR3",
       "dm25ex4-PR2",
       "dm25ex4-PR5"
     ],
@@ -879833,12 +880583,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2659,
-      "baseline": "9e608979870170dc9c1260430f39be127a0f867b",
-      "supportedNames": 11721,
-      "artifact": "tools/target10000-registration-checkpoint-2659.json",
-      "checkedAt": "2026-12-05T04:03:55.396Z",
-      "localCommit": "37561b2bbe23bdc596269660768dffceac03d8cf"
+      "phase": 2660,
+      "baseline": "95ae679cddee965b74833c343cf3ca32cf110a84",
+      "supportedNames": 11722,
+      "artifact": "tools/target10000-registration-checkpoint-2660.json",
+      "checkedAt": "2026-12-05T04:16:44.430Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -882957,8 +883706,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11721,
-      "remaining": 128,
+      "currentNames": 11722,
+      "remaining": 127,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -882967,19 +883716,18 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2659,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2659.json",
+      "lastPhase": 2660,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2660.json",
       "nextCandidates": [
-        "dm25ex4-PR3",
         "dm25ex4-PR2",
         "dm25ex4-PR5"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "37561b2bbe23bdc596269660768dffceac03d8cf",
-      "lastVerifiedCommit": "37561b2bbe23bdc596269660768dffceac03d8cf",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11721 plus known pending 124 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11722 plus known pending 123 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -882990,25 +883738,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 245,
-      "knownPendingNames": 124,
+      "addedNames": 246,
+      "knownPendingNames": 123,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11720,
-        "addedNames": 244,
-        "remaining": 129,
+        "currentNames": 11721,
+        "addedNames": 245,
+        "remaining": 128,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2658,
-        "lastVerifiedCodeCommit": "13680b29d401a7e7468ca722b474af6683986c49",
+        "lastVerifiedPhase": 2659,
+        "lastVerifiedCodeCommit": "37561b2bbe23bdc596269660768dffceac03d8cf",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 365,
+          "addedNames": 366,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -915377,7 +916125,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2659,
+      "phase": 2660,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -915915,8 +916663,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11721,
-      "remaining": 128,
+      "currentNames": 11722,
+      "remaining": 127,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -915925,19 +916673,18 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2659,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2659.json",
+      "lastPhase": 2660,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2660.json",
       "nextCandidates": [
-        "dm25ex4-PR3",
         "dm25ex4-PR2",
         "dm25ex4-PR5"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "37561b2bbe23bdc596269660768dffceac03d8cf",
-      "lastVerifiedCommit": "37561b2bbe23bdc596269660768dffceac03d8cf",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11721 plus known pending 124 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11722 plus known pending 123 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -915948,25 +916695,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 366,
-      "knownPendingNames": 124,
+      "addedNames": 367,
+      "knownPendingNames": 123,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11721,
-        "addedNames": 245,
-        "remaining": 128,
+        "currentNames": 11722,
+        "addedNames": 246,
+        "remaining": 127,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2659,
-        "lastVerifiedCodeCommit": "37561b2bbe23bdc596269660768dffceac03d8cf",
+        "lastVerifiedPhase": 2660,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 366,
+          "addedNames": 367,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -916805,17 +917552,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11721,
-      "addedNames": 245,
-      "remaining": 128,
+      "currentNames": 11722,
+      "addedNames": 246,
+      "remaining": 127,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2659,
-      "lastVerifiedCodeCommit": "37561b2bbe23bdc596269660768dffceac03d8cf",
+      "lastVerifiedPhase": 2660,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 366,
+        "addedNames": 367,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -968940,10 +969687,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2659,
+    "phase": 2660,
     "threshold": 11849,
-    "supportedNames": 11721,
-    "pendingNames": 124,
+    "supportedNames": 11722,
+    "pendingNames": 123,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -968952,7 +969699,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2659.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2660.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

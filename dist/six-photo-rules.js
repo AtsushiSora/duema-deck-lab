@@ -16661,7 +16661,7 @@ const grave=s.players[p].grave.flatMap(x=>{
     queue(s,p,source,[{op:'IfOwn',filter:{g334ZoneCount:{zone:'shields',max:2}},defs:[{op:'Put',origin:'grave',target:discarded.uid,g2002Serial:discarded.zoneSerial||0}]}]);
   }
   const n=discardCount1235(s,p);
-  (s.g1235Discards??=[null,null])[p]={turn:s.turn,n:n+1};
+  (s.g1235Discards??=[null,null])[p]={turn:s.turn,n:n+1};if(discarded)stages2658.discard(s,p,n+1);
   for(const x of creatures(s,p)){const defs=!x.sealed&&effective(x,s).g1500SelfDiscard;if(defs)queue(s,p,x,defs);}
   for(const x of creatures(s,1-p)){const defs=!x.sealed&&effective(x,s).g472OpponentDiscard;if(defs)queue(s,1-p,x,defs);}},
  psychicSeen2498(s,p,entry){
@@ -17156,7 +17156,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
  },
  recordGRSummon2074(s,p,c){recordSummon463(s,p,c);},
- alchemistSummoned1670(s,p){alchemistUse1670(s,p);for(const owner of[s.active,1-s.active])for(const x of creatures(s,owner))if(!x.sealed&&!x.faceDown&&effective(x,s).g2373SummonDraw)queue(s,owner,x,[{op:'Draw',n:1,optional:true}]);},
+ alchemistSummoned1670(s,p,x){stages2658.execution(s,p,card(x));alchemistUse1670(s,p);for(const owner of[s.active,1-s.active])for(const x of creatures(s,owner))if(!x.sealed&&!x.faceDown&&effective(x,s).g2373SummonDraw)queue(s,owner,x,[{op:'Draw',n:1,optional:true}]);},
  played(s,p,c,x,origin,permit){
   manaCastle2596.played(s,p,c,x,origin,permit);
   held2578.played(s,p,c,x);
@@ -17387,6 +17387,7 @@ const grave=s.players[p].grave.flatMap(x=>{
     queue(s,1-p,x,[{op:'SelfDestroy'}]);
  },
  execution1088(s,p,executed){
+  if(executed?.type==='spell')stages2658.execution(s,p,executed);
   if(executed)for(const x of creatures(s,1-p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2655Miroku)queue(s,1-p,x,[{op:'Execute',origin:'hand',g2655Types:cardTypes2655(executed),optional:true}]);
   if(executed&&executed.type!=='creature'&&cost(executed)>=5)for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2372MilAwaken)queue(s,p,x,[{op:'Awaken1095',g1102DirectAwaken:true}]);
   if(executed&&executed.type!=='creature')for(const owner of[s.active,1-s.active])for(const x of creatures(s,owner))
