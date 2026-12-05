@@ -414,6 +414,7 @@ export function createSixPhotoRules(api){
  function sympathyAmount500(s,p,c){
   const r=c.g211Sympathy;
   if(!r)return 0;
+  if(r.zone==='grave'&&r.g2688DistinctCosts)return new Set(s.players[p].grave.filter(x=>!x.faceDown&&!(c.summonOrigin==='grave'&&x.uid===c.executionUid)).flatMap(x=>faces(api.zoneCard(s,p,x,'grave')).filter(c=>c.type==='creature').map(cost))).size*r.amount;
   if(r.zone==='grave')return s.players[p].grave.filter(x=>matches(s,p,x,r.filter)).length*r.amount;
   if(r.zone==='seals')return (s.players[p].seals||[]).length*r.amount;
   if(r.zone==='shields')return s.players[p].shields.flatMap(api.shieldCards).filter(x=>x.faceUp).length*r.amount;
@@ -6327,6 +6328,24 @@ export function createSixPhotoRules(api){
   if(refs.length)api.discardSelected(s,t.p,refs.map(x=>x.uid),t.source,t.p,null,{...t,op:'g34_Execute',origin:'grave',spellOnly:true,g1616Refs:refs,g2017Rose:true,g1244NoEmptyOffer:true});break;
  }
  case'g34_BadsFinish2016':{const x=remove(own.g34Holding||[],t.uid);if(x)api.resumeBads2016(s,t.p,x,t.c,t.execution);break;}
+ case'g34_GoldShield2688':{
+  const owner=1-t.p,shields=s.players[owner].shields,selected=t.selected||[],rows=shields.filter(x=>!api.shieldCards(x).some(y=>y.g37ShieldHeld));
+  if(selected.length<Math.min(2,rows.length)){
+   choice(s,t,'墓地に置く自分のシールドを2つ選ぶ（'+selected.length+'/2）',rows.filter(x=>!selected.some(r=>r.group===api.shieldGroup(x))).map(x=>opt('シールド '+(shields.indexOf(x)+1),{group:api.shieldGroup(x),refs:api.shieldCards(x).map(y=>({uid:y.uid,serial:y.zoneSerial||0}))},5)),owner);break;
+  }
+  const chosen=selected.flatMap(r=>{const x=rows.find(x=>api.shieldGroup(x)===r.group&&api.shieldCards(x).some(y=>r.refs.some(v=>v.uid===y.uid&&v.serial===(y.zoneSerial||0))));return x?[x]:[];});
+  if(!chosen.length)break;
+  const id=s.g2015ShieldEventSerial=(s.g2015ShieldEventSerial||0)+1,groups=chosen.map(x=>({done:false,arrived2392:[],refs:api.shieldCards(x).map(y=>({uid:y.uid,serial:(y.zoneSerial||0)+1}))}));
+  (s.g2015ShieldGraveEvents??=[]).push({id,groups});
+  const follow={...t,op:'g34_GoldShieldArrived2688',owner,event:id};api.moveShields(s,owner,chosen.map(x=>x.uid),'grave',{toOwnerGrave:true});if(!api.deferShieldMove1352(s,follow))put(s,follow);break;
+ }
+ case'g34_GoldShieldArrived2688':{
+  const event=s.g2015ShieldGraveEvents?.find(e=>e.id===t.event),arrivals=event?.groups.flatMap(g=>g.refs.filter(r=>g.arrived2392.includes(r.uid)))||[];
+  s.g2015ShieldGraveEvents=(s.g2015ShieldGraveEvents||[]).filter(e=>e.id!==t.event);if(!s.g2015ShieldGraveEvents.length)delete s.g2015ShieldGraveEvents;
+  const owner=t.owner,own=s.players[owner],refs=[];
+  if(api.canMoveZone(s,owner,'grave'))for(const r of arrivals){const x=own.grave.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial);if(!x||card(x).type!=='creature')continue;refs.push({p:owner,...r});remove(own.grave,x.uid);x.g5Origin='grave';(own.g34Holding??=[]).push(x);}
+  if(refs.length){beginElementEntryBatch(s,'g34DeployBatch');put(s,{...t,op:'g34_NightmareOrder1651',refs,remaining:refs,order:[owner],index:0});}break;
+ }
  case'g34_Zexy2015':{
   const selected=t.selected||[],rows=own.shields.filter(x=>!api.shieldCards(x).some(y=>y.g37ShieldHeld));
   if(!t.done&&rows.length>selected.length){choice(s,t,'墓地に置く自分のシールドを好きな数選ぶ（'+selected.length+'つ選択済み）',[
@@ -15198,6 +15217,7 @@ export function createSixPhotoRules(api){
   const x=v&&own.mana.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial);
   if(x&&api.canMoveZone(s,t.p,'mana')){zoneMove(s,t.p,'mana',x.uid,'grave',t);start(s,t,[{op:'Raid767',race:t.race,races:t.races,max:t.max}]);}break;
  }
+ case'g34_GoldShield2688':if(v&&!((t.selected||[]).some(r=>r.group===v.group)))put(s,{...t,selected:[...(t.selected||[]),v]});break;
  case'g34_DoubleRaidPick':raid764.doubleChosen(s,t,v);break;
  case'g34_DoubleRaidUse':raid764.doubleUseChosen(s,t,v);break;
  case'g34_RaidPick':return raid764.chosen(s,t,v);

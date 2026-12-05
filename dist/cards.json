@@ -399868,15 +399868,61 @@
       ],
       "supportBatch": "phase-2687",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-S002",
+      "name": "深淵天使 ゴルド=ゴルドラン",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 11,
+      "power": 11000,
+      "race": "メカ・エンジェル・コマンド/ブランシュアビス",
+      "text": "このクリーチャーの召喚コストを、自分の墓地にあるコストが異なるクリーチャー１体につき２少なくする。ただしコストは０以下にはならない。\nW・ブレイカー\nこのクリーチャーが出た時、相手は自身のシールドを２つ選ぶ。それらを墓地に置き、そうして墓地に置いたクリーチャーをすべて出す。\n自分のターンの終わりに、自分の山札の上から２枚をシールド化してもよい。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "breaker": 2,
+      "g211Sympathy": {
+        "zone": "grave",
+        "filter": {
+          "creature": true
+        },
+        "amount": 2,
+        "minimum": 1,
+        "g2688DistinctCosts": true
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GoldShield2688"
+        }
+      ],
+      "g174End": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "ShieldTop",
+              "n": 2,
+              "g779Simultaneous": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2688",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2687,
-    "checkedAt": "2026-12-05T15:19:10.350Z",
-    "baseCount": 11754,
-    "newEffectCards": 3,
+    "phase": 2688,
+    "checkedAt": "2026-12-05T15:33:46.430Z",
+    "baseCount": 11757,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11757,
+    "totalCount": 11758,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
@@ -443239,6 +443285,20 @@
           "https://dm.takaratomy.co.jp/rule/qa_old/37972/",
           "https://dm.takaratomy.co.jp/rule/qa/31813/",
           "https://dm.takaratomy.co.jp/rule/qa/31812/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2687,
+        "checkedAt": "2026-12-05T15:19:10.350Z",
+        "baseCount": 11754,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11757,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

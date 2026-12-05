@@ -208343,5 +208343,54 @@
         }
       ]
     }
+  },
+  "dm26rp4-S002": {
+    "phase": 2688,
+    "faces": [
+      {
+        "name": "深淵天使 ゴルド=ゴルドラン",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 11,
+        "costText": "11",
+        "abilityText": "このクリーチャーの召喚コストを、自分の墓地にあるコストが異なるクリーチャー１体につき２少なくする。ただしコストは０以下にはならない。\nW・ブレイカー\nこのクリーチャーが出た時、相手は自身のシールドを２つ選ぶ。それらを墓地に置き、そうして墓地に置いたクリーチャーをすべて出す。\n自分のターンの終わりに、自分の山札の上から２枚をシールド化してもよい。",
+        "race": "メカ・エンジェル・コマンド/ブランシュアビス",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g211Sympathy": {
+        "zone": "grave",
+        "filter": {
+          "creature": true
+        },
+        "amount": 2,
+        "minimum": 1,
+        "g2688DistinctCosts": true
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GoldShield2688"
+        }
+      ],
+      "g174End": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "ShieldTop",
+              "n": 2,
+              "g779Simultaneous": true
+            }
+          ]
+        }
+      ]
+    }
   }
 }
