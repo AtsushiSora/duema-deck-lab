@@ -10,6 +10,13 @@ export function createChampionContinuationRules(api){
  const live=(s,p,ids)=>creatures(s,p).find(x=>api.layers(x).some(y=>ids.some(r=>r.uid===y.uid&&r.incarnation===(y.incarnation||0))));
  function shieldPick(s,t){const rows=s.players[t.p].shields.filter(x=>!t.selected.includes(x.uid));if(t.selected.length>=t.n||!rows.length){for(const uid of t.selected)api.moveShield(s,t.p,uid,'hand',{noST:true});return;}choice(s,t,t.optional?'手札に加えるシールドを好きな数選ぶ（S・トリガー不可）':'手札に加えるシールドを1つ選ぶ（S・トリガー不可）',[...rows.map(x=>opt('シールド'+(s.players[t.p].shields.indexOf(x)+1),x.uid,t.selected.length===0?8:-8)),...(t.optional?[opt('ここまでで確定',null,0)]:[])]);}
  function run(s,t){if(!t.op.startsWith('g40_'))return false;const own=s.players[t.p];switch(t.op){
+ case'g40_RushPay2651':{
+  const origin=t.args[5],x=own[origin]?.find(x=>x.uid===t.args[0]&&(x.zoneSerial||0)===t.serial);if(!x)break;
+  const prior=t.args[4],normal={...t.c,...(typeof prior==='object'?prior:prior!==null?{cost:prior}:{}),g2651Handled:true,printedCost:t.c.cost},reduced={...normal,g40Reduction:(normal.g40Reduction||0)+3+(summons(s,t.p)?3:0)},options=[];
+  if(api.canPay(s,t.p,normal))options.push(opt('通常のコストで召喚する（'+api.summonCost(s,t.p,normal)+'マナ）','normal',0));
+  if(api.canPay(s,t.p,reduced))options.push(opt('軽減して召喚する（'+api.summonCost(s,t.p,reduced)+'マナ・このターンの攻撃後に破壊）','rush',5));
+  if(options.length)choice(s,{...t,reduction:reduced.g40Reduction},'召喚コストを少なくしますか？',options);break;
+ }
  case'g40_ShieldOne':queue(s,t,'ShieldPick',{selected:[],n:1,optional:false});break;
  case'g40_Drain':queue(s,t,'ShieldPick',{selected:[],n:own.shields.length,optional:true});break;
  case'g40_ShieldPick':shieldPick(s,t);break;
@@ -23,6 +30,7 @@ export function createChampionContinuationRules(api){
  case'g40_SonkunTarget':{const rows=s.players[1-t.p].battle.filter(x=>t.mode===0?api.isCreature(s,x)&&effective(x,s).blocker:t.mode===1?api.isCreature(s,x)&&cost(effective(x,s))<=3:effective(x,s).type==='seed'&&cost(effective(x,s))<=3);choice(s,t,'破壊する相手のカードを選ぶ',targetOptions(s,t.p,rows));break;}
  case'g40_Break':choice(s,t,'ブレイクする相手のシールドを選ぶ',s.players[1-t.p].shields.map((x,i)=>opt('シールド'+(i+1),x.uid,0)));break;
  case'g40_UntapTeam':for(const x of creatures(s,t.p)){api.untap(s,t.p,x);x.gospelSpeed=s.turn;}break;
+ case'g40_RushAttack2651':if(s.attackLifecycle)(s.attackLifecycle.g2651RushDeaths??=[]).push({ids:t.refs,source:t.source});break;
  case'g40_RecklessDeath':{const x=live(s,t.p,t.ids);if(x)move(s,[{player:t.p,uid:x.uid,to:'grave',destroy:true}]);break;}
  case'g40_BadDebt':choice(s,t,(card(t.source).g1432Sin?'無月の大罪':'マスターB・A・D')+'：自分のクリーチャーを1体破壊する',creatures(s,t.p).map(x=>opt(card(x).name,x.uid,-cost(card(x)),x.cardId)));break;
  case'g40_Fiona':choice(s,t,'マナから出すフィールドを選ぶ？',[...own.mana.filter(x=>card(x).type==='field'&&api.canEnter(s,t.p,card(x),{origin:'mana',execution:false})).map(x=>opt(card(x).name,x.uid,40+cost(card(x)),x.cardId)),skip()]);break;
@@ -35,6 +43,10 @@ export function createChampionContinuationRules(api){
  default:throw Error('未実装の優勝デッキ継続効果：'+t.op);
  }return true;}
  function chosen(s,t,v){if(!t.op.startsWith('g40_'))return false;const own=s.players[t.p];switch(t.op){
+ case'g40_RushPay2651':{
+  const x=own[t.args[5]]?.find(x=>x.uid===t.args[0]&&(x.zoneSerial||0)===t.serial);if(!x)return true;
+  const args=[...t.args],old=args[4];args[4]={...(typeof old==='object'?old:old!==null?{cost:old}:{}),g2651Handled:true,...(v==='rush'?{g40Reduction:t.reduction,g2651Applied:true}:{})};api.cast(s,t.p,...args);break;
+ }
  case'g40_ShieldPick':if(v)queue(s,t,'ShieldPick',{selected:[...t.selected,v]});else for(const uid of t.selected)api.moveShield(s,t.p,uid,'hand',{noST:true});break;
  case'g40_Dachi':if(v)(s.g40Dachi??=[]).push({p:t.p,turn:s.turn,n:v});break;
  case'g40_Sonkun':queue(s,t,v===3?'Break':'SonkunTarget',{mode:v});break;
@@ -51,7 +63,13 @@ export function createChampionContinuationRules(api){
  case'g40_LastBurst':if(v)api.castBattleSpell(s,t.p,t.uid,0,t.source,'ラスト・バースト');break;
  default:throw Error('未実装の優勝デッキ継続選択：'+t.op);
  }return true;}
- return {run:(s,t)=>t.op==='g40_Done'||run(s,t),chosen,
+ return {
+ rushReduction2651(s,p,c){if(!c.g2651Rush)return 0;const x=s.players[p][c.summonOrigin||'hand']?.find(x=>c.executionUid?x.uid===c.executionUid:x.cardId===c.id);return x&&api.ignored(s,x)?0:3+(summons(s,p)?3:0);},
+ beginRush2651(s,p,c,args){
+  if(!c.g2651Rush||args[1]||args[4]?.g2651Handled||args[4]?.fixedPayment||creatures(s,1-p).some(x=>effective(x,s).noCostReduction))return false;
+  const x=s.players[p][args[5]]?.find(x=>x.uid===args[0]);if(!x||api.ignored(s,x))return false;
+  put(s,task('g40_RushPay2651',p,c.id,{c,args,serial:x.zoneSerial||0}));return true;
+ },run:(s,t)=>t.op==='g40_Done'||run(s,t),chosen,
  effect(s,p,c,uid,entry){if(!c.g40Effect)return false;put(s,task('g40_'+c.g40Effect,p,c.id,{uid,incarnation:entry?.incarnation||0}));return true;},
  discount(s,p,c){return c.type==='creature'&&beat(c)?creatures(s,p).filter(x=>effective(x,s).g40Chuchu).length+(s.g40Dachi||[]).filter(x=>x.p===p&&x.turn===s.turn).reduce((n,x)=>n+x.n,0):0;},
  summoned(s,p,x){const c=card(x);(s.g40Summons??=[]).push({p,turn:s.turn,fire:fire(c)});if(beat(c))s.g40Dachi=(s.g40Dachi||[]).filter(x=>x.p!==p||x.turn!==s.turn);},
@@ -67,9 +85,9 @@ export function createChampionContinuationRules(api){
   return !(spell?.type==='spell'&&cost(spell)<=max);
  },
  attack(s,p,x){const c=effective(x,s);if(c.g40Kotatsu)x.skipUntap=true;if(api.selfStopped(s,p))return;if(c.g40Kumitate){on(s,p,x,'Kumitate');if(s.players[p].battle.filter(y=>['creature','seed'].includes(effective(y,s).type)&&fire(effective(y,s))).length>=3)api.enqueue(s,p,{uid:x.uid,source:x.cardId,effect:'extended',task:task('draw',p,x.cardId,{n:1})});}if(c.g40Sonkun)on(s,p,x,'Sonkun');},
- attackStart(s,p,x){if(x.g40Reckless?.turn===s.turn&&s.attackLifecycle)s.attackLifecycle.g40Reckless={ids:api.layers(x).map(x=>({uid:x.uid,incarnation:x.incarnation||0})),n:x.g40Reckless.n,source:x.cardId};},
- attackEnd(s,a){if(a.g40Reckless)for(let i=0;i<a.g40Reckless.n;i++)api.enqueue(s,a.player,{source:a.g40Reckless.source,effect:'extended',task:task('g40_RecklessDeath',a.player,a.g40Reckless.source,{ids:a.g40Reckless.ids})});},
- inherit(s,a,b){if(a.g40Reckless)b.g40Reckless=structuredClone(a.g40Reckless);},
+ attackStart(s,p,x){if(x.g2651RushDebt?.turn===s.turn&&s.attackLifecycle)for(const grant of x.g2651RushDebt.grants)api.enqueue(s,p,{source:x.g2651RushDebt.source,effect:'extended',task:task('g40_RushAttack2651',p,x.g2651RushDebt.source,{grant,refs:api.layers(x).map(x=>({uid:x.uid,incarnation:x.incarnation||0}))})});if(x.g40Reckless?.turn===s.turn&&s.attackLifecycle)s.attackLifecycle.g40Reckless={ids:api.layers(x).map(x=>({uid:x.uid,incarnation:x.incarnation||0})),n:x.g40Reckless.n,source:x.cardId};},
+ attackEnd(s,a){for(const r of a.g2651RushDeaths||[])api.enqueue(s,a.player,{source:r.source,effect:'extended',task:task('g40_RecklessDeath',a.player,r.source,{ids:r.ids})});if(a.g40Reckless)for(let i=0;i<a.g40Reckless.n;i++)api.enqueue(s,a.player,{source:a.g40Reckless.source,effect:'extended',task:task('g40_RecklessDeath',a.player,a.g40Reckless.source,{ids:a.g40Reckless.ids})});},
+ inherit(s,a,b){if(a.g2651RushDebt?.turn===s.turn)b.g2651RushDebt={turn:s.turn,source:a.g2651RushDebt.source,grants:[...new Set([...(b.g2651RushDebt?.turn===s.turn?b.g2651RushDebt.grants:[]),...a.g2651RushDebt.grants])]};if(a.g40Reckless)b.g40Reckless=structuredClone(a.g40Reckless);},
  snapshot(s,rows){return {dormantTamaseeds:rows.filter(r=>{
   const x=s.players[r.player].battle.find(y=>y.uid===r.uid);
   return x&&(card(x).seedCreature||card(x).natureAce4)&&!api.isCreature(s,x);
