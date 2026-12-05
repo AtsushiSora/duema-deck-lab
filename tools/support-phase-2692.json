@@ -1,0 +1,118 @@
+{
+  "phase": 2692,
+  "baseline": "ae38467cfa342ef7bd461b9296a2cb4804e9c00d",
+  "checkedAt": "2026-12-05T22:51:31.093Z",
+  "baseCount": 11761,
+  "target": 11849,
+  "description": "神青輝P・サファイア：置換による全ブレイク対象の公開、S・トリガー所持カードを先に手札へ、残りを墓地へ。",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/rulechange_info/"
+  ],
+  "cards": [
+    {
+      "id": "dmx15-v01",
+      "name": "神青輝 P・サファイア",
+      "canonicalId": "dmx15-v01",
+      "printId": "dmx15-v01",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx15-v01",
+      "faces": [
+        {
+          "name": "神青輝 P・サファイア",
+          "typeText": "クリーチャー",
+          "civilizationText": "ゼロ",
+          "civilizations": [
+            "無色"
+          ],
+          "cost": 9,
+          "costText": "9",
+          "abilityText": "スピードアタッカー（このクリーチャーは召喚酔いしない）\nパワーアタッカー+3000\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）\nこのクリーチャーが相手のシールドをブレイクする時、相手はそのシールドを手札に加えるかわりに見せる。相手はその中から、「S・トリガー」を持つカードをすべて自身の手札に加え、その後、残りを墓地に置く。（相手はその「S・トリガー」を使ってもよい）",
+          "race": "オラクリオン",
+          "powerText": "9000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "attackBonus": 3000,
+        "breaker": 3,
+        "g2692Sapphire": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx15-v01.jpg",
+      "imageSha256": "ff87cc9a03aafc365d7240e604379f10699807e5c97f4049713dfd6b5a9b50af",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmx15-v01-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "39d67e742a3baee89511e442e0c307445f68450d9b41598334cf53c039bab34f",
+        "allSearchIds": [
+          "dmx15-v01"
+        ],
+        "allExactPrints": [
+          "dmx15-v01"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-05T22:51:31.093Z",
+        "sha256": "259bc2e20f5a4d73961d7b75b023919275da129980435a0389d905555f3439fa",
+        "facesMatched": true,
+        "imageSha256": "ff87cc9a03aafc365d7240e604379f10699807e5c97f4049713dfd6b5a9b50af"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/rulechange_info/",
+      "sha256": "2d2e39bdffae04bf6dfdbabfd6a365accf030dd254eada5346c7fff795eaef11",
+      "checkedAt": "2026-12-05T23:00:53.622Z",
+      "reproduced": true,
+      "tests": "tests/standard2692-effects.test.mjs",
+      "ruling": "Relevant general rule revision: choose the entire multiple-break group first; ordinary simultaneous shield movement precedes declaration and use of S-Triggers. Snapshot trigger presence before movements; no partial trigger resolution can change the already-selected group. P-Sapphire itself replaces the move as printed, so its retained S-Trigger windows wait until its full hand-then-grave instruction is complete.",
+      "scope": "General simultaneous break/declaration ordering, not an individual P-Sapphire FAQ."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmr09-025",
+      "reason": "公式画像の「山札から」と公式HTMLの「山札の上から」の差、検索移動を含む誘発範囲の公式裁定未確認。"
+    },
+    {
+      "id": "dm24rp4-026",
+      "reason": "実墓地到達数で変わる追加破壊コストと支払い順の未実装。"
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm25ex1-016",
+      "dmex08-005",
+      "dm23bd7-009"
+    ],
+    "rulingScope": "Official full text/image/base/reprint absence/restrictions; actual shield-zone ST presence snapshot separate from legal trigger execution, whole-group reveal with exact UID/owner, hand-before-grave and all moves before declaration, replacement non-chaining and active-player priority/competing routes, native ST/SB/GS windows, blocker/ignored/source copy and physical state/AES/account. No full npm test or old long groups. Active defending Alcadia/Shield Saver/LastAvatar and compound burn choice; transient no-chain markers are cleared before a later independent move. Actual new permanent Memotta-to-Sapphire copy also tested. Related baseline273 cases plus scoped priority supplement; no unchanged long group repeated.",
+    "focusedRun": "focused-2692-verified",
+    "relatedRun": "related-2692",
+    "additionalRuns": [
+      "focused-2692-coupled",
+      "related-2692-priority"
+    ],
+    "relatedEvidenceRuns": [
+      "related-2692",
+      "related-2692-priority"
+    ]
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-05T22:51:31.093Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmx15-v01": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

@@ -15020,6 +15020,7 @@ export function createSixPhotoRules(api){
   }
   break;
  }
+ case'g34_Sapphire2692':api.finishSapphire2692(s,t.defender,t.uids,t.context,!!v);break;
  case'g34_CrimsonPeek1705':
   api.resumeCrimson1705(s,t.defender,t.uids,t.context);
   break;
