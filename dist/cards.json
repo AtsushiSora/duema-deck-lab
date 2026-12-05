@@ -399749,20 +399749,136 @@
       ],
       "supportBatch": "phase-2686",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-061",
+      "name": "ヒョウタン=ヒョウザン",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 2000,
+      "race": "アビスロイヤル",
+      "text": "G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにして、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nこのクリーチャーが出た時、自分の山札の上から３枚を表向きにする。その中からアビス・カードをすべて墓地に置き、残りを好きな順序で山札の下に置く。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "gStrike": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "public": true,
+          "g1826PublicReveal": true,
+          "rest": "bottom",
+          "stages": [
+            {
+              "n": "all",
+              "to": "grave",
+              "optional": false,
+              "filter": {
+                "race": "アビス"
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2687",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-006",
+      "name": "邪精 チョウチン=アカネ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7000,
+      "race": "ジャイアント・スノーフェアリー/ヴェールアビス",
+      "text": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nW・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から２枚をタップしてマナゾーンに置く。\nこのクリーチャーが攻撃する時、カードを１枚、自分のマナゾーンから墓地に置いてもよい。そうしたら、ジャイアント・アビス・メクレイド８する。（自分の山札の上から３枚を見る。その中から、指定の種族で指定のコスト以下のカードを１枚、コストを支払わずに実行してもよい。残りを好きな順序で山札の下に置く）",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "machFighter": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Ramp",
+          "n": 2,
+          "tapped": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "ManaRaid2687",
+          "race": "ジャイアント・アビス",
+          "races": [
+            "ジャイアント",
+            "アビス"
+          ],
+          "max": 8
+        }
+      ],
+      "supportBatch": "phase-2687",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-S005",
+      "name": "深淵竜爵 ボルカーボルシャック",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 6000,
+      "race": "アーマード・ドラゴン/ルージュアビス",
+      "text": "スピードアタッカー\nパワード・ブレイカー\nこのクリーチャーのパワーを、自分の墓地にあるクリーチャー１体につき+1000する。\nこのクリーチャーが攻撃する時、アーマード・アビス・W・メクレイド８してもよい。（自分の山札の上から６枚を見る。その中から、指定の種族で指定のコスト以下のカードを２枚まで、コストを支払わずに実行してもよい。残りを好きな順序で山札の下に置く）",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "speedAttacker": true,
+      "poweredBreaker": true,
+      "g207CountPower": {
+        "zone": "grave",
+        "filter": {
+          "creature": true
+        },
+        "amount": 1000
+      },
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "DoubleRaid1206",
+              "race": "アーマード・アビス",
+              "races": [
+                "アーマード",
+                "アビス"
+              ],
+              "max": 8
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2687",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2686,
-    "checkedAt": "2026-12-05T15:05:31.195Z",
-    "baseCount": 11753,
-    "newEffectCards": 1,
+    "phase": 2687,
+    "checkedAt": "2026-12-05T15:19:10.350Z",
+    "baseCount": 11754,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11754,
+    "totalCount": 11757,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37972/",
-      "https://dm.takaratomy.co.jp/rule/qa/31813/",
-      "https://dm.takaratomy.co.jp/rule/qa/31812/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -443106,6 +443222,23 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/40174/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2686,
+        "checkedAt": "2026-12-05T15:05:31.195Z",
+        "baseCount": 11753,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11754,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37972/",
+          "https://dm.takaratomy.co.jp/rule/qa/31813/",
+          "https://dm.takaratomy.co.jp/rule/qa/31812/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

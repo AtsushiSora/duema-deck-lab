@@ -10237,6 +10237,10 @@ export function createSixPhotoRules(api){
   if(ids.length)put(s,{...t,op:'g34_RaidPick',ids,race:t.race??'マジック',max:t.max??8,privateLook:true});
   break;
  }
+ case'g34_ManaRaid2687':{
+  const rows=api.canMoveZone(s,t.p,'mana')?own.mana:[];
+  if(rows.length)choice(s,t,'マナのカードを1枚墓地に置いてメクレイドする？',[...rows.map(x=>opt(x.faceDown?'裏向きのマナ':card(x).name,{uid:x.uid,serial:x.zoneSerial||0},5,x.faceDown?undefined:x.cardId)),skip()]);break;
+ }
  case'g34_DoubleRaid1206':{
   const ids=look(s,{...t,n:6});
   if(ids.length)put(s,{...t,op:'g34_DoubleRaidPick',ids,selected:[],...deckPeek841(own,ids)});
@@ -15190,6 +15194,10 @@ export function createSixPhotoRules(api){
    put(s,{...t,op:'g34_Raid767',race:'マジック',max:5});
   }
   break;
+ case'g34_ManaRaid2687':{
+  const x=v&&own.mana.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial);
+  if(x&&api.canMoveZone(s,t.p,'mana')){zoneMove(s,t.p,'mana',x.uid,'grave',t);start(s,t,[{op:'Raid767',race:t.race,races:t.races,max:t.max}]);}break;
+ }
  case'g34_DoubleRaidPick':raid764.doubleChosen(s,t,v);break;
  case'g34_DoubleRaidUse':raid764.doubleUseChosen(s,t,v);break;
  case'g34_RaidPick':return raid764.chosen(s,t,v);

@@ -1,8 +1,10 @@
+import{verifiedOfficialPreviewFaces}from'./official-product-preview-evidence.mjs';
 // Fill absent printed fields only with explicit, hash-verified official image evidence.
 import assert from'node:assert/strict';
 import{createHash}from'node:crypto';
 import{parseDetail}from'./detail-parser.mjs';
 export async function verifiedOfficialFaces(html,row,fetchImage=async source=>{const r=await fetch(source,{signal:AbortSignal.timeout(30000)});assert.ok(r.ok&&r.headers.get('content-type')?.startsWith('image/'));return Buffer.from(await r.arrayBuffer());}){
+ if(row.officialProductPreview)return verifiedOfficialPreviewFaces(html,row,fetchImage);
  const faces=parseDetail(html,row).faces,evidence=row.faceImageEvidence,combined=row.kingCellCombinedEvidence;
  // This promo's HTML lists Water, but its official image and all four other
  // printings show Dark/Fire. Keep the exception confined to this exact mismatch.
