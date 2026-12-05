@@ -1,3 +1,4 @@
+import {createWarrior2678} from './warrior-destruction2678.js';
 import {createAuraMigration2677} from './aura-migration2677.js';
 import {createPsychicQuad2676} from './psychic-quad2676.js';
 import {createWorldWeapons2675} from './world-weapons2675.js';
@@ -78,6 +79,7 @@ export function createSixPhotoRules(api){
  const held2578=createHeldExecution2578(api,{look:(...a)=>look(...a),release:(...a)=>release(...a),start:(...a)=>start(...a)});
  const manaTap2292=createManaTapCosts2292(api);
  const judgeEntry2301=createJudgeEntryReplacements2301(api);
+ const warrior2678=createWarrior2678(api);
  const migration2677=createAuraMigration2677(api);
  const destroyCosts2533=createDestroyCosts2533(api);
  const graveShuffle2304=createGraveShuffleCosts2304(api);
@@ -18530,6 +18532,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    !api.handAbilityIgnored(s,x)).map(x=>({uid:x.uid,serial:x.zoneSerial||0})));
   const snapshot={
   g2677Migrations:migration2677.snapshot(s),
+  g2678Warriors:warrior2678.snapshot(s),
   ...(g2621HandDeath.some(x=>x.length)?{g2621HandDeath}:{}),
   ...(g2485HandDeath.some(x=>x.length)?{g2485HandDeath}:{}),
   g2474ManaWatch:s.players.map((own,p)=>creatures(s,p).filter(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2474ManaReturn).map(x=>({uid:x.uid,incarnation:x.incarnation||0,cardId:x.cardId}))),
@@ -18596,6 +18599,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   return snapshot;
  },
  leaving(s,p,x,snapshot,to,destroy){
+  warrior2678.left(s,p,x,snapshot,to,destroy);
   migration2677.left(s,p,x,snapshot?.g2677Migrations,to);
   under2586.leaving(s,x);
   destroyCosts2533.death(s,x,to,destroy);

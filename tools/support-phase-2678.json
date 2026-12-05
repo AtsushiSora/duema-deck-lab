@@ -1,0 +1,192 @@
+{
+  "phase": 2678,
+  "baseline": "55974b90e8b0ce3b48e080f24321c1fe736b98d4",
+  "checkedAt": "2026-12-05T09:57:35.374Z",
+  "baseCount": 11743,
+  "target": 11849,
+  "description": "Complete Awakened Yamato Dragon with attack-only Samurai grave power and destruction causality of own Musha card effects.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/42056/"
+  ],
+  "cards": [
+    {
+      "id": "dm23ex1-020",
+      "name": "ボルシャック・大和・ドラゴン「開眼」",
+      "canonicalId": "dm23ex1-020",
+      "printId": "dm23ex1-020",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23ex1-020",
+      "faces": [
+        {
+          "name": "ボルシャック・大和・ドラゴン「開眼」",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "スピードアタッカー\nパワード・ブレイカー\n攻撃中、このクリーチャーのパワーを、自分の墓地にあるサムライ１枚につき+1000する。\n自分の、名前に《武者》とあるカードの効果によって相手のクリーチャーが破壊された時、相手のパワー12000以下のクリーチャーを１体選び、破壊する。",
+          "race": "アーマード・ドラゴン/アーマード・サムライ",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "poweredBreaker": true,
+        "g2678Yamato": true,
+        "g207CountPower": {
+          "zone": "grave",
+          "filter": {
+            "g228Face": {
+              "raceAll": [
+                "サムライ"
+              ]
+            }
+          },
+          "amount": 1000,
+          "attackOnly": true
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23ex1-020.jpg",
+      "imageSha256": "5250baed6dee961215f5701569d7310306368e9388a3c1349326af02060c8df7",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23ex1-020-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "2b0d809ec5f950bc53d36640493e330242792e5e911b55a197ebb712747c32a6",
+        "allSearchIds": [
+          "dm23ex1-020"
+        ],
+        "allExactPrints": [
+          "dm23ex1-020"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-05T09:57:35.374Z",
+        "sha256": "c60107b7192f1511aa96ad5869a07c5842656cf26c98077f2e286b4fdac3ea9c",
+        "facesMatched": true,
+        "imageSha256": "5250baed6dee961215f5701569d7310306368e9388a3c1349326af02060c8df7"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42056/",
+      "sha256": "2333bd71b0fd69ccd89983435568dffdd24928405df17779140da10859fe383d",
+      "checkedAt": "2026-12-05T09:57:35.374Z",
+      "reproduced": true,
+      "tests": "tests/standard2678-effects.test.mjs",
+      "ruling": "よくある質問 Q自分は《超奇天烈 ギャブル》の「出た時」の能力で、相手の山札から《デーモン・ハンド》を唱えました。自分は相手の《暗刻 クロック＝クロニクル》を破壊できますか? Aはい、破壊できます。《暗刻 クロック＝クロニクル》のテキストにある「相手の呪文」とは、相手が唱えた呪文ではなく、相手が持ち主である呪文を指します。そのため、相手の《暗刻 クロック＝クロニクル》は、相手自身の呪文の効果によって破壊されます。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmrp22-5A",
+      "reason": "Official41450 requires all cross-zone costs chosen first and simultaneous moves;41657 requires reconstructed evolution base revalidation and paid-mana retention when evolution fails. Full5 prints reviewed, no partial registration."
+    },
+    {
+      "id": "dmrp10-m03",
+      "reason": "All3 full images reviewed, destruction-only current errata. Need independent attached Aura destruction replacement across host redirections including Sigma32455 and zero-discount Sin32006. No partial registration."
+    },
+    {
+      "id": "dmex18-051",
+      "reason": "Official40939/40850/40851/40852 confirm paid WonderFull2 separate casts in front-to-back order and no double when free. Need full combined payment and execution frame, not concatenated effects."
+    },
+    {
+      "id": "dmr09-025",
+      "reason": "Official full image and sole print verified; requires exact top-of-library provenance, excluding arbitrary deck search, across native ramp/reveal/restore paths. Do not treat every deck-to-mana event as top ramp."
+    },
+    {
+      "id": "dmrp13-006",
+      "reason": "Official full image and sole print verified. Opposing attack-effect immunity must not remove own restrictions; existing blanket global immunity/attackFreedom is too broad. Need consistent origin-specific checks through attack, player/creature targets, entry locks and delayed effects."
+    },
+    {
+      "id": "dmrp14-040",
+      "reason": "Typed opposing deck-stay protection requires native choice among competing replacements (e.g. Tokoshie versus own mandatory stay), before hidden moves/reveals and with 101.5 nonchaining. An automatic canMoveZone/block shortcut is incomplete; trial runtime diff fully removed, no partial card registered."
+    },
+    {
+      "id": "dm23rp2-025",
+      "reason": "Both original and RP2X full images reviewed; QA43348 requires entire replacement Mechraid execution including spell/seed/creature to be nonchainable by entry replacements. Do not approximate with battle-win trigger."
+    },
+    {
+      "id": "dm23bd7-009",
+      "reason": "Full image and official44378 reviewed. Requires exact spell reused by alternating opponents before physical final destination; recursive virtual-copy shortcut not yet verified."
+    },
+    {
+      "id": "dmx26-007",
+      "reason": "OfficialQA41266 requires simultaneous seal placement on both sides and both players lose when both libraries empty. Current winner is null/0/1; simultaneous dual-loss needs coordinated outcome/UI/server/save design, not sequential seal loops or invented -1 winner. No partial registration."
+    },
+    {
+      "id": "dm25ex1-016",
+      "reason": "Both ShieldEvolutionGV source movement and permitted-origin printed alternative cost require complete native integration. Image and exact sole print reviewed; do not reuse only-hand Mars alternative or count a partial shield-evolution implementation."
+    },
+    {
+      "id": "dmex08-005",
+      "reason": "Official33237/33239 and rulechange31470 require whole shield group evolution excluding fortified castle and pre-leave ST resolution before original leave. Native generic post-leave is insufficient; no partial registration."
+    },
+    {
+      "id": "promoy15-072",
+      "reason": "Official sole promo image reviewed. Actual printed title is 新時代の幕明け, identical to already supported dmx26-004; HTML/catalogue has 開 typo. Research search literal HTML name omitted other same printed-name reprints. Never add as distinct name or claim fresh support; canonical printed-name/alias audit remains for full print family."
+    },
+    {
+      "id": "dmex12-s05",
+      "reason": "Official sole full image reviewed, HTML xB is corrupted D-symbol? Need exact D-ability symbol identification and complete shield-to-grave/deck replacement without chaining. QA45581 GR Aura failure source preserved. Not registered partially."
+    },
+    {
+      "id": "dmbd07-b-001",
+      "reason": "Official sole full image/37972 reviewed: face-up card sympathy includes fortified castles. Need complete face-up single shield-group held execution, cannot ignore castle contribution or chain groups without official timing check."
+    },
+    {
+      "id": "promoy14-037",
+      "reason": "Official sole pair and48111 researched, images not reviewed yet. Need pregame hand inclusion and complete post-release illegal-zone grave correction with independent native release/PIG opponent shield chooser; do not treat as existing battlefield startCard or add partial support."
+    },
+    {
+      "id": "dm22rp2-007",
+      "name": "あるまじきモンジロー",
+      "reason": "Official42472–42475 require kanji AND corresponding ruby; current general name data omits ruby. Literal-only comparison would mis-handle トロン/ドンジャングルS7 and 零/ロマノグリラ; all5 prints reviewed but not registered."
+    },
+    {
+      "id": "dm24rp4-026",
+      "name": "「双斬」の鬼 ウコン大丸＆サコン大丸",
+      "reason": "Multi-zone optional reduction must preserve simultaneous selection/placement, actual grave arrival vs Carol/Shield replacements and native manual mana. Full2 prints reviewed; no partial cost implementation."
+    },
+    {
+      "id": "dm22rp1-024",
+      "name": "２番ウッドのタイガーくん",
+      "reason": "42145 requires battlefield-to-mana stay without leave/entry, and other-origin mandatory replacement must compete with Kiku/Ningyo/Tokoshie without chained replacements. Native deck redirect can currently happen before per-card mana processing; no partial addZone interception."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmr09-025",
+      "dm23ex3-OR2",
+      "dm23bd7-009",
+      "dmex18-051"
+    ],
+    "rulingScope": "Sole original full print/current limit. Native cost4/SA/powered breaker, every own grave Samurai card counts once including non-creature and Twinpact faces, power bonus only while attacking. Capture named card-effect causality before destruction/replacements, exact source identity and queued names across departure, actual creature grave deaths only, own-effect vs enemy source, Spell ownership vs caster42056, same-time deaths, no ordinary battle/state-based death/failed replacement/element-only trigger; related destruction/causality/Samurai/online-save regression.",
+    "focusedRun": "focused-2678-final",
+    "relatedRun": "related-2678-verified",
+    "resolvedAttempts": "Only fixture errors: unsupported Target owner string, wrong dynamic name field, and max cost5 for a cost6 spell. Corrected and all focused cases passed. Related failure was preexisting stale creature-name registry (HEAD missing3 official names); generated a strict superset and reran the failed metadata case.",
+    "additionalRuns": [
+      "related-2678-names-fixed"
+    ]
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-05T09:57:35.374Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm23ex1-020": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

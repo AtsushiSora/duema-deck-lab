@@ -126,7 +126,7 @@ export function createExtendedRules(api){
    const carrierCost=t.g1772CarrierCost??(carrier&&card(t.source)?.type!=='spell'?cost(effective(carrier,s)):undefined);
    const discardContext=discardContexts2423.get(s),passed=discardContext?.source===t.source&&['discard','discardChosen','g34_DesignatedDiscard822'].includes(t.op)?discardContext.g2423LastorPassed:undefined;
    const may2461=api.deckTaskContext2461(s)?.g2461May;
-   return {...t,...(may2461?{g2461May:true,replacement:true}:{}),...(passed===undefined||t.g2423LastorPassed!==undefined?{}:{g2423LastorPassed:passed}),controller:t.controller??api.effectActor(s)??t.causedBy??t.p,
+   return {...t,...(card(t.source)?.type!=='spell'?{g2678SourceNames:t.g2678SourceNames??api.abilityNames2678(s,t.source,t.uid,t.incarnation)}:{}),...(may2461?{g2461May:true,replacement:true}:{}),...(passed===undefined||t.g2423LastorPassed!==undefined?{}:{g2423LastorPassed:passed}),controller:t.controller??api.effectActor(s)??t.causedBy??t.p,
     ...(carrierCost===undefined?{}:{g1772CarrierCost:carrierCost===Infinity?'∞':carrierCost}),
     ...(origin===0||origin===1?{creatureOrigin:origin}:{}),
     ...(elementOrigin1411===undefined?{}:{elementOrigin1411})};
