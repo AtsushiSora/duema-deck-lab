@@ -131,6 +131,7 @@ function decisionHelp(s){
  if(d.type==='endAbilityOrder')return '宣言した能力の中から、先に解決するものを選びます。';
  if(d.type==='gaiaDeclare')return '相手がマナをタップせずにカードを使ったターンの終わりです。手札から使うカードを先に宣言します。';
  if(d.type==='gaiaSummon')return 'コストを支払わずに召喚できます。場に同名カードがあると召喚できません。';
+ if(d.type==='shieldGuard'&&getLegalActions(s).some(a=>a.kind==='flipShield2649'))return '他のシールドを手札に加えて、シールド・ゴーのあるシールドを残せます。手札に加えたカードのS・トリガーを使えます。使わずにブレイクを受けることもできます。';
  if(d.type==='shieldGuard')return shieldSaverSources(s,d.player).length?'シールド・セイバーでは選んだカードを破壊して、シールド1つを残します。'+(shieldGuardSources(s,d.player).length?'下のカードを墓地へ置く方法も選べます。':'使わずにブレイクを受けることもできます。'):'シールド1つにつき、選んだクリーチャーの下のカードすべてを墓地へ置きます。';
  if(d.type==='dddDeclare')return 'この攻撃で使うカードを先に宣言します。マナを支払うのは解決するときです。';
  if(d.type==='dddSummon'){const c=card(d.source),r=c.ddd;if(r.attackDiscount)return '光・火・自然がマナにあれば、攻撃中のコスト分だけ軽減。支払いは無色・最低1です。';if(r.fromMana)return '光・水・自然を含む5マナ。手札・マナから唱え、効果を2回か3回選べます。';const colors=r.civilizations||c.civilizations||String(c.civ).split('/');return colors.join('・')+'の文明を使い、ボタンに表示されたマナを支払います。'+(c.type==='spell'?'呪文を唱えます。':c.neoEvolution?'進化元を選ぶか、進化させずに召喚できます。':'召喚します。');}

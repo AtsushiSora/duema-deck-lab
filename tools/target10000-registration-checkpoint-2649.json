@@ -1,0 +1,2342 @@
+{
+  "phase": 2649,
+  "checkedAt": "2026-12-05T01:19:34.581Z",
+  "baseline": "87473cd0da3c387e4eb42922f4f1883cebf2ea58",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add494",
+  "target": 11849,
+  "before": 11710,
+  "currentNames": 11711,
+  "remainingNames": 138,
+  "added": [
+    {
+      "id": "dmx15-s04",
+      "name": "反転する不完全 ギャラクシー"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2649,
+    "baseline": "87473cd0da3c387e4eb42922f4f1883cebf2ea58",
+    "originalDefinitionsUnchanged": 11710,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11711,
+    "uniqueIds": 11711,
+    "added": 1,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11856,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "verifiedMalformedNameAliasesCorrected": 0,
+    "verifiedPrintNameAliasesCorrected": 0,
+    "canonicalNameCountDelta": 0,
+    "existingImageUrlsUnchanged": 11710,
+    "existingImageReferenceRowsUnchanged": 15908,
+    "officialPrintsReviewed": 1,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2649": {
+      "name": "official-2649",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2649.json",
+        "--resume"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.663,
+      "log": "tmp/duema-target-10000/official-2649.log",
+      "passed": 0,
+      "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+    },
+    "focused-2649-evidence": {
+      "name": "focused-2649-evidence",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/coverage2649.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.09,
+      "log": "tmp/duema-target-10000/focused-2649-evidence.log",
+      "passed": 0,
+      "logSha256": "bbe26d319ba93cf62154e73f0f8443a93db459b83526accf86e5d56838f1d116"
+    },
+    "related-2649-affected": {
+      "name": "related-2649-affected",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=spec",
+        "tests/standard2625-effects.test.mjs",
+        "tests/standard2626-effects.test.mjs",
+        "tests/ai-endgame.test.mjs",
+        "tests/ai-tactics.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 18.761,
+      "log": "tmp/duema-target-10000/related-2649-affected.log",
+      "passed": 164,
+      "logSha256": "35a2e08808fb44f329199a304ab7b8cd665d5d79e074cdd7b165c2c50639aa69"
+    },
+    "check-2649": {
+      "name": "check-2649",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 27.407,
+      "log": "tmp/duema-target-10000/check-2649.log",
+      "passed": 0,
+      "logSha256": "3050ffdb36e789f6f06278226781dd1c91c3da73a931018194198379c1ded337"
+    },
+    "audit-2649": {
+      "name": "audit-2649",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.005,
+      "log": "tmp/duema-target-10000/audit-2649.log",
+      "passed": 0,
+      "logSha256": "2a8980fb19e372c5efbbe88e4f7edc7c65df7d26012a4a6a3424ee88782f88e5"
+    },
+    "invariants-2649": {
+      "name": "invariants-2649",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2649"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.607,
+      "log": "tmp/duema-target-10000/invariants-2649.log",
+      "passed": 0,
+      "logSha256": "15caf187c0c37f70aa353372d4a1e56ea11e665504d4d45efc6a34ca771c9c40"
+    },
+    "related-2649-ui-targeted": {
+      "name": "related-2649-ui-targeted",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=spec",
+        "--test-name-pattern=single effect targets|many choices can be filtered|card names and log|board badges|strategic seal removal|strategic policy casts newly supported removal",
+        "tests/manual-ui.test.mjs",
+        "tests/strategic-ai.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.771,
+      "log": "tmp/duema-target-10000/related-2649-ui-targeted.log",
+      "passed": 6,
+      "logSha256": "7bf2e52ca9be82bb74aedf2ac5ed508d52c372cede97ebc8b82c4f55f7f0eec6"
+    },
+    "related-2649-ui-seed1": {
+      "name": "related-2649-ui-seed1",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=spec",
+        "--test-name-pattern=^manual UI complete game: seed 1$",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 47.062,
+      "log": "tmp/duema-target-10000/related-2649-ui-seed1.log",
+      "passed": 1,
+      "logSha256": "50ef14458e0f99f514e78f7a5b9e1015581a18c8696e0a45965b1092ea0bd130"
+    }
+  },
+  "totalTestsPassed": 367,
+  "manifest": "tools/support-phase-2649.json",
+  "supported": 11711,
+  "pending": 134,
+  "engineVersion": "0.604.77",
+  "held": [
+    {
+      "id": "dm24rp4-S06",
+      "reason": "Four reprint metadata and official45936 researched; full independent HE instances from multiple copies need all paid/free/fixed-cost spell paths, per-instance cost groups, once accounting and native manual payment cancellation. Do not model as one printed HE or only normal hand actions."
+    }
+  ],
+  "nextCandidates": [
+    "dm24rp4-026",
+    "dmrp22-5A",
+    "dm26ex2-016"
+  ],
+  "verificationScope": "Full sole original image and exact stats/name/limits. Face-up active ShieldGo grants opponent-targeting immunity; ordinary attack/block remain legal. On an eligible ShieldGo shield break, optionally choose another own shield group into hand with printed ST allowed, no replacement chaining and no original break. All simultaneous choices precede movement; distinct other groups may themselves be in break set, protected initial group and selected other are excluded from later real breaks. Actual36950 watcher tests, native burn/APNAP break replacement precedence, saved encrypted service and inventories.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [
+    {
+      "run": "related-2649",
+      "originalFailed": 21,
+      "remainingNotIndividuallyRerun": [
+        "manual UI complete game: seed 2",
+        "manual UI complete game: seed 4",
+        "manual UI complete game: seed 5",
+        "manual UI complete game: seed 6",
+        "manual UI complete game: seed 7",
+        "manual UI complete game: seed 8",
+        "manual UI complete game: seed 9",
+        "manual UI complete game: seed 12",
+        "manual UI complete game: seed 13",
+        "manual UI complete game: seed 14",
+        "manual UI complete game: seed 15",
+        "manual UI complete game: seed 18",
+        "manual UI complete game: seed 19",
+        "manual UI complete game: seed 20",
+        "manual UI complete game: seed 21",
+        "manual UI complete game: seed 23",
+        "manual UI complete game: seed 25",
+        "manual UI complete game: seed 27",
+        "manual UI complete game: seed 29",
+        "manual UI complete game: seed 30"
+      ],
+      "reason": "All 21 shared the same baseline-existing TypeError; guard fixed and direct reproductions, affected regressions and seed1 passed. Do not repeat unchanged long group. Exact other20 complete games remain unconfirmed."
+    }
+  ],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2649-initial",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=spec",
+        "tests/standard2649-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 4.246,
+      "log": "tmp/duema-target-10000/focused-2649-initial.log",
+      "reason": "Initial six effect fixture failures used extended-only pick for native effect target lists; helper now accepts native targets. Initial AI diagnostic guessed incorrect EX-life ID, corrected actual Zardikrika dmrp17-s07 before observing four real same TypeErrors. No failed checks counted as passing."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+  "distinctTestsPassed": 367,
+  "successfulEffectTestExecutions": 371,
+  "testCountInterpretation": "55 distinct focused cases plus 312 distinct passing related cases, deduplicated across bounded runs. One initial related long run had21 preexisting CPU exceptions,20 exact seeds not rerun. Stopped overly broad filter attempt not counted. Full suite remains unconfirmed.",
+  "focusedCoverageEvidence": {
+    "phase": 2649,
+    "distinctPassed": 55,
+    "inputs": [
+      {
+        "name": "focused-2649-corrected",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=spec",
+          "tests/standard2649-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 7.554,
+        "log": "tmp/duema-target-10000/focused-2649-corrected.log",
+        "logSha256": "0e0b92425e6210cb1c7e7caf557a73799b398a0e0c0c6c71bbe3ddfb8b71bdc3",
+        "passedCases": [
+          "phase2649 full official faces, stats, images, restrictions and original/reprint IDs",
+          "phase2649 sole full official image exact Light7 9000 blocker WB2 original ID and legal forty",
+          "phase2649 normal paid7 own active face-up ShieldGo grants live targeting immunity 0",
+          "phase2649 hidden ShieldGo or face-up ordinary card do not grant immunity 0",
+          "phase2649 actual opponent DemonHand cannot select protected source but own SpiralGate can 0",
+          "phase2649 protected source remains attackable and can block normally 0",
+          "phase2649 literal36950 actual HazardHopper trigger only on real original break 0,false",
+          "phase2649 literal36950 actual HazardHopper trigger only on real original break 0,true",
+          "phase2649 printed ST on OTHER shield works, protected original and zero real break remain 0",
+          "phase2649 actual ST SpiralGate may remove source after replacement is already applied 0",
+          "phase2649 second ShieldGo donor goes to hand as replacement, no chained ShieldGo grave 0",
+          "phase2649 own effect break also permits replacement and optional choice 0",
+          "phase2649 no OTHER shield means no replacement can be used 0",
+          "phase2649 disabled source or shield text removes protection 0,ignored",
+          "phase2649 disabled source or shield text removes protection 0,sealed",
+          "phase2649 disabled source or shield text removes protection 0,shieldMuted",
+          "phase2649 stacked protected group recognizes buried face-up ShieldGo and moves entire other group 0",
+          "phase2649 simultaneous protections reserve distinct OTHER groups before any moves 0",
+          "phase2649 donor already selected for same simultaneous break moves once and leaves third real break 0",
+          "phase2649 attacker burn replacement wins priority during attacker turn 0",
+          "phase2649 actual Memotta carries shield protections with its unchanged physical ID 0",
+          "phase2649 encrypted service retains protected group, donor and native ST continuation 0",
+          "phase2649 normal paid7 own active face-up ShieldGo grants live targeting immunity 1",
+          "phase2649 hidden ShieldGo or face-up ordinary card do not grant immunity 1",
+          "phase2649 actual opponent DemonHand cannot select protected source but own SpiralGate can 1",
+          "phase2649 protected source remains attackable and can block normally 1",
+          "phase2649 literal36950 actual HazardHopper trigger only on real original break 1,false",
+          "phase2649 literal36950 actual HazardHopper trigger only on real original break 1,true",
+          "phase2649 printed ST on OTHER shield works, protected original and zero real break remain 1",
+          "phase2649 actual ST SpiralGate may remove source after replacement is already applied 1",
+          "phase2649 second ShieldGo donor goes to hand as replacement, no chained ShieldGo grave 1",
+          "phase2649 own effect break also permits replacement and optional choice 1",
+          "phase2649 no OTHER shield means no replacement can be used 1",
+          "phase2649 disabled source or shield text removes protection 1,ignored",
+          "phase2649 disabled source or shield text removes protection 1,sealed",
+          "phase2649 disabled source or shield text removes protection 1,shieldMuted",
+          "phase2649 stacked protected group recognizes buried face-up ShieldGo and moves entire other group 1",
+          "phase2649 simultaneous protections reserve distinct OTHER groups before any moves 1",
+          "phase2649 donor already selected for same simultaneous break moves once and leaves third real break 1",
+          "phase2649 attacker burn replacement wins priority during attacker turn 1",
+          "phase2649 actual Memotta carries shield protections with its unchanged physical ID 1",
+          "phase2649 encrypted service retains protected group, donor and native ST continuation 1",
+          "phase2649 manual UI explains OTHER shield and real ST instead of unrelated evolution-base payment"
+        ],
+        "failedCases": []
+      },
+      {
+        "name": "focused-2649-mixed",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=spec",
+          "--test-name-pattern=mixed fortified|OTHER shield GStrike",
+          "tests/standard2649-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.992,
+        "log": "tmp/duema-target-10000/focused-2649-mixed.log",
+        "logSha256": "c0ed5cf0381ece0fd3da23d2de288409f58aa26fe4b9d650a46caf9992503ad8",
+        "passedCases": [
+          "phase2649 mixed fortified castle and Galaxy reserve distinct donors 0,flipFirst",
+          "phase2649 mixed fortified castle and Galaxy reserve distinct donors 0,castleFirst",
+          "phase2649 OTHER shield GStrike survives save and remaining real break resumes 0",
+          "phase2649 mixed fortified castle and Galaxy reserve distinct donors 1,flipFirst",
+          "phase2649 mixed fortified castle and Galaxy reserve distinct donors 1,castleFirst",
+          "phase2649 OTHER shield GStrike survives save and remaining real break resumes 1"
+        ],
+        "failedCases": []
+      },
+      {
+        "name": "focused-2649-ai-count-fixed",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=spec",
+          "--test-name-pattern=regression summarized|regression actual EX-life",
+          "tests/standard2649-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.744,
+        "log": "tmp/duema-target-10000/focused-2649-ai-count-fixed.log",
+        "logSha256": "b8ccd411428721ebaa36ddef56984e3be8e96a0ec2b130239e1bf94692a18956",
+        "passedCases": [
+          "phase2649 regression summarized shield COUNTS support nonbattle effective definitions 0",
+          "phase2649 regression actual EX-life paid action heuristic never reads hidden shields 0",
+          "phase2649 regression summarized shield COUNTS support nonbattle effective definitions 1",
+          "phase2649 regression actual EX-life paid action heuristic never reads hidden shields 1"
+        ],
+        "failedCases": []
+      },
+      {
+        "name": "focused-2649-ai-public",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=spec",
+          "--test-name-pattern=regression public shield definitions",
+          "tests/standard2649-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.98,
+        "log": "tmp/duema-target-10000/focused-2649-ai-public.log",
+        "logSha256": "11dde40ef25d95a6011c018de0637307916f638d2cd1ec7d33b9c49155783ca7",
+        "passedCases": [
+          "phase2649 regression public shield definitions keep own SuperSurvivor grant without leaking hidden shields 0",
+          "phase2649 regression public shield definitions keep own SuperSurvivor grant without leaking hidden shields 1"
+        ],
+        "failedCases": []
+      }
+    ],
+    "finalCases": [
+      {
+        "name": "phase2649 full official faces, stats, images, restrictions and original/reprint IDs",
+        "passed": true
+      },
+      {
+        "name": "phase2649 sole full official image exact Light7 9000 blocker WB2 original ID and legal forty",
+        "passed": true
+      },
+      {
+        "name": "phase2649 normal paid7 own active face-up ShieldGo grants live targeting immunity 0",
+        "passed": true
+      },
+      {
+        "name": "phase2649 hidden ShieldGo or face-up ordinary card do not grant immunity 0",
+        "passed": true
+      },
+      {
+        "name": "phase2649 actual opponent DemonHand cannot select protected source but own SpiralGate can 0",
+        "passed": true
+      },
+      {
+        "name": "phase2649 protected source remains attackable and can block normally 0",
+        "passed": true
+      },
+      {
+        "name": "phase2649 literal36950 actual HazardHopper trigger only on real original break 0,false",
+        "passed": true
+      },
+      {
+        "name": "phase2649 literal36950 actual HazardHopper trigger only on real original break 0,true",
+        "passed": true
+      },
+      {
+        "name": "phase2649 printed ST on OTHER shield works, protected original and zero real break remain 0",
+        "passed": true
+      },
+      {
+        "name": "phase2649 actual ST SpiralGate may remove source after replacement is already applied 0",
+        "passed": true
+      },
+      {
+        "name": "phase2649 second ShieldGo donor goes to hand as replacement, no chained ShieldGo grave 0",
+        "passed": true
+      },
+      {
+        "name": "phase2649 own effect break also permits replacement and optional choice 0",
+        "passed": true
+      },
+      {
+        "name": "phase2649 no OTHER shield means no replacement can be used 0",
+        "passed": true
+      },
+      {
+        "name": "phase2649 disabled source or shield text removes protection 0,ignored",
+        "passed": true
+      },
+      {
+        "name": "phase2649 disabled source or shield text removes protection 0,sealed",
+        "passed": true
+      },
+      {
+        "name": "phase2649 disabled source or shield text removes protection 0,shieldMuted",
+        "passed": true
+      },
+      {
+        "name": "phase2649 stacked protected group recognizes buried face-up ShieldGo and moves entire other group 0",
+        "passed": true
+      },
+      {
+        "name": "phase2649 simultaneous protections reserve distinct OTHER groups before any moves 0",
+        "passed": true
+      },
+      {
+        "name": "phase2649 donor already selected for same simultaneous break moves once and leaves third real break 0",
+        "passed": true
+      },
+      {
+        "name": "phase2649 attacker burn replacement wins priority during attacker turn 0",
+        "passed": true
+      },
+      {
+        "name": "phase2649 actual Memotta carries shield protections with its unchanged physical ID 0",
+        "passed": true
+      },
+      {
+        "name": "phase2649 encrypted service retains protected group, donor and native ST continuation 0",
+        "passed": true
+      },
+      {
+        "name": "phase2649 normal paid7 own active face-up ShieldGo grants live targeting immunity 1",
+        "passed": true
+      },
+      {
+        "name": "phase2649 hidden ShieldGo or face-up ordinary card do not grant immunity 1",
+        "passed": true
+      },
+      {
+        "name": "phase2649 actual opponent DemonHand cannot select protected source but own SpiralGate can 1",
+        "passed": true
+      },
+      {
+        "name": "phase2649 protected source remains attackable and can block normally 1",
+        "passed": true
+      },
+      {
+        "name": "phase2649 literal36950 actual HazardHopper trigger only on real original break 1,false",
+        "passed": true
+      },
+      {
+        "name": "phase2649 literal36950 actual HazardHopper trigger only on real original break 1,true",
+        "passed": true
+      },
+      {
+        "name": "phase2649 printed ST on OTHER shield works, protected original and zero real break remain 1",
+        "passed": true
+      },
+      {
+        "name": "phase2649 actual ST SpiralGate may remove source after replacement is already applied 1",
+        "passed": true
+      },
+      {
+        "name": "phase2649 second ShieldGo donor goes to hand as replacement, no chained ShieldGo grave 1",
+        "passed": true
+      },
+      {
+        "name": "phase2649 own effect break also permits replacement and optional choice 1",
+        "passed": true
+      },
+      {
+        "name": "phase2649 no OTHER shield means no replacement can be used 1",
+        "passed": true
+      },
+      {
+        "name": "phase2649 disabled source or shield text removes protection 1,ignored",
+        "passed": true
+      },
+      {
+        "name": "phase2649 disabled source or shield text removes protection 1,sealed",
+        "passed": true
+      },
+      {
+        "name": "phase2649 disabled source or shield text removes protection 1,shieldMuted",
+        "passed": true
+      },
+      {
+        "name": "phase2649 stacked protected group recognizes buried face-up ShieldGo and moves entire other group 1",
+        "passed": true
+      },
+      {
+        "name": "phase2649 simultaneous protections reserve distinct OTHER groups before any moves 1",
+        "passed": true
+      },
+      {
+        "name": "phase2649 donor already selected for same simultaneous break moves once and leaves third real break 1",
+        "passed": true
+      },
+      {
+        "name": "phase2649 attacker burn replacement wins priority during attacker turn 1",
+        "passed": true
+      },
+      {
+        "name": "phase2649 actual Memotta carries shield protections with its unchanged physical ID 1",
+        "passed": true
+      },
+      {
+        "name": "phase2649 encrypted service retains protected group, donor and native ST continuation 1",
+        "passed": true
+      },
+      {
+        "name": "phase2649 manual UI explains OTHER shield and real ST instead of unrelated evolution-base payment",
+        "passed": true
+      },
+      {
+        "name": "phase2649 mixed fortified castle and Galaxy reserve distinct donors 0,flipFirst",
+        "passed": true
+      },
+      {
+        "name": "phase2649 mixed fortified castle and Galaxy reserve distinct donors 0,castleFirst",
+        "passed": true
+      },
+      {
+        "name": "phase2649 OTHER shield GStrike survives save and remaining real break resumes 0",
+        "passed": true
+      },
+      {
+        "name": "phase2649 mixed fortified castle and Galaxy reserve distinct donors 1,flipFirst",
+        "passed": true
+      },
+      {
+        "name": "phase2649 mixed fortified castle and Galaxy reserve distinct donors 1,castleFirst",
+        "passed": true
+      },
+      {
+        "name": "phase2649 OTHER shield GStrike survives save and remaining real break resumes 1",
+        "passed": true
+      },
+      {
+        "name": "phase2649 regression summarized shield COUNTS support nonbattle effective definitions 0",
+        "passed": true
+      },
+      {
+        "name": "phase2649 regression actual EX-life paid action heuristic never reads hidden shields 0",
+        "passed": true
+      },
+      {
+        "name": "phase2649 regression summarized shield COUNTS support nonbattle effective definitions 1",
+        "passed": true
+      },
+      {
+        "name": "phase2649 regression actual EX-life paid action heuristic never reads hidden shields 1",
+        "passed": true
+      },
+      {
+        "name": "phase2649 regression public shield definitions keep own SuperSurvivor grant without leaking hidden shields 0",
+        "passed": true
+      },
+      {
+        "name": "phase2649 regression public shield definitions keep own SuperSurvivor grant without leaking hidden shields 1",
+        "passed": true
+      }
+    ],
+    "testSourceSha256": "0c08f1cde28c203d6874504e911328133e43f4209c5e14ed8b1a1b2c5d7246ab",
+    "scope": "Full sole Galaxy image, conditional opponent choice protection and ordinary attack/block, literal36950 real HazardHopper counts only actual break. OTHER whole shield hand arrival allows printed ST/GS without actual break or chained replacement; own turn, stacked shields, simultaneous donors and mixed castles, burn precedence, source leaves during ST, Memotta, AES/service and inventory. Additional real regression: count-only AI observation no longer throws when reading nonbattle definitions, preserves public SuperSurvivor shield grant and hides unknown shields. Pure coverage audit executes no games."
+  },
+  "goalCountScopes": {
+    "startNames": 11476,
+    "target": 11849,
+    "requested": 373,
+    "currentNames": 11711,
+    "addedNames": 235,
+    "remaining": 138,
+    "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+    "lastVerifiedPhase": 2649,
+    "lastVerifiedCodeCommit": null,
+    "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+    "historicalGoal": {
+      "startNames": 11355,
+      "requested": 494,
+      "addedNames": 356,
+      "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+    },
+    "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+  },
+  "relatedCoverageEvidence": {
+    "phase": 2649,
+    "distinctPassed": 312,
+    "inputs": [
+      {
+        "name": "related-2649",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=spec",
+          "tests/standard2411-effects.test.mjs",
+          "tests/standard484-effects.test.mjs",
+          "tests/standard666-effects.test.mjs",
+          "tests/manual-ui.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 500.538,
+        "log": "tmp/duema-target-10000/related-2649.log",
+        "logSha256": "733061aaa30d9ad373503f19de2c2d832acd94aecaa8b5482984785f0057b8a2",
+        "passedCases": [
+          "both public mana strips show every card and its tap state without changing the game",
+          "phone restores the classic mana counters, placement highlight and AI anchors without changing the game",
+          "the board conceals opposing face-down mana identities while its owner can inspect them",
+          "Galaxyshield adds one face-up tile and reveals only public shield cards",
+          "manual screen renders the three phase steps, current guidance, readable cards and only valid engine action buttons",
+          "selecting an attacker highlights legal creature and shield targets without executing the attack or reading shield contents",
+          "quadruple and infinity breakers expose a player attack and preserve their subsequent shield-selection decisions",
+          "single effect targets, blockers and evolution bases can be selected from the board, while ambiguous multi-target choices cannot",
+          "Mugen Crime and mana-return selections show the selected count and retain unambiguous board selection",
+          "many choices can be filtered without changing action ids, losing decline choices or mutating the engine",
+          "the screen never exposes opponent private hand or shield card ids, including while AI is declaring a hand ability",
+          "end-turn review appears only for an available attack and cannot replace or bypass engine permission",
+          "normal and twinpact hand actions expose legal faces, disabled reasons and an ability-details button",
+          "mana summons remain accessible and the desktop hand stays visible during attacks even after panel minimization",
+          "desktop hand stays visible with every card during mana payment without changing the pending decision",
+          "card names and log content are escaped, while current public power and game restrictions remain readable",
+          "manual UI complete game: seed 3",
+          "manual UI complete game: seed 10",
+          "manual UI complete game: seed 11",
+          "manual UI complete game: seed 16",
+          "manual UI complete game: seed 17",
+          "manual UI complete game: seed 22",
+          "manual UI complete game: seed 24",
+          "manual UI complete game: seed 26",
+          "manual UI complete game: seed 28",
+          "NewWorld fields show stored cards and use state and Mugen choices show progress and board targets",
+          "Redzone hand and zone controls expose Pandora and extra summons with sealed hosts inert",
+          "Murder hand view and sealing targets are usable from the same manual board",
+          "board badges count nested evolution sources on both sides and refresh after source removal",
+          "phase2411 full official faces, stats, images, restrictions and original/reprint IDs",
+          "All10 complete original and reprint images reviewed, all IDs canonical",
+          "Native paid fortification, exact shield-group protection and NO printed ST on donor 0,dm30-020",
+          "Native paid fortification, exact shield-group protection and NO printed ST on donor 0,dm30-001",
+          "Native paid fortification, exact shield-group protection and NO printed ST on donor 0,dm35-029",
+          "Protection may pay its OWN shield, castle falls and shield not broken 0",
+          "Two castles on same group disable protection, two different groups reserve distinct donor shields 0",
+          "Donor already due to simultaneous break is moved ONCE; other remaining shield still breaks 0",
+          "Declining protection breaks fortified group and permits its printed ST before castle falls 0",
+          "Enemy-turn actual shield-ability silence and unfortified castles do not protect 0",
+          "Hustle each own entry optional draw including evolution; opponent entry not watched 0",
+          "Silver grants win for own1k vs opponent12000 but never prevents ordinary shield breaks 0",
+          "Silver both sides forced win means neither loses, normal tie with no castle still loses 0",
+          "OriginalHeart attack reveal literal35966 0,miss",
+          "OriginalHeart attack reveal literal35966 0,decline",
+          "OriginalHeart attack reveal literal35966 0,deploy",
+          "Encrypted pending castle protection retains reserved donor and exact identities 0",
+          "Native paid fortification, exact shield-group protection and NO printed ST on donor 1,dm30-020",
+          "Native paid fortification, exact shield-group protection and NO printed ST on donor 1,dm30-001",
+          "Native paid fortification, exact shield-group protection and NO printed ST on donor 1,dm35-029",
+          "Protection may pay its OWN shield, castle falls and shield not broken 1",
+          "Two castles on same group disable protection, two different groups reserve distinct donor shields 1",
+          "Donor already due to simultaneous break is moved ONCE; other remaining shield still breaks 1",
+          "Declining protection breaks fortified group and permits its printed ST before castle falls 1",
+          "Enemy-turn actual shield-ability silence and unfortified castles do not protect 1",
+          "Hustle each own entry optional draw including evolution; opponent entry not watched 1",
+          "Silver grants win for own1k vs opponent12000 but never prevents ordinary shield breaks 1",
+          "Silver both sides forced win means neither loses, normal tie with no castle still loses 1",
+          "OriginalHeart attack reveal literal35966 1,miss",
+          "OriginalHeart attack reveal literal35966 1,decline",
+          "OriginalHeart attack reveal literal35966 1,deploy",
+          "Encrypted pending castle protection retains reserved donor and exact identities 1",
+          "Literal40368 Dragon-W shield additions resolve BOTH before castle replacement 0",
+          "GS donor hand-arrival trigger and encrypted continuation retain the OTHER shield break 0",
+          "Hustle still watches entry during fortified shield ST before castle falls 0",
+          "Literal40368 Dragon-W shield additions resolve BOTH before castle replacement 1",
+          "GS donor hand-arrival trigger and encrypted continuation retain the OTHER shield break 1",
+          "Hustle still watches entry during fortified shield ST before castle falls 1",
+          "Hustle actual paid Beastfolk evolution triggers draw as one creature entry 0",
+          "Silver at5 creatures never inherits PerfectCastle unbreakable shields 0",
+          "Hustle actual paid Beastfolk evolution triggers draw as one creature entry 1",
+          "Silver at5 creatures never inherits PerfectCastle unbreakable shields 1",
+          "ハザード・ホッパー complete verified definition, image and strict phase boundary",
+          "ピーカプ・リザード complete verified definition, image and strict phase boundary",
+          "冒険妖精ポレゴン complete verified definition, image and strict phase boundary",
+          "無謀鉄人チョイヤ complete verified definition, image and strict phase boundary",
+          "two legal forty-card decks contain every new card",
+          "duplicate and changed-scope abilities are rejected",
+          "dm11-029 returns only at the end of a turn when it really broke a shield 0",
+          "dm11-029 returns only at the end of a turn when it really broke a shield 1",
+          "dm11-054 returns only at the end of a turn when it really broke a shield 0",
+          "dm11-054 returns only at the end of a turn when it really broke a shield 1",
+          "dm11-029 neither another attacker nor an idle turn causes a return",
+          "dm11-054 neither another attacker nor an idle turn causes a return",
+          "dm11-029 does not return after a blocked attack or a creature battle",
+          "dm11-054 does not return after a blocked attack or a creature battle",
+          "dm11-029 saved shield does not count as a break",
+          "dm11-054 saved shield does not count as a break",
+          "dm11-029 disabled ability creates no delayed return ignored",
+          "dm11-029 disabled ability creates no delayed return genmu",
+          "dm11-054 disabled ability creates no delayed return ignored",
+          "dm11-054 disabled ability creates no delayed return genmu",
+          "dm11-029 delayed return persists after its ability is ignored",
+          "dm11-054 delayed return persists after its ability is ignored",
+          "dm11-029 delayed return cannot move a newly summoned incarnation",
+          "dm11-054 delayed return cannot move a newly summoned incarnation",
+          "dm11-029 delayed return follows a later genuine Nature evolution and returns the complete stack",
+          "dm11-054 delayed return follows a later genuine Nature evolution and returns the complete stack",
+          "GG suppresses entry and attack triggers but does not suppress a shield-break trigger",
+          "a sealed source is not moved by a previously established delayed return",
+          "removing the original source before turn end does not move another copy",
+          "multiple breaks and multiple creatures keep independent return references",
+          "a double break establishes the return while shield burning replaces the break",
+          "return is not scheduled for a deck-return replacement of the break",
+          "a shield-trigger spell resolves before the break trigger and can skip the unresolved delay",
+          "a shield-trigger spell may remove the attacker before its queued break trigger resolves",
+          "delayed return is public information but observations do not share mutable state",
+          "dm06-032 blocked attack does not cause battle, destruction, Slayer or shield breaks 0",
+          "dm06-032 blocked attack does not cause battle, destruction, Slayer or shield breaks 1",
+          "dm06-101 blocked attack does not cause battle, destruction, Slayer or shield breaks 0",
+          "dm06-101 blocked attack does not cause battle, destruction, Slayer or shield breaks 1",
+          "dm06-032 still battles a creature when not blocked",
+          "dm06-101 still battles a creature when not blocked",
+          "dm06-032 retains Power Attacker and ordinary unblocked shield breaks",
+          "dm06-101 retains Power Attacker and ordinary unblocked shield breaks",
+          "dm06-032 does not avoid battle when acting as a blocker",
+          "dm06-101 does not avoid battle when acting as a blocker",
+          "dm06-032 ignores blocked-battle avoidance when its abilities are blanked",
+          "dm06-101 ignores blocked-battle avoidance when its abilities are blanked",
+          "dm06-032 Guardman alone does not count as blocking",
+          "dm06-101 Guardman alone does not count as blocking",
+          "dm06-032 an effect battle is unaffected by the blocked-attack restriction",
+          "dm06-101 an effect battle is unaffected by the blocked-attack restriction",
+          "dm06-032 multiple defenses retain the fact that an attack was blocked true",
+          "dm06-032 multiple defenses retain the fact that an attack was blocked false",
+          "dm06-101 multiple defenses retain the fact that an attack was blocked true",
+          "dm06-101 multiple defenses retain the fact that an attack was blocked false",
+          "dm06-032 still resolves a blocker triggered ability even though attack battle is skipped",
+          "dm06-101 still resolves a blocker triggered ability even though attack battle is skipped",
+          "dm06-032 a blocker triggered effect battle happens even during a blocked attack",
+          "dm06-101 a blocker triggered effect battle happens even during a blocked attack",
+          "avoiding battle does not retap a blocker explicitly untapped by its own ability",
+          "combat queries and AI preserve state and do not inspect hidden opposing cards",
+          "legal forty CPU game with saved continuation and 80 conserved cards 0",
+          "legal forty CPU game with saved continuation and 80 conserved cards 1",
+          "Phase 666 validates four complete printed cards and keeps the catalogue IDs",
+          "Cromwell untaps during only its first attack on each turn",
+          "Cromwell gives only allied creatures Speed Attacker while face up, including as a stacked card",
+          "Mangan untaps at the end of its own turn without Shield Go and gains Blocker only with a face-up Shield Go",
+          "Hepatica gets 4000 power and W-Breaker once, and cannot be blocked by smaller creatures",
+          "Time Paradox may return a cost-four-or-less creature of either side: ally",
+          "Time Paradox may return a cost-four-or-less creature of either side: enemy",
+          "Time Paradox may return a cost-four-or-less creature of either side: skip",
+          "Time Paradox returns to hand on destruction even with no face-up Shield Go",
+          "Time Paradox checks its condition when the attack effect resolves: true",
+          "Time Paradox checks its condition when the attack effect resolves: false"
+        ],
+        "failedCases": [
+          "manual UI complete game: seed 1",
+          "manual UI complete game: seed 2",
+          "manual UI complete game: seed 4",
+          "manual UI complete game: seed 5",
+          "manual UI complete game: seed 6",
+          "manual UI complete game: seed 7",
+          "manual UI complete game: seed 8",
+          "manual UI complete game: seed 9",
+          "manual UI complete game: seed 12",
+          "manual UI complete game: seed 13",
+          "manual UI complete game: seed 14",
+          "manual UI complete game: seed 15",
+          "manual UI complete game: seed 18",
+          "manual UI complete game: seed 19",
+          "manual UI complete game: seed 20",
+          "manual UI complete game: seed 21",
+          "manual UI complete game: seed 23",
+          "manual UI complete game: seed 25",
+          "manual UI complete game: seed 27",
+          "manual UI complete game: seed 29",
+          "manual UI complete game: seed 30"
+        ]
+      },
+      {
+        "name": "related-2649-affected",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=spec",
+          "tests/standard2625-effects.test.mjs",
+          "tests/standard2626-effects.test.mjs",
+          "tests/ai-endgame.test.mjs",
+          "tests/ai-tactics.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 18.761,
+        "log": "tmp/duema-target-10000/related-2649-affected.log",
+        "logSha256": "35a2e08808fb44f329199a304ab7b8cd665d5d79e074cdd7b165c2c50639aa69",
+        "passedCases": [
+          "ordinary CPU keeps its sole essential blocker at 0 shields seat0",
+          "ordinary CPU keeps its sole essential blocker at 1 shields seat0",
+          "ordinary CPU keeps its sole essential blocker at 2 shields seat0",
+          "ordinary CPU keeps its sole essential blocker at 0 shields seat1",
+          "ordinary CPU keeps its sole essential blocker at 1 shields seat1",
+          "ordinary CPU keeps its sole essential blocker at 2 shields seat1",
+          "CPU uses a spare blocker but retains one against the visible direct counterattack seat0",
+          "CPU uses a spare blocker but retains one against the visible direct counterattack seat1",
+          "a visible immediate win overrides saving the last blocker seat0",
+          "a visible immediate win overrides saving the last blocker seat1",
+          "nine-body finish is taken instead of trading away the only spare hit seat0",
+          "nine-body finish is taken instead of trading away the only spare hit seat1",
+          "finish search supports twelve attackers but remains conservative beyond its fixed node and size caps",
+          "endgame decisions do not inspect private identities, deck order, seed or live RNG",
+          "keeping the blocker actually survives the following native direct attack",
+          "ordinary CPU G Strike stops the ready threat instead of the larger tapped attacker",
+          "CPU does not stack G Strike on an already stopped creature or consume private information",
+          "G Strike still chooses a ready large threat when it can attack",
+          "Fire deploys its sole small creature once then grants it speed instead of choosing an empty second deployment",
+          "Fire combines speed and first-attack untap on a new creature rather than granting speed twice",
+          "Fire can still choose two deployments when two small creatures are available",
+          "Fire speed target is the new smaller creature rather than an older ready large one",
+          "CPU blocks a shield-clearing hit when its remaining blockers cannot cover the visible direct attacks",
+          "CPU does not sacrifice its sole blocker to a large hit with no follow-up attackers",
+          "a G Strike lock on the follow-ups removes the emergency-block requirement",
+          "the Gift discount stays in hypothetical public positions and does not force planner fallbacks",
+          "phase2625 full official faces, stats, images, restrictions and original/reprint IDs",
+          "phase2625 complete two original images, printed marked abilities and restrictions verified",
+          "phase2625 normal paid printed summon 0,dm22ex1-075",
+          "phase2625 normal paid printed summon 0,dmx22b-125",
+          "phase2625 QA43919 source in hand does not share but printed own Galaxyshield works 0",
+          "phase2625 live battle sources share only marked abilities in own 0,hand",
+          "phase2625 live battle sources share only marked abilities in own 0,mana",
+          "phase2625 live battle sources share only marked abilities in own 0,grave",
+          "phase2625 live battle sources share only marked abilities in own 0,deck",
+          "phase2625 live battle sources share only marked abilities in own 0,extra",
+          "phase2625 live battle sources share only marked abilities in own 0,gr",
+          "phase2625 live battle sources share only marked abilities in own 0,shields",
+          "phase2625 battle recipient shares both marked abilities, not ordinary abilities from all zones 0",
+          "phase2625 evolution source cards also receive all-zone marked abilities 0",
+          "phase2625 source never grants from disabled or wrong zone 0,hand",
+          "phase2625 source never grants from disabled or wrong zone 0,grave",
+          "phase2625 source never grants from disabled or wrong zone 0,mana",
+          "phase2625 source never grants from disabled or wrong zone 0,shields",
+          "phase2625 source never grants from disabled or wrong zone 0,under",
+          "phase2625 source never grants from disabled or wrong zone 0,ignored",
+          "phase2625 source never grants from disabled or wrong zone 0,sealed",
+          "phase2625 source never grants from disabled or wrong zone 0,faceDown",
+          "phase2625 source never grants from disabled or wrong zone 0,leaving",
+          "phase2625 source never grants from disabled or wrong zone 0,enemy",
+          "phase2625 native Ataripon suppresses matching provider and Memotta borrows its super ability 0",
+          "phase2625 two independent providers retain duplicate marked Galaxy instances without forwarding sharing 0",
+          "phase2625 inherited Galaxyshield pays Light2 without executing, then paid summon at own start 0",
+          "phase2625 own printed Galaxyshield still summons without any battle provider 0",
+          "phase2625 losing last provider before own start leaves borrowed shield in place 0",
+          "phase2625 inherited alternate payment respects Light mana and adds no grave or mana zone permission 0",
+          "phase2625 manual native mana selection survives encrypted restore of granted Galaxy payment 0",
+          "phase2625 borrowed trigger declares and summons a real Survivor from broken shield 0",
+          "phase2625 own printed Atacamite trigger needs no provider 0",
+          "phase2625 inherited trigger applies to effect shield-to-hand as well as combat break 0",
+          "phase2625 native trigger prohibition still blocks inherited ST 0",
+          "phase2625 Atacamite retains multicolor tapped mana entry 0",
+          "phase2625 actual Genmu suppresses cost4 Galaxy sharing but not cost6 Atacamite sharing 0",
+          "phase2625 captured native Galaxy start survives provider departure across AES and respects exact shield visit 0",
+          "phase2625 a stale native Galaxy start cannot use a new shield visit with same physical UID 0",
+          "phase2625 physical owner does not determine control of a live super-survivor source 0",
+          "phase2625 resolving native no-ST shield return still forbids newly inherited trigger 0",
+          "phase2625 encrypted online inherited Galaxy payment and shield art preserve physical IDs 0",
+          "phase2625 normal paid printed summon 1,dm22ex1-075",
+          "phase2625 normal paid printed summon 1,dmx22b-125",
+          "phase2625 QA43919 source in hand does not share but printed own Galaxyshield works 1",
+          "phase2625 live battle sources share only marked abilities in own 1,hand",
+          "phase2625 live battle sources share only marked abilities in own 1,mana",
+          "phase2625 live battle sources share only marked abilities in own 1,grave",
+          "phase2625 live battle sources share only marked abilities in own 1,deck",
+          "phase2625 live battle sources share only marked abilities in own 1,extra",
+          "phase2625 live battle sources share only marked abilities in own 1,gr",
+          "phase2625 live battle sources share only marked abilities in own 1,shields",
+          "phase2625 battle recipient shares both marked abilities, not ordinary abilities from all zones 1",
+          "phase2625 evolution source cards also receive all-zone marked abilities 1",
+          "phase2625 source never grants from disabled or wrong zone 1,hand",
+          "phase2625 source never grants from disabled or wrong zone 1,grave",
+          "phase2625 source never grants from disabled or wrong zone 1,mana",
+          "phase2625 source never grants from disabled or wrong zone 1,shields",
+          "phase2625 source never grants from disabled or wrong zone 1,under",
+          "phase2625 source never grants from disabled or wrong zone 1,ignored",
+          "phase2625 source never grants from disabled or wrong zone 1,sealed",
+          "phase2625 source never grants from disabled or wrong zone 1,faceDown",
+          "phase2625 source never grants from disabled or wrong zone 1,leaving",
+          "phase2625 source never grants from disabled or wrong zone 1,enemy",
+          "phase2625 native Ataripon suppresses matching provider and Memotta borrows its super ability 1",
+          "phase2625 two independent providers retain duplicate marked Galaxy instances without forwarding sharing 1",
+          "phase2625 inherited Galaxyshield pays Light2 without executing, then paid summon at own start 1",
+          "phase2625 own printed Galaxyshield still summons without any battle provider 1",
+          "phase2625 losing last provider before own start leaves borrowed shield in place 1",
+          "phase2625 inherited alternate payment respects Light mana and adds no grave or mana zone permission 1",
+          "phase2625 manual native mana selection survives encrypted restore of granted Galaxy payment 1",
+          "phase2625 borrowed trigger declares and summons a real Survivor from broken shield 1",
+          "phase2625 own printed Atacamite trigger needs no provider 1",
+          "phase2625 inherited trigger applies to effect shield-to-hand as well as combat break 1",
+          "phase2625 native trigger prohibition still blocks inherited ST 1",
+          "phase2625 Atacamite retains multicolor tapped mana entry 1",
+          "phase2625 actual Genmu suppresses cost4 Galaxy sharing but not cost6 Atacamite sharing 1",
+          "phase2625 captured native Galaxy start survives provider departure across AES and respects exact shield visit 1",
+          "phase2625 a stale native Galaxy start cannot use a new shield visit with same physical UID 1",
+          "phase2625 physical owner does not determine control of a live super-survivor source 1",
+          "phase2625 resolving native no-ST shield return still forbids newly inherited trigger 1",
+          "phase2625 encrypted online inherited Galaxy payment and shield art preserve physical IDs 1",
+          "phase2625 start captures each source instance; already triggered grant resolves after provider leaves",
+          "phase2626 full official faces, stats, images, restrictions and original/reprint IDs",
+          "phase2626 exact full official artist search has275 unique print IDs and six complete hashed pages",
+          "phase2626 all enabled canonical and selected art rows agree with exact printing metadata",
+          "phase2626 one full original image and strict printed creature stats; Hero-only teacher remains absent",
+          "phase2626 valid two chosen prints preserve canonical deck name counts, schema and80 physical cards",
+          "phase2626 normal teacher summon pays printed4 before its aura exists 0",
+          "phase2626 two native optional auras allow0/1/2 separately for each artist print 0,0",
+          "phase2626 two native optional auras allow0/1/2 separately for each artist print 0,1",
+          "phase2626 two native optional auras allow0/1/2 separately for each artist print 0,2",
+          "phase2626 actual selected printing determines eligibility; foreign art cannot forge artist 0,",
+          "phase2626 actual selected printing determines eligibility; foreign art cannot forge artist 0,dmx25-033",
+          "phase2626 actual selected printing determines eligibility; foreign art cannot forge artist 0,dmx12b-080",
+          "phase2626 actual selected printing determines eligibility; foreign art cannot forge artist 0,dmex03-023",
+          "phase2626 affordability uses chosen physical copy UID among same canonical card 0,false",
+          "phase2626 affordability uses chosen physical copy UID among same canonical card 0,true",
+          "phase2626 native current-zone cost read uses real art and independent origin 0,mana",
+          "phase2626 native current-zone cost read uses real art and independent origin 0,grave",
+          "phase2626 native current-zone cost read uses real art and independent origin 0,deck",
+          "phase2626 native current-zone cost read uses real art and independent origin 0,extra",
+          "phase2626 reductions stop at1, never discount an artist spell face or fixed payment 0",
+          "phase2626 inactive/wrong-controller teacher never discounts 0,ignored",
+          "phase2626 inactive/wrong-controller teacher never discounts 0,sealed",
+          "phase2626 inactive/wrong-controller teacher never discounts 0,hand",
+          "phase2626 inactive/wrong-controller teacher never discounts 0,grave",
+          "phase2626 inactive/wrong-controller teacher never discounts 0,enemy",
+          "phase2626 inactive/wrong-controller teacher never discounts 0,Genmu",
+          "phase2626 native no-reduction enemy prohibition overrides exact artist eligibility 0",
+          "phase2626 a native Memotta copy shares the optional artist aura 0",
+          "phase2626 manual mana and AES preserve exact chosen art and optional reduction 0",
+          "phase2626 encrypted service resolves native optional artist payment and preserves physical deck copy 0",
+          "phase2626 normal teacher summon pays printed4 before its aura exists 1",
+          "phase2626 two native optional auras allow0/1/2 separately for each artist print 1,0",
+          "phase2626 two native optional auras allow0/1/2 separately for each artist print 1,1",
+          "phase2626 two native optional auras allow0/1/2 separately for each artist print 1,2",
+          "phase2626 actual selected printing determines eligibility; foreign art cannot forge artist 1,",
+          "phase2626 actual selected printing determines eligibility; foreign art cannot forge artist 1,dmx25-033",
+          "phase2626 actual selected printing determines eligibility; foreign art cannot forge artist 1,dmx12b-080",
+          "phase2626 actual selected printing determines eligibility; foreign art cannot forge artist 1,dmex03-023",
+          "phase2626 affordability uses chosen physical copy UID among same canonical card 1,false",
+          "phase2626 affordability uses chosen physical copy UID among same canonical card 1,true",
+          "phase2626 native current-zone cost read uses real art and independent origin 1,mana",
+          "phase2626 native current-zone cost read uses real art and independent origin 1,grave",
+          "phase2626 native current-zone cost read uses real art and independent origin 1,deck",
+          "phase2626 native current-zone cost read uses real art and independent origin 1,extra",
+          "phase2626 reductions stop at1, never discount an artist spell face or fixed payment 1",
+          "phase2626 inactive/wrong-controller teacher never discounts 1,ignored",
+          "phase2626 inactive/wrong-controller teacher never discounts 1,sealed",
+          "phase2626 inactive/wrong-controller teacher never discounts 1,hand",
+          "phase2626 inactive/wrong-controller teacher never discounts 1,grave",
+          "phase2626 inactive/wrong-controller teacher never discounts 1,enemy",
+          "phase2626 inactive/wrong-controller teacher never discounts 1,Genmu",
+          "phase2626 native no-reduction enemy prohibition overrides exact artist eligibility 1",
+          "phase2626 a native Memotta copy shares the optional artist aura 1",
+          "phase2626 manual mana and AES preserve exact chosen art and optional reduction 1",
+          "phase2626 encrypted service resolves native optional artist payment and preserves physical deck copy 1"
+        ],
+        "failedCases": []
+      },
+      {
+        "name": "related-2649-ui-targeted",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=spec",
+          "--test-name-pattern=single effect targets|many choices can be filtered|card names and log|board badges|strategic seal removal|strategic policy casts newly supported removal",
+          "tests/manual-ui.test.mjs",
+          "tests/strategic-ai.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.771,
+        "log": "tmp/duema-target-10000/related-2649-ui-targeted.log",
+        "logSha256": "7bf2e52ca9be82bb74aedf2ac5ed508d52c372cede97ebc8b82c4f55f7f0eec6",
+        "passedCases": [
+          "single effect targets, blockers and evolution bases can be selected from the board, while ambiguous multi-target choices cannot",
+          "many choices can be filtered without changing action ids, losing decline choices or mutating the engine",
+          "card names and log content are escaped, while current public power and game restrictions remain readable",
+          "board badges count nested evolution sources on both sides and refresh after source removal",
+          "strategic policy casts newly supported removal instead of passing",
+          "strategic seal removal keeps a valid unknown card in hypothetical graveyards"
+        ],
+        "failedCases": []
+      },
+      {
+        "name": "related-2649-ui-seed1",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=spec",
+          "--test-name-pattern=^manual UI complete game: seed 1$",
+          "tests/manual-ui.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 47.062,
+        "log": "tmp/duema-target-10000/related-2649-ui-seed1.log",
+        "logSha256": "50ef14458e0f99f514e78f7a5b9e1015581a18c8696e0a45965b1092ea0bd130",
+        "passedCases": [
+          "manual UI complete game: seed 1"
+        ],
+        "failedCases": []
+      }
+    ],
+    "finalCases": [
+      {
+        "name": "both public mana strips show every card and its tap state without changing the game",
+        "passed": true
+      },
+      {
+        "name": "phone restores the classic mana counters, placement highlight and AI anchors without changing the game",
+        "passed": true
+      },
+      {
+        "name": "the board conceals opposing face-down mana identities while its owner can inspect them",
+        "passed": true
+      },
+      {
+        "name": "Galaxyshield adds one face-up tile and reveals only public shield cards",
+        "passed": true
+      },
+      {
+        "name": "manual screen renders the three phase steps, current guidance, readable cards and only valid engine action buttons",
+        "passed": true
+      },
+      {
+        "name": "selecting an attacker highlights legal creature and shield targets without executing the attack or reading shield contents",
+        "passed": true
+      },
+      {
+        "name": "quadruple and infinity breakers expose a player attack and preserve their subsequent shield-selection decisions",
+        "passed": true
+      },
+      {
+        "name": "single effect targets, blockers and evolution bases can be selected from the board, while ambiguous multi-target choices cannot",
+        "passed": true
+      },
+      {
+        "name": "Mugen Crime and mana-return selections show the selected count and retain unambiguous board selection",
+        "passed": true
+      },
+      {
+        "name": "many choices can be filtered without changing action ids, losing decline choices or mutating the engine",
+        "passed": true
+      },
+      {
+        "name": "the screen never exposes opponent private hand or shield card ids, including while AI is declaring a hand ability",
+        "passed": true
+      },
+      {
+        "name": "end-turn review appears only for an available attack and cannot replace or bypass engine permission",
+        "passed": true
+      },
+      {
+        "name": "normal and twinpact hand actions expose legal faces, disabled reasons and an ability-details button",
+        "passed": true
+      },
+      {
+        "name": "mana summons remain accessible and the desktop hand stays visible during attacks even after panel minimization",
+        "passed": true
+      },
+      {
+        "name": "desktop hand stays visible with every card during mana payment without changing the pending decision",
+        "passed": true
+      },
+      {
+        "name": "card names and log content are escaped, while current public power and game restrictions remain readable",
+        "passed": true
+      },
+      {
+        "name": "manual UI complete game: seed 3",
+        "passed": true
+      },
+      {
+        "name": "manual UI complete game: seed 10",
+        "passed": true
+      },
+      {
+        "name": "manual UI complete game: seed 11",
+        "passed": true
+      },
+      {
+        "name": "manual UI complete game: seed 16",
+        "passed": true
+      },
+      {
+        "name": "manual UI complete game: seed 17",
+        "passed": true
+      },
+      {
+        "name": "manual UI complete game: seed 22",
+        "passed": true
+      },
+      {
+        "name": "manual UI complete game: seed 24",
+        "passed": true
+      },
+      {
+        "name": "manual UI complete game: seed 26",
+        "passed": true
+      },
+      {
+        "name": "manual UI complete game: seed 28",
+        "passed": true
+      },
+      {
+        "name": "NewWorld fields show stored cards and use state and Mugen choices show progress and board targets",
+        "passed": true
+      },
+      {
+        "name": "Redzone hand and zone controls expose Pandora and extra summons with sealed hosts inert",
+        "passed": true
+      },
+      {
+        "name": "Murder hand view and sealing targets are usable from the same manual board",
+        "passed": true
+      },
+      {
+        "name": "board badges count nested evolution sources on both sides and refresh after source removal",
+        "passed": true
+      },
+      {
+        "name": "phase2411 full official faces, stats, images, restrictions and original/reprint IDs",
+        "passed": true
+      },
+      {
+        "name": "All10 complete original and reprint images reviewed, all IDs canonical",
+        "passed": true
+      },
+      {
+        "name": "Native paid fortification, exact shield-group protection and NO printed ST on donor 0,dm30-020",
+        "passed": true
+      },
+      {
+        "name": "Native paid fortification, exact shield-group protection and NO printed ST on donor 0,dm30-001",
+        "passed": true
+      },
+      {
+        "name": "Native paid fortification, exact shield-group protection and NO printed ST on donor 0,dm35-029",
+        "passed": true
+      },
+      {
+        "name": "Protection may pay its OWN shield, castle falls and shield not broken 0",
+        "passed": true
+      },
+      {
+        "name": "Two castles on same group disable protection, two different groups reserve distinct donor shields 0",
+        "passed": true
+      },
+      {
+        "name": "Donor already due to simultaneous break is moved ONCE; other remaining shield still breaks 0",
+        "passed": true
+      },
+      {
+        "name": "Declining protection breaks fortified group and permits its printed ST before castle falls 0",
+        "passed": true
+      },
+      {
+        "name": "Enemy-turn actual shield-ability silence and unfortified castles do not protect 0",
+        "passed": true
+      },
+      {
+        "name": "Hustle each own entry optional draw including evolution; opponent entry not watched 0",
+        "passed": true
+      },
+      {
+        "name": "Silver grants win for own1k vs opponent12000 but never prevents ordinary shield breaks 0",
+        "passed": true
+      },
+      {
+        "name": "Silver both sides forced win means neither loses, normal tie with no castle still loses 0",
+        "passed": true
+      },
+      {
+        "name": "OriginalHeart attack reveal literal35966 0,miss",
+        "passed": true
+      },
+      {
+        "name": "OriginalHeart attack reveal literal35966 0,decline",
+        "passed": true
+      },
+      {
+        "name": "OriginalHeart attack reveal literal35966 0,deploy",
+        "passed": true
+      },
+      {
+        "name": "Encrypted pending castle protection retains reserved donor and exact identities 0",
+        "passed": true
+      },
+      {
+        "name": "Native paid fortification, exact shield-group protection and NO printed ST on donor 1,dm30-020",
+        "passed": true
+      },
+      {
+        "name": "Native paid fortification, exact shield-group protection and NO printed ST on donor 1,dm30-001",
+        "passed": true
+      },
+      {
+        "name": "Native paid fortification, exact shield-group protection and NO printed ST on donor 1,dm35-029",
+        "passed": true
+      },
+      {
+        "name": "Protection may pay its OWN shield, castle falls and shield not broken 1",
+        "passed": true
+      },
+      {
+        "name": "Two castles on same group disable protection, two different groups reserve distinct donor shields 1",
+        "passed": true
+      },
+      {
+        "name": "Donor already due to simultaneous break is moved ONCE; other remaining shield still breaks 1",
+        "passed": true
+      },
+      {
+        "name": "Declining protection breaks fortified group and permits its printed ST before castle falls 1",
+        "passed": true
+      },
+      {
+        "name": "Enemy-turn actual shield-ability silence and unfortified castles do not protect 1",
+        "passed": true
+      },
+      {
+        "name": "Hustle each own entry optional draw including evolution; opponent entry not watched 1",
+        "passed": true
+      },
+      {
+        "name": "Silver grants win for own1k vs opponent12000 but never prevents ordinary shield breaks 1",
+        "passed": true
+      },
+      {
+        "name": "Silver both sides forced win means neither loses, normal tie with no castle still loses 1",
+        "passed": true
+      },
+      {
+        "name": "OriginalHeart attack reveal literal35966 1,miss",
+        "passed": true
+      },
+      {
+        "name": "OriginalHeart attack reveal literal35966 1,decline",
+        "passed": true
+      },
+      {
+        "name": "OriginalHeart attack reveal literal35966 1,deploy",
+        "passed": true
+      },
+      {
+        "name": "Encrypted pending castle protection retains reserved donor and exact identities 1",
+        "passed": true
+      },
+      {
+        "name": "Literal40368 Dragon-W shield additions resolve BOTH before castle replacement 0",
+        "passed": true
+      },
+      {
+        "name": "GS donor hand-arrival trigger and encrypted continuation retain the OTHER shield break 0",
+        "passed": true
+      },
+      {
+        "name": "Hustle still watches entry during fortified shield ST before castle falls 0",
+        "passed": true
+      },
+      {
+        "name": "Literal40368 Dragon-W shield additions resolve BOTH before castle replacement 1",
+        "passed": true
+      },
+      {
+        "name": "GS donor hand-arrival trigger and encrypted continuation retain the OTHER shield break 1",
+        "passed": true
+      },
+      {
+        "name": "Hustle still watches entry during fortified shield ST before castle falls 1",
+        "passed": true
+      },
+      {
+        "name": "Hustle actual paid Beastfolk evolution triggers draw as one creature entry 0",
+        "passed": true
+      },
+      {
+        "name": "Silver at5 creatures never inherits PerfectCastle unbreakable shields 0",
+        "passed": true
+      },
+      {
+        "name": "Hustle actual paid Beastfolk evolution triggers draw as one creature entry 1",
+        "passed": true
+      },
+      {
+        "name": "Silver at5 creatures never inherits PerfectCastle unbreakable shields 1",
+        "passed": true
+      },
+      {
+        "name": "ハザード・ホッパー complete verified definition, image and strict phase boundary",
+        "passed": true
+      },
+      {
+        "name": "ピーカプ・リザード complete verified definition, image and strict phase boundary",
+        "passed": true
+      },
+      {
+        "name": "冒険妖精ポレゴン complete verified definition, image and strict phase boundary",
+        "passed": true
+      },
+      {
+        "name": "無謀鉄人チョイヤ complete verified definition, image and strict phase boundary",
+        "passed": true
+      },
+      {
+        "name": "two legal forty-card decks contain every new card",
+        "passed": true
+      },
+      {
+        "name": "duplicate and changed-scope abilities are rejected",
+        "passed": true
+      },
+      {
+        "name": "dm11-029 returns only at the end of a turn when it really broke a shield 0",
+        "passed": true
+      },
+      {
+        "name": "dm11-029 returns only at the end of a turn when it really broke a shield 1",
+        "passed": true
+      },
+      {
+        "name": "dm11-054 returns only at the end of a turn when it really broke a shield 0",
+        "passed": true
+      },
+      {
+        "name": "dm11-054 returns only at the end of a turn when it really broke a shield 1",
+        "passed": true
+      },
+      {
+        "name": "dm11-029 neither another attacker nor an idle turn causes a return",
+        "passed": true
+      },
+      {
+        "name": "dm11-054 neither another attacker nor an idle turn causes a return",
+        "passed": true
+      },
+      {
+        "name": "dm11-029 does not return after a blocked attack or a creature battle",
+        "passed": true
+      },
+      {
+        "name": "dm11-054 does not return after a blocked attack or a creature battle",
+        "passed": true
+      },
+      {
+        "name": "dm11-029 saved shield does not count as a break",
+        "passed": true
+      },
+      {
+        "name": "dm11-054 saved shield does not count as a break",
+        "passed": true
+      },
+      {
+        "name": "dm11-029 disabled ability creates no delayed return ignored",
+        "passed": true
+      },
+      {
+        "name": "dm11-029 disabled ability creates no delayed return genmu",
+        "passed": true
+      },
+      {
+        "name": "dm11-054 disabled ability creates no delayed return ignored",
+        "passed": true
+      },
+      {
+        "name": "dm11-054 disabled ability creates no delayed return genmu",
+        "passed": true
+      },
+      {
+        "name": "dm11-029 delayed return persists after its ability is ignored",
+        "passed": true
+      },
+      {
+        "name": "dm11-054 delayed return persists after its ability is ignored",
+        "passed": true
+      },
+      {
+        "name": "dm11-029 delayed return cannot move a newly summoned incarnation",
+        "passed": true
+      },
+      {
+        "name": "dm11-054 delayed return cannot move a newly summoned incarnation",
+        "passed": true
+      },
+      {
+        "name": "dm11-029 delayed return follows a later genuine Nature evolution and returns the complete stack",
+        "passed": true
+      },
+      {
+        "name": "dm11-054 delayed return follows a later genuine Nature evolution and returns the complete stack",
+        "passed": true
+      },
+      {
+        "name": "GG suppresses entry and attack triggers but does not suppress a shield-break trigger",
+        "passed": true
+      },
+      {
+        "name": "a sealed source is not moved by a previously established delayed return",
+        "passed": true
+      },
+      {
+        "name": "removing the original source before turn end does not move another copy",
+        "passed": true
+      },
+      {
+        "name": "multiple breaks and multiple creatures keep independent return references",
+        "passed": true
+      },
+      {
+        "name": "a double break establishes the return while shield burning replaces the break",
+        "passed": true
+      },
+      {
+        "name": "return is not scheduled for a deck-return replacement of the break",
+        "passed": true
+      },
+      {
+        "name": "a shield-trigger spell resolves before the break trigger and can skip the unresolved delay",
+        "passed": true
+      },
+      {
+        "name": "a shield-trigger spell may remove the attacker before its queued break trigger resolves",
+        "passed": true
+      },
+      {
+        "name": "delayed return is public information but observations do not share mutable state",
+        "passed": true
+      },
+      {
+        "name": "dm06-032 blocked attack does not cause battle, destruction, Slayer or shield breaks 0",
+        "passed": true
+      },
+      {
+        "name": "dm06-032 blocked attack does not cause battle, destruction, Slayer or shield breaks 1",
+        "passed": true
+      },
+      {
+        "name": "dm06-101 blocked attack does not cause battle, destruction, Slayer or shield breaks 0",
+        "passed": true
+      },
+      {
+        "name": "dm06-101 blocked attack does not cause battle, destruction, Slayer or shield breaks 1",
+        "passed": true
+      },
+      {
+        "name": "dm06-032 still battles a creature when not blocked",
+        "passed": true
+      },
+      {
+        "name": "dm06-101 still battles a creature when not blocked",
+        "passed": true
+      },
+      {
+        "name": "dm06-032 retains Power Attacker and ordinary unblocked shield breaks",
+        "passed": true
+      },
+      {
+        "name": "dm06-101 retains Power Attacker and ordinary unblocked shield breaks",
+        "passed": true
+      },
+      {
+        "name": "dm06-032 does not avoid battle when acting as a blocker",
+        "passed": true
+      },
+      {
+        "name": "dm06-101 does not avoid battle when acting as a blocker",
+        "passed": true
+      },
+      {
+        "name": "dm06-032 ignores blocked-battle avoidance when its abilities are blanked",
+        "passed": true
+      },
+      {
+        "name": "dm06-101 ignores blocked-battle avoidance when its abilities are blanked",
+        "passed": true
+      },
+      {
+        "name": "dm06-032 Guardman alone does not count as blocking",
+        "passed": true
+      },
+      {
+        "name": "dm06-101 Guardman alone does not count as blocking",
+        "passed": true
+      },
+      {
+        "name": "dm06-032 an effect battle is unaffected by the blocked-attack restriction",
+        "passed": true
+      },
+      {
+        "name": "dm06-101 an effect battle is unaffected by the blocked-attack restriction",
+        "passed": true
+      },
+      {
+        "name": "dm06-032 multiple defenses retain the fact that an attack was blocked true",
+        "passed": true
+      },
+      {
+        "name": "dm06-032 multiple defenses retain the fact that an attack was blocked false",
+        "passed": true
+      },
+      {
+        "name": "dm06-101 multiple defenses retain the fact that an attack was blocked true",
+        "passed": true
+      },
+      {
+        "name": "dm06-101 multiple defenses retain the fact that an attack was blocked false",
+        "passed": true
+      },
+      {
+        "name": "dm06-032 still resolves a blocker triggered ability even though attack battle is skipped",
+        "passed": true
+      },
+      {
+        "name": "dm06-101 still resolves a blocker triggered ability even though attack battle is skipped",
+        "passed": true
+      },
+      {
+        "name": "dm06-032 a blocker triggered effect battle happens even during a blocked attack",
+        "passed": true
+      },
+      {
+        "name": "dm06-101 a blocker triggered effect battle happens even during a blocked attack",
+        "passed": true
+      },
+      {
+        "name": "avoiding battle does not retap a blocker explicitly untapped by its own ability",
+        "passed": true
+      },
+      {
+        "name": "combat queries and AI preserve state and do not inspect hidden opposing cards",
+        "passed": true
+      },
+      {
+        "name": "legal forty CPU game with saved continuation and 80 conserved cards 0",
+        "passed": true
+      },
+      {
+        "name": "legal forty CPU game with saved continuation and 80 conserved cards 1",
+        "passed": true
+      },
+      {
+        "name": "Phase 666 validates four complete printed cards and keeps the catalogue IDs",
+        "passed": true
+      },
+      {
+        "name": "Cromwell untaps during only its first attack on each turn",
+        "passed": true
+      },
+      {
+        "name": "Cromwell gives only allied creatures Speed Attacker while face up, including as a stacked card",
+        "passed": true
+      },
+      {
+        "name": "Mangan untaps at the end of its own turn without Shield Go and gains Blocker only with a face-up Shield Go",
+        "passed": true
+      },
+      {
+        "name": "Hepatica gets 4000 power and W-Breaker once, and cannot be blocked by smaller creatures",
+        "passed": true
+      },
+      {
+        "name": "Time Paradox may return a cost-four-or-less creature of either side: ally",
+        "passed": true
+      },
+      {
+        "name": "Time Paradox may return a cost-four-or-less creature of either side: enemy",
+        "passed": true
+      },
+      {
+        "name": "Time Paradox may return a cost-four-or-less creature of either side: skip",
+        "passed": true
+      },
+      {
+        "name": "Time Paradox returns to hand on destruction even with no face-up Shield Go",
+        "passed": true
+      },
+      {
+        "name": "Time Paradox checks its condition when the attack effect resolves: true",
+        "passed": true
+      },
+      {
+        "name": "Time Paradox checks its condition when the attack effect resolves: false",
+        "passed": true
+      },
+      {
+        "name": "ordinary CPU keeps its sole essential blocker at 0 shields seat0",
+        "passed": true
+      },
+      {
+        "name": "ordinary CPU keeps its sole essential blocker at 1 shields seat0",
+        "passed": true
+      },
+      {
+        "name": "ordinary CPU keeps its sole essential blocker at 2 shields seat0",
+        "passed": true
+      },
+      {
+        "name": "ordinary CPU keeps its sole essential blocker at 0 shields seat1",
+        "passed": true
+      },
+      {
+        "name": "ordinary CPU keeps its sole essential blocker at 1 shields seat1",
+        "passed": true
+      },
+      {
+        "name": "ordinary CPU keeps its sole essential blocker at 2 shields seat1",
+        "passed": true
+      },
+      {
+        "name": "CPU uses a spare blocker but retains one against the visible direct counterattack seat0",
+        "passed": true
+      },
+      {
+        "name": "CPU uses a spare blocker but retains one against the visible direct counterattack seat1",
+        "passed": true
+      },
+      {
+        "name": "a visible immediate win overrides saving the last blocker seat0",
+        "passed": true
+      },
+      {
+        "name": "a visible immediate win overrides saving the last blocker seat1",
+        "passed": true
+      },
+      {
+        "name": "nine-body finish is taken instead of trading away the only spare hit seat0",
+        "passed": true
+      },
+      {
+        "name": "nine-body finish is taken instead of trading away the only spare hit seat1",
+        "passed": true
+      },
+      {
+        "name": "finish search supports twelve attackers but remains conservative beyond its fixed node and size caps",
+        "passed": true
+      },
+      {
+        "name": "endgame decisions do not inspect private identities, deck order, seed or live RNG",
+        "passed": true
+      },
+      {
+        "name": "keeping the blocker actually survives the following native direct attack",
+        "passed": true
+      },
+      {
+        "name": "ordinary CPU G Strike stops the ready threat instead of the larger tapped attacker",
+        "passed": true
+      },
+      {
+        "name": "CPU does not stack G Strike on an already stopped creature or consume private information",
+        "passed": true
+      },
+      {
+        "name": "G Strike still chooses a ready large threat when it can attack",
+        "passed": true
+      },
+      {
+        "name": "Fire deploys its sole small creature once then grants it speed instead of choosing an empty second deployment",
+        "passed": true
+      },
+      {
+        "name": "Fire combines speed and first-attack untap on a new creature rather than granting speed twice",
+        "passed": true
+      },
+      {
+        "name": "Fire can still choose two deployments when two small creatures are available",
+        "passed": true
+      },
+      {
+        "name": "Fire speed target is the new smaller creature rather than an older ready large one",
+        "passed": true
+      },
+      {
+        "name": "CPU blocks a shield-clearing hit when its remaining blockers cannot cover the visible direct attacks",
+        "passed": true
+      },
+      {
+        "name": "CPU does not sacrifice its sole blocker to a large hit with no follow-up attackers",
+        "passed": true
+      },
+      {
+        "name": "a G Strike lock on the follow-ups removes the emergency-block requirement",
+        "passed": true
+      },
+      {
+        "name": "the Gift discount stays in hypothetical public positions and does not force planner fallbacks",
+        "passed": true
+      },
+      {
+        "name": "phase2625 full official faces, stats, images, restrictions and original/reprint IDs",
+        "passed": true
+      },
+      {
+        "name": "phase2625 complete two original images, printed marked abilities and restrictions verified",
+        "passed": true
+      },
+      {
+        "name": "phase2625 normal paid printed summon 0,dm22ex1-075",
+        "passed": true
+      },
+      {
+        "name": "phase2625 normal paid printed summon 0,dmx22b-125",
+        "passed": true
+      },
+      {
+        "name": "phase2625 QA43919 source in hand does not share but printed own Galaxyshield works 0",
+        "passed": true
+      },
+      {
+        "name": "phase2625 live battle sources share only marked abilities in own 0,hand",
+        "passed": true
+      },
+      {
+        "name": "phase2625 live battle sources share only marked abilities in own 0,mana",
+        "passed": true
+      },
+      {
+        "name": "phase2625 live battle sources share only marked abilities in own 0,grave",
+        "passed": true
+      },
+      {
+        "name": "phase2625 live battle sources share only marked abilities in own 0,deck",
+        "passed": true
+      },
+      {
+        "name": "phase2625 live battle sources share only marked abilities in own 0,extra",
+        "passed": true
+      },
+      {
+        "name": "phase2625 live battle sources share only marked abilities in own 0,gr",
+        "passed": true
+      },
+      {
+        "name": "phase2625 live battle sources share only marked abilities in own 0,shields",
+        "passed": true
+      },
+      {
+        "name": "phase2625 battle recipient shares both marked abilities, not ordinary abilities from all zones 0",
+        "passed": true
+      },
+      {
+        "name": "phase2625 evolution source cards also receive all-zone marked abilities 0",
+        "passed": true
+      },
+      {
+        "name": "phase2625 source never grants from disabled or wrong zone 0,hand",
+        "passed": true
+      },
+      {
+        "name": "phase2625 source never grants from disabled or wrong zone 0,grave",
+        "passed": true
+      },
+      {
+        "name": "phase2625 source never grants from disabled or wrong zone 0,mana",
+        "passed": true
+      },
+      {
+        "name": "phase2625 source never grants from disabled or wrong zone 0,shields",
+        "passed": true
+      },
+      {
+        "name": "phase2625 source never grants from disabled or wrong zone 0,under",
+        "passed": true
+      },
+      {
+        "name": "phase2625 source never grants from disabled or wrong zone 0,ignored",
+        "passed": true
+      },
+      {
+        "name": "phase2625 source never grants from disabled or wrong zone 0,sealed",
+        "passed": true
+      },
+      {
+        "name": "phase2625 source never grants from disabled or wrong zone 0,faceDown",
+        "passed": true
+      },
+      {
+        "name": "phase2625 source never grants from disabled or wrong zone 0,leaving",
+        "passed": true
+      },
+      {
+        "name": "phase2625 source never grants from disabled or wrong zone 0,enemy",
+        "passed": true
+      },
+      {
+        "name": "phase2625 native Ataripon suppresses matching provider and Memotta borrows its super ability 0",
+        "passed": true
+      },
+      {
+        "name": "phase2625 two independent providers retain duplicate marked Galaxy instances without forwarding sharing 0",
+        "passed": true
+      },
+      {
+        "name": "phase2625 inherited Galaxyshield pays Light2 without executing, then paid summon at own start 0",
+        "passed": true
+      },
+      {
+        "name": "phase2625 own printed Galaxyshield still summons without any battle provider 0",
+        "passed": true
+      },
+      {
+        "name": "phase2625 losing last provider before own start leaves borrowed shield in place 0",
+        "passed": true
+      },
+      {
+        "name": "phase2625 inherited alternate payment respects Light mana and adds no grave or mana zone permission 0",
+        "passed": true
+      },
+      {
+        "name": "phase2625 manual native mana selection survives encrypted restore of granted Galaxy payment 0",
+        "passed": true
+      },
+      {
+        "name": "phase2625 borrowed trigger declares and summons a real Survivor from broken shield 0",
+        "passed": true
+      },
+      {
+        "name": "phase2625 own printed Atacamite trigger needs no provider 0",
+        "passed": true
+      },
+      {
+        "name": "phase2625 inherited trigger applies to effect shield-to-hand as well as combat break 0",
+        "passed": true
+      },
+      {
+        "name": "phase2625 native trigger prohibition still blocks inherited ST 0",
+        "passed": true
+      },
+      {
+        "name": "phase2625 Atacamite retains multicolor tapped mana entry 0",
+        "passed": true
+      },
+      {
+        "name": "phase2625 actual Genmu suppresses cost4 Galaxy sharing but not cost6 Atacamite sharing 0",
+        "passed": true
+      },
+      {
+        "name": "phase2625 captured native Galaxy start survives provider departure across AES and respects exact shield visit 0",
+        "passed": true
+      },
+      {
+        "name": "phase2625 a stale native Galaxy start cannot use a new shield visit with same physical UID 0",
+        "passed": true
+      },
+      {
+        "name": "phase2625 physical owner does not determine control of a live super-survivor source 0",
+        "passed": true
+      },
+      {
+        "name": "phase2625 resolving native no-ST shield return still forbids newly inherited trigger 0",
+        "passed": true
+      },
+      {
+        "name": "phase2625 encrypted online inherited Galaxy payment and shield art preserve physical IDs 0",
+        "passed": true
+      },
+      {
+        "name": "phase2625 normal paid printed summon 1,dm22ex1-075",
+        "passed": true
+      },
+      {
+        "name": "phase2625 normal paid printed summon 1,dmx22b-125",
+        "passed": true
+      },
+      {
+        "name": "phase2625 QA43919 source in hand does not share but printed own Galaxyshield works 1",
+        "passed": true
+      },
+      {
+        "name": "phase2625 live battle sources share only marked abilities in own 1,hand",
+        "passed": true
+      },
+      {
+        "name": "phase2625 live battle sources share only marked abilities in own 1,mana",
+        "passed": true
+      },
+      {
+        "name": "phase2625 live battle sources share only marked abilities in own 1,grave",
+        "passed": true
+      },
+      {
+        "name": "phase2625 live battle sources share only marked abilities in own 1,deck",
+        "passed": true
+      },
+      {
+        "name": "phase2625 live battle sources share only marked abilities in own 1,extra",
+        "passed": true
+      },
+      {
+        "name": "phase2625 live battle sources share only marked abilities in own 1,gr",
+        "passed": true
+      },
+      {
+        "name": "phase2625 live battle sources share only marked abilities in own 1,shields",
+        "passed": true
+      },
+      {
+        "name": "phase2625 battle recipient shares both marked abilities, not ordinary abilities from all zones 1",
+        "passed": true
+      },
+      {
+        "name": "phase2625 evolution source cards also receive all-zone marked abilities 1",
+        "passed": true
+      },
+      {
+        "name": "phase2625 source never grants from disabled or wrong zone 1,hand",
+        "passed": true
+      },
+      {
+        "name": "phase2625 source never grants from disabled or wrong zone 1,grave",
+        "passed": true
+      },
+      {
+        "name": "phase2625 source never grants from disabled or wrong zone 1,mana",
+        "passed": true
+      },
+      {
+        "name": "phase2625 source never grants from disabled or wrong zone 1,shields",
+        "passed": true
+      },
+      {
+        "name": "phase2625 source never grants from disabled or wrong zone 1,under",
+        "passed": true
+      },
+      {
+        "name": "phase2625 source never grants from disabled or wrong zone 1,ignored",
+        "passed": true
+      },
+      {
+        "name": "phase2625 source never grants from disabled or wrong zone 1,sealed",
+        "passed": true
+      },
+      {
+        "name": "phase2625 source never grants from disabled or wrong zone 1,faceDown",
+        "passed": true
+      },
+      {
+        "name": "phase2625 source never grants from disabled or wrong zone 1,leaving",
+        "passed": true
+      },
+      {
+        "name": "phase2625 source never grants from disabled or wrong zone 1,enemy",
+        "passed": true
+      },
+      {
+        "name": "phase2625 native Ataripon suppresses matching provider and Memotta borrows its super ability 1",
+        "passed": true
+      },
+      {
+        "name": "phase2625 two independent providers retain duplicate marked Galaxy instances without forwarding sharing 1",
+        "passed": true
+      },
+      {
+        "name": "phase2625 inherited Galaxyshield pays Light2 without executing, then paid summon at own start 1",
+        "passed": true
+      },
+      {
+        "name": "phase2625 own printed Galaxyshield still summons without any battle provider 1",
+        "passed": true
+      },
+      {
+        "name": "phase2625 losing last provider before own start leaves borrowed shield in place 1",
+        "passed": true
+      },
+      {
+        "name": "phase2625 inherited alternate payment respects Light mana and adds no grave or mana zone permission 1",
+        "passed": true
+      },
+      {
+        "name": "phase2625 manual native mana selection survives encrypted restore of granted Galaxy payment 1",
+        "passed": true
+      },
+      {
+        "name": "phase2625 borrowed trigger declares and summons a real Survivor from broken shield 1",
+        "passed": true
+      },
+      {
+        "name": "phase2625 own printed Atacamite trigger needs no provider 1",
+        "passed": true
+      },
+      {
+        "name": "phase2625 inherited trigger applies to effect shield-to-hand as well as combat break 1",
+        "passed": true
+      },
+      {
+        "name": "phase2625 native trigger prohibition still blocks inherited ST 1",
+        "passed": true
+      },
+      {
+        "name": "phase2625 Atacamite retains multicolor tapped mana entry 1",
+        "passed": true
+      },
+      {
+        "name": "phase2625 actual Genmu suppresses cost4 Galaxy sharing but not cost6 Atacamite sharing 1",
+        "passed": true
+      },
+      {
+        "name": "phase2625 captured native Galaxy start survives provider departure across AES and respects exact shield visit 1",
+        "passed": true
+      },
+      {
+        "name": "phase2625 a stale native Galaxy start cannot use a new shield visit with same physical UID 1",
+        "passed": true
+      },
+      {
+        "name": "phase2625 physical owner does not determine control of a live super-survivor source 1",
+        "passed": true
+      },
+      {
+        "name": "phase2625 resolving native no-ST shield return still forbids newly inherited trigger 1",
+        "passed": true
+      },
+      {
+        "name": "phase2625 encrypted online inherited Galaxy payment and shield art preserve physical IDs 1",
+        "passed": true
+      },
+      {
+        "name": "phase2625 start captures each source instance; already triggered grant resolves after provider leaves",
+        "passed": true
+      },
+      {
+        "name": "phase2626 full official faces, stats, images, restrictions and original/reprint IDs",
+        "passed": true
+      },
+      {
+        "name": "phase2626 exact full official artist search has275 unique print IDs and six complete hashed pages",
+        "passed": true
+      },
+      {
+        "name": "phase2626 all enabled canonical and selected art rows agree with exact printing metadata",
+        "passed": true
+      },
+      {
+        "name": "phase2626 one full original image and strict printed creature stats; Hero-only teacher remains absent",
+        "passed": true
+      },
+      {
+        "name": "phase2626 valid two chosen prints preserve canonical deck name counts, schema and80 physical cards",
+        "passed": true
+      },
+      {
+        "name": "phase2626 normal teacher summon pays printed4 before its aura exists 0",
+        "passed": true
+      },
+      {
+        "name": "phase2626 two native optional auras allow0/1/2 separately for each artist print 0,0",
+        "passed": true
+      },
+      {
+        "name": "phase2626 two native optional auras allow0/1/2 separately for each artist print 0,1",
+        "passed": true
+      },
+      {
+        "name": "phase2626 two native optional auras allow0/1/2 separately for each artist print 0,2",
+        "passed": true
+      },
+      {
+        "name": "phase2626 actual selected printing determines eligibility; foreign art cannot forge artist 0,",
+        "passed": true
+      },
+      {
+        "name": "phase2626 actual selected printing determines eligibility; foreign art cannot forge artist 0,dmx25-033",
+        "passed": true
+      },
+      {
+        "name": "phase2626 actual selected printing determines eligibility; foreign art cannot forge artist 0,dmx12b-080",
+        "passed": true
+      },
+      {
+        "name": "phase2626 actual selected printing determines eligibility; foreign art cannot forge artist 0,dmex03-023",
+        "passed": true
+      },
+      {
+        "name": "phase2626 affordability uses chosen physical copy UID among same canonical card 0,false",
+        "passed": true
+      },
+      {
+        "name": "phase2626 affordability uses chosen physical copy UID among same canonical card 0,true",
+        "passed": true
+      },
+      {
+        "name": "phase2626 native current-zone cost read uses real art and independent origin 0,mana",
+        "passed": true
+      },
+      {
+        "name": "phase2626 native current-zone cost read uses real art and independent origin 0,grave",
+        "passed": true
+      },
+      {
+        "name": "phase2626 native current-zone cost read uses real art and independent origin 0,deck",
+        "passed": true
+      },
+      {
+        "name": "phase2626 native current-zone cost read uses real art and independent origin 0,extra",
+        "passed": true
+      },
+      {
+        "name": "phase2626 reductions stop at1, never discount an artist spell face or fixed payment 0",
+        "passed": true
+      },
+      {
+        "name": "phase2626 inactive/wrong-controller teacher never discounts 0,ignored",
+        "passed": true
+      },
+      {
+        "name": "phase2626 inactive/wrong-controller teacher never discounts 0,sealed",
+        "passed": true
+      },
+      {
+        "name": "phase2626 inactive/wrong-controller teacher never discounts 0,hand",
+        "passed": true
+      },
+      {
+        "name": "phase2626 inactive/wrong-controller teacher never discounts 0,grave",
+        "passed": true
+      },
+      {
+        "name": "phase2626 inactive/wrong-controller teacher never discounts 0,enemy",
+        "passed": true
+      },
+      {
+        "name": "phase2626 inactive/wrong-controller teacher never discounts 0,Genmu",
+        "passed": true
+      },
+      {
+        "name": "phase2626 native no-reduction enemy prohibition overrides exact artist eligibility 0",
+        "passed": true
+      },
+      {
+        "name": "phase2626 a native Memotta copy shares the optional artist aura 0",
+        "passed": true
+      },
+      {
+        "name": "phase2626 manual mana and AES preserve exact chosen art and optional reduction 0",
+        "passed": true
+      },
+      {
+        "name": "phase2626 encrypted service resolves native optional artist payment and preserves physical deck copy 0",
+        "passed": true
+      },
+      {
+        "name": "phase2626 normal teacher summon pays printed4 before its aura exists 1",
+        "passed": true
+      },
+      {
+        "name": "phase2626 two native optional auras allow0/1/2 separately for each artist print 1,0",
+        "passed": true
+      },
+      {
+        "name": "phase2626 two native optional auras allow0/1/2 separately for each artist print 1,1",
+        "passed": true
+      },
+      {
+        "name": "phase2626 two native optional auras allow0/1/2 separately for each artist print 1,2",
+        "passed": true
+      },
+      {
+        "name": "phase2626 actual selected printing determines eligibility; foreign art cannot forge artist 1,",
+        "passed": true
+      },
+      {
+        "name": "phase2626 actual selected printing determines eligibility; foreign art cannot forge artist 1,dmx25-033",
+        "passed": true
+      },
+      {
+        "name": "phase2626 actual selected printing determines eligibility; foreign art cannot forge artist 1,dmx12b-080",
+        "passed": true
+      },
+      {
+        "name": "phase2626 actual selected printing determines eligibility; foreign art cannot forge artist 1,dmex03-023",
+        "passed": true
+      },
+      {
+        "name": "phase2626 affordability uses chosen physical copy UID among same canonical card 1,false",
+        "passed": true
+      },
+      {
+        "name": "phase2626 affordability uses chosen physical copy UID among same canonical card 1,true",
+        "passed": true
+      },
+      {
+        "name": "phase2626 native current-zone cost read uses real art and independent origin 1,mana",
+        "passed": true
+      },
+      {
+        "name": "phase2626 native current-zone cost read uses real art and independent origin 1,grave",
+        "passed": true
+      },
+      {
+        "name": "phase2626 native current-zone cost read uses real art and independent origin 1,deck",
+        "passed": true
+      },
+      {
+        "name": "phase2626 native current-zone cost read uses real art and independent origin 1,extra",
+        "passed": true
+      },
+      {
+        "name": "phase2626 reductions stop at1, never discount an artist spell face or fixed payment 1",
+        "passed": true
+      },
+      {
+        "name": "phase2626 inactive/wrong-controller teacher never discounts 1,ignored",
+        "passed": true
+      },
+      {
+        "name": "phase2626 inactive/wrong-controller teacher never discounts 1,sealed",
+        "passed": true
+      },
+      {
+        "name": "phase2626 inactive/wrong-controller teacher never discounts 1,hand",
+        "passed": true
+      },
+      {
+        "name": "phase2626 inactive/wrong-controller teacher never discounts 1,grave",
+        "passed": true
+      },
+      {
+        "name": "phase2626 inactive/wrong-controller teacher never discounts 1,enemy",
+        "passed": true
+      },
+      {
+        "name": "phase2626 inactive/wrong-controller teacher never discounts 1,Genmu",
+        "passed": true
+      },
+      {
+        "name": "phase2626 native no-reduction enemy prohibition overrides exact artist eligibility 1",
+        "passed": true
+      },
+      {
+        "name": "phase2626 a native Memotta copy shares the optional artist aura 1",
+        "passed": true
+      },
+      {
+        "name": "phase2626 manual mana and AES preserve exact chosen art and optional reduction 1",
+        "passed": true
+      },
+      {
+        "name": "phase2626 encrypted service resolves native optional artist payment and preserves physical deck copy 1",
+        "passed": true
+      },
+      {
+        "name": "strategic policy casts newly supported removal instead of passing",
+        "passed": true
+      },
+      {
+        "name": "strategic seal removal keeps a valid unknown card in hypothetical graveyards",
+        "passed": true
+      },
+      {
+        "name": "manual UI complete game: seed 1",
+        "passed": true
+      }
+    ],
+    "scope": "Original castle2411, break watcher484, ShieldGo666; focused SuperSurvivor2625/Matsumoto2626, AI endgame/tactics, manual UI unit and bounded strategic tests, one previously failing actual complete game seed1 after guard fix. Original thirty-game long group is NOT repeated; remaining20 failing seeds from preexisting exception are recorded as not individually rerun, never claimed passing.",
+    "preexistingExceptionEvidence": {
+      "baseline": "87473cd0da3c387e4eb42922f4f1883cebf2ea58",
+      "source": "dist/engine.js zoneCard nonbattle ownership guards",
+      "oldGuardSha256": "fcfe9bd010802c2b3dddb2974447da5896f3d20f0e3fa5ec5749f21043d90816",
+      "unchangedBeforeFix": true,
+      "longRun": "related-2649",
+      "actualFailure": "21 manual-UI complete-game seeds throw own.shields.flatMap is not a function; observation has numeric shields",
+      "reproducer": "diagnostic-2649-ai-count-real",
+      "resolution": "Guard shield-card enumeration on real arrays; keep count-only observation and hidden information unchanged; use bounded targeted reproductions, never repeat the same long group.",
+      "fixtureCorrection": "Initial guessed dmrp17-s01 is not EX-life; corrected to actual dmrp17-s07 Zardikrika before demonstrating all four identical TypeErrors.",
+      "affectedVerification": {
+        "core": "focused-2649-ai-count-fixed",
+        "publicShields": "focused-2649-ai-public",
+        "related": "related-2649-affected",
+        "boundedUI": "related-2649-ui-ai-bounded",
+        "fullGameSeed1": "related-2649-ui-seed1"
+      }
+    },
+    "incompleteLongVerification": [
+      {
+        "run": "related-2649",
+        "originalFailed": 21,
+        "remainingNotIndividuallyRerun": [
+          "manual UI complete game: seed 2",
+          "manual UI complete game: seed 4",
+          "manual UI complete game: seed 5",
+          "manual UI complete game: seed 6",
+          "manual UI complete game: seed 7",
+          "manual UI complete game: seed 8",
+          "manual UI complete game: seed 9",
+          "manual UI complete game: seed 12",
+          "manual UI complete game: seed 13",
+          "manual UI complete game: seed 14",
+          "manual UI complete game: seed 15",
+          "manual UI complete game: seed 18",
+          "manual UI complete game: seed 19",
+          "manual UI complete game: seed 20",
+          "manual UI complete game: seed 21",
+          "manual UI complete game: seed 23",
+          "manual UI complete game: seed 25",
+          "manual UI complete game: seed 27",
+          "manual UI complete game: seed 29",
+          "manual UI complete game: seed 30"
+        ],
+        "reason": "All 21 shared the same baseline-existing TypeError; guard fixed and direct reproductions, affected regressions and seed1 passed. Do not repeat unchanged long group. Exact other20 complete games remain unconfirmed."
+      }
+    ]
+  },
+  "stoppedOverlyBroadRun": {
+    "run": "related-2649-ui-ai-bounded",
+    "seconds": 349.102,
+    "status": "stopped-incomplete",
+    "reason": "Negated test-name filter did not restrict selected scope; stopped only own current-turn process group84656 after confirming command. Replaced by positive explicit6-case selection; do not repeat this group."
+  },
+  "commitMechanism": "Isolated verified-path tree and commit-tree, atomic update-ref; ordinary commit/index refresh previously hangs reading unrelated tools/support-phase-1227.json. Preserve unrelated paths and normal index, no hooks configured, no push."
+}
