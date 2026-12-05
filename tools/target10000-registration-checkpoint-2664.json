@@ -124,6 +124,22 @@
       "log": "tmp/duema-target-10000/invariants-2664.log",
       "passed": 0,
       "logSha256": "2aa38f211a50982dfee94011171e01a9a3bf160fafdc7df8dd054fe0174a7071"
+    },
+    "focused-2664-print-picker-fixed": {
+      "name": "focused-2664-print-picker-fixed",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=spec",
+        "--test-name-pattern=both original",
+        "tests/standard2664-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.802,
+      "log": "tmp/duema-target-10000/focused-2664-print-picker-fixed.log",
+      "passed": 1,
+      "logSha256": "fe3ce9b746288113b4b0b3173885325fdd9d4d80b40dc4ada14e80382d9d8723"
     }
   },
   "totalTestsPassed": 22,
@@ -194,6 +210,11 @@
       "seconds": 11.346,
       "log": "tmp/duema-target-10000/focused-2664-initial.log",
       "reason": "Initial47 behavioral/metadata cases passed; one exact-spec metadata assertion caught a stale unused g2387Field:null in reprint alias pin after canonical cleanup. Removed same unused field from alias pin and manifest; metadata2 passed. No runtime change or repeated behavioral suite."
+    },
+    {
+      "name": "focused-2664-print-picker",
+      "code": 1,
+      "reason": "Test assumed compact optional image property always present; actual native UI derives verified a/b suffix URLs from two-face catalogue. Corrected test uses real createCatalogue/createCardArt strict front/back sources; implementation unchanged."
     }
   ],
   "previousProcessResolution": {
@@ -204,7 +225,7 @@
   },
   "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
   "distinctTestsPassed": 68,
-  "successfulEffectTestExecutions": 69,
+  "successfulEffectTestExecutions": 70,
   "testCountInterpretation": "48 distinct focused and20 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
   "focusedCoverageEvidence": {
     "phase": 2664,
@@ -291,6 +312,25 @@
           "phase2664 both original149 and reprint150 full artwork front5field back8/12000/T3; original Blade IDs unchanged"
         ],
         "logSha256": "e874ba7a9291ed84385eab8dd746acf9d23470ce723392d7d6afb83f4496878c"
+      },
+      {
+        "name": "focused-2664-print-picker-fixed",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=spec",
+          "--test-name-pattern=both original",
+          "tests/standard2664-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.802,
+        "log": "tmp/duema-target-10000/focused-2664-print-picker-fixed.log",
+        "passed": 1,
+        "logSha256": "fe3ce9b746288113b4b0b3173885325fdd9d4d80b40dc4ada14e80382d9d8723",
+        "passedCases": [
+          "phase2664 both original149 and reprint150 full artwork front5field back8/12000/T3; original Blade IDs unchanged"
+        ]
       }
     ],
     "finalCases": [
@@ -528,8 +568,24 @@
     ],
     "relatedDistinctPassed": 20,
     "relatedSuccessfulExecutions": 20,
-    "testSourceSha256": "f4ebbcaaf5b580ddc6090828426f1d65ddde9617540200d2d80051403b85a04d",
-    "scope": "Two physical print IDs map one new fortress name; all4 full artwork hashes. Native extra front field, own Fire Dragon/Humanoid attacks, matched nonevo mandatory deploy and misses bottom, actual second Dragon incl before source, optional release/no reentry/untap and wrong-turn/ignore negatives, DX exact3 Dragon including evolution SA and fewer2/mixed/Humanoid negatives, native all5 departure Evasion→original field, inactive source returns extra, AES and encrypted identity. Reuses 2391/2355 runtime unchanged; no repeated whole long group."
+    "testSourceSha256": "85e2da46bbe35d36327721ea60818b0570dd5a542373906cfb3851702d93fdcf",
+    "scope": "Two physical print IDs map one new fortress name; all4 full artwork hashes. Native extra front field, own Fire Dragon/Humanoid attacks, matched nonevo mandatory deploy and misses bottom, actual second Dragon incl before source, optional release/no reentry/untap and wrong-turn/ignore negatives, DX exact3 Dragon including evolution SA and fewer2/mixed/Humanoid negatives, native all5 departure Evasion→original field, inactive source returns extra, AES and encrypted identity. Reuses 2391/2355 runtime unchanged; no repeated whole long group.",
+    "printingArtifactEvidence": {
+      "paths": [
+        "dist/card-printings-data.js",
+        "tools/card-printings-sources.json"
+      ],
+      "existingRowsPreserved": 3442,
+      "addedRows": [
+        [
+          "dmex08-149",
+          "dmex08-150"
+        ]
+      ],
+      "generatedDataSha256": "b521b3b0fb67b910e12b7c99ffe843f4c2ddbfe212ce5352221ab42b59da76fc",
+      "validationRun": "focused-2664-print-picker-fixed",
+      "scope": "Real app catalogue includes both printed faces; strict printing front/back sources include exact official150a/150b artwork already hash-reviewed. Optional compact row.image may be absent because native URL fallbacks infer official suffixes."
+    }
   },
   "goalCountScopes": {
     "startNames": 11476,
@@ -549,5 +605,21 @@
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
     },
     "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+  },
+  "verifiedGeneratedPrintingArtifacts": {
+    "paths": [
+      "dist/card-printings-data.js",
+      "tools/card-printings-sources.json"
+    ],
+    "existingRowsPreserved": 3442,
+    "addedRows": [
+      [
+        "dmex08-149",
+        "dmex08-150"
+      ]
+    ],
+    "generatedDataSha256": "b521b3b0fb67b910e12b7c99ffe843f4c2ddbfe212ce5352221ab42b59da76fc",
+    "validationRun": "focused-2664-print-picker-fixed",
+    "scope": "Real app catalogue includes both printed faces; strict printing front/back sources include exact official150a/150b artwork already hash-reviewed. Optional compact row.image may be absent because native URL fallbacks infer official suffixes."
   }
 }

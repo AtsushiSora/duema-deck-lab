@@ -379,7 +379,10 @@
     "relatedEvidenceRuns": [
       "related-2664-three-stage-batrai"
     ],
-    "resolvedAttempts": "Initial47 behavioral/metadata cases passed; one exact-spec metadata assertion caught a stale unused g2387Field:null in reprint alias pin after canonical cleanup. Removed same unused field from alias pin and manifest; metadata2 passed. No runtime change or repeated behavioral suite."
+    "resolvedAttempts": "Initial47 behavioral/metadata cases passed; one exact-spec metadata assertion caught a stale unused g2387Field:null in reprint alias pin after canonical cleanup. Removed same unused field from alias pin and manifest; metadata2 passed. No runtime change or repeated behavioral suite.",
+    "additionalRuns": [
+      "focused-2664-print-picker-fixed"
+    ]
   },
   "regulationVerification": {
     "source": "https://dm.takaratomy.co.jp/rule/regulation/",
@@ -393,5 +396,21 @@
     }
   },
   "registeredCardVerificationPending": [],
-  "incompleteVerification": []
+  "incompleteVerification": [],
+  "verifiedGeneratedPrintingArtifacts": {
+    "paths": [
+      "dist/card-printings-data.js",
+      "tools/card-printings-sources.json"
+    ],
+    "existingRowsPreserved": 3442,
+    "addedRows": [
+      [
+        "dmex08-149",
+        "dmex08-150"
+      ]
+    ],
+    "generatedDataSha256": "b521b3b0fb67b910e12b7c99ffe843f4c2ddbfe212ce5352221ab42b59da76fc",
+    "validationRun": "focused-2664-print-picker-fixed",
+    "scope": "Real app catalogue includes both printed faces; strict printing front/back sources include exact official150a/150b artwork already hash-reviewed. Optional compact row.image may be absent because native URL fallbacks infer official suffixes."
+  }
 }
