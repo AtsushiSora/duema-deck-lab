@@ -152,14 +152,7 @@
             ],
             "g34Attack": [
               {
-                "op": "PIGAttack2660",
-                "g1286TriggerCondition": {
-                  "g334ZoneCount": {
-                    "zone": "hand",
-                    "opponent": true,
-                    "max": 0
-                  }
-                }
+                "op": "PIGAttack2660"
               }
             ]
           }
@@ -329,17 +322,19 @@
       "dm25ex4-PR5"
     ],
     "rulingScope": "All3 full original images reviewed. Front slayer/optional random enemy hand1; exact second ACTUAL enemy discard each turn (replacement is not discard, physical twins one count). Middle W2 first per-turn creature-or-spell execution including paid/free/GR, shared combined counter even before watcher enters; enemy chooses own hand1; own-end enemyHand0 awaken conditional. Final slayer/W2 optional all own grave→hand Dark FinalDoron shared per-player game right and empty all return preserves right; attack only if enemy hand0 enemy chooses one own shield GROUP→grave, no ST and correct all stacked physical cards. All faces/native Release/extra choice/AES/service preserve physical card and schemas.",
-    "focusedRun": "focused-2660-conditional",
+    "focusedRun": "focused-2660-rule6034",
     "relatedRun": "related-2660-three-stage",
     "relatedEvidenceRuns": [
       "related-2660-three-stage",
-      "related-2660-native-counters"
+      "related-2660-native-counters",
+      "related-2660-literal48159-corrected"
     ],
     "additionalRuns": [
       "focused-2660-fixes",
-      "related-2660-native-counters"
+      "related-2660-native-counters",
+      "related-2660-literal48159-corrected"
     ],
-    "resolvedAttempts": "All6 initial failures were fixture expectations: broken shields add ordinary hand cards after the front attack; 9500-power Hanusa was weaker than final11000 and could not exercise final Slayer/Release. Corrected hand totals and tested both active Slayer faces against actual15000 Gladian. Native g1286TriggerCondition added to final conditional attack at declaration; actual AllYes later discard cannot create a missed trigger, and saved pending rechecks current hand. All final cases passed."
+    "resolvedAttempts": "Initial fixtures corrected hand gains from normal broken shields and actual stronger battle opponent. Rule603.4 review then invalidated the declaration-only PIG condition assumption and exposed prematurely filtered Nike end/Katsudon entry queues. All corrected full metadata, both actual AllYes orders, later-true end conditions and exact original QA48159 without an extra fixture creature passed; final focused coverage excludes the withdrawn assumption tests."
   },
   "regulationVerification": {
     "source": "https://dm.takaratomy.co.jp/rule/regulation/",
@@ -360,5 +355,18 @@
     "interpretation": "GR召喚はコストを支払ったものとして行う召喚なので、新カードの最初のクリーチャー実行にも含める。非召喚のPutは含めない。Native GR/free/paid/spell and nonSummon cases measured in focused2660; old aggregate execution counters are unchanged."
   },
   "registeredCardVerificationPending": [],
-  "incompleteVerification": []
+  "incompleteVerification": [],
+  "conditionalTriggerRemediation": {
+    "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=58",
+    "rule": "603.4",
+    "interpretation": "Conditions on these triggered abilities are checked only at resolution, regardless of their truth at triggering. Existing g1286 special granted-ability predicate is unchanged; it must not annotate PIG hand condition.",
+    "implementation": "Remove mistaken PIG g1286 annotation; unconditional native Nike any-end and Katsudon other-entry queues, then exact-instance resolution condition. Own-turn-only Butan end still requires its actual own end event.",
+    "literalQA48159": "Corrected fixture starts with Katsudon only: CannonPippee is second creature, then WinningRyusei is third; both entry triggers are queued and can reach final.",
+    "withdrawn": "Original two declaration-only AllYes cases are invalid, removed from final evidence. Both actual effect orders and six end-condition-later-true cases passed.",
+    "verification": [
+      "focused-2660-rule6034",
+      "related-2660-literal48159-corrected"
+    ],
+    "supersedesLocalUnpublishedCommit": "4057aada38f9c08e1788a90a9f18875552c7f2b8"
+  }
 }

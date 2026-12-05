@@ -29,7 +29,6 @@ export function createPsychicStages2658(api,h){
   },
   entry(s,p,y,options){
    if(options.ignoreEntry||y.sealed||y.faceDown||!api.isCreature(s,y))return;
-   if(!endCondition(s,p,'creatures3'))return;
    for(const x of creatures(s,p))if(x.uid!==y.uid&&!x.sealed&&!x.faceDown&&effective(x,s).g2659EntryAwaken)queueAwaken(s,p,x,'creatures3');
   },
   attack(s,p,y){
@@ -42,7 +41,7 @@ export function createPsychicStages2658(api,h){
   },
   end(s){return [s.active,1-s.active].flatMap(p=>creatures(s,p).flatMap(x=>{
    const kind=effective(x,s).g2658EndAwaken;
-   return !x.sealed&&!x.faceDown&&kind&&endCondition(s,p,kind)?[{player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_StageAwaken2658',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,condition:kind})}]:[];
+   return !x.sealed&&!x.faceDown&&kind&&(kind!=='enemyHandEmpty'||s.active===p)?[{player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_StageAwaken2658',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,condition:kind})}]:[];
   }));},
   run(s,t){
    if(t.op==='g34_StageAwaken2658'){
