@@ -206993,5 +206993,94 @@
       },
       "text": "自分は、デッキの枚数を５枚増やしてゲームを開始する。\n【サファイア・ミスティ】\n自分のターンの終わりに、自分のカードがバトルゾーンとマナゾーンに合計40枚以上あれば、自分はゲームに勝つ。\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自身の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）"
     }
+  },
+  "promoy16-062": {
+    "phase": 2673,
+    "faces": [
+      {
+        "name": "The チュルチュルズ",
+        "typeText": "クリーチャー",
+        "civilizationText": "ゼロ",
+        "civilizations": [
+          "無色"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーがバトルゾーンに出た時、相手に「ラーメン一丁！」と言う。相手は「あいよ！」と言って、次のうち１つを選んでもよい。相手が選ばなければ、全部注文する。\n▶しょうゆラーメン：このターン、このクリーチャーに「スピードアタッカー」を与える。\n▶塩ラーメン：自分はカードを２枚引く。\n▶ワンタン麺：このターン、自分のクリーチャーすべてはシールドをさらに１つブレイクする。",
+        "race": "ジョーカーズ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "creature",
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "opponentChooses": true,
+          "g184Modes": true,
+          "title": "「ラーメン一丁！」 相手は「あいよ！」と1つ選ぶ。選ばなければ全部注文",
+          "modes": [
+            {
+              "label": "あいよ！ しょうゆラーメン：このクリーチャーにスピードアタッカー",
+              "defs": [
+                {
+                  "op": "SelfGrant754",
+                  "grant": {
+                    "speedAttacker": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "あいよ！ 塩ラーメン：自分が2枚引く",
+              "defs": [
+                {
+                  "op": "Draw",
+                  "n": 2
+                }
+              ]
+            },
+            {
+              "label": "あいよ！ ワンタン麺：自分のクリーチャーすべてが追加1ブレイク",
+              "defs": [
+                {
+                  "op": "GroupLasting412",
+                  "owner": "self",
+                  "filter": {
+                    "creature": true
+                  },
+                  "extraBreak": 1
+                }
+              ]
+            },
+            {
+              "label": "選ばない：全部注文する（しょうゆ・塩・ワンタン麺）",
+              "defs": [
+                {
+                  "op": "SelfGrant754",
+                  "grant": {
+                    "speedAttacker": true
+                  }
+                },
+                {
+                  "op": "Draw",
+                  "n": 2
+                },
+                {
+                  "op": "GroupLasting412",
+                  "owner": "self",
+                  "filter": {
+                    "creature": true
+                  },
+                  "extraBreak": 1
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   }
 }

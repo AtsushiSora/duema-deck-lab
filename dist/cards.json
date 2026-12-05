@@ -398782,23 +398782,103 @@
       },
       "supportBatch": "phase-2672",
       "supportKind": "effect"
+    },
+    {
+      "id": "promoy16-062",
+      "name": "The チュルチュルズ",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "ジョーカーズ",
+      "text": "このクリーチャーがバトルゾーンに出た時、相手に「ラーメン一丁！」と言う。相手は「あいよ！」と言って、次のうち１つを選んでもよい。相手が選ばなければ、全部注文する。\n▶しょうゆラーメン：このターン、このクリーチャーに「スピードアタッカー」を与える。\n▶塩ラーメン：自分はカードを２枚引く。\n▶ワンタン麺：このターン、自分のクリーチャーすべてはシールドをさらに１つブレイクする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy16-062",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "opponentChooses": true,
+          "g184Modes": true,
+          "title": "「ラーメン一丁！」 相手は「あいよ！」と1つ選ぶ。選ばなければ全部注文",
+          "modes": [
+            {
+              "label": "あいよ！ しょうゆラーメン：このクリーチャーにスピードアタッカー",
+              "defs": [
+                {
+                  "op": "SelfGrant754",
+                  "grant": {
+                    "speedAttacker": true
+                  }
+                }
+              ]
+            },
+            {
+              "label": "あいよ！ 塩ラーメン：自分が2枚引く",
+              "defs": [
+                {
+                  "op": "Draw",
+                  "n": 2
+                }
+              ]
+            },
+            {
+              "label": "あいよ！ ワンタン麺：自分のクリーチャーすべてが追加1ブレイク",
+              "defs": [
+                {
+                  "op": "GroupLasting412",
+                  "owner": "self",
+                  "filter": {
+                    "creature": true
+                  },
+                  "extraBreak": 1
+                }
+              ]
+            },
+            {
+              "label": "選ばない：全部注文する（しょうゆ・塩・ワンタン麺）",
+              "defs": [
+                {
+                  "op": "SelfGrant754",
+                  "grant": {
+                    "speedAttacker": true
+                  }
+                },
+                {
+                  "op": "Draw",
+                  "n": 2
+                },
+                {
+                  "op": "GroupLasting412",
+                  "owner": "self",
+                  "filter": {
+                    "creature": true
+                  },
+                  "extraBreak": 1
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2673",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2672,
-    "checkedAt": "2026-12-05T07:41:59.918Z",
-    "baseCount": 11736,
+    "phase": 2673,
+    "checkedAt": "2026-12-05T07:56:23.011Z",
+    "baseCount": 11737,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11737,
+    "totalCount": 11738,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40921/",
-      "https://dm.takaratomy.co.jp/rule/qa/40922/",
-      "https://dm.takaratomy.co.jp/rule/qa/40923/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
-      "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
+      "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -441915,6 +441995,23 @@
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2672,
+        "checkedAt": "2026-12-05T07:41:59.918Z",
+        "baseCount": 11736,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11737,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40921/",
+          "https://dm.takaratomy.co.jp/rule/qa/40922/",
+          "https://dm.takaratomy.co.jp/rule/qa/40923/"
+        ],
+        "next": [
+          "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
         ]
       }
     ]
