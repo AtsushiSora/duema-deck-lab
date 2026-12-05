@@ -126,6 +126,11 @@ export function createGalaxyRules(api){
     if(base)x.under=[base];
    }
   }
+  // Shield evolution chooses physical cards; creature-entry replacements move the stack, card-entry replacements leave unused materials (QA47078/47056).
+  if(card(x).g31Evolution?.zone==='shields'&&!card(r.source).tokoshie&&!card(r.source).deckRedirect&&!card(r.source).g1365DeckShuffle&&r.to!=='deckBottom2430'){
+   for(const y of own.shields.flatMap(api.shieldCards).filter(y=>e.baseUid?.includes(y.uid)))origins.set(y.uid,{zone:'shields',serial:y.zoneSerial,tapped:y.tapped});
+   api.attachShieldEvolution2693(s,e.p,x,e.baseUid,e.options);
+  }
   // Hand-evolution material moves with the creature under Gaia or Zoro (QA39125, QA48906).
   if(card(x).g827HandWaterEvolution&&(card(r.source).gaiaEntry||card(r.source).g2290Kent||card(r.source).g2227NoManaEntry||card(r.source).g2353Glassa||card(r.source).g2353Alice||r.g2603Creature||r.g35Role==='zoro'))
    api.attachHandEvolution(s,e.p,x,e.baseUid);

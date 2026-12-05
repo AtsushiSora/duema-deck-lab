@@ -1,0 +1,164 @@
+{
+  "phase": 2693,
+  "baseline": "b8c9b4a7d960921109d7af52b3ac9b56d1edf015",
+  "checkedAt": "2026-12-05T23:37:25.096Z",
+  "baseCount": 11762,
+  "target": 11849,
+  "description": "愛銀河ヴィーナス・コズミックノヴァ：物理シールド3枚の裏向き進化、種族合計5の光4別コスト、破壊耐性とメテオバーン2枚シールド化。",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/46960/"
+  ],
+  "cards": [
+    {
+      "id": "dm25ex1-016",
+      "name": "愛銀河ヴィーナス・コズミックノヴァ",
+      "canonicalId": "dm25ex1-016",
+      "printId": "dm25ex1-016",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex1-016",
+      "faces": [
+        {
+          "name": "愛銀河ヴィーナス・コズミックノヴァ",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "自分のマナゾーンにあるカードとエレメントが、合計５つ以上、種族にエンジェル・コマンドまたはフェニックスを持っていれば、このクリーチャーを[ll04]支払って召喚してもよい。\nシールド進化GV：カードを３枚自分のシールドゾーンから選び、このクリーチャーをその上に重ねつつ出す。（裏向きのカードは裏向きのまま下に重ねて出す）\nT・ブレイカー\nこのクリーチャーは破壊されない。\nメテオバーン：このクリーチャーが攻撃する時、このクリーチャーの下にあるカードを１枚墓地に置いてもよい。そうしたら、自分の山札の上から２枚をシールド化する。",
+          "race": "エンジェル・コマンド・ドラゴン/フェニックス",
+          "powerText": "12500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "g31": true
+        },
+        "g31Evolution": {
+          "zone": "shields",
+          "count": 3
+        },
+        "breaker": 3,
+        "g465DestroySafe": true,
+        "g825Meteor": "shield2_2693",
+        "g568Alt": {
+          "cost": 4,
+          "paymentColors": [
+            "光"
+          ],
+          "condition": {
+            "g2693ManaElements": {
+              "races": [
+                "エンジェル・コマンド",
+                "フェニックス"
+              ],
+              "n": 5
+            }
+          }
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex1-016.jpg",
+      "imageSha256": "1058f84986623553a92c6de723fc15a122c43397bcbfab544d3c936a26acd1de",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex1-016-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "1479a17ae25d17635558dcd7172cf89549c028361c030f285013426d06269442",
+        "allSearchIds": [
+          "dm25ex1-016"
+        ],
+        "allExactPrints": [
+          "dm25ex1-016"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-05T23:37:25.096Z",
+        "sha256": "5c501bc3daef041c4b63a33f6b6e25d52f23e627242b57fa0d05998ec8ecadf2",
+        "facesMatched": true,
+        "imageSha256": "1058f84986623553a92c6de723fc15a122c43397bcbfab544d3c936a26acd1de"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/46960/",
+      "sha256": "16386489023f78ae0556fc89681776d9bb41350f54329b1dd4d2613909d90b5e",
+      "checkedAt": "2026-12-05T23:37:25.096Z",
+      "reproduced": true,
+      "tests": "tests/standard2693-effects.test.mjs",
+      "ruling": "よくある質問 Q《愛銀河マーズ・シンギュラリティ》の１つ目の能力は、どういう能力ですか？ A以下の合計が５以上であれば、火文明含む３コストで《愛銀河マーズ・シンギュラリティ》を召喚できるようになるという能力です。 ・自分のマナゾーンにある、種族にファイアー・バードまたはフェニックスを持つカード ・バトルゾーンにある、種族にファイアー・バードまたはフェニックスを持つ自分のエレメント 例えば、バトルゾーンに自分の《ハンプティ・ルピア》が３体いて、自分のマナゾーンに《マジシャン・ルピア》が２枚置かれている状況なら、合計５以上なので、火文明含む３コストで《愛銀河マーズ・シンギュラリティ》を召喚できます。 ",
+      "coverage": "Literal QA46960 three Humpty battle plus two Magician mana reproduced for Mars; analogous Venus OR-race/mana+element thresholds, no hidden/under/double counting, all permitted origin cost handling tested."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmex08-005",
+      "reason": "シールド進化1つの全構成カードと、離脱前にSTを完了して元の離脱へ戻る処理を別途検証する。"
+    },
+    {
+      "id": "dmr09-025",
+      "reason": "公式画像とHTMLの「山札から／山札の上から」の差について誘発範囲未確認。"
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmex08-005",
+      "dm23bd7-009",
+      "dm24rp4-026"
+    ],
+    "rulingScope": "Official full-face, one exact printing/image, QA46960 mana cards plus battlefield elements once each. Three individual shield-zone cards with hidden identities preserved, selection before payment/movement, native shield prohibitions/notifications, entry card versus creature replacement, normal/alternate cost and permitted origins, indestructible and optional meteor burn two simultaneous shields, AES and account replay. No whole npm test.",
+    "focusedRun": "focused-2693-final",
+    "relatedRun": "related-2693-extra-return",
+    "checkRun": "check-2693-repaired",
+    "additionalRuns": [
+      "focused-2693-clean",
+      "related-2693-repaired",
+      "related-2693-loop-guard",
+      "related-2693-alt-split"
+    ],
+    "resolvedAttempts": "Initial focused failures were corrected fixtures (wrong IDs, pick UID contract, copied definition shape, native manualMana per step). Alternate hidden-base action labels were changed before verified run. Optional broad related run stopped after 283.986 seconds at old standard568 CPU continuation, with 394 observed passed/28 failed; 22 GR cases plus 6 Shedas/Alice cases failed due to pre-existing undeclared seen in returnExtraCards. Removed unrelated loop-guard fragment only from finite return function. All 28 exact failures reverified in bounded GR and Shedas/Alice runs; existing forbidden-loop guard tests passed. Long CPU test remains interrupted/unconfirmed and is not repeated.",
+    "cleanup": "Removed unreachable duplicate insertion fragments from phoenix-rules.js before final compatibility hash; focused branch supplement passed afterwards. No old-card behavioral changes except returnExtraCards ReferenceError repair."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-05T23:37:25.096Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm25ex1-016": 4
+    }
+  },
+  "relatedGeneralRulingEvidence": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47078/",
+      "sha256": "b28fbe80f700594c5b828e3f39a42daf707b0d112f4e670f66153ffc5132c75b",
+      "interpretation": "Creature entry replacements carry full evolution stack; Venus shield materials under native Kent/free-entry/third-entry punishments.",
+      "scope": "General evolution rule applied to shield evolution; not represented as an individual Venus FAQ.",
+      "tests": "tests/standard2693-effects.test.mjs"
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47056/",
+      "sha256": "9322ad92d2805de8eb12681bd6240b9728d536d10e13a728bc0e7d5394a45c9e",
+      "interpretation": "Card entry replacement redirects top card only; native Tokoshie retains all selected physical shield materials.",
+      "scope": "General evolution rule applied to shield evolution; not represented as an individual Venus FAQ.",
+      "tests": "tests/standard2693-effects.test.mjs"
+    }
+  ],
+  "priorRegisteredLongVerificationPending": [
+    {
+      "file": "tests/standard568-effects.test.mjs",
+      "case": "legal forty CPU game finishes after JSON continuation conserving eighty identities",
+      "status": "中断・合否未確認",
+      "reason": "Optional broad run stopped after 283.986s after non-CPU files completed; same CPU run/group not repeated. Its non-CPU alternatives are split and verified separately. New Venus has 91 focused cases including authenticated replay and conservation."
+    }
+  ],
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}
