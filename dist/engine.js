@@ -2864,7 +2864,7 @@ function flushCastleFalls1968(s){
  for(const r of refs){const x=remove(s.players[r.p].g34Holding,r.uid);if(x){noteZone1653(s,r.p,'shields',x);clearBattleState(x,'grave');addZone(s,x.cardOwner??r.p,'grave',x);log(s,r.p,'castleFall',card(x).name+'を墓地へ置いた',{cardId:x.cardId});}}
 }
 function removeShield(s,p,uid){if(neoShieldsStay2575(s,p))return null;const own=s.players[p],root=findShield(own,uid);if(!root)return null;if(shieldCards(root).some(x=>x.g37ShieldHeld)){const moved=shieldCards(root).filter(x=>!x.g37ShieldHeld).map(x=>removeShieldCard(s,p,x.uid)).filter(Boolean);if(!moved.length)return null;const first=moved.shift();if(moved.length)first.shieldStack=moved;return first;}remove(own.shields,root.uid);for(const [i,x] of shieldCards(root).entries())shieldLeft(s,p,x,i===0?shieldGroup(root):null);return root;}
-function removeShieldCard(s,p,uid,{originalGroupLeft=false}={}){if(neoShieldsStay2575(s,p))return null;if(s.players[p].shields.flatMap(shieldCards).some(x=>x.uid===uid&&x.g37ShieldHeld))return null;const row=detachShieldCard(s.players[p],uid);if(!row)return null;noteZone1653(s,p,'shields',row.card);
+function removeShieldCard(s,p,uid,{originalGroupLeft=false,allowHeld2670=false}={}){if(neoShieldsStay2575(s,p))return null;if(!allowHeld2670&&s.players[p].shields.flatMap(shieldCards).some(x=>x.uid===uid&&x.g37ShieldHeld))return null;const row=detachShieldCard(s.players[p],uid);if(!row)return null;if(allowHeld2670)delete row.card.g37ShieldHeld;noteZone1653(s,p,'shields',row.card);
  const root=findShield(s.players[p],row.group),orphan=root&&shieldCards(root).every(fortifiedCastle1968);
  if(orphan){const castles=shieldCards(root);delete root.shieldStack;remove(s.players[p].shields,root.uid);for(const castle of castles){shieldLeft(s,p,castle,null);queueCastleFall1968(s,p,castle);}}
  shieldLeft(s,p,row.card,row.removedGroup||originalGroupLeft||orphan?row.group:null);return row.card;}
@@ -3022,7 +3022,7 @@ function moveShields535(s,p,uids,to,options={}){
   const faces=playFaces(card(x)).flatMap((face,i)=>(!noST||crestPermission1348(s,p,face))&&(allShieldTriggersToHand(s,p)||dragonHandTrigger2656(s,p,x)||extra.six.rainbowShield2045(s,p,x)||extra.shieldPhoto.fortifiedST1973(s,p,x)||originShieldTrigger1966(s,p,face)||dgGrant1366(s,p,face)||allowPrintedST&&shieldFaceHasTrigger1162(s,p,x,face))&&canUseTrigger(s,p,face,null)?[i]:[]);
   return faces.length?[[x.uid,faces]]:[];
  })):{};
- const roots=selected.map(uid=>cardOnly?removeShieldCard(s,p,uid):removeShield(s,p,uid)),all=roots.flatMap(shieldCards),hand=[];
+ const roots=selected.map(uid=>cardOnly?removeShieldCard(s,p,uid,{allowHeld2670:!!options.allowHeld2670}):removeShield(s,p,uid)),all=roots.flatMap(shieldCards),hand=[];
  if(to==='deck'&&options.g1659DeckOrder){const order=new Map(options.g1659DeckOrder.map((uid,i)=>[uid,i]));all.sort((a,b)=>(order.get(a.uid)??Infinity)-(order.get(b.uid)??Infinity));}
  for(const x of all){
   const owner=(to==='mana'&&toOwnerMana||to==='grave'&&toOwnerGrave||to==='deck'&&toOwnerDeck)?x.cardOwner??p:p;

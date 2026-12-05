@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-05",
   "catalogueNames": 11845,
-  "supportedNames": 11734,
-  "pendingNames": 111,
-  "phase": 2669,
+  "supportedNames": 11735,
+  "pendingNames": 110,
+  "phase": 2670,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -100,7 +100,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 60,
+    "クリーチャー": 59,
     "進化クリーチャー": 6,
     "ルール・プラス": 1,
     "呪文": 22,
@@ -119,7 +119,7 @@
     "ドラグハート・ウエポン": 2
   },
   "reasons": {
-    "未対応の能力文": 87,
+    "未対応の能力文": 86,
     "複数面・特殊カードタイプまたは情報不足": 22,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
@@ -886128,16 +886128,727 @@
       },
       "verifiedCodeCommit": "ebf4e70308f176b65c017193ac6726a4386d98c3",
       "localCommit": "ebf4e70308f176b65c017193ac6726a4386d98c3"
+    },
+    {
+      "phase": 2670,
+      "checkedAt": "2026-12-05T07:08:54.538Z",
+      "baseline": "a7df99627a602667a713de52b05ead6d70f41380",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11734,
+      "currentNames": 11735,
+      "remainingNames": 114,
+      "added": [
+        {
+          "id": "dm24rp3-OR01",
+          "name": "超天使 ゴルドラン・ゴルギーニ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2670,
+        "baseline": "a7df99627a602667a713de52b05ead6d70f41380",
+        "originalDefinitionsUnchanged": 11734,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11735,
+        "uniqueIds": 11735,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11734,
+        "existingImageReferenceRowsUnchanged": 15952,
+        "officialPrintsReviewed": 5,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2670": {
+          "name": "official-2670",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2670.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.727,
+          "log": "tmp/duema-target-10000/official-2670.log",
+          "passed": 0,
+          "logSha256": "c930724be87df5d9adacefcc5a0d49165547cdbd9a59d4c6abd244de6efe7ab7"
+        },
+        "focused-2670-atomic-final": {
+          "name": "focused-2670-atomic-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern",
+            "literal45584|native shield origin|literal45439|chosen creature|encrypted shield|base first|stacked shield|remaining ST",
+            "tests/standard2670-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.484,
+          "log": "tmp/duema-target-10000/focused-2670-atomic-final.log",
+          "passed": 20,
+          "logSha256": "8bdf7b55139aa4dbc8fcce77d5fa07674647c8d1669c47cf77673db0dfa22b6f"
+        },
+        "related-2670": {
+          "name": "related-2670",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern",
+            "Literal36019|Literal40998|Alef.*held|Hacchaki|Shield Go|held|Stay|protection",
+            "tests/standard1918-effects.test.mjs",
+            "tests/standard1294-effects.test.mjs",
+            "tests/standard627-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.356,
+          "log": "tmp/duema-target-10000/related-2670.log",
+          "passed": 14,
+          "logSha256": "dba5dbc5c86951e72bf260dff39b7e36071fcce12a883b4d96e6c723b5c45b44"
+        },
+        "check-2670": {
+          "name": "check-2670",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.189,
+          "log": "tmp/duema-target-10000/check-2670.log",
+          "passed": 0,
+          "logSha256": "ba0758c27ff7f9889bf7f894877238c4a59a57e45991dd2b15ff43967b9d0ba1"
+        },
+        "audit-2670": {
+          "name": "audit-2670",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.212,
+          "log": "tmp/duema-target-10000/audit-2670.log",
+          "passed": 0,
+          "logSha256": "21ee9133c242678c886c7a271ee1f4c6bbbe6abc3ee267727d6755b3953ca655"
+        },
+        "invariants-2670": {
+          "name": "invariants-2670",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2670"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.749,
+          "log": "tmp/duema-target-10000/invariants-2670.log",
+          "passed": 0,
+          "logSha256": "04d715caed21ffe80963e5b7af945df1ba6e972ffeecc7c599131c296b0e7030"
+        },
+        "focused-2670-replacements-final": {
+          "name": "focused-2670-replacements-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern",
+            "ShieldGo actual|multiple live",
+            "tests/standard2670-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.666,
+          "log": "tmp/duema-target-10000/focused-2670-replacements-final.log",
+          "passed": 4,
+          "logSha256": "5606d260eca0d07d7820b376d0dbc2b7a009699a65088be7c112c3a65e7b1d97"
+        },
+        "related-2670-held": {
+          "name": "related-2670-held",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern",
+            "held|HOLDING|Shield Go",
+            "tests/standard535-effects.test.mjs",
+            "tests/standard1918-effects.test.mjs",
+            "tests/standard1294-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.015,
+          "log": "tmp/duema-target-10000/related-2670-held.log",
+          "passed": 12,
+          "logSha256": "974c02e0844505536cd256ba3a647d21491446962ac7a738a513c98cf20906ed"
+        },
+        "coverage-2670": {
+          "name": "coverage-2670",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/coverage2670.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.154,
+          "log": "tmp/duema-target-10000/coverage-2670.log",
+          "passed": 0,
+          "logSha256": "340189bb69f38c0239745be6cd692f714f2552b9890545debdd934fe6f31d04c"
+        },
+        "focused-2670-fortified-corrected": {
+          "name": "focused-2670-fortified-corrected",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern",
+            "actual fortified",
+            "tests/standard2670-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.395,
+          "log": "tmp/duema-target-10000/focused-2670-fortified-corrected.log",
+          "passed": 2,
+          "logSha256": "8d90575b2c2f2346699a14ba75cbb81350f156258bd90a56510d57ddd192a8bd"
+        }
+      },
+      "totalTestsPassed": 52,
+      "manifest": "tools/support-phase-2670.json",
+      "supported": 11735,
+      "pending": 110,
+      "engineVersion": "0.604.92",
+      "held": [
+        {
+          "id": "dmrp22-5A",
+          "reason": "New official QA41657 allows sacrificing the only evolution base and evolving on its reconstructed valid remainder; invalid remainder leaves source in original zone and mana paid. Earlier proposed exclusion of evolution base is incorrect and must not be implemented. QA41450 requires all cost choices before simultaneous moves; keep all5 image files researched, not fully reviewed in this continuation."
+        },
+        {
+          "id": "dmrp10-m03",
+          "reason": "All3 full images reviewed, destruction-only current errata. Need independent attached Aura destruction replacement across host redirections including Sigma32455 and zero-discount Sin32006. No partial registration."
+        },
+        {
+          "id": "dmex18-051",
+          "reason": "Official40939/40850/40851/40852 confirm paid WonderFull2 separate casts in front-to-back order and no double when free. Need full combined payment and execution frame, not concatenated effects."
+        },
+        {
+          "id": "dmr09-025",
+          "reason": "Official full image and sole print verified; requires exact top-of-library provenance, excluding arbitrary deck search, across native ramp/reveal/restore paths. Do not treat every deck-to-mana event as top ramp."
+        },
+        {
+          "id": "dmrp13-006",
+          "reason": "Official full image and sole print verified. Opposing attack-effect immunity must not remove own restrictions; existing blanket global immunity/attackFreedom is too broad. Need consistent origin-specific checks through attack, player/creature targets, entry locks and delayed effects."
+        },
+        {
+          "id": "dmrp14-040",
+          "reason": "Typed opposing deck-stay protection requires native choice among competing replacements (e.g. Tokoshie versus own mandatory stay), before hidden moves/reveals and with 101.5 nonchaining. An automatic canMoveZone/block shortcut is incomplete; trial runtime diff fully removed, no partial card registered."
+        },
+        {
+          "id": "dm23rp2-025",
+          "reason": "Both original and RP2X full images reviewed; QA43348 requires entire replacement Mechraid execution including spell/seed/creature to be nonchainable by entry replacements. Do not approximate with battle-win trigger."
+        },
+        {
+          "id": "dm23bd7-009",
+          "reason": "Full image and official44378 reviewed. Requires exact spell reused by alternating opponents before physical final destination; recursive virtual-copy shortcut not yet verified."
+        },
+        {
+          "id": "dmx26-007",
+          "reason": "OfficialQA41266 requires simultaneous seal placement on both sides and both players lose when both libraries empty. Current winner is null/0/1; simultaneous dual-loss needs coordinated outcome/UI/server/save design, not sequential seal loops or invented -1 winner. No partial registration."
+        }
+      ],
+      "nextCandidates": [
+        "dmx17-v01",
+        "dmex08-005",
+        "promoy14-037"
+      ],
+      "verificationScope": "All5 original/EX3/secret full images reviewed. Light10/14000 MechaAngelCommand, intrinsic HyperEnergy/blocker/T3, native next-own-start nonleave. Each own creature attack independently queues optional top1 shield then mandatory10+ conditional arbitrary0..all shields simultaneous faceup; already-up shields remain legal QA45439. Revealed creature cards all enter held state before first entry, native shieldCount excludes them QA45584; choose actual non-summon entries in any order with native EVO and replacement rules, then remaining cards to hand noST, exact UID/visit and stacked shields supported. QA45438 reveal phase does not depend on accepting optional top1. No IDs/save formats changed.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2670-initial",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard2670-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.105,
+          "log": "tmp/duema-target-10000/focused-2670-initial.log",
+          "reason": "Native ShieldTop ignores optional field: replaced with native Offer wrapper. Initial fixture retained mutable shield-zone array; changed to physical UID snapshot, preventing vacuous checks after moves. Continuation order corrected to native Put before next creature choice. QA45584 exposed early unholding before next entry and false Alef win: keep native g37ShieldHeld until atomic detach, scoped allowHeld2670 only on selected exact shield moves and native Put. Remaining cards move together via native batch noST; ShieldGo uses native private-shield replacement guard. Every failed logical case passes targeted corrections, both seats, including replacements and encrypted restore. Fortified-castle test corrected modern free-standing castle ID to native traditional castle dm30-026; real fortification selection and grave fall passed."
+        },
+        {
+          "name": "focused-2670-offer-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern",
+            "exact45438|reveal 0|literal45439|literal45584|chosen creature|remaining ST|encrypted shield",
+            "tests/standard2670-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.708,
+          "log": "tmp/duema-target-10000/focused-2670-offer-final.log",
+          "reason": "Native ShieldTop ignores optional field: replaced with native Offer wrapper. Initial fixture retained mutable shield-zone array; changed to physical UID snapshot, preventing vacuous checks after moves. Continuation order corrected to native Put before next creature choice. QA45584 exposed early unholding before next entry and false Alef win: keep native g37ShieldHeld until atomic detach, scoped allowHeld2670 only on selected exact shield moves and native Put. Remaining cards move together via native batch noST; ShieldGo uses native private-shield replacement guard. Every failed logical case passes targeted corrections, both seats, including replacements and encrypted restore. Fortified-castle test corrected modern free-standing castle ID to native traditional castle dm30-026; real fortification selection and grave fall passed."
+        },
+        {
+          "name": "focused-2670-edge",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern",
+            "native shield origin|stacked shield|base first|enemy private|ignored sealed|native blocker",
+            "tests/standard2670-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.432,
+          "log": "tmp/duema-target-10000/focused-2670-edge.log",
+          "reason": "Native ShieldTop ignores optional field: replaced with native Offer wrapper. Initial fixture retained mutable shield-zone array; changed to physical UID snapshot, preventing vacuous checks after moves. Continuation order corrected to native Put before next creature choice. QA45584 exposed early unholding before next entry and false Alef win: keep native g37ShieldHeld until atomic detach, scoped allowHeld2670 only on selected exact shield moves and native Put. Remaining cards move together via native batch noST; ShieldGo uses native private-shield replacement guard. Every failed logical case passes targeted corrections, both seats, including replacements and encrypted restore. Fortified-castle test corrected modern free-standing castle ID to native traditional castle dm30-026; real fortification selection and grave fall passed."
+        },
+        {
+          "name": "focused-2670-order-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern",
+            "reveal 0|literal45439|literal45584|chosen creature|encrypted shield|stacked shield|base first|enemy private",
+            "tests/standard2670-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.109,
+          "log": "tmp/duema-target-10000/focused-2670-order-final.log",
+          "reason": "Native ShieldTop ignores optional field: replaced with native Offer wrapper. Initial fixture retained mutable shield-zone array; changed to physical UID snapshot, preventing vacuous checks after moves. Continuation order corrected to native Put before next creature choice. QA45584 exposed early unholding before next entry and false Alef win: keep native g37ShieldHeld until atomic detach, scoped allowHeld2670 only on selected exact shield moves and native Put. Remaining cards move together via native batch noST; ShieldGo uses native private-shield replacement guard. Every failed logical case passes targeted corrections, both seats, including replacements and encrypted restore. Fortified-castle test corrected modern free-standing castle ID to native traditional castle dm30-026; real fortification selection and grave fall passed."
+        },
+        {
+          "name": "focused-2670-rest-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern",
+            "native shield origin|remaining ST|reveal 0|literal45439|literal45584|encrypted shield|stacked shield",
+            "tests/standard2670-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.457,
+          "log": "tmp/duema-target-10000/focused-2670-rest-final.log",
+          "reason": "Native ShieldTop ignores optional field: replaced with native Offer wrapper. Initial fixture retained mutable shield-zone array; changed to physical UID snapshot, preventing vacuous checks after moves. Continuation order corrected to native Put before next creature choice. QA45584 exposed early unholding before next entry and false Alef win: keep native g37ShieldHeld until atomic detach, scoped allowHeld2670 only on selected exact shield moves and native Put. Remaining cards move together via native batch noST; ShieldGo uses native private-shield replacement guard. Every failed logical case passes targeted corrections, both seats, including replacements and encrypted restore. Fortified-castle test corrected modern free-standing castle ID to native traditional castle dm30-026; real fortification selection and grave fall passed."
+        },
+        {
+          "name": "focused-2670-fortified-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern",
+            "actual fortified",
+            "tests/standard2670-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.034,
+          "log": "tmp/duema-target-10000/focused-2670-fortified-final.log",
+          "reason": "Native ShieldTop ignores optional field: replaced with native Offer wrapper. Initial fixture retained mutable shield-zone array; changed to physical UID snapshot, preventing vacuous checks after moves. Continuation order corrected to native Put before next creature choice. QA45584 exposed early unholding before next entry and false Alef win: keep native g37ShieldHeld until atomic detach, scoped allowHeld2670 only on selected exact shield moves and native Put. Remaining cards move together via native batch noST; ShieldGo uses native private-shield replacement guard. Every failed logical case passes targeted corrections, both seats, including replacements and encrypted restore. Fortified-castle test corrected modern free-standing castle ID to native traditional castle dm30-026; real fortification selection and grave fall passed."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 75,
+      "successfulEffectTestExecutions": 113,
+      "testCountInterpretation": "52 distinct focused and23 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2670,
+        "distinctPassed": 52,
+        "inputs": [
+          {
+            "name": "focused-2670-initial",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "tests/standard2670-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 2.105,
+            "log": "tmp/duema-target-10000/focused-2670-initial.log",
+            "passedCases": [
+              "phase2670 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2670 all5 physical full images and native Light10/14000 MechaAngelCommand HyperEnergy blocker T3 correct",
+              "phase2670 native paid10 self-only entry Stay627 blocks bounce until next own start 0",
+              "phase2670 actual HyperEnergy distinct cost donor selection pays6 and never double counts same-cost donor 0",
+              "phase2670 native paid10 self-only entry Stay627 blocks bounce until next own start 1",
+              "phase2670 actual HyperEnergy distinct cost donor selection pays6 and never double counts same-cost donor 1"
+            ],
+            "logSha256": "8851a97219835f9fe129cf458a14c6dd18d0f14496ea70fc35f07e06b0c6e204"
+          },
+          {
+            "name": "focused-2670-offer-final",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "exact45438|reveal 0|literal45439|literal45584|chosen creature|remaining ST|encrypted shield",
+              "tests/standard2670-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 2.708,
+            "log": "tmp/duema-target-10000/focused-2670-offer-final.log",
+            "passedCases": [
+              "phase2670 exact45438 optional top shield independent of 10 threshold, any own attacker 0,8,false",
+              "phase2670 exact45438 optional top shield independent of 10 threshold, any own attacker 0,9,false",
+              "phase2670 exact45438 optional top shield independent of 10 threshold, any own attacker 0,10,false",
+              "phase2670 exact45438 optional top shield independent of 10 threshold, any own attacker 0,8,true",
+              "phase2670 exact45438 optional top shield independent of 10 threshold, any own attacker 0,9,true",
+              "phase2670 exact45438 optional top shield independent of 10 threshold, any own attacker 0,10,true",
+              "phase2670 all remaining ST spell shields go to hand without declaration or free spell execution 0",
+              "phase2670 exact45438 optional top shield independent of 10 threshold, any own attacker 1,8,false",
+              "phase2670 exact45438 optional top shield independent of 10 threshold, any own attacker 1,9,false",
+              "phase2670 exact45438 optional top shield independent of 10 threshold, any own attacker 1,10,false",
+              "phase2670 exact45438 optional top shield independent of 10 threshold, any own attacker 1,8,true",
+              "phase2670 exact45438 optional top shield independent of 10 threshold, any own attacker 1,9,true",
+              "phase2670 exact45438 optional top shield independent of 10 threshold, any own attacker 1,10,true",
+              "phase2670 all remaining ST spell shields go to hand without declaration or free spell execution 1"
+            ],
+            "logSha256": "b9f8384c65d81090565fd887519e5602a221607d5811217279218a78ab4c5a5d"
+          },
+          {
+            "name": "focused-2670-edge",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "native shield origin|stacked shield|base first|enemy private|ignored sealed|native blocker",
+              "tests/standard2670-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 2.432,
+            "log": "tmp/duema-target-10000/focused-2670-edge.log",
+            "passedCases": [
+              "phase2670 native shield origin entry redirection or hand-only prohibition preserves remaining noST card handling 0,dmrp17-025",
+              "phase2670 native shield origin entry redirection or hand-only prohibition preserves remaining noST card handling 0,dmrp17-033",
+              "phase2670 ignored sealed or enemy-only Goldran never grants own attack trigger 0",
+              "phase2670 native blocker can defend after ordinary summon, T3 breaks exactly three next turn 0",
+              "phase2670 native shield origin entry redirection or hand-only prohibition preserves remaining noST card handling 1,dmrp17-025",
+              "phase2670 native shield origin entry redirection or hand-only prohibition preserves remaining noST card handling 1,dmrp17-033",
+              "phase2670 ignored sealed or enemy-only Goldran never grants own attack trigger 1",
+              "phase2670 native blocker can defend after ordinary summon, T3 breaks exactly three next turn 1"
+            ],
+            "logSha256": "cfbed4fd3b98ee524eb9bb7cab85943f6d767e55b0012ffdea71b35554bcbe22"
+          },
+          {
+            "name": "focused-2670-order-final",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "reveal 0|literal45439|literal45584|chosen creature|encrypted shield|stacked shield|base first|enemy private",
+              "tests/standard2670-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 6.109,
+            "log": "tmp/duema-target-10000/focused-2670-order-final.log",
+            "passedCases": [
+              "phase2670 reveal 0..all selects blind, no early faceup or private leak before confirm 0",
+              "phase2670 literal45439 already faceup creature and spell both selectable and usable 0",
+              "phase2670 literal45584 Alefthina first only wins when other10 are noncreatures, all creature shields held first 0,false",
+              "phase2670 chosen creature entry order arbitrary, actual paid mana unchanged, all CIP wait until group done 0",
+              "phase2670 native encrypted shield preselection held count and arbitrary entry order preserve physical cards 0",
+              "phase2670 reveal 0..all selects blind, no early faceup or private leak before confirm 1",
+              "phase2670 literal45439 already faceup creature and spell both selectable and usable 1",
+              "phase2670 literal45584 Alefthina first only wins when other10 are noncreatures, all creature shields held first 1,false",
+              "phase2670 chosen creature entry order arbitrary, actual paid mana unchanged, all CIP wait until group done 1",
+              "phase2670 native encrypted shield preselection held count and arbitrary entry order preserve physical cards 1",
+              "phase2670 stacked shield reveals each physical card, creature holds before entry and spell remains a counted shield 0",
+              "phase2670 base first enables selected evolution, native reconstruction preserves all physical shield cards 0",
+              "phase2670 enemy private deck lock cannot prevent optional shield placement or public shield reveal 0",
+              "phase2670 stacked shield reveals each physical card, creature holds before entry and spell remains a counted shield 1",
+              "phase2670 base first enables selected evolution, native reconstruction preserves all physical shield cards 1",
+              "phase2670 enemy private deck lock cannot prevent optional shield placement or public shield reveal 1"
+            ],
+            "logSha256": "563f0f481556193b75bf39b91ce689a80780b802710212f117c625e3d889cdd1"
+          },
+          {
+            "name": "focused-2670-rest-final",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "native shield origin|remaining ST|reveal 0|literal45439|literal45584|encrypted shield|stacked shield",
+              "tests/standard2670-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 5.457,
+            "log": "tmp/duema-target-10000/focused-2670-rest-final.log",
+            "passedCases": [
+              "phase2670 reveal 0..all selects blind, no early faceup or private leak before confirm 0",
+              "phase2670 literal45439 already faceup creature and spell both selectable and usable 0",
+              "phase2670 literal45584 Alefthina first only wins when other10 are noncreatures, all creature shields held first 0,false",
+              "phase2670 all remaining ST spell shields go to hand without declaration or free spell execution 0",
+              "phase2670 native encrypted shield preselection held count and arbitrary entry order preserve physical cards 0",
+              "phase2670 reveal 0..all selects blind, no early faceup or private leak before confirm 1",
+              "phase2670 literal45439 already faceup creature and spell both selectable and usable 1",
+              "phase2670 literal45584 Alefthina first only wins when other10 are noncreatures, all creature shields held first 1,false",
+              "phase2670 all remaining ST spell shields go to hand without declaration or free spell execution 1",
+              "phase2670 native encrypted shield preselection held count and arbitrary entry order preserve physical cards 1",
+              "phase2670 native shield origin entry redirection or hand-only prohibition preserves remaining noST card handling 0,dmrp17-025",
+              "phase2670 native shield origin entry redirection or hand-only prohibition preserves remaining noST card handling 0,dmrp17-033",
+              "phase2670 stacked shield reveals each physical card, creature holds before entry and spell remains a counted shield 0",
+              "phase2670 enemy private deck lock cannot prevent optional shield placement or public shield reveal 0",
+              "phase2670 native shield origin entry redirection or hand-only prohibition preserves remaining noST card handling 1,dmrp17-025",
+              "phase2670 native shield origin entry redirection or hand-only prohibition preserves remaining noST card handling 1,dmrp17-033",
+              "phase2670 stacked shield reveals each physical card, creature holds before entry and spell remains a counted shield 1"
+            ],
+            "logSha256": "58d0a54282c9b0fe18505dd6708d64e1215c742e0dd6a141949e493cd4a6fc1a"
+          },
+          {
+            "name": "focused-2670-atomic-final",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "literal45584|native shield origin|literal45439|chosen creature|encrypted shield|base first|stacked shield|remaining ST",
+              "tests/standard2670-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 7.484,
+            "log": "tmp/duema-target-10000/focused-2670-atomic-final.log",
+            "passedCases": [
+              "phase2670 literal45439 already faceup creature and spell both selectable and usable 0",
+              "phase2670 literal45584 Alefthina first only wins when other10 are noncreatures, all creature shields held first 0,false",
+              "phase2670 literal45584 Alefthina first only wins when other10 are noncreatures, all creature shields held first 0,true",
+              "phase2670 chosen creature entry order arbitrary, actual paid mana unchanged, all CIP wait until group done 0",
+              "phase2670 all remaining ST spell shields go to hand without declaration or free spell execution 0",
+              "phase2670 native encrypted shield preselection held count and arbitrary entry order preserve physical cards 0",
+              "phase2670 literal45439 already faceup creature and spell both selectable and usable 1",
+              "phase2670 literal45584 Alefthina first only wins when other10 are noncreatures, all creature shields held first 1,false",
+              "phase2670 literal45584 Alefthina first only wins when other10 are noncreatures, all creature shields held first 1,true",
+              "phase2670 chosen creature entry order arbitrary, actual paid mana unchanged, all CIP wait until group done 1",
+              "phase2670 all remaining ST spell shields go to hand without declaration or free spell execution 1",
+              "phase2670 native encrypted shield preselection held count and arbitrary entry order preserve physical cards 1",
+              "phase2670 native shield origin entry redirection or hand-only prohibition preserves remaining noST card handling 0,dmrp17-025",
+              "phase2670 native shield origin entry redirection or hand-only prohibition preserves remaining noST card handling 0,dmrp17-033",
+              "phase2670 stacked shield reveals each physical card, creature holds before entry and spell remains a counted shield 0",
+              "phase2670 base first enables selected evolution, native reconstruction preserves all physical shield cards 0",
+              "phase2670 native shield origin entry redirection or hand-only prohibition preserves remaining noST card handling 1,dmrp17-025",
+              "phase2670 native shield origin entry redirection or hand-only prohibition preserves remaining noST card handling 1,dmrp17-033",
+              "phase2670 stacked shield reveals each physical card, creature holds before entry and spell remains a counted shield 1",
+              "phase2670 base first enables selected evolution, native reconstruction preserves all physical shield cards 1"
+            ],
+            "logSha256": "8bdf7b55139aa4dbc8fcce77d5fa07674647c8d1669c47cf77673db0dfa22b6f"
+          },
+          {
+            "name": "focused-2670-replacements-final",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "ShieldGo actual|multiple live",
+              "tests/standard2670-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 2.666,
+            "log": "tmp/duema-target-10000/focused-2670-replacements-final.log",
+            "passedCases": [
+              "phase2670 ShieldGo actual held faceup creature goes grave instead of battle before remaining spells hand 0",
+              "phase2670 multiple live sources each queue once, second observes current shield count after first resolves 0",
+              "phase2670 ShieldGo actual held faceup creature goes grave instead of battle before remaining spells hand 1",
+              "phase2670 multiple live sources each queue once, second observes current shield count after first resolves 1"
+            ],
+            "logSha256": "5606d260eca0d07d7820b376d0dbc2b7a009699a65088be7c112c3a65e7b1d97"
+          },
+          {
+            "name": "focused-2670-fortified-final",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "actual fortified",
+              "tests/standard2670-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 1.034,
+            "log": "tmp/duema-target-10000/focused-2670-fortified-final.log",
+            "passedCases": [],
+            "logSha256": "c4a746def8fcd4087ffc70f75a4227663126a37235493862bb692672086e001d"
+          },
+          {
+            "name": "focused-2670-fortified-corrected",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "actual fortified",
+              "tests/standard2670-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.395,
+            "log": "tmp/duema-target-10000/focused-2670-fortified-corrected.log",
+            "passedCases": [
+              "phase2670 actual fortified castle falls to grave when underlying selected creature shield leaves, never picked into hand 0",
+              "phase2670 actual fortified castle falls to grave when underlying selected creature shield leaves, never picked into hand 1"
+            ],
+            "logSha256": "8d90575b2c2f2346699a14ba75cbb81350f156258bd90a56510d57ddd192a8bd"
+          }
+        ],
+        "relatedInputs": [
+          {
+            "name": "related-2670",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "Literal36019|Literal40998|Alef.*held|Hacchaki|Shield Go|held|Stay|protection",
+              "tests/standard1918-effects.test.mjs",
+              "tests/standard1294-effects.test.mjs",
+              "tests/standard627-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.356,
+            "log": "tmp/duema-target-10000/related-2670.log",
+            "passedCases": [
+              "Hacchaki offers only face-up creatures of at most seven including one card of a shield stack",
+              "Hacchaki can decline or select a legal evolution base for its face-up shield",
+              "Shield Go sends Hacchaki’s selected face-up creature to its graveyard",
+              "Literal36019 AlefPAIDentrywithTENorMOREshieldGROUPS winsIMMEDIATELY, notnine 0,9",
+              "Literal36019 AlefPAIDentrywithTENorMOREshieldGROUPS winsIMMEDIATELY, notnine 0,10",
+              "Literal36019 AlefPAIDentrywithTENorMOREshieldGROUPS winsIMMEDIATELY, notnine 0,11",
+              "Literal36019 AlefPAIDentrywithTENorMOREshieldGROUPS winsIMMEDIATELY, notnine 1,9",
+              "Literal36019 AlefPAIDentrywithTENorMOREshieldGROUPS winsIMMEDIATELY, notnine 1,10",
+              "Literal36019 AlefPAIDentrywithTENorMOREshieldGROUPS winsIMMEDIATELY, notnine 1,11",
+              "Literal36019 actualShieldCharger9to10 winsBEFOREchargerfinish, ordinaryEVOstackoneShieldnot10cards 0",
+              "Literal36019 actualShieldCharger9to10 winsBEFOREchargerfinish, ordinaryEVOstackoneShieldnot10cards 1",
+              "QA45584 postrevealHOLDINGstate: tenSPELLshieldswin, nineSPELLshieldsplusHELDcreatureDONOTcountheld; g37heldshieldexcluded 0",
+              "QA45584 postrevealHOLDINGstate: tenSPELLshieldswin, nineSPELLshieldsplusHELDcreatureDONOTcountheld; g37heldshieldexcluded 1",
+              "CPU chooses a shield when safe and protection with one card left"
+            ],
+            "logSha256": "dba5dbc5c86951e72bf260dff39b7e36071fcce12a883b4d96e6c723b5c45b44"
+          },
+          {
+            "name": "related-2670-held",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "held|HOLDING|Shield Go",
+              "tests/standard535-effects.test.mjs",
+              "tests/standard1918-effects.test.mjs",
+              "tests/standard1294-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.015,
+            "log": "tmp/duema-target-10000/related-2670-held.log",
+            "passedCases": [
+              "Shield Go sends Hacchaki’s selected face-up creature to its graveyard",
+              "QA45584 postrevealHOLDINGstate: tenSPELLshieldswin, nineSPELLshieldsplusHELDcreatureDONOTcountheld; g37heldshieldexcluded 0",
+              "QA45584 postrevealHOLDINGstate: tenSPELLshieldswin, nineSPELLshieldsplusHELDcreatureDONOTcountheld; g37heldshieldexcluded 1",
+              "ラウド “NYZ” ノイジー leaves held shield cards in place while recovering available cards from both selected groups",
+              "ストライク・アメッチ leaves held shield cards in place while recovering available cards from both selected groups",
+              "「飢餓」の鬼 バクロ大法師 leaves held shield cards in place while recovering available cards from both selected groups",
+              "「飢餓」の鬼 バクロ大法師 excludes entirely held shields and hides face-down identities",
+              "ストライク・アメッチ excludes entirely held shields and hides face-down identities",
+              "スプーン＝ンプス excludes entirely held shields and hides face-down identities",
+              "ラウド “NYZ” ノイジー excludes entirely held shields and hides face-down identities",
+              "暗黒鎧 ソノマンマ excludes entirely held shields and hides face-down identities",
+              "鬼火の守護者ジャオウガ・メルキス excludes entirely held shields and hides face-down identities"
+            ],
+            "logSha256": "974c02e0844505536cd256ba3a647d21491446962ac7a738a513c98cf20906ed"
+          }
+        ],
+        "relatedDistinctPassed": 23,
+        "relatedSuccessfulExecutions": 26,
+        "sourceHashes": {
+          "dist/engine.js": "d122aaa58019d643c9231383fd86103b1ff60c0ce410ee3fbba06d55f1515186",
+          "dist/six-photo-rules.js": "fe71b0583edb383d1bc0f2fd8741eb26064a5c530dff504df456d683e4ea59f3",
+          "dist/goldran2670.js": "558270df3a4f66d1d2e5c89616f96023f07aa35f6fcc8730078626eaab64ee79",
+          "tests/standard2670-effects.test.mjs": "5220fd626879f4f5d84cc43184f3620d58e2644c0c58a75f0ea86a3a72524c2e"
+        },
+        "note": "Each failing logical case has a successful correction. Fixture snapshots strengthened to stable physical UIDs, not mutable shields arrays. Earlier passing calls can overlap after shared atomic-held fix and new ShieldGo concerns; related union deduplicates overlapping held/Alef cases. No unchanged long group or full npm test rerun."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11735,
+        "addedNames": 259,
+        "remaining": 114,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2670,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 380,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2669,
-    "nextPhase": 2670,
+    "lastVerifiedPhase": 2670,
+    "nextPhase": 2671,
     "workInProgress": null,
     "nextCandidates": [
-      "promoy14-037",
-      "dm25ex2-055",
-      "dm25ex2-061"
+      "dmx17-v01",
+      "dmex08-005",
+      "promoy14-037"
     ],
     "steps": "Current11689,target11849 remaining160; current373 request added213. Known pending156 plus4 genuinely distinct discoveries beyond catalogue required. Verified2627 adds complete World dm23ex2-021 and Wataru dmex08-304, both original-only, all4 front/back images and World evolution type erratum316653. General47468 existing-element flip/evolution not new entry; current807 source retained. Both p actual paid extra weapon equip, battle-start source instances, existing battle continuation through new top+base, no original ID/schema changes. Exact current weapon UID/incarnation, source ignore and release lock/noBattle, independent double weapon sequence, correct tap/unit grants/other attachments and evolution placement observers, no new entry count or Tokoshie/entry cap, power7000+70000 only vs0/1 opponent colors, ordinary W2, ordered mandatory draw/ramp/grave creature return/shield, all nonbattle departures owner extra and bases, AES and encrypted service. Above prohibition blocks stacking separately from permitted flip under general partial resolution; source release lock blocks flip. All112 focused+51 related distinct, check/audit/invariants passed; old pending/full/long arrays unchanged. Previous2626 artist teacher exact275prints,2625 super-survivors,2624Todomatsu fully committed. Latest research-only Momo dm24ex2-016+dm24ex2-ChoG08 and49216: images fetched but not reviewed, still unregistered; first own attack can reuse g252AttackWatch.first, end-of-own-attack with actual broke requires once-instance paid hand creature summon preserving all alternate payment options and borrowed attack ability49216. Other joint framework candidates WonderDouble40939 or simultaneous costs41450/group discard44821. No repeated old long/full suite, push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -887040,12 +887751,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2669,
-      "baseline": "9410374b1c8ad053c5e6625b34d9ed204f0e766f",
-      "supportedNames": 11734,
-      "artifact": "tools/target10000-registration-checkpoint-2669.json",
-      "checkedAt": "2026-12-05T06:55:53.831Z",
-      "localCommit": "ebf4e70308f176b65c017193ac6726a4386d98c3"
+      "phase": 2670,
+      "baseline": "a7df99627a602667a713de52b05ead6d70f41380",
+      "supportedNames": 11735,
+      "artifact": "tools/target10000-registration-checkpoint-2670.json",
+      "checkedAt": "2026-12-05T07:08:54.538Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -890164,8 +890874,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11734,
-      "remaining": 115,
+      "currentNames": 11735,
+      "remaining": 114,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -890174,19 +890884,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2669,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2669.json",
+      "lastPhase": 2670,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2670.json",
       "nextCandidates": [
-        "promoy14-037",
-        "dm25ex2-055",
-        "dm25ex2-061"
+        "dmx17-v01",
+        "dmex08-005",
+        "promoy14-037"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "ebf4e70308f176b65c017193ac6726a4386d98c3",
-      "lastVerifiedCommit": "ebf4e70308f176b65c017193ac6726a4386d98c3",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11734 plus known pending 111 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11735 plus known pending 110 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -890197,25 +890907,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 258,
-      "knownPendingNames": 111,
+      "addedNames": 259,
+      "knownPendingNames": 110,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11733,
-        "addedNames": 257,
-        "remaining": 116,
+        "currentNames": 11734,
+        "addedNames": 258,
+        "remaining": 115,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2668,
-        "lastVerifiedCodeCommit": "603e96583d1cf2d29fa5bb03f5e670d5bbddf66b",
+        "lastVerifiedPhase": 2669,
+        "lastVerifiedCodeCommit": "ebf4e70308f176b65c017193ac6726a4386d98c3",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 378,
+          "addedNames": 379,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -922584,7 +923294,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2669,
+      "phase": 2670,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -923122,8 +923832,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11734,
-      "remaining": 115,
+      "currentNames": 11735,
+      "remaining": 114,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -923132,19 +923842,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2669,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2669.json",
+      "lastPhase": 2670,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2670.json",
       "nextCandidates": [
-        "promoy14-037",
-        "dm25ex2-055",
-        "dm25ex2-061"
+        "dmx17-v01",
+        "dmex08-005",
+        "promoy14-037"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "ebf4e70308f176b65c017193ac6726a4386d98c3",
-      "lastVerifiedCommit": "ebf4e70308f176b65c017193ac6726a4386d98c3",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11734 plus known pending 111 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11735 plus known pending 110 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -923155,25 +923865,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 379,
-      "knownPendingNames": 111,
+      "addedNames": 380,
+      "knownPendingNames": 110,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11734,
-        "addedNames": 258,
-        "remaining": 115,
+        "currentNames": 11735,
+        "addedNames": 259,
+        "remaining": 114,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2669,
-        "lastVerifiedCodeCommit": "ebf4e70308f176b65c017193ac6726a4386d98c3",
+        "lastVerifiedPhase": 2670,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 379,
+          "addedNames": 380,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -924012,17 +924722,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11734,
-      "addedNames": 258,
-      "remaining": 115,
+      "currentNames": 11735,
+      "addedNames": 259,
+      "remaining": 114,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2669,
-      "lastVerifiedCodeCommit": "ebf4e70308f176b65c017193ac6726a4386d98c3",
+      "lastVerifiedPhase": 2670,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 379,
+        "addedNames": 380,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -976186,10 +976896,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2669,
+    "phase": 2670,
     "threshold": 11849,
-    "supportedNames": 11734,
-    "pendingNames": 111,
+    "supportedNames": 11735,
+    "pendingNames": 110,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -976198,7 +976908,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2669.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2670.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
