@@ -3609,6 +3609,7 @@ export function createSixPhotoRules(api){
  case'g34_DynamoWindow2135':api.openDynamoWindow2135(s);break;
  case'g34_NamedStay2133':
   (s.extLimits??=[]).push({kind:'g2133NamedStay',player:t.p,name:t.name,source:t.source,spellCost:cost(card(t.source)),expires:'start',who:t.p});break;
+ case'g34_AllSunrise2682':api.allSunrise2682(s,t.p,t.source);break;
  case'g34_JoeReveal2680':{
   const ids=look(s,{...t,n:2,public:true,g1826PublicReveal:true}),cards=ids.map(uid=>own.deck.find(y=>y.uid===uid)).filter(Boolean);
   const refs=cards.map(x=>({uid:x.uid,serial:x.zoneSerial||0}));
