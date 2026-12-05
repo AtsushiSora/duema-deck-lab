@@ -1,0 +1,235 @@
+{
+  "phase": 2683,
+  "baseline": "b28d425e11d0f674c5eff08c57ff7375beb448b0",
+  "checkedAt": "2026-12-05T11:09:29.184Z",
+  "baseCount": 11750,
+  "target": 11849,
+  "description": "Complete Keshiking optional spell-effect nullification and own player-attack ability permission, preserving physical owners and external attack locks.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/45470/",
+    "https://dm.takaratomy.co.jp/rule/qa/42045/",
+    "https://dm.takaratomy.co.jp/rule/qa/42056/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35431/",
+    "https://dm.takaratomy.co.jp/rule/rulechange/316670/"
+  ],
+  "cards": [
+    {
+      "id": "promoy20-073",
+      "name": "王来文具ケシキング",
+      "canonicalId": "promoy20-073",
+      "printId": "promoy20-073",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy20-073",
+      "faces": [
+        {
+          "name": "王来文具ケシキング",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "ブロッカー ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\n相手のターン中、相手の呪文の効果が実行される時、「ノーン!!」と叫びながらこのクリーチャーを山札の下に置いてもよい。そうしたら、その呪文の効果を無視する。\n自分のクリーチャーの持つ、相手プレイヤーを攻撃できない能力をすべて無視する。",
+          "race": "ジョーカーズ/ジョーカース",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "blocker": true,
+        "g2683Keshiking": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy20-073.jpg",
+      "imageSha256": "44b86c990b33ade8480146cb35fb457594cadcf4f77afacbac341879090d0091",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy20-073-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "793cd6615551868eb69a886ae984099c16c70836f8b71e12abbe5a72cf06b032",
+        "allSearchIds": [
+          "promoy20-073"
+        ],
+        "allExactPrints": [
+          "promoy20-073"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-05T11:09:29.184Z",
+        "sha256": "0cdb94dbb575633a429718dad6c6008f7ac4cddbee4c623ba3a142549dce500c",
+        "facesMatched": true,
+        "imageSha256": "44b86c990b33ade8480146cb35fb457594cadcf4f77afacbac341879090d0091"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/45470/",
+      "sha256": "b69bc3f7f0e62b157d0cbe0226b10ae2f7e5f7cefe73ebf96fc143657176c081",
+      "checkedAt": "2026-12-05T11:09:29.184Z",
+      "reproduced": true,
+      "tests": "tests/standard2683-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の《喜びの夜 エルボロム・ハッピー》がバトルゾーンにいる状況で、召喚酔いしていない自分のクリーチャーが《自由の逆転撃》の効果で選ばれました。 《自由の逆転撃》に与えられた攻撃できない効果も、《喜びの夜 エルボロム・ハッピー》の「自分のクリーチャーが持つ、攻撃できない能力をすべて無視する」で無視できますか？ 類似例：《ボン・キゴマイム / ♪やせ蛙 ラッキーナンバー ここにあり》《流星のガイアッシュ・カイザー》 類似例：《コアラ大佐の虹勲章》の「超魂X」能力 Aいいえ、無視できません。 《喜びの夜 エルボロム・ハッピー》の「自分のクリーチャーが持つ、攻撃できない能力をすべて無視する」は、《オンサ＝マンサー》の「このクリーチャーは攻撃できない」や《星姫械 ウェビキオン》の「このクリーチャーは、相手プレイヤーを攻撃できない」のように、「自分のクリーチャーが持つ、攻撃できない能力」のみを無視します。 他のカードの効果や能力で攻撃できなくなっているクリーチャーは攻撃できるようになりません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42045/",
+      "sha256": "2bdc831798ae415ce6d10a0418f0a77a1faa456e92d57884eb35597e713ae62f",
+      "checkedAt": "2026-12-05T11:09:29.184Z",
+      "reproduced": true,
+      "tests": "tests/standard2683-effects.test.mjs",
+      "ruling": "よくある質問 Q《赤翼の精霊エルラ・ルージュ》の「シビルカウント３」が発動している状況で、自分の「ブロッカー」を持つクリーチャーは召喚酔いを無視して攻撃できますか？ 類似例：《コアラ大佐の虹勲章》の「超魂X」能力 Aいいえ、召喚酔いは無視できません。《赤翼の精霊エルラ・ルージュ》の能力はテキストにある通り、「そのクリーチャーが持つ相手プレイヤーを攻撃できない能力」のみを無視します。これは、《聖女の翼 アクルクス》の「このクリーチャーは、相手プレイヤーを攻撃できない。」や、《シンカイフォックス》の「このクリーチャーは攻撃できない。」のように、クリーチャーが持っている能力を無視して相手プレイヤーに攻撃できるという意味です。 なお、この能力が発動している状況でも、《シンカイフォックス》のような「攻撃できない」能力を持つクリーチャーは、相手のクリーチャーに攻撃できるようにはなりません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42056/",
+      "sha256": "2333bd71b0fd69ccd89983435568dffdd24928405df17779140da10859fe383d",
+      "checkedAt": "2026-12-05T11:09:29.184Z",
+      "reproduced": true,
+      "tests": "tests/standard2683-effects.test.mjs",
+      "ruling": "よくある質問 Q自分は《超奇天烈 ギャブル》の「出た時」の能力で、相手の山札から《デーモン・ハンド》を唱えました。自分は相手の《暗刻 クロック＝クロニクル》を破壊できますか? Aはい、破壊できます。《暗刻 クロック＝クロニクル》のテキストにある「相手の呪文」とは、相手が唱えた呪文ではなく、相手が持ち主である呪文を指します。そのため、相手の《暗刻 クロック＝クロニクル》は、相手自身の呪文の効果によって破壊されます。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35431/",
+      "sha256": "30d91f39b82c4e36c47288a0424cb53949c700a20d4fb581ad6d189eaa339bfc",
+      "checkedAt": "2026-12-05T11:09:29.184Z",
+      "reproduced": true,
+      "tests": "tests/standard2683-effects.test.mjs",
+      "ruling": "よくある質問 Q《超神星マーキュリー・ギガブリザード》のメテオバーン能力を使えるのはいつですか？ A呪文を誰かが唱えた時で、唱えたプレイヤーは自分でも相手でもかまいません。 誰かが呪文を唱え、その効果が実行される前に、このメテオバーンを使うことができます。 そうした場合、呪文の効果は失われて、そのまま墓地に置かれます。 「チャージャー」や「サイクロン」が付いていても、墓地に置いてください。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/rulechange/316670/",
+      "sha256": "02845b34bf7bbe417774bafe3589284914625e15841730df54e9f2b5ba229f45",
+      "checkedAt": "2026-12-05T11:09:29.184Z",
+      "reproduced": true,
+      "tests": "tests/standard2683-effects.test.mjs",
+      "ruling": "カードテキストのテンプレート変更と新用語「実行」についてのお知らせ | デュエル・マスターズ ロゴ：タカラトミー 検索 閉じる キーワード検索 検索 商品名やジャンル名などのキーワードを入力してください English Japanase 公式ショッピング サイト メニュー おもちゃをさがす ブランドからさがす ジャンルからさがす 「好き」をさがす トップページ 商品情報 商品情報 商品情報トップ 閉じる ブランドからさがす トミカ リカちゃん プラレール トランスフォーマー デュエルマスターズ ディズニー アニア ポケットモンスター その他の ブランドを 見る ジャンルからさがす くるま でんしゃ 人形 知育玩具・教育玩具 ロボット カードゲーム ゲーム ぬいぐるみ フィギュア・アクションフィギュア おしゃれ 「好き」をさがす 「好き」な項目を選んでおもちゃを発見しよう「好き」をさがす 対象年齢からさがす 50音順からさがす 商品リリース イベント・キャンペーン 会社情報 会社情報 会社情報トップ 閉じる トップメッセージ 会社概要 採用情報 公式ショッピングサイト・店舗紹介 共遊玩具 採用情報 投資家情報 サステナビリティ お客様相談室 お客様相談室 お客様相談室トップ 閉じる よくあるご質問 / お問い合わせ お客様へのお知らせ 取扱説明書 お客さまとのつながり 電池の正しい使い方 製品、部品の購入 修理のご案内 その他連絡先 取扱説明書をさがす よくあるご質問 キミのだいすき、みつかる タカラトミーモール公式ショッピングサイト FOLLOW US ! タカラトミー公式YouTube タカラトミー公式X タカラトミー公式Instagram タカラトミー公式Facebook タカラトミー公式LINE タカラトミー公式LinkedIn タカラトミー公式SNS一覧 デュエル・マスターズ メニュー はじめての方へ はじめての方へ はじめかた あそびかた もっとつよくなりたいキミへ イベント・大会 イベント・大会 イベント総合案内 デュエル・マスターズサポートアプリ 25周年ツアー 店頭特別大会 カジュアルイベント デュエパラ店舗 ＃デュエ募交流会 ファンフェスティバル ファンイベントサポート 競技イベント 全国大会 グランプリ 超CS チャンピオンシップ（CS） ガチデュエバトル DMPランキング 公式Discordサーバー イベントにご参加される方へ 商品情報 商品情報 商品情報 カードリスト ルール ルール 総合ルール よくある質問（Q&A） 殿堂レギュレーション デュエパーティー 罰則適用 認定ジャッジ試験 デュエル・マスターズからのお願い お問い合わせ アニメ・動画 アニメ・動画 アニメ デュエチューブリーグ デュエマ対戦動画 お家でデュエマ よみもの よみもの クリエイターズ・レター 大会記事（テキストカバレージ） マナ姉と学ぼう！ 謎解きページ デッキ開発部 リモートデュエマのススメ 20周年特設サイト アーカイブ 店舗の方へ 店舗の方へ 店舗の方へお願い 公認イベントを開催される方へ お問い合わせ 商品情報 カード検索カード検索 トップ 総合ルール カードテキストのテンプレート変更と新用語「実行」についてのお知らせ カードテキストのテンプレート変更と新用語「実行」についてのお知らせ 掲載日：2025年4月8日 カードテキストのテンプレート整備のため、王道Wから「実行」という新用語が登場します。 「実行」は「召喚」や「唱える」など、カードをゲーム内で使用することの総称です。 今まで「カードを使う」と表現されていたテキストは、今後「カードを実行する」というテキストに変更されます。 例１ ≪～西方より来る激流の竜騎公～≫(DM25RP1 S2/S11) ＊各ターンに一度、クリーチャーが自分を攻撃する時、自分の山札の上から１枚を見てもよい。それが自分の手札の枚数以下のコストを持つカードなら、コストを支払わずに実行してもよい。実行しないなら、自分の手札に加える。 ≪～西方より来る激流の竜騎公～≫の上記の能力で、手札の枚数以下のコストを持つ好きなカードタイプのカードを実行できます。 山札の上にあるカードがクリーチャーならそれを召喚できますし、山札の上にあるカードが呪文ならそれを唱えられます。 なお、「カードを使う」とテキストに書かれていた過去のカードについても、テキストが変更されているものとして扱います。 これによるカードの挙動の変更や裁定変更はありません。 例２ 《邪脳の魔法陣》のテキストは、以下のように変更されているものとして扱います。 旧テキスト ＊このタマシードが出た時、自分の山札の上から３枚を墓地に置いてもよい。その後、コスト４以下の、クリーチャーではないカードを１枚、自分の墓地からコストを支払わずに使ってもよい。 ↓ 新テキスト ＊このタマシードが出た時、自分の山札の上から３枚を墓地に置いてもよい。その後、コスト４以下の、クリーチャーではないカードを１枚、自分の墓地からコストを支払わずに実行 してもよい。 例３ 《ポッピ・冠・ラッキー》のテキストは、以下のように変更されているものとして扱います。 旧テキスト ＊相手は、自身の手札または山札以外からカードを使えない。 ↓ 新テキスト ＊相手は、自身の手札または山札以外からカードを実行できない。 また、以下のテキストは変更の対象になりません。 「実行」と書かれたテキスト 例：《超神星マーキュリー・ギガブリザード》《王来文具ケシキング》 「プレイ」と書かれたテキスト 例：《光神龍スペル・デル・フィン》《アクア・マスター》 総合ルールのトップに戻る カードの種類 文明 レアリティ パワー コスト マナ 種族 イラストレーター 特殊能力 フレーバー 商品情報 このカードのよくある質問 Twitter LINE share LINEポスト LINELINEで送る PAGE TOP &copy;ANYCOLOR, Inc. TM and &copy;2026 Wizards of the Coast/Shogakukan/WHC/ShoPro &copy;TOMY FOLLOW US ! タカラトミー公式YouTube タカラトミー公式X タカラトミー公式Instagram タカラトミー公式Facebook タカラトミー公式LINE タカラトミー公式LinkedIn タカラトミー公式SNS一覧 キミのだいすき、みつかる タカラトミーモール公式ショッピングサイト トップページ 商品情報 商品情報トップ 商品リリース 商品一覧 新商品一覧 シーズンサイト おもちゃショー2024 クリスマスのおもちゃ2024 ブランドからさがす ブランドからさがすトップ トミカ プラレール アニア リカちゃん トランスフォーマー デュエル・マスターズ ディズニー ポケットモンスター ZOIDS ベイブレード パウ・パトロール ひみつのアイプリ プリンセッション・オーケストラ ぷにるんず 新幹線変形ロボ シンカリオン ダイアクロン T-SPARK 黒ひげ危機一発 人生ゲーム ゴー!ゴー!びーくるずー タカラトミーベビー きかんしゃトーマス 名探偵コナン ギャビーのドールハウス ボトルマン バトル昆虫カブトボーグ マジカルプレイタイム オムニボット wixoss すみっコぐらし ジュラシック・ワールド 鬼滅の刃 人機一体ブットバスター マジカパーティ 「好き」をさがす ジャンルからさがす ジャンルからさがすトップ くるま でんしゃ 人形 知育玩具・教育玩具 ロボット カードゲーム ゲーム ぬいぐるみ フィギュア・アクションフィギュア おしゃれ プログラミング ブロック 対戦 エデュテイメント なりきりアイテム おままごと 変形・合体 おせわ おえかき メイキングトイ シール トレーディングカード（TCG） アプリゲーム コミュニケーション コレクション 英語 ごっこ遊び ミニカー パーティー スマホトイ パソコントイ 共遊玩具：盲導犬マーク 共遊玩具：うさぎマーク エコトイ 対象年齢からさがす 対象年齢からさがすトップ ベビー・プリスクール 3歳以上 4歳以上 5歳以上 6歳以上 10歳以上 小学生 中学生 15歳以上 18歳以上 50音順からさがす 50音順からさがすトップ あ行 か行 さ行 た行 な行 は行 ま行 や行 ら行 わ行 会社情報 会社情報トップ 会社概要 採用情報 サステナビリティ 社会貢献活動 エコトイ 共遊玩具 法人のお客様 公式ショッピングサイト・店舗のご紹介 投資家情報 投資家情報トップ トップメッセージ 中期経営計画 個人投資家の皆様へ タカラトミーの紹介 財務・業績情報 IRライブラリー お客様相談室 お客様相談室トップ よくあるご質問 / お問い合わせ お客様へのお知らせ 電池の正しい使い方 製品、部品の購入 修理のご案内 その他連絡先 サステナビリティ お客様アンケート イベント・キャンペーン このサイトについて 個人情報保護方針 ブラウザ・OSの推奨環境 お問い合わせ ソーシャルメディアポリシー サイトマップ 株式会社タカラトミー &copy; TOMY"
+    }
+  ],
+  "held": [
+    {
+      "id": "dmrp22-5A",
+      "reason": "Official41450 requires all cross-zone costs chosen first and simultaneous moves;41657 requires reconstructed evolution base revalidation and paid-mana retention when evolution fails. Full5 prints reviewed, no partial registration."
+    },
+    {
+      "id": "dmrp10-m03",
+      "reason": "All3 full images reviewed, destruction-only current errata. Need independent attached Aura destruction replacement across host redirections including Sigma32455 and zero-discount Sin32006. No partial registration."
+    },
+    {
+      "id": "dmex18-051",
+      "reason": "Official40939/40850/40851/40852 confirm paid WonderFull2 separate casts in front-to-back order and no double when free. Need full combined payment and execution frame, not concatenated effects."
+    },
+    {
+      "id": "dmr09-025",
+      "reason": "Official full image and sole print verified; requires exact top-of-library provenance, excluding arbitrary deck search, across native ramp/reveal/restore paths. Do not treat every deck-to-mana event as top ramp."
+    },
+    {
+      "id": "dmrp13-006",
+      "reason": "Official full image and sole print verified. Opposing attack-effect immunity must not remove own restrictions; existing blanket global immunity/attackFreedom is too broad. Need consistent origin-specific checks through attack, player/creature targets, entry locks and delayed effects."
+    },
+    {
+      "id": "dmrp14-040",
+      "reason": "Typed opposing deck-stay protection requires native choice among competing replacements (e.g. Tokoshie versus own mandatory stay), before hidden moves/reveals and with 101.5 nonchaining. An automatic canMoveZone/block shortcut is incomplete; trial runtime diff fully removed, no partial card registered."
+    },
+    {
+      "id": "dm23rp2-025",
+      "reason": "Both original and RP2X full images reviewed; QA43348 requires entire replacement Mechraid execution including spell/seed/creature to be nonchainable by entry replacements. Do not approximate with battle-win trigger."
+    },
+    {
+      "id": "dm23bd7-009",
+      "reason": "Full image and official44378 reviewed. Requires exact spell reused by alternating opponents before physical final destination; recursive virtual-copy shortcut not yet verified."
+    },
+    {
+      "id": "dmx26-007",
+      "reason": "OfficialQA41266 requires simultaneous seal placement on both sides and both players lose when both libraries empty. Current winner is null/0/1; simultaneous dual-loss needs coordinated outcome/UI/server/save design, not sequential seal loops or invented -1 winner. No partial registration."
+    },
+    {
+      "id": "dm25ex1-016",
+      "reason": "Both ShieldEvolutionGV source movement and permitted-origin printed alternative cost require complete native integration. Image and exact sole print reviewed; do not reuse only-hand Mars alternative or count a partial shield-evolution implementation."
+    },
+    {
+      "id": "dmex08-005",
+      "reason": "Official33237/33239 and rulechange31470 require whole shield group evolution excluding fortified castle and pre-leave ST resolution before original leave. Native generic post-leave is insufficient; no partial registration."
+    },
+    {
+      "id": "promoy15-072",
+      "reason": "Official sole promo image reviewed. Actual printed title is 新時代の幕明け, identical to already supported dmx26-004; HTML/catalogue has 開 typo. Research search literal HTML name omitted other same printed-name reprints. Never add as distinct name or claim fresh support; canonical printed-name/alias audit remains for full print family."
+    },
+    {
+      "id": "dmex12-s05",
+      "reason": "Official sole full image reviewed, HTML xB is corrupted D-symbol? Need exact D-ability symbol identification and complete shield-to-grave/deck replacement without chaining. QA45581 GR Aura failure source preserved. Not registered partially."
+    },
+    {
+      "id": "dmbd07-b-001",
+      "reason": "Official sole full image/37972 reviewed: face-up card sympathy includes fortified castles. Need complete face-up single shield-group held execution, cannot ignore castle contribution or chain groups without official timing check."
+    },
+    {
+      "id": "promoy14-037",
+      "reason": "Official sole pair and48111 researched, images not reviewed yet. Need pregame hand inclusion and complete post-release illegal-zone grave correction with independent native release/PIG opponent shield chooser; do not treat as existing battlefield startCard or add partial support."
+    },
+    {
+      "id": "dm22rp2-007",
+      "name": "あるまじきモンジロー",
+      "reason": "Official42472–42475 require kanji AND corresponding ruby; current general name data omits ruby. Literal-only comparison would mis-handle トロン/ドンジャングルS7 and 零/ロマノグリラ; all5 prints reviewed but not registered."
+    },
+    {
+      "id": "dm24rp4-026",
+      "name": "「双斬」の鬼 ウコン大丸＆サコン大丸",
+      "reason": "Multi-zone optional reduction must preserve simultaneous selection/placement, actual grave arrival vs Carol/Shield replacements and native manual mana. Full2 prints reviewed; no partial cost implementation."
+    },
+    {
+      "id": "dm22rp1-024",
+      "name": "２番ウッドのタイガーくん",
+      "reason": "42145 requires battlefield-to-mana stay without leave/entry, and other-origin mandatory replacement must compete with Kiku/Ningyo/Tokoshie without chained replacements. Native deck redirect can currently happen before per-card mana processing; no partial addZone interception."
+    },
+    {
+      "id": "dm12-005",
+      "reason": "Original full image and35224 reviewed. Need top-only departure that reconstructs two independent evolution sources preserving effects and no entry, including modern reconstruction rulings; generic Star only leaves one combined root. Not partially registered."
+    },
+    {
+      "id": "dm25ex4-024",
+      "reason": "Official48286 requires first simultaneous mana batch all exempt. Must integrate nondeck and deck-origin replacement choices against Ningyo/Kaimeijin without chaining; ordinary per-card arrival hook insufficient. Both G-NEO faces researched; no partial registration."
+    },
+    {
+      "id": "promoy16-061",
+      "reason": "Full official238-page scan found this unknown ID, but its official detail page is empty except product/promo code. No card identity/basic information/image/ability can be verified; not registered or counted."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmx15-v01",
+      "dmrp10-m03",
+      "dm12-005"
+    ],
+    "rulingScope": "Sole official print/image/limits and literal effect-execution timing (2025 rulechange316670). Optional self-bottom before first spell instruction only during opposing physical owner turn; native movement/no chaining and exact current frame. Cast triggers/payment/count/finalization preserved. Own cannot-player/noAttack intrinsic abilities ignored only for player attacks, no creature-attack permission, summoning sickness/tap/external effects retained (42045/45470); physical spell owner42056, native old35431 nullification finish model.",
+    "focusedRun": "focused-2683-verified",
+    "relatedRun": "related-2683-verified",
+    "additionalRuns": [
+      "check-2683-final"
+    ],
+    "resolvedAttempts": "Initial fixture errors: nonexistent Genmu ID corrected to dmrp15-km1; fabricated frozenUntil replaced by native attack lock; noBlock only at a real block decision; foreign spell finishes in physical owner grave. Cobalt cast trigger retains its native post-spell resolution rather than asserting it drew before replacement. ownTurn fixture was illegal nonactive paid cast, replaced by physicalOwnSpell and native foreign grave cast on both owner/caster turns. Sheva test duplicate cost2 replaced by verified cost3 vanilla dm34-052. All logical cases subsequently pass. No game failure in current card. Original related run deliberately interrupted only own standard1693 child at481.749s; other five files222 cases passed; long2 full-game seeds remain unconfirmed and are not rerun. Short affected attack cases split out.",
+    "interruptedRelated": {
+      "run": "related-2683",
+      "seconds": 481.749,
+      "reason": "Only own standard1693 child still executing its full forty-card games. Terminated within10minutes; no repeat of those games. Other five files222 cases passed.",
+      "unconfirmed": [
+        "tests/standard1693-effects.test.mjs: Legal forty-card games preserve physical identity and JSON actions169301",
+        "tests/standard1693-effects.test.mjs: Legal forty-card games preserve physical identity and JSON actions169302"
+      ]
+    }
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-05T11:09:29.184Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "promoy20-073": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

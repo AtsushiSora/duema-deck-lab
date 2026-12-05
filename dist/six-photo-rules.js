@@ -3388,6 +3388,14 @@ export function createSixPhotoRules(api){
   choice(s,t,'山札の下に置くJack-Potを順に選ぶ（'+selected.length+'/5）',available.map(r=>opt((r.origin==='mana'?'マナ：':'墓地：')+card(own[r.origin].find(y=>y.uid===r.uid)).name,r,10,r.cardId)));
   break;
  }
+ case'g34_Keshiking2683':{
+  const rows=api.keshikingRows2683(s,t.caster,t.frameUid);
+  if(rows.length)choice(s,t,'ノーン!!：ケシキングを山札の下に置き、この呪文の効果を無視する？',[...rows.map(r=>opt(card(s.players[r.p].battle.find(x=>x.uid===r.uid)).name,r.uid,30,r.source)),skip()]);break;
+ }
+ case'g34_KeshikingPaid2683':{
+  const moved=api.physicalCards(s).find(x=>x.uid===t.paidUid);
+  if(moved&&(moved.zoneSerial||0)>t.paidSerial&&!s.players.some(own=>own.battle.some(x=>x.uid===t.paidUid&&(x.incarnation||0)===t.paidIncarnation)))api.blankOraSpell2434(s,t.caster,t.frameUid,{player:t.p,ignore:true});break;
+ }
  case'g34_OraSpell2434':{
   const n=cost({cost:t.spellCost}),rows=api.oraSpellCards2434(s,t.p,n);
   if(rows.length)choice(s,t,'\u540c\u3058\u30b3\u30b9\u30c8\u306e\u30b8\u30e7\u30fc\u30ab\u30fc\u30ba\u3092\u6368\u3066\u3001\u76f8\u624b\u306e\u546a\u6587\u306e\u52b9\u679c\u3092\u5931\u308f\u305b\u307e\u3059\u304b\uff1f',[
@@ -12708,6 +12716,11 @@ export function createSixPhotoRules(api){
   start(s,t,[{op:'SpaceCharge454',rules:group.rules}]);
  }break;
  case'g34_EncorePay2635':if(v)put(s,{...t,selected:[...(t.selected||[]),v]});break;
+ case'g34_Keshiking2683':{
+  const row=api.keshikingRows2683(s,t.caster,t.frameUid).find(r=>r.uid===v);if(!row)break;
+  put(s,{...t,op:'g34_KeshikingPaid2683',paidUid:row.uid,paidSerial:row.serial,paidIncarnation:row.incarnation});
+  move(s,[{player:row.p,uid:row.uid,to:'deck',toOwnerDeck:true,destroy:false,replacement:true,controller:row.p}]);break;
+ }
  case'g34_OraSpell2434':{
   const x=api.oraSpellCards2434(s,t.p,cost({cost:t.spellCost})).find(x=>x.uid===v);
   if(x)api.discardSelected(s,t.p,[x.uid],t.source,t.p,null,{...t,op:'g34_NullifyOraSpell2434'});
