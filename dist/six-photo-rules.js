@@ -1691,7 +1691,7 @@ export function createSixPhotoRules(api){
  function extraFaces1104(x,t,origin){
   const back=origin==='extra'&&card(x.cardId).g1085Back;
   if(back&&card(x.cardId).g2658Faces&&(t.g1104PsychicFaces||t.deploy))return api.extraFaces2387(x);
-  return back&&(t.g1104PsychicFaces||t.deploy&&(back.type==='gear'||back.gNeo||back.g464OnceSummon?.execution||card(x.cardId).g1349PsychicInvasion))?[x,psychicBack1104(x)]:[x];
+  return back&&(t.g1104PsychicFaces||t.deploy&&(back.type==='gear'||back.gNeo||back.g464OnceSummon?.execution||card(x.cardId).g1349PsychicInvasion||card(x.cardId).g2672Plan))?[x,psychicBack1104(x)]:[x];
  }
  const selectionKey1104=x=>key(x)+(x.g2658Stage!==undefined?':stage'+x.g2658Stage:x.g1085Awakened?':back':':front');
  const spent550=t=>(t.rows||[]).reduce((n,r)=>n+(r.cost550||0),0);
@@ -7978,6 +7978,12 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_RisingCopy2267':put(s,{...t,op:'g35_Custom',name:'copyEntry',g2267Required:true});break;
+ // Count physical cards, not creatures/elements; ignored sealed hosts are absent (CR116.2a).
+ case'g34_MistyWin2672':{
+  const own=s.players[t.p],ids=new Set([...api.visibleBattleCards(s,t.p).flatMap(api.allLayers),...own.mana.flatMap(api.allLayers)].map(x=>x.uid));
+  if(ids.size>=40)api.finish(s,t.p,'サファイア・ミスティ：バトルゾーンとマナゾーンにカードが40枚以上');
+  break;
+ }
  case'g34_Win871':api.finish(s,t.p,card(t.source).name+'：'+(t.reason||'自分の同名クリーチャーが4体揃って勝利'));break;
  case'g34_TeleportHighest2652':{
   const player=1-t.p,rows=creatures(s,player).filter(x=>!x.sealed&&!x.faceDown),powers=rows.map(x=>api.power(x,x.uid===s.attack?.attacker,s)),max=Math.max(...powers);

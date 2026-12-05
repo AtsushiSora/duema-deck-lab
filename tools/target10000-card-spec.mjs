@@ -5,6 +5,11 @@ const pins=JSON.parse(readFileSync(new URL('./target10000-card-spec.json',import
 export function target10000OfficialFaces(row,phase){
  const p=pins[row?.id];if(!p||phase<p.phase)return row?.faces;
  if(row.status==='complete'&&isDeepStrictEqual(row.faces,p.faces))return structuredClone(p.faces);
+ // A RulePlus has no printed cost. Preserve the exact original HTML snapshot, including
+ // its parser's intentional cost blank, rather than inventing cost0 or changing old detail data.
+ if(p.phase===2672&&p.spec.type==='ruleplus'&&row.status==='partial'&&isDeepStrictEqual(row.faces,p.faces)&&
+    p.faces[0].typeText==='ルール・プラス'&&p.faces[0].cost===null&&p.faces[0].costText===''&&
+    isDeepStrictEqual(p.faces[0].missingFields,['cost'])&&p.faces.slice(1).every(f=>!f.missingFields.length))return structuredClone(p.faces);
  const raw=p.rawOfficialDetail,evidence=p.faceImageEvidence;
  // Preserve the catalogue's original HTML snapshot when the official parser now expands printed icons.
  const refresh=p.officialTextRefresh;

@@ -12,7 +12,7 @@ import {inheritSoul404} from './super-soul.js?v=0.722.33-tabletop-20261130';
 import {wdDefinition393,copiedDefinition393} from './requested393-joker-rules.js?v=0.722.33-tabletop-20261130';
 import {displayTurn,completeDisplayTurn} from './turn-count.js';
 export {displayTurn} from './turn-count.js';
-import {ADVANCE,deckFormat,sameDeckFormat,extraDeckErrors,extraDeckZone,EXTRA_DECK_ZONES} from './deck-format.js';
+import {ADVANCE,deckFormat,sameDeckFormat,extraDeckErrors,extraDeckZone,EXTRA_DECK_ZONES,requiredMainDeckSize} from './deck-format.js';
 import {deckCopyLimit} from './historical-regulations.js?v=0.98.0';
 import {CHALLENGER_IDS,chooseHeroDraw,chooseHeroOpening} from './hero-draw.js?v=0.722.3';
 import {shieldCards,shieldGroup,findShield,attachShield,detachShieldCard} from './shield-state.js';
@@ -905,11 +905,12 @@ export function validateDeck(deck){
  if(!deck||!Array.isArray(deck.cards))return ['デッキ形式が正しくありません'];
  let total=0;const counts={};
  for(const row of deck.cards){
-  if(!row||typeof row.id!=='string'||!Number.isSafeInteger(row.count)||row.count<1||row.count>40){errors.push('カードの枚数が正しくありません');continue;}
+  if(!row||typeof row.id!=='string'||!Number.isSafeInteger(row.count)||row.count<1||row.count>60){errors.push('カードの枚数が正しくありません');continue;}
   total+=row.count;counts[row.id]=(counts[row.id]||0)+row.count;
  }
  for(const[id,n]of Object.entries(counts)){const c=catalogue.get(id);if(!c)errors.push(`未対応カード：${id}`);else if(c.ritual||c.forbiddenCore)errors.push(c.name+'は対戦開始時カードのセットに含まれます');else if(extraDeckZone(c))errors.push(c.name+'は'+EXTRA_DECK_ZONES[extraDeckZone(c)].label+'に設定してください');else if(n>deckCopyLimit(c,deck))errors.push(`${c.name}は${deckCopyLimit(c,deck)}枚までです`);}
- if(total!==40)errors.push(`40枚必要です（現在${total}枚）`);
+ const required=requiredMainDeckSize(deck,id=>catalogue.get(id));
+ if(total!==required)errors.push(`${required}枚必要です（現在${total}枚）`);
  errors.push(...extraDeckErrors(deck,id=>catalogue.get(id)));
  return [...new Set(errors)];
 }

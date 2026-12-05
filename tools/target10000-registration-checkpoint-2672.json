@@ -1,0 +1,690 @@
+{
+  "phase": 2672,
+  "checkedAt": "2026-12-05T07:52:08.194Z",
+  "baseline": "2a0b9670870916030a32971a235abd01681ae3ed",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add494",
+  "target": 11849,
+  "before": 11736,
+  "currentNames": 11737,
+  "remainingNames": 112,
+  "added": [
+    {
+      "id": "dmex18-019",
+      "name": "13番目の計画"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2672,
+    "baseline": "2a0b9670870916030a32971a235abd01681ae3ed",
+    "originalDefinitionsUnchanged": 11736,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11737,
+    "uniqueIds": 11737,
+    "added": 1,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11856,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "verifiedMalformedNameAliasesCorrected": 0,
+    "verifiedPrintNameAliasesCorrected": 0,
+    "canonicalNameCountDelta": 0,
+    "existingImageUrlsUnchanged": 11736,
+    "existingImageReferenceRowsUnchanged": 15959,
+    "officialPrintsReviewed": 3,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2672": {
+      "name": "official-2672",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2672.json",
+        "--resume"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.489,
+      "log": "tmp/duema-target-10000/official-2672.log",
+      "passed": 0,
+      "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+    },
+    "focused-2672-final": {
+      "name": "focused-2672-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2672-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.191,
+      "log": "tmp/duema-target-10000/focused-2672-final.log",
+      "passed": 69,
+      "logSha256": "234bbe8ab71bf474bb9e0a22e9495968f9264280384a044c9be265130fd6e489"
+    },
+    "related-2672-final": {
+      "name": "related-2672-final",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=canonical catalogue|name-only cards|aliased rows|registration does not claim|historical exceptions|changing a historical|Gift remains|copying historical|account save, JSON|backup stores|corrupt or oversized|an empty device|incomplete draft|editor draft survives|failed draft write|opening a saved revision|deck save failure|Ohana permits forty|self-play, invalid|online seals|Jigen|both.*face|both.*side|Plan2672",
+        "tests/catalogue-draw.test.mjs",
+        "tests/historical-environments.test.mjs",
+        "tests/account.test.mjs",
+        "tests/app-improvements.test.mjs",
+        "tests/home-navigation.test.mjs",
+        "tests/standard512-effects.test.mjs",
+        "tests/online-server.test.mjs",
+        "tests/standard2496-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.471,
+      "log": "tmp/duema-target-10000/related-2672-final.log",
+      "passed": 29,
+      "logSha256": "53c574d50abc67b3c7a4fe6cbef7a8e83855f105b34ccdae6262baa6eab3ee9e"
+    },
+    "check-2672": {
+      "name": "check-2672",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 22.206,
+      "log": "tmp/duema-target-10000/check-2672.log",
+      "passed": 0,
+      "logSha256": "debd9cda3f10e5630cb2dab01b9ec0670b9f04150f55a7ff9fa90fcef808bd23"
+    },
+    "audit-2672": {
+      "name": "audit-2672",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.215,
+      "log": "tmp/duema-target-10000/audit-2672.log",
+      "passed": 0,
+      "logSha256": "55c9f483494f1b9f65acf295d197d570a4cc52fef78ce5c8fbf72ea8ae08284e"
+    },
+    "invariants-2672": {
+      "name": "invariants-2672",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2672"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.658,
+      "log": "tmp/duema-target-10000/invariants-2672.log",
+      "passed": 0,
+      "logSha256": "05c8bd9276c7f676e046d3d4c09024bef210d19be09831e2950f8b6cb3de4654"
+    },
+    "focused-2672-deploy": {
+      "name": "focused-2672-deploy",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=EnergyHole|full official|All6",
+        "tests/standard2672-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.049,
+      "log": "tmp/duema-target-10000/focused-2672-deploy.log",
+      "passed": 4,
+      "logSha256": "af2489451a7201f309e3a103e7c0f9dff1d6ade7633ff65bf3077e9418312349"
+    },
+    "focused-2672-qa-final": {
+      "name": "focused-2672-qa-final",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Official40921|no unsupported ordinary",
+        "tests/standard2672-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.985,
+      "log": "tmp/duema-target-10000/focused-2672-qa-final.log",
+      "passed": 4,
+      "logSha256": "05fa954856f2dd9127054afaed413e6e870889ebdd9e1533e3776240ea43e271"
+    },
+    "related-2672-psychic": {
+      "name": "related-2672-psychic",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=either|awakened|native extra Select|native permitted|Water.*Psychic|multi-face",
+        "tests/standard1104-effects.test.mjs",
+        "tests/standard2658-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.047,
+      "log": "tmp/duema-target-10000/related-2672-psychic.log",
+      "passed": 7,
+      "logSha256": "36c1d0c36f896f04b3d686510100102a7320e317713ac94cd058bbb0ba1fddcb"
+    },
+    "related-2672-legacy-faces": {
+      "name": "related-2672-legacy-faces",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=deploy the ten-cost dark face|deployed on its back|light back of a water|total-cost mode",
+        "tests/standard1104-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.751,
+      "log": "tmp/duema-target-10000/related-2672-legacy-faces.log",
+      "passed": 4,
+      "logSha256": "348cd4c92138014163b065920fe57a419f5c25f7f65c96355f6e4ed20d9bedeb"
+    },
+    "check-2672-final": {
+      "name": "check-2672-final",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 21.613,
+      "log": "tmp/duema-target-10000/check-2672-final.log",
+      "passed": 0,
+      "logSha256": "debd9cda3f10e5630cb2dab01b9ec0670b9f04150f55a7ff9fa90fcef808bd23"
+    },
+    "check-2672-ready": {
+      "name": "check-2672-ready",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 21.582,
+      "log": "tmp/duema-target-10000/check-2672-ready.log",
+      "passed": 0,
+      "logSha256": "debd9cda3f10e5630cb2dab01b9ec0670b9f04150f55a7ff9fa90fcef808bd23"
+    }
+  },
+  "totalTestsPassed": 117,
+  "manifest": "tools/support-phase-2672.json",
+  "supported": 11737,
+  "pending": 108,
+  "engineVersion": "0.604.92",
+  "held": [
+    {
+      "id": "dmrp22-5A",
+      "reason": "New official QA41657 allows sacrificing the only evolution base and evolving on its reconstructed valid remainder; invalid remainder leaves source in original zone and mana paid. Earlier proposed exclusion of evolution base is incorrect and must not be implemented. QA41450 requires all cost choices before simultaneous moves; keep all5 image files researched, not fully reviewed in this continuation."
+    },
+    {
+      "id": "dmrp10-m03",
+      "reason": "All3 full images reviewed, destruction-only current errata. Need independent attached Aura destruction replacement across host redirections including Sigma32455 and zero-discount Sin32006. No partial registration."
+    },
+    {
+      "id": "dmex18-051",
+      "reason": "Official40939/40850/40851/40852 confirm paid WonderFull2 separate casts in front-to-back order and no double when free. Need full combined payment and execution frame, not concatenated effects."
+    },
+    {
+      "id": "dmr09-025",
+      "reason": "Official full image and sole print verified; requires exact top-of-library provenance, excluding arbitrary deck search, across native ramp/reveal/restore paths. Do not treat every deck-to-mana event as top ramp."
+    },
+    {
+      "id": "dmrp13-006",
+      "reason": "Official full image and sole print verified. Opposing attack-effect immunity must not remove own restrictions; existing blanket global immunity/attackFreedom is too broad. Need consistent origin-specific checks through attack, player/creature targets, entry locks and delayed effects."
+    },
+    {
+      "id": "dmrp14-040",
+      "reason": "Typed opposing deck-stay protection requires native choice among competing replacements (e.g. Tokoshie versus own mandatory stay), before hidden moves/reveals and with 101.5 nonchaining. An automatic canMoveZone/block shortcut is incomplete; trial runtime diff fully removed, no partial card registered."
+    },
+    {
+      "id": "dm23rp2-025",
+      "reason": "Both original and RP2X full images reviewed; QA43348 requires entire replacement Mechraid execution including spell/seed/creature to be nonchainable by entry replacements. Do not approximate with battle-win trigger."
+    },
+    {
+      "id": "dm23bd7-009",
+      "reason": "Full image and official44378 reviewed. Requires exact spell reused by alternating opponents before physical final destination; recursive virtual-copy shortcut not yet verified."
+    },
+    {
+      "id": "dmx26-007",
+      "reason": "OfficialQA41266 requires simultaneous seal placement on both sides and both players lose when both libraries empty. Current winner is null/0/1; simultaneous dual-loss needs coordinated outcome/UI/server/save design, not sequential seal loops or invented -1 winner. No partial registration."
+    },
+    {
+      "id": "dm25ex1-016",
+      "reason": "Both ShieldEvolutionGV source movement and permitted-origin printed alternative cost require complete native integration. Image and exact sole print reviewed; do not reuse only-hand Mars alternative or count a partial shield-evolution implementation."
+    },
+    {
+      "id": "dmex08-005",
+      "reason": "Official33237/33239 and rulechange31470 require whole shield group evolution excluding fortified castle and pre-leave ST resolution before original leave. Native generic post-leave is insufficient; no partial registration."
+    }
+  ],
+  "nextCandidates": [
+    "promoy14-037",
+    "dm25ex2-055",
+    "dm23ex3-OR2"
+  ],
+  "verificationScope": "All6 full images (3 exact prints, both sides) reviewed. Printed front intentionally has no cost, not missing information. Native RulePlus noncreature invalid-face state action, Extra return, allowed backside deployment and Jigen flip reuse. Rule314.3a and QA40923 require exact40+5 per initial Plan, 1–4 ->45–60. Shared editor/catalogue/engine/account/network counts adapted without IDs/save fields migration. Misty counts actual visible physical battle cards (under/links/equipment and seals, excluding sealed ignored hosts) and mana; own-end queued ability checks on resolution, not Extra or opponent turn. QA40921/22/23 reproduced.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2672-initial",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2672-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.329,
+      "log": "tmp/duema-target-10000/focused-2672-initial.log",
+      "reason": "Initial failures corrected:61-copy invalid row became60+1 to test total; current-turn ignore marker and native deck-bottom key fixed in fixtures. Raw reprint alias lookup for unlimited limits now resolves all three verified PlanIDs via shared fallback. Actual EnergyHole test then exposed missing RulePlus/Psychic backside option; scoped g2672Plan extra deployment variant fixed. No unrelated psychic choices changed. Old home-navigation VM harness omitted existing playmat imports and documentElement; repaired fixture and all4 related save/draft cases passed. Added real45/60 editor button/save cases also passed."
+    },
+    {
+      "name": "focused-2672-edge",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=EnergyHole|Misty end victory checks|already-triggered",
+        "tests/standard2672-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.166,
+      "log": "tmp/duema-target-10000/focused-2672-edge.log",
+      "reason": "Initial failures corrected:61-copy invalid row became60+1 to test total; current-turn ignore marker and native deck-bottom key fixed in fixtures. Raw reprint alias lookup for unlimited limits now resolves all three verified PlanIDs via shared fallback. Actual EnergyHole test then exposed missing RulePlus/Psychic backside option; scoped g2672Plan extra deployment variant fixed. No unrelated psychic choices changed. Old home-navigation VM harness omitted existing playmat imports and documentElement; repaired fixture and all4 related save/draft cases passed. Added real45/60 editor button/save cases also passed."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+  "distinctTestsPassed": 119,
+  "successfulEffectTestExecutions": 184,
+  "testCountInterpretation": "79 distinct focused and40 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+  "focusedCoverageEvidence": {
+    "phase": 2672,
+    "distinctPassed": 79,
+    "inputs": [
+      {
+        "name": "focused-2672-initial",
+        "command": [
+          "node",
+          "--test",
+          "tests/standard2672-effects.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 2.329,
+        "log": "tmp/duema-target-10000/focused-2672-initial.log",
+        "passedCases": [
+          "phase2672 full official faces, stats, images, restrictions and original/reprint IDs",
+          "All6 full official face images match their recorded digest; no cost printed, no invented cost0",
+          "Official40923 exact prepared40+5n library, native opening hands/shields and physical identity 0",
+          "Wrong prepared main size rejected by catalogue and battle engine 0,-1",
+          "Wrong prepared main size rejected by catalogue and battle engine 0,1",
+          "Account v1 backup and encrypted native game resume preserve larger list, canonicalID and extra count 0",
+          "Editor draft restores legal larger main without discarding Plan or changing draft v1 0",
+          "Official40923 exact prepared40+5n library, native opening hands/shields and physical identity 1",
+          "Wrong prepared main size rejected by catalogue and battle engine 1,-1",
+          "Wrong prepared main size rejected by catalogue and battle engine 1,1",
+          "Account v1 backup and encrypted native game resume preserve larger list, canonicalID and extra count 1",
+          "Editor draft restores legal larger main without discarding Plan or changing draft v1 1",
+          "Official40923 exact prepared40+5n library, native opening hands/shields and physical identity 2",
+          "Wrong prepared main size rejected by catalogue and battle engine 2,-1",
+          "Wrong prepared main size rejected by catalogue and battle engine 2,1",
+          "Account v1 backup and encrypted native game resume preserve larger list, canonicalID and extra count 2",
+          "Editor draft restores legal larger main without discarding Plan or changing draft v1 2",
+          "Official40923 exact prepared40+5n library, native opening hands/shields and physical identity 3",
+          "Wrong prepared main size rejected by catalogue and battle engine 3,-1",
+          "Wrong prepared main size rejected by catalogue and battle engine 3,1",
+          "Account v1 backup and encrypted native game resume preserve larger list, canonicalID and extra count 3",
+          "Editor draft restores legal larger main without discarding Plan or changing draft v1 3",
+          "Official40923 exact prepared40+5n library, native opening hands/shields and physical identity 4",
+          "Wrong prepared main size rejected by catalogue and battle engine 4,-1",
+          "Account v1 backup and encrypted native game resume preserve larger list, canonicalID and extra count 4",
+          "Editor draft restores legal larger main without discarding Plan or changing draft v1 4",
+          "Four-copy total cap includes all rows, Original forbids Plan and extra still max8",
+          "Editor main +/- and extra +/- share required size without truncating existing rows",
+          "Misty own end checks actual battle+mana threshold, not pregame Plan effect 0,39",
+          "Misty own end checks actual battle+mana threshold, not pregame Plan effect 0,40",
+          "Misty own end checks actual battle+mana threshold, not pregame Plan effect 0,41",
+          "Plan or inactive Misty grants no victory 0,extra",
+          "Plan or inactive Misty grants no victory 0,front",
+          "Plan or inactive Misty grants no victory 0,sealed",
+          "Plan or inactive Misty grants no victory 0,opponentEnd",
+          "Misty counts real evolution bases/linked physical cards/face-down mana/equipment and seals once 0",
+          "Sealed host and its underlying evolution cards are absent, not counted as battle cards 0",
+          "Misty counts own side only; shields, hands, grave and Extra do not contribute 0",
+          "Native permitted backside paid summon costs7, no normal front execution or invented awakening 0",
+          "Backside native leave to hand returns exact originalID to Extra without death substitution 0",
+          "Backside native leave to grave returns exact originalID to Extra without death substitution 0",
+          "Backside native leave to mana returns exact originalID to Extra without death substitution 0",
+          "Backside native leave to deckTop returns exact originalID to Extra without death substitution 0",
+          "Misty encrypted service own-end victory preserves all cards and same winner for projected accounts 0",
+          "Misty own end checks actual battle+mana threshold, not pregame Plan effect 1,39",
+          "Misty own end checks actual battle+mana threshold, not pregame Plan effect 1,40",
+          "Misty own end checks actual battle+mana threshold, not pregame Plan effect 1,41",
+          "Plan or inactive Misty grants no victory 1,extra",
+          "Plan or inactive Misty grants no victory 1,front",
+          "Plan or inactive Misty grants no victory 1,sealed",
+          "Plan or inactive Misty grants no victory 1,opponentEnd",
+          "Misty counts real evolution bases/linked physical cards/face-down mana/equipment and seals once 1",
+          "Sealed host and its underlying evolution cards are absent, not counted as battle cards 1",
+          "Misty counts own side only; shields, hands, grave and Extra do not contribute 1",
+          "Native permitted backside paid summon costs7, no normal front execution or invented awakening 1",
+          "Backside native leave to hand returns exact originalID to Extra without death substitution 1",
+          "Backside native leave to grave returns exact originalID to Extra without death substitution 1",
+          "Backside native leave to mana returns exact originalID to Extra without death substitution 1",
+          "Backside native leave to deckTop returns exact originalID to Extra without death substitution 1",
+          "Misty encrypted service own-end victory preserves all cards and same winner for projected accounts 1",
+          "Native create/join accepts two60-card account decks and encrypts128 unique physical cards"
+        ],
+        "logSha256": "8ca07294cfe64cbe4a5fdeae1b3cf6222eea2ab48f9e19970167e65bf20991b0"
+      },
+      {
+        "name": "focused-2672-final",
+        "command": [
+          "node",
+          "--test",
+          "tests/standard2672-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 2.191,
+        "log": "tmp/duema-target-10000/focused-2672-final.log",
+        "passedCases": [
+          "phase2672 full official faces, stats, images, restrictions and original/reprint IDs",
+          "All6 full official face images match their recorded digest; no cost printed, no invented cost0",
+          "Official40923 exact prepared40+5n library, native opening hands/shields and physical identity 0",
+          "Wrong prepared main size rejected by catalogue and battle engine 0,-1",
+          "Wrong prepared main size rejected by catalogue and battle engine 0,1",
+          "Account v1 backup and encrypted native game resume preserve larger list, canonicalID and extra count 0",
+          "Editor draft restores legal larger main without discarding Plan or changing draft v1 0",
+          "Official40923 exact prepared40+5n library, native opening hands/shields and physical identity 1",
+          "Wrong prepared main size rejected by catalogue and battle engine 1,-1",
+          "Wrong prepared main size rejected by catalogue and battle engine 1,1",
+          "Account v1 backup and encrypted native game resume preserve larger list, canonicalID and extra count 1",
+          "Editor draft restores legal larger main without discarding Plan or changing draft v1 1",
+          "Official40923 exact prepared40+5n library, native opening hands/shields and physical identity 2",
+          "Wrong prepared main size rejected by catalogue and battle engine 2,-1",
+          "Wrong prepared main size rejected by catalogue and battle engine 2,1",
+          "Account v1 backup and encrypted native game resume preserve larger list, canonicalID and extra count 2",
+          "Editor draft restores legal larger main without discarding Plan or changing draft v1 2",
+          "Official40923 exact prepared40+5n library, native opening hands/shields and physical identity 3",
+          "Wrong prepared main size rejected by catalogue and battle engine 3,-1",
+          "Wrong prepared main size rejected by catalogue and battle engine 3,1",
+          "Account v1 backup and encrypted native game resume preserve larger list, canonicalID and extra count 3",
+          "Editor draft restores legal larger main without discarding Plan or changing draft v1 3",
+          "Official40923 exact prepared40+5n library, native opening hands/shields and physical identity 4",
+          "Wrong prepared main size rejected by catalogue and battle engine 4,-1",
+          "Wrong prepared main size rejected by catalogue and battle engine 4,1",
+          "Account v1 backup and encrypted native game resume preserve larger list, canonicalID and extra count 4",
+          "Editor draft restores legal larger main without discarding Plan or changing draft v1 4",
+          "Four-copy total cap includes all rows, Original forbids Plan and extra still max8",
+          "Exact text imports allow60 unlimited copies; card-print IDs normalize to existing canonical Plan",
+          "Editor main +/- and extra +/- share required size without truncating existing rows",
+          "Misty own end checks actual battle+mana threshold, not pregame Plan effect 0,39",
+          "Misty own end checks actual battle+mana threshold, not pregame Plan effect 0,40",
+          "Misty own end checks actual battle+mana threshold, not pregame Plan effect 0,41",
+          "Plan or inactive Misty grants no victory 0,extra",
+          "Plan or inactive Misty grants no victory 0,front",
+          "Plan or inactive Misty grants no victory 0,ignored",
+          "Plan or inactive Misty grants no victory 0,sealed",
+          "Plan or inactive Misty grants no victory 0,opponentEnd",
+          "Misty counts real evolution bases/linked physical cards/face-down mana/equipment and seals once 0",
+          "Sealed host and its underlying evolution cards are absent, not counted as battle cards 0",
+          "Misty counts own side only; shields, hands, grave and Extra do not contribute 0",
+          "Native permitted backside paid summon costs7, no normal front execution or invented awakening 0",
+          "Backside native leave to hand returns exact originalID to Extra without death substitution 0",
+          "Backside native leave to grave returns exact originalID to Extra without death substitution 0",
+          "Backside native leave to mana returns exact originalID to Extra without death substitution 0",
+          "Backside native leave to deckTop returns exact originalID to Extra without death substitution 0",
+          "Backside native leave to deckBottom returns exact originalID to Extra without death substitution 0",
+          "Official40921 Jigen actual attack flips Misty to RulePlus, native invalid face visits grave then Extra 0",
+          "Misty encrypted service own-end victory preserves all cards and same winner for projected accounts 0",
+          "Misty own end checks actual battle+mana threshold, not pregame Plan effect 1,39",
+          "Misty own end checks actual battle+mana threshold, not pregame Plan effect 1,40",
+          "Misty own end checks actual battle+mana threshold, not pregame Plan effect 1,41",
+          "Plan or inactive Misty grants no victory 1,extra",
+          "Plan or inactive Misty grants no victory 1,front",
+          "Plan or inactive Misty grants no victory 1,ignored",
+          "Plan or inactive Misty grants no victory 1,sealed",
+          "Plan or inactive Misty grants no victory 1,opponentEnd",
+          "Misty counts real evolution bases/linked physical cards/face-down mana/equipment and seals once 1",
+          "Sealed host and its underlying evolution cards are absent, not counted as battle cards 1",
+          "Misty counts own side only; shields, hands, grave and Extra do not contribute 1",
+          "Native permitted backside paid summon costs7, no normal front execution or invented awakening 1",
+          "Backside native leave to hand returns exact originalID to Extra without death substitution 1",
+          "Backside native leave to grave returns exact originalID to Extra without death substitution 1",
+          "Backside native leave to mana returns exact originalID to Extra without death substitution 1",
+          "Backside native leave to deckTop returns exact originalID to Extra without death substitution 1",
+          "Backside native leave to deckBottom returns exact originalID to Extra without death substitution 1",
+          "Official40921 Jigen actual attack flips Misty to RulePlus, native invalid face visits grave then Extra 1",
+          "Misty encrypted service own-end victory preserves all cards and same winner for projected accounts 1",
+          "Native create/join accepts two60-card account decks and encrypts128 unique physical cards"
+        ],
+        "logSha256": "234bbe8ab71bf474bb9e0a22e9495968f9264280384a044c9be265130fd6e489"
+      },
+      {
+        "name": "focused-2672-edge",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=EnergyHole|Misty end victory checks|already-triggered",
+          "tests/standard2672-effects.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 1.166,
+        "log": "tmp/duema-target-10000/focused-2672-edge.log",
+        "passedCases": [
+          "Misty end victory checks at its resolution, can become40 from another own-end ramp 0,false",
+          "Misty end victory checks at its resolution, can become40 from another own-end ramp 0,true",
+          "Misty already-triggered victory survives its own native delayed return; RulePlus in Extra never re-triggers 0",
+          "Misty end victory checks at its resolution, can become40 from another own-end ramp 1,false",
+          "Misty end victory checks at its resolution, can become40 from another own-end ramp 1,true",
+          "Misty already-triggered victory survives its own native delayed return; RulePlus in Extra never re-triggers 1"
+        ],
+        "logSha256": "b15f8a161cb6f6725c2e0f65aa7db0bfd1cff4338c527905d2e50ccb81d32169"
+      },
+      {
+        "name": "focused-2672-deploy",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=EnergyHole|full official|All6",
+          "tests/standard2672-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.049,
+        "log": "tmp/duema-target-10000/focused-2672-deploy.log",
+        "passedCases": [
+          "phase2672 full official faces, stats, images, restrictions and original/reprint IDs",
+          "All6 full official face images match their recorded digest; no cost printed, no invented cost0",
+          "EnergyHole selects actual cost7 Water Misty, not costless RulePlus front 0",
+          "EnergyHole selects actual cost7 Water Misty, not costless RulePlus front 1"
+        ],
+        "logSha256": "af2489451a7201f309e3a103e7c0f9dff1d6ade7633ff65bf3077e9418312349"
+      },
+      {
+        "name": "focused-2672-qa-final",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=Official40921|no unsupported ordinary",
+          "tests/standard2672-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.985,
+        "log": "tmp/duema-target-10000/focused-2672-qa-final.log",
+        "passedCases": [
+          "Official40921 Jigen actual attack flips Misty to RulePlus, native invalid face visits grave then Extra 0",
+          "Official40921 Jigen actual attack flips Misty to RulePlus, native invalid face visits grave then Extra 1",
+          "Plan2672 no unsupported ordinary play from Extra and never insert RulePlus in main forty 0",
+          "Plan2672 no unsupported ordinary play from Extra and never insert RulePlus in main forty 1"
+        ],
+        "logSha256": "05fa954856f2dd9127054afaed413e6e870889ebdd9e1533e3776240ea43e271"
+      }
+    ],
+    "relatedInputs": [
+      {
+        "name": "related-2672-final",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=canonical catalogue|name-only cards|aliased rows|registration does not claim|historical exceptions|changing a historical|Gift remains|copying historical|account save, JSON|backup stores|corrupt or oversized|an empty device|incomplete draft|editor draft survives|failed draft write|opening a saved revision|deck save failure|Ohana permits forty|self-play, invalid|online seals|Jigen|both.*face|both.*side|Plan2672",
+          "tests/catalogue-draw.test.mjs",
+          "tests/historical-environments.test.mjs",
+          "tests/account.test.mjs",
+          "tests/app-improvements.test.mjs",
+          "tests/home-navigation.test.mjs",
+          "tests/standard512-effects.test.mjs",
+          "tests/online-server.test.mjs",
+          "tests/standard2496-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 3.471,
+        "log": "tmp/duema-target-10000/related-2672-final.log",
+        "passedCases": [
+          "backup stores supported and unsupported registered40-card decks but excludes history, photos, tokens and extra metadata",
+          "corrupt or oversized cloud data cannot partially overwrite local decks",
+          "an empty device adopts imported selected deck while preserving names, roles and canonical cards",
+          "incomplete draft survives a reload independently of registered decks and validates cards on restore",
+          "canonical catalogue folds exact reprints and preserves battle IDs",
+          "name-only cards register without fabricated cost, civilization, or effects",
+          "aliased rows are combined before validating same-name limits",
+          "registration does not claim unverified construction restrictions",
+          "historical exceptions never change ordinary card limits and cannot be requested by a forged year or arbitrary limits",
+          "changing a historical composition requires current limits; renaming, reordering and JSON serialization preserve the original forty",
+          "Gift remains a single restricted card in each verified old deck, and editor counts can restore but cannot validate a different forty",
+          "copying historical decks preserves the marker and does not reuse an invalid legacy deck or overwrite an adjusted saved copy",
+          "account save, JSON export/import and merge retain only verified historical metadata and remain playable",
+          "deck save failure keeps the original deck, its revisions and the unsaved editor intact",
+          "opening a saved revision from the editor changes only the draft until the user saves",
+          "editor draft survives leaving and resuming without replacing the registered deck and clears only after save",
+          "failed draft write keeps editing open and choosing a different deck does not silently overwrite the existing draft",
+          "Plan2672 actual editor renders 45-card requirement, enables final addition and saves existing deck ID",
+          "Plan2672 actual editor renders 60-card requirement, enables final addition and saves existing deck ID",
+          "self-play, invalid and unsupported decks, and a second active room are rejected",
+          "online seals hide their identities from both accounts and extra cards remain public",
+          "Jigen two exact prints and DonDon both full physical faces use existing IDs and no awakening handler for flips",
+          "Jigen actual attack chooses own and opponent units simultaneously; tapped state and physical identity preserved 0",
+          "Jigen declines all flips and optional battle-win untap works without a free extra entry 0",
+          "serialized communication uses the same full Jigen face-selection sequence with original IDs 0",
+          "Jigen actual attack chooses own and opponent units simultaneously; tapped state and physical identity preserved 1",
+          "Jigen declines all flips and optional battle-win untap works without a free extra entry 1",
+          "serialized communication uses the same full Jigen face-selection sequence with original IDs 1",
+          "Ohana permits forty copies while ordinary cards remain limited and a deck still must contain forty cards"
+        ],
+        "logSha256": "53c574d50abc67b3c7a4fe6cbef7a8e83855f105b34ccdae6262baa6eab3ee9e"
+      },
+      {
+        "name": "related-2672-psychic",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=either|awakened|native extra Select|native permitted|Water.*Psychic|multi-face",
+          "tests/standard1104-effects.test.mjs",
+          "tests/standard2658-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.047,
+        "log": "tmp/duema-target-10000/related-2672-psychic.log",
+        "passedCases": [
+          "tests/standard1104-effects.test.mjs",
+          "phase2658 native extra Select can choose stage0 by cost and has no Awakening/FinalDoron on entry 0",
+          "phase2658 native extra Select can choose stage1 by cost and has no Awakening/FinalDoron on entry 0",
+          "phase2658 native extra Select can choose stage2 by cost and has no Awakening/FinalDoron on entry 0",
+          "phase2658 native extra Select can choose stage0 by cost and has no Awakening/FinalDoron on entry 1",
+          "phase2658 native extra Select can choose stage1 by cost and has no Awakening/FinalDoron on entry 1",
+          "phase2658 native extra Select can choose stage2 by cost and has no Awakening/FinalDoron on entry 1"
+        ],
+        "logSha256": "36c1d0c36f896f04b3d686510100102a7320e317713ac94cd058bbb0ba1fddcb"
+      },
+      {
+        "name": "related-2672-legacy-faces",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=deploy the ten-cost dark face|deployed on its back|light back of a water|total-cost mode",
+          "tests/standard1104-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.751,
+        "log": "tmp/duema-target-10000/related-2672-legacy-faces.log",
+        "passedCases": [
+          "Vice can deploy the ten-cost dark face directly and it cannot attack that turn",
+          "A Psychic deployed on its back returns to the extra zone with the same ID",
+          "Dravita can select the light back of a water Psychic",
+          "The total-cost mode charges for the chosen face and cannot select the same card twice"
+        ],
+        "logSha256": "348cd4c92138014163b065920fe57a419f5c25f7f65c96355f6e4ed20d9bedeb"
+      }
+    ],
+    "relatedDistinctPassed": 40,
+    "relatedSuccessfulExecutions": 40,
+    "sourceHashes": {
+      "dist/engine.js": "439b29eec0a892e3b88617f8b0985d5ffb8b2bb184698d57118de21f7d299328",
+      "dist/deck-format.js": "5994663fb93c15c092424973a4cbb28b563b204c3b5efb09a249f1953933ee3d",
+      "dist/catalogue.js": "a16c1a4c4e6381fffa1034687e55b545ff42cb4ac6f58873ac47401f494765db",
+      "dist/app.js": "2cd9957cbc8b7e39c6471eab0ac1ec4056db1639c6cde3f319856119101a9172",
+      "dist/six-photo-rules.js": "97a1557ee3758fb6a47284702365d405d0f49281a4cdb657125c1d1ce06a84ec",
+      "dist/editor-draft.js": "dee9216f3b28c15a848574d44e3b9fe27acd4b3cc3e122c6758f3a3c8209f643",
+      "dist/account-data.js": "62d7f235e87c0a888ca4b572ee7bed4f4a15fbf93eac3678821a02a3e9b53aa7",
+      "dist/deck-import.js": "32e0254de2401a94102be13f319b0a156fbbde673b547d250d6c8bf25a4dd0ac",
+      "dist/historical-regulations.js": "f39be2a042a6783f0047082e1310603bdb8ce5acb77c1ea73d5d2daa6fac6e1f",
+      "server/duel-core.mjs": "abac2c9c54b3efe9fdf00de1db9bf48bf2cda642140bd28ac6da2a0b4c064d87",
+      "tools/target10000-card-spec.mjs": "22a791b53b13cbd5b6f79fde3fba753cc509204d45200d8a25fa16474cadb2b4",
+      "tests/standard2672-effects.test.mjs": "f121b7d1764ec0c76dac23ec5eaaaf2ce02e2d3f53a895ad643f3c663a8b6b60",
+      "tests/home-navigation.test.mjs": "0541e85042a5dde6251f273ae4e1680bdef24924dd0f28ce340d42eb01604145"
+    },
+    "note": "Exact initial45–60 main lists, both real60-row account/create+join and unlimited60 copies, unchanged schemas/IDs, old forty/historical restrictions, actual editor final addition/save, native non-summon/paid backside cost7, EnergyHole deploy, RulePlus Jigen grave-then-Extra40921 and same physical cards, correct private/ignored/sealed/own-end timing and physical40 count. Failed stale navigation harness lacked existing Playmat imports/DOM style, fixture repaired; four save/draft cases then pass. No full npm test or unchanged long regression rerun."
+  },
+  "goalCountScopes": {
+    "startNames": 11476,
+    "target": 11849,
+    "requested": 373,
+    "currentNames": 11737,
+    "addedNames": 261,
+    "remaining": 112,
+    "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+    "lastVerifiedPhase": 2672,
+    "lastVerifiedCodeCommit": null,
+    "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+    "historicalGoal": {
+      "startNames": 11355,
+      "requested": 494,
+      "addedNames": 382,
+      "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+    },
+    "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+  }
+}

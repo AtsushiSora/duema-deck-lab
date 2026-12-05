@@ -15,6 +15,12 @@ export function extraDeckCopyLimit(card,key){
  const restriction=card.limit;
  return Math.min(normal,restriction===undefined||restriction===4?Infinity:restriction);
 }
+// CR314.3a / official40923: prepare the larger deck before the game; no extra draws.
+const planPrintIds2672=new Set(['dmex18-019','dm23ex2-Cho020','dm25ex4-T03']);
+export function requiredMainDeckSize(deck,get=id=>planPrintIds2672.has(id)?{g2672Plan:true}:null){
+ if(deckFormat(deck)!==ADVANCE||!Array.isArray(deck?.extraCards))return 40;
+ return 40+5*deck.extraCards.reduce((n,row)=>n+(get(row?.id)?.g2672Plan&&Number.isSafeInteger(row.count)&&row.count>0&&row.count<=8?row.count:0),0);
+}
 export const extraDeckZone=card=>card?.psychic||card?.dragheart||card?.g1367Duelmate?'extraCards':card?.gr?'grCards':card?.startCard?'startCards':null;
 export function copyExtraDeck(deck,copy){
  return Object.fromEntries(extraDeckKeys.filter(key=>deck[key]?.length).map(key=>[key,copy(deck[key])]));
