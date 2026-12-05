@@ -1,0 +1,216 @@
+{
+  "phase": 2677,
+  "baseline": "045e83452bc537b82b01ddaa0e16f708f120bcd5",
+  "checkedAt": "2026-12-05T09:36:12.341Z",
+  "baseCount": 11742,
+  "target": 11849,
+  "description": "Full Miradagenm Aura grants, attachment migration without entry, and actual host-departure return with native entry replacements.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/32920/",
+    "https://dm.takaratomy.co.jp/rule/qa/32921/",
+    "https://dm.takaratomy.co.jp/rule/qa/39336/",
+    "https://dm.takaratomy.co.jp/rule/qa/42077/"
+  ],
+  "cards": [
+    {
+      "id": "dmbd12-k01",
+      "name": "時卍龍 ミラダゲンム",
+      "canonicalId": "dmbd12-k01",
+      "printId": "dmbd12-k01",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd12-k01",
+      "faces": [
+        {
+          "name": "時卍龍 ミラダゲンム",
+          "typeText": "オレガ・オーラ",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "これを付けたクリーチャーに「パワード・ブレイカー」を与える。（「パワード・ブレイカー」を持つクリーチャーは、そのパワー6000ごとにシールドをさらに１つブレイクする）\nこれを付けたクリーチャーはブロックされない。\n自分の他のオーラをクリーチャーに付けた時、このオーラを、これが付いているクリーチャーからそのクリーチャーに付けてもよい。\nこれを付けたクリーチャーがバトルゾーンを離れた時、このオーラを自分の他のGRクリーチャーに付けてもよい。",
+          "race": "ドラゴン・コード/トリックス/デリートロン",
+          "powerText": "4000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "aura",
+        "auraPower": 4000,
+        "g1352Powered": true,
+        "g1421AuraGrants": {
+          "unblockable": true
+        },
+        "g2677Migration": true,
+        "power": 0
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd12-k01.jpg",
+      "imageSha256": "a41c2802fc1781d2894cfaadd2a4602642afb54c60afc2f437c9bd417c2cbb2d",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmbd12-k01-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "6553c30ffc2ccf7c9857085e734cb3f943c5875b61d5067896643cf09856560a",
+        "allSearchIds": [
+          "dmbd12-k01"
+        ],
+        "allExactPrints": [
+          "dmbd12-k01"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-05T09:36:12.341Z",
+        "sha256": "94512550e0d652adad969ebb893df93a713d0a00ed80f520d34fab00c1a86126",
+        "facesMatched": true
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/32920/",
+      "sha256": "f1c561a7ad22f22055e3fdc8e64c343ac19f2309d4d777976b9a6ff078dbc353",
+      "checkedAt": "2026-12-05T09:36:12.341Z",
+      "reproduced": true,
+      "tests": "tests/standard2677-effects.test.mjs",
+      "ruling": "よくある質問 Q「自分の他のオーラをクリーチャーに付けた時」の能力を使用して《時卍龍 ミラダゲンム》をクリーチャーに付けた際、《時卍龍 ミラダゲンム》はバトルゾーンに出たことになりますか？ Aいいえ、バトルゾーンに出たことにはなりません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/32921/",
+      "sha256": "5823d9486d98ed8d6a1465a66da847e440aa84f4642a5cb1a55f95152db164d9",
+      "checkedAt": "2026-12-05T09:36:12.341Z",
+      "reproduced": true,
+      "tests": "tests/standard2677-effects.test.mjs",
+      "ruling": "よくある質問 Q「このクリーチャーがバトルゾーンを離れた時」の能力を使用して《時卍龍 ミラダゲンム》をクリーチャーに付けた際、《時卍龍 ミラダゲンム》はバトルゾーンに出たことになりますか？ Aはい、バトルゾーンに出たことになります。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/39336/",
+      "sha256": "a168226c77dee811e456842712f513e39ad575a53c45cd74fe9fac82e4a19369",
+      "checkedAt": "2026-12-05T09:36:12.341Z",
+      "reproduced": true,
+      "tests": "tests/standard2677-effects.test.mjs",
+      "ruling": "よくある質問 Q《竜星バルガライザー》や《爆熱剣 バトライ刃》や《爆銀王剣 バトガイ刃斗》の、自分の山札の上から1枚目を表向きにして、そのカードが進化ではないドラゴンであればバトルゾーンに出せる効果で《Code：1059》をバトルゾーンに出せますか？ 類似例：《時卍龍 ミラダゲンム》 Aはい、出せます。オーラをGRクリ―チャーに付けるか、GR召喚をしてGRクリ―チャーをバトルゾーンに出してからそれに付けます。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42077/",
+      "sha256": "a3161f0478f19e354f1d3ff6baf59d4637f2a425dd2a909054f22b678c892057",
+      "checkedAt": "2026-12-05T09:36:12.341Z",
+      "reproduced": true,
+      "tests": "tests/standard2677-effects.test.mjs",
+      "ruling": "よくある質問 Q自分のクリーチャーが封印された時、そのクリーチャーにクロスされていたクロスギア、装備されていたウエポン、付いていたオーラはどうなりますか？ Aそれらはすべて付いたままになります。クロスギアとウエポンは、クリーチャーの構成カードではないため、無視されません。クリーチャーが封印されても、クロスギアは別のクリーチャーにクロスしなおせますし、ドラグハート・ウエポンは条件を満たすことで龍解できます。 ただし、オーラはクリーチャーの構成カードですので、クリーチャーが無視された場合、付いているオーラも一緒に無視されます。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmrp22-5A",
+      "reason": "Official41450 requires all cross-zone costs chosen first and simultaneous moves;41657 requires reconstructed evolution base revalidation and paid-mana retention when evolution fails. Full5 prints reviewed, no partial registration."
+    },
+    {
+      "id": "dmrp10-m03",
+      "reason": "All3 full images reviewed, destruction-only current errata. Need independent attached Aura destruction replacement across host redirections including Sigma32455 and zero-discount Sin32006. No partial registration."
+    },
+    {
+      "id": "dmex18-051",
+      "reason": "Official40939/40850/40851/40852 confirm paid WonderFull2 separate casts in front-to-back order and no double when free. Need full combined payment and execution frame, not concatenated effects."
+    },
+    {
+      "id": "dmr09-025",
+      "reason": "Official full image and sole print verified; requires exact top-of-library provenance, excluding arbitrary deck search, across native ramp/reveal/restore paths. Do not treat every deck-to-mana event as top ramp."
+    },
+    {
+      "id": "dmrp13-006",
+      "reason": "Official full image and sole print verified. Opposing attack-effect immunity must not remove own restrictions; existing blanket global immunity/attackFreedom is too broad. Need consistent origin-specific checks through attack, player/creature targets, entry locks and delayed effects."
+    },
+    {
+      "id": "dmrp14-040",
+      "reason": "Typed opposing deck-stay protection requires native choice among competing replacements (e.g. Tokoshie versus own mandatory stay), before hidden moves/reveals and with 101.5 nonchaining. An automatic canMoveZone/block shortcut is incomplete; trial runtime diff fully removed, no partial card registered."
+    },
+    {
+      "id": "dm23rp2-025",
+      "reason": "Both original and RP2X full images reviewed; QA43348 requires entire replacement Mechraid execution including spell/seed/creature to be nonchainable by entry replacements. Do not approximate with battle-win trigger."
+    },
+    {
+      "id": "dm23bd7-009",
+      "reason": "Full image and official44378 reviewed. Requires exact spell reused by alternating opponents before physical final destination; recursive virtual-copy shortcut not yet verified."
+    },
+    {
+      "id": "dmx26-007",
+      "reason": "OfficialQA41266 requires simultaneous seal placement on both sides and both players lose when both libraries empty. Current winner is null/0/1; simultaneous dual-loss needs coordinated outcome/UI/server/save design, not sequential seal loops or invented -1 winner. No partial registration."
+    },
+    {
+      "id": "dm25ex1-016",
+      "reason": "Both ShieldEvolutionGV source movement and permitted-origin printed alternative cost require complete native integration. Image and exact sole print reviewed; do not reuse only-hand Mars alternative or count a partial shield-evolution implementation."
+    },
+    {
+      "id": "dmex08-005",
+      "reason": "Official33237/33239 and rulechange31470 require whole shield group evolution excluding fortified castle and pre-leave ST resolution before original leave. Native generic post-leave is insufficient; no partial registration."
+    },
+    {
+      "id": "promoy15-072",
+      "reason": "Official sole promo image reviewed. Actual printed title is 新時代の幕明け, identical to already supported dmx26-004; HTML/catalogue has 開 typo. Research search literal HTML name omitted other same printed-name reprints. Never add as distinct name or claim fresh support; canonical printed-name/alias audit remains for full print family."
+    },
+    {
+      "id": "dmex12-s05",
+      "reason": "Official sole full image reviewed, HTML xB is corrupted D-symbol? Need exact D-ability symbol identification and complete shield-to-grave/deck replacement without chaining. QA45581 GR Aura failure source preserved. Not registered partially."
+    },
+    {
+      "id": "dmbd07-b-001",
+      "reason": "Official sole full image/37972 reviewed: face-up card sympathy includes fortified castles. Need complete face-up single shield-group held execution, cannot ignore castle contribution or chain groups without official timing check."
+    },
+    {
+      "id": "promoy14-037",
+      "reason": "Official sole pair and48111 researched, images not reviewed yet. Need pregame hand inclusion and complete post-release illegal-zone grave correction with independent native release/PIG opponent shield chooser; do not treat as existing battlefield startCard or add partial support."
+    },
+    {
+      "id": "dm22rp2-007",
+      "name": "あるまじきモンジロー",
+      "reason": "Official42472–42475 require kanji AND corresponding ruby; current general name data omits ruby. Literal-only comparison would mis-handle トロン/ドンジャングルS7 and 零/ロマノグリラ; all5 prints reviewed but not registered."
+    },
+    {
+      "id": "dm24rp4-026",
+      "name": "「双斬」の鬼 ウコン大丸＆サコン大丸",
+      "reason": "Multi-zone optional reduction must preserve simultaneous selection/placement, actual grave arrival vs Carol/Shield replacements and native manual mana. Full2 prints reviewed; no partial cost implementation."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmrp22-5A",
+      "dm24rp4-026",
+      "dmr09-025",
+      "dm23ex3-OR2"
+    ],
+    "rulingScope": "One complete original Aura; all other screened candidates remain held rather than partially registered. All printed abilities tested: paid and non-summon Aura entry, +4000 and powered breaker/unblockable, own other Aura attachment including transfers; migration is not an entry (32920), host departure return is an entry (32921), native Dragon deck deployment (39336), sealed host ignores its Aura (42077). Exact UID/incarnation/first-zone serial, no automatic new GR on migration, return destination must be another surviving GR, native prohibition/entry replacement, encrypted service/restore and related Aura regressions.",
+    "focusedRun": "focused-2677-final",
+    "relatedRun": "related-2677",
+    "additionalRuns": [
+      "focused-2677-ownership",
+      "focused-2677-evolution-fixed",
+      "focused-2677-native-seal"
+    ],
+    "resolvedAttempts": "All failure cases have measured passes in coverage2677. Fresh GR cannot attack immediately; use native ElementEntries counter, real simultaneous Select task, actual Genka lockID and battle-evolution Bearsser fixture. Actual Raiser39336 exposed creature-only Dragon filter, now fixed for Dragon elements and tested with Aura/Tamaseed and related old Raiser cases. An intermediate official refresh lacked network access; final escalated official verification succeeded. No unfinished current-card item. Earlier registered/reprint/full/long pending preserved."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-05T09:36:12.341Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmbd12-k01": 4
+    }
+  },
+  "existingBugFixes": [
+    {
+      "file": "dist/utility-raid-rules.js",
+      "cause": "Raiser restricted non-evolution Dragon to creature type, excluding official39336 Aura example.",
+      "change": "Allow entering non-evolution Dragon elements including Aura and Tamaseed; no card ID, saved deck, history schema or old definition changes.",
+      "tests": "tests/standard2677-effects.test.mjs; related2677 old Raiser regression."
+    }
+  ],
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

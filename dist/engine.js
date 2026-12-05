@@ -5981,6 +5981,7 @@ function attachAura1352(s,p,aura,host,origin,options={}){
  }
  if(c.g2366Giga&&!options.g2366NoGR)extra.put(s,extra.task('g34_GigaRun2366',p,c.id,{uid:aura.uid,mode:'grOnly',left:1,newHosts:[]}));
  auraEvent1434(s,p,host,'g1808HostAttach');
+ extra.six.auraAttached2677(s,p,aura,host);
  for(const source of s.players[p].battle){
   if(!source.auraTo1352||!card(source.cardId).g1352AuraDraw||abilitiesIgnored(s,source)||
      !auraHost1352(s,p,source.auraTo1352))continue;

@@ -4,7 +4,7 @@ export function createUtilityRaidRules(api){
  const living=(s,p)=>creatures(s,p).filter(x=>!x.sealed);
  const follow=(t,op,more={})=>({...t,op:'g87_'+op,...more});
  const available=own=>{const held=new Set(Object.entries(own).filter(([k,v])=>Array.isArray(v)&&/Protected$|Reveals$/.test(k)).flatMap(([,v])=>v));return own.deck.filter(x=>!held.has(x.uid));};
- const raiserTarget=(s,p,x)=>card(x).type==='creature'&&/ドラゴン/.test(card(x).race||'')&&!api.isEvolution(x)&&api.canEnter(s,p,card(x),{origin:'deck',execution:false});
+ const raiserTarget=(s,p,x)=>['creature','aura','seed','field','gear','duelist','artifact','weapon'].includes(card(x).type)&&/ドラゴン/.test(card(x).race||'')&&!api.isEvolution(x)&&api.canEnter(s,p,card(x),{origin:'deck',execution:false});
  function run(s,t){if(!t.op.startsWith('g87_'))return false;const own=s.players[t.p];switch(t.op){
  case'g87_Raiser':{if(api.deckLocked(s,t.p))break;const x=available(own)[0];if(!x)break;api.log(s,t.p,'reveal',card(t.source).name+'で公開：'+card(x).name,{cardId:x.cardId});if(raiserTarget(s,t.p,x)){(own.g34Protected??=[]).push(x.uid);choice(s,follow(t,'RaiserPick',{target:x.uid}),'公開した'+card(x).name+'を出す？',[opt('バトルゾーンに出す',true,own.deck.length>1?25:-100,x.cardId),opt('山札の上に残す',false,0,x.cardId)]);}break;}
  case'g87_RaiserFinish':own.g34Protected=(own.g34Protected||[]).filter(uid=>uid!==t.target);api.deckCheck(s,t.p);break;

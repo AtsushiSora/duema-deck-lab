@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-05",
   "catalogueNames": 11845,
-  "supportedNames": 11742,
-  "pendingNames": 103,
-  "phase": 2676,
+  "supportedNames": 11743,
+  "pendingNames": 102,
+  "phase": 2677,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -108,13 +108,13 @@
     "禁断の鼓動": 1,
     "GRクリーチャー": 2,
     "幸せのフィールド": 1,
-    "オレガ・オーラ": 2,
     "ドラゴニック・フィールド": 1,
-    "進化クリーチャー(進化V)": 1
+    "進化クリーチャー(進化V)": 1,
+    "オレガ・オーラ": 1
   },
   "reasons": {
     "未対応の能力文": 83,
-    "複数面・特殊カードタイプまたは情報不足": 18,
+    "複数面・特殊カードタイプまたは情報不足": 17,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
   },
@@ -890515,14 +890515,864 @@
       },
       "verifiedCodeCommit": "310aabcb9ec01c3f516a363b2e252a9a851fd613",
       "localCommit": "310aabcb9ec01c3f516a363b2e252a9a851fd613"
+    },
+    {
+      "phase": 2677,
+      "checkedAt": "2026-12-05T09:47:04.615Z",
+      "baseline": "045e83452bc537b82b01ddaa0e16f708f120bcd5",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11742,
+      "currentNames": 11743,
+      "remainingNames": 106,
+      "added": [
+        {
+          "id": "dmbd12-k01",
+          "name": "時卍龍 ミラダゲンム"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2677,
+        "baseline": "045e83452bc537b82b01ddaa0e16f708f120bcd5",
+        "originalDefinitionsUnchanged": 11742,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11743,
+        "uniqueIds": 11743,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11742,
+        "existingImageReferenceRowsUnchanged": 15967,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2677": {
+          "name": "official-2677",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2677.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.905,
+          "log": "tmp/duema-target-10000/official-2677.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2677-final": {
+          "name": "focused-2677-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2677-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.136,
+          "log": "tmp/duema-target-10000/focused-2677-final.log",
+          "passed": 68,
+          "logSha256": "78503d6761225bdb04bba4c86044359c303ae393fbdb575ae7a8ea45f5eaba11"
+        },
+        "related-2677": {
+          "name": "related-2677",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Aura|オーラ|Raiser|DL-|DL |DelLa|DLAuras|Yulian|Giga|Fenrir|Yamaion|Dango",
+            "tests/standard1352-effects.test.mjs",
+            "tests/standard1353-effects.test.mjs",
+            "tests/standard1354-effects.test.mjs",
+            "tests/standard1421-effects.test.mjs",
+            "tests/standard1436-effects.test.mjs",
+            "tests/standard1808-effects.test.mjs",
+            "tests/standard2253-effects.test.mjs",
+            "tests/standard2366-effects.test.mjs",
+            "tests/standard2367-effects.test.mjs",
+            "tests/utility100-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 15.223,
+          "log": "tmp/duema-target-10000/related-2677.log",
+          "passed": 142,
+          "logSha256": "408897831b19da39da3e411f9a22fc418408c7a2c08c731850962885dd3579f3"
+        },
+        "check-2677": {
+          "name": "check-2677",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.869,
+          "log": "tmp/duema-target-10000/check-2677.log",
+          "passed": 0,
+          "logSha256": "40d9cdb93f2572b2a310d220f2bb585715f481a54e5d8f01e4272f89e366ef68"
+        },
+        "audit-2677": {
+          "name": "audit-2677",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.149,
+          "log": "tmp/duema-target-10000/audit-2677.log",
+          "passed": 0,
+          "logSha256": "eab75db6a9d2b503f5908305ce60ffc865b06e069b3ac05245c1540610a37e4e"
+        },
+        "invariants-2677": {
+          "name": "invariants-2677",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2677"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.639,
+          "log": "tmp/duema-target-10000/invariants-2677.log",
+          "passed": 0,
+          "logSha256": "4aa75679e00b1c3c18e1a69b385b486a59450898a3cad46ea3e8fc7035f69d84"
+        },
+        "focused-2677-ownership": {
+          "name": "focused-2677-ownership",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=DragonTamaseed|foreign-owned|Leaving only",
+            "tests/standard2677-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.058,
+          "log": "tmp/duema-target-10000/focused-2677-ownership.log",
+          "passed": 6,
+          "logSha256": "f8b37725ba13292eb357f2fdb4b83c0ec3ff3f6ecbff3e8ae5570a467b15e2a6"
+        },
+        "focused-2677-evolution-fixed": {
+          "name": "focused-2677-evolution-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Queued attachment migration",
+            "tests/standard2677-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.47,
+          "log": "tmp/duema-target-10000/focused-2677-evolution-fixed.log",
+          "passed": 2,
+          "logSha256": "365cf9fcb5a706234b9fa9ecac443eab589677ff098d2537b61e6254843aa0d5"
+        },
+        "focused-2677-native-seal": {
+          "name": "focused-2677-native-seal",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Native all-seal",
+            "tests/standard2677-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.217,
+          "log": "tmp/duema-target-10000/focused-2677-native-seal.log",
+          "passed": 2,
+          "logSha256": "236588d201ed4ca9d6faf179fea41f9da76be6aed3ec916bea733713f8f0aefa"
+        }
+      },
+      "totalTestsPassed": 220,
+      "manifest": "tools/support-phase-2677.json",
+      "supported": 11743,
+      "pending": 102,
+      "engineVersion": "0.604.92",
+      "held": [
+        {
+          "id": "dmrp22-5A",
+          "reason": "Official41450 requires all cross-zone costs chosen first and simultaneous moves;41657 requires reconstructed evolution base revalidation and paid-mana retention when evolution fails. Full5 prints reviewed, no partial registration."
+        },
+        {
+          "id": "dmrp10-m03",
+          "reason": "All3 full images reviewed, destruction-only current errata. Need independent attached Aura destruction replacement across host redirections including Sigma32455 and zero-discount Sin32006. No partial registration."
+        },
+        {
+          "id": "dmex18-051",
+          "reason": "Official40939/40850/40851/40852 confirm paid WonderFull2 separate casts in front-to-back order and no double when free. Need full combined payment and execution frame, not concatenated effects."
+        },
+        {
+          "id": "dmr09-025",
+          "reason": "Official full image and sole print verified; requires exact top-of-library provenance, excluding arbitrary deck search, across native ramp/reveal/restore paths. Do not treat every deck-to-mana event as top ramp."
+        },
+        {
+          "id": "dmrp13-006",
+          "reason": "Official full image and sole print verified. Opposing attack-effect immunity must not remove own restrictions; existing blanket global immunity/attackFreedom is too broad. Need consistent origin-specific checks through attack, player/creature targets, entry locks and delayed effects."
+        },
+        {
+          "id": "dmrp14-040",
+          "reason": "Typed opposing deck-stay protection requires native choice among competing replacements (e.g. Tokoshie versus own mandatory stay), before hidden moves/reveals and with 101.5 nonchaining. An automatic canMoveZone/block shortcut is incomplete; trial runtime diff fully removed, no partial card registered."
+        },
+        {
+          "id": "dm23rp2-025",
+          "reason": "Both original and RP2X full images reviewed; QA43348 requires entire replacement Mechraid execution including spell/seed/creature to be nonchainable by entry replacements. Do not approximate with battle-win trigger."
+        },
+        {
+          "id": "dm23bd7-009",
+          "reason": "Full image and official44378 reviewed. Requires exact spell reused by alternating opponents before physical final destination; recursive virtual-copy shortcut not yet verified."
+        },
+        {
+          "id": "dmx26-007",
+          "reason": "OfficialQA41266 requires simultaneous seal placement on both sides and both players lose when both libraries empty. Current winner is null/0/1; simultaneous dual-loss needs coordinated outcome/UI/server/save design, not sequential seal loops or invented -1 winner. No partial registration."
+        },
+        {
+          "id": "dm25ex1-016",
+          "reason": "Both ShieldEvolutionGV source movement and permitted-origin printed alternative cost require complete native integration. Image and exact sole print reviewed; do not reuse only-hand Mars alternative or count a partial shield-evolution implementation."
+        },
+        {
+          "id": "dmex08-005",
+          "reason": "Official33237/33239 and rulechange31470 require whole shield group evolution excluding fortified castle and pre-leave ST resolution before original leave. Native generic post-leave is insufficient; no partial registration."
+        },
+        {
+          "id": "promoy15-072",
+          "reason": "Official sole promo image reviewed. Actual printed title is 新時代の幕明け, identical to already supported dmx26-004; HTML/catalogue has 開 typo. Research search literal HTML name omitted other same printed-name reprints. Never add as distinct name or claim fresh support; canonical printed-name/alias audit remains for full print family."
+        },
+        {
+          "id": "dmex12-s05",
+          "reason": "Official sole full image reviewed, HTML xB is corrupted D-symbol? Need exact D-ability symbol identification and complete shield-to-grave/deck replacement without chaining. QA45581 GR Aura failure source preserved. Not registered partially."
+        },
+        {
+          "id": "dmbd07-b-001",
+          "reason": "Official sole full image/37972 reviewed: face-up card sympathy includes fortified castles. Need complete face-up single shield-group held execution, cannot ignore castle contribution or chain groups without official timing check."
+        },
+        {
+          "id": "promoy14-037",
+          "reason": "Official sole pair and48111 researched, images not reviewed yet. Need pregame hand inclusion and complete post-release illegal-zone grave correction with independent native release/PIG opponent shield chooser; do not treat as existing battlefield startCard or add partial support."
+        },
+        {
+          "id": "dm22rp2-007",
+          "name": "あるまじきモンジロー",
+          "reason": "Official42472–42475 require kanji AND corresponding ruby; current general name data omits ruby. Literal-only comparison would mis-handle トロン/ドンジャングルS7 and 零/ロマノグリラ; all5 prints reviewed but not registered."
+        },
+        {
+          "id": "dm24rp4-026",
+          "name": "「双斬」の鬼 ウコン大丸＆サコン大丸",
+          "reason": "Multi-zone optional reduction must preserve simultaneous selection/placement, actual grave arrival vs Carol/Shield replacements and native manual mana. Full2 prints reviewed; no partial cost implementation."
+        }
+      ],
+      "nextCandidates": [
+        "dmrp22-5A",
+        "dm24rp4-026",
+        "dmr09-025",
+        "dm23ex3-OR2"
+      ],
+      "verificationScope": "One complete original Aura; all other screened candidates remain held rather than partially registered. All printed abilities tested: paid and non-summon Aura entry, +4000 and powered breaker/unblockable, own other Aura attachment including transfers; migration is not an entry (32920), host departure return is an entry (32921), native Dragon deck deployment (39336), sealed host ignores its Aura (42077). Exact UID/incarnation/first-zone serial, no automatic new GR on migration, return destination must be another surviving GR, native prohibition/entry replacement, encrypted service/restore and related Aura regressions.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2677-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2677-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 12.53,
+          "log": "tmp/duema-target-10000/focused-2677-initial.log",
+          "reason": "All failure cases have measured passes in coverage2677. Fresh GR cannot attack immediately; use native ElementEntries counter, real simultaneous Select task, actual Genka lockID and battle-evolution Bearsser fixture. Actual Raiser39336 exposed creature-only Dragon filter, now fixed for Dragon elements and tested with Aura/Tamaseed and related old Raiser cases. An intermediate official refresh lacked network access; final escalated official verification succeeded. No unfinished current-card item. Earlier registered/reprint/full/long pending preserved."
+        },
+        {
+          "name": "focused-2677-edges",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Official39336|Migration within|source may become|target stale|only selects|grave-lock|Tokoshie",
+            "tests/standard2677-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.189,
+          "log": "tmp/duema-target-10000/focused-2677-edges.log",
+          "reason": "All failure cases have measured passes in coverage2677. Fresh GR cannot attack immediately; use native ElementEntries counter, real simultaneous Select task, actual Genka lockID and battle-evolution Bearsser fixture. Actual Raiser39336 exposed creature-only Dragon filter, now fixed for Dragon elements and tested with Aura/Tamaseed and related old Raiser cases. An intermediate official refresh lacked network access; final escalated official verification succeeded. No unfinished current-card item. Earlier registered/reprint/full/long pending preserved."
+        },
+        {
+          "name": "focused-2677-evolution",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Queued attachment migration",
+            "tests/standard2677-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.231,
+          "log": "tmp/duema-target-10000/focused-2677-evolution.log",
+          "reason": "All failure cases have measured passes in coverage2677. Fresh GR cannot attack immediately; use native ElementEntries counter, real simultaneous Select task, actual Genka lockID and battle-evolution Bearsser fixture. Actual Raiser39336 exposed creature-only Dragon filter, now fixed for Dragon elements and tested with Aura/Tamaseed and related old Raiser cases. An intermediate official refresh lacked network access; final escalated official verification succeeded. No unfinished current-card item. Earlier registered/reprint/full/long pending preserved."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 219,
+      "successfulEffectTestExecutions": 288,
+      "testCountInterpretation": "78 distinct focused and141 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2677,
+        "distinctPassed": 78,
+        "inputs": [
+          {
+            "name": "focused-2677-initial",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2677-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 12.53,
+            "log": "tmp/duema-target-10000/focused-2677-initial.log",
+            "passedCases": [
+              "phase2677 full official faces, stats, images, restrictions and original/reprint IDs",
+              "Miradagenm sole original full image, exact ability pin and current limit4",
+              "Paid native Aura cost6 plus4000 powered breaker unblockable existing/newGR 0,true",
+              "Host actual grave departure Aura return optional is true entry QA32921 0,false",
+              "Host actual grave departure Aura return optional is true entry QA32921 0,true",
+              "Host actual hand departure Aura return optional is true entry QA32921 0,false",
+              "Host actual hand departure Aura return optional is true entry QA32921 0,true",
+              "Host actual mana departure Aura return optional is true entry QA32921 0,false",
+              "Host actual mana departure Aura return optional is true entry QA32921 0,true",
+              "Host actual deck departure Aura return optional is true entry QA32921 0,false",
+              "Host actual deck departure Aura return optional is true entry QA32921 0,true",
+              "Host actual deckTop departure Aura return optional is true entry QA32921 0,false",
+              "Host actual deckTop departure Aura return optional is true entry QA32921 0,true",
+              "Host actual shields departure Aura return optional is true entry QA32921 0,false",
+              "Host actual shields departure Aura return optional is true entry QA32921 0,true",
+              "Ignored or sealed host Aura does not migrate on other Aura attachment QA42077 0",
+              "Source itself attachment is not other Aura, enemy Aura attachment does not trigger 0",
+              "Host replacement stay is not departure, no Aura return or GR generation 0",
+              "A later zone visit cannot be mistaken for the departed Aura 0",
+              "Encrypted host departure migration exposes choices to owner and preserves exact physical cards 0",
+              "Paid native Aura cost6 plus4000 powered breaker unblockable existing/newGR 1,true",
+              "Host actual grave departure Aura return optional is true entry QA32921 1,false",
+              "Host actual grave departure Aura return optional is true entry QA32921 1,true",
+              "Host actual hand departure Aura return optional is true entry QA32921 1,false",
+              "Host actual hand departure Aura return optional is true entry QA32921 1,true",
+              "Host actual mana departure Aura return optional is true entry QA32921 1,false",
+              "Host actual mana departure Aura return optional is true entry QA32921 1,true",
+              "Host actual deck departure Aura return optional is true entry QA32921 1,false",
+              "Host actual deck departure Aura return optional is true entry QA32921 1,true",
+              "Host actual deckTop departure Aura return optional is true entry QA32921 1,false",
+              "Host actual deckTop departure Aura return optional is true entry QA32921 1,true",
+              "Host actual shields departure Aura return optional is true entry QA32921 1,false",
+              "Host actual shields departure Aura return optional is true entry QA32921 1,true",
+              "Ignored or sealed host Aura does not migrate on other Aura attachment QA42077 1",
+              "Source itself attachment is not other Aura, enemy Aura attachment does not trigger 1",
+              "Host replacement stay is not departure, no Aura return or GR generation 1",
+              "A later zone visit cannot be mistaken for the departed Aura 1",
+              "Encrypted host departure migration exposes choices to owner and preserves exact physical cards 1"
+            ],
+            "logSha256": "b5890e39a69721b2a3cdefce823f5753bf1ec071b95b54174611f1f9fa4259bc"
+          },
+          {
+            "name": "focused-2677-fixtures",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=Paid native|Actual other Aura|Two hosts",
+              "tests/standard2677-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 3.226,
+            "log": "tmp/duema-target-10000/focused-2677-fixtures.log",
+            "passedCases": [
+              "Paid native Aura cost6 plus4000 powered breaker unblockable existing/newGR 0,false",
+              "Paid native Aura cost6 plus4000 powered breaker unblockable existing/newGR 0,true",
+              "Actual other Aura attachment may migrate, no new entry no GR QA32920 0,false",
+              "Actual other Aura attachment may migrate, no new entry no GR QA32920 0,true",
+              "Two hosts simultaneous destruction has no surviving target, no automatic GR 0",
+              "Paid native Aura cost6 plus4000 powered breaker unblockable existing/newGR 1,false",
+              "Paid native Aura cost6 plus4000 powered breaker unblockable existing/newGR 1,true",
+              "Actual other Aura attachment may migrate, no new entry no GR QA32920 1,false",
+              "Actual other Aura attachment may migrate, no new entry no GR QA32920 1,true",
+              "Two hosts simultaneous destruction has no surviving target, no automatic GR 1"
+            ],
+            "logSha256": "9defbfdd5236d487fa9c8d06499d69d7138a276d44926a6f38baef895b8b2e83"
+          },
+          {
+            "name": "focused-2677-edges",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=Official39336|Migration within|source may become|target stale|only selects|grave-lock|Tokoshie",
+              "tests/standard2677-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 6.189,
+            "log": "tmp/duema-target-10000/focused-2677-edges.log",
+            "passedCases": [
+              "Migration within battle works through new-entry prohibition; leaving return obeys it 0",
+              "Aura migration source may become ignored after trigger, ability already queued still resolves 0",
+              "Attach target stale incarnation, sealed target or cannot-place-above target cannot receive migration 0",
+              "Host-departure return only selects surviving own GR, not regular creature or enemyGR 0",
+              "Native Tokoshie replacement redirects returning Aura to owner mana rather than attaching 0",
+              "Migration within battle works through new-entry prohibition; leaving return obeys it 1",
+              "Aura migration source may become ignored after trigger, ability already queued still resolves 1",
+              "Attach target stale incarnation, sealed target or cannot-place-above target cannot receive migration 1",
+              "Host-departure return only selects surviving own GR, not regular creature or enemyGR 1",
+              "Native Tokoshie replacement redirects returning Aura to owner mana rather than attaching 1"
+            ],
+            "logSha256": "cca2541c8d693a39c0239f5013dd40273118b5cb7064bdbe14863165ab7f5621"
+          },
+          {
+            "name": "focused-2677-edge-fixed",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=Official39336|grave-lock",
+              "tests/standard2677-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 2.422,
+            "log": "tmp/duema-target-10000/focused-2677-edge-fixed.log",
+            "passedCases": [
+              "Official39336 actual ValgaRaiser attack reveals DragonAura and native existing/newGR attachment 0",
+              "Native grave-lock prevents host-departure Aura return from grave 0",
+              "Official39336 actual ValgaRaiser attack reveals DragonAura and native existing/newGR attachment 1",
+              "Native grave-lock prevents host-departure Aura return from grave 1"
+            ],
+            "logSha256": "bc7ac3021ec74286520a143c072852d62d24c06bbdb24b60bef40aea2670e7cb"
+          },
+          {
+            "name": "focused-2677-copies",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=Two Miradagenm|Same-host",
+              "tests/standard2677-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 2.05,
+            "log": "tmp/duema-target-10000/focused-2677-copies.log",
+            "passedCases": [
+              "Two Miradagenm copies on same host cannot produce an endless no-op attach chain 0",
+              "Same-host other Aura attach may be declined or accepted without false move/event 0",
+              "Two Miradagenm copies on same host cannot produce an endless no-op attach chain 1",
+              "Same-host other Aura attach may be declined or accepted without false move/event 1"
+            ],
+            "logSha256": "02c7eca7a6c7f63954f0b5bc6de9fc84c72ebdbc26250debfa0ed867a7c17cb1"
+          },
+          {
+            "name": "focused-2677-regular",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=Battlefield migration",
+              "tests/standard2677-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.282,
+            "log": "tmp/duema-target-10000/focused-2677-regular.log",
+            "passedCases": [
+              "Battlefield migration follows native other Aura attachment onto regular nonGR creature 0",
+              "Battlefield migration follows native other Aura attachment onto regular nonGR creature 1"
+            ],
+            "logSha256": "11892f22273011b876defb0233ae178d2c3b83322026d9bf77e7f1d45cd33d95"
+          },
+          {
+            "name": "focused-2677-final",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2677-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 22.136,
+            "log": "tmp/duema-target-10000/focused-2677-final.log",
+            "passedCases": [
+              "phase2677 full official faces, stats, images, restrictions and original/reprint IDs",
+              "Miradagenm sole original full image, exact ability pin and current limit4",
+              "Paid native Aura cost6 plus4000 powered breaker unblockable existing/newGR 0,false",
+              "Paid native Aura cost6 plus4000 powered breaker unblockable existing/newGR 0,true",
+              "Actual other Aura attachment may migrate, no new entry no GR QA32920 0,false",
+              "Actual other Aura attachment may migrate, no new entry no GR QA32920 0,true",
+              "Host actual grave departure Aura return optional is true entry QA32921 0,false",
+              "Host actual grave departure Aura return optional is true entry QA32921 0,true",
+              "Host actual hand departure Aura return optional is true entry QA32921 0,false",
+              "Host actual hand departure Aura return optional is true entry QA32921 0,true",
+              "Host actual mana departure Aura return optional is true entry QA32921 0,false",
+              "Host actual mana departure Aura return optional is true entry QA32921 0,true",
+              "Host actual deck departure Aura return optional is true entry QA32921 0,false",
+              "Host actual deck departure Aura return optional is true entry QA32921 0,true",
+              "Host actual deckTop departure Aura return optional is true entry QA32921 0,false",
+              "Host actual deckTop departure Aura return optional is true entry QA32921 0,true",
+              "Host actual shields departure Aura return optional is true entry QA32921 0,false",
+              "Host actual shields departure Aura return optional is true entry QA32921 0,true",
+              "Ignored or sealed host Aura does not migrate on other Aura attachment QA42077 0",
+              "Source itself attachment is not other Aura, enemy Aura attachment does not trigger 0",
+              "Host replacement stay is not departure, no Aura return or GR generation 0",
+              "Two hosts simultaneous destruction has no surviving target, no automatic GR 0",
+              "A later zone visit cannot be mistaken for the departed Aura 0",
+              "Encrypted host departure migration exposes choices to owner and preserves exact physical cards 0",
+              "Paid native Aura cost6 plus4000 powered breaker unblockable existing/newGR 1,false",
+              "Paid native Aura cost6 plus4000 powered breaker unblockable existing/newGR 1,true",
+              "Actual other Aura attachment may migrate, no new entry no GR QA32920 1,false",
+              "Actual other Aura attachment may migrate, no new entry no GR QA32920 1,true",
+              "Host actual grave departure Aura return optional is true entry QA32921 1,false",
+              "Host actual grave departure Aura return optional is true entry QA32921 1,true",
+              "Host actual hand departure Aura return optional is true entry QA32921 1,false",
+              "Host actual hand departure Aura return optional is true entry QA32921 1,true",
+              "Host actual mana departure Aura return optional is true entry QA32921 1,false",
+              "Host actual mana departure Aura return optional is true entry QA32921 1,true",
+              "Host actual deck departure Aura return optional is true entry QA32921 1,false",
+              "Host actual deck departure Aura return optional is true entry QA32921 1,true",
+              "Host actual deckTop departure Aura return optional is true entry QA32921 1,false",
+              "Host actual deckTop departure Aura return optional is true entry QA32921 1,true",
+              "Host actual shields departure Aura return optional is true entry QA32921 1,false",
+              "Host actual shields departure Aura return optional is true entry QA32921 1,true",
+              "Ignored or sealed host Aura does not migrate on other Aura attachment QA42077 1",
+              "Source itself attachment is not other Aura, enemy Aura attachment does not trigger 1",
+              "Host replacement stay is not departure, no Aura return or GR generation 1",
+              "Two hosts simultaneous destruction has no surviving target, no automatic GR 1",
+              "A later zone visit cannot be mistaken for the departed Aura 1",
+              "Encrypted host departure migration exposes choices to owner and preserves exact physical cards 1",
+              "Official39336 actual ValgaRaiser attack reveals DragonAura and native existing/newGR attachment 0",
+              "Migration within battle works through new-entry prohibition; leaving return obeys it 0",
+              "Aura migration source may become ignored after trigger, ability already queued still resolves 0",
+              "Attach target stale incarnation, sealed target or cannot-place-above target cannot receive migration 0",
+              "Host-departure return only selects surviving own GR, not regular creature or enemyGR 0",
+              "Native grave-lock prevents host-departure Aura return from grave 0",
+              "Native Tokoshie replacement redirects returning Aura to owner mana rather than attaching 0",
+              "Official39336 actual ValgaRaiser attack reveals DragonAura and native existing/newGR attachment 1",
+              "Migration within battle works through new-entry prohibition; leaving return obeys it 1",
+              "Aura migration source may become ignored after trigger, ability already queued still resolves 1",
+              "Attach target stale incarnation, sealed target or cannot-place-above target cannot receive migration 1",
+              "Host-departure return only selects surviving own GR, not regular creature or enemyGR 1",
+              "Native grave-lock prevents host-departure Aura return from grave 1",
+              "Native Tokoshie replacement redirects returning Aura to owner mana rather than attaching 1",
+              "Two Miradagenm copies on same host cannot produce an endless no-op attach chain 0",
+              "Same-host other Aura attach may be declined or accepted without false move/event 0",
+              "Battlefield migration follows native other Aura attachment onto regular nonGR creature 0",
+              "Two Miradagenm copies on same host cannot produce an endless no-op attach chain 1",
+              "Same-host other Aura attach may be declined or accepted without false move/event 1",
+              "Battlefield migration follows native other Aura attachment onto regular nonGR creature 1",
+              "Raiser now also accepts already registered Code1059 DragonAura without summoning or reusing top card 0",
+              "Raiser now also accepts already registered Code1059 DragonAura without summoning or reusing top card 1"
+            ],
+            "logSha256": "78503d6761225bdb04bba4c86044359c303ae393fbdb575ae7a8ea45f5eaba11"
+          },
+          {
+            "name": "focused-2677-ownership",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=DragonTamaseed|foreign-owned|Leaving only",
+              "tests/standard2677-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 2.058,
+            "log": "tmp/duema-target-10000/focused-2677-ownership.log",
+            "passedCases": [
+              "Non-evolution DragonTamaseed uses same native Raiser deployment, no creature-only filter 0",
+              "Aura moving with a foreign-owned host finds exact owner zone and returns under trigger controller 0",
+              "Leaving only the Aura does not trigger host-departure return 0",
+              "Non-evolution DragonTamaseed uses same native Raiser deployment, no creature-only filter 1",
+              "Aura moving with a foreign-owned host finds exact owner zone and returns under trigger controller 1",
+              "Leaving only the Aura does not trigger host-departure return 1"
+            ],
+            "logSha256": "f8b37725ba13292eb357f2fdb4b83c0ec3ff3f6ecbff3e8ae5570a467b15e2a6"
+          },
+          {
+            "name": "focused-2677-evolution",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=Queued attachment migration",
+              "tests/standard2677-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 1.231,
+            "log": "tmp/duema-target-10000/focused-2677-evolution.log",
+            "passedCases": [],
+            "logSha256": "4831b0941c594b12972cc27ee7779c67df5971e8b6fada7c1e89da0b47e5ddde"
+          },
+          {
+            "name": "focused-2677-evolution-fixed",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=Queued attachment migration",
+              "tests/standard2677-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.47,
+            "log": "tmp/duema-target-10000/focused-2677-evolution-fixed.log",
+            "passedCases": [
+              "Queued attachment migration follows the same creature through actual evolution before resolving 0",
+              "Queued attachment migration follows the same creature through actual evolution before resolving 1"
+            ],
+            "logSha256": "365cf9fcb5a706234b9fa9ecac443eab589677ff098d2537b61e6254843aa0d5"
+          },
+          {
+            "name": "focused-2677-native-seal",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=Native all-seal",
+              "tests/standard2677-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.217,
+            "log": "tmp/duema-target-10000/focused-2677-native-seal.log",
+            "passedCases": [
+              "Native all-seal effect leaves Aura attached but ignored, new Aura on another creature cannot migrate it QA42077 0",
+              "Native all-seal effect leaves Aura attached but ignored, new Aura on another creature cannot migrate it QA42077 1"
+            ],
+            "logSha256": "236588d201ed4ca9d6faf179fea41f9da76be6aed3ec916bea733713f8f0aefa"
+          }
+        ],
+        "relatedInputs": [
+          {
+            "name": "related-2677",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=Aura|オーラ|Raiser|DL-|DL |DelLa|DLAuras|Yulian|Giga|Fenrir|Yamaion|Dango",
+              "tests/standard1352-effects.test.mjs",
+              "tests/standard1353-effects.test.mjs",
+              "tests/standard1354-effects.test.mjs",
+              "tests/standard1421-effects.test.mjs",
+              "tests/standard1436-effects.test.mjs",
+              "tests/standard1808-effects.test.mjs",
+              "tests/standard2253-effects.test.mjs",
+              "tests/standard2366-effects.test.mjs",
+              "tests/standard2367-effects.test.mjs",
+              "tests/utility100-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 15.223,
+            "log": "tmp/duema-target-10000/related-2677.log",
+            "passedCases": [
+              "tests/standard1352-effects.test.mjs",
+              "DL-Sys casts only an opponent graveyard spell and lets it finish before changing hosts",
+              "DL-Sys respects the spell’s own Charger destination, then offers to reattach",
+              "tests/standard1354-effects.test.mjs",
+              "インビジブル・オーラ pays its cost and attaches to an existing GR without changing the host printed characteristics",
+              "インビジブル・オーラ newly GR summons and then attaches with exactly one extra physical card",
+              "インビジブル・オーラ cannot be played onto a normal creature without an available GR summon",
+              "インビジブル・オーラ follows the GR host to its actual destination: dm01-027",
+              "インビジブル・オーラ follows the GR host to its actual destination: dm01-086",
+              "インビジブル・オーラ follows the GR host to its actual destination: dm01-039",
+              "インビジブル・オーラ prevents blocking through its own continuous effect none",
+              "インビジブル・オーラ prevents blocking through its own continuous effect host",
+              "インビジブル・オーラ prevents blocking through its own continuous effect aura",
+              "Sulnyan adds six thousand and powered breaker, but Invisible Aura has no power modifier",
+              "幽影スピナ・ペドロ actually uses the same physical Aura from grave false",
+              "幽影スピナ・ペドロ actually uses the same physical Aura from grave true",
+              "ωΔ ポルンデル actually uses the same physical Aura from mana false",
+              "ωΔ ポルンデル actually uses the same physical Aura from mana true",
+              "Gyazaar draws then optionally executes a spell or Aura of cost at most six dm01-086",
+              "Gyazaar draws then optionally executes a spell or Aura of cost at most six dmrp09-087",
+              "Dejirmukade makes opposing creatures including GR and evolutions enter tapped, and stops when the Aura leaves",
+              "New Aura actual printed paid execution attaches to existing/new GR and conserves all identities 0,dmrp09-022,false",
+              "New Aura actual printed paid execution attaches to existing/new GR and conserves all identities 0,dmrp09-022,true",
+              "New Aura actual printed paid execution attaches to existing/new GR and conserves all identities 0,dmrp11-005,false",
+              "New Aura actual printed paid execution attaches to existing/new GR and conserves all identities 0,dmrp11-005,true",
+              "New Aura actual printed paid execution attaches to existing/new GR and conserves all identities 0,dmrp10-012,false",
+              "New Aura actual printed paid execution attaches to existing/new GR and conserves all identities 0,dmrp10-012,true",
+              "New Aura actual printed paid execution attaches to existing/new GR and conserves all identities 1,dmrp09-022,false",
+              "New Aura actual printed paid execution attaches to existing/new GR and conserves all identities 1,dmrp09-022,true",
+              "New Aura actual printed paid execution attaches to existing/new GR and conserves all identities 1,dmrp11-005,false",
+              "New Aura actual printed paid execution attaches to existing/new GR and conserves all identities 1,dmrp11-005,true",
+              "New Aura actual printed paid execution attaches to existing/new GR and conserves all identities 1,dmrp10-012,false",
+              "New Aura actual printed paid execution attaches to existing/new GR and conserves all identities 1,dmrp10-012,true",
+              "Ranja official errata31435 counts its own attached Auras and the entire power penalty expires this turn 0:1",
+              "Ranja official errata31435 counts its own attached Auras and the entire power penalty expires this turn 0:2",
+              "Ranja official errata31435 counts its own attached Auras and the entire power penalty expires this turn 0:3",
+              "Ranja official errata31435 counts its own attached Auras and the entire power penalty expires this turn 1:1",
+              "Ranja official errata31435 counts its own attached Auras and the entire power penalty expires this turn 1:2",
+              "Ranja official errata31435 counts its own attached Auras and the entire power penalty expires this turn 1:3",
+              "Ranja counts ignored Aura cards, excludes Auras on other hosts and never targets an untargetable enemy or an own creature",
+              "Ranja actual S-trigger Aura execution destroys a small attacking creature before any later attack",
+              "Tentacol attachment ability belongs to the Aura and handles ignored-aura",
+              "Tentacol attachment ability belongs to the Aura and handles ignored-host",
+              "Tentacol attachment ability belongs to the Aura and handles sealed-host",
+              "Tentacol already-resolved power boost remains after the Aura is removed and expires normally",
+              "Gappazeo actual attacking battle win performs one native paid GR summon per currently attached Aura 0:1",
+              "Gappazeo actual attacking battle win performs one native paid GR summon per currently attached Aura 0:2",
+              "Gappazeo actual attacking battle win performs one native paid GR summon per currently attached Aura 0:3",
+              "Gappazeo actual attacking battle win performs one native paid GR summon per currently attached Aura 1:1",
+              "Gappazeo actual attacking battle win performs one native paid GR summon per currently attached Aura 1:2",
+              "Gappazeo actual attacking battle win performs one native paid GR summon per currently attached Aura 1:3",
+              "Actual newly GR-summoned Christmas may sacrifice itself before the attached Aura trigger resolves 0:dmrp09-022",
+              "Actual newly GR-summoned Christmas may sacrifice itself before the attached Aura trigger resolves 1:dmrp09-022",
+              "Actual newly GR-summoned Christmas may sacrifice itself before the attached Aura trigger resolves 0:dmrp11-005",
+              "Actual newly GR-summoned Christmas may sacrifice itself before the attached Aura trigger resolves 1:dmrp11-005",
+              "Gappazeo real GR summons count as paid summons under actual opposing Aura Magnum",
+              "Gappazeo battle-win GR ability resolves before actual defeated Slayer destroys its host and moves the Aura",
+              "DL20 native GR departure to grave returns attached Aura cards from grave and GR source returns ultragr 0",
+              "DL20 native GR departure to mana returns attached Aura cards from grave and GR source returns ultragr 0",
+              "DL20 native GR departure to hand returns attached Aura cards from grave and GR source returns ultragr 0",
+              "DL20 native GR departure to deck returns attached Aura cards from grave and GR source returns ultragr 0",
+              "DL20 native GR departure to grave returns attached Aura cards from grave and GR source returns ultragr 1",
+              "DL20 native GR departure to mana returns attached Aura cards from grave and GR source returns ultragr 1",
+              "DL20 native GR departure to hand returns attached Aura cards from grave and GR source returns ultragr 1",
+              "DL20 native GR departure to deck returns attached Aura cards from grave and GR source returns ultragr 1",
+              "DL20 shield move returns attached faceup Aura cards individually while the GR creature returns by rule",
+              "DL20 shield move returns attached faceup Aura cards individually while the GR creature returns by rule",
+              "Rule603.4 DL20 and attached water Auras entering mana can establish mana drive after departure 0",
+              "Rule603.4 DL20 and attached water Auras entering mana can establish mana drive after departure 1",
+              "All3 official image hashes and printed Dango Giga correction remain exact",
+              "Full paid Aura 0,dmrp12-012,false normal1, Giga existing+1 or new2, chosen actual host, power and powered breaker",
+              "Full paid Aura 0,dmrp12-012,true normal1, Giga existing+1 or new2, chosen actual host, power and powered breaker",
+              "Full paid Aura 0,dmrp12-s12,false normal1, Giga existing+1 or new2, chosen actual host, power and powered breaker",
+              "Full paid Aura 0,dmrp12-s12,true normal1, Giga existing+1 or new2, chosen actual host, power and powered breaker",
+              "Full paid Aura 0,dm26ex4-023,false normal1, Giga existing+1 or new2, chosen actual host, power and powered breaker",
+              "Full paid Aura 0,dm26ex4-023,true normal1, Giga existing+1 or new2, chosen actual host, power and powered breaker",
+              "Giga sin4 pays4, summons2 then chooses either and owes one ordinary end-turn own sacrifice 0",
+              "Yulian other Aura count includes ignored other Auras, never moves itself; all GRs before assigning 0",
+              "Official33068 actual Yulian/Astra to newly summoned Chrisma; may not resolve mana drive before attaching 0",
+              "Yulian no other aura and ignored source perform no GR; fewer available GRs still attaches other Auras to successful hosts 0",
+              "Dango looks2, attaches only onto naked GR, excludes old attached host; rest bottom order 0",
+              "Official33058 Dango attaches actual Giga Zark and summons extra1 without changing chosen naked host 0",
+              "Zark attack-end opponent chooses exact Aura count across elements and hand, as its own selector 0",
+              "Encrypted Giga two successful GR visits and host selection remain stable 0",
+              "Full paid Aura 1,dmrp12-012,false normal1, Giga existing+1 or new2, chosen actual host, power and powered breaker",
+              "Full paid Aura 1,dmrp12-012,true normal1, Giga existing+1 or new2, chosen actual host, power and powered breaker",
+              "Full paid Aura 1,dmrp12-s12,false normal1, Giga existing+1 or new2, chosen actual host, power and powered breaker",
+              "Full paid Aura 1,dmrp12-s12,true normal1, Giga existing+1 or new2, chosen actual host, power and powered breaker",
+              "Full paid Aura 1,dm26ex4-023,false normal1, Giga existing+1 or new2, chosen actual host, power and powered breaker",
+              "Full paid Aura 1,dm26ex4-023,true normal1, Giga existing+1 or new2, chosen actual host, power and powered breaker",
+              "Giga sin4 pays4, summons2 then chooses either and owes one ordinary end-turn own sacrifice 1",
+              "Yulian other Aura count includes ignored other Auras, never moves itself; all GRs before assigning 1",
+              "Official33068 actual Yulian/Astra to newly summoned Chrisma; may not resolve mana drive before attaching 1",
+              "Yulian no other aura and ignored source perform no GR; fewer available GRs still attaches other Auras to successful hosts 1",
+              "Dango looks2, attaches only onto naked GR, excludes old attached host; rest bottom order 1",
+              "Official33058 Dango attaches actual Giga Zark and summons extra1 without changing chosen naked host 1",
+              "Zark attack-end opponent chooses exact Aura count across elements and hand, as its own selector 1",
+              "Encrypted Giga two successful GR visits and host selection remain stable 1",
+              "Official33059 actual GokuDestroy revives Dango from grave and Giga GR2 despite zero old hosts 0",
+              "Giga existing host is attached BEFORE its one additional GR summon, including empty-GR attempt 0",
+              "Yulian moving Giga Zark triggers its extra GR once and original queued Zark reads ORIGINAL host aura count 0",
+              "Official33059 actual GokuDestroy revives Dango from grave and Giga GR2 despite zero old hosts 1",
+              "Giga existing host is attached BEFORE its one additional GR summon, including empty-GR attempt 1",
+              "Yulian moving Giga Zark triggers its extra GR once and original queued Zark reads ORIGINAL host aura count 1",
+              "Every native mana Aura attachment route applies Giga extra GR exactly once 0",
+              "Every native grave Aura attachment route applies Giga extra GR exactly once 0",
+              "Every native mana Aura attachment route applies Giga extra GR exactly once 1",
+              "Every native grave Aura attachment route applies Giga extra GR exactly once 1",
+              "Fenrir native paid6 or Sin2 cost4, power4000 powered breaker and one end debt 0,false",
+              "Fenrir native paid6 or Sin2 cost4, power4000 powered breaker and one end debt 0,true",
+              "Fenrir must choose from all nonEvolution creatures even equal/over budget, only strictly below6 enters 0,dm01-097",
+              "Fenrir must choose from all nonEvolution creatures even equal/over budget, only strictly below6 enters 0,dm01-001",
+              "Fenrir must choose from all nonEvolution creatures even equal/over budget, only strictly below6 enters 0,dm01-s08",
+              "Official32343 actual Abahappa hand attachment raises Fenrir total8 to11 before choosing cost9 Dragon 0",
+              "Fenrir may select and deploy an Aura from grave, including Giga GR2 and independent attachment choice 0",
+              "Ignored Fenrir and locked grave never produce a false deployment 0",
+              "Yamaion paid8 and GR2 ramps2 tapped, chooses all before attachments, cost7 only, Giga new GR does not grow limit 0",
+              "Yamaion optional mana Aura zero/one selection and exact original GR host 0,0",
+              "Yamaion optional mana Aura zero/one selection and exact original GR host 0,1",
+              "Yamaion still ramps but cannot move mana under actual Apul zone lock 0",
+              "Encrypted Yamaion chosen-before-entry and exact host visit survive 0",
+              "Fenrir native paid6 or Sin2 cost4, power4000 powered breaker and one end debt 1,false",
+              "Fenrir native paid6 or Sin2 cost4, power4000 powered breaker and one end debt 1,true",
+              "Fenrir must choose from all nonEvolution creatures even equal/over budget, only strictly below6 enters 1,dm01-097",
+              "Fenrir must choose from all nonEvolution creatures even equal/over budget, only strictly below6 enters 1,dm01-001",
+              "Fenrir must choose from all nonEvolution creatures even equal/over budget, only strictly below6 enters 1,dm01-s08",
+              "Official32343 actual Abahappa hand attachment raises Fenrir total8 to11 before choosing cost9 Dragon 1",
+              "Fenrir may select and deploy an Aura from grave, including Giga GR2 and independent attachment choice 1",
+              "Ignored Fenrir and locked grave never produce a false deployment 1",
+              "Yamaion paid8 and GR2 ramps2 tapped, chooses all before attachments, cost7 only, Giga new GR does not grow limit 1",
+              "Yamaion optional mana Aura zero/one selection and exact original GR host 1,0",
+              "Yamaion optional mana Aura zero/one selection and exact original GR host 1,1",
+              "Yamaion still ramps but cannot move mana under actual Apul zone lock 1",
+              "Encrypted Yamaion chosen-before-entry and exact host visit survive 1",
+              "Raiser attacks immediately, reveals before blocking and optionally deploys the exact top Dragon",
+              "Raiser can leave a valid Dragon on top and releases every reservation",
+              "Raiser reveals non-Dragons and evolution Dragons without moving or discarding them",
+              "Raiser can deploy a creature Twinpact Dragon without casting its spell face",
+              "Raiser selection resumes after JSON and recruited entry effects resolve",
+              "Raiser respects library inspection and non-hand entry restrictions",
+              "Raiser can decline the last Dragon; choosing to deploy it loses by deck exhaustion",
+              "Cross NEX does not block non-summoning placement of a small Dragon from Raiser"
+            ],
+            "logSha256": "408897831b19da39da3e411f9a22fc418408c7a2c08c731850962885dd3579f3"
+          }
+        ],
+        "relatedDistinctPassed": 141,
+        "relatedSuccessfulExecutions": 142,
+        "sourceHashes": {
+          "dist/engine.js": "a134b98a0673ae506848d1b704305cd9d10438cbe0292f7e232e780d102772eb",
+          "dist/six-photo-rules.js": "e1fc88f99a89b24ae32c1fd2d51378d845084508fbbf980ec5065d14d51a41ab",
+          "dist/aura-migration2677.js": "7308fc3011c7f85d83e9216660d8a6db13348240e67a633bf763c3940b6a3343",
+          "dist/utility-raid-rules.js": "90a545be5fc8217234cff711f32c4b1454e91fa49e3a97063a0d379678cdd0e2",
+          "tests/standard2677-effects.test.mjs": "6718c6b746c1bb70994e0fb930cd0540bdde27b37add7c0ebfc9e3185e51a060"
+        },
+        "note": "Full Miradagenm single original Aura and current limit4. Native paid existing/newGR cost6, +4000/powered/unblockable and fresh GR sickness. Actual other Aura attachment optional migration does not enter; host departure to6 destinations returns exact first-zone card as true entry onto surviving ownGR without generating GR. Ignored/sealed source, queued ability after mute, stale source/destination, cannot-place-above, native entry cap, grave lock, Tokoshie redirect, foreign physical owner, simultaneous host deaths, Aura-only departure, two copies and same-host no-op finite AI, encrypted native service and actual evolution before delayed attachment. Actual native all-seal verifies42077. QA39336 native ValgaRaiser exposed an existing creature-only Dragon selection bug; shared filter now accepts non-evolution Dragon elements including Aura and Tamaseed, measured with new Miradagenm, oldCode1059 and BolMushaSeed plus oldRaiser regressions. Initial fixture errors were fresh GR attack, creature-only entry counter used for Aura, nonexistent DestroyAll task/lockID, and mana-evolution Ida instead of battle-evolution Bearsser; fixed fixtures then measured passes. No failed logical case remains; no full npm test or unchanged long group repeat."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11743,
+        "addedNames": 267,
+        "remaining": 106,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2677,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 388,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2676,
-    "nextPhase": 2677,
+    "lastVerifiedPhase": 2677,
+    "nextPhase": 2678,
     "workInProgress": null,
     "nextCandidates": [
-      "promoy14-037",
+      "dmrp22-5A",
+      "dm24rp4-026",
       "dmr09-025",
       "dm23ex3-OR2"
     ],
@@ -891427,12 +892277,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2676,
-      "baseline": "526a221822cad9ba15447a364a1798fa7ec62188",
-      "supportedNames": 11742,
-      "artifact": "tools/target10000-registration-checkpoint-2676.json",
-      "checkedAt": "2026-12-05T08:53:27.440Z",
-      "localCommit": "310aabcb9ec01c3f516a363b2e252a9a851fd613"
+      "phase": 2677,
+      "baseline": "045e83452bc537b82b01ddaa0e16f708f120bcd5",
+      "supportedNames": 11743,
+      "artifact": "tools/target10000-registration-checkpoint-2677.json",
+      "checkedAt": "2026-12-05T09:47:04.615Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -894551,8 +895400,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11742,
-      "remaining": 107,
+      "currentNames": 11743,
+      "remaining": 106,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -894561,19 +895410,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2676,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2676.json",
+      "lastPhase": 2677,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2677.json",
       "nextCandidates": [
-        "promoy14-037",
+        "dmrp22-5A",
+        "dm24rp4-026",
         "dmr09-025",
         "dm23ex3-OR2"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "310aabcb9ec01c3f516a363b2e252a9a851fd613",
-      "lastVerifiedCommit": "310aabcb9ec01c3f516a363b2e252a9a851fd613",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11742 plus known pending 103 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11743 plus known pending 102 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -894584,25 +895434,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 266,
-      "knownPendingNames": 103,
+      "addedNames": 267,
+      "knownPendingNames": 102,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11741,
-        "addedNames": 265,
-        "remaining": 108,
+        "currentNames": 11742,
+        "addedNames": 266,
+        "remaining": 107,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2675,
-        "lastVerifiedCodeCommit": "7ad32face3602eb925b2d8b1438b46efaeb16fb0",
+        "lastVerifiedPhase": 2676,
+        "lastVerifiedCodeCommit": "310aabcb9ec01c3f516a363b2e252a9a851fd613",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 386,
+          "addedNames": 387,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -926971,7 +927821,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2676,
+      "phase": 2677,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -927509,8 +928359,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11742,
-      "remaining": 107,
+      "currentNames": 11743,
+      "remaining": 106,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -927519,19 +928369,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2676,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2676.json",
+      "lastPhase": 2677,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2677.json",
       "nextCandidates": [
-        "promoy14-037",
+        "dmrp22-5A",
+        "dm24rp4-026",
         "dmr09-025",
         "dm23ex3-OR2"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "310aabcb9ec01c3f516a363b2e252a9a851fd613",
-      "lastVerifiedCommit": "310aabcb9ec01c3f516a363b2e252a9a851fd613",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11742 plus known pending 103 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11743 plus known pending 102 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -927542,25 +928393,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 387,
-      "knownPendingNames": 103,
+      "addedNames": 388,
+      "knownPendingNames": 102,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11742,
-        "addedNames": 266,
-        "remaining": 107,
+        "currentNames": 11743,
+        "addedNames": 267,
+        "remaining": 106,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2676,
-        "lastVerifiedCodeCommit": "310aabcb9ec01c3f516a363b2e252a9a851fd613",
+        "lastVerifiedPhase": 2677,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 387,
+          "addedNames": 388,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -928399,17 +929250,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11742,
-      "addedNames": 266,
-      "remaining": 107,
+      "currentNames": 11743,
+      "addedNames": 267,
+      "remaining": 106,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2676,
-      "lastVerifiedCodeCommit": "310aabcb9ec01c3f516a363b2e252a9a851fd613",
+      "lastVerifiedPhase": 2677,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 387,
+        "addedNames": 388,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -980573,10 +981424,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2676,
+    "phase": 2677,
     "threshold": 11849,
-    "supportedNames": 11742,
-    "pendingNames": 103,
+    "supportedNames": 11743,
+    "pendingNames": 102,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -980585,7 +981436,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2676.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2677.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
