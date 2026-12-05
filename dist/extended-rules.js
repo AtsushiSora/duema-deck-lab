@@ -493,7 +493,7 @@ export function createExtendedRules(api){
      if(b.actual&&t.afterDiscard248)put(s,t.afterDiscard248);
      if(t.afterDiscard321)put(s,{...t.afterDiscard321,discarded:!!b.actual,
       ...(t.afterDiscard321.g1223PowerPerDiscard?{actualDiscards:b.actual}:{})});
-     if(t.afterDiscardCount&&(b.actual||t.afterDiscardCount.g1528AllowZero))put(s,{...t.afterDiscardCount,n:t.afterDiscardCount.g2535NameIncludes?(b.namedMatches2535||0):b.actual});
+     if(t.afterDiscardCount&&(b.actual||t.afterDiscardCount.g1528AllowZero))put(s,{...t.afterDiscardCount,n:t.afterDiscardCount.g2535NameIncludes?(b.namedMatches2535||0):b.actual,...(t.afterDiscardCount.g2662DiscardCosts?{costs:b.costs2662||[]}:{} )});
      if(b.randomDiscardAfter&&b.actual)put(s,task('discard',1-b.p,b.source,{causedBy:b.p,n:b.actual,random:true}));
      // Finish the simultaneous discard before a replacement's following sentence (QA49034).
      if(b.afterReplacements2588?.length)put(s,...b.afterReplacements2588);
@@ -1074,6 +1074,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
   travel.discarded(s,t,x,discarded);zard.discarded(s,t,x,discarded);magic.discarded(s,t,x,discarded);galaxy.discarded(s,t,x,discarded);gospel.discarded(s,t,x,discarded);photo160.discarded(s,t,x,discarded);
   const count=(t.discarded||0)+(discarded?1:0);if(t.batchId&&s.extDiscardBatches?.[t.batchId])s.extDiscardBatches[t.batchId].actual+=discarded?1:0;
   if(discarded){
+   if(t.batchId&&t.afterDiscardCount?.g2662DiscardCosts){const b=s.extDiscardBatches[t.batchId];b.costs2662=[...new Set([...(b.costs2662||[]),...faces(api.zoneCard(s,t.p,x,'hand')).map(c=>cost(c)===Infinity?'∞':cost(c))])];}
    if(t.batchId&&t.afterDiscardCount?.g2535NameIncludes&&faces(card(x)).some(c=>[c.name,c.g1117NameReading,...(c.additionalNames||[])].some(n=>n?.includes(t.afterDiscardCount.g2535NameIncludes))))s.extDiscardBatches[t.batchId].namedMatches2535=(s.extDiscardBatches[t.batchId].namedMatches2535||0)+1;
    noteSmallSpellDiscard2066(s,t.p,x,group);
    const selfDiscardTasks2117=card(x).g2117DiscardTasks;

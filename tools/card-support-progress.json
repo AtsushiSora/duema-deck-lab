@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-05",
   "catalogueNames": 11845,
-  "supportedNames": 11723,
-  "pendingNames": 122,
-  "phase": 2661,
+  "supportedNames": 11724,
+  "pendingNames": 121,
+  "phase": 2662,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -72,7 +72,7 @@
     },
     {
       "ability": "覚醒",
-      "pendingNames": 5,
+      "pendingNames": 4,
       "examples": [
         {
           "id": "dmex08-109",
@@ -113,7 +113,7 @@
     "ルール・プラス": 1,
     "呪文": 22,
     "スター進化クリーチャー": 2,
-    "サイキック・クリーチャー": 6,
+    "サイキック・クリーチャー": 5,
     "NEOクリーチャー": 2,
     "ドラグハート・フォートレス": 2,
     "タマシード": 1,
@@ -129,7 +129,7 @@
   },
   "reasons": {
     "未対応の能力文": 90,
-    "複数面・特殊カードタイプまたは情報不足": 30,
+    "複数面・特殊カードタイプまたは情報不足": 29,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
   },
@@ -881488,16 +881488,837 @@
       },
       "verifiedCodeCommit": "11ffb732447e996c9a40667d6b743f9d558c131a",
       "localCommit": "11ffb732447e996c9a40667d6b743f9d558c131a"
+    },
+    {
+      "phase": 2662,
+      "checkedAt": "2026-12-05T04:55:21.205Z",
+      "baseline": "aa6c2cefb11d400c5d0ca1b33bdc9db170c6b546",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11723,
+      "currentNames": 11724,
+      "remainingNames": 125,
+      "added": [
+        {
+          "id": "dm25ex4-PR2",
+          "name": "超哲駆 ロビー"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2662,
+        "baseline": "aa6c2cefb11d400c5d0ca1b33bdc9db170c6b546",
+        "originalDefinitionsUnchanged": 11723,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11724,
+        "uniqueIds": 11724,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11723,
+        "existingImageReferenceRowsUnchanged": 15925,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2662": {
+          "name": "official-2662",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2662.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.451,
+          "log": "tmp/duema-target-10000/official-2662.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2662-native-fixed": {
+          "name": "focused-2662-native-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=native enemy spell|Carol replacement",
+            "tests/standard2662-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.217,
+          "log": "tmp/duema-target-10000/focused-2662-native-fixed.log",
+          "passed": 4,
+          "logSha256": "287798ddf4ec1bdf0073d9e122160830bb18bc126639edb33139d4db5585a452"
+        },
+        "related-2662-discard-draw": {
+          "name": "related-2662-discard-draw",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=actual discard|any actual|Actual named|Native Amodegoras|fifth ACTUAL|four hand arrivals|draw replacement",
+            "tests/standard2403-effects.test.mjs",
+            "tests/standard2535-effects.test.mjs",
+            "tests/standard2638-effects.test.mjs",
+            "tests/standard2385-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.632,
+          "log": "tmp/duema-target-10000/related-2662-discard-draw.log",
+          "passed": 17,
+          "logSha256": "9b6fc612034f0f8a2bdcff69533c6c9586f62af592e8c55b6d9b177a4b3f550a"
+        },
+        "check-2662": {
+          "name": "check-2662",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.131,
+          "log": "tmp/duema-target-10000/check-2662.log",
+          "passed": 0,
+          "logSha256": "a2cd8277591e65e585cdfd092a333add10faa824a36d746cffa024099c63b13d"
+        },
+        "audit-2662": {
+          "name": "audit-2662",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.334,
+          "log": "tmp/duema-target-10000/audit-2662.log",
+          "passed": 0,
+          "logSha256": "aedc2e0af1ad4dd14601bee87224648f4a1dc6877a6f9a87705eefeafc9591f6"
+        },
+        "invariants-2662": {
+          "name": "invariants-2662",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2662"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.838,
+          "log": "tmp/duema-target-10000/invariants-2662.log",
+          "passed": 0,
+          "logSha256": "ab8ebf279f386042befe1d76ad3c543b7d83e731468b0071a9b9957911d83b68"
+        },
+        "focused-2662-draw-replacement-fixed": {
+          "name": "focused-2662-draw-replacement-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=edge replaced draw",
+            "tests/standard2662-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.219,
+          "log": "tmp/duema-target-10000/focused-2662-draw-replacement-fixed.log",
+          "passed": 2,
+          "logSha256": "0a0ec87f7aa4330944e7c2fb1eda8f560aa5dd1f89689515d63b8cd14c0e55f1"
+        },
+        "related-2662-bottom-execution": {
+          "name": "related-2662-bottom-execution",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=UK branch all3 zones|locked opponent mana|encrypted|Encrypted|Kiriko needs one|Kiriko may choose no",
+            "tests/standard2593-effects.test.mjs",
+            "tests/standard1139-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.801,
+          "log": "tmp/duema-target-10000/related-2662-bottom-execution.log",
+          "passed": 6,
+          "logSha256": "b3afa0e30fa3bcde27c89241e980f89091a4962a5e4dec3f03739ff362a89bb6"
+        }
+      },
+      "totalTestsPassed": 29,
+      "manifest": "tools/support-phase-2662.json",
+      "supported": 11724,
+      "pending": 121,
+      "engineVersion": "0.604.90",
+      "held": [
+        {
+          "id": "dmrp22-5A",
+          "reason": "New official QA41657 allows sacrificing the only evolution base and evolving on its reconstructed valid remainder; invalid remainder leaves source in original zone and mana paid. Earlier proposed exclusion of evolution base is incorrect and must not be implemented. QA41450 requires all cost choices before simultaneous moves; keep all5 image files researched, not fully reviewed in this continuation."
+        },
+        {
+          "id": "dmrp10-m03",
+          "reason": "All3 full images reviewed, destruction-only current errata. Need independent attached Aura destruction replacement across host redirections including Sigma32455 and zero-discount Sin32006. No partial registration."
+        },
+        {
+          "id": "dmex18-051",
+          "reason": "Official40939/40850/40851/40852 confirm paid WonderFull2 separate casts in front-to-back order and no double when free. Need full combined payment and execution frame, not concatenated effects."
+        }
+      ],
+      "nextCandidates": [
+        "dmrp10-m03",
+        "dm24rp4-026",
+        "dmex18-051"
+      ],
+      "verificationScope": "All3 full official face artwork reviewed in shared PR family research. Front spell-only untargetable/optional draw2 then discard1/actual fourth draw any turn. Mid mandatory draw3/discard2 then one enemy creature sharing any actual discarded physical card face cost, owner hand; own-end hand8 resolution603.4. Final shared Water FinalDoron optional mixed hand/grave all→owner deck bottom in chosen mixed order, search mandatory5 arbitrary private cards and shuffle; attack optional free actual Water face handcost<=current handcount. Native Release, all Psychic face routes and unchanged saved IDs/formats.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2662-initial",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard2662-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 23.417,
+          "log": "tmp/duema-target-10000/focused-2662-initial.log",
+          "reason": "Corrected native effect actions instead of extended actions for SpiralGate/Surfer; real cost3 PhantomFish rather than guessed card IDs, real NumberNine spell prohibition rather than Genmu ability-ignore, and actual enemy Amodegoras draw replacement rather than Gladian discard replacement. Invalid fixtures withdrawn; 74 distinct final focused cases all pass. No card rule was weakened for fixtures."
+        },
+        {
+          "name": "focused-2662-fixtures-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=native enemy spell|Carol replacement|final excludes",
+            "tests/standard2662-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.685,
+          "log": "tmp/duema-target-10000/focused-2662-fixtures-fixed.log",
+          "reason": "Corrected native effect actions instead of extended actions for SpiralGate/Surfer; real cost3 PhantomFish rather than guessed card IDs, real NumberNine spell prohibition rather than Genmu ability-ignore, and actual enemy Amodegoras draw replacement rather than Gladian discard replacement. Invalid fixtures withdrawn; 74 distinct final focused cases all pass. No card rule was weakened for fixtures."
+        },
+        {
+          "name": "focused-2662-edges",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=phase2662 edge",
+            "tests/standard2662-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 8.422,
+          "log": "tmp/duema-target-10000/focused-2662-edges.log",
+          "reason": "Corrected native effect actions instead of extended actions for SpiralGate/Surfer; real cost3 PhantomFish rather than guessed card IDs, real NumberNine spell prohibition rather than Genmu ability-ignore, and actual enemy Amodegoras draw replacement rather than Gladian discard replacement. Invalid fixtures withdrawn; 74 distinct final focused cases all pass. No card rule was weakened for fixtures."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 97,
+      "successfulEffectTestExecutions": 97,
+      "testCountInterpretation": "74 distinct focused and23 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2662,
+        "distinctPassed": 74,
+        "inputs": [
+          {
+            "name": "focused-2662-initial",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "tests/standard2662-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 23.417,
+            "log": "tmp/duema-target-10000/focused-2662-initial.log",
+            "passedCases": [
+              "phase2662 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2662 exact3 official full face images, powers3000/7000/12000 and spell-only protection",
+              "phase2662 front optional attack draw2 then exactly1 self-discard 0 false",
+              "phase2662 front optional attack draw2 then exactly1 self-discard 0 true",
+              "phase2662 front exact fourth actual draw 0 0+3",
+              "phase2662 front exact fourth actual draw 0 3+1",
+              "phase2662 front exact fourth actual draw 0 2+3",
+              "phase2662 front exact fourth actual draw 0 4+1",
+              "phase2662 front enemy turn fourth own draw triggers; enemy draw and hand addition never count 0",
+              "phase2662 inactive fourth-draw watcher 0 ignored",
+              "phase2662 inactive fourth-draw watcher 0 sealed",
+              "phase2662 inactive fourth-draw watcher 0 middle",
+              "phase2662 middle mandatory3 draw actual2 discard permits either twin physical cost 0 dm01-108",
+              "phase2662 middle mandatory3 draw actual2 discard permits either twin physical cost 0 dmex12-045",
+              "phase2662 middle own-end exact current hand threshold 0 7",
+              "phase2662 middle own-end exact current hand threshold 0 8",
+              "phase2662 rule603.4 hand8 end condition can become true after another queued end draw 0",
+              "phase2662 Water FinalDoron optional mixed hand grave all bottom before mandatory exact5 private search 0 false",
+              "phase2662 Water FinalDoron optional mixed hand grave all bottom before mandatory exact5 private search 0 true",
+              "phase2662 Water FinalDoron with empty hand grave still searches5 and shares once-game right 0",
+              "phase2662 shared already-used FinalDoron prevents Water offer 0",
+              "phase2662 final optional free Water card any valid type within CURRENT handcount 0 dm01-086",
+              "phase2662 final optional free Water card any valid type within CURRENT handcount 0 dm01-083",
+              "phase2662 final optional free Water card any valid type within CURRENT handcount 0 dmrp21-014",
+              "phase2662 final free cast may decline; actual triple break and native release all3 faces 0",
+              "phase2662 encrypted Water FinalDoron mixed bottom and search keep opponent hand and deck private 0",
+              "phase2662 front optional attack draw2 then exactly1 self-discard 1 false",
+              "phase2662 front optional attack draw2 then exactly1 self-discard 1 true",
+              "phase2662 front exact fourth actual draw 1 0+3",
+              "phase2662 front exact fourth actual draw 1 3+1",
+              "phase2662 front exact fourth actual draw 1 2+3",
+              "phase2662 front exact fourth actual draw 1 4+1",
+              "phase2662 front enemy turn fourth own draw triggers; enemy draw and hand addition never count 1",
+              "phase2662 inactive fourth-draw watcher 1 ignored",
+              "phase2662 inactive fourth-draw watcher 1 sealed",
+              "phase2662 inactive fourth-draw watcher 1 middle",
+              "phase2662 middle mandatory3 draw actual2 discard permits either twin physical cost 1 dm01-108",
+              "phase2662 middle mandatory3 draw actual2 discard permits either twin physical cost 1 dmex12-045",
+              "phase2662 middle own-end exact current hand threshold 1 7",
+              "phase2662 middle own-end exact current hand threshold 1 8",
+              "phase2662 rule603.4 hand8 end condition can become true after another queued end draw 1",
+              "phase2662 Water FinalDoron optional mixed hand grave all bottom before mandatory exact5 private search 1 false",
+              "phase2662 Water FinalDoron optional mixed hand grave all bottom before mandatory exact5 private search 1 true",
+              "phase2662 Water FinalDoron with empty hand grave still searches5 and shares once-game right 1",
+              "phase2662 shared already-used FinalDoron prevents Water offer 1",
+              "phase2662 final optional free Water card any valid type within CURRENT handcount 1 dm01-086",
+              "phase2662 final optional free Water card any valid type within CURRENT handcount 1 dm01-083",
+              "phase2662 final optional free Water card any valid type within CURRENT handcount 1 dmrp21-014",
+              "phase2662 final free cast may decline; actual triple break and native release all3 faces 1",
+              "phase2662 encrypted Water FinalDoron mixed bottom and search keep opponent hand and deck private 1"
+            ],
+            "logSha256": "4d5ae4413215fe14e4fbb979f832afd9c1808b9c2535956f772d0411542df521"
+          },
+          {
+            "name": "focused-2662-fixtures-fixed",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=native enemy spell|Carol replacement|final excludes",
+              "tests/standard2662-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 3.685,
+            "log": "tmp/duema-target-10000/focused-2662-fixtures-fixed.log",
+            "passedCases": [
+              "phase2662 final excludes nonWater, cost above hand, locked spell and no-base evolution 0",
+              "phase2662 final excludes nonWater, cost above hand, locked spell and no-base evolution 1"
+            ],
+            "logSha256": "8b8c62e36f66791530d88350987790dbacfabed3084eef522424c7b42e5103ec"
+          },
+          {
+            "name": "focused-2662-native-fixed",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=native enemy spell|Carol replacement",
+              "tests/standard2662-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 6.217,
+            "log": "tmp/duema-target-10000/focused-2662-native-fixed.log",
+            "passedCases": [
+              "phase2662 native enemy spell cannot select front but creature ability and own spell can 0",
+              "phase2662 middle Carol replacement does not contribute undiscarded cost3; real discard cost2 still bounces 0",
+              "phase2662 native enemy spell cannot select front but creature ability and own spell can 1",
+              "phase2662 middle Carol replacement does not contribute undiscarded cost3; real discard cost2 still bounces 1"
+            ],
+            "logSha256": "287798ddf4ec1bdf0073d9e122160830bb18bc126639edb33139d4db5585a452"
+          },
+          {
+            "name": "focused-2662-edges",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=phase2662 edge",
+              "tests/standard2662-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 8.422,
+            "log": "tmp/duema-target-10000/focused-2662-edges.log",
+            "passedCases": [
+              "phase2662 edge fourth draw from front attack finishes self-discard before Awaken, earlier4 before source cannot retrigger 0",
+              "phase2662 edge native Amodegoras replaces BOTH chosen discards so no cost-based bounce 0",
+              "phase2662 edge middle hand8 cannot awaken on enemy turn or while ignored or sealed 0",
+              "phase2662 edge Water grave movement lock leaves real Apul-blocked grave while hand moves then5 search 0",
+              "phase2662 edge Water only one hand card moves then exact5 search 0",
+              "phase2662 edge Water only one grave card moves then exact5 search 0",
+              "phase2662 edge Water short deck takes all2 without optional decline and native deckout loss 0",
+              "phase2662 edge final execute checks Water and cost PER FACE of real twinpacts 0",
+              "phase2662 edge fourth draw from front attack finishes self-discard before Awaken, earlier4 before source cannot retrigger 1",
+              "phase2662 edge native Amodegoras replaces BOTH chosen discards so no cost-based bounce 1",
+              "phase2662 edge middle hand8 cannot awaken on enemy turn or while ignored or sealed 1",
+              "phase2662 edge Water grave movement lock leaves real Apul-blocked grave while hand moves then5 search 1",
+              "phase2662 edge Water only one hand card moves then exact5 search 1",
+              "phase2662 edge Water only one grave card moves then exact5 search 1",
+              "phase2662 edge Water short deck takes all2 without optional decline and native deckout loss 1",
+              "phase2662 edge final execute checks Water and cost PER FACE of real twinpacts 1"
+            ],
+            "logSha256": "758f906126bd5cfe17bc5990e9990e2766559fee810022396571ab0bfd9ed22c"
+          },
+          {
+            "name": "focused-2662-draw-replacement-fixed",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=edge replaced draw",
+              "tests/standard2662-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 2.219,
+            "log": "tmp/duema-target-10000/focused-2662-draw-replacement-fixed.log",
+            "passedCases": [
+              "phase2662 edge replaced draw with real enemy Amodegoras never counts as fourth actual draw 0",
+              "phase2662 edge replaced draw with real enemy Amodegoras never counts as fourth actual draw 1"
+            ],
+            "logSha256": "0a0ec87f7aa4330944e7c2fb1eda8f560aa5dd1f89689515d63b8cd14c0e55f1"
+          }
+        ],
+        "finalCases": [
+          {
+            "name": "phase2662 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2662 exact3 official full face images, powers3000/7000/12000 and spell-only protection",
+            "passed": true
+          },
+          {
+            "name": "phase2662 front optional attack draw2 then exactly1 self-discard 0 false",
+            "passed": true
+          },
+          {
+            "name": "phase2662 front optional attack draw2 then exactly1 self-discard 0 true",
+            "passed": true
+          },
+          {
+            "name": "phase2662 front exact fourth actual draw 0 0+3",
+            "passed": true
+          },
+          {
+            "name": "phase2662 front exact fourth actual draw 0 3+1",
+            "passed": true
+          },
+          {
+            "name": "phase2662 front exact fourth actual draw 0 2+3",
+            "passed": true
+          },
+          {
+            "name": "phase2662 front exact fourth actual draw 0 4+1",
+            "passed": true
+          },
+          {
+            "name": "phase2662 front enemy turn fourth own draw triggers; enemy draw and hand addition never count 0",
+            "passed": true
+          },
+          {
+            "name": "phase2662 inactive fourth-draw watcher 0 ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2662 inactive fourth-draw watcher 0 sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2662 inactive fourth-draw watcher 0 middle",
+            "passed": true
+          },
+          {
+            "name": "phase2662 native enemy spell cannot select front but creature ability and own spell can 0",
+            "passed": true
+          },
+          {
+            "name": "phase2662 middle mandatory3 draw actual2 discard permits either twin physical cost 0 dm01-108",
+            "passed": true
+          },
+          {
+            "name": "phase2662 middle mandatory3 draw actual2 discard permits either twin physical cost 0 dmex12-045",
+            "passed": true
+          },
+          {
+            "name": "phase2662 middle Carol replacement does not contribute undiscarded cost3; real discard cost2 still bounces 0",
+            "passed": true
+          },
+          {
+            "name": "phase2662 middle own-end exact current hand threshold 0 7",
+            "passed": true
+          },
+          {
+            "name": "phase2662 middle own-end exact current hand threshold 0 8",
+            "passed": true
+          },
+          {
+            "name": "phase2662 rule603.4 hand8 end condition can become true after another queued end draw 0",
+            "passed": true
+          },
+          {
+            "name": "phase2662 Water FinalDoron optional mixed hand grave all bottom before mandatory exact5 private search 0 false",
+            "passed": true
+          },
+          {
+            "name": "phase2662 Water FinalDoron optional mixed hand grave all bottom before mandatory exact5 private search 0 true",
+            "passed": true
+          },
+          {
+            "name": "phase2662 Water FinalDoron with empty hand grave still searches5 and shares once-game right 0",
+            "passed": true
+          },
+          {
+            "name": "phase2662 shared already-used FinalDoron prevents Water offer 0",
+            "passed": true
+          },
+          {
+            "name": "phase2662 final optional free Water card any valid type within CURRENT handcount 0 dm01-086",
+            "passed": true
+          },
+          {
+            "name": "phase2662 final optional free Water card any valid type within CURRENT handcount 0 dm01-083",
+            "passed": true
+          },
+          {
+            "name": "phase2662 final optional free Water card any valid type within CURRENT handcount 0 dmrp21-014",
+            "passed": true
+          },
+          {
+            "name": "phase2662 final excludes nonWater, cost above hand, locked spell and no-base evolution 0",
+            "passed": true
+          },
+          {
+            "name": "phase2662 final free cast may decline; actual triple break and native release all3 faces 0",
+            "passed": true
+          },
+          {
+            "name": "phase2662 encrypted Water FinalDoron mixed bottom and search keep opponent hand and deck private 0",
+            "passed": true
+          },
+          {
+            "name": "phase2662 front optional attack draw2 then exactly1 self-discard 1 false",
+            "passed": true
+          },
+          {
+            "name": "phase2662 front optional attack draw2 then exactly1 self-discard 1 true",
+            "passed": true
+          },
+          {
+            "name": "phase2662 front exact fourth actual draw 1 0+3",
+            "passed": true
+          },
+          {
+            "name": "phase2662 front exact fourth actual draw 1 3+1",
+            "passed": true
+          },
+          {
+            "name": "phase2662 front exact fourth actual draw 1 2+3",
+            "passed": true
+          },
+          {
+            "name": "phase2662 front exact fourth actual draw 1 4+1",
+            "passed": true
+          },
+          {
+            "name": "phase2662 front enemy turn fourth own draw triggers; enemy draw and hand addition never count 1",
+            "passed": true
+          },
+          {
+            "name": "phase2662 inactive fourth-draw watcher 1 ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2662 inactive fourth-draw watcher 1 sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2662 inactive fourth-draw watcher 1 middle",
+            "passed": true
+          },
+          {
+            "name": "phase2662 native enemy spell cannot select front but creature ability and own spell can 1",
+            "passed": true
+          },
+          {
+            "name": "phase2662 middle mandatory3 draw actual2 discard permits either twin physical cost 1 dm01-108",
+            "passed": true
+          },
+          {
+            "name": "phase2662 middle mandatory3 draw actual2 discard permits either twin physical cost 1 dmex12-045",
+            "passed": true
+          },
+          {
+            "name": "phase2662 middle Carol replacement does not contribute undiscarded cost3; real discard cost2 still bounces 1",
+            "passed": true
+          },
+          {
+            "name": "phase2662 middle own-end exact current hand threshold 1 7",
+            "passed": true
+          },
+          {
+            "name": "phase2662 middle own-end exact current hand threshold 1 8",
+            "passed": true
+          },
+          {
+            "name": "phase2662 rule603.4 hand8 end condition can become true after another queued end draw 1",
+            "passed": true
+          },
+          {
+            "name": "phase2662 Water FinalDoron optional mixed hand grave all bottom before mandatory exact5 private search 1 false",
+            "passed": true
+          },
+          {
+            "name": "phase2662 Water FinalDoron optional mixed hand grave all bottom before mandatory exact5 private search 1 true",
+            "passed": true
+          },
+          {
+            "name": "phase2662 Water FinalDoron with empty hand grave still searches5 and shares once-game right 1",
+            "passed": true
+          },
+          {
+            "name": "phase2662 shared already-used FinalDoron prevents Water offer 1",
+            "passed": true
+          },
+          {
+            "name": "phase2662 final optional free Water card any valid type within CURRENT handcount 1 dm01-086",
+            "passed": true
+          },
+          {
+            "name": "phase2662 final optional free Water card any valid type within CURRENT handcount 1 dm01-083",
+            "passed": true
+          },
+          {
+            "name": "phase2662 final optional free Water card any valid type within CURRENT handcount 1 dmrp21-014",
+            "passed": true
+          },
+          {
+            "name": "phase2662 final excludes nonWater, cost above hand, locked spell and no-base evolution 1",
+            "passed": true
+          },
+          {
+            "name": "phase2662 final free cast may decline; actual triple break and native release all3 faces 1",
+            "passed": true
+          },
+          {
+            "name": "phase2662 encrypted Water FinalDoron mixed bottom and search keep opponent hand and deck private 1",
+            "passed": true
+          },
+          {
+            "name": "phase2662 edge fourth draw from front attack finishes self-discard before Awaken, earlier4 before source cannot retrigger 0",
+            "passed": true
+          },
+          {
+            "name": "phase2662 edge native Amodegoras replaces BOTH chosen discards so no cost-based bounce 0",
+            "passed": true
+          },
+          {
+            "name": "phase2662 edge middle hand8 cannot awaken on enemy turn or while ignored or sealed 0",
+            "passed": true
+          },
+          {
+            "name": "phase2662 edge Water grave movement lock leaves real Apul-blocked grave while hand moves then5 search 0",
+            "passed": true
+          },
+          {
+            "name": "phase2662 edge Water only one hand card moves then exact5 search 0",
+            "passed": true
+          },
+          {
+            "name": "phase2662 edge Water only one grave card moves then exact5 search 0",
+            "passed": true
+          },
+          {
+            "name": "phase2662 edge Water short deck takes all2 without optional decline and native deckout loss 0",
+            "passed": true
+          },
+          {
+            "name": "phase2662 edge final execute checks Water and cost PER FACE of real twinpacts 0",
+            "passed": true
+          },
+          {
+            "name": "phase2662 edge fourth draw from front attack finishes self-discard before Awaken, earlier4 before source cannot retrigger 1",
+            "passed": true
+          },
+          {
+            "name": "phase2662 edge native Amodegoras replaces BOTH chosen discards so no cost-based bounce 1",
+            "passed": true
+          },
+          {
+            "name": "phase2662 edge middle hand8 cannot awaken on enemy turn or while ignored or sealed 1",
+            "passed": true
+          },
+          {
+            "name": "phase2662 edge Water grave movement lock leaves real Apul-blocked grave while hand moves then5 search 1",
+            "passed": true
+          },
+          {
+            "name": "phase2662 edge Water only one hand card moves then exact5 search 1",
+            "passed": true
+          },
+          {
+            "name": "phase2662 edge Water only one grave card moves then exact5 search 1",
+            "passed": true
+          },
+          {
+            "name": "phase2662 edge Water short deck takes all2 without optional decline and native deckout loss 1",
+            "passed": true
+          },
+          {
+            "name": "phase2662 edge final execute checks Water and cost PER FACE of real twinpacts 1",
+            "passed": true
+          },
+          {
+            "name": "phase2662 edge replaced draw with real enemy Amodegoras never counts as fourth actual draw 0",
+            "passed": true
+          },
+          {
+            "name": "phase2662 edge replaced draw with real enemy Amodegoras never counts as fourth actual draw 1",
+            "passed": true
+          }
+        ],
+        "withdrawnInvalidFixtures": [
+          {
+            "name": "phase2662 edge replaced draw with real Gladian never counts as fourth actual draw 0",
+            "reason": "Gladian replaces discard not draws; replaced invalid fixture with enemy Amodegoras actual draw-to-mana replacement."
+          },
+          {
+            "name": "phase2662 edge replaced draw with real Gladian never counts as fourth actual draw 1",
+            "reason": "Gladian replaces discard not draws; replaced invalid fixture with enemy Amodegoras actual draw-to-mana replacement."
+          },
+          {
+            "name": "phase2662 edge replaced draw with real Gladian never counts as fourth actual draw 0",
+            "reason": "Gladian replaces discard not draws; replaced invalid fixture with enemy Amodegoras actual draw-to-mana replacement."
+          },
+          {
+            "name": "phase2662 edge replaced draw with real Gladian never counts as fourth actual draw 1",
+            "reason": "Gladian replaces discard not draws; replaced invalid fixture with enemy Amodegoras actual draw-to-mana replacement."
+          }
+        ],
+        "relatedInputs": [
+          {
+            "name": "related-2662-discard-draw",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=actual discard|any actual|Actual named|Native Amodegoras|fifth ACTUAL|four hand arrivals|draw replacement",
+              "tests/standard2403-effects.test.mjs",
+              "tests/standard2535-effects.test.mjs",
+              "tests/standard2638-effects.test.mjs",
+              "tests/standard2385-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 3.632,
+            "log": "tmp/duema-target-10000/related-2662-discard-draw.log",
+            "passedCases": [
+              "Ebid fifth ACTUAL draw in turn offers release once, counts earlier draws before entry, latest optional 0,false",
+              "Ebid fifth ACTUAL draw in turn offers release once, counts earlier draws before entry, latest optional 0,true",
+              "Ebid four hand arrivals without drawing never release; opponent turn actual5 draws do release 0",
+              "Ebid fifth ACTUAL draw in turn offers release once, counts earlier draws before entry, latest optional 1,false",
+              "Ebid fifth ACTUAL draw in turn offers release once, counts earlier draws before entry, latest optional 1,true",
+              "Ebid four hand arrivals without drawing never release; opponent turn actual5 draws do release 1",
+              "Tsurugi any actual discard<=2 draw n+1 then optional own NEO attachment 0,0",
+              "Tsurugi any actual discard<=2 draw n+1 then optional own NEO attachment 0,1",
+              "Tsurugi any actual discard<=2 draw n+1 then optional own NEO attachment 0,2",
+              "Tsurugi any actual discard<=2 draw n+1 then optional own NEO attachment 1,0",
+              "Tsurugi any actual discard<=2 draw n+1 then optional own NEO attachment 1,1",
+              "Tsurugi any actual discard<=2 draw n+1 then optional own NEO attachment 1,2",
+              "Actual named hand discards include Twin names once each; draw3 BEFORE choose up to same count all enemy current power<=6000 0",
+              "Native Amodegoras replacement named discards do not become actual burn count 0",
+              "Actual named hand discards include Twin names once each; draw3 BEFORE choose up to same count all enemy current power<=6000 1",
+              "Native Amodegoras replacement named discards do not become actual burn count 1",
+              "tests/standard2638-effects.test.mjs"
+            ],
+            "logSha256": "9b6fc612034f0f8a2bdcff69533c6c9586f62af592e8c55b6d9b177a4b3f550a"
+          },
+          {
+            "name": "related-2662-bottom-execution",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=UK branch all3 zones|locked opponent mana|encrypted|Encrypted|Kiriko needs one|Kiriko may choose no",
+              "tests/standard2593-effects.test.mjs",
+              "tests/standard1139-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.801,
+            "log": "tmp/duema-target-10000/related-2662-bottom-execution.log",
+            "passedCases": [
+              "Kiriko needs one water creature from hand and draws before evaluating the free element",
+              "Kiriko may choose no element and filters a second Kiriko by its own legal hand base",
+              "phase2593 UK branch all3 zones reserve before simultaneous move then target owner orders together 0",
+              "phase2593 locked opponent mana can be selected but remains while selected other zones move 0",
+              "phase2593 UK branch all3 zones reserve before simultaneous move then target owner orders together 1",
+              "phase2593 locked opponent mana can be selected but remains while selected other zones move 1"
+            ],
+            "logSha256": "b3afa0e30fa3bcde27c89241e980f89091a4962a5e4dec3f03739ff362a89bb6"
+          }
+        ],
+        "relatedDistinctPassed": 23,
+        "relatedSuccessfulExecutions": 23,
+        "testSourceSha256": "533039f0cd50d59d9e3c4e7e10ef9bd10fb5000103b0f973b411703231cb9783",
+        "scope": "All3 official full face images. Actual fourth draw incl before-source and replacement negatives; native spell-only target protection. Mandatory3draw2discard actual simultaneous refs, per actual-discard cost receipts and twin both costs, Carol/Amodegoras replacements. Own-end hand8 rechecks603.4, shared Water FD optional mixed hand/grave bottom order, exact5 private native search shuffle and empty/short/lockedgrave. Per-face Water/current handcost free execution seed/spell/creature and prohibitions. Native Release, AES/encrypted privacy and physical count; no full suite or unchanged long-group rerun."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11724,
+        "addedNames": 248,
+        "remaining": 125,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2662,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 369,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2661,
-    "nextPhase": 2662,
+    "lastVerifiedPhase": 2662,
+    "nextPhase": 2663,
     "workInProgress": null,
     "nextCandidates": [
-      "dm25ex4-PR2",
       "dmrp10-m03",
-      "dm24rp4-026"
+      "dm24rp4-026",
+      "dmex18-051"
     ],
     "steps": "Current11689,target11849 remaining160; current373 request added213. Known pending156 plus4 genuinely distinct discoveries beyond catalogue required. Verified2627 adds complete World dm23ex2-021 and Wataru dmex08-304, both original-only, all4 front/back images and World evolution type erratum316653. General47468 existing-element flip/evolution not new entry; current807 source retained. Both p actual paid extra weapon equip, battle-start source instances, existing battle continuation through new top+base, no original ID/schema changes. Exact current weapon UID/incarnation, source ignore and release lock/noBattle, independent double weapon sequence, correct tap/unit grants/other attachments and evolution placement observers, no new entry count or Tokoshie/entry cap, power7000+70000 only vs0/1 opponent colors, ordinary W2, ordered mandatory draw/ramp/grave creature return/shield, all nonbattle departures owner extra and bases, AES and encrypted service. Above prohibition blocks stacking separately from permitted flip under general partial resolution; source release lock blocks flip. All112 focused+51 related distinct, check/audit/invariants passed; old pending/full/long arrays unchanged. Previous2626 artist teacher exact275prints,2625 super-survivors,2624Todomatsu fully committed. Latest research-only Momo dm24ex2-016+dm24ex2-ChoG08 and49216: images fetched but not reviewed, still unregistered; first own attack can reuse g252AttackWatch.first, end-of-own-attack with actual broke requires once-instance paid hand creature summon preserving all alternate payment options and borrowed attack ability49216. Other joint framework candidates WonderDouble40939 or simultaneous costs41450/group discard44821. No repeated old long/full suite, push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -882400,12 +883221,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2661,
-      "baseline": "eea22bc6e6998320ed2b249b68c8449745b9b4ad",
-      "supportedNames": 11723,
-      "artifact": "tools/target10000-registration-checkpoint-2661.json",
-      "checkedAt": "2026-12-05T04:44:17.264Z",
-      "localCommit": "11ffb732447e996c9a40667d6b743f9d558c131a"
+      "phase": 2662,
+      "baseline": "aa6c2cefb11d400c5d0ca1b33bdc9db170c6b546",
+      "supportedNames": 11724,
+      "artifact": "tools/target10000-registration-checkpoint-2662.json",
+      "checkedAt": "2026-12-05T04:55:21.205Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -885524,8 +886344,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11723,
-      "remaining": 126,
+      "currentNames": 11724,
+      "remaining": 125,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -885534,19 +886354,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2661,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2661.json",
+      "lastPhase": 2662,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2662.json",
       "nextCandidates": [
-        "dm25ex4-PR2",
         "dmrp10-m03",
-        "dm24rp4-026"
+        "dm24rp4-026",
+        "dmex18-051"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "11ffb732447e996c9a40667d6b743f9d558c131a",
-      "lastVerifiedCommit": "11ffb732447e996c9a40667d6b743f9d558c131a",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11723 plus known pending 122 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11724 plus known pending 121 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -885557,25 +886377,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 247,
-      "knownPendingNames": 122,
+      "addedNames": 248,
+      "knownPendingNames": 121,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11722,
-        "addedNames": 246,
-        "remaining": 127,
+        "currentNames": 11723,
+        "addedNames": 247,
+        "remaining": 126,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2660,
-        "lastVerifiedCodeCommit": "7ab44f01c28ab56b0606dc60ef65e1379860738c",
+        "lastVerifiedPhase": 2661,
+        "lastVerifiedCodeCommit": "11ffb732447e996c9a40667d6b743f9d558c131a",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 367,
+          "addedNames": 368,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -917944,7 +918764,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2661,
+      "phase": 2662,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -918482,8 +919302,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11723,
-      "remaining": 126,
+      "currentNames": 11724,
+      "remaining": 125,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -918492,19 +919312,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2661,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2661.json",
+      "lastPhase": 2662,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2662.json",
       "nextCandidates": [
-        "dm25ex4-PR2",
         "dmrp10-m03",
-        "dm24rp4-026"
+        "dm24rp4-026",
+        "dmex18-051"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "11ffb732447e996c9a40667d6b743f9d558c131a",
-      "lastVerifiedCommit": "11ffb732447e996c9a40667d6b743f9d558c131a",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11723 plus known pending 122 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11724 plus known pending 121 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -918515,25 +919335,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 368,
-      "knownPendingNames": 122,
+      "addedNames": 369,
+      "knownPendingNames": 121,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11723,
-        "addedNames": 247,
-        "remaining": 126,
+        "currentNames": 11724,
+        "addedNames": 248,
+        "remaining": 125,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2661,
-        "lastVerifiedCodeCommit": "11ffb732447e996c9a40667d6b743f9d558c131a",
+        "lastVerifiedPhase": 2662,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 368,
+          "addedNames": 369,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -919372,17 +920192,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11723,
-      "addedNames": 247,
-      "remaining": 126,
+      "currentNames": 11724,
+      "addedNames": 248,
+      "remaining": 125,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2661,
-      "lastVerifiedCodeCommit": "11ffb732447e996c9a40667d6b743f9d558c131a",
+      "lastVerifiedPhase": 2662,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 368,
+        "addedNames": 369,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -971507,10 +972327,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2661,
+    "phase": 2662,
     "threshold": 11849,
-    "supportedNames": 11723,
-    "pendingNames": 122,
+    "supportedNames": 11724,
+    "pendingNames": 121,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -971519,7 +972339,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2661.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2662.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

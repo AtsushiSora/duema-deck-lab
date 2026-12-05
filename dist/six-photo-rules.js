@@ -18338,6 +18338,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  drawn676(s,p,n,before,turnDraw){
   if(!n)return;
+  stages2658.drawn(s,p,n,before);
   if(s.active===p)for(const source of s.players[p].battle)
    if(!source.sealed&&!source.faceDown&&effective(source,s).g2428Kiriko)
     for(let i=0;i<n;i++)queue(s,p,source,[{op:'KirikoTop2428'}]);
