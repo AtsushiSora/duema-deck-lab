@@ -191,7 +191,8 @@ export function createExtendedRules(api){
    (l.cost===undefined||faces(card(x)).some(c=>cost(c)===(l.cost==='∞'?Infinity:Number(l.cost)))));
  };
  const shieldTo=(s,p,uid,to,options)=>api.moveShield(s,p,uid,to,options)[0];
- const gsAllowed=(s,p)=>{const x=s.attack&&s.players[s.active].battle.find(x=>x.uid===s.attack.attacker);return !(x&&p!==s.active&&effective(x,s).attackNoGS);};
+ // Shield-trigger windows continue the attack after its damage frame has cleared.
+ const gsAllowed=(s,p)=>{const a=s.attack||s.attackLifecycle,x=a&&s.players[s.active].battle.find(x=>x.uid===(a.attacker??a.uid)&&(a.incarnation===undefined||(x.incarnation||0)===a.incarnation));return !(x&&p!==s.active&&effective(x,s).attackNoGS);};
  // Creature-only protection follows the battlefield ability's saved origin, not a hand G-Strike.
  const conditionalChoiceProtection1598=(s,c)=>{
   const rule=c?.g1598ChoiceProtection;if(!rule)return false;

@@ -74,7 +74,7 @@ export function createSixPhotoRules(api){
  const destroyCosts2533=createDestroyCosts2533(api);
  const graveShuffle2304=createGraveShuffleCosts2304(api);
  const shieldCosts2654=createShieldSummonCosts2654(api);
- const stages2658=createPsychicStages2658(api,{zoneMove:(...a)=>zoneMove(...a),start:(...a)=>start(...a)});
+ const stages2658=createPsychicStages2658(api,{zoneMove:(...a)=>zoneMove(...a),start:(...a)=>start(...a),grant:(...a)=>applyGrant(...a)});
  const royal2657=createRoyalAlien2657(api,{zoneMove:(...a)=>zoneMove(...a),start:(...a)=>start(...a)});
  const cardTypesMiroku2655=createCardTypes2655(api,{look:(...a)=>look(...a),start:(...a)=>start(...a),zoneMove:(...a)=>zoneMove(...a)});
  const extraCosts2532=createExtraZoneCosts2532({...api,zoneMove:(...a)=>zoneMove(...a)});
@@ -17594,7 +17594,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
  },
  entry(s,p,y,options){const c=card(y),creature=api.isCreature(s,y);
-  royal2657.entry(s,p,y,options);
+  royal2657.entry(s,p,y,options);stages2658.entry(s,p,y,options);
   if(creature&&!y.sealed&&!y.faceDown&&!options.ignoreEntry&&!options.allEntryMuted&&api.isEvolution(y)&&cost(effective(y,s,true))>=6&&battleNames676(s,y).some(n=>n.includes(exactName('モモキング')))){
    const subject={uid:y.uid,incarnation:y.incarnation||0};
    put(s,...s.players[p].hand.filter(h=>card(h).g2647KingHand&&!api.handAbilityIgnored(s,h)).map(h=>task('g34_KingDeclare2647',p,h.cardId,{uid:h.uid,serial:h.zoneSerial||0,subject})));
@@ -17949,6 +17949,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  if(c.g756TurboRush==='peek1958'&&!api.selfStopped(s,p)&&turboReady756(s,p,x))queue(s,p,x,[{op:'Peek585',who:'opponent',n:2,g1078Exact:true}]);
  if(c.g756TurboRush==='discard'&&!api.selfStopped(s,p)&&turboReady756(s,p,x))queue(s,p,x,[{op:'Discard',g756All:true}]);if(defender&&c.g691AttackCreature&&!api.selfStopped(s,p)&&(c.g714AttackMinPower===undefined||currentPower506(s,defender)>=c.g714AttackMinPower)&&(!c.g801DefenderFilter||matches(s,1-p,defender,c.g801DefenderFilter)))queue(s,p,x,c.g691AttackCreature.map(d=>d.op==='DestroyDefender1650'?{...d,defender1650:{p:1-p,uid:defender.uid,incarnation:defender.incarnation||0}}:d));if(!api.selfStopped(s,p))for(const {source,grants:g}of c.g404Inherited||[])if(g.g34Attack)queue(s,p,x,g.g34Attack.map(d=>d.op==='PhoenixCast2420'?{...d,g2420CarrierRefs:carrierRefs2420(x),lastKnownCost2420:cost(c)===Infinity?'∞':cost(c)}:d.op==='TsurugiAttack2403'?{...d,g2403Ready:battleNames676(s,x).includes(exactName('究極の虚 ジャシン＝ヴリドガルド'))&&new Set([...(c.g558Souls||[]),...Array.from(String(c.text||'').matchAll(/【([^】]+)・ソウル】/g),m=>m[1])]).size>=3}:d),source);if(!api.selfStopped(s,p))for(const {source,grants:g}of c.g406Inherited||[])if(g.g34Attack)queue(s,p,x,g.g34Attack,source);if(c.g34Role==='emrakul')queue(s,p,x,[C('emrakulSix')]);if(c.g34Role==='minogami')queue(s,p,x,[E('Offer',{defs:[E('Look',{n:3,public:true,stages:[{to:'mana',n:'all',filter:{twin:true}}],after:[C('minogamiBuff')]})]})]);if(card(x).neoEvolution)for(const y of active(s,p,'grasper'))queue(s,p,y,[select('mana',null,1,{creature:true,belowPower:api.power(x,false,s)},{deploy:true,optional:true})]);if(!api.ignored(s,x))for(const layer of api.layers(x))if(card(layer).g34SoulDiscard)queue(s,p,x,[E('Discard',{n:1,random:true})]);if(ninja(c))for(const y of active(s,p,'happou')){if(s.attack?.target==='player')queue(s,p,y,[E('Discard',{n:1,random:true})]);else(x.g34Grants??=[]).push({turn:s.turn,slayer:true,g34BattleSafe:true});}if(api.isEvolution(x)&&cost(c)>=2)for(const y of own.hand.filter(y=>card(y).g34Role==='baromreizu'))queue(s,p,y,[C('reizuCast')]);},
  attackStart(s,p,x){
+  stages2658.attack(s,p,x);
   if(s.attack?.target==='player'){
    if((s.extLimits||[]).some(r=>r.kind==='g712BlockBreak'&&r.player===p&&r.turn===s.turn))s.attack.g712PlayerTarget=true;
    if(s.players[p].battle.some(y=>y.g34Grants?.some(g=>g.g947BlockBreak&&g.turn===s.turn)))s.attack.g947PlayerTarget=true;
@@ -18950,7 +18951,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(api.isCreature(s,x)||matches(s,1-p,x,{g295Tamaseed:true}))for(const watcher of s.players[1-p].battle){
     if(watcher.sealed||watcher.faceDown||api.ignored(s,watcher))continue;
     const defs=effective(watcher,s).g2362AllySelected;
-    if(defs)queue(s,1-p,watcher,defs);
+    if(defs&&(!effective(watcher,s).g2659SelectedCreatureOnly||api.isCreature(s,x)))queue(s,1-p,watcher,defs);
     if(watcher.uid!==x.uid&&effective(watcher,s).g2636SpaceSev&&api.isCreature(s,x)&&race(c,'エイリアン')&&api.opponentSpellOrCreatureChoice2636(s,1-p,d))queue(s,1-p,watcher,[{op:'Draw',n:1,optional:true}]);
    }
    if(c.g447Selected)queue(s,1-p,x,c.g447Selected);

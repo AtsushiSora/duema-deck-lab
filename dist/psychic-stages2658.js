@@ -12,9 +12,20 @@ export function createPsychicStages2658(api,h){
  const use=(s,p)=>(s.g2658FinalDoron??=[false,false])[p]=true;
  function endCondition(s,p,kind){
   return kind==='shieldAdds'?s.g2658ShieldAdds?.turn===s.turn&&s.g2658ShieldAdds.counts[p]>=2:
-   kind==='shieldGroups'?s.players[p].shields.length>=7:false;
+   kind==='shieldGroups'?s.players[p].shields.length>=7:
+   kind==='creatures3'?creatures(s,p).filter(x=>!x.sealed&&!x.faceDown).length>=3:false;
  }
+ const queueAwaken=(s,p,x,condition)=>api.enqueue(s,p,{uid:x.uid,source:x.cardId,effect:'extended',task:task(condition?'g34_StageAwaken2658':'g34_Awaken1095',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,...(condition?{condition}:{g1102DirectAwaken:true})})});
  return {
+  entry(s,p,y,options){
+   if(options.ignoreEntry||y.sealed||y.faceDown||!api.isCreature(s,y))return;
+   if(!endCondition(s,p,'creatures3'))return;
+   for(const x of creatures(s,p))if(x.uid!==y.uid&&!x.sealed&&!x.faceDown&&effective(x,s).g2659EntryAwaken)queueAwaken(s,p,x,'creatures3');
+  },
+  attack(s,p,y){
+   const prev=s.g23Attacks?.[p],n=prev?.turn===s.turn?prev.count+1:1;
+   if(n===3)for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2659ThirdAttackAwaken)queueAwaken(s,p,x);
+  },
   shieldAdded(s,p,n,cards){
    if(s.g2658ShieldAdds?.turn!==s.turn)s.g2658ShieldAdds={turn:s.turn,counts:[0,0]};
    s.g2658ShieldAdds.counts[p]+=cards.length?new Set(cards.flatMap(api.shieldCards).map(x=>x.uid)).size:n;
@@ -29,6 +40,7 @@ export function createPsychicStages2658(api,h){
    }
    if(t.op==='g34_FinalDoron2658'){
     if(already(s,t.p))return true;
+    if(t.kind==='fire'){choice(s,t,'ファイナル・ドロン：自分のクリーチャーをすべてアンタップし、このターン、スピードアタッカーを与えますか？',[opt('使う',true,40),opt('使わない',null,0)]);return true;}
     choice(s,t,'ファイナル・ドロン：3枚まで引き、手札を3枚までシールド化しますか？',[
      ...[0,1,2,3].map(n=>opt(n?n+'枚引いてシールド化へ':'引かずにシールド化へ',n,s.players[t.p].deck.length>n?n*5:-1000)),opt('使わない',null,0)
     ]);return true;
@@ -41,6 +53,7 @@ export function createPsychicStages2658(api,h){
   },
   chosen(s,t,v){
    if(t.op==='g34_FinalDoron2658'){
+    if(t.kind==='fire'){if(v===true&&!already(s,t.p)){use(s,t.p);const xs=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown);for(const x of xs)api.untap(s,t.p,x);for(const x of xs)h.grant(s,{...t,grant:{speedAttacker:true}},x);}return true;}
     if(v!==null&&!already(s,t.p)&&Number.isInteger(v)&&v>=0&&v<=3){
      if(v)use(s,t.p);
      h.start(s,t,[...(v?[{op:'Draw',n:v}]:[]),{op:'LightDoronShields2658',selected:[]}]);

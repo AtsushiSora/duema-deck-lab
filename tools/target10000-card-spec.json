@@ -204630,5 +204630,191 @@
         "g2658EndAwaken": "shieldGroups"
       }
     }
+  },
+  "dm25ex4-PR4": {
+    "phase": 2659,
+    "faces": [
+      {
+        "name": "勝首領龍 カツドン",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "このクリーチャーが攻撃する時、相手の、パワー5000以下のクリーチャーまたは「ブロッカー」を持つクリーチャーを１体選び、破壊する。\n覚醒：自分の他のクリーチャーが出た時、自分のクリーチャーが３体以上あれば、このクリーチャーをコストが次に大きいほうに裏返す。",
+        "race": "アウトレイジMAX",
+        "powerText": "4000",
+        "missingFields": []
+      },
+      {
+        "name": "勝首領将軍 カツキング",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "W・ブレイカー\n相手が自分のクリーチャーを選んだ時、相手は自身のクリーチャーを１体選び、破壊する。\n覚醒：自分のクリーチャーが攻撃する時、それがこのターン３度目の攻撃なら、このクリーチャーをコストが大きいほうに裏返す。\n解除（このクリーチャーが離れる時、かわりにコストが小さいほうに裏返す）",
+        "race": "アウトレイジMAX",
+        "powerText": "7000",
+        "missingFields": []
+      },
+      {
+        "name": "最終勝首領 カツマスター",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 15,
+        "costText": "15",
+        "abilityText": "W・ブレイカー\nファイナル・ドロン：このクリーチャーが覚醒した時、このゲーム中に自分が「ファイナル・ドロン」をまだ使っていなければ、自分のクリーチャーをすべてアンタップしてもよい。そうしたら、このターン、それらに「スピードアタッカー」を与える。\n相手が自分のクリーチャーを選んだ時、相手は自身のクリーチャーを１体選び、破壊する。\nこのクリーチャーの攻撃中、相手は「G・ストライク」を使えない。\n解除（このクリーチャーが離れる時、かわりにコストが次に小さいほうに裏返す）",
+        "race": "アウトレイジMAX",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g34Attack": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "any": [
+              {
+                "maxPower": 5000
+              },
+              {
+                "blocker": true
+              }
+            ]
+          }
+        }
+      ],
+      "g2659EntryAwaken": true,
+      "psychic": true,
+      "manaValue": 0,
+      "g2658Faces": [
+        {
+          "name": "勝首領龍 カツドン",
+          "type": "creature",
+          "cost": 4,
+          "power": 4000,
+          "civilizations": [
+            "火"
+          ],
+          "civ": "火",
+          "race": "アウトレイジMAX",
+          "text": "このクリーチャーが攻撃する時、相手の、パワー5000以下のクリーチャーまたは「ブロッカー」を持つクリーチャーを１体選び、破壊する。\n覚醒：自分の他のクリーチャーが出た時、自分のクリーチャーが３体以上あれば、このクリーチャーをコストが次に大きいほうに裏返す。",
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-PR4a.jpg",
+          "psychic": true,
+          "manaValue": 0,
+          "g34Attack": [
+            {
+              "op": "Target",
+              "to": "grave",
+              "filter": {
+                "any": [
+                  {
+                    "maxPower": 5000
+                  },
+                  {
+                    "blocker": true
+                  }
+                ]
+              }
+            }
+          ],
+          "g2659EntryAwaken": true
+        },
+        {
+          "name": "勝首領将軍 カツキング",
+          "type": "creature",
+          "cost": 6,
+          "power": 7000,
+          "civilizations": [
+            "火"
+          ],
+          "civ": "火",
+          "race": "アウトレイジMAX",
+          "text": "W・ブレイカー\n相手が自分のクリーチャーを選んだ時、相手は自身のクリーチャーを１体選び、破壊する。\n覚醒：自分のクリーチャーが攻撃する時、それがこのターン３度目の攻撃なら、このクリーチャーをコストが大きいほうに裏返す。\n解除（このクリーチャーが離れる時、かわりにコストが小さいほうに裏返す）",
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-PR4b.jpg",
+          "psychic": true,
+          "manaValue": 0,
+          "breaker": 2,
+          "g1085Release": true,
+          "g2362AllySelected": [
+            {
+              "op": "OpponentSelect",
+              "n": 1,
+              "to": "grave"
+            }
+          ],
+          "g2659SelectedCreatureOnly": true,
+          "g2659ThirdAttackAwaken": true
+        },
+        {
+          "name": "最終勝首領 カツマスター",
+          "type": "creature",
+          "cost": 15,
+          "power": 11000,
+          "civilizations": [
+            "火"
+          ],
+          "civ": "火",
+          "race": "アウトレイジMAX",
+          "text": "W・ブレイカー\nファイナル・ドロン：このクリーチャーが覚醒した時、このゲーム中に自分が「ファイナル・ドロン」をまだ使っていなければ、自分のクリーチャーをすべてアンタップしてもよい。そうしたら、このターン、それらに「スピードアタッカー」を与える。\n相手が自分のクリーチャーを選んだ時、相手は自身のクリーチャーを１体選び、破壊する。\nこのクリーチャーの攻撃中、相手は「G・ストライク」を使えない。\n解除（このクリーチャーが離れる時、かわりにコストが次に小さいほうに裏返す）",
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-PR4c.jpg",
+          "psychic": true,
+          "manaValue": 0,
+          "breaker": 2,
+          "g1085Release": true,
+          "g2362AllySelected": [
+            {
+              "op": "OpponentSelect",
+              "n": 1,
+              "to": "grave"
+            }
+          ],
+          "g2659SelectedCreatureOnly": true,
+          "attackNoGS": true,
+          "g1730WhenAwaken": [
+            {
+              "op": "FinalDoron2658",
+              "kind": "fire"
+            }
+          ]
+        }
+      ],
+      "g1085Back": {
+        "name": "勝首領将軍 カツキング",
+        "type": "creature",
+        "cost": 6,
+        "power": 7000,
+        "civilizations": [
+          "火"
+        ],
+        "civ": "火",
+        "race": "アウトレイジMAX",
+        "text": "W・ブレイカー\n相手が自分のクリーチャーを選んだ時、相手は自身のクリーチャーを１体選び、破壊する。\n覚醒：自分のクリーチャーが攻撃する時、それがこのターン３度目の攻撃なら、このクリーチャーをコストが大きいほうに裏返す。\n解除（このクリーチャーが離れる時、かわりにコストが小さいほうに裏返す）",
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-PR4b.jpg",
+        "psychic": true,
+        "manaValue": 0,
+        "breaker": 2,
+        "g1085Release": true,
+        "g2362AllySelected": [
+          {
+            "op": "OpponentSelect",
+            "n": 1,
+            "to": "grave"
+          }
+        ],
+        "g2659SelectedCreatureOnly": true,
+        "g2659ThirdAttackAwaken": true
+      }
+    }
   }
 }
