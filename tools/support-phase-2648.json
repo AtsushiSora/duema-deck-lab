@@ -1,0 +1,152 @@
+{
+  "phase": 2648,
+  "baseline": "70bc158e84f53e906a9145521af70c784037fea0",
+  "checkedAt": "2026-12-05T00:43:45.163Z",
+  "baseCount": 11709,
+  "target": 11849,
+  "description": "Complete Zato Shinobi draw, end-step storage and same-end eight-card D-switch battlefield/shield owner shuffle.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/47063/",
+    "https://dm.takaratomy.co.jp/rule/qa/38677/",
+    "https://dm.takaratomy.co.jp/rule/qa/38676/",
+    "https://dm.takaratomy.co.jp/rule/qa/38638/"
+  ],
+  "cards": [
+    {
+      "id": "dmex12-003",
+      "name": "Dの隠家 ザトー・オブ・ウラギリガクレ",
+      "canonicalId": "dmex12-003",
+      "printId": "dmex12-003",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex12-003",
+      "faces": [
+        {
+          "name": "Dの隠家 ザトー・オブ・ウラギリガクレ",
+          "typeText": "D2フィールド",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "自分のシノビがバトルゾーンに出た時、カードを１枚引く。\n各ターンの終わりに、自分のシノビをバトルゾーンまたは手札から１体選び、このD２フィールドの下に重ねてもよい。\n（他のD２フィールドがバトルゾーンに出た時、このD２フィールドを自分の墓地に置く）\n**Dスイッチ：相手のターンの終わりに、このD２フィールドの下にシノビが８枚以上あれば、このD２フィールドをゲーム中で一度上下逆さまにしてもよい。そうしたら、各プレイヤーは、バトルゾーンとシールドゾーンにある自身のカードをすべて、山札に加えてシャッフルする。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "field",
+        "d2Field": true,
+        "g2648Zato": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex12-003.jpg",
+      "imageSha256": "32570a1fb1f293ce8b16fbd7e717f3c8dc351745038ec96bc9966ff7034b9aa7",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex12-003-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "43b53284f7dc2981608c75ec586f11fcce9e6ca2dd0fbdcd52420108445743be",
+        "allSearchIds": [
+          "dmex12-003"
+        ],
+        "allExactPrints": [
+          "dmex12-003"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-05T00:43:45.163Z",
+        "sha256": "02afe6486448c8b9c55426685d56d1ebd295b341aa41df63c0aab5eed518a0d7",
+        "facesMatched": true,
+        "imageSha256": "32570a1fb1f293ce8b16fbd7e717f3c8dc351745038ec96bc9966ff7034b9aa7"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47063/",
+      "sha256": "204b9698cc0ec45a1e89e4d3549a966838e4613034fd4e808eddd9af6a766a34",
+      "checkedAt": "2026-12-05T00:43:45.163Z",
+      "reproduced": true,
+      "tests": "tests/standard2648-effects.test.mjs",
+      "ruling": "よくある質問 Q《本能寺カレン＆カオスマントラ ー裏切のヒロインー》の「出た時」の能力でシノビを数える際、進化クリーチャーの進化元や《Dの隠家 ザトー・オブ・ウラギリガクレ》の下に置いたクリーチャーなど、バトルゾーンのカードの下に置かれたシノビ・クリーチャーも数えられますか？ Aいいえ、カードの下に置かれたシノビのカードは数えません。 この能力は、自分が手札から表向きにしたシノビ・カードと、バトルゾーンにある自分のシノビのエレメントの数だけパワーを-1000します。 （総合ルール 200.3） ",
+      "scope": "Literal actual Karen with seven buried Shinobi and only actual Karen as own visible Shinobi, no hand reveal."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/38677/",
+      "sha256": "459660de9925426d187635cede60752fa6df6eaa9ffd45d5c988cd0035a1f34b",
+      "checkedAt": "2026-12-05T00:43:45.163Z",
+      "reproduced": true,
+      "tests": "tests/standard2648-effects.test.mjs",
+      "ruling": "よくある質問 Q相手のターンの終わりに、自分は「ニンジャ・ストライク」で出したクリーチャーを《Dの隠家 ザトー・オブ・ウラギリガクレ》の下に置きました。 それにより下にあるシノビがちょうど８枚になった場合、そのターンに「Ｄスイッチ」を使うことはできますか？ Aはい、使うことができます。 ",
+      "scope": "Literal actual Hayabusamaru NinjaStrike entry, store as eighth at same opponent end then use switch; also ordinary hand eighth."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/38676/",
+      "sha256": "3e3475230a8361083a0688f0664074473707c7748f0a1751b4b86ec6f1ac7f68",
+      "checkedAt": "2026-12-05T00:43:45.163Z",
+      "reproduced": true,
+      "tests": "tests/standard2648-effects.test.mjs",
+      "ruling": "よくある質問 Q相手のターンの終わりに、自分のシノビを手札から《Dの隠家 ザトー・オブ・ウラギリガクレ》の下に置きました。 この時、シノビがバトルゾーンに出たとして、カードを1枚引くことはできますか？ Aいいえ、カードの下に重ねたカードはバトルゾーンに出たことになりませんので、カードを引くことができません。 ",
+      "scope": "Hand storage on both native end steps; no extra entry draw or summon, physical inventories retained."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/38638/",
+      "sha256": "c35c3a217de9b8aa89bee8abcd9f8a4ad6616a91b383bacb60536acabbfdf430",
+      "checkedAt": "2026-12-05T00:43:45.163Z",
+      "reproduced": true,
+      "tests": "tests/standard2648-effects.test.mjs",
+      "ruling": "よくある質問 Q「ニンジャ・ストライク」で出したシノビはターンの終了時、持ち主の山札の一番下に置かれますが、その際《Dの隠家 ザトー・オブ・ウラギリガクレ》の下に置くことはできますか？ Aはい、下に置くことができます。 ターンの終わりに、山札の一番下に置くか、このＤ２フィールドの下に置くかを持ち主が選ぶことができます。 ",
+      "scope": "Literal actual native NinjaStrike with choose store first / delayed return first; neither a new entry nor false evolution or creature departure."
+    }
+  ],
+  "held": [
+    {
+      "id": "dm26ex2-016",
+      "reason": "Delayed shield discount and S-MAX ordering49608 need distinct multi-zone payment support."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm26ex2-016",
+      "dm24rp4-S06",
+      "dmx15-s04"
+    ],
+    "rulingScope": "Full sole D2 field print image/name/metadata, mandatory own Shinobi entry draw. Both-end optional one own Shinobi creature from hand or battle under actual same field, no false entry/leave/evolution trigger and physical original ownership retained. Opponent-end dynamic8+ undercards Dswitch once per field, newly eighth stored at that end valid38677, NS end ordering38638 and no hand-under draw38676, literal Karen47063 ignores buried Shinobi. Native AllDelete limited only battlefield+shields, all owner cards and original physical stacks/extra returns/seals, all planned replacements and shuffle order, hands/graves/mana unaffected, no format change.",
+    "focusedRun": "focused-2648-evidence",
+    "additionalRuns": [
+      "focused-2648-seals-verified",
+      "research-2648-rulings"
+    ],
+    "focusedCoverageEvidence": "tmp/duema-target-10000/coverage2648.json",
+    "relatedCoverageEvidence": "tmp/duema-target-10000/related2648.json",
+    "resolvedAttempts": "Fixtures corrected an end-storage decision absent when only nonShinobi cards exist, original psychic ID dm36-001 is actually Almeric not psychic (use dm36-s07), and shuffle is measured by retained original-deck UID order rather than nonexistent shuffle log. Sealed body expectation corrected per official CR116.2/116.3: original body is ignored and stays, only seal moves and unseals it; no engine bug was present. Old60 passing cases plus2 corrected sealed-rule cases cover all62 unique cases. New field-offer marker is cleared with existing Dswitch state on real new visits.",
+    "sealRules": {
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+      "sha256": "5e48112937d947d3302603361920c18969c4a276b6d9701a0c41d294804d79b3",
+      "sections": [
+        "116.2a sealed body treated absent",
+        "116.3a seal is a battle card",
+        "117.1 psychic destination replacement"
+      ],
+      "reproduced": true,
+      "tests": "tests/standard2648-effects.test.mjs"
+    }
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-05T00:43:45.163Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmex12-003": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

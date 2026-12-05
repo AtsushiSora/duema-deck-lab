@@ -249,6 +249,9 @@ export function createSixPhotoRules(api){
  function namedLock1643(s,p,names){return (s.extLimits||[]).some(l=>l.kind==='g1643NamedCreatureLock'&&l.player===p&&l.names.some(n=>names.includes(n))&&!api.spellIgnored(s,{type:'spell',spellSource:l.spellSource,cost:l.spellCost}));}
  function nextOpponentStay1643(s,p){return (s.extLimits||[]).some(l=>l.kind==='g1643NextOpponentStay'&&l.player===p&&s.active===l.who&&s.players[l.who].turns>l.afterTurns&&!api.spellIgnored(s,{type:'spell',spellSource:l.spellSource,cost:l.spellCost}));}
  function sourceHost474(s,t){if(!t)return null;for(const p of[0,1]){const x=s.players[p].battle.find(y=>api.allLayers(y).some(z=>z.uid===t.uid&&(z.incarnation||0)===(t.incarnation||0)));if(x)return{p,x};}return null;}
+ function zatoSource2648(s,t){return s.players[t.p].battle.find(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0)&&!y.sealed&&!y.faceDown&&card(y).g2648Zato);}
+ function zatoCount2648(s,x){return api.allLayers(x).slice(1).filter(y=>race(card(y.cardId),'シノビ')).length;}
+ function zatoRows2648(s,t){return ['hand','battle'].flatMap(origin=>(origin==='battle'||api.canMoveZone(s,t.p,origin)?s.players[t.p][origin]:[]).filter(y=>y.uid!==t.uid&&!y.faceDown&&!y.sealed&&(origin==='battle'?api.isCreature(s,y)&&race(effective(y,s),'シノビ'):card(y).type==='creature'&&race(api.zoneCard(s,t.p,y,origin),'シノビ'))).map(y=>({y,origin})));}
  function godSource2287(s,t){
   const frame=t.g2287GodSource;
   if(!frame)return sourceHost474(s,t)?.x||null;
@@ -553,6 +556,8 @@ export function createSixPhotoRules(api){
    race(effective(y,s,true),t.race));
  }
  function elementEntry2574(s,p,y,options={}){const eventType=card(y).type;
+  if(!options.ignoreEntry&&!options.allEntryMuted&&!y.sealed&&!y.faceDown&&race(effective(y,s,true),'シノビ'))for(const field of s.players[p].battle)
+   if(!field.sealed&&!field.faceDown&&card(field).g2648Zato&&effective(field,s).g2648Zato)queue(s,p,field,[{op:'Draw',n:1}]);
   // Entry history is independent of triggered-ability suppression or the entrant remaining in play.
   if(['creature','seed','gear','weapon','field','duelist','artifact','aura'].includes(eventType)&&!y.faceDown){
    const own=s.players[p];if(own.g2574ElementEntries?.turn!==s.turn)own.g2574ElementEntries={turn:s.turn,n:0};
@@ -3381,6 +3386,17 @@ export function createSixPhotoRules(api){
   if(host?.p===t.p&&target?.p===1-t.p&&host.x!==target.x&&!host.x.sealed&&!target.x.sealed&&api.isCreature(s,host.x)&&api.isCreature(s,target.x))
    api.battle(s,t.p,host.x,1-t.p,target.x);
   break;
+ }
+ case'g34_ZatoStore2648':{
+  const host=zatoSource2648(s,t),rows=host&&!effective(host,s).g2275NoAbove?zatoRows2648(s,t):[];
+  if(rows.length)choice(s,t,'このD2フィールドの下に重ねるシノビを1体まで選ぶ',[...rows.map(({y,origin})=>opt((origin==='hand'?'手札：':'場：')+card(y).name,{origin,uid:y.uid,serial:y.zoneSerial||0,incarnation:y.incarnation||0},origin==='battle'?20:10,y.cardId)),skip()]);break;
+ }
+ case'g34_ZatoSwitch2648':{
+  const host=zatoSource2648(s,t);
+  if(host&&s.active!==t.p&&!host.g1175DSwitched&&host.g2648Offered!==s.turn&&zatoCount2648(s,host)>=8&&!d2Locked1188(s,t.p)){
+   host.g2648Offered=s.turn;
+   choice(s,t,'Dスイッチ：場とシールドのカードをすべて持ち主の山札に戻してシャッフルする？',[opt('Dスイッチを使う',true,25),skip()]);
+  }break;
  }
  case'g34_GoldenFinal2454':{
   if(s.finalHistory?.[t.p]||s.finalUsed?.[t.p])break;
@@ -13230,6 +13246,25 @@ export function createSixPhotoRules(api){
   if(v===true&&y&&manaCondition267(s,t.p,{color:'水',n:1})&&api.canCast(s,t.p,card(y),'hand')&&api.canExecuteUnpaid(s,t.p,card(y)))cast(s,t.p,y.uid,true,null,0,null,'hand','楽楽楽');
   break;
  }
+ case'g34_ZatoStore2648':{
+  const host=zatoSource2648(s,t),row=v&&zatoRows2648(s,t).find(({y,origin})=>origin===v.origin&&y.uid===v.uid&&(y.zoneSerial||0)===v.serial&&(y.incarnation||0)===v.incarnation);
+  if(!host||effective(host,s).g2275NoAbove||!row)break;
+  const {y,origin}=row,parts=origin==='battle'?api.allLayers(y):[y];
+  remove(own[origin],y.uid);
+  // Becoming cards beneath a field is neither an entry nor evolution. Old creature delays cease to follow this unit.
+  for(const part of parts){clear(part,'under');if(origin==='battle')part.incarnation=(part.incarnation||0)+1;delete part.under;delete part.godLinks;delete part.psychicLinks;}
+  (host.under??=[]).push(...parts);
+  api.log(s,t.p,'under',card(y.cardId).name+'を'+card(t.source).name+'の下に重ねた',{cardId:y.cardId});
+  if(s.active!==t.p&&s.endStep&&zatoCount2648(s,host)>=8)send(s,t.p,host,'ZatoSwitch2648');
+  break;
+ }
+ case'g34_ZatoSwitch2648':{
+  const host=zatoSource2648(s,t);
+  if(v===true&&host&&s.active!==t.p&&!host.g1175DSwitched&&zatoCount2648(s,host)>=8&&!d2Locked1188(s,t.p)){
+   host.g1175DSwitched=true;api.log(s,t.p,'dSwitch',card(t.source).name+'のDスイッチを使う',{cardId:t.source});
+   api.allDelete1347(s,t.p,t.source,{},null,true);
+  }break;
+ }
  case'g34_FinaleCast2274':{
   const y=v!==null&&s.players[t.owner].grave.find(y=>y.uid===t.target&&(y.zoneSerial||0)===t.serial),c=y&&faces(card(y))[v];
   if(!c||c.type!=='spell'||!api.canMoveZone(s,t.owner,'grave')||!api.canCast(s,t.p,c,'grave',t.owner)||!api.canExecuteUnpaid(s,t.p,c))break;
@@ -18801,6 +18836,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(s.active===p&&!x.sealed&&card(x).g767GraveRaid&&api.isCreature(s,x)&&effective(x,s).g767GraveRaid&&
    s.g767GraveEntries?.turn===s.turn&&s.g767GraveEntries.counts[1-p]>=2)
    add(x,[E('Raid767',{race:'アビス',max:5})]);
+  if(!x.sealed&&!x.faceDown&&effective(x,s).g2648Zato){add(x,[E('ZatoStore2648')]);if(p!==s.active&&!x.g1175DSwitched&&zatoCount2648(s,x)>=8)add(x,[E('ZatoSwitch2648')]);}
   const drawLimit=card(x).g698EndDrawDiscard&&!x.sealed&&effective(x,s).g698EndDrawDiscard;if(drawLimit&&(s.players[1-p].drawsThisTurn||0)>=drawLimit)add(x,[E('EndDrawDiscard698')]);if(p!==s.active&&!x.sealed&&effective(x,s).g565OpponentEnd)add(x,effective(x,s).g565OpponentEnd);if(s.active===p){for(const defs of effective(x,s).g1976OwnEndAbilities||[])add(x,defs);if(effective(x,s).g2251Vaiker)add(x,[{op:'IfOwn',filter:{g370BattleCount:{min:3,filter:{creature:true,g1428Gr:true}}},defs:[{op:'Offer',title:'手札をすべて捨てて3枚引く？',defs:[{op:'Discard',owner:'self',g756All:true},{op:'Draw',n:3}]}]}]);if(effective(x,s).g2365Beginning&&beginReady2365(s,p,x))add(x,[E('BeginRelease2365')]);if(effective(x,s).g174End)add(x,effective(x,s).g174End);for(const part of x.godLinks||[]){const def=card({...part,godLinks:[]});if(def.g174End)add(part,def.g174End,def.id);}if(x.tapped&&api.isCreature(s,x)&&effective(x,s).g405Kourin)add(x,[E('Kourin405',{rule:effective(x,s).g405Kourin})]);for(const {source,grants:g}of effective(x,s).g404Inherited||[]){if(g.g174End)add(x,g.g174End,source);if(g.g166EndUntap)add(x,[E('Untap',{g404Carrier:true})],source);}for(const {source,grants:g}of effective(x,s).g406Inherited||[])if(g.g174End)add(x,g.g174End,source);if(r==='musasabi')add(x,[E('Untap')]);if(r==='fourJustice')add(x,[E('Untap'),E('Draw',{n:1,optional:true})]);if(r==='superRoma')add(x,[select('mana','hand',1)]);if(r==='nameko'&&s.players[p].mana.length>=8)add(x,[select('mana','hand',1,{}, {optional:true})]);}}if(p!==s.active){for(const x of s.players[p].hand.filter(x=>card(x).g34Role==='happou'))add(x,[C('happouSummon')]);for(const x of s.players[p].shields.flatMap(api.shieldCards).filter(x=>x.faceUp&&card(x).g34Role==='mantraCastle'))add(x,[E('Draw',{n:1,optional:true})]);}}return out;},
  // These effects wait through all end-of-attack work, including Kirifuda Dash (QA49406).
  advanceAfterAttack1197(s){
