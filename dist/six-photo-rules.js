@@ -10729,6 +10729,28 @@ export function createSixPhotoRules(api){
  case'g34_TzaraMana2644':
   if(s.players[1-t.p].mana.length>own.mana.length)start(s,t,[{op:'Ramp',n:1,faceDown:true}]);
   break;
+ case'g34_DazLook2645':{
+  const ids=look(s,{...t,n:3});
+  put(s,{...t,op:'g34_DazSummon2645',ids,g2645LookRefs:ids.map(uid=>{const x=own.deck.find(x=>x.uid===uid);return {uid,serial:x.zoneSerial||0};})});
+  break;
+ }
+ case'g34_DazSummon2645':{
+  const rows=own.deck.filter(x=>t.g2645LookRefs.some(r=>r.uid===x.uid&&r.serial===(x.zoneSerial||0))&&matches(s,t.p,x,{creature:true,race:'ゼニス',max:18})&&canPut(s,t.p,x,'deck',true)&&api.canExecuteUnpaid(s,t.p,card(x)));
+  if(rows.length)choice(s,t,'見た3枚からコスト18以下のゼニスを召喚する？',[
+   ...rows.map(x=>opt(card(x).name,{uid:x.uid,serial:x.zoneSerial||0},20+cost(card(x)),x.cardId)),skip()
+  ]);
+  else put(s,{...t,op:'g34_Order',rest:'bottom',after:[{op:'DazBattle2645'}]});
+  break;
+ }
+ case'g34_DazBattle2645':{
+  // The fighter may be an existing Zenith, independently of the optional summon.
+  const rows=fightRows240(s,t.p,t.p,{creature:true,race:'ゼニス'});
+  if(rows.length)choice(s,t,'バトルする自分のゼニス・クリーチャーを選ぶ',rows.map(o=>{
+   const x=own.battle.find(x=>x.uid===o.value);return {...o,value:{uid:x.uid,incarnation:x.incarnation||0}};
+  }));
+  else if(t.summoned)put(s,{...t,op:'g34_ExactMove',owner:t.p,to:'grave',g403Refs:[t.summoned],followEvolution:true});
+  break;
+ }
  case'g34_DrawAfterGear816':
   if(own.grave.some(y=>y.uid===t.target))start(s,t,[{op:'DrawUpTo',n:2}]);
   break;
@@ -15031,6 +15053,18 @@ export function createSixPhotoRules(api){
  case'g34_GuardOrder834':
  case'g34_Order':put(s,{...t,ids:t.ids.filter(uid=>uid!==v),ordered:[...(t.ordered||[]),v]});break;
  case'g34_Ramp':ramp(s,t,v);break;
+ case'g34_DazSummon2645':{
+  const x=v&&own.deck.find(x=>t.ids.includes(x.uid)&&x.uid===v.uid&&(x.zoneSerial||0)===v.serial);
+  const ids=t.ids.filter(uid=>own.deck.some(y=>y.uid===uid&&t.g2645LookRefs.some(r=>r.uid===uid&&r.serial===(y.zoneSerial||0))));
+  for(const uid of t.ids)if(!ids.includes(uid))release(s,t.p,uid);
+  const after=[{op:'DazBattle2645',...(x?{summoned:{uid:x.uid,incarnation:(x.incarnation||0)+1}}:{})}];
+  if(x){release(s,t.p,x.uid);put(s,{...t,op:'g34_Put',origin:'deck',target:x.uid,execution:true},{...t,op:'g34_Order',ids,rest:'bottom',after});}
+  else put(s,{...t,op:'g34_Order',ids,rest:'bottom',after});
+  break;
+ }
+ case'g34_DazBattle2645':
+  if(v)put(s,{...t,op:'g34_FightEnemy240',fighter:v},...(t.summoned?[{...t,op:'g34_ExactMove',owner:t.p,to:'grave',g403Refs:[t.summoned],followEvolution:true}]:[]));
+  break;
  case'g34_Pradox1089':put(s,{...t,op:'g34_Select',origin:'deck',g530Ids:t.ids,deploy:true,n:1,optional:true,
   filter:{creature:true,color:v,max:10},after:[{op:'PradoxRest1089',ids:t.ids,color:v}],
   title:'選んだ文明のコスト10以下のクリーチャーを1体まで出す'});break;
