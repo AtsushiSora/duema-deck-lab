@@ -397202,18 +397202,90 @@
       "g2649ShieldFlip": true,
       "supportBatch": "phase-2649",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp21-2B",
+      "name": "邪王来混沌三眼鬼",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7000,
+      "race": "デモニオ/鬼レクスターズ",
+      "text": "スター進化：レクスターズまたは火のクリーチャー１体の上に置く。\nW・ブレイカー\nバトル中、このクリーチャーのパワーを+4000する。\nクリーチャーは、可能なら攻撃する。\nクリーチャーが攻撃する時、それがこのターン最初の攻撃なら、自分の山札の下から２枚を表向きにする。その中から、コスト５以下の進化クリーチャーを最大１体とコスト５以下のタマシードを最大１枚出す。その後、残りを墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp21-2B",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "火"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "breaker": 2,
+      "g38BattleBonus": 4000,
+      "g224ForceAttack": {
+        "owner": "both"
+      },
+      "g252AttackWatch": {
+        "who": "both",
+        "g2109FirstOverall": true,
+        "defs": [
+          {
+            "op": "LookDeploy530",
+            "n": 2,
+            "fromBottom": true,
+            "public": true,
+            "g1660PublicReveal": true,
+            "g1826PublicReveal": true,
+            "limit": 2,
+            "filter": {
+              "max": 5,
+              "any": [
+                {
+                  "creature": true,
+                  "evolution": true
+                },
+                {
+                  "g295Tamaseed": true
+                }
+              ]
+            },
+            "g1316DeployPair": [
+              {
+                "creature": true,
+                "evolution": true
+              },
+              {
+                "g295Tamaseed": true
+              }
+            ],
+            "g1991FutureEvolution": true,
+            "rest": "grave"
+          }
+        ]
+      },
+      "supportBatch": "phase-2650",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2649,
-    "checkedAt": "2026-12-05T00:57:20.568Z",
-    "baseCount": 11710,
+    "phase": 2650,
+    "checkedAt": "2026-12-05T01:20:27.996Z",
+    "baseCount": 11711,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11711,
+    "totalCount": 11712,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/36950/"
+      "https://dm.takaratomy.co.jp/rule/qa/41748/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -439983,6 +440055,21 @@
           "https://dm.takaratomy.co.jp/rule/qa/38677/",
           "https://dm.takaratomy.co.jp/rule/qa/38676/",
           "https://dm.takaratomy.co.jp/rule/qa/38638/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2649,
+        "checkedAt": "2026-12-05T00:57:20.568Z",
+        "baseCount": 11710,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11711,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/36950/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
