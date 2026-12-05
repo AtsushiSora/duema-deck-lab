@@ -3364,7 +3364,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_NullifyOraSpell2434':api.blankOraSpell2434(s,t.caster,t.frameUid);break;
  case'g34_GoldenFinal2454':{
-  if(s.finalUsed?.[t.p])break;
+  if(s.finalHistory?.[t.p]||s.finalUsed?.[t.p])break;
   (s.finalUsed??=[false,false])[t.p]=true;(s.finalHistory??=[false,false])[t.p]=true;
   for(const x of creatures(s,1-t.p))if(!x.sealed&&!x.faceDown&&currentPower506(s,x)<=1000000)
    (s.extLimits??=[]).push({kind:'g567PlayerStop',player:1-t.p,controller:t.p,ref:{uid:x.uid,incarnation:x.incarnation||0},g2454GoldenTurn:s.turn+1});
@@ -10751,6 +10751,31 @@ export function createSixPhotoRules(api){
   else if(t.summoned)put(s,{...t,op:'g34_ExactMove',owner:t.p,to:'grave',g403Refs:[t.summoned],followEvolution:true});
   break;
  }
+ case'g34_ForeverFinal2646':
+  if(!s.finalHistory?.[t.p]&&!s.finalUsed?.[t.p]){
+   (s.finalUsed??=[false,false])[t.p]=true;(s.finalHistory??=[false,false])[t.p]=true;
+   put(s,{...t,op:'g34_ForeverMana2646',selected:[]});
+  }
+  break;
+ case'g34_ForeverMana2646':{
+  const selected=t.selected||[],rows=api.canHandMana(s,t.p)?own.hand.filter(x=>race(api.zoneCard(s,t.p,x,'hand'),'ハムカツ団')&&!selected.some(r=>r.uid===x.uid)):[];
+  if(t.done||!rows.length){
+   let amount=0;
+   for(const r of selected){
+    const x=own.hand.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial);
+    if(!x)continue;
+    zoneMove(s,t.p,'hand',x.uid,'mana',{...t,g182HandMana:true});
+    if(own.mana.some(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial+1))amount++;
+   }
+   const host=sourceHost474(s,t);
+   if(amount&&host)(s.extLimits??=[]).push({kind:'g412ExtraBreak',player:t.p,ref:{uid:t.uid,incarnation:t.incarnation||0},source:t.source,amount,g969FollowControl:true});
+   break;
+  }
+  choice(s,t,'マナに置く手札のハムカツ団を好きな数選ぶ（'+selected.length+'枚選択済み）',[
+   ...rows.map(x=>opt(card(x).name,{uid:x.uid,serial:x.zoneSerial||0},10,x.cardId)),opt('選択を完了',null,0)
+  ]);
+  break;
+ }
  case'g34_DrawAfterGear816':
   if(own.grave.some(y=>y.uid===t.target))start(s,t,[{op:'DrawUpTo',n:2}]);
   break;
@@ -15064,6 +15089,9 @@ export function createSixPhotoRules(api){
  }
  case'g34_DazBattle2645':
   if(v)put(s,{...t,op:'g34_FightEnemy240',fighter:v},...(t.summoned?[{...t,op:'g34_ExactMove',owner:t.p,to:'grave',g403Refs:[t.summoned],followEvolution:true}]:[]));
+  break;
+ case'g34_ForeverMana2646':
+  put(s,v?{...t,selected:[...(t.selected||[]),v]}:{...t,done:true});
   break;
  case'g34_Pradox1089':put(s,{...t,op:'g34_Select',origin:'deck',g530Ids:t.ids,deploy:true,n:1,optional:true,
   filter:{creature:true,color:v,max:10},after:[{op:'PradoxRest1089',ids:t.ids,color:v}],
