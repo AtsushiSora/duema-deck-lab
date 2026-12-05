@@ -399005,27 +399005,242 @@
       },
       "supportBatch": "phase-2675",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmbd13-001",
+      "name": "激浪のリュウセイ・スプラッシュ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 7,
+      "power": 5000,
+      "race": "ブルー・コマンド・ドラゴン/ハンター",
+      "text": "このクリーチャーがバトルゾーンに出た時、カードを１枚引く。その後、相手のクリーチャーを１体選ぶ。次の自分のターンのはじめまで、そのクリーチャーは攻撃もブロックもできない。\n覚醒 ：自分のターンのはじめに、バトルゾーンに自分の火と自然のサイキック・クリーチャーがそれぞれ１体以上あれば、このクリーチャーをコストの大きいほうに裏返す。\n【別の印刷面】\nこのクリーチャーがバトルゾーンに出た時、相手は自身の山札の上から３枚を表向きにする。そのうちの１枚のコスト以下のコストを持つ相手のクリーチャーを１体破壊する。その後、相手は表向きにした３枚を好きな順序で山札の一番下に置く。\n覚醒 ：自分のターンのはじめに、バトルゾーンに自分の水と自然のサイキック・クリーチャーがそれぞれ１体以上あれば、このクリーチャーをコストの大きいほうに裏返す。\n【別の印刷面】\nW・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から１枚目をマナゾーンに置く。その後、カードを１枚、自分のマナゾーンから手札に戻してもよい。\n覚醒 ：自分のターンのはじめに、バトルゾーンに自分の水と火のサイキック・クリーチャーがそれぞれ１体以上あれば、このクリーチャーをコストの大きいほうに裏返す。\n【別の印刷面】\nW・ブレイカー\nこのクリーチャーが攻撃する時、カードを１枚引き、自分の山札の上から１枚目をマナゾーンに置く。その後、相手のクリーチャーを１体選んでもよい。その選んだクリーチャーとこのクリーチャーをバトルさせる。\nパラレル解除（このクリーチャーがバトルゾーンを離れる時、かわりにこのクリーチャーを裏返し、その３体のうちの１体にする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd13-001",
+      "limit": 4,
+      "psychic": true,
+      "g2676FinalStage": 3,
+      "g2658Faces": [
+        {
+          "name": "激浪のリュウセイ・スプラッシュ",
+          "type": "creature",
+          "cost": 7,
+          "power": 5000,
+          "race": "ブルー・コマンド・ドラゴン/ハンター",
+          "civilizations": [
+            "水"
+          ],
+          "civ": "水",
+          "text": "このクリーチャーがバトルゾーンに出た時、カードを１枚引く。その後、相手のクリーチャーを１体選ぶ。次の自分のターンのはじめまで、そのクリーチャーは攻撃もブロックもできない。\n覚醒 ：自分のターンのはじめに、バトルゾーンに自分の火と自然のサイキック・クリーチャーがそれぞれ１体以上あれば、このクリーチャーをコストの大きいほうに裏返す。",
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd13-001a.jpg",
+          "psychic": true,
+          "manaValue": 0,
+          "g174Start": [
+            {
+              "op": "QuadAwaken2676",
+              "requiredColors": [
+                "火",
+                "自然"
+              ]
+            }
+          ],
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "Draw",
+              "n": 1
+            },
+            {
+              "op": "Target",
+              "g190Freeze": "self",
+              "filter": {
+                "creature": true
+              }
+            }
+          ]
+        },
+        {
+          "name": "灼熱のリュウセイ・ボルケーノ",
+          "type": "creature",
+          "cost": 7,
+          "power": 5000,
+          "race": "レッド・コマンド・ドラゴン/ハンター",
+          "civilizations": [
+            "火"
+          ],
+          "civ": "火",
+          "text": "このクリーチャーがバトルゾーンに出た時、相手は自身の山札の上から３枚を表向きにする。そのうちの１枚のコスト以下のコストを持つ相手のクリーチャーを１体破壊する。その後、相手は表向きにした３枚を好きな順序で山札の一番下に置く。\n覚醒 ：自分のターンのはじめに、バトルゾーンに自分の水と自然のサイキック・クリーチャーがそれぞれ１体以上あれば、このクリーチャーをコストの大きいほうに裏返す。",
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd13-001b.jpg",
+          "psychic": true,
+          "manaValue": 0,
+          "g174Start": [
+            {
+              "op": "QuadAwaken2676",
+              "requiredColors": [
+                "水",
+                "自然"
+              ]
+            }
+          ],
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "QuadVolcano2676"
+            }
+          ]
+        },
+        {
+          "name": "大地のリュウセイ・ガイア",
+          "type": "creature",
+          "cost": 7,
+          "power": 7000,
+          "race": "グリーン・コマンド・ドラゴン/ハンター",
+          "civilizations": [
+            "自然"
+          ],
+          "civ": "自然",
+          "text": "W・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、自分の山札の上から１枚目をマナゾーンに置く。その後、カードを１枚、自分のマナゾーンから手札に戻してもよい。\n覚醒 ：自分のターンのはじめに、バトルゾーンに自分の水と火のサイキック・クリーチャーがそれぞれ１体以上あれば、このクリーチャーをコストの大きいほうに裏返す。",
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd13-001c.jpg",
+          "psychic": true,
+          "manaValue": 0,
+          "g174Start": [
+            {
+              "op": "QuadAwaken2676",
+              "requiredColors": [
+                "水",
+                "火"
+              ]
+            }
+          ],
+          "breaker": 2,
+          "effect": "sixPhoto",
+          "g34Tasks": [
+            {
+              "op": "Ramp",
+              "n": 1
+            },
+            {
+              "op": "Select",
+              "origin": "mana",
+              "n": 1,
+              "to": "hand",
+              "optional": true,
+              "filter": {}
+            }
+          ]
+        },
+        {
+          "name": "真羅万龍 リュウセイ・ザ・ファイナル",
+          "type": "creature",
+          "cost": 21,
+          "power": 11000,
+          "race": "レインボー・コマンド・ドラゴン/ハンター",
+          "civilizations": [
+            "水",
+            "火",
+            "自然"
+          ],
+          "civ": "水/火/自然",
+          "text": "W・ブレイカー\nこのクリーチャーが攻撃する時、カードを１枚引き、自分の山札の上から１枚目をマナゾーンに置く。その後、相手のクリーチャーを１体選んでもよい。その選んだクリーチャーとこのクリーチャーをバトルさせる。\nパラレル解除（このクリーチャーがバトルゾーンを離れる時、かわりにこのクリーチャーを裏返し、その３体のうちの１体にする）",
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd13-001d.jpg",
+          "psychic": true,
+          "manaValue": 0,
+          "breaker": 2,
+          "g1085Release": true,
+          "g2676ParallelRelease": true,
+          "g34Attack": [
+            {
+              "op": "Draw",
+              "n": 1
+            },
+            {
+              "op": "Ramp",
+              "n": 1
+            },
+            {
+              "op": "Fight240",
+              "self": true,
+              "optional": true
+            }
+          ]
+        }
+      ],
+      "g1085Back": {
+        "name": "真羅万龍 リュウセイ・ザ・ファイナル",
+        "type": "creature",
+        "cost": 21,
+        "power": 11000,
+        "race": "レインボー・コマンド・ドラゴン/ハンター",
+        "civilizations": [
+          "水",
+          "火",
+          "自然"
+        ],
+        "civ": "水/火/自然",
+        "text": "W・ブレイカー\nこのクリーチャーが攻撃する時、カードを１枚引き、自分の山札の上から１枚目をマナゾーンに置く。その後、相手のクリーチャーを１体選んでもよい。その選んだクリーチャーとこのクリーチャーをバトルさせる。\nパラレル解除（このクリーチャーがバトルゾーンを離れる時、かわりにこのクリーチャーを裏返し、その３体のうちの１体にする）",
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd13-001d.jpg",
+        "psychic": true,
+        "manaValue": 0,
+        "breaker": 2,
+        "g1085Release": true,
+        "g2676ParallelRelease": true,
+        "g34Attack": [
+          {
+            "op": "Draw",
+            "n": 1
+          },
+          {
+            "op": "Ramp",
+            "n": 1
+          },
+          {
+            "op": "Fight240",
+            "self": true,
+            "optional": true
+          }
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 1
+        },
+        {
+          "op": "Target",
+          "g190Freeze": "self",
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g174Start": [
+        {
+          "op": "QuadAwaken2676",
+          "requiredColors": [
+            "火",
+            "自然"
+          ]
+        }
+      ],
+      "supportBatch": "phase-2676",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2675,
-    "checkedAt": "2026-12-05T08:25:06.334Z",
-    "baseCount": 11739,
-    "newEffectCards": 2,
+    "phase": 2676,
+    "checkedAt": "2026-12-05T08:41:49.923Z",
+    "baseCount": 11741,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11741,
+    "totalCount": 11742,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/47468/",
-      "https://dm.takaratomy.co.jp/rule/qa/47469/",
-      "https://dm.takaratomy.co.jp/rule/qa/47470/",
-      "https://dm.takaratomy.co.jp/rule/qa/47471/",
-      "https://dm.takaratomy.co.jp/rule/qa/47472/",
-      "https://dm.takaratomy.co.jp/rule/qa/47468/",
-      "https://dm.takaratomy.co.jp/rule/qa/47469/",
-      "https://dm.takaratomy.co.jp/rule/qa/47470/",
-      "https://dm.takaratomy.co.jp/rule/qa/47471/",
-      "https://dm.takaratomy.co.jp/rule/qa/47472/"
+      "https://dm.takaratomy.co.jp/rule/qa/38702/",
+      "https://dm.takaratomy.co.jp/rule/qa/40142/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -442187,6 +442402,30 @@
         "totalCount": 11739,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2675,
+        "checkedAt": "2026-12-05T08:25:06.334Z",
+        "baseCount": 11739,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11741,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/47468/",
+          "https://dm.takaratomy.co.jp/rule/qa/47469/",
+          "https://dm.takaratomy.co.jp/rule/qa/47470/",
+          "https://dm.takaratomy.co.jp/rule/qa/47471/",
+          "https://dm.takaratomy.co.jp/rule/qa/47472/",
+          "https://dm.takaratomy.co.jp/rule/qa/47468/",
+          "https://dm.takaratomy.co.jp/rule/qa/47469/",
+          "https://dm.takaratomy.co.jp/rule/qa/47470/",
+          "https://dm.takaratomy.co.jp/rule/qa/47471/",
+          "https://dm.takaratomy.co.jp/rule/qa/47472/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

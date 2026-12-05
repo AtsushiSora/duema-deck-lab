@@ -411,7 +411,7 @@ function canEquip2358(s,p,host,weapon){
  return !s.players[p].battle.some(x=>x.uid!==weapon.uid&&!x.faceDown&&card(x).type==='weapon'&&
   x.weaponTo?.uid===host.uid&&x.weaponTo.incarnation===(host.incarnation||0)&&String(card(x).name).normalize('NFKC').replace(/\s/g,'')===name);
 }
-function extraFaces2387(x){const b=card(x.cardId);return b.g2658Faces?psychicVariants2658(x):[x,...(b.g2387Fortress?[{...x,g2387Field:true}]:[]),...(b.dragheartBack?[{...x,dragheartFlipped:true}]:[])];}
+function extraFaces2387(x){const b=card(x.cardId);return b.g2658Faces?psychicVariants2658(x,b):[x,...(b.g2387Fortress?[{...x,g2387Field:true}]:[]),...(b.dragheartBack?[{...x,dragheartFlipped:true}]:[])];}
 function dragonReleaseBlocked2384(s,p){return s.players[1-p].battle.some(x=>!x.sealed&&!x.faceDown&&isCreature(s,x)&&effectiveCard(x,s).g2384ReleaseLock);}
 function dragonRelease1361(s,p,weapon,options={}){
  if(dragonReleaseBlocked2384(s,p))return;
@@ -4063,7 +4063,7 @@ function advanceLeaving(s){if(s.lossEvent)return;
   // A mandatory replacement with a choice of shield groups uses the same prompt as competing replacements.
   if(opts.attachShields?.length){s.decision={type:'leaveReplace',player:who,uid:row.uid,mandatory:true};return;}
   const mandatory=!!(grave2604.some(r=>!r.optional)||opts.infinity2611||opts.soul2609||opts.onimaru2602||opts.rps2601||opts.master2455||opts.battlePairMana2432||opts.evasion2385||opts.proto2365?.length||opts.raceMill2102.some(x=>x.mandatory)||opts.saga?.length||opts.millStayMandatory1691||opts.ater.length&&effectiveCard(ownCardForRow(s,row),s).g1367Super||opts.dokindamSeal||opts.takonchu1274||opts.ultra.some(x=>card(x).g571Saver?.mandatory)||opts.deathShield&&!optionalShield||opts.deathMana||opts.crystalMana||opts.omega||opts.ex||opts.psychicRelease||opts.psychicAwaken2021||opts.psychicGear2546||opts.stay577||opts.desperado2028||opts.allUnderGrave||opts.gneo||opts.star||opts.ningyo||opts.hawk&&!opts.optionalDeck1745||opts.deathShuffle&&!row.g1614OptionalShuffle||opts.mandatoryTop||ownSeed.some(x=>x.mandatory)),optional=opts.beckham2674||opts.lionnel2671?.length||opts.cryShield2633?.length||grave2604.length>0||opts.rps2601||opts.uncross2555?.length||opts.seedStay2472||opts.master2455||opts.buddhi2442?.length||opts.kaiser2407?.length||opts.proto2365?.length||opts.glend2357?.length||opts.vulp2279?.length||opts.underStay2275?.length||opts.soulMana2245?.length||opts.handStay2133?.length||opts.raceMill2102.length||opts.auraStay1807?.length||opts.optionalDeck1745||opts.meteor1741?.length||opts.saga?.length||opts.soulSacrifice?.length||opts.deathShuffle&&row.g1614OptionalShuffle||opts.kappaMana.length>=2&&opts.kappaMana.length>=kappaCount1603(s,row)||opts.millStay1351||coreChoices.length||opts.skullMoon?.length||opts.graveBottomStay||optionalShield||ownSeed.length||opts.lGate.length||opts.greatGate2470||opts.g393J.length||opts.g49.length||opts.kent.length||opts.hachi.length||optionalManaChoice||opts.optionalHand||opts.allyLeaveHand||opts.returnDiscard1156||opts.discardReturn2438||opts.handSave1157?.length||opts.optionalTop||opts.muku.length||opts.g33.length||(opts.hawk&&!opts.deathDeck)||opts.exChoices.length>1||opts.ever.length>=2||opts.jashin.length>=leaveDiscardCount(row)||opts.savak.length||opts.ura.length>=5||opts.oni.length>=3||opts.escape.length||opts.mana.length>=Math.min(...leaveManaCounts2066(row))||opts.fuutaMana.length||opts.arctic.length||opts.ater.length||opts.ultra.length;
-  if(!optional&&Number(!!opts.infinity2611)+Number(!!opts.soul2609)+Number(!!opts.onimaru2602)+Number(!!opts.battlePairMana2432)+Number(!!opts.evasion2385)+Number(!!opts.desperado2028)+Number(!!opts.dokindamSeal)+Number(!!opts.takonchu1274)+Number(!!opts.ex)+Number(!!opts.allUnderGrave)+Number(!!opts.gneo)+Number(!!opts.psychicRelease)+Number(!!opts.psychicAwaken2021)+Number(!!opts.psychicGear2546)+Number(!!opts.stay577)+Number(!!opts.star)+Number(!!opts.ningyo)+Number(!!opts.omega)+Number(!!opts.deathMana)+Number(!!opts.deathDeck)+Number(!!opts.deathShuffle)+Number(!!opts.deathShield)+Number(!!opts.crystalMana)+Number(!!opts.mandatoryTop)<=1)row.plan=opts.infinity2611?{kind:'infinity2611'}:opts.soul2609?{kind:'soul2609'}:opts.onimaru2602?{kind:'onimaru2602'}:opts.battlePairMana2432?{kind:'battlePairMana2432'}:opts.evasion2385?{kind:'evasion2385'}:opts.desperado2028?{kind:'desperado2028'}:opts.dokindamSeal?{kind:'dokindam1276'}:opts.takonchu1274?{kind:'takonchu1274'}:opts.mandatoryTop?{kind:'deckTop846'}:opts.deathShield?{kind:'shield842'}:opts.crystalMana?{kind:'yamata',faceDown:true}:opts.deathMana?{kind:'yamata',...(opts.tappedMana?{tapped:true}:{})}:opts.deathDeck?{kind:'hawk'}:opts.deathShuffle?{kind:'shuffle731'}:opts.omega?{kind:'omega'}:opts.ningyo?{kind:'ningyo'}:opts.ex?{kind:'ex',shield:opts.ex}:opts.stay577?{kind:'stay577'}:opts.psychicRelease?{kind:'psychicRelease'}:opts.psychicAwaken2021?{kind:'psychicAwaken2021'}:opts.psychicGear2546?{kind:'psychicGear2546'}:opts.allUnderGrave?{kind:'gneo',toGrave:true}:opts.gneo?{kind:'gneo'}:opts.star?{kind:'star'}:{kind:'leave'};
+  if(!optional&&Number(!!opts.infinity2611)+Number(!!opts.soul2609)+Number(!!opts.onimaru2602)+Number(!!opts.battlePairMana2432)+Number(!!opts.evasion2385)+Number(!!opts.desperado2028)+Number(!!opts.dokindamSeal)+Number(!!opts.takonchu1274)+Number(!!opts.ex)+Number(!!opts.allUnderGrave)+Number(!!opts.gneo)+(opts.psychicRelease?(card(ownCardForRow(s,row)).g2676ParallelRelease?3:1):0)+Number(!!opts.psychicAwaken2021)+Number(!!opts.psychicGear2546)+Number(!!opts.stay577)+Number(!!opts.star)+Number(!!opts.ningyo)+Number(!!opts.omega)+Number(!!opts.deathMana)+Number(!!opts.deathDeck)+Number(!!opts.deathShuffle)+Number(!!opts.deathShield)+Number(!!opts.crystalMana)+Number(!!opts.mandatoryTop)<=1)row.plan=opts.infinity2611?{kind:'infinity2611'}:opts.soul2609?{kind:'soul2609'}:opts.onimaru2602?{kind:'onimaru2602'}:opts.battlePairMana2432?{kind:'battlePairMana2432'}:opts.evasion2385?{kind:'evasion2385'}:opts.desperado2028?{kind:'desperado2028'}:opts.dokindamSeal?{kind:'dokindam1276'}:opts.takonchu1274?{kind:'takonchu1274'}:opts.mandatoryTop?{kind:'deckTop846'}:opts.deathShield?{kind:'shield842'}:opts.crystalMana?{kind:'yamata',faceDown:true}:opts.deathMana?{kind:'yamata',...(opts.tappedMana?{tapped:true}:{})}:opts.deathDeck?{kind:'hawk'}:opts.deathShuffle?{kind:'shuffle731'}:opts.omega?{kind:'omega'}:opts.ningyo?{kind:'ningyo'}:opts.ex?{kind:'ex',shield:opts.ex}:opts.stay577?{kind:'stay577'}:opts.psychicRelease?{kind:'psychicRelease'}:opts.psychicAwaken2021?{kind:'psychicAwaken2021'}:opts.psychicGear2546?{kind:'psychicGear2546'}:opts.allUnderGrave?{kind:'gneo',toGrave:true}:opts.gneo?{kind:'gneo'}:opts.star?{kind:'star'}:{kind:'leave'};
   else{s.decision={type:'leaveReplace',player:who,uid:row.uid,mandatory};return;}
   if(row.plan?.kind==='leave'&&foreign.length&&!row.g47StratoDeclined){delete row.plan;s.decision={type:'leaveReplace',player:1-who,owner:who,uid:row.uid,foreignOnly:true,ownerPassed:true};return;}
   if(s.leaving.g2438Current?.uid===row.uid){advanceLeaving(s);return;}
@@ -4584,7 +4584,7 @@ function advanceLeaving(s){if(s.lossEvent)return;
   if(plan.kind==='psychicGear2546'){flipFace2496(s,{owner:row.player,uid:top.uid,incarnation:top.incarnation||0,face:'back'});if(row.g2554CrossAfterFlip)extra.put(s,extra.task('g34_CrossSelf2554',row.player,top.cardId,{uid:top.uid,incarnation:top.incarnation||0}));continue;}
   if(plan.kind==='evasion2385'){const name=card(top).name;delete top.dragheartFlipped;if(card(top.cardId).g2387Fortress)top.g2387Field=true;log(s,row.player,'dragonEvasion',name+'が龍回避して'+card(top).name+'に戻る',{cardId:top.cardId,uid:top.uid});continue;}
   if(plan.kind==='psychicRelease'){
-   const name=card(top).name;if(card(top.cardId).g2658Faces){top.g2658Stage=Math.max(0,psychicStage2658(top)-1);if(!top.g2658Stage)delete top.g1085Awakened;}else delete top.g1085Awakened;
+   const name=card(top).name;if(card(top.cardId).g2658Faces){top.g2658Stage=card(top).g2676ParallelRelease?plan.g2676Stage:Math.max(0,psychicStage2658(top,card(top.cardId))-1);if(!top.g2658Stage)delete top.g1085Awakened;else top.g1085Awakened=true;}else delete top.g1085Awakened;
    log(s,row.player,'psychicRelease',name+'が解除して'+card(top).name+'に戻る',{cardId:top.cardId});
    continue;
   }
@@ -7397,7 +7397,7 @@ function finishBattleResult(s,winner,late,winning=null,both=null,losses=[],g1155
 // A physical face change is neither an entry, awakening, nor Dragon Release (QA37196).
 function faceOptions2496(s,x,nextCost=false){
  if(x.faceDown||x.sealed)return [];
- const base=card(x.cardId),now=card(x),current=base.g2658Faces?'stage'+psychicStage2658(x):x.psychicLinks?.length?'linked':x.psychicCell?'cell':x.g2387Field?'field':x.dragheartFlipped||x.g1085Awakened?'back':'front';
+ const base=card(x.cardId),now=card(x),current=base.g2658Faces?'stage'+psychicStage2658(x,base):x.psychicLinks?.length?'linked':x.psychicCell?'cell':x.g2387Field?'field':x.dragheartFlipped||x.g1085Awakened?'back':'front';
  const defs=base.g2658Faces?base.g2658Faces.map((f,n)=>['stage'+n,f]):base.dragheartBack?[['front',base],...(base.g2387Fortress?[['field',{...base,...base.g2387Fortress}]]:[]),['back',{...base,...base.dragheartBack}]]:
   base.g1085Back?[['front',base],['back',{...base,...base.g1085Back}]]:
   base.g1355LinkedFace?[['front',base],['cell',{...base.g1355LinkedFace,type:'cell',cost:0}]]:[];
@@ -7418,7 +7418,7 @@ function flipFace2496(s,row){
   if(before.type==='weapon'&&host)x.tapped=!!host.tapped;
   else if(before.type==='fortress'||before.type==='field'&&card(x.cardId).dragheart)x.tapped=false;
   delete x.g1085Awakened;delete x.g2658Stage;delete x.dragheartFlipped;delete x.g2387Field;delete x.psychicCell;
-  if(card(x.cardId).g2658Faces&&/^stage[0-2]$/.test(row.face)){x.g2658Stage=Number(row.face.slice(-1));if(x.g2658Stage)x.g1085Awakened=true;}
+  if(card(x.cardId).g2658Faces&&/^stage[0-9]+$/.test(row.face)&&Number(row.face.slice(5))<card(x.cardId).g2658Faces.length){x.g2658Stage=Number(row.face.slice(5));if(x.g2658Stage)x.g1085Awakened=true;}
   if(row.face==='back'){if(card(x.cardId).dragheartBack)x.dragheartFlipped=true;else x.g1085Awakened=true;}
   if(row.face==='field')x.g2387Field=true;
   if(row.face==='cell')x.psychicCell=true;
@@ -7431,8 +7431,8 @@ function flipFace2496(s,row){
 }
 function awakenPsychic(s,p,x,loop=false){
  if(card(x.cardId)?.g2658Faces){
-  const before=psychicStage2658(x);if(before>=2)return;
-  x.g2658Stage=before+1;x.g1085Awakened=true;x.g1085AwakenedTurn=s.turn;
+  const b=card(x.cardId),before=psychicStage2658(x,b),next=b.g2676FinalStage??before+1;if(next>=b.g2658Faces.length||before===next)return;
+  x.g2658Stage=next;x.g1085Awakened=true;x.g1085AwakenedTurn=s.turn;
   log(s,p,'awaken',card(x).name+'に覚醒',{cardId:x.cardId,uid:x.uid});extra.six.psychicSeen2498(s,p,false);
   const c=effectiveCard(x,s);if(!abilitiesIgnored(s,x)&&c.g1730WhenAwaken?.length)enqueueEffect(s,p,{uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:'extended',task:extra.task('g34_Sequence',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs:c.g1730WhenAwaken})});
   return;
@@ -8543,7 +8543,7 @@ function legalActionsCore1363(s,executionPlayer2628=null){
    if(v.infinity2611)out.push(option('replaceInfinity2611',name+'の能力で火のクリーチャーを回収し山札へ戻す',{cardId:ownCardForRow(s,row).cardId}));
    if(v.soul2609)out.push(option('replaceSoul2609',name+'を龍魂回避で裏返す',{cardId:ownCardForRow(s,row).cardId}));
    if(v.evasion2385)out.push(option('replaceEvasion2385',name+'を龍回避でフォートレス側に裏返す',{cardId:ownCardForRow(s,row).cardId}));
-   if(v.psychicRelease)out.push(option('replacePsychicRelease',name+'の解除で裏返す',{cardId:ownCardForRow(s,row).cardId}));
+   if(v.psychicRelease){const host=ownCardForRow(s,row),c=card(host);if(c.g2676ParallelRelease)for(const stage of[0,1,2])out.push(option('replacePsychicRelease',c.g2658Faces[stage].name+'にパラレル解除',{cardId:host.cardId,g2676Stage:stage}));else out.push(option('replacePsychicRelease',name+'の解除で裏返す',{cardId:host.cardId}));}
    for(const g of v.uncross2555||[])out.push(option('replaceUncross2555',card(g).name+'を外して'+name+'を残す',{gear:g.uid,cardId:g.cardId}));
    if(v.stay577)out.push(option('replaceStay577',name+'をバトルゾーンにとどまらせる',{cardId:ownCardForRow(s,row).cardId}));
    if(v.star)out.push(option('replaceStar',`${name}の一番上だけを移動する（スター進化）`));
@@ -9093,7 +9093,7 @@ function applyStepCore1363(s,action){
  if(a.kind==='finishInfinity2611'){const row=s.leaving.rows.find(r=>r.player===p&&r.uid===d.uid);row.plan={kind:'infinity2611',recoveries:d.chosen,recoveryConfirmed:true};s.decision=null;}
  if(a.kind==='replaceSoul2609'){s.leaving.rows.find(x=>x.uid===d.uid&&x.player===p).plan={kind:'soul2609'};s.decision=null;}
  if(a.kind==='replaceEvasion2385'){s.leaving.rows.find(x=>x.uid===d.uid&&x.player===p).plan={kind:'evasion2385'};s.decision=null;}
- if(a.kind==='replacePsychicRelease'){s.leaving.rows.find(x=>x.uid===d.uid&&x.player===p).plan={kind:'psychicRelease'};s.decision=null;}
+ if(a.kind==='replacePsychicRelease'){s.leaving.rows.find(x=>x.uid===d.uid&&x.player===p).plan={kind:'psychicRelease',...(a.g2676Stage!==undefined?{g2676Stage:a.g2676Stage}:{})};s.decision=null;}
  if(a.kind==='replaceKappa1603')s.decision={type:'kappaMana1603',player:p,uid:d.uid,mandatory:d.mandatory,chosen:[]};
  if(a.kind==='cancelKappaMana1603')s.decision={type:'leaveReplace',player:p,uid:d.uid,mandatory:d.mandatory};
  if(a.kind==='chooseKappaMana1603'){

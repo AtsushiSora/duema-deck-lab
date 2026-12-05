@@ -1,3 +1,4 @@
+import {createPsychicQuad2676} from './psychic-quad2676.js';
 import {createWorldWeapons2675} from './world-weapons2675.js';
 import {createGoldran2670} from './goldran2670.js';
 import {createPsychicStages2658} from './psychic-stages2658.js';
@@ -70,6 +71,7 @@ export function createSixPhotoRules(api){
  const under2586=createUnderReveal2586(api,{sourceHost:sourceHost474,look:(...a)=>look(...a),start:(...a)=>start(...a)});
  const mela2582=createMelaBeat2582(api,{start:(...a)=>start(...a),host:(...a)=>sourceHost474(...a),move:(...a)=>move(...a)});
  const comparison2580=createTopComparison2580(api,{look:(...a)=>look(...a),release:(...a)=>release(...a)});
+ const quad2676=createPsychicQuad2676(api,{look:(...a)=>look(...a),start:(...a)=>start(...a)});
  const world2675=createWorldWeapons2675(api,{look:(...a)=>look(...a),release:(...a)=>release(...a),zoneMove:(...a)=>zoneMove(...a),start:(...a)=>start(...a)});
  const goldran2670=createGoldran2670(api,{start:(...a)=>start(...a)});
  const held2578=createHeldExecution2578(api,{look:(...a)=>look(...a),release:(...a)=>release(...a),start:(...a)=>start(...a)});
@@ -3355,7 +3357,7 @@ export function createSixPhotoRules(api){
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
  function run(s,t){if(thunder2597.run(s,t))return true;if(look2589.run(s,t))return true;if(ddd2588.run(s,t))return true;if(shield2587.run(s,t))return true;if(under2586.run(s,t))return true;
- if(reveal2583.run(s,t))return true;if(mela2582.run(s,t))return true;if(comparison2580.run(s,t))return true;if(world2675.run(s,t))return true;if(goldran2670.run(s,t))return true;if(held2578.run(s,t))return true;if(destroyCosts2533.run(s,t))return true;if(shieldCosts2654.run(s,t))return true;if(royal2657.run(s,t))return true;if(stages2658.run(s,t))return true;if(cardTypesMiroku2655.run(s,t))return true;if(extraCosts2532.run(s,t))return true;if(psychic2530.run(s,t))return true;if(dragheart2379.run(s,t))return true;if(psychic2378.run(s,t))return true;if(volg2377.run(s,t))return true;if(jet2375.run(s,t))return true;if(saint2374.run(s,t))return true;if(psychic2373.run(s,t))return true;if(psychic2372.run(s,t))return true;if(gneo2371.run(s,t))return true;if(gokudragon2369.run(s,t))return true;if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
+ if(reveal2583.run(s,t))return true;if(mela2582.run(s,t))return true;if(comparison2580.run(s,t))return true;if(quad2676.run(s,t))return true;if(world2675.run(s,t))return true;if(goldran2670.run(s,t))return true;if(held2578.run(s,t))return true;if(destroyCosts2533.run(s,t))return true;if(shieldCosts2654.run(s,t))return true;if(royal2657.run(s,t))return true;if(stages2658.run(s,t))return true;if(cardTypesMiroku2655.run(s,t))return true;if(extraCosts2532.run(s,t))return true;if(psychic2530.run(s,t))return true;if(dragheart2379.run(s,t))return true;if(psychic2378.run(s,t))return true;if(volg2377.run(s,t))return true;if(jet2375.run(s,t))return true;if(saint2374.run(s,t))return true;if(psychic2373.run(s,t))return true;if(psychic2372.run(s,t))return true;if(gneo2371.run(s,t))return true;if(gokudragon2369.run(s,t))return true;if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
  case'g34_Explode2637':{
   const seen=opp.hand.map(x=>({id:x.cardId,label:'相手の手札'}));
   if(seen.length)choice(s,{...t,g585Peek:seen},'相手の手札を確認する',[opt('確認して同名のカードを山札の下へ置く',true,10)]);

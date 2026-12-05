@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-05",
   "catalogueNames": 11845,
-  "supportedNames": 11741,
-  "pendingNames": 104,
-  "phase": 2675,
-  "added": 2,
+  "supportedNames": 11742,
+  "pendingNames": 103,
+  "phase": 2676,
+  "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
   "nextAbilityGroups": [
@@ -68,7 +68,7 @@
     },
     {
       "ability": "覚醒",
-      "pendingNames": 4,
+      "pendingNames": 3,
       "examples": [
         {
           "id": "dmex08-109",
@@ -79,8 +79,8 @@
           "name": "愛しい場所、マイカ・月ノ・ハルナ"
         },
         {
-          "id": "dmbd13-001",
-          "name": "激浪のリュウセイ・スプラッシュ"
+          "id": "dmex08-052",
+          "name": "道玄坂マングース、ココ・ユユ・ドクソン"
         }
       ]
     },
@@ -100,7 +100,7 @@
     "進化クリーチャー": 6,
     "呪文": 22,
     "スター進化クリーチャー": 2,
-    "サイキック・クリーチャー": 5,
+    "サイキック・クリーチャー": 4,
     "NEOクリーチャー": 2,
     "ドラグハート・フォートレス": 1,
     "タマシード": 1,
@@ -114,7 +114,7 @@
   },
   "reasons": {
     "未対応の能力文": 83,
-    "複数面・特殊カードタイプまたは情報不足": 19,
+    "複数面・特殊カードタイプまたは情報不足": 18,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
   },
@@ -889812,17 +889812,719 @@
       },
       "verifiedCodeCommit": "7ad32face3602eb925b2d8b1438b46efaeb16fb0",
       "localCommit": "7ad32face3602eb925b2d8b1438b46efaeb16fb0"
+    },
+    {
+      "phase": 2676,
+      "checkedAt": "2026-12-05T08:53:27.440Z",
+      "baseline": "526a221822cad9ba15447a364a1798fa7ec62188",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11741,
+      "currentNames": 11742,
+      "remainingNames": 107,
+      "added": [
+        {
+          "id": "dmbd13-001",
+          "name": "激浪のリュウセイ・スプラッシュ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2676,
+        "baseline": "526a221822cad9ba15447a364a1798fa7ec62188",
+        "originalDefinitionsUnchanged": 11741,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11742,
+        "uniqueIds": 11742,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11741,
+        "existingImageReferenceRowsUnchanged": 15966,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2676": {
+          "name": "official-2676",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2676.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.44,
+          "log": "tmp/duema-target-10000/official-2676.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2676-infinity-final": {
+          "name": "focused-2676-infinity-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=Volcano cost cap.*infinite",
+            "tests/standard2676-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.447,
+          "log": "tmp/duema-target-10000/focused-2676-infinity-final.log",
+          "passed": 2,
+          "logSha256": "cc60d116ab1f484b7475a67aee534d136e68c347f9048a8fc4886e79200734f7"
+        },
+        "related-2676": {
+          "name": "related-2676",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=[Aa]waken|[Rr]elease|[Ff]ace|[Ss]tage|[Ee]xtra|paid|[Rr]estore|encrypted",
+            "tests/standard2658-effects.test.mjs",
+            "tests/standard2659-effects.test.mjs",
+            "tests/standard2660-effects.test.mjs",
+            "tests/standard2661-effects.test.mjs",
+            "tests/standard2662-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 29.203,
+          "log": "tmp/duema-target-10000/related-2676.log",
+          "passed": 154,
+          "logSha256": "a6526941208614842334ea5d77a2140f1d12b9d013b1e08b916bd271b7fda17b"
+        },
+        "check-2676": {
+          "name": "check-2676",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.326,
+          "log": "tmp/duema-target-10000/check-2676.log",
+          "passed": 0,
+          "logSha256": "fe8cb2f647e73528a5ddbefa9be88c78a40e22ab4f72d7d04b0c4adaa49c26c2"
+        },
+        "audit-2676": {
+          "name": "audit-2676",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.21,
+          "log": "tmp/duema-target-10000/audit-2676.log",
+          "passed": 0,
+          "logSha256": "87a17e8fa811759b793fe4ec2c78bdd1c4981ee768cafd9ac15cb2f1f725f76e"
+        },
+        "invariants-2676": {
+          "name": "invariants-2676",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2676"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.742,
+          "log": "tmp/duema-target-10000/invariants-2676.log",
+          "passed": 0,
+          "logSha256": "0a793c30621296e8cd2ce17004563ef86b4f2de6ecc37831a1d0ea6363fe2319"
+        },
+        "focused-2676-water-fire": {
+          "name": "focused-2676-water-fire",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=Native paid Water|Native paid Fire",
+            "tests/standard2676-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.538,
+          "log": "tmp/duema-target-10000/focused-2676-water-fire.log",
+          "passed": 4,
+          "logSha256": "c9b5075fa9fffba3c49b9d66a120a8480aa3f2df33ebd83033b574c0f70dbe8f"
+        },
+        "focused-2676-jigen": {
+          "name": "focused-2676-jigen",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=Actual JigenDragon",
+            "tests/standard2676-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.444,
+          "log": "tmp/duema-target-10000/focused-2676-jigen.log",
+          "passed": 2,
+          "logSha256": "3058c1798cfa89ccc2e140189435bd95c4ed2ca5dbdc4f6867cd7ff467ee54d7"
+        }
+      },
+      "totalTestsPassed": 162,
+      "manifest": "tools/support-phase-2676.json",
+      "supported": 11742,
+      "pending": 103,
+      "engineVersion": "0.604.92",
+      "held": [
+        {
+          "id": "dmrp22-5A",
+          "reason": "New official QA41657 allows sacrificing the only evolution base and evolving on its reconstructed valid remainder; invalid remainder leaves source in original zone and mana paid. Earlier proposed exclusion of evolution base is incorrect and must not be implemented. QA41450 requires all cost choices before simultaneous moves; keep all5 image files researched, not fully reviewed in this continuation."
+        },
+        {
+          "id": "dmrp10-m03",
+          "reason": "All3 full images reviewed, destruction-only current errata. Need independent attached Aura destruction replacement across host redirections including Sigma32455 and zero-discount Sin32006. No partial registration."
+        },
+        {
+          "id": "dmex18-051",
+          "reason": "Official40939/40850/40851/40852 confirm paid WonderFull2 separate casts in front-to-back order and no double when free. Need full combined payment and execution frame, not concatenated effects."
+        },
+        {
+          "id": "dmr09-025",
+          "reason": "Official full image and sole print verified; requires exact top-of-library provenance, excluding arbitrary deck search, across native ramp/reveal/restore paths. Do not treat every deck-to-mana event as top ramp."
+        },
+        {
+          "id": "dmrp13-006",
+          "reason": "Official full image and sole print verified. Opposing attack-effect immunity must not remove own restrictions; existing blanket global immunity/attackFreedom is too broad. Need consistent origin-specific checks through attack, player/creature targets, entry locks and delayed effects."
+        },
+        {
+          "id": "dmrp14-040",
+          "reason": "Typed opposing deck-stay protection requires native choice among competing replacements (e.g. Tokoshie versus own mandatory stay), before hidden moves/reveals and with 101.5 nonchaining. An automatic canMoveZone/block shortcut is incomplete; trial runtime diff fully removed, no partial card registered."
+        },
+        {
+          "id": "dm23rp2-025",
+          "reason": "Both original and RP2X full images reviewed; QA43348 requires entire replacement Mechraid execution including spell/seed/creature to be nonchainable by entry replacements. Do not approximate with battle-win trigger."
+        },
+        {
+          "id": "dm23bd7-009",
+          "reason": "Full image and official44378 reviewed. Requires exact spell reused by alternating opponents before physical final destination; recursive virtual-copy shortcut not yet verified."
+        },
+        {
+          "id": "dmx26-007",
+          "reason": "OfficialQA41266 requires simultaneous seal placement on both sides and both players lose when both libraries empty. Current winner is null/0/1; simultaneous dual-loss needs coordinated outcome/UI/server/save design, not sequential seal loops or invented -1 winner. No partial registration."
+        },
+        {
+          "id": "dm25ex1-016",
+          "reason": "Both ShieldEvolutionGV source movement and permitted-origin printed alternative cost require complete native integration. Image and exact sole print reviewed; do not reuse only-hand Mars alternative or count a partial shield-evolution implementation."
+        },
+        {
+          "id": "dmex08-005",
+          "reason": "Official33237/33239 and rulechange31470 require whole shield group evolution excluding fortified castle and pre-leave ST resolution before original leave. Native generic post-leave is insufficient; no partial registration."
+        },
+        {
+          "id": "promoy15-072",
+          "reason": "Official sole promo image reviewed. Actual printed title is 新時代の幕明け, identical to already supported dmx26-004; HTML/catalogue has 開 typo. Research search literal HTML name omitted other same printed-name reprints. Never add as distinct name or claim fresh support; canonical printed-name/alias audit remains for full print family."
+        },
+        {
+          "id": "dmex12-s05",
+          "reason": "Official sole full image reviewed, HTML xB is corrupted D-symbol? Need exact D-ability symbol identification and complete shield-to-grave/deck replacement without chaining. QA45581 GR Aura failure source preserved. Not registered partially."
+        },
+        {
+          "id": "dmbd07-b-001",
+          "reason": "Official sole full image/37972 reviewed: face-up card sympathy includes fortified castles. Need complete face-up single shield-group held execution, cannot ignore castle contribution or chain groups without official timing check."
+        },
+        {
+          "id": "promoy14-037",
+          "reason": "Official sole pair and48111 researched, images not reviewed yet. Need pregame hand inclusion and complete post-release illegal-zone grave correction with independent native release/PIG opponent shield chooser; do not treat as existing battlefield startCard or add partial support."
+        }
+      ],
+      "nextCandidates": [
+        "promoy14-037",
+        "dmr09-025",
+        "dm23ex3-OR2"
+      ],
+      "verificationScope": "Sole original physicalID with4 full images and4 separate exact printed-name official searches each returning sameID. Printed Water draw1+freeze until ownstart, Fire public enemy top3/controller cost-limited kill/opponent bottom order, Nature mandatory ramp1+optional mana1 hand, all3 ownstart Psychic color conditions awaken directly to final21. Final draw/ramp/optional source battle and ParallelRelease choose exactly1 of3 fronts without new entry;40142 exchange failure keeps final face and attack. Generalized existing3-face enumeration with compatible optional base argument and unchanged old saves/IDs. Full card tested on all faces, native paidExtra deployments, official38702/40142, hidden/encrypted ownership, related old3-face/awakening/release.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2676-initial",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard2676-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 32.654,
+          "log": "tmp/duema-target-10000/focused-2676-initial.log",
+          "reason": "Fire preview initially missing from actual Target task (fixed). Strengthened Water case with DarkRaven actual attacks/blocks before/after ownstart. Infinity first fixture incorrectly expected ignored SliverQueen5 extra permission under enemyGenmu; changed to actual StormHole7. Infinity cap string comparison then omitted for truly unbounded selection; exact Genmu cost Infinity destruction passes. All failed logical cases verified passing in bounded focused logs, native three fronts/paid21final/full84 logical cases. Old pending/full/long status retained."
+        },
+        {
+          "name": "focused-2676-edge",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=40142 actual|Volcano cost cap|Volcano public|Quad awakening checks|ParallelRelease power|Native extra cost7",
+            "tests/standard2676-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.575,
+          "log": "tmp/duema-target-10000/focused-2676-edge.log",
+          "reason": "Fire preview initially missing from actual Target task (fixed). Strengthened Water case with DarkRaven actual attacks/blocks before/after ownstart. Infinity first fixture incorrectly expected ignored SliverQueen5 extra permission under enemyGenmu; changed to actual StormHole7. Infinity cap string comparison then omitted for truly unbounded selection; exact Genmu cost Infinity destruction passes. All failed logical cases verified passing in bounded focused logs, native three fronts/paid21final/full84 logical cases. Old pending/full/long status retained."
+        },
+        {
+          "name": "focused-2676-infinity-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=Volcano cost cap.*infinite",
+            "tests/standard2676-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.563,
+          "log": "tmp/duema-target-10000/focused-2676-infinity-fixed.log",
+          "reason": "Fire preview initially missing from actual Target task (fixed). Strengthened Water case with DarkRaven actual attacks/blocks before/after ownstart. Infinity first fixture incorrectly expected ignored SliverQueen5 extra permission under enemyGenmu; changed to actual StormHole7. Infinity cap string comparison then omitted for truly unbounded selection; exact Genmu cost Infinity destruction passes. All failed logical cases verified passing in bounded focused logs, native three fronts/paid21final/full84 logical cases. Old pending/full/long status retained."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 238,
+      "successfulEffectTestExecutions": 240,
+      "testCountInterpretation": "84 distinct focused and154 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2676,
+        "distinctPassed": 84,
+        "inputs": [
+          {
+            "name": "focused-2676-initial",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "tests/standard2676-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 32.654,
+            "log": "tmp/duema-target-10000/focused-2676-initial.log",
+            "passedCases": [
+              "phase2676 full official faces, stats, images, restrictions and original/reprint IDs",
+              "Quad sole original and all4 exact-name official searches resolve same physicalID, full image hashes and printed faces",
+              "Native paid Water front actually draws then freezes opposing creature through next own start 0",
+              "Native paid Nature front mandatory ramp then optional exact one mana hand 0,false",
+              "Native paid Nature front mandatory ramp then optional exact one mana hand 0,true",
+              "Native paid final21 side has no front entry ability and is not awakening 0",
+              "Own-start face0 requires both other Psychic colors and awakens directly to final 0,false",
+              "Own-start face0 requires both other Psychic colors and awakens directly to final 0,true",
+              "Own-start face1 requires both other Psychic colors and awakens directly to final 0,false",
+              "Own-start face1 requires both other Psychic colors and awakens directly to final 0,true",
+              "Own-start face2 requires both other Psychic colors and awakens directly to final 0,false",
+              "Own-start face2 requires both other Psychic colors and awakens directly to final 0,true",
+              "ParallelRelease mandatory face0 instead of hand keeps same physical visit without CIP 0",
+              "ParallelRelease mandatory face0 instead of grave keeps same physical visit without CIP 0",
+              "ParallelRelease mandatory face0 instead of mana keeps same physical visit without CIP 0",
+              "ParallelRelease mandatory face0 instead of deckTop keeps same physical visit without CIP 0",
+              "ParallelRelease mandatory face0 instead of shields keeps same physical visit without CIP 0",
+              "ParallelRelease mandatory face1 instead of hand keeps same physical visit without CIP 0",
+              "ParallelRelease mandatory face1 instead of grave keeps same physical visit without CIP 0",
+              "ParallelRelease mandatory face1 instead of mana keeps same physical visit without CIP 0",
+              "ParallelRelease mandatory face1 instead of deckTop keeps same physical visit without CIP 0",
+              "ParallelRelease mandatory face1 instead of shields keeps same physical visit without CIP 0",
+              "ParallelRelease mandatory face2 instead of hand keeps same physical visit without CIP 0",
+              "ParallelRelease mandatory face2 instead of grave keeps same physical visit without CIP 0",
+              "ParallelRelease mandatory face2 instead of mana keeps same physical visit without CIP 0",
+              "ParallelRelease mandatory face2 instead of deckTop keeps same physical visit without CIP 0",
+              "ParallelRelease mandatory face2 instead of shields keeps same physical visit without CIP 0",
+              "Ignored final cannot ParallelRelease and actually returns Extra 0",
+              "Native final attack draws then ramps then optionally fights before ordinary double break 0",
+              "Encrypted ParallelRelease only owner chooses all three faces and preserves UID across restore 0",
+              "Native paid Water front actually draws then freezes opposing creature through next own start 1",
+              "Native paid Nature front mandatory ramp then optional exact one mana hand 1,false",
+              "Native paid Nature front mandatory ramp then optional exact one mana hand 1,true",
+              "Native paid final21 side has no front entry ability and is not awakening 1",
+              "Own-start face0 requires both other Psychic colors and awakens directly to final 1,false",
+              "Own-start face0 requires both other Psychic colors and awakens directly to final 1,true",
+              "Own-start face1 requires both other Psychic colors and awakens directly to final 1,false",
+              "Own-start face1 requires both other Psychic colors and awakens directly to final 1,true",
+              "Own-start face2 requires both other Psychic colors and awakens directly to final 1,false",
+              "Own-start face2 requires both other Psychic colors and awakens directly to final 1,true",
+              "ParallelRelease mandatory face0 instead of hand keeps same physical visit without CIP 1",
+              "ParallelRelease mandatory face0 instead of grave keeps same physical visit without CIP 1",
+              "ParallelRelease mandatory face0 instead of mana keeps same physical visit without CIP 1",
+              "ParallelRelease mandatory face0 instead of deckTop keeps same physical visit without CIP 1",
+              "ParallelRelease mandatory face0 instead of shields keeps same physical visit without CIP 1",
+              "ParallelRelease mandatory face1 instead of hand keeps same physical visit without CIP 1",
+              "ParallelRelease mandatory face1 instead of grave keeps same physical visit without CIP 1",
+              "ParallelRelease mandatory face1 instead of mana keeps same physical visit without CIP 1",
+              "ParallelRelease mandatory face1 instead of deckTop keeps same physical visit without CIP 1",
+              "ParallelRelease mandatory face1 instead of shields keeps same physical visit without CIP 1",
+              "ParallelRelease mandatory face2 instead of hand keeps same physical visit without CIP 1",
+              "ParallelRelease mandatory face2 instead of grave keeps same physical visit without CIP 1",
+              "ParallelRelease mandatory face2 instead of mana keeps same physical visit without CIP 1",
+              "ParallelRelease mandatory face2 instead of deckTop keeps same physical visit without CIP 1",
+              "ParallelRelease mandatory face2 instead of shields keeps same physical visit without CIP 1",
+              "Ignored final cannot ParallelRelease and actually returns Extra 1",
+              "Native final attack draws then ramps then optionally fights before ordinary double break 1",
+              "Encrypted ParallelRelease only owner chooses all three faces and preserves UID across restore 1"
+            ],
+            "logSha256": "d4fe818b96a4cea221b1934d7bf17e45207b819660a18119f62c13e467e18220"
+          },
+          {
+            "name": "focused-2676-water-fire",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=Native paid Water|Native paid Fire",
+              "tests/standard2676-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 6.538,
+            "log": "tmp/duema-target-10000/focused-2676-water-fire.log",
+            "passedCases": [
+              "Native paid Water front actually draws then freezes opposing creature through next own start 0",
+              "Native paid Fire front public enemy top3, caster picks kill, enemy orders bottom (38702) 0",
+              "Native paid Water front actually draws then freezes opposing creature through next own start 1",
+              "Native paid Fire front public enemy top3, caster picks kill, enemy orders bottom (38702) 1"
+            ],
+            "logSha256": "c9b5075fa9fffba3c49b9d66a120a8480aa3f2df33ebd83033b574c0f70dbe8f"
+          },
+          {
+            "name": "focused-2676-edge",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=40142 actual|Volcano cost cap|Volcano public|Quad awakening checks|ParallelRelease power|Native extra cost7",
+              "tests/standard2676-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 6.575,
+            "log": "tmp/duema-target-10000/focused-2676-edge.log",
+            "passedCases": [
+              "40142 actual revolution change fails without flipping final or moving incoming card, final attack continues 0",
+              "Volcano cost cap uses either twin cost or printed Infinity; opponent orders all reveals 0,twin",
+              "Volcano public reveal ignores opponent Mestapo private look prohibition and only opponent controls bottom order 0",
+              "Quad awakening checks actual owner, live Psychic colors and current source 0,opponentOnly",
+              "Quad awakening checks actual owner, live Psychic colors and current source 0,sealedPartner",
+              "Quad awakening checks actual owner, live Psychic colors and current source 0,ignoredSource",
+              "Quad awakening checks actual owner, live Psychic colors and current source 0,sealedSource",
+              "Quad awakening checks actual owner, live Psychic colors and current source 0,singleRainbow",
+              "ParallelRelease power-zero destruction rechecks on chosen weak front and exits to Extra without looping 0",
+              "Native extra cost7 enumerates three fronts, cost21 includes final, one physical UID and no duplicated choices 0",
+              "40142 actual revolution change fails without flipping final or moving incoming card, final attack continues 1",
+              "Volcano cost cap uses either twin cost or printed Infinity; opponent orders all reveals 1,twin",
+              "Volcano public reveal ignores opponent Mestapo private look prohibition and only opponent controls bottom order 1",
+              "Quad awakening checks actual owner, live Psychic colors and current source 1,opponentOnly",
+              "Quad awakening checks actual owner, live Psychic colors and current source 1,sealedPartner",
+              "Quad awakening checks actual owner, live Psychic colors and current source 1,ignoredSource",
+              "Quad awakening checks actual owner, live Psychic colors and current source 1,sealedSource",
+              "Quad awakening checks actual owner, live Psychic colors and current source 1,singleRainbow",
+              "ParallelRelease power-zero destruction rechecks on chosen weak front and exits to Extra without looping 1",
+              "Native extra cost7 enumerates three fronts, cost21 includes final, one physical UID and no duplicated choices 1"
+            ],
+            "logSha256": "8d5bda3b6af1f48b12bf57cc04a2be7c3468f9e4d78079fdaaafd60e3159ad10"
+          },
+          {
+            "name": "focused-2676-infinity-fixed",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=Volcano cost cap.*infinite",
+              "tests/standard2676-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 1.563,
+            "log": "tmp/duema-target-10000/focused-2676-infinity-fixed.log",
+            "passedCases": [],
+            "logSha256": "bcfecfea9315f47d3db6032366b465be012772be810167f2df50b5db23eda55f"
+          },
+          {
+            "name": "focused-2676-infinity-final",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=Volcano cost cap.*infinite",
+              "tests/standard2676-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.447,
+            "log": "tmp/duema-target-10000/focused-2676-infinity-final.log",
+            "passedCases": [
+              "Volcano cost cap uses either twin cost or printed Infinity; opponent orders all reveals 0,infinite",
+              "Volcano cost cap uses either twin cost or printed Infinity; opponent orders all reveals 1,infinite"
+            ],
+            "logSha256": "cc60d116ab1f484b7475a67aee534d136e68c347f9048a8fc4886e79200734f7"
+          },
+          {
+            "name": "focused-2676-jigen",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=Actual JigenDragon",
+              "tests/standard2676-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 3.444,
+            "log": "tmp/duema-target-10000/focused-2676-jigen.log",
+            "passedCases": [
+              "Actual JigenDragon pure flip cycles all4 faces including final without entry or awakening 0",
+              "Actual JigenDragon pure flip cycles all4 faces including final without entry or awakening 1"
+            ],
+            "logSha256": "3058c1798cfa89ccc2e140189435bd95c4ed2ca5dbdc4f6867cd7ff467ee54d7"
+          }
+        ],
+        "relatedInputs": [
+          {
+            "name": "related-2676",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=[Aa]waken|[Rr]elease|[Ff]ace|[Ss]tage|[Ee]xtra|paid|[Rr]estore|encrypted",
+              "tests/standard2658-effects.test.mjs",
+              "tests/standard2659-effects.test.mjs",
+              "tests/standard2660-effects.test.mjs",
+              "tests/standard2661-effects.test.mjs",
+              "tests/standard2662-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 29.203,
+            "log": "tmp/duema-target-10000/related-2676.log",
+            "passedCases": [
+              "phase2658 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2658 all three complete official artwork hashes and distinct printed faces one canonical ID",
+              "phase2658 front any-end actual 1 physical shield additions awaken only at least2 0,0",
+              "phase2658 front any-end actual 2 physical shield additions awaken only at least2 0,0",
+              "phase2658 front any-end actual 1 physical shield additions awaken only at least2 0,1",
+              "phase2658 front any-end actual 2 physical shield additions awaken only at least2 0,1",
+              "phase2658 front counts placements before source enters, resets next turn and no false entry trigger on awaken 0",
+              "phase2658 saved pending end-awaken rechecks shield condition at resolution 0",
+              "phase2658 direct awaken first to middle only and second to final queues FinalDoron exactly once 0",
+              "phase2658 decline and zero draw plus zero shield leave FinalDoron right for a later awakening 0",
+              "phase2658 native Release final to middle then front then extra, never entry or new FinalDoron 0",
+              "phase2658 ignored and sealed sources do not provide shield-based loss protection or Release 0",
+              "phase2658 native extra Select can choose stage0 by cost and has no Awakening/FinalDoron on entry 0",
+              "phase2658 native extra Select can choose stage1 by cost and has no Awakening/FinalDoron on entry 0",
+              "phase2658 native extra Select can choose stage2 by cost and has no Awakening/FinalDoron on entry 0",
+              "phase2658 exact4 and6 extra cost filters expose only eligible physical faces 0",
+              "phase2658 encrypted selected final face deployment keeps physical card and does not use FinalDoron 0",
+              "phase2658 battle board passes exact selected face to artwork and displays active final name/power 0",
+              "phase2658 front any-end actual 1 physical shield additions awaken only at least2 1,0",
+              "phase2658 front any-end actual 2 physical shield additions awaken only at least2 1,0",
+              "phase2658 front any-end actual 1 physical shield additions awaken only at least2 1,1",
+              "phase2658 front any-end actual 2 physical shield additions awaken only at least2 1,1",
+              "phase2658 front counts placements before source enters, resets next turn and no false entry trigger on awaken 1",
+              "phase2658 saved pending end-awaken rechecks shield condition at resolution 1",
+              "phase2658 direct awaken first to middle only and second to final queues FinalDoron exactly once 1",
+              "phase2658 decline and zero draw plus zero shield leave FinalDoron right for a later awakening 1",
+              "phase2658 native Release final to middle then front then extra, never entry or new FinalDoron 1",
+              "phase2658 ignored and sealed sources do not provide shield-based loss protection or Release 1",
+              "phase2658 native extra Select can choose stage0 by cost and has no Awakening/FinalDoron on entry 1",
+              "phase2658 native extra Select can choose stage1 by cost and has no Awakening/FinalDoron on entry 1",
+              "phase2658 native extra Select can choose stage2 by cost and has no Awakening/FinalDoron on entry 1",
+              "phase2658 exact4 and6 extra cost filters expose only eligible physical faces 1",
+              "phase2658 encrypted selected final face deployment keeps physical card and does not use FinalDoron 1",
+              "phase2658 battle board passes exact selected face to artwork and displays active final name/power 1",
+              "phase2658 edge paid extra selects exact stage0 and printed4/6/15 mana, direct entry never FinalDoron 0",
+              "phase2658 edge paid extra selects exact stage1 and printed4/6/15 mana, direct entry never FinalDoron 0",
+              "phase2658 edge paid extra selects exact stage2 and printed4/6/15 mana, direct entry never FinalDoron 0",
+              "phase2658 edge generic pure face change offers adjacent stages and never uses FinalDoron 0",
+              "phase2658 edge two queued awaken abilities advance next current stage without false duplicate after final 0",
+              "phase2658 edge pending awakening is rejected after physical source left and returned 0",
+              "phase2658 edge encrypted FinalDoron preserves shared use and selected hand privacy 0",
+              "phase2658 edge no active-face ability leaks through all stage changes 0",
+              "phase2658 edge paid extra selects exact stage0 and printed4/6/15 mana, direct entry never FinalDoron 1",
+              "phase2658 edge paid extra selects exact stage1 and printed4/6/15 mana, direct entry never FinalDoron 1",
+              "phase2658 edge paid extra selects exact stage2 and printed4/6/15 mana, direct entry never FinalDoron 1",
+              "phase2658 edge generic pure face change offers adjacent stages and never uses FinalDoron 1",
+              "phase2658 edge two queued awaken abilities advance next current stage without false duplicate after final 1",
+              "phase2658 edge pending awakening is rejected after physical source left and returned 1",
+              "phase2658 edge encrypted FinalDoron preserves shared use and selected hand privacy 1",
+              "phase2658 edge no active-face ability leaks through all stage changes 1",
+              "phase2658 routes Execute exact final face non-awakening entry and save 0",
+              "phase2658 routes ExtraElement1990 exact final face non-awakening entry and save 0",
+              "phase2658 routes native teleport summon exact final face with zero mana and no Awakening 0",
+              "phase2658 routes failed shield replacement does not count placement or awaken 0",
+              "phase2658 routes Execute exact final face non-awakening entry and save 1",
+              "phase2658 routes ExtraElement1990 exact final face non-awakening entry and save 1",
+              "phase2658 routes native teleport summon exact final face with zero mana and no Awakening 1",
+              "phase2658 routes failed shield replacement does not count placement or awaken 1",
+              "phase2658 paid final manual mana cancel restores source and every mana before retry 0",
+              "phase2658 paid final manual mana cancel restores source and every mana before retry 1",
+              "phase2659 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2659 all3 official full face images exact Fire4/4000 6/7000 15/11000 and one canonical Psychic physical card",
+              "phase2659 actual QA48159 CannonPippee entry then WinningRyusei gives two queued Awakens through final 0",
+              "phase2659 entry conditional Awaken rechecks3 and exact source incarnation at resolution 0",
+              "phase2659 selected own creature on stage1 makes choosing enemy sacrifice its own choice 0",
+              "phase2659 selected own creature on stage2 makes choosing enemy sacrifice its own choice 0",
+              "phase2659 final direct selected extra entry has no FinalDoron and native Release returns one stage 0",
+              "phase2659 GS lock only when this final is attacking stage1 0",
+              "phase2659 GS lock only when this final is attacking stage2 0",
+              "phase2659 encrypted Fire FinalDoron grants exactly saved refs, physical inventory and use persist 0",
+              "phase2659 actual QA48159 CannonPippee entry then WinningRyusei gives two queued Awakens through final 1",
+              "phase2659 entry conditional Awaken rechecks3 and exact source incarnation at resolution 1",
+              "phase2659 selected own creature on stage1 makes choosing enemy sacrifice its own choice 1",
+              "phase2659 selected own creature on stage2 makes choosing enemy sacrifice its own choice 1",
+              "phase2659 final direct selected extra entry has no FinalDoron and native Release returns one stage 1",
+              "phase2659 GS lock only when this final is attacking stage1 1",
+              "phase2659 GS lock only when this final is attacking stage2 1",
+              "phase2659 encrypted Fire FinalDoron grants exactly saved refs, physical inventory and use persist 1",
+              "phase2659 native Waldo entry suppression does not mute other-entry Awakening watcher 0",
+              "phase2659 selecting Katsuking itself queues punishment even if native Release replaces departure 0",
+              "phase2659 native Waldo entry suppression does not mute other-entry Awakening watcher 1",
+              "phase2659 selecting Katsuking itself queues punishment even if native Release replaces departure 1",
+              "phase2660 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2660 full three official artwork hashes Dark4/4000 6/8000 15/11000 exact slayer faces one physical ID",
+              "phase2660 front discard before source entered counts and native attack second discard awakens before damage 0",
+              "phase2660 middle first paid-free execution still watches even when creature entry is redirected 0",
+              "phase2660 middle only own end enemy hand0 final Awakens 0,0,0",
+              "phase2660 middle only own end enemy hand0 final Awakens 0,0,1",
+              "phase2660 middle only own end enemy hand0 final Awakens 0,1,0",
+              "phase2660 middle only own end enemy hand0 final Awakens 0,1,1",
+              "phase2660 actual Slayer defeats stronger opposing creature on active stage0 0",
+              "phase2660 actual Slayer defeats stronger opposing creature on active stage2 0",
+              "phase2660 final selected extra face never FinalDoron, release final→middle→front same physical visit 0",
+              "phase2660 encrypted Dark FinalDoron keeps grave and hand private to appropriate seat with physical inventory 0",
+              "phase2660 front discard before source entered counts and native attack second discard awakens before damage 1",
+              "phase2660 middle first paid-free execution still watches even when creature entry is redirected 1",
+              "phase2660 middle only own end enemy hand0 final Awakens 1,1,0",
+              "phase2660 middle only own end enemy hand0 final Awakens 1,1,1",
+              "phase2660 middle only own end enemy hand0 final Awakens 1,0,0",
+              "phase2660 middle only own end enemy hand0 final Awakens 1,0,1",
+              "phase2660 actual Slayer defeats stronger opposing creature on active stage0 1",
+              "phase2660 actual Slayer defeats stronger opposing creature on active stage2 1",
+              "phase2660 final selected extra face never FinalDoron, release final→middle→front same physical visit 1",
+              "phase2660 encrypted Dark FinalDoron keeps grave and hand private to appropriate seat with physical inventory 1",
+              "phase2660 middle loses Slayer and Release to front does not retroactively give battle Slayer 0",
+              "phase2660 own end condition saved pending rechecks nonempty enemy hand before final Awakening 0",
+              "phase2660 encrypted first execution enemy owns hidden hand choice, source seat sees no card identity 0",
+              "phase2660 middle loses Slayer and Release to front does not retroactively give battle Slayer 1",
+              "phase2660 own end condition saved pending rechecks nonempty enemy hand before final Awakening 1",
+              "phase2660 encrypted first execution enemy owns hidden hand choice, source seat sees no card identity 1",
+              "phase2660 rule603.4 front Nike end awakening may resolve after a later end ability adds second shield 0",
+              "phase2660 rule603.4 middle Nike end awakening may resolve after later end ability creates seventh group 0",
+              "phase2660 rule603.4 own-end Butan awakening may resolve after another end ability discards last enemy hand 0",
+              "phase2660 rule603.4 front Nike end awakening may resolve after a later end ability adds second shield 1",
+              "phase2660 rule603.4 middle Nike end awakening may resolve after later end ability creates seventh group 1",
+              "phase2660 rule603.4 own-end Butan awakening may resolve after another end ability discards last enemy hand 1",
+              "phase2661 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2661 all3 full official images Nature4/5000 6/10000 15/20000 one physical Psychic and exact breaker faces",
+              "phase2661 front summon reduction excludes printed cost<6 or spell regardless twin expensive other face 0 dm01-108",
+              "phase2661 front summon reduction excludes printed cost<6 or spell regardless twin expensive other face 0 dm06-110",
+              "phase2661 front summon reduction excludes printed cost<6 or spell regardless twin expensive other face 0 dmex12-045",
+              "phase2661 front once-use persists through awaken and Release to same front physical visit 0",
+              "phase2661 front actual large summon does not awaken on enemy end or carry over old turn 0",
+              "phase2661 final force does not create an illegal attack or exist on inactive face 0 untapped",
+              "phase2661 final force does not create an illegal attack or exist on inactive face 0 sealed",
+              "phase2661 final force does not create an illegal attack or exist on inactive face 0 ignored",
+              "phase2661 final force does not create an illegal attack or exist on inactive face 0 front",
+              "phase2661 final force does not create an illegal attack or exist on inactive face 0 middle",
+              "phase2661 final native Q break and two successive Release stages keep same physical UID 0",
+              "phase2661 encrypted Nature FinalDoron sweep preserves physical inventory and shared game right 0",
+              "phase2661 front summon reduction excludes printed cost<6 or spell regardless twin expensive other face 1 dm01-108",
+              "phase2661 front summon reduction excludes printed cost<6 or spell regardless twin expensive other face 1 dm06-110",
+              "phase2661 front summon reduction excludes printed cost<6 or spell regardless twin expensive other face 1 dmex12-045",
+              "phase2661 front once-use persists through awaken and Release to same front physical visit 1",
+              "phase2661 front actual large summon does not awaken on enemy end or carry over old turn 1",
+              "phase2661 final force does not create an illegal attack or exist on inactive face 1 untapped",
+              "phase2661 final force does not create an illegal attack or exist on inactive face 1 sealed",
+              "phase2661 final force does not create an illegal attack or exist on inactive face 1 ignored",
+              "phase2661 final force does not create an illegal attack or exist on inactive face 1 front",
+              "phase2661 final force does not create an illegal attack or exist on inactive face 1 middle",
+              "phase2661 final native Q break and two successive Release stages keep same physical UID 1",
+              "phase2661 encrypted Nature FinalDoron sweep preserves physical inventory and shared game right 1",
+              "phase2661 direct extra final entry never FinalDoron and enemy legal-attack restriction survives encrypted state 0",
+              "phase2661 direct extra final entry never FinalDoron and enemy legal-attack restriction survives encrypted state 1",
+              "phase2662 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2662 exact3 official full face images, powers3000/7000/12000 and spell-only protection",
+              "phase2662 final free cast may decline; actual triple break and native release all3 faces 0",
+              "phase2662 encrypted Water FinalDoron mixed bottom and search keep opponent hand and deck private 0",
+              "phase2662 final free cast may decline; actual triple break and native release all3 faces 1",
+              "phase2662 encrypted Water FinalDoron mixed bottom and search keep opponent hand and deck private 1",
+              "phase2662 edge fourth draw from front attack finishes self-discard before Awaken, earlier4 before source cannot retrigger 0",
+              "phase2662 edge middle hand8 cannot awaken on enemy turn or while ignored or sealed 0",
+              "phase2662 edge fourth draw from front attack finishes self-discard before Awaken, earlier4 before source cannot retrigger 1",
+              "phase2662 edge middle hand8 cannot awaken on enemy turn or while ignored or sealed 1"
+            ],
+            "logSha256": "a6526941208614842334ea5d77a2140f1d12b9d013b1e08b916bd271b7fda17b"
+          }
+        ],
+        "relatedDistinctPassed": 154,
+        "relatedSuccessfulExecutions": 154,
+        "sourceHashes": {
+          "dist/engine.js": "039b4a8820748d5304b9a3c8121ad3efa8eca0969762f6e85540af4d4d689ac9",
+          "dist/six-photo-rules.js": "3958da3a4ec5982af855aed4f8423af77c85299ce9cd141027436352a5889969",
+          "dist/psychic-stages2658.js": "e5cddc2dd6bbd7fce586decac97068b7c85a187597383b1d9142093e3a285180",
+          "dist/psychic-quad2676.js": "c4b01eec20720c397ea6f998166abc82ddb6d68e33b002c7a85844348a23124e",
+          "tests/standard2676-effects.test.mjs": "31e1a8b8290c3e2a49ee5aa3d0684f5d301d52274e75a46d905cedfc08f552c8"
+        },
+        "note": "One physical originalID and4 printed faces, full image hashes/all4 exact-name official searches. Native paid7 Water draw/freeze and actual attack/block restriction expiration; Fire mandatory enemy reveal/own target/other player arbitrary bottom; Nature ramp and optional mana1Hand; final paid21 no CIP/awakening. Three ownstart color conditions directly final, owner/Psychic/sealed/muted source checks and one rainbow body counts both colors. Parallel release all3faces and5 destinations, no entry/UID change, ignored/zero-power, encrypted ownership. Actual Jigen all4 pure flips; native StormHole7 gets Fire face despite Genmu, Infinity maximum omits cap rather than serializing Infinity/string comparison. QA40142 actual declared revolution fails without flipping or moving hand while final continues attack. Initial public preview omission fixed by attaching peek to actual target task; Water test strengthened with actual DarkRaven block and attack checks. Infinity first fixture lost SliverQueen5 extra permission under Genmu; replaced by real unmuted StormHole7, then corrected Infinity cap. All failed logical cases have measured passes, no full suite or unchanged long group repeated."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11742,
+        "addedNames": 266,
+        "remaining": 107,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2676,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 387,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2675,
-    "nextPhase": 2676,
+    "lastVerifiedPhase": 2676,
+    "nextPhase": 2677,
     "workInProgress": null,
     "nextCandidates": [
-      "dmbd13-001",
-      "promoy14-037"
+      "promoy14-037",
+      "dmr09-025",
+      "dm23ex3-OR2"
     ],
-    "steps": "Verified2675 adds RushGigaHeart dm25ex2-055 and GaiaOubarn dm25ex2-061, both original-only; all4 full images and official47468–47472 plus general39561. Current11741,target11849,remaining108; current373 request added265. All92 distinct focused +112 related passed, npm run check22.127s, actual nameKey audit and all11739 existing definitions/IDs/images/save invariants passed. New WorldWeapons2675 module uses native reveal, actual hand transfer, ordered rest and element Target; engine adds scoped linked Star/evolution handling preserving both cells/underhost, attack continuity and cell timestamps. Native paid14 Dream/paid6 Glennomolt entry/equipment, actual Rod limit and no entry replacements, physical-card/all-card removal, singleton death observer, encrypted controls checked. Earlier fixture failures corrected with actual official text/native null decline and real sealed instance; no current new-card verification remains. Next grouped research dmbd13-001 four printed faces/ParallelRelease plus promoy14-037 initialHand+Pulse. Existing pending104 plus4 genuine distinct discoveries beyond catalogue required; no same-name aliases or partial implementations counted. Preserve older unresolved full/long suite and pending arrays; no push/publication/Netlify/automation restart.",
+    "steps": "Verified2676 adds full4-face original dmbd13-001 on one physical card. Current11742,target11849,remaining107; current373 request added266. All84 distinct focused+154 related, check22.326s, actual nameKey audit and old11741 definitions/IDs/images/save invariants pass. All4 exact printed-name official searches sameID, all4 full images reviewed, official38702 caster destruction choice and40142 actual revolution exchange failure/no flip/continued attack. Shared3-face helpers generalized optional base argument; old0/1/2 saves and sequential awakening/release unchanged. New card fronts7 awaken directly final21, mandatory3-way ParallelRelease, paid7 allfronts/paid21 final, exact source/partner colors, source mute/seals, rainbow onebody, actual Jigen pureflips all4, snapshot/encrypted choices, public opponent top3/twin-cost/Infinity/owner order, actual freeze attack+block expiry, Nature ramp/optional return and final attack draw+ramp+optional fight. Infinity fixture corrected from Genmu-muted SliverQueen5 permission to real unmuted StormHole7, then unbounded cap omitted; public Target preview fixed; no unresolved new-card issue. Next grouped candidates promoy14-037 startHandForbiddenPulse, dmr09-025 exactDeckTopMana provenance, dm23ex3-OR2 entry-trigger suppression distinct from entry rules. Other screened native text dmrp10-009 shield-group replacement/secret look/exchange; dmx12a-014 printed tap-icon borrow needs image; dmx08-010 variable2/3 mana+tap-trigger grave across payments; dmex07-m06 mixedbattlegrave simultaneous cost+orderedBottom and physicalDolszak/sources held; dm25rp4-025 nested soul counterexecution; dm26rp3-004 cross-owner physical twinspell then graveelement entry. Not registered partially. Older pending/full/long arrays unchanged; knownpending103 plus4 genuine discoveries required. No push/publication/Netlify/automation restart.",
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -890723,12 +891425,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2675,
-      "baseline": "81d5c11ded7f20ee8ad48f898acbdf1a301c1ac2",
-      "supportedNames": 11741,
-      "artifact": "tools/target10000-registration-checkpoint-2675.json",
-      "checkedAt": "2026-12-05T08:35:30.715Z",
-      "localCommit": "7ad32face3602eb925b2d8b1438b46efaeb16fb0"
+      "phase": 2676,
+      "baseline": "526a221822cad9ba15447a364a1798fa7ec62188",
+      "supportedNames": 11742,
+      "artifact": "tools/target10000-registration-checkpoint-2676.json",
+      "checkedAt": "2026-12-05T08:53:27.440Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -893847,8 +894548,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11741,
-      "remaining": 108,
+      "currentNames": 11742,
+      "remaining": 107,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -893857,18 +894558,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2675,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2675.json",
+      "lastPhase": 2676,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2676.json",
       "nextCandidates": [
-        "dmbd13-001",
-        "promoy14-037"
+        "promoy14-037",
+        "dmr09-025",
+        "dm23ex3-OR2"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "7ad32face3602eb925b2d8b1438b46efaeb16fb0",
-      "lastVerifiedCommit": "7ad32face3602eb925b2d8b1438b46efaeb16fb0",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11741 plus known pending 104 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11742 plus known pending 103 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -893879,25 +894581,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 265,
-      "knownPendingNames": 104,
+      "addedNames": 266,
+      "knownPendingNames": 103,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11739,
-        "addedNames": 263,
-        "remaining": 110,
+        "currentNames": 11741,
+        "addedNames": 265,
+        "remaining": 108,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2674,
-        "lastVerifiedCodeCommit": "92895a9b924d932cee4ce9f0b3d621960ffd43a1",
+        "lastVerifiedPhase": 2675,
+        "lastVerifiedCodeCommit": "7ad32face3602eb925b2d8b1438b46efaeb16fb0",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 384,
+          "addedNames": 386,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -926266,7 +926968,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2675,
+      "phase": 2676,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -926804,8 +927506,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11741,
-      "remaining": 108,
+      "currentNames": 11742,
+      "remaining": 107,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -926814,18 +927516,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2675,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2675.json",
+      "lastPhase": 2676,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2676.json",
       "nextCandidates": [
-        "dmbd13-001",
-        "promoy14-037"
+        "promoy14-037",
+        "dmr09-025",
+        "dm23ex3-OR2"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "7ad32face3602eb925b2d8b1438b46efaeb16fb0",
-      "lastVerifiedCommit": "7ad32face3602eb925b2d8b1438b46efaeb16fb0",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11741 plus known pending 104 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11742 plus known pending 103 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -926836,25 +927539,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 386,
-      "knownPendingNames": 104,
+      "addedNames": 387,
+      "knownPendingNames": 103,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11741,
-        "addedNames": 265,
-        "remaining": 108,
+        "currentNames": 11742,
+        "addedNames": 266,
+        "remaining": 107,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2675,
-        "lastVerifiedCodeCommit": "7ad32face3602eb925b2d8b1438b46efaeb16fb0",
+        "lastVerifiedPhase": 2676,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 386,
+          "addedNames": 387,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -927693,17 +928396,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11741,
-      "addedNames": 265,
-      "remaining": 108,
+      "currentNames": 11742,
+      "addedNames": 266,
+      "remaining": 107,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2675,
-      "lastVerifiedCodeCommit": "7ad32face3602eb925b2d8b1438b46efaeb16fb0",
+      "lastVerifiedPhase": 2676,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 386,
+        "addedNames": 387,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -979867,10 +980570,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2675,
+    "phase": 2676,
     "threshold": 11849,
-    "supportedNames": 11741,
-    "pendingNames": 104,
+    "supportedNames": 11742,
+    "pendingNames": 103,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -979879,7 +980582,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2675.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2676.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

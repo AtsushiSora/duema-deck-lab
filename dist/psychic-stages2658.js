@@ -1,10 +1,10 @@
-// Three printed Psychic faces share one physical card and one battlefield visit.
-export const psychicStage2658=x=>Number.isInteger(x.g2658Stage)&&x.g2658Stage>=0&&x.g2658Stage<=2?x.g2658Stage:x.g1085Awakened?1:0;
+// Printed Psychic faces share one physical card and one battlefield visit.
+export const psychicStage2658=(x,base)=>Number.isInteger(x.g2658Stage)&&x.g2658Stage>=0&&x.g2658Stage<(base?.g2658Faces?.length??3)?x.g2658Stage:x.g1085Awakened?1:0;
 export function psychicDefinition2658(base,x){
- const stage=psychicStage2658(x),keys=new Set(base.g2658Faces.flatMap(f=>Object.keys(f)));
+ const stage=psychicStage2658(x,base),keys=new Set(base.g2658Faces.flatMap(f=>Object.keys(f)));
  return {...base,...Object.fromEntries([...keys].map(k=>[k,undefined])),...base.g2658Faces[stage],g2658Faces:base.g2658Faces,g1085Back:base.g1085Back};
 }
-export function psychicVariants2658(x){return [0,1,2].map(g2658Stage=>({...x,g2658Stage,g1085Awakened:g2658Stage>0}));}
+export function psychicVariants2658(x,base){return Array.from({length:base?.g2658Faces?.length??3},(_,i)=>i).map(g2658Stage=>({...x,g2658Stage,g1085Awakened:g2658Stage>0}));}
 export function createPsychicStages2658(api,h){
  const {card,effective,creatures,put,task,opt,choice}=api;
  const live=(s,t)=>s.players[t.p].battle.find(x=>x.uid===t.uid&&(x.incarnation||0)===(t.incarnation||0)&&!x.sealed&&!x.faceDown);
