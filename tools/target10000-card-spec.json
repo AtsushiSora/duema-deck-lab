@@ -207608,5 +207608,325 @@
         "attackOnly": true
       }
     }
+  },
+  "dmex08-109": {
+    "phase": 2679,
+    "faces": [
+      {
+        "name": "その先の未来へ、カミヤ・ミキ・ユア・ナルハ",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "水/火/自然",
+        "civilizations": [
+          "水",
+          "火",
+          "自然"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "マッハファイター\nパワーアタッカー+3000\nこのクリーチャーはブロックされない。\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）",
+        "race": "ヒューマノイド/アイドル/ギャング",
+        "powerText": "1000",
+        "missingFields": []
+      },
+      {
+        "name": "エンジョイプレイ！みんなの遊び場！GANG PARADE！",
+        "typeText": "サイキック・フィールド",
+        "civilizationText": "光/水/闇/火/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "自分のクリーチャーすべてのパワーを +3000し、「スピードアタッカー」、「ブロッカー」、「スレイヤー」を与え、このターンの終わりにアンタップする。\nこのフィールドがGP覚醒リンクした時、自分の山札の上から10枚を見る。その中から２枚まで選び、手札に加える。その後、自分の山札をシャッフルする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "manaValue": 0,
+      "psychic": true,
+      "g1356VictoryPart": true,
+      "machFighter": true,
+      "attackBonus": 3000,
+      "unblockable": true,
+      "g1355LinkedFace": {
+        "name": "エンジョイプレイ！みんなの遊び場！GANG PARADE！",
+        "type": "field",
+        "power": 0,
+        "cost": 10,
+        "civ": "光/水/闇/火/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "race": "",
+        "g1458FieldAura": true,
+        "g205Aura": {
+          "filter": {
+            "creature": true
+          },
+          "power": 3000
+        },
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true
+            },
+            "grants": {
+              "speedAttacker": true,
+              "blocker": true,
+              "slayer": true
+            }
+          }
+        ],
+        "g174End": [
+          {
+            "op": "GroupUntap",
+            "filter": {
+              "creature": true
+            }
+          }
+        ],
+        "g2492PsychicLinkTasks": [
+          {
+            "op": "Look",
+            "n": 10,
+            "stages": [
+              {
+                "n": 2,
+                "to": "hand",
+                "optional": true
+              }
+            ],
+            "rest": "shuffle"
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-109b.jpg"
+      }
+    }
+  },
+  "dmex08-052": {
+    "phase": 2679,
+    "faces": [
+      {
+        "name": "道玄坂マングース、ココ・ユユ・ドクソン",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "相手のクリーチャーは、可能ならブロックする。\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）",
+        "race": "ヒューマノイド/アイドル/ギャング",
+        "powerText": "3000",
+        "missingFields": []
+      },
+      {
+        "name": "エンジョイプレイ！みんなの遊び場！GANG PARADE！",
+        "typeText": "サイキック・フィールド",
+        "civilizationText": "光/水/闇/火/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "自分のクリーチャーすべてのパワーを +3000し、「スピードアタッカー」、「ブロッカー」、「スレイヤー」を与え、このターンの終わりにアンタップする。\nこのフィールドがGP覚醒リンクした時、自分の山札の上から10枚を見る。その中から２枚まで選び、手札に加える。その後、自分の山札をシャッフルする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "manaValue": 0,
+      "psychic": true,
+      "g1356VictoryPart": true,
+      "g208Auras": [
+        {
+          "opponentsOnly": true,
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "mustBlock": true
+          }
+        }
+      ],
+      "g1355LinkedFace": {
+        "name": "エンジョイプレイ！みんなの遊び場！GANG PARADE！",
+        "type": "field",
+        "power": 0,
+        "cost": 10,
+        "civ": "光/水/闇/火/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "race": "",
+        "g1458FieldAura": true,
+        "g205Aura": {
+          "filter": {
+            "creature": true
+          },
+          "power": 3000
+        },
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true
+            },
+            "grants": {
+              "speedAttacker": true,
+              "blocker": true,
+              "slayer": true
+            }
+          }
+        ],
+        "g174End": [
+          {
+            "op": "GroupUntap",
+            "filter": {
+              "creature": true
+            }
+          }
+        ],
+        "g2492PsychicLinkTasks": [
+          {
+            "op": "Look",
+            "n": 10,
+            "stages": [
+              {
+                "n": 2,
+                "to": "hand",
+                "optional": true
+              }
+            ],
+            "rest": "shuffle"
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-052b.jpg"
+      }
+    }
+  },
+  "dmex08-110": {
+    "phase": 2679,
+    "faces": [
+      {
+        "name": "愛しい場所、マイカ・月ノ・ハルナ",
+        "typeText": "サイキック・クリーチャー",
+        "civilizationText": "光/水",
+        "civilizations": [
+          "光",
+          "水"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "ブロッカーブロッカー\nGP覚醒リンク：バトルゾーンに自分の《その先の未来へ、カミヤ・ミキ・ユア・ナルハ》と《道玄坂マングース、ココ・ユユ・ドクソン 》がある時、それら１体ずつとこのクリーチャーを裏返しリンクさせる。\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）",
+        "race": "ヒューマノイド/アイドル/ギャング",
+        "powerText": "3000",
+        "missingFields": []
+      },
+      {
+        "name": "エンジョイプレイ！みんなの遊び場！GANG PARADE！",
+        "typeText": "サイキック・フィールド",
+        "civilizationText": "光/水/闇/火/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "自分のクリーチャーすべてのパワーを +3000し、「スピードアタッカー」、「ブロッカー」、「スレイヤー」を与え、このターンの終わりにアンタップする。\nこのフィールドがGP覚醒リンクした時、自分の山札の上から10枚を見る。その中から２枚まで選び、手札に加える。その後、自分の山札をシャッフルする。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "manaValue": 0,
+      "psychic": true,
+      "g1356VictoryPart": true,
+      "blocker": true,
+      "g1356VictoryLink": [
+        "dmex08-109",
+        "dmex08-052"
+      ],
+      "g1355LinkedFace": {
+        "name": "エンジョイプレイ！みんなの遊び場！GANG PARADE！",
+        "type": "field",
+        "power": 0,
+        "cost": 10,
+        "civ": "光/水/闇/火/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "race": "",
+        "g1458FieldAura": true,
+        "g205Aura": {
+          "filter": {
+            "creature": true
+          },
+          "power": 3000
+        },
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true
+            },
+            "grants": {
+              "speedAttacker": true,
+              "blocker": true,
+              "slayer": true
+            }
+          }
+        ],
+        "g174End": [
+          {
+            "op": "GroupUntap",
+            "filter": {
+              "creature": true
+            }
+          }
+        ],
+        "g2492PsychicLinkTasks": [
+          {
+            "op": "Look",
+            "n": 10,
+            "stages": [
+              {
+                "n": 2,
+                "to": "hand",
+                "optional": true
+              }
+            ],
+            "rest": "shuffle"
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-110b.jpg"
+      }
+    }
   }
 }

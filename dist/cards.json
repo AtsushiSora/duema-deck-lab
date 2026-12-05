@@ -399285,18 +399285,273 @@
       },
       "supportBatch": "phase-2678",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-109",
+      "name": "その先の未来へ、カミヤ・ミキ・ユア・ナルハ",
+      "civ": "水/火/自然",
+      "civilizations": [
+        "水",
+        "火",
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 4,
+      "power": 1000,
+      "race": "ヒューマノイド/アイドル/ギャング",
+      "text": "マッハファイター\nパワーアタッカー+3000\nこのクリーチャーはブロックされない。\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）\n【覚醒リンク面】\n自分のクリーチャーすべてのパワーを +3000し、「スピードアタッカー」、「ブロッカー」、「スレイヤー」を与え、このターンの終わりにアンタップする。\nこのフィールドがGP覚醒リンクした時、自分の山札の上から10枚を見る。その中から２枚まで選び、手札に加える。その後、自分の山札をシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-109",
+      "limit": 4,
+      "psychic": true,
+      "g1356VictoryPart": true,
+      "machFighter": true,
+      "attackBonus": 3000,
+      "unblockable": true,
+      "g1355LinkedFace": {
+        "name": "エンジョイプレイ！みんなの遊び場！GANG PARADE！",
+        "type": "field",
+        "power": 0,
+        "cost": 10,
+        "civ": "光/水/闇/火/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "race": "",
+        "g1458FieldAura": true,
+        "g205Aura": {
+          "filter": {
+            "creature": true
+          },
+          "power": 3000
+        },
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true
+            },
+            "grants": {
+              "speedAttacker": true,
+              "blocker": true,
+              "slayer": true
+            }
+          }
+        ],
+        "g174End": [
+          {
+            "op": "GroupUntap",
+            "filter": {
+              "creature": true
+            }
+          }
+        ],
+        "g2492PsychicLinkTasks": [
+          {
+            "op": "Look",
+            "n": 10,
+            "stages": [
+              {
+                "n": 2,
+                "to": "hand",
+                "optional": true
+              }
+            ],
+            "rest": "shuffle"
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-109b.jpg"
+      },
+      "supportBatch": "phase-2679",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-052",
+      "name": "道玄坂マングース、ココ・ユユ・ドクソン",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "ヒューマノイド/アイドル/ギャング",
+      "text": "相手のクリーチャーは、可能ならブロックする。\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）\n【覚醒リンク面】\n自分のクリーチャーすべてのパワーを +3000し、「スピードアタッカー」、「ブロッカー」、「スレイヤー」を与え、このターンの終わりにアンタップする。\nこのフィールドがGP覚醒リンクした時、自分の山札の上から10枚を見る。その中から２枚まで選び、手札に加える。その後、自分の山札をシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-052",
+      "limit": 4,
+      "psychic": true,
+      "g1356VictoryPart": true,
+      "g208Auras": [
+        {
+          "opponentsOnly": true,
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "mustBlock": true
+          }
+        }
+      ],
+      "g1355LinkedFace": {
+        "name": "エンジョイプレイ！みんなの遊び場！GANG PARADE！",
+        "type": "field",
+        "power": 0,
+        "cost": 10,
+        "civ": "光/水/闇/火/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "race": "",
+        "g1458FieldAura": true,
+        "g205Aura": {
+          "filter": {
+            "creature": true
+          },
+          "power": 3000
+        },
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true
+            },
+            "grants": {
+              "speedAttacker": true,
+              "blocker": true,
+              "slayer": true
+            }
+          }
+        ],
+        "g174End": [
+          {
+            "op": "GroupUntap",
+            "filter": {
+              "creature": true
+            }
+          }
+        ],
+        "g2492PsychicLinkTasks": [
+          {
+            "op": "Look",
+            "n": 10,
+            "stages": [
+              {
+                "n": 2,
+                "to": "hand",
+                "optional": true
+              }
+            ],
+            "rest": "shuffle"
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-052b.jpg"
+      },
+      "supportBatch": "phase-2679",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-110",
+      "name": "愛しい場所、マイカ・月ノ・ハルナ",
+      "civ": "光/水",
+      "civilizations": [
+        "光",
+        "水"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "ヒューマノイド/アイドル/ギャング",
+      "text": "ブロッカーブロッカー\nGP覚醒リンク：バトルゾーンに自分の《その先の未来へ、カミヤ・ミキ・ユア・ナルハ》と《道玄坂マングース、ココ・ユユ・ドクソン 》がある時、それら１体ずつとこのクリーチャーを裏返しリンクさせる。\n（ゲーム開始時、サイキック・クリーチャーは山札には含めず、自分の超次元ゾーンに置き、バトルゾーン以外のゾーンに行った場合、そこに戻す）\n【覚醒リンク面】\n自分のクリーチャーすべてのパワーを +3000し、「スピードアタッカー」、「ブロッカー」、「スレイヤー」を与え、このターンの終わりにアンタップする。\nこのフィールドがGP覚醒リンクした時、自分の山札の上から10枚を見る。その中から２枚まで選び、手札に加える。その後、自分の山札をシャッフルする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-110",
+      "limit": 4,
+      "psychic": true,
+      "g1356VictoryPart": true,
+      "blocker": true,
+      "g1356VictoryLink": [
+        "dmex08-109",
+        "dmex08-052"
+      ],
+      "g1355LinkedFace": {
+        "name": "エンジョイプレイ！みんなの遊び場！GANG PARADE！",
+        "type": "field",
+        "power": 0,
+        "cost": 10,
+        "civ": "光/水/闇/火/自然",
+        "civilizations": [
+          "光",
+          "水",
+          "闇",
+          "火",
+          "自然"
+        ],
+        "race": "",
+        "g1458FieldAura": true,
+        "g205Aura": {
+          "filter": {
+            "creature": true
+          },
+          "power": 3000
+        },
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true
+            },
+            "grants": {
+              "speedAttacker": true,
+              "blocker": true,
+              "slayer": true
+            }
+          }
+        ],
+        "g174End": [
+          {
+            "op": "GroupUntap",
+            "filter": {
+              "creature": true
+            }
+          }
+        ],
+        "g2492PsychicLinkTasks": [
+          {
+            "op": "Look",
+            "n": 10,
+            "stages": [
+              {
+                "n": 2,
+                "to": "hand",
+                "optional": true
+              }
+            ],
+            "rest": "shuffle"
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-110b.jpg"
+      },
+      "supportBatch": "phase-2679",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2678,
-    "checkedAt": "2026-12-05T09:57:35.374Z",
-    "baseCount": 11743,
-    "newEffectCards": 1,
+    "phase": 2679,
+    "checkedAt": "2026-12-05T10:14:45.144Z",
+    "baseCount": 11744,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11744,
+    "totalCount": 11747,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/42056/"
+      "https://dm.takaratomy.co.jp/rule/qa/33223/",
+      "https://dm.takaratomy.co.jp/rule/qa/45097/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -442516,6 +442771,21 @@
           "https://dm.takaratomy.co.jp/rule/qa/32921/",
           "https://dm.takaratomy.co.jp/rule/qa/39336/",
           "https://dm.takaratomy.co.jp/rule/qa/42077/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2678,
+        "checkedAt": "2026-12-05T09:57:35.374Z",
+        "baseCount": 11743,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11744,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/42056/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-05",
   "catalogueNames": 11845,
-  "supportedNames": 11744,
-  "pendingNames": 101,
-  "phase": 2678,
-  "added": 1,
+  "supportedNames": 11747,
+  "pendingNames": 98,
+  "phase": 2679,
+  "added": 3,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
   "nextAbilityGroups": [
@@ -68,21 +68,8 @@
     },
     {
       "ability": "覚醒",
-      "pendingNames": 3,
-      "examples": [
-        {
-          "id": "dmex08-109",
-          "name": "その先の未来へ、カミヤ・ミキ・ユア・ナルハ"
-        },
-        {
-          "id": "dmex08-110",
-          "name": "愛しい場所、マイカ・月ノ・ハルナ"
-        },
-        {
-          "id": "dmex08-052",
-          "name": "道玄坂マングース、ココ・ユユ・ドクソン"
-        }
-      ]
+      "pendingNames": 0,
+      "examples": []
     },
     {
       "ability": "龍解",
@@ -100,7 +87,6 @@
     "進化クリーチャー": 6,
     "呪文": 22,
     "スター進化クリーチャー": 2,
-    "サイキック・クリーチャー": 4,
     "NEOクリーチャー": 2,
     "ドラグハート・フォートレス": 1,
     "タマシード": 1,
@@ -108,13 +94,14 @@
     "禁断の鼓動": 1,
     "GRクリーチャー": 2,
     "幸せのフィールド": 1,
+    "サイキック・クリーチャー": 1,
     "ドラゴニック・フィールド": 1,
     "進化クリーチャー(進化V)": 1,
     "オレガ・オーラ": 1
   },
   "reasons": {
     "未対応の能力文": 82,
-    "複数面・特殊カードタイプまたは情報不足": 17,
+    "複数面・特殊カードタイプまたは情報不足": 14,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
   },
@@ -892066,17 +892053,563 @@
       },
       "verifiedCodeCommit": "8bad277885700c1aa330a652586596940b7454ec",
       "localCommit": "8bad277885700c1aa330a652586596940b7454ec"
+    },
+    {
+      "phase": 2679,
+      "checkedAt": "2026-12-05T10:20:35.508Z",
+      "baseline": "6a196f77b26799a65b46476461b537b81c2ef0f3",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11744,
+      "currentNames": 11747,
+      "remainingNames": 102,
+      "added": [
+        {
+          "id": "dmex08-109",
+          "name": "その先の未来へ、カミヤ・ミキ・ユア・ナルハ"
+        },
+        {
+          "id": "dmex08-052",
+          "name": "道玄坂マングース、ココ・ユユ・ドクソン"
+        },
+        {
+          "id": "dmex08-110",
+          "name": "愛しい場所、マイカ・月ノ・ハルナ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2679,
+        "baseline": "6a196f77b26799a65b46476461b537b81c2ef0f3",
+        "originalDefinitionsUnchanged": 11744,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11747,
+        "uniqueIds": 11747,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11744,
+        "existingImageReferenceRowsUnchanged": 15969,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2679": {
+          "name": "official-2679",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2679.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.326,
+          "log": "tmp/duema-target-10000/official-2679.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2679-verified": {
+          "name": "focused-2679-verified",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/focused2679-verified.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.048,
+          "log": "tmp/duema-target-10000/focused-2679-verified.log",
+          "passed": 60,
+          "logSha256": "2803a7f20a135c8adf2da937ad047fec188e62154218e5fc6a75557800e7b523"
+        },
+        "related-2679": {
+          "name": "related-2679",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=GP|V awakening|V Awakening|Victory|victory|field|Field|Tomica|TOMICA|untap|Untap|shuffle|Shuffle|unblock|Unblock|block|Block",
+            "tests/standard2332-effects.test.mjs",
+            "tests/standard1356-effects.test.mjs",
+            "tests/standard1458-effects.test.mjs",
+            "tests/standard1480-effects.test.mjs",
+            "tests/standard201-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 26.296,
+          "log": "tmp/duema-target-10000/related-2679.log",
+          "passed": 63,
+          "logSha256": "1fd719dd928bddb1265ab4f6cc09d547dd7dda6654c7f2d8870a3a7713f66c18"
+        },
+        "check-2679": {
+          "name": "check-2679",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.364,
+          "log": "tmp/duema-target-10000/check-2679.log",
+          "passed": 0,
+          "logSha256": "26e91cc98cc20274d1a8097474a01e5376f4a86286247e6a6d001fe5ad890806"
+        },
+        "audit-2679": {
+          "name": "audit-2679",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.333,
+          "log": "tmp/duema-target-10000/audit-2679.log",
+          "passed": 0,
+          "logSha256": "ab9623b1ce6eb41182c0a0f422158164becf56cfcd4fe590dc23b269da4a04ef"
+        },
+        "invariants-2679": {
+          "name": "invariants-2679",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2679"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.761,
+          "log": "tmp/duema-target-10000/invariants-2679.log",
+          "passed": 0,
+          "logSha256": "6080c2187eb523da0034648e8a98208a63a5c4eb5322a3b5cc8c4eee4a5485fa"
+        },
+        "focused-2679-fixtures": {
+          "name": "focused-2679-fixtures",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=All6|Mongoose|own end trigger measurable|Link-only private|Muted or sealed|Optional partner choice",
+            "tests/standard2679-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 13.009,
+          "log": "tmp/duema-target-10000/focused-2679-fixtures.log",
+          "passed": 17,
+          "logSha256": "184842790069805069b052b06726d587a577d97e57fc95a01433f8d64f26aa09"
+        },
+        "focused-2679-target-fixed": {
+          "name": "focused-2679-target-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Native creature-only|Future front",
+            "tests/standard2679-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.248,
+          "log": "tmp/duema-target-10000/focused-2679-target-fixed.log",
+          "passed": 4,
+          "logSha256": "6a78f162ff4a420231416fcf7f9577977295455121fb6fd463fa4308f0685bcd"
+        }
+      },
+      "totalTestsPassed": 144,
+      "manifest": "tools/support-phase-2679.json",
+      "supported": 11747,
+      "pending": 98,
+      "engineVersion": "0.604.92",
+      "held": [
+        {
+          "id": "dmrp22-5A",
+          "reason": "Official41450 requires all cross-zone costs chosen first and simultaneous moves;41657 requires reconstructed evolution base revalidation and paid-mana retention when evolution fails. Full5 prints reviewed, no partial registration."
+        },
+        {
+          "id": "dmrp10-m03",
+          "reason": "All3 full images reviewed, destruction-only current errata. Need independent attached Aura destruction replacement across host redirections including Sigma32455 and zero-discount Sin32006. No partial registration."
+        },
+        {
+          "id": "dmex18-051",
+          "reason": "Official40939/40850/40851/40852 confirm paid WonderFull2 separate casts in front-to-back order and no double when free. Need full combined payment and execution frame, not concatenated effects."
+        },
+        {
+          "id": "dmr09-025",
+          "reason": "Official full image and sole print verified; requires exact top-of-library provenance, excluding arbitrary deck search, across native ramp/reveal/restore paths. Do not treat every deck-to-mana event as top ramp."
+        },
+        {
+          "id": "dmrp13-006",
+          "reason": "Official full image and sole print verified. Opposing attack-effect immunity must not remove own restrictions; existing blanket global immunity/attackFreedom is too broad. Need consistent origin-specific checks through attack, player/creature targets, entry locks and delayed effects."
+        },
+        {
+          "id": "dmrp14-040",
+          "reason": "Typed opposing deck-stay protection requires native choice among competing replacements (e.g. Tokoshie versus own mandatory stay), before hidden moves/reveals and with 101.5 nonchaining. An automatic canMoveZone/block shortcut is incomplete; trial runtime diff fully removed, no partial card registered."
+        },
+        {
+          "id": "dm23rp2-025",
+          "reason": "Both original and RP2X full images reviewed; QA43348 requires entire replacement Mechraid execution including spell/seed/creature to be nonchainable by entry replacements. Do not approximate with battle-win trigger."
+        },
+        {
+          "id": "dm23bd7-009",
+          "reason": "Full image and official44378 reviewed. Requires exact spell reused by alternating opponents before physical final destination; recursive virtual-copy shortcut not yet verified."
+        },
+        {
+          "id": "dmx26-007",
+          "reason": "OfficialQA41266 requires simultaneous seal placement on both sides and both players lose when both libraries empty. Current winner is null/0/1; simultaneous dual-loss needs coordinated outcome/UI/server/save design, not sequential seal loops or invented -1 winner. No partial registration."
+        },
+        {
+          "id": "dm25ex1-016",
+          "reason": "Both ShieldEvolutionGV source movement and permitted-origin printed alternative cost require complete native integration. Image and exact sole print reviewed; do not reuse only-hand Mars alternative or count a partial shield-evolution implementation."
+        },
+        {
+          "id": "dmex08-005",
+          "reason": "Official33237/33239 and rulechange31470 require whole shield group evolution excluding fortified castle and pre-leave ST resolution before original leave. Native generic post-leave is insufficient; no partial registration."
+        },
+        {
+          "id": "promoy15-072",
+          "reason": "Official sole promo image reviewed. Actual printed title is 新時代の幕明け, identical to already supported dmx26-004; HTML/catalogue has 開 typo. Research search literal HTML name omitted other same printed-name reprints. Never add as distinct name or claim fresh support; canonical printed-name/alias audit remains for full print family."
+        },
+        {
+          "id": "dmex12-s05",
+          "reason": "Official sole full image reviewed, HTML xB is corrupted D-symbol? Need exact D-ability symbol identification and complete shield-to-grave/deck replacement without chaining. QA45581 GR Aura failure source preserved. Not registered partially."
+        },
+        {
+          "id": "dmbd07-b-001",
+          "reason": "Official sole full image/37972 reviewed: face-up card sympathy includes fortified castles. Need complete face-up single shield-group held execution, cannot ignore castle contribution or chain groups without official timing check."
+        },
+        {
+          "id": "promoy14-037",
+          "reason": "Official sole pair and48111 researched, images not reviewed yet. Need pregame hand inclusion and complete post-release illegal-zone grave correction with independent native release/PIG opponent shield chooser; do not treat as existing battlefield startCard or add partial support."
+        },
+        {
+          "id": "dm22rp2-007",
+          "name": "あるまじきモンジロー",
+          "reason": "Official42472–42475 require kanji AND corresponding ruby; current general name data omits ruby. Literal-only comparison would mis-handle トロン/ドンジャングルS7 and 零/ロマノグリラ; all5 prints reviewed but not registered."
+        },
+        {
+          "id": "dm24rp4-026",
+          "name": "「双斬」の鬼 ウコン大丸＆サコン大丸",
+          "reason": "Multi-zone optional reduction must preserve simultaneous selection/placement, actual grave arrival vs Carol/Shield replacements and native manual mana. Full2 prints reviewed; no partial cost implementation."
+        },
+        {
+          "id": "dm22rp1-024",
+          "name": "２番ウッドのタイガーくん",
+          "reason": "42145 requires battlefield-to-mana stay without leave/entry, and other-origin mandatory replacement must compete with Kiku/Ningyo/Tokoshie without chained replacements. Native deck redirect can currently happen before per-card mana processing; no partial addZone interception."
+        }
+      ],
+      "nextCandidates": [
+        "dm12-005",
+        "dmr09-025",
+        "dmrp10-m03"
+      ],
+      "verificationScope": "All six complete front/back images and exact sole prints. GP mandatory triple in every entry order, before continuing multi-entry effects45097; linked back is a field (not creature), grants own present/future creatures+3000/SA/blocker/slayer and mandatory own-end untap33223, link-only private top10 upTo2 then shuffle whole remaining library. Front machfighter/power-attacker/unblockable, opposing possible block obligation and blocker; duplicate physical selection, ignored/sealed, departure to all destinations returns3extra, hidden information, JSON/encrypted service, prior GP/V/field/name regressions.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2679-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2679-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 27.815,
+          "log": "tmp/duema-target-10000/focused-2679-initial.log",
+          "reason": "Initial fixture errors (spell instead of blocker, seal without physical seal, no pending choice for one automatic end effect, external RNG, action choice index, element option placed inside filter) and image metadata restored after verifier rewrite; every failed logical case measured passing in targeted reruns. No shared runtime change."
+        },
+        {
+          "name": "focused-2679-extra",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Official45097|Two fields|Ignoring linked field|Private deck inspection|Native creature-only",
+            "tests/standard2679-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 7.369,
+          "log": "tmp/duema-target-10000/focused-2679-extra.log",
+          "reason": "Initial fixture errors (spell instead of blocker, seal without physical seal, no pending choice for one automatic end effect, external RNG, action choice index, element option placed inside filter) and image metadata restored after verifier rewrite; every failed logical case measured passing in targeted reruns. No shared runtime change."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 123,
+      "successfulEffectTestExecutions": 127,
+      "testCountInterpretation": "60 distinct focused and63 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2679,
+        "distinctPassed": 60,
+        "inputs": [
+          {
+            "name": "focused-2679-initial",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2679-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 27.815,
+            "log": "tmp/duema-target-10000/focused-2679-initial.log",
+            "passedCases": [
+              "phase2679 full official faces, stats, images, restrictions and original/reprint IDs",
+              "GP native deployment all6 entry orders immediately creates field 0,dmex08-109,dmex08-052,dmex08-110",
+              "GP native deployment all6 entry orders immediately creates field 0,dmex08-109,dmex08-110,dmex08-052",
+              "GP native deployment all6 entry orders immediately creates field 0,dmex08-052,dmex08-109,dmex08-110",
+              "GP native deployment all6 entry orders immediately creates field 0,dmex08-052,dmex08-110,dmex08-109",
+              "GP native deployment all6 entry orders immediately creates field 0,dmex08-110,dmex08-109,dmex08-052",
+              "GP native deployment all6 entry orders immediately creates field 0,dmex08-110,dmex08-052,dmex08-109",
+              "Future front has native MF, attack-only+3000 and unblockable 0",
+              "Haruna front native blocker without a GP pair 0",
+              "Field ongoing power/SA/blocker/slayer grants own existing and later creatures, never enemy or field itself 0",
+              "Official33223 mandatory untap at OWN end only, preserves enemy tapped and field tap 0",
+              "Noncreature linked field departure returns every physical cell to extra 0,grave",
+              "Noncreature linked field departure returns every physical cell to extra 0,hand",
+              "Noncreature linked field departure returns every physical cell to extra 0,mana",
+              "Noncreature linked field departure returns every physical cell to extra 0,deck",
+              "Noncreature linked field departure returns every physical cell to extra 0,shields",
+              "Muted or sealed front prevents GP until live 0,ignored",
+              "Encrypted service preserves private link selection, field identity and top10 exact UIDs 0",
+              "GP native deployment all6 entry orders immediately creates field 1,dmex08-109,dmex08-052,dmex08-110",
+              "GP native deployment all6 entry orders immediately creates field 1,dmex08-109,dmex08-110,dmex08-052",
+              "GP native deployment all6 entry orders immediately creates field 1,dmex08-052,dmex08-109,dmex08-110",
+              "GP native deployment all6 entry orders immediately creates field 1,dmex08-052,dmex08-110,dmex08-109",
+              "GP native deployment all6 entry orders immediately creates field 1,dmex08-110,dmex08-109,dmex08-052",
+              "GP native deployment all6 entry orders immediately creates field 1,dmex08-110,dmex08-052,dmex08-109",
+              "Future front has native MF, attack-only+3000 and unblockable 1",
+              "Haruna front native blocker without a GP pair 1",
+              "Field ongoing power/SA/blocker/slayer grants own existing and later creatures, never enemy or field itself 1",
+              "Official33223 mandatory untap at OWN end only, preserves enemy tapped and field tap 1",
+              "Noncreature linked field departure returns every physical cell to extra 1,grave",
+              "Noncreature linked field departure returns every physical cell to extra 1,hand",
+              "Noncreature linked field departure returns every physical cell to extra 1,mana",
+              "Noncreature linked field departure returns every physical cell to extra 1,deck",
+              "Noncreature linked field departure returns every physical cell to extra 1,shields",
+              "Muted or sealed front prevents GP until live 1,ignored",
+              "Encrypted service preserves private link selection, field identity and top10 exact UIDs 1"
+            ],
+            "logSha256": "5a8df37086c87f302e229f81f19ce9befde034f3709b6084706bc5d18ba32ca7"
+          },
+          {
+            "name": "focused-2679-fixtures",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=All6|Mongoose|own end trigger measurable|Link-only private|Muted or sealed|Optional partner choice",
+              "tests/standard2679-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 13.009,
+            "log": "tmp/duema-target-10000/focused-2679-fixtures.log",
+            "passedCases": [
+              "All6 full front/back images independently reviewed, no fabricated race or creature stats on field",
+              "Mongoose only opposing eligible blockers must block, tapped/nonblocker excluded 0",
+              "Official33223 own end trigger measurable before next turn, no opponent end trigger 0",
+              "Link-only private top10 upTo2 choices and full library shuffle 0,0",
+              "Link-only private top10 upTo2 choices and full library shuffle 0,1",
+              "Link-only private top10 upTo2 choices and full library shuffle 0,2",
+              "Muted or sealed front prevents GP until live 0,ignored",
+              "Muted or sealed front prevents GP until live 0,sealed",
+              "Optional partner choice uses exact duplicate physical pair and preserves leftover front 0",
+              "Mongoose only opposing eligible blockers must block, tapped/nonblocker excluded 1",
+              "Official33223 own end trigger measurable before next turn, no opponent end trigger 1",
+              "Link-only private top10 upTo2 choices and full library shuffle 1,0",
+              "Link-only private top10 upTo2 choices and full library shuffle 1,1",
+              "Link-only private top10 upTo2 choices and full library shuffle 1,2",
+              "Muted or sealed front prevents GP until live 1,ignored",
+              "Muted or sealed front prevents GP until live 1,sealed",
+              "Optional partner choice uses exact duplicate physical pair and preserves leftover front 1"
+            ],
+            "logSha256": "184842790069805069b052b06726d587a577d97e57fc95a01433f8d64f26aa09"
+          },
+          {
+            "name": "focused-2679-extra",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=Official45097|Two fields|Ignoring linked field|Private deck inspection|Native creature-only",
+              "tests/standard2679-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 7.369,
+            "log": "tmp/duema-target-10000/focused-2679-extra.log",
+            "passedCases": [
+              "Official45097 GP interrupts sequence before fourth creature and linked lookup waits for effect completion 0",
+              "Two fields stack power and preserve independent physical cells 0",
+              "Ignoring linked field suppresses continuous grants and restores them when live 0",
+              "Private deck inspection and shuffling are both blocked by real QX without leaking cards 0",
+              "Official45097 GP interrupts sequence before fourth creature and linked lookup waits for effect completion 1",
+              "Two fields stack power and preserve independent physical cells 1",
+              "Ignoring linked field suppresses continuous grants and restores them when live 1",
+              "Private deck inspection and shuffling are both blocked by real QX without leaking cards 1"
+            ],
+            "logSha256": "810937760c453fc314fef72cda01065a7485b492342f3d50852efcdfe1f19985"
+          },
+          {
+            "name": "focused-2679-target-fixed",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=Native creature-only|Future front",
+              "tests/standard2679-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 2.248,
+            "log": "tmp/duema-target-10000/focused-2679-target-fixed.log",
+            "passedCases": [
+              "Future front has native MF, attack-only+3000 and unblockable 0",
+              "Future front has native MF, attack-only+3000 and unblockable 1",
+              "Native creature-only target excludes GP field, element target includes it 0",
+              "Native creature-only target excludes GP field, element target includes it 1"
+            ],
+            "logSha256": "6a78f162ff4a420231416fcf7f9577977295455121fb6fd463fa4308f0685bcd"
+          }
+        ],
+        "relatedInputs": [
+          {
+            "name": "related-2679",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=GP|V awakening|V Awakening|Victory|victory|field|Field|Tomica|TOMICA|untap|Untap|shuffle|Shuffle|unblock|Unblock|block|Block",
+              "tests/standard2332-effects.test.mjs",
+              "tests/standard1356-effects.test.mjs",
+              "tests/standard1458-effects.test.mjs",
+              "tests/standard1480-effects.test.mjs",
+              "tests/standard201-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 26.296,
+            "log": "tmp/duema-target-10000/related-2679.log",
+            "passedCases": [
+              "18 official Victory Psychic prints use three canonical IDs and the latest linked wording",
+              "Mixel returns the real Victory Gaiarl after the Hall gives the seventh mana (QA 38717)",
+              "Victory Gaiarl can attack an untapped creature on its entry turn only",
+              "Victory Ryusei taps charged mono mana and Prinn prohibits attack and block until its controller starts",
+              "V Awakening Link keeps the three actual cards and resolves before the next Hall instruction",
+              "a battle win untaps Ore Dragon and its latest wording breaks two simultaneous shields",
+              "Tomica grants blocker and end-turn untap only to own speed attackers",
+              "Tomica can be paid as an ordinary field and untaps a speed attacker also at opponents end",
+              "Zodiac boosts only allied Light before release, then all allied creatures including itself and untaps them at own end",
+              "dmr14-018 returns from battlefield removal to extra zone with one physical card",
+              "dmr14-008 returns from battlefield removal to extra zone with one physical card",
+              "インビンシブル・テクノロジー: can retrieve a matching card deep in the library, reveal as printed, and shuffle every remaining identity",
+              "ガチャンコ ガチコピー: can retrieve a matching card deep in the library, reveal as printed, and shuffle every remaining identity",
+              "ガチャンコミニロボ２号: can retrieve a matching card deep in the library, reveal as printed, and shuffle every remaining identity",
+              "ジャバン: can retrieve a matching card deep in the library, reveal as printed, and shuffle every remaining identity",
+              "センチネル・ドラゴン: can retrieve a matching card deep in the library, reveal as printed, and shuffle every remaining identity",
+              "フレイムウイング・ドラゴン: can retrieve a matching card deep in the library, reveal as printed, and shuffle every remaining identity",
+              "ルナ・ブライトホーク: can retrieve a matching card deep in the library, reveal as printed, and shuffle every remaining identity",
+              "ワンモア・ホアぴん: can retrieve a matching card deep in the library, reveal as printed, and shuffle every remaining identity",
+              "偽りの名 バルキリー・ラゴン: can retrieve a matching card deep in the library, reveal as printed, and shuffle every remaining identity",
+              "五郎丸コミュニケーション: can retrieve a matching card deep in the library, reveal as printed, and shuffle every remaining identity",
+              "光神龍イブキス: can retrieve a matching card deep in the library, reveal as printed, and shuffle every remaining identity",
+              "東風の賢者ギュルカス: can retrieve a matching card deep in the library, reveal as printed, and shuffle every remaining identity",
+              "無頼王機スケル・アイ: can retrieve a matching card deep in the library, reveal as printed, and shuffle every remaining identity",
+              "乱打の超人: can retrieve a matching card deep in the library, reveal as printed, and shuffle every remaining identity",
+              "怪力の化身: can retrieve a matching card deep in the library, reveal as printed, and shuffle every remaining identity",
+              "optional decline and a search with no matching card still shuffle the whole library",
+              "Invincible Technology retrieves 0 revealed choices together and shuffles the remainder",
+              "Invincible Technology retrieves 1 revealed choices together and shuffles the remainder",
+              "Invincible Technology retrieves 3 revealed choices together and shuffles the remainder",
+              "a saved search uses the same deterministic shuffle and only releases its own looked cards",
+              "QX blocks both inspection and shuffle without exposing later cards or advancing RNG",
+              "Tsukaze limits full-library search to the top card and the whole library is shuffled afterward",
+              "GP mandatory exact triple paid from extra all six entry orders 0,dm23ex2-085,dm23ex2-087,dm23ex2-086",
+              "GP mandatory exact triple paid from extra all six entry orders 0,dm23ex2-085,dm23ex2-086,dm23ex2-087",
+              "GP mandatory exact triple paid from extra all six entry orders 0,dm23ex2-087,dm23ex2-085,dm23ex2-086",
+              "GP mandatory exact triple paid from extra all six entry orders 0,dm23ex2-087,dm23ex2-086,dm23ex2-085",
+              "GP mandatory exact triple paid from extra all six entry orders 0,dm23ex2-086,dm23ex2-085,dm23ex2-087",
+              "GP mandatory exact triple paid from extra all six entry orders 0,dm23ex2-086,dm23ex2-087,dm23ex2-085",
+              "MiracleZ paid5 blocker and only own end untap p0",
+              "Genmu ignored fifth-cost Terra has no GP link until abilities return p0",
+              "QA43932 literal Cyclita last-entry JD effect reaches awakened current unit, front blocker/guardman text does not p0",
+              "Whole GP linked unit has no unlink replacement and all3 physical cards return extra after 0,grave",
+              "Whole GP linked unit has no unlink replacement and all3 physical cards return extra after 0,hand",
+              "Whole GP linked unit has no unlink replacement and all3 physical cards return extra after 0,mana",
+              "Whole GP linked unit has no unlink replacement and all3 physical cards return extra after 0,deck",
+              "Whole GP linked unit has no unlink replacement and all3 physical cards return extra after 0,shields",
+              "Encrypted service GP back multi-zone deployment keeps all physical cells and selected cards p0",
+              "GP mandatory exact triple paid from extra all six entry orders 1,dm23ex2-085,dm23ex2-087,dm23ex2-086",
+              "GP mandatory exact triple paid from extra all six entry orders 1,dm23ex2-085,dm23ex2-086,dm23ex2-087",
+              "GP mandatory exact triple paid from extra all six entry orders 1,dm23ex2-087,dm23ex2-085,dm23ex2-086",
+              "GP mandatory exact triple paid from extra all six entry orders 1,dm23ex2-087,dm23ex2-086,dm23ex2-085",
+              "GP mandatory exact triple paid from extra all six entry orders 1,dm23ex2-086,dm23ex2-085,dm23ex2-087",
+              "GP mandatory exact triple paid from extra all six entry orders 1,dm23ex2-086,dm23ex2-087,dm23ex2-085",
+              "MiracleZ paid5 blocker and only own end untap p1",
+              "Genmu ignored fifth-cost Terra has no GP link until abilities return p1",
+              "QA43932 literal Cyclita last-entry JD effect reaches awakened current unit, front blocker/guardman text does not p1",
+              "Whole GP linked unit has no unlink replacement and all3 physical cards return extra after 1,grave",
+              "Whole GP linked unit has no unlink replacement and all3 physical cards return extra after 1,hand",
+              "Whole GP linked unit has no unlink replacement and all3 physical cards return extra after 1,mana",
+              "Whole GP linked unit has no unlink replacement and all3 physical cards return extra after 1,deck",
+              "Whole GP linked unit has no unlink replacement and all3 physical cards return extra after 1,shields",
+              "Encrypted service GP back multi-zone deployment keeps all physical cells and selected cards p1"
+            ],
+            "logSha256": "1fd719dd928bddb1265ab4f6cc09d547dd7dda6654c7f2d8870a3a7713f66c18"
+          }
+        ],
+        "relatedDistinctPassed": 63,
+        "relatedSuccessfulExecutions": 63,
+        "sourceHashes": {
+          "dist/cards.json": "d6d495e21a5efff866d44017e0be5f4326fb0079f84d8871fc19a5e3efa34bb6",
+          "tests/standard2679-effects.test.mjs": "9e42fea41687d410ddc6ad1fd9a95653fea806cec1eb7f31597056383abf38f8"
+        },
+        "note": "All3 psychic original fronts and complete shared back field verified with6 full image hashes. Existing native immediate GP link and field aura/end/look processing reused without engine modification. All6 entry orders per seat, native4th entry interruption45097, own-end-only mandatory untap33223, private top10 upTo2 with full shuffle, own/new creatures grants, continuous mute,2stacking fields, native block obligations and element-vs-creature targeting, duplicate pair selection, sealed host,5departures to extra and encrypted service. Initial failures corrected fixture spell-as-blocker, real seal attachment, action-choice references, deterministic RNG, auto-resolving endstep and element option on task; image metadata was restored after verifier rewrite. Later bounded runs passed every failed logical case; successful unchanged groups not rerun."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11747,
+        "addedNames": 271,
+        "remaining": 102,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2679,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 392,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2678,
-    "nextPhase": 2679,
+    "lastVerifiedPhase": 2679,
+    "nextPhase": 2680,
     "workInProgress": null,
     "nextCandidates": [
+      "dm12-005",
       "dmr09-025",
-      "dm23ex3-OR2",
-      "dm23bd7-009",
-      "dmex18-051"
+      "dmrp10-m03"
     ],
     "steps": "Verified2676 adds full4-face original dmbd13-001 on one physical card. Current11742,target11849,remaining107; current373 request added266. All84 distinct focused+154 related, check22.326s, actual nameKey audit and old11741 definitions/IDs/images/save invariants pass. All4 exact printed-name official searches sameID, all4 full images reviewed, official38702 caster destruction choice and40142 actual revolution exchange failure/no flip/continued attack. Shared3-face helpers generalized optional base argument; old0/1/2 saves and sequential awakening/release unchanged. New card fronts7 awaken directly final21, mandatory3-way ParallelRelease, paid7 allfronts/paid21 final, exact source/partner colors, source mute/seals, rainbow onebody, actual Jigen pureflips all4, snapshot/encrypted choices, public opponent top3/twin-cost/Infinity/owner order, actual freeze attack+block expiry, Nature ramp/optional return and final attack draw+ramp+optional fight. Infinity fixture corrected from Genmu-muted SliverQueen5 permission to real unmuted StormHole7, then unbounded cap omitted; public Target preview fixed; no unresolved new-card issue. Next grouped candidates promoy14-037 startHandForbiddenPulse, dmr09-025 exactDeckTopMana provenance, dm23ex3-OR2 entry-trigger suppression distinct from entry rules. Other screened native text dmrp10-009 shield-group replacement/secret look/exchange; dmx12a-014 printed tap-icon borrow needs image; dmx08-010 variable2/3 mana+tap-trigger grave across payments; dmex07-m06 mixedbattlegrave simultaneous cost+orderedBottom and physicalDolszak/sources held; dm25rp4-025 nested soul counterexecution; dm26rp3-004 cross-owner physical twinspell then graveelement entry. Not registered partially. Older pending/full/long arrays unchanged; knownpending103 plus4 genuine discoveries required. No push/publication/Netlify/automation restart.",
     "knownIssues": [
@@ -892979,12 +893512,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2678,
-      "baseline": "55974b90e8b0ce3b48e080f24321c1fe736b98d4",
-      "supportedNames": 11744,
-      "artifact": "tools/target10000-registration-checkpoint-2678.json",
-      "checkedAt": "2026-12-05T10:11:37.041Z",
-      "localCommit": "8bad277885700c1aa330a652586596940b7454ec"
+      "phase": 2679,
+      "baseline": "6a196f77b26799a65b46476461b537b81c2ef0f3",
+      "supportedNames": 11747,
+      "artifact": "tools/target10000-registration-checkpoint-2679.json",
+      "checkedAt": "2026-12-05T10:20:35.508Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -896103,8 +896635,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11744,
-      "remaining": 105,
+      "currentNames": 11747,
+      "remaining": 102,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -896113,20 +896645,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2678,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2678.json",
+      "lastPhase": 2679,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2679.json",
       "nextCandidates": [
+        "dm12-005",
         "dmr09-025",
-        "dm23ex3-OR2",
-        "dm23bd7-009",
-        "dmex18-051"
+        "dmrp10-m03"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "8bad277885700c1aa330a652586596940b7454ec",
-      "lastVerifiedCommit": "8bad277885700c1aa330a652586596940b7454ec",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11744 plus known pending 101 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11747 plus known pending 98 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -896137,25 +896668,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 268,
-      "knownPendingNames": 101,
+      "addedNames": 271,
+      "knownPendingNames": 98,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11743,
-        "addedNames": 267,
-        "remaining": 106,
+        "currentNames": 11744,
+        "addedNames": 268,
+        "remaining": 105,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2677,
-        "lastVerifiedCodeCommit": "bee63c6f4ba6e5e90ffc1cda0dede7179596bd91",
+        "lastVerifiedPhase": 2678,
+        "lastVerifiedCodeCommit": "8bad277885700c1aa330a652586596940b7454ec",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 388,
+          "addedNames": 389,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -928524,7 +929055,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2678,
+      "phase": 2679,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -929062,8 +929593,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11744,
-      "remaining": 105,
+      "currentNames": 11747,
+      "remaining": 102,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -929072,20 +929603,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2678,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2678.json",
+      "lastPhase": 2679,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2679.json",
       "nextCandidates": [
+        "dm12-005",
         "dmr09-025",
-        "dm23ex3-OR2",
-        "dm23bd7-009",
-        "dmex18-051"
+        "dmrp10-m03"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "8bad277885700c1aa330a652586596940b7454ec",
-      "lastVerifiedCommit": "8bad277885700c1aa330a652586596940b7454ec",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11744 plus known pending 101 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11747 plus known pending 98 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -929096,25 +929626,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 389,
-      "knownPendingNames": 101,
+      "addedNames": 392,
+      "knownPendingNames": 98,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11744,
-        "addedNames": 268,
-        "remaining": 105,
+        "currentNames": 11747,
+        "addedNames": 271,
+        "remaining": 102,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2678,
-        "lastVerifiedCodeCommit": "8bad277885700c1aa330a652586596940b7454ec",
+        "lastVerifiedPhase": 2679,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 389,
+          "addedNames": 392,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -929953,17 +930483,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11744,
-      "addedNames": 268,
-      "remaining": 105,
+      "currentNames": 11747,
+      "addedNames": 271,
+      "remaining": 102,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2678,
-      "lastVerifiedCodeCommit": "8bad277885700c1aa330a652586596940b7454ec",
+      "lastVerifiedPhase": 2679,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 389,
+        "addedNames": 392,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -982127,10 +982657,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2678,
+    "phase": 2679,
     "threshold": 11849,
-    "supportedNames": 11744,
-    "pendingNames": 101,
+    "supportedNames": 11747,
+    "pendingNames": 98,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -982139,7 +982669,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2678.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2679.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
