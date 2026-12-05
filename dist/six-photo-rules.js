@@ -1872,7 +1872,7 @@ export function createSixPhotoRules(api){
  function list(s,t){if(t.g2133PhysicalBattle){
   const used=(t.rows||[]).reduce((n,r)=>{const x=api.physicalCards(s).find(y=>y.uid===r.uid);return n+(x?joeCardCost2133(s,r.p,x):0);},0),budget=t.budget==='∞'?Infinity:t.budget;
   return [...cardMoveRows579(s,{...t,owner:t.owner,zones:['battle']}).values()].filter(r=>
-   !(t.selected||[]).includes(r.x.uid)&&api.targetable(s,t.p,r.p,r.x)&&used+joeCardCost2133(s,r.p,r.x)<=budget);
+   !(t.selected||[]).includes(r.x.uid)&&api.targetable(s,t.p,r.p,r.x)&&(t.g2680Strict?used+joeCardCost2133(s,r.p,r.x)<budget:used+joeCardCost2133(s,r.p,r.x)<=budget));
  }if(t.g1779PhysicalOwnCards){const p=t.owner??t.p;return [...cardMoveRows579(s,{...t,p,owner:p,zones:['hand','battle']}).values()].filter(r=>!(t.selected||[]).includes(r.x.uid)&&api.targetable(s,p,p,r.x));}const p=t.owner==='self'?t.p:t.owner==='opponent'?1-t.p:t.owner??t.p,own=s.players[p];return(t.zones||[t.origin||'hand']).flatMap(origin=>((t.g2632Chris||t.g210ManaUntap||t.g806MultiUntap||t.g803DeployForOwner||t.g837Reikon||t.g1009AfterMoveAttempt||t.g1011ChooseBeforeMove||api.canMoveZone(s,p,origin))?own[origin]||[]:[]).flatMap(x=>extraFaces1104(x,t,origin)).filter(x=>(t.g1121RepeatTarget||!(t.selected||[]).includes(x.uid))&&(!t.g187OwnPick||!x.sealed)&&(!t.g186Other||x.uid!==t.uid)&&(!t.g179Other||!api.allLayers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0)))&&(!t.g899RampTapped||!api.allLayers(x).some(y=>y.uid===t.uid&&(y.incarnation||0)===(t.incarnation||0)))&&(origin!=='battle'||!t.g1654CreatureOrMana||api.isCreature(s,x))&&(!t.g1976Refs||t.g1976Refs.some(r=>r.uid===x.uid&&r.serial===(x.zoneSerial||0)))&&matches(s,p,x,t.filter)&&matchesDeathDeployment960(t,x)&&(!t.g2007OriginSlots||!(t.rows||[]).some(r=>r.origin===origin))&&fitsCostSlots1669(s,t,p,x,origin)&&fitsColorSlots1989(s,t,p,x,origin)&&fitsBudget1989(s,t,p,x,origin)&&fitsNameSlots1956(s,t,x)&&(!t.g1593DistinctNames||!(t.selected||[]).some(uid=>{const selected=own[origin]?.find(y=>y.uid===uid);return selected&&creatureFaceName(card(selected))===creatureFaceName(card(x));}))&&(!t.g806MultiUntap||multicolorUntap806(s,p,x,origin))).filter(x=>t.g409Budget===undefined||!x.faceDown&&(t.rows||[]).reduce((n,r)=>n+cost(card(s.players[r.p][r.origin].find(y=>y.uid===r.uid))),0)+cost(api.zoneCard(s,p,x))<(t.g409Budget==='∞'?Infinity:t.g409Budget)).filter(x=>(!t.g530Ids||t.g1633ExtraOrigins?.includes(origin)||t.g1114HandAndDeck&&origin==='hand'||t.g530Ids.includes(x.uid))&&fitsPower506(s,t,x)&&fitsCost513(s,t,x)&&fitsCost550(s,t,x,p,origin)).filter(x=>!t.deploy||t.g2175Door||canPut(deploymentState550(s,t),p,x,origin,!!t.execution,false,!!t.g2598DreamSelection)).filter(x=>origin!=='battle'||(t.implicitBattleSelection&&!x.sealed)||t.g1046NoChoiceProtection&&!externalProtection565(s,x).g1082ChoiceProtected||!api.targetable||api.targetable(s,t.p,p,x)).map(x=>({x,origin,p})));}
  function scryScore323(s,t,x){const c=card(x),magi=card(t.source).g34Attack?.find(d=>d.op==='Magibomber321');return api.isCreature(s,x)&&cost(c)<=(magi?.n||0)||cost(c)<=s.players[t.p].mana.length+1?-5:5;}
  function selectedBattleScore(s,t,x,candidates,n){
@@ -3604,11 +3604,28 @@ export function createSixPhotoRules(api){
  case'g34_JoeBottomOrder2133':
   for(const p of[s.active,1-s.active]){
    const rows=t.refs.flatMap(r=>{const x=r.owner===p&&s.players[p].deck.find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial);return x?[{uid:x.uid,label:card(x).name,cardId:x.cardId}]:[];});
-   if(rows.length>1)put(s,task('g78_BottomOrder',p,t.source,{rows,ordered:[],newCards:true}));
+   if(rows.length>1)put(s,task('g78_BottomOrder',p,t.source,{rows,ordered:[],newCards:true,...(t.g2680Strict?{g1660PublicPeek:t.g1660PublicPeek}:{})}));
   }break;
  case'g34_DynamoWindow2135':api.openDynamoWindow2135(s);break;
  case'g34_NamedStay2133':
   (s.extLimits??=[]).push({kind:'g2133NamedStay',player:t.p,name:t.name,source:t.source,spellCost:cost(card(t.source)),expires:'start',who:t.p});break;
+ case'g34_JoeReveal2680':{
+  const ids=look(s,{...t,n:2,public:true,g1826PublicReveal:true}),cards=ids.map(uid=>own.deck.find(y=>y.uid===uid)).filter(Boolean);
+  const refs=cards.map(x=>({uid:x.uid,serial:x.zoneSerial||0}));
+  const sums=cards.reduce((before,y)=>[...new Set(before.flatMap(n=>faces(api.zoneCard(s,t.p,y,'deck')).map(c=>n+cost(c))))],[0]).map(n=>n===Infinity?'∞':n);
+  const next={...t,op:'g34_JoeCost2680',refs,g1660PublicPeek:cards.map(x=>({id:x.cardId,label:'攻撃能力で公開したカード'}))};
+  if(sums.length===1)put(s,{...next,budget:sums[0]});
+  else choice(s,next,'公開した2枚で参照する合計コストを選ぶ',sums.map(n=>opt('合計コスト '+n,n,n==='∞'?100:n)));
+  break;
+ }
+ case'g34_JoeCost2680':if(t.budget!==undefined)start(s,t,[
+  {op:'Select',owner:1-t.p,origin:'battle',n:'all',optional:true,to:'deck',g173Targets:true,g193Select:true,g2133PhysicalBattle:true,g2680Strict:true,budget:t.budget,g1660PublicPeek:t.g1660PublicPeek},
+  {op:'JoeTake2680',refs:t.refs}
+ ]);break;
+ case'g34_JoeTake2680':{
+  for(const ref of t.refs||[]){const x=own.deck.find(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial);release(s,t.p,ref.uid);if(x)zoneMove(s,t.p,'deck',ref.uid,'hand',t);}
+  api.deckCheck(s,t.p);break;
+ }
  case'g34_JoeReveal2133':{
   const ids=look(s,{...t,n:2,public:true}),cards=ids.map(uid=>own.deck.find(y=>y.uid===uid)).filter(Boolean);
   const sums=cards.reduce((before,y)=>[...new Set(before.flatMap(n=>faces(api.zoneCard(s,t.p,y,'deck')).map(c=>n+cost(c))))],[0]).map(n=>n===Infinity?'∞':n);
@@ -14255,6 +14272,7 @@ export function createSixPhotoRules(api){
    put(s,{...t,op:'g34_RevealedHandCost1917',target:y.uid,serial:y.zoneSerial||0});}
   break;
  }
+ case'g34_JoeCost2680':put(s,{...t,budget:v});break;
  case'g34_JoeCost2133':put(s,{...t,budget:v});break;
  case'g34_RevealedHandCost1917':start(s,t,[{op:'Target',to:'grave',filter:{belowCost:v}}]);break;
  case'g34_KingShield2477':put(s,{...t,op:'g34_KingShieldOffer2477',shield:v});break;
