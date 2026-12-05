@@ -796,7 +796,7 @@ export function createSixPhotoRules(api){
    const c=api.zoneCard(s,p,x,'battle'),base=card(x.cardId);
    const add=c=>{
     if(c.ritual||c.startCard?.kind==='zeroryu'){types.add(x.startFlipped?'creature':c.ritual?'nebula':'ritual');return;}
-    if(c.g2667Pulse||c.startCard?.kind==='dokindam'&&!x.startFlipped){types.add('heartbeat');return;}
+    if(c.g2667Pulse||c.g2689OpeningForbidden&&c.type==='field'||c.startCard?.kind==='dokindam'&&!x.startFlipped){types.add('heartbeat');return;}
     if(c.forbiddenCore){types.add('core');return;}
     if(c.seedCreature||c.natureAce4||c.aceCivilization){types.add('seed');if(buried||api.isCreature(s,x))types.add('creature');return;}
     types.add(c.dragheart&&c.type==='field'?'fortress':c.type);
@@ -818,7 +818,7 @@ export function createSixPhotoRules(api){
   const types=new Set();
   for(const x of s.players[p].mana){if(x.faceDown)continue;for(const c of faces(api.zoneCard(s,p,x,'mana'))){
    if(c.seedCreature||c.natureAce4||c.aceCivilization){types.add('seed');types.add('creature');}
-   else types.add(c.forbiddenCore?'core':c.ritual?'nebula':c.startCard?.kind==='zeroryu'?'ritual':c.g2667Pulse||c.startCard?.kind==='dokindam'?'heartbeat':c.dragheart&&c.type==='field'?'fortress':c.type);
+   else types.add(c.forbiddenCore?'core':c.ritual?'nebula':c.startCard?.kind==='zeroryu'?'ritual':c.g2667Pulse||c.g2689OpeningForbidden&&c.type==='field'||c.startCard?.kind==='dokindam'?'heartbeat':c.dragheart&&c.type==='field'?'fortress':c.type);
   }}
   types.delete(undefined);return types.size;
  }
@@ -6328,6 +6328,7 @@ export function createSixPhotoRules(api){
   if(refs.length)api.discardSelected(s,t.p,refs.map(x=>x.uid),t.source,t.p,null,{...t,op:'g34_Execute',origin:'grave',spellOnly:true,g1616Refs:refs,g2017Rose:true,g1244NoEmptyOffer:true});break;
  }
  case'g34_BadsFinish2016':{const x=remove(own.g34Holding||[],t.uid);if(x)api.resumeBads2016(s,t.p,x,t.c,t.execution);break;}
+ case'g34_OpeningShieldLoss2689':{const rows=ownShieldGraveOptions(s,t.p);if(rows.length)choice(s,t,'相手のシールドを1つ選び、墓地に置く',rows,1-t.p);break;}
  case'g34_GoldShield2688':{
   const owner=1-t.p,shields=s.players[owner].shields,selected=t.selected||[],rows=shields.filter(x=>!api.shieldCards(x).some(y=>y.g37ShieldHeld));
   if(selected.length<Math.min(2,rows.length)){
@@ -15217,6 +15218,7 @@ export function createSixPhotoRules(api){
   const x=v&&own.mana.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial);
   if(x&&api.canMoveZone(s,t.p,'mana')){zoneMove(s,t.p,'mana',x.uid,'grave',t);start(s,t,[{op:'Raid767',race:t.race,races:t.races,max:t.max}]);}break;
  }
+ case'g34_OpeningShieldLoss2689':if(v)api.moveShield(s,t.p,v,'grave',{toOwnerGrave:true});break;
  case'g34_GoldShield2688':if(v&&!((t.selected||[]).some(r=>r.group===v.group)))put(s,{...t,selected:[...(t.selected||[]),v]});break;
  case'g34_DoubleRaidPick':raid764.doubleChosen(s,t,v);break;
  case'g34_DoubleRaidUse':raid764.doubleUseChosen(s,t,v);break;
@@ -17183,7 +17185,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(root&&c.g876ShieldTriggerCondition&&ownCondition(s,p,c.g876ShieldTriggerCondition))return true;
   if(root&&c.type==='creature'&&c.g433SeedTrigger&&s.players[p].battle.some(y=>!y.sealed&&matches(s,p,y,{g295Tamaseed:true})))return true;return active(s,p,'fourJustice').length>0&&s.players[p].battle.some(y=>api.layers(y).some(z=>(z.exLifeShieldUids||[z.exLifeShieldUid]).includes(group)));},
  // Mana entry is independent of casting or battlefield entry (QA39403/39404).
- pulseUnsealed2667(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid&&!x.faceDown&&card(x.cardId).g2667Pulse);if(x&&!api.ignored(s,x)&&!(s.players[p].seals||[]).some(y=>y.sealOf===uid))send(s,p,x,'PulseRelease2667');},
+ pulseUnsealed2667(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid&&!x.faceDown&&(card(x.cardId).g2667Pulse||card(x.cardId).g2689OpeningForbidden));if(x&&!api.ignored(s,x)&&!(s.players[p].seals||[]).some(y=>y.sealOf===uid)){if(card(x.cardId).g2689OpeningForbidden){if(!x.g1085Awakened){x.g1085Awakened=true;api.log(s,p,'forbiddenRelease','禁断のドキンダムに禁断解放',{cardId:x.cardId});send(s,p,x,'Target',{filter:{creature:true,maxPower:6666,g199Power:true},to:'grave'});}return;}send(s,p,x,'PulseRelease2667');}},
  sunriseUnsealed2541(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid&&!x.faceDown&&card(x.cardId).g2541ForbiddenSunrise);if(!x||api.ignored(s,x)||(s.players[p].seals||[]).some(y=>y.sealOf===uid))return;send(s,p,x,'SunriseBurst2541');},
  lotusUnsealed2034(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid&&!x.faceDown&&card(x.cardId).g2034Lotus);if(!x||(s.players[p].seals||[]).some(y=>y.sealOf===uid))return;const row=s.leaving?.rows.find(r=>r.player===p&&r.uid===uid);if(row?.plan?.kind==='leave')return;send(s,p,x,'LotusBloom2034');},
  manaAdded1653(s,p,cards,origins){const events=cards.flatMap((x,i)=>{const o=origins?.[i];return o?.zone&&!(o.zone==='mana'&&o.p===p)?[{...o,destination:p,cardOwner:x.cardOwner??o.p??p}]:[];});if(s.leaving&&s.g20LeavingUids)(s.leaving.g1653ManaArrivals??=[]).push(...events);else{manaWatch1653(s,events);inferMana2033(s,events);}},

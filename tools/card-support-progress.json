@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-05",
   "catalogueNames": 11849,
-  "supportedNames": 11758,
-  "pendingNames": 91,
-  "phase": 2688,
+  "supportedNames": 11759,
+  "pendingNames": 90,
+  "phase": 2689,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -86,7 +86,6 @@
     "ドラグハート・フォートレス": 1,
     "タマシード": 1,
     "禁断クリーチャー": 1,
-    "禁断の鼓動": 1,
     "GRクリーチャー": 2,
     "幸せのフィールド": 1,
     "サイキック・クリーチャー": 1,
@@ -96,7 +95,7 @@
   },
   "reasons": {
     "未対応の能力文": 75,
-    "複数面・特殊カードタイプまたは情報不足": 14,
+    "複数面・特殊カードタイプまたは情報不足": 13,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
   },
@@ -898511,15 +898510,474 @@
       },
       "verifiedCodeCommit": "a5a0f7af6638d55dd9623c2a2da0434d981f4d4c",
       "localCommit": "a5a0f7af6638d55dd9623c2a2da0434d981f4d4c"
+    },
+    {
+      "phase": 2689,
+      "checkedAt": "2026-12-05T15:58:43.212Z",
+      "baseline": "481e7a48b5e34cc35b19246285c5753a68f471d7",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11758,
+      "currentNames": 11759,
+      "remainingNames": 90,
+      "added": [
+        {
+          "id": "promoy14-037",
+          "name": "禁断 ～目醒めの刻～"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2689,
+        "baseline": "481e7a48b5e34cc35b19246285c5753a68f471d7",
+        "originalDefinitionsUnchanged": 11758,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11759,
+        "uniqueIds": 11759,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11860,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11758,
+        "existingImageReferenceRowsUnchanged": 15984,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2689": {
+          "name": "official-2689",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2689.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.32,
+          "log": "tmp/duema-target-10000/official-2689.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2689-final": {
+          "name": "focused-2689-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2689-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 11.296,
+          "log": "tmp/duema-target-10000/focused-2689-final.log",
+          "passed": 45,
+          "logSha256": "8f59a8207a0a821566a64ef4ef62ea930db5adca7421b22d4391d2e8ac59361b"
+        },
+        "related-2689-seals": {
+          "name": "related-2689-seals",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2667-effects.test.mjs",
+            "tests/standard2541-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 51.243,
+          "log": "tmp/duema-target-10000/related-2689-seals.log",
+          "passed": 97,
+          "logSha256": "50b851e4533b766538a1426dd2f79be96b5556acaf8a62fde5af89ab506f8e49"
+        },
+        "check-2689": {
+          "name": "check-2689",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.034,
+          "log": "tmp/duema-target-10000/check-2689.log",
+          "passed": 0,
+          "logSha256": "66bdde7b969f60785ef718654dccf6f6baf8b97cfcb000301f60f0d8aa251749"
+        },
+        "audit-2689": {
+          "name": "audit-2689",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.158,
+          "log": "tmp/duema-target-10000/audit-2689.log",
+          "passed": 0,
+          "logSha256": "18fbe3e565e02e810db76e430d3aa5d1066b97b9e182d611ad8025f849ec391f"
+        },
+        "invariants-2689": {
+          "name": "invariants-2689",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2689"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.712,
+          "log": "tmp/duema-target-10000/invariants-2689.log",
+          "passed": 0,
+          "logSha256": "ba375984d54f8e99fce68895a2c969ca5c0da798b9d01aad9a36fce71ccf486e"
+        },
+        "related-2689-opening": {
+          "name": "related-2689-opening",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(opening setup|対戦の初期配置|相手ターンのS|禁断解放後)",
+            "tests/engine.test.mjs",
+            "tests/standard1326-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.798,
+          "log": "tmp/duema-target-10000/related-2689-opening.log",
+          "passed": 4,
+          "logSha256": "0122de7a1af342a9b3c64dea6c25324e9892b702c7da9123196747cbc14cfb38"
+        },
+        "related-2689-loop": {
+          "name": "related-2689-loop",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Dionysus",
+            "tests/standard2604-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.44,
+          "log": "tmp/duema-target-10000/related-2689-loop.log",
+          "passed": 2,
+          "logSha256": "cbaffe92a0e44b8bdcbdf35cf053c8ba0f174207d40dcfe5a21ed9d10099e065"
+        }
+      },
+      "totalTestsPassed": 148,
+      "manifest": "tools/support-phase-2689.json",
+      "supported": 11759,
+      "pending": 90,
+      "engineVersion": "0.604.98",
+      "held": [
+        {
+          "id": "dm24rp4-026",
+          "reason": "実墓地到達数による召喚軽減の置換処理と支払い順を確認中。"
+        },
+        {
+          "id": "dmex18-051",
+          "reason": "ワンダブル両面唱えの一括支払い・個別軽減と1枚の物理カードを保持する継続処理が未実装。部分加算しない。"
+        }
+      ],
+      "nextCandidates": [
+        "dmrp22-5A",
+        "dm24rp4-026",
+        "dmex18-051"
+      ],
+      "verificationScope": "Exact two official printed faces/images/mana/restriction and QA48111; main40 initial five contains all copies, no startCard schema; four seals as entry state not CIP, native Command unseal immediate form change, mandatory <=6666 destruction, preserved back face hand/grave and native hand resummon9, disallowed zone state action, opponent chooses whole own shield on leaving, suppression, physical identity/AES and initial-deal regression. Duel Party is not a supported format; its six-card hand QA not applied to normal five.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2689-first",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2689-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 9.563,
+          "log": "tmp/duema-target-10000/focused-2689-first.log",
+          "reason": "Initial official-mana guard caught true printed mana0; corrected spec and reverified before expansion. Initial focused failures were fixture assertion for object-valued target and nonexistent test-only Seal opcode; corrected to native Target seal. All39 complete cases pass. Front uses its own heartbeat marker, not Pulse leave protection. No part implementation counted. Extended tests found the need to reserve opening copies before a separate start card consumes seals; fixed and tested20seeds/bothseats. Mandatory Dionysus state-move cycle uses existing rematch phase, proven bounded and card-conserving."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 148,
+      "successfulEffectTestExecutions": 148,
+      "testCountInterpretation": "45 distinct focused and103 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2689,
+        "inputs": [
+          {
+            "name": "focused-2689-final",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2689-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 11.296,
+            "log": "tmp/duema-target-10000/focused-2689-final.log",
+            "passedCases": [
+              "phase2689 full official faces, stats, images, restrictions and original/reprint IDs",
+              "opening rule includes 1 physical cards within ordinary five, never shield or start zone 0",
+              "opening rule includes 1 physical cards within ordinary five, never shield or start zone 1",
+              "opening rule includes 4 physical cards within ordinary five, never shield or start zone 0",
+              "opening rule includes 4 physical cards within ordinary five, never shield or start zone 1",
+              "front paid4 is heartbeat not creature and immediately enters with exactly4 physical seals 0",
+              "front can leave normally; its seals become orphaned without forbidden release 0",
+              "native matching own Commands remove one seal and fourth immediately changes form without new entry 0",
+              "all seals actually gone triggers mandatory live <=6666 destruction, no 7000 target 0",
+              "back leaving lets opponent choose own whole shield, stays back in hand and paid9 resummon adds no seals 0",
+              "back mana is real arrival then state-action grave, preserving printed back and physical UID 0,mana",
+              "back deck is real arrival then state-action grave, preserving printed back and physical UID 0,deck",
+              "back shields is real arrival then state-action grave, preserving printed back and physical UID 0,shields",
+              "back extra is real arrival then state-action grave, preserving printed back and physical UID 0,extra",
+              "back re-sealing makes creature ignored, then unsealing never repeats forbidden-release 0",
+              "fresh front unseal on same turn does not grant speed or psychic awakening immunity 0",
+              "back hand summoning roundtrip and forbidden release survive encrypted service 0",
+              "front paid4 is heartbeat not creature and immediately enters with exactly4 physical seals 1",
+              "front can leave normally; its seals become orphaned without forbidden release 1",
+              "native matching own Commands remove one seal and fourth immediately changes form without new entry 1",
+              "all seals actually gone triggers mandatory live <=6666 destruction, no 7000 target 1",
+              "back leaving lets opponent choose own whole shield, stays back in hand and paid9 resummon adds no seals 1",
+              "back mana is real arrival then state-action grave, preserving printed back and physical UID 1,mana",
+              "back deck is real arrival then state-action grave, preserving printed back and physical UID 1,deck",
+              "back shields is real arrival then state-action grave, preserving printed back and physical UID 1,shields",
+              "back extra is real arrival then state-action grave, preserving printed back and physical UID 1,extra",
+              "back re-sealing makes creature ignored, then unsealing never repeats forbidden-release 1",
+              "fresh front unseal on same turn does not grant speed or psychic awakening immunity 1",
+              "back hand summoning roundtrip and forbidden release survive encrypted service 1",
+              "native initial5 rule also applies to Original with private opponent hand 0",
+              "front manual-mana cancellation retains hand, entire library and no new seals 0",
+              "front entry seal state survives creature-only CIP silence and wrong-color commands 0",
+              "back native grave deployment stays creature without new seal or release event 0",
+              "back simultaneous multiple shield-group cards follow owner grave and old physical IDs 0",
+              "native initial5 rule also applies to Original with private opponent hand 1",
+              "front manual-mana cancellation retains hand, entire library and no new seals 1",
+              "front entry seal state survives creature-only CIP silence and wrong-color commands 1",
+              "back native grave deployment stays creature without new seal or release event 1",
+              "back simultaneous multiple shield-group cards follow owner grave and old physical IDs 1",
+              "back compulsory Dionysus grave-to-mana loop uses existing rematch phase without hanging 0",
+              "back compulsory Dionysus grave-to-mana loop uses existing rematch phase without hanging 1",
+              "opening card is reserved before another start card consumes six physical seals 0",
+              "release destruction inclusive live power6666 but not6667 0",
+              "opening card is reserved before another start card consumes six physical seals 1",
+              "release destruction inclusive live power6666 but not6667 1"
+            ],
+            "logSha256": "8f59a8207a0a821566a64ef4ef62ea930db5adca7421b22d4391d2e8ac59361b"
+          }
+        ],
+        "distinctPassed": 45,
+        "relatedDistinctPassed": 103,
+        "relatedSuccessfulExecutions": 103,
+        "relatedEvidence": [
+          {
+            "name": "related-2689-seals",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2667-effects.test.mjs",
+              "tests/standard2541-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 51.243,
+            "log": "tmp/duema-target-10000/related-2689-seals.log",
+            "passedCases": [
+              "phase2541 full official faces, stats, images, restrictions and original/reprint IDs",
+              "Paid2 non-D2 field puts four actual top cards as seals, retains visible field abilities 0",
+              "Sealed field reduction matches Darkness/Fire Commands OR Forbidden name exactly once 0,dmr23-043",
+              "Sealed field reduction matches Darkness/Fire Commands OR Forbidden name exactly once 0,dm25rp3-DM1",
+              "Sealed field reduction matches Darkness/Fire Commands OR Forbidden name exactly once 0,dmr22-051",
+              "Sealed field reduction matches Darkness/Fire Commands OR Forbidden name exactly once 0,dmr21-072",
+              "Sealed field reduction matches Darkness/Fire Commands OR Forbidden name exactly once 0,dmd35-007",
+              "Sealed field reduction matches Darkness/Fire Commands OR Forbidden name exactly once 0,dm23ex2-027",
+              "Sealed field reduction matches Darkness/Fire Commands OR Forbidden name exactly once 0,dm01-108",
+              "Sealed field reduction matches Darkness/Fire Commands OR Forbidden name exactly once 0,dm01-083",
+              "Distinct fields stack with minimum1, ordinary multis enter mana tapped 0",
+              "Four actual matching Commands unseal one each; final seal triggers shuffle then any grave card recovery 0",
+              "Wrong color Commander cannot unseal Sunrise; opponent Command never unseals mine 0",
+              "Literal QA43791 Makua moves only sealed field element into mana, all four seals fall to grave and no burst 0",
+              "Actual Diamond Star disables reduction while seals remain and field stays visible 0",
+              "Encrypted account final matching Command unseal and mandatory recovery preserve identities 0",
+              "Paid2 non-D2 field puts four actual top cards as seals, retains visible field abilities 1",
+              "Sealed field reduction matches Darkness/Fire Commands OR Forbidden name exactly once 1,dmr23-043",
+              "Sealed field reduction matches Darkness/Fire Commands OR Forbidden name exactly once 1,dm25rp3-DM1",
+              "Sealed field reduction matches Darkness/Fire Commands OR Forbidden name exactly once 1,dmr22-051",
+              "Sealed field reduction matches Darkness/Fire Commands OR Forbidden name exactly once 1,dmr21-072",
+              "Sealed field reduction matches Darkness/Fire Commands OR Forbidden name exactly once 1,dmd35-007",
+              "Sealed field reduction matches Darkness/Fire Commands OR Forbidden name exactly once 1,dm23ex2-027",
+              "Sealed field reduction matches Darkness/Fire Commands OR Forbidden name exactly once 1,dm01-108",
+              "Sealed field reduction matches Darkness/Fire Commands OR Forbidden name exactly once 1,dm01-083",
+              "Distinct fields stack with minimum1, ordinary multis enter mana tapped 1",
+              "Four actual matching Commands unseal one each; final seal triggers shuffle then any grave card recovery 1",
+              "Wrong color Commander cannot unseal Sunrise; opponent Command never unseals mine 1",
+              "Literal QA43791 Makua moves only sealed field element into mana, all four seals fall to grave and no burst 1",
+              "Actual Diamond Star disables reduction while seals remain and field stays visible 1",
+              "Encrypted account final matching Command unseal and mandatory recovery preserve identities 1",
+              "phase2667 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2667 both2 full official artworks hashed Fire2/0 normal mana1 forbidden pulse with no synthetic IDs",
+              "phase2667 paid2 entry exactly6 actual sealed top cards THEN controller draws next seventh 0",
+              "phase2667 pulse cannot leave even own effect any destination, all6 seals stay 0,grave",
+              "phase2667 pulse cannot leave even own effect any destination, all6 seals stay 0,hand",
+              "phase2667 pulse cannot leave even own effect any destination, all6 seals stay 0,mana",
+              "phase2667 pulse cannot leave even own effect any destination, all6 seals stay 0,deck",
+              "phase2667 pulse cannot leave even own effect any destination, all6 seals stay 0,shields",
+              "phase2667 ignored field can leave, all6 seals orphan grave; no false release 0",
+              "phase2667 matching own command removes one seal each and only final actually offers release 0",
+              "phase2667 wrong color command and opposing command do not remove pulse seals 0",
+              "phase2667 final seal optional ONE creature from mixed3 zones and native shuffle 0,deck",
+              "phase2667 final seal optional ONE creature from mixed3 zones and native shuffle 0,mana",
+              "phase2667 final seal optional ONE creature from mixed3 zones and native shuffle 0,grave",
+              "phase2667 optional decline deploys none but shuffles intact deck and retains field 0",
+              "phase2667 evolutionary creature obeys real native base selection and no baseless selection 0",
+              "phase2667 last seal movement to nongrave zone also releases once 0,hand",
+              "phase2667 last seal movement to nongrave zone also releases once 0,mana",
+              "phase2667 last seal movement to nongrave zone also releases once 0,deck",
+              "phase2667 ignored during final actual seal move does not trigger or retroactively release 0",
+              "phase2667 hand only can prevent seal placement but never false unseal; creature-only CIP silence ignores neither pulse nor draw 0,dmrp17-033",
+              "phase2667 hand only can prevent seal placement but never false unseal; creature-only CIP silence ignores neither pulse nor draw 0,dm23bd1-007",
+              "phase2667 hand only can prevent seal placement but never false unseal; creature-only CIP silence ignores neither pulse nor draw 0,dmrp15-km1",
+              "phase2667 Apul excludes mana grave but not legal deck choice; hand-only forbids all offhand deployment 0",
+              "phase2667 deck inspection lock suppresses hidden deck and still permits mana or grave creature 0",
+              "phase2667 creature-specific Tokoshie replacement redirects chosen deck card to mana 0",
+              "phase2667 printed pulse type counts as heartbeat distinct from field and creature, not normal field 0",
+              "phase2667 owner foreign seal library6 then controller draw1 and own selection zones 0",
+              "phase2667 short owner deck seals last cards and loses before draw with physical conservation 0",
+              "phase2667 encrypted private full library inspection is visible only to chooser and native deployment preserves IDs 0",
+              "phase2667 paid2 entry exactly6 actual sealed top cards THEN controller draws next seventh 1",
+              "phase2667 pulse cannot leave even own effect any destination, all6 seals stay 1,grave",
+              "phase2667 pulse cannot leave even own effect any destination, all6 seals stay 1,hand",
+              "phase2667 pulse cannot leave even own effect any destination, all6 seals stay 1,mana",
+              "phase2667 pulse cannot leave even own effect any destination, all6 seals stay 1,deck",
+              "phase2667 pulse cannot leave even own effect any destination, all6 seals stay 1,shields",
+              "phase2667 ignored field can leave, all6 seals orphan grave; no false release 1",
+              "phase2667 matching own command removes one seal each and only final actually offers release 1",
+              "phase2667 wrong color command and opposing command do not remove pulse seals 1",
+              "phase2667 final seal optional ONE creature from mixed3 zones and native shuffle 1,deck",
+              "phase2667 final seal optional ONE creature from mixed3 zones and native shuffle 1,mana",
+              "phase2667 final seal optional ONE creature from mixed3 zones and native shuffle 1,grave",
+              "phase2667 optional decline deploys none but shuffles intact deck and retains field 1",
+              "phase2667 evolutionary creature obeys real native base selection and no baseless selection 1",
+              "phase2667 last seal movement to nongrave zone also releases once 1,hand",
+              "phase2667 last seal movement to nongrave zone also releases once 1,mana",
+              "phase2667 last seal movement to nongrave zone also releases once 1,deck",
+              "phase2667 ignored during final actual seal move does not trigger or retroactively release 1",
+              "phase2667 hand only can prevent seal placement but never false unseal; creature-only CIP silence ignores neither pulse nor draw 1,dmrp17-033",
+              "phase2667 hand only can prevent seal placement but never false unseal; creature-only CIP silence ignores neither pulse nor draw 1,dm23bd1-007",
+              "phase2667 hand only can prevent seal placement but never false unseal; creature-only CIP silence ignores neither pulse nor draw 1,dmrp15-km1",
+              "phase2667 Apul excludes mana grave but not legal deck choice; hand-only forbids all offhand deployment 1",
+              "phase2667 deck inspection lock suppresses hidden deck and still permits mana or grave creature 1",
+              "phase2667 creature-specific Tokoshie replacement redirects chosen deck card to mana 1",
+              "phase2667 printed pulse type counts as heartbeat distinct from field and creature, not normal field 1",
+              "phase2667 owner foreign seal library6 then controller draw1 and own selection zones 1",
+              "phase2667 short owner deck seals last cards and loses before draw with physical conservation 1",
+              "phase2667 encrypted private full library inspection is visible only to chooser and native deployment preserves IDs 1",
+              "phase2667 actual BaromSpawn destroys all6 seals simultaneously exactly one release while field cannot leave 0",
+              "phase2667 actual AllDelete cannot move field, does move6 seals, independent pending release still resolves 0",
+              "phase2667 source CIP already pending still draws if ignored field can leave before resolving seals 0",
+              "phase2667 zero eligible creature still privately shows entire library then confirmation and shuffle 0",
+              "phase2667 actual BaromSpawn destroys all6 seals simultaneously exactly one release while field cannot leave 1",
+              "phase2667 actual AllDelete cannot move field, does move6 seals, independent pending release still resolves 1",
+              "phase2667 source CIP already pending still draws if ignored field can leave before resolving seals 1",
+              "phase2667 zero eligible creature still privately shows entire library then confirmation and shuffle 1"
+            ],
+            "logSha256": "50b851e4533b766538a1426dd2f79be96b5556acaf8a62fde5af89ab506f8e49"
+          },
+          {
+            "name": "related-2689-opening",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=^(opening setup|対戦の初期配置|相手ターンのS|禁断解放後)",
+              "tests/engine.test.mjs",
+              "tests/standard1326-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 0.798,
+            "log": "tmp/duema-target-10000/related-2689-opening.log",
+            "passedCases": [
+              "opening setup and first-player draw: five shields, five cards, thirty in deck",
+              "対戦の初期配置で封印はシールドと手札より先に置かれ、超GRは山札と独立する",
+              "相手ターンのS・トリガーで禁断解放し、相手クリーチャーを封印する",
+              "禁断解放後のドキンダムXが離れると持ち主は敗北する"
+            ],
+            "logSha256": "0122de7a1af342a9b3c64dea6c25324e9892b702c7da9123196747cbc14cfb38"
+          },
+          {
+            "name": "related-2689-loop",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=Dionysus",
+              "tests/standard2604-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.44,
+            "log": "tmp/duema-target-10000/related-2689-loop.log",
+            "passedCases": [
+              "phase2604 Dio excludes itself but distinct duplicate Dionysus protects first 0",
+              "phase2604 Dio excludes itself but distinct duplicate Dionysus protects first 1"
+            ],
+            "logSha256": "cbaffe92a0e44b8bdcbdf35cf053c8ba0f174207d40dcfe5a21ed9d10099e065"
+          }
+        ],
+        "sourceHashes": {
+          "dist/engine.js": "afae35bee1472b3712b60fdea4cf6994a68e8caef1ff3ff9f62941d6130af045",
+          "dist/six-photo-rules.js": "080d5e469f4d993027a3ec09962f00baa55c60edbf022757a374585cfb746fd7",
+          "tests/standard2689-effects.test.mjs": "f570bd6b0e58e22d9b586bcc6ae9af0e9fbe714f1c3bcd76afb0c2175dd026b7"
+        },
+        "scope": "Both official full faces/images and actual mana0; initial five inclusion1/4copies in both seats and Original/Advance, reserved before other start seals20 seeds; front paid4 ordinary movable heartbeat enters4 seals before triggers, no Pulse leave protection; native matching Command remove, immediate one-time forbidden release and mandatory live<=6666 destroy; same-turn sickness preserved; back native9 hand summon/grave deployment retains face, no seals, opponent chooses own whole shield on departure; disallowed zone real arrivals followed by state move, mandatory Dionysus cycle detected with existing rematch phase; native re-sealing, privacy/AES and cancellation;103 existing seal/start/Dionysus cases. QA48111 is reviewed outside supported Duel Party mode, no claim to reproduce six-card format. No full npm test or old long groups."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11759,
+        "addedNames": 283,
+        "remaining": 90,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2689,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 404,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2688,
-    "nextPhase": 2689,
+    "lastVerifiedPhase": 2689,
+    "nextPhase": 2690,
     "workInProgress": null,
     "nextCandidates": [
-      "dm24rp4-026",
       "dmrp22-5A",
+      "dm24rp4-026",
       "dmex18-051"
     ],
     "steps": "Verified2676 adds full4-face original dmbd13-001 on one physical card. Current11742,target11849,remaining107; current373 request added266. All84 distinct focused+154 related, check22.326s, actual nameKey audit and old11741 definitions/IDs/images/save invariants pass. All4 exact printed-name official searches sameID, all4 full images reviewed, official38702 caster destruction choice and40142 actual revolution exchange failure/no flip/continued attack. Shared3-face helpers generalized optional base argument; old0/1/2 saves and sequential awakening/release unchanged. New card fronts7 awaken directly final21, mandatory3-way ParallelRelease, paid7 allfronts/paid21 final, exact source/partner colors, source mute/seals, rainbow onebody, actual Jigen pureflips all4, snapshot/encrypted choices, public opponent top3/twin-cost/Infinity/owner order, actual freeze attack+block expiry, Nature ramp/optional return and final attack draw+ramp+optional fight. Infinity fixture corrected from Genmu-muted SliverQueen5 permission to real unmuted StormHole7, then unbounded cap omitted; public Target preview fixed; no unresolved new-card issue. Next grouped candidates promoy14-037 startHandForbiddenPulse, dmr09-025 exactDeckTopMana provenance, dm23ex3-OR2 entry-trigger suppression distinct from entry rules. Other screened native text dmrp10-009 shield-group replacement/secret look/exchange; dmx12a-014 printed tap-icon borrow needs image; dmx08-010 variable2/3 mana+tap-trigger grave across payments; dmex07-m06 mixedbattlegrave simultaneous cost+orderedBottom and physicalDolszak/sources held; dm25rp4-025 nested soul counterexecution; dm26rp3-004 cross-owner physical twinspell then graveelement entry. Not registered partially. Older pending/full/long arrays unchanged; knownpending103 plus4 genuine discoveries required. No push/publication/Netlify/automation restart.",
@@ -899423,12 +899881,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2688,
-      "baseline": "13cd29a264d094e2cb38f87ebb02d0bce9438ed2",
-      "supportedNames": 11758,
-      "artifact": "tools/target10000-registration-checkpoint-2688.json",
-      "checkedAt": "2026-12-05T15:38:56.228Z",
-      "localCommit": "a5a0f7af6638d55dd9623c2a2da0434d981f4d4c"
+      "phase": 2689,
+      "baseline": "481e7a48b5e34cc35b19246285c5753a68f471d7",
+      "supportedNames": 11759,
+      "artifact": "tools/target10000-registration-checkpoint-2689.json",
+      "checkedAt": "2026-12-05T15:58:43.212Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -902551,8 +903008,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11758,
-      "remaining": 91,
+      "currentNames": 11759,
+      "remaining": 90,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -902561,19 +903018,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2688,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2688.json",
+      "lastPhase": 2689,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2689.json",
       "nextCandidates": [
-        "dm24rp4-026",
         "dmrp22-5A",
+        "dm24rp4-026",
         "dmex18-051"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "a5a0f7af6638d55dd9623c2a2da0434d981f4d4c",
-      "lastVerifiedCommit": "a5a0f7af6638d55dd9623c2a2da0434d981f4d4c",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11758 plus known pending 91 = catalogue 11849. Target11849 still needs 0 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11759 plus known pending 90 = catalogue 11849. Target11849 still needs 0 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11849,
       "additionalDistinctDiscoveryNeeded": 0,
@@ -902584,25 +903041,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 282,
-      "knownPendingNames": 91,
+      "addedNames": 283,
+      "knownPendingNames": 90,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11757,
-        "addedNames": 281,
-        "remaining": 92,
+        "currentNames": 11758,
+        "addedNames": 282,
+        "remaining": 91,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2687,
-        "lastVerifiedCodeCommit": "29f70af60a08ef69da961b489d8bd36c54ee856d",
+        "lastVerifiedPhase": 2688,
+        "lastVerifiedCodeCommit": "a5a0f7af6638d55dd9623c2a2da0434d981f4d4c",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 402,
+          "addedNames": 403,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -934973,7 +935430,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2688,
+      "phase": 2689,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -935511,8 +935968,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11758,
-      "remaining": 91,
+      "currentNames": 11759,
+      "remaining": 90,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -935521,19 +935978,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2688,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2688.json",
+      "lastPhase": 2689,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2689.json",
       "nextCandidates": [
-        "dm24rp4-026",
         "dmrp22-5A",
+        "dm24rp4-026",
         "dmex18-051"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "a5a0f7af6638d55dd9623c2a2da0434d981f4d4c",
-      "lastVerifiedCommit": "a5a0f7af6638d55dd9623c2a2da0434d981f4d4c",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11758 plus known pending 91 = catalogue 11849. Target11849 still needs 0 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11759 plus known pending 90 = catalogue 11849. Target11849 still needs 0 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11849,
       "additionalDistinctDiscoveryNeeded": 0,
@@ -935544,25 +936001,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 403,
-      "knownPendingNames": 91,
+      "addedNames": 404,
+      "knownPendingNames": 90,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11758,
-        "addedNames": 282,
-        "remaining": 91,
+        "currentNames": 11759,
+        "addedNames": 283,
+        "remaining": 90,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2688,
-        "lastVerifiedCodeCommit": "a5a0f7af6638d55dd9623c2a2da0434d981f4d4c",
+        "lastVerifiedPhase": 2689,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 403,
+          "addedNames": 404,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -936414,17 +936871,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11758,
-      "addedNames": 282,
-      "remaining": 91,
+      "currentNames": 11759,
+      "addedNames": 283,
+      "remaining": 90,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2688,
-      "lastVerifiedCodeCommit": "a5a0f7af6638d55dd9623c2a2da0434d981f4d4c",
+      "lastVerifiedPhase": 2689,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 403,
+        "addedNames": 404,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -988695,10 +989152,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2688,
+    "phase": 2689,
     "threshold": 11849,
-    "supportedNames": 11758,
-    "pendingNames": 91,
+    "supportedNames": 11759,
+    "pendingNames": 90,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -988707,7 +989164,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2688.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2689.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
