@@ -17886,6 +17886,7 @@ const grave=s.players[p].grave.flatMap(x=>{
     !options.costPaid&&!options.paidMana;
    const untappedManaDestroys=g624EntryResponse==='opponentTurnUntappedManaDestroy'&&s.active===p&&!options.paidMana&&!y.sealed;
    const offHand=options.origin!==undefined&&options.origin!=='hand';
+   if(!y.sealed&&offHand&&effective(watcher,s).g2690OutsideHandMill)queue(s,1-p,watcher,[{op:'Offer',title:'相手の山札の上から5枚を墓地に置く？',defs:[{op:'Mill',owner:p,n:5,g1042Together:true}]}]);
    const offHandMana=g601OffHandMana&&offHand,offHandDestroy=g1161OffHandDestroy&&offHand;
    const nonSummon=options.execution===false&&(!effective(watcher,s).g1889OpponentTurnOnly||s.active===p)?g621NonSummon:null;
    const shieldWithoutMana=g624EntryResponse==='untappedManaShield'&&!options.paidMana&&!y.sealed;
