@@ -397382,17 +397382,81 @@
       "g2653ShieldTurn": true,
       "supportBatch": "phase-2653",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26ex2-016",
+      "name": "鬼黒皇グレイテスト・ジャオウガ",
+      "civ": "闇/火/自然",
+      "civilizations": [
+        "闇",
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7000,
+      "race": "デモニオ/鬼レクスターズ",
+      "text": "このクリーチャーを召喚する時、自分のシールドを２つまで選ぶ。選んだシールド１つにつき、このクリーチャーの召喚コストを１少なくする。このクリーチャーが出た時、選んだシールドを手札に加える。その「S・トリガー」は使えない。\nスター進化：デモニオ、闇、火、または自然の、クリーチャー１体の上に置く。\nマッハファイター\nW・ブレイカー\nこのクリーチャーが攻撃する時、自分の手札を１枚捨ててもよい。そうしたら、カードを２枚引き、コスト５以下のデモニオを１つ、自分の墓地から出す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm26ex2-016",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "race": "デモニオ"
+          },
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "火"
+          },
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "machFighter": true,
+      "breaker": 2,
+      "g2654ShieldCost": true,
+      "g34Attack": [
+        {
+          "op": "DiscardFor248",
+          "g770DiscardAttempt": true,
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 2
+            },
+            {
+              "op": "Select",
+              "origin": "grave",
+              "n": 1,
+              "deploy": true,
+              "filter": {
+                "element": true,
+                "race": "デモニオ",
+                "max": 5
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2654",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2653,
-    "checkedAt": "2026-12-05T02:02:38.182Z",
-    "baseCount": 11714,
+    "phase": 2654,
+    "checkedAt": "2026-12-05T02:19:46.089Z",
+    "baseCount": 11715,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11715,
+    "totalCount": 11716,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/49608/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -440221,6 +440285,20 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/48154/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2653,
+        "checkedAt": "2026-12-05T02:02:38.182Z",
+        "baseCount": 11714,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11715,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -204105,5 +204105,71 @@
       },
       "g2653ShieldTurn": true
     }
+  },
+  "dm26ex2-016": {
+    "phase": 2654,
+    "faces": [
+      {
+        "name": "鬼黒皇グレイテスト・ジャオウガ",
+        "typeText": "スター進化クリーチャー",
+        "civilizationText": "闇/火/自然",
+        "civilizations": [
+          "闇",
+          "火",
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーを召喚する時、自分のシールドを２つまで選ぶ。選んだシールド１つにつき、このクリーチャーの召喚コストを１少なくする。このクリーチャーが出た時、選んだシールドを手札に加える。その「S・トリガー」は使えない。\nスター進化：デモニオ、闇、火、または自然の、クリーチャー１体の上に置く。\nマッハファイター\nW・ブレイカー\nこのクリーチャーが攻撃する時、自分の手札を１枚捨ててもよい。そうしたら、カードを２枚引き、コスト５以下のデモニオを１つ、自分の墓地から出す。",
+        "race": "デモニオ/鬼レクスターズ",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "evolution": {
+        "any": [
+          {
+            "race": "デモニオ"
+          },
+          {
+            "civilization": "闇"
+          },
+          {
+            "civilization": "火"
+          },
+          {
+            "civilization": "自然"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "machFighter": true,
+      "breaker": 2,
+      "g2654ShieldCost": true,
+      "g34Attack": [
+        {
+          "op": "DiscardFor248",
+          "g770DiscardAttempt": true,
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 2
+            },
+            {
+              "op": "Select",
+              "origin": "grave",
+              "n": 1,
+              "deploy": true,
+              "filter": {
+                "element": true,
+                "race": "デモニオ",
+                "max": 5
+              }
+            }
+          ]
+        }
+      ]
+    }
   }
 }
