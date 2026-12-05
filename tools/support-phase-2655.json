@@ -1,0 +1,175 @@
+{
+  "phase": 2655,
+  "baseline": "34790ee1064342a75bbd0a6fc05a2862876f52d3",
+  "checkedAt": "2026-12-05T02:39:07.090Z",
+  "baseCount": 11716,
+  "target": 11849,
+  "description": "Complete Miroku mana card-type reduction, distinct-type top7 selection and any matching-type reply execution.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/47480/",
+    "https://dm.takaratomy.co.jp/rule/qa/47481/",
+    "https://dm.takaratomy.co.jp/rule/qa/47482/"
+  ],
+  "cards": [
+    {
+      "id": "dm25ex2-020",
+      "name": "仙界の麒麟児 ミロク",
+      "canonicalId": "dm25ex2-020",
+      "printId": "dm25ex2-020",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex2-020",
+      "faces": [
+        {
+          "name": "仙界の麒麟児 ミロク",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水/闇/火/自然",
+          "civilizations": [
+            "光",
+            "水",
+            "闇",
+            "火",
+            "自然"
+          ],
+          "cost": 40,
+          "costText": "40",
+          "abilityText": "このクリーチャーの召喚コストを、自分のマナゾーンにあるカードタイプ１つにつき７少なくする。ただし、コストは４以下にはならない。\nワールド・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から７枚を表向きにする。その中から、異なるカードタイプを持つカードを好きな数選び、手札に加える。残りを好きな順序で山札の下に置く。\n相手がカードを実行した時、自分は同じカードタイプのカードを１枚、自分の手札からコストを支払わずに実行してもよい。",
+          "race": "スターノイド/マシン・イーター",
+          "powerText": "36900",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g2655Miroku": true,
+        "breaker": "∞",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "MirokuReveal2655"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex2-020.jpg",
+      "imageSha256": "994c5775f7557ff069de7e3cbf1731553952bdb6bc24b19e6c1591499024b4b2",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex2-020-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "569c98ffcffe6897c6c67200b19b4ad0820b4cb70fc6ae2f4e4b3fbab71a1a27",
+        "allSearchIds": [
+          "dmex17-051",
+          "dm25ex2-020",
+          "dm23ex2-Cho006",
+          "dm22ex1-017",
+          "dm25ex4-SecSPR4",
+          "dm25ex4-SPR04"
+        ],
+        "allExactPrints": [
+          "dm25ex2-020"
+        ],
+        "excluded": [
+          {
+            "id": "dmex17-051",
+            "name": "ミロクの弟子 ニョライ"
+          },
+          {
+            "id": "dm23ex2-Cho006",
+            "name": "仙界一の天才 ミロク"
+          },
+          {
+            "id": "dm22ex1-017",
+            "name": "仙界一の天才 ミロク"
+          },
+          {
+            "id": "dm25ex4-SecSPR4",
+            "name": "魔導具の巨匠、ミロク"
+          },
+          {
+            "id": "dm25ex4-SPR04",
+            "name": "魔導具の巨匠、ミロク"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-05T02:39:07.090Z",
+        "sha256": "707fcac91f04e1db32757c361f861a0e86647ffd633e4d65401cd70d4d3a6946",
+        "facesMatched": true,
+        "imageSha256": "994c5775f7557ff069de7e3cbf1731553952bdb6bc24b19e6c1591499024b4b2"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47480/",
+      "sha256": "b1cc283df3e2ed2708e27048699f859f04420568f120045c87a5a7aba4e37271",
+      "checkedAt": "2026-12-05T02:39:07.090Z",
+      "reproduced": true,
+      "tests": "tests/standard2655-effects.test.mjs",
+      "ruling": "よくある質問 Q自分の《仙界の麒麟児 ミロク》のみがバトルゾーンにいる状況で、相手が《環嵐！ホールインワン・ヘラクレス》を実行しました。 この時、《仙界の麒麟児 ミロク》の「相手がカードを実行した時」の能力で、自分が手札から実行できるのはどのカードタイプのカードですか？ Aクリーチャーかタマシードを１つ、手札からコストを支払わずに実行できます。 ",
+      "literalFixture": "Both seats use actual dm22rp2-S8 Hercules or dmrp09-003 Wozreck twin as appropriate; the tests assert both legal type choices or select both identical multi-type revealed cards."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47481/",
+      "sha256": "8bb2373b2d4568bdf9f2f0f3ef5a18209444be1e9805450497d3cad55ea98443",
+      "checkedAt": "2026-12-05T02:39:07.090Z",
+      "reproduced": true,
+      "tests": "tests/standard2655-effects.test.mjs",
+      "ruling": "よくある質問 Q《仙界の麒麟児 ミロク》の「出た時」の能力で表向きにした中に《環嵐！ホールインワン・ヘラクレス》が２枚ありました。これをタマシード、クリーチャーとして２枚とも手札に加えられますか？ Aはい、２枚とも手札に加えられます。 ",
+      "literalFixture": "Both seats use actual dm22rp2-S8 Hercules or dmrp09-003 Wozreck twin as appropriate; the tests assert both legal type choices or select both identical multi-type revealed cards."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/47482/",
+      "sha256": "f1ad772007bce68b5be7d4dd3e1c57f9d54e1cd27620692fccc6c3c97cd2effc",
+      "checkedAt": "2026-12-05T02:39:07.090Z",
+      "reproduced": true,
+      "tests": "tests/standard2655-effects.test.mjs",
+      "ruling": "よくある質問 Q《仙界の麒麟児 ミロク》の「出た時」の能力で表向きにした中に《サイバー・K・ウォズレック / ウォズレックの審問》が２枚ありました。これをクリーチャー、呪文として２枚とも手札に加えられますか？ Aはい、２枚とも手札に加えられます。 ",
+      "literalFixture": "Both seats use actual dm22rp2-S8 Hercules or dmrp09-003 Wozreck twin as appropriate; the tests assert both legal type choices or select both identical multi-type revealed cards."
+    }
+  ],
+  "held": [
+    {
+      "id": "dm24rp4-026",
+      "reason": "Reduction counts cards ACTUALLY moved to grave before mana; Carol or optional discard replacement can alter payability and require a complete replayable cost transaction. No partial registration."
+    },
+    {
+      "id": "dmrp22-5A",
+      "reason": "Shared multi-zone optional cost foundation must distinguish selected shield GROUP from physical card, exclude evolution base, finish all native leave replacements before entry, and preserve source payment/departure timing; review all5 prints before implementation. No partial registration."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm24rp4-S06",
+      "dmr09-025",
+      "dm25ex4-024"
+    ],
+    "rulingScope": "Sole official full image five-color40/36900 Starnoid/MachineEater WorldBreaker. Seven reduction per printed mana card type, face-down none, twin/hybrid both, floor5 survives other reducers; noReduction40. Reveal7 public protected, optional cards admitting distinct representative types incl literalQA47481 twoHercules and47482 twoWozreck, remaining arbitrary native bottom order. Enemy actual execution (not entry) captures used-face types including hybrid; optional ONE free matching hand face via native Execute, all original paid/unpaid/entry restrictions. Literal47480 actualHercules creature/seed, both seats, saveddeck and encrypted service; common type/native Execute regression.",
+    "focusedRun": "focused-2655-evidence",
+    "relatedRun": "related-2655-types",
+    "relatedEvidenceRuns": [
+      "related-2655-types",
+      "related-2655-execution"
+    ],
+    "additionalRuns": [
+      "focused-2655-spell-fixture-fixed",
+      "focused-2655-five-aura-fixed",
+      "related-2655-execution"
+    ],
+    "resolvedAttempts": "All failed assertions were fixture issues and corrected with targeted reruns. Initial22 passed26 failed: ordinary legal actions omit face0, so compare (a.face||0); Wozreck Interrogate legitimately discarded matching twin using its cost2 spell face before reply, replace enemy spell with actual Squalo/EnergyLight. Corrected fixture24 passed2 retained Interrogate fixture then2 passed after changing enemy. Edge20 passed2 failed: dm01-s06 is vanilla Zagaan, not evolution; use actual dmx09-002 Valborg and both pass. Additional2 passed4 failed: dm01-027 was Dark DemonHand rather than a Light spell, now select actual Light spell; fixture had no GR array, initialize it before adding actual WanWanWan. All4 then passed. No unresolved verification added for Miroku.",
+    "testCountExplanation": "74 distinct focused cases and256 distinct related; audit aggregates stored successful cases only and executes no game effects. Unchanged old interrupted suites and seed failures remain recorded."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-05T02:39:07.090Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm25ex2-020": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}
