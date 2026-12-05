@@ -208169,5 +208169,49 @@
       "g2020OptionalMana": "ogre2685",
       "g2685TappedManaGrave": true
     }
+  },
+  "dmbd07-b-001": {
+    "phase": 2686,
+    "faces": [
+      {
+        "name": "オヴ・シディア†",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 10,
+        "costText": "10",
+        "abilityText": "シンパシー：自分のシールドゾーンにある表向きのカード（このクリーチャーを召喚する時支払うコストは、自分のシールドゾーンにある表向きのカード１枚につき１少なくなる。ただしコストは０以下にならない）\nブロッカーブロッカー\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、次の自分のターンのはじめまで、このクリーチャーは破壊されない。\nこのクリーチャーが攻撃する時、自分のシールド１つに重ねた表向きのカードを好きな枚数、コストを支払わずに使ってもよい。",
+        "race": "メタリカ/サバキスト",
+        "powerText": "15000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g211Sympathy": {
+        "zone": "shields",
+        "amount": 1,
+        "minimum": 1
+      },
+      "blocker": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "SelfGrant754",
+          "g521UntilStart": true,
+          "grant": {
+            "g465DestroySafe": true
+          },
+          "g565External": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "OvGroup2686"
+        }
+      ]
+    }
   }
 }

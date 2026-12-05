@@ -1,0 +1,184 @@
+{
+  "phase": 2686,
+  "baseline": "164e74bde83fffbfed2df1c0b3955256df4a2cf8",
+  "checkedAt": "2026-12-05T15:05:31.195Z",
+  "baseCount": 11753,
+  "target": 11849,
+  "description": "オヴ・シディア†：表向きカード単位のシンパシー、CIP破壊耐性、1シールドから事前選択したカードの無料実行。",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/37972/",
+    "https://dm.takaratomy.co.jp/rule/qa/31813/",
+    "https://dm.takaratomy.co.jp/rule/qa/31812/"
+  ],
+  "cards": [
+    {
+      "id": "dmbd07-b-001",
+      "name": "オヴ・シディア†",
+      "canonicalId": "dmbd07-b-001",
+      "printId": "dmbd07-b-001",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmbd07-b-001",
+      "faces": [
+        {
+          "name": "オヴ・シディア†",
+          "typeText": "クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 10,
+          "costText": "10",
+          "abilityText": "シンパシー：自分のシールドゾーンにある表向きのカード（このクリーチャーを召喚する時支払うコストは、自分のシールドゾーンにある表向きのカード１枚につき１少なくなる。ただしコストは０以下にならない）\nブロッカーブロッカー\nT・ブレイカー\nこのクリーチャーがバトルゾーンに出た時、次の自分のターンのはじめまで、このクリーチャーは破壊されない。\nこのクリーチャーが攻撃する時、自分のシールド１つに重ねた表向きのカードを好きな枚数、コストを支払わずに使ってもよい。",
+          "race": "メタリカ/サバキスト",
+          "powerText": "15000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g211Sympathy": {
+          "zone": "shields",
+          "amount": 1,
+          "minimum": 1
+        },
+        "blocker": true,
+        "breaker": 3,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "SelfGrant754",
+            "g521UntilStart": true,
+            "grant": {
+              "g465DestroySafe": true
+            },
+            "g565External": true
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "OvGroup2686"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmbd07-b-001.jpg",
+      "imageSha256": "33daf6045a7a1e7d0797378370c48dc0fb07ee88b69998b3f2f32966a4c7482a",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmbd07-b-001-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "0476ba7279f90c6dc294a1bcec3aff3e74b1ee6729c7412dc00f4f5b9e29c78b",
+        "allSearchIds": [
+          "dmbd07-b-001"
+        ],
+        "allExactPrints": [
+          "dmbd07-b-001"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-05T15:05:31.195Z",
+        "sha256": "adc415f5938b3c7916eab7fc1f6601baab62d41c8e6132c6eb5981bf0d1a0233",
+        "facesMatched": true,
+        "imageSha256": "33daf6045a7a1e7d0797378370c48dc0fb07ee88b69998b3f2f32966a4c7482a"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/37972/",
+      "sha256": "4a5e9e3fe84daebbfcb047d63dab4626e724378b4a79cba1b50c70ead45eaffe",
+      "checkedAt": "2026-12-05T15:05:31.195Z",
+      "reproduced": true,
+      "tests": "tests/standard2686-effects.test.mjs",
+      "ruling": "よくある質問 Q《オヴ・シディア†》のテキストに書かれているシールドゾーンにある表向きのカードとはなんですか？ A表向きで置かれている裁きの紋章や、そのほか城などシールドゾーンの中にある表向きのカードすべてです。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/31813/",
+      "sha256": "42b1b7747078a9eb4b5b641597b2cd90716f04882a8b756376b296848fe2fce4",
+      "checkedAt": "2026-12-05T15:05:31.195Z",
+      "reproduced": true,
+      "tests": "tests/standard2686-effects.test.mjs",
+      "ruling": "よくある質問 Q 《オヴ・シディア†》 が攻撃する時、自分のシールド１つを選び、まずそこに重ねられた表向きのカードを使いました。その結果新たに同じシールドの上に表向きのシールドを置いた場合、それを再び攻撃時の能力で使うことはできますか？ A いいえ、できません。この能力は、まず最初に自分のシールド１つに重ねた表向きのカードを好きな数選び、使うことを選択できるものです。効果の途中で増えた表向きのカードは使用タイミングを既に過ぎているので使うことができません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/31812/",
+      "sha256": "53f594f1aabe4baf0ba0016e0a92d97fd4b676e22c5367e6fc6cb554a2c8f584",
+      "checkedAt": "2026-12-05T15:05:31.195Z",
+      "reproduced": true,
+      "tests": "tests/standard2686-effects.test.mjs",
+      "ruling": "よくある質問 Q ひとつのシールドに3枚表向きのカードが重ねてある場合、 《オヴ・シディア†》 のコストを３少なくすることができますか？ A はい、表向きのシールドではなく、シールドゾーンに存在する表向きのカードを数えますので可能です。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmex18-051",
+      "reason": "ワンダブルの両面コスト前払いと1枚の物理カードによる2回の呪文処理が必要。部分実装しない。"
+    },
+    {
+      "id": "dm24rp4-026",
+      "reason": "手札・シールドの同時コスト選択と実際の墓地到着枚数による軽減が必要。"
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm26rp4-061",
+      "dm26rp4-006",
+      "dm26rp4-S005",
+      "dm26rp4-S002",
+      "dmex18-051"
+    ],
+    "rulingScope": "Full text and all official QAs; count face-up cards including castles, choose one group and freeze selected physical refs, native physical shield spells and normal summon/entry machinery, evolution bases, Shield-Go/Zaha, no mana, no ST disguise, privacy and encrypted continuation. Preserve prior IDs, saves and incomplete long runs.",
+    "focusedRun": "focused-2686-verified",
+    "relatedRun": "related-2686-shields",
+    "additionalRuns": [
+      "related-2686-execution"
+    ],
+    "relatedEvidenceRuns": [
+      "related-2686-shields",
+      "related-2686-execution"
+    ],
+    "resolvedAttempts": "Initial4 test fixture failures used engine.shieldCards instead of importing shield-state helper. Added native castle coverage exposed missing castle route; fixed explicit castle path and refortification expectation using native rules. Added ignore-after-CIP coverage exposed missing external effect tag in new card spec; fixed g565External for the new card only. Final51 all pass. All failed cases are included in final run.",
+    "newOfficialPreviewDiscovery": {
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "images": "tmp/duema-target-10000/rp4-preview2686.json",
+      "candidates": [
+        {
+          "id": "dm26rp4-061",
+          "name": "ヒョウタン=ヒョウザン",
+          "preview": "02"
+        },
+        {
+          "id": "dm26rp4-006",
+          "name": "邪精 チョウチン=アカネ",
+          "preview": "01"
+        },
+        {
+          "id": "dm26rp4-S005",
+          "name": "深淵竜爵 ボルカーボルシャック",
+          "preview": "07"
+        },
+        {
+          "id": "dm26rp4-S002",
+          "name": "深淵天使 ゴルド=ゴルドラン",
+          "preview": "08"
+        }
+      ],
+      "counted": false,
+      "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
+    }
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-05T15:05:31.195Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmbd07-b-001": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}
