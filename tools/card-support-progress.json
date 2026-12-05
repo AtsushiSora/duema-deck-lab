@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-05",
   "catalogueNames": 11845,
-  "supportedNames": 11735,
-  "pendingNames": 110,
-  "phase": 2670,
+  "supportedNames": 11736,
+  "pendingNames": 109,
+  "phase": 2671,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -100,7 +100,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 59,
+    "クリーチャー": 58,
     "進化クリーチャー": 6,
     "ルール・プラス": 1,
     "呪文": 22,
@@ -119,7 +119,7 @@
     "ドラグハート・ウエポン": 2
   },
   "reasons": {
-    "未対応の能力文": 86,
+    "未対応の能力文": 85,
     "複数面・特殊カードタイプまたは情報不足": 22,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
@@ -886841,16 +886841,815 @@
       },
       "verifiedCodeCommit": "fe2cfe3ad0682edc6b9b1069f176571366a4d4a4",
       "localCommit": "fe2cfe3ad0682edc6b9b1069f176571366a4d4a4"
+    },
+    {
+      "phase": 2671,
+      "checkedAt": "2026-12-05T07:23:20.167Z",
+      "baseline": "50467b82df7651d1820e76ddf0c608bd32e6a242",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11735,
+      "currentNames": 11736,
+      "remainingNames": 113,
+      "added": [
+        {
+          "id": "dmx17-v01",
+          "name": "獅子頂龍 ライオネル"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2671,
+        "baseline": "50467b82df7651d1820e76ddf0c608bd32e6a242",
+        "originalDefinitionsUnchanged": 11735,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11736,
+        "uniqueIds": 11736,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11735,
+        "existingImageReferenceRowsUnchanged": 15957,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2671": {
+          "name": "official-2671",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2671.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.68,
+          "log": "tmp/duema-target-10000/official-2671.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2671-zero-atomic": {
+          "name": "focused-2671-zero-atomic",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern",
+            "actual zero-power|simultaneous two|literal45570|Light own shield|encrypted owner",
+            "tests/standard2671-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.282,
+          "log": "tmp/duema-target-10000/focused-2671-zero-atomic.log",
+          "passed": 12,
+          "logSha256": "cd187f8c111f6caf4e272230d649db41d10b62c553edb303e2de61ef832abca6"
+        },
+        "related-2671": {
+          "name": "related-2671",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern",
+            "Lionel|EternalOmega|Hacchaki|Shield Go|ExLife|EXLife|EX Life|shield stay|nonleave|Oniyary",
+            "tests/standard2307-effects.test.mjs",
+            "tests/standard1294-effects.test.mjs",
+            "tests/standard2456-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 11.678,
+          "log": "tmp/duema-target-10000/related-2671.log",
+          "passed": 110,
+          "logSha256": "4c98e546b5e66614ced155212c51caca927ee47a92061d6bdc9cf6dff487fe1a"
+        },
+        "check-2671": {
+          "name": "check-2671",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.051,
+          "log": "tmp/duema-target-10000/check-2671.log",
+          "passed": 0,
+          "logSha256": "fc583bfe92561dc9003a803c4ee904df42480d16918cc63e4b5c18c5672cc5fa"
+        },
+        "audit-2671": {
+          "name": "audit-2671",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.31,
+          "log": "tmp/duema-target-10000/audit-2671.log",
+          "passed": 0,
+          "logSha256": "2e6defbe0e81592791274fcd31d1009f2783eec4483d19e78c3ebe8d2484a120"
+        },
+        "invariants-2671": {
+          "name": "invariants-2671",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2671"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.693,
+          "log": "tmp/duema-target-10000/invariants-2671.log",
+          "passed": 0,
+          "logSha256": "828a5ee54f11d487dca3914b4920ee429bcda2e3b8715420209604c87c1dd047"
+        },
+        "focused-2671-ai-final": {
+          "name": "focused-2671-ai-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern",
+            "native AI declines|zero shields dynamic|encrypted owner|all held shields",
+            "tests/standard2671-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.646,
+          "log": "tmp/duema-target-10000/focused-2671-ai-final.log",
+          "passed": 8,
+          "logSha256": "4d8527337c148e0eec006c05ee7af8e7cda5bcbd6f9ddb801a7dcbaf36d0f1d3"
+        },
+        "focused-2671-sealed-final": {
+          "name": "focused-2671-sealed-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern",
+            "unavailable replacement.*sealed$",
+            "tests/standard2671-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.86,
+          "log": "tmp/duema-target-10000/focused-2671-sealed-final.log",
+          "passed": 2,
+          "logSha256": "82c4f688b61962aea458d50c3c424db530842252f6fe3c4eda4ebdd3b08e50c3"
+        },
+        "focused-2671-twin-stacks": {
+          "name": "focused-2671-twin-stacks",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern",
+            "whole Light front|stacked shield opponent|all held shields",
+            "tests/standard2671-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.135,
+          "log": "tmp/duema-target-10000/focused-2671-twin-stacks.log",
+          "passed": 6,
+          "logSha256": "e956cae09c0b5994929fd92bbe0c78c02c049f086a5ca8a335251d53ae6dd696"
+        },
+        "related-2671-power": {
+          "name": "related-2671-power",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern",
+            "zero|Zero|ZERO|0power",
+            "tests/standard2455-effects.test.mjs",
+            "tests/standard2602-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.884,
+          "log": "tmp/duema-target-10000/related-2671-power.log",
+          "passed": 22,
+          "logSha256": "6bd8bab32d07dd55649a738e0b2e51a63f5a6f7d46c59f580aaa93468bb47ebb"
+        },
+        "coverage-2671": {
+          "name": "coverage-2671",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/coverage2671.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.047,
+          "log": "tmp/duema-target-10000/coverage-2671.log",
+          "passed": 0,
+          "logSha256": "7eadd9da65d88cab656dded2fd4493b9aade436f39b6078bacda2fe8c416a823"
+        }
+      },
+      "totalTestsPassed": 160,
+      "manifest": "tools/support-phase-2671.json",
+      "supported": 11736,
+      "pending": 109,
+      "engineVersion": "0.604.92",
+      "held": [
+        {
+          "id": "dmrp22-5A",
+          "reason": "New official QA41657 allows sacrificing the only evolution base and evolving on its reconstructed valid remainder; invalid remainder leaves source in original zone and mana paid. Earlier proposed exclusion of evolution base is incorrect and must not be implemented. QA41450 requires all cost choices before simultaneous moves; keep all5 image files researched, not fully reviewed in this continuation."
+        },
+        {
+          "id": "dmrp10-m03",
+          "reason": "All3 full images reviewed, destruction-only current errata. Need independent attached Aura destruction replacement across host redirections including Sigma32455 and zero-discount Sin32006. No partial registration."
+        },
+        {
+          "id": "dmex18-051",
+          "reason": "Official40939/40850/40851/40852 confirm paid WonderFull2 separate casts in front-to-back order and no double when free. Need full combined payment and execution frame, not concatenated effects."
+        },
+        {
+          "id": "dmr09-025",
+          "reason": "Official full image and sole print verified; requires exact top-of-library provenance, excluding arbitrary deck search, across native ramp/reveal/restore paths. Do not treat every deck-to-mana event as top ramp."
+        },
+        {
+          "id": "dmrp13-006",
+          "reason": "Official full image and sole print verified. Opposing attack-effect immunity must not remove own restrictions; existing blanket global immunity/attackFreedom is too broad. Need consistent origin-specific checks through attack, player/creature targets, entry locks and delayed effects."
+        },
+        {
+          "id": "dmrp14-040",
+          "reason": "Typed opposing deck-stay protection requires native choice among competing replacements (e.g. Tokoshie versus own mandatory stay), before hidden moves/reveals and with 101.5 nonchaining. An automatic canMoveZone/block shortcut is incomplete; trial runtime diff fully removed, no partial card registered."
+        },
+        {
+          "id": "dm23rp2-025",
+          "reason": "Both original and RP2X full images reviewed; QA43348 requires entire replacement Mechraid execution including spell/seed/creature to be nonchainable by entry replacements. Do not approximate with battle-win trigger."
+        },
+        {
+          "id": "dm23bd7-009",
+          "reason": "Full image and official44378 reviewed. Requires exact spell reused by alternating opponents before physical final destination; recursive virtual-copy shortcut not yet verified."
+        },
+        {
+          "id": "dmx26-007",
+          "reason": "OfficialQA41266 requires simultaneous seal placement on both sides and both players lose when both libraries empty. Current winner is null/0/1; simultaneous dual-loss needs coordinated outcome/UI/server/save design, not sequential seal loops or invented -1 winner. No partial registration."
+        }
+      ],
+      "nextCandidates": [
+        "dmex08-005",
+        "promoy14-037",
+        "dm25ex2-055"
+      ],
+      "verificationScope": "Both original and current2023 reprint full images reviewed. Light9/12000 AngelCommandDragon T3. Preserve old canonicalID and all printed records, runtime/display text follows current dm23ex2-001 wording BREAK (not original hand pickup), official45570 current CompleteDuel break prohibition still lets replacement keep body. Own Light shield cards grant ST to both eligible Twinpact faces via whole-card Light identity, ignore/zero-shield blocker native. Native leave replacement owner may decline, opponent selects one available shield, exact plan then replacement-break continuation before ordinary followups; native ST/replacement nonchaining/prohibitions/packed shields and physical conservation. No saved IDs or schema changes.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2671-initial",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard2671-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.878,
+          "log": "tmp/duema-target-10000/focused-2671-initial.log",
+          "reason": "Initial leave option was materialized but omitted from native optional-replacement prompt gate; corrected the gate and all30 failed normal cases passed. Strengthened 0-power test revealed reoffering same unbroken shield before queued payment; scope power cleanup only for same UID/visit while its exact pending replacement shield still exists, across native interruption follow, then resume immediately after shield actually leaves. Zero-power original and its granted Light trigger both verified. CPU declines unproductive zero-power save like existing Escape policy; AI observation has numeric shield counts, so conditional blocker now handles native array and projected count. Sealed negative strengthened to actual AllDelete rather than a vacuous creature target. Every failed logical case has a passing correction; no old full npm test or unchanged long group rerun."
+        },
+        {
+          "name": "focused-2671-zero-pin",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern",
+            "actual zero-power",
+            "tests/standard2671-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.954,
+          "log": "tmp/duema-target-10000/focused-2671-zero-pin.log",
+          "reason": "Initial leave option was materialized but omitted from native optional-replacement prompt gate; corrected the gate and all30 failed normal cases passed. Strengthened 0-power test revealed reoffering same unbroken shield before queued payment; scope power cleanup only for same UID/visit while its exact pending replacement shield still exists, across native interruption follow, then resume immediately after shield actually leaves. Zero-power original and its granted Light trigger both verified. CPU declines unproductive zero-power save like existing Escape policy; AI observation has numeric shield counts, so conditional blocker now handles native array and projected count. Sealed negative strengthened to actual AllDelete rather than a vacuous creature target. Every failed logical case has a passing correction; no old full npm test or unchanged long group rerun."
+        },
+        {
+          "name": "focused-2671-zero-trigger-ai",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern",
+            "original visit completes|native AI declines",
+            "tests/standard2671-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.163,
+          "log": "tmp/duema-target-10000/focused-2671-zero-trigger-ai.log",
+          "reason": "Initial leave option was materialized but omitted from native optional-replacement prompt gate; corrected the gate and all30 failed normal cases passed. Strengthened 0-power test revealed reoffering same unbroken shield before queued payment; scope power cleanup only for same UID/visit while its exact pending replacement shield still exists, across native interruption follow, then resume immediately after shield actually leaves. Zero-power original and its granted Light trigger both verified. CPU declines unproductive zero-power save like existing Escape policy; AI observation has numeric shield counts, so conditional blocker now handles native array and projected count. Sealed negative strengthened to actual AllDelete rather than a vacuous creature target. Every failed logical case has a passing correction; no old full npm test or unchanged long group rerun."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 196,
+      "successfulEffectTestExecutions": 216,
+      "testCountInterpretation": "64 distinct focused and132 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2671,
+        "distinctPassed": 64,
+        "inputs": [
+          {
+            "name": "focused-2671-initial",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "tests/standard2671-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 2.878,
+            "log": "tmp/duema-target-10000/focused-2671-initial.log",
+            "passedCases": [
+              "phase2671 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2671 original and reprint full image hashes, current BREAK text override with original ID intact",
+              "phase2671 unavailable replacement for no actual shield held cards ignored or sealed source 0,noShield",
+              "phase2671 unavailable replacement for no actual shield held cards ignored or sealed source 0,held",
+              "phase2671 unavailable replacement for no actual shield held cards ignored or sealed source 0,ignored",
+              "phase2671 unavailable replacement for no actual shield held cards ignored or sealed source 0,sealed",
+              "phase2671 zero shields dynamic native blocker and paid9 T3 combat, restores when shield exists 0",
+              "phase2671 unavailable replacement for no actual shield held cards ignored or sealed source 1,noShield",
+              "phase2671 unavailable replacement for no actual shield held cards ignored or sealed source 1,held",
+              "phase2671 unavailable replacement for no actual shield held cards ignored or sealed source 1,ignored",
+              "phase2671 unavailable replacement for no actual shield held cards ignored or sealed source 1,sealed",
+              "phase2671 zero shields dynamic native blocker and paid9 T3 combat, restores when shield exists 1"
+            ],
+            "logSha256": "5e91816054dc41f7287ea07f4ed892d76c7e53919c357a6d30337afeb227909e"
+          },
+          {
+            "name": "focused-2671-option-final",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "any leave|Light own shield|literal45570|colorless or|whole Twinpact|encrypted owner",
+              "tests/standard2671-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 2.879,
+            "log": "tmp/duema-target-10000/focused-2671-option-final.log",
+            "passedCases": [
+              "phase2671 any leave optional owner accept then opponent hidden shield choice, native break not direct hand 0,grave,false",
+              "phase2671 any leave optional owner accept then opponent hidden shield choice, native break not direct hand 0,grave,true",
+              "phase2671 any leave optional owner accept then opponent hidden shield choice, native break not direct hand 0,hand,false",
+              "phase2671 any leave optional owner accept then opponent hidden shield choice, native break not direct hand 0,hand,true",
+              "phase2671 any leave optional owner accept then opponent hidden shield choice, native break not direct hand 0,mana,false",
+              "phase2671 any leave optional owner accept then opponent hidden shield choice, native break not direct hand 0,mana,true",
+              "phase2671 any leave optional owner accept then opponent hidden shield choice, native break not direct hand 0,deck,false",
+              "phase2671 any leave optional owner accept then opponent hidden shield choice, native break not direct hand 0,deck,true",
+              "phase2671 any leave optional owner accept then opponent hidden shield choice, native break not direct hand 0,shields,false",
+              "phase2671 any leave optional owner accept then opponent hidden shield choice, native break not direct hand 0,shields,true",
+              "phase2671 Light own shield body gains actual STrigger and can summon from replacement break before continuation 0",
+              "phase2671 literal45570 current CompleteDuel prohibits shield break yet replacement still leaves body in battle 0",
+              "phase2671 colorless or nonLight no-printed-ST shield gains no trigger 0",
+              "phase2671 whole Twinpact Light spell identity grants ST to other Water creature face too 0",
+              "phase2671 encrypted owner offer then opponent choice and Light ST window preserve inventory 0",
+              "phase2671 any leave optional owner accept then opponent hidden shield choice, native break not direct hand 1,grave,false",
+              "phase2671 any leave optional owner accept then opponent hidden shield choice, native break not direct hand 1,grave,true",
+              "phase2671 any leave optional owner accept then opponent hidden shield choice, native break not direct hand 1,hand,false",
+              "phase2671 any leave optional owner accept then opponent hidden shield choice, native break not direct hand 1,hand,true",
+              "phase2671 any leave optional owner accept then opponent hidden shield choice, native break not direct hand 1,mana,false",
+              "phase2671 any leave optional owner accept then opponent hidden shield choice, native break not direct hand 1,mana,true",
+              "phase2671 any leave optional owner accept then opponent hidden shield choice, native break not direct hand 1,deck,false",
+              "phase2671 any leave optional owner accept then opponent hidden shield choice, native break not direct hand 1,deck,true",
+              "phase2671 any leave optional owner accept then opponent hidden shield choice, native break not direct hand 1,shields,false",
+              "phase2671 any leave optional owner accept then opponent hidden shield choice, native break not direct hand 1,shields,true",
+              "phase2671 Light own shield body gains actual STrigger and can summon from replacement break before continuation 1",
+              "phase2671 literal45570 current CompleteDuel prohibits shield break yet replacement still leaves body in battle 1",
+              "phase2671 colorless or nonLight no-printed-ST shield gains no trigger 1",
+              "phase2671 whole Twinpact Light spell identity grants ST to other Water creature face too 1",
+              "phase2671 encrypted owner offer then opponent choice and Light ST window preserve inventory 1"
+            ],
+            "logSha256": "f5e4f88d98c473e0485892e525c61d8841446ea4d1f12af2e0e3ff0b821692a4"
+          },
+          {
+            "name": "focused-2671-edge",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "simultaneous two|does not chain|OniTime|ignored live",
+              "tests/standard2671-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.855,
+            "log": "tmp/duema-target-10000/focused-2671-edge.log",
+            "passedCases": [
+              "phase2671 simultaneous two Lionnels reserve different shields and break each only once 0,1",
+              "phase2671 simultaneous two Lionnels reserve different shields and break each only once 0,2",
+              "phase2671 replacement does not chain when already-replaced event moves body 0",
+              "phase2671 actual OniTime nonleave-ignore suppresses shield stay payment before opponent choice 0",
+              "phase2671 ignored live source grants no Light shield trigger during actual enemy attack 0",
+              "phase2671 simultaneous two Lionnels reserve different shields and break each only once 1,1",
+              "phase2671 simultaneous two Lionnels reserve different shields and break each only once 1,2",
+              "phase2671 replacement does not chain when already-replaced event moves body 1",
+              "phase2671 actual OniTime nonleave-ignore suppresses shield stay payment before opponent choice 1",
+              "phase2671 ignored live source grants no Light shield trigger during actual enemy attack 1"
+            ],
+            "logSha256": "023dffae75b531975ac80613e6a374410752c93c7992e961e1242ec5c34b17c2"
+          },
+          {
+            "name": "focused-2671-twin-stacks",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "whole Light front|stacked shield opponent|all held shields",
+              "tests/standard2671-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.135,
+            "log": "tmp/duema-target-10000/focused-2671-twin-stacks.log",
+            "passedCases": [
+              "phase2671 whole Light front also grants ST to nonLight Nature back without printed trigger 0",
+              "phase2671 stacked shield opponent chooses group once, Light body ST does not grant Water-only second card 0",
+              "phase2671 all held shields count as none for conditional blocker without allowing held shield replacement 0",
+              "phase2671 whole Light front also grants ST to nonLight Nature back without printed trigger 1",
+              "phase2671 stacked shield opponent chooses group once, Light body ST does not grant Water-only second card 1",
+              "phase2671 all held shields count as none for conditional blocker without allowing held shield replacement 1"
+            ],
+            "logSha256": "e956cae09c0b5994929fd92bbe0c78c02c049f086a5ca8a335251d53ae6dd696"
+          },
+          {
+            "name": "focused-2671-zero",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "actual zero-power",
+              "tests/standard2671-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 0.895,
+            "log": "tmp/duema-target-10000/focused-2671-zero.log",
+            "passedCases": [
+              "phase2671 actual zero-power destruction cannot repeatedly reuse unbroken shield before replacement break finishes 0",
+              "phase2671 actual zero-power destruction cannot repeatedly reuse unbroken shield before replacement break finishes 1"
+            ],
+            "logSha256": "21ae0636b23a70943f01793e445124b9c3d38f9d105ae3a622040f4594090e20"
+          },
+          {
+            "name": "focused-2671-zero-pin",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "actual zero-power",
+              "tests/standard2671-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 0.954,
+            "log": "tmp/duema-target-10000/focused-2671-zero-pin.log",
+            "passedCases": [],
+            "logSha256": "745857631935fc1f30373966b60d35a76cbc8c2d19080d1dfe4caa681ca6cbd0"
+          },
+          {
+            "name": "focused-2671-zero-atomic",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "actual zero-power|simultaneous two|literal45570|Light own shield|encrypted owner",
+              "tests/standard2671-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 2.282,
+            "log": "tmp/duema-target-10000/focused-2671-zero-atomic.log",
+            "passedCases": [
+              "phase2671 Light own shield body gains actual STrigger and can summon from replacement break before continuation 0",
+              "phase2671 literal45570 current CompleteDuel prohibits shield break yet replacement still leaves body in battle 0",
+              "phase2671 encrypted owner offer then opponent choice and Light ST window preserve inventory 0",
+              "phase2671 Light own shield body gains actual STrigger and can summon from replacement break before continuation 1",
+              "phase2671 literal45570 current CompleteDuel prohibits shield break yet replacement still leaves body in battle 1",
+              "phase2671 encrypted owner offer then opponent choice and Light ST window preserve inventory 1",
+              "phase2671 simultaneous two Lionnels reserve different shields and break each only once 0,1",
+              "phase2671 simultaneous two Lionnels reserve different shields and break each only once 0,2",
+              "phase2671 simultaneous two Lionnels reserve different shields and break each only once 1,1",
+              "phase2671 simultaneous two Lionnels reserve different shields and break each only once 1,2",
+              "phase2671 actual zero-power destruction cannot repeatedly reuse unbroken shield before replacement break finishes 0",
+              "phase2671 actual zero-power destruction cannot repeatedly reuse unbroken shield before replacement break finishes 1"
+            ],
+            "logSha256": "cd187f8c111f6caf4e272230d649db41d10b62c553edb303e2de61ef832abca6"
+          },
+          {
+            "name": "focused-2671-zero-trigger-ai",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "original visit completes|native AI declines",
+              "tests/standard2671-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 1.163,
+            "log": "tmp/duema-target-10000/focused-2671-zero-trigger-ai.log",
+            "passedCases": [
+              "phase2671 zero-power original visit completes actual break, then its granted Light trigger remains usable 0",
+              "phase2671 zero-power original visit completes actual break, then its granted Light trigger remains usable 1"
+            ],
+            "logSha256": "bfedc41b8f4c4e2332d8ea306eef95867b58bbebb9f974e9a0b07389f64572c1"
+          },
+          {
+            "name": "focused-2671-ai-final",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "native AI declines|zero shields dynamic|encrypted owner|all held shields",
+              "tests/standard2671-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.646,
+            "log": "tmp/duema-target-10000/focused-2671-ai-final.log",
+            "passedCases": [
+              "phase2671 zero shields dynamic native blocker and paid9 T3 combat, restores when shield exists 0",
+              "phase2671 encrypted owner offer then opponent choice and Light ST window preserve inventory 0",
+              "phase2671 zero shields dynamic native blocker and paid9 T3 combat, restores when shield exists 1",
+              "phase2671 encrypted owner offer then opponent choice and Light ST window preserve inventory 1",
+              "phase2671 all held shields count as none for conditional blocker without allowing held shield replacement 0",
+              "phase2671 all held shields count as none for conditional blocker without allowing held shield replacement 1",
+              "phase2671 native AI declines unproductive zero-power save under CompleteDuel instead of repeated free replacement loop 0",
+              "phase2671 native AI declines unproductive zero-power save under CompleteDuel instead of repeated free replacement loop 1"
+            ],
+            "logSha256": "4d8527337c148e0eec006c05ee7af8e7cda5bcbd6f9ddb801a7dcbaf36d0f1d3"
+          },
+          {
+            "name": "focused-2671-sealed-final",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "unavailable replacement.*sealed$",
+              "tests/standard2671-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 0.86,
+            "log": "tmp/duema-target-10000/focused-2671-sealed-final.log",
+            "passedCases": [
+              "phase2671 unavailable replacement for no actual shield held cards ignored or sealed source 0,sealed",
+              "phase2671 unavailable replacement for no actual shield held cards ignored or sealed source 1,sealed"
+            ],
+            "logSha256": "82c4f688b61962aea458d50c3c424db530842252f6fe3c4eda4ebdd3b08e50c3"
+          }
+        ],
+        "relatedInputs": [
+          {
+            "name": "related-2671",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "Lionel|EternalOmega|Hacchaki|Shield Go|ExLife|EXLife|EX Life|shield stay|nonleave|Oniyary",
+              "tests/standard2307-effects.test.mjs",
+              "tests/standard1294-effects.test.mjs",
+              "tests/standard2456-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 11.678,
+            "log": "tmp/duema-target-10000/related-2671.log",
+            "passedCases": [
+              "Hacchaki offers only face-up creatures of at most seven including one card of a shield stack",
+              "Hacchaki can decline or select a legal evolution base for its face-up shield",
+              "Shield Go sends Hacchaki’s selected face-up creature to its graveyard",
+              "Lionel summon top1 then opponent chooses, owner optionally breaks without viewing, save preserves privacy p0 false",
+              "Lionel summon top1 then opponent chooses, owner optionally breaks without viewing, save preserves privacy p0 true",
+              "Lionel nonsummon no shield gain, mandatory deck exhaustion, blocker and T3 p0",
+              "QA36565 printed ST plus Lionel grant still executes exact spell once p0",
+              "Lionel grants creature/twin ST, disappears ignored and no opponent grant p0",
+              "EternalOmega automatic hand return, ignored ability normal grave dmr05-v01 p0",
+              "EternalOmega automatic hand return, ignored ability normal grave dmr06-s02 p0",
+              "Lionel summon top1 then opponent chooses, owner optionally breaks without viewing, save preserves privacy p1 false",
+              "Lionel summon top1 then opponent chooses, owner optionally breaks without viewing, save preserves privacy p1 true",
+              "Lionel nonsummon no shield gain, mandatory deck exhaustion, blocker and T3 p1",
+              "QA36565 printed ST plus Lionel grant still executes exact spell once p1",
+              "Lionel grants creature/twin ST, disappears ignored and no opponent grant p1",
+              "EternalOmega automatic hand return, ignored ability normal grave dmr05-v01 p1",
+              "EternalOmega automatic hand return, ignored ability normal grave dmr06-s02 p1",
+              "Oniyary official one original image matches SHA",
+              "Oniyary pays6 Fire mana and sweeps BOTH owners <=4000 with no target; 4001 survives 0",
+              "Oniyary literal34212 both owners Liliang Escape unavailable and no shield payment 0,0",
+              "Oniyary literal34212 both owners Liliang Escape unavailable and no shield payment 0,1",
+              "Oniyary without OniTime leaves actual Liliang Escape available 0",
+              "Oniyary literal34215 TWO WestGiants both destroyed, no mutual Saver sacrifice 0",
+              "Oniyary literal34214 actual source has no prediction/reveal/mill payment, both native destruction and later bounce 0,dmr18-s02",
+              "Oniyary literal34214 actual source has no prediction/reveal/mill payment, both native destruction and later bounce 0,dm22-015",
+              "Oniyary literal34214 full9000 MasterG survives sweep, later bounce cannot reveal; fresh Master also affected 0",
+              "Oniyary literal34213 no retroactive activation when shields fall later 0",
+              "Oniyary condition counts shield GROUPS not physical shield-stack cards 0",
+              "Oniyary existing EXlife shield remains without payment, creature destroyed 0",
+              "Oniyary Star/GNEO replacement cannot leave evolution bases behind 0,dmsd21-001",
+              "Oniyary Star/GNEO replacement cannot leave evolution bases behind 0,dm25rp1-S06",
+              "Oniyary absolute stay/destroy-safe native effect ignored without removing other text 0,dm28-002",
+              "Oniyary absolute stay/destroy-safe native effect ignored without removing other text 0,dm23rp4-S02",
+              "Oniyary absolute stay/destroy-safe native effect ignored without removing other text 0,dmd03-002",
+              "Oniyary absolute stay/destroy-safe native effect ignored without removing other text 0,dmrp13-km2",
+              "Oniyary absolute stay/destroy-safe native effect ignored without removing other text 0,dm26rp3-OR001",
+              "Oniyary Jista continuous12000 protection ignored for later effects throughout turn 0",
+              "Oniyary later actual battle loss cannot use MasterG prediction 0",
+              "Oniyary turn expiry restores native MasterG leave replacement 0",
+              "Oniyary already-resolved turn effect remains if total shields subsequently exceed6 0",
+              "Oniyary source spell in grave and no present source still affect later bodies 0",
+              "Oniyary leaves cards with no protection ordinary at every destination 0,grave",
+              "Oniyary leaves cards with no protection ordinary at every destination 0,hand",
+              "Oniyary leaves cards with no protection ordinary at every destination 0,mana",
+              "Oniyary leaves cards with no protection ordinary at every destination 0,shields",
+              "Oniyary leaves cards with no protection ordinary at every destination 0,deck",
+              "Oniyary EternalOmega still changes destination because the whole creature LEAVES 0",
+              "Oniyary mana-death redirected creature still leaves for mana 0",
+              "Oniyary actual Snow on-death ramp and unrelated Speed Attacker remain active 0",
+              "Oniyary creature-specific shield placement prohibition is ignored while the source remains 0",
+              "Oniyary spell ignored by actual Momomugen never establishes the continuing turn effect 0",
+              "Oniyary zero-power MasterG cached circuit loses its stay exemption immediately 0",
+              "Oniyary literal34211 real five-piece ritual ZERO Dragon is destroyed at zero, its owner loses 0",
+              "Oniyary encrypted native casting retains physical cards and suppresses all replacement choices 0",
+              "Oniyary pays6 Fire mana and sweeps BOTH owners <=4000 with no target; 4001 survives 1",
+              "Oniyary literal34212 both owners Liliang Escape unavailable and no shield payment 1,1",
+              "Oniyary literal34212 both owners Liliang Escape unavailable and no shield payment 1,0",
+              "Oniyary without OniTime leaves actual Liliang Escape available 1",
+              "Oniyary literal34215 TWO WestGiants both destroyed, no mutual Saver sacrifice 1",
+              "Oniyary literal34214 actual source has no prediction/reveal/mill payment, both native destruction and later bounce 1,dmr18-s02",
+              "Oniyary literal34214 actual source has no prediction/reveal/mill payment, both native destruction and later bounce 1,dm22-015",
+              "Oniyary literal34214 full9000 MasterG survives sweep, later bounce cannot reveal; fresh Master also affected 1",
+              "Oniyary literal34213 no retroactive activation when shields fall later 1",
+              "Oniyary condition counts shield GROUPS not physical shield-stack cards 1",
+              "Oniyary existing EXlife shield remains without payment, creature destroyed 1",
+              "Oniyary Star/GNEO replacement cannot leave evolution bases behind 1,dmsd21-001",
+              "Oniyary Star/GNEO replacement cannot leave evolution bases behind 1,dm25rp1-S06",
+              "Oniyary absolute stay/destroy-safe native effect ignored without removing other text 1,dm28-002",
+              "Oniyary absolute stay/destroy-safe native effect ignored without removing other text 1,dm23rp4-S02",
+              "Oniyary absolute stay/destroy-safe native effect ignored without removing other text 1,dmd03-002",
+              "Oniyary absolute stay/destroy-safe native effect ignored without removing other text 1,dmrp13-km2",
+              "Oniyary absolute stay/destroy-safe native effect ignored without removing other text 1,dm26rp3-OR001",
+              "Oniyary Jista continuous12000 protection ignored for later effects throughout turn 1",
+              "Oniyary later actual battle loss cannot use MasterG prediction 1",
+              "Oniyary turn expiry restores native MasterG leave replacement 1",
+              "Oniyary already-resolved turn effect remains if total shields subsequently exceed6 1",
+              "Oniyary source spell in grave and no present source still affect later bodies 1",
+              "Oniyary leaves cards with no protection ordinary at every destination 1,grave",
+              "Oniyary leaves cards with no protection ordinary at every destination 1,hand",
+              "Oniyary leaves cards with no protection ordinary at every destination 1,mana",
+              "Oniyary leaves cards with no protection ordinary at every destination 1,shields",
+              "Oniyary leaves cards with no protection ordinary at every destination 1,deck",
+              "Oniyary EternalOmega still changes destination because the whole creature LEAVES 1",
+              "Oniyary mana-death redirected creature still leaves for mana 1",
+              "Oniyary actual Snow on-death ramp and unrelated Speed Attacker remain active 1",
+              "Oniyary creature-specific shield placement prohibition is ignored while the source remains 1",
+              "Oniyary spell ignored by actual Momomugen never establishes the continuing turn effect 1",
+              "Oniyary zero-power MasterG cached circuit loses its stay exemption immediately 1",
+              "Oniyary literal34211 real five-piece ritual ZERO Dragon is destroyed at zero, its owner loses 1",
+              "Oniyary encrypted native casting retains physical cards and suppresses all replacement choices 1",
+              "Oniyary leaves noncreature Tamaseed own tap replacement available 0",
+              "Oniyary preserves L-Gate recovery+bottom because full creature still leaves 0",
+              "Oniyary does not remove EXlife on ENTRY, Speed or ordinary entry ability; later shield cost suppressed 0",
+              "Oniyary leaves noncreature Tamaseed own tap replacement available 1",
+              "Oniyary preserves L-Gate recovery+bottom because full creature still leaves 1",
+              "Oniyary does not remove EXlife on ENTRY, Speed or ordinary entry ability; later shield cost suppressed 1",
+              "Oniyary removes battle-only destruction protection without removing other abilities 0,dm25bd2-011",
+              "Oniyary removes battle-only destruction protection without removing other abilities 0,dm23rp2-S06",
+              "Oniyary creature-only Kedo exit prohibition ignores only during OniTime, entry prohibition stays 0,true",
+              "Oniyary creature-only Kedo exit prohibition ignores only during OniTime, entry prohibition stays 0,false",
+              "Oniyary Fushigibirth can pay actual battlefield-to-mana cost through Kedo only with active ignore 0,true",
+              "Oniyary Fushigibirth can pay actual battlefield-to-mana cost through Kedo only with active ignore 0,false",
+              "Oniyary removes battle-only destruction protection without removing other abilities 1,dm25bd2-011",
+              "Oniyary removes battle-only destruction protection without removing other abilities 1,dm23rp2-S06",
+              "Oniyary creature-only Kedo exit prohibition ignores only during OniTime, entry prohibition stays 1,true",
+              "Oniyary creature-only Kedo exit prohibition ignores only during OniTime, entry prohibition stays 1,false",
+              "Oniyary Fushigibirth can pay actual battlefield-to-mana cost through Kedo only with active ignore 1,true",
+              "Oniyary Fushigibirth can pay actual battlefield-to-mana cost through Kedo only with active ignore 1,false",
+              "Oniyary creature departure override does not permit ANY-card shield addition under Goku field 0",
+              "Oniyary creature departure override does not permit ANY-card shield addition under Goku field 1"
+            ],
+            "logSha256": "4c98e546b5e66614ced155212c51caca927ee47a92061d6bdc9cf6dff487fe1a"
+          },
+          {
+            "name": "related-2671-power",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "zero|Zero|ZERO|0power",
+              "tests/standard2455-effects.test.mjs",
+              "tests/standard2602-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 2.884,
+            "log": "tmp/duema-target-10000/related-2671-power.log",
+            "passedCases": [
+              "MasterG literal37267 zero cost is even and is bottomed without deck loss 0",
+              "MasterG literal37268 zero power completes one uniform odd circuit, cuts ONCE, resumes with physical IDs 0",
+              "MasterG zero-loop exemption applies only state check, not later explicit destruction 0",
+              "MasterG literal37267 zero cost is even and is bottomed without deck loss 1",
+              "MasterG literal37268 zero power completes one uniform odd circuit, cuts ONCE, resumes with physical IDs 1",
+              "MasterG zero-loop exemption applies only state check, not later explicit destruction 1",
+              "MasterG uniform zero circuit invalidates after a changed physical enemy deck 0",
+              "MasterG power recovery clears zero memo; a new reduction must reveal anew 0",
+              "MasterG zero memo does not protect after the ability is ignored 0",
+              "MasterG uniform zero circuit invalidates after a changed physical enemy deck 1",
+              "MasterG power recovery clears zero memo; a new reduction must reveal anew 1",
+              "MasterG zero memo does not protect after the ability is ignored 1",
+              "MasterG partial zero circuit private bookkeeping never exposes unrevealed deck identities online 0",
+              "MasterG partial zero circuit private bookkeeping never exposes unrevealed deck identities online 1",
+              "phase2602 zero-power stableHuman top fastforwards unchanged reveal loop then reevaluates after draw 0",
+              "phase2602 native returned zero-power creature dies before next group member can rescue its power 0",
+              "phase2602 zero-power stableHuman top fastforwards unchanged reveal loop then reevaluates after draw 1",
+              "phase2602 native returned zero-power creature dies before next group member can rescue its power 1",
+              "phase2602 zero-loop memo is invalidated by regained positivepower before next real reduction 0",
+              "phase2602 nonleave-ignore cancels previously stable powerzero stay before original death 0",
+              "phase2602 zero-loop memo is invalidated by regained positivepower before next real reduction 1",
+              "phase2602 nonleave-ignore cancels previously stable powerzero stay before original death 1"
+            ],
+            "logSha256": "6bd8bab32d07dd55649a738e0b2e51a63f5a6f7d46c59f580aaa93468bb47ebb"
+          }
+        ],
+        "relatedDistinctPassed": 132,
+        "relatedSuccessfulExecutions": 132,
+        "sourceHashes": {
+          "dist/engine.js": "4e88c3549dcc535e49deb1e1b427f50b548f11be003c49a008fdb5d9da762304",
+          "dist/lionel-rules.js": "e8a6cfd344e028ef0986907ecc186683dc58ef347a516bc33a9bddeb08bb4f26",
+          "dist/six-photo-rules.js": "8d56731f5e32b2dc6ea4951f5535eecf60220b4cb661750ab0c3f9b411847abb",
+          "tests/standard2671-effects.test.mjs": "3e8db2249f1e167e2da6874d32fb1e7f767ec0b87bf9b61464169a058a53cf33"
+        },
+        "note": "64 distinct focused full cases; exact current reprint source and45570 reproduced. Zero-power case strengthened to forbid reusing the not-yet-broken shield, then fixed and granted Light ST preserved. Sealed negative uses actual AllDelete, not a vacuous target. Related source replacements, shield ST, nonleave-ignore and master/onimaru zero loops passed. Successful executions overlap after corrected and strengthened cases. No full npm test or unchanged long regression repeated."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11736,
+        "addedNames": 260,
+        "remaining": 113,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2671,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 381,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2670,
-    "nextPhase": 2671,
+    "lastVerifiedPhase": 2671,
+    "nextPhase": 2672,
     "workInProgress": null,
     "nextCandidates": [
-      "dmx17-v01",
       "dmex08-005",
-      "promoy14-037"
+      "promoy14-037",
+      "dm25ex2-055"
     ],
     "steps": "Current11689,target11849 remaining160; current373 request added213. Known pending156 plus4 genuinely distinct discoveries beyond catalogue required. Verified2627 adds complete World dm23ex2-021 and Wataru dmex08-304, both original-only, all4 front/back images and World evolution type erratum316653. General47468 existing-element flip/evolution not new entry; current807 source retained. Both p actual paid extra weapon equip, battle-start source instances, existing battle continuation through new top+base, no original ID/schema changes. Exact current weapon UID/incarnation, source ignore and release lock/noBattle, independent double weapon sequence, correct tap/unit grants/other attachments and evolution placement observers, no new entry count or Tokoshie/entry cap, power7000+70000 only vs0/1 opponent colors, ordinary W2, ordered mandatory draw/ramp/grave creature return/shield, all nonbattle departures owner extra and bases, AES and encrypted service. Above prohibition blocks stacking separately from permitted flip under general partial resolution; source release lock blocks flip. All112 focused+51 related distinct, check/audit/invariants passed; old pending/full/long arrays unchanged. Previous2626 artist teacher exact275prints,2625 super-survivors,2624Todomatsu fully committed. Latest research-only Momo dm24ex2-016+dm24ex2-ChoG08 and49216: images fetched but not reviewed, still unregistered; first own attack can reuse g252AttackWatch.first, end-of-own-attack with actual broke requires once-instance paid hand creature summon preserving all alternate payment options and borrowed attack ability49216. Other joint framework candidates WonderDouble40939 or simultaneous costs41450/group discard44821. No repeated old long/full suite, push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -887753,12 +888552,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2670,
-      "baseline": "a7df99627a602667a713de52b05ead6d70f41380",
-      "supportedNames": 11735,
-      "artifact": "tools/target10000-registration-checkpoint-2670.json",
-      "checkedAt": "2026-12-05T07:08:54.538Z",
-      "localCommit": "fe2cfe3ad0682edc6b9b1069f176571366a4d4a4"
+      "phase": 2671,
+      "baseline": "50467b82df7651d1820e76ddf0c608bd32e6a242",
+      "supportedNames": 11736,
+      "artifact": "tools/target10000-registration-checkpoint-2671.json",
+      "checkedAt": "2026-12-05T07:23:20.167Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -890877,8 +891675,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11735,
-      "remaining": 114,
+      "currentNames": 11736,
+      "remaining": 113,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -890887,19 +891685,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2670,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2670.json",
+      "lastPhase": 2671,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2671.json",
       "nextCandidates": [
-        "dmx17-v01",
         "dmex08-005",
-        "promoy14-037"
+        "promoy14-037",
+        "dm25ex2-055"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "fe2cfe3ad0682edc6b9b1069f176571366a4d4a4",
-      "lastVerifiedCommit": "fe2cfe3ad0682edc6b9b1069f176571366a4d4a4",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11735 plus known pending 110 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11736 plus known pending 109 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -890910,25 +891708,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 259,
-      "knownPendingNames": 110,
+      "addedNames": 260,
+      "knownPendingNames": 109,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11734,
-        "addedNames": 258,
-        "remaining": 115,
+        "currentNames": 11735,
+        "addedNames": 259,
+        "remaining": 114,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2669,
-        "lastVerifiedCodeCommit": "ebf4e70308f176b65c017193ac6726a4386d98c3",
+        "lastVerifiedPhase": 2670,
+        "lastVerifiedCodeCommit": "fe2cfe3ad0682edc6b9b1069f176571366a4d4a4",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 379,
+          "addedNames": 380,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -923297,7 +924095,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2670,
+      "phase": 2671,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -923835,8 +924633,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11735,
-      "remaining": 114,
+      "currentNames": 11736,
+      "remaining": 113,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -923845,19 +924643,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2670,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2670.json",
+      "lastPhase": 2671,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2671.json",
       "nextCandidates": [
-        "dmx17-v01",
         "dmex08-005",
-        "promoy14-037"
+        "promoy14-037",
+        "dm25ex2-055"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "fe2cfe3ad0682edc6b9b1069f176571366a4d4a4",
-      "lastVerifiedCommit": "fe2cfe3ad0682edc6b9b1069f176571366a4d4a4",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11735 plus known pending 110 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11736 plus known pending 109 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -923868,25 +924666,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 380,
-      "knownPendingNames": 110,
+      "addedNames": 381,
+      "knownPendingNames": 109,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11735,
-        "addedNames": 259,
-        "remaining": 114,
+        "currentNames": 11736,
+        "addedNames": 260,
+        "remaining": 113,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2670,
-        "lastVerifiedCodeCommit": "fe2cfe3ad0682edc6b9b1069f176571366a4d4a4",
+        "lastVerifiedPhase": 2671,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 380,
+          "addedNames": 381,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -924725,17 +925523,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11735,
-      "addedNames": 259,
-      "remaining": 114,
+      "currentNames": 11736,
+      "addedNames": 260,
+      "remaining": 113,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2670,
-      "lastVerifiedCodeCommit": "fe2cfe3ad0682edc6b9b1069f176571366a4d4a4",
+      "lastVerifiedPhase": 2671,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 380,
+        "addedNames": 381,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -976899,10 +977697,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2670,
+    "phase": 2671,
     "threshold": 11849,
-    "supportedNames": 11735,
-    "pendingNames": 110,
+    "supportedNames": 11736,
+    "pendingNames": 109,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -976911,7 +977709,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2670.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2671.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

@@ -78,7 +78,7 @@ export function createLionelRules(api){
  entry(s,p,x){if(card(x).type==='seed'||card(x).seedCreature||card(x).natureAce4)for(const source of creatures(s,p))if(effective(source,s).lionelStar&&s.g15StarUsed?.[key(source)]!==s.turn)on(s,p,source,'g15_StarEvo',{key:key(source)});},
  inherit(s,base,x){if(base.g15Blocker)x.g15Blocker=structuredClone(base.g15Blocker);},
  power(s,p,x){if(p<0||!api.isCreature(s,x))return 0;const c=card(x);return (rex(c)?creatures(s,p).filter(y=>y.uid!==x.uid&&!api.ignored(s,y)&&card(y).arcTeam).length*2000:0)+(!api.ignored(s,x)&&c.johnny? s.players[p].battle.filter(y=>y.uid!==x.uid&&(rex(card(y))||joker(card(y)))).length*2000:0);},
- decorate(s,p,x,c){if(c.aqCivil&&allTypes(s,p).filter(y=>colors(card(y)).includes('水')).length>=3)c={...c,blocker:true,death:'hand'};if(x.g15Blocker?.length)c={...c,blocker:true};return c;},
+ decorate(s,p,x,c){if(c.g2671Lionnel){const shields=s.players[p].shields,hasShield=Array.isArray(shields)?shields.some(root=>api.shieldCards(root).some(x=>!x.g37ShieldHeld)):Number(shields)>0;if(!hasShield)c={...c,blocker:true};}if(c.aqCivil&&allTypes(s,p).filter(y=>colors(card(y)).includes('水')).length>=3)c={...c,blocker:true,death:'hand'};if(x.g15Blocker?.length)c={...c,blocker:true};return c;},
  allowedSpell(s,p,c){return colors(c).includes('光')||!creatures(s,1-p).some(x=>effective(x,s).arcTeam);},
  tapEntry(s,p){
   if(s.g7Entries?.[p]||s.players[p].enteredThisTurn)return false;
