@@ -14,7 +14,9 @@ export function createPsychicStages2658(api,h){
   return kind==='shieldAdds'?s.g2658ShieldAdds?.turn===s.turn&&s.g2658ShieldAdds.counts[p]>=2:
    kind==='shieldGroups'?s.players[p].shields.length>=7:
    kind==='creatures3'?creatures(s,p).filter(x=>!x.sealed&&!x.faceDown).length>=3:
-   kind==='enemyHandEmpty'?s.active===p&&s.players[1-p].hand.length===0:false;
+   kind==='enemyHandEmpty'?s.active===p&&s.players[1-p].hand.length===0:
+   kind==='largeNonPsychicSummon'?s.active===p&&s.g2661LargeSummon?.turn===s.turn&&s.g2661LargeSummon.players[p]:
+   kind==='creatureCosts30'?s.active===p&&creatures(s,p).filter(x=>!x.sealed&&!x.faceDown).reduce((n,x)=>n+api.cost(effective(x,s)),0)>=30:false;
  }
  const queueAwaken=(s,p,x,condition)=>api.enqueue(s,p,{uid:x.uid,source:x.cardId,effect:'extended',task:task(condition?'g34_StageAwaken2658':'g34_Awaken1095',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,...(condition?{condition}:{g1102DirectAwaken:true})})});
  return {
@@ -23,6 +25,7 @@ export function createPsychicStages2658(api,h){
   },
   execution(s,p,c){
    if(!['creature','spell'].includes(c?.type))return;
+   if(c.type==='creature'&&!c.psychic&&api.cost(c)>=6){if(s.g2661LargeSummon?.turn!==s.turn)s.g2661LargeSummon={turn:s.turn,players:[false,false]};s.g2661LargeSummon.players[p]=true;}
    if(s.g2660Executions?.turn!==s.turn)s.g2660Executions={turn:s.turn,counts:[0,0]};
    if(++s.g2660Executions.counts[p]!==1)return;
    for(const x of creatures(s,1-p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2660FirstEnemyExecute)api.enqueue(s,1-p,{uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Sequence',1-p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,defs:[{op:'Discard',n:1}]})});
@@ -41,7 +44,7 @@ export function createPsychicStages2658(api,h){
   },
   end(s){return [s.active,1-s.active].flatMap(p=>creatures(s,p).flatMap(x=>{
    const kind=effective(x,s).g2658EndAwaken;
-   return !x.sealed&&!x.faceDown&&kind&&(kind!=='enemyHandEmpty'||s.active===p)?[{player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_StageAwaken2658',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,condition:kind})}]:[];
+   return !x.sealed&&!x.faceDown&&kind&&(!['enemyHandEmpty','largeNonPsychicSummon','creatureCosts30'].includes(kind)||s.active===p)?[{player:p,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_StageAwaken2658',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,condition:kind})}]:[];
   }));},
   run(s,t){
    if(t.op==='g34_StageAwaken2658'){
@@ -50,6 +53,7 @@ export function createPsychicStages2658(api,h){
    if(t.op==='g34_PIGAttack2660'){if(!s.players[1-t.p].hand.length)h.start(s,t,[{op:'OwnShieldGraves697',opponentOnly:true}]);return true;}
    if(t.op==='g34_FinalDoron2658'){
     if(already(s,t.p))return true;
+    if(t.kind==='nature'){choice(s,t,'ファイナル・ドロン：相手のエレメントをすべて持ち主のマナゾーンに置きますか？',[opt('置く',true,40),opt('使わない',null,0)]);return true;}
     if(t.kind==='dark'){choice(s,t,'ファイナル・ドロン：墓地のカードをすべて手札に戻しますか？',[opt('戻す',true,s.players[t.p].grave.length*8),opt('使わない',null,0)]);return true;}
     if(t.kind==='fire'){choice(s,t,'ファイナル・ドロン：自分のクリーチャーをすべてアンタップし、このターン、スピードアタッカーを与えますか？',[opt('使う',true,40),opt('使わない',null,0)]);return true;}
     choice(s,t,'ファイナル・ドロン：3枚まで引き、手札を3枚までシールド化しますか？',[
@@ -64,6 +68,7 @@ export function createPsychicStages2658(api,h){
   },
   chosen(s,t,v){
    if(t.op==='g34_FinalDoron2658'){
+    if(t.kind==='nature'){if(v===true&&!already(s,t.p)){if(s.players[1-t.p].battle.some(x=>!x.sealed&&!x.faceDown&&h.element(effective(x,s))))use(s,t.p);h.start(s,t,[{op:'Sweep',filter:{element:true},to:'mana',toOwnerMana:true}]);}return true;}
     if(t.kind==='dark'){if(v===true&&!already(s,t.p)){if(s.players[t.p].grave.length)use(s,t.p);h.start(s,t,[{op:'RecoverAll326',origin:'grave'}]);}return true;}
     if(t.kind==='fire'){if(v===true&&!already(s,t.p)){use(s,t.p);const xs=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown);for(const x of xs)api.untap(s,t.p,x);for(const x of xs)h.grant(s,{...t,grant:{speedAttacker:true}},x);}return true;}
     if(v!==null&&!already(s,t.p)&&Number.isInteger(v)&&v>=0&&v<=3){

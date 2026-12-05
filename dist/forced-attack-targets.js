@@ -13,7 +13,7 @@ export function forceAttackTargets(s,p,actions,api){
   if(c.forceCreatureAttackTarget)creatureOnlyTargets.add(x.uid);
   return c.g2013FirstAttackedLure&&s.active===p&&x.tapped&&!(s.g2013Attacked?.turn===s.turn&&api.layers(x).some(y=>s.g2013Attacked.refs.includes(y.uid+'@'+(y.incarnation||0))))||c.g431AttackMe||c.g477AttackMeTapped&&x.tapped||totems&&String(c.race||'').includes('ミステリー・トーテム')||c.bairas||c.g393JDonJungle||first&&(c.abyssLord||c.g792FirstAttackTarget)||firstEnoki&&c.g160NRole==='enoki'||x.godLinks?.length&&c.g31GodHeavy||lures.length&&api.layers(x).some(y=>lures.some(l=>l.uid===y.uid&&l.incarnation===(y.incarnation||0)));
  }).map(x=>x.uid));
- const firstCreature=first&&s.players[1-p].battle.some(x=>!x.sealed&&api.effective(x,s).g2569FirstCreatureAttack);
+ const firstCreature=s.players[1-p].battle.some(x=>!x.sealed&&(api.effective(x,s).g2661CreatureAttack||first&&api.effective(x,s).g2569FirstCreatureAttack));
  if(firstCreature)for(const a of actions)if(a.kind==='attack'&&a.target!=='player')creatureOnlyTargets.add(a.target);
  const momoking=(s.extLimits||[]).filter(l=>l.kind==='g2012MomokingLure'&&l.player===p&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource}));
  const momokingTargets=new Set(momoking.length?s.players[1-p].battle.filter(x=>!x.sealed).filter(x=>{const c=api.effective(x,s),spell=c.spellFace?.name,name=String(c.name||'');return (spell&&name.endsWith(spell)?name.slice(0,-spell.length):name).includes('モモキング');}).map(x=>x.uid):[]);

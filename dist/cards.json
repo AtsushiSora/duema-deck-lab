@@ -398006,15 +398006,169 @@
       },
       "supportBatch": "phase-2660",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm25ex4-PR5",
+      "name": "覇音獣 五朗丸",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 4,
+      "power": 5000,
+      "race": "アウトレイジMAX",
+      "text": "このクリーチャーが攻撃する時、相手のコスト４以下のエレメントを１つ選び、持ち主のマナゾーンに置いてもよい。\n各ターンに１度、自分のコスト６以上のクリーチャーの召喚コストを１少なくしてもよい。ただしコストは０以下にならない。\n覚醒：自分のターンの終わりに、このターン自分のコスト６以上の、サイキックではないクリーチャーを召喚していれば、このクリーチャーをコストが次に大きいほうに裏返す。\n【覚醒面】\nW・ブレイカー\nこのクリーチャーが攻撃する時、自分の山札の上から１枚を表向きにする。それが自分のマナゾーンにあるカードの枚数以下のコストを持つクリーチャーなら出す。それ以外ならマナゾーンに置く。\n覚醒：自分のターンの終わりに、自分のクリーチャーのコストの合計が30以上なら、このクリーチャーをコストが大きいほうに裏返す。\n解除（このクリーチャーが離れる時、かわりにコストが小さいほうに裏返す）\n【覚醒面】\nQ・ブレイカー\nファイナル・ドロン：このクリーチャーが覚醒した時、このゲーム中に自分が「ファイナル・ドロン」をまだ使っていなければ、相手のエレメントをすべて持ち主のマナゾーンに置いてもよい。\n相手のクリーチャーが自分を攻撃する時、可能なら自分のクリーチャーを攻撃する。\n解除（このクリーチャーが離れる時、かわりにコストが次に小さいほうに裏返す）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-PR5",
+      "limit": 4,
+      "g34Attack": [
+        {
+          "op": "Target",
+          "element": true,
+          "to": "mana",
+          "toOwnerMana": true,
+          "optional": true,
+          "filter": {
+            "max": 4
+          }
+        }
+      ],
+      "g464OnceSummon": {
+        "amount": 1,
+        "minimum": 1,
+        "minCost": 6
+      },
+      "g2658EndAwaken": "largeNonPsychicSummon",
+      "psychic": true,
+      "g2658Faces": [
+        {
+          "name": "覇音獣 五朗丸",
+          "type": "creature",
+          "cost": 4,
+          "power": 5000,
+          "civilizations": [
+            "自然"
+          ],
+          "civ": "自然",
+          "race": "アウトレイジMAX",
+          "text": "このクリーチャーが攻撃する時、相手のコスト４以下のエレメントを１つ選び、持ち主のマナゾーンに置いてもよい。\n各ターンに１度、自分のコスト６以上のクリーチャーの召喚コストを１少なくしてもよい。ただしコストは０以下にならない。\n覚醒：自分のターンの終わりに、このターン自分のコスト６以上の、サイキックではないクリーチャーを召喚していれば、このクリーチャーをコストが次に大きいほうに裏返す。",
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-PR5a.jpg",
+          "psychic": true,
+          "manaValue": 0,
+          "g34Attack": [
+            {
+              "op": "Target",
+              "element": true,
+              "to": "mana",
+              "toOwnerMana": true,
+              "optional": true,
+              "filter": {
+                "max": 4
+              }
+            }
+          ],
+          "g464OnceSummon": {
+            "amount": 1,
+            "minimum": 1,
+            "minCost": 6
+          },
+          "g2658EndAwaken": "largeNonPsychicSummon"
+        },
+        {
+          "name": "獣音覇音 グローバル",
+          "type": "creature",
+          "cost": 6,
+          "power": 10000,
+          "civilizations": [
+            "自然"
+          ],
+          "civ": "自然",
+          "race": "アウトレイジMAX",
+          "text": "W・ブレイカー\nこのクリーチャーが攻撃する時、自分の山札の上から１枚を表向きにする。それが自分のマナゾーンにあるカードの枚数以下のコストを持つクリーチャーなら出す。それ以外ならマナゾーンに置く。\n覚醒：自分のターンの終わりに、自分のクリーチャーのコストの合計が30以上なら、このクリーチャーをコストが大きいほうに裏返す。\n解除（このクリーチャーが離れる時、かわりにコストが小さいほうに裏返す）",
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-PR5b.jpg",
+          "psychic": true,
+          "manaValue": 0,
+          "breaker": 2,
+          "g1085Release": true,
+          "g34Attack": [
+            {
+              "op": "RevealTop514",
+              "g746OwnManaCost": true,
+              "filter": {
+                "creature": true
+              },
+              "to": "battle",
+              "elseTo": "mana"
+            }
+          ],
+          "g2658EndAwaken": "creatureCosts30"
+        },
+        {
+          "name": "最終覇音 ワールド無法松",
+          "type": "creature",
+          "cost": 15,
+          "power": 20000,
+          "civilizations": [
+            "自然"
+          ],
+          "civ": "自然",
+          "race": "アウトレイジMAX",
+          "text": "Q・ブレイカー\nファイナル・ドロン：このクリーチャーが覚醒した時、このゲーム中に自分が「ファイナル・ドロン」をまだ使っていなければ、相手のエレメントをすべて持ち主のマナゾーンに置いてもよい。\n相手のクリーチャーが自分を攻撃する時、可能なら自分のクリーチャーを攻撃する。\n解除（このクリーチャーが離れる時、かわりにコストが次に小さいほうに裏返す）",
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-PR5c.jpg",
+          "psychic": true,
+          "manaValue": 0,
+          "breaker": 4,
+          "g1085Release": true,
+          "g1730WhenAwaken": [
+            {
+              "op": "FinalDoron2658",
+              "kind": "nature"
+            }
+          ],
+          "g2661CreatureAttack": true
+        }
+      ],
+      "g1085Back": {
+        "name": "獣音覇音 グローバル",
+        "type": "creature",
+        "cost": 6,
+        "power": 10000,
+        "civilizations": [
+          "自然"
+        ],
+        "civ": "自然",
+        "race": "アウトレイジMAX",
+        "text": "W・ブレイカー\nこのクリーチャーが攻撃する時、自分の山札の上から１枚を表向きにする。それが自分のマナゾーンにあるカードの枚数以下のコストを持つクリーチャーなら出す。それ以外ならマナゾーンに置く。\n覚醒：自分のターンの終わりに、自分のクリーチャーのコストの合計が30以上なら、このクリーチャーをコストが大きいほうに裏返す。\n解除（このクリーチャーが離れる時、かわりにコストが小さいほうに裏返す）",
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-PR5b.jpg",
+        "psychic": true,
+        "manaValue": 0,
+        "breaker": 2,
+        "g1085Release": true,
+        "g34Attack": [
+          {
+            "op": "RevealTop514",
+            "g746OwnManaCost": true,
+            "filter": {
+              "creature": true
+            },
+            "to": "battle",
+            "elseTo": "mana"
+          }
+        ],
+        "g2658EndAwaken": "creatureCosts30"
+      },
+      "supportBatch": "phase-2661",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2660,
-    "checkedAt": "2026-12-05T04:06:28.018Z",
-    "baseCount": 11721,
+    "phase": 2661,
+    "checkedAt": "2026-12-05T04:25:27.395Z",
+    "baseCount": 11722,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11722,
+    "totalCount": 11723,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
       "https://dm.takaratomy.co.jp/rule/qa/48156/"
@@ -440951,6 +441105,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/48159/",
           "https://dm.takaratomy.co.jp/rule/qa/44599/",
+          "https://dm.takaratomy.co.jp/rule/qa/48156/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2660,
+        "checkedAt": "2026-12-05T04:06:28.018Z",
+        "baseCount": 11721,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11722,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/48156/"
         ],
         "next": [

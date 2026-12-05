@@ -1,0 +1,300 @@
+{
+  "phase": 2661,
+  "baseline": "eea22bc6e6998320ed2b249b68c8449745b9b4ad",
+  "checkedAt": "2026-12-05T04:25:27.395Z",
+  "baseCount": 11722,
+  "target": 11849,
+  "description": "Complete Goromaru three-stage Psychic, optional once summon threshold and Nature FinalDoron.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/48156/"
+  ],
+  "cards": [
+    {
+      "id": "dm25ex4-PR5",
+      "name": "覇音獣 五朗丸",
+      "canonicalId": "dm25ex4-PR5",
+      "printId": "dm25ex4-PR5",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-PR5",
+      "faces": [
+        {
+          "name": "覇音獣 五朗丸",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "このクリーチャーが攻撃する時、相手のコスト４以下のエレメントを１つ選び、持ち主のマナゾーンに置いてもよい。\n各ターンに１度、自分のコスト６以上のクリーチャーの召喚コストを１少なくしてもよい。ただしコストは０以下にならない。\n覚醒：自分のターンの終わりに、このターン自分のコスト６以上の、サイキックではないクリーチャーを召喚していれば、このクリーチャーをコストが次に大きいほうに裏返す。",
+          "race": "アウトレイジMAX",
+          "powerText": "5000",
+          "missingFields": []
+        },
+        {
+          "name": "獣音覇音 グローバル",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "W・ブレイカー\nこのクリーチャーが攻撃する時、自分の山札の上から１枚を表向きにする。それが自分のマナゾーンにあるカードの枚数以下のコストを持つクリーチャーなら出す。それ以外ならマナゾーンに置く。\n覚醒：自分のターンの終わりに、自分のクリーチャーのコストの合計が30以上なら、このクリーチャーをコストが大きいほうに裏返す。\n解除（このクリーチャーが離れる時、かわりにコストが小さいほうに裏返す）",
+          "race": "アウトレイジMAX",
+          "powerText": "10000",
+          "missingFields": []
+        },
+        {
+          "name": "最終覇音 ワールド無法松",
+          "typeText": "サイキック・クリーチャー",
+          "civilizationText": "自然",
+          "civilizations": [
+            "自然"
+          ],
+          "cost": 15,
+          "costText": "15",
+          "abilityText": "Q・ブレイカー\nファイナル・ドロン：このクリーチャーが覚醒した時、このゲーム中に自分が「ファイナル・ドロン」をまだ使っていなければ、相手のエレメントをすべて持ち主のマナゾーンに置いてもよい。\n相手のクリーチャーが自分を攻撃する時、可能なら自分のクリーチャーを攻撃する。\n解除（このクリーチャーが離れる時、かわりにコストが次に小さいほうに裏返す）",
+          "race": "アウトレイジMAX",
+          "powerText": "20000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g34Attack": [
+          {
+            "op": "Target",
+            "element": true,
+            "to": "mana",
+            "toOwnerMana": true,
+            "optional": true,
+            "filter": {
+              "max": 4
+            }
+          }
+        ],
+        "g464OnceSummon": {
+          "amount": 1,
+          "minimum": 1,
+          "minCost": 6
+        },
+        "g2658EndAwaken": "largeNonPsychicSummon",
+        "psychic": true,
+        "manaValue": 0,
+        "g2658Faces": [
+          {
+            "name": "覇音獣 五朗丸",
+            "type": "creature",
+            "cost": 4,
+            "power": 5000,
+            "civilizations": [
+              "自然"
+            ],
+            "civ": "自然",
+            "race": "アウトレイジMAX",
+            "text": "このクリーチャーが攻撃する時、相手のコスト４以下のエレメントを１つ選び、持ち主のマナゾーンに置いてもよい。\n各ターンに１度、自分のコスト６以上のクリーチャーの召喚コストを１少なくしてもよい。ただしコストは０以下にならない。\n覚醒：自分のターンの終わりに、このターン自分のコスト６以上の、サイキックではないクリーチャーを召喚していれば、このクリーチャーをコストが次に大きいほうに裏返す。",
+            "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-PR5a.jpg",
+            "psychic": true,
+            "manaValue": 0,
+            "g34Attack": [
+              {
+                "op": "Target",
+                "element": true,
+                "to": "mana",
+                "toOwnerMana": true,
+                "optional": true,
+                "filter": {
+                  "max": 4
+                }
+              }
+            ],
+            "g464OnceSummon": {
+              "amount": 1,
+              "minimum": 1,
+              "minCost": 6
+            },
+            "g2658EndAwaken": "largeNonPsychicSummon"
+          },
+          {
+            "name": "獣音覇音 グローバル",
+            "type": "creature",
+            "cost": 6,
+            "power": 10000,
+            "civilizations": [
+              "自然"
+            ],
+            "civ": "自然",
+            "race": "アウトレイジMAX",
+            "text": "W・ブレイカー\nこのクリーチャーが攻撃する時、自分の山札の上から１枚を表向きにする。それが自分のマナゾーンにあるカードの枚数以下のコストを持つクリーチャーなら出す。それ以外ならマナゾーンに置く。\n覚醒：自分のターンの終わりに、自分のクリーチャーのコストの合計が30以上なら、このクリーチャーをコストが大きいほうに裏返す。\n解除（このクリーチャーが離れる時、かわりにコストが小さいほうに裏返す）",
+            "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-PR5b.jpg",
+            "psychic": true,
+            "manaValue": 0,
+            "breaker": 2,
+            "g1085Release": true,
+            "g34Attack": [
+              {
+                "op": "RevealTop514",
+                "g746OwnManaCost": true,
+                "filter": {
+                  "creature": true
+                },
+                "to": "battle",
+                "elseTo": "mana"
+              }
+            ],
+            "g2658EndAwaken": "creatureCosts30"
+          },
+          {
+            "name": "最終覇音 ワールド無法松",
+            "type": "creature",
+            "cost": 15,
+            "power": 20000,
+            "civilizations": [
+              "自然"
+            ],
+            "civ": "自然",
+            "race": "アウトレイジMAX",
+            "text": "Q・ブレイカー\nファイナル・ドロン：このクリーチャーが覚醒した時、このゲーム中に自分が「ファイナル・ドロン」をまだ使っていなければ、相手のエレメントをすべて持ち主のマナゾーンに置いてもよい。\n相手のクリーチャーが自分を攻撃する時、可能なら自分のクリーチャーを攻撃する。\n解除（このクリーチャーが離れる時、かわりにコストが次に小さいほうに裏返す）",
+            "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-PR5c.jpg",
+            "psychic": true,
+            "manaValue": 0,
+            "breaker": 4,
+            "g1085Release": true,
+            "g1730WhenAwaken": [
+              {
+                "op": "FinalDoron2658",
+                "kind": "nature"
+              }
+            ],
+            "g2661CreatureAttack": true
+          }
+        ],
+        "g1085Back": {
+          "name": "獣音覇音 グローバル",
+          "type": "creature",
+          "cost": 6,
+          "power": 10000,
+          "civilizations": [
+            "自然"
+          ],
+          "civ": "自然",
+          "race": "アウトレイジMAX",
+          "text": "W・ブレイカー\nこのクリーチャーが攻撃する時、自分の山札の上から１枚を表向きにする。それが自分のマナゾーンにあるカードの枚数以下のコストを持つクリーチャーなら出す。それ以外ならマナゾーンに置く。\n覚醒：自分のターンの終わりに、自分のクリーチャーのコストの合計が30以上なら、このクリーチャーをコストが大きいほうに裏返す。\n解除（このクリーチャーが離れる時、かわりにコストが小さいほうに裏返す）",
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-PR5b.jpg",
+          "psychic": true,
+          "manaValue": 0,
+          "breaker": 2,
+          "g1085Release": true,
+          "g34Attack": [
+            {
+              "op": "RevealTop514",
+              "g746OwnManaCost": true,
+              "filter": {
+                "creature": true
+              },
+              "to": "battle",
+              "elseTo": "mana"
+            }
+          ],
+          "g2658EndAwaken": "creatureCosts30"
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-PR5a.jpg",
+      "imageSha256": "04675f36e381e9ac636aa336b36b1890b969fad0877fc1d7f26af1f44469a9c1",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex4-PR5-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "6351b774c8bb389079351d04602073bcaaa6845adac9e4f55e267f04001bd2b5",
+        "allSearchIds": [
+          "dm25ex4-PR5",
+          "promoy12-028",
+          "dmr09-066"
+        ],
+        "allExactPrints": [
+          "dm25ex4-PR5"
+        ],
+        "excluded": [
+          {
+            "id": "promoy12-028",
+            "name": "鼓笛獣 五朗丸"
+          },
+          {
+            "id": "dmr09-066",
+            "name": "鼓笛獣 五朗丸"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-05T04:25:27.395Z",
+        "sha256": "ef94d2e048d33a0e691514ba95160b3a3c59aeb512418113a7d71c25d884acb4",
+        "facesMatched": true,
+        "imageSha256": "04675f36e381e9ac636aa336b36b1890b969fad0877fc1d7f26af1f44469a9c1"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/48156/",
+      "sha256": "c78d82b78d8bb1776ff7294f7c1fb4c93be1f4d0f0c17dd69e3825f42e9a3c23",
+      "checkedAt": "2026-12-05T04:25:27.395Z",
+      "reproduced": true,
+      "tests": "tests/standard2661-effects.test.mjs",
+      "ruling": "よくある質問 Q「ファイナル・ドロン」とはどういう能力ですか？ 参照：《金河刃 ニケ》 A「ファイナル・ドロン」を能力に持つクリーチャーに「覚醒」した時、このゲーム中に自分がまだ「ファイナル・ドロン」を使っていなければ使える能力です。 例えば、自分が«最終金河 アヴァンギャルド»の「ファイナル・ドロン」を使ったら、そのゲーム中、自分は２回目の«最終金河 アヴァンギャルド»の「ファイナル・ドロン」も、別の名前のクリーチャーの「ファイナル・ドロン」も使えなくなります。 もし、「覚醒」したクリーチャーの「ファイナル・ドロン」の効果を何も使わなかった場合、「ファイナル・ドロン」を使う権利は失いません。 次に「ファイナル・ドロン」を能力に持つクリーチャーに「覚醒」した時に再度「ファイナル・ドロン」を使うかどうか決められます。 "
+    }
+  ],
+  "held": [
+    {
+      "ids": [
+        "dm25ex4-PR2"
+      ],
+      "reason": "All12 other full face images and ability texts now reviewed. Follow shared three-stage framework; no partial registrations. PR4 QA48159 permits two queued front Awaken abilities to advance all the way to final; generic framework tests next-stage resolution, literal native Pippee/Ryusei remains PR4 batch."
+    },
+    {
+      "id": "dmrp22-5A",
+      "reason": "New official QA41657 allows sacrificing the only evolution base and evolving on its reconstructed valid remainder; invalid remainder leaves source in original zone and mana paid. Earlier proposed exclusion of evolution base is incorrect and must not be implemented. QA41450 requires all cost choices before simultaneous moves; keep all5 image files researched, not fully reviewed in this continuation."
+    },
+    {
+      "id": "dmrp10-m03",
+      "reason": "All3 full images reviewed, destruction-only current errata. Need independent attached Aura destruction replacement across host redirections including Sigma32455 and zero-discount Sin32006. No partial registration."
+    },
+    {
+      "id": "dmex18-051",
+      "reason": "Official40939/40850/40851/40852 confirm paid WonderFull2 separate casts in front-to-back order and no double when free. Need full combined payment and execution frame, not concatenated effects."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm25ex4-PR2",
+      "dmrp10-m03",
+      "dm24rp4-026"
+    ],
+    "rulingScope": "All3 full original official images reviewed. Front optional enemy element<=4 ownerMana, optional once each-turn own creature printedcost>=6 summon-1floor1 and own-end large nonPsychic actual summon. Middle WB2 mandatory reveal actualtop1: creature cost<=own physicalManaCount goesBattle elseMana (no optional entry); own-end current creature cost sum>=30. End conditional abilities queue regardless threshold at trigger and recheck resolution per603.4. Final Q4, once-per-game shared Nature FinalDoron optional all enemy elements ownerMana; enemy must choose legal own creature attack if possible on every attack, never grants untapped/protected illegal attack. Native Release, all faces and saves/service maintain one physical ID and format.",
+    "focusedRun": "focused-2661-element-filter",
+    "relatedRun": "related-2661-costs-and-targets",
+    "relatedEvidenceRuns": [
+      "related-2661-costs-and-targets",
+      "related-2661-shared-counters"
+    ],
+    "additionalRuns": [
+      "focused-2661-native-fixtures",
+      "related-2661-shared-counters"
+    ],
+    "resolvedAttempts": "Initial failures were invalid printed-cost/seed fixtures and revealing-log assertions, corrected by actual source data; real Aura attachment now goes through native casting and manual cancellation uses native optional quote, not noncancellable mana stage. Element filtering fixed to native Sweep filter.element and excludes Zeroryu/sealed; 114 distinct focused final cases pass across bounded runs."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-05T04:25:27.395Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm25ex4-PR5": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

@@ -74,7 +74,7 @@ export function createSixPhotoRules(api){
  const destroyCosts2533=createDestroyCosts2533(api);
  const graveShuffle2304=createGraveShuffleCosts2304(api);
  const shieldCosts2654=createShieldSummonCosts2654(api);
- const stages2658=createPsychicStages2658(api,{zoneMove:(...a)=>zoneMove(...a),start:(...a)=>start(...a),grant:(...a)=>applyGrant(...a)});
+ const stages2658=createPsychicStages2658(api,{zoneMove:(...a)=>zoneMove(...a),start:(...a)=>start(...a),grant:(...a)=>applyGrant(...a),element:c=>exchangeElement753(c)});
  const royal2657=createRoyalAlien2657(api,{zoneMove:(...a)=>zoneMove(...a),start:(...a)=>start(...a)});
  const cardTypesMiroku2655=createCardTypes2655(api,{look:(...a)=>look(...a),start:(...a)=>start(...a),zoneMove:(...a)=>zoneMove(...a)});
  const extraCosts2532=createExtraZoneCosts2532({...api,zoneMove:(...a)=>zoneMove(...a)});
@@ -467,7 +467,7 @@ export function createSixPhotoRules(api){
    return r&&(r.execution||c.type==='creature')&&x[onceTurnField464(x,r)]!==s.turn&&
     (!r.spellOrRaces||c.type==='spell'||c.type==='creature'&&r.spellOrRaces.some(q=>race(c,q)))&&
     (!r.race||race(c,r.race))&&(!r.colors||r.colors.some(q=>colors(c).includes(q)))&&
-    (!r.nameIncludes||exactName(c.name||'').includes(r.nameIncludes));
+    (!r.nameIncludes||exactName(c.name||'').includes(r.nameIncludes))&&(r.minCost===undefined||cost(c)>=r.minCost);
   });
  }
  function selectedOnce464(s,p,c){return onceProviders464(s,p,c).filter(x=>c.g464Reducers===undefined||c.g464Reducers.includes(key(x)));}
