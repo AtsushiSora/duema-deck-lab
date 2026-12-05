@@ -1,4 +1,4 @@
-import{createPhoto160NatureRules}from'./photo160-nature-rules.js?v=0.722.33-tabletop-20261130';
+import{createPhoto160NatureRules}from'./photo160-nature-rules.js?v=0.722.38';
 import{createPhoto160SpellRules}from'./photo160-spell-rules.js?v=0.227.0';
 import{createPhoto160FireRules}from'./photo160-fire-rules.js?v=0.227.0';
 export function createPhoto160Rules(api){

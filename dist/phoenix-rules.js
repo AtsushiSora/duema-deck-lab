@@ -1,6 +1,6 @@
 import {romanovIndex2502,romanovOrder2502} from './romanov-trio2502.js';
 import {createCentralGodLinks2285,godEdges2285,godComponents2285} from './central-god-links.js';
-import {forceAttackTargets} from './forced-attack-targets.js?v=0.722.33-tabletop-20261130';
+import {forceAttackTargets} from './forced-attack-targets.js?v=0.722.38';
 import {policyRemove,policyLook} from './champion-zone-policy.js';
 // Physical multi-base evolution and Phoenix effects. All choices survive JSON round-trips.
 export function createPhoenixRules(api){

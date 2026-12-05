@@ -1,4 +1,4 @@
-import {forceAttackTargets} from './forced-attack-targets.js?v=0.722.33-tabletop-20261130';
+import {forceAttackTargets} from './forced-attack-targets.js?v=0.722.38';
 import {policyRemove} from './champion-zone-policy.js';
 // Exact 2025 champion lists: zone choices and delayed targets retain physical identities.
 export function createChampion2025Rules(api){

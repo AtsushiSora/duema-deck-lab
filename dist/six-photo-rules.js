@@ -22,7 +22,7 @@ import {createDestroyCosts2533} from './destroy-costs2533.js';
 import {createExtraZoneCosts2532} from './extra-zone-costs2532.js';
 import {createShieldSummonCosts2654} from './shield-summon-costs2654.js';
 import {createPsychic2530} from './psychic2530-rules.js';
-import {inheritSoul404} from './super-soul.js?v=0.722.33-tabletop-20261130';
+import {inheritSoul404} from './super-soul.js?v=0.722.38';
 import {physicalRarity2481} from './physical-print-metadata2481.js';
 import {createDragheart2379} from './dragheart2379-rules.js';
 import {createPsychic2378} from './psychic2378-rules.js';
@@ -46,11 +46,11 @@ import {beginElementEntryBatch,endElementEntryBatch,elementEntrySourceEstablishe
 import {hasKingMasterRarity1697} from './king-master-cards.js';
 import {hasVictoryRarity1686} from './victory-cards.js';
 import {overdrivePayment1439} from './overdrive1439-rules.js?v=0.722.33-tabletop-20261130';
-import {createFifteenPhotoRules} from './fifteen-photo-rules.js?v=0.722.33-tabletop-20261130';
+import {createFifteenPhotoRules} from './fifteen-photo-rules.js?v=0.722.38';
 import {createChampionRaid} from './champion-raid-helpers.js?v=0.722.33-tabletop-20261130';
 import {policyLook,policyTake,policyRemove} from './champion-zone-policy.js';
-import {RECOVERY_RACES} from './utility-recovery-races.js?v=0.119.0';
-import {hasCopiedRole393} from './requested393-joker-rules.js?v=0.722.33-tabletop-20261130';
+import {RECOVERY_RACES} from './utility-recovery-races.js?v=0.722.38';
+import {hasCopiedRole393} from './requested393-joker-rules.js?v=0.722.38';
 import {afterEntry} from './entry-followup.js?v=0.722.3';
 import {hasKnightMagic} from './utility-knight-rules.js?v=0.124.0';
 // Six photographed deck lists: serializable effects, physical cards and explicit choices.

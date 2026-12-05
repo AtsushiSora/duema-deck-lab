@@ -1,6 +1,6 @@
 import {queueExtraTurn} from './extra-turns.js?v=0.722.33-tabletop-20261130';
 import {afterEntry} from './entry-followup.js?v=0.722.3';
-import {hasCopiedRole393,copiedRoles393} from './requested393-joker-rules.js?v=0.722.33-tabletop-20261130';
+import {hasCopiedRole393,copiedRoles393} from './requested393-joker-rules.js?v=0.722.38';
 import {policyRemove,policyLook} from './champion-zone-policy.js';
 // Fifteen screenshot decks. Continuations store physical UIDs, never copies of game cards.
 export function createFifteenPhotoRules(api){

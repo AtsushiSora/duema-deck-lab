@@ -1,4 +1,4 @@
-import{RECOVERY_RACES}from'./utility-recovery-races.js?v=0.119.0';
+import{RECOVERY_RACES}from'./utility-recovery-races.js?v=0.722.38';
 // Select the full recovery set before moving any card; remember target costs before removal.
 export function createUtilityRecoveryRules(api){
  const{card,cost,effective,power,creatures,put,task,choice,opt,targetOptions}=api;
