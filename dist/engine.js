@@ -9415,7 +9415,7 @@ function visionSources1332(s,p){
 function activeVision1332(s,p){return visionSources1332(s,p).length>0;}
 function visionTop1332(s,p){return p===s.active&&visionSources1332(s,p).some(c=>!c.g1823GGGVision||s.phase==='main')?peekDeckTop(s,p):null;}
 function memottaTop2360(c,s,p){return c.type==='creature'&&costValue(c)<=6&&String(c.race||'').split('/').includes('超化獣')&&visionSources1332(s,p).some(source=>source.g2360TopFreeHyper);}
-function visionPaidCard1332(c,s,p){return visionSources1332(s,p).some(source=>!source.g2360TopFreeHyper&&(source.g2577NeoVision?c.type==='creature'&&!!c.neoEvolution:source.g2424JokerVision?c.type==='creature'&&String(c.race).split('/').includes('ジョーカーズ'):source.g1823GGGVision?
+function visionPaidCard1332(c,s,p){return visionSources1332(s,p).some(source=>!source.g2360TopFreeHyper&&(source.g2668ParSum?c.type==='creature'&&String(c.race).includes('ジャイアント'):source.g2577NeoVision?c.type==='creature'&&!!c.neoEvolution:source.g2424JokerVision?c.type==='creature'&&String(c.race).split('/').includes('ジョーカーズ'):source.g1823GGGVision?
  ['creature','spell'].includes(c.type):c.type==='spell'||c.type==='seed'||!!c.seedCreature||!!c.natureAce4));}
 function visionCard1332(c,s,p){return visionPaidCard1332(c,s,p)||memottaTop2360(c,s,p);}
 function kirikoTop2428(s,p){return p===s.active&&s.players[p].battle.some(x=>!x.sealed&&!x.faceDown&&effectiveCard(x,s).g2428Kiriko)?publicDeckTop2028(s,p):null;}

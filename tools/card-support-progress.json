@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-05",
   "catalogueNames": 11845,
-  "supportedNames": 11732,
-  "pendingNames": 113,
-  "phase": 2667,
+  "supportedNames": 11733,
+  "pendingNames": 112,
+  "phase": 2668,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -30,7 +30,7 @@
     },
     {
       "ability": "革命チェンジ",
-      "pendingNames": 5,
+      "pendingNames": 4,
       "examples": [
         {
           "id": "dm23ex3-OR2",
@@ -100,7 +100,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 62,
+    "クリーチャー": 61,
     "進化クリーチャー": 6,
     "ルール・プラス": 1,
     "呪文": 22,
@@ -119,7 +119,7 @@
     "ドラグハート・ウエポン": 2
   },
   "reasons": {
-    "未対応の能力文": 88,
+    "未対応の能力文": 87,
     "複数面・特殊カードタイプまたは情報不足": 23,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
@@ -885061,16 +885061,489 @@
       },
       "verifiedCodeCommit": "c66c0070fa0896287d45d716990883b164fd9127",
       "localCommit": "c66c0070fa0896287d45d716990883b164fd9127"
+    },
+    {
+      "phase": 2668,
+      "checkedAt": "2026-12-05T06:46:42.930Z",
+      "baseline": "5f41a48eb3fe9c5d8945df6d6493848e2cc4f13c",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11732,
+      "currentNames": 11733,
+      "remainingNames": 116,
+      "added": [
+        {
+          "id": "dm23rp4-S01",
+          "name": "四番鯨 リビングハザード ParSum."
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2668,
+        "baseline": "5f41a48eb3fe9c5d8945df6d6493848e2cc4f13c",
+        "originalDefinitionsUnchanged": 11732,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11733,
+        "uniqueIds": 11733,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11732,
+        "existingImageReferenceRowsUnchanged": 15943,
+        "officialPrintsReviewed": 7,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2668": {
+          "name": "official-2668",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2668.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.004,
+          "log": "tmp/duema-target-10000/official-2668.log",
+          "passed": 0,
+          "logSha256": "dee30b240bfdb6cf62bc73d37a94eb6ff294090cad529caf2fad39d6cb257e27"
+        },
+        "focused-2668-corrected": {
+          "name": "focused-2668-corrected",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern",
+            "top Giant evolution|failed outgoing",
+            "tests/standard2668-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.159,
+          "log": "tmp/duema-target-10000/focused-2668-corrected.log",
+          "passed": 4,
+          "logSha256": "2fc6dd903c2180a10d9fc41a7131d6e75866c20ab081a49ed204a05678b7e9aa"
+        },
+        "related-2668": {
+          "name": "related-2668",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern",
+            "Vision|Original Finale|Skull Moon|cannot leave|Star Evolution cannot|ordinary evolution|before resolution|current race|P Revolution Change|Literal49074",
+            "tests/standard1332-effects.test.mjs",
+            "tests/standard486-effects.test.mjs",
+            "tests/standard1349-effects.test.mjs",
+            "tests/standard1930-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.345,
+          "log": "tmp/duema-target-10000/related-2668.log",
+          "passed": 25,
+          "logSha256": "9841e998c65647a646d3473fa0154de73a05be4014916cf36de8ee2f5514b1ad"
+        },
+        "check-2668": {
+          "name": "check-2668",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.083,
+          "log": "tmp/duema-target-10000/check-2668.log",
+          "passed": 0,
+          "logSha256": "395b55befa713499637c9aa1e3de09607cee966df9a13e6ac794e95415c58411"
+        },
+        "audit-2668": {
+          "name": "audit-2668",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.219,
+          "log": "tmp/duema-target-10000/audit-2668.log",
+          "passed": 0,
+          "logSha256": "a93e5a42c16e291e761ee9e7ec8a0247ac3bbe6b735316c52914ee4c82775f9c"
+        },
+        "invariants-2668": {
+          "name": "invariants-2668",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2668"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.727,
+          "log": "tmp/duema-target-10000/invariants-2668.log",
+          "passed": 0,
+          "logSha256": "fa3d52d229ff046262eeb995078076e37d776af5c3b299473ad4bdc18848c705"
+        },
+        "focused-2668-gs-final": {
+          "name": "focused-2668-gs-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern",
+            "native GStrike",
+            "tests/standard2668-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.86,
+          "log": "tmp/duema-target-10000/focused-2668-gs-final.log",
+          "passed": 2,
+          "logSha256": "2c572deba29d67b3b85720e0fd3e1c8bca9f947ac3942383e1e88ae5e664d952"
+        },
+        "coverage-2668": {
+          "name": "coverage-2668",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/coverage2668.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.112,
+          "log": "tmp/duema-target-10000/coverage-2668.log",
+          "passed": 0,
+          "logSha256": "4a3e2c6b9f873e300ca6019778c443a054a9535203ff8bf2b4c96559bc802126"
+        }
+      },
+      "totalTestsPassed": 31,
+      "manifest": "tools/support-phase-2668.json",
+      "supported": 11733,
+      "pending": 112,
+      "engineVersion": "0.604.92",
+      "held": [
+        {
+          "id": "dmrp22-5A",
+          "reason": "New official QA41657 allows sacrificing the only evolution base and evolving on its reconstructed valid remainder; invalid remainder leaves source in original zone and mana paid. Earlier proposed exclusion of evolution base is incorrect and must not be implemented. QA41450 requires all cost choices before simultaneous moves; keep all5 image files researched, not fully reviewed in this continuation."
+        },
+        {
+          "id": "dmrp10-m03",
+          "reason": "All3 full images reviewed, destruction-only current errata. Need independent attached Aura destruction replacement across host redirections including Sigma32455 and zero-discount Sin32006. No partial registration."
+        },
+        {
+          "id": "dmex18-051",
+          "reason": "Official40939/40850/40851/40852 confirm paid WonderFull2 separate casts in front-to-back order and no double when free. Need full combined payment and execution frame, not concatenated effects."
+        },
+        {
+          "id": "dmr09-025",
+          "reason": "Official full image and sole print verified; requires exact top-of-library provenance, excluding arbitrary deck search, across native ramp/reveal/restore paths. Do not treat every deck-to-mana event as top ramp."
+        },
+        {
+          "id": "dmrp13-006",
+          "reason": "Official full image and sole print verified. Opposing attack-effect immunity must not remove own restrictions; existing blanket global immunity/attackFreedom is too broad. Need consistent origin-specific checks through attack, player/creature targets, entry locks and delayed effects."
+        },
+        {
+          "id": "dmrp14-040",
+          "reason": "Typed opposing deck-stay protection requires native choice among competing replacements (e.g. Tokoshie versus own mandatory stay), before hidden moves/reveals and with 101.5 nonchaining. An automatic canMoveZone/block shortcut is incomplete; trial runtime diff fully removed, no partial card registered."
+        },
+        {
+          "id": "dm23rp2-025",
+          "reason": "Both original and RP2X full images reviewed; QA43348 requires entire replacement Mechraid execution including spell/seed/creature to be nonchainable by entry replacements. Do not approximate with battle-win trigger."
+        },
+        {
+          "id": "dm23bd7-009",
+          "reason": "Full image and official44378 reviewed. Requires exact spell reused by alternating opponents before physical final destination; recursive virtual-copy shortcut not yet verified."
+        },
+        {
+          "id": "dmx26-007",
+          "reason": "OfficialQA41266 requires simultaneous seal placement on both sides and both players lose when both libraries empty. Current winner is null/0/1; simultaneous dual-loss needs coordinated outcome/UI/server/save design, not sequential seal loops or invented -1 winner. No partial registration."
+        }
+      ],
+      "nextCandidates": [
+        "dm26rp3-S011",
+        "promoy14-037",
+        "dm25ex2-055"
+      ],
+      "verificationScope": "All7 original, RP4X and alternate-art full images reviewed; Water4/4000 GiantLeviathan GS/blocker/diver. Any own-turn current top may be privately inspected; only Giant creature faces may be paid summoned with native evolution/Hyper Energy/permissions and summon accounting. Actual incoming printed Revolution Change condition still required. Exact top UID/visit pinned at attack declaration, not retroactive new top; explicit decline and resolution can cancel. Exchange returns entire outgoing stack to physical deck top with native arbitrary order QA44207; reserve incoming deck UID until atomic swap finish, transfer tap/attack without summon, native protection/replacement failure and old hand/shield origins unchanged. No data schema or IDs changed.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2668-initial",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard2668-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.525,
+          "log": "tmp/duema-target-10000/focused-2668-initial.log",
+          "reason": "Initial evolution assertion inspected mana after mandatory CIP mana exchange; moved payment assertion before CIP. Initial failure matrix exposed stale incoming legality after resolve-choice opened: startSwap now rechecks canEnter for every origin before outgoing move; both seats passed. Initial GS fixture wrongly expected an action kind and tap; native GS is extended declaration and attack-lock without tapping, corrected to real later attacker. All failed logical cases pass subsequent targeted checks."
+        },
+        {
+          "name": "focused-2668-edge",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern",
+            "private top inspection|manual top summon|survives source|gaining a new top|native GStrike",
+            "tests/standard2668-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.155,
+          "log": "tmp/duema-target-10000/focused-2668-edge.log",
+          "reason": "Initial evolution assertion inspected mana after mandatory CIP mana exchange; moved payment assertion before CIP. Initial failure matrix exposed stale incoming legality after resolve-choice opened: startSwap now rechecks canEnter for every origin before outgoing move; both seats passed. Initial GS fixture wrongly expected an action kind and tap; native GS is extended declaration and attack-lock without tapping, corrected to real later attacker. All failed logical cases pass subsequent targeted checks."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 83,
+      "successfulEffectTestExecutions": 83,
+      "testCountInterpretation": "58 distinct focused and25 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2668,
+        "distinctPassed": 58,
+        "inputs": [
+          {
+            "name": "focused-2668-initial",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "tests/standard2668-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 3.525,
+            "log": "tmp/duema-target-10000/focused-2668-initial.log",
+            "passedCases": [
+              "phase2668 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2668 all7 original RP4X alt artworks hashes and Water4/4000 GiantLeviathan no duplicate abilities",
+              "phase2668 private top may be nonGiant but paid summon only Giant creature face, never Twin spell 0,dm01-066",
+              "phase2668 private top may be nonGiant but paid summon only Giant creature face, never Twin spell 0,dm01-108",
+              "phase2668 private top may be nonGiant but paid summon only Giant creature face, never Twin spell 0,dm01-086",
+              "phase2668 private top may be nonGiant but paid summon only Giant creature face, never Twin spell 0,dm23rp3-013",
+              "phase2668 actual top Giant paid4 summon retains physical UID and summon turn, cannot use buried copy 0",
+              "phase2668 private top permission requires own turn live own source and native movement inspection rules 0,enemyTurn",
+              "phase2668 private top permission requires own turn live own source and native movement inspection rules 0,enemyOnly",
+              "phase2668 private top permission requires own turn live own source and native movement inspection rules 0,ignored",
+              "phase2668 private top permission requires own turn live own source and native movement inspection rules 0,sealed",
+              "phase2668 private top permission requires own turn live own source and native movement inspection rules 0,lookLock",
+              "phase2668 private top permission requires own turn live own source and native movement inspection rules 0,handOnly",
+              "phase2668 intrinsic HyperEnergy top Giant keeps origin permission and manual mana paid1 0",
+              "phase2668 actual top printed Giant RevolutionChange declare optional and outgoing source may itself leave 0,false",
+              "phase2668 actual top printed Giant RevolutionChange declare optional and outgoing source may itself leave 0,true",
+              "phase2668 printed RevolutionChange conditions still required, no new top joins after attack declaration 0",
+              "phase2668 declared exact deck UID visit rechecked and never follows moved or new top 0,changedTop",
+              "phase2668 declared exact deck UID visit rechecked and never follows moved or new top 0,movedHand",
+              "phase2668 declared exact deck UID visit rechecked and never follows moved or new top 0,newVisit",
+              "phase2668 literal44207 whole evolution stack goes chosen top order before incoming Akane CIP 0",
+              "phase2668 paid4 native blocker and JustDiver remain correct with top permission 0",
+              "phase2668 encrypted deck RevolutionChange preserves private pinned top UID physical inventory and attack transfer 0",
+              "phase2668 private top may be nonGiant but paid summon only Giant creature face, never Twin spell 1,dm01-066",
+              "phase2668 private top may be nonGiant but paid summon only Giant creature face, never Twin spell 1,dm01-108",
+              "phase2668 private top may be nonGiant but paid summon only Giant creature face, never Twin spell 1,dm01-086",
+              "phase2668 private top may be nonGiant but paid summon only Giant creature face, never Twin spell 1,dm23rp3-013",
+              "phase2668 actual top Giant paid4 summon retains physical UID and summon turn, cannot use buried copy 1",
+              "phase2668 private top permission requires own turn live own source and native movement inspection rules 1,enemyTurn",
+              "phase2668 private top permission requires own turn live own source and native movement inspection rules 1,enemyOnly",
+              "phase2668 private top permission requires own turn live own source and native movement inspection rules 1,ignored",
+              "phase2668 private top permission requires own turn live own source and native movement inspection rules 1,sealed",
+              "phase2668 private top permission requires own turn live own source and native movement inspection rules 1,lookLock",
+              "phase2668 private top permission requires own turn live own source and native movement inspection rules 1,handOnly",
+              "phase2668 intrinsic HyperEnergy top Giant keeps origin permission and manual mana paid1 1",
+              "phase2668 actual top printed Giant RevolutionChange declare optional and outgoing source may itself leave 1,false",
+              "phase2668 actual top printed Giant RevolutionChange declare optional and outgoing source may itself leave 1,true",
+              "phase2668 printed RevolutionChange conditions still required, no new top joins after attack declaration 1",
+              "phase2668 declared exact deck UID visit rechecked and never follows moved or new top 1,changedTop",
+              "phase2668 declared exact deck UID visit rechecked and never follows moved or new top 1,movedHand",
+              "phase2668 declared exact deck UID visit rechecked and never follows moved or new top 1,newVisit",
+              "phase2668 literal44207 whole evolution stack goes chosen top order before incoming Akane CIP 1",
+              "phase2668 paid4 native blocker and JustDiver remain correct with top permission 1",
+              "phase2668 encrypted deck RevolutionChange preserves private pinned top UID physical inventory and attack transfer 1"
+            ],
+            "logSha256": "1a8b4024892dbc70b3a0fbac43840a5fdcf4cfa85368b5784d264611a4821836"
+          },
+          {
+            "name": "focused-2668-corrected",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "top Giant evolution|failed outgoing",
+              "tests/standard2668-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.159,
+            "log": "tmp/duema-target-10000/focused-2668-corrected.log",
+            "passedCases": [
+              "phase2668 top Giant evolution uses actual base payment and supports legal no-base rejection 0",
+              "phase2668 failed outgoing stay or incoming hand-only replacement never partly exchanges 0",
+              "phase2668 top Giant evolution uses actual base payment and supports legal no-base rejection 1",
+              "phase2668 failed outgoing stay or incoming hand-only replacement never partly exchanges 1"
+            ],
+            "logSha256": "2fc6dd903c2180a10d9fc41a7131d6e75866c20ab081a49ed204a05678b7e9aa"
+          },
+          {
+            "name": "focused-2668-edge",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "private top inspection|manual top summon|survives source|gaining a new top|native GStrike",
+              "tests/standard2668-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 1.155,
+            "log": "tmp/duema-target-10000/focused-2668-edge.log",
+            "passedCases": [
+              "phase2668 private top inspection and encrypted observations never reveal to opponent 0",
+              "phase2668 manual top summon cancellation keeps exact top and no mana spent 0",
+              "phase2668 queued top RevolutionChange survives source ability loss after declaration 0",
+              "phase2668 gaining a new top after attack declaration never creates a RevolutionChange trigger 0",
+              "phase2668 private top inspection and encrypted observations never reveal to opponent 1",
+              "phase2668 manual top summon cancellation keeps exact top and no mana spent 1",
+              "phase2668 queued top RevolutionChange survives source ability loss after declaration 1",
+              "phase2668 gaining a new top after attack declaration never creates a RevolutionChange trigger 1"
+            ],
+            "logSha256": "d54bca4354c500aced6a598ebcda962335c1f953e1cdfaf38c8e1297e0112641"
+          },
+          {
+            "name": "focused-2668-gs-final",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "native GStrike",
+              "tests/standard2668-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 0.86,
+            "log": "tmp/duema-target-10000/focused-2668-gs-final.log",
+            "passedCases": [
+              "phase2668 native GStrike shield locks a later attacker without tapping it 0",
+              "phase2668 native GStrike shield locks a later attacker without tapping it 1"
+            ],
+            "logSha256": "2c572deba29d67b3b85720e0fd3e1c8bca9f947ac3942383e1e88ae5e664d952"
+          }
+        ],
+        "relatedInputs": [
+          {
+            "name": "related-2668",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern",
+              "Vision|Original Finale|Skull Moon|cannot leave|Star Evolution cannot|ordinary evolution|before resolution|current race|P Revolution Change|Literal49074",
+              "tests/standard1332-effects.test.mjs",
+              "tests/standard486-effects.test.mjs",
+              "tests/standard1349-effects.test.mjs",
+              "tests/standard1930-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 2.345,
+            "log": "tmp/duema-target-10000/related-2668.log",
+            "passedCases": [
+              "Vision and Skull Moon preserve their official definitions, six print IDs and four-copy limits",
+              "Vision privately sees the top card and pays for a spell or a tamaseed during its controller’s turn",
+              "Original Finale uses Attack Chance from the top of the deck with Vision (QA 42506)",
+              "Vision cannot use a hand-only Oni End from the deck and may decline Attack Chance",
+              "Skull Moon evolves only over an evolution creature",
+              "Skull Moon destroys Shield Force Galaxy in its place without a second replacement (QA 35832)",
+              "Skull Moon can decline destruction replacement and cannot redirect a move to hand",
+              "P Revolution Change exchanges with the extra zone, discards, and grants other multicolored creatures Slayer",
+              "P Revolution Change leaves both cards in place when blocked by EX Life or an entry replacement",
+              "P Revolution Change rechecks the new attacker after P Invasion (QA40836)",
+              "P Revolution Change keeps an evolution stack’s cards but does not trigger a buried Royal (QA43244)",
+              "Literal49074 actualKakumeijin SREVfromSINGLEfaceupshield activatesZRush butSTACKcardexchange doesnot 0,false",
+              "Literal49074 actualKakumeijin SREVfromSINGLEfaceupshield activatesZRush butSTACKcardexchange doesnot 0,true",
+              "Literal49074 actualKakumeijin SREVfromSINGLEfaceupshield activatesZRush butSTACKcardexchange doesnot 1,false",
+              "Literal49074 actualKakumeijin SREVfromSINGLEfaceupshield activatesZRush butSTACKcardexchange doesnot 1,true",
+              "revolution conditions use a granted current race, not its printed race アビス",
+              "revolution conditions use a granted current race, not its printed race マジック",
+              "revolution conditions use a granted current race, not its printed race メカ",
+              "revolution conditions use a granted current race, not its printed race ジャイアント",
+              "revolution conditions use a granted current race, not its printed race アーマード",
+              "losing the matching race before resolution prevents a declared change",
+              "losing the five-cost requirement before resolution prevents a declared change",
+              "a creature that cannot leave cannot pay for the exchange and keeps its original attack",
+              "Star Evolution cannot exchange its complete stack and does not admit the incoming card",
+              "an ordinary evolution and all of its bases return to hand together"
+            ],
+            "logSha256": "9841e998c65647a646d3473fa0154de73a05be4014916cf36de8ee2f5514b1ad"
+          }
+        ],
+        "relatedDistinctPassed": 25,
+        "relatedSuccessfulExecutions": 25,
+        "sourceHashes": {
+          "dist/engine.js": "d075e7703f4ae8eed689cb2e92bf102cabc85581e75a7040169f15802a8def57",
+          "dist/extended-rules.js": "a911e2b188230c6ba928a86efc643fb6134dd29e2ddbe5707615807a39a2b446",
+          "tests/standard2668-effects.test.mjs": "584bdf626cee0202ac512aab6b48859ce3cbd21803211e13fc02c7a1c1eb7351"
+        },
+        "note": "Initial48 distinct cases,4 corrected failures already among them,8 valid edge cases and2 corrected GS edge cases. Failed GS fixture names changed to match actual native semantics; no game runtime failure remains. No unchanged long group or full npm test rerun."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11733,
+        "addedNames": 257,
+        "remaining": 116,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2668,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 378,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2667,
-    "nextPhase": 2668,
+    "lastVerifiedPhase": 2668,
+    "nextPhase": 2669,
     "workInProgress": null,
     "nextCandidates": [
-      "promoy14-037",
       "dm26rp3-S011",
-      "dm23rp4-S01"
+      "promoy14-037",
+      "dm25ex2-055"
     ],
     "steps": "Current11689,target11849 remaining160; current373 request added213. Known pending156 plus4 genuinely distinct discoveries beyond catalogue required. Verified2627 adds complete World dm23ex2-021 and Wataru dmex08-304, both original-only, all4 front/back images and World evolution type erratum316653. General47468 existing-element flip/evolution not new entry; current807 source retained. Both p actual paid extra weapon equip, battle-start source instances, existing battle continuation through new top+base, no original ID/schema changes. Exact current weapon UID/incarnation, source ignore and release lock/noBattle, independent double weapon sequence, correct tap/unit grants/other attachments and evolution placement observers, no new entry count or Tokoshie/entry cap, power7000+70000 only vs0/1 opponent colors, ordinary W2, ordered mandatory draw/ramp/grave creature return/shield, all nonbattle departures owner extra and bases, AES and encrypted service. Above prohibition blocks stacking separately from permitted flip under general partial resolution; source release lock blocks flip. All112 focused+51 related distinct, check/audit/invariants passed; old pending/full/long arrays unchanged. Previous2626 artist teacher exact275prints,2625 super-survivors,2624Todomatsu fully committed. Latest research-only Momo dm24ex2-016+dm24ex2-ChoG08 and49216: images fetched but not reviewed, still unregistered; first own attack can reuse g252AttackWatch.first, end-of-own-attack with actual broke requires once-instance paid hand creature summon preserving all alternate payment options and borrowed attack ability49216. Other joint framework candidates WonderDouble40939 or simultaneous costs41450/group discard44821. No repeated old long/full suite, push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -885973,12 +886446,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2667,
-      "baseline": "a795c5be7e7ae7ea65f6b22be8a3d5fd110f9df1",
-      "supportedNames": 11732,
-      "artifact": "tools/target10000-registration-checkpoint-2667.json",
-      "checkedAt": "2026-12-05T06:30:41.701Z",
-      "localCommit": "c66c0070fa0896287d45d716990883b164fd9127"
+      "phase": 2668,
+      "baseline": "5f41a48eb3fe9c5d8945df6d6493848e2cc4f13c",
+      "supportedNames": 11733,
+      "artifact": "tools/target10000-registration-checkpoint-2668.json",
+      "checkedAt": "2026-12-05T06:46:42.930Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -889097,8 +889569,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11732,
-      "remaining": 117,
+      "currentNames": 11733,
+      "remaining": 116,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -889107,19 +889579,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2667,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2667.json",
+      "lastPhase": 2668,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2668.json",
       "nextCandidates": [
-        "promoy14-037",
         "dm26rp3-S011",
-        "dm23rp4-S01"
+        "promoy14-037",
+        "dm25ex2-055"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "c66c0070fa0896287d45d716990883b164fd9127",
-      "lastVerifiedCommit": "c66c0070fa0896287d45d716990883b164fd9127",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11732 plus known pending 113 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11733 plus known pending 112 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -889130,25 +889602,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 256,
-      "knownPendingNames": 113,
+      "addedNames": 257,
+      "knownPendingNames": 112,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11731,
-        "addedNames": 255,
-        "remaining": 118,
+        "currentNames": 11732,
+        "addedNames": 256,
+        "remaining": 117,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2666,
-        "lastVerifiedCodeCommit": "870550db592a617f42e219fcc8653f10bcb64f1c",
+        "lastVerifiedPhase": 2667,
+        "lastVerifiedCodeCommit": "c66c0070fa0896287d45d716990883b164fd9127",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 376,
+          "addedNames": 377,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -921517,7 +921989,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2667,
+      "phase": 2668,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -922055,8 +922527,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11732,
-      "remaining": 117,
+      "currentNames": 11733,
+      "remaining": 116,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -922065,19 +922537,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2667,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2667.json",
+      "lastPhase": 2668,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2668.json",
       "nextCandidates": [
-        "promoy14-037",
         "dm26rp3-S011",
-        "dm23rp4-S01"
+        "promoy14-037",
+        "dm25ex2-055"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "c66c0070fa0896287d45d716990883b164fd9127",
-      "lastVerifiedCommit": "c66c0070fa0896287d45d716990883b164fd9127",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11732 plus known pending 113 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11733 plus known pending 112 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -922088,25 +922560,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 377,
-      "knownPendingNames": 113,
+      "addedNames": 378,
+      "knownPendingNames": 112,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11732,
-        "addedNames": 256,
-        "remaining": 117,
+        "currentNames": 11733,
+        "addedNames": 257,
+        "remaining": 116,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2667,
-        "lastVerifiedCodeCommit": "c66c0070fa0896287d45d716990883b164fd9127",
+        "lastVerifiedPhase": 2668,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 377,
+          "addedNames": 378,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -922945,17 +923417,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11732,
-      "addedNames": 256,
-      "remaining": 117,
+      "currentNames": 11733,
+      "addedNames": 257,
+      "remaining": 116,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2667,
-      "lastVerifiedCodeCommit": "c66c0070fa0896287d45d716990883b164fd9127",
+      "lastVerifiedPhase": 2668,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 377,
+        "addedNames": 378,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -975119,10 +975591,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2667,
+    "phase": 2668,
     "threshold": 11849,
-    "supportedNames": 11732,
-    "pendingNames": 113,
+    "supportedNames": 11733,
+    "pendingNames": 112,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -975131,7 +975603,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2667.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2668.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

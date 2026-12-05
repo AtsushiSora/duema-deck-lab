@@ -716,8 +716,8 @@ export function createExtendedRules(api){
     if(rows.length)choice(s,t,'墓地からコスト4以下の呪文を唱えますか？',[...rows,skip()]);
     break;
    }
-   case 'revDeclare':if(t.remaining.length){const uid=t.remaining[0],x=revCard(s,t.p,uid);if(x&&revOrigin486(own,x,t.g486Origins?.[uid]))choice(s,t,card(x).name+'の革命チェンジを宣言する？',[opt('宣言する',true,15,x.cardId),skip()]);else put(s,{...t,remaining:t.remaining.slice(1)});}else for(const uid of t.declared){const x=revCard(s,t.p,uid);if(x&&revOrigin486(own,x,t.g486Origins?.[uid]))enqueue(s,t.p,{uid,source:x.cardId,effect:'extended',task:task('revResolve',t.p,x.cardId,{uid,attacker:t.attacker,...(t.g486Refs?{g486Refs:t.g486Refs}:{}),...(card(x).rev?.g486Current?{g486Serial:t.g486Origins?.[uid]}:{})})});}break;
-   case 'revResolve':{const x=revCard(s,t.p,t.uid),a=t.g486Refs?own.battle.find(y=>y.uid===s.attack?.attacker&&api.allLayers(y).some(z=>t.g486Refs.some(r=>z.uid===r.uid&&(z.incarnation||0)===r.incarnation&&(z.zoneSerial||0)===r.serial))):nowCreature(s,t.p,t.attacker);if(x&&revOrigin486(own,x,t.g486Serial)&&a&&s.attack?.attacker===a.uid&&revMatches(s,a,card(x))&&canEnter(s,t.p,card(x),{origin:own.hand.includes(x)?'hand':'shields',execution:false}))choice(s,t,'革命チェンジを実行する？',[opt('入れ替える',a.uid,25,x.cardId),skip()]);break;}
+   case 'revDeclare':if(t.remaining.length){const uid=t.remaining[0],x=revTaskCard2668(s,t,uid);if(x&&revOrigin486(own,x,t.g486Origins?.[uid],t.g2668DeckRefs?.[uid]))choice(s,t,card(x).name+'の革命チェンジを宣言する？',[opt('宣言する',true,15,x.cardId),skip()]);else put(s,{...t,remaining:t.remaining.slice(1)});}else for(const uid of t.declared){const x=revTaskCard2668(s,t,uid);if(x&&revOrigin486(own,x,t.g486Origins?.[uid],t.g2668DeckRefs?.[uid]))enqueue(s,t.p,{uid,source:x.cardId,effect:'extended',task:task('revResolve',t.p,x.cardId,{uid,attacker:t.attacker,...(t.g2668DeckRefs?.[uid]?{g2668DeckRef:t.g2668DeckRefs[uid]}:{}),...(t.g486Refs?{g486Refs:t.g486Refs}:{}),...(card(x).rev?.g486Current?{g486Serial:t.g486Origins?.[uid]}:{})})});}break;
+   case 'revResolve':{const x=revTaskCard2668(s,t),a=t.g486Refs?own.battle.find(y=>y.uid===s.attack?.attacker&&api.allLayers(y).some(z=>t.g486Refs.some(r=>z.uid===r.uid&&(z.incarnation||0)===r.incarnation&&(z.zoneSerial||0)===r.serial))):nowCreature(s,t.p,t.attacker);if(x&&revOrigin486(own,x,t.g486Serial,t.g2668DeckRef)&&a&&s.attack?.attacker===a.uid&&revMatches(s,a,card(x))&&canEnter(s,t.p,card(x),{origin:t.g2668DeckRef?'deck':own.hand.includes(x)?'hand':'shields',execution:false}))choice(s,t,'革命チェンジを実行する？',[opt('入れ替える',a.uid,25,x.cardId),skip()]);break;}
    case 'psychicChange1349':{
     const x=psychicChangeCard1349(s,t),attacker=own.battle.find(y=>y.uid===s.attack?.attacker&&!y.sealed);
     if(x&&attacker&&revMatches(s,attacker,card({...x,g1085Awakened:true})))
@@ -728,9 +728,9 @@ export function createExtendedRules(api){
    case 'swapFinish':{
     const origin=t.origin||'hand',zone=origin==='shields'?own.shields.flatMap(api.shieldCards):own[origin];
     const old=zone.find(x=>x.uid===t.old),x=origin==='extra'?psychicChangeCard1349(s,t):
-     origin==='hand'?own.hand.find(x=>x.uid===t.uid):revCard(s,t.p,t.uid);
+     origin==='hand'?own.hand.find(x=>x.uid===t.uid):origin==='deck'?own.deck.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.g2668DeckRef?.serial):revCard(s,t.p,t.uid);
     const c=x&&card(origin==='extra'?{...x,g1085Awakened:true}:x);
-    if(old&&x&&(origin==='extra'||revOrigin486(own,x,t.g486Serial))&&!own.battle.some(y=>y.uid===t.old)&&
+    if(old&&x&&(origin==='extra'||revOrigin486(own,x,t.g486Serial,t.g2668DeckRef))&&!own.battle.some(y=>y.uid===t.old)&&
      canEnter(s,t.p,c,{origin,execution:false})){
      if(origin==='shields'){api.removeShieldCard(s,t.p,x.uid,{originalGroupLeft:!!t.g1930SingleShield});clear(x,'battle');}
      else remove(own[origin],x.uid);
@@ -895,21 +895,24 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
   enter(s,f.caster,f.inst,base,{origin:'hand',execution:false,replacement:true});
   six.afterSpell566(s,f);
  }
- const revCard=(s,p,uid)=>s.players[p].hand.find(x=>x.uid===uid)||shieldPhoto.activeUp(s,p).find(x=>x.uid===uid&&card(x).sRev);
+ const parsumTop2668=(s,p)=>{if(s.active!==p||!creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2668ParSum))return null;const x=api.visionTop(s,p),c=x&&card(x);return c?.type==='creature'&&String(c.race).includes('ジャイアント')?x:null;};
+ const revCard=(s,p,uid)=>s.players[p].hand.find(x=>x.uid===uid)||shieldPhoto.activeUp(s,p).find(x=>x.uid===uid&&card(x).sRev)||((x)=>x?.uid===uid?x:null)(parsumTop2668(s,p));
+ const revTaskCard2668=(s,t,uid=t.uid)=>{const ref=t.g2668DeckRef||t.g2668DeckRefs?.[uid];if(!ref)return revCard(s,t.p,uid);const x=api.inspectTop2428(s,t.p);return x?.uid===uid&&(x.zoneSerial||0)===ref.serial?x:null;};
  function psychicChangeCard1349(s,t){
   return s.players[t.p].extra.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial&&card(x.cardId).g1349PsychicInvasion);
  }
  // A new hand incarnation is not the card whose trigger was declared.
- function revOrigin486(own,x,serial){return serial===undefined||own.hand.includes(x)&&(x.zoneSerial||0)===serial;}
+ function revOrigin486(own,x,serial,deckRef){return deckRef?own.deck.includes(x)&&(x.zoneSerial||0)===deckRef.serial:serial===undefined||own.hand.includes(x)&&(x.zoneSerial||0)===serial;}
  function revMatches(s,x,c){const r=c.rev,d=r?.g486Current?effective(x,s):card(x);return !!r&&api.isCreature(s,x)&&!(r.g1349NonPsychic&&d.psychic)&&(r.any|| (r.categories?r.categories.some(q=>String(d.race).includes(q)):r.race?String(d.race).includes(r.race):d.race.includes('ドラゴン')))&&(!r.nameIncludes||d.name.includes(r.nameIncludes))&&(!r.multicolor||colors(d).length>1)&&(!r.powerMin||power(x,x.uid===s.attack?.attacker,s)>=r.powerMin)&&cost(d)>=(r.min||0)&&(!r.colors||colors(d).some(v=>r.colors.includes(v)));}
  function startSwap(s,t,uid,revolution){
   const own=s.players[t.p],psychic=t.op==='psychicChange1349';
-  const incoming=psychic?psychicChangeCard1349(s,t):revCard(s,t.p,t.uid);
-  const origin=psychic?'extra':incoming&&own.hand.includes(incoming)?'hand':'shields';
+  const incoming=psychic?psychicChangeCard1349(s,t):revTaskCard2668(s,t);
+  const origin=psychic?'extra':t.g2668DeckRef?'deck':incoming&&own.hand.includes(incoming)?'hand':'shields';
   const c=incoming&&card(psychic?{...incoming,g1085Awakened:true}:incoming);
   const old=nowCreature(s,t.p,uid);
-  if(!old||!incoming||(!psychic&&!revOrigin486(own,incoming,t.g486Serial)))return;
-  if(psychic&&(!revMatches(s,old,c)||!canEnter(s,t.p,c,{origin,execution:false})))return;
+  if(!old||!incoming||(!psychic&&!revOrigin486(own,incoming,t.g486Serial,t.g2668DeckRef)))return;
+  if(psychic&&!revMatches(s,old,c))return;
+  if(!canEnter(s,t.p,c,{origin,execution:false}))return;
   if(galaxy.entryWouldReplace(s,t.p,c,origin,false)){
    log(s,t.p,'swapFailed','登場の置き換えにより入れ替えは実行されない',{cardId:t.source});return;
   }
@@ -917,7 +920,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
   if(card(old).starEvolution&&old.under?.length){log(s,t.p,'swapFailed','スター進化の構成カードすべては戻せないため入れ替えできない',{cardId:t.source});return;}
   const attack=s.attack&&[s.attack.attacker,s.attack.target,s.attack.blockUid].includes(uid)?structuredClone(s.attack):null;
   put(s,{...t,op:'swapFinish',old:uid,tapped:old.tapped,attack,revolution,origin,...(origin==='shields'?{g1930SingleShield:api.shieldCards(own.shields.find(root=>api.shieldCards(root).some(y=>y.uid===incoming.uid))).length===1}:{})});
-  move(s,[{player:t.p,uid,exchange:true,to:origin,
+  move(s,[{player:t.p,uid,exchange:true,to:origin==='deck'?'deckTop':origin,...(origin==='deck'?{orderDeckTop:true}:{}),
    ...(origin==='shields'?{shieldAttach:api.shieldGroup(own.shields.find(root=>api.shieldCards(root).some(y=>y.uid===incoming.uid)))}:{}),destroy:false}]);
  }
  function discardWatchers848(s,p){
@@ -1362,7 +1365,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
     enqueue(s,p,{uid:y.uid,source:y.cardId,effect:'extended',label:'P革命チェンジ',
      task:task('psychicChange1349',p,y.cardId,{uid:y.uid,serial:y.zoneSerial||0})});
    }
-   requested393J.attackStart(s,p,x);jaou.attackStart(s,p,x);zard.attackStart(s,p,x);magic.attackStart(s,p,x);continuation.attackStart(s,p,x);travel.attackStart(s,p,x);const remaining=[...s.players[p].hand,...shieldPhoto.activeUp(s,p).filter(y=>card(y).sRev)].filter(y=>revMatches(s,x,card(y))).map(y=>y.uid);if(remaining.length){const modern=remaining.map(uid=>revCard(s,p,uid)).filter(y=>card(y).rev?.g486Current);put(s,task('revDeclare',p,x.cardId,{remaining,declared:[],attacker:x.uid,g486Refs:api.allLayers(x).map(z=>({uid:z.uid,incarnation:z.incarnation||0,serial:z.zoneSerial||0})),...(modern.length?{g486Origins:Object.fromEntries(modern.map(y=>[y.uid,y.zoneSerial||0]))}:{})}));}},
+   requested393J.attackStart(s,p,x);jaou.attackStart(s,p,x);zard.attackStart(s,p,x);magic.attackStart(s,p,x);continuation.attackStart(s,p,x);travel.attackStart(s,p,x);const top2668=parsumTop2668(s,p),remaining=[...s.players[p].hand,...shieldPhoto.activeUp(s,p).filter(y=>card(y).sRev),...(top2668?[top2668]:[])].filter(y=>revMatches(s,x,card(y))).map(y=>y.uid);if(remaining.length){const modern=remaining.map(uid=>revCard(s,p,uid)).filter(y=>card(y).rev?.g486Current);put(s,task('revDeclare',p,x.cardId,{remaining,declared:[],attacker:x.uid,...(top2668&&remaining.includes(top2668.uid)?{g2668DeckRefs:{[top2668.uid]:{serial:top2668.zoneSerial||0}}}:{}),g486Refs:api.allLayers(x).map(z=>({uid:z.uid,incarnation:z.incarnation||0,serial:z.zoneSerial||0})),...(modern.length?{g486Origins:Object.fromEntries(modern.map(y=>[y.uid,y.zoneSerial||0]))}:{})}));}},
   unblockedAttack(s,p,x){
    const creatureTriggered=six.unblocked482(s,p,x),gearTriggered=samurai.unblockedAttack(s,p,x);
    const godTriggered=s.attack.target==='player'&&!s.attack.g484Blocked&&phoenix.godCombat(s,p,x,'unblocked');
