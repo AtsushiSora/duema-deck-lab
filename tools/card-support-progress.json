@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-05",
   "catalogueNames": 11845,
-  "supportedNames": 11739,
-  "pendingNames": 106,
-  "phase": 2674,
-  "added": 1,
+  "supportedNames": 11741,
+  "pendingNames": 104,
+  "phase": 2675,
+  "added": 2,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
   "nextAbilityGroups": [
@@ -86,15 +86,11 @@
     },
     {
       "ability": "龍解",
-      "pendingNames": 2,
+      "pendingNames": 1,
       "examples": [
         {
           "id": "dmx22b-065",
           "name": "デュエマーランド ーレインボー・ドリームー"
-        },
-        {
-          "id": "dm25ex2-055",
-          "name": "爆勇王剣 ラッシュ・ギガハート"
         }
       ]
     }
@@ -114,12 +110,11 @@
     "幸せのフィールド": 1,
     "オレガ・オーラ": 2,
     "ドラゴニック・フィールド": 1,
-    "進化クリーチャー(進化V)": 1,
-    "ドラグハート・ウエポン": 2
+    "進化クリーチャー(進化V)": 1
   },
   "reasons": {
     "未対応の能力文": 83,
-    "複数面・特殊カードタイプまたは情報不足": 21,
+    "複数面・特殊カードタイプまたは情報不足": 19,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
   },
@@ -889116,18 +889111,716 @@
       },
       "verifiedCodeCommit": "92895a9b924d932cee4ce9f0b3d621960ffd43a1",
       "localCommit": "92895a9b924d932cee4ce9f0b3d621960ffd43a1"
+    },
+    {
+      "phase": 2675,
+      "checkedAt": "2026-12-05T08:35:30.715Z",
+      "baseline": "81d5c11ded7f20ee8ad48f898acbdf1a301c1ac2",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11739,
+      "currentNames": 11741,
+      "remainingNames": 108,
+      "added": [
+        {
+          "id": "dm25ex2-055",
+          "name": "爆勇王剣 ラッシュ・ギガハート"
+        },
+        {
+          "id": "dm25ex2-061",
+          "name": "爆勇将龍剣 ガイア・オウバーン"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2675,
+        "baseline": "81d5c11ded7f20ee8ad48f898acbdf1a301c1ac2",
+        "originalDefinitionsUnchanged": 11739,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11741,
+        "uniqueIds": 11741,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11739,
+        "existingImageReferenceRowsUnchanged": 15964,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2675": {
+          "name": "official-2675",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2675.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.383,
+          "log": "tmp/duema-target-10000/official-2675.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2675-colors": {
+          "name": "focused-2675-colors",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=Rush uses full twin",
+            "tests/standard2675-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.164,
+          "log": "tmp/duema-target-10000/focused-2675-colors.log",
+          "passed": 6,
+          "logSha256": "527483c20b8962c55e9e49be3c91c1f5cd792879f645d704fa7f279629a66f5f"
+        },
+        "related-2675": {
+          "name": "related-2675",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=[Ss]tar|reconstruct|[Ee]volution|[Cc]ombin|[Ll]ink|[Ll]eave|[Rr]elease|physical",
+            "tests/standard2623-effects.test.mjs",
+            "tests/standard2627-effects.test.mjs",
+            "tests/standard2609-effects.test.mjs",
+            "tests/standard2496-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 8.487,
+          "log": "tmp/duema-target-10000/related-2675.log",
+          "passed": 112,
+          "logSha256": "d20238427306fa33ec7af9356bb01942d55d646c3728584472d434d893a71980"
+        },
+        "check-2675": {
+          "name": "check-2675",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.127,
+          "log": "tmp/duema-target-10000/check-2675.log",
+          "passed": 0,
+          "logSha256": "09b18d7a70a406de2c79f5a8fb71fa405c88836abf07f856e5f228fb6a4733df"
+        },
+        "audit-2675": {
+          "name": "audit-2675",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.222,
+          "log": "tmp/duema-target-10000/audit-2675.log",
+          "passed": 0,
+          "logSha256": "0309788d64d1413f54da68687829924eb6b54285616b31d1ee45a6fcd34c40d6"
+        },
+        "invariants-2675": {
+          "name": "invariants-2675",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2675"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.655,
+          "log": "tmp/duema-target-10000/invariants-2675.log",
+          "passed": 0,
+          "logSha256": "0c8736645c5ec5ebca1a787e2ee2c4af36d292148e97a3c1b619274fba7db405"
+        },
+        "focused-2675-fixtures": {
+          "name": "focused-2675-fixtures",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=Rush reveal is|Empty library|Gaia front|Gaia actual|No invalid link from sealed",
+            "tests/standard2675-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.691,
+          "log": "tmp/duema-target-10000/focused-2675-fixtures.log",
+          "passed": 10,
+          "logSha256": "0a4977810b47661feef45578a9a02f4f35142bae667b9f3d7f8e990009658a36"
+        },
+        "focused-2675-edge-fixed": {
+          "name": "focused-2675-edge-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=Actual Kiku|Native physical-card",
+            "tests/standard2675-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.358,
+          "log": "tmp/duema-target-10000/focused-2675-edge-fixed.log",
+          "passed": 6,
+          "logSha256": "3b8f34fcef3c16dd93ca3c581594a5f9e31b9f841db67922240a0f86318cc9b4"
+        },
+        "focused-2675-all-delete-fixed": {
+          "name": "focused-2675-all-delete-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=Actual AllDelete",
+            "tests/standard2675-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.207,
+          "log": "tmp/duema-target-10000/focused-2675-all-delete-fixed.log",
+          "passed": 2,
+          "logSha256": "7d6453f45ccc27b319fcbf9923c1bcb5503628e6b076c6a0960afc1546aecdc1"
+        }
+      },
+      "totalTestsPassed": 136,
+      "manifest": "tools/support-phase-2675.json",
+      "supported": 11741,
+      "pending": 104,
+      "engineVersion": "0.604.92",
+      "held": [
+        {
+          "id": "dmrp22-5A",
+          "reason": "New official QA41657 allows sacrificing the only evolution base and evolving on its reconstructed valid remainder; invalid remainder leaves source in original zone and mana paid. Earlier proposed exclusion of evolution base is incorrect and must not be implemented. QA41450 requires all cost choices before simultaneous moves; keep all5 image files researched, not fully reviewed in this continuation."
+        },
+        {
+          "id": "dmrp10-m03",
+          "reason": "All3 full images reviewed, destruction-only current errata. Need independent attached Aura destruction replacement across host redirections including Sigma32455 and zero-discount Sin32006. No partial registration."
+        },
+        {
+          "id": "dmex18-051",
+          "reason": "Official40939/40850/40851/40852 confirm paid WonderFull2 separate casts in front-to-back order and no double when free. Need full combined payment and execution frame, not concatenated effects."
+        },
+        {
+          "id": "dmr09-025",
+          "reason": "Official full image and sole print verified; requires exact top-of-library provenance, excluding arbitrary deck search, across native ramp/reveal/restore paths. Do not treat every deck-to-mana event as top ramp."
+        },
+        {
+          "id": "dmrp13-006",
+          "reason": "Official full image and sole print verified. Opposing attack-effect immunity must not remove own restrictions; existing blanket global immunity/attackFreedom is too broad. Need consistent origin-specific checks through attack, player/creature targets, entry locks and delayed effects."
+        },
+        {
+          "id": "dmrp14-040",
+          "reason": "Typed opposing deck-stay protection requires native choice among competing replacements (e.g. Tokoshie versus own mandatory stay), before hidden moves/reveals and with 101.5 nonchaining. An automatic canMoveZone/block shortcut is incomplete; trial runtime diff fully removed, no partial card registered."
+        },
+        {
+          "id": "dm23rp2-025",
+          "reason": "Both original and RP2X full images reviewed; QA43348 requires entire replacement Mechraid execution including spell/seed/creature to be nonchainable by entry replacements. Do not approximate with battle-win trigger."
+        },
+        {
+          "id": "dm23bd7-009",
+          "reason": "Full image and official44378 reviewed. Requires exact spell reused by alternating opponents before physical final destination; recursive virtual-copy shortcut not yet verified."
+        },
+        {
+          "id": "dmx26-007",
+          "reason": "OfficialQA41266 requires simultaneous seal placement on both sides and both players lose when both libraries empty. Current winner is null/0/1; simultaneous dual-loss needs coordinated outcome/UI/server/save design, not sequential seal loops or invented -1 winner. No partial registration."
+        },
+        {
+          "id": "dm25ex1-016",
+          "reason": "Both ShieldEvolutionGV source movement and permitted-origin printed alternative cost require complete native integration. Image and exact sole print reviewed; do not reuse only-hand Mars alternative or count a partial shield-evolution implementation."
+        },
+        {
+          "id": "dmex08-005",
+          "reason": "Official33237/33239 and rulechange31470 require whole shield group evolution excluding fortified castle and pre-leave ST resolution before original leave. Native generic post-leave is insufficient; no partial registration."
+        },
+        {
+          "id": "promoy15-072",
+          "reason": "Official sole promo image reviewed. Actual printed title is 新時代の幕明け, identical to already supported dmx26-004; HTML/catalogue has 開 typo. Research search literal HTML name omitted other same printed-name reprints. Never add as distinct name or claim fresh support; canonical printed-name/alias audit remains for full print family."
+        },
+        {
+          "id": "dmex12-s05",
+          "reason": "Official sole full image reviewed, HTML xB is corrupted D-symbol? Need exact D-ability symbol identification and complete shield-to-grave/deck replacement without chaining. QA45581 GR Aura failure source preserved. Not registered partially."
+        },
+        {
+          "id": "dmbd07-b-001",
+          "reason": "Official sole full image/37972 reviewed: face-up card sympathy includes fortified castles. Need complete face-up single shield-group held execution, cannot ignore castle contribution or chain groups without official timing check."
+        },
+        {
+          "id": "promoy14-037",
+          "reason": "Official sole pair and48111 researched, images not reviewed yet. Need pregame hand inclusion and complete post-release illegal-zone grave correction with independent native release/PIG opponent shield chooser; do not treat as existing battlefield startCard or add partial support."
+        }
+      ],
+      "nextCandidates": [
+        "dmbd13-001",
+        "promoy14-037"
+      ],
+      "verificationScope": "Both original IDs, both front/back images, full ability/basic information, regulation and all5 official47468–47472. Native public top5/mandatory hand1/arbitrary bottom, conditional actual Fire hand movement plus current Water mana, all opposing elements. Shared linked StarEvolution on original attacking Dragner, partner may equip different creature, no new entry, cell entry timestamps for MachFighter/Zenno, actual attack continuation/WorldBreaker/end untap, both cells leave once under Star replacement with surviving base. Existing save schemas/physical IDs retained; pending older tests untouched.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2675-initial",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard2675-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 8.601,
+          "log": "tmp/duema-target-10000/focused-2675-initial.log",
+          "reason": "Initial fixture mistakes: native Offer decline is null, actual Glennomolt is4000 not6000, empty library immediately loses by native rule, seals require real seal instance. Edge snapshot missed newly added source; Kiku explicitly exempts Hand, so actual take and conditional bounce are allowed. General39561 confirms AllDelete Star base remains. All exact logical cases corrected and passing, failed logs retained; actual native paid/equip tests caught missing Rush effect sixPhoto and final data now invokes full CIP. All new production changes covered by native routes and112 related passing cases. No full test or unchanged long group repeated."
+        },
+        {
+          "name": "focused-2675-edge",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=Native paid14|47468 actual|Actual native Extra|Actual Kiku|Two physical Star|Fresh World|Encrypted public|Native physical-card",
+            "tests/standard2675-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.773,
+          "log": "tmp/duema-target-10000/focused-2675-edge.log",
+          "reason": "Initial fixture mistakes: native Offer decline is null, actual Glennomolt is4000 not6000, empty library immediately loses by native rule, seals require real seal instance. Edge snapshot missed newly added source; Kiku explicitly exempts Hand, so actual take and conditional bounce are allowed. General39561 confirms AllDelete Star base remains. All exact logical cases corrected and passing, failed logs retained; actual native paid/equip tests caught missing Rush effect sixPhoto and final data now invokes full CIP. All new production changes covered by native routes and112 related passing cases. No full test or unchanged long group repeated."
+        },
+        {
+          "name": "focused-2675-extra",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=Actual AllDelete|Ignored linked Star|Opponent Gaia|Queued mandatory",
+            "tests/standard2675-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.797,
+          "log": "tmp/duema-target-10000/focused-2675-extra.log",
+          "reason": "Initial fixture mistakes: native Offer decline is null, actual Glennomolt is4000 not6000, empty library immediately loses by native rule, seals require real seal instance. Edge snapshot missed newly added source; Kiku explicitly exempts Hand, so actual take and conditional bounce are allowed. General39561 confirms AllDelete Star base remains. All exact logical cases corrected and passing, failed logs retained; actual native paid/equip tests caught missing Rush effect sixPhoto and final data now invokes full CIP. All new production changes covered by native routes and112 related passing cases. No full test or unchanged long group repeated."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 204,
+      "successfulEffectTestExecutions": 204,
+      "testCountInterpretation": "92 distinct focused and112 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2675,
+        "distinctPassed": 92,
+        "inputs": [
+          {
+            "name": "focused-2675-initial",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "tests/standard2675-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 8.601,
+            "log": "tmp/duema-target-10000/focused-2675-initial.log",
+            "passedCases": [
+              "phase2675 full official faces, stats, images, restrictions and original/reprint IDs",
+              "World both sole official prints/all four full images and shared back999/25000/star/Mach/WorldBreaker",
+              "Actual fire hand transfer and current Water mana control mandatory element bounce 0,false,false",
+              "Actual fire hand transfer and current Water mana control mandatory element bounce 0,false,true",
+              "Actual fire hand transfer and current Water mana control mandatory element bounce 0,true,false",
+              "Actual fire hand transfer and current Water mana control mandatory element bounce 0,true,true",
+              "Public reveal bypasses Mestapo private look lock, exposes five to both accounts without exposing remaining deck 0",
+              "Queued Rush ability survives source leaving; actual selected Fire stays Fire for later native bounce 0",
+              "47472 mandatory combined release evolves on Rush host, retains other host and all physical IDs 0,false",
+              "47472 mandatory combined release evolves on Rush host, retains other host and all physical IDs 0,true",
+              "47469 old cells remain old even when host entered now; no new MachFighter after end untap 0",
+              "47471 either fresh cell makes linked World new, Zenno prevents second attack 0,rush",
+              "47471 either fresh cell makes linked World new, Zenno prevents second attack 0,gaia",
+              "47470 Star leave moves both physical cells once and reconstructs original host 0,grave",
+              "47470 Star leave moves both physical cells once and reconstructs original host 0,hand",
+              "47470 Star leave moves both physical cells once and reconstructs original host 0,mana",
+              "47470 Star leave moves both physical cells once and reconstructs original host 0,deckTop",
+              "47470 Star leave moves both physical cells once and reconstructs original host 0,deck",
+              "47470 Star leave moves both physical cells once and reconstructs original host 0,shields",
+              "Multiple Gaia partners require one actual choice without skip, save preserves choice 0",
+              "No invalid link from ignored source/host/dragon-release prohibition 0,ignored",
+              "No invalid link from notDragner source/host/dragon-release prohibition 0,notDragner",
+              "No invalid link from releaseLock source/host/dragon-release prohibition 0,releaseLock",
+              "Other host weapon remains attached after evolving and after Star reconstruction 0",
+              "Tokoshie and Gaia entry replacements do not apply to existing-cell dragon release 0",
+              "Encrypted combined attack/save/Star departure preserve physical cells and account controls 0",
+              "Actual fire hand transfer and current Water mana control mandatory element bounce 1,false,false",
+              "Actual fire hand transfer and current Water mana control mandatory element bounce 1,false,true",
+              "Actual fire hand transfer and current Water mana control mandatory element bounce 1,true,false",
+              "Actual fire hand transfer and current Water mana control mandatory element bounce 1,true,true",
+              "Public reveal bypasses Mestapo private look lock, exposes five to both accounts without exposing remaining deck 1",
+              "Queued Rush ability survives source leaving; actual selected Fire stays Fire for later native bounce 1",
+              "47472 mandatory combined release evolves on Rush host, retains other host and all physical IDs 1,false",
+              "47472 mandatory combined release evolves on Rush host, retains other host and all physical IDs 1,true",
+              "47469 old cells remain old even when host entered now; no new MachFighter after end untap 1",
+              "47471 either fresh cell makes linked World new, Zenno prevents second attack 1,rush",
+              "47471 either fresh cell makes linked World new, Zenno prevents second attack 1,gaia",
+              "47470 Star leave moves both physical cells once and reconstructs original host 1,grave",
+              "47470 Star leave moves both physical cells once and reconstructs original host 1,hand",
+              "47470 Star leave moves both physical cells once and reconstructs original host 1,mana",
+              "47470 Star leave moves both physical cells once and reconstructs original host 1,deckTop",
+              "47470 Star leave moves both physical cells once and reconstructs original host 1,deck",
+              "47470 Star leave moves both physical cells once and reconstructs original host 1,shields",
+              "Multiple Gaia partners require one actual choice without skip, save preserves choice 1",
+              "No invalid link from ignored source/host/dragon-release prohibition 1,ignored",
+              "No invalid link from notDragner source/host/dragon-release prohibition 1,notDragner",
+              "No invalid link from releaseLock source/host/dragon-release prohibition 1,releaseLock",
+              "Other host weapon remains attached after evolving and after Star reconstruction 1",
+              "Tokoshie and Gaia entry replacements do not apply to existing-cell dragon release 1",
+              "Encrypted combined attack/save/Star departure preserve physical cells and account controls 1"
+            ],
+            "logSha256": "2b54719b1ade8e6c991689b489d1634ed834f430c57a95052b26f60c1147af2b"
+          },
+          {
+            "name": "focused-2675-fixtures",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=Rush reveal is|Empty library|Gaia front|Gaia actual|No invalid link from sealed",
+              "tests/standard2675-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.691,
+            "log": "tmp/duema-target-10000/focused-2675-fixtures.log",
+            "passedCases": [
+              "Rush reveal is all-or-none optional and declining never looks or moves 0",
+              "Empty library keeps native deckout; short library takes one and orders all rest 0",
+              "Gaia front grants current host only attack +5000/PoweredBreaker and MachFighter, not player speed 0",
+              "Gaia actual PoweredBreaker uses attacking9000 for double shields and then loses attack power 0",
+              "No invalid link from sealed source/host/dragon-release prohibition 0,sealed",
+              "Rush reveal is all-or-none optional and declining never looks or moves 1",
+              "Empty library keeps native deckout; short library takes one and orders all rest 1",
+              "Gaia front grants current host only attack +5000/PoweredBreaker and MachFighter, not player speed 1",
+              "Gaia actual PoweredBreaker uses attacking9000 for double shields and then loses attack power 1",
+              "No invalid link from sealed source/host/dragon-release prohibition 1,sealed"
+            ],
+            "logSha256": "0a4977810b47661feef45578a9a02f4f35142bae667b9f3d7f8e990009658a36"
+          },
+          {
+            "name": "focused-2675-edge",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=Native paid14|47468 actual|Actual native Extra|Actual Kiku|Two physical Star|Fresh World|Encrypted public|Native physical-card",
+              "tests/standard2675-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 5.773,
+            "log": "tmp/duema-target-10000/focused-2675-edge.log",
+            "passedCases": [
+              "Native paid14 MoltDREAM selects two cost4 weapons and actual Rush entry reveal executes 0",
+              "47468 actual prior RodZojia limit permits one paid Dream entry then linked evolution without second entry 0",
+              "Actual native Extra equip by paid Glennomolt invokes Rush optional entry ability 0",
+              "Two physical Star cells produce only one actual other-creature-grave draw watcher event 0",
+              "Fresh World MachFighter may attack untapped enemy after first attack ends and untaps each attack 0",
+              "Encrypted public Rush reveal and ordered bottom expose only public top5 and current player actions 0",
+              "Native paid14 MoltDREAM selects two cost4 weapons and actual Rush entry reveal executes 1",
+              "47468 actual prior RodZojia limit permits one paid Dream entry then linked evolution without second entry 1",
+              "Actual native Extra equip by paid Glennomolt invokes Rush optional entry ability 1",
+              "Two physical Star cells produce only one actual other-creature-grave draw watcher event 1",
+              "Fresh World MachFighter may attack untapped enemy after first attack ends and untaps each attack 1",
+              "Encrypted public Rush reveal and ordered bottom expose only public top5 and current player actions 1"
+            ],
+            "logSha256": "7d0c7852573b1da73263049f09f9c1fa29c8a73a6e8966e3d55d4de3b2c1cf4c"
+          },
+          {
+            "name": "focused-2675-edge-fixed",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=Actual Kiku|Native physical-card",
+              "tests/standard2675-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 2.358,
+            "log": "tmp/duema-target-10000/focused-2675-edge-fixed.log",
+            "passedCases": [
+              "Actual Kiku hand exception permits Fire transfer and conditional bounce 0",
+              "Native physical-card removal of linked root preserves reconstructed host and all UIDs 0",
+              "Native physical-card removal of linked partner preserves reconstructed host and all UIDs 0",
+              "Actual Kiku hand exception permits Fire transfer and conditional bounce 1",
+              "Native physical-card removal of linked root preserves reconstructed host and all UIDs 1",
+              "Native physical-card removal of linked partner preserves reconstructed host and all UIDs 1"
+            ],
+            "logSha256": "3b8f34fcef3c16dd93ca3c581594a5f9e31b9f841db67922240a0f86318cc9b4"
+          },
+          {
+            "name": "focused-2675-extra",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=Actual AllDelete|Ignored linked Star|Opponent Gaia|Queued mandatory",
+              "tests/standard2675-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 1.797,
+            "log": "tmp/duema-target-10000/focused-2675-extra.log",
+            "passedCases": [
+              "Ignored linked Star keeps native Star rule while both physical Draghearts leave 0",
+              "Opponent Gaia weapon never satisfies own combined release 0",
+              "Queued mandatory World link rechecks source visit after another actual attack trigger removes Rush 0",
+              "Ignored linked Star keeps native Star rule while both physical Draghearts leave 1",
+              "Opponent Gaia weapon never satisfies own combined release 1",
+              "Queued mandatory World link rechecks source visit after another actual attack trigger removes Rush 1"
+            ],
+            "logSha256": "3294f7721aa7ff30214ff7b5a5aa9d2ef675c2124ae9642d18d2972715ff12be"
+          },
+          {
+            "name": "focused-2675-all-delete-fixed",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=Actual AllDelete",
+              "tests/standard2675-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.207,
+            "log": "tmp/duema-target-10000/focused-2675-all-delete-fixed.log",
+            "passedCases": [
+              "Actual AllDelete applies Star replacement to both linked top cells while base stays 0",
+              "Actual AllDelete applies Star replacement to both linked top cells while base stays 1"
+            ],
+            "logSha256": "7d6453f45ccc27b319fcbf9923c1bcb5503628e6b076c6a0960afc1546aecdc1"
+          },
+          {
+            "name": "focused-2675-colors",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=Rush uses full twin",
+              "tests/standard2675-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.164,
+            "log": "tmp/duema-target-10000/focused-2675-colors.log",
+            "passedCases": [
+              "Rush uses full twin civilizations and actual mana face colors 0,twinFire",
+              "Rush uses full twin civilizations and actual mana face colors 0,faceDownWater",
+              "Rush uses full twin civilizations and actual mana face colors 0,noWater",
+              "Rush uses full twin civilizations and actual mana face colors 1,twinFire",
+              "Rush uses full twin civilizations and actual mana face colors 1,faceDownWater",
+              "Rush uses full twin civilizations and actual mana face colors 1,noWater"
+            ],
+            "logSha256": "527483c20b8962c55e9e49be3c91c1f5cd792879f645d704fa7f279629a66f5f"
+          }
+        ],
+        "relatedInputs": [
+          {
+            "name": "related-2675",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=[Ss]tar|reconstruct|[Ee]volution|[Cc]ombin|[Ll]ink|[Ll]eave|[Rr]elease|physical",
+              "tests/standard2623-effects.test.mjs",
+              "tests/standard2627-effects.test.mjs",
+              "tests/standard2609-effects.test.mjs",
+              "tests/standard2496-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 8.487,
+            "log": "tmp/duema-target-10000/related-2675.log",
+            "passedCases": [
+              "Jigen two exact prints and DonDon both full physical faces use existing IDs and no awakening handler for flips",
+              "Jigen actual attack chooses own and opponent units simultaneously; tapped state and physical identity preserved 0",
+              "three-sided Dragheart can choose either different face and bypasses Dragon Release lock 0,field",
+              "three-sided Dragheart can choose either different face and bypasses Dragon Release lock 0,back",
+              "unlinked front becomes a solitary cell and returns to extra instead of forming an awakening link 0",
+              "linked creature becomes all its original fronts, with no component sent out by link-release 0",
+              "NX native release returns to DonDon without new recovery or awakening triggers 0",
+              "Jigen actual attack chooses own and opponent units simultaneously; tapped state and physical identity preserved 1",
+              "three-sided Dragheart can choose either different face and bypasses Dragon Release lock 1,field",
+              "three-sided Dragheart can choose either different face and bypasses Dragon Release lock 1,back",
+              "unlinked front becomes a solitary cell and returns to extra instead of forming an awakening link 1",
+              "linked creature becomes all its original fronts, with no component sent out by link-release 1",
+              "NX native release returns to DonDon without new recovery or awakening triggers 1",
+              "EX Life shield physical association survives face change and still replaces a later departure 0",
+              "flipping a back into an evolution front never adds new evolution bases 0",
+              "EX Life shield physical association survives face change and still replaces a later departure 1",
+              "flipping a back into an evolution front never adds new evolution bases 1",
+              "linked physical fronts distribute an attached Cross Gear to the owner-selected survivor 0",
+              "linked physical fronts distribute an attached Cross Gear to the owner-selected survivor 1",
+              "QA37200 three linkable fronts all become independent cells and return to extra together 0",
+              "an attacking linked creature chooses which front continues its already announced attack 0",
+              "QA37200 three linkable fronts all become independent cells and return to extra together 1",
+              "an attacking linked creature chooses which front continues its already announced attack 1",
+              "phase2609 all4 complete face image hashes reviewed, two physical cards not an extra shared rear name",
+              "phase2609 same-turn presence never combines outside own upkeep, enemy copies not partners 0",
+              "phase2609 own upkeep links exact pair power50000 five colors cost50, retains tapped state and original UIDs 0",
+              "phase2609 BGR ignored at own upkeep and sealed BGW never link 0",
+              "phase2609 ignored combined creature cannot soul evade; both physical Draghearts return Extra 0",
+              "phase2609 after evasion may recombine next own start only after returned missing front deployed 0",
+              "phase2609 all five zones chosen by defender before movement, exactly1 per origin physical card, no own removals 0",
+              "phase2609 reset may select one buried evolution card or seal, not the whole element 0",
+              "phase2609 same-turn presence never combines outside own upkeep, enemy copies not partners 1",
+              "phase2609 own upkeep links exact pair power50000 five colors cost50, retains tapped state and original UIDs 1",
+              "phase2609 BGR ignored at own upkeep and sealed BGW never link 1",
+              "phase2609 ignored combined creature cannot soul evade; both physical Draghearts return Extra 1",
+              "phase2609 after evasion may recombine next own start only after returned missing front deployed 1",
+              "phase2609 all five zones chosen by defender before movement, exactly1 per origin physical card, no own removals 1",
+              "phase2609 reset may select one buried evolution card or seal, not the whole element 1",
+              "phase2609 literal47466 MoltVERSUS upkeep deploys previously absent BGW then waiting BGR links, no trigger-time gate 0",
+              "phase2609 multiple own BGW permits exact partner selection, neither opposite nor already linked part 0",
+              "phase2609 pair shares native DeadBlack release prohibition and no retroactive state link on removal 0",
+              "phase2609 direct combining retains tap; no old5cell forced untap or global reset 0",
+              "phase2609 literal47466 MoltVERSUS upkeep deploys previously absent BGW then waiting BGR links, no trigger-time gate 1",
+              "phase2609 multiple own BGW permits exact partner selection, neither opposite nor already linked part 1",
+              "phase2609 pair shares native DeadBlack release prohibition and no retroactive state link on removal 1",
+              "phase2609 direct combining retains tap; no old5cell forced untap or global reset 1",
+              "phase2623 actual Dragon tamaseed execution pays1 physical mana 0",
+              "phase2623 rule819.1c reconstruction owner chooses either face independent of buried face 0,0,false",
+              "phase2623 rule819.1c reconstruction owner chooses either face independent of buried face 0,0,true",
+              "phase2623 rule819.1c reconstruction owner chooses either face independent of buried face 0,1,false",
+              "phase2623 rule819.1c reconstruction owner chooses either face independent of buried face 0,1,true",
+              "phase2623 existing Niga WD also uses owner reconstruction face choice 0",
+              "phase2623 reconstruction face belongs to physical field owner across controller 0",
+              "phase2623 reconstruction locates WD beyond nonpermanent nested original base 0",
+              "phase2623 partial stacked shield departure does not switch until remaining shield leaves 0",
+              "phase2623 encrypted reconstruction field choice is exposed to correct owner and conserves UID 0",
+              "phase2623 actual Dragon tamaseed execution pays1 physical mana 1",
+              "phase2623 rule819.1c reconstruction owner chooses either face independent of buried face 1,0,false",
+              "phase2623 rule819.1c reconstruction owner chooses either face independent of buried face 1,0,true",
+              "phase2623 rule819.1c reconstruction owner chooses either face independent of buried face 1,1,false",
+              "phase2623 rule819.1c reconstruction owner chooses either face independent of buried face 1,1,true",
+              "phase2623 existing Niga WD also uses owner reconstruction face choice 1",
+              "phase2623 reconstruction face belongs to physical field owner across controller 1",
+              "phase2623 reconstruction locates WD beyond nonpermanent nested original base 1",
+              "phase2623 partial stacked shield departure does not switch until remaining shield leaves 1",
+              "phase2623 encrypted reconstruction field choice is exposed to correct owner and conserves UID 1",
+              "phase2627 official World evolution type erratum and no-entry dragon-release ruling retained",
+              "phase2627 original main and extra saved deck IDs and84 physical cards unchanged",
+              "phase2627 real ability ignore removes non-multicolor power bonus without removing evolution identity 0,dm23ex2-021",
+              "phase2627 ignored weapon does not trigger battle evolution 0,dm23ex2-021",
+              "phase2627 actual DeadBrakkio dragon-release lock prevents flip 0,dm23ex2-021",
+              "phase2627 prohibited untapped battle never triggers dragon release 0,dm23ex2-021",
+              "phase2627 evolution carries exact previous creature state and remaining equipped weapon 0,dm23ex2-021",
+              "phase2627 already queued release survives source ability ignore and encrypted restore 0,dm23ex2-021",
+              "phase2627 stale physical weapon incarnation never follows reentry 0,dm23ex2-021",
+              "phase2627 original weapon tap state is not cleared by a no-untap evolution 0,dm23ex2-021",
+              "phase2627 actual Silkyard above prohibition leaves flipped creature and original host separate 0,dm23ex2-021",
+              "phase2627 actual evolution placement watcher triggers without incrementing entry count 0,dm23ex2-021",
+              "phase2627 encrypted online attack produces same existing evolved unit and exact physical cards 0,dm23ex2-021",
+              "phase2627 real ability ignore removes non-multicolor power bonus without removing evolution identity 0,dmex08-304",
+              "phase2627 ignored weapon does not trigger battle evolution 0,dmex08-304",
+              "phase2627 actual DeadBrakkio dragon-release lock prevents flip 0,dmex08-304",
+              "phase2627 prohibited untapped battle never triggers dragon release 0,dmex08-304",
+              "phase2627 evolution carries exact previous creature state and remaining equipped weapon 0,dmex08-304",
+              "phase2627 already queued release survives source ability ignore and encrypted restore 0,dmex08-304",
+              "phase2627 stale physical weapon incarnation never follows reentry 0,dmex08-304",
+              "phase2627 original weapon tap state is not cleared by a no-untap evolution 0,dmex08-304",
+              "phase2627 actual Silkyard above prohibition leaves flipped creature and original host separate 0,dmex08-304",
+              "phase2627 actual evolution placement watcher triggers without incrementing entry count 0,dmex08-304",
+              "phase2627 encrypted online attack produces same existing evolved unit and exact physical cards 0,dmex08-304",
+              "phase2627 real ability ignore removes non-multicolor power bonus without removing evolution identity 1,dm23ex2-021",
+              "phase2627 ignored weapon does not trigger battle evolution 1,dm23ex2-021",
+              "phase2627 actual DeadBrakkio dragon-release lock prevents flip 1,dm23ex2-021",
+              "phase2627 prohibited untapped battle never triggers dragon release 1,dm23ex2-021",
+              "phase2627 evolution carries exact previous creature state and remaining equipped weapon 1,dm23ex2-021",
+              "phase2627 already queued release survives source ability ignore and encrypted restore 1,dm23ex2-021",
+              "phase2627 stale physical weapon incarnation never follows reentry 1,dm23ex2-021",
+              "phase2627 original weapon tap state is not cleared by a no-untap evolution 1,dm23ex2-021",
+              "phase2627 actual Silkyard above prohibition leaves flipped creature and original host separate 1,dm23ex2-021",
+              "phase2627 actual evolution placement watcher triggers without incrementing entry count 1,dm23ex2-021",
+              "phase2627 encrypted online attack produces same existing evolved unit and exact physical cards 1,dm23ex2-021",
+              "phase2627 real ability ignore removes non-multicolor power bonus without removing evolution identity 1,dmex08-304",
+              "phase2627 ignored weapon does not trigger battle evolution 1,dmex08-304",
+              "phase2627 actual DeadBrakkio dragon-release lock prevents flip 1,dmex08-304",
+              "phase2627 prohibited untapped battle never triggers dragon release 1,dmex08-304",
+              "phase2627 evolution carries exact previous creature state and remaining equipped weapon 1,dmex08-304",
+              "phase2627 already queued release survives source ability ignore and encrypted restore 1,dmex08-304",
+              "phase2627 stale physical weapon incarnation never follows reentry 1,dmex08-304",
+              "phase2627 original weapon tap state is not cleared by a no-untap evolution 1,dmex08-304",
+              "phase2627 actual Silkyard above prohibition leaves flipped creature and original host separate 1,dmex08-304",
+              "phase2627 actual evolution placement watcher triggers without incrementing entry count 1,dmex08-304",
+              "phase2627 encrypted online attack produces same existing evolved unit and exact physical cards 1,dmex08-304"
+            ],
+            "logSha256": "d20238427306fa33ec7af9356bb01942d55d646c3728584472d434d893a71980"
+          }
+        ],
+        "relatedDistinctPassed": 112,
+        "relatedSuccessfulExecutions": 112,
+        "sourceHashes": {
+          "dist/engine.js": "2fda853a5d7777351a24c804e1c876e50dee44e18adfe731207110be50c0dede",
+          "dist/six-photo-rules.js": "4e59a20261de5a339a2f0d455f80f332fa185152049c9d84d644863ad3cde4d6",
+          "dist/world-weapons2675.js": "bac642a9dfcd8e2c761673a7d81f0e5551f6a7963953429833059099cab7c43d",
+          "tests/standard2675-effects.test.mjs": "186f492504b93ca6a09be2cf2b5c9382cbd309474758c4e81b5102935e0cef6d"
+        },
+        "note": "Both original cards complete; all4 full image hashes; mandatory linked Star and six official ruling pages. Native paid14 Dream/paid6 Glennomolt/equip, entry restriction, both cell timestamps, continued WorldBreaker+end untap, physical element vs creature moves, all nonbattle destinations, both cells one creature death event, source removed before resolving, ignored/sealed/dragon lock, multiple partners, same/different equipped hosts, other attachments, public reveal/hand1/ordered rest, exact Fire twin and actual mana colors, Mestapo/Kiku exceptions, hidden projections/encrypted save. Corrected initial/edge fixture expectations, each failed logical case now passes; missing Rush effect activated and validated in native entry tests. Older unresolved full/long tests unchanged."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11741,
+        "addedNames": 265,
+        "remaining": 108,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2675,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 386,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2674,
-    "nextPhase": 2675,
+    "lastVerifiedPhase": 2675,
+    "nextPhase": 2676,
     "workInProgress": null,
     "nextCandidates": [
-      "dm25ex2-055",
-      "dm25ex2-061",
-      "dmbd13-001"
+      "dmbd13-001",
+      "promoy14-037"
     ],
-    "steps": "Current11689,target11849 remaining160; current373 request added213. Known pending156 plus4 genuinely distinct discoveries beyond catalogue required. Verified2627 adds complete World dm23ex2-021 and Wataru dmex08-304, both original-only, all4 front/back images and World evolution type erratum316653. General47468 existing-element flip/evolution not new entry; current807 source retained. Both p actual paid extra weapon equip, battle-start source instances, existing battle continuation through new top+base, no original ID/schema changes. Exact current weapon UID/incarnation, source ignore and release lock/noBattle, independent double weapon sequence, correct tap/unit grants/other attachments and evolution placement observers, no new entry count or Tokoshie/entry cap, power7000+70000 only vs0/1 opponent colors, ordinary W2, ordered mandatory draw/ramp/grave creature return/shield, all nonbattle departures owner extra and bases, AES and encrypted service. Above prohibition blocks stacking separately from permitted flip under general partial resolution; source release lock blocks flip. All112 focused+51 related distinct, check/audit/invariants passed; old pending/full/long arrays unchanged. Previous2626 artist teacher exact275prints,2625 super-survivors,2624Todomatsu fully committed. Latest research-only Momo dm24ex2-016+dm24ex2-ChoG08 and49216: images fetched but not reviewed, still unregistered; first own attack can reuse g252AttackWatch.first, end-of-own-attack with actual broke requires once-instance paid hand creature summon preserving all alternate payment options and borrowed attack ability49216. Other joint framework candidates WonderDouble40939 or simultaneous costs41450/group discard44821. No repeated old long/full suite, push/Pages/Netlify/automation restart.",
+    "steps": "Verified2675 adds RushGigaHeart dm25ex2-055 and GaiaOubarn dm25ex2-061, both original-only; all4 full images and official47468–47472 plus general39561. Current11741,target11849,remaining108; current373 request added265. All92 distinct focused +112 related passed, npm run check22.127s, actual nameKey audit and all11739 existing definitions/IDs/images/save invariants passed. New WorldWeapons2675 module uses native reveal, actual hand transfer, ordered rest and element Target; engine adds scoped linked Star/evolution handling preserving both cells/underhost, attack continuity and cell timestamps. Native paid14 Dream/paid6 Glennomolt entry/equipment, actual Rod limit and no entry replacements, physical-card/all-card removal, singleton death observer, encrypted controls checked. Earlier fixture failures corrected with actual official text/native null decline and real sealed instance; no current new-card verification remains. Next grouped research dmbd13-001 four printed faces/ParallelRelease plus promoy14-037 initialHand+Pulse. Existing pending104 plus4 genuine distinct discoveries beyond catalogue required; no same-name aliases or partial implementations counted. Preserve older unresolved full/long suite and pending arrays; no push/publication/Netlify/automation restart.",
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -890028,12 +890721,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2674,
-      "baseline": "7a2fbf5b51bb50e1aa71be9c750021db62840b43",
-      "supportedNames": 11739,
-      "artifact": "tools/target10000-registration-checkpoint-2674.json",
-      "checkedAt": "2026-12-05T08:11:26.768Z",
-      "localCommit": "92895a9b924d932cee4ce9f0b3d621960ffd43a1"
+      "phase": 2675,
+      "baseline": "81d5c11ded7f20ee8ad48f898acbdf1a301c1ac2",
+      "supportedNames": 11741,
+      "artifact": "tools/target10000-registration-checkpoint-2675.json",
+      "checkedAt": "2026-12-05T08:35:30.715Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -893152,8 +893844,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11739,
-      "remaining": 110,
+      "currentNames": 11741,
+      "remaining": 108,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -893162,19 +893854,18 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2674,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2674.json",
+      "lastPhase": 2675,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2675.json",
       "nextCandidates": [
-        "dm25ex2-055",
-        "dm25ex2-061",
-        "dmbd13-001"
+        "dmbd13-001",
+        "promoy14-037"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "92895a9b924d932cee4ce9f0b3d621960ffd43a1",
-      "lastVerifiedCommit": "92895a9b924d932cee4ce9f0b3d621960ffd43a1",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11739 plus known pending 106 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11741 plus known pending 104 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -893185,25 +893876,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 263,
-      "knownPendingNames": 106,
+      "addedNames": 265,
+      "knownPendingNames": 104,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11738,
-        "addedNames": 262,
-        "remaining": 111,
+        "currentNames": 11739,
+        "addedNames": 263,
+        "remaining": 110,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2673,
-        "lastVerifiedCodeCommit": "6fad44dcbdc2900830c092506b5928fe29181185",
+        "lastVerifiedPhase": 2674,
+        "lastVerifiedCodeCommit": "92895a9b924d932cee4ce9f0b3d621960ffd43a1",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 383,
+          "addedNames": 384,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -925572,7 +926263,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2674,
+      "phase": 2675,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -926110,8 +926801,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11739,
-      "remaining": 110,
+      "currentNames": 11741,
+      "remaining": 108,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -926120,19 +926811,18 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2674,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2674.json",
+      "lastPhase": 2675,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2675.json",
       "nextCandidates": [
-        "dm25ex2-055",
-        "dm25ex2-061",
-        "dmbd13-001"
+        "dmbd13-001",
+        "promoy14-037"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "92895a9b924d932cee4ce9f0b3d621960ffd43a1",
-      "lastVerifiedCommit": "92895a9b924d932cee4ce9f0b3d621960ffd43a1",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11739 plus known pending 106 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11741 plus known pending 104 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -926143,25 +926833,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 384,
-      "knownPendingNames": 106,
+      "addedNames": 386,
+      "knownPendingNames": 104,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11739,
-        "addedNames": 263,
-        "remaining": 110,
+        "currentNames": 11741,
+        "addedNames": 265,
+        "remaining": 108,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2674,
-        "lastVerifiedCodeCommit": "92895a9b924d932cee4ce9f0b3d621960ffd43a1",
+        "lastVerifiedPhase": 2675,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 384,
+          "addedNames": 386,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -927000,17 +927690,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11739,
-      "addedNames": 263,
-      "remaining": 110,
+      "currentNames": 11741,
+      "addedNames": 265,
+      "remaining": 108,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2674,
-      "lastVerifiedCodeCommit": "92895a9b924d932cee4ce9f0b3d621960ffd43a1",
+      "lastVerifiedPhase": 2675,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 384,
+        "addedNames": 386,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -979174,10 +979864,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2674,
+    "phase": 2675,
     "threshold": 11849,
-    "supportedNames": 11739,
-    "pendingNames": 106,
+    "supportedNames": 11741,
+    "pendingNames": 104,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -979186,7 +979876,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2674.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2675.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
