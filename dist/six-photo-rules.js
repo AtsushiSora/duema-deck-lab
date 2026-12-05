@@ -18403,6 +18403,12 @@ const grave=s.players[p].grave.flatMap(x=>{
    }
  },
  shieldLeft(s,p,shield,group,{firstGroup2477=false}={}){
+  for(const x of creatures(s,p)){
+   const ref=x.g2691MemoShield;
+   if(!ref||x.sealed||x.faceDown||!effective(x,s).g2691MemoReturn||!api.shieldCards(shield).some(y=>y.uid===ref.uid&&(y.zoneSerial||0)===ref.serial))continue;
+   queue(s,p,x,[{op:'ExactMove',owner:p,to:'hand',g403Refs:[{uid:x.uid,incarnation:x.incarnation||0}],followEvolution:'evolutionOnly',filter:{creature:true}}]);
+  }
+
   if(group!=null)for(const field of ownFieldSources2243(s,1-p,'g2623DragonWDBack'))
    if(!s.g20LeavingUids?.includes(field.uid))queue(s,1-p,field,[{op:'WDFlip2623',back:false}]);
   if(firstGroup2477)for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2477King)
