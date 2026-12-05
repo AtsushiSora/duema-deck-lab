@@ -398458,20 +398458,75 @@
       },
       "supportBatch": "phase-2664",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp4-S06",
+      "name": "陽炎の精霊メルキウス",
+      "civ": "光/水",
+      "civilizations": [
+        "光",
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "エンジェル・コマンド",
+      "text": "ブロッカー ブロッカー\nジャストダイバー\nこのクリーチャーが出た時、自分の山札の上から３枚を表向きにする。その中から好きな枚数の呪文を手札に加え、残りを好きな順序で山札の下に置く。\n各ターンに一度、自分が唱える呪文に「ハイパーエナジー」を与えてもよい。（その呪文を唱える時、コストが異なる自分のクリーチャーを好きな数タップしてもよい。こうしてタップしたクリーチャー１体につき、その呪文のコストを２少なくする。ただし、コストは０以下にはならない）\n各ターンの終わりに、このクリーチャーをアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp4-S06",
+      "limit": 4,
+      "blocker": true,
+      "justDiver": true,
+      "g2665Merkius": true,
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 3,
+          "public": true,
+          "g1660PublicReveal": true,
+          "rest": "bottom",
+          "stages": [
+            {
+              "n": "all",
+              "optional": true,
+              "to": "hand",
+              "filter": {
+                "g228Face": {
+                  "type": "spell"
+                }
+              }
+            }
+          ]
+        }
+      ],
+      "g174End": [
+        {
+          "op": "Untap"
+        }
+      ],
+      "g565OpponentEnd": [
+        {
+          "op": "Untap"
+        }
+      ],
+      "effect": "sixPhoto",
+      "supportBatch": "phase-2665",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2664,
-    "checkedAt": "2026-12-05T05:19:26.615Z",
-    "baseCount": 11725,
+    "phase": 2665,
+    "checkedAt": "2026-12-05T05:49:08.061Z",
+    "baseCount": 11726,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11726,
+    "totalCount": 11727,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/"
+      "https://dm.takaratomy.co.jp/rule/regulation/",
+      "https://dm.takaratomy.co.jp/rule/qa/45936/"
     ],
     "next": [
-      "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
+      "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -441466,6 +441521,20 @@
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2664,
+        "checkedAt": "2026-12-05T05:19:26.615Z",
+        "baseCount": 11725,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11726,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
         ]
       }
     ]
