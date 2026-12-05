@@ -3363,6 +3363,25 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_NullifyOraSpell2434':api.blankOraSpell2434(s,t.caster,t.frameUid);break;
+ case'g34_KingDeclare2647':{
+  const h=own.hand.find(h=>h.uid===t.uid&&(h.zoneSerial||0)===t.serial);
+  if(h&&!api.handAbilityIgnored(s,h))choice(s,t,'キング・モモキングを重ねる能力の使用を宣言する？',[opt('宣言する',true,25,h.cardId),skip()]);break;
+ }
+ case'g34_KingOverlay2647':{
+  const h=own.hand.find(h=>h.uid===t.uid&&(h.zoneSerial||0)===t.serial),host=sourceHost474(s,{p:t.p,...t.subject});
+  if(h&&host?.p===t.p&&!host.x.sealed&&!host.x.faceDown&&api.isCreature(s,host.x)&&!effective(host.x,s).g2275NoAbove&&api.canEnter(s,t.p,card(h),{origin:'hand',execution:false}))
+   choice(s,t,'宣言したキング・モモキングをそのクリーチャーの上に重ねる？',[opt('重ねる',true,30,h.cardId),skip()]);break;
+ }
+ case'g34_KingDispector2647':{
+  const rows=targetOptions(s,t.p,creatures(s,1-t.p).filter(y=>!y.sealed&&!y.faceDown&&race(effective(y,s),'ディスペクター')));
+  if(rows.length)choice(s,t,'バトルする相手のディスペクターを選ぶ（任意）',[...rows,skip()]);break;
+ }
+ case'g34_KingBattle2647':{
+  const host=sourceHost474(s,t),target=t.enemy&&sourceHost474(s,{p:1-t.p,...t.enemy});
+  if(host?.p===t.p&&target?.p===1-t.p&&host.x!==target.x&&!host.x.sealed&&!target.x.sealed&&api.isCreature(s,host.x)&&api.isCreature(s,target.x))
+   api.battle(s,t.p,host.x,1-t.p,target.x);
+  break;
+ }
  case'g34_GoldenFinal2454':{
   if(s.finalHistory?.[t.p]||s.finalUsed?.[t.p])break;
   (s.finalUsed??=[false,false])[t.p]=true;(s.finalHistory??=[false,false])[t.p]=true;
@@ -13185,6 +13204,27 @@ export function createSixPhotoRules(api){
    api.enqueue(s,t.p,{uid:y.uid,source:y.cardId,effect:'extended',task:{...t,op:'g34_RakuCast2276'}});
   }break;
  }
+ case'g34_KingDeclare2647':{
+  const h=own.hand.find(h=>h.uid===t.uid&&(h.zoneSerial||0)===t.serial);
+  if(v===true&&h&&!api.handAbilityIgnored(s,h)){
+   api.log(s,t.p,'declare',card(h).name+'の使用を宣言',{cardId:h.cardId});
+   api.enqueue(s,t.p,{uid:h.uid,source:h.cardId,effect:'extended',task:{...t,op:'g34_KingOverlay2647'}});
+  }break;
+ }
+ case'g34_KingOverlay2647':{
+  const h=own.hand.find(h=>h.uid===t.uid&&(h.zoneSerial||0)===t.serial),host=sourceHost474(s,{p:t.p,...t.subject});
+  if(v===true&&h&&host?.p===t.p&&!host.x.sealed&&!host.x.faceDown&&api.isCreature(s,host.x)&&!effective(host.x,s).g2275NoAbove&&api.canEnter(s,t.p,card(h),{origin:'hand',execution:false})){
+   remove(own.hand,h.uid);clear(h,'battle');enter(s,t.p,h,host.x.uid,{origin:'hand',execution:false,g31Force:true});
+  }break;
+ }
+ case'g34_KingDispector2647':{
+  const y=v&&creatures(s,1-t.p).find(y=>y.uid===v&&!y.sealed&&!y.faceDown&&race(effective(y,s),'ディスペクター')&&api.targetable(s,t.p,1-t.p,y));
+  if(!y)break;
+  const groups=[...new Set(api.allLayers(y).flatMap(part=>[part.exLifeShieldUid,...(part.exLifeShieldUids||[])]).filter(Boolean))],follow={...t,op:'g34_KingBattle2647',enemy:{uid:y.uid,incarnation:y.incarnation||0}};
+  api.moveShields(s,1-t.p,groups,'grave',{toOwnerGrave:true,handEffects:false});
+  if(!api.deferShieldMove1352(s,follow))put(s,follow);
+  break;
+ }
  case'g34_RakuCast2276':{
   const y=own.hand.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial);
   if(v===true&&y&&manaCondition267(s,t.p,{color:'水',n:1})&&api.canCast(s,t.p,card(y),'hand')&&api.canExecuteUnpaid(s,t.p,card(y)))cast(s,t.p,y.uid,true,null,0,null,'hand','楽楽楽');
@@ -17489,6 +17529,10 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
  },
  entry(s,p,y,options){const c=card(y),creature=api.isCreature(s,y);
+  if(creature&&!y.sealed&&!y.faceDown&&!options.ignoreEntry&&!options.allEntryMuted&&api.isEvolution(y)&&cost(effective(y,s,true))>=6&&battleNames676(s,y).some(n=>n.includes(exactName('モモキング')))){
+   const subject={uid:y.uid,incarnation:y.incarnation||0};
+   put(s,...s.players[p].hand.filter(h=>card(h).g2647KingHand&&!api.handAbilityIgnored(s,h)).map(h=>task('g34_KingDeclare2647',p,h.cardId,{uid:h.uid,serial:h.zoneSerial||0,subject})));
+  }
   if(c.g2533GrEntry&&options.g2533GrCount&&!options.selfMuted&&!api.selfStopped(s,p)&&!api.ignored(s,y))queue(s,p,y,[{op:"MitsuGR2533",n:options.g2533GrCount}]);
   if(creature&&!y.sealed&&!y.faceDown&&!options.selfMuted&&!api.selfStopped(s,p)&&!api.ignored(s,y)&&
    effective(y,s).g2482OffOwnHandDraw&&(options.origin!=='hand'||(options.originOwner??y.cardOwner??p)!==p))
