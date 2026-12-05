@@ -1,3 +1,4 @@
+import {createRoyalAlien2657} from './royal-alien2657.js';
 import {cardTypes2655,createCardTypes2655} from './card-types2655.js';
 import {createRoyalSummon2630} from './royal-summon2630.js';
 import {physicalMatsumoto2626} from './physical-artist2626.js';
@@ -72,6 +73,7 @@ export function createSixPhotoRules(api){
  const destroyCosts2533=createDestroyCosts2533(api);
  const graveShuffle2304=createGraveShuffleCosts2304(api);
  const shieldCosts2654=createShieldSummonCosts2654(api);
+ const royal2657=createRoyalAlien2657(api,{zoneMove:(...a)=>zoneMove(...a),start:(...a)=>start(...a)});
  const cardTypesMiroku2655=createCardTypes2655(api,{look:(...a)=>look(...a),start:(...a)=>start(...a),zoneMove:(...a)=>zoneMove(...a)});
  const extraCosts2532=createExtraZoneCosts2532({...api,zoneMove:(...a)=>zoneMove(...a)});
  const zoneCosts2305=createZoneAlternativeCosts2305(api);
@@ -3344,7 +3346,7 @@ export function createSixPhotoRules(api){
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
  function run(s,t){if(thunder2597.run(s,t))return true;if(look2589.run(s,t))return true;if(ddd2588.run(s,t))return true;if(shield2587.run(s,t))return true;if(under2586.run(s,t))return true;
- if(reveal2583.run(s,t))return true;if(mela2582.run(s,t))return true;if(comparison2580.run(s,t))return true;if(held2578.run(s,t))return true;if(destroyCosts2533.run(s,t))return true;if(shieldCosts2654.run(s,t))return true;if(cardTypesMiroku2655.run(s,t))return true;if(extraCosts2532.run(s,t))return true;if(psychic2530.run(s,t))return true;if(dragheart2379.run(s,t))return true;if(psychic2378.run(s,t))return true;if(volg2377.run(s,t))return true;if(jet2375.run(s,t))return true;if(saint2374.run(s,t))return true;if(psychic2373.run(s,t))return true;if(psychic2372.run(s,t))return true;if(gneo2371.run(s,t))return true;if(gokudragon2369.run(s,t))return true;if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
+ if(reveal2583.run(s,t))return true;if(mela2582.run(s,t))return true;if(comparison2580.run(s,t))return true;if(held2578.run(s,t))return true;if(destroyCosts2533.run(s,t))return true;if(shieldCosts2654.run(s,t))return true;if(royal2657.run(s,t))return true;if(cardTypesMiroku2655.run(s,t))return true;if(extraCosts2532.run(s,t))return true;if(psychic2530.run(s,t))return true;if(dragheart2379.run(s,t))return true;if(psychic2378.run(s,t))return true;if(volg2377.run(s,t))return true;if(jet2375.run(s,t))return true;if(saint2374.run(s,t))return true;if(psychic2373.run(s,t))return true;if(psychic2372.run(s,t))return true;if(gneo2371.run(s,t))return true;if(gokudragon2369.run(s,t))return true;if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
  case'g34_Explode2637':{
   const seen=opp.hand.map(x=>({id:x.cardId,label:'相手の手札'}));
   if(seen.length)choice(s,{...t,g585Peek:seen},'相手の手札を確認する',[opt('確認して同名のカードを山札の下へ置く',true,10)]);
@@ -12642,7 +12644,7 @@ export function createSixPhotoRules(api){
   if(t.after)start(s,t,t.after);
   api.deckCheck(s,t.p);
  }
- function chosen(s,t,v){if(thunder2597.chosen(s,t,v))return true;if(look2589.chosen(s,t,v))return true;if(ddd2588.chosen(s,t,v))return true;if(shield2587.chosen(s,t,v))return true;if(reveal2583.chosen(s,t,v))return true;if(comparison2580.chosen(s,t,v))return true;if(held2578.chosen(s,t,v))return true;if(destroyCosts2533.chosen(s,t,v))return true;if(shieldCosts2654.chosen(s,t,v))return true;if(cardTypesMiroku2655.chosen(s,t,v))return true;if(extraCosts2532.chosen(s,t,v))return true;if(psychic2530.chosen(s,t,v))return true;if(dragheart2379.chosen(s,t,v))return true;if(psychic2378.chosen(s,t,v))return true;if(volg2377.chosen(s,t,v))return true;if(jet2375.chosen(s,t,v))return true;if(saint2374.chosen(s,t,v))return true;if(psychic2373.chosen(s,t,v))return true;if(psychic2372.chosen(s,t,v))return true;if(gneo2371.chosen(s,t,v))return true;if(gokudragon2369.chosen(s,t,v))return true;if(paired2368.chosen(s,t,v))return true;if(aura2367.chosen(s,t,v))return true;if(aura2366.chosen(s,t,v))return true;if(zoneCosts2305.chosen(s,t,v))return true;if(graveShuffle2304.chosen(s,t,v))return true;if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ function chosen(s,t,v){if(thunder2597.chosen(s,t,v))return true;if(look2589.chosen(s,t,v))return true;if(ddd2588.chosen(s,t,v))return true;if(shield2587.chosen(s,t,v))return true;if(reveal2583.chosen(s,t,v))return true;if(comparison2580.chosen(s,t,v))return true;if(held2578.chosen(s,t,v))return true;if(destroyCosts2533.chosen(s,t,v))return true;if(shieldCosts2654.chosen(s,t,v))return true;if(royal2657.chosen(s,t,v))return true;if(cardTypesMiroku2655.chosen(s,t,v))return true;if(extraCosts2532.chosen(s,t,v))return true;if(psychic2530.chosen(s,t,v))return true;if(dragheart2379.chosen(s,t,v))return true;if(psychic2378.chosen(s,t,v))return true;if(volg2377.chosen(s,t,v))return true;if(jet2375.chosen(s,t,v))return true;if(saint2374.chosen(s,t,v))return true;if(psychic2373.chosen(s,t,v))return true;if(psychic2372.chosen(s,t,v))return true;if(gneo2371.chosen(s,t,v))return true;if(gokudragon2369.chosen(s,t,v))return true;if(paired2368.chosen(s,t,v))return true;if(aura2367.chosen(s,t,v))return true;if(aura2366.chosen(s,t,v))return true;if(zoneCosts2305.chosen(s,t,v))return true;if(graveShuffle2304.chosen(s,t,v))return true;if(judgeEntry2301.chosen(s,t,v))return true;if(manaTap2292.chosen(s,t,v))return true;if(fifteen.chosen(s,t,v))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
  case'g34_Explode2637':if(v)api.physicalBottom2593(s,t.p,t.source,explodeRows2637(s,t),{}, {g2637Strict:true});break;
  case'g34_SpaceSevCharge2636':if(v!==null&&t.groups[v]){
   const group=t.groups[v];put(s,{...t,groups:t.groups.filter((_,i)=>i!==v)});
@@ -17588,6 +17590,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   }
  },
  entry(s,p,y,options){const c=card(y),creature=api.isCreature(s,y);
+  royal2657.entry(s,p,y,options);
   if(creature&&!y.sealed&&!y.faceDown&&!options.ignoreEntry&&!options.allEntryMuted&&api.isEvolution(y)&&cost(effective(y,s,true))>=6&&battleNames676(s,y).some(n=>n.includes(exactName('モモキング')))){
    const subject={uid:y.uid,incarnation:y.incarnation||0};
    put(s,...s.players[p].hand.filter(h=>card(h).g2647KingHand&&!api.handAbilityIgnored(s,h)).map(h=>task('g34_KingDeclare2647',p,h.cardId,{uid:h.uid,serial:h.zoneSerial||0,subject})));
