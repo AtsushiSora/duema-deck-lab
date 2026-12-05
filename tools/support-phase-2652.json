@@ -1,0 +1,137 @@
+{
+  "phase": 2652,
+  "baseline": "a9d59cc06ff3a0a816dffbccb09ac1755d30369c",
+  "checkedAt": "2026-12-05T01:52:35.573Z",
+  "baseCount": 11713,
+  "target": 11849,
+  "description": "Complete TeleportZone highest-power extra-zone sweep and per-source once-turn native paid teleport4.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/48154/"
+  ],
+  "cards": [
+    {
+      "id": "dm25ex4-S04",
+      "name": "轟く跳躍 テレポートゾーン",
+      "canonicalId": "dm25ex4-S04",
+      "printId": "dm25ex4-S04",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25ex4-S04",
+      "faces": [
+        {
+          "name": "轟く跳躍 テレポートゾーン",
+          "typeText": "NEOクリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "NEO進化：闇、火または自然のクリーチャー１体の上に置いてもよい。\n侵略：火のコマンド\nW・ブレイカー\nこのクリーチャーが出た時、相手は自身のパワーが一番大きいクリーチャーをすべて、超次元ゾーンに置く。\n各ターンに１度、相手の超次元ゾーンにカードが置かれた時、跳次元召喚４する。（コスト４以下で、その文明がすべて自分のマナゾーンにあるクリーチャーを１体、自分の超次元ゾーンからコストを支払ったものとして召喚してもよい）",
+          "race": "ソニック・コマンド/S級侵略者",
+          "powerText": "11000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "neoEvolution": {
+          "any": [
+            {
+              "civilization": "闇"
+            },
+            {
+              "civilization": "火"
+            },
+            {
+              "civilization": "自然"
+            }
+          ]
+        },
+        "invasion": {
+          "colors": [
+            "火"
+          ],
+          "origins": [
+            "hand"
+          ]
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "TeleportHighest2652"
+          }
+        ],
+        "g2652Teleport": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm25ex4-S04.jpg",
+      "imageSha256": "27e4a669712a9aee828b1ea063f3b1f4aa264505f3d830f6cc782cba8d1336f9",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm25ex4-S04-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "ac8b26811d3d8898b2f49e828275e6d173ea824fbb814e9535534a065f24e279",
+        "allSearchIds": [
+          "dm25ex4-S04"
+        ],
+        "allExactPrints": [
+          "dm25ex4-S04"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-05T01:52:35.573Z",
+        "sha256": "fb6df21418cfd246d16468ae90608391294931002e3da0916501d65426770174",
+        "facesMatched": true,
+        "imageSha256": "27e4a669712a9aee828b1ea063f3b1f4aa264505f3d830f6cc782cba8d1336f9"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/48154/",
+      "sha256": "f32e89c9ee8e52bd370291243dfcf079af4565e4c9bac63d762545fd70545f23",
+      "checkedAt": "2026-12-05T01:52:35.573Z",
+      "reproduced": true,
+      "tests": "tests/standard2652-effects.test.mjs",
+      "ruling": "よくある質問 Q「跳次元召喚」とはなんですか？ 参照：《轟く跳躍 テレポートゾーン》 A指定の数字以下のコストで、そのクリーチャーが持つ文明がすべて自分のマナゾーンにあるクリーチャーを１体、自分の超次元ゾーンからコストを支払ったものとして召喚できる能力です。 例えば「跳次元召喚４」と能力にある場合、コスト４以下で、その文明がすべて自分のマナゾーンにあるクリーチャーを１体、自分の超次元ゾーンからコストを支払ったものとして召喚できます。 自分のマナゾーンに光と闇のカードがある場合は《時空の停滞シュタイヴァル》を召喚できますが、光だけあり、闇がない場合は《時空の停滞シュタイヴァル》を召喚できません。 ",
+      "actualEvidence": "literal48154 actual dm25ex4-S06 front cost4 requires both Light and Dark mana; both seats, missing-color excludes, paid teleport summon."
+    }
+  ],
+  "held": [
+    {
+      "id": "dmr09-025",
+      "reason": "Fulltext enemy top-deck-to-mana observer requires intent-aware provenance for all top-N/revealed/selected/bottom/search/direct move paths; existing generic deck-origin flag is insufficient. No partial registration."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm25ex4-024",
+      "dm24rp4-026",
+      "dmrp22-5A"
+    ],
+    "rulingScope": "Sole full official image Fire6/11000 SonicCommand/S-ClassInvader. Optional NEO evolution Dark/Fire/Nature; invasion FireCommand. Entry snapshots all highest CURRENT-power enemy creatures, sends all to owners extra zones without targeting, respects native replacements/Star/Exlife and no smaller fallback. Enemy extra physical-card arrivals from all origins enqueue per-source optional once-turn native teleport4 including both psychic faces, all current mana colors, paid/unpaid entry distinctions, save and encrypted service. DirectQA48154 Light/Dark4 ShuTaival requires BOTH colors.",
+    "focusedRun": "focused-2652-evidence",
+    "relatedRun": "related-2652",
+    "additionalRuns": [
+      "focused-2652-initial",
+      "focused-2652-exlife-fixed"
+    ],
+    "resolvedAttempts": "Official fetch initially sandbox DNS blocked, succeeded with authorized network. Two edge EXlife fixtures incorrectly required a leave-choice decision, but sole native EXlife replacement applies automatically; relaxed only decision expectation, retained actual shield-grave, protected highest, smaller remains, no teleport assertions. Both corrected cases passed.",
+    "scopeLimitations": "Initial raw-added Zardikrika large-body check has no EXlife shield; actual paid Zardikrika EXlife protection is separately verified by two corrected native cases."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-05T01:52:35.573Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm25ex4-S04": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

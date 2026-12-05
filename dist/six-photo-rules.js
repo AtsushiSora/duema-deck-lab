@@ -7953,6 +7953,15 @@ export function createSixPhotoRules(api){
  }
  case'g34_RisingCopy2267':put(s,{...t,op:'g35_Custom',name:'copyEntry',g2267Required:true});break;
  case'g34_Win871':api.finish(s,t.p,card(t.source).name+'：'+(t.reason||'自分の同名クリーチャーが4体揃って勝利'));break;
+ case'g34_TeleportHighest2652':{
+  const player=1-t.p,rows=creatures(s,player).filter(x=>!x.sealed&&!x.faceDown),powers=rows.map(x=>api.power(x,x.uid===s.attack?.attacker,s)),max=Math.max(...powers);
+  const victims=rows.filter((x,i)=>powers[i]===max);
+  if(victims.length)move(s,victims.map(x=>({player,uid:x.uid,to:'extra',toOwnerExtra:true,controller:t.p})));
+  break;
+ }
+ case'g34_TeleportOnce2652':
+  if(!used792(s,t,t))start(s,t,[{op:'Select',origin:'extra',n:1,deploy:true,execution:true,optional:true,g1104PsychicFaces:true,g1321Teleport:true,g792Once:t.g792Once,filter:{creature:true,max:4,g1321ManaCivilizations:true}}]);
+  break;
  case'g34_DimeijinTeleport2612':
   if(!used792(s,t,t))start(s,t,[{op:'Select',origin:'extra',n:1,deploy:true,execution:true,optional:true,g1104PsychicFaces:true,g1321Teleport:true,g792Once:t.g792Once,filter:{creature:true,max:6,g1321ManaCivilizations:true}}]);
   break;
@@ -18058,7 +18067,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(first&&!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&matches(s,p,x,{g819CreatureNameIncludes:'白騎士'}))for(const watcher of creatures(s,p))if(!watcher.sealed&&!watcher.faceDown&&effective(watcher,s).g2328WhiteKnightUntap)
    queue(s,p,watcher,[{op:'Untap',g904Refs:api.allLayers(x).map(key)}]);
   if(first&&!x.sealed&&!x.faceDown&&api.isCreature(s,x))for(const weapon of s.players[p].battle)if(!weapon.sealed&&!weapon.faceDown&&weapon.weaponTo?.uid===x.uid&&weapon.weaponTo.incarnation===(x.incarnation||0)&&effective(weapon,s).g2300Protoheart)queue(s,p,weapon,[{op:'Untap',g904Refs:api.allLayers(x).map(key)}]);if(c.g2228FirstTwoTap&&tapNumber<=2)queue(s,p,x,[E('Untap',{g191First:true})]);if(first&&c.g219FirstTap)queue(s,p,x,c.g219FirstTap);if(first&&c.g191FirstTapUntap)queue(s,p,x,[E('Untap',{g191First:true})]);if(c.g188Tapped)queue(s,p,x,c.g188Tapped);if(c.g34Role==='fourJustice')queue(s,p,x,[C('justiceBreak')]);if(ninja(effective(x,s)))for(const y of active(s,p,'mukade'))if(!used(s,'g34FirstTap',y)){mark(s,'g34FirstTap',y);queue(s,p,y,[E('Draw',{n:1,optional:true})]);}},
- extraPlaced2408(s,p,n){if(!n)return;for(const x of creatures(s,1-p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2408Ace)for(let i=0;i<n;i++)queue(s,1-p,x,[{op:'AceMill2408'}]);},
+ extraPlaced2408(s,p,n){if(!n)return;for(const x of creatures(s,1-p))if(!x.sealed&&!x.faceDown){const c=effective(x,s);for(let i=0;i<n;i++){if(c.g2408Ace)queue(s,1-p,x,[{op:'AceMill2408'}]);if(c.g2652Teleport)queue(s,1-p,x,[{op:'TeleportOnce2652',g792Once:'teleport2652'}]);}}},
  beforeBreak1136(s,defender,uids){
   const context=s.breakContext;
   if(!context)return false;
