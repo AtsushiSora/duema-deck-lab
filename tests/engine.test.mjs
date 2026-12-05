@@ -83,6 +83,15 @@ function prepareAbilityEvolution(s,c){
  }
 }
 function checkAbilityExecution(c){
+ if(c.ritual){
+  const root=cards.find(x=>x.startCard?.kind==='zeroryu'&&x.startCard.parts.some(p=>p.id===c.id));
+  assert.ok(root,c.name+' has an existing start-set parent');
+  const own={...PRESETS[0],format:'advance',startCards:[{id:root.id,count:1}]};
+  const s=createGame([own,{...PRESETS[1],format:'advance'}],{seed:42});
+  assert.equal(s.players[0].battle.filter(x=>x.cardId===c.id).length,1,c.name);
+  assert.match(validateDeck({...own,cards:[{id:'dm01-108',count:39},{id:c.id,count:1}]}).join(),/開始時カード/);
+  return;
+ }
  if(c.startCard){
   const first={...PRESETS[0],format:'advance',startCards:[{id:c.id,count:1}]};
   if(c.startCard.kind==='zeroryu')first.grCards=[{id:'dmex08-251',count:12}];
@@ -139,3 +148,5 @@ test('all supported spell effects and creature abilities have legal execution pa
  for(const c of cards)checkAbilityExecution(c);
 });
 test('aggregate excludes unresolved games from wins and reports sample interval',()=>{const a=runSummary(runGame([PRESETS[0],PRESETS[1]],{seed:50})),b=structuredClone(a);a.winner=0;b.winner=null;const s=aggregate([a,b]);assert.equal(s.rate,1);assert.equal(s.unresolved,1);assert.equal(s.completed,1);assert.ok(s.interval[0]<1);});
+// Exercise auxiliary start-set definitions without rerunning the catalogue-wide aggregate.
+for(const c of cards.filter(c=>c.ritual))test('ritual start-set legal execution '+c.name,()=>checkAbilityExecution(c));

@@ -517,6 +517,7 @@ export function createSixPhotoRules(api){
  const battleNames676=(s,x)=>{
   const p=s.players.findIndex(owner=>owner.battle.includes(x));
   const identity=p<0?card(x):api.zoneCard(s,p,x,'battle');
+  if(identity.ritual)return []; // 812.4a: the displayed ritual label is not a card name.
   const parts=x.godLinks?.length?[x,...x.godLinks].map(y=>creatureFaceName(card(y.cardId))):[creatureFaceName(identity)];
   return [...parts,...(identity.additionalNames||[])].map(exactName);
  };
@@ -690,6 +691,7 @@ export function createSixPhotoRules(api){
  function godBringerRows1984(s,t){return s.players[t.p].shields.flatMap(api.shieldCards).filter(x=>!x.g37ShieldHeld&&!(t.selected||[]).some(r=>r.uid===x.uid)&&race(card(x),'ゴッド')&&canPut(s,t.p,x,'shields'));}
  function wdSubject2623(x,face){const base=card(x.cardId),definition={...base,...base.g393JWDFaces[face]};delete definition.g393JWDFaces;return {...x,g1357Copies:[{definition}]};}
  function matches(s,p,x,f={}){
+  if(card(x).ritual&&(f.name||f.g201ExactName||f.g1705ExactBattleName))return false;
   if(card(x).g393JWDFaces&&!s.players[p].battle.includes(x))return card(x).g393JWDFaces.some((_,face)=>matches(s,p,wdSubject2623(x,face),f.twin?{...f,twin:undefined}:f));
   if(f.g2388NonCreature&&card(x).type==='creature')return false;
   if(f.g2388Colors&&!f.g2388Colors.some(q=>colors(card(x)).includes(q)))return false;

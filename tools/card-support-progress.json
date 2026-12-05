@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-05",
   "catalogueNames": 11845,
-  "supportedNames": 11727,
-  "pendingNames": 118,
-  "phase": 2665,
-  "added": 1,
+  "supportedNames": 11731,
+  "pendingNames": 114,
+  "phase": 2666,
+  "added": 4,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
   "nextAbilityGroups": [
@@ -20,15 +20,11 @@
     },
     {
       "ability": "GR召喚",
-      "pendingNames": 2,
+      "pendingNames": 1,
       "examples": [
         {
           "id": "dmex08-108",
           "name": "ガチャレンジ ガチャロボ"
-        },
-        {
-          "id": "dmrp12-mz2",
-          "name": "手札の儀"
         }
       ]
     },
@@ -119,13 +115,12 @@
     "幸せのフィールド": 1,
     "オレガ・オーラ": 2,
     "ドラゴニック・フィールド": 1,
-    "零龍星雲": 4,
     "進化クリーチャー(進化V)": 1,
     "ドラグハート・ウエポン": 2
   },
   "reasons": {
     "未対応の能力文": 88,
-    "複数面・特殊カードタイプまたは情報不足": 28,
+    "複数面・特殊カードタイプまたは情報不足": 24,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
   },
@@ -884025,17 +884020,591 @@
       },
       "verifiedCodeCommit": "e10bccb58343b974b56dba69f0742415438b6f2e",
       "localCommit": "e10bccb58343b974b56dba69f0742415438b6f2e"
+    },
+    {
+      "phase": 2666,
+      "checkedAt": "2026-12-05T06:20:46.247Z",
+      "baseline": "40833e9dc0892e9e14394f4bc3ca7eb441d22c97",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11727,
+      "currentNames": 11731,
+      "remainingNames": 118,
+      "added": [
+        {
+          "id": "dmrp12-mz2",
+          "name": "手札の儀"
+        },
+        {
+          "id": "dmrp12-mz3",
+          "name": "墓地の儀"
+        },
+        {
+          "id": "dmrp12-mz4",
+          "name": "破壊の儀"
+        },
+        {
+          "id": "dmrp12-mz5",
+          "name": "復活の儀"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2666,
+        "baseline": "40833e9dc0892e9e14394f4bc3ca7eb441d22c97",
+        "originalDefinitionsUnchanged": 11727,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11731,
+        "uniqueIds": 11731,
+        "added": 4,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11856,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11727,
+        "existingImageReferenceRowsUnchanged": 15933,
+        "officialPrintsReviewed": 8,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2666": {
+          "name": "official-2666",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2666.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.057,
+          "log": "tmp/duema-target-10000/official-2666.log",
+          "passed": 0,
+          "logSha256": "2551af2faaa6bb8e9e169c87344d9e3ec3ebdbddf5e6dfa844f986807f0b746a"
+        },
+        "focused-2666-final": {
+          "name": "focused-2666-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard2666-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 12.51,
+          "log": "tmp/duema-target-10000/focused-2666-final.log",
+          "passed": 74,
+          "logSha256": "7052c5215fa2bf82eb512d9f561fe00ebb7d7498ddf0eae7468edcf8aabfe043"
+        },
+        "related-2666-destroy-fixed": {
+          "name": "related-2666-destroy-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=破壊の儀",
+            "tests/standard1327-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.097,
+          "log": "tmp/duema-target-10000/related-2666-destroy-fixed.log",
+          "passed": 1,
+          "logSha256": "377033a5f5e8c9742774c8a28fff8298ac921f28d407e322e263bd83da44c673"
+        },
+        "check-2666": {
+          "name": "check-2666",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.123,
+          "log": "tmp/duema-target-10000/check-2666.log",
+          "passed": 0,
+          "logSha256": "16d5eeb4dfcbc9352b0afd87d95e32b2ea9ff7eeabef68459e47d92c84787196"
+        },
+        "audit-2666": {
+          "name": "audit-2666",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.216,
+          "log": "tmp/duema-target-10000/audit-2666.log",
+          "passed": 0,
+          "logSha256": "167688a0e9ad3bf6553bd729abee918c751978db1b48df3a28023b18fabf2911"
+        },
+        "invariants-2666": {
+          "name": "invariants-2666",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2666"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.759,
+          "log": "tmp/duema-target-10000/invariants-2666.log",
+          "passed": 0,
+          "logSha256": "112d855552304cca241da207babb30fea4e1268ad47c7beb50ac32d9c7995a2e"
+        },
+        "related-2666-names": {
+          "name": "related-2666-names",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=NAME|NAMED|name|names|宣言",
+            "tests/standard2029-effects.test.mjs",
+            "tests/standard2049-effects.test.mjs",
+            "tests/standard2378-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.67,
+          "log": "tmp/duema-target-10000/related-2666-names.log",
+          "passed": 34,
+          "logSha256": "0125b752a28de4d758d862e9a8839f536f5226e394cbbde7a39465707ad7a74c"
+        },
+        "related-2666-types": {
+          "name": "related-2666-types",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=ZERORYU",
+            "tests/standard1978-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.747,
+          "log": "tmp/duema-target-10000/related-2666-types.log",
+          "passed": 4,
+          "logSha256": "15329e5e63d257bd1d57f21a0e5bf9a8acb49878a10b03cda9cbfbc87fca6634"
+        },
+        "related-2666-ritual-branch": {
+          "name": "related-2666-ritual-branch",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=ritual start-set",
+            "tests/engine.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.391,
+          "log": "tmp/duema-target-10000/related-2666-ritual-branch.log",
+          "passed": 4,
+          "logSha256": "4da23f632c5f3bc4e219fe4b8a4ba5bc06bf9f04bfbdccd447ac6b5345588c7d"
+        },
+        "coverage-2666": {
+          "name": "coverage-2666",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/coverage2666.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.08,
+          "log": "tmp/duema-target-10000/coverage-2666.log",
+          "passed": 0,
+          "logSha256": "b0913a4d6d08ce6ca7e61f2c9f2bd3d5ffe2ae12069ebb3296c3e5bf72bd89c2"
+        }
+      },
+      "totalTestsPassed": 117,
+      "manifest": "tools/support-phase-2666.json",
+      "supported": 11731,
+      "pending": 114,
+      "engineVersion": "0.604.92",
+      "held": [
+        {
+          "id": "dmrp22-5A",
+          "reason": "New official QA41657 allows sacrificing the only evolution base and evolving on its reconstructed valid remainder; invalid remainder leaves source in original zone and mana paid. Earlier proposed exclusion of evolution base is incorrect and must not be implemented. QA41450 requires all cost choices before simultaneous moves; keep all5 image files researched, not fully reviewed in this continuation."
+        },
+        {
+          "id": "dmrp10-m03",
+          "reason": "All3 full images reviewed, destruction-only current errata. Need independent attached Aura destruction replacement across host redirections including Sigma32455 and zero-discount Sin32006. No partial registration."
+        },
+        {
+          "id": "dmex18-051",
+          "reason": "Official40939/40850/40851/40852 confirm paid WonderFull2 separate casts in front-to-back order and no double when free. Need full combined payment and execution frame, not concatenated effects."
+        },
+        {
+          "id": "dmr09-025",
+          "reason": "Official full image and sole print verified; requires exact top-of-library provenance, excluding arbitrary deck search, across native ramp/reveal/restore paths. Do not treat every deck-to-mana event as top ramp."
+        },
+        {
+          "id": "dmrp13-006",
+          "reason": "Official full image and sole print verified. Opposing attack-effect immunity must not remove own restrictions; existing blanket global immunity/attackFreedom is too broad. Need consistent origin-specific checks through attack, player/creature targets, entry locks and delayed effects."
+        },
+        {
+          "id": "dmrp14-040",
+          "reason": "Typed opposing deck-stay protection requires native choice among competing replacements (e.g. Tokoshie versus own mandatory stay), before hidden moves/reveals and with 101.5 nonchaining. An automatic canMoveZone/block shortcut is incomplete; trial runtime diff fully removed, no partial card registered."
+        },
+        {
+          "id": "dm23rp2-025",
+          "reason": "Both original and RP2X full images reviewed; QA43348 requires entire replacement Mechraid execution including spell/seed/creature to be nonchainable by entry replacements. Do not approximate with battle-win trigger."
+        },
+        {
+          "id": "dm23bd7-009",
+          "reason": "Full image and official44378 reviewed. Requires exact spell reused by alternating opponents before physical final destination; recursive virtual-copy shortcut not yet verified."
+        }
+      ],
+      "nextCandidates": [
+        "dmex17-014",
+        "promoy14-037",
+        "dm26rp3-S011"
+      ],
+      "verificationScope": "Original4 + BD22 reprint4 front/back16 full images reviewed. Each no-cost/zero-mana Dark field is a native ritual part of existing Zeroryu5-card start set, never standalone deck/summon. No extra synthetic IDs or extra back-name count. All4 conditions, optional link, GR/mill/grave recovery/minus3000 and fourth physical link composite zero-power/world-break/battle/stay/leave-loss are verified using existing native implementation. Keep original start-set schema and IDs. Native603.4 correction includes actual event queues, resolving hand/grave/destruction thresholds, already-triggered ability surviving later suppression, UID/visit guard, fourth link queues Birth only after current ritual effect, no birth before last2 library mill loss.812.4a front labels never match rule name and valid combined back names added to declaration menus. Standard aggregate updated to treat registered ritual as existing start-set piece; new4 branches individually tested.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2666-initial",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "tests/standard2666-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 10.232,
+          "log": "tmp/duema-target-10000/focused-2666-initial.log",
+          "reason": "Initial62/64: Korail seed had correctly bottomed itself by its mandatory CIP; use actual static Karyko seed. Two fixture refinements: optional draw chooses numeric1; raw buff is attacker-only, use actual native Target power modifier. Old1327 sequential destruction fixture now resolves pending condition-failing triggers before next spell and explicitly chooses destruction trigger at third destruction. Final74 focused pass; original5 related + fixed1 prove6 native old cases. No full catalogue test rerun; only new4 ritual auxiliary branches explicitly exercised."
+        },
+        {
+          "name": "focused-2666-hand-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=hand condition fails",
+            "tests/standard2666-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.751,
+          "log": "tmp/duema-target-10000/focused-2666-hand-fixed.log",
+          "reason": "Initial62/64: Korail seed had correctly bottomed itself by its mandatory CIP; use actual static Karyko seed. Two fixture refinements: optional draw chooses numeric1; raw buff is attacker-only, use actual native Target power modifier. Old1327 sequential destruction fixture now resolves pending condition-failing triggers before next spell and explicitly chooses destruction trigger at third destruction. Final74 focused pass; original5 related + fixed1 prove6 native old cases. No full catalogue test rerun; only new4 ritual auxiliary branches explicitly exercised."
+        },
+        {
+          "name": "focused-2666-extra",
+          "command": [
+            "node",
+            "--test",
+            "--test-reporter=spec",
+            "--test-name-pattern=official45927|linked zero",
+            "tests/standard2666-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.279,
+          "log": "tmp/duema-target-10000/focused-2666-extra.log",
+          "reason": "Initial62/64: Korail seed had correctly bottomed itself by its mandatory CIP; use actual static Karyko seed. Two fixture refinements: optional draw chooses numeric1; raw buff is attacker-only, use actual native Target power modifier. Old1327 sequential destruction fixture now resolves pending condition-failing triggers before next spell and explicitly chooses destruction trigger at third destruction. Final74 focused pass; original5 related + fixed1 prove6 native old cases. No full catalogue test rerun; only new4 ritual auxiliary branches explicitly exercised."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 122,
+      "successfulEffectTestExecutions": 122,
+      "testCountInterpretation": "74 distinct focused and48 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2666,
+        "distinctPassed": 74,
+        "inputs": [
+          {
+            "name": "focused-2666-final",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "tests/standard2666-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 12.51,
+            "log": "tmp/duema-target-10000/focused-2666-final.log",
+            "passedCases": [
+              "phase2666 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2666 all8 exact prints16 front back hashes,4 distinct canonical labels no synthetic Zero creature count",
+              "phase2666 actual start5 keeps physical ritual IDs, original deck40, own hand5 opponent6 0",
+              "phase2666 canonical and reprint aliases preserve original save references but reject standalone ritual main extra and start 0",
+              "phase2666 hand own end any empty player optional link then GR summon 0,false",
+              "phase2666 hand own end any empty player optional link then GR summon 0,true",
+              "phase2666 hand enemy empty also works but enemy end never triggers own ritual 0",
+              "phase2666 6034 hand end condition late satisfied by actual DeathShuterron end discard first 0",
+              "phase2666 hand condition fails resolution after earlier real draw, no retroactive empty declaration shortcut 0",
+              "phase2666 grave eighth actual card optional link then enemy minus3000 can destroy power0 0,false",
+              "phase2666 grave eighth actual card optional link then enemy minus3000 can destroy power0 0,true",
+              "phase2666 6034 grave event queued below8 then later actual discard satisfies resolution 0",
+              "phase2666 6034 grave8 event later grave7 at resolution cannot link 0",
+              "phase2666 grave minus3000 applies this turn only when surviving, never targets own creatures 0",
+              "phase2666 destroy actual simultaneous creatures threshold3 either player and mandatory own Dark recovery 0,1",
+              "phase2666 destroy actual simultaneous creatures threshold3 either player and mandatory own Dark recovery 0,2",
+              "phase2666 destroy actual simultaneous creatures threshold3 either player and mandatory own Dark recovery 0,3",
+              "phase2666 destroy actual simultaneous creatures threshold3 either player and mandatory own Dark recovery 0,4",
+              "phase2666 destroy counter is actual destruction only, not bounce or previous turn destruction 0",
+              "phase2666 revive actual grave entry card optional link then top2 grave no summon 0,false",
+              "phase2666 revive actual grave entry card optional link then top2 grave no summon 0,true",
+              "phase2666 revive includes actual seed card but hand entry or redirected grave card is not entry 0",
+              "phase2666 all front ritual parts cannot leave battle by own or enemy any-zone move 0 dmrp12-mz2",
+              "phase2666 all front ritual parts cannot leave battle by own or enemy any-zone move 0 dmrp12-mz3",
+              "phase2666 all front ritual parts cannot leave battle by own or enemy any-zone move 0 dmrp12-mz4",
+              "phase2666 all front ritual parts cannot leave battle by own or enemy any-zone move 0 dmrp12-mz5",
+              "phase2666 fourth linked ritual finishes mill before zero birth, then combines exact5 and zeroes enemies 0",
+              "phase2666 actual fourth link birth is a pending trigger, root ignored before link cannot flip 0",
+              "phase2666 ignored ritual at event cannot trigger, but already pending ability resolves after ignored 0",
+              "phase2666 old saved pending ritual without optional UID fields still restores and links 0",
+              "phase2666 rule8124a names declarations exclude ritual labels but allow zero combined back, front not named match 0",
+              "phase2666 official40916 only one Ritual printed type plus one Nebula type reduces Luna6to4 0",
+              "phase2666 encrypted fourth link and birth preserve every original component UID 0",
+              "phase2666 actual start5 keeps physical ritual IDs, original deck40, own hand5 opponent6 1",
+              "phase2666 canonical and reprint aliases preserve original save references but reject standalone ritual main extra and start 1",
+              "phase2666 hand own end any empty player optional link then GR summon 1,false",
+              "phase2666 hand own end any empty player optional link then GR summon 1,true",
+              "phase2666 hand enemy empty also works but enemy end never triggers own ritual 1",
+              "phase2666 6034 hand end condition late satisfied by actual DeathShuterron end discard first 1",
+              "phase2666 hand condition fails resolution after earlier real draw, no retroactive empty declaration shortcut 1",
+              "phase2666 grave eighth actual card optional link then enemy minus3000 can destroy power0 1,false",
+              "phase2666 grave eighth actual card optional link then enemy minus3000 can destroy power0 1,true",
+              "phase2666 6034 grave event queued below8 then later actual discard satisfies resolution 1",
+              "phase2666 6034 grave8 event later grave7 at resolution cannot link 1",
+              "phase2666 grave minus3000 applies this turn only when surviving, never targets own creatures 1",
+              "phase2666 destroy actual simultaneous creatures threshold3 either player and mandatory own Dark recovery 1,1",
+              "phase2666 destroy actual simultaneous creatures threshold3 either player and mandatory own Dark recovery 1,2",
+              "phase2666 destroy actual simultaneous creatures threshold3 either player and mandatory own Dark recovery 1,3",
+              "phase2666 destroy actual simultaneous creatures threshold3 either player and mandatory own Dark recovery 1,4",
+              "phase2666 destroy counter is actual destruction only, not bounce or previous turn destruction 1",
+              "phase2666 revive actual grave entry card optional link then top2 grave no summon 1,false",
+              "phase2666 revive actual grave entry card optional link then top2 grave no summon 1,true",
+              "phase2666 revive includes actual seed card but hand entry or redirected grave card is not entry 1",
+              "phase2666 all front ritual parts cannot leave battle by own or enemy any-zone move 1 dmrp12-mz2",
+              "phase2666 all front ritual parts cannot leave battle by own or enemy any-zone move 1 dmrp12-mz3",
+              "phase2666 all front ritual parts cannot leave battle by own or enemy any-zone move 1 dmrp12-mz4",
+              "phase2666 all front ritual parts cannot leave battle by own or enemy any-zone move 1 dmrp12-mz5",
+              "phase2666 fourth linked ritual finishes mill before zero birth, then combines exact5 and zeroes enemies 1",
+              "phase2666 actual fourth link birth is a pending trigger, root ignored before link cannot flip 1",
+              "phase2666 ignored ritual at event cannot trigger, but already pending ability resolves after ignored 1",
+              "phase2666 old saved pending ritual without optional UID fields still restores and links 1",
+              "phase2666 rule8124a names declarations exclude ritual labels but allow zero combined back, front not named match 1",
+              "phase2666 official40916 only one Ritual printed type plus one Nebula type reduces Luna6to4 1",
+              "phase2666 encrypted fourth link and birth preserve every original component UID 1",
+              "phase2666 official45927 real ignore spell choose0 never ignores no-cost non-element ritual parts 0",
+              "phase2666 linked zero at0 cannot leave, wins battle even against greater power and keeps5 identities 0",
+              "phase2666 linked zero world breaker breaks all enemy shields with no final-grave replacement or false early win 0",
+              "phase2666 linked zero increased power loses stay protection and departure loses game with all original cards 0",
+              "phase2666 official45927 real ignore spell choose0 never ignores no-cost non-element ritual parts 1",
+              "phase2666 linked zero at0 cannot leave, wins battle even against greater power and keeps5 identities 1",
+              "phase2666 linked zero world breaker breaks all enemy shields with no final-grave replacement or false early win 1",
+              "phase2666 linked zero increased power loses stay protection and departure loses game with all original cards 1",
+              "phase2666 fourth revive link mills last2 and loses before pending birth can flip front 0",
+              "phase2666 fourth revive link mills last2 and loses before pending birth can flip front 1"
+            ],
+            "logSha256": "7052c5215fa2bf82eb512d9f561fe00ebb7d7498ddf0eae7468edcf8aabfe043"
+          }
+        ],
+        "relatedInputs": [
+          {
+            "name": "related-2666",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "tests/standard1327-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 1.333,
+            "log": "tmp/duema-target-10000/related-2666.log",
+            "passedCases": [
+              "零龍の5枚セットを別々に初期配置し、相手だけ追加で1枚引く",
+              "手札の儀は手札が空のターン終了時にリンクしGR召喚する",
+              "墓地の儀は8枚目のカードでリンクし、選んだクリーチャーを−3000する",
+              "4枚目の儀で零龍卍誕し、そのターンの相手クリーチャーのパワーを固定する",
+              "QA 40600: 零龍のパワー固定によりタコンチュの置換が山札切れまで続く"
+            ],
+            "logSha256": "1da43c4fda37674d7083b9d992185e4f26177cb82bbe876b2b075a715f90a467"
+          },
+          {
+            "name": "related-2666-destroy-fixed",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=破壊の儀",
+              "tests/standard1327-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.097,
+            "log": "tmp/duema-target-10000/related-2666-destroy-fixed.log",
+            "passedCases": [
+              "破壊の儀は同じターンの3体目の破壊でリンクし闇のカードを回収する"
+            ],
+            "logSha256": "377033a5f5e8c9742774c8a28fff8298ac921f28d407e322e263bd83da44c673"
+          },
+          {
+            "name": "related-2666-names",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=NAME|NAMED|name|names|宣言",
+              "tests/standard2029-effects.test.mjs",
+              "tests/standard2049-effects.test.mjs",
+              "tests/standard2378-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 9.67,
+            "log": "tmp/duema-target-10000/related-2666-names.log",
+            "passedCases": [
+              "COTTON paidFIVE firstOWNdraw onlyONEdeclaredNAME thenPUBLICreveal optionalFREEuse 0,true",
+              "COTTON paidFIVE firstOWNdraw onlyONEdeclaredNAME thenPUBLICreveal optionalFREEuse 0,false",
+              "COTTON paidFIVE firstOWNdraw onlyONEdeclaredNAME thenPUBLICreveal optionalFREEuse 1,true",
+              "COTTON paidFIVE firstOWNdraw onlyONEdeclaredNAME thenPUBLICreveal optionalFREEuse 1,false",
+              "COTTON wrongNAME leavesPUBLICcard ondeck noFREEuse andhiddenTOPnotAIhint 0",
+              "COTTON wrongNAME leavesPUBLICcard ondeck noFREEuse andhiddenTOPnotAIhint 1",
+              "Literal QA40963 actualCOTTON canSEEtopBEFOREname usingLagoonorOrochi 0,dm17-010",
+              "Literal QA40963 actualCOTTON canSEEtopBEFOREname usingLagoonorOrochi 0,OROCHI",
+              "Literal QA40963 actualCOTTON canSEEtopBEFOREname usingLagoonorOrochi 1,dm17-010",
+              "Literal QA40963 actualCOTTON canSEEtopBEFOREname usingLagoonorOrochi 1,OROCHI",
+              "Literal QA40965 TwinPact namesONEside onlyMATCHEDface executable 0,0",
+              "Literal QA40965 TwinPact namesONEside onlyMATCHEDface executable 0,1",
+              "Literal QA40965 TwinPact namesONEside onlyMATCHEDface executable 1,0",
+              "Literal QA40965 TwinPact namesONEside onlyMATCHEDface executable 1,1",
+              "Literal QA40964 actualSTARTdraw VIVIDdeclarationMUSTprecedeCottonNAME cannotdeclareLATER 0,false",
+              "Literal QA40964 actualSTARTdraw VIVIDdeclarationMUSTprecedeCottonNAME cannotdeclareLATER 0,true",
+              "Literal QA40964 actualSTARTdraw VIVIDdeclarationMUSTprecedeCottonNAME cannotdeclareLATER 1,false",
+              "Literal QA40964 actualSTARTdraw VIVIDdeclarationMUSTprecedeCottonNAME cannotdeclareLATER 1,true",
+              "ENCRYPTEDSERVICE paidCOTTON thenpaidEnergyLight NAMEselection FREEcreature privacy sizedLIMIT schema1 0",
+              "ENCRYPTEDSERVICE paidCOTTON thenpaidEnergyLight NAMEselection FREEcreature privacy sizedLIMIT schema1 1",
+              "GRUL paidSIX validNAMEonly mandatoryALLexactMATCH publicFIVE restGRAVE 0",
+              "GRUL paidSIX validNAMEonly mandatoryALLexactMATCH publicFIVE restGRAVE 1",
+              "GRUL exactCOMPLETEname notPARTIAL bothTWINfaces count andallRESTgrave 0,龍覇 グレンモルト",
+              "GRUL exactCOMPLETEname notPARTIAL bothTWINfaces count andallRESTgrave 0,闇の魔改造",
+              "GRUL exactCOMPLETEname notPARTIAL bothTWINfaces count andallRESTgrave 0,聖魔連結王 ドルファディロム",
+              "GRUL exactCOMPLETEname notPARTIAL bothTWINfaces count andallRESTgrave 1,龍覇 グレンモルト",
+              "GRUL exactCOMPLETEname notPARTIAL bothTWINfaces count andallRESTgrave 1,闇の魔改造",
+              "GRUL exactCOMPLETEname notPARTIAL bothTWINfaces count andallRESTgrave 1,聖魔連結王 ドルファディロム",
+              "GRUL ENCRYPTEDSERVICE paidSIX declaredNAME publicALLmatch UIDschema 0",
+              "GRUL ENCRYPTEDSERVICE paidSIX declaredNAME publicALLmatch UIDschema 1",
+              "GRUL actualTWINcreatureFACEname matchesWHOLEphysicalCARD mandatoryALL 0",
+              "GRUL actualTWINcreatureFACEname matchesWHOLEphysicalCARD mandatoryALL 1",
+              "Rumble wrong declared name cannot awaken or shuffle; CurvedWind replaces bottom look with public top 0",
+              "Rumble wrong declared name cannot awaken or shuffle; CurvedWind replaces bottom look with public top 1"
+            ],
+            "logSha256": "0125b752a28de4d758d862e9a8839f536f5226e394cbbde7a39465707ad7a74c"
+          },
+          {
+            "name": "related-2666-types",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=ZERORYU",
+              "tests/standard1978-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 0.747,
+            "log": "tmp/duema-target-10000/related-2666-types.log",
+            "passedCases": [
+              "QA40916 actualZERORYU frontRITUAL plusFOURNEBULAE exactlyTWOtypes 0",
+              "QA40916 actualZERORYU frontRITUAL plusFOURNEBULAE exactlyTWOtypes 1",
+              "SIGMA actualZERORYU transformedLINKEDfivecards hasonlyCREATURE type 0",
+              "SIGMA actualZERORYU transformedLINKEDfivecards hasonlyCREATURE type 1"
+            ],
+            "logSha256": "15329e5e63d257bd1d57f21a0e5bf9a8acb49878a10b03cda9cbfbc87fca6634"
+          },
+          {
+            "name": "related-2666-ritual-branch",
+            "command": [
+              "node",
+              "--test",
+              "--test-reporter=spec",
+              "--test-name-pattern=ritual start-set",
+              "tests/engine.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 0.391,
+            "log": "tmp/duema-target-10000/related-2666-ritual-branch.log",
+            "passedCases": [
+              "ritual start-set legal execution 手札の儀",
+              "ritual start-set legal execution 墓地の儀",
+              "ritual start-set legal execution 破壊の儀",
+              "ritual start-set legal execution 復活の儀"
+            ],
+            "logSha256": "4da23f632c5f3bc4e219fe4b8a4ba5bc06bf9f04bfbdccd447ac6b5345588c7d"
+          }
+        ],
+        "relatedDistinctPassed": 48,
+        "relatedSuccessfulExecutions": 48,
+        "sourceHashes": {
+          "dist/engine.js": "7d5fbaff200c824b1eaee2a2b5e06ed01b7db53a5eaf375538fd8bac9650148b",
+          "dist/extended-rules.js": "37539b334837d29a3ebd1f7747e281bbeaec7901c5e489a83023802e8ef14f36",
+          "dist/six-photo-rules.js": "47c5e084b3a7e398946bfcdb8eff22b3f7d6605a14fa4fff6be485664acad4df",
+          "tests/standard2666-effects.test.mjs": "21c34fdd762e74212d31492ec82eb9a7d94c9f2b31d7284bc01939ac11a974e1",
+          "tests/standard1327-effects.test.mjs": "0cb66b2bd5d9d4e48ab230c3e42c9a25371df9b6afc6ac53f6dac4701043ae79",
+          "tests/engine.test.mjs": "22fc6b82b6f223c19fb836d263b382578b7ad9b7a2706a4a77b482cbf40fe300"
+        },
+        "note": "Final74 includes corrected native seed CIP, optional draw value, positive-power fixture and strengthened condition/birth timing cases. Related old1327 5pass + corrected1pass gives6 unique; aggregate-wide all11800 execution not rerun, only4 new auxiliary ritual start-set branches. No game effect executed by this evidence audit."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11731,
+        "addedNames": 255,
+        "remaining": 118,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2666,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 376,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2665,
-    "nextPhase": 2666,
+    "lastVerifiedPhase": 2666,
+    "nextPhase": 2667,
     "workInProgress": null,
     "nextCandidates": [
-      "dm26rp3-S011",
-      "dm23rp4-S01",
-      "dm25ex2-055",
-      "dm25ex2-061"
+      "dmex17-014",
+      "promoy14-037",
+      "dm26rp3-S011"
     ],
     "steps": "Current11689,target11849 remaining160; current373 request added213. Known pending156 plus4 genuinely distinct discoveries beyond catalogue required. Verified2627 adds complete World dm23ex2-021 and Wataru dmex08-304, both original-only, all4 front/back images and World evolution type erratum316653. General47468 existing-element flip/evolution not new entry; current807 source retained. Both p actual paid extra weapon equip, battle-start source instances, existing battle continuation through new top+base, no original ID/schema changes. Exact current weapon UID/incarnation, source ignore and release lock/noBattle, independent double weapon sequence, correct tap/unit grants/other attachments and evolution placement observers, no new entry count or Tokoshie/entry cap, power7000+70000 only vs0/1 opponent colors, ordinary W2, ordered mandatory draw/ramp/grave creature return/shield, all nonbattle departures owner extra and bases, AES and encrypted service. Above prohibition blocks stacking separately from permitted flip under general partial resolution; source release lock blocks flip. All112 focused+51 related distinct, check/audit/invariants passed; old pending/full/long arrays unchanged. Previous2626 artist teacher exact275prints,2625 super-survivors,2624Todomatsu fully committed. Latest research-only Momo dm24ex2-016+dm24ex2-ChoG08 and49216: images fetched but not reviewed, still unregistered; first own attack can reuse g252AttackWatch.first, end-of-own-attack with actual broke requires once-instance paid hand creature summon preserving all alternate payment options and borrowed attack ability49216. Other joint framework candidates WonderDouble40939 or simultaneous costs41450/group discard44821. No repeated old long/full suite, push/Pages/Netlify/automation restart.",
     "knownIssues": [
@@ -884938,12 +885507,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2665,
-      "baseline": "422e81e292601401fb3f9ecd0f2ce2a663fcbdcc",
-      "supportedNames": 11727,
-      "artifact": "tools/target10000-registration-checkpoint-2665.json",
-      "checkedAt": "2026-12-05T05:57:08.982Z",
-      "localCommit": "e10bccb58343b974b56dba69f0742415438b6f2e"
+      "phase": 2666,
+      "baseline": "40833e9dc0892e9e14394f4bc3ca7eb441d22c97",
+      "supportedNames": 11731,
+      "artifact": "tools/target10000-registration-checkpoint-2666.json",
+      "checkedAt": "2026-12-05T06:20:46.247Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -888062,8 +888630,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11727,
-      "remaining": 122,
+      "currentNames": 11731,
+      "remaining": 118,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -888072,20 +888640,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2665,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2665.json",
+      "lastPhase": 2666,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2666.json",
       "nextCandidates": [
-        "dm26rp3-S011",
-        "dm23rp4-S01",
-        "dm25ex2-055",
-        "dm25ex2-061"
+        "dmex17-014",
+        "promoy14-037",
+        "dm26rp3-S011"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "e10bccb58343b974b56dba69f0742415438b6f2e",
-      "lastVerifiedCommit": "e10bccb58343b974b56dba69f0742415438b6f2e",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11727 plus known pending 118 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11731 plus known pending 114 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -888096,25 +888663,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 251,
-      "knownPendingNames": 118,
+      "addedNames": 255,
+      "knownPendingNames": 114,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11726,
-        "addedNames": 250,
-        "remaining": 123,
+        "currentNames": 11727,
+        "addedNames": 251,
+        "remaining": 122,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2664,
-        "lastVerifiedCodeCommit": "c64358c4370d7f1846847e1384e023bfec98c223",
+        "lastVerifiedPhase": 2665,
+        "lastVerifiedCodeCommit": "e10bccb58343b974b56dba69f0742415438b6f2e",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 371,
+          "addedNames": 372,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -920483,7 +921050,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2665,
+      "phase": 2666,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -921021,8 +921588,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11727,
-      "remaining": 122,
+      "currentNames": 11731,
+      "remaining": 118,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -921031,20 +921598,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2665,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2665.json",
+      "lastPhase": 2666,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2666.json",
       "nextCandidates": [
-        "dm26rp3-S011",
-        "dm23rp4-S01",
-        "dm25ex2-055",
-        "dm25ex2-061"
+        "dmex17-014",
+        "promoy14-037",
+        "dm26rp3-S011"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "e10bccb58343b974b56dba69f0742415438b6f2e",
-      "lastVerifiedCommit": "e10bccb58343b974b56dba69f0742415438b6f2e",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11727 plus known pending 118 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11731 plus known pending 114 = catalogue 11845. Target11849 still needs 4 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11845,
       "additionalDistinctDiscoveryNeeded": 4,
@@ -921055,25 +921621,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 4,
-      "addedNames": 372,
-      "knownPendingNames": 118,
+      "addedNames": 376,
+      "knownPendingNames": 114,
       "additionalDistinctDiscoveriesRequired": 4,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11727,
-        "addedNames": 251,
-        "remaining": 122,
+        "currentNames": 11731,
+        "addedNames": 255,
+        "remaining": 118,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2665,
-        "lastVerifiedCodeCommit": "e10bccb58343b974b56dba69f0742415438b6f2e",
+        "lastVerifiedPhase": 2666,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 372,
+          "addedNames": 376,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -921912,17 +922478,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11727,
-      "addedNames": 251,
-      "remaining": 122,
+      "currentNames": 11731,
+      "addedNames": 255,
+      "remaining": 118,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2665,
-      "lastVerifiedCodeCommit": "e10bccb58343b974b56dba69f0742415438b6f2e",
+      "lastVerifiedPhase": 2666,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 372,
+        "addedNames": 376,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -974086,10 +974652,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2665,
+    "phase": 2666,
     "threshold": 11849,
-    "supportedNames": 11727,
-    "pendingNames": 118,
+    "supportedNames": 11731,
+    "pendingNames": 114,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -974098,7 +974664,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2665.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2666.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

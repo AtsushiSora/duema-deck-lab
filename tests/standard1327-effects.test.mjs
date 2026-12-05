@@ -72,8 +72,9 @@ test('破壊の儀は同じターンの3体目の破壊でリンクし闇のカ�
  s.players[1].battle=Array.from({length:3},()=>inst(FILL));
  for(let i=0;i<3;i++){
   cast(s,'dm01-027');act(s,'effect');
-  if(i<2)assert.equal(part(s,4).ritualLinked,undefined);
+  if(i<2){drain(s);assert.equal(part(s,4).ritualLinked,undefined);}
  }
+ if(s.decision?.type==='effectOrder')act(s,'orderEffect',a=>a.cardId==='dmrp12-mz4');
  assert.equal(s.decision.task.kind,'destroy');
  pick(s,true);pick(s,dark.uid);
  assert.equal(part(s,4).ritualLinked,true);

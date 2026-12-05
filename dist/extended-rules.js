@@ -686,10 +686,13 @@ export function createExtendedRules(api){
    }
    case 'finalForbiddenFlip':api.flipFinalForbidden(s,t.p,t.uid);break;
    case 'zeroryuRitual':{
-    const active=api.activeRitual(s,t.p,t.kind);
-    if(active)choice(s,t,card(active.piece).name+'をリンクしますか？',[opt('リンクする',true,40),skip()]);
+    const active=api.activeRitual(s,t.p,t.kind,true);
+    // 603.4: conditions are checked at resolution, never at the triggering event.
+    const ready=t.kind==='hand'?s.players.some(x=>!x.hand.length):t.kind==='grave'?own.grave.length>=8:t.kind==='destroy'?s.ritualDestruction?.turn===s.turn&&s.ritualDestruction.count>=3:true;
+    if(active&&ready&&(t.uid===undefined||active.piece.uid===t.uid&&(active.piece.incarnation||0)===(t.incarnation||0)))choice(s,t,card(active.piece).name+'をリンクしますか？',[opt('リンクする',true,40),skip()]);
     break;
    }
+   case 'zeroryuBirth2666':api.resolveZeroryu2666(s,t.p,t);break;
    case 'zeroryuPower':
     for(const x of creatures(s,1-t.p))(x.powerModifiers??=[]).unshift({fixedPower:0,expires:'end',who:s.active});
     break;
@@ -1238,7 +1241,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
    else (x.g34Grants??=[]).push({slayer:true,turn:s.turn});
    break;
   }
-  case 'zeroryuRitual':if(value&&api.linkRitual(s,t.p,t.kind)){
+  case 'zeroryuRitual':if(value&&api.linkRitual(s,t.p,t.kind,{uid:t.uid,incarnation:t.incarnation||0})){
    if(t.kind==='hand')api.grSummon(s,t.p);
    if(t.kind==='grave')put(s,{...t,op:'zeroryuGrave'});
    if(t.kind==='destroy')put(s,{...t,op:'zeroryuRecover'});
