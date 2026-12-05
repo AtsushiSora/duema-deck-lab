@@ -204072,5 +204072,38 @@
       ],
       "g2652Teleport": true
     }
+  },
+  "dmex19-s5": {
+    "phase": 2653,
+    "faces": [
+      {
+        "name": "煌終龍 サッヴァーク",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "サバキZ（裁きの紋章が自分のシールドゾーンから手札に加えられた時、そのカードを捨ててもよい。そうしたら、このクリーチャーをコストを支払わずに召喚する）\nドラゴン・W・ブレイカー（このクリーチャーはシールドを２つブレイクする。各ブレイクの前に、自分の山札の上から１枚目をシールド化するか、表向きにして自分のシールド１つの上に置く）\n自分のシールドゾーンに表向きのカードが３枚以上あれば、このクリーチャーは破壊されない。\n自分の、表向きのカードを含むシールドがブレイクされる時、かわりにそのシールドに含まれる表向きのカードをすべて裏返す。",
+        "race": "マスター・ドラゴン/メタリカ",
+        "powerText": "11000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1348Sabaki": true,
+      "breaker": 2,
+      "dragonBreaker": true,
+      "g260Self": {
+        "filter": {
+          "g2613FaceUpShieldCards": 3
+        },
+        "grants": {
+          "g465DestroySafe": true
+        }
+      },
+      "g2653ShieldTurn": true
+    }
   }
 }

@@ -131,6 +131,7 @@ function decisionHelp(s){
  if(d.type==='endAbilityOrder')return '宣言した能力の中から、先に解決するものを選びます。';
  if(d.type==='gaiaDeclare')return '相手がマナをタップせずにカードを使ったターンの終わりです。手札から使うカードを先に宣言します。';
  if(d.type==='gaiaSummon')return 'コストを支払わずに召喚できます。場に同名カードがあると召喚できません。';
+ if(d.type==='shieldGuard'&&getLegalActions(s).some(a=>a.kind==='turnShield2653'))return '表向きのカードを含むシールドは、その表向きカードをすべて裏返してブレイクを置き換えます。同じシールドに別の置換効果を使う場合は、その方法を選べます。';
  if(d.type==='shieldGuard'&&getLegalActions(s).some(a=>a.kind==='flipShield2649'))return '他のシールドを手札に加えて、シールド・ゴーのあるシールドを残せます。手札に加えたカードのS・トリガーを使えます。使わずにブレイクを受けることもできます。';
  if(d.type==='shieldGuard')return shieldSaverSources(s,d.player).length?'シールド・セイバーでは選んだカードを破壊して、シールド1つを残します。'+(shieldGuardSources(s,d.player).length?'下のカードを墓地へ置く方法も選べます。':'使わずにブレイクを受けることもできます。'):'シールド1つにつき、選んだクリーチャーの下のカードすべてを墓地へ置きます。';
  if(d.type==='dddDeclare')return 'この攻撃で使うカードを先に宣言します。マナを支払うのは解決するときです。';
