@@ -210303,5 +210303,136 @@
         }
       ]
     }
+  },
+  "dm26rp4-002": {
+    "phase": 2718,
+    "faces": [
+      {
+        "name": "邪富 ヨンク=ドラン",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "ブロッカー\nW・ブレイカー\nこのクリーチャーが出た時または攻撃する時、自分の山札の上から２枚を見てもよい。その中から１枚をシールド化し、もう１枚を手札に加える。\n自分が「S・トリガー」を持つカードを実行した時、このクリーチャーをアンタップし、次の自分のターンのはじめまで、このクリーチャーは離れない。",
+        "race": "メカ・デル・ディネロ/ブランアビス",
+        "powerText": "7500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Look",
+              "n": 2,
+              "stages": [
+                {
+                  "to": "shields",
+                  "n": 1
+                }
+              ],
+              "rest": "hand"
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Look",
+              "n": 2,
+              "stages": [
+                {
+                  "to": "shields",
+                  "n": 1
+                }
+              ],
+              "rest": "hand"
+            }
+          ]
+        }
+      ],
+      "g2718OwnTriggerExecution": true
+    }
+  },
+  "dm26rp4-047": {
+    "phase": 2718,
+    "faces": [
+      {
+        "name": "邪楽 センリツ=チューネ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "コストを支払うかわりに、呪文を６枚、自分の墓地から好きな順序で山札の下に置いて、このクリーチャーを召喚してもよい。\nブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\n自分が呪文を唱えた時、カードを１枚引いてもよい。",
+        "race": "マジック・コマンド・ドラゴン/アズールアビス",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2718SpellBottom": true,
+      "blocker": true,
+      "breaker": 2,
+      "g204SpellWatch": {
+        "who": "self",
+        "defs": [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      }
+    }
+  },
+  "dm26rp4-021": {
+    "phase": 2718,
+    "faces": [
+      {
+        "name": "邪忍 シキガミ=コブラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "S・トリガー・プラス（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい。それが相手のターンで、そのターン中に自分のシールドが２つ以上ブレイクされていれば、このカードに{x+}能力を与える）\n{x+}このクリーチャーが出た時、相手のクリーチャーをすべてタップする。\n各ターンに１度、クリーチャーを自分の墓地から召喚してもよい。",
+        "race": "メカ・デル・ステラ/シノビ/ブランアビス",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "triggerPlus": true,
+      "g34Plus": [
+        {
+          "op": "TapAll"
+        }
+      ],
+      "g450ZoneSummon": {
+        "origin": "grave",
+        "filter": {
+          "creature": true
+        },
+        "g2094AnyTurn": true
+      }
+    }
   }
 }

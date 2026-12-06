@@ -400933,15 +400933,137 @@
       ],
       "supportBatch": "phase-2717",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-002",
+      "name": "邪富 ヨンク=ドラン",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7500,
+      "race": "メカ・デル・ディネロ/ブランアビス",
+      "text": "ブロッカー\nW・ブレイカー\nこのクリーチャーが出た時または攻撃する時、自分の山札の上から２枚を見てもよい。その中から１枚をシールド化し、もう１枚を手札に加える。\n自分が「S・トリガー」を持つカードを実行した時、このクリーチャーをアンタップし、次の自分のターンのはじめまで、このクリーチャーは離れない。",
+      "source": "https://corocoro-news.jp/news/403298/",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Look",
+              "n": 2,
+              "stages": [
+                {
+                  "to": "shields",
+                  "n": 1
+                }
+              ],
+              "rest": "hand"
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Look",
+              "n": 2,
+              "stages": [
+                {
+                  "to": "shields",
+                  "n": 1
+                }
+              ],
+              "rest": "hand"
+            }
+          ]
+        }
+      ],
+      "g2718OwnTriggerExecution": true,
+      "supportBatch": "phase-2718",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-047",
+      "name": "邪楽 センリツ=チューネ",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7000,
+      "race": "マジック・コマンド・ドラゴン/アズールアビス",
+      "text": "コストを支払うかわりに、呪文を６枚、自分の墓地から好きな順序で山札の下に置いて、このクリーチャーを召喚してもよい。\nブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\n自分が呪文を唱えた時、カードを１枚引いてもよい。",
+      "source": "https://corocoro-news.jp/news/403313/",
+      "limit": 4,
+      "g2718SpellBottom": true,
+      "blocker": true,
+      "breaker": 2,
+      "g204SpellWatch": {
+        "who": "self",
+        "defs": [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2718",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-021",
+      "name": "邪忍 シキガミ=コブラ",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4000,
+      "race": "メカ・デル・ステラ/シノビ/ブランアビス",
+      "text": "S・トリガー・プラス（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい。それが相手のターンで、そのターン中に自分のシールドが２つ以上ブレイクされていれば、このカードに{x+}能力を与える）\n{x+}このクリーチャーが出た時、相手のクリーチャーをすべてタップする。\n各ターンに１度、クリーチャーを自分の墓地から召喚してもよい。",
+      "source": "https://corocoro-news.jp/news/403317/",
+      "limit": 4,
+      "triggerPlus": true,
+      "g34Plus": [
+        {
+          "op": "TapAll"
+        }
+      ],
+      "g450ZoneSummon": {
+        "origin": "grave",
+        "filter": {
+          "creature": true
+        },
+        "g2094AnyTurn": true
+      },
+      "supportBatch": "phase-2718",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2717,
-    "checkedAt": "2026-12-06T17:59:20.432Z",
-    "baseCount": 11787,
+    "phase": 2718,
+    "checkedAt": "2026-12-06T18:06:28.046Z",
+    "baseCount": 11790,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11790,
+    "totalCount": 11793,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
       "https://dm.takaratomy.co.jp/rule/rulechange/31661/"
@@ -444767,6 +444889,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37816/"
+        ],
+        "next": [
+          "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
+        ]
+      },
+      {
+        "phase": 2717,
+        "checkedAt": "2026-12-06T17:59:20.432Z",
+        "baseCount": 11787,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11790,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/rulechange/31661/"
         ],
         "next": [
           "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"

@@ -17608,6 +17608,8 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  triggerCardUsed1242(s,p,c,granted=false){
   if(!granted&&!c.trigger&&!c.triggerPlus&&!c.superTrigger)return;
+  for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2718OwnTriggerExecution)
+   queue(s,p,x,[{op:'Untap',g191First:true},{op:'Stay627'}]);
   for(const x of s.players[1-p].battle)
    if(!x.sealed&&card(x).g1242TriggerUseWatch&&api.isCreature(s,x)&&effective(x,s).g1242TriggerUseWatch)
     queue(s,1-p,x,[{op:'SelfDestroy'}]);
