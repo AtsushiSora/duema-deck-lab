@@ -1,0 +1,67 @@
+{
+  "phase": 2707,
+  "checkedAt": "2026-12-06T05:23:28.948149+00:00",
+  "baseline": "c5f484537977ca016dc7976f904707c0b45d769c",
+  "status": "research-only-not-registered",
+  "supportedNames": 11776,
+  "remainingTo11849": 73,
+  "nextWork": [
+    {
+      "ids": [
+        "dm24rp4-026",
+        "dmrp22-5A"
+      ],
+      "finding": "Both require preselecting all allowed zone costs before any shield is revealed. Ukon discounts actual grave arrivals; Terra discounts choices and pays mana before nonmana movements. Existing destroy-cost2533 can reserve source and resume native execution after mana; extra-zone2532 moves only one zone. Neither supports simultaneous selected hand, physical shield card, creature, tamaseed with replacements. Do not map both cards to a selected-count helper. No code/card registration started.",
+      "officialEvidence": [
+        "https://dm.takaratomy.co.jp/rule/qa/41450/",
+        "https://dm.takaratomy.co.jp/rule/qa/41657/",
+        "https://dm.takaratomy.co.jp/rule/rulechange/31661/",
+        "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
+      ],
+      "nativeFilesReviewed": [
+        "dist/extra-zone-costs2532.js",
+        "dist/destroy-costs2533.js",
+        "dist/shield-summon-costs2654.js",
+        "dist/engine.js"
+      ],
+      "next": "Implement a native cost frame with complete preselection, movement replacement planning, held executing source, count semantics per card and native post-cost evolution selection. Reproduce base disappearing/reconstruction before claiming Terra."
+    },
+    {
+      "ids": [
+        "dmex18-051"
+      ],
+      "finding": "Primary QA40850/40851/40852/40939 confirmed: two actual casts, top first, free cast one face only, paid effect grants allow additional cost. Current primary references do not explicitly resolve discount aggregation and two-face counter/physical-spell retention. Do not count a two-body copied-effect shortcut.",
+      "officialEvidence": [
+        "https://dm.takaratomy.co.jp/rule/qa/40850/",
+        "https://dm.takaratomy.co.jp/rule/qa/40851/",
+        "https://dm.takaratomy.co.jp/rule/qa/40852/",
+        "https://dm.takaratomy.co.jp/rule/qa/40939/"
+      ]
+    }
+  ],
+  "duplicateScreening": [
+    {
+      "candidate": "dm28-086",
+      "existing": "dmpcd02-a11"
+    },
+    {
+      "candidate": "dm28-110",
+      "existing": "dmpcd02-a13"
+    },
+    {
+      "candidate": "dmex18-067",
+      "existing": "dm32-101"
+    },
+    {
+      "candidate": "dm29+1d-001",
+      "existing": "dmc55-002"
+    }
+  ],
+  "duplicateEvidence": "Existing dist/cards.json resolved via actual dist/catalogue.js nameKey; no duplicate type added.",
+  "testHarnessLesson": "Node negative name patterns can match parent file and run every descendant. Future bounded regressions must use explicit positive exact test-name allowlists that do not match file names. Phase2706 88 direct names recorded at tmp/duema-target-10000/native-names2706.json; 87 passed plus fixed import test1. Long jobs remain unconfirmed and must not be repeated.",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  }
+}
