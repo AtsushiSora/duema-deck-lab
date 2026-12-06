@@ -1,0 +1,123 @@
+{
+  "checkedAt": "2026-12-06T09:41:32.402573+00:00",
+  "kind": "unregistered-native-before-shield-prototype",
+  "phaseAvailable": 2712,
+  "status": "incomplete-not-registered",
+  "baseline": "996ddb146724a1480aad1aaa2ef238856ccc154b",
+  "verifiedRuntimeRestored": true,
+  "baselineEngineSha256": "1b123de522becc0d40a85d328ecd452d5fa0137a58dfa9bf6287346c62796331",
+  "prototypeFiles": [
+    {
+      "file": "tmp/duema-target-10000/elm2712-engine-prototype.js",
+      "sha256": "b81736ca4497568163f13a15af3871dc2df837254baa5e48ab80fad8b3a09887"
+    },
+    {
+      "file": "tmp/duema-target-10000/elm2712-engine-prototype.patch",
+      "sha256": "89dbae109f82e1fa32e6eb54f9a64ed348dc9f4a47b58bdd368418c42f4abea8"
+    },
+    {
+      "file": "tmp/duema-target-10000/elm2712-prototype.test.mjs",
+      "sha256": "d9bb87ea485bde12bb033ec3eb321c8db46fa0d476edcd99fa50c1f3a95b9abb"
+    }
+  ],
+  "targetCard": "dm25-001",
+  "supportedNames": 11781,
+  "namesAdded": 0,
+  "results": [
+    {
+      "name": "elm2712-prototype-22-final",
+      "command": [
+        "node",
+        "--test",
+        "tmp/duema-target-10000/elm2712-prototype.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 9.803,
+      "log": "tmp/duema-target-10000/elm2712-prototype-22-final.log",
+      "logSha256": "74c6f17c7c06758d4f39392f1be9bc26abb9e364a9680883e10aca0eed8b5817"
+    },
+    {
+      "name": "elm2712-death-timing",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^elm2712 death effect ",
+        "tmp/duema-target-10000/elm2712-prototype.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.052,
+      "log": "tmp/duema-target-10000/elm2712-death-timing.log",
+      "logSha256": "d7af13731e037acccd098be33efc9e2bf7cc27d47e509792a2abe3f6d9403950"
+    },
+    {
+      "name": "elm2712-related-native",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2711-effects.test.mjs",
+        "tests/mana-payment.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 9.346,
+      "log": "tmp/duema-target-10000/elm2712-related-native.log",
+      "logSha256": "9cb5b0e6dab99ac09005583fe037527e1e2d1d85bb4c8f0d89eaf4c2516459ac"
+    }
+  ],
+  "prototypeCasesPassed": 24,
+  "registeredRegressionCasesPassed": 96,
+  "fullSuiteStatus": "中断・合否未確認",
+  "officialSources": [
+    {
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm25-001",
+      "imageSha256": "357b002cde33add48a9c6e6b89887a83bbd5d4d19a81b1294b8f01664f968ae0",
+      "fullImageReviewedThisTurn": true
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmc43-019",
+      "imageSha256": "b16b774c39550d237b37be75f3a4281bbed690d439d341da89cce18f2f8534b9",
+      "fullImageReviewedThisTurn": true
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40367/",
+      "finding": "Attacking player pre-break ability resolves before defender Elmetheus, followed by selected shield break."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40369/",
+      "finding": "General pre-break abilities apply before the break event is replaced; not an Elmetheus-specific statement."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/33077/",
+      "finding": "A replacement-created break is still a break and supports native pre-break processing."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40370/",
+      "status": "HTTP404",
+      "usedAsPrimaryEvidence": false,
+      "finding": "A secondary-site reference points here for death-trigger timing. This deleted URL is not verified; current general resolution rules and native Fly-death timing were used for the prototype only."
+    }
+  ],
+  "verifiedMechanism": "Private synchronous child movement retains original caller stack and exact native receipts. Native choice indices use existing deckMove1365 action replay; native pending death effects wait until original shield operation. Prototype covers handoff to Ukon real-grave reduction and nested parent EX-life departure. No new saved schema or published card definition.",
+  "remainingVerification": [
+    "Complete printed shield-zero speed attacker and W2 behavior in actual full spec; prototype definition currently contains pre-move flag/W2 only.",
+    "Audit all direct shield-removal paths, including openingForbiddenState2689 sending an awakened forbidden card from shields to grave; avoid recursively checking the same pending state action.",
+    "Audit finishShieldGroupSwap1262 leftover grave arrivals, shield-cast finishing, castle falls and state-based grave paths against printed event versus actual-destination semantics.",
+    "Guard or suspend ancestor state-based actions while the synchronous child resolves, preserving parent departure identity and g20LeavingUids.",
+    "Select same-controller ordering for multiple differently copied sources; verify copied ability-source cost and ignored/sealed/face-down edges.",
+    "Revalidate selected shields after pre-movement destruction or replacement costs remove/change them.",
+    "Run complete focused and scoped regression coverage, npm run check, official restrictions verification, manifest, pins, actual nameKey audit, and ID/save invariants before registration."
+  ],
+  "resolvedFailedAttempts": [
+    "Initial ShieldBurn532 fixture used a nonexistent task; replaced by actual native ShieldMove685.",
+    "Initial Ukon fixture allowed its CIP to revive the shield-cost creature; chose fight mode to isolate cost receipt.",
+    "Direct-to-hand fixture misused ShieldMove685, whose native handler models burn/break; corrected to actual moveShields hand route via FaceUpShieldsMove2167. All22 final prototype cases pass plus2 timing cases."
+  ],
+  "resume": "Verify baselineEngineSha256 and no live processes, then apply tmp/duema-target-10000/elm2712-engine-prototype.patch only if baseline still matches. Use recorded prototype tests and caches; do not count or register yet. Actual engine has been restored to verified phase2711.",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  }
+}
