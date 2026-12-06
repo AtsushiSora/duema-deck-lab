@@ -49,6 +49,7 @@ export function manualModel(s,ui={}){
  }
  const attackChoice=previewAttackAction(s,ui);if(attackChoice){title='攻撃内容を確認しよう';help='矢印で攻撃先を確認して「攻撃を確定」。選び直すこともできます。';}
  if(ui.spectator){title=s.winner!==null?'CPU '+(s.winner+1)+'の勝利':'CPU '+((s.decision?.player??s.active)+1)+'の対戦を観戦中';help=s.winner!==null?s.reason:'一時停止・速度変更・次へで、CPUの行動を確認できます。';}
+ if(s.decision?.task?.op==='g34_Narration2724'){title=human?s.decision.title:'相手が音読の結果を選択中（簡易判定）';help='音読は自己申告、CPU・自動対戦は成功扱いの簡易ルールです。録音・音声認識・タイマーは使いません。';}
  if(s.phase==='rematch'){title='再試合が必要です';help=s.reason;}
  return {actions,human,hand,rinne,attacker,attackChoice,source,progress,title,help,context:`${s.actions}:${s.turn}:${s.active}:${s.decision?.type||s.phase}${s.decision?.type==='manaPayment'?':'+s.decision.selected.join(','): ''}`};
 }

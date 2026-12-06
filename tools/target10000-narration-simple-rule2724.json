@@ -1,0 +1,186 @@
+{
+  "checkedAt": "2026-12-06T22:47:33.461Z",
+  "status": "verified-local",
+  "approved": true,
+  "approval": {
+    "approvedAt": "2026-12-06T22:40:39.233Z",
+    "userInstruction": "それでお願い",
+    "scope": "音読2枚のみ。自分操作は成功／失敗・使わない。CPU・自動対戦は成功扱い。友だち対戦は使った側が選択し相手にも表示・ログ。録音・音声認識・タイマーなし。",
+    "supersedes": "音読カード2枚の保留と、古い厳密な音読確認フロー案",
+    "otherExternalConditionsApproved": false
+  },
+  "ids": [
+    "dmx22b-033",
+    "dmex08-205"
+  ],
+  "reprints": [
+    {
+      "id": "dmex08-037",
+      "canonicalId": "dmx22b-033"
+    }
+  ],
+  "supersedesUserDeferral": true,
+  "priorPhysicalResearch": "tools/target10000-narration-primary-research-2714.json",
+  "officialRuleAndAppRuleDistinguished": true,
+  "speechRecording": false,
+  "speechRecognition": false,
+  "timer": false,
+  "human": "Owning player selects success or failure/no use. Other player sees public simplified-rule notice and result; may not submit decision.",
+  "computer": "chooseAI always selects success without hidden-card inspection or random probability.",
+  "effects": {
+    "dmx22b-033": "Current own creatures gain Speed Attacker until current turn end; later entrants do not inherit.",
+    "dmex08-205": "Own current/future creatures cannot be attacked or blocked until next own turn starts. Player rule survives source departure or ignored recipient abilities."
+  },
+  "storedFormat": "Existing tasks, extLimits, events and boolean choice values; no protocol/save schema changes.",
+  "validation": {
+    "focusedCasesPassed": 52,
+    "relatedInterfaceCasesPassed": 67,
+    "relatedEffectsCasesPassed": 33,
+    "relatedServerCasesPassed": 6,
+    "totalCasesPassed": 158,
+    "physicalOfficialPrints": 3,
+    "uniqueNewNames": 2,
+    "plainOfficialTextUnchanged": true,
+    "saveSchemaUnchanged": true
+  },
+  "results": {
+    "official-2724": {
+      "name": "official-2724",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2724.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.654,
+      "log": "tmp/duema-target-10000/official-2724.log",
+      "passed": 0,
+      "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+    },
+    "primary-2724": {
+      "name": "primary-2724",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/recheck-narration2724.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.939,
+      "log": "tmp/duema-target-10000/primary-2724.log",
+      "passed": 0,
+      "logSha256": "995f783b180a42c2b3a7cf6aeb579d7e57d7fff1bc8d89733a41db8830e1775d"
+    },
+    "focused-2724-final": {
+      "name": "focused-2724-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2724-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 9.687,
+      "log": "tmp/duema-target-10000/focused-2724-final.log",
+      "passed": 52,
+      "logSha256": "976c44eb405b6d1f50b0f0eb6e9883e151402031b433386c778eb613dfc66a92"
+    },
+    "related-2724-interface": {
+      "name": "related-2724-interface",
+      "command": [
+        "node",
+        "--test",
+        "tests/online-ui.test.mjs",
+        "tests/online-feedback.test.mjs",
+        "tests/card-printings.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.397,
+      "log": "tmp/duema-target-10000/related-2724-interface.log",
+      "passed": 67,
+      "logSha256": "36b83f508b6ba7e31dab59a1574bb445ab18b3e59dd9256b077e6c61e81d3746"
+    },
+    "related-2724-effects": {
+      "name": "related-2724-effects",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Parlock name aura|Justice|正義|Sirius|unblock|GalaxyShield|grant|granted|suppression|suppressed",
+        "tests/standard2190-effects.test.mjs",
+        "tests/standard1761-effects.test.mjs",
+        "tests/standard542-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.303,
+      "log": "tmp/duema-target-10000/related-2724-effects.log",
+      "passed": 33,
+      "logSha256": "f7ac2705df7dca881851a6d2f3c181895e24be889dee1823b4628a9a56cd6a2c"
+    },
+    "related-2724-server": {
+      "name": "related-2724-server",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^room storage|^creating, joining|^a waiting invitation|^the server validates|^a repeated move request|^concurrent actions",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.741,
+      "log": "tmp/duema-target-10000/related-2724-server.log",
+      "passed": 6,
+      "logSha256": "15a9858333fab01789f13eadecdaf8c0eb078c9a1e8fc0f41ba863b27560aa43"
+    },
+    "check-2724": {
+      "name": "check-2724",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.723,
+      "log": "tmp/duema-target-10000/check-2724.log",
+      "passed": 0,
+      "logSha256": "d7a7257a64f72850113dc139db436ac57d2b100330a0cb179e084286a15adcff"
+    },
+    "audit-2724": {
+      "name": "audit-2724",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.1,
+      "log": "tmp/duema-target-10000/audit-2724.log",
+      "passed": 0,
+      "logSha256": "9eb894741cb8abb9b604184d550f8794d7e7a018e55297524957c3bfefbdfc58"
+    },
+    "invariants-2724": {
+      "name": "invariants-2724",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2724"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.69,
+      "log": "tmp/duema-target-10000/invariants-2724.log",
+      "passed": 0,
+      "logSha256": "46771d68b48473d6efbc52dc24e2d6500612b94ea94b32339b25655d45812396"
+    }
+  },
+  "registeredCount": 11811,
+  "remainingTo11849": 38,
+  "otherExternalConditionCardsApproved": false,
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  }
+}

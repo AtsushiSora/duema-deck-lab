@@ -1,0 +1,216 @@
+{
+  "phase": 2724,
+  "checkedAt": "2026-12-06T22:47:33.461Z",
+  "baseline": "268d7fc77dfec2979f5ec7154bdf51624076a776",
+  "status": "verified-local",
+  "kind": "user-approved-narration-shortcut-registration",
+  "target": 11849,
+  "before": 11809,
+  "currentNames": 11811,
+  "remainingNames": 38,
+  "added": [
+    {
+      "id": "dmx22b-033",
+      "name": "爆熱血 ナレ太郎"
+    },
+    {
+      "id": "dmex08-205",
+      "name": "ナレーターの助"
+    }
+  ],
+  "reprints": [
+    {
+      "id": "dmex08-037",
+      "canonicalId": "dmx22b-033"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2724,
+    "baseline": "268d7fc77dfec2979f5ec7154bdf51624076a776",
+    "originalDefinitionsUnchanged": 11809,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11811,
+    "uniqueIds": 11811,
+    "added": 2,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11885,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "verifiedMalformedNameAliasesCorrected": 0,
+    "verifiedPrintNameAliasesCorrected": 0,
+    "canonicalNameCountDelta": 0,
+    "existingImageUrlsUnchanged": 11809,
+    "existingImageReferenceRowsUnchanged": 16051,
+    "officialPrintsReviewed": 3,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2724": {
+      "name": "official-2724",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2724.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.654,
+      "log": "tmp/duema-target-10000/official-2724.log",
+      "passed": 0,
+      "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+    },
+    "primary-2724": {
+      "name": "primary-2724",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/recheck-narration2724.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.939,
+      "log": "tmp/duema-target-10000/primary-2724.log",
+      "passed": 0,
+      "logSha256": "995f783b180a42c2b3a7cf6aeb579d7e57d7fff1bc8d89733a41db8830e1775d"
+    },
+    "focused-2724-final": {
+      "name": "focused-2724-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2724-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 9.687,
+      "log": "tmp/duema-target-10000/focused-2724-final.log",
+      "passed": 52,
+      "logSha256": "976c44eb405b6d1f50b0f0eb6e9883e151402031b433386c778eb613dfc66a92"
+    },
+    "related-2724-interface": {
+      "name": "related-2724-interface",
+      "command": [
+        "node",
+        "--test",
+        "tests/online-ui.test.mjs",
+        "tests/online-feedback.test.mjs",
+        "tests/card-printings.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.397,
+      "log": "tmp/duema-target-10000/related-2724-interface.log",
+      "passed": 67,
+      "logSha256": "36b83f508b6ba7e31dab59a1574bb445ab18b3e59dd9256b077e6c61e81d3746"
+    },
+    "related-2724-effects": {
+      "name": "related-2724-effects",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Parlock name aura|Justice|正義|Sirius|unblock|GalaxyShield|grant|granted|suppression|suppressed",
+        "tests/standard2190-effects.test.mjs",
+        "tests/standard1761-effects.test.mjs",
+        "tests/standard542-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.303,
+      "log": "tmp/duema-target-10000/related-2724-effects.log",
+      "passed": 33,
+      "logSha256": "f7ac2705df7dca881851a6d2f3c181895e24be889dee1823b4628a9a56cd6a2c"
+    },
+    "related-2724-server": {
+      "name": "related-2724-server",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^room storage|^creating, joining|^a waiting invitation|^the server validates|^a repeated move request|^concurrent actions",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.741,
+      "log": "tmp/duema-target-10000/related-2724-server.log",
+      "passed": 6,
+      "logSha256": "15a9858333fab01789f13eadecdaf8c0eb078c9a1e8fc0f41ba863b27560aa43"
+    },
+    "check-2724": {
+      "name": "check-2724",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.723,
+      "log": "tmp/duema-target-10000/check-2724.log",
+      "passed": 0,
+      "logSha256": "d7a7257a64f72850113dc139db436ac57d2b100330a0cb179e084286a15adcff"
+    },
+    "audit-2724": {
+      "name": "audit-2724",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.1,
+      "log": "tmp/duema-target-10000/audit-2724.log",
+      "passed": 0,
+      "logSha256": "9eb894741cb8abb9b604184d550f8794d7e7a018e55297524957c3bfefbdfc58"
+    },
+    "invariants-2724": {
+      "name": "invariants-2724",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2724"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.69,
+      "log": "tmp/duema-target-10000/invariants-2724.log",
+      "passed": 0,
+      "logSha256": "46771d68b48473d6efbc52dc24e2d6500612b94ea94b32339b25655d45812396"
+    }
+  },
+  "totalTestsPassed": 158,
+  "manifest": "tools/support-phase-2724.json",
+  "policyArtifact": "tools/target10000-narration-simple-rule2724.json",
+  "supported": 11811,
+  "pending": 63,
+  "engineVersion": "0.605.39",
+  "held": [],
+  "nextCandidates": [
+    "Other external-condition cards remain unapproved; current request completes only narration2."
+  ],
+  "verificationScope": "Both seats, native paid/free entry and decline/success; real SA snapshot/expiry and dynamically protected current/future creatures until next own start; source departure, suppression, control change, multiple copies, saved JSON/AES, authority ownership/replay/logs and manual UI.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2724-first",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2724-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 5.861,
+      "log": "tmp/duema-target-10000/focused-2724-first.log",
+      "reason": "Initial focused41 cases had6 failures:4 authority fixtures wrongly assumed full game.log was projected, and2 exposed Nosuke protection being stripped with ignored recipient abilities. Corrected authority coverage to use actual encrypted service moves and public room.events; explicitly added narrationRule/narrationResult to safe public event whitelist. Moved rule-based protection to existing externalBlockState path covering both normal and ignored creatures. Targeted6 pass, expanded final full52 pass. No unresolved failure; no whole npm test or long complete-game group rerun."
+    }
+  ]
+}

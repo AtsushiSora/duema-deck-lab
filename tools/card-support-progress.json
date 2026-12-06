@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-06",
   "catalogueNames": 11874,
-  "supportedNames": 11809,
-  "pendingNames": 65,
-  "phase": 2723,
+  "supportedNames": 11811,
+  "pendingNames": 63,
+  "phase": 2724,
   "added": 2,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -68,7 +68,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 34,
+    "クリーチャー": 32,
     "進化クリーチャー": 3,
     "呪文": 18,
     "スター進化クリーチャー": 1,
@@ -81,7 +81,7 @@
     "進化クリーチャー(進化V)": 1
   },
   "reasons": {
-    "未対応の能力文": 54,
+    "未対応の能力文": 52,
     "複数面・特殊カードタイプまたは情報不足": 9,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
@@ -917458,11 +917458,227 @@
       "next": "Continue manual grouped primary-source registration toward11849. Narration2 explicitly deferred. Deus official premiere still unavailable at2026-12-07 review; retry only after primary release. Older ordinary gaps and unanswered external-condition43/mutual-loss decisions remain preserved, not counted. No push/publication/Netlify or automation.",
       "verifiedCodeCommit": "5d047bc5a3b009dd16081dd3bc334cd84b108955",
       "localCommit": "5d047bc5a3b009dd16081dd3bc334cd84b108955"
+    },
+    {
+      "phase": 2724,
+      "checkedAt": "2026-12-06T22:47:33.461Z",
+      "baseline": "268d7fc77dfec2979f5ec7154bdf51624076a776",
+      "status": "verified-local",
+      "kind": "user-approved-narration-shortcut-registration",
+      "target": 11849,
+      "before": 11809,
+      "currentNames": 11811,
+      "remainingNames": 38,
+      "added": [
+        {
+          "id": "dmx22b-033",
+          "name": "爆熱血 ナレ太郎"
+        },
+        {
+          "id": "dmex08-205",
+          "name": "ナレーターの助"
+        }
+      ],
+      "reprints": [
+        {
+          "id": "dmex08-037",
+          "canonicalId": "dmx22b-033"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2724,
+        "baseline": "268d7fc77dfec2979f5ec7154bdf51624076a776",
+        "originalDefinitionsUnchanged": 11809,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11811,
+        "uniqueIds": 11811,
+        "added": 2,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11885,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11809,
+        "existingImageReferenceRowsUnchanged": 16051,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2724": {
+          "name": "official-2724",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2724.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.654,
+          "log": "tmp/duema-target-10000/official-2724.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "primary-2724": {
+          "name": "primary-2724",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/recheck-narration2724.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.939,
+          "log": "tmp/duema-target-10000/primary-2724.log",
+          "passed": 0,
+          "logSha256": "995f783b180a42c2b3a7cf6aeb579d7e57d7fff1bc8d89733a41db8830e1775d"
+        },
+        "focused-2724-final": {
+          "name": "focused-2724-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2724-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.687,
+          "log": "tmp/duema-target-10000/focused-2724-final.log",
+          "passed": 52,
+          "logSha256": "976c44eb405b6d1f50b0f0eb6e9883e151402031b433386c778eb613dfc66a92"
+        },
+        "related-2724-interface": {
+          "name": "related-2724-interface",
+          "command": [
+            "node",
+            "--test",
+            "tests/online-ui.test.mjs",
+            "tests/online-feedback.test.mjs",
+            "tests/card-printings.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.397,
+          "log": "tmp/duema-target-10000/related-2724-interface.log",
+          "passed": 67,
+          "logSha256": "36b83f508b6ba7e31dab59a1574bb445ab18b3e59dd9256b077e6c61e81d3746"
+        },
+        "related-2724-effects": {
+          "name": "related-2724-effects",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Parlock name aura|Justice|正義|Sirius|unblock|GalaxyShield|grant|granted|suppression|suppressed",
+            "tests/standard2190-effects.test.mjs",
+            "tests/standard1761-effects.test.mjs",
+            "tests/standard542-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.303,
+          "log": "tmp/duema-target-10000/related-2724-effects.log",
+          "passed": 33,
+          "logSha256": "f7ac2705df7dca881851a6d2f3c181895e24be889dee1823b4628a9a56cd6a2c"
+        },
+        "related-2724-server": {
+          "name": "related-2724-server",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^room storage|^creating, joining|^a waiting invitation|^the server validates|^a repeated move request|^concurrent actions",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.741,
+          "log": "tmp/duema-target-10000/related-2724-server.log",
+          "passed": 6,
+          "logSha256": "15a9858333fab01789f13eadecdaf8c0eb078c9a1e8fc0f41ba863b27560aa43"
+        },
+        "check-2724": {
+          "name": "check-2724",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 25.723,
+          "log": "tmp/duema-target-10000/check-2724.log",
+          "passed": 0,
+          "logSha256": "d7a7257a64f72850113dc139db436ac57d2b100330a0cb179e084286a15adcff"
+        },
+        "audit-2724": {
+          "name": "audit-2724",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.1,
+          "log": "tmp/duema-target-10000/audit-2724.log",
+          "passed": 0,
+          "logSha256": "9eb894741cb8abb9b604184d550f8794d7e7a018e55297524957c3bfefbdfc58"
+        },
+        "invariants-2724": {
+          "name": "invariants-2724",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2724"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.69,
+          "log": "tmp/duema-target-10000/invariants-2724.log",
+          "passed": 0,
+          "logSha256": "46771d68b48473d6efbc52dc24e2d6500612b94ea94b32339b25655d45812396"
+        }
+      },
+      "totalTestsPassed": 158,
+      "manifest": "tools/support-phase-2724.json",
+      "policyArtifact": "tools/target10000-narration-simple-rule2724.json",
+      "supported": 11811,
+      "pending": 63,
+      "engineVersion": "0.605.39",
+      "held": [],
+      "nextCandidates": [
+        "Other external-condition cards remain unapproved; current request completes only narration2."
+      ],
+      "verificationScope": "Both seats, native paid/free entry and decline/success; real SA snapshot/expiry and dynamically protected current/future creatures until next own start; source departure, suppression, control change, multiple copies, saved JSON/AES, authority ownership/replay/logs and manual UI.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2724-first",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2724-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.861,
+          "log": "tmp/duema-target-10000/focused-2724-first.log",
+          "reason": "Initial focused41 cases had6 failures:4 authority fixtures wrongly assumed full game.log was projected, and2 exposed Nosuke protection being stripped with ignored recipient abilities. Corrected authority coverage to use actual encrypted service moves and public room.events; explicitly added narrationRule/narrationResult to safe public event whitelist. Moved rule-based protection to existing externalBlockState path covering both normal and ignored creatures. Targeted6 pass, expanded final full52 pass. No unresolved failure; no whole npm test or long complete-game group rerun."
+        }
+      ]
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2723,
-    "nextPhase": 2724,
+    "lastVerifiedPhase": 2724,
+    "nextPhase": 2725,
     "workInProgress": false,
     "nextCandidates": [
       "https://www.youtube.com/watch?v=P6MywTAqp6A",
@@ -917474,7 +917690,7 @@
       "dmx12b-019",
       "dmx22b-045"
     ],
-    "steps": "実データ11,809種類・重複0。目標11,849まで残り40種類。公式公開後のクリス=タブラ=デウスと既存の個別難題を次候補にする。音読2種保留、未回答の外部条件43種・相互敗北の相談は維持。公開なし。",
+    "steps": "音読2種類はユーザー承認の簡易判定で実装・検証済み。実データ11,811種類、重複0。目標11,849まで残り38種類。他の外部条件43種・相互敗北の未回答相談と従来の未完了検証は維持。今回の2枚のみ完了、公開・自動登録再開なし。",
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -918376,12 +918592,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2723,
-      "baseline": "c7ccee39ad18c709c85dfac9aaea357ca7a7356c",
-      "supportedNames": 11809,
-      "artifact": "tools/target10000-registration-checkpoint-2723.json",
-      "checkedAt": "2026-12-06T22:32:06.499Z",
-      "localCommit": "5d047bc5a3b009dd16081dd3bc334cd84b108955"
+      "phase": 2724,
+      "baseline": "268d7fc77dfec2979f5ec7154bdf51624076a776",
+      "supportedNames": 11811,
+      "artifact": "tools/target10000-registration-checkpoint-2724.json",
+      "checkedAt": "2026-12-06T22:47:33.461Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -921505,8 +921720,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11809,
-      "remaining": 40,
+      "currentNames": 11811,
+      "remaining": 38,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -921515,8 +921730,8 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2723,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2723.json",
+      "lastPhase": 2724,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2724.json",
       "nextCandidates": [
         "dm12-005",
         "dm22rp2-007",
@@ -921539,7 +921754,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 454,
+      "addedNames": 456,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -954928,8 +955143,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11809,
-      "remaining": 40,
+      "currentNames": 11811,
+      "remaining": 38,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -954938,8 +955153,8 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2723,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2723.json",
+      "lastPhase": 2724,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2724.json",
       "nextCandidates": [
         "dm12-005",
         "dm22rp2-007",
@@ -954962,7 +955177,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 454,
+      "addedNames": 456,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -956298,11 +956513,11 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11809,
-      "addedNames": 333,
-      "remaining": 40,
+      "currentNames": 11811,
+      "addedNames": 335,
+      "remaining": 38,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2723,
+      "lastVerifiedPhase": 2724,
       "lastVerifiedCodeCommit": "5d047bc5a3b009dd16081dd3bc334cd84b108955",
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
@@ -956657,13 +956872,13 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-06T22:32:06.499Z",
+      "checkedAt": "2026-12-06T22:47:33.461Z",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11809,
-      "completedNames": 56,
-      "remainingNames": 40,
+      "currentSupportedNames": 11811,
+      "completedNames": 58,
+      "remainingNames": 38,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -956703,7 +956918,8 @@
         2720,
         2721,
         2722,
-        2723
+        2723,
+        2724
       ],
       "added": [
         {
@@ -956957,6 +957173,18 @@
           "name": "響唱呪文「「竜炎の拳！」」",
           "phase": 2723,
           "checkpoint": "tools/target10000-registration-checkpoint-2723.json"
+        },
+        {
+          "id": "dmx22b-033",
+          "name": "爆熱血 ナレ太郎",
+          "phase": 2724,
+          "checkpoint": "tools/target10000-registration-checkpoint-2724.json"
+        },
+        {
+          "id": "dmex08-205",
+          "name": "ナレーターの助",
+          "phase": 2724,
+          "checkpoint": "tools/target10000-registration-checkpoint-2724.json"
         }
       ],
       "latestVerifiedCodeCommit": "5d047bc5a3b009dd16081dd3bc334cd84b108955",
@@ -957017,7 +957245,7 @@
         "dm26rp4-OR1"
       ],
       "previewReleaseDate": "2026-12-19",
-      "next": "Continue manual grouped primary-source registration toward11849. Narration2 explicitly deferred. Deus official premiere still unavailable at2026-12-07 review; retry only after primary release. Older ordinary gaps and unanswered external-condition43/mutual-loss decisions remain preserved, not counted. No push/publication/Netlify or automation.",
+      "next": "Narration2 completed by explicit user-approved shortcut. Other physical external conditions and mutual loss remain pending; do not infer approval or auto-publish.",
       "nextCandidates": [
         "https://www.youtube.com/watch?v=P6MywTAqp6A",
         "dm12-005",
@@ -957052,11 +957280,11 @@
         }
       ],
       "latestBatch": {
-        "phase": 2723,
+        "phase": 2724,
         "added": 2,
-        "focusedCasesPassed": 81,
-        "relatedCasesPassed": 24,
-        "totalCasesPassed": 105,
+        "focusedCasesPassed": 52,
+        "relatedCasesPassed": 106,
+        "totalCasesPassed": 158,
         "checkPassed": true,
         "existingOrdinaryIdsAndSaveFormatsPreserved": true
       },
@@ -957099,7 +957327,7 @@
         "sha256": "f1066364a179b8aa39daefac1135b056a290184ad7928905816fc1be9bac064e",
         "verifiedBy": "Official two images + focused-2700-6099-final + check-2700 + build-card-printings.mjs; included as a separate verified generated-table commit after main phase2700 commit."
       },
-      "latestVerifiedPhase": 2723,
+      "latestVerifiedPhase": 2724,
       "resolvedHolds": [
         {
           "id": "dm25rp4-025",
@@ -957269,16 +957497,17 @@
         "checkPassed": true,
         "localCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa"
       },
-      "currentNames": 11809,
-      "addedNames": 56,
-      "remaining": 40,
-      "lastVerifiedPhase": 2723,
+      "currentNames": 11811,
+      "addedNames": 58,
+      "remaining": 38,
+      "lastVerifiedPhase": 2724,
       "latestBasicInformationCorrection": {
         "artifact": "tools/target10000-blaster-civilization-correction-2722.json",
         "id": "dm26rp4-010",
         "addedNames": 0,
         "status": "verified-local"
-      }
+      },
+      "narrationPolicy": "tools/target10000-narration-simple-rule2724.json"
     },
     "lastTurnResult": {
       "checkedAt": "2026-12-06T17:51:19.112275+00:00",
@@ -957713,7 +957942,7 @@
     "candidateCorrection2714": "Tiger dm22rp1-024 was fully registered in phase2710. Historical researchAfter2694 is archival. Do not implement or count it again.",
     "latestNarrationPrimaryResearch": {
       "artifact": "tools/target10000-narration-primary-research-2714.json",
-      "status": "source-facts-audited-unregistered",
+      "status": "source-research-implemented-with-user-approved-simplification",
       "namesAdded": 0,
       "officialPrints": 3,
       "officialRulings": 2,
@@ -957730,23 +957959,27 @@
         "log": "tmp/duema-target-10000/narration2714-primary-source-audit.log",
         "logSha256": "56a018134774b73d51a720419af3cc7ddbbfdbe4523288d25eb8fbb93fdb4427"
       },
-      "next": "User explicitly deferred both narration cards. Do not implement, count, or re-ask for their judging flow."
+      "next": "User explicitly deferred both narration cards. Do not implement, count, or re-ask for their judging flow.",
+      "registration": "tools/target10000-registration-checkpoint-2724.json",
+      "policy": "tools/target10000-narration-simple-rule2724.json",
+      "registeredNamesAdded": 2,
+      "historicalResearchPreserved": true
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-06T22:32:06.499Z",
+      "checkedAt": "2026-12-06T22:47:33.461Z",
       "status": "manual-registration-active-new-primary-discoveries",
       "workInProgress": false,
       "newNames": 0,
-      "supportedNames": 11809,
-      "remainingTo11849": 40,
-      "lastVerifiedRegistrationPhase": 2723,
-      "nextPhase": 2724,
+      "supportedNames": 11811,
+      "remainingTo11849": 38,
+      "lastVerifiedRegistrationPhase": 2724,
+      "nextPhase": 2725,
       "noPublication": true,
       "sourceEvidence": "tools/target10000-physical-print-identity-audit-2716.json",
       "scopeQuestion": "awaiting-user-answer",
-      "narration": "音読カード2枚はユーザー明示指示で保留",
+      "narration": "2種類ともユーザー承認の自己申告・CPU成功の簡易ルールで実装／検証済み。",
       "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json",
-      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2723.json",
+      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2724.json",
       "latestIndependentSourceValidation": [
         "artist2717-followup-search",
         "artist2717-followup-source-audit",
@@ -957882,14 +958115,18 @@
       "resolvedInPhase": 2714
     },
     "narrationUserDeferral": {
-      "status": "deferred-by-user",
+      "status": "resolved-by-user-approved-simplified-rule",
       "ids": [
         "dmx22b-033",
         "dmex08-205"
       ],
       "instruction": "音読カードは保留する",
       "namesAdded": 0,
-      "doNotAskAgainWithoutUserReopening": true
+      "doNotAskAgainWithoutUserReopening": true,
+      "resolved": true,
+      "resolvedAt": "2026-12-06T22:47:33.461Z",
+      "resolution": "tools/target10000-narration-simple-rule2724.json",
+      "resolutionPhase": 2724
     },
     "latestCachedHeadingIdentity": {
       "source": "tmp/duema-target-10000/heading-identity2714.json",
@@ -959447,7 +959684,14 @@
         "verifiedAt": "2026-12-06T22:03:05.351Z",
         "localCommit": "98576884abf1d3ed47ee510ae242a8448d8c9075"
       }
-    ]
+    ],
+    "narrationSimpleRule": {
+      "status": "implemented-verified",
+      "artifact": "tools/target10000-narration-simple-rule2724.json",
+      "phase": 2724,
+      "approvedAt": "2026-12-06T22:40:39.233Z",
+      "localCommitPendingStamp": true
+    }
   },
   "registeredCardVerification": {
     "checkedAt": "2026-12-06T16:41:51.204324+00:00",
@@ -1011476,10 +1011720,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2723,
+    "phase": 2724,
     "threshold": 11849,
-    "supportedNames": 11809,
-    "pendingNames": 65,
+    "supportedNames": 11811,
+    "pendingNames": 63,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -1011488,7 +1011732,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2723.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2724.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

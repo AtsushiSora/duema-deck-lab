@@ -9176,6 +9176,12 @@ export function createSixPhotoRules(api){
    move(s,[{player:host.p,uid:host.x.uid,to:'grave',controller:t.p,...(t.g1270Destroy?{destroy:true}:{})}]);
   break;
  }
+ case'g34_Narration2724':
+  api.log(s,t.p,'narrationRule',card(t.source).name+'：音読は自己申告、CPUは成功扱いの簡易ルールです。',{cardId:t.source});
+  choice(s,t,card(t.source).name+'：音読の結果（簡易判定）',[
+   opt('成功',true,100),opt('失敗・使わない',false,0)
+  ]);
+  break;
  case'g34_Offer':{
   if(t.g1067DeckBase){
    const host=sourceHost474(s,t);
@@ -14865,6 +14871,13 @@ export function createSixPhotoRules(api){
   const row=t.entries[v];if(!row)break;
   put(s,task('g34_MayReveal2461',row.p,row.source,{g2461May:true,replacement:true,controller:row.p,uid:row.uid,incarnation:row.incarnation}),{...t,entries:t.entries.filter((_,i)=>i!==v)});break;
  }
+ case'g34_Narration2724':
+  api.log(s,t.p,'narrationResult',card(t.source).name+'：音読の簡易判定「'+(v===true?'成功':'失敗・使わない')+'」'+(v===true?'（自己申告・CPUは成功扱い）':''),{cardId:t.source});
+  if(v===true){
+   if(t.kind==='speed')start(s,t,[{op:'GroupGrant364',owner:'self',filter:{creature:true},grant:{speedAttacker:true}}]);
+   else if(t.kind==='protection')(s.extLimits??=[]).push({kind:'g2724NarratorProtection',player:t.p,source:t.source,expires:'start',who:t.p});
+  }
+  break;
  case'g34_Offer':if(v){
   if(t.g792Once){
    if(used792(s,t,t))break;
