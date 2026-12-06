@@ -210501,5 +210501,203 @@
         }
       }
     }
+  },
+  "dm26rp4-030": {
+    "phase": 2720,
+    "faces": [
+      {
+        "name": "響唱呪文「「ゴルギーニ・ピットサイン！」」",
+        "typeText": "呪文",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "S・トリガー・プラス（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい。それが相手のターンで、そのターン中に自分のシールドが２つ以上ブレイクされていれば、このカードに{x+}能力を与える）\nコスト３以下のクリーチャーを１体、自分の手札から出してもよい。次の自分のターンのはじめまで、そのクリーチャーに「ブロッカー」を与える。（「ブロッカー」を持つクリーチャーをタップして、相手クリーチャーの攻撃先をそのクリーチャーに変更してもよい）\n{x+}自分のクリーチャー１体につき、カードを１枚引く。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "triggerPlus": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "max": 3
+          },
+          "g2147GrantUntilStart": {
+            "blocker": true
+          }
+        }
+      ],
+      "g34Plus": [
+        {
+          "op": "CountDraw",
+          "zone": "battle",
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g451PlusAfter": true
+    }
+  },
+  "dm26rp4-033": {
+    "phase": 2720,
+    "faces": [
+      {
+        "name": "響唱呪文「「バンキシーズ・タイフーン！」」",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "S・トリガー・プラス（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい。それが相手のターンで、そのターン中に自分のシールドが２つ以上ブレイクされていれば、このカードに{x+}能力を与える）\nカードを２枚引き、自分の手札を１枚捨てる。\n{x+}コスト４以下の呪文を１枚、自分の墓地からコストを支払わずに唱えてもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "triggerPlus": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 2
+        },
+        {
+          "op": "Discard",
+          "owner": "self",
+          "n": 1
+        }
+      ],
+      "g34Plus": [
+        {
+          "op": "Execute",
+          "zones": [
+            "grave"
+          ],
+          "spellOnly": true,
+          "max": 4,
+          "optional": true
+        }
+      ],
+      "g451PlusAfter": true
+    }
+  },
+  "dm26rp4-038": {
+    "phase": 2720,
+    "faces": [
+      {
+        "name": "響唱呪文「「XENARCH・スクリーム！」」",
+        "typeText": "呪文",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "S・トリガー・プラス（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい。それが相手のターンで、そのターン中に自分のシールドが２つ以上ブレイクされていれば、このカードに{x+}能力を与える）\n自分の山札の上から３枚を墓地に置く。その後、クリーチャーを１体、自分の墓地から手札に戻す。\n{x+}相手は自身のアンタップしているクリーチャーを２体選び、破壊する。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "triggerPlus": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 3
+        },
+        {
+          "op": "Select",
+          "origin": "grave",
+          "to": "hand",
+          "n": 1,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g34Plus": [
+        {
+          "op": "OpponentSelect",
+          "n": 2,
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "untapped": true
+          }
+        }
+      ],
+      "g451PlusAfter": true
+    }
+  },
+  "dm26rp4-044": {
+    "phase": 2720,
+    "faces": [
+      {
+        "name": "響唱呪文「「方舟設計図！」」",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "abilityText": "S・トリガー・プラス（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい。それが相手のターンで、そのターン中に自分のシールドが２つ以上ブレイクされていれば、このカードに{x+}能力を与える）\n自分の山札の上から５枚を見る。その中からクリーチャーを１体、表向きにして手札に加えてもよい。残りを好きな順序で山札の下に置く。\n{x+}相手のクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "triggerPlus": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 5,
+          "stages": [
+            {
+              "to": "hand",
+              "n": 1,
+              "optional": true,
+              "reveal": true,
+              "filter": {
+                "creature": true
+              }
+            }
+          ],
+          "rest": "bottom"
+        }
+      ],
+      "g34Plus": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true,
+          "optional": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g451PlusAfter": true
+    }
   }
 }

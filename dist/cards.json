@@ -401116,18 +401116,205 @@
       },
       "supportBatch": "phase-2719",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-030",
+      "name": "響唱呪文「「ゴルギーニ・ピットサイン！」」",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー・プラス（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい。それが相手のターンで、そのターン中に自分のシールドが２つ以上ブレイクされていれば、このカードに{x+}能力を与える）\nコスト３以下のクリーチャーを１体、自分の手札から出してもよい。次の自分のターンのはじめまで、そのクリーチャーに「ブロッカー」を与える。（「ブロッカー」を持つクリーチャーをタップして、相手クリーチャーの攻撃先をそのクリーチャーに変更してもよい）\n{x+}自分のクリーチャー１体につき、カードを１枚引く。",
+      "source": "https://www.youtube.com/watch?v=hwnvwBds_oU",
+      "limit": 4,
+      "triggerPlus": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "hand",
+          "n": 1,
+          "deploy": true,
+          "optional": true,
+          "filter": {
+            "creature": true,
+            "max": 3
+          },
+          "g2147GrantUntilStart": {
+            "blocker": true
+          }
+        }
+      ],
+      "g34Plus": [
+        {
+          "op": "CountDraw",
+          "zone": "battle",
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g451PlusAfter": true,
+      "supportBatch": "phase-2720",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-033",
+      "name": "響唱呪文「「バンキシーズ・タイフーン！」」",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 2,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー・プラス（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい。それが相手のターンで、そのターン中に自分のシールドが２つ以上ブレイクされていれば、このカードに{x+}能力を与える）\nカードを２枚引き、自分の手札を１枚捨てる。\n{x+}コスト４以下の呪文を１枚、自分の墓地からコストを支払わずに唱えてもよい。",
+      "source": "https://www.youtube.com/watch?v=hwnvwBds_oU",
+      "limit": 4,
+      "triggerPlus": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 2
+        },
+        {
+          "op": "Discard",
+          "owner": "self",
+          "n": 1
+        }
+      ],
+      "g34Plus": [
+        {
+          "op": "Execute",
+          "zones": [
+            "grave"
+          ],
+          "spellOnly": true,
+          "max": 4,
+          "optional": true
+        }
+      ],
+      "g451PlusAfter": true,
+      "supportBatch": "phase-2720",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-038",
+      "name": "響唱呪文「「XENARCH・スクリーム！」」",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー・プラス（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい。それが相手のターンで、そのターン中に自分のシールドが２つ以上ブレイクされていれば、このカードに{x+}能力を与える）\n自分の山札の上から３枚を墓地に置く。その後、クリーチャーを１体、自分の墓地から手札に戻す。\n{x+}相手は自身のアンタップしているクリーチャーを２体選び、破壊する。",
+      "source": "https://www.youtube.com/watch?v=hwnvwBds_oU",
+      "limit": 4,
+      "triggerPlus": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 3
+        },
+        {
+          "op": "Select",
+          "origin": "grave",
+          "to": "hand",
+          "n": 1,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g34Plus": [
+        {
+          "op": "OpponentSelect",
+          "n": 2,
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "untapped": true
+          }
+        }
+      ],
+      "g451PlusAfter": true,
+      "supportBatch": "phase-2720",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-044",
+      "name": "響唱呪文「「方舟設計図！」」",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 2,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー・プラス（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい。それが相手のターンで、そのターン中に自分のシールドが２つ以上ブレイクされていれば、このカードに{x+}能力を与える）\n自分の山札の上から５枚を見る。その中からクリーチャーを１体、表向きにして手札に加えてもよい。残りを好きな順序で山札の下に置く。\n{x+}相手のクリーチャーを１体選び、持ち主のマナゾーンに置いてもよい。",
+      "source": "https://www.youtube.com/watch?v=hwnvwBds_oU",
+      "limit": 4,
+      "triggerPlus": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Look",
+          "n": 5,
+          "stages": [
+            {
+              "to": "hand",
+              "n": 1,
+              "optional": true,
+              "reveal": true,
+              "filter": {
+                "creature": true
+              }
+            }
+          ],
+          "rest": "bottom"
+        }
+      ],
+      "g34Plus": [
+        {
+          "op": "Target",
+          "to": "mana",
+          "toOwnerMana": true,
+          "optional": true,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g451PlusAfter": true,
+      "supportBatch": "phase-2720",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2719,
-    "checkedAt": "2026-12-06T18:17:35.907Z",
-    "baseCount": 11793,
-    "newEffectCards": 2,
+    "phase": 2720,
+    "checkedAt": "2026-12-06T21:30:56.004Z",
+    "baseCount": 11795,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 11795,
+    "totalCount": 11799,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
+      "https://dm.takaratomy.co.jp/rule/rulechange/31661/",
+      "https://dm.takaratomy.co.jp/rule/qa/41074/"
     ],
     "next": [
       "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
@@ -444980,6 +445167,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/rulechange/31661/"
+        ],
+        "next": [
+          "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
+        ]
+      },
+      {
+        "phase": 2719,
+        "checkedAt": "2026-12-06T18:17:35.907Z",
+        "baseCount": 11793,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11795,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
         ],
         "next": [
           "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
