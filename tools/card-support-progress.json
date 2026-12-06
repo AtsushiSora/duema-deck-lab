@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-06",
   "catalogueNames": 11850,
-  "supportedNames": 11766,
-  "pendingNames": 84,
-  "phase": 2696,
+  "supportedNames": 11767,
+  "pendingNames": 83,
+  "phase": 2697,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -80,7 +80,7 @@
   "pendingByType": {
     "クリーチャー": 47,
     "進化クリーチャー": 4,
-    "呪文": 20,
+    "呪文": 19,
     "スター進化クリーチャー": 2,
     "NEOクリーチャー": 2,
     "ドラグハート・フォートレス": 1,
@@ -93,7 +93,7 @@
     "進化クリーチャー(進化V)": 1
   },
   "reasons": {
-    "未対応の能力文": 70,
+    "未対応の能力文": 69,
     "複数面・特殊カードタイプまたは情報不足": 12,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
@@ -904795,18 +904795,478 @@
       },
       "verifiedCodeCommit": "c3c30ffcabad908291773295be379701b7b2b850",
       "localCommit": "c3c30ffcabad908291773295be379701b7b2b850"
+    },
+    {
+      "phase": 2697,
+      "checkedAt": "2026-12-06T01:37:08.635Z",
+      "baseline": "c1c618e7fdd7df4146f310164ba78676a5b2fd87",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11766,
+      "currentNames": 11767,
+      "remainingNames": 82,
+      "added": [
+        {
+          "id": "dm23bd7-009",
+          "name": "英知の防壁"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2697,
+        "baseline": "c1c618e7fdd7df4146f310164ba78676a5b2fd87",
+        "originalDefinitionsUnchanged": 11766,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11767,
+        "uniqueIds": 11767,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11861,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11766,
+        "existingImageReferenceRowsUnchanged": 15995,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2697": {
+          "name": "official-2697",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2697.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.435,
+          "log": "tmp/duema-target-10000/official-2697.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2697-expanded": {
+          "name": "focused-2697-expanded",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2697-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.127,
+          "log": "tmp/duema-target-10000/focused-2697-expanded.log",
+          "passed": 31,
+          "logSha256": "dd785a26b1e3cf6edc3b5334e9057a52cab5fafe0476227d1f9b0306d6634af0"
+        },
+        "related-2697-counters": {
+          "name": "related-2697-counters",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2434-effects.test.mjs",
+            "tests/standard2437-effects.test.mjs",
+            "tests/standard2510-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 15.56,
+          "log": "tmp/duema-target-10000/related-2697-counters.log",
+          "passed": 149,
+          "logSha256": "e06c55b97b81e9dadda603f2bda08e4f37c785aaa870df9b7c7cae2dd4312765"
+        },
+        "check-2697": {
+          "name": "check-2697",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 24.413,
+          "log": "tmp/duema-target-10000/check-2697.log",
+          "passed": 0,
+          "logSha256": "9afb56d73878a64057e1c7cbd48b66567143de36ec4cfc804cce028a0bb93ad4"
+        },
+        "audit-2697": {
+          "name": "audit-2697",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.183,
+          "log": "tmp/duema-target-10000/audit-2697.log",
+          "passed": 0,
+          "logSha256": "3487ae3f177b41ac9c31561098ae117fc18ecf4236772cf0c3513faa570a78d9"
+        },
+        "invariants-2697": {
+          "name": "invariants-2697",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2697"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.713,
+          "log": "tmp/duema-target-10000/invariants-2697.log",
+          "passed": 0,
+          "logSha256": "6a57e0ef7e9d6ec78bb572254480efe876398c91be1946a2133788f589777764"
+        }
+      },
+      "totalTestsPassed": 180,
+      "manifest": "tools/support-phase-2697.json",
+      "supported": 11767,
+      "pending": 83,
+      "engineVersion": "0.605.6",
+      "held": [],
+      "nextCandidates": [
+        "dm22rp1-024",
+        "dm23rp2-025",
+        "dmrp13-006"
+      ],
+      "verificationScope": "Full original official text/base/image/single exact printing/current restrictions. QA44378 no target still shields, QA44377/44345 shared physical spell may pass repeatedly then owner grave. Every cast is separately recorded, permissions and free-cast prohibitions apply; both own/opponent spells cannot select protected elements for rest of turn, including later arrivals. Native chosen destruction and shield replacements, encrypted nested recast snapshots, physical UID conservation. Two-player format only; no party mode falsely claimed. IDs/save schema unchanged; no full suite/old long groups.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2697-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2697-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.447,
+          "log": "tmp/duema-target-10000/focused-2697-initial.log",
+          "reason": "Missing new spell sixPhoto effect selector in first config corrected in all pins/new card/manifest; unbound lock changed to native serialized extLimits; stale test wrongly left native Escape field protection enabled when asserting destruction, corrected to ability-bounce. Raw spell-context helper corrected to own virtual cast frame; actual Spiral Gate from both players also verified. Wrong prohibition fixture UKPunk replaced by actual NumberNine. All31 final focused cases pass."
+        },
+        {
+          "name": "focused-2697-body",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2697-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.283,
+          "log": "tmp/duema-target-10000/focused-2697-body.log",
+          "reason": "Missing new spell sixPhoto effect selector in first config corrected in all pins/new card/manifest; unbound lock changed to native serialized extLimits; stale test wrongly left native Escape field protection enabled when asserting destruction, corrected to ability-bounce. Raw spell-context helper corrected to own virtual cast frame; actual Spiral Gate from both players also verified. Wrong prohibition fixture UKPunk replaced by actual NumberNine. All31 final focused cases pass."
+        },
+        {
+          "name": "focused-2697-guard",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2697-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.81,
+          "log": "tmp/duema-target-10000/focused-2697-guard.log",
+          "reason": "Missing new spell sixPhoto effect selector in first config corrected in all pins/new card/manifest; unbound lock changed to native serialized extLimits; stale test wrongly left native Escape field protection enabled when asserting destruction, corrected to ability-bounce. Raw spell-context helper corrected to own virtual cast frame; actual Spiral Gate from both players also verified. Wrong prohibition fixture UKPunk replaced by actual NumberNine. All31 final focused cases pass."
+        },
+        {
+          "name": "focused-2697-core-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2697-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.121,
+          "log": "tmp/duema-target-10000/focused-2697-core-final.log",
+          "reason": "Missing new spell sixPhoto effect selector in first config corrected in all pins/new card/manifest; unbound lock changed to native serialized extLimits; stale test wrongly left native Escape field protection enabled when asserting destruction, corrected to ability-bounce. Raw spell-context helper corrected to own virtual cast frame; actual Spiral Gate from both players also verified. Wrong prohibition fixture UKPunk replaced by actual NumberNine. All31 final focused cases pass."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 180,
+      "successfulEffectTestExecutions": 180,
+      "testCountInterpretation": "31 distinct focused and149 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2697,
+        "inputs": [
+          {
+            "name": "focused-2697-expanded",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2697-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 3.127,
+            "log": "tmp/duema-target-10000/focused-2697-expanded.log",
+            "passedCases": [
+              "phase2697 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2697 full spell paid4 destroys enemy element then shields before opponent declines 0",
+              "phase2697 QA44378 no enemy target still adds shield and offers recast 0",
+              "phase2697 QA44377 repeated alternate casts retain one owner physical card across AES restore 0",
+              "phase2697 all spells cannot select own or enemy protected elements including later arrivals 0",
+              "phase2697 spell protection expires at turn end 0",
+              "phase2697 free recast respects opponent spell prohibition 0",
+              "phase2697 encrypted two accounts choose repeated physical spell recast independently 0",
+              "phase2697 recast options do not inspect opponent hidden hand or deck 0",
+              "phase2697 full spell paid4 destroys enemy element then shields before opponent declines 1",
+              "phase2697 QA44378 no enemy target still adds shield and offers recast 1",
+              "phase2697 QA44377 repeated alternate casts retain one owner physical card across AES restore 1",
+              "phase2697 all spells cannot select own or enemy protected elements including later arrivals 1",
+              "phase2697 spell protection expires at turn end 1",
+              "phase2697 free recast respects opponent spell prohibition 1",
+              "phase2697 encrypted two accounts choose repeated physical spell recast independently 1",
+              "phase2697 recast options do not inspect opponent hidden hand or deck 1",
+              "phase2697 actual Spiral Gate from either side cannot select protected creature 0",
+              "phase2697 literal QA44378 already protected enemy element still receives shield 0",
+              "phase2697 actual Queen prevents free recast without blocking first paid spell 0",
+              "phase2697 recast execution replacement uses one physical owner spell and records no extra cast 0,false",
+              "phase2697 recast execution replacement uses one physical owner spell and records no extra cast 0,true",
+              "phase2697 opponent Ora can blank only the repeated casting before its body 0",
+              "phase2697 stolen physical spell always returns to original owner after repeated casts 0",
+              "phase2697 actual Spiral Gate from either side cannot select protected creature 1",
+              "phase2697 literal QA44378 already protected enemy element still receives shield 1",
+              "phase2697 actual Queen prevents free recast without blocking first paid spell 1",
+              "phase2697 recast execution replacement uses one physical owner spell and records no extra cast 1,false",
+              "phase2697 recast execution replacement uses one physical owner spell and records no extra cast 1,true",
+              "phase2697 opponent Ora can blank only the repeated casting before its body 1",
+              "phase2697 stolen physical spell always returns to original owner after repeated casts 1"
+            ],
+            "logSha256": "dd785a26b1e3cf6edc3b5334e9057a52cab5fafe0476227d1f9b0306d6634af0"
+          }
+        ],
+        "distinctPassed": 31,
+        "relatedDistinctPassed": 149,
+        "relatedSuccessfulExecutions": 149,
+        "relatedEvidence": [
+          {
+            "name": "related-2697-counters",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2434-effects.test.mjs",
+              "tests/standard2437-effects.test.mjs",
+              "tests/standard2510-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 15.56,
+            "log": "tmp/duema-target-10000/related-2697-counters.log",
+            "passedCases": [
+              "phase2434 full official faces, stats, images, restrictions and original/reprint IDs",
+              "Ora paid8 mandatory entry mana return and printed13k T3 0",
+              "Master Mach Fighter permits entry-turn untapped creature attacks, untaps and breaks1 on each win 0",
+              "Master Mach Fighter expires after entry turn while ordinary triple breaker remains 0",
+              "Ora optional matching Joker discard blanks Energy Light but preserves cast and payment 0,false",
+              "Ora optional matching Joker discard blanks Energy Light but preserves cast and payment 0,true",
+              "Ora only an active opposing source and matching Joker qualifies 0,wrongCost",
+              "Ora only an active opposing source and matching Joker qualifies 0,wrongRace",
+              "Ora only an active opposing source and matching Joker qualifies 0,ownSource",
+              "Ora only an active opposing source and matching Joker qualifies 0,ignored",
+              "Ora can discard Joker twinpact using its spell-side cost even with different creature cost 0",
+              "Ora blanks printed Charger body and its own mana replacement, retaining physical UID 0",
+              "QA49553 actual DREAM is cast for7 despite counter and leaves its selected extra card untouched 0",
+              "Ora two sources replace one spell only once and expose private hand only to responder 0",
+              "Ora account counter decision resumes saved physical spell once 0",
+              "Ora paid8 mandatory entry mana return and printed13k T3 1",
+              "Master Mach Fighter permits entry-turn untapped creature attacks, untaps and breaks1 on each win 1",
+              "Master Mach Fighter expires after entry turn while ordinary triple breaker remains 1",
+              "Ora optional matching Joker discard blanks Energy Light but preserves cast and payment 1,false",
+              "Ora optional matching Joker discard blanks Energy Light but preserves cast and payment 1,true",
+              "Ora only an active opposing source and matching Joker qualifies 1,wrongCost",
+              "Ora only an active opposing source and matching Joker qualifies 1,wrongRace",
+              "Ora only an active opposing source and matching Joker qualifies 1,ownSource",
+              "Ora only an active opposing source and matching Joker qualifies 1,ignored",
+              "Ora can discard Joker twinpact using its spell-side cost even with different creature cost 1",
+              "Ora blanks printed Charger body and its own mana replacement, retaining physical UID 1",
+              "QA49553 actual DREAM is cast for7 despite counter and leaves its selected extra card untouched 1",
+              "Ora two sources replace one spell only once and expose private hand only to responder 1",
+              "Ora account counter decision resumes saved physical spell once 1",
+              "Ora copied whole ability counters while preserving the physical host 0",
+              "Ora blank Magic spell retains independent New World storage and draw 0",
+              "Ora blank Recycle uses printed cost rather than alternative payment and clears own deck finish 0",
+              "Ora discarded Joker still triggers actual Joragon Big1 before spell stays blank 0",
+              "Master Mach Fighter captured win breaks after Gashigashi moves both combatants to mana 0",
+              "Ora copied whole ability counters while preserving the physical host 1",
+              "Ora blank Magic spell retains independent New World storage and draw 1",
+              "Ora blank Recycle uses printed cost rather than alternative payment and clears own deck finish 1",
+              "Ora discarded Joker still triggers actual Joragon Big1 before spell stays blank 1",
+              "Master Mach Fighter captured win breaks after Gashigashi moves both combatants to mana 1",
+              "Ora actual Smash Burst virtual spell keeps physical source in battle after saved response 0,false",
+              "Ora actual Smash Burst virtual spell keeps physical source in battle after saved response 0,true",
+              "Ora Lucky Darts physical held-shield spell becomes blank and ends in owner grave once 0",
+              "QA31833 Ora leaves independent Cobalt cast trigger intact while Energy Light body is blank 0",
+              "Ora nullification retains external Spell Cycrika return to hand after grave casting 0",
+              "Ora makes Cyclone text blank rather than allowing intrinsic hand return 0",
+              "Ora stops whole Gachinko spell before destruction, judge reveal and intrinsic return 0",
+              "Ora does not mutate printed definitions or suppress the same physical spell on a later cast 0",
+              "Master Mach Fighter loss and tie do not untap or break, and ability-ignore prevents untapped attacks 0",
+              "Master Mach Fighter native effect battle untaps its original host and still breaks1 0",
+              "Ora actual Smash Burst virtual spell keeps physical source in battle after saved response 1,false",
+              "Ora actual Smash Burst virtual spell keeps physical source in battle after saved response 1,true",
+              "Ora Lucky Darts physical held-shield spell becomes blank and ends in owner grave once 1",
+              "QA31833 Ora leaves independent Cobalt cast trigger intact while Energy Light body is blank 1",
+              "Ora nullification retains external Spell Cycrika return to hand after grave casting 1",
+              "Ora makes Cyclone text blank rather than allowing intrinsic hand return 1",
+              "Ora stops whole Gachinko spell before destruction, judge reveal and intrinsic return 1",
+              "Ora does not mutate printed definitions or suppress the same physical spell on a later cast 1",
+              "Master Mach Fighter loss and tie do not untap or break, and ability-ignore prevents untapped attacks 1",
+              "Master Mach Fighter native effect battle untaps its original host and still breaks1 1",
+              "phase2437 full official faces, stats, images, restrictions and original/reprint IDs",
+              "Mercury actual GV3 pays5 with allowed mixed or repeated races, retaining all three physical bases 0,false",
+              "Mercury actual GV3 pays5 with allowed mixed or repeated races, retaining all three physical bases 0,true",
+              "Mercury GV refuses two legal bases plus a wrong race 0",
+              "Latest Mercury own/opponent spell optional replacement pays one physical base before cast registration 0,0,false",
+              "Latest Mercury own/opponent spell optional replacement pays one physical base before cast registration 0,0,true",
+              "Latest Mercury own/opponent spell optional replacement pays one physical base before cast registration 0,1,false",
+              "Latest Mercury own/opponent spell optional replacement pays one physical base before cast registration 0,1,true",
+              "Mercury unavailable with no under card, ignored abilities or seals 0,empty",
+              "Mercury unavailable with no under card, ignored abilities or seals 0,ignored",
+              "Mercury unavailable with no under card, ignored abilities or seals 0,sealed",
+              "Mercury is not once per turn and exhausted base pool stops offering replacement 0",
+              "Rule101.5b both players Mercury: active player can replace first or decline to opponent 0",
+              "Mercury both players may decline and spell executes exactly once 0",
+              "Mercury and Hikarishima are alternative replacements of one execution, never chained 0",
+              "Mercury and Momo mana replacement remain selectable alternatives 0",
+              "QA35431 latest replacement puts Charger/Cyclone in grave without body, intrinsic finish or cast trigger 0,dm08-043",
+              "QA35431 latest replacement puts Charger/Cyclone in grave without body, intrinsic finish or cast trigger 0,dm19-034",
+              "Mercury pre-execution replacement prevents Ora cast response and all independent cast triggers 0",
+              "Mercury decline opens normal Ora cast response after execution is registered 0",
+              "Mercury cannot replace DREAM execution permission, so Meteor bases are retained 0",
+              "Mercury native Smash Burst replaces physical creature card and never executes spell side 0",
+              "Mercury does not pay a base when physical Smash source cannot leave battle 0",
+              "Mercury can decline Lucky Darts then replace its physical shield spell, preserving all UIDs 0",
+              "Mercury preserves physical owner of spell and nested Meteor base 0",
+              "Mercury selection is public and resumes through account CAS without executing spell 0",
+              "Mercury chooses only one source among multiple copies and one buried physical card 0",
+              "Whole-ability copy inherits Mercury replacement and uses the copied host own under card 0",
+              "Replacement Meteor move never chains Carol return or Forever Princess grave shuffle 0,dmx14-031",
+              "Replacement Meteor move never chains Carol return or Forever Princess grave shuffle 0,dmr08s-007",
+              "Virtual Smash replacement returns borrowed physical creature to its owner grave 0",
+              "Mercury ignores non-spell execution and evolution creature can immediately attack for three shields 0",
+              "Mercury extra S-trigger caster is nonactive while active player replacement still has priority 0",
+              "Mercury extra pre-existing saved g33 counter without new player-order property remains compatible 0",
+              "Mercury actual GV3 pays5 with allowed mixed or repeated races, retaining all three physical bases 1,false",
+              "Mercury actual GV3 pays5 with allowed mixed or repeated races, retaining all three physical bases 1,true",
+              "Mercury GV refuses two legal bases plus a wrong race 1",
+              "Latest Mercury own/opponent spell optional replacement pays one physical base before cast registration 1,1,false",
+              "Latest Mercury own/opponent spell optional replacement pays one physical base before cast registration 1,1,true",
+              "Latest Mercury own/opponent spell optional replacement pays one physical base before cast registration 1,0,false",
+              "Latest Mercury own/opponent spell optional replacement pays one physical base before cast registration 1,0,true",
+              "Mercury unavailable with no under card, ignored abilities or seals 1,empty",
+              "Mercury unavailable with no under card, ignored abilities or seals 1,ignored",
+              "Mercury unavailable with no under card, ignored abilities or seals 1,sealed",
+              "Mercury is not once per turn and exhausted base pool stops offering replacement 1",
+              "Rule101.5b both players Mercury: active player can replace first or decline to opponent 1",
+              "Mercury both players may decline and spell executes exactly once 1",
+              "Mercury and Hikarishima are alternative replacements of one execution, never chained 1",
+              "Mercury and Momo mana replacement remain selectable alternatives 1",
+              "QA35431 latest replacement puts Charger/Cyclone in grave without body, intrinsic finish or cast trigger 1,dm08-043",
+              "QA35431 latest replacement puts Charger/Cyclone in grave without body, intrinsic finish or cast trigger 1,dm19-034",
+              "Mercury pre-execution replacement prevents Ora cast response and all independent cast triggers 1",
+              "Mercury decline opens normal Ora cast response after execution is registered 1",
+              "Mercury cannot replace DREAM execution permission, so Meteor bases are retained 1",
+              "Mercury native Smash Burst replaces physical creature card and never executes spell side 1",
+              "Mercury does not pay a base when physical Smash source cannot leave battle 1",
+              "Mercury can decline Lucky Darts then replace its physical shield spell, preserving all UIDs 1",
+              "Mercury preserves physical owner of spell and nested Meteor base 1",
+              "Mercury selection is public and resumes through account CAS without executing spell 1",
+              "Mercury chooses only one source among multiple copies and one buried physical card 1",
+              "Whole-ability copy inherits Mercury replacement and uses the copied host own under card 1",
+              "Replacement Meteor move never chains Carol return or Forever Princess grave shuffle 1,dmx14-031",
+              "Replacement Meteor move never chains Carol return or Forever Princess grave shuffle 1,dmr08s-007",
+              "Virtual Smash replacement returns borrowed physical creature to its owner grave 1",
+              "Mercury ignores non-spell execution and evolution creature can immediately attack for three shields 1",
+              "Mercury extra S-trigger caster is nonactive while active player replacement still has priority 1",
+              "Mercury extra pre-existing saved g33 counter without new player-order property remains compatible 1",
+              "phase2510 full official faces, stats, images, restrictions and original/reprint IDs",
+              "Valkyrie own Dragon attack includes itself and optionally discards an actual Angel Command before mandatory exact Dragon-or-gear search 0,false",
+              "Valkyrie own Dragon attack includes itself and optionally discards an actual Angel Command before mandatory exact Dragon-or-gear search 0,true",
+              "Valkyrie discard refusal or missing Angel does not inspect the library; non-Dragon and enemy Dragon do not trigger 0",
+              "Valkyrie grants allied Angel Saver only for named Shiden destruction, not bounce or other Dragon 0",
+              "Vacuum pays printed six plus optional four Water and only paid OD inspects opponent top 0,0",
+              "Vacuum pays printed six plus optional four Water and only paid OD inspects opponent top 0,1",
+              "35529 Vacuum mandatory hostile Spiral Gate must bounce sole own creature and finishes in spell owner grave 0",
+              "35529 Vacuum overrides stolen Charger self finish, draws into caster hand and puts physical twin in original owner grave 0",
+              "Vacuum keeps revealed uncastable spell on original top and does not convert it to nonspell bottom branch 0",
+              "Vacuum paid OD is absent on effect deployment, and unpaid summon uses no opponent top reveal 0",
+              "Valkyrie encrypted account attack optional discard and search preserve original cards 0",
+              "Valkyrie own Dragon attack includes itself and optionally discards an actual Angel Command before mandatory exact Dragon-or-gear search 1,false",
+              "Valkyrie own Dragon attack includes itself and optionally discards an actual Angel Command before mandatory exact Dragon-or-gear search 1,true",
+              "Valkyrie discard refusal or missing Angel does not inspect the library; non-Dragon and enemy Dragon do not trigger 1",
+              "Valkyrie grants allied Angel Saver only for named Shiden destruction, not bounce or other Dragon 1",
+              "Vacuum pays printed six plus optional four Water and only paid OD inspects opponent top 1,0",
+              "Vacuum pays printed six plus optional four Water and only paid OD inspects opponent top 1,1",
+              "35529 Vacuum mandatory hostile Spiral Gate must bounce sole own creature and finishes in spell owner grave 1",
+              "35529 Vacuum overrides stolen Charger self finish, draws into caster hand and puts physical twin in original owner grave 1",
+              "Vacuum keeps revealed uncastable spell on original top and does not convert it to nonspell bottom branch 1",
+              "Vacuum paid OD is absent on effect deployment, and unpaid summon uses no opponent top reveal 1",
+              "Valkyrie encrypted account attack optional discard and search preserve original cards 1"
+            ],
+            "logSha256": "e06c55b97b81e9dadda603f2bda08e4f37c785aaa870df9b7c7cae2dd4312765"
+          }
+        ],
+        "sourceHashes": {
+          "dist/engine.js": "5c50ba4d9e08b434df3f2192b2c9fafd4dd9b94f09ff977f0b81c34792d06139",
+          "dist/six-photo-rules.js": "a3d85e9496f90d10fe33bbc4581ea46501713ed75cdfab8a509b73f4bd1ee8b1",
+          "dist/extended-rules.js": "1b1c9cafe169e361f83aaddaa14721f6801e92fad5eb7e10e49b772bfbcad019",
+          "tests/standard2697-effects.test.mjs": "80dc2d38bdebff11beef4a3069d8166451937bccfb40e7a21254031e053c5d9a"
+        },
+        "scope": "Full original official text/base/image/single exact printing/current restrictions. QA44378 no target still shields, QA44377/44345 shared physical spell may pass repeatedly then owner grave. Every cast is separately recorded, permissions and free-cast prohibitions apply; both own/opponent spells cannot select protected elements for rest of turn, including later arrivals. Native chosen destruction and shield replacements, encrypted nested recast snapshots, physical UID conservation. Two-player format only; no party mode falsely claimed. IDs/save schema unchanged; no full suite/old long groups."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11767,
+        "addedNames": 291,
+        "remaining": 82,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2697,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 412,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2696,
-    "nextPhase": 2697,
+    "lastVerifiedPhase": 2697,
+    "nextPhase": 2698,
     "workInProgress": null,
     "nextCandidates": [
-      "dm23bd7-009",
       "dm22rp1-024",
-      "dm23rp2-025"
+      "dm23rp2-025",
+      "dmrp13-006"
     ],
-    "steps": "Continue toward11849 from verified HEAD; inspect spell transfer and shared replacement candidates. Keep physical substitute scope question pending. No push/publication/Netlify/automation, full suite or unchanged long-game reruns.",
+    "steps": "Continue from verified HEAD toward11849; bundled official research now includes Elmetheus last-shield ordering, Karma Zolostar shield replacement, and Saberfeelie borrowed tap-icon. Scope question physical packs/gacha/venue remains pending. No publication or unchanged full/long reruns.",
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -905707,12 +906167,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2696,
-      "baseline": "ad31ad9dc3124b1dff4451845fad8c4f4a0e842d",
-      "supportedNames": 11766,
-      "artifact": "tools/target10000-registration-checkpoint-2696.json",
-      "checkedAt": "2026-12-06T01:28:48.003Z",
-      "localCommit": "c3c30ffcabad908291773295be379701b7b2b850"
+      "phase": 2697,
+      "baseline": "c1c618e7fdd7df4146f310164ba78676a5b2fd87",
+      "supportedNames": 11767,
+      "artifact": "tools/target10000-registration-checkpoint-2697.json",
+      "checkedAt": "2026-12-06T01:37:08.635Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -908835,8 +909294,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11766,
-      "remaining": 83,
+      "currentNames": 11767,
+      "remaining": 82,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -908845,19 +909304,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2696,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2696.json",
+      "lastPhase": 2697,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2697.json",
       "nextCandidates": [
-        "dm23bd7-009",
         "dm22rp1-024",
-        "dm23rp2-025"
+        "dm23rp2-025",
+        "dmrp13-006"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "c3c30ffcabad908291773295be379701b7b2b850",
-      "lastVerifiedCommit": "c3c30ffcabad908291773295be379701b7b2b850",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11766 plus known pending 84 = catalogue 11850. Target11849 still needs -1 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11767 plus known pending 83 = catalogue 11850. Target11849 still needs -1 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11850,
       "additionalDistinctDiscoveryNeeded": -1,
@@ -908868,25 +909327,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": -1,
-      "addedNames": 290,
-      "knownPendingNames": 84,
+      "addedNames": 291,
+      "knownPendingNames": 83,
       "additionalDistinctDiscoveriesRequired": -1,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11765,
-        "addedNames": 289,
-        "remaining": 84,
+        "currentNames": 11766,
+        "addedNames": 290,
+        "remaining": 83,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2695,
-        "lastVerifiedCodeCommit": "19aabfbe075824cf090e69b878069cd9d7aa2238",
+        "lastVerifiedPhase": 2696,
+        "lastVerifiedCodeCommit": "c3c30ffcabad908291773295be379701b7b2b850",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 410,
+          "addedNames": 411,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -941257,7 +941716,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2696,
+      "phase": 2697,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -941795,8 +942254,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11766,
-      "remaining": 83,
+      "currentNames": 11767,
+      "remaining": 82,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -941805,19 +942264,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2696,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2696.json",
+      "lastPhase": 2697,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2697.json",
       "nextCandidates": [
-        "dm23bd7-009",
         "dm22rp1-024",
-        "dm23rp2-025"
+        "dm23rp2-025",
+        "dmrp13-006"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "c3c30ffcabad908291773295be379701b7b2b850",
-      "lastVerifiedCommit": "c3c30ffcabad908291773295be379701b7b2b850",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11766 plus known pending 84 = catalogue 11850. Target11849 still needs -1 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11767 plus known pending 83 = catalogue 11850. Target11849 still needs -1 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11850,
       "additionalDistinctDiscoveryNeeded": -1,
@@ -941828,25 +942287,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": -1,
-      "addedNames": 411,
-      "knownPendingNames": 84,
+      "addedNames": 412,
+      "knownPendingNames": 83,
       "additionalDistinctDiscoveriesRequired": -1,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11766,
-        "addedNames": 290,
-        "remaining": 83,
+        "currentNames": 11767,
+        "addedNames": 291,
+        "remaining": 82,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2696,
-        "lastVerifiedCodeCommit": "c3c30ffcabad908291773295be379701b7b2b850",
+        "lastVerifiedPhase": 2697,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 411,
+          "addedNames": 412,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -942698,17 +943157,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11766,
-      "addedNames": 290,
-      "remaining": 83,
+      "currentNames": 11767,
+      "addedNames": 291,
+      "remaining": 82,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2696,
-      "lastVerifiedCodeCommit": "c3c30ffcabad908291773295be379701b7b2b850",
+      "lastVerifiedPhase": 2697,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 411,
+        "addedNames": 412,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -943108,13 +943567,13 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-06T01:29:09.204599+00:00",
+      "checkedAt": "2026-12-06T01:37:25.220402+00:00",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11766,
-      "completedNames": 13,
-      "remainingNames": 83,
+      "currentSupportedNames": 11767,
+      "completedNames": 14,
+      "remainingNames": 82,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -943127,7 +943586,8 @@
         2693,
         2694,
         2695,
-        2696
+        2696,
+        2697
       ],
       "added": [
         {
@@ -943181,6 +943641,10 @@
         {
           "id": "dmrp10-m03",
           "name": "大卍罪 ド・ラガンザーク 卍"
+        },
+        {
+          "id": "dm23bd7-009",
+          "name": "英知の防壁"
         }
       ],
       "latestVerifiedCodeCommit": "c3c30ffcabad908291773295be379701b7b2b850",
@@ -943255,11 +943719,11 @@
         "dm26rp4-OR1"
       ],
       "previewReleaseDate": "2026-12-19",
-      "next": "Continue toward11849 from verified HEAD; inspect spell transfer and shared replacement candidates. Keep physical substitute scope question pending. No push/publication/Netlify/automation, full suite or unchanged long-game reruns.",
+      "next": "Continue from verified HEAD toward11849; bundled official research now includes Elmetheus last-shield ordering, Karma Zolostar shield replacement, and Saberfeelie borrowed tap-icon. Scope question physical packs/gacha/venue remains pending. No publication or unchanged full/long reruns.",
       "nextCandidates": [
-        "dm23bd7-009",
         "dm22rp1-024",
-        "dm23rp2-025"
+        "dm23rp2-025",
+        "dmrp13-006"
       ],
       "reviewedAlreadySupported2693": [
         {
@@ -943286,22 +943750,21 @@
       ]
     },
     "lastTurnResult": {
-      "phase": 2696,
+      "phase": 2697,
       "status": "verified-local",
-      "supportedNames": 11766,
-      "remaining": 83,
-      "focusedDistinct": 93,
-      "relatedDistinct": 403,
+      "supportedNames": 11767,
+      "remaining": 82,
+      "focusedDistinct": 31,
+      "relatedDistinct": 149,
       "added": [
-        "dmrp10-m03"
+        "dm23bd7-009"
       ],
-      "next": "Continue toward11849 from verified HEAD; inspect spell transfer and shared replacement candidates. Keep physical substitute scope question pending. No push/publication/Netlify/automation, full suite or unchanged long-game reruns.",
+      "next": "Continue from verified HEAD toward11849; bundled official research now includes Elmetheus last-shield ordering, Karma Zolostar shield replacement, and Saberfeelie borrowed tap-icon. Scope question physical packs/gacha/venue remains pending. No publication or unchanged full/long reruns.",
       "publication": {
         "pushed": false,
         "pages": false,
         "netlifyUpdated": false
-      },
-      "fixed": "GR summon obeys casting restrictions; LuckyNumber failed GR preserves original Aura and Sin debt, including encrypted manual mana."
+      }
     },
     "registeredLongVerificationPending": [
       {
@@ -995222,10 +995685,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2696,
+    "phase": 2697,
     "threshold": 11849,
-    "supportedNames": 11766,
-    "pendingNames": 84,
+    "supportedNames": 11767,
+    "pendingNames": 83,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -995234,7 +995697,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2696.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2697.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

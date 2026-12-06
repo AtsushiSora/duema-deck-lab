@@ -12312,6 +12312,13 @@ export function createSixPhotoRules(api){
  case'g34_AuraGraveReturn1460':{
   for(const ref of t.auras||[]){const x=own.grave.find(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial);if(x)zoneMove(s,t.p,'grave',x.uid,t.to,t);}break;
  }
+ case'g34_WisdomGuard2697':{
+  (s.extLimits??=[]).push({kind:'g2697AllSpellProtection',player:t.p,turn:s.turn,expires:'end',who:s.active});
+  start(s,t,[{op:'Target',element:true,to:'grave',filter:{element:true}},{op:'ShieldTop',opponent:true,n:1},{op:'GuardOffer2697'}]);break;
+ }
+ case'g34_GuardOffer2697':{
+  const p=1-t.p;if(api.guardCanRecast2697(s,p,t.uid))choice(s,t,'英知の防壁をコストを支払わずに唱える？',[opt('唱える',true,0,t.source),skip()],p);break;
+ }
  case'g34_AuraPair2696':{
   const selected=t.selected||[],rows=graveAuras1354(s,t).filter(x=>!selected.some(r=>r.uid===x.uid));
   if(selected.length===2||!rows.length){put(s,{...t,op:'g34_AuraPairApply2696'});break;}
@@ -13489,6 +13496,7 @@ export function createSixPhotoRules(api){
   const host=api.auraHost1352(s,t.p,t.host);
   if(x&&host&&api.canMoveZone(s,t.p,'mana')&&api.canEnter(s,t.p,card(x),{origin:'mana',execution:false,auraHost:t.host})){remove(own.mana,x.uid);if(!api.auraEntryReplacement2353(s,t.p,x,'mana')){clear(x,'battle');api.attachAura1352(s,t.p,x,host,'mana');}}break;
  }
+ case'g34_GuardOffer2697':if(v)api.recastGuard2697(s,1-t.p,t.uid);break;
  case'g34_AuraPair2696':{
   if(v&&graveAuras1354(s,t).some(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial)&&!(t.selected||[]).some(r=>r.uid===v.uid))put(s,{...t,selected:[...(t.selected||[]),v]});
   else if(!v)put(s,{...t,op:'g34_AuraPairApply2696'});

@@ -1,0 +1,129 @@
+{
+  "phase": 2697,
+  "baseline": "c1c618e7fdd7df4146f310164ba78676a5b2fd87",
+  "checkedAt": "2026-12-06T01:32:39.584Z",
+  "baseCount": 11766,
+  "target": 11849,
+  "description": "英知の防壁の全呪文対象保護、任意の同一呪文の相手再詠唱を物理カード1枚のまま実装",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/44378/",
+    "https://dm.takaratomy.co.jp/rule/qa/44377/",
+    "https://dm.takaratomy.co.jp/rule/qa/44345/"
+  ],
+  "cards": [
+    {
+      "id": "dm23bd7-009",
+      "name": "英知の防壁",
+      "canonicalId": "dm23bd7-009",
+      "printId": "dm23bd7-009",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23bd7-009",
+      "faces": [
+        {
+          "name": "英知の防壁",
+          "typeText": "呪文",
+          "civilizationText": "光/闇",
+          "civilizations": [
+            "光",
+            "闇"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "このターン、自分のエレメントは、呪文によって選ばれない。\n相手のエレメントを１つ選び、破壊する。その後、その相手は山札の上から１枚目をシールド化する。その相手は、この呪文を、コストを支払わずに唱えてもよい。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g2697Guard": true,
+        "g34Tasks": [
+          {
+            "op": "WisdomGuard2697"
+          }
+        ],
+        "effect": "sixPhoto"
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm23bd7-009.jpg",
+      "imageSha256": "111f16d63bce744b91c7c9f7eea744be20688d624fb27de93c08e774f6ec06a9",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm23bd7-009-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "0cf34aa3e5a0030cf82768929f47d42f13a1c53372b1d81c67c35444313fd93e",
+        "allSearchIds": [
+          "dm23bd7-009"
+        ],
+        "allExactPrints": [
+          "dm23bd7-009"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-06T01:32:39.584Z",
+        "sha256": "fff11e119f8662b721a1a797c153040cc42de2b65aa0d45fe2e7d4e3e8460a06",
+        "facesMatched": true,
+        "imageSha256": "111f16d63bce744b91c7c9f7eea744be20688d624fb27de93c08e774f6ec06a9"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44378/",
+      "sha256": "5dec593738e486f1141802f18f01f4251dcd6c7d493db884191ccf5794ed7b93",
+      "checkedAt": "2026-12-06T01:32:39.584Z",
+      "reproduced": true,
+      "tests": "tests/standard2697-effects.test.mjs",
+      "ruling": " Q《英知の防壁》を唱えた際、効果を受ける相手として、エレメントを出していない相手や、エレメントが選ばれなくなっている相手を指定して、シールド化だけさせることはできますか？ Aはい、できます。 デュエパーティーでは同名のカードを１ターンに一度しか使えないので、《英知の防壁》を一度唱えたプレイヤーは効果で指定されたとしてももう一度唱えることはできません。 （デュエパーティールール 107.1） ",
+      "evidence": "tmp/duema-target-10000/coverage2697.json"
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44377/",
+      "sha256": "07c1320aca7b09e5091c1abf7f0f75cf4825ed853a8b71cbed1d61a1aef9bef4",
+      "checkedAt": "2026-12-06T01:32:39.584Z",
+      "reproduced": true,
+      "tests": "tests/standard2697-effects.test.mjs",
+      "ruling": " Q自分は《英知の防壁》を唱え、相手のエレメントを１つ選び破壊し、相手は山札の上から１枚シールド化しました。 呪文の効果には「その相手は、この呪文を、コストを支払わずに唱えてもよい」とありますが、この効果はどう処理しますか？ A「相手のエレメントを１つ選び、破壊する。その後、その相手は山札の上から１枚目をシールド化する」まで処理した後、その効果を受けた相手は《英知の防壁》をもう一度、コストを支払わずに唱えることができます。 例えばデュエパーティーで４人対戦中、自分が《英知の防壁》を唱えて相手Aを指定した場合、エレメントの破壊とシールド化の処理を行った後、相手Aは《英知の防壁》を再度唱えることができ、自分か相手B、相手Cのうちいずれかのプレイヤーを指定してその効果を解決できます。 この手順を繰り返していき、誰も《英知の防壁》を唱えなくなったら処理が終了し、《英知の防壁》は自分の墓地に置かれます。 なお、デュエパーティーでは各プレイヤーはそれぞれ一度ずつしか同名カードを使用できません。一度《英知の防壁》を唱えたプレイヤーはこの呪文の効果でも《英知の防壁》を唱えられなくなることに注意してください。 （デュエパーティールール 107.1.） ",
+      "evidence": "tmp/duema-target-10000/coverage2697.json"
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/44345/",
+      "sha256": "6531367cbefc31388747e4f17fea6483c0a143e90c4fbbd68eade398690b8cef",
+      "checkedAt": "2026-12-06T01:32:39.584Z",
+      "reproduced": true,
+      "tests": "tests/standard2697-effects.test.mjs",
+      "ruling": " Q自分は《英知の防壁》を唱え、相手のエレメントを１つ選び破壊し、相手は山札の上から１枚シールド化しました。 呪文の効果には「その相手は、この呪文を、コストを支払わずに唱えてもよい」とありますが、この効果はどう処理しますか？ A「相手のエレメントを１つ選び、破壊する。その後、その相手は山札の上から１枚目をシールド化する」まで処理した後、その効果を受けた相手は《英知の防壁》をもう一度、コストを支払わずに唱えることができます。 相手がこの効果でもう一度《英知の防壁》を唱えたら、次は自分が《英知の防壁》をもう一度、コストを支払わずに唱えることができます。 この手順を繰り返していき、誰も《英知の防壁》を唱えなくなったら処理が終了し、《英知の防壁》は自分の墓地に置かれます。 ",
+      "evidence": "tmp/duema-target-10000/coverage2697.json"
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm22rp1-024",
+      "dm23rp2-025",
+      "dmrp13-006"
+    ],
+    "rulingScope": "Full original official text/base/image/single exact printing/current restrictions. QA44378 no target still shields, QA44377/44345 shared physical spell may pass repeatedly then owner grave. Every cast is separately recorded, permissions and free-cast prohibitions apply; both own/opponent spells cannot select protected elements for rest of turn, including later arrivals. Native chosen destruction and shield replacements, encrypted nested recast snapshots, physical UID conservation. Two-player format only; no party mode falsely claimed. IDs/save schema unchanged; no full suite/old long groups.",
+    "officialRun": "official-2697",
+    "focusedRun": "focused-2697-expanded",
+    "relatedRun": "related-2697-counters",
+    "checkRun": "check-2697",
+    "resolvedAttempts": "Missing new spell sixPhoto effect selector in first config corrected in all pins/new card/manifest; unbound lock changed to native serialized extLimits; stale test wrongly left native Escape field protection enabled when asserting destruction, corrected to ability-bounce. Raw spell-context helper corrected to own virtual cast frame; actual Spiral Gate from both players also verified. Wrong prohibition fixture UKPunk replaced by actual NumberNine. All31 final focused cases pass.",
+    "countScope": "Two-player ordinary/advance card implementation. Party107.1 name-per-turn restriction belongs to party format, which application does not expose; not imposed on ordinary duel. Repeated optional casts can continue, each consuming a real shield-top card; no arbitrary once-per-turn limit."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-06T01:32:39.584Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm23bd7-009": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}
