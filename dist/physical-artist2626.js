@@ -5,4 +5,6 @@ const MATSUMOTO=new Set(["dm24ex2-001","dm25ex1-mc001","dm25ex1-mc002","dm25ex1-
 MATSUMOTO.add("dmx25-041");MATSUMOTO.add("dmx26-043");
 // Two further blank detail credits verified directly in tools/target10000-artist-gap-repair-2714.json.
 MATSUMOTO.add("dmx26-047");MATSUMOTO.add("promoy18-070");
+// Co-credited source images verified in tools/target10000-artist-gap-repair-2715.json.
+MATSUMOTO.add("dm26ex2-sprsec003cho");MATSUMOTO.add("dmex15-a049");MATSUMOTO.add("dmex15-b055");MATSUMOTO.add("dmex15-b072");MATSUMOTO.add("dmex15-b079");MATSUMOTO.add("promoy15-054");MATSUMOTO.add("promoy20-cp11");MATSUMOTO.add("promoy20-gum1-001");MATSUMOTO.add("promoy20-gum2-001");MATSUMOTO.add("promoy21-012");MATSUMOTO.add("promoy21-901");MATSUMOTO.add("promoy22-073");MATSUMOTO.add("promoy24-089");
 export function physicalMatsumoto2626(x){return !!x&&!x.faceDown&&!x.sealOf&&MATSUMOTO.has(physicalPrintId2481(x)?.toLowerCase());}
