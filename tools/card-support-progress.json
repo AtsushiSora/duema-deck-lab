@@ -955311,29 +955311,21 @@
       }
     },
     "lastTurnResult": {
-      "checkedAt": "2026-12-06T15:22:40.020631+00:00",
-      "phases": [
-        2716
-      ],
-      "addedNames": 1,
+      "checkedAt": "2026-12-06T15:34:42.799778+00:00",
+      "phases": [],
+      "kind": "primary-artist-source-progress",
       "supportedNames": 11787,
       "remainingNames": 62,
-      "focusedPassed": 29,
-      "relatedPassed": 6,
-      "checkPassed": true,
-      "invariantsPassed": true,
-      "namesRecounted": true,
+      "addedNames": 0,
+      "verifiedCreatureFaceAssignments": 67,
+      "unresolvedCreatureFaceAssignments": 31,
+      "artifact": "tools/target10000-artist-attribution-research-2717.json",
+      "existingIdsAndFormatsPreserved": true,
       "publication": {
         "pushed": false,
         "pages": false,
         "netlifyUpdated": false
-      },
-      "unansweredDecisions": [
-        "external-condition scope",
-        "mutual-loss save compatibility"
-      ],
-      "narration": "2 cards explicitly deferred by user",
-      "latestVerifiedCodeCommit": "bfed7110484c5102183655a8cc73a228ff1fc1ae"
+      }
     },
     "registeredLongVerificationPending": [
       {
@@ -955766,10 +955758,10 @@
       "next": "User explicitly deferred both narration cards. Do not implement, count, or re-ask for their judging flow."
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-06T15:22:40.020631+00:00",
+      "checkedAt": "2026-12-06T15:34:42.799778+00:00",
       "status": "registration-incomplete-source-and-user-decisions-pending",
       "workInProgress": false,
-      "newNames": 1,
+      "newNames": 0,
       "supportedNames": 11787,
       "remainingTo11849": 62,
       "lastVerifiedRegistrationPhase": 2716,
@@ -955779,14 +955771,10 @@
       "scopeQuestion": "awaiting-user-answer",
       "narration": "音読カード2枚はユーザー明示指示で保留",
       "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json",
-      "latestIndependentSourceProgress": "tools/support-phase-2716.json",
+      "latestIndependentSourceProgress": "tools/target10000-artist-attribution-research-2717.json",
       "latestIndependentSourceValidation": [
-        "official-2716",
-        "focused-2716-all",
-        "related-2716",
-        "check-2716",
-        "audit-2716",
-        "invariants-2716-format-preserved"
+        "artist2717-source-audit",
+        "artist2717-name-audit"
       ]
     },
     "previousArtistCreditRepair2714": {
@@ -956132,7 +956120,8 @@
         "pages": false,
         "netlifyUpdated": false
       },
-      "localCommit": "1c9f02b081a52fa7687f0bd55b48dba0304d7a59"
+      "localCommit": "1c9f02b081a52fa7687f0bd55b48dba0304d7a59",
+      "followUp": "tools/target10000-artist-attribution-research-2717.json"
     },
     "latestPuzzlePrimaryResearch": {
       "checkedAt": "2026-12-06T14:37:09.551535+00:00",
@@ -956335,6 +956324,57 @@
         "netlifyUpdated": false
       },
       "localCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa"
+    },
+    "latestArtistAttributionResearch": {
+      "checkedAt": "2026-12-06T15:34:42.799778+00:00",
+      "status": "verified-primary-source-facts-not-card-registration",
+      "artifact": "tools/target10000-artist-attribution-research-2717.json",
+      "auditor": "tools/audit-artist-attribution2717.mjs",
+      "baseline": "aada5d03edde8a37720f3592cfd8605aa60195a4",
+      "sameArtComparisons": 78,
+      "newCreatureFaceAssignments": 67,
+      "sharedFaceAssignmentsRemaining": 140,
+      "creatureFaceAssignmentsRemaining": 31,
+      "sameArtCreditIdentityVariantsStillHeld": 5,
+      "differentArtStillHeld": 6,
+      "noStandaloneAuthorReferenceFaces": 20,
+      "supportedNames": 11787,
+      "remainingTo11849": 62,
+      "namesAdded": 0,
+      "applicationFilesUnchanged": 491,
+      "results": [
+        {
+          "name": "artist2717-source-audit",
+          "command": [
+            "node",
+            "tools/audit-artist-attribution2717.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.841,
+          "log": "tmp/duema-target-10000/artist2717-source-audit.log",
+          "logSha256": "bc2a52b47aa6216d52fa38763d072879ad32b8a12931fdda10639a828327cc89"
+        },
+        {
+          "name": "artist2717-name-audit",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.167,
+          "log": "tmp/duema-target-10000/artist2717-name-audit.log",
+          "logSha256": "ef79b9e27d8db5a41b0240941a0e50a06fe37b9ec27f0bcd2d63478dcb6c5042"
+        }
+      ],
+      "check": "Reuse check-2716 with application and server bytes unchanged. Source auditor validates exact primary HTML/image files and credit evidence, no new registration or runtime behavior enabled.",
+      "next": "For the31 unresolved creature faces, obtain a same-art standalone official credit or another direct official face credit. Keep unrelated shared spell credits unassigned. Other low-resolution/uncredited/fragments and exact missing detail evidence remain open. Pen is not registered until its entire eligible physical-face illustrator corpus is verified. Do not repeat the76 completed comparisons. Target remains11849; narration2 deferred and policy/compatibility questions pending.",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      }
     }
   },
   "registeredCardVerification": {
@@ -1008243,6 +1008283,14 @@
       },
       "checkPassed": true,
       "localCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa"
+    },
+    "latestArtistSourceResearch": {
+      "artifact": "tools/target10000-artist-attribution-research-2717.json",
+      "auditor": "tools/audit-artist-attribution2717.mjs",
+      "newCreatureFaceAssignments": 67,
+      "sourceResearchNotRegistration": true,
+      "penStillHeld": true,
+      "remainingCreatureFaceAssignments": 31
     }
   },
   "registrationStop": {
