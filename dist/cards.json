@@ -400682,18 +400682,134 @@
       "g2713Qr": true,
       "supportBatch": "phase-2713",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp19-s02",
+      "name": "Code:1500 <アダム.Star>",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 8000,
+      "race": "トリックス/マジック・コマンド/レクスターズ",
+      "text": "スター進化：レクスターズまたは水のクリーチャー１体の上に置く。\n侵略：水のコスト４以上のレクスターズ（自分の水のコスト４以上のレクスターズが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー\nこのクリーチャーが出た時、カードを１枚引く。その後、相手のクリーチャーを１体選び、持ち主の手札に戻す。次の自分のターンのはじめまで、こうして相手の手札に戻したカードと同じ名前のクリーチャーを、相手は出せない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp19-s02",
+      "limit": 4,
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "水"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "invasion": {
+        "colors": [
+          "水"
+        ],
+        "origins": [
+          "hand"
+        ],
+        "categories": [
+          "レクスターズ"
+        ],
+        "min": 4
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 1
+        },
+        {
+          "op": "Target",
+          "to": "hand",
+          "toOwnerHand": true,
+          "g2714AdamStar": true
+        }
+      ],
+      "supportBatch": "phase-2714",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmrp19-s03",
+      "name": "無龍 <デッゾ.Star>",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 8000,
+      "race": "マスター・ドラゴンZ/ソニック・コマンド/レクスターズ",
+      "text": "{GS} G・ストライク\nスター進化：レクスターズまたは闇のクリーチャー１体の上に置く。\n侵略：闇のコスト４以上のレクスターズ（自分の闇のコスト４以上のレクスターズが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー\nこのクリーチャーが出た時、コストが異なるクリーチャーを好きな数、自分の墓地から手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp19-s03",
+      "limit": 4,
+      "gStrike": true,
+      "evolution": {
+        "any": [
+          {
+            "race": "レクスターズ"
+          },
+          {
+            "civilization": "闇"
+          }
+        ]
+      },
+      "starEvolution": true,
+      "invasion": {
+        "colors": [
+          "闇"
+        ],
+        "origins": [
+          "hand"
+        ],
+        "categories": [
+          "レクスターズ"
+        ],
+        "min": 4
+      },
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": "all",
+          "to": "hand",
+          "optional": true,
+          "filter": {
+            "creature": true
+          },
+          "g994DistinctCreatureCosts": true
+        }
+      ],
+      "supportBatch": "phase-2714",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2713,
-    "checkedAt": "2026-12-06T10:43:52.201Z",
-    "baseCount": 11782,
-    "newEffectCards": 1,
+    "phase": 2714,
+    "checkedAt": "2026-12-06T13:16:34.300Z",
+    "baseCount": 11783,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11783,
+    "totalCount": 11785,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37817/"
+      "https://dm.takaratomy.co.jp/rule/qa/40229/",
+      "https://dm.takaratomy.co.jp/rule/qa/40231/",
+      "https://dm.takaratomy.co.jp/rule/qa/40232/",
+      "https://dm.takaratomy.co.jp/rule/rulechange/31661/",
+      "https://dm.takaratomy.co.jp/rule/qa/40229/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -444448,6 +444564,21 @@
           "https://dm.takaratomy.co.jp/rule/qa/40367/",
           "https://dm.takaratomy.co.jp/rule/qa/40369/",
           "https://dm.takaratomy.co.jp/rule/qa/33077/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2713,
+        "checkedAt": "2026-12-06T10:43:52.201Z",
+        "baseCount": 11782,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11783,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37817/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"

@@ -12526,6 +12526,11 @@ export function createSixPhotoRules(api){
    costs.map(n=>opt('コスト '+n,n,n==='∞'?1000:n)));
   break;
  }
+ case'g34_AdamStarReturned2714':{
+  const names=t.g2714HandNames||[];
+  if(names.length)(s.extLimits??=[]).push({kind:'g2714NamedEntryLock',player:1-t.p,names,expires:'start',who:t.p});
+  break;
+ }
  case'g34_ShuffReturned2025':{
   const r=t.g2025HandArrival;
   if(!r||s.players.some(own=>own.battle.some(x=>api.allLayers(x).some(z=>t.refs.includes(key(z))))))break;
@@ -15807,6 +15812,13 @@ export function createSixPhotoRules(api){
    const follow=t.g2056ManaFollow;start(s,t,[{op:'Select',origin:'mana',n:1,deploy:true,optional:follow?!!follow.optional:true,filter:{...(follow?.seed?{seed:true}:{creature:true}),...(!follow?.allowEvolution?{nonEvolution:true}:{}),...(follow?.filter||{}),[follow?.g2169Inclusive?'max':'belowCost']:limit===Infinity?'∞':limit}}]);break;
   }
   if(t.g2386Meteor){const y=v&&s.players[v.p].battle.find(x=>x.uid===v.uid);if(!y)break;const max=cost(effective(y,s));put(s,{...t,op:'g34_ExtraElement1990',max,filter:{creature:true,color:'水'},optional:true});move(s,[{player:v.p,uid:y.uid,to:'hand',toOwnerHand:true,destroy:false,controller:t.p}]);break;}
+  if(t.g2714AdamStar){
+   const y=v&&s.players[v.p].battle.find(x=>x.uid===v.uid);if(!y)break;
+   const refs=api.allLayers(y).map(x=>({p:x.cardOwner??v.p,uid:x.uid,serial:(x.zoneSerial||0)+1}));
+   put(s,{...t,op:'g34_AdamStarReturned2714',refs});
+   move(s,[{player:v.p,uid:y.uid,to:'hand',toOwnerHand:true,destroy:false,controller:t.controller??t.p}]);
+   break;
+  }
   if(t.g2567Adam){
    const y=v&&s.players[v.p].battle.find(x=>x.uid===v.uid);if(!y)break;
    const refs=[y,...(y.godLinks||[])].map(x=>({p:x.cardOwner??v.p,uid:x.uid,serial:(x.zoneSerial||0)+1}));
@@ -17019,7 +17031,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  bottomArrived2051(s,p,cards){for(const x of cards){const r=bottomPending2051.get(x);bottomPending2051.delete(x);if(r&&r.serial===(x.zoneSerial||0)&&s.players[p].deck.includes(x))for(const source of r.watchers[p])queue(s,p,source,[{op:'Draw',n:1}]);}},
  rainbowShield2045(s,p,x){return !!x?.faceUp&&s.active!==p&&creatures(s,p).some(y=>!y.sealed&&!y.faceDown&&!s.g20LeavingUids?.includes(y.uid)&&effective(y,s).g2045Dog)&&creatures(s,p).some(y=>!y.sealed&&!y.faceDown&&colors(effective(y,s,true)).length>1);},
  battleNames1664:battleNames676,
- namedEntryLocked1643:(s,p,c)=>aqcLock2214(s,p,c)||namedLock1643(s,p,[exactName(creatureFaceName(c))])||(s.extLimits||[]).some(l=>l.kind==='g2025NamedEntryLock'&&l.player===p&&l.names.includes(exactName(creatureFaceName(c)))),
+ namedEntryLocked1643:(s,p,c)=>aqcLock2214(s,p,c)||(s.extLimits||[]).some(l=>l.kind==='g2714NamedEntryLock'&&l.player===p&&[creatureFaceName(c),...(c.additionalNames||[])].map(exactName).some(n=>l.names.includes(n)))||namedLock1643(s,p,[exactName(creatureFaceName(c))])||(s.extLimits||[]).some(l=>l.kind==='g2025NamedEntryLock'&&l.player===p&&l.names.includes(exactName(creatureFaceName(c)))),
  giantForcedBlock1825(s,p,a){return !!a&&!a.sealed&&creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&card(x).g1825MustBlockRace&&!api.ignored(s,x)&&race(effective(a,s,true),card(x).g1825MustBlockRace));},
  namedCombatLocked1643:(s,p,x,kind)=>!(kind==='attack'&&api.ignoresOpponentAttack2701?.(s,p,x))&&(creatures(s,1-p).some(y=>!y.sealed&&!y.faceDown&&y.tapped&&card(y).g1822TappedCombatLock&&!api.ignored(s,y))||!!card(x).psychic&&creatures(s,1-p).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g1734PsychicCombatLock))||namedLock1643(s,p,battleNames676(s,x),kind==='attack'?x:null),
  freshNonDragon2354(s,p,x,c){if((x.originalEntryTurn??x.entered)!==s.turn||race(c,'ドラゴン'))return false;return s.players.some((own,owner)=>s.players[owner].battle.some(y=>!y.sealed&&!y.faceDown&&(effective(y,s).g2354StudentSympathy||owner!==p&&effective(y,s).g2355OpponentFreshNonDragon))&&(owner===p||!api.ignoresOpponentAttack2701?.(s,p,x)&&!creatures(s,p).some(y=>effective(y,s).ignoreAttackLocks)));},
@@ -17134,6 +17146,12 @@ const grave=s.players[p].grave.flatMap(x=>{
  // Observe actual returns, including spells and grouped recovery, at the move itself.
  // Hand arrivals watch the destination and the visit serial, independently of S-trigger.
  handArrived2025(s,p,cards){
+  // Rulechange31661 and QA40229/40231: record actual returned cards, never an attempted bounce.
+  for(const t of s.extTasks||[])if(t.op==='g34_AdamStarReturned2714'&&p===1-t.p)for(const y of cards){
+   if(!t.refs.some(r=>r.p===p&&r.uid===y.uid&&r.serial===(y.zoneSerial||0)))continue;
+   const c=api.zoneCard(s,p,y,'hand'),names=faces(c).flatMap(f=>[creatureFaceName(f),...(f.additionalNames||[])]).map(exactName);
+   t.g2714HandNames=[...new Set([...(t.g2714HandNames||[]),...names])];
+  }
   // Rulechange31661: only an actual return supplies Adam's card-cost reference.
   // Capture before Psychic/GR rules move the card again; exclude evolution bases.
   for(const t of s.extTasks||[])if(t.op==='g34_AdamReturn2567')for(const y of cards){

@@ -1,0 +1,533 @@
+{
+  "phase": 2714,
+  "baseline": "e5e8172fb757cc61d2c14692a3dac89fa71647b0",
+  "checkedAt": "2026-12-06T13:16:34.300Z",
+  "baseCount": 11783,
+  "target": 11849,
+  "description": "Separate and fully support the two Star evolutions incorrectly collapsed into ordinary Code:1500 and 無龍, retaining both ordinary IDs and stored formats.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/40229/",
+    "https://dm.takaratomy.co.jp/rule/qa/40231/",
+    "https://dm.takaratomy.co.jp/rule/qa/40232/",
+    "https://dm.takaratomy.co.jp/rule/rulechange/31661/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp19-s02",
+      "name": "Code:1500 <アダム.Star>",
+      "canonicalId": "dmrp19-s02",
+      "printId": "dmrp19-s02",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp19-s02",
+      "faces": [
+        {
+          "name": "Code:1500 <アダム.Star>",
+          "typeText": "スター進化クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "スター進化：レクスターズまたは水のクリーチャー１体の上に置く。\n侵略：水のコスト４以上のレクスターズ（自分の水のコスト４以上のレクスターズが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー\nこのクリーチャーが出た時、カードを１枚引く。その後、相手のクリーチャーを１体選び、持ち主の手札に戻す。次の自分のターンのはじめまで、こうして相手の手札に戻したカードと同じ名前のクリーチャーを、相手は出せない。",
+          "race": "トリックス/マジック・コマンド/レクスターズ",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "any": [
+            {
+              "race": "レクスターズ"
+            },
+            {
+              "civilization": "水"
+            }
+          ]
+        },
+        "starEvolution": true,
+        "invasion": {
+          "colors": [
+            "水"
+          ],
+          "origins": [
+            "hand"
+          ],
+          "categories": [
+            "レクスターズ"
+          ],
+          "min": 4
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Draw",
+            "n": 1
+          },
+          {
+            "op": "Target",
+            "to": "hand",
+            "toOwnerHand": true,
+            "g2714AdamStar": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp19-s02.jpg",
+      "imageSha256": "c02497966b49c6b18db2d0eee0771a3c586c5459c8cbd5accc5557d34f78edbf",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp19-s02-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "c19a354183d0e337c6c77a094f497560ff0ec75f824ebc3d3da44083471a4219",
+        "allSearchIds": [
+          "dmrp19-003",
+          "dmrp19-s02",
+          "dmrp19-a05",
+          "dmrp19-b05"
+        ],
+        "allExactPrints": [
+          "dmrp19-s02",
+          "dmrp19-a05",
+          "dmrp19-b05"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp19-003",
+            "name": "Code:1500"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-06T13:16:34.300Z",
+        "sha256": "638e826005ead8704a4aea5f0ef28b0cc976dfd5f212585604c30a20530024db",
+        "facesMatched": true,
+        "imageSha256": "c02497966b49c6b18db2d0eee0771a3c586c5459c8cbd5accc5557d34f78edbf"
+      }
+    },
+    {
+      "id": "dmrp19-s03",
+      "name": "無龍 <デッゾ.Star>",
+      "canonicalId": "dmrp19-s03",
+      "printId": "dmrp19-s03",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp19-s03",
+      "faces": [
+        {
+          "name": "無龍 <デッゾ.Star>",
+          "typeText": "スター進化クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "{GS} G・ストライク\nスター進化：レクスターズまたは闇のクリーチャー１体の上に置く。\n侵略：闇のコスト４以上のレクスターズ（自分の闇のコスト４以上のレクスターズが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー\nこのクリーチャーが出た時、コストが異なるクリーチャーを好きな数、自分の墓地から手札に戻す。",
+          "race": "マスター・ドラゴンZ/ソニック・コマンド/レクスターズ",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "gStrike": true,
+        "evolution": {
+          "any": [
+            {
+              "race": "レクスターズ"
+            },
+            {
+              "civilization": "闇"
+            }
+          ]
+        },
+        "starEvolution": true,
+        "invasion": {
+          "colors": [
+            "闇"
+          ],
+          "origins": [
+            "hand"
+          ],
+          "categories": [
+            "レクスターズ"
+          ],
+          "min": 4
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "grave",
+            "n": "all",
+            "to": "hand",
+            "optional": true,
+            "filter": {
+              "creature": true
+            },
+            "g994DistinctCreatureCosts": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp19-s03.jpg",
+      "imageSha256": "037cce0b3da9c1979e072160d6556943fbba5ee4c2de7c98fed4d8edc21be124",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp19-s03-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "1afd3ec431b43be8b2289a1f700844dda1a60ac2eb0eb27e103fe7f900528a86",
+        "allSearchIds": [
+          "dmrp19-004",
+          "dmrp19-s03"
+        ],
+        "allExactPrints": [
+          "dmrp19-s03"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp19-004",
+            "name": "無龍"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-06T13:16:34.300Z",
+        "sha256": "b0d638dc640b81e32b64f34b560b65b0fbad02e62978d00ed0eb3772d2385ba2",
+        "facesMatched": true,
+        "imageSha256": "037cce0b3da9c1979e072160d6556943fbba5ee4c2de7c98fed4d8edc21be124"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dmrp19-a05",
+      "name": "Code:1500 <アダム.Star>",
+      "canonicalId": "dmrp19-s02",
+      "printId": "dmrp19-a05",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp19-a05",
+      "faces": [
+        {
+          "name": "Code:1500 <アダム.Star>",
+          "typeText": "スター進化クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "スター進化：レクスターズまたは水のクリーチャー１体の上に置く。\n侵略：水のコスト４以上のレクスターズ（自分の水のコスト４以上のレクスターズが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー\nこのクリーチャーが出た時、カードを１枚引く。その後、相手のクリーチャーを１体選び、持ち主の手札に戻す。次の自分のターンのはじめまで、こうして相手の手札に戻したカードと同じ名前のクリーチャーを、相手は出せない。",
+          "race": "トリックス/マジック・コマンド/レクスターズ",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "any": [
+            {
+              "race": "レクスターズ"
+            },
+            {
+              "civilization": "水"
+            }
+          ]
+        },
+        "starEvolution": true,
+        "invasion": {
+          "colors": [
+            "水"
+          ],
+          "origins": [
+            "hand"
+          ],
+          "categories": [
+            "レクスターズ"
+          ],
+          "min": 4
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Draw",
+            "n": 1
+          },
+          {
+            "op": "Target",
+            "to": "hand",
+            "toOwnerHand": true,
+            "g2714AdamStar": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp19-a05.jpg",
+      "imageSha256": "390924378460267dba69685f6d67a24448b89b29c08afe1b9dbea01eeabb8722",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp19-a05-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "c19a354183d0e337c6c77a094f497560ff0ec75f824ebc3d3da44083471a4219",
+        "allSearchIds": [
+          "dmrp19-003",
+          "dmrp19-s02",
+          "dmrp19-a05",
+          "dmrp19-b05"
+        ],
+        "allExactPrints": [
+          "dmrp19-s02",
+          "dmrp19-a05",
+          "dmrp19-b05"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp19-003",
+            "name": "Code:1500"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-06T13:16:34.300Z",
+        "sha256": "6e80559c1060a3eee890bcc10b68ba9318b00bcd6923b3f1e6897ba937d7cb1d",
+        "facesMatched": true,
+        "imageSha256": "390924378460267dba69685f6d67a24448b89b29c08afe1b9dbea01eeabb8722"
+      }
+    },
+    {
+      "id": "dmrp19-b05",
+      "name": "Code:1500 <アダム.Star>",
+      "canonicalId": "dmrp19-s02",
+      "printId": "dmrp19-b05",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp19-b05",
+      "faces": [
+        {
+          "name": "Code:1500 <アダム.Star>",
+          "typeText": "スター進化クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "スター進化：レクスターズまたは水のクリーチャー１体の上に置く。\n侵略：水のコスト４以上のレクスターズ（自分の水のコスト４以上のレクスターズが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー\nこのクリーチャーが出た時、カードを１枚引く。その後、相手のクリーチャーを１体選び、持ち主の手札に戻す。次の自分のターンのはじめまで、こうして相手の手札に戻したカードと同じ名前のクリーチャーを、相手は出せない。",
+          "race": "トリックス/マジック・コマンド/レクスターズ",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "any": [
+            {
+              "race": "レクスターズ"
+            },
+            {
+              "civilization": "水"
+            }
+          ]
+        },
+        "starEvolution": true,
+        "invasion": {
+          "colors": [
+            "水"
+          ],
+          "origins": [
+            "hand"
+          ],
+          "categories": [
+            "レクスターズ"
+          ],
+          "min": 4
+        },
+        "breaker": 2,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Draw",
+            "n": 1
+          },
+          {
+            "op": "Target",
+            "to": "hand",
+            "toOwnerHand": true,
+            "g2714AdamStar": true
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp19-b05.jpg",
+      "imageSha256": "f1ca185c5c10b2c5bea76bb856eaf5a66920553863b40369aecf4b8e81c271e4",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp19-b05-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "c19a354183d0e337c6c77a094f497560ff0ec75f824ebc3d3da44083471a4219",
+        "allSearchIds": [
+          "dmrp19-003",
+          "dmrp19-s02",
+          "dmrp19-a05",
+          "dmrp19-b05"
+        ],
+        "allExactPrints": [
+          "dmrp19-s02",
+          "dmrp19-a05",
+          "dmrp19-b05"
+        ],
+        "excluded": [
+          {
+            "id": "dmrp19-003",
+            "name": "Code:1500"
+          }
+        ],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-06T13:16:34.300Z",
+        "sha256": "9b0726ed8e7e008772865756f6bd44a405953dbd2fdb063fe1d3f2de604ee731",
+        "facesMatched": true,
+        "imageSha256": "f1ca185c5c10b2c5bea76bb856eaf5a66920553863b40369aecf4b8e81c271e4"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40229/",
+      "sha256": "4e34e29d414dfe2d7ab54706e6ca6dfa6d1821b5ad3495d2f9bc8f74fe6c65ab",
+      "checkedAt": "2026-12-06T13:16:34.300Z",
+      "reproduced": true,
+      "tests": "tests/standard2714-effects.test.mjs: actual native Star replacement, actual Dragheart replacement, exact names, no-hand-return and authoritative account continuation",
+      "ruling": "よくある質問 Q《Code:1500 <アダム.Star>》の「出た時」の能力で、相手の《無龍 <デッゾ.Star>》を手札に戻す際、かわりに「スター進化」の効果で一番上のカードだけ手札に戻りました。相手は同じ名前の《無龍 <デッゾ.Star>》を出せますか？ Aいいえ、出せません。「スター進化」の置換効果を適用した場合でも、戻そうとしたクリーチャーと同じ名前を持つクリーチャーは出すことができません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40231/",
+      "sha256": "a2be7255e91915339b8b320b83e0fe6fa407dbca7034dfcbf561deebb6f50c2b",
+      "checkedAt": "2026-12-06T13:16:34.300Z",
+      "reproduced": true,
+      "tests": "tests/standard2714-effects.test.mjs: actual native Star replacement, actual Dragheart replacement, exact names, no-hand-return and authoritative account continuation",
+      "ruling": "よくある質問 Q《Code:1500 <アダム.Star>》の「出た時」の能力で、相手の《最終龍覇 グレンモルト》を手札に戻す際、かわりにドラグハートを超次元ゾーンに置きました。結果的に手札に戻っていませんが、効果が継続している間、相手は《最終龍覇 グレンモルト》を出せますか？ Aはい、出せます。結果的に《最終龍覇 グレンモルト》は手札に戻らなかったので、それを「手札に戻したカード」として参照することはできません。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/40232/",
+      "sha256": "d04fbbe87e4c227428841bc997706628fbee19b26b3eb3565743d1ac532279bf",
+      "checkedAt": "2026-12-06T13:16:34.300Z",
+      "reproduced": true,
+      "tests": "tests/standard2714-effects.test.mjs: actual native Star replacement, actual Dragheart replacement, exact names, no-hand-return and authoritative account continuation",
+      "ruling": "よくある質問 Q《Code:1500 <アダム.Star>》の「出た時」の能力で、相手の《龍覇 グレンモルト》を手札に戻しました。効果が継続している間、相手は《二刀龍覇 グレンモルト 「王」》を出せますか？ Aはい、出せます。「同じ名前のクリーチャー」とある場合、それは名前が完全に一致しているクリーチャーを指します。 《二刀龍覇 グレンモルト 「王」》は名前に《龍覇 グレンモルト》を含んでいますが、完全に一致してはいないため、バトルゾーンに出せます。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/rulechange/31661/",
+      "sha256": "4119694839ccb44dd9af475860afd2b20c620e25766ffb3c54111ce324b1ec26",
+      "checkedAt": "2026-12-06T13:16:34.300Z",
+      "reproduced": true,
+      "tests": "tests/standard2714-effects.test.mjs: actual native Star replacement, actual Dragheart replacement, exact names, no-hand-return and authoritative account continuation",
+      "ruling": "2022年9月14日の変更。Code:1500 <アダム.Star> の名前制限は、実際に相手の手札へ戻ったカードを参照する。グレンモルトがウエポンを超次元へ置く置換で場に残った場合、その名前を禁止しない。単に移動を試みたカード名を記録する実装は使わない。"
+    }
+  ],
+  "held": [
+    {
+      "ids": [
+        "dmx22b-033",
+        "dmex08-205"
+      ],
+      "reason": "音読カードは保留する（ユーザー明示指示）"
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm22rp2-007",
+      "dm12-005",
+      "dmex08-005"
+    ],
+    "rulingScope": "All4 physical prints, full stats/images/restrictions, native paid and invading Star evolution, GStrike, distinct creature-cost grave recovery, actual-hand-arrival exact-name entry lock and QA40229/40231/40232 plus rulechange31661. Correct only the two proven false original-print aliases; no ordinary definition or stored schema changes. Narration cards explicitly deferred by user.",
+    "focusedRun": "focused-2714-final",
+    "relatedRun": "related-2714",
+    "checkRun": "check-2714",
+    "invariantsRun": "invariants-2714",
+    "additionalRuns": [
+      "printings-2714"
+    ],
+    "resolvedAttempts": "Initial fixture errors only: ordinary Muryu costs6, a single mandatory Star peel may auto-resolve, cost3 test card corrected to dm01-050, Genmu corrected to the existing GEN fixture dmrp15-km1. The affected tests and final all63 focused cases passed; no runtime failure was left unresolved."
+  },
+  "catalogueAdditions": [
+    {
+      "id": "dmrp19-s02",
+      "name": "Code:1500 <アダム.Star>",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp19-s02",
+      "faces": [
+        {
+          "name": "Code:1500 <アダム.Star>",
+          "typeText": "スター進化クリーチャー",
+          "civilizationText": "水",
+          "civilizations": [
+            "水"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "スター進化：レクスターズまたは水のクリーチャー１体の上に置く。\n侵略：水のコスト４以上のレクスターズ（自分の水のコスト４以上のレクスターズが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー\nこのクリーチャーが出た時、カードを１枚引く。その後、相手のクリーチャーを１体選び、持ち主の手札に戻す。次の自分のターンのはじめまで、こうして相手の手札に戻したカードと同じ名前のクリーチャーを、相手は出せない。",
+          "race": "トリックス/マジック・コマンド/レクスターズ",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ]
+    },
+    {
+      "id": "dmrp19-s03",
+      "name": "無龍 <デッゾ.Star>",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp19-s03",
+      "faces": [
+        {
+          "name": "無龍 <デッゾ.Star>",
+          "typeText": "スター進化クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "{GS} G・ストライク\nスター進化：レクスターズまたは闇のクリーチャー１体の上に置く。\n侵略：闇のコスト４以上のレクスターズ（自分の闇のコスト４以上のレクスターズが攻撃する時、自分の手札にあるこのクリーチャーをその上に重ねてもよい）\nW・ブレイカー\nこのクリーチャーが出た時、コストが異なるクリーチャーを好きな数、自分の墓地から手札に戻す。",
+          "race": "マスター・ドラゴンZ/ソニック・コマンド/レクスターズ",
+          "powerText": "8000",
+          "missingFields": []
+        }
+      ]
+    }
+  ],
+  "catalogueAliasCorrections": [
+    {
+      "id": "dmrp19-s02",
+      "previousCanonicalId": "dmrp19-003",
+      "newCanonicalId": "dmrp19-s02",
+      "reason": "Primary full images and stats prove the Star evolution is a distinct card from its ordinary namesake; the legacy suffix-stripping merge was erroneous. Preserve ordinary definition, raw physical IDs, stored canonical decks and serialized format.",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp19-s02",
+      "imageSha256": "c02497966b49c6b18db2d0eee0771a3c586c5459c8cbd5accc5557d34f78edbf"
+    },
+    {
+      "id": "dmrp19-s03",
+      "previousCanonicalId": "dmrp19-004",
+      "newCanonicalId": "dmrp19-s03",
+      "reason": "Primary full images and stats prove the Star evolution is a distinct card from its ordinary namesake; the legacy suffix-stripping merge was erroneous. Preserve ordinary definition, raw physical IDs, stored canonical decks and serialized format.",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp19-s03",
+      "imageSha256": "037cce0b3da9c1979e072160d6556943fbba5ee4c2de7c98fed4d8edc21be124"
+    }
+  ],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-06T13:16:34.300Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmrp19-s02": 4,
+      "dmrp19-s03": 4,
+      "dmrp19-a05": 4,
+      "dmrp19-b05": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}
