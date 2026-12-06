@@ -12771,7 +12771,7 @@ export function createSixPhotoRules(api){
    if(batch){batch.push(y);continue;}
    api.addZone(s,t.p,dest,y);
    if(t.g2130ReturnSame&&dest==='mana'&&!api.deckWasShuffled1365(s,y)&&s.players[t.p].mana.some(x=>x.uid===y.uid))returnSame2130++;
-   if(dest==='mana'&&t.g603Draw&&matches(s,t.p,y,t.g603Draw.filter))start(s,t,[{op:'Draw',n:1,optional:!!t.g603Draw.optional}]);
+   if(dest==='mana'&&s.players[t.p].mana.some(x=>x.uid===y.uid)&&t.g603Draw&&matches(s,t.p,y,t.g603Draw.filter))start(s,t,[{op:'Draw',n:1,optional:!!t.g603Draw.optional}]);
    if(t.g1673DreamStop&&dest==='mana'&&!api.deckWasShuffled1365(s,y)&&
       s.players[t.p].mana.some(x=>x.uid===y.uid)&&race(api.zoneCard(s,t.p,y,'mana'),'ドリームメイト')){
     s.attack=null;api.log(s,t.p,'stopAttack',card(t.source).name+'で攻撃を中止',{cardId:t.source});
@@ -12779,7 +12779,7 @@ export function createSixPhotoRules(api){
   }
   if(batch?.length)api.addZone(s,t.p,destTogether,...batch);
   if(t.g871Civilizations&&destTogether==='mana'&&batch.length){
-   const placed=batch.map(y=>api.manaColors(api.zoneCard(s,t.p,y,'mana'),s,t.p));
+   const placed=batch.filter(y=>s.players[t.p].mana.some(x=>x.uid===y.uid)).map(y=>api.manaColors(api.zoneCard(s,t.p,y,'mana'),s,t.p));
    const light=placed.filter(cs=>cs.includes('光')).length;
    const fire=placed.filter(cs=>cs.includes('火')).length;
    const defs=light?[{op:'Select',owner:'opponent',origin:'battle',n:light,filter:{creature:true},

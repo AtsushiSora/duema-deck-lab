@@ -1,0 +1,249 @@
+{
+  "phase": 2710,
+  "checkedAt": "2026-12-06T08:34:44.872Z",
+  "baseline": "33337859eaed8b225f0321ebf4300ee4f749d02e",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add494",
+  "target": 11849,
+  "before": 11779,
+  "currentNames": 11780,
+  "remainingNames": 69,
+  "added": [
+    {
+      "id": "dm22rp1-024",
+      "name": "２番ウッドのタイガーくん"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2710,
+    "baseline": "33337859eaed8b225f0321ebf4300ee4f749d02e",
+    "originalDefinitionsUnchanged": 11779,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11780,
+    "uniqueIds": 11780,
+    "added": 1,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11861,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "verifiedMalformedNameAliasesCorrected": 0,
+    "verifiedPrintNameAliasesCorrected": 0,
+    "canonicalNameCountDelta": 0,
+    "existingImageUrlsUnchanged": 11779,
+    "existingImageReferenceRowsUnchanged": 16017,
+    "officialPrintsReviewed": 1,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2710": {
+      "name": "official-2710",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2710.json",
+        "--resume"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.549,
+      "log": "tmp/duema-target-10000/official-2710.log",
+      "passed": 0,
+      "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+    },
+    "focused-2710-complete": {
+      "name": "focused-2710-complete",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2710-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 12.216,
+      "log": "tmp/duema-target-10000/focused-2710-complete.log",
+      "passed": 128,
+      "logSha256": "0319795b878893b2077a417983f37f4502c4b479803c3b7303a5f1f90a10dc73"
+    },
+    "related-2710-native": {
+      "name": "related-2710-native",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/kenji-interactions.test.mjs",
+        "tests/utility-nature-effects.test.mjs",
+        "tests/mana-payment.test.mjs",
+        "tests/standard2606-effects.test.mjs",
+        "tests/standard2709-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 21.862,
+      "log": "tmp/duema-target-10000/related-2710-native.log",
+      "passed": 200,
+      "logSha256": "e76bba444304cbb326eb200e15888080a28611aea260601e614d981d04ede777"
+    },
+    "check-2710": {
+      "name": "check-2710",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.749,
+      "log": "tmp/duema-target-10000/check-2710.log",
+      "passed": 0,
+      "logSha256": "20568b56b1ce337a7d2caa1b6aefe61ffae0a072636a06df78e9600f5c469c8c"
+    },
+    "audit-2710": {
+      "name": "audit-2710",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.105,
+      "log": "tmp/duema-target-10000/audit-2710.log",
+      "passed": 0,
+      "logSha256": "2f802df4f0e2cb7f1c9019532e8b87f906a79e2975df8bccf236755d760cad5c"
+    },
+    "invariants-2710": {
+      "name": "invariants-2710",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2710"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.665,
+      "log": "tmp/duema-target-10000/invariants-2710.log",
+      "passed": 0,
+      "logSha256": "c4853a59ecc20e0b06aabcd41185e5a67f80daefb7c4cc48541c27908eda208f"
+    },
+    "related-2710-payment-rules": {
+      "name": "related-2710-payment-rules",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(GOLF|QA34346)",
+        "tests/standard2066-effects.test.mjs",
+        "tests/standard1329-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.227,
+      "log": "tmp/duema-target-10000/related-2710-payment-rules.log",
+      "passed": 27,
+      "logSha256": "f616fe7085e070451d49bd9371f78543c864aa0fc37a147eb6163d242b4f7c07"
+    },
+    "related-2710-seals-crystal": {
+      "name": "related-2710-seals-crystal",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(LOTUS|HYPER|Paid2|Sealed field|Distinct fields|Four actual|Wrong color|Literal QA43791|Actual opposing Barom|Last seal moved|Ignored field|Field bounce|Grave exit lock|Foreign owned field|Actual hand-only Kira|Actual AllDelete|Creature-only entry|Encrypted account final|Actual Diamond|Crystal|a printed five-color|deck-to-mana replacement|front paid4|front is colorless|back re-sealing|fresh front unseal|front entry seal)",
+        "tests/standard2034-effects.test.mjs",
+        "tests/standard2541-effects.test.mjs",
+        "tests/standard2541-edges.test.mjs",
+        "tests/standard288-effects.test.mjs",
+        "tests/standard2689-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 16.68,
+      "log": "tmp/duema-target-10000/related-2710-seals-crystal.log",
+      "passed": 119,
+      "logSha256": "4c5e2aea0ab05af42b66ee4aff0a2713cfd18ea6c7b4d4ad7f916a9c4aca3b9c"
+    }
+  },
+  "totalTestsPassed": 474,
+  "manifest": "tools/support-phase-2710.json",
+  "supported": 11780,
+  "pending": 70,
+  "engineVersion": "0.605.20",
+  "held": [],
+  "nextCandidates": [
+    "dm24rp4-026",
+    "dm25-001",
+    "dmex08-005"
+  ],
+  "verificationScope": "Official single print and complete artwork, QA42145 and CR609.3/609.4/609.8/609.9; original-zone-sensitive self replacement before mana arrival, same-battlefield visit retains state without entry events, AP/NAP priority and no replacement chaining; entry prohibitions leave the original mana move intact; evolution-base/ignored/sealed boundaries, Fushigibirth cost continuation and encrypted accounts. No saved ID/schema changes. Seal-to-mana intrinsic replacement reveals the creature without changing battlefield visit or producing CIP; no-seals-remain conditions apply, seal-left-field conditions do not. Explicitly face-down crystal mana remains hidden; CR405.4 and the explicit face-down placement instruction prevent reading its front. Supplementary primary-source reasoning is recorded in tools/target10000-tiger-boundaries-2710.json.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2710-initial",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2710-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 4.033,
+      "log": "tmp/duema-target-10000/focused-2710-initial.log",
+      "reason": "Early fixture mistakes were corrected. Two actual draft regressions (Ningyo battle-to-grave LKI and hidden-Tiger public score changes) were reproduced and fixed; full focused suite passes. Seal-to-mana draft was corrected against QA32478/40407/42145 and CR400.2f/701.23a; added crystal-mana and real native seal-condition coverage."
+    },
+    {
+      "name": "focused-2710-all",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2710-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 7.422,
+      "log": "tmp/duema-target-10000/focused-2710-all.log",
+      "reason": "Early fixture mistakes were corrected. Two actual draft regressions (Ningyo battle-to-grave LKI and hidden-Tiger public score changes) were reproduced and fixed; full focused suite passes. Seal-to-mana draft was corrected against QA32478/40407/42145 and CR400.2f/701.23a; added crystal-mana and real native seal-condition coverage."
+    },
+    {
+      "name": "focused-2710-boundary-repro",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^phase2710 (inert Tiger must|public sacrifice)",
+        "tests/standard2710-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.269,
+      "log": "tmp/duema-target-10000/focused-2710-boundary-repro.log",
+      "reason": "Early fixture mistakes were corrected. Two actual draft regressions (Ningyo battle-to-grave LKI and hidden-Tiger public score changes) were reproduced and fixed; full focused suite passes. Seal-to-mana draft was corrected against QA32478/40407/42145 and CR400.2f/701.23a; added crystal-mana and real native seal-condition coverage."
+    },
+    {
+      "name": "focused-2710-boundary-fixed",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^phase2710 (inert Tiger must|public sacrifice)",
+        "tests/standard2710-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.34,
+      "log": "tmp/duema-target-10000/focused-2710-boundary-fixed.log",
+      "reason": "Early fixture mistakes were corrected. Two actual draft regressions (Ningyo battle-to-grave LKI and hidden-Tiger public score changes) were reproduced and fixed; full focused suite passes. Seal-to-mana draft was corrected against QA32478/40407/42145 and CR400.2f/701.23a; added crystal-mana and real native seal-condition coverage."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+}

@@ -8,7 +8,7 @@ export function createUtilityNatureSupport(api){
  function starValue(s,p,x){
   if(!api.canMoveZone(s,p,'mana'))return 0;
   const own=s.players[p],stays=!api.canLeave(s,p,x)||x.exLifeShieldUid||x.exLifeShieldUids?.length;
-  const mana=stays||api.manaRedirect(s,p)?own.mana:[...own.mana,...api.allLayers(x)],battle=stays?own.battle:own.battle.filter(y=>y.uid!==x.uid);
+  const mana=stays||api.manaRedirect(s,p,true)?own.mana:[...own.mana,...api.allLayers(x)],battle=stays?own.battle:own.battle.filter(y=>y.uid!==x.uid);
   const view={...s,players:s.players.map((y,q)=>q===p?{...y,mana,battle}:y)};
   return Math.max(0,...mana.filter(y=>!y.faceDown&&card(y).type==='creature'&&api.isEvolution(y)&&cost(card(y))<=mana.length&&canPut(view,p,y)).map(y=>20+Math.min(cost(card(y)),30)));
  }
