@@ -12493,6 +12493,7 @@ export function createSixPhotoRules(api){
   const ids=look(s,{...t,n:own.deck.length});if(ids.length)choice(s,{...t,...deckPeek841(own,ids),ids},'山札からマナに置くカードを1枚まで選ぶ',[...own.deck.filter(x=>ids.includes(x.uid)).map(x=>opt(card(x).name,x.uid,cost(card(x)),x.cardId)),skip()]);else start(s,t,[{op:'Shuffle405'}]);break;
  }
  case'g34_MotherBudget2050':start(s,t,[{op:'Select',origin:'mana',n:1,deploy:true,filter:{creature:true,color:t.color,max:own.mana.length}}]);break;
+ case'g34_PremiumName2694':
  case'g34_GrulName2049':{const names=new Map();for(const c of api.allCards())for(const f of faces(c)){const name=creatureFaceName(f),key=exactName(name);if(!names.has(key))names.set(key,{name,id:c.id});}choice(s,t,'実在するカード名を1つ宣言する',[...names.values()].map(c=>opt(c.name,c.name,0,c.id)));break;}
  case'g34_GiantEcho2047':if(!used792(s,t,t))start(s,t,[{op:'Select',origin:'mana',n:1,deploy:true,optional:true,g792Once:t.g792Once,filter:{creature:true,g2043CreatureNames:t.names}}]);break;
  case'g34_NazoMino2046':{const host=sourceHost474(s,t);if(host?.p===t.p&&!host.x.sealed&&!host.x.faceDown&&api.isCreature(s,host.x))choice(s,t,'このクリーチャーをタップしてマナに置き、マナからクリーチャーを出す？',[opt('マナに置く',true,10,host.x.cardId),skip()]);break;}
@@ -12799,6 +12800,9 @@ export function createSixPhotoRules(api){
   if(top&&matches(s,t.p,top,{spell:true})){api.log(s,t.p,'reveal',card(t.source).name+'で公開：'+card(top).name,{cardId:top.cardId});zoneMove(s,t.p,'deck',top.uid,'hand',t);}
   break;
  }
+ case'g34_PremiumName2694':
+  (s.extLimits??=[]).push({kind:'g2694PremiumName',name:String(v).normalize('NFKC').replace(/\s/g,'').replace(/[“”]/g,'"'),source:t.source,...(card(t.source).type==='spell'?{spellCost:cost(card(t.source))}:{}),expires:'start',who:t.p});
+  api.refreshPremium2694(s);api.log(s,t.p,'declare',card(t.source).name+'でカード名を宣言：'+v,{cardId:t.source});break;
  case'g34_GrulName2049':api.log(s,t.p,'declare',card(t.source).name+'でカード名を宣言：'+v,{cardId:t.source});start(s,t,[{op:'Look',n:5,public:true,stages:[{n:'all',to:'hand',allMatches:true,filter:{g2049DeclaredName:v}}],rest:'grave'}]);break;
  case'g34_NazoMino2046':if(v&&sourceHost474(s,t))start(s,t,[{op:'SelfMana297',g536Source:true,tapped:true},{op:'NazoDeploy2046'}]);break;
  case'g34_AthenaShield2045':if(v>0&&v<=2)api.shieldTop(s,t.p,card(t.source),null,{count:v});break;

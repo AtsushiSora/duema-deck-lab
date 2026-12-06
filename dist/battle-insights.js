@@ -17,6 +17,7 @@ export function creatureStatusModel(s,player,uid,{viewer=0,actions=null}={}){
  if(![0,1].includes(player))return null;
  const own=s.players[player],x=own.battle.find(x=>x.uid===uid);if(!x)return null;
  const position=own.battle.indexOf(x)+1;
+ if(x.g2694NameIgnored)return {player,uid,position,name:card(x.cardId).name,hidden:false,rows:[['状態','名前指定で無視中']],effects:[],sources:[]};
  if(x.sealed||x.faceDown)return {player,uid,position,name:x.sealed?'封印されているカード':'裏向きのカード',hidden:true,rows:[['状態',x.sealed?'封印中':'裏向き'],['封印',(own.seals||[]).filter(y=>y.sealOf===uid).length+'枚']],effects:[],sources:[]};
  const c=effectiveCard(x,s),creature=c.type==='creature',reasons=[],effects=[];
  const allowed=creature&&canCreatureAttack(s,player,x),locked=creature&&attackLocked(s,player,x);

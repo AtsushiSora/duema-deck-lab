@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-05",
+  "checkedAt": "2026-12-06",
   "catalogueNames": 11850,
-  "supportedNames": 11763,
-  "pendingNames": 87,
-  "phase": 2693,
+  "supportedNames": 11764,
+  "pendingNames": 86,
+  "phase": 2694,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -80,7 +80,7 @@
   "pendingByType": {
     "クリーチャー": 48,
     "進化クリーチャー": 4,
-    "呪文": 21,
+    "呪文": 20,
     "スター進化クリーチャー": 2,
     "NEOクリーチャー": 2,
     "ドラグハート・フォートレス": 1,
@@ -94,7 +94,7 @@
     "オレガ・オーラ": 1
   },
   "reasons": {
-    "未対応の能力文": 72,
+    "未対応の能力文": 71,
     "複数面・特殊カードタイプまたは情報不足": 13,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
@@ -902150,16 +902150,876 @@
       },
       "verifiedCodeCommit": "66bdc1d99228a33f6600664f72d3db9917e64152",
       "localCommit": "66bdc1d99228a33f6600664f72d3db9917e64152"
+    },
+    {
+      "phase": 2694,
+      "checkedAt": "2026-12-06T00:41:15.534Z",
+      "baseline": "a934fe73ba35374ab1323cd57ec692fe7f311c1f",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11763,
+      "currentNames": 11764,
+      "remainingNames": 85,
+      "added": [
+        {
+          "id": "dmex08-169",
+          "name": "緊急プレミアム殿堂"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2694,
+        "baseline": "a934fe73ba35374ab1323cd57ec692fe7f311c1f",
+        "originalDefinitionsUnchanged": 11763,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11764,
+        "uniqueIds": 11764,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11861,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11763,
+        "existingImageReferenceRowsUnchanged": 15989,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2694-final": {
+          "name": "official-2694-final",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2694.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.395,
+          "log": "tmp/duema-target-10000/official-2694-final.log",
+          "passed": 0,
+          "logSha256": "04c14a827568541bbdf2187e9f169ea43eceb05a7a440bc59f9175702d83ee98"
+        },
+        "focused-2694-verified": {
+          "name": "focused-2694-verified",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2694-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 17.374,
+          "log": "tmp/duema-target-10000/focused-2694-verified.log",
+          "passed": 69,
+          "logSha256": "b62d8bf8bab69f2c885268dad441981d8a8dea515aba769ac55e56736c93cb5f"
+        },
+        "related-2694-existing": {
+          "name": "related-2694-existing",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1964-effects.test.mjs",
+            "tests/standard2545-effects.test.mjs",
+            "tests/online-ui.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 76.883,
+          "log": "tmp/duema-target-10000/related-2694-existing.log",
+          "passed": 211,
+          "logSha256": "4d7b4a76fc5122bd25fd939d43a73a022b836f2543954c60d4ad061a24a17503"
+        },
+        "check-2694-final": {
+          "name": "check-2694-final",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.851,
+          "log": "tmp/duema-target-10000/check-2694-final.log",
+          "passed": 0,
+          "logSha256": "828c246c0ed8093f44d8ac9e02318e83f379f5805217cab66d052737a23a54ed"
+        },
+        "audit-2694": {
+          "name": "audit-2694",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.214,
+          "log": "tmp/duema-target-10000/audit-2694.log",
+          "passed": 0,
+          "logSha256": "d82f1955b3751ca8b0eadd4def0c30e86ef177b01678d53c8fa525e5dd654cb3"
+        },
+        "invariants-2694": {
+          "name": "invariants-2694",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2694"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.413,
+          "log": "tmp/duema-target-10000/invariants-2694.log",
+          "passed": 0,
+          "logSha256": "a500a8630a4fbe3e02992c8626effff68e915449de56d97c05369b38c3097e68"
+        },
+        "focused-2694-scope": {
+          "name": "focused-2694-scope",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=opponent turn|real command|temporary ability|manual and online|borrowed non-spell",
+            "tests/standard2694-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.36,
+          "log": "tmp/duema-target-10000/focused-2694-scope.log",
+          "passed": 10,
+          "logSha256": "0d3cb0b416f618b98741a4971061414445d0d83faf5e6a46fc148a9bad8ab4a4"
+        },
+        "focused-2694-effect-suppression": {
+          "name": "focused-2694-effect-suppression",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=ongoing spell effect",
+            "tests/standard2694-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.625,
+          "log": "tmp/duema-target-10000/focused-2694-effect-suppression.log",
+          "passed": 2,
+          "logSha256": "56a37b4812d6218b17722da993675030420baae46a815d2c98d46c6c75c1cdc7"
+        },
+        "focused-2694-postguard": {
+          "name": "focused-2694-postguard",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=copied|Twinpact|real command|body-ignore|ongoing",
+            "tests/standard2694-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.942,
+          "log": "tmp/duema-target-10000/focused-2694-postguard.log",
+          "passed": 12,
+          "logSha256": "dead234e74b362a80210a7a9ea0eecb09d024306aafa58c065836ae6845967e2"
+        },
+        "related-2694-names": {
+          "name": "related-2694-names",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(?!phase1643 legal forty games)",
+            "tests/standard1643-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 122.07,
+          "log": "tmp/duema-target-10000/related-2694-names.log",
+          "passed": 45,
+          "logSha256": "264d52e2c1f1a88b4a14cbc45c9224babb477061f7cff59634e789721e4095d4"
+        },
+        "related-2694-ui-positive": {
+          "name": "related-2694-ui-positive",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=(?:both\\ public\\ mana\\ strips\\ show\\ every\\ card\\ and\\ its\\ tap\\ state\\ without\\ changing\\ the\\ game|phone\\ restores\\ the\\ classic\\ mana\\ counters,\\ placement\\ highlight\\ and\\ AI\\ anchors\\ without\\ changing\\ the\\ game|the\\ board\\ conceals\\ opposing\\ face\\-down\\ mana\\ identities\\ while\\ its\\ owner\\ can\\ inspect\\ them|Galaxyshield\\ adds\\ one\\ face\\-up\\ tile\\ and\\ reveals\\ only\\ public\\ shield\\ cards|manual\\ screen\\ renders\\ the\\ three\\ phase\\ steps,\\ current\\ guidance,\\ readable\\ cards\\ and\\ only\\ valid\\ engine\\ action\\ buttons|selecting\\ an\\ attacker\\ highlights\\ legal\\ creature\\ and\\ shield\\ targets\\ without\\ executing\\ the\\ attack\\ or\\ reading\\ shield\\ contents|quadruple\\ and\\ infinity\\ breakers\\ expose\\ a\\ player\\ attack\\ and\\ preserve\\ their\\ subsequent\\ shield\\-selection\\ decisions|single\\ effect\\ targets,\\ blockers\\ and\\ evolution\\ bases\\ can\\ be\\ selected\\ from\\ the\\ board,\\ while\\ ambiguous\\ multi\\-target\\ choices\\ cannot|Mugen\\ Crime\\ and\\ mana\\-return\\ selections\\ show\\ the\\ selected\\ count\\ and\\ retain\\ unambiguous\\ board\\ selection|many\\ choices\\ can\\ be\\ filtered\\ without\\ changing\\ action\\ ids,\\ losing\\ decline\\ choices\\ or\\ mutating\\ the\\ engine|the\\ screen\\ never\\ exposes\\ opponent\\ private\\ hand\\ or\\ shield\\ card\\ ids,\\ including\\ while\\ AI\\ is\\ declaring\\ a\\ hand\\ ability|end\\-turn\\ review\\ appears\\ only\\ for\\ an\\ available\\ attack\\ and\\ cannot\\ replace\\ or\\ bypass\\ engine\\ permission|normal\\ and\\ twinpact\\ hand\\ actions\\ expose\\ legal\\ faces,\\ disabled\\ reasons\\ and\\ an\\ ability\\-details\\ button|mana\\ summons\\ remain\\ accessible\\ and\\ the\\ desktop\\ hand\\ stays\\ visible\\ during\\ attacks\\ even\\ after\\ panel\\ minimization|desktop\\ hand\\ stays\\ visible\\ with\\ every\\ card\\ during\\ mana\\ payment\\ without\\ changing\\ the\\ pending\\ decision|card\\ names\\ and\\ log\\ content\\ are\\ escaped,\\ while\\ current\\ public\\ power\\ and\\ game\\ restrictions\\ remain\\ readable|NewWorld\\ fields\\ show\\ stored\\ cards\\ and\\ use\\ state\\ and\\ Mugen\\ choices\\ show\\ progress\\ and\\ board\\ targets|Redzone\\ hand\\ and\\ zone\\ controls\\ expose\\ Pandora\\ and\\ extra\\ summons\\ with\\ sealed\\ hosts\\ inert|Murder\\ hand\\ view\\ and\\ sealing\\ targets\\ are\\ usable\\ from\\ the\\ same\\ manual\\ board|board\\ badges\\ count\\ nested\\ evolution\\ sources\\ on\\ both\\ sides\\ and\\ refresh\\ after\\ source\\ removal)",
+            "tests/manual-ui.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.478,
+          "log": "tmp/duema-target-10000/related-2694-ui-positive.log",
+          "passed": 20,
+          "logSha256": "45dc03091e0c20bab3ce1f0e8ef6223b52fc5c10c731270d20dcc894c4b9c7d2"
+        },
+        "related-2694-guard-ui": {
+          "name": "related-2694-guard-ui",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=both public mana strips|nested evolution sources|seals",
+            "tests/manual-ui.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.751,
+          "log": "tmp/duema-target-10000/related-2694-guard-ui.log",
+          "passed": 2,
+          "logSha256": "3b63f349c0c0eae87e434edc3dbcdfe0d1c0e4106b0da36d28dc8ef081c82a1d"
+        }
+      },
+      "totalTestsPassed": 371,
+      "manifest": "tools/support-phase-2694.json",
+      "supported": 11764,
+      "pending": 86,
+      "engineVersion": "0.605.3",
+      "held": [
+        {
+          "id": "dmex08-005",
+          "reason": "シールド1つの全カードを進化元とし、離脱前にST使用を完了して元イベントへ戻す検証が必要。"
+        },
+        {
+          "id": "dm23bd4-010",
+          "reason": "パートナー専用の全色マナ支払いまで含める必要があり、現行の対戦形式では未対応。"
+        }
+      ],
+      "nextCandidates": [
+        "dm25rp4-025",
+        "dm25ex4-024",
+        "dm23rp2-025",
+        "dm22rp2-007"
+      ],
+      "verificationScope": "Full official spell/image/reprint identity/regulation. Name selection is public; both-player creature-entry/spell-cast prohibition is separate from summon-only restriction and ignores creature itself rather than ability-only mute. Existing physical-seal ignored-state machinery is reused without inventing seals or moving cards, and expiry restores original tapped/incarnation/source properties. Existing IDs/save formats preserved; AES/account/physical uniqueness tested. No full npm test or old long CPU group.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2694-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2694-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.449,
+          "log": "tmp/duema-target-10000/focused-2694-initial.log",
+          "reason": "Initial failures were fixture sequencing: authenticated mana choice must finish before spell name selection; raw copy fixture requires an actual state transition to refresh. Corrected and passed. Negative test-name exclusions matched filename parent and unintentionally enabled legacy games; interrupted groups remain unconfirmed and were replaced by explicit positive non-game titles. No whole-suite pass inferred."
+        },
+        {
+          "name": "focused-2694-expanded",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2694-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 9.408,
+          "log": "tmp/duema-target-10000/focused-2694-expanded.log",
+          "reason": "Initial failures were fixture sequencing: authenticated mana choice must finish before spell name selection; raw copy fixture requires an actual state transition to refresh. Corrected and passed. Negative test-name exclusions matched filename parent and unintentionally enabled legacy games; interrupted groups remain unconfirmed and were replaced by explicit positive non-game titles. No whole-suite pass inferred."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 359,
+      "successfulEffectTestExecutions": 383,
+      "testCountInterpretation": "71 distinct focused and288 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2694,
+        "inputs": [
+          {
+            "name": "focused-2694-verified",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2694-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 17.374,
+            "log": "tmp/duema-target-10000/focused-2694-verified.log",
+            "passedCases": [
+              "phase2694 full official faces, stats, images, restrictions and original/reprint IDs",
+              "paid3 blue spell declares exact real name publicly and keeps normal grave destination 0",
+              "both existing named creatures are ignored as bodies, not only abilities, with no seal creation or movement 0",
+              "named creature cannot be paid summoned or freely deployed by either player 0,0",
+              "named creature cannot be paid summoned or freely deployed by either player 0,1",
+              "creature entry prohibition applies through permitted origin 0,hand",
+              "creature entry prohibition applies through permitted origin 0,mana",
+              "creature entry prohibition applies through permitted origin 0,grave",
+              "creature entry prohibition applies through permitted origin 0,deck",
+              "creature entry prohibition applies through permitted origin 0,extra",
+              "names of spells prohibit both players casting, including free native trigger-like execution 0",
+              "name selection is independent of private hands and libraries and survives encrypted mid-choice 0",
+              "ignored bodies cannot attack, block, tap for effects, serve as evolution bases or be creature targets 0",
+              "ignoring does not emit leave, destroy, unseal or re-entry events and keeps equipment attached 0",
+              "public account projection and status distinguish ignored creature from physical seals 0",
+              "opponent turn does not expire restriction; next own start restores body before untap 0",
+              "different name and matching noncreature element remain usable 0",
+              "physical seal persists after name restriction expires, without introducing extra seals 0",
+              "authenticated service name choice suppresses both seats without leaking hidden data 0",
+              "paid3 blue spell declares exact real name publicly and keeps normal grave destination 1",
+              "both existing named creatures are ignored as bodies, not only abilities, with no seal creation or movement 1",
+              "named creature cannot be paid summoned or freely deployed by either player 1,1",
+              "named creature cannot be paid summoned or freely deployed by either player 1,0",
+              "creature entry prohibition applies through permitted origin 1,hand",
+              "creature entry prohibition applies through permitted origin 1,mana",
+              "creature entry prohibition applies through permitted origin 1,grave",
+              "creature entry prohibition applies through permitted origin 1,deck",
+              "creature entry prohibition applies through permitted origin 1,extra",
+              "names of spells prohibit both players casting, including free native trigger-like execution 1",
+              "name selection is independent of private hands and libraries and survives encrypted mid-choice 1",
+              "ignored bodies cannot attack, block, tap for effects, serve as evolution bases or be creature targets 1",
+              "ignoring does not emit leave, destroy, unseal or re-entry events and keeps equipment attached 1",
+              "public account projection and status distinguish ignored creature from physical seals 1",
+              "opponent turn does not expire restriction; next own start restores body before untap 1",
+              "different name and matching noncreature element remain usable 1",
+              "physical seal persists after name restriction expires, without introducing extra seals 1",
+              "authenticated service name choice suppresses both seats without leaking hidden data 1",
+              "linked God named by either component is ignored as one body and restores complete links 0",
+              "copied creature is matched by copied printed name while original physical ID remains unchanged 0",
+              "choosing one Twinpact creature name prohibits creature face but allows differently named spell face 0",
+              "choosing spell face name prohibits that face but leaves creature face available 0",
+              "ordinary same prefix is not the declared exact card name 0",
+              "independent name declarations suppress both names until the corresponding controller starts 0",
+              "spell ability-ignore effect makes the newly cast spell blank before a declaration is requested 0",
+              "named card starts matching when copied into that name after resolution, no real seals invented 0",
+              "nonmatching NEO seed is not ignored as a creature before it becomes one 0",
+              "linked God named by either component is ignored as one body and restores complete links 1",
+              "copied creature is matched by copied printed name while original physical ID remains unchanged 1",
+              "choosing one Twinpact creature name prohibits creature face but allows differently named spell face 1",
+              "choosing spell face name prohibits that face but leaves creature face available 1",
+              "ordinary same prefix is not the declared exact card name 1",
+              "independent name declarations suppress both names until the corresponding controller starts 1",
+              "spell ability-ignore effect makes the newly cast spell blank before a declaration is requested 1",
+              "named card starts matching when copied into that name after resolution, no real seals invented 1",
+              "nonmatching NEO seed is not ignored as a creature before it becomes one 1",
+              "declaration does not ignore named evolution material under differently named creature 0",
+              "real command unsealing does not remove independently active name ignore 0",
+              "temporary ability mute on a named creature does not cancel the external name-ignore effect 0",
+              "body-ignore affects own and opponent board creature counts immediately without destroying the body 0",
+              "single GZero guarded execution has no way around a declared creature entry lock 0",
+              "declaration does not ignore named evolution material under differently named creature 1",
+              "real command unsealing does not remove independently active name ignore 1",
+              "temporary ability mute on a named creature does not cancel the external name-ignore effect 1",
+              "body-ignore affects own and opponent board creature counts immediately without destroying the body 1",
+              "single GZero guarded execution has no way around a declared creature entry lock 1",
+              "manual and online field rendering label external ignore without reporting a nonexistent seal 0",
+              "borrowed non-spell ability source remains an ability even with a large Genmu after the name event 0",
+              "manual and online field rendering label external ignore without reporting a nonexistent seal 1",
+              "borrowed non-spell ability source remains an ability even with a large Genmu after the name event 1"
+            ],
+            "logSha256": "b62d8bf8bab69f2c885268dad441981d8a8dea515aba769ac55e56736c93cb5f"
+          },
+          {
+            "name": "focused-2694-scope",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=opponent turn|real command|temporary ability|manual and online|borrowed non-spell",
+              "tests/standard2694-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 2.36,
+            "log": "tmp/duema-target-10000/focused-2694-scope.log",
+            "passedCases": [
+              "opponent turn does not expire restriction; next own start restores body before untap 0",
+              "opponent turn does not expire restriction; next own start restores body before untap 1",
+              "real command unsealing does not remove independently active name ignore 0",
+              "temporary ability mute on a named creature does not cancel the external name-ignore effect 0",
+              "real command unsealing does not remove independently active name ignore 1",
+              "temporary ability mute on a named creature does not cancel the external name-ignore effect 1",
+              "manual and online field rendering label external ignore without reporting a nonexistent seal 0",
+              "borrowed non-spell ability source remains an ability even with a large Genmu after the name event 0",
+              "manual and online field rendering label external ignore without reporting a nonexistent seal 1",
+              "borrowed non-spell ability source remains an ability even with a large Genmu after the name event 1"
+            ],
+            "logSha256": "0d3cb0b416f618b98741a4971061414445d0d83faf5e6a46fc148a9bad8ab4a4"
+          },
+          {
+            "name": "focused-2694-effect-suppression",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=ongoing spell effect",
+              "tests/standard2694-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.625,
+            "log": "tmp/duema-target-10000/focused-2694-effect-suppression.log",
+            "passedCases": [
+              "ongoing spell effect is suppressed by real Genmu and resumes when cost6 DemonHand removes it 0",
+              "ongoing spell effect is suppressed by real Genmu and resumes when cost6 DemonHand removes it 1"
+            ],
+            "logSha256": "56a37b4812d6218b17722da993675030420baae46a815d2c98d46c6c75c1cdc7"
+          },
+          {
+            "name": "focused-2694-postguard",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=copied|Twinpact|real command|body-ignore|ongoing",
+              "tests/standard2694-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 2.942,
+            "log": "tmp/duema-target-10000/focused-2694-postguard.log",
+            "passedCases": [
+              "copied creature is matched by copied printed name while original physical ID remains unchanged 0",
+              "choosing one Twinpact creature name prohibits creature face but allows differently named spell face 0",
+              "named card starts matching when copied into that name after resolution, no real seals invented 0",
+              "copied creature is matched by copied printed name while original physical ID remains unchanged 1",
+              "choosing one Twinpact creature name prohibits creature face but allows differently named spell face 1",
+              "named card starts matching when copied into that name after resolution, no real seals invented 1",
+              "real command unsealing does not remove independently active name ignore 0",
+              "body-ignore affects own and opponent board creature counts immediately without destroying the body 0",
+              "real command unsealing does not remove independently active name ignore 1",
+              "body-ignore affects own and opponent board creature counts immediately without destroying the body 1",
+              "ongoing spell effect is suppressed by real Genmu and resumes when cost6 DemonHand removes it 0",
+              "ongoing spell effect is suppressed by real Genmu and resumes when cost6 DemonHand removes it 1"
+            ],
+            "logSha256": "dead234e74b362a80210a7a9ea0eecb09d024306aafa58c065836ae6845967e2"
+          }
+        ],
+        "distinctPassed": 71,
+        "relatedDistinctPassed": 288,
+        "relatedSuccessfulExecutions": 290,
+        "relatedEvidence": [
+          {
+            "name": "related-2694-existing",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard1964-effects.test.mjs",
+              "tests/standard2545-effects.test.mjs",
+              "tests/online-ui.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 76.883,
+            "log": "tmp/duema-target-10000/related-2694-existing.log",
+            "passedCases": [
+              "both seats see their own field below the opponent and every hand card in a single shelf",
+              "selected card actions retain server ids, never fall back to unrelated moves and always allow a return to all choices",
+              "inspection remains available while disconnected but submitting a move is disabled, and private faces stay hidden",
+              "required choices, number declarations, result and malicious labels remain usable and escaped in the overlay",
+              "online board shows stacked shield card counts with no hidden card identities",
+              "online fields show NewWorld bases and its one-use state instead of creature power",
+              "an attached aura identifies its visible host on the online field",
+              "online badges and the selected-card drawer count all nested sources, while hidden cards expose none",
+              "an equipped weapon identifies its host and a released Dragheart requests the reverse art",
+              "lobby chooses one shared deck before create or join and removes the AI shortcut",
+              "an invitation preserves the escaped code and places joining before room creation",
+              "lobby blocks creation and joining when no playable deck exists or a request is pending",
+              "a selected playable grave card at seat 0 uses its server move instead of advancing the phase",
+              "a selected playable mana card at seat 0 uses its server move instead of advancing the phase",
+              "a selected playable extra card at seat 0 uses its server move instead of advancing the phase",
+              "a selected playable abyss card at seat 0 uses its server move instead of advancing the phase",
+              "a selected playable grave card at seat 1 uses its server move instead of advancing the phase",
+              "a selected playable mana card at seat 1 uses its server move instead of advancing the phase",
+              "a selected playable extra card at seat 1 uses its server move instead of advancing the phase",
+              "a selected playable abyss card at seat 1 uses its server move instead of advancing the phase",
+              "grave alternate summons show their methods and never create a move absent from the server",
+              "ordinary online moves carry their room revision and retain multi-card effect targets when a creature is selected",
+              "online attack context names and highlights the attacker and creature target at seat 0",
+              "online attack context names and highlights the attacker and creature target at seat 1",
+              "online shield targets and direct attacks are distinguished without revealing hidden identities",
+              "numeric entry is separate from legal candidates, shows its server minimum and escapes drafts",
+              "a selected field creature keeps contextual controls at seat 0",
+              "a selected field gear keeps contextual controls at seat 0",
+              "a selected field field keeps contextual controls at seat 0",
+              "a selected field seed keeps contextual controls at seat 0",
+              "a selected field creature keeps contextual controls at seat 1",
+              "a selected field gear keeps contextual controls at seat 1",
+              "a selected field field keeps contextual controls at seat 1",
+              "a selected field seed keeps contextual controls at seat 1",
+              "a permanent connection error explains that automatic retries are paused while manual reconnect stays available",
+              "online dialog renderer rejects invalid scopes, protects hidden faces and labels stale data",
+              "online action context ordinary renders the same opaque scope on every mutating control",
+              "online action context confirm renders the same opaque scope on every mutating control",
+              "online action context number renders the same opaque scope on every mutating control",
+              "online action context mana renders the same opaque scope on every mutating control",
+              "online action context lobby renders the same opaque scope on every mutating control",
+              "online action context waiting renders the same opaque scope on every mutating control",
+              "online action context is escaped without exposing an account identifier in the markup",
+              "mana list illustrations preserve actions and tapped state while hidden mana never requests a face 0",
+              "mana list illustrations preserve actions and tapped state while hidden mana never requests a face 1",
+              "online board mana previews use the same public faces for both players and retain the existing zone button",
+              "mana payment illustrations use visible cards and preserve selection IDs, confirmation and hidden originals 0",
+              "mana payment illustrations use visible cards and preserve selection IDs, confirmation and hidden originals 1",
+              "empty mana and missing image callbacks remain readable",
+              "publicly revealed cards stay inspectable by both accounts while private inspection remains actor-only 0",
+              "publicly revealed cards stay inspectable by both accounts while private inspection remains actor-only 1",
+              "physical artwork is passed for visible online hand, mana, grave and field cards but never hidden mana",
+              "phase1964 full official faces, stats, images, restrictions and original/reprint IDs",
+              "FivefullCARDS namedGodPAIRS bothactualarrivalORDERS summedstats/linkedKEYWORDS savedUID 0,dm26-s04,0",
+              "FivefullCARDS namedGodPAIRS bothactualarrivalORDERS summedstats/linkedKEYWORDS savedUID 0,dm26-s04,1",
+              "FivefullCARDS namedGodPAIRS bothactualarrivalORDERS summedstats/linkedKEYWORDS savedUID 0,dm25-008,0",
+              "FivefullCARDS namedGodPAIRS bothactualarrivalORDERS summedstats/linkedKEYWORDS savedUID 0,dm25-008,1",
+              "FivefullCARDS namedGodPAIRS bothactualarrivalORDERS summedstats/linkedKEYWORDS savedUID 1,dm26-s04,0",
+              "FivefullCARDS namedGodPAIRS bothactualarrivalORDERS summedstats/linkedKEYWORDS savedUID 1,dm26-s04,1",
+              "FivefullCARDS namedGodPAIRS bothactualarrivalORDERS summedstats/linkedKEYWORDS savedUID 1,dm25-008,0",
+              "FivefullCARDS namedGodPAIRS bothactualarrivalORDERS summedstats/linkedKEYWORDS savedUID 1,dm25-008,1",
+              "Ak actualGODdestruction replacement choosesPARTfirst thenoptionalHAND includingSELF noLINKrequirement 0,dm26-s04,dm26-s04,false",
+              "Ak actualGODdestruction replacement choosesPARTfirst thenoptionalHAND includingSELF noLINKrequirement 0,dm26-s04,dm26-s04,true",
+              "Ak actualGODdestruction replacement choosesPARTfirst thenoptionalHAND includingSELF noLINKrequirement 0,dm26-s04,dm26-003,false",
+              "Ak actualGODdestruction replacement choosesPARTfirst thenoptionalHAND includingSELF noLINKrequirement 0,dm26-s04,dm26-003,true",
+              "Ak actualGODdestruction replacement choosesPARTfirst thenoptionalHAND includingSELF noLINKrequirement 0,dm26-003,dm26-s04,false",
+              "Ak actualGODdestruction replacement choosesPARTfirst thenoptionalHAND includingSELF noLINKrequirement 0,dm26-003,dm26-s04,true",
+              "Ak actualGODdestruction replacement choosesPARTfirst thenoptionalHAND includingSELF noLINKrequirement 0,dm26-003,dm26-003,false",
+              "Ak actualGODdestruction replacement choosesPARTfirst thenoptionalHAND includingSELF noLINKrequirement 0,dm26-003,dm26-003,true",
+              "Ak actualGODdestruction replacement choosesPARTfirst thenoptionalHAND includingSELF noLINKrequirement 1,dm26-s04,dm26-s04,false",
+              "Ak actualGODdestruction replacement choosesPARTfirst thenoptionalHAND includingSELF noLINKrequirement 1,dm26-s04,dm26-s04,true",
+              "Ak actualGODdestruction replacement choosesPARTfirst thenoptionalHAND includingSELF noLINKrequirement 1,dm26-s04,dm26-003,false",
+              "Ak actualGODdestruction replacement choosesPARTfirst thenoptionalHAND includingSELF noLINKrequirement 1,dm26-s04,dm26-003,true",
+              "Ak actualGODdestruction replacement choosesPARTfirst thenoptionalHAND includingSELF noLINKrequirement 1,dm26-003,dm26-s04,false",
+              "Ak actualGODdestruction replacement choosesPARTfirst thenoptionalHAND includingSELF noLINKrequirement 1,dm26-003,dm26-s04,true",
+              "Ak actualGODdestruction replacement choosesPARTfirst thenoptionalHAND includingSELF noLINKrequirement 1,dm26-003,dm26-003,false",
+              "Ak actualGODdestruction replacement choosesPARTfirst thenoptionalHAND includingSELF noLINKrequirement 1,dm26-003,dm26-003,true",
+              "Ak standalone protectsanyownGOD butnever nonGOD noothermoves oropponent 0,dm26-s04",
+              "Ak standalone protectsanyownGOD butnever nonGOD noothermoves oropponent 0,dm26-003",
+              "Ak standalone protectsanyownGOD butnever nonGOD noothermoves oropponent 0,dm25-008",
+              "Ak standalone protectsanyownGOD butnever nonGOD noothermoves oropponent 1,dm26-s04",
+              "Ak standalone protectsanyownGOD butnever nonGOD noothermoves oropponent 1,dm26-003",
+              "Ak standalone protectsanyownGOD butnever nonGOD noothermoves oropponent 1,dm25-008",
+              "Ak attackoptionalDESTROY onlyLINKED, Zen W2orQ4 andMANDATORYownEnduntap 0,false,false",
+              "Ak attackoptionalDESTROY onlyLINKED, Zen W2orQ4 andMANDATORYownEnduntap 0,false,true",
+              "Ak attackoptionalDESTROY onlyLINKED, Zen W2orQ4 andMANDATORYownEnduntap 0,true,false",
+              "Ak attackoptionalDESTROY onlyLINKED, Zen W2orQ4 andMANDATORYownEnduntap 0,true,true",
+              "Ak attackoptionalDESTROY onlyLINKED, Zen W2orQ4 andMANDATORYownEnduntap 1,false,false",
+              "Ak attackoptionalDESTROY onlyLINKED, Zen W2orQ4 andMANDATORYownEnduntap 1,false,true",
+              "Ak attackoptionalDESTROY onlyLINKED, Zen W2orQ4 andMANDATORYownEnduntap 1,true,false",
+              "Ak attackoptionalDESTROY onlyLINKED, Zen W2orQ4 andMANDATORYownEnduntap 1,true,true",
+              "Zen unlinked trueBLOCKER W2 remainsTAPPED atEND noforcedUntap 0",
+              "Zen unlinked trueBLOCKER W2 remainsTAPPED atEND noforcedUntap 1",
+              "Izana nativeLINKtrigger bouncesatCURRENTpower2000 afterOrpheMINUS; ZEROdies first 0,dm25-008",
+              "Izana nativeLINKtrigger bouncesatCURRENTpower2000 afterOrpheMINUS; ZEROdies first 0,dm25-016",
+              "Izana nativeLINKtrigger bouncesatCURRENTpower2000 afterOrpheMINUS; ZEROdies first 1,dm25-008",
+              "Izana nativeLINKtrigger bouncesatCURRENTpower2000 afterOrpheMINUS; ZEROdies first 1,dm25-016",
+              "Izana weakerBLOCKER compareslivepower strictLESS withlinkedOrphedebuff noEQUALban 0,false,false",
+              "Izana weakerBLOCKER compareslivepower strictLESS withlinkedOrphedebuff noEQUALban 0,false,true",
+              "Izana weakerBLOCKER compareslivepower strictLESS withlinkedOrphedebuff noEQUALban 0,true,false",
+              "Izana weakerBLOCKER compareslivepower strictLESS withlinkedOrphedebuff noEQUALban 0,true,true",
+              "Izana weakerBLOCKER compareslivepower strictLESS withlinkedOrphedebuff noEQUALban 1,false,false",
+              "Izana weakerBLOCKER compareslivepower strictLESS withlinkedOrphedebuff noEQUALban 1,false,true",
+              "Izana weakerBLOCKER compareslivepower strictLESS withlinkedOrphedebuff noEQUALban 1,true,false",
+              "Izana weakerBLOCKER compareslivepower strictLESS withlinkedOrphedebuff noEQUALban 1,true,true",
+              "Orphe linkedBLOCKER/minus1000 ceaseafterunlink eitherPART bothROOTS UIDpreserved 0,dm25-008,dm25-008",
+              "Orphe linkedBLOCKER/minus1000 ceaseafterunlink eitherPART bothROOTS UIDpreserved 0,dm25-008,dm25-016",
+              "Orphe linkedBLOCKER/minus1000 ceaseafterunlink eitherPART bothROOTS UIDpreserved 0,dm25-016,dm25-008",
+              "Orphe linkedBLOCKER/minus1000 ceaseafterunlink eitherPART bothROOTS UIDpreserved 0,dm25-016,dm25-016",
+              "Orphe linkedBLOCKER/minus1000 ceaseafterunlink eitherPART bothROOTS UIDpreserved 1,dm25-008,dm25-008",
+              "Orphe linkedBLOCKER/minus1000 ceaseafterunlink eitherPART bothROOTS UIDpreserved 1,dm25-008,dm25-016",
+              "Orphe linkedBLOCKER/minus1000 ceaseafterunlink eitherPART bothROOTS UIDpreserved 1,dm25-016,dm25-008",
+              "Orphe linkedBLOCKER/minus1000 ceaseafterunlink eitherPART bothROOTS UIDpreserved 1,dm25-016,dm25-016",
+              "QA33269 actualAtari namesONEGod splitsLINK immediately onlynamedPARTignored otherNATIVE 0,dm26-s04,0",
+              "QA33269 actualAtari namesONEGod splitsLINK immediately onlynamedPARTignored otherNATIVE 0,dm26-s04,1",
+              "QA33269 actualAtari namesONEGod splitsLINK immediately onlynamedPARTignored otherNATIVE 0,dm25-008,0",
+              "QA33269 actualAtari namesONEGod splitsLINK immediately onlynamedPARTignored otherNATIVE 0,dm25-008,1",
+              "QA33269 actualAtari namesONEGod splitsLINK immediately onlynamedPARTignored otherNATIVE 1,dm26-s04,0",
+              "QA33269 actualAtari namesONEGod splitsLINK immediately onlynamedPARTignored otherNATIVE 1,dm26-s04,1",
+              "QA33269 actualAtari namesONEGod splitsLINK immediately onlynamedPARTignored otherNATIVE 1,dm25-008,0",
+              "QA33269 actualAtari namesONEGod splitsLINK immediately onlynamedPARTignored otherNATIVE 1,dm25-008,1",
+              "QA44102 actualDouki doesNOTforce creatureNAMEchoice; Atari maynameunrelatedcreature 0",
+              "QA44102 actualDouki doesNOTforce creatureNAMEchoice; Atari maynameunrelatedcreature 1",
+              "Atari exactCREATUREfaceTwin bothPLAYERS futureENTRY sourceignoredsealedleaves restoreABILITIES 0,active",
+              "Atari exactCREATUREfaceTwin bothPLAYERS futureENTRY sourceignoredsealedleaves restoreABILITIES 0,ignored",
+              "Atari exactCREATUREfaceTwin bothPLAYERS futureENTRY sourceignoredsealedleaves restoreABILITIES 0,sealed",
+              "Atari exactCREATUREfaceTwin bothPLAYERS futureENTRY sourceignoredsealedleaves restoreABILITIES 0,returned",
+              "Atari exactCREATUREfaceTwin bothPLAYERS futureENTRY sourceignoredsealedleaves restoreABILITIES 1,active",
+              "Atari exactCREATUREfaceTwin bothPLAYERS futureENTRY sourceignoredsealedleaves restoreABILITIES 1,ignored",
+              "Atari exactCREATUREfaceTwin bothPLAYERS futureENTRY sourceignoredsealedleaves restoreABILITIES 1,sealed",
+              "Atari exactCREATUREfaceTwin bothPLAYERS futureENTRY sourceignoredsealedleaves restoreABILITIES 1,returned",
+              "Atari namedGENM continuousIGNORE removesignoreSmall restoredwhenAtarileaves 0",
+              "Atari namedGENM continuousIGNORE removesignoreSmall restoredwhenAtarileaves 1",
+              "Atari namedRudolf preventsLATERentryCIP noMill orEVOLUTION butcountercounts 0",
+              "Atari namedRudolf preventsLATERentryCIP noMill orEVOLUTION butcountercounts 1",
+              "Atari REALCIP remainsmandatoryNAMEchoice afterTsukuyomifreeSvelnir sendsSOURCEtomana 0",
+              "Atari REALCIP remainsmandatoryNAMEchoice afterTsukuyomifreeSvelnir sendsSOURCEtomana 1",
+              "Atari monoSOURCE staysIGNORED underactualMomoMugen cannotoverrideitself viachosenNAME 0",
+              "Atari monoSOURCE staysIGNORED underactualMomoMugen cannotoverrideitself viachosenNAME 1",
+              "QA44102 LITERALactualEmotionalHardcore namesunrelatedcard despiteactualDouki 0",
+              "QA44102 LITERALactualEmotionalHardcore namesunrelatedcard despiteactualDouki 1",
+              "Atari NAMEsource ignoredbyactualEmotionalHardcore restoresitsnamedvictims 0",
+              "Atari NAMEsource ignoredbyactualEmotionalHardcore restoresitsnamedvictims 1",
+              "ENCRYPTEDSERVICE fiveNEWcards paid/nativechoice bothSEATS exactID/saveconservation 0,dm26-s04",
+              "ENCRYPTEDSERVICE fiveNEWcards paid/nativechoice bothSEATS exactID/saveconservation 0,dm26-003",
+              "ENCRYPTEDSERVICE fiveNEWcards paid/nativechoice bothSEATS exactID/saveconservation 0,dm25-008",
+              "ENCRYPTEDSERVICE fiveNEWcards paid/nativechoice bothSEATS exactID/saveconservation 0,dm25-016",
+              "ENCRYPTEDSERVICE fiveNEWcards paid/nativechoice bothSEATS exactID/saveconservation 0,dmrp04m-s01",
+              "ENCRYPTEDSERVICE fiveNEWcards paid/nativechoice bothSEATS exactID/saveconservation 1,dm26-s04",
+              "ENCRYPTEDSERVICE fiveNEWcards paid/nativechoice bothSEATS exactID/saveconservation 1,dm26-003",
+              "ENCRYPTEDSERVICE fiveNEWcards paid/nativechoice bothSEATS exactID/saveconservation 1,dm25-008",
+              "ENCRYPTEDSERVICE fiveNEWcards paid/nativechoice bothSEATS exactID/saveconservation 1,dm25-016",
+              "ENCRYPTEDSERVICE fiveNEWcards paid/nativechoice bothSEATS exactID/saveconservation 1,dmrp04m-s01",
+              "phase2545 full official faces, stats, images, restrictions and original/reprint IDs",
+              "both full Psychic creature/gear faces have native printed stats mana0 exact partner names and images",
+              "QA42362 other own creature entry offers optional exact free flip/cross with all mana tapped 0,dm22ex1-120",
+              "QA42362 other own creature entry offers optional exact free flip/cross with all mana tapped 0,dm22ex1-102",
+              "decline leaves front creature and later entry offers again; no self/enemy/noncreature entry 0,dm22ex1-120",
+              "decline leaves front creature and later entry offers again; no self/enemy/noncreature entry 0,dm22ex1-102",
+              "ignored or sealed front cannot trigger other entry, normal opposing Brakkio does not suppress another creatures watcher 0,dm22ex1-120",
+              "ignored or sealed front cannot trigger other entry, normal opposing Brakkio does not suppress another creatures watcher 0,dm22ex1-102",
+              "Sword front lower power blockers forbidden, equal-power blocker allowed 0",
+              "Protect front native blocker can battle tapped enemies but cannot attack opponent player 0",
+              "two existing sources each may flip/free cross to one entrant exactly once 0",
+              "back direct entry then native paid crossing applies normal gear module and no front abilities 0,dm22ex1-120",
+              "back direct entry then native paid crossing applies normal gear module and no front abilities 0,dm22ex1-102",
+              "dimension Sword with original Queen gives four breaks and Queen base+4000 only 0",
+              "dimension Queen with original Sword gives +12000 but original Sword needs original Queen for extra breaks 0",
+              "physical flip does not reset tapped state or ongoing debuff and gear->creature clears obsolete crossing 0,dm22ex1-120",
+              "physical flip does not reset tapped state or ongoing debuff and gear->creature clears obsolete crossing 0,dm22ex1-102",
+              "source new zone visit cannot use old queued flip; exact old source incarnation rejected 0,dm22ex1-120",
+              "source new zone visit cannot use old queued flip; exact old source incarnation rejected 0,dm22ex1-102",
+              "stale entrant visit does not cross onto returning same UID; optional source flip still performs possible part 0",
+              "entrant evolution is same creature so stored base ref crosses to current evolution top 0",
+              "native ShinyHole creature choices exclude both faces of pure Psychic gears and gear backs of these creatures 0",
+              "encrypted account other-entry free cross then paid recross preserve physical visits 0,dm22ex1-120",
+              "encrypted account other-entry free cross then paid recross preserve physical visits 0,dm22ex1-102",
+              "QA42362 other own creature entry offers optional exact free flip/cross with all mana tapped 1,dm22ex1-120",
+              "QA42362 other own creature entry offers optional exact free flip/cross with all mana tapped 1,dm22ex1-102",
+              "decline leaves front creature and later entry offers again; no self/enemy/noncreature entry 1,dm22ex1-120",
+              "decline leaves front creature and later entry offers again; no self/enemy/noncreature entry 1,dm22ex1-102",
+              "ignored or sealed front cannot trigger other entry, normal opposing Brakkio does not suppress another creatures watcher 1,dm22ex1-120",
+              "ignored or sealed front cannot trigger other entry, normal opposing Brakkio does not suppress another creatures watcher 1,dm22ex1-102",
+              "Sword front lower power blockers forbidden, equal-power blocker allowed 1",
+              "Protect front native blocker can battle tapped enemies but cannot attack opponent player 1",
+              "two existing sources each may flip/free cross to one entrant exactly once 1",
+              "back direct entry then native paid crossing applies normal gear module and no front abilities 1,dm22ex1-120",
+              "back direct entry then native paid crossing applies normal gear module and no front abilities 1,dm22ex1-102",
+              "dimension Sword with original Queen gives four breaks and Queen base+4000 only 1",
+              "dimension Queen with original Sword gives +12000 but original Sword needs original Queen for extra breaks 1",
+              "physical flip does not reset tapped state or ongoing debuff and gear->creature clears obsolete crossing 1,dm22ex1-120",
+              "physical flip does not reset tapped state or ongoing debuff and gear->creature clears obsolete crossing 1,dm22ex1-102",
+              "source new zone visit cannot use old queued flip; exact old source incarnation rejected 1,dm22ex1-120",
+              "source new zone visit cannot use old queued flip; exact old source incarnation rejected 1,dm22ex1-102",
+              "stale entrant visit does not cross onto returning same UID; optional source flip still performs possible part 1",
+              "entrant evolution is same creature so stored base ref crosses to current evolution top 1",
+              "native ShinyHole creature choices exclude both faces of pure Psychic gears and gear backs of these creatures 1",
+              "encrypted account other-entry free cross then paid recross preserve physical visits 1,dm22ex1-120",
+              "encrypted account other-entry free cross then paid recross preserve physical visits 1,dm22ex1-102",
+              "Official QAold36512 principle ShinyHole ordered entry only earlier observer sees later entrant 0,false",
+              "Official QAold36512 principle ShinyHole ordered entry only earlier observer sees later entrant 0,true",
+              "Official QAold36512 principle ShinyHole ordered entry only earlier observer sees later entrant 1,false",
+              "Official QAold36512 principle ShinyHole ordered entry only earlier observer sees later entrant 1,true",
+              "existing watcher sees both simultaneous entrants but flips only once and never recrosses from a stale second task 0",
+              "existing watcher sees both simultaneous entrants but flips only once and never recrosses from a stale second task 1",
+              "trigger already queued before source abilities ignored still flips and crosses, ignoring gear grants only 0,dm22ex1-120",
+              "trigger already queued before source abilities ignored still flips and crosses, ignoring gear grants only 0,dm22ex1-102",
+              "trigger already queued before source abilities ignored still flips and crosses, ignoring gear grants only 1,dm22ex1-120",
+              "trigger already queued before source abilities ignored still flips and crosses, ignoring gear grants only 1,dm22ex1-102",
+              "actual GarouzuHole negative Psychic filter still targets ordinary creatures and excludes Psychic creatures/gears 0",
+              "actual GarouzuHole negative Psychic filter still targets ordinary creatures and excludes Psychic creatures/gears 1"
+            ],
+            "logSha256": "4d7b4a76fc5122bd25fd939d43a73a022b836f2543954c60d4ad061a24a17503"
+          },
+          {
+            "name": "related-2694-names",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=^(?!phase1643 legal forty games)",
+              "tests/standard1643-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 122.07,
+            "log": "tmp/duema-target-10000/related-2694-names.log",
+            "passedCases": [
+              "main batch 1643 strict full-face official parsing, images, restrictions and forty-card saved decks",
+              "Justice sympathy counts own current creatures and bottoms out at one mana 0,0",
+              "Justice sympathy counts own current creatures and bottoms out at one mana 0,1",
+              "Justice sympathy counts own current creatures and bottoms out at one mana 0,3",
+              "Justice sympathy counts own current creatures and bottoms out at one mana 0,6",
+              "Justice sympathy counts own current creatures and bottoms out at one mana 0,8",
+              "Justice sympathy counts own current creatures and bottoms out at one mana 1,0",
+              "Justice sympathy counts own current creatures and bottoms out at one mana 1,1",
+              "Justice sympathy counts own current creatures and bottoms out at one mana 1,3",
+              "Justice sympathy counts own current creatures and bottoms out at one mana 1,6",
+              "Justice sympathy counts own current creatures and bottoms out at one mana 1,8",
+              "Justice sympathy excludes real seals and is disabled by opposing Diamond Star",
+              "Justice protects every allied creature from grave, hand and mana moves during only the next opposing turn 0,dm01-027",
+              "Justice protects every allied creature from grave, hand and mana moves during only the next opposing turn 0,dm01-086",
+              "Justice protects every allied creature from grave, hand and mana moves during only the next opposing turn 0,dm01-039",
+              "Justice protects every allied creature from grave, hand and mana moves during only the next opposing turn 1,dm01-027",
+              "Justice protects every allied creature from grave, hand and mana moves during only the next opposing turn 1,dm01-086",
+              "Justice protects every allied creature from grave, hand and mana moves during only the next opposing turn 1,dm01-039",
+              "Justice does not stop seed and gear departures or shield, mana and hand card movement",
+              "Justice blocks battle destruction and power-zero rules destruction during the protected turn",
+              "Remember the Name destroys the selected foe and locks every same-name entry, attack and block until own start 0",
+              "Remember the Name destroys the selected foe and locks every same-name entry, attack and block until own start 1",
+              "Remember the Name stops blocking by a same-name existing creature without removing its blocker ability",
+              "Remember the Name still records the selected creature name when its destruction is replaced destroyToHand",
+              "Remember the Name still records the selected creature name when its destruction is replaced spellStay",
+              "Remember the Name with no opposing creature creates no prohibition",
+              "official QA39753/39754 uses only the Twinpact creature name for the prohibition dm01-069",
+              "official QA39753/39754 uses only the Twinpact creature name for the prohibition dmex15-b032",
+              "official QA39749/39751 remembers all names of a linked God and forbids attacking with a linked name false",
+              "official QA39749/39751 remembers all names of a linked God and forbids attacking with a linked name true",
+              "COMPLEX VORTEX destroys only an untapped enemy then independently offers an own sacrifice 0,false",
+              "COMPLEX VORTEX destroys only an untapped enemy then independently offers an own sacrifice 0,true",
+              "COMPLEX VORTEX destroys only an untapped enemy then independently offers an own sacrifice 1,false",
+              "COMPLEX VORTEX destroys only an untapped enemy then independently offers an own sacrifice 1,true",
+              "COMPLEX VORTEX still permits its own sacrifice without an eligible enemy and skips it with no own creature false",
+              "COMPLEX VORTEX still permits its own sacrifice without an eligible enemy and skips it with no own creature true",
+              "COMPLEX VORTEX destruction attempt with a destruction-to-hand replacement still returns the spell",
+              "New destruction spells execute from actual shields without paying mana dmex15-b024",
+              "New destruction spells execute from actual shields without paying mana promoy22-073",
+              "Delayed Justice and same-name restrictions survive moving the used spell card",
+              "phase1643 legal forty games terminate and conserve all eighty cards across a JSON continuation 0",
+              "phase1643 legal forty games terminate and conserve all eighty cards across a JSON continuation 1",
+              "Momo Mugen suppresses resolved mono-color Justice and name-lock effects, and ignoring that source restores them",
+              "Momo Mugen silences both instructions of a newly cast COMPLEX VORTEX",
+              "COMPLEX VORTEX returns after a selected sacrifice is prevented by a resolved Apocalypse spell"
+            ],
+            "logSha256": "264d52e2c1f1a88b4a14cbc45c9224babb477061f7cff59634e789721e4095d4"
+          },
+          {
+            "name": "related-2694-ui-positive",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=(?:both\\ public\\ mana\\ strips\\ show\\ every\\ card\\ and\\ its\\ tap\\ state\\ without\\ changing\\ the\\ game|phone\\ restores\\ the\\ classic\\ mana\\ counters,\\ placement\\ highlight\\ and\\ AI\\ anchors\\ without\\ changing\\ the\\ game|the\\ board\\ conceals\\ opposing\\ face\\-down\\ mana\\ identities\\ while\\ its\\ owner\\ can\\ inspect\\ them|Galaxyshield\\ adds\\ one\\ face\\-up\\ tile\\ and\\ reveals\\ only\\ public\\ shield\\ cards|manual\\ screen\\ renders\\ the\\ three\\ phase\\ steps,\\ current\\ guidance,\\ readable\\ cards\\ and\\ only\\ valid\\ engine\\ action\\ buttons|selecting\\ an\\ attacker\\ highlights\\ legal\\ creature\\ and\\ shield\\ targets\\ without\\ executing\\ the\\ attack\\ or\\ reading\\ shield\\ contents|quadruple\\ and\\ infinity\\ breakers\\ expose\\ a\\ player\\ attack\\ and\\ preserve\\ their\\ subsequent\\ shield\\-selection\\ decisions|single\\ effect\\ targets,\\ blockers\\ and\\ evolution\\ bases\\ can\\ be\\ selected\\ from\\ the\\ board,\\ while\\ ambiguous\\ multi\\-target\\ choices\\ cannot|Mugen\\ Crime\\ and\\ mana\\-return\\ selections\\ show\\ the\\ selected\\ count\\ and\\ retain\\ unambiguous\\ board\\ selection|many\\ choices\\ can\\ be\\ filtered\\ without\\ changing\\ action\\ ids,\\ losing\\ decline\\ choices\\ or\\ mutating\\ the\\ engine|the\\ screen\\ never\\ exposes\\ opponent\\ private\\ hand\\ or\\ shield\\ card\\ ids,\\ including\\ while\\ AI\\ is\\ declaring\\ a\\ hand\\ ability|end\\-turn\\ review\\ appears\\ only\\ for\\ an\\ available\\ attack\\ and\\ cannot\\ replace\\ or\\ bypass\\ engine\\ permission|normal\\ and\\ twinpact\\ hand\\ actions\\ expose\\ legal\\ faces,\\ disabled\\ reasons\\ and\\ an\\ ability\\-details\\ button|mana\\ summons\\ remain\\ accessible\\ and\\ the\\ desktop\\ hand\\ stays\\ visible\\ during\\ attacks\\ even\\ after\\ panel\\ minimization|desktop\\ hand\\ stays\\ visible\\ with\\ every\\ card\\ during\\ mana\\ payment\\ without\\ changing\\ the\\ pending\\ decision|card\\ names\\ and\\ log\\ content\\ are\\ escaped,\\ while\\ current\\ public\\ power\\ and\\ game\\ restrictions\\ remain\\ readable|NewWorld\\ fields\\ show\\ stored\\ cards\\ and\\ use\\ state\\ and\\ Mugen\\ choices\\ show\\ progress\\ and\\ board\\ targets|Redzone\\ hand\\ and\\ zone\\ controls\\ expose\\ Pandora\\ and\\ extra\\ summons\\ with\\ sealed\\ hosts\\ inert|Murder\\ hand\\ view\\ and\\ sealing\\ targets\\ are\\ usable\\ from\\ the\\ same\\ manual\\ board|board\\ badges\\ count\\ nested\\ evolution\\ sources\\ on\\ both\\ sides\\ and\\ refresh\\ after\\ source\\ removal)",
+              "tests/manual-ui.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 2.478,
+            "log": "tmp/duema-target-10000/related-2694-ui-positive.log",
+            "passedCases": [
+              "both public mana strips show every card and its tap state without changing the game",
+              "phone restores the classic mana counters, placement highlight and AI anchors without changing the game",
+              "the board conceals opposing face-down mana identities while its owner can inspect them",
+              "Galaxyshield adds one face-up tile and reveals only public shield cards",
+              "manual screen renders the three phase steps, current guidance, readable cards and only valid engine action buttons",
+              "selecting an attacker highlights legal creature and shield targets without executing the attack or reading shield contents",
+              "quadruple and infinity breakers expose a player attack and preserve their subsequent shield-selection decisions",
+              "single effect targets, blockers and evolution bases can be selected from the board, while ambiguous multi-target choices cannot",
+              "Mugen Crime and mana-return selections show the selected count and retain unambiguous board selection",
+              "many choices can be filtered without changing action ids, losing decline choices or mutating the engine",
+              "the screen never exposes opponent private hand or shield card ids, including while AI is declaring a hand ability",
+              "end-turn review appears only for an available attack and cannot replace or bypass engine permission",
+              "normal and twinpact hand actions expose legal faces, disabled reasons and an ability-details button",
+              "mana summons remain accessible and the desktop hand stays visible during attacks even after panel minimization",
+              "desktop hand stays visible with every card during mana payment without changing the pending decision",
+              "card names and log content are escaped, while current public power and game restrictions remain readable",
+              "NewWorld fields show stored cards and use state and Mugen choices show progress and board targets",
+              "Redzone hand and zone controls expose Pandora and extra summons with sealed hosts inert",
+              "Murder hand view and sealing targets are usable from the same manual board",
+              "board badges count nested evolution sources on both sides and refresh after source removal"
+            ],
+            "logSha256": "45dc03091e0c20bab3ce1f0e8ef6223b52fc5c10c731270d20dcc894c4b9c7d2"
+          },
+          {
+            "name": "related-2694-guard-ui",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=both public mana strips|nested evolution sources|seals",
+              "tests/manual-ui.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 0.751,
+            "log": "tmp/duema-target-10000/related-2694-guard-ui.log",
+            "passedCases": [
+              "both public mana strips show every card and its tap state without changing the game",
+              "board badges count nested evolution sources on both sides and refresh after source removal"
+            ],
+            "logSha256": "3b63f349c0c0eae87e434edc3dbcdfe0d1c0e4106b0da36d28dc8ef081c82a1d"
+          },
+          {
+            "name": "related-2694",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard1964-effects.test.mjs",
+              "tests/standard2545-effects.test.mjs",
+              "tests/manual-ui.test.mjs",
+              "tests/online-ui.test.mjs",
+              "tests/battle-insights.test.mjs"
+            ],
+            "code": -9,
+            "timedout": false,
+            "seconds": 304.198,
+            "log": "tmp/duema-target-10000/related-2694.log",
+            "passedCases": [
+              "card status combines real tap state, attack restrictions and correct G Strike expiry, and refreshes at turn end",
+              "ready and tapped creatures explain the actual phase, player and legal attack availability",
+              "nested evolution sources and EX Life shields are public and counted from current physical cards",
+              "sealed and facedown cards and facedown sources do not expose names or artwork",
+              "temporary power, untap locks and skipped untap show their own durations without changing state",
+              "attack status ignores stale incarnations and restrictions ignored by the active board",
+              "payment review uses the actual spell face and shows only explicitly selected mana",
+              "payment review retains the chosen physical NEO base and names no-base summons correctly",
+              "multi-base grave evolution review keeps every selected base through the deferred payment",
+              "recording human and CPU actions is transparent and a saved report reproduces the last move",
+              "failed moves are recorded without losing the pre-action snapshot and recent action history is bounded",
+              "diagnostic and resume encoding preserves infinity and plain Unicode content"
+            ],
+            "logSha256": "95db32fffed0d32b7996e4a0b89a99cb4f48ee650ca7af7d00deebd2671b0a9a",
+            "status": "interrupted-observed-case-results-only",
+            "notOverallPass": true
+          }
+        ],
+        "sourceHashes": {
+          "dist/engine.js": "62e8ed37a445532665039a81cbf327873051e99e61f6744353abf59d66613cf7",
+          "dist/six-photo-rules.js": "a75aa36e75be9b05903c7ffdb854690521d345afdb557f042c01791bee7e565c",
+          "dist/manual-ui.js": "e2abb831fb9383a0d1e9429a89706486b1c6e3e1e0082226c75b8507d4854ac5",
+          "dist/online-ui.js": "09a79cdcba296b387b7e5fdb4589e086cf0fc50c5e896b85983be7f45b616c0c",
+          "dist/app.js": "8550728ef218f02f6ce5f9e764a3bc47a4762496ca0ec2cad1dcde401a59bbb0",
+          "dist/battle-insights.js": "52fbf21e09bde8090982304d90684ddeaa54e13828b5b4988ae3b83a6026fd4b",
+          "server/duel-core.mjs": "5a5759f7b737c8e1749ca455d1d40e30afcef5579989452639ad43953a21b4e1",
+          "tests/standard2694-effects.test.mjs": "189a79de06ec6d4030ea0e1aef9fe7c266876c2232e0bc1a089c5fe3dc9caff5"
+        },
+        "relatedScope": "Explicit positive UI test names exclude the legacy 30 complete-game cases. Earlier negative test-name pattern matched parent filename and unintentionally enabled old games; both unfinished groups were stopped and remain unconfirmed. The name regression run completed all 45 cases, including its two legacy games; it is not repeated. Only 12 observed passing battle-insights cases are adopted from interrupted run, never an overall pass.",
+        "scope": "Full official spell/image/reprint identity/regulation. Name selection is public; both-player creature-entry/spell-cast prohibition is separate from summon-only restriction and ignores creature itself rather than ability-only mute. Existing physical-seal ignored-state machinery is reused without inventing seals or moving cards, and expiry restores original tapped/incarnation/source properties. Existing IDs/save formats preserved; AES/account/physical uniqueness tested. No full npm test or old long CPU group."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11764,
+        "addedNames": 288,
+        "remaining": 85,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2694,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 409,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2693,
-    "nextPhase": 2694,
+    "lastVerifiedPhase": 2694,
+    "nextPhase": 2695,
     "workInProgress": null,
     "nextCandidates": [
-      "dmex08-005",
-      "dm23bd7-009",
-      "dm24rp4-026"
+      "dm25rp4-025",
+      "dm25ex4-024",
+      "dm23rp2-025",
+      "dm22rp2-007"
     ],
     "steps": "Verified2676 adds full4-face original dmbd13-001 on one physical card. Current11742,target11849,remaining107; current373 request added266. All84 distinct focused+154 related, check22.326s, actual nameKey audit and old11741 definitions/IDs/images/save invariants pass. All4 exact printed-name official searches sameID, all4 full images reviewed, official38702 caster destruction choice and40142 actual revolution exchange failure/no flip/continued attack. Shared3-face helpers generalized optional base argument; old0/1/2 saves and sequential awakening/release unchanged. New card fronts7 awaken directly final21, mandatory3-way ParallelRelease, paid7 allfronts/paid21 final, exact source/partner colors, source mute/seals, rainbow onebody, actual Jigen pureflips all4, snapshot/encrypted choices, public opponent top3/twin-cost/Infinity/owner order, actual freeze attack+block expiry, Nature ramp/optional return and final attack draw+ramp+optional fight. Infinity fixture corrected from Genmu-muted SliverQueen5 permission to real unmuted StormHole7, then unbounded cap omitted; public Target preview fixed; no unresolved new-card issue. Next grouped candidates promoy14-037 startHandForbiddenPulse, dmr09-025 exactDeckTopMana provenance, dm23ex3-OR2 entry-trigger suppression distinct from entry rules. Other screened native text dmrp10-009 shield-group replacement/secret look/exchange; dmx12a-014 printed tap-icon borrow needs image; dmx08-010 variable2/3 mana+tap-trigger grave across payments; dmex07-m06 mixedbattlegrave simultaneous cost+orderedBottom and physicalDolszak/sources held; dm25rp4-025 nested soul counterexecution; dm26rp3-004 cross-owner physical twinspell then graveelement entry. Not registered partially. Older pending/full/long arrays unchanged; knownpending103 plus4 genuine discoveries required. No push/publication/Netlify/automation restart.",
     "knownIssues": [
@@ -903062,12 +903922,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2693,
-      "baseline": "b8c9b4a7d960921109d7af52b3ac9b56d1edf015",
-      "supportedNames": 11763,
-      "artifact": "tools/target10000-registration-checkpoint-2693.json",
-      "checkedAt": "2026-12-05T23:52:10.818Z",
-      "localCommit": "66bdc1d99228a33f6600664f72d3db9917e64152"
+      "phase": 2694,
+      "baseline": "a934fe73ba35374ab1323cd57ec692fe7f311c1f",
+      "supportedNames": 11764,
+      "artifact": "tools/target10000-registration-checkpoint-2694.json",
+      "checkedAt": "2026-12-06T00:41:15.534Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -906190,8 +907049,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11763,
-      "remaining": 86,
+      "currentNames": 11764,
+      "remaining": 85,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -906200,19 +907059,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2693,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2693.json",
+      "lastPhase": 2694,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2694.json",
       "nextCandidates": [
-        "dmex08-005",
-        "dm23bd7-009",
-        "dm24rp4-026"
+        "dm25rp4-025",
+        "dm25ex4-024",
+        "dm23rp2-025",
+        "dm22rp2-007"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "66bdc1d99228a33f6600664f72d3db9917e64152",
-      "lastVerifiedCommit": "66bdc1d99228a33f6600664f72d3db9917e64152",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11763 plus known pending 87 = catalogue 11850. Target11849 still needs -1 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11764 plus known pending 86 = catalogue 11850. Target11849 still needs -1 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11850,
       "additionalDistinctDiscoveryNeeded": -1,
@@ -906223,25 +907083,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": -1,
-      "addedNames": 287,
-      "knownPendingNames": 87,
+      "addedNames": 288,
+      "knownPendingNames": 86,
       "additionalDistinctDiscoveriesRequired": -1,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11762,
-        "addedNames": 286,
-        "remaining": 87,
+        "currentNames": 11763,
+        "addedNames": 287,
+        "remaining": 86,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2692,
-        "lastVerifiedCodeCommit": "25190a82b4b535b73eebcb7b0b3a63ccdab08cb3",
+        "lastVerifiedPhase": 2693,
+        "lastVerifiedCodeCommit": "66bdc1d99228a33f6600664f72d3db9917e64152",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 407,
+          "addedNames": 408,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -938612,7 +939472,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2693,
+      "phase": 2694,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -939150,8 +940010,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11763,
-      "remaining": 86,
+      "currentNames": 11764,
+      "remaining": 85,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -939160,19 +940020,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2693,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2693.json",
+      "lastPhase": 2694,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2694.json",
       "nextCandidates": [
-        "dmex08-005",
-        "dm23bd7-009",
-        "dm24rp4-026"
+        "dm25rp4-025",
+        "dm25ex4-024",
+        "dm23rp2-025",
+        "dm22rp2-007"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "66bdc1d99228a33f6600664f72d3db9917e64152",
-      "lastVerifiedCommit": "66bdc1d99228a33f6600664f72d3db9917e64152",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11763 plus known pending 87 = catalogue 11850. Target11849 still needs -1 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11764 plus known pending 86 = catalogue 11850. Target11849 still needs -1 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11850,
       "additionalDistinctDiscoveryNeeded": -1,
@@ -939183,25 +940044,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": -1,
-      "addedNames": 408,
-      "knownPendingNames": 87,
+      "addedNames": 409,
+      "knownPendingNames": 86,
       "additionalDistinctDiscoveriesRequired": -1,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11763,
-        "addedNames": 287,
-        "remaining": 86,
+        "currentNames": 11764,
+        "addedNames": 288,
+        "remaining": 85,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2693,
-        "lastVerifiedCodeCommit": "66bdc1d99228a33f6600664f72d3db9917e64152",
+        "lastVerifiedPhase": 2694,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 408,
+          "addedNames": 409,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -940053,17 +940914,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11763,
-      "addedNames": 287,
-      "remaining": 86,
+      "currentNames": 11764,
+      "addedNames": 288,
+      "remaining": 85,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2693,
-      "lastVerifiedCodeCommit": "66bdc1d99228a33f6600664f72d3db9917e64152",
+      "lastVerifiedPhase": 2694,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 408,
+        "addedNames": 409,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -940467,9 +941328,9 @@
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11763,
-      "completedNames": 10,
-      "remainingNames": 86,
+      "currentSupportedNames": 11764,
+      "completedNames": 11,
+      "remainingNames": 85,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -940479,7 +941340,8 @@
         2690,
         2691,
         2692,
-        2693
+        2693,
+        2694
       ],
       "added": [
         {
@@ -940521,6 +941383,10 @@
         {
           "id": "dm25ex1-016",
           "name": "愛銀河ヴィーナス・コズミックノヴァ"
+        },
+        {
+          "id": "dmex08-169",
+          "name": "緊急プレミアム殿堂"
         }
       ],
       "latestVerifiedCodeCommit": "66bdc1d99228a33f6600664f72d3db9917e64152",
@@ -940564,10 +941430,6 @@
           "reason": "前回の要約でドラグ変怪とIDの対応を混同していたため訂正。別カードとして未加算。相手のカードだけの攻撃制限無視を、召喚酔い・自分の制限・攻撃コストと区別する処理が必要。"
         },
         {
-          "id": "dmex08-169",
-          "reason": "Official text says the creature itself is ignored, not only its abilities. Requires native nonexistence/entry/cast-name lock until next own start; do not implement as ability mute only."
-        },
-        {
           "id": "dm23bd4-010",
           "reason": "Charger and GStrike alone are partial: printed partner-only mana-as-all-civilizations needs partner-format support; not added."
         }
@@ -940581,11 +941443,12 @@
         "dm26rp4-OR1"
       ],
       "previewReleaseDate": "2026-12-19",
-      "next": "HEADから継続し、名称指定ロック／シールド進化離脱／虹勲章の実行置換を公式照合。物理条件の代替方式は未回答を維持。長時間CPU戦・全体npm test・既存長時間群は再実行せず未確認を記録。push・公開・Netlify・自動実行再開なし。",
+      "next": "Continue ordinary cards toward 11849; no push/publication/Netlify/automation. Legacy long games remain unconfirmed; use explicit positive title filters, never negative exclusions.",
       "nextCandidates": [
-        "dmex08-169",
-        "dmex08-005",
-        "dm25rp4-025"
+        "dm22rp2-007",
+        "dm25rp4-025",
+        "dm25ex4-024",
+        "dm23rp2-025"
       ],
       "reviewedAlreadySupported2693": [
         {
@@ -940612,38 +941475,21 @@
       ]
     },
     "lastTurnResult": {
-      "phases": [
-        2693
-      ],
-      "startSupportedNames": 11762,
+      "phase": 2694,
+      "status": "verified-local",
+      "supportedNames": 11764,
+      "remaining": 85,
+      "focusedDistinct": 71,
+      "relatedDistinct": 288,
       "added": [
-        "愛銀河ヴィーナス・コズミックノヴァ"
+        "dmex08-169"
       ],
-      "supportedNames": 11763,
-      "remaining": 86,
-      "focusedByPhase": {
-        "2693": 91
-      },
-      "distinctRelatedByPhase": {
-        "2693": 544
-      },
-      "checks": "Focused/related named cases, npm run check, nameKey audit, original-ID/save-format invariants passed. Interrupted old CPU run is explicitly not counted as overall pass.",
-      "corrections": [
-        "既存のreturnExtraCardsの未定義seen参照を修正。GR22件とShedas/Alice6件を再検証し合格。",
-        "シールド進化で裏向きの進化元名を選択肢へ漏らさず、選択した城も同時移動する。"
-      ],
-      "fullSuite": "中断・合否未確認",
-      "next": [
-        "dmex08-169",
-        "dmex08-005",
-        "dm25rp4-025"
-      ],
+      "next": "Continue ordinary cards toward 11849; no push/publication/Netlify/automation. Legacy long games remain unconfirmed; use explicit positive title filters, never negative exclusions.",
       "publication": {
         "pushed": false,
         "pages": false,
         "netlifyUpdated": false
-      },
-      "latestVerifiedCodeCommit": "66bdc1d99228a33f6600664f72d3db9917e64152"
+      }
     },
     "registeredLongVerificationPending": [
       {
@@ -940651,6 +941497,12 @@
         "case": "legal forty CPU game finishes after JSON continuation conserving eighty identities",
         "status": "中断・合否未確認",
         "reason": "Optional broad run stopped after 283.986s after non-CPU files completed; same CPU run/group not repeated. Its non-CPU alternatives are split and verified separately. New Venus has 91 focused cases including authenticated replay and conservation."
+      },
+      {
+        "file": "tests/manual-ui.test.mjs",
+        "case": "manual UI complete game: seeds 1–30",
+        "status": "中断・合否未確認",
+        "reason": "Optional broad run stopped at304.198s; attempted negative-pattern split still matched parent filename and stopped399.58s. Those unfinished games are not a pass and must not be repeated unchanged. All20 non-game UI titles explicitly selected and passed; new card has71 distinct focused cases."
       }
     ]
   },
@@ -992525,10 +993377,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2693,
+    "phase": 2694,
     "threshold": 11849,
-    "supportedNames": 11763,
-    "pendingNames": 87,
+    "supportedNames": 11764,
+    "pendingNames": 86,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -992537,7 +993389,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2693.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2694.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
