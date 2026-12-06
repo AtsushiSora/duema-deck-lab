@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-06",
   "catalogueNames": 11850,
-  "supportedNames": 11782,
-  "pendingNames": 68,
-  "phase": 2712,
+  "supportedNames": 11783,
+  "pendingNames": 67,
+  "phase": 2713,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -68,7 +68,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 36,
+    "クリーチャー": 35,
     "進化クリーチャー": 4,
     "呪文": 18,
     "スター進化クリーチャー": 1,
@@ -81,7 +81,7 @@
     "進化クリーチャー(進化V)": 1
   },
   "reasons": {
-    "未対応の能力文": 57,
+    "未対応の能力文": 56,
     "複数面・特殊カードタイプまたは情報不足": 9,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
@@ -914773,29 +914773,253 @@
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "verifiedCodeCommit": "708203e7e7da1e7bba4a5bcc686deec45d5526ce",
       "localCommit": "708203e7e7da1e7bba4a5bcc686deec45d5526ce"
+    },
+    {
+      "phase": 2713,
+      "checkedAt": "2026-12-06T10:54:39.551Z",
+      "baseline": "c6e2129c0fe01a8ca930aa2f2ee1088c28ccebc3",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11782,
+      "currentNames": 11783,
+      "remainingNames": 66,
+      "added": [
+        {
+          "id": "dmx22b-069",
+          "name": "ロックマンエグゼ＆勝太"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2713,
+        "baseline": "c6e2129c0fe01a8ca930aa2f2ee1088c28ccebc3",
+        "originalDefinitionsUnchanged": 11782,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11783,
+        "uniqueIds": 11783,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11861,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11782,
+        "existingImageReferenceRowsUnchanged": 16022,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2713": {
+          "name": "official-2713",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2713.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.046,
+          "log": "tmp/duema-target-10000/official-2713.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2713-complete": {
+          "name": "focused-2713-complete",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2713-effects.test.mjs",
+            "tests/qr-ability2713.test.mjs",
+            "tests/qr-ability-online2713.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 12.027,
+          "log": "tmp/duema-target-10000/focused-2713-complete.log",
+          "passed": 76,
+          "logSha256": "c2aa1406b738d84709f1c52dfdee0da3920d95e301bb2ccfe0a6f085b504f8d8"
+        },
+        "related-2713-native": {
+          "name": "related-2713-native",
+          "command": [
+            "node",
+            "--test",
+            "tests/mana-payment.test.mjs",
+            "tests/battle-insights.test.mjs",
+            "tests/standard1498-effects.test.mjs",
+            "tests/standard2471-effects.test.mjs",
+            "tests/standard2469-effects.test.mjs",
+            "tests/standard2712-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.229,
+          "log": "tmp/duema-target-10000/related-2713-native.log",
+          "passed": 269,
+          "logSha256": "ddb386f849eac6789386c2fadae95c2e2281517d9f66b183aa2bc7a9d72af800"
+        },
+        "check-2713-complete": {
+          "name": "check-2713-complete",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.378,
+          "log": "tmp/duema-target-10000/check-2713-complete.log",
+          "passed": 0,
+          "logSha256": "9e9ea8e34ccabaccc853f7a3176e6d9aaae9870e1d4751ced1d93dc4a4b79acd"
+        },
+        "audit-2713": {
+          "name": "audit-2713",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.146,
+          "log": "tmp/duema-target-10000/audit-2713.log",
+          "passed": 0,
+          "logSha256": "43d0bd7a796ecea309a699e2f91b7e05225dc0ed9925af8c672769bf53c1fb78"
+        },
+        "invariants-2713-final": {
+          "name": "invariants-2713-final",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2713"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.597,
+          "log": "tmp/duema-target-10000/invariants-2713-final.log",
+          "passed": 0,
+          "logSha256": "5b481db5b2d0b16d20e06071d89218db2ce685bf534a695e52e8447610e30bce"
+        },
+        "related-2713-online": {
+          "name": "related-2713-online",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(?:a\\ waiting\\ invitation\\ reveals\\ only\\ the\\ host\\ profile;\\ a\\ third\\ account\\ cannot\\ read\\ or\\ act\\ after\\ joining|the\\ server\\ validates\\ turn\\ ownership\\ and\\ stale\\ revisions\\ and\\ never\\ accepts\\ a\\ caller\\-supplied\\ game\\ state|a\\ repeated\\ move\\ request\\ and\\ an\\ uncertain\\ create\\ response\\ are\\ idempotent|concurrent\\ actions\\ from\\ a\\ duplicated\\ tab\\ commit\\ exactly\\ once|HTTP\\ middleware\\ rejects\\ anonymous,\\ forged,\\ wrong\\-provider\\ and\\ cross\\-origin\\ requests\\ and\\ binds\\ identity\\ to\\ verified\\ claims|HTTP\\ server\\ rejects\\ mismatched\\ client\\ rules\\ before\\ accessing\\ any\\ room\\ or\\ applying\\ a\\ move|concurrent\\ room\\ creation\\ on\\ two\\ devices\\ binds\\ an\\ account\\ to\\ only\\ one\\ active\\ room|a\\ face\\-down\\ mana\\ payment\\ identifies\\ the\\ original\\ only\\ to\\ its\\ controller\\ while\\ retaining\\ one\\ colorless\\ mana)",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.323,
+          "log": "tmp/duema-target-10000/related-2713-online.log",
+          "passed": 8,
+          "logSha256": "9f6830ffbfdedee08b52ef54f8bcfad76841e4cc063b8d8d8a52487091a4f70d"
+        },
+        "related-2713-app-final": {
+          "name": "related-2713-app-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/manual-app.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 73.836,
+          "log": "tmp/duema-target-10000/related-2713-app-final.log",
+          "passed": 104,
+          "logSha256": "66894fecad9882574abc404a19ea9f2e6f6094826cf9118656eab20e2cfceac3"
+        },
+        "related-2713-shield-execution": {
+          "name": "related-2713-shield-execution",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2686-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.7,
+          "log": "tmp/duema-target-10000/related-2713-shield-execution.log",
+          "passed": 51,
+          "logSha256": "3ae4901e7bd548403b06d86fee20c24e59ef701de54d56584e0495cb05dd81bd"
+        },
+        "audit-2713-final": {
+          "name": "audit-2713-final",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.101,
+          "log": "tmp/duema-target-10000/audit-2713-final.log",
+          "passed": 0,
+          "logSha256": "43d0bd7a796ecea309a699e2f91b7e05225dc0ed9925af8c672769bf53c1fb78"
+        }
+      },
+      "totalTestsPassed": 508,
+      "manifest": "tools/support-phase-2713.json",
+      "supported": 11783,
+      "pending": 67,
+      "engineVersion": "0.605.24",
+      "held": [
+        {
+          "id": "dmex08-005",
+          "name": "英知ザクス・コット",
+          "reason": "シールド進化元になるシールド・ゴー/G城の一次裁定未確認。48件試作は独立記録、登録には加算せず。"
+        }
+      ],
+      "nextCandidates": [
+        "松本大先生（HC版判定）",
+        "アーティストペン（イラストレーター全体照合）"
+      ],
+      "verificationScope": "公式QA37817と実応答today_ability/7画像全文を照合。召喚時任意読取、相手への能力公開、永続付与、非召喚では取得せず、進化引継ぎと再入場時失効。取得不能時は実公式ページ確認か任意不使用。",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2713-stacking",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2713-effects.test.mjs",
+            "tests/qr-ability2713.test.mjs",
+            "tests/qr-ability-online2713.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.716,
+          "log": "tmp/duema-target-10000/focused-2713-stacking.log",
+          "reason": "Initial undefined execution payload was fixed by persisting the QR reading in native execution metadata. Additional failing fixtures were corrected to native mana-payment title, zero-card optional draw choice, evolved GG base and Ov structured selection values. Evolution-grant stacking and direct shield-summon route were implemented and all final 76 focused cases passed. No unresolved current-batch failure."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2712,
-    "nextPhase": 2713,
-    "workInProgress": {
-      "phase": 2713,
-      "status": "archived-unregistered-prototype",
-      "artifact": "tools/target10000-zax-prototype-2713.json",
-      "cards": [
-        {
-          "id": "dmex08-005",
-          "name": "英知ザクス・コット"
-        }
-      ],
-      "runtimeRestoredTo": "708203e7e7da1e7bba4a5bcc686deec45d5526ce",
-      "namesAdded": 0,
-      "reason": "Shield-Go/G-castle evolution replacement rules remain unverified; native prototype48 and related62 are engineering evidence only."
-    },
+    "lastVerifiedPhase": 2713,
+    "nextPhase": 2714,
+    "workInProgress": null,
     "nextCandidates": [
-      "dmx22b-069",
-      "dmx12b-019",
-      "dmx22b-103"
+      "松本大先生（HC版判定）",
+      "アーティストペン（イラストレーター全体照合）"
     ],
     "steps": "Research SoulPhoenix independent evolution-base reconstruction and other native ordinary candidates. Keep physical substitute approval pending; no publication/full suite/old long reruns.",
     "knownIssues": [
@@ -915698,12 +915922,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2712,
-      "baseline": "406dde52506bf41e4ebe57b3d522b3a920f74a3f",
-      "supportedNames": 11782,
-      "artifact": "tools/target10000-registration-checkpoint-2712.json",
-      "checkedAt": "2026-12-06T09:55:55.672Z",
-      "localCommit": "708203e7e7da1e7bba4a5bcc686deec45d5526ce"
+      "phase": 2713,
+      "baseline": "c6e2129c0fe01a8ca930aa2f2ee1088c28ccebc3",
+      "supportedNames": 11783,
+      "artifact": "tools/target10000-registration-checkpoint-2713.json",
+      "checkedAt": "2026-12-06T10:54:39.551Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -918827,8 +919050,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11782,
-      "remaining": 67,
+      "currentNames": 11783,
+      "remaining": 66,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -918837,22 +919060,21 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2712,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2712.json",
+      "lastPhase": 2713,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2713.json",
       "nextCandidates": [
-        "dmex08-005",
-        "dm12-005",
-        "dmex18-051"
+        "松本大先生（HC版判定）",
+        "アーティストペン（イラストレーター全体照合）"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "708203e7e7da1e7bba4a5bcc686deec45d5526ce",
-      "lastVerifiedCommit": "708203e7e7da1e7bba4a5bcc686deec45d5526ce",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey supported 11778; known pending 72; catalogue 11850. Raw pending includes reprint/title aliases and physical-condition cards, so it does not guarantee 71 implementable genuinely distinct cards. Do not inflate counts or change the requested target.",
+      "countExplanation": "Actual nameKey supported11783; raw pending67 includes11 alternate-title reprints. At most56 currently catalogued genuinely distinct pending names against66 remaining. Need at least10 new candidates; no aliases/partial implementations counted. Existing semantic duplicate held, unchanged.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11850,
-      "additionalDistinctDiscoveryNeeded": 0,
+      "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
         "dm18-138 -> dm01-108",
@@ -918873,7 +919095,7 @@
         "remaining": 71,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
         "lastVerifiedPhase": 2708,
-        "lastVerifiedCodeCommit": "9aa969a508de23edf3c686f6d13b08b90882eb87",
+        "lastVerifiedCodeCommit": "708203e7e7da1e7bba4a5bcc686deec45d5526ce",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
@@ -951246,7 +951468,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2712,
+      "phase": 2713,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -951784,8 +952006,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11782,
-      "remaining": 67,
+      "currentNames": 11783,
+      "remaining": 66,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -951794,22 +952016,21 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2712,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2712.json",
+      "lastPhase": 2713,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2713.json",
       "nextCandidates": [
-        "dmex08-005",
-        "dm12-005",
-        "dmex18-051"
+        "松本大先生（HC版判定）",
+        "アーティストペン（イラストレーター全体照合）"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "708203e7e7da1e7bba4a5bcc686deec45d5526ce",
-      "lastVerifiedCommit": "708203e7e7da1e7bba4a5bcc686deec45d5526ce",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey supported 11778; known pending 72; catalogue 11850. Raw pending includes reprint/title aliases and physical-condition cards, so it does not guarantee 71 implementable genuinely distinct cards. Do not inflate counts or change the requested target.",
+      "countExplanation": "Actual nameKey supported11783; raw pending67 includes11 alternate-title reprints. At most56 currently catalogued genuinely distinct pending names against66 remaining. Need at least10 new candidates; no aliases/partial implementations counted. Existing semantic duplicate held, unchanged.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11850,
-      "additionalDistinctDiscoveryNeeded": 0,
+      "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
         "dm18-138 -> dm01-108",
@@ -953046,13 +953267,13 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-06T09:56:20.868438+00:00",
+      "checkedAt": "2026-12-06T10:55:26.485749+00:00",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11782,
-      "completedNames": 29,
-      "remainingNames": 67,
+      "currentSupportedNames": 11783,
+      "completedNames": 30,
+      "remainingNames": 66,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -953081,7 +953302,8 @@
         2709,
         2710,
         2711,
-        2712
+        2712,
+        2713
       ],
       "added": [
         {
@@ -953199,6 +953421,10 @@
         {
           "id": "dm25-001",
           "name": "エルメテウス・雷撃・ドラゴン"
+        },
+        {
+          "id": "dmx22b-069",
+          "name": "ロックマンエグゼ＆勝太"
         }
       ],
       "latestVerifiedCodeCommit": "708203e7e7da1e7bba4a5bcc686deec45d5526ce",
@@ -953261,7 +953487,7 @@
         "dm26rp4-OR1"
       ],
       "previewReleaseDate": "2026-12-19",
-      "next": "Use the seven verified official QR ability images for Rockman next; do not replay Zax prototype without resolving the recorded shield-evolution replacement rule.",
+      "next": "Continue current96 request toward11849 from11783; no push/publication/Netlify. Current QR batch complete; unresolved physical-condition policy, HC/artist classification and primary rulings remain separately recorded. Need at least10 genuinely new candidates beyond current distinct pending inventory.",
       "nextCandidates": [
         "dmx22b-069",
         "dmx12b-019",
@@ -953291,10 +953517,10 @@
         }
       ],
       "latestBatch": {
-        "phase": 2712,
+        "phase": 2713,
         "added": 1,
-        "focusedCasesPassed": 62,
-        "relatedCasesPassed": 322
+        "focusedCasesPassed": 76,
+        "relatedCasesPassed": 432
       },
       "ancillaryLongAttempts": [
         {
@@ -953335,20 +953561,25 @@
         "sha256": "f1066364a179b8aa39daefac1135b056a290184ad7928905816fc1be9bac064e",
         "verifiedBy": "Official two images + focused-2700-6099-final + check-2700 + build-card-printings.mjs; included as a separate verified generated-table commit after main phase2700 commit."
       },
-      "latestVerifiedPhase": 2712,
+      "latestVerifiedPhase": 2713,
       "resolvedHolds": [
         {
           "id": "dm25rp4-025",
           "previousPhase": 1787,
           "resolvedPhase": 2702,
           "reason": "Common pre-execution framework now handles all non-creature kinds and physical/virtual paths; 73 focused +195 related cases and check/audits pass. Both full official print images reviewed. No longer unimplemented."
+        },
+        {
+          "id": "dmx22b-069",
+          "resolvedPhase": 2713,
+          "reason": "Actual official response and all7 primary image abilities fully implemented. Optional no-read, true official-page manual reading, authoritative account fetch, native summon routes, payment/reconnect, evolution ability stacking and privacy verified."
         }
       ],
       "latestVerifiedMaintenanceCommit": "ff55f352825d6562c1c4a9feb872934f947957cf",
       "candidateInventory": {
-        "rawPendingNames": 68,
+        "rawPendingNames": 67,
         "alternateNameReprintsNotNewTypes": 11,
-        "unimplementedNewTypeUpperBound": 57,
+        "unimplementedNewTypeUpperBound": 56,
         "additionalCandidatesNeededAtLeast": 10,
         "existingDuplicateHeld": [
           "dm24ex2-019",
@@ -953358,16 +953589,21 @@
       }
     },
     "lastTurnResult": {
-      "supportedNames": 11782,
-      "added": 0,
-      "current96Completed": 29,
-      "targetRemaining": 67,
-      "unregisteredPrototypeCasesPassed": 48,
-      "registeredRegressionCasesPassed": 62,
-      "runtimeRestoredTo": "708203e7e7da1e7bba4a5bcc686deec45d5526ce",
+      "supportedNames": 11783,
+      "added": 1,
+      "phases": [
+        2713
+      ],
+      "current96Completed": 30,
+      "targetRemaining": 66,
+      "focusedCasesPassed": 76,
+      "relatedCasesPassed": 432,
+      "checkRun": "check-2713-complete",
       "fullSuiteStatus": "中断・合否未確認",
       "publication": false,
-      "netlifyUpdated": false
+      "netlifyUpdated": false,
+      "status": "progress",
+      "unregisteredPrototype": "Zax 48-case prototype remains archived/uncounted pending specific shield-evolution ruling."
     },
     "registeredLongVerificationPending": [
       {
@@ -953597,6 +953833,16 @@
       ],
       "worktree": "No unverified runtime/card changes left; next implementation has not started.",
       "physicalAndClockScope": "Previously asked questions remain unanswered; do not infer permission from silence."
+    },
+    "latestQrAbilitySupport": {
+      "phase": 2713,
+      "id": "dmx22b-069",
+      "status": "verified-local",
+      "manifest": "tools/support-phase-2713.json",
+      "checkpoint": "tools/target10000-registration-checkpoint-2713.json",
+      "namesAdded": 1,
+      "allSevenAbilitiesReviewedAndTested": true,
+      "apiDeployment": false
     }
   },
   "registeredCardVerification": {
@@ -1005487,10 +1005733,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2712,
+    "phase": 2713,
     "threshold": 11849,
-    "supportedNames": 11782,
-    "pendingNames": 68,
+    "supportedNames": 11783,
+    "pendingNames": 67,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -1005499,7 +1005745,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2712.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2713.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

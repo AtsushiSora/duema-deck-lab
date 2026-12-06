@@ -80,7 +80,7 @@ export function paymentReviewHTML(s){
  return `<section class="payment-review" aria-label="実行する内容"><strong>実行する内容</strong><p><b>${esc(m.name)}</b><span>${esc(m.origin)}から · ${esc(m.method)}</span></p><p>${esc(m.context)}</p><p class="payment-review-mana">支払うマナ：${m.selected.length?m.selected.map(x=>esc(x.name)).join(' / '):'未選択'}<span>${m.status.amount} / ${m.cost}マナ · ${m.selected.length}枚</span></p></section>`;
 }
 export function recordBattleAction(battle,action,options,execute){
- const s=battle.state,before=structuredClone(s),entry={turn:s.turn,number:s.actions,player:action.player,action:structuredClone(action),manualMana:!!options.manualMana};
+ const s=battle.state,before=structuredClone(s),entry={turn:s.turn,number:s.actions,player:action.player,action:structuredClone(action),manualMana:!!options.manualMana,...(options.officialQrReading?{officialQrReading:structuredClone(options.officialQrReading)}:{})};
  battle.beforeLastAction=before;(battle.recentActions??=[]).push(entry);battle.recentActions=battle.recentActions.slice(-60);
  try{const result=execute(s,action,options);entry.after=s.actions;return result;}catch(e){entry.error=String(e.message||e);throw e;}
 }

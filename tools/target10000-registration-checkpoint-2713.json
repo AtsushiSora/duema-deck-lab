@@ -1,0 +1,238 @@
+{
+  "phase": 2713,
+  "checkedAt": "2026-12-06T10:54:39.551Z",
+  "baseline": "c6e2129c0fe01a8ca930aa2f2ee1088c28ccebc3",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add494",
+  "target": 11849,
+  "before": 11782,
+  "currentNames": 11783,
+  "remainingNames": 66,
+  "added": [
+    {
+      "id": "dmx22b-069",
+      "name": "ロックマンエグゼ＆勝太"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2713,
+    "baseline": "c6e2129c0fe01a8ca930aa2f2ee1088c28ccebc3",
+    "originalDefinitionsUnchanged": 11782,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11783,
+    "uniqueIds": 11783,
+    "added": 1,
+    "duplicateNames": 0,
+    "detailsUnchanged": true,
+    "oldDetailsRowsUnchanged": 11861,
+    "newCatalogueNames": 0,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "verifiedMalformedNameAliasesCorrected": 0,
+    "verifiedPrintNameAliasesCorrected": 0,
+    "canonicalNameCountDelta": 0,
+    "existingImageUrlsUnchanged": 11782,
+    "existingImageReferenceRowsUnchanged": 16022,
+    "officialPrintsReviewed": 1,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2713": {
+      "name": "official-2713",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2713.json",
+        "--resume"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.046,
+      "log": "tmp/duema-target-10000/official-2713.log",
+      "passed": 0,
+      "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+    },
+    "focused-2713-complete": {
+      "name": "focused-2713-complete",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2713-effects.test.mjs",
+        "tests/qr-ability2713.test.mjs",
+        "tests/qr-ability-online2713.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 12.027,
+      "log": "tmp/duema-target-10000/focused-2713-complete.log",
+      "passed": 76,
+      "logSha256": "c2aa1406b738d84709f1c52dfdee0da3920d95e301bb2ccfe0a6f085b504f8d8"
+    },
+    "related-2713-native": {
+      "name": "related-2713-native",
+      "command": [
+        "node",
+        "--test",
+        "tests/mana-payment.test.mjs",
+        "tests/battle-insights.test.mjs",
+        "tests/standard1498-effects.test.mjs",
+        "tests/standard2471-effects.test.mjs",
+        "tests/standard2469-effects.test.mjs",
+        "tests/standard2712-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.229,
+      "log": "tmp/duema-target-10000/related-2713-native.log",
+      "passed": 269,
+      "logSha256": "ddb386f849eac6789386c2fadae95c2e2281517d9f66b183aa2bc7a9d72af800"
+    },
+    "check-2713-complete": {
+      "name": "check-2713-complete",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.378,
+      "log": "tmp/duema-target-10000/check-2713-complete.log",
+      "passed": 0,
+      "logSha256": "9e9ea8e34ccabaccc853f7a3176e6d9aaae9870e1d4751ced1d93dc4a4b79acd"
+    },
+    "audit-2713": {
+      "name": "audit-2713",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.146,
+      "log": "tmp/duema-target-10000/audit-2713.log",
+      "passed": 0,
+      "logSha256": "43d0bd7a796ecea309a699e2f91b7e05225dc0ed9925af8c672769bf53c1fb78"
+    },
+    "invariants-2713-final": {
+      "name": "invariants-2713-final",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2713"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.597,
+      "log": "tmp/duema-target-10000/invariants-2713-final.log",
+      "passed": 0,
+      "logSha256": "5b481db5b2d0b16d20e06071d89218db2ce685bf534a695e52e8447610e30bce"
+    },
+    "related-2713-online": {
+      "name": "related-2713-online",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(?:a\\ waiting\\ invitation\\ reveals\\ only\\ the\\ host\\ profile;\\ a\\ third\\ account\\ cannot\\ read\\ or\\ act\\ after\\ joining|the\\ server\\ validates\\ turn\\ ownership\\ and\\ stale\\ revisions\\ and\\ never\\ accepts\\ a\\ caller\\-supplied\\ game\\ state|a\\ repeated\\ move\\ request\\ and\\ an\\ uncertain\\ create\\ response\\ are\\ idempotent|concurrent\\ actions\\ from\\ a\\ duplicated\\ tab\\ commit\\ exactly\\ once|HTTP\\ middleware\\ rejects\\ anonymous,\\ forged,\\ wrong\\-provider\\ and\\ cross\\-origin\\ requests\\ and\\ binds\\ identity\\ to\\ verified\\ claims|HTTP\\ server\\ rejects\\ mismatched\\ client\\ rules\\ before\\ accessing\\ any\\ room\\ or\\ applying\\ a\\ move|concurrent\\ room\\ creation\\ on\\ two\\ devices\\ binds\\ an\\ account\\ to\\ only\\ one\\ active\\ room|a\\ face\\-down\\ mana\\ payment\\ identifies\\ the\\ original\\ only\\ to\\ its\\ controller\\ while\\ retaining\\ one\\ colorless\\ mana)",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.323,
+      "log": "tmp/duema-target-10000/related-2713-online.log",
+      "passed": 8,
+      "logSha256": "9f6830ffbfdedee08b52ef54f8bcfad76841e4cc063b8d8d8a52487091a4f70d"
+    },
+    "related-2713-app-final": {
+      "name": "related-2713-app-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/manual-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 73.836,
+      "log": "tmp/duema-target-10000/related-2713-app-final.log",
+      "passed": 104,
+      "logSha256": "66894fecad9882574abc404a19ea9f2e6f6094826cf9118656eab20e2cfceac3"
+    },
+    "related-2713-shield-execution": {
+      "name": "related-2713-shield-execution",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2686-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.7,
+      "log": "tmp/duema-target-10000/related-2713-shield-execution.log",
+      "passed": 51,
+      "logSha256": "3ae4901e7bd548403b06d86fee20c24e59ef701de54d56584e0495cb05dd81bd"
+    },
+    "audit-2713-final": {
+      "name": "audit-2713-final",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.101,
+      "log": "tmp/duema-target-10000/audit-2713-final.log",
+      "passed": 0,
+      "logSha256": "43d0bd7a796ecea309a699e2f91b7e05225dc0ed9925af8c672769bf53c1fb78"
+    }
+  },
+  "totalTestsPassed": 508,
+  "manifest": "tools/support-phase-2713.json",
+  "supported": 11783,
+  "pending": 67,
+  "engineVersion": "0.605.24",
+  "held": [
+    {
+      "id": "dmex08-005",
+      "name": "英知ザクス・コット",
+      "reason": "シールド進化元になるシールド・ゴー/G城の一次裁定未確認。48件試作は独立記録、登録には加算せず。"
+    }
+  ],
+  "nextCandidates": [
+    "松本大先生（HC版判定）",
+    "アーティストペン（イラストレーター全体照合）"
+  ],
+  "verificationScope": "公式QA37817と実応答today_ability/7画像全文を照合。召喚時任意読取、相手への能力公開、永続付与、非召喚では取得せず、進化引継ぎと再入場時失効。取得不能時は実公式ページ確認か任意不使用。",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2713-stacking",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2713-effects.test.mjs",
+        "tests/qr-ability2713.test.mjs",
+        "tests/qr-ability-online2713.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 5.716,
+      "log": "tmp/duema-target-10000/focused-2713-stacking.log",
+      "reason": "Initial undefined execution payload was fixed by persisting the QR reading in native execution metadata. Additional failing fixtures were corrected to native mana-payment title, zero-card optional draw choice, evolved GG base and Ov structured selection values. Evolution-grant stacking and direct shield-summon route were implemented and all final 76 focused cases passed. No unresolved current-batch failure."
+    }
+  ],
+  "previousProcessResolution": {
+    "pid": 7095,
+    "observedAt": "2026-11-30T09:25:30.491Z",
+    "state": "not present in initial process audit",
+    "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+  },
+  "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
+}
