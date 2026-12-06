@@ -1,0 +1,117 @@
+{
+  "checkedAt": "2026-12-06T10:21:12.963346+00:00",
+  "kind": "archived-unregistered-native-prototype",
+  "registrationPhaseAvailable": 2713,
+  "baseline": "4494ad29f014f054618f2ba25560ca3f1edef295",
+  "verifiedRuntimeCommit": "708203e7e7da1e7bba4a5bcc686deec45d5526ce",
+  "targetCard": {
+    "id": "dmex08-005",
+    "name": "英知ザクス・コット"
+  },
+  "supportedNames": 11782,
+  "namesAdded": 0,
+  "remainingNames": 67,
+  "files": {
+    "dist/engine.js": {
+      "baselineSha256": "2b35c2ad19579123ac17ace8a770412332d9b7633e5688e6f2b26a3bc17a5000",
+      "prototype": "tmp/duema-target-10000/zax2713-engine.js-prototype",
+      "prototypeSha256": "ae1baab8ff7169c21ecfdfa099aadd395ef93d0dbf300bd0b5da68166faa71e1"
+    },
+    "dist/phoenix-rules.js": {
+      "baselineSha256": "4107eecba3ba728adae69608b346a7794519db519a8cd176f46fd74a1c411915",
+      "prototype": "tmp/duema-target-10000/zax2713-phoenix-rules.js-prototype",
+      "prototypeSha256": "149fce4f8673c7319cd4d6331d446d7fb83b12e141ba6dc5b061007bcc27702d"
+    }
+  },
+  "patch": {
+    "path": "tmp/duema-target-10000/zax2713-prototype.patch",
+    "sha256": "ba62a0dfed3ce19d739cea08266869fbf0c21985dba7fa18b98fd561a9ac3c6e"
+  },
+  "test": {
+    "path": "tmp/duema-target-10000/zax2713-prototype.test.mjs",
+    "sha256": "bc6bea575f19240ffc454316e9d39b6ce0855f653ed6934e8d5a5d042dc2d4b9"
+  },
+  "results": [
+    {
+      "name": "zax2713-prototype-final",
+      "command": [
+        "node",
+        "--test",
+        "tmp/duema-target-10000/zax2713-prototype.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 15.006,
+      "log": "tmp/duema-target-10000/zax2713-prototype-final.log",
+      "logSha256": "de87455791460e633b1f608e6dd52edb74e2f1b683350b7e84ed92ebda171cbb",
+      "passed": 48
+    },
+    {
+      "name": "zax2713-related-native",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2712-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 20.036,
+      "log": "tmp/duema-target-10000/zax2713-related-native.log",
+      "logSha256": "a4eac46edb1e262cea0dc00c7e988f4cdb037c3acef58a8856f52c2721208794",
+      "passed": 62
+    },
+    {
+      "name": "zax2713-prototype-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 22.436,
+      "log": "tmp/duema-target-10000/zax2713-prototype-check.log",
+      "logSha256": "22ddf0433c98a786ec7fd96f43d9abf274b7d196c6cc833b24e9f9997b2d4cb2",
+      "passed": 0
+    }
+  ],
+  "prototypeCasesPassed": 48,
+  "registeredRegressionCasesPassed": 62,
+  "primaryEvidence": "tools/target10000-followup-rules-research-2713.json",
+  "primarySections": [
+    "110.4b",
+    "110.4c",
+    "113.6b",
+    "113.6c",
+    "409.1c"
+  ],
+  "verifiedEngineering": [
+    "Synchronous native choice replay preserves caller receipts; no new save/protocol schema.",
+    "Whole shield group including traditional castle evolves; physical UIDs preserved.",
+    "All lower cards return to hand; intrinsic ST faces use a distinct free-execution permission, not ordinary ST activation.",
+    "Actual casting restrictions retained; creature CIP/death effects deferred until original move completes.",
+    "Nia, native Genm-granted Saver, Oni physical sacrifices and parent zero-power cleanup handled.",
+    "New-turn/game-end unwind cancels original unresolved move; ancestors are visible to existing skip-turn physical-card cleanup.",
+    "Encrypted replay, serialized intermediate decisions, nested Elmetheus/EX Life conserve physical IDs."
+  ],
+  "unverifiedRules": [
+    {
+      "topic": "Shield evolution from a shield containing Shield Go / G castle",
+      "reason": "Only traditional-castle QA33237 was confirmed. No primary ruling was found for the leave-to-grave replacement during evolution-base formation. Do not claim an invented replacement or bypass policy verified.",
+      "secondaryLeadOnly": "https://dmwiki.net/ルール質問掲示板/コメント"
+    }
+  ],
+  "remainingVerification": [
+    "Resolve shield-evolution replacement rules from primary evidence before registration.",
+    "Review all normal leave/cost direct-removal paths after prototype restoration; no unconditional hook on same-zone evolution/under placement.",
+    "Confirm actual hand-arrival replacements and ST-creature/evolution locks with registered definitions, then official manifest/pins and new registered full-spec gates."
+  ],
+  "failedAttemptsResolved": "Spell-lock fixture initially used nonexistent ext-limit kind; replaced with native Spell Del Fin. Terminal fixtures initially let AI skip optional drawing/choose tap-all; explicit labels now exercise real loss/turn-skip. Nested test initially failed to select Ben because native label ends with を選ぶ; corrected explicit target selection. Full48 final cases pass.",
+  "resume": "Restore only from matching baseline hashes; current phase2713 is not consumed. Do not count or activate this prototype merely because its tests pass. Proceed to a different candidate while primary ruling is unresolved.",
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  }
+}
