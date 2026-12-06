@@ -11792,5 +11792,7 @@ export const CARD_IMAGES={
   "dm26rp4-058": "https://corocoro-news.jp/wp-content/uploads/2026/11/dfef165a2c0569e0b4a6763f56fe3c50.png",
   "dm26rp4-002": "https://corocoro-news.jp/wp-content/uploads/2026/11/5763c14101a6c5119179262dad60813b.png",
   "dm26rp4-047": "https://corocoro-news.jp/wp-content/uploads/2026/11/11e508688ca4453d5d0906d7960ed474.png",
-  "dm26rp4-021": "https://corocoro-news.jp/wp-content/uploads/2026/11/a4f6129e2ba50a3738ef323b5ca6772c.png"
+  "dm26rp4-021": "https://corocoro-news.jp/wp-content/uploads/2026/11/a4f6129e2ba50a3738ef323b5ca6772c.png",
+  "dm26rp4-023": "https://corocoro-news.jp/wp-content/uploads/2026/11/3071c5dadb298d726e3b3e24576338b0.png",
+  "dm26rp4-010": "https://corocoro-news.jp/wp-content/uploads/2026/12/e3467a7f524f9475574271eedc582442.png"
 };

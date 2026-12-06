@@ -15046,6 +15046,7 @@ export function createSixPhotoRules(api){
  case'g34_BarkDest2540':if(['grave','mana'].includes(v)&&t.remaining.length)put(s,{...t,remaining:t.remaining.slice(1),assigned:[...t.assigned,{...t.remaining[0],to:v}]});break;
  case'g34_Select':
   if(v){
+   if(t.g2719DeckEvent&&!t.g1976Refs.some(r=>r.uid===v.uid&&s.players[t.p].grave.some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial))){put(s,t);break;}
    if(t.g766SpellUse)mark(s,'g766SpellUse',t);
    if(t.g792Once)(s.once??={})[onceKey792(t,t)]=s.turn;
    const x=t.g1111DistinctNames&&own[v.origin||'extra']?.find(y=>y.uid===v.uid);
@@ -16256,6 +16257,18 @@ export function createSixPhotoRules(api){
     if(mode==='azami'&&e.destination===1-owner&&nonHand){queue(s,owner,source,[{op:'Offer',title:'相手のマナ追加：山札の上から1枚をマナに置く？',defs:[{op:'Ramp',n:1}]}]);continue;}
     if(affected!==undefined)send(s,owner,source,'ManaArrival1653',{affected,mode,controller:owner});
    }
+  }
+ }
+ const deckGraveEvents2719=new WeakMap();
+ function recoverDeckGroup2719(s,p,x,refs){
+  queue(s,p,x,[{op:'Select',origin:'grave',to:'hand',n:1,optional:true,g1976Refs:refs,g2719DeckEvent:true,title:'今山札から墓地に置いたカードを1枚まで戻す'}]);
+ }
+ function withDeckGraveEvent2719(s,fn){
+  if(deckGraveEvents2719.has(s))return fn();
+  const events=[];deckGraveEvents2719.set(s,events);
+  try{return fn();}finally{
+   deckGraveEvents2719.delete(s);
+   for(const {p,x,refs}of events)recoverDeckGroup2719(s,p,x,refs);
   }
  }
  function queue(s,p,x,defs,source=x.cardId,elementOrigin1411){
@@ -17613,6 +17626,19 @@ const grave=s.players[p].grave.flatMap(x=>{
   for(const x of s.players[1-p].battle)
    if(!x.sealed&&card(x).g1242TriggerUseWatch&&api.isCreature(s,x)&&effective(x,s).g1242TriggerUseWatch)
     queue(s,1-p,x,[{op:'SelfDestroy'}]);
+ },
+ withDeckGraveEvent2719,
+ deckGraveRecover2719(s,p,cards,origins){
+  const ids=new Set(origins.filter(r=>r.p===p&&r.zone==='deck').map(r=>r.uid));
+  const refs=cards.filter(x=>ids.has(x.uid)&&s.players[p].grave.includes(x)).map(x=>({uid:x.uid,serial:x.zoneSerial||0}));
+  if(!refs.length)return;
+  for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2719DeckGraveRecover){
+   const events=deckGraveEvents2719.get(s);
+   if(!events){recoverDeckGroup2719(s,p,x,refs);continue;}
+   const entry=events.find(r=>r.p===p&&r.x.uid===x.uid&&(r.x.incarnation||0)===(x.incarnation||0));
+   if(entry)entry.refs.push(...refs.filter(r=>!entry.refs.some(q=>q.uid===r.uid&&q.serial===r.serial)));
+   else events.push({p,x:structuredClone(x),refs:[...refs]});
+  }
  },
  execution1088(s,p,executed){
   if(executed?.type==='spell')stages2658.execution(s,p,executed);

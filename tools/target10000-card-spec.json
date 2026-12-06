@@ -210434,5 +210434,72 @@
         "g2094AnyTurn": true
       }
     }
+  },
+  "dm26rp4-023": {
+    "phase": 2719,
+    "faces": [
+      {
+        "name": "邪粋 ナグリアイ=バイブス",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "ブロッカー\nカードを１枚以上自分の山札から墓地に置いた時、その中から１枚を墓地から手札に戻してもよい。",
+        "race": "マジック・ニトロ・ドラゴン/アズールアビス",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "g2719DeckGraveRecover": true
+    }
+  },
+  "dm26rp4-010": {
+    "phase": 2719,
+    "faces": [
+      {
+        "name": "邪翔 ブラスター=ブルッチ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "W・ブレイカー\n自分のクリーチャーすべてに「スピードアタッカー」を与える。\nシビルカウント３：自分の闇の、クリーチャーまたはタマシードが合計３つ以上あれば、相手のクリーチャーはタップして出る。",
+        "race": "アーマード・ファイアー・バード/ルージュアビス",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "speedAttacker": true
+          }
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "creatureOrSeed": true,
+          "color": "闇",
+          "faceUp": true,
+          "g258Civil": 3
+        },
+        "grants": {
+          "opponentTapEntry": true
+        }
+      }
+    }
   }
 }

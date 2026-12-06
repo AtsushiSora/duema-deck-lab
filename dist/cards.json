@@ -401055,18 +401055,79 @@
       },
       "supportBatch": "phase-2718",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-023",
+      "name": "邪粋 ナグリアイ=バイブス",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 5000,
+      "race": "マジック・ニトロ・ドラゴン/アズールアビス",
+      "text": "ブロッカー\nカードを１枚以上自分の山札から墓地に置いた時、その中から１枚を墓地から手札に戻してもよい。",
+      "source": "https://corocoro-news.jp/news/403326/",
+      "limit": 4,
+      "blocker": true,
+      "g2719DeckGraveRecover": true,
+      "supportBatch": "phase-2719",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-010",
+      "name": "邪翔 ブラスター=ブルッチ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 6000,
+      "race": "アーマード・ファイアー・バード/ルージュアビス",
+      "text": "W・ブレイカー\n自分のクリーチャーすべてに「スピードアタッカー」を与える。\nシビルカウント３：自分の闇の、クリーチャーまたはタマシードが合計３つ以上あれば、相手のクリーチャーはタップして出る。",
+      "source": "https://corocoro-news.jp/news/403345/",
+      "limit": 4,
+      "breaker": 2,
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "grants": {
+            "speedAttacker": true
+          }
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "creatureOrSeed": true,
+          "color": "闇",
+          "faceUp": true,
+          "g258Civil": 3
+        },
+        "grants": {
+          "opponentTapEntry": true
+        }
+      },
+      "supportBatch": "phase-2719",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2718,
-    "checkedAt": "2026-12-06T18:06:28.046Z",
-    "baseCount": 11790,
-    "newEffectCards": 3,
+    "phase": 2719,
+    "checkedAt": "2026-12-06T18:17:35.907Z",
+    "baseCount": 11793,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11793,
+    "totalCount": 11795,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/rulechange/31661/"
+      "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
     ],
     "next": [
       "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
@@ -444901,6 +444962,21 @@
         "newEffectCards": 3,
         "newVanillaCards": 0,
         "totalCount": 11790,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/rulechange/31661/"
+        ],
+        "next": [
+          "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
+        ]
+      },
+      {
+        "phase": 2718,
+        "checkedAt": "2026-12-06T18:06:28.046Z",
+        "baseCount": 11790,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11793,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/rulechange/31661/"
