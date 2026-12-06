@@ -1,0 +1,62 @@
+{
+  "checkedAt": "2026-12-06T10:00:38.944Z",
+  "kind": "primary-rules-followup-after-verified-registration",
+  "supportedNames": 11782,
+  "remainingNames": 67,
+  "lastVerifiedCodeCommit": "708203e7e7da1e7bba4a5bcc686deec45d5526ce",
+  "latestVerifiedStamp": "4c4d82b06feb8632d8ec920d9b7a21572a1afc79",
+  "addedNames": 0,
+  "sources": [
+    {
+      "source": "https://dm.takaratomy.co.jp/cls/creatorsletter40/",
+      "file": "tmp/duema-target-10000/research/soul-reconstruction-letter2713.html",
+      "sha256": "97f265b4f2ec35a906210a08f3e9cedaa506879965bdf377e3607adda30e0b08",
+      "sections": [
+        "新しい「再構築」",
+        "進化条件を考慮せずそのままバトルゾーンに残す"
+      ]
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/33237/",
+      "file": "tmp/duema-target-10000/research/qa-33237.html",
+      "sha256": "dea711d33e60b2ab77c0ddfcefeebad23caefb23617c133afcd1fbc2abde4b75",
+      "ruling": "よくある質問 Q《英知ザクス・コット》を、《海底鬼面城》により要塞化されたシールドの上に進化して出そうとしています。この場合、《海底鬼面城》は《英知ザクス・コット》の下に置かれますか？ Aいいえ、置かれません。要塞化した城はシールドゾーンにあるカードではありますが、シールドではないため、シールドのみが《英知ザクス・コット》の下に置かれ、《海底鬼面城》は墓地に置かれます。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/33238/",
+      "file": "tmp/duema-target-10000/research/qa-33238.html",
+      "sha256": "b6e79529acab6bdeeb6c452f77d50338129bc638cc2abf93edc48ea04c2404ce",
+      "ruling": "よくある質問 Q《英知ザクス・コット》が持つ「バトルゾーンを離れる時」の能力はどう使いますか？ A《英知ザクス・コット》がバトルゾーンを離れるタイミングで、離れる効果の処理に割り込んで発動します。離れる前に、下に重ねたカードを全て手札に加え、その中に「S・トリガー」を持つカードがあった場合、それを即座に使うことが出来ます。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/33239/",
+      "file": "tmp/duema-target-10000/research/qa-33239.html",
+      "sha256": "4e44309bfedaaec38904705b4cb1937d2903fd68c16db5504f679d4e38b68dd6",
+      "ruling": "よくある質問 Q相手が《スパイラル・ゲート》を唱えて、自分のバトルゾーンにある《英知ザクス・コット》を手札に戻そうとしました。《英知ザクス・コット》が持つ「バトルゾーンを離れる時」の能力を使う場合、処理はどうなりますか？ Aまず《英知ザクス・コット》の効果を解決します。下に重ねたカードを全て手札に加え、「S・トリガー」を持つカードを使った後、《英知ザクス・コット》は《スパイラル・ゲート》の効果で手札に戻ります。その後、一連の処理によって新たに誘発した効果がある場合、その解決を行います。 "
+    }
+  ],
+  "soulPhoenix": {
+    "id": "dm12-005",
+    "status": "held-no-runtime-changes",
+    "finding": "The official 2021 reconstruction revision explicitly ignores evolution requirements, unlike old QA35224. Current CR801.4a/b/c/d preserves stack order and surviving state. Original-two-object separation with later added/removed materials needs specific current evidence; do not encode obsolete evolution-legality removal or claim two-object policy verified.",
+    "next": "Retain cached complete print/image; do not repeat broad discovery or use digital-game summon-two behavior as paper proof."
+  },
+  "zax": {
+    "id": "dmex08-005",
+    "status": "primary-timing-confirmed-implementation-not-started",
+    "finding": "QA33238/33239 require all lower cards enter hand and printed ST resolve immediately BEFORE original departure, with newly triggered effects afterwards. Shield-evolution castle handling separately QA33237. Native interruption queue can defer death/CIP entries; it must remain isolated from parent triggerStack/breakContext and preserve original leave/cost receipt.",
+    "movementAudit": [
+      "moveCreatures/advanceLeaving before selecting replacements",
+      "destroyReplacementCards physical sacrifices",
+      "replaceLoss direct battle destruction",
+      "advanceLeaving saver payments directly remove battle cards",
+      "ordinary evolution or under-placement are not zone departures and must not invoke the effect"
+    ],
+    "next": "Generalize private synchronous pre-event runner with native interrupted-ST window and a pending-ancestor state guard. Verify original cause remains suspended, including replacement sacrifices, child bounce of source, nested last-shield Elmetheus, actual hand-arrival permissions, encrypted replay. Do not register a moveCreatures-only partial hook."
+  },
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  }
+}
