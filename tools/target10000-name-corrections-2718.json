@@ -1,0 +1,168 @@
+{
+  "kind": "verified-existing-ascii-star-name-maintenance",
+  "checkedAt": "2026-12-06T16:38:30.995Z",
+  "baseline": "3748381c73f87bd2af5b7645834dac54c45112bb",
+  "supportedNames": 11787,
+  "namesAdded": 0,
+  "registrationPhaseUnchanged": 2716,
+  "id": "dmrp19-s04",
+  "oldName": "BAKUOOON",
+  "newName": "BAKUOOON <5000GT.Star>",
+  "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp19-s04",
+  "detailFile": "tmp/duema-target-10000/research/dmrp19-s04.html",
+  "htmlSha256": "362615ecb8b786be3abcd1ef617918e9ab91ab77a3d9694f2bac7b0fa0227aa4",
+  "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp19-s04.jpg",
+  "imageFile": "tmp/duema-target-10000/reading2717/177.jpg",
+  "imageSha256": "8568ec8a8bd0bd7b7d02787d3fde929cecbc757d7efb2f7fe79a269bb77271e2",
+  "fullOfficialImageReviewed": true,
+  "officialFaces": [
+    {
+      "name": "BAKUOOON <5000GT.Star>",
+      "typeText": "スター進化クリーチャー",
+      "civilizationText": "火",
+      "civilizations": [
+        "火"
+      ],
+      "cost": 6,
+      "costText": "6",
+      "abilityText": "バトルゾーンに自分のビートジョッキーまたはレクスターズが３体以上あれば、このクリーチャーの召喚コストを５少なくする。\nスター進化：レクスターズまたは火のクリーチャー１体の上に置く。\nW・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを１体選んでもよい。その選んだクリーチャーとこのクリーチャーをバトルさせる。\nこのクリーチャーがバトルに勝った時、カードを２枚引いてもよい。",
+      "race": "ビートジョッキー/アウトレイジ/レクスターズ",
+      "powerText": "9000",
+      "missingFields": []
+    }
+  ],
+  "parserChange": "Preserve literal ASCII-only names ending .Star inside the official card-name header, as already done for non-ASCII name brackets; ordinary HTML tags and ruby removal stay unchanged.",
+  "cachedSourceImpact": {
+    "kind": "changed-parser-reason-bounded-cached-source-rescan",
+    "sourceInputs": 24039,
+    "complete": 24039,
+    "changed": [
+      {
+        "id": "dmrp19-s04",
+        "file": "tmp/duema-target-10000/research/dmrp19-s04.html",
+        "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp19-s04",
+        "htmlSha256": "362615ecb8b786be3abcd1ef617918e9ab91ab77a3d9694f2bac7b0fa0227aa4",
+        "oldName": "BAKUOOON",
+        "newName": "BAKUOOON <5000GT.Star>"
+      }
+    ],
+    "errors": []
+  },
+  "legacyPolicy": "The exact historical BAKUOOON name resolves to the existing Star definition without rewriting saved ID/name values. Existing seven corrected declarations and Twinpact reader behavior remain intact.",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "validation": {
+    "checkedAt": "2026-12-06T16:41:51.204324+00:00",
+    "focusedCasesPassed": 14,
+    "relatedCasesPassed": 105,
+    "totalCasesPassed": 119,
+    "results": [
+      {
+        "name": "names2718-focused",
+        "command": [
+          "node",
+          "--test",
+          "tests/name-corrections2718.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 5.003,
+        "log": "tmp/duema-target-10000/names2718-focused.log",
+        "passed": 14,
+        "logSha256": "101428790639a78889e5ea1bf0dcbc827066258aebbd16271f0973a59b59131c"
+      },
+      {
+        "name": "names2718-prior",
+        "command": [
+          "node",
+          "--test",
+          "tests/name-corrections2716.test.mjs",
+          "tests/name-corrections2717.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 11.241,
+        "log": "tmp/duema-target-10000/names2718-prior.log",
+        "passed": 90,
+        "logSha256": "2813f1905b35b4ea5467a6e0f9f8aaa88eefcc12eadbf6a3457f79916bd32504"
+      },
+      {
+        "name": "names2718-baku",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=three complete|BAKUOOON|Star grammar",
+          "tests/standard275-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 5.261,
+        "log": "tmp/duema-target-10000/names2718-baku.log",
+        "passed": 15,
+        "logSha256": "1d14cbc76f49071ba0c855760b2a10748f05231f1bb4a507a4dd04ce557b5185"
+      },
+      {
+        "name": "names2718-source-impact-audit",
+        "command": [
+          "node",
+          "tools/audit-ascii-star2718.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 6.463,
+        "log": "tmp/duema-target-10000/names2718-source-impact-audit.log",
+        "passed": 0,
+        "logSha256": "0c444b7d3b31f5ae13bebd3d9dc5c871d8ebb1417ca11545db669a6a24816039"
+      },
+      {
+        "name": "names2718-check",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 25.364,
+        "log": "tmp/duema-target-10000/names2718-check.log",
+        "passed": 0,
+        "logSha256": "86929cccb794bcd2c2d7b67eb19a119190d07d93c00108b1d12a13c9b61171b4"
+      },
+      {
+        "name": "names2718-name-audit",
+        "command": [
+          "node",
+          "tools/audit-card-support.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.049,
+        "log": "tmp/duema-target-10000/names2718-name-audit.log",
+        "passed": 0,
+        "logSha256": "ef79b9e27d8db5a41b0240941a0e50a06fe37b9ec27f0bcd2d63478dcb6c5042"
+      }
+    ],
+    "sourceImpactActualParserCompared": 24039,
+    "changedOfficialHeaders": 1,
+    "existingIdsAndFormatsPreserved": true,
+    "checkPassed": true,
+    "uniqueNameKeyCount": 11787,
+    "pendingNames": 65,
+    "readyCandidates": 0,
+    "actualRegistrationPhase": 2716,
+    "engineVersion": "0.605.33",
+    "appVersion": "0.722.38",
+    "godChoices": 9624,
+    "legacyGodMappings": 127,
+    "onlyGodChoiceDelta": "BAKUOOON -> BAKUOOON <5000GT.Star>",
+    "fullSuiteStatus": "中断・合否未確認",
+    "wholeNpmTestNotRun": true,
+    "unchangedLongGroupsNotRun": true
+  },
+  "historicalTestMaintenance": "The2717 identity invariants now audit their recorded local commit so later verified name corrections do not invalidate their frozen history. The current275 metadata assertion normalizes only explicitly verified historical display names; original ability/spec/stat checks stay intact. Only the15 affected275 cases were selected; long CPU games were not run.",
+  "scope": "An existing fully implemented Star creature was named incompletely. No new card or printing is added; all original definition fields except this name, all physical IDs, decks, printing data, images and server/save code remain unchanged. Its recorded printed ending isスター; the partial phonetic corpus is still insufficient to register Shiritori.",
+  "next": "Continue the1710 already downloaded but unviewed printed-name regions from reading2717 index240. Resolve2 reviewed pronunciation gaps and reconcile current complete creature-name/source/alternate-print coverage before implementing Shiritori. Keep narration2 deferred and physical-scope/mutual-loss consultation pending. Actual next registration remains2717; this maintenance number does not advance it."
+}

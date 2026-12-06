@@ -954827,7 +954827,7 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-06T16:19:04.334274+00:00",
+      "checkedAt": "2026-12-06T16:41:51.204324+00:00",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
@@ -955311,16 +955311,22 @@
       }
     },
     "lastTurnResult": {
-      "checkedAt": "2026-12-06T16:36:06.129823+00:00",
+      "checkedAt": "2026-12-06T16:41:51.204324+00:00",
       "phases": [],
-      "kind": "printed-terminal-phonetics-source-progress",
+      "kind": "printed-phonetics-and-existing-ascii-star-name-maintenance",
       "supportedNames": 11787,
       "remainingNames": 62,
       "addedNames": 0,
+      "correctedExistingNames": 1,
+      "totalCasesPassed": 119,
+      "checkPassed": true,
       "capturedOfficialImages": 1950,
+      "visuallyReviewedNameRegions": 240,
       "verifiedTerminalReadings": 238,
       "unresolvedReviewedFaces": 2,
-      "artifact": "tools/target10000-printed-phonetics-review-2717.json",
+      "downloadedButNotViewed": 1710,
+      "sourceArtifact": "tools/target10000-printed-phonetics-review-2717.json",
+      "artifact": "tools/target10000-name-corrections-2718.json",
       "existingIdsAndFormatsPreserved": true,
       "publication": {
         "pushed": false,
@@ -955759,7 +955765,7 @@
       "next": "User explicitly deferred both narration cards. Do not implement, count, or re-ask for their judging flow."
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-06T16:36:06.129823+00:00",
+      "checkedAt": "2026-12-06T16:41:51.204324+00:00",
       "status": "registration-incomplete-source-and-user-decisions-pending",
       "workInProgress": false,
       "newNames": 0,
@@ -955779,16 +955785,15 @@
         "artist2717-followup-name-audit"
       ],
       "latestIndependentSourceCommit": "bc792468a170915ed49598fd5ab8085cf0d9fd08",
-      "latestNameMaintenance": "tools/target10000-name-corrections-2717.json",
+      "latestNameMaintenance": "tools/target10000-name-corrections-2718.json",
       "latestNameMaintenanceValidation": [
-        "names2717-focused",
-        "names2717-prior",
-        "names2717-related",
-        "names2717-emotional",
-        "names2717-check",
-        "names2717-name-audit"
+        "names2718-focused",
+        "names2718-prior",
+        "names2718-baku",
+        "names2718-source-impact-audit",
+        "names2718-check",
+        "names2718-name-audit"
       ],
-      "latestNameMaintenanceCommit": "bfbffa4034076dff7cc8dccbbdf661df79d42228",
       "latestIndependentRulingSearch": "tools/target10000-candidate-ruling-followup-2717.json",
       "latestIndependentRulingValidation": [
         "hero2717-primary-search",
@@ -955800,8 +955805,7 @@
         "id": "dmrp19-s04",
         "oldName": "BAKUOOON",
         "newName": "BAKUOOON <5000GT.Star>",
-        "imageReviewed": true,
-        "status": "pending-repair-no-new-type"
+        "status": "verified-local-maintenance-no-new-type"
       }
     },
     "previousArtistCreditRepair2714": {
@@ -956207,88 +956211,80 @@
       }
     },
     "latestNameCorrectionMaintenance": {
-      "checkedAt": "2026-12-06T16:19:04.334274+00:00",
+      "checkedAt": "2026-12-06T16:41:51.204324+00:00",
       "status": "verified-local-maintenance-no-new-registration",
-      "artifact": "tools/target10000-name-corrections-2717.json",
-      "baseline": "6a6f514bb422c92eb3036928a86eda4ede5f96c0",
+      "artifact": "tools/target10000-name-corrections-2718.json",
+      "baseline": "3748381c73f87bd2af5b7645834dac54c45112bb",
       "correctedExistingNames": [
         {
-          "id": "dmrp19-020",
-          "oldName": "デンジャデオン",
-          "newName": "デンジャデオン <ラグマ.Star>"
-        },
-        {
-          "id": "dmbd14-015",
-          "oldName": "爆龍覇 リンクウッド /「お前の相手はオレだ、ザ=デッドマン！」",
-          "newName": "爆龍覇 リンクウッド / 「お前の相手はオレだ、ザ=デッドマン！」"
+          "id": "dmrp19-s04",
+          "oldName": "BAKUOOON",
+          "newName": "BAKUOOON <5000GT.Star>"
         }
       ],
-      "focusedCasesPassed": 24,
-      "relatedCasesPassed": 104,
-      "totalCasesPassed": 128,
+      "focusedCasesPassed": 14,
+      "relatedCasesPassed": 105,
+      "totalCasesPassed": 119,
       "results": [
         {
-          "name": "names2717-focused",
+          "name": "names2718-focused",
           "command": [
             "node",
             "--test",
+            "tests/name-corrections2718.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.003,
+          "log": "tmp/duema-target-10000/names2718-focused.log",
+          "passed": 14,
+          "logSha256": "101428790639a78889e5ea1bf0dcbc827066258aebbd16271f0973a59b59131c"
+        },
+        {
+          "name": "names2718-prior",
+          "command": [
+            "node",
+            "--test",
+            "tests/name-corrections2716.test.mjs",
             "tests/name-corrections2717.test.mjs"
           ],
           "code": 0,
           "timedout": false,
-          "seconds": 5.453,
-          "log": "tmp/duema-target-10000/names2717-focused.log",
-          "passed": 24,
-          "logSha256": "b0448a2d71f232cd6389f7367b7dce871f34a2b5ce8590eecb72d0042fb78933"
+          "seconds": 11.241,
+          "log": "tmp/duema-target-10000/names2718-prior.log",
+          "passed": 90,
+          "logSha256": "2813f1905b35b4ea5467a6e0f9f8aaa88eefcc12eadbf6a3457f79916bd32504"
         },
         {
-          "name": "names2717-prior",
+          "name": "names2718-baku",
           "command": [
             "node",
             "--test",
-            "tests/name-corrections2716.test.mjs"
+            "--test-name-pattern=three complete|BAKUOOON|Star grammar",
+            "tests/standard275-effects.test.mjs"
           ],
           "code": 0,
           "timedout": false,
-          "seconds": 10.713,
-          "log": "tmp/duema-target-10000/names2717-prior.log",
-          "passed": 66,
-          "logSha256": "1e366f3a2139201c1116cef18fc09694629fb2e359c2af52dd88ed81d59148e3"
-        },
-        {
-          "name": "names2717-related",
-          "command": [
-            "node",
-            "--test",
-            "--test-name-pattern=Denjadeon|デンジャデオン|Linkwood|three canonical",
-            "tests/standard490-effects.test.mjs",
-            "tests/standard1361-effects.test.mjs"
-          ],
-          "code": 0,
-          "timedout": false,
-          "seconds": 2.319,
-          "log": "tmp/duema-target-10000/names2717-related.log",
+          "seconds": 5.261,
+          "log": "tmp/duema-target-10000/names2718-baku.log",
           "passed": 15,
-          "logSha256": "81203f806c64843e73059edd035cce272ecd9d0805832d60916cc7e7549d7de8"
+          "logSha256": "1d14cbc76f49071ba0c855760b2a10748f05231f1bb4a507a4dd04ce557b5185"
         },
         {
-          "name": "names2717-emotional",
+          "name": "names2718-source-impact-audit",
           "command": [
             "node",
-            "--test",
-            "--test-name-pattern=Emotional|emotional|Atari.*(names|NAME|named)|QA44102",
-            "tests/six-photo.test.mjs",
-            "tests/standard1964-effects.test.mjs"
+            "tools/audit-ascii-star2718.mjs"
           ],
           "code": 0,
           "timedout": false,
-          "seconds": 16.506,
-          "log": "tmp/duema-target-10000/names2717-emotional.log",
-          "passed": 23,
-          "logSha256": "e73e2eabd851ee7da67a57e17dc76367f3d117f6109a819d9b3976c3c3ecc973"
+          "seconds": 6.463,
+          "log": "tmp/duema-target-10000/names2718-source-impact-audit.log",
+          "passed": 0,
+          "logSha256": "0c444b7d3b31f5ae13bebd3d9dc5c871d8ebb1417ca11545db669a6a24816039"
         },
         {
-          "name": "names2717-check",
+          "name": "names2718-check",
           "command": [
             "npm",
             "run",
@@ -956296,40 +956292,39 @@
           ],
           "code": 0,
           "timedout": false,
-          "seconds": 25.292,
-          "log": "tmp/duema-target-10000/names2717-check.log",
+          "seconds": 25.364,
+          "log": "tmp/duema-target-10000/names2718-check.log",
           "passed": 0,
-          "logSha256": "bc41f0416d8d89e05860fc7d92f9477e5d416edbf36741af44f938a022bf247e"
+          "logSha256": "86929cccb794bcd2c2d7b67eb19a119190d07d93c00108b1d12a13c9b61171b4"
         },
         {
-          "name": "names2717-name-audit",
+          "name": "names2718-name-audit",
           "command": [
             "node",
             "tools/audit-card-support.mjs"
           ],
           "code": 0,
           "timedout": false,
-          "seconds": 1.111,
-          "log": "tmp/duema-target-10000/names2717-name-audit.log",
+          "seconds": 1.049,
+          "log": "tmp/duema-target-10000/names2718-name-audit.log",
           "passed": 0,
           "logSha256": "ef79b9e27d8db5a41b0240941a0e50a06fe37b9ec27f0bcd2d63478dcb6c5042"
         }
       ],
-      "engineVersion": "0.605.32",
+      "engineVersion": "0.605.33",
       "appVersion": "0.722.38",
       "supportedNames": 11787,
       "remainingTo11849": 62,
       "namesAdded": 0,
       "checkPassed": true,
-      "emotionalTwinpactNamingFixed": true,
-      "registeredTwinpactDefinitionsChecked": 550,
+      "asciiStarParserCorrected": true,
+      "cachedOfficialHeadersCompared": 24039,
       "existingIdsAndFormatsPreserved": true,
       "publication": {
         "pushed": false,
         "pages": false,
         "netlifyUpdated": false
-      },
-      "localCommit": "bfbffa4034076dff7cc8dccbbdf661df79d42228"
+      }
     },
     "latestArtistAttributionResearch": {
       "checkedAt": "2026-12-06T15:45:43.359163+00:00",
@@ -956719,11 +956714,143 @@
         }
       ],
       "unregistered": "dmex03-021",
-      "next": "Correct verified BAKUOOON <5000GT.Star> identity without changingID/count; then review1710 remaining saved images and reconcile current name/source/variant corpus. Do not redownload verified images or enable partial Shiritori."
+      "next": "Correct verified BAKUOOON <5000GT.Star> identity without changingID/count; then review1710 remaining saved images and reconcile current name/source/variant corpus. Do not redownload verified images or enable partial Shiritori.",
+      "verifiedExistingNameRepair": {
+        "artifact": "tools/target10000-name-corrections-2718.json",
+        "id": "dmrp19-s04",
+        "oldName": "BAKUOOON",
+        "newName": "BAKUOOON <5000GT.Star>",
+        "status": "verified-maintenance-no-new-type"
+      }
+    },
+    "previousNameCorrectionMaintenance2717": {
+      "checkedAt": "2026-12-06T16:19:04.334274+00:00",
+      "status": "verified-local-maintenance-no-new-registration",
+      "artifact": "tools/target10000-name-corrections-2717.json",
+      "baseline": "6a6f514bb422c92eb3036928a86eda4ede5f96c0",
+      "correctedExistingNames": [
+        {
+          "id": "dmrp19-020",
+          "oldName": "デンジャデオン",
+          "newName": "デンジャデオン <ラグマ.Star>"
+        },
+        {
+          "id": "dmbd14-015",
+          "oldName": "爆龍覇 リンクウッド /「お前の相手はオレだ、ザ=デッドマン！」",
+          "newName": "爆龍覇 リンクウッド / 「お前の相手はオレだ、ザ=デッドマン！」"
+        }
+      ],
+      "focusedCasesPassed": 24,
+      "relatedCasesPassed": 104,
+      "totalCasesPassed": 128,
+      "results": [
+        {
+          "name": "names2717-focused",
+          "command": [
+            "node",
+            "--test",
+            "tests/name-corrections2717.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.453,
+          "log": "tmp/duema-target-10000/names2717-focused.log",
+          "passed": 24,
+          "logSha256": "b0448a2d71f232cd6389f7367b7dce871f34a2b5ce8590eecb72d0042fb78933"
+        },
+        {
+          "name": "names2717-prior",
+          "command": [
+            "node",
+            "--test",
+            "tests/name-corrections2716.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 10.713,
+          "log": "tmp/duema-target-10000/names2717-prior.log",
+          "passed": 66,
+          "logSha256": "1e366f3a2139201c1116cef18fc09694629fb2e359c2af52dd88ed81d59148e3"
+        },
+        {
+          "name": "names2717-related",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Denjadeon|デンジャデオン|Linkwood|three canonical",
+            "tests/standard490-effects.test.mjs",
+            "tests/standard1361-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.319,
+          "log": "tmp/duema-target-10000/names2717-related.log",
+          "passed": 15,
+          "logSha256": "81203f806c64843e73059edd035cce272ecd9d0805832d60916cc7e7549d7de8"
+        },
+        {
+          "name": "names2717-emotional",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Emotional|emotional|Atari.*(names|NAME|named)|QA44102",
+            "tests/six-photo.test.mjs",
+            "tests/standard1964-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 16.506,
+          "log": "tmp/duema-target-10000/names2717-emotional.log",
+          "passed": 23,
+          "logSha256": "e73e2eabd851ee7da67a57e17dc76367f3d117f6109a819d9b3976c3c3ecc973"
+        },
+        {
+          "name": "names2717-check",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 25.292,
+          "log": "tmp/duema-target-10000/names2717-check.log",
+          "passed": 0,
+          "logSha256": "bc41f0416d8d89e05860fc7d92f9477e5d416edbf36741af44f938a022bf247e"
+        },
+        {
+          "name": "names2717-name-audit",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.111,
+          "log": "tmp/duema-target-10000/names2717-name-audit.log",
+          "passed": 0,
+          "logSha256": "ef79b9e27d8db5a41b0240941a0e50a06fe37b9ec27f0bcd2d63478dcb6c5042"
+        }
+      ],
+      "engineVersion": "0.605.32",
+      "appVersion": "0.722.38",
+      "supportedNames": 11787,
+      "remainingTo11849": 62,
+      "namesAdded": 0,
+      "checkPassed": true,
+      "emotionalTwinpactNamingFixed": true,
+      "registeredTwinpactDefinitionsChecked": 550,
+      "existingIdsAndFormatsPreserved": true,
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "localCommit": "bfbffa4034076dff7cc8dccbbdf661df79d42228"
     }
   },
   "registeredCardVerification": {
-    "checkedAt": "2026-12-06T16:19:04.334274+00:00",
+    "checkedAt": "2026-12-06T16:41:51.204324+00:00",
     "registrationCommit": "477ba594",
     "automation": {
       "id": "duema-deck-lab",
@@ -1008609,88 +1008736,80 @@
       "localCommit": "ff55f352825d6562c1c4a9feb872934f947957cf"
     },
     "latestNameIdentityCorrection": {
-      "checkedAt": "2026-12-06T16:19:04.334274+00:00",
+      "checkedAt": "2026-12-06T16:41:51.204324+00:00",
       "status": "verified-local-maintenance-no-new-registration",
-      "artifact": "tools/target10000-name-corrections-2717.json",
-      "baseline": "6a6f514bb422c92eb3036928a86eda4ede5f96c0",
+      "artifact": "tools/target10000-name-corrections-2718.json",
+      "baseline": "3748381c73f87bd2af5b7645834dac54c45112bb",
       "correctedExistingNames": [
         {
-          "id": "dmrp19-020",
-          "oldName": "デンジャデオン",
-          "newName": "デンジャデオン <ラグマ.Star>"
-        },
-        {
-          "id": "dmbd14-015",
-          "oldName": "爆龍覇 リンクウッド /「お前の相手はオレだ、ザ=デッドマン！」",
-          "newName": "爆龍覇 リンクウッド / 「お前の相手はオレだ、ザ=デッドマン！」"
+          "id": "dmrp19-s04",
+          "oldName": "BAKUOOON",
+          "newName": "BAKUOOON <5000GT.Star>"
         }
       ],
-      "focusedCasesPassed": 24,
-      "relatedCasesPassed": 104,
-      "totalCasesPassed": 128,
+      "focusedCasesPassed": 14,
+      "relatedCasesPassed": 105,
+      "totalCasesPassed": 119,
       "results": [
         {
-          "name": "names2717-focused",
+          "name": "names2718-focused",
           "command": [
             "node",
             "--test",
+            "tests/name-corrections2718.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.003,
+          "log": "tmp/duema-target-10000/names2718-focused.log",
+          "passed": 14,
+          "logSha256": "101428790639a78889e5ea1bf0dcbc827066258aebbd16271f0973a59b59131c"
+        },
+        {
+          "name": "names2718-prior",
+          "command": [
+            "node",
+            "--test",
+            "tests/name-corrections2716.test.mjs",
             "tests/name-corrections2717.test.mjs"
           ],
           "code": 0,
           "timedout": false,
-          "seconds": 5.453,
-          "log": "tmp/duema-target-10000/names2717-focused.log",
-          "passed": 24,
-          "logSha256": "b0448a2d71f232cd6389f7367b7dce871f34a2b5ce8590eecb72d0042fb78933"
+          "seconds": 11.241,
+          "log": "tmp/duema-target-10000/names2718-prior.log",
+          "passed": 90,
+          "logSha256": "2813f1905b35b4ea5467a6e0f9f8aaa88eefcc12eadbf6a3457f79916bd32504"
         },
         {
-          "name": "names2717-prior",
+          "name": "names2718-baku",
           "command": [
             "node",
             "--test",
-            "tests/name-corrections2716.test.mjs"
+            "--test-name-pattern=three complete|BAKUOOON|Star grammar",
+            "tests/standard275-effects.test.mjs"
           ],
           "code": 0,
           "timedout": false,
-          "seconds": 10.713,
-          "log": "tmp/duema-target-10000/names2717-prior.log",
-          "passed": 66,
-          "logSha256": "1e366f3a2139201c1116cef18fc09694629fb2e359c2af52dd88ed81d59148e3"
-        },
-        {
-          "name": "names2717-related",
-          "command": [
-            "node",
-            "--test",
-            "--test-name-pattern=Denjadeon|デンジャデオン|Linkwood|three canonical",
-            "tests/standard490-effects.test.mjs",
-            "tests/standard1361-effects.test.mjs"
-          ],
-          "code": 0,
-          "timedout": false,
-          "seconds": 2.319,
-          "log": "tmp/duema-target-10000/names2717-related.log",
+          "seconds": 5.261,
+          "log": "tmp/duema-target-10000/names2718-baku.log",
           "passed": 15,
-          "logSha256": "81203f806c64843e73059edd035cce272ecd9d0805832d60916cc7e7549d7de8"
+          "logSha256": "1d14cbc76f49071ba0c855760b2a10748f05231f1bb4a507a4dd04ce557b5185"
         },
         {
-          "name": "names2717-emotional",
+          "name": "names2718-source-impact-audit",
           "command": [
             "node",
-            "--test",
-            "--test-name-pattern=Emotional|emotional|Atari.*(names|NAME|named)|QA44102",
-            "tests/six-photo.test.mjs",
-            "tests/standard1964-effects.test.mjs"
+            "tools/audit-ascii-star2718.mjs"
           ],
           "code": 0,
           "timedout": false,
-          "seconds": 16.506,
-          "log": "tmp/duema-target-10000/names2717-emotional.log",
-          "passed": 23,
-          "logSha256": "e73e2eabd851ee7da67a57e17dc76367f3d117f6109a819d9b3976c3c3ecc973"
+          "seconds": 6.463,
+          "log": "tmp/duema-target-10000/names2718-source-impact-audit.log",
+          "passed": 0,
+          "logSha256": "0c444b7d3b31f5ae13bebd3d9dc5c871d8ebb1417ca11545db669a6a24816039"
         },
         {
-          "name": "names2717-check",
+          "name": "names2718-check",
           "command": [
             "npm",
             "run",
@@ -1008698,40 +1008817,39 @@
           ],
           "code": 0,
           "timedout": false,
-          "seconds": 25.292,
-          "log": "tmp/duema-target-10000/names2717-check.log",
+          "seconds": 25.364,
+          "log": "tmp/duema-target-10000/names2718-check.log",
           "passed": 0,
-          "logSha256": "bc41f0416d8d89e05860fc7d92f9477e5d416edbf36741af44f938a022bf247e"
+          "logSha256": "86929cccb794bcd2c2d7b67eb19a119190d07d93c00108b1d12a13c9b61171b4"
         },
         {
-          "name": "names2717-name-audit",
+          "name": "names2718-name-audit",
           "command": [
             "node",
             "tools/audit-card-support.mjs"
           ],
           "code": 0,
           "timedout": false,
-          "seconds": 1.111,
-          "log": "tmp/duema-target-10000/names2717-name-audit.log",
+          "seconds": 1.049,
+          "log": "tmp/duema-target-10000/names2718-name-audit.log",
           "passed": 0,
           "logSha256": "ef79b9e27d8db5a41b0240941a0e50a06fe37b9ec27f0bcd2d63478dcb6c5042"
         }
       ],
-      "engineVersion": "0.605.32",
+      "engineVersion": "0.605.33",
       "appVersion": "0.722.38",
       "supportedNames": 11787,
       "remainingTo11849": 62,
       "namesAdded": 0,
       "checkPassed": true,
-      "emotionalTwinpactNamingFixed": true,
-      "registeredTwinpactDefinitionsChecked": 550,
+      "asciiStarParserCorrected": true,
+      "cachedOfficialHeadersCompared": 24039,
       "existingIdsAndFormatsPreserved": true,
       "publication": {
         "pushed": false,
         "pages": false,
         "netlifyUpdated": false
-      },
-      "localCommit": "bfbffa4034076dff7cc8dccbbdf661df79d42228"
+      }
     },
     "latestArtistSourceResearch": {
       "artifact": "tools/target10000-artist-followup-references-2717.json",

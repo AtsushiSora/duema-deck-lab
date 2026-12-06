@@ -3,14 +3,15 @@ import{createCatalogue,nameKey}from'../dist/catalogue.js';import{correctedPrinte
 import{e,board,add,act,legal,restore,physical,online}from'./duelist-family-fixture.mjs';import{data,details,snapshot,PRESETS}from'./target-fixture.mjs';
 const m=JSON.parse(fs.readFileSync('tools/target10000-name-corrections-2717.json')),R=m.corrections.find(r=>r.id==='dmrp19-020'),W=m.corrections.find(r=>r.id==='dmbd14-015'),G='dmx15-002',N='dm01-108',cat=createCatalogue(snapshot,data.cards,details);
 const old=p=>execFileSync('git',['show',m.baseline+':'+p],{maxBuffer:64*1024*1024}),sha=b=>createHash('sha256').update(b).digest('hex');
+const recorded=p=>execFileSync('git',['show',m.localCommit+':'+p],{maxBuffer:64*1024*1024});
 function done(s){for(let i=0;s.decision&&s.winner===null;i++){assert.ok(i<100);e.step(s,e.chooseAI(s));}}
 function god(s,p){s.active=p;s.phase='main';const x=add(s,p,'hand',G);act(s,'play',a=>a.uid===x.uid&&!a.alternative);assert.equal(s.decision?.task?.op,'g31_CentralName2466');return x;}
 function legacyChoice(s){const i=s.decision.choices.findIndex(c=>c.value===R.newName);assert.ok(i>=0);s.decision.choices[i]={...s.decision.choices[i],label:R.oldName,value:R.oldName};return i;}
-test('two name corrections preserve every existing definition field, ID and supported type count',()=>{
- const before=JSON.parse(old('dist/cards.json')),byId=new Map(m.corrections.map(r=>[r.id,r]));assert.deepEqual(data,{...before,cards:before.cards.map(c=>byId.has(c.id)?{...c,name:byId.get(c.id).newName}:c)});
- assert.equal(new Set(data.cards.map(c=>nameKey(c.name))).size,11787);assert.equal(data.cards.length,11787);assert.equal(m.namesAdded,0);assert.equal(data.supportExpansion.phase,2716);
- for(const path of ['dist/card-printings-data.js','dist/card-printings.js','dist/card-images.js','tools/image-reference-prints.json','server/duel-core.mjs','dist/decks.js'])assert.equal(sha(fs.readFileSync(path)),sha(old(path)),path);
- for(const path of ['dist/details.json','dist/catalogue.json']){const expected=JSON.parse(old(path)),actual=path.includes('details')?details:snapshot;for(const row of expected.cards){const r=byId.get(row.id);if(r){row.name=r.newName;if(row.id===R.id&&row.faces)row.faces[0].name=r.newName;}}assert.deepEqual(actual,expected);}
+test('recorded two-name repair preserves every existing definition field, ID and supported type count',()=>{
+ const before=JSON.parse(old('dist/cards.json')),after=JSON.parse(recorded('dist/cards.json')),byId=new Map(m.corrections.map(r=>[r.id,r]));assert.deepEqual(after,{...before,cards:before.cards.map(c=>byId.has(c.id)?{...c,name:byId.get(c.id).newName}:c)});
+ assert.equal(new Set(after.cards.map(c=>nameKey(c.name))).size,11787);assert.equal(after.cards.length,11787);assert.equal(m.namesAdded,0);assert.equal(after.supportExpansion.phase,2716);
+ for(const path of ['dist/card-printings-data.js','dist/card-printings.js','dist/card-images.js','tools/image-reference-prints.json','server/duel-core.mjs','dist/decks.js'])assert.equal(sha(recorded(path)),sha(old(path)),path);
+ for(const path of ['dist/details.json','dist/catalogue.json']){const expected=JSON.parse(old(path)),actual=JSON.parse(recorded(path));for(const row of expected.cards){const r=byId.get(row.id);if(r){row.name=r.newName;if(row.id===R.id&&row.faces)row.faces[0].name=r.newName;}}assert.deepEqual(actual,expected);}
 });
 for(const r of m.corrections)test('exact full official source and historic name-only imports '+r.id,()=>{
  const html=fs.readFileSync(r.detailFile,'utf8');assert.equal(sha(Buffer.from(html)),r.htmlSha256);assert.equal(sha(fs.readFileSync(r.imageFile)),r.imageSha256);assert.equal(r.imageReviewed,true);assert.equal(extractName(html),r.newName);assert.deepEqual(parseDetail(html,{id:r.id,name:r.newName,source:r.source}).faces,r.officialFaces);
