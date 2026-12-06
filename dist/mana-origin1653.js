@@ -21,7 +21,7 @@ export function noteZone1653(s,p,zone,...cards){expireExtraCopies2581(s,p,zone,c
  if(previous?.zone==='grave'&&zone!=='grave'&&before)graveExit2089.get(s)?.(previous.p,before.state,zone);
  if(zone==='extra'){const index=s.players[p].extra?.findIndex(x=>x.uid===y.uid)??-1;if(index>=0)extraStates2605.get(s)?.set(y.uid,{p,index,state:structuredClone(y)});}
  if(zone==='mana'){const states=manaStates2144.get(s)||new Map();manaStates2144.set(s,states);states.set(y.uid,{p,index:s.players[p].mana.findIndex(x=>x.uid===y.uid),state:structuredClone(y)});}
- map.set(y.uid,{zone,p});if(zone==='grave')graveStates2088.get(s)?.set(y.uid,{p,state:structuredClone(y)});else graveStates2088.get(s)?.delete(y.uid);
+ map.set(y.uid,{zone,p,...(zone==='deck'&&index<0&&previous?.zone==='deck'&&previous?.p===p&&previous.deckTop2708?{deckTop2708:true}:{})});if(zone==='grave')graveStates2088.get(s)?.set(y.uid,{p,state:structuredClone(y)});else graveStates2088.get(s)?.delete(y.uid);
 }}
 export const graveState2088=(s,x)=>graveStates2088.get(s)?.get(x.uid);
 // Some older effects commit a library insertion directly. Reconcile those
@@ -49,5 +49,12 @@ export function trackManaOrigins1653(s,onGraveExit2089){
  spell(s.resolvingSpell);for(const f of s.extSpells||[])spell(f);
  if(onGraveExit2089)graveExit2089.set(s,onGraveExit2089);
 }
-export function removedZone1653(list,x){const row=lists.get(list);if(row)noteZone1653(row.s,row.p,row.zone,x);}
+export function removedZone1653(list,x){const row=lists.get(list);if(row)noteZone1653(row.s,row.p,row.zone,x);return row;}
 export function manaOrigins1653(s,cards){const map=positions.get(s);return cards.map(x=>({uid:x.uid,...map?.get(x.uid)}));}
+
+// Provenance describes the procedure, never the incidental index of a searched card.
+export function noteDeckTop2708(s,p,...cards){noteZone1653(s,p,'deck',...cards);const map=positions.get(s);for(const x of cards)if(x?.uid)map?.set(x.uid,{zone:'deck',p,deckTop2708:true});}
+// These continuations retain a previously inspected top portion. Searches and
+// bottom inspections deliberately have no top provenance, even at index zero.
+const topContinuations2708=new Set(['g34_RevealMove514','g34_InfinityTop1248','g34_TorinoMana2319','g34_RevealToMana1013','g34_TopDestination1244','g34_TopCostMode1892','g34_RevDragonNature2483','g34_ShiroMana2402','g34_Next320','g20Remainder','g16Reveal','g16RevealSelect','g2_ChooseMana','g2_AllocateFinish','g17_Space','g27_BigPick','g159D_PuchoShield']);
+export function deckTopProcedure2708(t,uid){if(!t)return false;if(t.g2708Top)return true;if(t.fromBottom||Object.entries(t).some(([k,v])=>/Search$/.test(k)&&v))return false;if(topContinuations2708.has(t.op)||t.op==='g20Deploy'&&t.origin==='deck'||t.op==='g35_Custom'&&t.name==='quasarPick')return true;return ['g34_LookPick','g34_LookRest530','g34_LookAll424','g34_LookDestination467','g34_Order','g34_Distribute255'].includes(t.op)&&[...(t.ids||[]),...(t.g255Plans||[]).map(r=>r.uid)].includes(uid);}

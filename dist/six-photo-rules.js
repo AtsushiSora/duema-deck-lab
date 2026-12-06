@@ -10415,7 +10415,7 @@ export function createSixPhotoRules(api){
   else put(s,{...t,...deckPeek841(own,ids),op:'g34_Order',ids,rest:'top',g259OrderTop:true,ordered:[]});
   break;
  }
- case'g34_Look':{if(t.g201Search)t={...t,n:own.deck.length};let ids;if(!t.g467RequireLook&&t.stages?.some(q=>q.g467Destinations&&!q.filter)&&api.deckLocked(s,t.p)){t={...t,g467Blind:true};const skip=reserved(own);ids=own.deck.filter(x=>!skip.has(x.uid)).slice(0,t.n).map(x=>x.uid);(own.g34Protected??=[]).push(...ids);}else ids=look(s,t);
+ case'g34_Look':{if(t.g201Search)t={...t,n:own.deck.length};if(api.lookPublic(s,t.p))t={...t,g2708Top:true};let ids;if(!t.g467RequireLook&&t.stages?.some(q=>q.g467Destinations&&!q.filter)&&api.deckLocked(s,t.p)){t={...t,g467Blind:true};const skip=reserved(own);ids=own.deck.filter(x=>!skip.has(x.uid)).slice(0,t.n).map(x=>x.uid);(own.g34Protected??=[]).push(...ids);}else ids=look(s,t);
   if(t.g1164Miss&&(ids.length||t.g2219EmptyMiss)&&!own.deck.some(y=>ids.includes(y.uid)&&matches(s,t.p,y,t.stages[0].filter)))
    t={...t,after:t.g1164Miss};
   if(t.g2112Zaak&&ids.length&&ids.every(uid=>faces(card(own.deck.find(x=>x.uid===uid))).some(c=>race(c,'ドラゴン'))))
@@ -10744,7 +10744,7 @@ export function createSixPhotoRules(api){
   for(const uid of ids)release(s,t.p,uid);
   if(x){const ref={uid:x.uid,serial:x.zoneSerial||0},hit=faces(api.zoneCard(s,t.p,x,'deck')).some(c=>c.type==='creature'&&(race(c,'アンノウン')||race(c,'ゼニス')));
    start(s,t,[hit?{op:'Execute',origin:'deck',creatureOnly:true,optional:true,g1616Refs:[ref],filter:{creature:true,raceAny:['アンノウン','ゼニス']}}:
-    {op:'Select',origin:'deck',to:'mana',n:1,faceDown:true,g530Ids:[x.uid]}]);
+    {op:'Select',origin:'deck',to:'mana',n:1,faceDown:true,g2708Top:true,g530Ids:[x.uid]}]);
   }api.deckCheck(s,t.p);break;
  }
  case'g34_MitsuiBounce2100':{
@@ -16227,6 +16227,7 @@ export function createSixPhotoRules(api){
     if(mode==='jet'&&e.p===1-owner&&['deck','grave'].includes(e.zone))affected=1-owner;
     if(mode==='magnet'&&!(e.zone==='hand'&&e.p===e.cardOwner))affected=e.cardOwner;
     if(mode==='fumei2164'&&e.destination===1-owner&&s.active===e.destination){queue(s,owner,source,[{op:'Custom',name:'endTurn'}]);continue;}
+    if(mode==='screamer2708'&&e.p===1-owner&&e.destination===1-owner&&e.zone==='deck'&&e.deckTop2708){queue(s,owner,source,[{op:'InspectHand',discard:true,chooseOne:true,g1891FullInspect:true}]);continue;}
     if(mode==='kareil1959'&&e.destination===1-owner&&nonHand){queue(s,owner,source,[{op:'Discard',n:1}]);continue;}
     if(mode==='azami'&&e.destination===1-owner&&nonHand){queue(s,owner,source,[{op:'Offer',title:'相手のマナ追加：山札の上から1枚をマナに置く？',defs:[{op:'Ramp',n:1}]}]);continue;}
     if(affected!==undefined)send(s,owner,source,'ManaArrival1653',{affected,mode,controller:owner});

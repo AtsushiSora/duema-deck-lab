@@ -1,0 +1,104 @@
+{
+  "phase": 2708,
+  "baseline": "2045bee35406bc37e2bc41ae35aeb72b3384d097",
+  "checkedAt": "2026-12-06T06:01:06.194Z",
+  "baseCount": 11777,
+  "target": 11849,
+  "description": "減退の魔将スクリューマー：山札上からの実マナ到着と相手手札の選択捨て",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "cards": [
+    {
+      "id": "dmr09-025",
+      "name": "減退の魔将スクリューマー",
+      "canonicalId": "dmr09-025",
+      "printId": "dmr09-025",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmr09-025",
+      "faces": [
+        {
+          "name": "減退の魔将スクリューマー",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "abilityText": "W・ブレイカー（このクリーチャーはシールドを２枚ブレイクする）\n相手が自身の山札の上からカードをマナゾーンに置いた時、相手の手札を見てカードを１枚選ぶ。相手はそれを捨てる。",
+          "race": "デーモン・コマンド",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "breaker": 2,
+        "g1653ManaWatch": "screamer2708"
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmr09-025.jpg",
+      "imageSha256": "2e251537d28fdb4e9d567f63b60c6585f98473e7c541e96401c7e7523d3747b6",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmr09-025-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "43dcf8b6e1ed752c853e5d09af20316edd188c07db89b61d7979447ee50bacd2",
+        "allSearchIds": [
+          "dmr09-025"
+        ],
+        "allExactPrints": [
+          "dmr09-025"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-06T06:01:06.194Z",
+        "sha256": "3586e90b5fceddf77b3874e966ff3220dd892b9495361d900bece3a212699815",
+        "facesMatched": true,
+        "imageSha256": "2e251537d28fdb4e9d567f63b60c6585f98473e7c541e96401c7e7523d3747b6"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm24rp4-026",
+      "dmex18-051",
+      "dmex08-005"
+    ],
+    "rulingScope": "Official exact single print and image; W breaker and native opponent hand inspection/discard per actual procedural deck-top card placed in mana. Explicit transient top provenance distinguishes searched library cards, bottom cards, hand/grave/battle and replacements. No card-object metadata or save/deck ID migration. Native direct top ramp, top inspected subset and simultaneous batches, encrypted decision continuation, ignored/sealed sources and discard replacements. QTs replacing a search/bottom inspection with actual top reveal is retained in the existing optional decision payload. Full npm test and all prior interrupted long groups remain unconfirmed, never re-run.",
+    "focusedRun": "focused-2708-qts",
+    "relatedRun": "related-2708-look-final",
+    "checkRun": "check-2708-final",
+    "additionalRuns": [
+      "focused-2708-shield-fixed",
+      "focused-2708-robin-fixed",
+      "related-2708-arrivals",
+      "related-2708-replacements",
+      "related-2708-shields-final",
+      "related-2708-top-stacks"
+    ],
+    "resolvedAttempts": "Initial test exposed missing transient source-list context for top selections; origin tracking was fixed independently of shuffle-replacement tracking. ShieldTop marker was added after a failing two-side real replacement test. Missing seal, wrong Berlin/dragon IDs and wrong RobinHood owner fixtures were corrected, not suppressed. Three-/four-zone inspected subset and QTs replaced look tracked explicitly. All failed cases passed subsequently; previous successful unaffected cases retained with distinct evidence.",
+    "routeAudit": {
+      "directDeckSplices": "Audited current dist/*.js deck.shift/splice and deck-to-mana providers. takeTop, native rampTapped, shieldTop/stackShieldAssignments, gate/gransect/kiyonaga/mystery noncreature branches explicitly tag procedural top moves.",
+      "inspectedTop": "Serialized native continuation opcodes and exact inspected references determine origin; arbitrary search flags and fromBottom exclude incidental index-zero choices. Native direct Select from a known Detroit top card has a scoped decision flag.",
+      "state": "New provenance is in action-local WeakMaps only, with an optional pending decision flag for a changed inspection procedure. No physical card/deck/schema ID changes.",
+      "relatedRerunScope": "After direct shield/stack provenance changes, existing shield replacements and top shield stacking were rerun. After QTs pending flag addition, only affected native look boundaries and legacy Tsu look regressions were rerun."
+    }
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-06T06:01:06.194Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmr09-025": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}
