@@ -12312,6 +12312,7 @@ export function createSixPhotoRules(api){
  case'g34_AuraGraveReturn1460':{
   for(const ref of t.auras||[]){const x=own.grave.find(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial);if(x)zoneMove(s,t.p,'grave',x.uid,t.to,t);}break;
  }
+ case'g34_KarmaHand2699':api.finishMovedShieldWindows2422(s,t.frame);break;
  case'g34_BorrowTap2698':{
   const x=sourceHost474(s,t)?.x;if(!x)break;const rows=api.borrowedTapOptions2698(s,t.p,x);
   if(rows.length)choice(s,t,'タップ能力を使う他のクリーチャーを選ぶ',rows.map(r=>opt(r.label,{uid:r.uid,incarnation:r.incarnation,index:r.index},10,card(r.source).id)));break;

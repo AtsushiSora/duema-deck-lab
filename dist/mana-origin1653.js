@@ -1,6 +1,8 @@
 import {expireExtraCopies2581} from './extra-copy-duration2581.js';
 // Transient zone provenance. Rebuilt for each action, including after JSON restore.
 // Kept out of card objects, saved decks and serialized game state.
+const shieldStates2699=new WeakMap();
+export const shieldState2699=(s,x)=>shieldStates2699.get(s)?.get(x.uid);
 const manaStates2144=new WeakMap(),deckStates2421=new WeakMap(),extraStates2605=new WeakMap();
 export const extraState2605=(s,x)=>extraStates2605.get(s)?.get(x.uid);
 export const deckState2421=(s,x)=>deckStates2421.get(s)?.get(x.uid);
@@ -11,6 +13,7 @@ export function noteZone1653(s,p,zone,...cards){expireExtraCopies2581(s,p,zone,c
  const deck=deckStates2421.get(s),index=zone==='deck'?s.players[p].deck.findIndex(x=>x.uid===y.uid):-1;
  if(deck&&index>=0)deck.set(y.uid,{p,index,order:s.players[p].deck.map(x=>x.uid),state:structuredClone(y)});
  const previous=map.get(y.uid),before=graveStates2088.get(s)?.get(y.uid);
+ if(zone==='shields'){const roots=s.players[p].shields,root=roots.find(r=>physical(r).some(c=>c.uid===y.uid));if(root){const state=structuredClone(y);delete state.shieldStack;shieldStates2699.get(s)?.set(y.uid,{p,index:roots.indexOf(root),group:root.shieldGroup||root.uid,members:physical(root).map(c=>c.uid),state});}}
  if(previous?.zone==='battle'&&['grave','mana'].includes(zone)){
   if(s.g2094BattleCards?.turn!==s.turn)s.g2094BattleCards={turn:s.turn,refs:[]};
   s.g2094BattleCards.refs.push({p,zone,uid:y.uid,serial:y.zoneSerial||0});
@@ -29,7 +32,7 @@ export function observeGraveExits2089(s,watched){
  for(const[uid]of pending){const row=actual.get(uid);if(row&&row.zone!=='grave')noteZone1653(s,row.p,row.zone,row.x);}
 }
 export function trackManaOrigins1653(s,onGraveExit2089){
- graveExit2089.delete(s);manaStates2144.set(s,new Map());extraStates2605.set(s,new Map());
+ graveExit2089.delete(s);shieldStates2699.set(s,new Map());manaStates2144.set(s,new Map());extraStates2605.set(s,new Map());
  deckStates2421.set(s,new Map());
  const map=new Map();positions.set(s,map);graveStates2088.set(s,new Map());
  for(const[p,own]of s.players.entries()){
