@@ -1,0 +1,348 @@
+{
+  "phase": 2723,
+  "checkedAt": "2026-12-06T22:32:06.499Z",
+  "baseline": "c7ccee39ad18c709c85dfac9aaea357ca7a7356c",
+  "status": "verified-local",
+  "kind": "manual-grouped-registration-add494",
+  "target": 11849,
+  "before": 11807,
+  "currentNames": 11809,
+  "remainingNames": 40,
+  "added": [
+    {
+      "id": "dm26rp4-S007",
+      "name": "深淵隠密 ニンジャ=マントラ"
+    },
+    {
+      "id": "dm26rp4-041",
+      "name": "響唱呪文「「竜炎の拳！」」"
+    }
+  ],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2723,
+    "baseline": "c7ccee39ad18c709c85dfac9aaea357ca7a7356c",
+    "originalDefinitionsUnchanged": 11807,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11809,
+    "uniqueIds": 11809,
+    "added": 2,
+    "duplicateNames": 0,
+    "detailsUnchanged": false,
+    "oldDetailsRowsUnchanged": 11883,
+    "newCatalogueNames": 2,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "verifiedMalformedNameAliasesCorrected": 0,
+    "verifiedPrintNameAliasesCorrected": 0,
+    "canonicalNameCountDelta": 0,
+    "existingImageUrlsUnchanged": 11807,
+    "existingImageReferenceRowsUnchanged": 16049,
+    "officialPrintsReviewed": 2,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "official-2723-final": {
+      "name": "official-2723-final",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2723.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.701,
+      "log": "tmp/duema-target-10000/official-2723-final.log",
+      "passed": 0,
+      "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+    },
+    "focused-2723-first": {
+      "name": "focused-2723-first",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2723-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 5.942,
+      "log": "tmp/duema-target-10000/focused-2723-first.log",
+      "passed": 39,
+      "logSha256": "62aa55406081ec8d4031bfc15ff28b516bd20433cebc06778fccca80fd488393"
+    },
+    "focused-2723-fixes": {
+      "name": "focused-2723-fixes",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Fire native ST Plus threshold|Fire plus watches both players|Fire plus destroys a surviving attacker",
+        "tests/standard2723-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.402,
+      "log": "tmp/duema-target-10000/focused-2723-fixes.log",
+      "passed": 8,
+      "logSha256": "b9c25868f9ff826f96bf235d18989aecd4cda4ad4c37dbacbaf34a7f071266c3"
+    },
+    "focused-2723-edges": {
+      "name": "focused-2723-edges",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Fire removal compares|Fire plus follows|Fire scheduled|Fire spell suppression appearing|Fire paid source|Fire plus sees a later|Mantra Mekraid is optional|Mantra two copies|Mantra entry ignored|Mantra power modifier",
+        "tests/standard2723-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.125,
+      "log": "tmp/duema-target-10000/focused-2723-edges.log",
+      "passed": 22,
+      "logSha256": "4578fb3c953f445e1f1ae3b1e5b7c9b6c8856c74d12e7762f18847b30015dc88"
+    },
+    "focused-2723-suppression": {
+      "name": "focused-2723-suppression",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Mantra entry ignored",
+        "tests/standard2723-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.047,
+      "log": "tmp/duema-target-10000/focused-2723-suppression.log",
+      "passed": 2,
+      "logSha256": "3bb840c80bf317718db668fb5f33655405568ed2fe76dd64be538c6f29621ccb"
+    },
+    "focused-2723-power-fixed": {
+      "name": "focused-2723-power-fixed",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Fire removal compares",
+        "tests/standard2723-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.15,
+      "log": "tmp/duema-target-10000/focused-2723-power-fixed.log",
+      "passed": 6,
+      "logSha256": "9472d001347e47141e885c2a85c86385de58ffdef94ea85c18d2cf8116eb74ee"
+    },
+    "focused-2723-rulings": {
+      "name": "focused-2723-rulings",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=QA43301|QA43302|QA43299|QA48752",
+        "tests/standard2723-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.522,
+      "log": "tmp/duema-target-10000/focused-2723-rulings.log",
+      "passed": 6,
+      "logSha256": "442807f6f5a97c72247c10c0b28e57df9029413d08ad7a6133afe451f50da647"
+    },
+    "focused-2723-castle-fixed": {
+      "name": "focused-2723-castle-fixed",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=QA48752",
+        "tests/standard2723-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.039,
+      "log": "tmp/duema-target-10000/focused-2723-castle-fixed.log",
+      "passed": 0,
+      "logSha256": "a9f931ab54bd91d6b6166800b6812f0eb6e5a77277ac09667c3a1f02a644d294"
+    },
+    "focused-2723-castle-final": {
+      "name": "focused-2723-castle-final",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=QA48752",
+        "tests/standard2723-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.167,
+      "log": "tmp/duema-target-10000/focused-2723-castle-final.log",
+      "passed": 2,
+      "logSha256": "0db53cd0f2509e6f36e08f88e623a0e9cd8a27d7fa8baca5d5f1783f692b671d"
+    },
+    "focused-2723-colors": {
+      "name": "focused-2723-colors",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Mantra printed Light Dark|full official faces|Mantra paid native",
+        "tests/standard2723-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.269,
+      "log": "tmp/duema-target-10000/focused-2723-colors.log",
+      "passed": 5,
+      "logSha256": "4217a602d00212f9d41b8c80f0adede42770a7a55b53c0b95e9e0ac5a72dbdab"
+    },
+    "related-2723": {
+      "name": "related-2723",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Perfect Offense|Galteo|Ninja K triggers on opponent block|photo log|Chaos tapping before|evolved attacking unit|attack-end reservation|actual shield-trigger destruction|shield G-Strike choice",
+        "tests/standard1171-effects.test.mjs",
+        "tests/standard649-effects.test.mjs",
+        "tests/standard2281-effects.test.mjs",
+        "tests/chaos-attack-continuation.test.mjs",
+        "tests/standard542-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.738,
+      "log": "tmp/duema-target-10000/related-2723.log",
+      "passed": 24,
+      "logSha256": "a27e2ef200c0a55038bdf495a55d2e7298b1aea0a7bb0bbb498e8bf339509042"
+    },
+    "check-2723-final": {
+      "name": "check-2723-final",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.092,
+      "log": "tmp/duema-target-10000/check-2723-final.log",
+      "passed": 0,
+      "logSha256": "820d10d82a702edc75b7aa7ce0eaa70435cb2f125e16c0a7c701e37fe8f658cc"
+    },
+    "audit-2723-final": {
+      "name": "audit-2723-final",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.11,
+      "log": "tmp/duema-target-10000/audit-2723-final.log",
+      "passed": 0,
+      "logSha256": "1f622cb31794c837d0c235736c1e5da356bf50faa5e2f754b6dec8d9758073de"
+    },
+    "invariants-2723-final": {
+      "name": "invariants-2723-final",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2723"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.711,
+      "log": "tmp/duema-target-10000/invariants-2723-final.log",
+      "passed": 0,
+      "logSha256": "f6572daa15822036be73d70bf7eb43f464097d8e2ad0128ccf055a9942541caf"
+    }
+  },
+  "focusedVerification": {
+    "distinctCases": 81,
+    "latestNamedOutcomesPass": true
+  },
+  "relatedCasesPassed": 24,
+  "totalTestsPassed": 105,
+  "manifest": "tools/support-phase-2723.json",
+  "supported": 11809,
+  "pending": 65,
+  "engineVersion": "0.605.38",
+  "held": [
+    {
+      "name": "「　」の頂天 クリス=タブラ=デウス",
+      "source": "https://www.youtube.com/watch?v=P6MywTAqp6A",
+      "reason": "Direct official browser page shows premiere scheduled for2026-12-07 18:00 JST; full primary video/card image unavailable at review. Do not infer ability from title."
+    }
+  ],
+  "nextCandidates": [
+    "https://www.youtube.com/watch?v=P6MywTAqp6A",
+    "dm12-005",
+    "dmex18-051",
+    "dm22rp2-007",
+    "dmex03-021",
+    "dmx22b-103",
+    "dmx12b-019",
+    "dmx22b-045"
+  ],
+  "verificationScope": "Both seats: native Ninja Change on enemy attacks and blocks, exchange cost/race and ninja-use restrictions; paid entry, mill-before-minus current grave count, untapped targeting and suppression; first own-shield departure once each turn, optional dual-race face-aware Mekraid5; normal spell and ST Plus body before plus, subsequent attacks only on both sides, future entrants, per-attack native delayed destruction, blockers/battle/evolution/departure/reentry, spell immunity and replacement, turn expiry, AES/authority.",
+  "registeredCardVerificationPending": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "incompleteVerification": [],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2723-first",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2723-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 5.942,
+      "log": "tmp/duema-target-10000/focused-2723-first.log",
+      "reason": "Initial47 focused cases:39pass8 fixture failures. Corrected inappropriate low-power attacker chosen by normal removal, triggerPlus flag cleared after resolution, expected source-card log on a helper-only scenario, and a spell mistakenly used as blocker. Targeted8 fixes pass. New24 edges:22pass2 fixture failures from obsolete inst.buff instead of native powerModifiers; corrected6 boundary cases pass. Reproduced native Ninja QAs:6pass2 fixture errors declaring first hand Karen instead of intended Mantra and not finishing all declarations; isolated final2 pass. Source Light-only provisional transcription corrected to printed Light/Dark before commit;5 metadata/payment/charge tests pass and final official/check/invariants rerun. Latest named outcomes for all81 focused cases pass. No unresolved failure."
+    },
+    {
+      "name": "focused-2723-edges",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Fire removal compares|Fire plus follows|Fire scheduled|Fire spell suppression appearing|Fire paid source|Fire plus sees a later|Mantra Mekraid is optional|Mantra two copies|Mantra entry ignored|Mantra power modifier",
+        "tests/standard2723-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.125,
+      "log": "tmp/duema-target-10000/focused-2723-edges.log",
+      "reason": "Initial47 focused cases:39pass8 fixture failures. Corrected inappropriate low-power attacker chosen by normal removal, triggerPlus flag cleared after resolution, expected source-card log on a helper-only scenario, and a spell mistakenly used as blocker. Targeted8 fixes pass. New24 edges:22pass2 fixture failures from obsolete inst.buff instead of native powerModifiers; corrected6 boundary cases pass. Reproduced native Ninja QAs:6pass2 fixture errors declaring first hand Karen instead of intended Mantra and not finishing all declarations; isolated final2 pass. Source Light-only provisional transcription corrected to printed Light/Dark before commit;5 metadata/payment/charge tests pass and final official/check/invariants rerun. Latest named outcomes for all81 focused cases pass. No unresolved failure."
+    },
+    {
+      "name": "focused-2723-rulings",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=QA43301|QA43302|QA43299|QA48752",
+        "tests/standard2723-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.522,
+      "log": "tmp/duema-target-10000/focused-2723-rulings.log",
+      "reason": "Initial47 focused cases:39pass8 fixture failures. Corrected inappropriate low-power attacker chosen by normal removal, triggerPlus flag cleared after resolution, expected source-card log on a helper-only scenario, and a spell mistakenly used as blocker. Targeted8 fixes pass. New24 edges:22pass2 fixture failures from obsolete inst.buff instead of native powerModifiers; corrected6 boundary cases pass. Reproduced native Ninja QAs:6pass2 fixture errors declaring first hand Karen instead of intended Mantra and not finishing all declarations; isolated final2 pass. Source Light-only provisional transcription corrected to printed Light/Dark before commit;5 metadata/payment/charge tests pass and final official/check/invariants rerun. Latest named outcomes for all81 focused cases pass. No unresolved failure."
+    },
+    {
+      "name": "focused-2723-castle-fixed",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=QA48752",
+        "tests/standard2723-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.039,
+      "log": "tmp/duema-target-10000/focused-2723-castle-fixed.log",
+      "reason": "Initial47 focused cases:39pass8 fixture failures. Corrected inappropriate low-power attacker chosen by normal removal, triggerPlus flag cleared after resolution, expected source-card log on a helper-only scenario, and a spell mistakenly used as blocker. Targeted8 fixes pass. New24 edges:22pass2 fixture failures from obsolete inst.buff instead of native powerModifiers; corrected6 boundary cases pass. Reproduced native Ninja QAs:6pass2 fixture errors declaring first hand Karen instead of intended Mantra and not finishing all declarations; isolated final2 pass. Source Light-only provisional transcription corrected to printed Light/Dark before commit;5 metadata/payment/charge tests pass and final official/check/invariants rerun. Latest named outcomes for all81 focused cases pass. No unresolved failure."
+    }
+  ],
+  "next": "Continue manual grouped primary-source registration toward11849. Narration2 explicitly deferred. Deus official premiere still unavailable at2026-12-07 review; retry only after primary release. Older ordinary gaps and unanswered external-condition43/mutual-loss decisions remain preserved, not counted. No push/publication/Netlify or automation."
+}

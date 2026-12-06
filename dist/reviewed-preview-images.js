@@ -24,5 +24,7 @@ export const REVIEWED_PREVIEW_IMAGES={
   "dm26rp4-019": "assets/card-previews/dm26rp4-019.jpg",
   "dm26rp4-007": "assets/card-previews/dm26rp4-007.jpg",
   "dm26rp4-009": "assets/card-previews/dm26rp4-009.jpg",
-  "dm26rp4-011": "assets/card-previews/dm26rp4-011.jpg"
+  "dm26rp4-011": "assets/card-previews/dm26rp4-011.jpg",
+  "dm26rp4-S007": "assets/card-previews/dm26rp4-S007.jpg",
+  "dm26rp4-041": "assets/card-previews/dm26rp4-041.jpg"
 };

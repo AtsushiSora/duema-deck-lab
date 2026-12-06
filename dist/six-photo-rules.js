@@ -1301,11 +1301,11 @@ export function createSixPhotoRules(api){
    api.enqueue(s,l.player,{source:l.source,effect:'extended',task:effect});
   }
   for(const l of s.extLimits||[]){
-   if(!['g1123TurnNamedAttack','turnAttackWatch'].includes(l.kind)||l.player!==p||l.turn!==s.turn&&!l.g1957UntilStart||
+   if(!['g1123TurnNamedAttack','turnAttackWatch'].includes(l.kind)||l.player!==p&&!l.both||l.turn!==s.turn&&!l.g1957UntilStart||
     api.spellIgnored(s,{type:'spell',spellSource:l.source,cost:l.spellCost}))continue;
    if(l.name!==undefined&&!battleNames676(s,attacker).some(name=>name.includes(l.name))||
     l.filter&&!matches(s,p,attacker,l.filter))continue;
-   api.enqueue(s,p,{source:l.source,effect:'extended',task:task('g34_ResolveDelay537',p,l.source,
+   api.enqueue(s,l.player,{source:l.source,effect:'extended',task:task('g34_ResolveDelay537',l.player,l.source,
     {spellCost:l.spellCost,defs:l.defs,...(l.filter?{g399Attacker:{uid:attacker.uid,incarnation:attacker.incarnation||0}}:{})})});
   }
   for(const l of s.extLimits||[]){
@@ -7708,6 +7708,12 @@ export function createSixPhotoRules(api){
   if(n===undefined||n===-Infinity||n==='-∞')break;
   start(s,t,[{op:'Select',owner:'opponent',origin:'battle',n:t.n,to:'grave',g173Targets:true,g193Select:true,filter:{creature:true,belowPower:n===Infinity?'∞':n,g199Power:true}}]);break;
  }
+ // Capture only a subsequent declared attack; follow this physical creature through evolution.
+ case'g34_AttackEndDestroy2723':{
+  const host=t.g399Attacker&&sourceHost474(s,t.g399Attacker);
+  if(host&&s.attackLifecycle)start(s,t,[{op:'AfterAttack542',defs:[{op:'ResolveDelay537',spellCost:t.spellCost??cost(card(t.source)),defs:[{op:'ExactMove',owner:host.p,g403Refs:api.allLayers(host.x).map(y=>({uid:y.uid,incarnation:y.incarnation||0})),followEvolution:true,filter:{creature:true},to:'grave'}]}]}]);
+  break;
+ }
  case'g34_AfterAttack542':if(s.attackLifecycle)(s.attackLifecycle.g542After??=[]).push({p:t.p,source:t.source,uid:t.uid,incarnation:t.incarnation||0,defs:structuredClone(t.defs)});break;
  case'g34_Schedule537':{
   if(t.when==='turnEnd'&&(t.spell||t.g1201BeforeEnd)&&s.endStep)break;
@@ -12640,7 +12646,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_TurnAttackWatch':
   (s.extLimits??=[]).push({kind:'turnAttackWatch',player:t.p,source:t.source,spellCost:cost(card(t.source)),
-   turn:s.turn,expires:'end',who:s.active,filter:t.filter,defs:t.defs});
+   turn:s.turn,expires:'end',who:s.active,...(t.both?{both:true}:{}),filter:t.filter,defs:t.defs});
   break;
  case'g34_TurnAttackDraw613':
   (s.extLimits??=[]).push({kind:'g613AttackDraw',player:t.p,source:t.source,turn:s.turn,expires:'end',who:s.active,

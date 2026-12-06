@@ -211234,5 +211234,116 @@
         }
       }
     }
+  },
+  "dm26rp4-S007": {
+    "phase": 2723,
+    "faces": [
+      {
+        "name": "深淵隠密 ニンジャ=マントラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "ニンジャ・チェンジ５（相手のクリーチャーが攻撃またはブロックした時、この攻撃中に自分が「ニンジャ」能力を使っていなければ、手札にあるこのクリーチャーと、自分のコスト５以上でメカまたはシノビのクリーチャー１体を入れ替えてもよい）\nW・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から２枚を墓地に置く。その後、相手のアンタップしているクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを、自分の墓地にあるカード１枚につき-1000する。\n各ターンに１度、自分のシールドが離れた時、メカ・アビス・メクレイド５してもよい。",
+        "race": "メカ・デル・ステラ/シノビ/ブランアビス",
+        "powerText": "8500",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "ninjaChange": 5,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 2
+        },
+        {
+          "op": "CountTarget544",
+          "zone": "grave",
+          "amount": -1000,
+          "def": {
+            "op": "Target",
+            "g242PowerMinus": true,
+            "filter": {
+              "creature": true,
+              "untapped": true
+            }
+          }
+        }
+      ],
+      "g536Once": true,
+      "g536ShieldLeft": [
+        {
+          "op": "Offer",
+          "title": "メカ・アビス・メクレイド５する？",
+          "defs": [
+            {
+              "op": "Raid767",
+              "race": "メカ・アビス",
+              "races": [
+                "メカ",
+                "アビス"
+              ],
+              "max": 5
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm26rp4-041": {
+    "phase": 2723,
+    "faces": [
+      {
+        "name": "響唱呪文「「竜炎の拳！」」",
+        "typeText": "呪文",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 1,
+        "costText": "1",
+        "abilityText": "S・トリガー・プラス（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい。それが相手のターンで、そのターン中に自分のシールドが２つ以上ブレイクされていれば、このカードに{x+}能力を与える）\n相手のパワー4000以下のクリーチャーを１体選び、破壊する。\n{x+}このターン、クリーチャーが攻撃する時、その攻撃の終わりにそのクリーチャーを破壊する。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "triggerPlus": true,
+      "g451PlusAfter": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "maxPower": 4000,
+            "g199Power": true
+          }
+        }
+      ],
+      "g34Plus": [
+        {
+          "op": "TurnAttackWatch",
+          "both": true,
+          "filter": {
+            "creature": true
+          },
+          "defs": [
+            {
+              "op": "AttackEndDestroy2723"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

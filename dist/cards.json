@@ -401743,22 +401743,127 @@
       },
       "supportBatch": "phase-2722",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-S007",
+      "name": "深淵隠密 ニンジャ=マントラ",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 8500,
+      "race": "メカ・デル・ステラ/シノビ/ブランアビス",
+      "text": "ニンジャ・チェンジ５（相手のクリーチャーが攻撃またはブロックした時、この攻撃中に自分が「ニンジャ」能力を使っていなければ、手札にあるこのクリーチャーと、自分のコスト５以上でメカまたはシノビのクリーチャー１体を入れ替えてもよい）\nW・ブレイカー\nこのクリーチャーが出た時、自分の山札の上から２枚を墓地に置く。その後、相手のアンタップしているクリーチャーを１体選ぶ。このターン、そのクリーチャーのパワーを、自分の墓地にあるカード１枚につき-1000する。\n各ターンに１度、自分のシールドが離れた時、メカ・アビス・メクレイド５してもよい。",
+      "source": "https://www.youtube.com/watch?v=SgZHx9JJiak",
+      "limit": 4,
+      "ninjaChange": 5,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 2
+        },
+        {
+          "op": "CountTarget544",
+          "zone": "grave",
+          "amount": -1000,
+          "def": {
+            "op": "Target",
+            "g242PowerMinus": true,
+            "filter": {
+              "creature": true,
+              "untapped": true
+            }
+          }
+        }
+      ],
+      "g536Once": true,
+      "g536ShieldLeft": [
+        {
+          "op": "Offer",
+          "title": "メカ・アビス・メクレイド５する？",
+          "defs": [
+            {
+              "op": "Raid767",
+              "race": "メカ・アビス",
+              "races": [
+                "メカ",
+                "アビス"
+              ],
+              "max": 5
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2723",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-041",
+      "name": "響唱呪文「「竜炎の拳！」」",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 1,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー・プラス（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい。それが相手のターンで、そのターン中に自分のシールドが２つ以上ブレイクされていれば、このカードに{x+}能力を与える）\n相手のパワー4000以下のクリーチャーを１体選び、破壊する。\n{x+}このターン、クリーチャーが攻撃する時、その攻撃の終わりにそのクリーチャーを破壊する。",
+      "source": "https://www.youtube.com/watch?v=hwnvwBds_oU",
+      "limit": 4,
+      "triggerPlus": true,
+      "g451PlusAfter": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "grave",
+          "filter": {
+            "creature": true,
+            "maxPower": 4000,
+            "g199Power": true
+          }
+        }
+      ],
+      "g34Plus": [
+        {
+          "op": "TurnAttackWatch",
+          "both": true,
+          "filter": {
+            "creature": true
+          },
+          "defs": [
+            {
+              "op": "AttackEndDestroy2723"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2723",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2722,
-    "checkedAt": "2026-12-06T22:09:47.077Z",
-    "baseCount": 11804,
-    "newEffectCards": 3,
+    "phase": 2723,
+    "checkedAt": "2026-12-06T22:21:01.635Z",
+    "baseCount": 11807,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11807,
+    "totalCount": 11809,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/41983/",
-      "https://dm.takaratomy.co.jp/rule/qa/42949/",
-      "https://dm.takaratomy.co.jp/rule/qa/43222/",
-      "https://dm.takaratomy.co.jp/rule/qa/43224/",
-      "https://dm.takaratomy.co.jp/rule/qa/31924/"
+      "https://dm.takaratomy.co.jp/rule/qa/43299/",
+      "https://dm.takaratomy.co.jp/rule/qa/43300/",
+      "https://dm.takaratomy.co.jp/rule/qa/43301/",
+      "https://dm.takaratomy.co.jp/rule/qa/43302/",
+      "https://dm.takaratomy.co.jp/rule/qa/48752/"
     ],
     "next": [
       "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
@@ -445658,6 +445763,25 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/45088/",
           "https://dm.takaratomy.co.jp/rule/qa/44115/"
+        ],
+        "next": [
+          "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
+        ]
+      },
+      {
+        "phase": 2722,
+        "checkedAt": "2026-12-06T22:09:47.077Z",
+        "baseCount": 11804,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11807,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/41983/",
+          "https://dm.takaratomy.co.jp/rule/qa/42949/",
+          "https://dm.takaratomy.co.jp/rule/qa/43222/",
+          "https://dm.takaratomy.co.jp/rule/qa/43224/",
+          "https://dm.takaratomy.co.jp/rule/qa/31924/"
         ],
         "next": [
           "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
