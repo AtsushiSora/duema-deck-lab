@@ -1,0 +1,169 @@
+{
+  "phase": 2715,
+  "baseline": "76073f8fc519f7d7aebb08621f00be0db9b37ef1",
+  "checkedAt": "2026-12-06T13:40:06.472Z",
+  "baseCount": 11785,
+  "target": 11849,
+  "description": "英知ザクス・コット: whole shield evolution, native before-departure free execution and suspended original movement, with castle and Shield Go handling.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/33239/",
+    "https://dm.takaratomy.co.jp/rule/qa/33237/",
+    "https://dm.takaratomy.co.jp/rule/qa/33238/",
+    "https://dm.takaratomy.co.jp/rule/rulechange/31470/",
+    "https://dm.takaratomy.co.jp/rule/qa/33612/",
+    "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=18"
+  ],
+  "cards": [
+    {
+      "id": "dmex08-005",
+      "name": "英知ザクス・コット",
+      "canonicalId": "dmex08-005",
+      "printId": "dmex08-005",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-005",
+      "faces": [
+        {
+          "name": "英知ザクス・コット",
+          "typeText": "進化クリーチャー",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 4,
+          "costText": "4",
+          "abilityText": "シールド進化：自分のシールドを１つ選び、このクリーチャーをその上に重ねつつバトルゾーンに出す。（裏向きのカードは裏向きのまま、見ないで置く）\nW・ブレイカー\nこのクリーチャーがバトルゾーンを離れる時、その下に重ねたカードをすべて自分の手札に加える。こうして「S・トリガー」能力を持つカードを手札に加えた時、それをコストを支払わずに使ってもよい。",
+          "race": "ライトブリンガー",
+          "powerText": "6500",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "evolution": {
+          "g31": true
+        },
+        "g31Evolution": {
+          "zone": "shields",
+          "count": 1,
+          "g2713ShieldGroup": true
+        },
+        "breaker": 2,
+        "g2713Zax": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-005.jpg",
+      "imageSha256": "6acbe12f07689dd62c84a9ac03b988f434f2a3b02e87667a98b33824ef95d191",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmex08-005-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "78a6847b6a1c23ff93a853443f3bea6337fe8d8e73c9323881f26a3c6dd2e482",
+        "allSearchIds": [
+          "dmex08-005"
+        ],
+        "allExactPrints": [
+          "dmex08-005"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-06T13:40:06.472Z",
+        "sha256": "a7dc8fda397a7da6d00743ae677695f21123e870a97a836f67188029b044aa53",
+        "facesMatched": true,
+        "imageSha256": "6acbe12f07689dd62c84a9ac03b988f434f2a3b02e87667a98b33824ef95d191"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/33239/",
+      "sha256": "4e44309bfedaaec38904705b4cb1937d2903fd68c16db5504f679d4e38b68dd6",
+      "checkedAt": "2026-12-06T13:40:06.472Z",
+      "reproduced": true,
+      "tests": "tests/standard2715-effects.test.mjs: QA33237 castle exclusion, all-destination pre-leave trigger execution, new effects deferred until original move, Shield Go redirection",
+      "ruling": "よくある質問 Q相手が《スパイラル・ゲート》を唱えて、自分のバトルゾーンにある《英知ザクス・コット》を手札に戻そうとしました。《英知ザクス・コット》が持つ「バトルゾーンを離れる時」の能力を使う場合、処理はどうなりますか？ Aまず《英知ザクス・コット》の効果を解決します。下に重ねたカードを全て手札に加え、「S・トリガー」を持つカードを使った後、《英知ザクス・コット》は《スパイラル・ゲート》の効果で手札に戻ります。その後、一連の処理によって新たに誘発した効果がある場合、その解決を行います。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/33237/",
+      "sha256": "dea711d33e60b2ab77c0ddfcefeebad23caefb23617c133afcd1fbc2abde4b75",
+      "checkedAt": "2026-12-06T13:40:06.472Z",
+      "reproduced": true,
+      "tests": "tests/standard2715-effects.test.mjs: QA33237 castle exclusion, all-destination pre-leave trigger execution, new effects deferred until original move, Shield Go redirection",
+      "ruling": "よくある質問 Q《英知ザクス・コット》を、《海底鬼面城》により要塞化されたシールドの上に進化して出そうとしています。この場合、《海底鬼面城》は《英知ザクス・コット》の下に置かれますか？ Aいいえ、置かれません。要塞化した城はシールドゾーンにあるカードではありますが、シールドではないため、シールドのみが《英知ザクス・コット》の下に置かれ、《海底鬼面城》は墓地に置かれます。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/33238/",
+      "sha256": "b6e79529acab6bdeeb6c452f77d50338129bc638cc2abf93edc48ea04c2404ce",
+      "checkedAt": "2026-12-06T13:40:06.472Z",
+      "reproduced": true,
+      "tests": "tests/standard2715-effects.test.mjs: QA33237 castle exclusion, all-destination pre-leave trigger execution, new effects deferred until original move, Shield Go redirection",
+      "ruling": "よくある質問 Q《英知ザクス・コット》が持つ「バトルゾーンを離れる時」の能力はどう使いますか？ A《英知ザクス・コット》がバトルゾーンを離れるタイミングで、離れる効果の処理に割り込んで発動します。離れる前に、下に重ねたカードを全て手札に加え、その中に「S・トリガー」を持つカードがあった場合、それを即座に使うことが出来ます。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/rulechange/31470/",
+      "sha256": "6bde5b11947d6ec9e66af03e786c5b4ff9b228c1e7e71f86986a274e21f92888",
+      "checkedAt": "2026-12-06T13:40:06.472Z",
+      "reproduced": true,
+      "tests": "tests/standard2715-effects.test.mjs: QA33237 castle exclusion, all-destination pre-leave trigger execution, new effects deferred until original move, Shield Go redirection",
+      "ruling": "掲載日：2020年2月10日 この度《英知ザクス・コット》の裁定について変更がありましたので、お知らせいたします。 対象カード：《英知ザクス・コット》（DMEX-08） ＊シールド進化：自分のシールドを１つ選び、このクリーチャーをその上に重ねつつバトルゾーンに出す。（裏向きのカードは裏向きのまま、見ないで置く） ＊W・ブレイカー ＊このクリーチャーがバトルゾーンを離れる時、その下に重ねたカードをすべて自分の手札に加える。こうして「S・トリガー」能力を持つカードを手札に加えた時、それをコストを支払わずに使ってもよい。 訂正内容） ＜変更前＞ 《英知ザクス・コット》の「バトルゾーンを離れる時」の能力は、バトルゾーンを離れた後で解決されるため、手札や山札、シールドゾーン等、非公開ゾーンへ移動した際は発動できない。 ↓ ＜変更後＞ 《英知ザクス・コット》の「バトルゾーンを離れる時」の能力は、《英知ザクス・コット》がバトルゾーンを離れるタイミングで、離れる効果の処理に割り込んで発動します。 この際、移動先のゾーンが公開ゾーンであるかどうかは問いません。 離れる前に、下に重ねたカードを全て手札に加え、その中に「S・トリガー」を持つカードがあった場合、それを即座に使うことが出来ます。 「S・トリガー」を持つカードを使った後、《英知ザクス・コット》は実際にバトルゾーンを離れ、指定されたゾーンへ移動します。 今回の裁定変更において、一部の方に混乱を招いた事をお詫び申し上げます。 引き続き、デュエル・マスターズをよろしくお願い致します。総合ルールのトップに戻る カードの種類 文明 レアリティ パワー コスト マナ 種族 イラストレーター 特殊能力 フレーバー 商品情報 このカードのよくある質問 Twitter LINE share LINEポスト LINELINEで送る PAGE TOP &copy;ANYCOLOR, Inc. TM and &copy;2026 Wizards of the Coast/Shogakukan/WHC/ShoPro &copy;TOMY FOLLOW US ! タカラトミー公式YouTube タカラトミー公式X タカラトミー公式Instagram タカラトミー公式Facebook タカラトミー公式LINE タカラトミー公式LinkedIn タカラトミー公式SNS一覧 キミのだいすき、みつかる タカラトミーモール公式ショッピングサイト トップページ 商品情報 商品情報トップ 商品リリース 商品一覧 新商品一覧 シーズンサイト おもちゃショー2024 クリスマスのおもちゃ2024 ブランドからさがす ブランドからさがすトップ トミカ プラレール アニア リカちゃん トランスフォーマー デュエル・マスターズ ディズニー ポケットモンスター ZOIDS ベイブレード パウ・パトロール ひみつのアイプリ プリンセッション・オーケストラ ぷにるんず 新幹線変形ロボ シンカリオン ダイアクロン T-SPARK 黒ひげ危機一発 人生ゲーム ゴー!ゴー!びーくるずー タカラトミーベビー きかんしゃトーマス 名探偵コナン ギャビーのドールハウス ボトルマン バトル昆虫カブトボーグ マジカルプレイタイム オムニボット wixoss すみっコぐらし ジュラシック・ワールド 鬼滅の刃 人機一体ブットバスター マジカパーティ 「好き」をさがす ジャンルからさがす ジャンルからさがすトップ くるま でんしゃ 人形 知育玩具・教育玩具 ロボット カードゲーム ゲーム ぬいぐるみ フィギュア・アクションフィギュア おしゃれ プログラミング ブロック 対戦 エデュテイメント なりきりアイテム おままごと 変形・合体 おせわ おえかき メイキングトイ シール トレーディングカード（TCG） アプリゲーム コミュニケーション コレクション 英語 ごっこ遊び ミニカー パーティー スマホトイ パソコントイ 共遊玩具：盲導犬マーク 共遊玩具：うさぎマーク エコトイ 対象年齢からさがす 対象年齢からさがすトップ ベビー・プリスクール 3歳以上 4歳以上 5歳以上 6歳以上 10歳以上 小学生 中学生 15歳以上 18歳以上 50音順からさがす 50音順からさがすトップ あ行 か行 さ行 た行 な行 は行 ま行 や行 ら行 わ行 会社情報 会社情報トップ 会社概要 採用情報 サステナビリティ 社会貢献活動 エコトイ 共遊玩具 法人のお客様 公式ショッピングサイト・店舗のご紹介 投資家情報 投資家情報トップ トップメッセージ 中期経営計画 個人投資家の皆様へ タカラトミーの紹介 財務・業績情報 IRライブラリー お客様相談室 お客様相談室トップ よくあるご質問 / お問い合わせ お客様へのお知らせ 電池の正しい使い方 製品、部品の購入 修理のご案内 その他連絡先 サステナビリティ お客様アンケート イベント・キャンペーン このサイトについて 個人情報保護方針 ブラウザ・OSの推奨環境 お問い合わせ ソーシャルメディアポリシー サイトマップ 株式会社タカラトミー &copy; TOMY"
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/33612/",
+      "sha256": "d223839bc7e474d5bf852387b8a724b101e70723a789af3809f2a5028d9a8fe8",
+      "checkedAt": "2026-12-06T13:40:06.472Z",
+      "reproduced": true,
+      "tests": "tests/standard2715-effects.test.mjs: QA33237 castle exclusion, all-destination pre-leave trigger execution, new effects deferred until original move, Shield Go redirection",
+      "ruling": "よくある質問 Qバトルゾーンに自分の「王宮の処罰者」がいる状況で、自分のシールドゾーンに表向きで置かれた《凄惨なる牙 パラノーマル》がブレイクされました。 この時、《凄惨なる牙 パラノーマル》は「S・トリガー」を得ているので、バトルゾーンに出せますか？ Aいいえ、バトルゾーンには出せず、墓地に置かれます。 離れることが決定した時点で、手札に加える前に「シールド・ゴー」能力の置換効果が解決されます。 （総合ルール 110.3d） "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf#page=18",
+      "rule": "110.4c",
+      "sha256": "5e48112937d947d3302603361920c18969c4a276b6d9701a0c41d294804d79b3",
+      "evidenceFile": "tmp/duema-target-10000/research/rule-20261106.pdf",
+      "normalizedTextFile": "tmp/duema-target-10000/research/rule-20261106-normalized.txt",
+      "normalizedTextSha256": "a46098a1451e7cecac72f083b975cf196206b058170a60032550ddd145ae80bd",
+      "reproduced": true,
+      "tests": "zax2715 permission conditional self granted ST is absent in hand 0/1",
+      "ruling": "Self-granted S Trigger with no zone scope functions in battle and, by explicit exception, shields. It does not function in hand. The returned Freece therefore does not gain ST merely because a colorless creature is on the board. This inference uses current CR110.4c rather than assuming all shield grants remain attached."
+    }
+  ],
+  "held": [
+    {
+      "ids": [
+        "dmx22b-033",
+        "dmex08-205"
+      ],
+      "reason": "音読カードは保留する（ユーザー明示指示）"
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm12-005",
+      "dm22rp2-007",
+      "dmex18-051"
+    ],
+    "rulingScope": "Sole original full official image, full text/stats/restrictions and paginated print search; QA33237/33238/33239, rulechange31470 and Shield Go QA33612. Physical original cause receipts, costs, nested last-shield interruption, turn/loss termination, save/reconnect and account authority. Preserve all existing IDs and formats.",
+    "focusedRun": "focused-2715-all",
+    "relatedRun": "related-2715-before-event",
+    "additionalRuns": [
+      "related-2715-shield-evolution"
+    ],
+    "checkRun": "check-2715",
+    "invariantsRun": "invariants-2715",
+    "resolvedAttempts": "Fixture-only failures: manual payment initially selected four Nature mana for a Light creature; then looked for a civilizations array absent on legacy base definitions. Corrected by selecting the actual Light mana UID plus three other UIDs; both seats passed. Earlier prototype incorrectly included a fortified castle; corrected against QA33237 before formal registration. No runtime failure remains.",
+    "remainingCompatibility": "No save schema changes; immediate frames use WeakMaps and native deterministic choice replay. Existing ordinary shield evolution remains card-based; only this card selects a whole shield. No legacy broad or full npm test repeated."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-06T13:40:06.472Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmex08-005": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

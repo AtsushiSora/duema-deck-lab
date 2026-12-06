@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-06",
   "catalogueNames": 11852,
-  "supportedNames": 11785,
-  "pendingNames": 67,
-  "phase": 2714,
-  "added": 2,
+  "supportedNames": 11786,
+  "pendingNames": 66,
+  "phase": 2715,
+  "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
   "nextAbilityGroups": [
@@ -69,7 +69,7 @@
   ],
   "pendingByType": {
     "クリーチャー": 35,
-    "進化クリーチャー": 4,
+    "進化クリーチャー": 3,
     "呪文": 18,
     "スター進化クリーチャー": 1,
     "NEOクリーチャー": 2,
@@ -81,7 +81,7 @@
     "進化クリーチャー(進化V)": 1
   },
   "reasons": {
-    "未対応の能力文": 56,
+    "未対応の能力文": 55,
     "複数面・特殊カードタイプまたは情報不足": 9,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
@@ -915225,16 +915225,239 @@
       "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "verifiedCodeCommit": "3ca7d24e618ff1af0473dfd41dcaed877a081376",
       "localCommit": "3ca7d24e618ff1af0473dfd41dcaed877a081376"
+    },
+    {
+      "phase": 2715,
+      "checkedAt": "2026-12-06T13:46:03.665Z",
+      "baseline": "76073f8fc519f7d7aebb08621f00be0db9b37ef1",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11785,
+      "currentNames": 11786,
+      "remainingNames": 63,
+      "added": [
+        {
+          "id": "dmex08-005",
+          "name": "英知ザクス・コット"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2715,
+        "baseline": "76073f8fc519f7d7aebb08621f00be0db9b37ef1",
+        "originalDefinitionsUnchanged": 11785,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11786,
+        "uniqueIds": 11786,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11863,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11785,
+        "existingImageReferenceRowsUnchanged": 16027,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2715": {
+          "name": "official-2715",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2715.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.365,
+          "log": "tmp/duema-target-10000/official-2715.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2715-all": {
+          "name": "focused-2715-all",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2715-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.275,
+          "log": "tmp/duema-target-10000/focused-2715-all.log",
+          "passed": 65,
+          "logSha256": "092107960829ee9da04644ad69694aef517819f33ce3be09a4ab679502c4b4e9"
+        },
+        "related-2715-before-event": {
+          "name": "related-2715-before-event",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2712-effects.test.mjs",
+            "tests/standard660-effects.test.mjs",
+            "tests/standard1343-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 24.03,
+          "log": "tmp/duema-target-10000/related-2715-before-event.log",
+          "passed": 79,
+          "logSha256": "2e0b7ef8892914c31c46e28658c58313cf074122f6e81e4d0b164493b2961d1b"
+        },
+        "check-2715": {
+          "name": "check-2715",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 27.437,
+          "log": "tmp/duema-target-10000/check-2715.log",
+          "passed": 0,
+          "logSha256": "4f6f6440e0747986e6b56d3c95333dbb927dc185d6db62d7f9f090fac01a3848"
+        },
+        "audit-2715": {
+          "name": "audit-2715",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.833,
+          "log": "tmp/duema-target-10000/audit-2715.log",
+          "passed": 0,
+          "logSha256": "986bda3c3d560abbbedbb82d08eb57a29aea404ed8ee88acd657ba74b94ed28e"
+        },
+        "invariants-2715": {
+          "name": "invariants-2715",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2715"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.897,
+          "log": "tmp/duema-target-10000/invariants-2715.log",
+          "passed": 0,
+          "logSha256": "c266182c3128a87f4b2dd93f8416c825d5071b2c0d7fdb9c72cdb336266ffa56"
+        },
+        "related-2715-shield-evolution": {
+          "name": "related-2715-shield-evolution",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(?:six-mana shield evolution|choose three cards|mixed face-up|choice is identity|held shield|native shield movement|free native hand deployment|authenticated account replay|selected fortified castle|unselected castle|manual four-mana|phase2714 QA40229|phase2714 QA40231).*",
+            "tests/standard2693-effects.test.mjs",
+            "tests/standard2714-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.689,
+          "log": "tmp/duema-target-10000/related-2715-shield-evolution.log",
+          "passed": 26,
+          "logSha256": "33539de0d1e78769404c3c7f615b3f509943132bb9a4e9c5d48274e7655afe55"
+        }
+      },
+      "totalTestsPassed": 170,
+      "manifest": "tools/support-phase-2715.json",
+      "supported": 11786,
+      "pending": 66,
+      "engineVersion": "0.605.29",
+      "held": [
+        {
+          "ids": [
+            "dmx22b-033",
+            "dmex08-205"
+          ],
+          "reason": "音読カードは保留する（ユーザー明示指示）"
+        }
+      ],
+      "nextCandidates": [
+        "dm12-005",
+        "dm22rp2-007",
+        "dmex18-051"
+      ],
+      "verificationScope": "Sole original full official image, full text/stats/restrictions and paginated print search; QA33237/33238/33239, rulechange31470 and Shield Go QA33612. Physical original cause receipts, costs, nested last-shield interruption, turn/loss termination, save/reconnect and account authority. Preserve all existing IDs and formats.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2715-new",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^zax2715 (?:Shield Go|sole live|shield ability mute|face-down Shield|paid native|hidden evolution|copied complete|no shields).*",
+            "tests/standard2715-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.174,
+          "log": "tmp/duema-target-10000/focused-2715-new.log",
+          "reason": "Fixture-only failures: manual payment initially selected four Nature mana for a Light creature; then looked for a civilizations array absent on legacy base definitions. Corrected by selecting the actual Light mana UID plus three other UIDs; both seats passed. Earlier prototype incorrectly included a fortified castle; corrected against QA33237 before formal registration. No runtime failure remains."
+        },
+        {
+          "name": "focused-2715-mana-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^zax2715 paid native.*",
+            "tests/standard2715-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.811,
+          "log": "tmp/duema-target-10000/focused-2715-mana-fixed.log",
+          "reason": "Fixture-only failures: manual payment initially selected four Nature mana for a Light creature; then looked for a civilizations array absent on legacy base definitions. Corrected by selecting the actual Light mana UID plus three other UIDs; both seats passed. Earlier prototype incorrectly included a fortified castle; corrected against QA33237 before formal registration. No runtime failure remains."
+        },
+        {
+          "name": "focused-2715-mana-corrected",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^zax2715 paid native.*",
+            "tests/standard2715-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.804,
+          "log": "tmp/duema-target-10000/focused-2715-mana-corrected.log",
+          "reason": "Fixture-only failures: manual payment initially selected four Nature mana for a Light creature; then looked for a civilizations array absent on legacy base definitions. Corrected by selecting the actual Light mana UID plus three other UIDs; both seats passed. Earlier prototype incorrectly included a fortified castle; corrected against QA33237 before formal registration. No runtime failure remains."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2714,
-    "nextPhase": 2715,
+    "lastVerifiedPhase": 2715,
+    "nextPhase": 2716,
     "workInProgress": null,
     "nextCandidates": [
-      "dm22rp2-007",
       "dm12-005",
-      "dmex08-005"
+      "dm22rp2-007",
+      "dmex18-051"
     ],
     "steps": "Research SoulPhoenix independent evolution-base reconstruction and other native ordinary candidates. Keep physical substitute approval pending; no publication/full suite/old long reruns.",
     "knownIssues": [
@@ -916137,12 +916360,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2714,
-      "baseline": "e5e8172fb757cc61d2c14692a3dac89fa71647b0",
-      "supportedNames": 11785,
-      "artifact": "tools/target10000-registration-checkpoint-2714.json",
-      "checkedAt": "2026-12-06T13:35:07.815Z",
-      "localCommit": "3ca7d24e618ff1af0473dfd41dcaed877a081376"
+      "phase": 2715,
+      "baseline": "76073f8fc519f7d7aebb08621f00be0db9b37ef1",
+      "supportedNames": 11786,
+      "artifact": "tools/target10000-registration-checkpoint-2715.json",
+      "checkedAt": "2026-12-06T13:46:03.665Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -919266,8 +919488,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11785,
-      "remaining": 64,
+      "currentNames": 11786,
+      "remaining": 63,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -919276,19 +919498,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2714,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2714.json",
+      "lastPhase": 2715,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2715.json",
       "nextCandidates": [
-        "dm22rp2-007",
         "dm12-005",
-        "dmex08-005"
+        "dm22rp2-007",
+        "dmex18-051"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "3ca7d24e618ff1af0473dfd41dcaed877a081376",
-      "lastVerifiedCommit": "3ca7d24e618ff1af0473dfd41dcaed877a081376",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey supported11783; raw pending67 includes11 alternate-title reprints. At most56 currently catalogued genuinely distinct pending names against66 remaining. Need at least10 new candidates; no aliases/partial implementations counted. Existing semantic duplicate held, unchanged.",
+      "countExplanation": "Actual nameKey supported11786. Raw pending66 includes11 alternate-title reprints; at most55 currently catalogued distinct pending types against63 to target. Need at least8 genuine additional candidates; reprints and partial implementations never counted.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11850,
       "additionalDistinctDiscoveryNeeded": 10,
@@ -919307,17 +919529,17 @@
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11778,
-        "addedNames": 302,
-        "remaining": 71,
+        "currentNames": 11786,
+        "addedNames": 310,
+        "remaining": 63,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2708,
-        "lastVerifiedCodeCommit": "02eb65c7ff6821a4e55e5997d7ab56c333721fdc",
+        "lastVerifiedPhase": 2715,
+        "lastVerifiedCodeCommit": "3ca7d24e618ff1af0473dfd41dcaed877a081376",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 423,
+          "addedNames": 431,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -951685,7 +951907,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2714,
+      "phase": 2715,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -952223,8 +952445,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11785,
-      "remaining": 64,
+      "currentNames": 11786,
+      "remaining": 63,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -952233,19 +952455,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2714,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2714.json",
+      "lastPhase": 2715,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2715.json",
       "nextCandidates": [
-        "dm22rp2-007",
         "dm12-005",
-        "dmex08-005"
+        "dm22rp2-007",
+        "dmex18-051"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "3ca7d24e618ff1af0473dfd41dcaed877a081376",
-      "lastVerifiedCommit": "3ca7d24e618ff1af0473dfd41dcaed877a081376",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey supported11783; raw pending67 includes11 alternate-title reprints. At most56 currently catalogued genuinely distinct pending names against66 remaining. Need at least10 new candidates; no aliases/partial implementations counted. Existing semantic duplicate held, unchanged.",
+      "countExplanation": "Actual nameKey supported11786. Raw pending66 includes11 alternate-title reprints; at most55 currently catalogued distinct pending types against63 to target. Need at least8 genuine additional candidates; reprints and partial implementations never counted.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11850,
       "additionalDistinctDiscoveryNeeded": 10,
@@ -952264,17 +952486,17 @@
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11778,
-        "addedNames": 302,
-        "remaining": 71,
+        "currentNames": 11786,
+        "addedNames": 310,
+        "remaining": 63,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2708,
+        "lastVerifiedPhase": 2715,
         "lastVerifiedCodeCommit": "3ca7d24e618ff1af0473dfd41dcaed877a081376",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 423,
+          "addedNames": 431,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -953126,17 +953348,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11778,
-      "addedNames": 302,
-      "remaining": 71,
+      "currentNames": 11786,
+      "addedNames": 310,
+      "remaining": 63,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2708,
+      "lastVerifiedPhase": 2715,
       "lastVerifiedCodeCommit": "3ca7d24e618ff1af0473dfd41dcaed877a081376",
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 423,
+        "addedNames": 431,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -953485,13 +953707,13 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-06T13:35:28.944677+00:00",
+      "checkedAt": "2026-12-06T13:46:04.134987+00:00",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11785,
-      "completedNames": 32,
-      "remainingNames": 64,
+      "currentSupportedNames": 11786,
+      "completedNames": 33,
+      "remainingNames": 63,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -953522,7 +953744,8 @@
         2711,
         2712,
         2713,
-        2714
+        2714,
+        2715
       ],
       "added": [
         {
@@ -953652,6 +953875,10 @@
         {
           "id": "dmrp19-s03",
           "name": "無龍 <デッゾ.Star>"
+        },
+        {
+          "id": "dmex08-005",
+          "name": "英知ザクス・コット"
         }
       ],
       "latestVerifiedCodeCommit": "3ca7d24e618ff1af0473dfd41dcaed877a081376",
@@ -953709,9 +953936,11 @@
         "dm26rp4-OR1"
       ],
       "previewReleaseDate": "2026-12-19",
-      "next": "Continue current96 request toward11849 from11785;64 remain. Narration2 explicitly deferred. No push/publication/Netlify. Source inventory is bounded; discover at least8 genuine further candidates rather than counting alternate-name reprints.",
+      "next": "Continue from11786 toward11849;63 remain. Source inventory upper bound55 genuinely distinct current pending cards; at least8 additional true candidates needed. Narration2 explicitly deferred, physical-procedure/timezone policy unanswered. Do not count reprints or partial implementations; no push/publication/Netlify.",
       "nextCandidates": [
-        "dmx22b-103"
+        "dm12-005",
+        "dm22rp2-007",
+        "dmex18-051"
       ],
       "reviewedAlreadySupported2693": [
         {
@@ -953737,12 +953966,11 @@
         }
       ],
       "latestBatch": {
-        "phase": 2714,
-        "added": 2,
-        "focusedCasesPassed": 63,
-        "relatedCasesPassed": 38,
-        "printingCasesPassed": 8,
-        "totalCasesPassed": 109,
+        "phase": 2715,
+        "added": 1,
+        "focusedCasesPassed": 65,
+        "relatedCasesPassed": 105,
+        "totalCasesPassed": 170,
         "checkPassed": true,
         "existingOrdinaryIdsAndSaveFormatsPreserved": true
       },
@@ -953785,7 +954013,7 @@
         "sha256": "f1066364a179b8aa39daefac1135b056a290184ad7928905816fc1be9bac064e",
         "verifiedBy": "Official two images + focused-2700-6099-final + check-2700 + build-card-printings.mjs; included as a separate verified generated-table commit after main phase2700 commit."
       },
-      "latestVerifiedPhase": 2714,
+      "latestVerifiedPhase": 2715,
       "resolvedHolds": [
         {
           "id": "dm25rp4-025",
@@ -953802,13 +954030,18 @@
           "id": "dm25-001",
           "resolvedPhase": 2712,
           "reason": "Previously resolved native before-last-shield work; remove the stale earlier hold from current remaining work, preserve historical source evidence."
+        },
+        {
+          "id": "dmex08-005",
+          "resolvedPhase": 2715,
+          "reason": "Native before-departure ST interruption now verified with actual original move receipts, direct replacement sacrifices, castle exclusion, Shield Go, immediate terminal spells and deferred creature CIP.170 focused/related cases and check/invariants/name audit passed."
         }
       ],
       "latestVerifiedMaintenanceCommit": "ff55f352825d6562c1c4a9feb872934f947957cf",
       "candidateInventory": {
-        "rawPendingNames": 67,
+        "rawPendingNames": 66,
         "alternateNameReprintsNotNewTypes": 11,
-        "unimplementedNewTypeUpperBound": 56,
+        "unimplementedNewTypeUpperBound": 55,
         "additionalCandidatesNeededAtLeast": 8,
         "existingDuplicateHeld": [
           "dm24ex2-019",
@@ -954199,18 +954432,21 @@
       "next": "User explicitly deferred both narration cards. Do not implement, count, or re-ask for their judging flow."
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-06T12:29:08.787879+00:00",
+      "checkedAt": "2026-12-06T13:46:04.134987+00:00",
       "status": "progress",
       "workInProgress": false,
-      "newNames": 0,
-      "supportedNames": 11783,
-      "remainingTo11849": 66,
-      "nextPhase": 2714,
-      "lastVerifiedRegistrationPhase": 2713,
-      "maintenance": "tools/target10000-metalwing-reprint-repair-2715.json",
+      "newNames": 3,
+      "supportedNames": 11786,
+      "remainingTo11849": 63,
+      "nextPhase": 2716,
+      "lastVerifiedRegistrationPhase": 2715,
       "noPublication": true,
-      "nextCandidate": "dmrp19-s02",
-      "sourceDiscovery": "tools/target10000-hidden-print-discovery-2715.json"
+      "nextCandidates": [
+        "dm12-005",
+        "dm22rp2-007",
+        "dmex18-051"
+      ],
+      "narration": "音読カード2枚はユーザー明示指示で保留"
     },
     "previousArtistCreditRepair2714": {
       "artifact": "tools/target10000-artist-gap-repair-2714.json",
@@ -1006205,10 +1006441,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2714,
+    "phase": 2715,
     "threshold": 11849,
-    "supportedNames": 11785,
-    "pendingNames": 67,
+    "supportedNames": 11786,
+    "pendingNames": 66,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -1006217,8 +1006453,8 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2714.json",
-    "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+    "checkpoint": "tools/target10000-registration-checkpoint-2715.json",
+    "resume": "Continue from11786 toward11849;63 remain. Source inventory upper bound55 genuinely distinct current pending cards; at least8 additional true candidates needed. Narration2 explicitly deferred, physical-procedure/timezone policy unanswered. Do not count reprints or partial implementations; no push/publication/Netlify.",
     "previousStop": {
       "phase": 1917,
       "threshold": 10000,

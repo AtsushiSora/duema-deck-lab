@@ -31,6 +31,7 @@ export function createPhoenixRules(api){
  // Shinkalize permits a matching seed as an evolution base, including V/GV (QA41075).
  function candidates(s,p,c,options={}){
   const d=definition(c);
+  if(d.zone==='shields'&&d.g2713ShieldGroup)return !api.canMoveZone(s,p,'shields')?[]:s.players[p].shields.filter(root=>api.canTakeShieldGroup2713(s,p,root.uid)).map((x,i)=>({x,zone:'shields',label:'シールド'+(i+1)}));
   if(d.zone==='shields')return !api.canMoveZone(s,p,'shields')?[]:s.players[p].shields.flatMap((root,i)=>api.shieldCards(root).map((x,j)=>({x,zone:'shields',label:'シールド'+(i+1)+'のカード'+(j+1)}))).filter(r=>!r.x.g37ShieldHeld&&r.x.uid!==options.exclude);
   const zones=d.zones??(d.zone==='mana'?['mana']:d.zone==='grave'?['grave']:d.zone==='deck'?[]:
    options.execution!==false&&phoenix(c)&&poppo(s,p)?['battle','grave']:['battle']);
@@ -58,8 +59,8 @@ export function createPhoenixRules(api){
  function attach(s,p,x,ids,options={}){const c=card(x),d=definition(c),own=s.players[p];if(d.g2586OptionalNeo&&Array.isArray(ids)&&!ids.length&&!options.g2577RequiredBase)return;if(options.g31Force){const b=own.battle.find(y=>y.uid===ids);if(!b)throw Error('強制進化元がありません');ids=[ids];}
   if(d.zone==='shields'&&!options.g31Force){
    if(!Array.isArray(ids)||ids.length!==d.count||!completions(s,p,c,ids,{...options,exclude:x.uid}))throw Error('シールド進化元が正しくありません');
-   x.under=api.takeShieldEvolution2693(s,p,ids);for(const y of x.under){const hidden=!y.faceUp;clear(y,'battle');if(hidden)y.faceDown=true;else y.faceUp=true;}
-   api.log(s,p,'evolve','シールドゾーンのカード'+ids.length+'枚を進化元にした（裏向きの内容は非公開）',{cardId:c.id});return;
+   x.under=d.g2713ShieldGroup?api.takeShieldGroup2713(s,p,ids[0]):api.takeShieldEvolution2693(s,p,ids);for(const y of x.under){const hidden=!y.faceUp;clear(y,'battle');if(hidden)y.faceDown=true;else y.faceUp=true;}
+   api.log(s,p,'evolve',d.g2713ShieldGroup?'シールド1つを進化元にした（裏向きの内容は非公開）':'シールドゾーンのカード'+ids.length+'枚を進化元にした（裏向きの内容は非公開）',{cardId:c.id});return;
   }
  if(d.zone==='gr'&&!options.g31Force){
   const gr=own.gr||[];if(!Array.isArray(ids)||!ids.length||ids.length>gr.length||ids.some((uid,i)=>gr[i]?.uid!==uid))throw Error('超GRの上から1枚以上の進化元が必要です');
@@ -223,7 +224,7 @@ export function createPhoenixRules(api){
    if(t.selected.length===d.count){finishBases(s,t);break;}
    const rows=candidates(s,t.p,c,options).filter(r=>!t.selected.includes(r.x.uid));
    if(!completions(s,t.p,c,t.selected,options))throw Error('シールド進化元が不足しています');
-   choice(s,t,'シールド進化GV：カードを'+d.count+'枚選ぶ（'+t.selected.length+'/'+d.count+'）',[
+   choice(s,t,d.g2713ShieldGroup?'シールド進化：進化元にするシールドを1つ選ぶ':'シールド進化GV：カードを'+d.count+'枚選ぶ（'+t.selected.length+'/'+d.count+'）',[
     ...rows.map(r=>opt(r.label+(r.x.faceUp?'：'+card(r.x).name:''),r.x.uid,30,r.x.faceUp?r.x.cardId:null)),
     ...(t.selected.length?[opt('進化元を選び直す','reset',-100)]:[]),
     ...(t.mode==='cast'&&!t.args[1]?[opt('召喚をやめる','cancel',-100)]:[])
