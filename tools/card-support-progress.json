@@ -954617,7 +954617,7 @@
       "next": "User explicitly deferred both narration cards. Do not implement, count, or re-ask for their judging flow."
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-06T14:15:41.076235+00:00",
+      "checkedAt": "2026-12-06T14:26:05.259465+00:00",
       "status": "awaiting-compatibility-and-external-scope-decisions",
       "workInProgress": false,
       "newNames": 0,
@@ -954629,7 +954629,12 @@
       "sourceEvidence": "tools/target10000-physical-print-identity-audit-2716.json",
       "scopeQuestion": "awaiting-user-answer",
       "narration": "音読カード2枚はユーザー明示指示で保留",
-      "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json"
+      "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json",
+      "latestIndependentSourceProgress": "tools/target10000-artist-face-attribution-2716.json",
+      "latestIndependentSourceValidation": [
+        "artist2716-face-source-audit",
+        "artist2716-face-name-audit"
+      ]
     },
     "previousArtistCreditRepair2714": {
       "artifact": "tools/target10000-artist-gap-repair-2714.json",
@@ -954920,6 +954925,60 @@
       "namesAdded": 0,
       "validation": "Proposal checked against actual current terminal predicate, sealing, summary, online completion and tournament code; all43 referenced source hashes match. Application files unchanged.",
       "next": "If explicitly approved, implement the full common outcome path and simultaneous sealing, then focused/affected regressions, check, name audit and verified local commit before registering this card. If deferred, retain the hold. No push or deployment."
+    },
+    "latestArtistFaceAttribution": {
+      "checkedAt": "2026-12-06T14:26:05.259465+00:00",
+      "status": "verified-primary-source-facts-not-card-registration",
+      "artifact": "tools/target10000-artist-face-attribution-2716.json",
+      "auditor": "tools/audit-artist-face-attribution2716.mjs",
+      "baseline": "10bb289247759ee496410aa755f87447a3e0a188",
+      "previewCreditsResolved": 5,
+      "creatureFaceAttributionsResolved": 5,
+      "combinedSharedFaceAssignmentsStillUnresolved": 207,
+      "missingDetailPagesStillUnresolved": 6,
+      "missingDetailAuthorSourcesStillUnresolved": [
+        "dm22rp2-1s"
+      ],
+      "uncreditedFullFacesRemainUnknown": true,
+      "namesAdded": 0,
+      "supportedNames": 11786,
+      "remainingTo11849": 63,
+      "arbitraryArtistAbilityEnabled": false,
+      "applicationFilesUnchanged": 491,
+      "savedIdsAndFormatsPreserved": true,
+      "results": [
+        {
+          "name": "artist2716-face-source-audit",
+          "command": [
+            "node",
+            "tools/audit-artist-face-attribution2716.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.621,
+          "log": "tmp/duema-target-10000/artist2716-face-source-audit.log",
+          "logSha256": "3c708a48ee1b4b3048975c5a4f9bfd50d6350384b53ff2cee44c6758e7c7b047"
+        },
+        {
+          "name": "artist2716-face-name-audit",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.1,
+          "log": "tmp/duema-target-10000/artist2716-face-name-audit.log",
+          "logSha256": "986bda3c3d560abbbedbb82d08eb57a29aea404ed8ee88acd657ba74b94ed28e"
+        }
+      ],
+      "applicationCheck": "Unchanged dist/server verified against baseline. Reuse passing check-2715 (27.437s); no full npm test or unchanged long regression repeated.",
+      "next": "Continue primary attribution for207 shared-face assignments,16 linked fragments,39 low-resolution credits and29 complete faces without printed credits. Do not infer spell artists by subtraction or treat missing credits as a negative match. Narration2 remains explicitly deferred; external-condition scope and mutual-loss save compatibility decisions remain pending.",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      }
     }
   },
   "registeredCardVerification": {
