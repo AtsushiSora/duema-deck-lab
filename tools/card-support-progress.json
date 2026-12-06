@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-06",
   "catalogueNames": 11850,
-  "supportedNames": 11776,
-  "pendingNames": 74,
-  "phase": 2706,
+  "supportedNames": 11777,
+  "pendingNames": 73,
+  "phase": 2707,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -71,7 +71,7 @@
     "クリーチャー": 40,
     "進化クリーチャー": 4,
     "呪文": 18,
-    "スター進化クリーチャー": 2,
+    "スター進化クリーチャー": 1,
     "NEOクリーチャー": 2,
     "ドラグハート・フォートレス": 1,
     "禁断クリーチャー": 1,
@@ -82,7 +82,7 @@
     "進化クリーチャー(進化V)": 1
   },
   "reasons": {
-    "未対応の能力文": 62,
+    "未対応の能力文": 61,
     "複数面・特殊カードタイプまたは情報不足": 10,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
@@ -911668,16 +911668,776 @@
       },
       "verifiedCodeCommit": "4da339d124ed904bfffbf8097e339c6eb864b67c",
       "localCommit": "4da339d124ed904bfffbf8097e339c6eb864b67c"
+    },
+    {
+      "phase": 2707,
+      "checkedAt": "2026-12-06T05:53:23.312Z",
+      "baseline": "dc6eb81c8dcd705bdfe6eeb1267b82a016f54ecf",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11776,
+      "currentNames": 11777,
+      "remainingNames": 72,
+      "added": [
+        {
+          "id": "dmrp22-5A",
+          "name": "テラ・スザーク ＜ロマノフ.Star＞"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2707,
+        "baseline": "dc6eb81c8dcd705bdfe6eeb1267b82a016f54ecf",
+        "originalDefinitionsUnchanged": 11776,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11777,
+        "uniqueIds": 11777,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11861,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11776,
+        "existingImageReferenceRowsUnchanged": 16010,
+        "officialPrintsReviewed": 5,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2707": {
+          "name": "official-2707",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2707.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.272,
+          "log": "tmp/duema-target-10000/official-2707.log",
+          "passed": 0,
+          "logSha256": "c930724be87df5d9adacefcc5a0d49165547cdbd9a59d4c6abd244de6efe7ab7"
+        },
+        "focused-2707-payment-fixed": {
+          "name": "focused-2707-payment-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^phase2707 (manual mana|replacement Jashin|GR creature cost)",
+            "tests/standard2707-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.579,
+          "log": "tmp/duema-target-10000/focused-2707-payment-fixed.log",
+          "passed": 6,
+          "logSha256": "12c177460978a5cf0a49bd4b5f61f2cc457007752d8fb09b5a42aeed51a1b1d6"
+        },
+        "related-2707-costs": {
+          "name": "related-2707-costs",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2533-effects.test.mjs",
+            "tests/standard2654-effects.test.mjs",
+            "tests/standard1880-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.378,
+          "log": "tmp/duema-target-10000/related-2707-costs.log",
+          "passed": 166,
+          "logSha256": "22e852af0f35ef6d3635a1db18564e2b6a1fbac153f723bcc52f125c5a0822c3"
+        },
+        "check-2707": {
+          "name": "check-2707",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.103,
+          "log": "tmp/duema-target-10000/check-2707.log",
+          "passed": 0,
+          "logSha256": "60168c21784fca4c7a76210fba690e4f1cba2d75722585d1a102cd620eb8fc39"
+        },
+        "audit-2707": {
+          "name": "audit-2707",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.109,
+          "log": "tmp/duema-target-10000/audit-2707.log",
+          "passed": 0,
+          "logSha256": "ad26d7621b91c95544f48c602bf359b8aed0295a5fe5df420450c9fcab9561cd"
+        },
+        "invariants-2707": {
+          "name": "invariants-2707",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2707"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.607,
+          "log": "tmp/duema-target-10000/invariants-2707.log",
+          "passed": 0,
+          "logSha256": "0b1302f5766375c462a1e2a06142c602a82d1f6a3ce0a00946888c42ef328704"
+        },
+        "focused-2707-attack-fixed": {
+          "name": "focused-2707-attack-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^phase2707 printed attack",
+            "tests/standard2707-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.101,
+          "log": "tmp/duema-target-10000/focused-2707-attack-fixed.log",
+          "passed": 2,
+          "logSha256": "4103d59a236733452faab3a02c8726877f67646f7180ecbce27cc262fff98cc6"
+        },
+        "focused-2707-replacements": {
+          "name": "focused-2707-replacements",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^phase2707 (overlapping EXlife|stacked shield)",
+            "tests/standard2707-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.872,
+          "log": "tmp/duema-target-10000/focused-2707-replacements.log",
+          "passed": 6,
+          "logSha256": "55d8646762143c9718564efdf423935dc1d75333822485d4adbf83bd61214f41"
+        },
+        "focused-2707-entry-qa-fixed": {
+          "name": "focused-2707-entry-qa-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^phase2707 QA41990",
+            "tests/standard2707-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.041,
+          "log": "tmp/duema-target-10000/focused-2707-entry-qa-fixed.log",
+          "passed": 2,
+          "logSha256": "c4dc0e9a5b7f14aa3854e1e9b871c8320bfad2a1d5a1424cc7583b5fea145958"
+        },
+        "related-2707-layering": {
+          "name": "related-2707-layering",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1269-effects.test.mjs",
+            "tests/standard2593-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 20.708,
+          "log": "tmp/duema-target-10000/related-2707-layering.log",
+          "passed": 79,
+          "logSha256": "305271296b94659451e2749d415fe890da31733e3f8976db4ae523777f04bd3b"
+        }
+      },
+      "totalTestsPassed": 261,
+      "manifest": "tools/support-phase-2707.json",
+      "supported": 11777,
+      "pending": 73,
+      "engineVersion": "0.605.16",
+      "held": [
+        {
+          "id": "dm12-005",
+          "reason": "Old QA35224 requires species-valid reconstructed bases and two separate units, while current CR801.4b and official 2021 creatorsletter40 require top surviving standalone element without species validation and retaining remaining layers under one. No current official card-specific clarification for extra or altered base cards; no assumed post-2021 behavior implemented/count."
+        }
+      ],
+      "nextCandidates": [
+        "dm24rp4-026",
+        "dmex18-051",
+        "dmex08-005"
+      ],
+      "verificationScope": "Full five official print images, current restrictions, Star evolution and W breaker, own grave summon, all four costs preselected without revealing shield, selected-count discount independent of actual movement, native mana-first payment, discard/shield/creature/seed replacement handling and frozen movement LKI, evolution base selected after costs with QA41657 failure preserving spent mana and original source zone, attack0–4 real Tamaseeds totalcost6 native deployment and encrypted account continuations. No new physical cards or save format changes.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2707-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2707-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.964,
+          "log": "tmp/duema-target-10000/focused-2707-initial.log",
+          "reason": "Initial attack connected to a battle-only budget helper and was corrected to existing native grave deployment g550CostBudget, including printed Tamaseed/creature cards. Full59-case run passed55; remaining four fixtures used wrong native Jashin choice kind and repeatedly toggled one mana card; corrected affected4 passed, plus new GR2. Additional replacement6 and Carnival2 passed. First ACE entry fixture incorrectly expected Tokoshie to ignore a grave Tamaseed/creature; official QA41990 confirms it is a creature before entry. Corrected both-player tests verify native replacement and no-replacement inactive-seed outcomes;2 passed. Coverage retains71 distinct focused successes, never counts failed cases. Runtime corrected before final native59 run; later changes only affected test fixtures and added boundary cases."
+        },
+        {
+          "name": "focused-2707-boundaries",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^phase2707 (QA41657 actual|original seed|active Tamaseed|inactive Tamaseed|QA42048|native no-reduction|native Zaha|attack chooses|attack does not)",
+            "tests/standard2707-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.267,
+          "log": "tmp/duema-target-10000/focused-2707-boundaries.log",
+          "reason": "Initial attack connected to a battle-only budget helper and was corrected to existing native grave deployment g550CostBudget, including printed Tamaseed/creature cards. Full59-case run passed55; remaining four fixtures used wrong native Jashin choice kind and repeatedly toggled one mana card; corrected affected4 passed, plus new GR2. Additional replacement6 and Carnival2 passed. First ACE entry fixture incorrectly expected Tokoshie to ignore a grave Tamaseed/creature; official QA41990 confirms it is a creature before entry. Corrected both-player tests verify native replacement and no-replacement inactive-seed outcomes;2 passed. Coverage retains71 distinct focused successes, never counts failed cases. Runtime corrected before final native59 run; later changes only affected test fixtures and added boundary cases."
+        },
+        {
+          "name": "focused-2707-boundaries-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^phase2707 (native Zaha|attack chooses)",
+            "tests/standard2707-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.336,
+          "log": "tmp/duema-target-10000/focused-2707-boundaries-fixed.log",
+          "reason": "Initial attack connected to a battle-only budget helper and was corrected to existing native grave deployment g550CostBudget, including printed Tamaseed/creature cards. Full59-case run passed55; remaining four fixtures used wrong native Jashin choice kind and repeatedly toggled one mana card; corrected affected4 passed, plus new GR2. Additional replacement6 and Carnival2 passed. First ACE entry fixture incorrectly expected Tokoshie to ignore a grave Tamaseed/creature; official QA41990 confirms it is a creature before entry. Corrected both-player tests verify native replacement and no-replacement inactive-seed outcomes;2 passed. Coverage retains71 distinct focused successes, never counts failed cases. Runtime corrected before final native59 run; later changes only affected test fixtures and added boundary cases."
+        },
+        {
+          "name": "focused-2707-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2707-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 13.069,
+          "log": "tmp/duema-target-10000/focused-2707-final.log",
+          "reason": "Initial attack connected to a battle-only budget helper and was corrected to existing native grave deployment g550CostBudget, including printed Tamaseed/creature cards. Full59-case run passed55; remaining four fixtures used wrong native Jashin choice kind and repeatedly toggled one mana card; corrected affected4 passed, plus new GR2. Additional replacement6 and Carnival2 passed. First ACE entry fixture incorrectly expected Tokoshie to ignore a grave Tamaseed/creature; official QA41990 confirms it is a creature before entry. Corrected both-player tests verify native replacement and no-replacement inactive-seed outcomes;2 passed. Coverage retains71 distinct focused successes, never counts failed cases. Runtime corrected before final native59 run; later changes only affected test fixtures and added boundary cases."
+        },
+        {
+          "name": "focused-2707-integration",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^phase2707 (attack can deploy|real Carnival)",
+            "tests/standard2707-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.45,
+          "log": "tmp/duema-target-10000/focused-2707-integration.log",
+          "reason": "Initial attack connected to a battle-only budget helper and was corrected to existing native grave deployment g550CostBudget, including printed Tamaseed/creature cards. Full59-case run passed55; remaining four fixtures used wrong native Jashin choice kind and repeatedly toggled one mana card; corrected affected4 passed, plus new GR2. Additional replacement6 and Carnival2 passed. First ACE entry fixture incorrectly expected Tokoshie to ignore a grave Tamaseed/creature; official QA41990 confirms it is a creature before entry. Corrected both-player tests verify native replacement and no-replacement inactive-seed outcomes;2 passed. Coverage retains71 distinct focused successes, never counts failed cases. Runtime corrected before final native59 run; later changes only affected test fixtures and added boundary cases."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 316,
+      "successfulEffectTestExecutions": 316,
+      "testCountInterpretation": "71 distinct focused and245 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2707,
+        "inputs": [
+          {
+            "name": "focused-2707-final",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2707-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 13.069,
+            "log": "tmp/duema-target-10000/focused-2707-final.log",
+            "passedCases": [
+              "phase2707 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2707 paid7 zero costs keeps material and evolves on Dark creature 0",
+              "phase2707 QA41450 all four zones are selected before any shield or other card moves 0",
+              "phase2707 each independent single selected zone discounts exactly1 0,hand",
+              "phase2707 each independent single selected zone discounts exactly1 0,shields",
+              "phase2707 each independent single selected zone discounts exactly1 0,creature",
+              "phase2707 each independent single selected zone discounts exactly1 0,seed",
+              "phase2707 one card per zone and no executing source or buried card can be selected 0",
+              "phase2707 cancel selection restores all zones and leaves all mana untapped 0",
+              "phase2707 stale visit before payment moves no cost and spends no mana 0",
+              "phase2707 QA41657 selected sole evolution base leaves source in hand and keeps six spent mana 0",
+              "phase2707 grave summoning retains source identity and other costs behave identically 0",
+              "phase2707 native APUL forbids own grave summoning despite printed permission 0",
+              "phase2707 selected hand Carol stays yet discounts by chosen count 0",
+              "phase2707 printed attack revives four seeds with total6 and excludes fifth or overbudget 0",
+              "phase2707 actual encrypted service preserves all preselection then paid source and base 0",
+              "phase2707 QA41657 actual Canbero Star reconstruction 0,false",
+              "phase2707 QA41657 actual Canbero Star reconstruction 0,true",
+              "phase2707 original seed can be an evolution base through Shinkalize 0",
+              "phase2707 active Tamaseed creature is eligible for either slot but never both 0",
+              "phase2707 inactive Tamaseed creature can pay only seed slot 0",
+              "phase2707 QA42048 native Jashin grave discount combines with selected costs 0",
+              "phase2707 native no-reduction lock preserves chosen cost movement but spends full7 0",
+              "phase2707 native Zaha stay prevents shield departure but chosen shield still discounts 0",
+              "phase2707 attack chooses zero, exact6, and never offers cost7 or over remaining budget 0",
+              "phase2707 attack does not revive through native APUL grave lock 0",
+              "phase2707 native Tokoshie replaces grave source only after paid costs resolve 0",
+              "phase2707 Star evolution removal preserves native reconstructed base and identity 0",
+              "phase2707 paid7 zero costs keeps material and evolves on Dark creature 1",
+              "phase2707 QA41450 all four zones are selected before any shield or other card moves 1",
+              "phase2707 each independent single selected zone discounts exactly1 1,hand",
+              "phase2707 each independent single selected zone discounts exactly1 1,shields",
+              "phase2707 each independent single selected zone discounts exactly1 1,creature",
+              "phase2707 each independent single selected zone discounts exactly1 1,seed",
+              "phase2707 one card per zone and no executing source or buried card can be selected 1",
+              "phase2707 cancel selection restores all zones and leaves all mana untapped 1",
+              "phase2707 stale visit before payment moves no cost and spends no mana 1",
+              "phase2707 QA41657 selected sole evolution base leaves source in hand and keeps six spent mana 1",
+              "phase2707 grave summoning retains source identity and other costs behave identically 1",
+              "phase2707 native APUL forbids own grave summoning despite printed permission 1",
+              "phase2707 selected hand Carol stays yet discounts by chosen count 1",
+              "phase2707 printed attack revives four seeds with total6 and excludes fifth or overbudget 1",
+              "phase2707 actual encrypted service preserves all preselection then paid source and base 1",
+              "phase2707 QA41657 actual Canbero Star reconstruction 1,false",
+              "phase2707 QA41657 actual Canbero Star reconstruction 1,true",
+              "phase2707 original seed can be an evolution base through Shinkalize 1",
+              "phase2707 active Tamaseed creature is eligible for either slot but never both 1",
+              "phase2707 inactive Tamaseed creature can pay only seed slot 1",
+              "phase2707 QA42048 native Jashin grave discount combines with selected costs 1",
+              "phase2707 native no-reduction lock preserves chosen cost movement but spends full7 1",
+              "phase2707 native Zaha stay prevents shield departure but chosen shield still discounts 1",
+              "phase2707 attack chooses zero, exact6, and never offers cost7 or over remaining budget 1",
+              "phase2707 attack does not revive through native APUL grave lock 1",
+              "phase2707 native Tokoshie replaces grave source only after paid costs resolve 1",
+              "phase2707 Star evolution removal preserves native reconstructed base and identity 1"
+            ],
+            "logSha256": "523c9389ae1dbd9adc31d0cf90590fb2cc23b812bb66ff694c8a2643f03a1e68",
+            "resolvedFailures": "Wrong native fixture action names/manual selection and an ACE entry expectation contradicted by primary QA41990 were corrected in separate bounded cases. Runtime attack budget was fixed before the final59 run. Unchanged passing cases retained, failed cases never counted."
+          },
+          {
+            "name": "focused-2707-payment-fixed",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=^phase2707 (manual mana|replacement Jashin|GR creature cost)",
+              "tests/standard2707-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 3.579,
+            "log": "tmp/duema-target-10000/focused-2707-payment-fixed.log",
+            "passedCases": [
+              "phase2707 manual mana confirmation precedes all selected cost departures 0",
+              "phase2707 replacement Jashin reserves the same selected hand card without discarding twice 0",
+              "phase2707 GR creature cost returns to own GR while selected-count reduction remains1 0",
+              "phase2707 manual mana confirmation precedes all selected cost departures 1",
+              "phase2707 replacement Jashin reserves the same selected hand card without discarding twice 1",
+              "phase2707 GR creature cost returns to own GR while selected-count reduction remains1 1"
+            ],
+            "logSha256": "12c177460978a5cf0a49bd4b5f61f2cc457007752d8fb09b5a42aeed51a1b1d6"
+          },
+          {
+            "name": "focused-2707-replacements",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=^phase2707 (overlapping EXlife|stacked shield)",
+              "tests/standard2707-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 2.872,
+            "log": "tmp/duema-target-10000/focused-2707-replacements.log",
+            "passedCases": [
+              "phase2707 overlapping EXlife replacement reserves shield before combined cost 0,false",
+              "phase2707 overlapping EXlife replacement reserves shield before combined cost 0,true",
+              "phase2707 stacked shield cost moves entire group but discounts once and never uses ST 0",
+              "phase2707 overlapping EXlife replacement reserves shield before combined cost 1,false",
+              "phase2707 overlapping EXlife replacement reserves shield before combined cost 1,true",
+              "phase2707 stacked shield cost moves entire group but discounts once and never uses ST 1"
+            ],
+            "logSha256": "55d8646762143c9718564efdf423935dc1d75333822485d4adbf83bd61214f41"
+          },
+          {
+            "name": "focused-2707-integration",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=^phase2707 (attack can deploy|real Carnival)",
+              "tests/standard2707-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 1.45,
+            "log": "tmp/duema-target-10000/focused-2707-integration.log",
+            "passedCases": [
+              "phase2707 real Carnival non-summon deployment never asks for or consumes four-zone costs 0",
+              "phase2707 real Carnival non-summon deployment never asks for or consumes four-zone costs 1"
+            ],
+            "logSha256": "476da670cafa3a09ff8b430a170a171659f6f8e239054dd7c9717c6502c6e8d7",
+            "resolvedFailures": "Wrong native fixture action names/manual selection and an ACE entry expectation contradicted by primary QA41990 were corrected in separate bounded cases. Runtime attack budget was fixed before the final59 run. Unchanged passing cases retained, failed cases never counted."
+          },
+          {
+            "name": "focused-2707-entry-qa-fixed",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=^phase2707 QA41990",
+              "tests/standard2707-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.041,
+            "log": "tmp/duema-target-10000/focused-2707-entry-qa-fixed.log",
+            "passedCases": [
+              "phase2707 QA41990 outside-battle Tamaseed creature receives Tokoshie replacement 0",
+              "phase2707 QA41990 outside-battle Tamaseed creature receives Tokoshie replacement 1"
+            ],
+            "logSha256": "c4dc0e9a5b7f14aa3854e1e9b871c8320bfad2a1d5a1424cc7583b5fea145958"
+          }
+        ],
+        "distinctPassed": 71,
+        "relatedDistinctPassed": 245,
+        "relatedSuccessfulExecutions": 245,
+        "relatedEvidence": [
+          {
+            "name": "related-2707-costs",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2533-effects.test.mjs",
+              "tests/standard2654-effects.test.mjs",
+              "tests/standard1880-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 23.378,
+            "log": "tmp/duema-target-10000/related-2707-costs.log",
+            "passedCases": [
+              "phase1880 full official faces, stats, images, restrictions and original/reprint IDs",
+              "SoulPearl privateLook5 mandatoryANYonecardtoMana preservesmultitap andexplicitrestbottomorder 0",
+              "SoulPearl privateLook5 mandatoryANYonecardtoMana preservesmultitap andexplicitrestbottomorder 1",
+              "SoulPearl nativeSasage2 onlyDISPECTOR reduction actualsacrifice andpayment; noordinarycreaturediscount 0",
+              "SoulPearl nativeSasage2 onlyDISPECTOR reduction actualsacrifice andpayment; noordinarycreaturediscount 1",
+              "Seliviette optionalOWNdiscard paysbeforeOPPONENTchoosesone discard, decline/nohand noforcedopponentdiscard 0,false",
+              "Seliviette optionalOWNdiscard paysbeforeOPPONENTchoosesone discard, decline/nohand noforcedopponentdiscard 0,true",
+              "Seliviette optionalOWNdiscard paysbeforeOPPONENTchoosesone discard, decline/nohand noforcedopponentdiscard 1,false",
+              "Seliviette optionalOWNdiscard paysbeforeOPPONENTchoosesone discard, decline/nohand noforcedopponentdiscard 1,true",
+              "Seliviette AbyssONLYsacrifice2 truefloor1 multipleproviders independentlyreduce, ordinarycreaturesnotdiscounted 0",
+              "Seliviette AbyssONLYsacrifice2 truefloor1 multipleproviders independentlyreduce, ordinarycreaturesnotdiscounted 1",
+              "Literal46503 Seliviette CHOSENNEObase sacrificed makesFaunTainstayHAND butdeclared1manaPAID afterrestore 0",
+              "Literal46503 Seliviette CHOSENNEObase sacrificed makesFaunTainstayHAND butdeclared1manaPAID afterrestore 1",
+              "FaunTain realNEOevolution onmatchingDarkbase pays3 versusordinarybody6 andwrongNaturebaseexcluded 0",
+              "FaunTain realNEOevolution onmatchingDarkbase pays3 versusordinarybody6 andwrongNaturebaseexcluded 1",
+              "FaunTain attackMILL2 mandatorycountsactualAbyssCARDS includingAbyssspell notnonAbyss thenOPPONENTchooses exactdiscard; W2 0,0",
+              "FaunTain attackMILL2 mandatorycountsactualAbyssCARDS includingAbyssspell notnonAbyss thenOPPONENTchooses exactdiscard; W2 0,1",
+              "FaunTain attackMILL2 mandatorycountsactualAbyssCARDS includingAbyssspell notnonAbyss thenOPPONENTchooses exactdiscard; W2 0,2",
+              "FaunTain attackMILL2 mandatorycountsactualAbyssCARDS includingAbyssspell notnonAbyss thenOPPONENTchooses exactdiscard; W2 1,0",
+              "FaunTain attackMILL2 mandatorycountsactualAbyssCARDS includingAbyssspell notnonAbyss thenOPPONENTchooses exactdiscard; W2 1,1",
+              "FaunTain attackMILL2 mandatorycountsactualAbyssCARDS includingAbyssspell notnonAbyss thenOPPONENTchooses exactdiscard; W2 1,2",
+              "FaunTain deathmandatoryrevivesactual<=5gravecreature excludesitself6 andspell anddoesNOTreviveonbounce 0",
+              "FaunTain deathmandatoryrevivesactual<=5gravecreature excludesitself6 andspell anddoesNOTreviveonbounce 1",
+              "Hulk actualOTHERWaterentry mandatorydraw once notSELF; currentWaterdeath optionalSAMENAMEownHANDdeploy thenownCIPdraw 0,false",
+              "Hulk actualOTHERWaterentry mandatorydraw once notSELF; currentWaterdeath optionalSAMENAMEownHANDdeploy thenownCIPdraw 0,true",
+              "Hulk actualOTHERWaterentry mandatorydraw once notSELF; currentWaterdeath optionalSAMENAMEownHANDdeploy thenownCIPdraw 1,false",
+              "Hulk actualOTHERWaterentry mandatorydraw once notSELF; currentWaterdeath optionalSAMENAMEownHANDdeploy thenownCIPdraw 1,true",
+              "Hulk SELFdeath maydeploysameHulk nototherWater, sourceleaves observesONLYSELF inactualsweep 0",
+              "Hulk SELFdeath maydeploysameHulk nototherWater, sourceleaves observesONLYSELF inactualsweep 1",
+              "Literal40591 actualGenmu ignoresactualVerde currentWateraddition; Hulk7survives butonlyunignoredVerde deathtriggers 0,false",
+              "Literal40591 actualGenmu ignoresactualVerde currentWateraddition; Hulk7survives butonlyunignoredVerde deathtriggers 0,true",
+              "Literal40591 actualGenmu ignoresactualVerde currentWateraddition; Hulk7survives butonlyunignoredVerde deathtriggers 1,false",
+              "Literal40591 actualGenmu ignoresactualVerde currentWateraddition; Hulk7survives butonlyunignoredVerde deathtriggers 1,true",
+              "Phase1880 actualmana1 chargeuntapped inclcolorless originalIDs/reprints preserved 0,dmrp19-090",
+              "Phase1880 actualmana1 chargeuntapped inclcolorless originalIDs/reprints preserved 0,dm22rp2-015",
+              "Phase1880 actualmana1 chargeuntapped inclcolorless originalIDs/reprints preserved 0,dmrp02-006",
+              "Phase1880 actualmana1 chargeuntapped inclcolorless originalIDs/reprints preserved 0,dm25rp1-005",
+              "Phase1880 actualmana1 chargeuntapped inclcolorless originalIDs/reprints preserved 1,dmrp19-090",
+              "Phase1880 actualmana1 chargeuntapped inclcolorless originalIDs/reprints preserved 1,dm22rp2-015",
+              "Phase1880 actualmana1 chargeuntapped inclcolorless originalIDs/reprints preserved 1,dmrp02-006",
+              "Phase1880 actualmana1 chargeuntapped inclcolorless originalIDs/reprints preserved 1,dm25rp1-005",
+              "Phase1880 realencryptedservice paidbody/STspell nativechoices/saveUIDconservation 0,dmrp19-090",
+              "Phase1880 realencryptedservice paidbody/STspell nativechoices/saveUIDconservation 0,dm22rp2-015",
+              "Phase1880 realencryptedservice paidbody/STspell nativechoices/saveUIDconservation 0,dmrp02-006",
+              "Phase1880 realencryptedservice paidbody/STspell nativechoices/saveUIDconservation 0,dm25rp1-005",
+              "Phase1880 realencryptedservice paidbody/STspell nativechoices/saveUIDconservation 1,dmrp19-090",
+              "Phase1880 realencryptedservice paidbody/STspell nativechoices/saveUIDconservation 1,dm22rp2-015",
+              "Phase1880 realencryptedservice paidbody/STspell nativechoices/saveUIDconservation 1,dmrp02-006",
+              "Phase1880 realencryptedservice paidbody/STspell nativechoices/saveUIDconservation 1,dm25rp1-005",
+              "phase2533 full official faces, stats, images, restrictions and original/reprint IDs",
+              "Shared destruction optional count normal/min cost all selected native batch 0,dmrp09-s09,0",
+              "Shared destruction optional count normal/min cost all selected native batch 0,dmrp09-s09,1",
+              "Shared destruction optional count normal/min cost all selected native batch 0,dmrp09-s09,5",
+              "Shared destruction optional count normal/min cost all selected native batch 0,dmex01-042,0",
+              "Shared destruction optional count normal/min cost all selected native batch 0,dmex01-042,1",
+              "Shared destruction optional count normal/min cost all selected native batch 0,dmex01-042,5",
+              "Shared destruction optional count normal/min cost all selected native batch 0,dm24ex2-017,0",
+              "Shared destruction optional count normal/min cost all selected native batch 0,dm24ex2-017,1",
+              "Shared destruction optional count normal/min cost all selected native batch 0,dm24ex2-017,5",
+              "Cannot afford even with all creatures means no declaration; cancelled or stale cost keeps all cards 0",
+              "Free execution skips destruction entirely and non-summon entry also GRzero 0",
+              "Mitsu printed limit1, NeoDiablos printed image mana0 and all5 color required 0",
+              "Mitsu actual replacement-stay reduces attempts but GR uses actual deaths only 0",
+              "All own untargetable and cannot-destroy creature may be selected for reduction, attempt does not become GR death 0",
+              "Mitsu captures actual destroyed count of a non-triggering printed creature 0",
+              "NeoDiablos attack chooses five distinct colored victims then simultaneous destruction 0",
+              "Bakuon counts every opponent shield CARD departure, own EXlife loss is not enemy departure 0",
+              "Native encrypted destruction choices manual mana and exact physical counts 0",
+              "Shared destruction optional count normal/min cost all selected native batch 1,dmrp09-s09,0",
+              "Shared destruction optional count normal/min cost all selected native batch 1,dmrp09-s09,1",
+              "Shared destruction optional count normal/min cost all selected native batch 1,dmrp09-s09,5",
+              "Shared destruction optional count normal/min cost all selected native batch 1,dmex01-042,0",
+              "Shared destruction optional count normal/min cost all selected native batch 1,dmex01-042,1",
+              "Shared destruction optional count normal/min cost all selected native batch 1,dmex01-042,5",
+              "Shared destruction optional count normal/min cost all selected native batch 1,dm24ex2-017,0",
+              "Shared destruction optional count normal/min cost all selected native batch 1,dm24ex2-017,1",
+              "Shared destruction optional count normal/min cost all selected native batch 1,dm24ex2-017,5",
+              "Cannot afford even with all creatures means no declaration; cancelled or stale cost keeps all cards 1",
+              "Free execution skips destruction entirely and non-summon entry also GRzero 1",
+              "Mitsu printed limit1, NeoDiablos printed image mana0 and all5 color required 1",
+              "Mitsu actual replacement-stay reduces attempts but GR uses actual deaths only 1",
+              "All own untargetable and cannot-destroy creature may be selected for reduction, attempt does not become GR death 1",
+              "Mitsu captures actual destroyed count of a non-triggering printed creature 1",
+              "NeoDiablos attack chooses five distinct colored victims then simultaneous destruction 1",
+              "Bakuon counts every opponent shield CARD departure, own EXlife loss is not enemy departure 1",
+              "Native encrypted destruction choices manual mana and exact physical counts 1",
+              "phase2654 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2654 sole full image DFN5/7000 exact original ID Star Mach WB and saved deck inventory",
+              "phase2654 optional 0 shield groups pay 5 only move on entry without printed ST 0",
+              "phase2654 optional 1 shield groups pay 4 only move on entry without printed ST 0",
+              "phase2654 optional 2 shield groups pay 3 only move on entry without printed ST 0",
+              "phase2654 one stacked group reduces only1 and moves every physical shield card 0",
+              "phase2654 effect-granted paid summon from mana preserves chosen groups and all arguments 0",
+              "phase2654 effect-granted paid summon from grave preserves chosen groups and all arguments 0",
+              "phase2654 effect-granted paid summon from deck preserves chosen groups and all arguments 0",
+              "phase2654 effect-granted paid summon from extra preserves chosen groups and all arguments 0",
+              "phase2654 effect-granted paid summon from shields preserves chosen groups and all arguments 0",
+              "phase2654 native evolution accepts each printed civilization or water Demonio 0,dm01-097",
+              "phase2654 native evolution accepts each printed civilization or water Demonio 0,dm01-108",
+              "phase2654 native evolution accepts each printed civilization or water Demonio 0,dm01-090",
+              "phase2654 native evolution accepts each printed civilization or water Demonio 0,dmrp22-030",
+              "phase2654 pure Light or Water nonDemonio is not a legal evolution base 0",
+              "phase2654 cancel and stale source have no shield or mana side effects 0",
+              "phase2654 manual mana cancel restores selected group choice before any shield leaves 0",
+              "phase2654 missing mandatory third mana civilization prevents a three mana reduced summon 0",
+              "phase2654 noReduction still allows chosen shield delayed debt while paying full5 0",
+              "phase2654 free summon and nonsummon Put never select or move shields 0",
+              "phase2654 QA49236 actual Genmu suppresses battlefield ability but never independent selected shield debt 0",
+              "phase2654 attack may discard zero without drawing or deploying 0",
+              "phase2654 attack discard then draw2 requires one eligible Demonio seed including newly discarded card 0",
+              "phase2654 native MachFighter entry may attack untapped enemy and Star destruction preserves base 0",
+              "phase2654 encrypted cost and delayed movement preserve physical identities across save 0",
+              "phase2654 literal QA49608 real Counter and real CrySmax resolve uniqueness before zero power SBA 0",
+              "phase2654 optional 0 shield groups pay 5 only move on entry without printed ST 1",
+              "phase2654 optional 1 shield groups pay 4 only move on entry without printed ST 1",
+              "phase2654 optional 2 shield groups pay 3 only move on entry without printed ST 1",
+              "phase2654 one stacked group reduces only1 and moves every physical shield card 1",
+              "phase2654 effect-granted paid summon from mana preserves chosen groups and all arguments 1",
+              "phase2654 effect-granted paid summon from grave preserves chosen groups and all arguments 1",
+              "phase2654 effect-granted paid summon from deck preserves chosen groups and all arguments 1",
+              "phase2654 effect-granted paid summon from extra preserves chosen groups and all arguments 1",
+              "phase2654 effect-granted paid summon from shields preserves chosen groups and all arguments 1",
+              "phase2654 native evolution accepts each printed civilization or water Demonio 1,dm01-097",
+              "phase2654 native evolution accepts each printed civilization or water Demonio 1,dm01-108",
+              "phase2654 native evolution accepts each printed civilization or water Demonio 1,dm01-090",
+              "phase2654 native evolution accepts each printed civilization or water Demonio 1,dmrp22-030",
+              "phase2654 pure Light or Water nonDemonio is not a legal evolution base 1",
+              "phase2654 cancel and stale source have no shield or mana side effects 1",
+              "phase2654 manual mana cancel restores selected group choice before any shield leaves 1",
+              "phase2654 missing mandatory third mana civilization prevents a three mana reduced summon 1",
+              "phase2654 noReduction still allows chosen shield delayed debt while paying full5 1",
+              "phase2654 free summon and nonsummon Put never select or move shields 1",
+              "phase2654 QA49236 actual Genmu suppresses battlefield ability but never independent selected shield debt 1",
+              "phase2654 attack may discard zero without drawing or deploying 1",
+              "phase2654 attack discard then draw2 requires one eligible Demonio seed including newly discarded card 1",
+              "phase2654 native MachFighter entry may attack untapped enemy and Star destruction preserves base 1",
+              "phase2654 encrypted cost and delayed movement preserve physical identities across save 1",
+              "phase2654 literal QA49608 real Counter and real CrySmax resolve uniqueness before zero power SBA 1",
+              "phase2654 delayed selected whole group follows promotion and later additions but not a new visit 0",
+              "phase2654 delayed ability resolves after its source has left and has been ignored 0",
+              "phase2654 actual Tokoshie entry replacement means selected shields never leave 0",
+              "phase2654 QA49236 actual Emotional named continuous ignore does not mute hand declaration or delayed entry 0",
+              "phase2654 actual FlameFlowTraining never copies independent entry debt 0",
+              "phase2654 fixed assumed paid3 bypasses printed reduction declaration 0",
+              "phase2654 no shields still offers ordinary5 and no preexisting normal grave summon permission 0",
+              "phase2654 empty hand attack cannot discard then draw or deploy 0",
+              "phase2654 attempted Carol discard replacement still draws2 then required eligible Demonio creature 0",
+              "phase2654 attack nonSummon Demonio deployment is replaced by actual Tokoshie 0",
+              "phase2654 selected shield leaving before finish aborts unpayable stale declaration 0",
+              "phase2654 delayed selected whole group follows promotion and later additions but not a new visit 1",
+              "phase2654 delayed ability resolves after its source has left and has been ignored 1",
+              "phase2654 actual Tokoshie entry replacement means selected shields never leave 1",
+              "phase2654 QA49236 actual Emotional named continuous ignore does not mute hand declaration or delayed entry 1",
+              "phase2654 actual FlameFlowTraining never copies independent entry debt 1",
+              "phase2654 fixed assumed paid3 bypasses printed reduction declaration 1",
+              "phase2654 no shields still offers ordinary5 and no preexisting normal grave summon permission 1",
+              "phase2654 empty hand attack cannot discard then draw or deploy 1",
+              "phase2654 attempted Carol discard replacement still draws2 then required eligible Demonio creature 1",
+              "phase2654 attack nonSummon Demonio deployment is replaced by actual Tokoshie 1",
+              "phase2654 selected shield leaving before finish aborts unpayable stale declaration 1",
+              "phase2654 actual NeoAlpharias frozen shields may be declared since their later move is not summon payment 0",
+              "phase2654 actual entry suppression Kinnary does not suppress previously generated entry debt 0",
+              "phase2654 cost with only3 physical DFN mana can decline0or1 until selecting2 0",
+              "phase2654 actual NeoAlpharias frozen shields may be declared since their later move is not summon payment 1",
+              "phase2654 actual entry suppression Kinnary does not suppress previously generated entry debt 1",
+              "phase2654 cost with only3 physical DFN mana can decline0or1 until selecting2 1"
+            ],
+            "logSha256": "22e852af0f35ef6d3635a1db18564e2b6a1fbac153f723bcc52f125c5a0822c3"
+          },
+          {
+            "name": "related-2707-layering",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard1269-effects.test.mjs",
+              "tests/standard2593-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 20.708,
+            "log": "tmp/duema-target-10000/related-2707-layering.log",
+            "passedCases": [
+              "four verified prints match the original battle definitions",
+              "dmrp20-033 schedules an end-of-turn move only for the optional reduced summon",
+              "dmrp20-033 keeps the reduced-summon effect after early Star Evolution reconstruction (QA40652)",
+              "dmrp20-s02 schedules an end-of-turn move only for the optional reduced summon",
+              "dmrp20-s02 keeps the reduced-summon effect after early Star Evolution reconstruction (QA40652)",
+              "dmrp20-037 schedules an end-of-turn move only for the optional reduced summon",
+              "dmrp20-037 keeps the reduced-summon effect after early Star Evolution reconstruction (QA40652)",
+              "Latelier can recover any one card from its own graveyard when attacking",
+              "the delay follows the creature through another evolution",
+              "a reduction prohibition removes only the reduced summon option",
+              "Gugguppy cannot be blocked and breaks two shields",
+              "Manifest searches all cards privately, takes up to two, and shuffles on completion",
+              "Dyna Bolt can accept the second-attack draw with an empty hand",
+              "Dyna Bolt resolves the cumulative abilities of team attack 1",
+              "Dyna Bolt resolves the cumulative abilities of team attack 2",
+              "Dyna Bolt resolves the cumulative abilities of team attack 3",
+              "Dyna Bolt resolves the cumulative abilities of team attack 4",
+              "Dyna Bolt resolves the cumulative abilities of team attack 5",
+              "phase2593 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2593 paid6 ordinary chooses exactly1 physical card from battle 0",
+              "phase2593 paid6 ordinary chooses exactly1 physical card from mana 0",
+              "phase2593 paid6 ordinary chooses exactly1 physical card from shields 0",
+              "phase2593 UK branch all3 zones reserve before simultaneous move then target owner orders together 0",
+              "phase2593 UK branch missing zones does as much as possible without optional decline 0",
+              "phase2593 UK name conditions distinguish ability ignore from sealed creature 0",
+              "phase2593 opponent UK and own UK in hand do not activate triple mode 0",
+              "phase2593 literal48916 actual buried Gaiginga selected as physical card gives no extra turn 0",
+              "phase2593 actual top Gaiginga on-chosen still grants extra turn before returning to extra 0",
+              "phase2593 buried regular base only leaves while current top and other nested base remain 0",
+              "phase2593 physical seal may be chosen without choosing sealed host 0",
+              "phase2593 normal shield choice and stacked physical cards never disclose hidden names 0",
+              "phase2593 cannot cast ordinary without6 mana or from grave without permission 0",
+              "phase2593 AttackChance native own name includes神 grants free cast and does not spendmana 0",
+              "phase2593 ordinary own attacker without name神 offers no AttackChance and enemy attack cannot cast 0",
+              "phase2593 locked opponent mana can be selected but remains while selected other zones move 0",
+              "phase2593 normal faceup shieldGo cannot reach deck and no S-trigger declaration occurs 0",
+              "phase2593 shared shield Zaha preflight reserves all3 before any movement and snapshot remains through its host departure 0",
+              "phase2593 UK target AES account choices and owner bottomorder keep all physical IDs 0",
+              "phase2593 paid6 ordinary chooses exactly1 physical card from battle 1",
+              "phase2593 paid6 ordinary chooses exactly1 physical card from mana 1",
+              "phase2593 paid6 ordinary chooses exactly1 physical card from shields 1",
+              "phase2593 UK branch all3 zones reserve before simultaneous move then target owner orders together 1",
+              "phase2593 UK branch missing zones does as much as possible without optional decline 1",
+              "phase2593 UK name conditions distinguish ability ignore from sealed creature 1",
+              "phase2593 opponent UK and own UK in hand do not activate triple mode 1",
+              "phase2593 literal48916 actual buried Gaiginga selected as physical card gives no extra turn 1",
+              "phase2593 actual top Gaiginga on-chosen still grants extra turn before returning to extra 1",
+              "phase2593 buried regular base only leaves while current top and other nested base remain 1",
+              "phase2593 physical seal may be chosen without choosing sealed host 1",
+              "phase2593 normal shield choice and stacked physical cards never disclose hidden names 1",
+              "phase2593 cannot cast ordinary without6 mana or from grave without permission 1",
+              "phase2593 AttackChance native own name includes神 grants free cast and does not spendmana 1",
+              "phase2593 ordinary own attacker without name神 offers no AttackChance and enemy attack cannot cast 1",
+              "phase2593 locked opponent mana can be selected but remains while selected other zones move 1",
+              "phase2593 normal faceup shieldGo cannot reach deck and no S-trigger declaration occurs 1",
+              "phase2593 shared shield Zaha preflight reserves all3 before any movement and snapshot remains through its host departure 1",
+              "phase2593 UK target AES account choices and owner bottomorder keep all physical IDs 1",
+              "phase2593 cardOnly shield root leaves but another physical card in same shield remains 0",
+              "phase2593 Zaha shield replacement snapshot none or grave option does not reorder blocked shield 0,false",
+              "phase2593 Zaha shield replacement snapshot none or grave option does not reorder blocked shield 0,true",
+              "phase2593 AttackChance may decline and spell cast later still pays6 0",
+              "phase2593 cardOnly shield root leaves but another physical card in same shield remains 1",
+              "phase2593 Zaha shield replacement snapshot none or grave option does not reorder blocked shield 1,false",
+              "phase2593 Zaha shield replacement snapshot none or grave option does not reorder blocked shield 1,true",
+              "phase2593 AttackChance may decline and spell cast later still pays6 1",
+              "phase2593 EXlife costs precede combined move and protected body never joins bottomorder 0,false",
+              "phase2593 EXlife costs precede combined move and protected body never joins bottomorder 0,true",
+              "phase2593 mandatory leave-stay replacement does not stop other selected zones or order retained body 0",
+              "phase2593 EXlife costs precede combined move and protected body never joins bottomorder 1,false",
+              "phase2593 EXlife costs precede combined move and protected body never joins bottomorder 1,true",
+              "phase2593 mandatory leave-stay replacement does not stop other selected zones or order retained body 1",
+              "phase2593 Yomino mixed physical zones caster chooses zone then opponent chooses battle card only 0",
+              "phase2593 Meroppe mixed zone choice does not delegate mana but delegates physical shield choice to owner 0",
+              "phase2593 UK chosen zones preserve original caster after a Yomino delegated battle pick 0",
+              "phase2593 Yomino mixed physical zones caster chooses zone then opponent chooses battle card only 1",
+              "phase2593 Meroppe mixed zone choice does not delegate mana but delegates physical shield choice to owner 1",
+              "phase2593 UK chosen zones preserve original caster after a Yomino delegated battle pick 1",
+              "phase2593 UK shield chooser delegation does not leak into later battle and mana choices 0",
+              "phase2593 UK shield chooser delegation does not leak into later battle and mana choices 1"
+            ],
+            "logSha256": "305271296b94659451e2749d415fe890da31733e3f8976db4ae523777f04bd3b"
+          }
+        ],
+        "sourceHashes": {
+          "dist/four-zone-costs2707.js": "0b94960794742e624e26e95bef2d0f79b2f18bf7fd4bd5659ee656148bda2961",
+          "dist/engine.js": "afc6cf5e7767efb404d232ecd2a9ddbf87f4f8a4d8940a04ecd47b31d80630bf",
+          "dist/six-photo-rules.js": "a6e5545de729893a015d9bf8093d7bc1ceb7019b134b4e64ab71087188d8b23e",
+          "tests/standard2707-effects.test.mjs": "445f6ca471a47bd3111130e7daa912f4a1fd8b3ded409aa1f5ee8a1ea1159e18"
+        },
+        "scope": "Full five official print images, current restrictions, Star evolution and W breaker, own grave summon, all four costs preselected without revealing shield, selected-count discount independent of actual movement, native mana-first payment, discard/shield/creature/seed replacement handling and frozen movement LKI, evolution base selected after costs with QA41657 failure preserving spent mana and original source zone, attack0–4 real Tamaseeds totalcost6 native deployment and encrypted account continuations. No new physical cards or save format changes."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11777,
+        "addedNames": 301,
+        "remaining": 72,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2707,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 422,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2706,
-    "nextPhase": 2707,
+    "lastVerifiedPhase": 2707,
+    "nextPhase": 2708,
     "workInProgress": null,
     "nextCandidates": [
       "dm24rp4-026",
-      "dmrp22-5A",
-      "dm12-005"
+      "dmex18-051",
+      "dmex08-005"
     ],
     "steps": "Research SoulPhoenix independent evolution-base reconstruction and other native ordinary candidates. Keep physical substitute approval pending; no publication/full suite/old long reruns.",
     "knownIssues": [
@@ -912580,12 +913340,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2706,
-      "baseline": "8f16bf618d04189c3ec184e8722c817ffaf9047e",
-      "supportedNames": 11776,
-      "artifact": "tools/target10000-registration-checkpoint-2706.json",
-      "checkedAt": "2026-12-06T05:15:55.650Z",
-      "localCommit": "4da339d124ed904bfffbf8097e339c6eb864b67c"
+      "phase": 2707,
+      "baseline": "dc6eb81c8dcd705bdfe6eeb1267b82a016f54ecf",
+      "supportedNames": 11777,
+      "artifact": "tools/target10000-registration-checkpoint-2707.json",
+      "checkedAt": "2026-12-06T05:53:23.312Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -915708,8 +916467,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11776,
-      "remaining": 73,
+      "currentNames": 11777,
+      "remaining": 72,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -915718,19 +916477,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2706,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2706.json",
+      "lastPhase": 2707,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2707.json",
       "nextCandidates": [
         "dm24rp4-026",
-        "dmrp22-5A",
-        "dm12-005"
+        "dmex18-051",
+        "dmex08-005"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "4da339d124ed904bfffbf8097e339c6eb864b67c",
-      "lastVerifiedCommit": "4da339d124ed904bfffbf8097e339c6eb864b67c",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey supported11776; raw pending74 includes title/art aliases and physical-condition cards, so raw catalogue11850 does not guarantee73 genuine implementable distinct names. Reprints/partial implementations are excluded.",
+      "countExplanation": "Actual nameKey supported11777; raw pending73 includes title/art aliases and physical-condition cards, so raw catalogue11850 does not guarantee72 genuinely implementable distinct names. Reprints and partial implementations are excluded.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11850,
       "additionalDistinctDiscoveryNeeded": 0,
@@ -915741,25 +916500,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 300,
-      "knownPendingNames": 74,
+      "addedNames": 301,
+      "knownPendingNames": 73,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11775,
-        "addedNames": 299,
-        "remaining": 74,
+        "currentNames": 11776,
+        "addedNames": 300,
+        "remaining": 73,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2705,
-        "lastVerifiedCodeCommit": "458bf7b9dda0f0bfd7d0ff18c5b178e2f78e5d13",
+        "lastVerifiedPhase": 2706,
+        "lastVerifiedCodeCommit": "4da339d124ed904bfffbf8097e339c6eb864b67c",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 420,
+          "addedNames": 421,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -948130,7 +948889,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2706,
+      "phase": 2707,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -948668,8 +949427,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11776,
-      "remaining": 73,
+      "currentNames": 11777,
+      "remaining": 72,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -948678,19 +949437,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2706,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2706.json",
+      "lastPhase": 2707,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2707.json",
       "nextCandidates": [
         "dm24rp4-026",
-        "dmrp22-5A",
-        "dm12-005"
+        "dmex18-051",
+        "dmex08-005"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "4da339d124ed904bfffbf8097e339c6eb864b67c",
-      "lastVerifiedCommit": "4da339d124ed904bfffbf8097e339c6eb864b67c",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey supported11776; raw pending74 includes title/art aliases and physical-condition cards, so raw catalogue11850 does not guarantee73 genuine implementable distinct names. Reprints/partial implementations are excluded.",
+      "countExplanation": "Actual nameKey supported11777; raw pending73 includes title/art aliases and physical-condition cards, so raw catalogue11850 does not guarantee72 genuinely implementable distinct names. Reprints and partial implementations are excluded.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11850,
       "additionalDistinctDiscoveryNeeded": 0,
@@ -948701,25 +949460,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 421,
-      "knownPendingNames": 74,
+      "addedNames": 422,
+      "knownPendingNames": 73,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11776,
-        "addedNames": 300,
-        "remaining": 73,
+        "currentNames": 11777,
+        "addedNames": 301,
+        "remaining": 72,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2706,
-        "lastVerifiedCodeCommit": "4da339d124ed904bfffbf8097e339c6eb864b67c",
+        "lastVerifiedPhase": 2707,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 421,
+          "addedNames": 422,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -949571,128 +950330,30 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11776,
-      "addedNames": 300,
-      "remaining": 73,
+      "currentNames": 11777,
+      "addedNames": 301,
+      "remaining": 72,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2706,
-      "lastVerifiedCodeCommit": "4da339d124ed904bfffbf8097e339c6eb864b67c",
+      "lastVerifiedPhase": 2707,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 421,
+        "addedNames": 422,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
     },
     "nextRegistrationResearch": {
-      "checkedAt": "2026-12-04T16:09:58.767Z",
-      "supportedNames": 11678,
-      "remaining": 171,
-      "lastVerifiedCommit": "f47a97f98bca0b9462904d2c801850108ad336a1",
-      "research": "tmp/duema-target-10000/research-dmbd17-002.json",
+      "phase": 2708,
       "candidates": [
-        {
-          "id": "dmbd17-002",
-          "name": "熱血武闘 カツキング",
-          "officialPrints": [
-            "dmbd17-002",
-            "dm22rp2-TR2",
-            "dm22rp2x-TR2"
-          ],
-          "status": "Verified completely and committed in phase2618;58 focused56related, check/audit/invariants passed. No longer a pending candidate."
-        },
-        {
-          "id": "dmrp13-006",
-          "name": "仮面のマジン・クロスノーム",
-          "officialPrints": [
-            "dmrp13-006"
-          ],
-          "status": "Full text/basic/image downloaded, no linked QA. Must ignore only opponent card attack restrictions on this unit, preserve own effects and summoning sickness; global ignoreAttackLocks would incorrectly affect other creatures."
-        },
-        {
-          "id": "dmx17-v01",
-          "name": "獅子頂龍 ライオネル",
-          "officialPrints": [
-            "dmx17-v01",
-            "dm23ex2-001"
-          ],
-          "status": "Official reprint changes hand-add wording to actual shield break; QA45570 requires replacement break never chains CompleteDuel prohibition. Need full opponent-selected shield group leave replacement and granted ST/zero shield blocker."
-        }
+        "dm24rp4-026",
+        "dmex18-051",
+        "dmex08-005"
       ],
-      "previewOnly": {
-        "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
-        "images": "tmp/duema-target-10000/research/dm26rp4-previews.json",
-        "confirmedStableIds": [],
-        "directDetailLookups": [
-          {
-            "id": "dm26rp4-006",
-            "httpStatus": 200,
-            "containsConfirmedCard": false,
-            "sha256": "20c00a4025c2d80cf122d6d8fb68deefd9abc0d44e9c9489e5ae791de766b856"
-          },
-          {
-            "id": "dm26rp4-061",
-            "httpStatus": 200,
-            "containsConfirmedCard": false,
-            "sha256": "ecaa9acc7c45ab9854e7dffa19486a53f9cd5802b877a54fce3b921378e71a27"
-          },
-          {
-            "id": "dm26rp4-DM1",
-            "httpStatus": 200,
-            "containsConfirmedCard": false,
-            "sha256": "44e114a8282239bc7bac7d98751cd224fd8e7438f927ab00e55133d57fb12656"
-          },
-          {
-            "id": "dm26rp4-OR1",
-            "httpStatus": 200,
-            "containsConfirmedCard": false,
-            "sha256": "7b7111f5473c28344f1c34a4cf368a7f1077f9048f3a4a0b6657946948beb050"
-          },
-          {
-            "id": "dm26rp4-S05",
-            "httpStatus": 200,
-            "containsConfirmedCard": false,
-            "sha256": "16433da357b35c18f00f62f80ceecbdfb865afc42316aa3cc60108fb55c3c786"
-          },
-          {
-            "id": "dm26rp4-S02",
-            "httpStatus": 200,
-            "containsConfirmedCard": false,
-            "sha256": "8a0a9917ecb0c8bfa692dc5eb305861ee95fbea760e29343aeb319befd1046e8"
-          }
-        ],
-        "status": "Official detail lookups contain no card name or card image and keyword searches return zero. Full preview images alone do not confirm canonical IDs, no card added or inferred ID committed."
-      },
-      "resume": "Continue with Crossnorm/Lionel/Jolly grouped research. Katsuking fully verified phase2618. Preserve all older pending arrays; no full suite, push/publication/Netlify.",
-      "suspense2619": {
-        "id": "dmr06-s01",
-        "status": "verified-local-phase2619",
-        "evidence": "tools/support-phase-2619.json",
-        "linkedQa": "https://dm.takaratomy.co.jp/rule/qa_old/36627/",
-        "focused": 58,
-        "related": 165
-      },
-      "jolly2620": {
-        "id": "dmrp11-m01",
-        "status": "verified-local-phase2620",
-        "evidence": "tools/support-phase-2620.json",
-        "linkedQa": "https://dm.takaratomy.co.jp/rule/qa/44324/",
-        "focused": 48,
-        "related": 83
-      },
-      "testa2621": {
-        "id": "dmr11-s05",
-        "status": "verified-local-phase2621",
-        "evidence": "tools/support-phase-2621.json",
-        "officialQa": [
-          "https://dm.takaratomy.co.jp/rule/qa/47924/",
-          "https://dm.takaratomy.co.jp/rule/qa/39987/"
-        ],
-        "focused": 58,
-        "related": 103
-      }
+      "sharedFoundation": "dist/four-zone-costs2707.js now provides selected-count mana-first cost handling, native hand/shield replacements and frozen battlefield leave LKI. Ukon actual-arrival reduction must not be implemented as Terra selected-count; determine its cost timing and failure semantics first.",
+      "heldSoulPhoenix": "See phase2707 held: old QA35224 versus primary2021 creatorsletter40 and current801.4. No assumed extra-base split counted."
     },
     "interruptedRegression2622": {
       "name": "related-2622",
@@ -950011,13 +950672,13 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-06T05:16:10.368814+00:00",
+      "checkedAt": "2026-12-06T05:53:57.170613+00:00",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11776,
-      "completedNames": 23,
-      "remainingNames": 73,
+      "currentSupportedNames": 11777,
+      "completedNames": 24,
+      "remainingNames": 72,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -950040,7 +950701,8 @@
         2703,
         2704,
         2705,
-        2706
+        2706,
+        2707
       ],
       "added": [
         {
@@ -950134,9 +950796,13 @@
         {
           "id": "dmex07-m06",
           "name": "卍夜の降凰祭"
+        },
+        {
+          "id": "dmrp22-5A",
+          "name": "テラ・スザーク ＜ロマノフ.Star＞"
         }
       ],
-      "latestVerifiedCodeCommit": "4da339d124ed904bfffbf8097e339c6eb864b67c",
+      "latestVerifiedCodeCommit": null,
       "publication": {
         "pushed": false,
         "pages": false,
@@ -950155,10 +950821,6 @@
         "authorizationNotInferredFromSilence": true
       },
       "ordinaryRemainingWork": [
-        {
-          "id": "dmrp22-5A",
-          "reason": "Preselect four zones before simultaneous grave payment, native mana-first payment and Star reconstruction/evolution-base failure (QA41450/41657). Not implemented or counted."
-        },
         {
           "id": "dm24rp4-026",
           "reason": "Discount depends on actual grave arrival, not chosen count; replacement/combined-payment handling not verified. Not implemented or counted."
@@ -950217,8 +950879,8 @@
       "next": "Continue ordinary full-text candidates; investigate complete multi-zone actual-burial reduction and interrupted pre-leave event frames. Physical substitute permission remains pending; no publication/full npm test/unchanged long simulations.",
       "nextCandidates": [
         "dm24rp4-026",
-        "dmrp22-5A",
-        "dm12-005"
+        "dmex18-051",
+        "dmex08-005"
       ],
       "reviewedAlreadySupported2693": [
         {
@@ -950243,7 +950905,7 @@
           "reason": "Official image supplies suffix omitted from HTML. Exact original ID already fully supported, including enemy linked-God G-Zero (QA40409). Not added or counted."
         }
       ],
-      "latestBatch": 2706,
+      "latestBatch": 2707,
       "ancillaryLongAttempts": [
         {
           "phase": 2700,
@@ -950294,18 +950956,18 @@
       ]
     },
     "lastTurnResult": {
-      "checkedAt": "2026-12-06T05:16:10.368814+00:00",
-      "verifiedPhase": 2706,
+      "checkedAt": "2026-12-06T05:53:57.170613+00:00",
+      "previousGoalTurnClassification": "progress: phase2706 added and verified one complete card, 11775 to11776; no blocking-audit streak.",
+      "verifiedPhase": 2707,
       "addedNames": 1,
-      "supportedNames": 11776,
-      "remainingTo11849": 73,
-      "result": "Full Period paid/alternative/grave effect permission and body,3 official rulings;55 focused+233 related passed, check/audit/invariants passed; isolated local commit pending stamp.",
+      "supportedNames": 11777,
+      "remainingTo11849": 72,
+      "result": "Full four-zone preselection and selected-count summon discount, native mana-first payment, actual Star reconstruction failure/success, grave summon, native total6 up-to4 Tamaseed deployment; all five print images and4 primary rulings;71 focused+245 related passed, check/audit/invariants passed; isolated local commit pending stamp.",
       "publication": {
         "pushed": false,
         "pages": false,
         "netlifyUpdated": false
-      },
-      "latestVerifiedCodeCommit": "4da339d124ed904bfffbf8097e339c6eb864b67c"
+      }
     },
     "registeredLongVerificationPending": [
       {
@@ -1002274,10 +1002936,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2706,
+    "phase": 2707,
     "threshold": 11849,
-    "supportedNames": 11776,
-    "pendingNames": 74,
+    "supportedNames": 11777,
+    "pendingNames": 73,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -1002286,7 +1002948,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2706.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2707.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
