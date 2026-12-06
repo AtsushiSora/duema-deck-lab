@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-06",
   "catalogueNames": 11850,
-  "supportedNames": 11774,
-  "pendingNames": 76,
-  "phase": 2704,
+  "supportedNames": 11775,
+  "pendingNames": 75,
+  "phase": 2705,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -68,7 +68,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 41,
+    "クリーチャー": 40,
     "進化クリーチャー": 4,
     "呪文": 19,
     "スター進化クリーチャー": 2,
@@ -83,7 +83,7 @@
   },
   "reasons": {
     "未対応の能力文": 63,
-    "複数面・特殊カードタイプまたは情報不足": 11,
+    "複数面・特殊カードタイプまたは情報不足": 10,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
   },
@@ -910405,16 +910405,579 @@
       },
       "verifiedCodeCommit": "d2e498eb930058e3f8b847d19e3ee5a67f79605f",
       "localCommit": "d2e498eb930058e3f8b847d19e3ee5a67f79605f"
+    },
+    {
+      "phase": 2705,
+      "checkedAt": "2026-12-06T04:44:07.899Z",
+      "baseline": "59b2a0aae9bf79893ce748a78880e88656400cdf",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11774,
+      "currentNames": 11775,
+      "remainingNames": 74,
+      "added": [
+        {
+          "id": "dm26rp3-004",
+          "name": "ミノガミ&オウ禍武斗 / T.２.D."
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2705,
+        "baseline": "59b2a0aae9bf79893ce748a78880e88656400cdf",
+        "originalDefinitionsUnchanged": 11774,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11775,
+        "uniqueIds": 11775,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11861,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11774,
+        "existingImageReferenceRowsUnchanged": 16007,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2705": {
+          "name": "official-2705",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2705.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.494,
+          "log": "tmp/duema-target-10000/official-2705.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2705-further-fixed": {
+          "name": "focused-2705-further-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^phase2705 further native evolution|^phase2705 further both spell",
+            "tests/standard2705-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.212,
+          "log": "tmp/duema-target-10000/focused-2705-further-fixed.log",
+          "passed": 6,
+          "logSha256": "4c6f255a3066184923c734b77ae776f90de1bdc7c1280c2571d6274b6cedd76f"
+        },
+        "related-2705-owner": {
+          "name": "related-2705-owner",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Vacuum|35529|Woz|owner|original|borrow|Borrow",
+            "tests/standard2510-effects.test.mjs",
+            "tests/standard2317-effects.test.mjs",
+            "tests/standard2314-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.644,
+          "log": "tmp/duema-target-10000/related-2705-owner.log",
+          "passed": 31,
+          "logSha256": "a85f1d902cd4cbbb8a4b53b0d0227b3240d1244421c7c0bb231f9ffb6863dd6e"
+        },
+        "check-2705": {
+          "name": "check-2705",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.384,
+          "log": "tmp/duema-target-10000/check-2705.log",
+          "passed": 0,
+          "logSha256": "66d7d377ddfb0e47fffe3607291ce83f389ecc42b8ce8fca79fa006dcfb00caf"
+        },
+        "audit-2705": {
+          "name": "audit-2705",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.24,
+          "log": "tmp/duema-target-10000/audit-2705.log",
+          "passed": 0,
+          "logSha256": "bcb0ec8eba3990c46aed29fd1c5e4395ef1d7fde5ae87ff23ccbaed9d4a6e740"
+        },
+        "invariants-2705": {
+          "name": "invariants-2705",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2705"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.834,
+          "log": "tmp/duema-target-10000/invariants-2705.log",
+          "passed": 0,
+          "logSha256": "c77f961b33cf119f1aca71a31ef34d549bfb0e0d094cb6f1d8e0205df6863dcb"
+        },
+        "focused-2705-entry-fixed": {
+          "name": "focused-2705-entry-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^phase2705 added native entry",
+            "tests/standard2705-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.102,
+          "log": "tmp/duema-target-10000/focused-2705-entry-fixed.log",
+          "passed": 2,
+          "logSha256": "efc51e884f9d2632d9e65c1922efefeab8449980978ab8985188840c8351b872"
+        },
+        "related-2705-execution": {
+          "name": "related-2705-execution",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=execution|Execution|replacement|Replacement|recast|Recast|encrypted|Encrypted",
+            "tests/standard2702-effects.test.mjs",
+            "tests/standard2697-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.576,
+          "log": "tmp/duema-target-10000/related-2705-execution.log",
+          "passed": 36,
+          "logSha256": "fa10f178b0137d2932acdc2c959084af9e43fe2d8662b7da294161abde14086c"
+        },
+        "focused-2705-finalcase": {
+          "name": "focused-2705-finalcase",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^phase2705 finalcase",
+            "tests/standard2705-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.857,
+          "log": "tmp/duema-target-10000/focused-2705-finalcase.log",
+          "passed": 2,
+          "logSha256": "bf3e34a0e62dafc452d02ed77f914a4ab4c71a14540c4f2695c191ea16bddb72"
+        },
+        "focused-2705-finalguard": {
+          "name": "focused-2705-finalguard",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^phase2705 finalguard",
+            "tests/standard2705-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.869,
+          "log": "tmp/duema-target-10000/focused-2705-finalguard.log",
+          "passed": 2,
+          "logSha256": "0284fe3a70fca9b54dd6079fddb21cd972ad764de7181ec5a94c9674ea141c41"
+        }
+      },
+      "totalTestsPassed": 79,
+      "manifest": "tools/support-phase-2705.json",
+      "supported": 11775,
+      "pending": 75,
+      "engineVersion": "0.605.14",
+      "held": [
+        {
+          "id": "dmx22b-103",
+          "reason": "Exact illustrator coverage audit:6515/15243 currently permitted physical prints have nonempty cached official illustrator metadata;8563 missing pages165 empty official fields. Cannot implement arbitrary-artist counting using Matsumoto-only map. No partial count."
+        }
+      ],
+      "nextCandidates": [
+        "dm24rp4-026",
+        "dmrp22-5A",
+        "dmex18-051"
+      ],
+      "verificationScope": "Full both official print images, both faces and original/reprint identity, current restrictions and official QA49426. Each player mana-count ceiling captured before both selections/reservation. Caster chooses order and casts both spells from their original mana provenance using native execution, ownership, prohibitions, replacement and card-use triggers. Only actually cast physical cards still at the same grave visit after all spells may be deployed by each original owner; native evolution/noncreature entries, replacement and trigger order, no duplicate use, no forced-grave override of charger/cyclone. T2D publicly reveals top2, moves every Twinpact to chosen hand/mana, orders remaining bottom, handles deck restrictions/replacements and encrypted account continuations. Preserve physical IDs and top-level save format.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2705-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2705-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.353,
+          "log": "tmp/duema-target-10000/focused-2705-initial.log",
+          "reason": "All runtime code passed native main-path tests on first execution. Initial wrong redirect fixture/expected order op fixed; final41 passed, two wrong Tokoshie fixture cases corrected separately2 passed. Further8 passed, wrong evolution base and expected self-return spell zone corrected6 affected cases passed. Coverage deduplicates55 focused cases, retains unchanged passing cases from resolved bounded failures and never counts failed cases. No unchanged long group rerun. Additional4 distinct final boundary cases passed after the check; runtime/data unchanged, final test syntax executed successfully. Final union59 focused+67 related."
+        },
+        {
+          "name": "focused-2705-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2705-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.588,
+          "log": "tmp/duema-target-10000/focused-2705-final.log",
+          "reason": "All runtime code passed native main-path tests on first execution. Initial wrong redirect fixture/expected order op fixed; final41 passed, two wrong Tokoshie fixture cases corrected separately2 passed. Further8 passed, wrong evolution base and expected self-return spell zone corrected6 affected cases passed. Coverage deduplicates55 focused cases, retains unchanged passing cases from resolved bounded failures and never counts failed cases. No unchanged long group rerun. Additional4 distinct final boundary cases passed after the check; runtime/data unchanged, final test syntax executed successfully. Final union59 focused+67 related."
+        },
+        {
+          "name": "focused-2705-further",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^phase2705 further",
+            "tests/standard2705-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.823,
+          "log": "tmp/duema-target-10000/focused-2705-further.log",
+          "reason": "All runtime code passed native main-path tests on first execution. Initial wrong redirect fixture/expected order op fixed; final41 passed, two wrong Tokoshie fixture cases corrected separately2 passed. Further8 passed, wrong evolution base and expected self-return spell zone corrected6 affected cases passed. Coverage deduplicates55 focused cases, retains unchanged passing cases from resolved bounded failures and never counts failed cases. No unchanged long group rerun. Additional4 distinct final boundary cases passed after the check; runtime/data unchanged, final test syntax executed successfully. Final union59 focused+67 related."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 126,
+      "successfulEffectTestExecutions": 128,
+      "testCountInterpretation": "59 distinct focused and67 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2705,
+        "inputs": [
+          {
+            "name": "focused-2705-final",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2705-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 5.588,
+            "log": "tmp/duema-target-10000/focused-2705-final.log",
+            "passedCases": [
+              "phase2705 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2705 paid Nature9 14000 mach fighter triple and Waterfree only Nature4 spell 0",
+              "phase2705 selects both owners before moving, casts in chosen order then owner elements 0",
+              "phase2705 spell cost ceiling uses original owner mana count not creature side or caster mana 0",
+              "phase2705 optional zero or one side and never spell-only mana card 0",
+              "phase2705 both casts consume one physical card each with copied same canonical ID 0",
+              "phase2705 native charger goes to its owner mana and is not deployed from elsewhere 0",
+              "phase2705 cast prohibition prevents choosing either mana spell 0",
+              "phase2705 no unpaid spell allowed under real Queen 0",
+              "phase2705 T2D publicly reveals top2 and every twin chooses hand or native tapped multicolor mana 0",
+              "phase2705 T2D reveals both physical twins before selecting separate destinations 0",
+              "phase2705 T2D nonTwin pair returns in chosen bottom order without card draw 0",
+              "phase2705 T2D actual deck-to-mana redirect moves to grave and does not deploy 0",
+              "phase2705 encrypted account chooses both owners and order through real service 0",
+              "phase2705 paid Nature9 14000 mach fighter triple and Waterfree only Nature4 spell 1",
+              "phase2705 selects both owners before moving, casts in chosen order then owner elements 1",
+              "phase2705 spell cost ceiling uses original owner mana count not creature side or caster mana 1",
+              "phase2705 optional zero or one side and never spell-only mana card 1",
+              "phase2705 both casts consume one physical card each with copied same canonical ID 1",
+              "phase2705 native charger goes to its owner mana and is not deployed from elsewhere 1",
+              "phase2705 cast prohibition prevents choosing either mana spell 1",
+              "phase2705 no unpaid spell allowed under real Queen 1",
+              "phase2705 T2D publicly reveals top2 and every twin chooses hand or native tapped multicolor mana 1",
+              "phase2705 T2D reveals both physical twins before selecting separate destinations 1",
+              "phase2705 T2D nonTwin pair returns in chosen bottom order without card draw 1",
+              "phase2705 T2D actual deck-to-mana redirect moves to grave and does not deploy 1",
+              "phase2705 encrypted account chooses both owners and order through real service 1",
+              "phase2705 QA49426 actual Hikarishima execution replacement yields only successfully cast elements 0,0",
+              "phase2705 QA49426 actual Hikarishima execution replacement yields only successfully cast elements 0,1",
+              "phase2705 QA49426 actual Hikarishima execution replacement yields only successfully cast elements 0,2",
+              "phase2705 added actual Momo redirects execution to mana and is never treated as cast 0",
+              "phase2705 added ignored spell still actually cast then element enters from owner grave 0",
+              "phase2705 added T2D last two Twins both move before deck exhaustion loses 0",
+              "phase2705 added T2D one-card nonTwin reveal leaves same deck order 0",
+              "phase2705 QA49426 actual Hikarishima execution replacement yields only successfully cast elements 1,0",
+              "phase2705 QA49426 actual Hikarishima execution replacement yields only successfully cast elements 1,1",
+              "phase2705 QA49426 actual Hikarishima execution replacement yields only successfully cast elements 1,2",
+              "phase2705 added actual Momo redirects execution to mana and is never treated as cast 1",
+              "phase2705 added ignored spell still actually cast then element enters from owner grave 1",
+              "phase2705 added T2D last two Twins both move before deck exhaustion loses 1",
+              "phase2705 added T2D one-card nonTwin reveal leaves same deck order 1"
+            ],
+            "logSha256": "6b4cea40ceacd0e8cf87c82a12f8b3b717e7fa2f27f78131c5e7404f3f789db3",
+            "resolvedFailures": "Only fixture identity/expected native phase or self-return zone assertions failed; corrected affected cases pass separately. Unchanged passing cases retained, failed cases never counted."
+          },
+          {
+            "name": "focused-2705-entry-fixed",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=^phase2705 added native entry",
+              "tests/standard2705-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.102,
+            "log": "tmp/duema-target-10000/focused-2705-entry-fixed.log",
+            "passedCases": [
+              "phase2705 added native entry replacement applies separately to each eventual owner 0",
+              "phase2705 added native entry replacement applies separately to each eventual owner 1"
+            ],
+            "logSha256": "efc51e884f9d2632d9e65c1922efefeab8449980978ab8985188840c8351b872"
+          },
+          {
+            "name": "focused-2705-further",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=^phase2705 further",
+              "tests/standard2705-effects.test.mjs"
+            ],
+            "code": 1,
+            "timedout": false,
+            "seconds": 1.823,
+            "log": "tmp/duema-target-10000/focused-2705-further.log",
+            "passedCases": [
+              "phase2705 further native evolution requires eventual owner base 0,false",
+              "phase2705 further real Tamaseed Twinpact enters as element with no summon record 0",
+              "phase2705 further native second spell recovers first physical spell before element stage 0",
+              "phase2705 further native Dionysus redirects first spell finish to mana before element stage 0",
+              "phase2705 further native evolution requires eventual owner base 1,false",
+              "phase2705 further real Tamaseed Twinpact enters as element with no summon record 1",
+              "phase2705 further native second spell recovers first physical spell before element stage 1",
+              "phase2705 further native Dionysus redirects first spell finish to mana before element stage 1"
+            ],
+            "logSha256": "10eae015f052b6d4e45f0cdec59d580b7f811b819423722eb3f3f911a241f09c",
+            "resolvedFailures": "Only fixture identity/expected native phase or self-return zone assertions failed; corrected affected cases pass separately. Unchanged passing cases retained, failed cases never counted."
+          },
+          {
+            "name": "focused-2705-further-fixed",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=^phase2705 further native evolution|^phase2705 further both spell",
+              "tests/standard2705-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.212,
+            "log": "tmp/duema-target-10000/focused-2705-further-fixed.log",
+            "passedCases": [
+              "phase2705 further native evolution requires eventual owner base 0,false",
+              "phase2705 further native evolution requires eventual owner base 0,true",
+              "phase2705 further both spell faces Twinpact casts chosen face but has no element to deploy 0",
+              "phase2705 further native evolution requires eventual owner base 1,false",
+              "phase2705 further native evolution requires eventual owner base 1,true",
+              "phase2705 further both spell faces Twinpact casts chosen face but has no element to deploy 1"
+            ],
+            "logSha256": "4c6f255a3066184923c734b77ae776f90de1bdc7c1280c2571d6274b6cedd76f"
+          },
+          {
+            "name": "focused-2705-finalcase",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=^phase2705 finalcase",
+              "tests/standard2705-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 0.857,
+            "log": "tmp/duema-target-10000/focused-2705-finalcase.log",
+            "passedCases": [
+              "phase2705 finalcase two spell faces actually finish in grave without any element side 0",
+              "phase2705 finalcase two spell faces actually finish in grave without any element side 1"
+            ],
+            "logSha256": "bf3e34a0e62dafc452d02ed77f914a4ab4c71a14540c4f2695c191ea16bddb72"
+          },
+          {
+            "name": "focused-2705-finalguard",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=^phase2705 finalguard",
+              "tests/standard2705-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 0.869,
+            "log": "tmp/duema-target-10000/focused-2705-finalguard.log",
+            "passedCases": [
+              "phase2705 finalguard entry silence prevents mana selection but native Mach Fighter can attack untapped on entry turn 0",
+              "phase2705 finalguard entry silence prevents mana selection but native Mach Fighter can attack untapped on entry turn 1"
+            ],
+            "logSha256": "0284fe3a70fca9b54dd6079fddb21cd972ad764de7181ec5a94c9674ea141c41"
+          }
+        ],
+        "distinctPassed": 59,
+        "relatedDistinctPassed": 67,
+        "relatedSuccessfulExecutions": 67,
+        "relatedEvidence": [
+          {
+            "name": "related-2705-owner",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=Vacuum|35529|Woz|owner|original|borrow|Borrow",
+              "tests/standard2510-effects.test.mjs",
+              "tests/standard2317-effects.test.mjs",
+              "tests/standard2314-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 3.644,
+            "log": "tmp/duema-target-10000/related-2705-owner.log",
+            "passedCases": [
+              "phase2314 full official faces, stats, images, restrictions and original/reprint IDs",
+              "Gabble no spell still owner orders all five without moving zones or false deckout p0",
+              "Gabble single last enemy spell deckout happens before spell resolves and physical ownership preserved p0",
+              "Encrypted service Gabble enemy ordering then caster selection keeps both players ownership p0",
+              "Gabble no spell still owner orders all five without moving zones or false deckout p1",
+              "Gabble single last enemy spell deckout happens before spell resolves and physical ownership preserved p1",
+              "Encrypted service Gabble enemy ordering then caster selection keeps both players ownership p1",
+              "Gabble bottomed cards are available to borrowed draw only after rest ordering p0",
+              "Gabble bottomed cards are available to borrowed draw only after rest ordering p1",
+              "phase2317 full official faces, stats, images, restrictions and original/reprint IDs",
+              "Bidadaman mandatory first revealed spell alone moves grave, rest shuffled before borrowed cast; owner retained p0",
+              "QA41117 borrowed MagicTool can be stored only by its owner under owners NewWorld p0",
+              "Encrypted service Bidadaman borrowed spell resolution preserves ownership and all physical IDs p0",
+              "Bidadaman mandatory first revealed spell alone moves grave, rest shuffled before borrowed cast; owner retained p1",
+              "QA41117 borrowed MagicTool can be stored only by its owner under owners NewWorld p1",
+              "Encrypted service Bidadaman borrowed spell resolution preserves ownership and all physical IDs p1",
+              "phase2510 full official faces, stats, images, restrictions and original/reprint IDs",
+              "Vacuum pays printed six plus optional four Water and only paid OD inspects opponent top 0,0",
+              "Vacuum pays printed six plus optional four Water and only paid OD inspects opponent top 0,1",
+              "35529 Vacuum mandatory hostile Spiral Gate must bounce sole own creature and finishes in spell owner grave 0",
+              "35529 Vacuum overrides stolen Charger self finish, draws into caster hand and puts physical twin in original owner grave 0",
+              "Vacuum keeps revealed uncastable spell on original top and does not convert it to nonspell bottom branch 0",
+              "Vacuum paid OD is absent on effect deployment, and unpaid summon uses no opponent top reveal 0",
+              "Valkyrie encrypted account attack optional discard and search preserve original cards 0",
+              "Vacuum pays printed six plus optional four Water and only paid OD inspects opponent top 1,0",
+              "Vacuum pays printed six plus optional four Water and only paid OD inspects opponent top 1,1",
+              "35529 Vacuum mandatory hostile Spiral Gate must bounce sole own creature and finishes in spell owner grave 1",
+              "35529 Vacuum overrides stolen Charger self finish, draws into caster hand and puts physical twin in original owner grave 1",
+              "Vacuum keeps revealed uncastable spell on original top and does not convert it to nonspell bottom branch 1",
+              "Vacuum paid OD is absent on effect deployment, and unpaid summon uses no opponent top reveal 1",
+              "Valkyrie encrypted account attack optional discard and search preserve original cards 1"
+            ],
+            "logSha256": "a85f1d902cd4cbbb8a4b53b0d0227b3240d1244421c7c0bb231f9ffb6863dd6e"
+          },
+          {
+            "name": "related-2705-execution",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=execution|Execution|replacement|Replacement|recast|Recast|encrypted|Encrypted",
+              "tests/standard2702-effects.test.mjs",
+              "tests/standard2697-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 3.576,
+            "log": "tmp/duema-target-10000/related-2705-execution.log",
+            "passedCases": [
+              "phase2697 QA44378 no enemy target still adds shield and offers recast 0",
+              "phase2697 free recast respects opponent spell prohibition 0",
+              "phase2697 encrypted two accounts choose repeated physical spell recast independently 0",
+              "phase2697 recast options do not inspect opponent hidden hand or deck 0",
+              "phase2697 QA44378 no enemy target still adds shield and offers recast 1",
+              "phase2697 free recast respects opponent spell prohibition 1",
+              "phase2697 encrypted two accounts choose repeated physical spell recast independently 1",
+              "phase2697 recast options do not inspect opponent hidden hand or deck 1",
+              "phase2697 actual Queen prevents free recast without blocking first paid spell 0",
+              "phase2697 recast execution replacement uses one physical owner spell and records no extra cast 0,false",
+              "phase2697 recast execution replacement uses one physical owner spell and records no extra cast 0,true",
+              "phase2697 actual Queen prevents free recast without blocking first paid spell 1",
+              "phase2697 recast execution replacement uses one physical owner spell and records no extra cast 1,false",
+              "phase2697 recast execution replacement uses one physical owner spell and records no extra cast 1,true",
+              "phase2702 unpaid common execution from 0,hand",
+              "phase2702 unpaid common execution from 0,mana",
+              "phase2702 unpaid common execution from 0,grave",
+              "phase2702 unpaid common execution from 0,deck",
+              "phase2702 creature face unaffected and not-put execution also unaffected 0",
+              "phase2702 own Mercury gets first choice, replacement cannot chain and DelFin not consumed 0",
+              "phase2702 replacing face-up shield execution moves physical shield not virtual token 0",
+              "phase2702 Smash Burst twin spell execution replacement moves physical creature to owner mana 0",
+              "phase2702 encrypted account CAS replacement preserves physical IDs and does not announce a cast 0",
+              "phase2702 unpaid common execution from 1,hand",
+              "phase2702 unpaid common execution from 1,mana",
+              "phase2702 unpaid common execution from 1,grave",
+              "phase2702 unpaid common execution from 1,deck",
+              "phase2702 creature face unaffected and not-put execution also unaffected 1",
+              "phase2702 own Mercury gets first choice, replacement cannot chain and DelFin not consumed 1",
+              "phase2702 replacing face-up shield execution moves physical shield not virtual token 1",
+              "phase2702 Smash Burst twin spell execution replacement moves physical creature to owner mana 1",
+              "phase2702 encrypted account CAS replacement preserves physical IDs and does not announce a cast 1",
+              "phase2702 effect puts noncreature without execution is never intercepted 0",
+              "phase2702 effect puts noncreature without execution is never intercepted 1",
+              "phase2702 QA43348 battle-replacement Mekraid execution cannot chain DelFin counter 0",
+              "phase2702 QA43348 battle-replacement Mekraid execution cannot chain DelFin counter 1"
+            ],
+            "logSha256": "fa10f178b0137d2932acdc2c959084af9e43fe2d8662b7da294161abde14086c"
+          }
+        ],
+        "sourceHashes": {
+          "dist/minogami2705.js": "c76d394c8fb0eb9bcc5b9a5bad338df4a5c19fdc2b759927416d3caa530bb0ef",
+          "dist/six-photo-rules.js": "fb1659ebfbca9efe8ab617dacde761aa79739d7fe534e2c15b5e097fb187b347",
+          "tests/standard2705-effects.test.mjs": "f4647fe9f0a434a91d169547ec3cc093785333329e230bf5e3f54ceef5dae81c"
+        },
+        "scope": "Full both official print images, both faces and original/reprint identity, current restrictions and official QA49426. Each player mana-count ceiling captured before both selections/reservation. Caster chooses order and casts both spells from their original mana provenance using native execution, ownership, prohibitions, replacement and card-use triggers. Only actually cast physical cards still at the same grave visit after all spells may be deployed by each original owner; native evolution/noncreature entries, replacement and trigger order, no duplicate use, no forced-grave override of charger/cyclone. T2D publicly reveals top2, moves every Twinpact to chosen hand/mana, orders remaining bottom, handles deck restrictions/replacements and encrypted account continuations. Preserve physical IDs and top-level save format."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11775,
+        "addedNames": 299,
+        "remaining": 74,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2705,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 420,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2704,
-    "nextPhase": 2705,
+    "lastVerifiedPhase": 2705,
+    "nextPhase": 2706,
     "workInProgress": null,
     "nextCandidates": [
-      "dm26rp3-004",
-      "dmx22b-103",
-      "dm24rp4-026"
+      "dm24rp4-026",
+      "dmrp22-5A",
+      "dmex18-051"
     ],
     "steps": "Research SoulPhoenix independent evolution-base reconstruction and other native ordinary candidates. Keep physical substitute approval pending; no publication/full suite/old long reruns.",
     "knownIssues": [
@@ -911317,12 +911880,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2704,
-      "baseline": "73c62aeb564cc4a9f278320d6b46d0ef0b02e219",
-      "supportedNames": 11774,
-      "artifact": "tools/target10000-registration-checkpoint-2704.json",
-      "checkedAt": "2026-12-06T04:30:23.436Z",
-      "localCommit": "d2e498eb930058e3f8b847d19e3ee5a67f79605f"
+      "phase": 2705,
+      "baseline": "59b2a0aae9bf79893ce748a78880e88656400cdf",
+      "supportedNames": 11775,
+      "artifact": "tools/target10000-registration-checkpoint-2705.json",
+      "checkedAt": "2026-12-06T04:44:07.899Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -914445,8 +915007,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11774,
-      "remaining": 75,
+      "currentNames": 11775,
+      "remaining": 74,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -914455,19 +915017,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2704,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2704.json",
+      "lastPhase": 2705,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2705.json",
       "nextCandidates": [
-        "dm26rp3-004",
-        "dmx22b-103",
-        "dm24rp4-026"
+        "dm24rp4-026",
+        "dmrp22-5A",
+        "dmex18-051"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "d2e498eb930058e3f8b847d19e3ee5a67f79605f",
-      "lastVerifiedCommit": "d2e498eb930058e3f8b847d19e3ee5a67f79605f",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported11774 + rawpending76 = rawcatalogue11850. Raw pending includes unverified art/title aliases; it does not establish sufficient genuinely distinct candidates. Reprints/aliases/partial implementations never count.",
+      "countExplanation": "Actual nameKey-supported11775 + rawpending75 = rawcatalogue11850. Raw pending includes unverified art/title aliases; it does not establish enough genuinely distinct candidates. Never count aliases, reprints or partial implementations.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11850,
       "additionalDistinctDiscoveryNeeded": 0,
@@ -914478,25 +915040,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 298,
-      "knownPendingNames": 76,
+      "addedNames": 299,
+      "knownPendingNames": 75,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11773,
-        "addedNames": 297,
-        "remaining": 76,
+        "currentNames": 11774,
+        "addedNames": 298,
+        "remaining": 75,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2703,
-        "lastVerifiedCodeCommit": "2ee8ab52c8c6e40d560e93d64ce6db2a6409fed8",
+        "lastVerifiedPhase": 2704,
+        "lastVerifiedCodeCommit": "d2e498eb930058e3f8b847d19e3ee5a67f79605f",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 418,
+          "addedNames": 419,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -946867,7 +947429,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2704,
+      "phase": 2705,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -947405,8 +947967,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11774,
-      "remaining": 75,
+      "currentNames": 11775,
+      "remaining": 74,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -947415,19 +947977,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2704,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2704.json",
+      "lastPhase": 2705,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2705.json",
       "nextCandidates": [
-        "dm26rp3-004",
-        "dmx22b-103",
-        "dm24rp4-026"
+        "dm24rp4-026",
+        "dmrp22-5A",
+        "dmex18-051"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "d2e498eb930058e3f8b847d19e3ee5a67f79605f",
-      "lastVerifiedCommit": "d2e498eb930058e3f8b847d19e3ee5a67f79605f",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported11774 + rawpending76 = rawcatalogue11850. Raw pending includes unverified art/title aliases; it does not establish sufficient genuinely distinct candidates. Reprints/aliases/partial implementations never count.",
+      "countExplanation": "Actual nameKey-supported11775 + rawpending75 = rawcatalogue11850. Raw pending includes unverified art/title aliases; it does not establish enough genuinely distinct candidates. Never count aliases, reprints or partial implementations.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11850,
       "additionalDistinctDiscoveryNeeded": 0,
@@ -947438,25 +948000,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 419,
-      "knownPendingNames": 76,
+      "addedNames": 420,
+      "knownPendingNames": 75,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11774,
-        "addedNames": 298,
-        "remaining": 75,
+        "currentNames": 11775,
+        "addedNames": 299,
+        "remaining": 74,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2704,
-        "lastVerifiedCodeCommit": "d2e498eb930058e3f8b847d19e3ee5a67f79605f",
+        "lastVerifiedPhase": 2705,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 419,
+          "addedNames": 420,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -948308,17 +948870,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11774,
-      "addedNames": 298,
-      "remaining": 75,
+      "currentNames": 11775,
+      "addedNames": 299,
+      "remaining": 74,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2704,
-      "lastVerifiedCodeCommit": "d2e498eb930058e3f8b847d19e3ee5a67f79605f",
+      "lastVerifiedPhase": 2705,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 419,
+        "addedNames": 420,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -948703,13 +949265,13 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-06T04:30:42.606854+00:00",
+      "checkedAt": "2026-12-06T04:44:31.346763+00:00",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11774,
-      "completedNames": 21,
-      "remainingNames": 75,
+      "currentSupportedNames": 11775,
+      "completedNames": 22,
+      "remainingNames": 74,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -948730,7 +949292,8 @@
         2701,
         2702,
         2703,
-        2704
+        2704,
+        2705
       ],
       "added": [
         {
@@ -948816,9 +949379,13 @@
         {
           "id": "dmrp10-009",
           "name": "ジギー“TND”ボルト/雷雲ドワン"
+        },
+        {
+          "id": "dm26rp3-004",
+          "name": "ミノガミ&オウ禍武斗 / T.２.D."
         }
       ],
-      "latestVerifiedCodeCommit": "d2e498eb930058e3f8b847d19e3ee5a67f79605f",
+      "latestVerifiedCodeCommit": null,
       "publication": {
         "pushed": false,
         "pages": false,
@@ -948884,7 +949451,7 @@
         {
           "id": "dmx22b-103",
           "name": "ハムカツのイラスト百烈ペン",
-          "reason": "Official full single print/image obtained. Existing Matsumoto-only physical map does not establish arbitrary printing illustrator identities. Audit cached official original/reprint metadata coverage before full implementation. Not implemented/countable."
+          "reason": "Official single print researched. Measured physical-artist audit:6515/15243 cached exact print metadata covered,8563 pages missing165 official artist fields blank (3.251s). Complete arbitrary artist identity not established; Matsumoto-only map insufficient. Not implemented/countable."
         }
       ],
       "reprintsAndPartialNotCounted": true,
@@ -948898,9 +949465,9 @@
       "previewReleaseDate": "2026-12-19",
       "next": "Continue ordinary full-text candidates; investigate complete multi-zone actual-burial reduction and interrupted pre-leave event frames. Physical substitute permission remains pending; no publication/full npm test/unchanged long simulations.",
       "nextCandidates": [
-        "dm26rp3-004",
-        "dmx22b-103",
-        "dm24rp4-026"
+        "dm24rp4-026",
+        "dmrp22-5A",
+        "dmex18-051"
       ],
       "reviewedAlreadySupported2693": [
         {
@@ -948926,12 +949493,12 @@
         }
       ],
       "latestBatch": {
-        "phase": 2704,
+        "phase": 2705,
         "distinctFocused": 59,
-        "distinctRelated": 327,
-        "checkSeconds": 22.519,
-        "count": 11774,
-        "remaining": 75
+        "distinctRelated": 67,
+        "checkSeconds": 22.384,
+        "count": 11775,
+        "remaining": 74
       },
       "ancillaryLongAttempts": [
         {
@@ -948983,14 +949550,15 @@
       ]
     },
     "lastTurnResult": {
-      "phase": 2704,
+      "phase": 2705,
       "verifiedPhases": [
         2703,
-        2704
+        2704,
+        2705
       ],
-      "addedNames": 2,
-      "supportedNames": 11774,
-      "remaining": 75,
+      "addedNames": 3,
+      "supportedNames": 11775,
+      "remaining": 74,
       "verification": {
         "phase2703": {
           "focused": 57,
@@ -949000,8 +949568,12 @@
           "focused": 59,
           "related": 327
         },
-        "npmRunCheck": "passed for both runtime changes",
-        "nameKeyAudit": "11774 actual unique names",
+        "phase2705": {
+          "focused": 59,
+          "related": 67
+        },
+        "npmRunCheck": "passed for each runtime change",
+        "nameKeyAudit": "11775 actual unique names",
         "existingIdsAndSaveFormat": "preserved"
       },
       "publication": {
@@ -949010,9 +949582,9 @@
         "netlifyUpdated": false
       },
       "nextCandidates": [
-        "dm26rp3-004",
-        "dmx22b-103",
-        "dm24rp4-026"
+        "dm24rp4-026",
+        "dmrp22-5A",
+        "dmex18-051"
       ],
       "next": "Continue ordinary full-text candidates; investigate complete multi-zone actual-burial reduction and interrupted pre-leave event frames. Physical substitute permission remains pending; no publication/full npm test/unchanged long simulations."
     },
@@ -1000955,10 +1001527,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2704,
+    "phase": 2705,
     "threshold": 11849,
-    "supportedNames": 11774,
-    "pendingNames": 76,
+    "supportedNames": 11775,
+    "pendingNames": 75,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -1000967,7 +1001539,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2704.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2705.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
