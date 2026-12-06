@@ -1,7 +1,7 @@
 import {cardPrinting} from './card-printings.js';
 import {REVIEWED_PREVIEW_IMAGES} from './reviewed-preview-images.js';
 const reviewedPreviewImages=new Set(Object.values(REVIEWED_PREVIEW_IMAGES));
-import{CARD_IMAGES}from'./card-images.js?v=0.722.38';
+import{CARD_IMAGES}from'./card-images.js?v=0.722.39';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const colors={'火':'#cf5144','水':'#358cbd','自然':'#449477','光':'#c0a34b','闇':'#7f649b'};
 const validImage=url=>reviewedPreviewImages.has(url)||/^https:\/\/dm\.takaratomy\.co\.jp\/wp-content\/card\/(?:cardimage|cardthumb)\/[A-Za-z0-9_.+$-]+\.(?:jpg|png|webp)$/.test(url);

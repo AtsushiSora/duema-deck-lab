@@ -52,8 +52,8 @@ import {beginElementEntryBatch,endElementEntryBatch,elementEntrySourceEstablishe
 import {hasKingMasterRarity1697} from './king-master-cards.js';
 import {hasVictoryRarity1686} from './victory-cards.js';
 import {overdrivePayment1439} from './overdrive1439-rules.js?v=0.722.33-tabletop-20261130';
-import {createFifteenPhotoRules} from './fifteen-photo-rules.js?v=0.722.38';
-import {createChampionRaid} from './champion-raid-helpers.js?v=0.722.33-tabletop-20261130';
+import {createFifteenPhotoRules} from './fifteen-photo-rules.js?v=0.722.39';
+import {createChampionRaid} from './champion-raid-helpers.js?v=0.722.39';
 import {policyLook,policyTake,policyRemove} from './champion-zone-policy.js';
 import {RECOVERY_RACES} from './utility-recovery-races.js?v=0.722.38';
 import {hasCopiedRole393} from './requested393-joker-rules.js?v=0.722.38';

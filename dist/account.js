@@ -1,5 +1,5 @@
 import {accountEnvelope,accountDeckRevision,playComponents,validPlayDevice,validPlayMs} from './play-time-data.js';
-import {decodeAccountSnapshot,encodeAccountSnapshot,makeAccountSnapshot} from './account-data.js?v=0.722.38';
+import {decodeAccountSnapshot,encodeAccountSnapshot,makeAccountSnapshot} from './account-data.js?v=0.722.39';
 export const FIREBASE_SDK_VERSION='12.19.0';
 export function isIOSHomeScreen(environment=globalThis){
  const nav=environment.navigator||{};if(nav.standalone===true)return true;

@@ -6,10 +6,10 @@ import {physicalMatsumoto2626} from './physical-artist2626.js';
 import {godEdges2285,godComponents2285} from './central-god-links.js';
 import {cleanDeckArt} from './card-printings.js';
 import {strikeBackVariants2097,strikeBackPayment2097} from './strikeback2097-rules.js?v=0.722.33-tabletop-20261130';
-import {originalVisitSerial2709,trackManaOrigins1653,shieldState2699,noteZone1653,noteDeckTop2708,deckTopProcedure2708,extraState2605,deckState2421,manaState2144,removedZone1653,manaOrigins1653,graveState2088,observeGraveExits2089} from './mana-origin1653.js?v=0.722.38';
+import {originalVisitSerial2709,trackManaOrigins1653,shieldState2699,noteZone1653,noteDeckTop2708,deckTopProcedure2708,extraState2605,deckState2421,manaState2144,removedZone1653,manaOrigins1653,graveState2088,observeGraveExits2089} from './mana-origin1653.js?v=0.722.39';
 import {overdriveEntry1439} from './overdrive1439-rules.js?v=0.722.33-tabletop-20261130';
 import {borrowedAttackAbilities} from './borrowed-attack-abilities.js';
-import {replacementSacrifices} from './kenji-rules.js?v=0.722.38';
+import {replacementSacrifices} from './kenji-rules.js?v=0.722.39';
 import {decorateSurvivor406,decorateSuperSurvivor2625} from './survivor-rules.js?v=0.722.38';
 import {inheritSoul404} from './super-soul.js?v=0.722.38';
 import {wdDefinition393,copiedDefinition393} from './requested393-joker-rules.js?v=0.722.38';
@@ -19,9 +19,9 @@ import {ADVANCE,deckFormat,sameDeckFormat,extraDeckErrors,extraDeckZone,EXTRA_DE
 import {deckCopyLimit} from './historical-regulations.js?v=0.722.38';
 import {CHALLENGER_IDS,chooseHeroDraw,chooseHeroOpening} from './hero-draw.js?v=0.722.3';
 import {shieldCards,shieldGroup,findShield,attachShield,detachShieldCard} from './shield-state.js';
-import {sinActions1432,sinReduction1432} from './aura1432-rules.js?v=0.722.3';
+import {sinActions1432,sinReduction1432} from './aura1432-rules.js?v=0.722.39';
 import {buzzAdditional1411,tunePayment1411,buzzEntry1411,buzzVariants1411} from './requested1411-rules.js?v=0.722.33-tabletop-20261130';
-import {createExtendedRules} from './extended-rules.js?v=0.722.38';
+import {createExtendedRules} from './extended-rules.js?v=0.722.39';
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
