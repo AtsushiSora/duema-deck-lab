@@ -1,0 +1,156 @@
+{
+  "phase": 2703,
+  "baseline": "75b019038e7aaf4f7ffae3618de05957ff7a53a1",
+  "checkedAt": "2026-12-06T03:57:55.526Z",
+  "baseCount": 11772,
+  "target": 11849,
+  "description": "メッチャ無敵なじーさん：SAと攻撃による相手勝利の任意置換・全体攻撃停止・次の自分のターン終了時敗北",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35714/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35715/",
+    "https://dm.takaratomy.co.jp/rule/qa_old/35716/"
+  ],
+  "cards": [
+    {
+      "id": "promoy14-056",
+      "name": "メッチャ無敵なじーさん",
+      "canonicalId": "promoy14-056",
+      "printId": "promoy14-056",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy14-056",
+      "faces": [
+        {
+          "name": "メッチャ無敵なじーさん",
+          "typeText": "クリーチャー",
+          "civilizationText": "火",
+          "civilizations": [
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "スピードアタッカー\n相手の攻撃クリーチャーによって、相手がゲームに勝つ時、かわりに自分はこのクリーチャーを破壊して「ターンをもう一回、やらせてくれ?！」と言ってもよい。そうしたら、相手はゲームに勝たず、クリーチャーはこのターン攻撃できず、次の自分のターンの終わりに自分はゲームに負ける。",
+          "race": "ヒューマノイド邪",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "speedAttacker": true,
+        "g2392Gabriela": true,
+        "g2703Declaration": true
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy14-056.jpg",
+      "imageSha256": "1369afbdc22d7a910ede7b26b58e4de8db5704635aabf593bb34c69d25b6762f",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/promoy14-056-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "e2b9279af00697266022a0d2ace9f29cd5a6a93f363db43c71ecd7b8acd8981b",
+        "allSearchIds": [
+          "promoy14-056"
+        ],
+        "allExactPrints": [
+          "promoy14-056"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-06T03:57:55.526Z",
+        "sha256": "8500710d6f4bbbbe8614d0aa4b94a9c3cd97c4979623160ac971559d7aa1c85b",
+        "facesMatched": true,
+        "imageSha256": "1369afbdc22d7a910ede7b26b58e4de8db5704635aabf593bb34c69d25b6762f"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35714/",
+      "sha256": "3dfb7e5d3a34394b266b2ee88ac93962422b7fcad0be03391f893b7448cba392",
+      "checkedAt": "2026-12-06T04:08:48.094Z",
+      "reproduced": true,
+      "tests": "tests/standard2703-effects.test.mjs:QA35714",
+      "ruling": "よくある質問 Q相手クリーチャーの攻撃によって勝利を阻止する代わりに、《光姫聖霊ガブリエラ》を破壊する条件はどのようなタイミングですか？ A相手クリーチャーの攻撃によって相手がゲームに勝つのは、 相手クリーチャーが攻撃してきた時に自分のシールドが1枚もなく、ブロックもできない状態のタイミングとなります。 またその他では、相手が《究極銀河ユニバース》のメテオバーン能力を使うことができた場合も入ります。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35715/",
+      "sha256": "2ad5b5a1f41e27ade1ea77d45707537df01c8127eb5350795643f5a34bad0b4b",
+      "checkedAt": "2026-12-06T04:08:48.089Z",
+      "reproduced": true,
+      "tests": "tests/standard2703-effects.test.mjs:QA35715",
+      "ruling": "よくある質問 Qバトルゾーンに自分のクリーチャーがいなくて、シールドが0枚だった状態で、相手の《究極銀河ユニバース》が直接攻撃時に「メテオバーン」能力を使用しました。 この時、《究極銀河ユニバース》の下にあるカードが1枚だけだったのですが、私が「G・ゼロ」能力で《光姫聖霊ガブリエラ》を召喚すれば、相手の勝利を防げますか？ Aいいえ、残念ながらあなたの負けになります。《光姫聖霊ガブリエラ》の効果で、《究極銀河ユニバース》の「メテオバーン」能力の勝利は防ぐことができたのですが、その後、《究極銀河ユニバース》の直接攻撃はすでに実行されているため、あなたの負けとなります。 "
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa_old/35716/",
+      "sha256": "869aaade9be5ec06ab0ab02443bdd2a790038732d9b6ed606be8db48df402eff",
+      "checkedAt": "2026-12-06T04:08:48.092Z",
+      "reproduced": true,
+      "tests": "tests/standard2703-effects.test.mjs:QA35716",
+      "ruling": "よくある質問 Q《光姫聖霊ガブリエラ》を破壊して、相手がゲームに勝利するのを阻止しました。 自分の次のターンの終わりに、別の《光姫聖霊ガブリエラ》を破壊すれば、自分はゲームに負けずにすみますか？ Aいいえ、できません。 《光姫聖霊ガブリエラ》の能力は、相手クリーチャーの攻撃によって相手がゲームに勝つ時のみ使える能力です。 他の理由で自分がゲームに負ける時に使うことはできません。 "
+    }
+  ],
+  "held": [
+    {
+      "id": "dmex18-051",
+      "reason": "Official QA40939 calls WonderFull an additional cost. Need verify whether cost reduction/increase acts on combined added cost or each face; do not implement an unsupported assumed per-face payment."
+    },
+    {
+      "id": "dm12-005",
+      "reason": "Current rule801.4 no longer checks evolution-base race legality, unlike old QA35224. Original two-unit separation with extra/removed/rearranged materials and copied identity requires exact current reconstruction semantics before implementation. No code started."
+    }
+  ],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmex18-051",
+      "dm24rp4-026",
+      "dmrp22-5A"
+    ],
+    "rulingScope": "Full unique official print, image, stats, restriction and exact-name printing search. Reuse Gabriela native optional self-destruction win replacement with declaration choice; preserve current attack, all-creature remainder-turn attack prohibition and next-own-end delayed loss. No extra turn is granted by the spoken phrase. Native paid/SA attacks, direct/attacker ability wins, decline, inability to destroy, ignored/sealed source, delayed loss and account save continuation. IDs/schema preserved.",
+    "officialRun": "official-2703",
+    "focusedRun": "focused-2703-final",
+    "relatedRun": "related-2703-loss",
+    "additionalRuns": [
+      "focused-2703-golgy",
+      "related-2703-held-short",
+      "qa-2703"
+    ],
+    "checkRun": "check-2703",
+    "invariantsRun": "invariants-2703",
+    "resolvedAttempts": "All focused runs passed. Added real nonattacker Aleftina/Eleven and real attack-time FightTime spell wins after confirming original finish classified every in-attack win as attack-caused. No long or full CPU group repeated.",
+    "imageReview": {
+      "id": "promoy14-056",
+      "sha256": "1369afbdc22d7a910ede7b26b58e4de8db5704635aabf593bb34c69d25b6762f",
+      "fullImageReviewed": true,
+      "prints": 1
+    },
+    "declaration": "The optional native replacement choice displays the printed spoken declaration; no external physical result or timed condition is substituted. It schedules no extra turn.",
+    "existingRuntimeCorrection": {
+      "baseline": "75b019038e7aaf4f7ffae3618de05957ff7a53a1",
+      "problem": "finish treated any active-player ability win while attack was open as attacker-caused, incorrectly allowing Gabriela/Jisan for a different Aleftina or Eleven and for a spell cast during attack.",
+      "beforeObservedFixture": {
+        "attacker": "dmsd02-004",
+        "otherWinningCreature": "dm36-s02",
+        "defender": "promoy14-056",
+        "shieldsBefore": 9,
+        "wrongLossEventAttackWin": true,
+        "wrongReplacementChoiceOffered": true
+      },
+      "after": "Carry the actual victory source or read the current creature-ability carrier; only the attacker and its physical linked/lower parts qualify. State-based Aleftina/Eleven and attack-end Johnny pass their own unit references. Held Dueland batch optionally retains its original ability source across child execution; no deck/history/card IDs or top-level save schema changes.",
+      "tests": "57 distinct focused cases and 172 related cases include real attack-time spell and static wins, actual Universe meteor victory, real Golgy attack victory, native copied attacker, optional decline, active-source suppression and account/JSON continuation."
+    }
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-06T03:57:55.526Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "promoy14-056": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

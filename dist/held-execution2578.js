@@ -12,7 +12,7 @@ export function createHeldExecution2578(api,{look,release,start}){
   const own=s.players[t.p],id=String(s.g2578BatchSerial=(s.g2578BatchSerial||0)+1),refs=[];
   own.g34Holding??=[];
   for(const r of selected){const x=remove(own[origin],r.uid);if(!x)continue;x.g5Origin=origin;own.g34Holding.push(x);release(s,t.p,x.uid);refs.push({uid:x.uid,face:r.face});}
-  const b={id,p:t.p,source:t.source,origin,kind,refs,remaining:refs.map(r=>r.uid),used:[],milled,...(kind==='rainbow'?{ids:t.ids,inspection:t.g1660PublicPeek}:{} )};
+  const b={id,p:t.p,source:t.source,...(t.uid?{winCause2703:{uid:t.uid,incarnation:t.incarnation||0}}:{}),origin,kind,refs,remaining:refs.map(r=>r.uid),used:[],milled,...(kind==='rainbow'?{ids:t.ids,inspection:t.g1660PublicPeek}:{} )};
   (s.g2578Batches??=[]).push(b);
   if(kind==='kiriko'){
    api.shuffleLibrary(s,t.p);
@@ -96,7 +96,7 @@ export function createHeldExecution2578(api,{look,release,start}){
  function played(s,p,c,x){for(const b of s.g2578Batches||[]){
   if(b.p!==p||b.awaiting!==x.uid||b.used.includes(x.uid))continue;
   b.used.push(x.uid);
-  if(b.kind==='dueland'&&b.milled===7&&b.used.length===7)api.finish(s,p,'夢の変形 デュエランド：7枚すべてを実行して勝利');
+  if(b.kind==='dueland'&&b.milled===7&&b.used.length===7)api.finish(s,p,'夢の変形 デュエランド：7枚すべてを実行して勝利','win',null,b.winCause2703);
  }}
  return{run,chosen,played};
 }

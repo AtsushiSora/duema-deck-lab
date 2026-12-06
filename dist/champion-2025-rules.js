@@ -34,7 +34,7 @@ export function createChampion2025Rules(api){
  attack(s,p,x){if(card(x).g42Mino&&!api.ignored(s,x)&&!api.selfStopped(s,p))on(s,p,x,'MinoAttack');},
  start(s,p){if(!big(s,p))return[];return s.players[p].grave.filter(x=>card(x).g42Mino).map(x=>({player:p,source:x.cardId,uid:x.uid,effect:'extended',task:task('g42_MinoReturn',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0})}));},
  forceActions(s,p,actions){return forceAttackTargets(s,p,actions,api);},
- stateCheck(s){if(s.winner!==null||s.lossEvent)return;for(const p of[s.active,1-s.active]){const sources=s.players[p].battle.filter(x=>card(x).g42Eleven&&!api.ignored(s,x)&&api.isCreature(s,x));if(sources.length&&creatures(s,p).filter(x=>colors(effective(x,s)).includes('水')).length>=11){api.finish(s,p,'サイバー・J・イレブン：水のクリーチャー11体以上で勝利');return;}}},
+ stateCheck(s){if(s.winner!==null||s.lossEvent)return;for(const p of[s.active,1-s.active]){const sources=s.players[p].battle.filter(x=>card(x).g42Eleven&&!api.ignored(s,x)&&api.isCreature(s,x));if(sources.length&&creatures(s,p).filter(x=>colors(effective(x,s)).includes('水')).length>=11){api.finish(s,p,'サイバー・J・イレブン：水のクリーチャー11体以上で勝利','win',null,{uid:sources[0].uid,incarnation:sources[0].incarnation||0});return;}}},
  expire(s,when,p){if(when==='start')s.g42Lures=(s.g42Lures||[]).filter(l=>l.p!==p);},
  };
 }

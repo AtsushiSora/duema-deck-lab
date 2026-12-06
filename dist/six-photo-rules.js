@@ -17185,7 +17185,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   for(const p of[s.active,1-s.active]){
    if(hooks.shieldCount1918(s,p)<10)continue;
    const source=creatures(s,p).find(x=>!x.sealed&&!x.faceDown&&effective(x,s).g1918ShieldWin);
-   if(source){api.finish(s,p,card(source).name+'：シールド10以上で勝利');return;}
+   if(source){api.finish(s,p,card(source).name+'：シールド10以上で勝利','win',null,{uid:source.uid,incarnation:source.incarnation||0});return;}
   }
  },
  noLose(s,p,kind){

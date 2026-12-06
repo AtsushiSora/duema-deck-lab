@@ -22,7 +22,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.38';
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.605.11';
+export const ENGINE_VERSION='0.605.12';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -1179,9 +1179,20 @@ function endGame(s,winner,reason){
  s.winner=winner;s.reason=reason;s.decision=null;delete s.lossEvent;
  log(s,winner,'finish',attacker?`${card(attacker).name}の${reason}`:reason,attacker?{cardId:attacker.cardId}:{});
 }
-function finish(s,winner,reason,kind='win',condition=null){
+// Optional win replacement is tied to the attacking creature's own effect,
+// not merely to an unrelated win that happens while an attack is open.
+function attackerWin2703(s,winner,cause){
+ const attack=s.attack||s.attackLifecycle;if(winner!==s.active||!attack)return false;
+ const ref=cause??(choosingCreatureAbility2529(s)?cardAbilityContexts1772.get(s):null);
+ if(!ref?.uid)return false;
+ const uid=attack.attacker??attack.uid,incarnation=attack.incarnation??s.attackLifecycle?.incarnation;
+ if(ref.uid===uid)return ref.incarnation===undefined||incarnation===undefined||ref.incarnation===incarnation;
+ const host=s.players[winner].battle.find(x=>x.uid===uid);
+ return !!host&&layers(host).some(x=>x.uid===ref.uid&&(ref.incarnation===undefined||(x.incarnation||0)===ref.incarnation));
+}
+function finish(s,winner,reason,kind='win',condition=null,cause=null){
  if(s.winner!==null)return;if(extra.noLose(s,1-winner,condition==='directAttack'?'directAttack':kind)){log(s,1-winner,'lossPrevented','ゲームに負けない効果が適用中');return;}
- const attackWin=condition==='directAttack'||kind==='win'&&winner===s.active&&!!(s.attack||s.attackLifecycle);
+ const attackWin=condition==='directAttack'||kind==='win'&&attackerWin2703(s,winner,cause);
  const g2069AbilityWin=kind==='win'&&condition!=='directAttack';
  if(kind!=='replacementWin'&&extra.lossOptions(s,1-winner,{attackWin,g2069AbilityWin}).length){s.lossEvent??={winner,loser:1-winner,reason,condition,g2069AbilityWin,...(attackWin?{attackWin:true}:{})};return;}
  endGame(s,winner,reason);
@@ -4413,7 +4424,7 @@ function advanceLeaving(s){if(s.lossEvent)return;
   delete row.g1362DepartureWin;
   const top=ownCardForRow(s,row);
   if(!top)continue;
-  finish(s,player,effectiveCard(top,s).name+'の離脱時の能力で勝利');
+  finish(s,player,effectiveCard(top,s).name+'の離脱時の能力で勝利','win',null,{uid:top.uid,incarnation:top.incarnation||0});
   if(s.winner!==null){s.leaving=null;return;}
   if(s.lossEvent)return;
  }
