@@ -13,7 +13,7 @@ test('the photograph transcription preserves both Galy spell faces and normal ve
 test('the worker loads updated dark-mado rules without depending on the page import map',()=>{
  const read=f=>fs.readFileSync(new URL('../dist/'+f,import.meta.url),'utf8');
  assert.ok(read('worker.js').includes("'./engine.js?v="+APP_VERSION+"'"));
- const mado=read('extended-rules.js').match(/from '\.\/mado-rules\.js\?v=([\d.]+)'/);
+ const mado=read('extended-rules.js').match(/from '\.\/mado-rules\.js\?v=([\d.]+(?:-[A-Za-z0-9-]+)?)'/);
  assert.ok(mado);
  assert.ok(read('mado-rules.js').includes("'./dark-mado-rules.js?v="+mado[1]+"'"));
 });
