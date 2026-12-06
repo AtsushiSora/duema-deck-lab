@@ -11798,5 +11798,10 @@ export const CARD_IMAGES={
   "dm26rp4-030": "assets/card-previews/dm26rp4-030.jpg",
   "dm26rp4-033": "assets/card-previews/dm26rp4-033.jpg",
   "dm26rp4-038": "assets/card-previews/dm26rp4-038.jpg",
-  "dm26rp4-044": "assets/card-previews/dm26rp4-044.jpg"
+  "dm26rp4-044": "assets/card-previews/dm26rp4-044.jpg",
+  "dm26rp4-012": "assets/card-previews/dm26rp4-012.jpg",
+  "dm26rp4-013": "assets/card-previews/dm26rp4-013.jpg",
+  "dm26rp4-017": "assets/card-previews/dm26rp4-017.jpg",
+  "dm26rp4-018": "assets/card-previews/dm26rp4-018.jpg",
+  "dm26rp4-019": "assets/card-previews/dm26rp4-019.jpg"
 };

@@ -401302,19 +401302,232 @@
       "g451PlusAfter": true,
       "supportBatch": "phase-2720",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-012",
+      "name": "邪忍 シキガミ=ゼーシキ / 邪沌忍法 メカ巻きの術",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 4500,
+      "race": "メカ・デル・ステラ/シノビ/ブランアビス",
+      "text": "このクリーチャーが出た時、自分の山札の上から１枚をシールド化する。\nステイ・バースト（自分のメインステップ中、このクリーチャーをタップし、自分の手札を１枚捨てることで、このカードの呪文側をバトルゾーンに置いたままコストを支払わずに唱えてもよい）\n【呪文面】\nS・トリガー\n次の自分のターンのはじめまで、自分のシールドゾーンにあるカードすべてに「S・トリガー」を与える。",
+      "source": "https://www.youtube.com/watch?v=_O4BEiDj_Aw",
+      "limit": 4,
+      "g2721StayBurst": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ShieldTop",
+          "n": 1
+        }
+      ],
+      "spellFace": {
+        "name": "邪沌忍法 メカ巻きの術",
+        "type": "spell",
+        "cost": 3,
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "race": "メカ・アビス・テック",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "AllShieldsTrigger2008"
+          }
+        ]
+      },
+      "supportBatch": "phase-2721",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-013",
+      "name": "邪韻 スズリ=ステディ / ♪イキルスミモ シンダスミモ スミズミスル",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 3000,
+      "race": "マジック・ポセイディア・ドラゴン/アズールアビス",
+      "text": "このクリーチャーは攻撃されない。\nステイ・バースト（自分のメインステップ中、このクリーチャーをタップし、自分の手札を１枚捨てることで、このカードの呪文側をバトルゾーンに置いたままコストを支払わずに唱えてもよい）\n【呪文面】\nマジック・アビス・メクレイド５する。（自分の山札の上から３枚を見る。その中から、指定の種族で指定のコスト以下のカードを１枚、コストを支払わずに実行してもよい。残りを好きな順序で山札の下に置く）",
+      "source": "https://www.youtube.com/watch?v=_O4BEiDj_Aw",
+      "limit": 4,
+      "g2721StayBurst": true,
+      "cannotBeAttacked": true,
+      "spellFace": {
+        "name": "♪イキルスミモ シンダスミモ スミズミスル",
+        "type": "spell",
+        "cost": 5,
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "race": "マジック・アビス・ソング",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Raid767",
+            "race": "マジック・アビス",
+            "races": [
+              "マジック",
+              "アビス"
+            ],
+            "max": 5
+          }
+        ]
+      },
+      "supportBatch": "phase-2721",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-017",
+      "name": "シシオドシ=オドローシ / 「驚いたか？」",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 3000,
+      "race": "アビスロイヤル",
+      "text": "スレイヤー（このクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\nステイ・バースト（自分のメインステップ中、このクリーチャーをタップし、自分の手札を１枚捨てることで、このカードの呪文側をバトルゾーンに置いたままコストを支払わずに唱えてもよい）\n【呪文面】\nS・トリガー\n相手のクリーチャーを１体選び、破壊する。",
+      "source": "https://www.youtube.com/watch?v=_O4BEiDj_Aw",
+      "limit": 4,
+      "g2721StayBurst": true,
+      "slayer": true,
+      "spellFace": {
+        "name": "「驚いたか？」",
+        "type": "spell",
+        "cost": 5,
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "race": "アビスへの誘い",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "to": "grave",
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2721",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-018",
+      "name": "邪竜 アーク=ボルシャック / 「詰めが甘いわ！」",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "アーマード・ドラゴン/ルージュアビス",
+      "text": "バトル中、このクリーチャーのパワーを+3000する。\nステイ・バースト（自分のメインステップ中、このクリーチャーをタップし、自分の手札を１枚捨てることで、このカードの呪文側をバトルゾーンに置いたままコストを支払わずに唱えてもよい）\n【呪文面】\nS・トリガー\nクリーチャーを２体選ぶ。その２体をバトルさせる。",
+      "source": "https://www.youtube.com/watch?v=_O4BEiDj_Aw",
+      "limit": 4,
+      "g2721StayBurst": true,
+      "g209BattlePower": {
+        "amount": 3000
+      },
+      "spellFace": {
+        "name": "「詰めが甘いわ！」",
+        "type": "spell",
+        "cost": 4,
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "race": "アーマード・アビス・アーツ",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "FightPair586",
+            "who": "both"
+          }
+        ]
+      },
+      "supportBatch": "phase-2721",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-019",
+      "name": "邪精 チョウチン=アサギ / キユリのDSGラジオ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 12000,
+      "race": "ジャイアント・スノーフェアリー/ヴェールアビス",
+      "text": "このクリーチャーは、相手プレイヤーを攻撃できない。\nステイ・バースト（自分のメインステップ中、このクリーチャーをタップし、自分の手札を１枚捨てることで、このカードの呪文側をバトルゾーンに置いたままコストを支払わずに唱えてもよい）\n【呪文面】\nコスト６以下の、アビス・クリーチャーまたはジャイアント・クリーチャーを１体、自分のマナゾーンから出す。",
+      "source": "https://www.youtube.com/watch?v=_O4BEiDj_Aw",
+      "limit": 4,
+      "g2721StayBurst": true,
+      "noPlayerAttack": true,
+      "spellFace": {
+        "name": "キユリのDSGラジオ",
+        "type": "spell",
+        "cost": 5,
+        "civ": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "race": "ジャイアント・アビス・スキル",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Select",
+            "origin": "mana",
+            "n": 1,
+            "deploy": true,
+            "filter": {
+              "creature": true,
+              "max": 6,
+              "raceAny": [
+                "アビス",
+                "ジャイアント"
+              ]
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2721",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2720,
-    "checkedAt": "2026-12-06T21:30:56.004Z",
-    "baseCount": 11795,
-    "newEffectCards": 4,
+    "phase": 2721,
+    "checkedAt": "2026-12-06T21:47:04.182Z",
+    "baseCount": 11799,
+    "newEffectCards": 5,
     "newVanillaCards": 0,
-    "totalCount": 11799,
+    "totalCount": 11804,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/rulechange/31661/",
-      "https://dm.takaratomy.co.jp/rule/qa/41074/"
+      "https://dm.takaratomy.co.jp/rule/qa/45088/",
+      "https://dm.takaratomy.co.jp/rule/qa/44115/"
     ],
     "next": [
       "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
@@ -445182,6 +445395,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
+        ],
+        "next": [
+          "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
+        ]
+      },
+      {
+        "phase": 2720,
+        "checkedAt": "2026-12-06T21:30:56.004Z",
+        "baseCount": 11795,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 11799,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/rulechange/31661/",
+          "https://dm.takaratomy.co.jp/rule/qa/41074/"
         ],
         "next": [
           "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"

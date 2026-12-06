@@ -4,8 +4,8 @@ export function officialPreviewDefinition(row){
  const proof=definitions[row.id];assert.ok(proof?.productPreview&&proof.imageReviewed&&proof.reviewedAt,'Unknown or unreviewed official preview');
  assert.equal(row.source,proof.source);
  if(proof.publisher==='Takara Tomy DuelTube'){
-  assert.equal(proof.source,'https://www.youtube.com/watch?v=hwnvwBds_oU');
-  assert.ok(['dm26rp4-030','dm26rp4-033','dm26rp4-038','dm26rp4-044'].includes(row.id));
+  const video=['dm26rp4-030','dm26rp4-033','dm26rp4-038','dm26rp4-044'].includes(row.id)?'hwnvwBds_oU':['dm26rp4-012','dm26rp4-013','dm26rp4-017','dm26rp4-018','dm26rp4-019'].includes(row.id)?'_O4BEiDj_Aw':null;
+  assert.ok(video,'Unknown reviewed video printing');assert.equal(proof.source,'https://www.youtube.com/watch?v='+video);
   assert.equal(proof.image,'assets/card-previews/'+row.id+'.jpg');
   assert.equal(proof.sourceEvidenceFile,'tools/official-video-evidence/'+row.id+'.json');
   const snapshot=readFileSync(new URL('../'+proof.sourceEvidenceFile,import.meta.url));
