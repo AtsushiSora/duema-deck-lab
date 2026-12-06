@@ -5774,7 +5774,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_SelfGraveBottom839':{
   const y=ownGraveSource839(own,t);
-  if(y&&api.canMoveZone(s,t.p,'grave'))choice(s,t,'このクリーチャーを墓地から山札の'+(t.g1615Top?'上':'下')+'に置く？',
+  if(y&&api.canMoveZone(s,t.p,'grave'))choice(s,t,(t.g2696Aura?'このオーラ':'このクリーチャー')+'を墓地から山札の'+(t.g1615Top?'上':'下')+'に置く？',
    [opt('山札の'+(t.g1615Top?'上':'下')+'に置く',true,20,y.cardId),skip()]);
   break;
  }
@@ -12312,6 +12312,20 @@ export function createSixPhotoRules(api){
  case'g34_AuraGraveReturn1460':{
   for(const ref of t.auras||[]){const x=own.grave.find(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial);if(x)zoneMove(s,t.p,'grave',x.uid,t.to,t);}break;
  }
+ case'g34_AuraPair2696':{
+  const selected=t.selected||[],rows=graveAuras1354(s,t).filter(x=>!selected.some(r=>r.uid===x.uid));
+  if(selected.length===2||!rows.length){put(s,{...t,op:'g34_AuraPairApply2696'});break;}
+  choice(s,t,'このクリーチャーに付ける墓地のオーラを2枚まで選ぶ（'+selected.length+'/2）',[
+   ...rows.map(x=>opt(card(x).name,{uid:x.uid,serial:x.zoneSerial||0},10+cost(card(x)),x.cardId)),skip()]);break;
+ }
+ case'g34_AuraPairApply2696':{
+  const host=api.auraHost1352(s,t.p,t.host);if(!host||!api.canMoveZone(s,t.p,'grave'))break;
+  const cards=(t.selected||[]).map(r=>graveAuras1354(s,t).find(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial)).filter(Boolean);
+  // All selected cards leave the graveyard before either attachment triggers resolve.
+  for(const x of cards)remove(own.grave,x.uid);
+  for(const x of cards){if(api.auraEntryReplacement2353(s,t.p,x,'grave'))continue;clear(x,'battle');api.attachAura1352(s,t.p,x,host,'grave');}
+  break;
+ }
  case'g34_AuraFromGrave1354':{
   const rows=graveAuras1354(s,t);
   if(rows.length)choice(s,t,'このクリーチャーに付ける墓地のオーラを選ぶ',rows.map(x=>
@@ -13474,6 +13488,11 @@ export function createSixPhotoRules(api){
   const x=v&&own.mana.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial&&!x.faceDown&&card(x).type==='aura'&&cost(card(x))<=t.max);
   const host=api.auraHost1352(s,t.p,t.host);
   if(x&&host&&api.canMoveZone(s,t.p,'mana')&&api.canEnter(s,t.p,card(x),{origin:'mana',execution:false,auraHost:t.host})){remove(own.mana,x.uid);if(!api.auraEntryReplacement2353(s,t.p,x,'mana')){clear(x,'battle');api.attachAura1352(s,t.p,x,host,'mana');}}break;
+ }
+ case'g34_AuraPair2696':{
+  if(v&&graveAuras1354(s,t).some(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial)&&!(t.selected||[]).some(r=>r.uid===v.uid))put(s,{...t,selected:[...(t.selected||[]),v]});
+  else if(!v)put(s,{...t,op:'g34_AuraPairApply2696'});
+  break;
  }
  case'g34_AuraFromGrave1354':{
   const aura=v&&graveAuras1354(s,t).find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial);
@@ -18959,6 +18978,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   // Hand-zone triggers are captured at the end-step event, before later end-step draws.
   if(falloutReady2302(s,s.active))for(const x of s.players[s.active].hand)if(!x.faceDown&&card(x).g2302Fallout&&!api.handAbilityIgnored(s,x))
    out.push({player:s.active,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_FalloutEnd2302',s.active,x.cardId,{uid:x.uid,serial:x.zoneSerial||0})});
+  for(const x of s.players[1-s.active].grave)if(!x.faceDown&&card(x).g2696GraveTop)out.push({player:1-s.active,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_SelfGraveBottom839',1-s.active,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,serial:x.zoneSerial||0,g1615Top:true,g2696Aura:true})});
   for(const x of s.players[1-s.active].grave)if(!x.faceDown&&card(x).g2534GarzaGrave)out.push({player:1-s.active,uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_GarzaGrave2534',1-s.active,x.cardId,{uid:x.uid,serial:x.zoneSerial||0})});
   // QA45143/45579: snapshot both graveyards before any end-step ability resolves.
   for(const p of[s.active,1-s.active])if(manaCondition267(s,p,{color:'闇',n:1}))for(const x of s.players[p].grave)

@@ -6,6 +6,17 @@ import{parseDetail}from'./detail-parser.mjs';
 export async function verifiedOfficialFaces(html,row,fetchImage=async source=>{const r=await fetch(source,{signal:AbortSignal.timeout(30000)});assert.ok(r.ok&&r.headers.get('content-type')?.startsWith('image/'));return Buffer.from(await r.arrayBuffer());}){
  if(row.officialProductPreview)return verifiedOfficialPreviewFaces(html,row,fetchImage);
  const faces=parseDetail(html,row).faces,evidence=row.faceImageEvidence,combined=row.kingCellCombinedEvidence;
+ // These Aura HTML tables show 0; the reviewed official images print +10000.
+ if(row.auraPowerImageEvidence){
+  const ev=row.auraPowerImageEvidence;
+  assert.ok(['dmrp10-m03','dmex19-m33','dm26ex4-CHO003'].includes(row.id));
+  assert.equal(faces.length,1);assert.equal(faces[0].typeText,'オレガ・オーラ');assert.equal(faces[0].powerText,'0');
+  assert.equal(ev.printedAuraPower,10000);assert.equal(row.spec.type,'aura');assert.equal(row.spec.auraPower,ev.printedAuraPower);assert.ok(ev.reviewedAt&&ev.reason);
+  const src=html.match(/class=["']card-img["'][^>]*>\s*<img[^>]*src=["']([^"']+)/)?.[1];assert.ok(src);
+  assert.equal(ev.source,new URL(src,row.source).href);assert.equal(new URL(ev.source).hostname,'dm.takaratomy.co.jp');
+  assert.match(ev.sha256,/^[a-f0-9]{64}$/);assert.equal(createHash('sha256').update(await fetchImage(ev.source)).digest('hex'),ev.sha256);
+  ev.imageVerified=true;
+ }
  // This promo's HTML lists Water, but its official image and all four other
  // printings show Dark/Fire. Keep the exception confined to this exact mismatch.
  if(row.dolmarksPromoCivilizationEvidence){
