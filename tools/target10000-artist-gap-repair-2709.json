@@ -1,0 +1,131 @@
+{
+  "kind": "verified-physical-print-metadata-repair",
+  "status": "verified-local",
+  "addedNames": 0,
+  "supportedNames": 11778,
+  "problem": "Official exact-author search and detail author cells omit some prints even though their official images visibly credit Shigenobu Matsumoto. The existing search-only map incorrectly rejects these prints.",
+  "preserveHistoricalSearch": "tools/target10000-physical-matsumoto-research-2626.json",
+  "additionalPrints": [
+    {
+      "id": "dmx25-041",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx25-041",
+      "htmlSha256": "6a9bc7e03f73c3e390f5a79374f66722470179c9045ddab9816c10479128599f",
+      "officialArtistField": "",
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx25-041.jpg",
+      "imageSha256": "50633cfece5f4b1f1f8b87e66b108d07cda6142b76532c1267c18c523a555dbf",
+      "imageEvidenceFile": "tmp/duema-target-10000/artist-images2709/dmx25-041-0.jpg",
+      "face": 0,
+      "printedCredit": "Illus. Shigenobu Matsumoto",
+      "reviewed": true
+    },
+    {
+      "id": "dmx26-043",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx26-043",
+      "htmlSha256": "490ff942d2b4ffb0bfaa70fe5dd024b8cc4134a8877b8de6c34e08418dc385a3",
+      "officialArtistField": "",
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx26-043.jpg",
+      "imageSha256": "0421ac076f5b85f0f6124936728ddd092607edc401b0b257b74653d77bdefc88",
+      "imageEvidenceFile": "tmp/duema-target-10000/artist-images2709/dmx26-043-0.jpg",
+      "face": 0,
+      "printedCredit": "Illus. Shigenobu Matsumoto",
+      "reviewed": true
+    }
+  ],
+  "pending": "This repairs two directly inspected images only. Broader arbitrary-artist and per-face coverage remains incomplete; Hamukatsu Pen is not registered.",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "checkedAt": "2026-12-06T06:55:31.560Z",
+  "results": {
+    "artist-credit2709": {
+      "name": "artist-credit2709",
+      "command": [
+        "node",
+        "--test",
+        "tests/physical-artist-image-credit2709.test.mjs",
+        "tests/standard2626-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.233,
+      "log": "tmp/duema-target-10000/artist-credit2709.log",
+      "passed": 67,
+      "logSha256": "49bbb7f89287e229437ab811991439deda51adce2a1f8065b3d3c49827a01541"
+    },
+    "artist-credit2709-regression": {
+      "name": "artist-credit2709-regression",
+      "command": [
+        "node",
+        "--test",
+        "tests/card-printings.test.mjs",
+        "tests/mana-payment.test.mjs",
+        "tests/standard2481-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 12.878,
+      "log": "tmp/duema-target-10000/artist-credit2709-regression.log",
+      "passed": 72,
+      "logSha256": "ef6884263c91d515a64efa3f9425dd67ab042729f241447680307b3a76827154"
+    },
+    "artist-credit2709-final-check": {
+      "name": "artist-credit2709-final-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.455,
+      "log": "tmp/duema-target-10000/artist-credit2709-final-check.log",
+      "passed": 0,
+      "logSha256": "40ee4802892cf8af0b48f080186ed3b50b74c9fe03045bad00283a33282c1803"
+    },
+    "artist-source2709-audit-verified": {
+      "name": "artist-source2709-audit-verified",
+      "command": [
+        "node",
+        "tools/audit-physical-artists2709.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.869,
+      "log": "tmp/duema-target-10000/artist-source2709-audit-verified.log",
+      "passed": 0,
+      "logSha256": "9d3b280994bec968f8eec9433cd71a4bc691b1f2d4fc5387d41b036a5a2b06a7"
+    },
+    "artist-credit2709-invariants-final": {
+      "name": "artist-credit2709-invariants-final",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/artist-invariants2709.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.38,
+      "log": "tmp/duema-target-10000/artist-credit2709-invariants-final.log",
+      "passed": 0,
+      "logSha256": "f0137faab2ac2429d86339f8942a24c770aa2858848cb9ac0943c3385835cf22"
+    },
+    "artist-credit2709-name-audit": {
+      "name": "artist-credit2709-name-audit",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.437,
+      "log": "tmp/duema-target-10000/artist-credit2709-name-audit.log",
+      "passed": 0,
+      "logSha256": "5f9ae9ff6bd91d7598474bd5c4f066cdb95a71c7c8f7440b1748af74462c874e"
+    }
+  },
+  "engineVersion": "0.605.18",
+  "distinctTests": 139,
+  "existingDefinitionsAndIdsUnchanged": 11778,
+  "fullSuiteStatus": "中断・合否未確認（全体npm test・同じ長時間群は再実行せず）"
+}
