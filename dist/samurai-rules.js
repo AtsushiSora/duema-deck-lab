@@ -213,8 +213,8 @@ export function createSamuraiRules(api){
   const p=s.players.findIndex(own=>own.battle.includes(x));
   return p<0||x.sealed?0:attached(s,p,x).filter(g=>!g.sealed&&!g.faceDown&&active(s,g)).reduce((n,g)=>n+(card(g).g1723GodBattlePower||0),0);
  },
- nobleAttackLocked(s,p,x){
-  return s.players.some((own,owner)=>own.battle.some(g=>card(g).g1721Noble&&!g.sealed&&!g.faceDown&&active(s,g)&&!live(s,owner,g)))&&api.power(x,false,s)<=2000;
+ nobleAttackLocked(s,p,x,blocking=false){
+  return s.players.some((own,owner)=>(!api.ignoresOpponentAttack2701?.(s,p,x,owner)||blocking)&&own.battle.some(g=>card(g).g1721Noble&&!g.sealed&&!g.faceDown&&active(s,g)&&!live(s,owner,g)))&&api.power(x,false,s)<=2000;
  },
  nobleTargetAllowed(s,attacker,target){
   const p=s.players.findIndex(own=>own.battle.includes(target));
@@ -222,7 +222,7 @@ export function createSamuraiRules(api){
  },
  nobleBlockAllowed(s,attacker,blocker){
   const p=s.players.findIndex(own=>own.battle.includes(blocker)),a=s.players.findIndex(own=>own.battle.includes(attacker));
-  return !(a>=0&&attached(s,a,attacker).some(g=>card(g).g1721Noble&&!g.sealed&&!g.faceDown&&active(s,g))&&api.power(blocker,false,s)<=2000)&&!this.nobleAttackLocked(s,p,blocker);
+  return !(a>=0&&attached(s,a,attacker).some(g=>card(g).g1721Noble&&!g.sealed&&!g.faceDown&&active(s,g))&&api.power(blocker,false,s)<=2000)&&!this.nobleAttackLocked(s,p,blocker,true);
  },
  powerMultiplier(s,x){
   if(x.sealed)return 1;

@@ -42,7 +42,7 @@ export function createPhoto160FireRules(api){
  entry(s,p,x,options={}){if(!api.isCreature(s,x)||options.execution!==false||s.active===p)return;for(const w of living(s,1-p))if(effective(w,s).g160FRole==='mach')on(s,1-p,w,'MachDestroy',{owner:p,target:x.uid,targetIncarnation:x.incarnation||0});},
  attack(s,p,x){if(!api.selfStopped(s,p)&&effective(x,s).g160FRole==='dai'&&x.entered===s.turn)on(s,p,x,'DaiDiscard');},
  allowedEntry(s,p,c){const life=s.attackLifecycle,owner=life?.player??s.active,uid=life?.uid??s.attack?.attacker,a=uid&&s.players[owner].battle.find(x=>x.uid===uid&&(!life||(x.incarnation||0)===life.incarnation));return !c||c.type!=='creature'||!a||owner===p||effective(a,s).g160FRole!=='dai';},
- canAttackPlayer(s,p){return !living(s,1-p).some(x=>effective(x,s).g160FRole==='dai');},
+ canAttackPlayer(s,p,x){return api.ignoresOpponentAttack2701?.(s,p,x)||!living(s,1-p).some(x=>effective(x,s).g160FRole==='dai');},
  discarded(s,t,x,actual){if(!actual)return;if(t.g160FDiscardKey)(s.g160FDiscards??={})[t.g160FDiscardKey]={uid:x.uid,cardId:x.cardId,serial:x.zoneSerial||0};for(const w of living(s,t.p))if(effective(w,s).g160FRole==='apophis')on(s,t.p,w,'DiscardBurn',{max:maxCost(card(x))});},
  snapshot(s,rows){return rows.flatMap(r=>{const x=s.players[r.player].battle.find(x=>x.uid===r.uid);return x&&!api.ignored(s,x)&&card(x).g160FRole==='clash'?[{p:r.player,uid:x.uid,tapped:x.tapped}]:[];});},
  leaving(s,p,x,snapshot,to,destroy){if(destroy&&to==='grave'&&snapshot?.some(r=>r.p===p&&r.uid===x.uid&&r.tapped))on(s,p,x,'ExtraTurn');},

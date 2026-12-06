@@ -153,36 +153,37 @@ export function createExtendedRules(api){
  const nowCreature=(s,p,uid)=>s.players[p].battle.find(x=>x.uid===uid);
  const lock=(s,p,more)=>{(s.extLimits??=[]).push({controller:p,expires:'start',who:p,...more});};
  const matchesRef=(unit,ref)=>api.allLayers(unit).some(y=>y.uid===ref.uid&&(y.incarnation||0)===ref.incarnation);
- const pairedCombatLocked=(s,x)=>(s.extLimits||[]).some(l=>l.kind==='g1260PairedCombatLock'&&
+ const attackEffect2701=(s,p,x,l,kind)=>kind!=='attack'||!api.ignoresOpponentAttack2701?.(s,p,x,l.controller??l.g2310HandController??l.who??p);
+ const pairedCombatLocked=(s,x,p,kind)=>(s.extLimits||[]).some(l=>l.kind==='g1260PairedCombatLock'&&attackEffect2701(s,p,x,l,kind)&&
   l.refs.some(ref=>matchesRef(x,ref))&&
   l.refs.every(ref=>s.players.some(own=>own.battle.some(unit=>!unit.sealed&&matchesRef(unit,ref)))));
  const locked=(s,p,x,kind)=>{
   if(kind==='attack'&&samurai.nobleAttackLocked(s,p,x))return true;
-  if(kind==='attack'&&s.g481Attackers?.turn===s.turn&&!creatures(s,p).some(y=>effective(y,s).ignoreAttackLocks)&&creatures(s,1-p).some(y=>!y.sealed&&effective(y,s).g2231DefenseAttackLimit&&s.g481Attackers.events.filter(e=>e.p===p).length>=effective(y,s).g2231DefenseAttackLimit))return true;
+  if(kind==='attack'&&s.g481Attackers?.turn===s.turn&&!api.ignoresOpponentAttack2701?.(s,p,x)&&!creatures(s,p).some(y=>effective(y,s).ignoreAttackLocks)&&creatures(s,1-p).some(y=>!y.sealed&&effective(y,s).g2231DefenseAttackLimit&&s.g481Attackers.events.filter(e=>e.p===p).length>=effective(y,s).g2231DefenseAttackLimit))return true;
   if(kind==='attack'&&s.g481Attackers?.turn===s.turn&&
-   (s.extLimits||[]).some(l=>l.kind==='g627AttackCap'&&l.player===p&&l.active&&(l.turn===undefined||l.turn===s.turn)&&
+   (s.extLimits||[]).some(l=>l.kind==='g627AttackCap'&&attackEffect2701(s,p,x,l,kind)&&l.player===p&&l.active&&(l.turn===undefined||l.turn===s.turn)&&
     s.g481Attackers.events.filter(event=>event.p===p).length>=(l.max??1)&&
     (l.spellSource===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource}))&&
     (l.max===undefined||!creatures(s,p).some(y=>effective(y,s).ignoreAttackLocks))))return true;
-  if(kind==='attack'&&(s.extLimits||[]).some(l=>l.kind==='g677OnlyAttacker'&&l.player===p&&
+  if(kind==='attack'&&(s.extLimits||[]).some(l=>l.kind==='g677OnlyAttacker'&&attackEffect2701(s,p,x,l,kind)&&l.player===p&&
    !api.allLayers(x).some(y=>l.refs.includes(y.uid+'@'+(y.incarnation||0)))))return true;
   if(kind==='attack'&&creatures(s,p).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g1963Forbidden))return true;
   // Ignoring opponents' attack effects never cancels an attack prohibition from one's own card.
   if(kind==='attack'&&(s.extLimits||[]).some(l=>l.kind==='attack'&&l.player===p&&l.controller===p&&!l.uid&&!l.refs&&!l.g190Freeze&&(l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource}))))return true;
   if(kind==='attack'&&creatures(s,p).some(y=>effective(y,s).ignoreAttackLocks))return false;
-  if(kind==='attack'&&creatures(s,1-p).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g1963Forbidden))return true;
-  if((kind==='attack'||kind==='block')&&pairedCombatLocked(s,x))return true;
-  if((kind==='attack'||kind==='block')&&six.namedCombatLocked1643(s,p,x))return true;
-  if((kind==='attack'||kind==='block')&&(s.extLimits||[]).some(l=>l.kind==='g1315ParityCombat'&&l.player===p&&
+  if(kind==='attack'&&!api.ignoresOpponentAttack2701?.(s,p,x)&&creatures(s,1-p).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g1963Forbidden))return true;
+  if((kind==='attack'||kind==='block')&&pairedCombatLocked(s,x,p,kind))return true;
+  if((kind==='attack'||kind==='block')&&six.namedCombatLocked1643(s,p,x,kind))return true;
+  if((kind==='attack'||kind==='block')&&(s.extLimits||[]).some(l=>l.kind==='g1315ParityCombat'&&attackEffect2701(s,p,x,l,kind)&&l.player===p&&
    l.refs.some(ref=>matchesRef(x,ref))&&cost(effective(x,s,true))%2===l.parity))return true;
   if(kind==='attack'&&utilityLightControl.locked(s,x))return true;
   if((kind==='attack'||kind==='block')&&(s.extLimits||[]).some(l=>
-   l.kind==='g1257AttackCreatureLock'&&(kind==='attack'||l.block)&&matchesRef(x,l.ref)&&
+   l.kind==='g1257AttackCreatureLock'&&attackEffect2701(s,p,x,l,kind)&&(kind==='attack'||l.block)&&matchesRef(x,l.ref)&&
    (l.g2310HandController===undefined||cost(effective(x,s,true))<=s.players[l.g2310HandController].hand.length)))return true;
-  if(kind==='attack'&&x.entered===s.turn&&effective(x,s).speedAttacker&&[0,1].some(q=>creatures(s,q).some(y=>effective(y,s).g163Dione)))return true;
-  if(['attack','block'].includes(kind)&&s.g4Combat?.[p]?.turn===s.turn&&(s.extLimits||[]).some(l=>l.kind==='g4Combat'&&l.player===p&&s.g4Combat[p].count>=(l.max??1)&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})))return true;
-  if((s.extLimits||[]).some(l=>l.kind==='numberLock'&&(l.creatureSource||!api.spellIgnored(s,{type:'spell',cost:2}))&&l.player===p&&x.g9LockScopes?.includes(l.scope)&&cost(card(x))===(l.cost==='∞'?Infinity:l.cost)))return true;
-  return (s.extLimits||[]).some(l=>l.kind===kind&&(l.player===p||l.g190Freeze)&&
+  if(kind==='attack'&&x.entered===s.turn&&effective(x,s).speedAttacker&&[0,1].some(q=>!api.ignoresOpponentAttack2701?.(s,p,x,q)&&creatures(s,q).some(y=>effective(y,s).g163Dione)))return true;
+  if(['attack','block'].includes(kind)&&s.g4Combat?.[p]?.turn===s.turn&&(s.extLimits||[]).some(l=>l.kind==='g4Combat'&&attackEffect2701(s,p,x,l,kind)&&l.player===p&&s.g4Combat[p].count>=(l.max??1)&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})))return true;
+  if((s.extLimits||[]).some(l=>l.kind==='numberLock'&&attackEffect2701(s,p,x,l,kind)&&(l.creatureSource||!api.spellIgnored(s,{type:'spell',cost:2}))&&l.player===p&&x.g9LockScopes?.includes(l.scope)&&cost(card(x))===(l.cost==='∞'?Infinity:l.cost)))return true;
+  return (s.extLimits||[]).some(l=>l.kind===kind&&attackEffect2701(s,p,x,l,kind)&&(l.player===p||l.g190Freeze)&&
    (l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource}))&&
    (l.g190Freeze&&l.ref?matchesRef(x,l.ref):!l.uid||layers(x).some(y=>y.uid===l.uid&&(y.incarnation||0)===(l.incarnation||0)))&&
    (!l.g2142Race||String(effective(x,s).race||'').includes(l.g2142Race))&&

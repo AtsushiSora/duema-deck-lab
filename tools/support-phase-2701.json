@@ -1,0 +1,149 @@
+{
+  "phase": 2701,
+  "baseline": "5fedd1408da6649069a95e86595351768b4822c0",
+  "checkedAt": "2026-12-06T03:21:50.478Z",
+  "baseCount": 11770,
+  "target": 11849,
+  "description": "仮面のマジン・クロスノーム：ギャラクシールドと相手由来だけの攻撃制限無視",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "cards": [
+    {
+      "id": "dmrp13-006",
+      "name": "仮面のマジン・クロスノーム",
+      "canonicalId": "dmrp13-006",
+      "printId": "dmrp13-006",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp13-006",
+      "faces": [
+        {
+          "name": "仮面のマジン・クロスノーム",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/水",
+          "civilizations": [
+            "光",
+            "水"
+          ],
+          "cost": 7,
+          "costText": "7",
+          "abilityText": "ギャラクシールド [lw05]（このカードを使うコストの代わりに、 [lw05]を支払ってもよい。そうしたら、このカードを表向きにし、新しいシールドとしてシールドゾーンに置く）\n自分のターンのはじめに、このクリーチャーが表向きで自分のシールドゾーンにあれば、コストを支払ったものとして召喚する。\nT・ブレイカー\n相手のカードの効果によって、このクリーチャーが攻撃できない時、その効果を無視する。\nこのクリーチャーが攻撃する時、カードを２枚まで引き、その後、相手のクリーチャーを２体まで選ぶ。次の自分のターンのはじめまで、それらは攻撃もブロックもできない。",
+          "race": "メタリカ/チーム銀河/スペシャルズ",
+          "powerText": "13000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g1412GalaxyShield": {
+          "cost": 5,
+          "civilizations": [
+            "光",
+            "水"
+          ]
+        },
+        "breaker": 3,
+        "g2701IgnoreOpponentAttack": true,
+        "g34Attack": [
+          {
+            "op": "DrawUpTo",
+            "n": 2
+          },
+          {
+            "op": "Select",
+            "owner": "opponent",
+            "origin": "battle",
+            "n": 2,
+            "optional": true,
+            "g173Targets": true,
+            "g190Freeze": "self",
+            "filter": {
+              "creature": true
+            },
+            "title": "攻撃とブロックを止めるクリーチャーを2体まで選ぶ"
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp13-006.jpg",
+      "imageSha256": "b857e9b243a4d485fddcbb0d6c53acd32f13c497d1a8ad5ec4234ecc46cc1353",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dmrp13-006-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "56496b25257a65185e1ad311921c2012146c3400befcf725960fd501d32f8fb2",
+        "allSearchIds": [
+          "dmrp13-006"
+        ],
+        "allExactPrints": [
+          "dmrp13-006"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-06T03:21:50.478Z",
+        "sha256": "a91b68843582de91de9c48de8b9b109d790ff69853356ac7e5a4412082d733f1",
+        "facesMatched": true,
+        "imageSha256": "b857e9b243a4d485fddcbb0d6c53acd32f13c497d1a8ad5ec4234ecc46cc1353"
+      }
+    }
+  ],
+  "printAliases": [],
+  "rulingVerification": [],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dmex18-051",
+      "dm24rp4-026",
+      "dmrp22-5A"
+    ],
+    "rulingScope": "Full text, original image, exact official print search and regulation; galaxy shield paid/start summon, T3, optional draw before up-to-two next-own-start freeze. Scope attack permission to the effective creature and opposing controller, preserving own prohibitions, summoning sickness, tapped status, blocking and costs. IDs and save schema unchanged.",
+    "officialRun": "official-2701",
+    "focusedRun": "focused-2701-final",
+    "relatedRun": "related-2701-combat-short",
+    "additionalRuns": [
+      "related-2701-fields"
+    ],
+    "checkRun": "check-2701",
+    "invariantsRun": "invariants-2701",
+    "resolvedAttempts": "Initial multi-target spec corrected to native atomic Select g173Targets; seal fixture now actually marks sealed creature; encrypted service asserts completed attack results. A fast raw/copied-trait filter prevents effective-card recursion for unrelated creatures. Final 175 focused cases pass.",
+    "imageReview": {
+      "id": "dmrp13-006",
+      "sha256": "b857e9b243a4d485fddcbb0d6c53acd32f13c497d1a8ad5ec4234ecc46cc1353",
+      "fullImageReviewed": true,
+      "exactSearchPrints": 1
+    },
+    "noLinkedQA": {
+      "card": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp13-006",
+      "checkedAt": "2026-12-06T03:21:50.478Z",
+      "officialCardFAQLinks": 0,
+      "search": "Official site card-name/rule-QA search found no card-specific FAQ. Reused GalaxyShield and attack restriction regressions are included; no unverified ruling inferred."
+    },
+    "interruptedAncillaryRuns": [
+      {
+        "run": "related-2701-locks",
+        "status": "中断・合否未確認",
+        "seconds": 142.412,
+        "reason": "Stopped only this turn pre-fast-path Node group. It also included unrelated seeded CPU games. Not counted as passing."
+      },
+      {
+        "run": "related-2701-locks-fast",
+        "status": "中断・合否未確認",
+        "seconds": 109.795,
+        "reason": "Stopped only this turn long CPU children in standard190/567/1643/1721. All affected attack/block cases then covered by positive-name split related-2701-combat-short; no full long group repeated again. General seeded-game coverage remains unconfirmed."
+      }
+    ],
+    "runtimeFastPath": "Only creatures whose copied/printed definition or grant can carry Crossnorm permission enter the guarded effective-card query; preserves ordinary legality performance."
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-06T03:21:50.478Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmrp13-006": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

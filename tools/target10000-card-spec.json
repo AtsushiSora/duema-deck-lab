@@ -208966,5 +208966,55 @@
       "breaker": 2,
       "g2700BattleMekraid": true
     }
+  },
+  "dmrp13-006": {
+    "phase": 2701,
+    "faces": [
+      {
+        "name": "仮面のマジン・クロスノーム",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/水",
+        "civilizations": [
+          "光",
+          "水"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "abilityText": "ギャラクシールド [lw05]（このカードを使うコストの代わりに、 [lw05]を支払ってもよい。そうしたら、このカードを表向きにし、新しいシールドとしてシールドゾーンに置く）\n自分のターンのはじめに、このクリーチャーが表向きで自分のシールドゾーンにあれば、コストを支払ったものとして召喚する。\nT・ブレイカー\n相手のカードの効果によって、このクリーチャーが攻撃できない時、その効果を無視する。\nこのクリーチャーが攻撃する時、カードを２枚まで引き、その後、相手のクリーチャーを２体まで選ぶ。次の自分のターンのはじめまで、それらは攻撃もブロックもできない。",
+        "race": "メタリカ/チーム銀河/スペシャルズ",
+        "powerText": "13000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1412GalaxyShield": {
+        "cost": 5,
+        "civilizations": [
+          "光",
+          "水"
+        ]
+      },
+      "breaker": 3,
+      "g2701IgnoreOpponentAttack": true,
+      "g34Attack": [
+        {
+          "op": "DrawUpTo",
+          "n": 2
+        },
+        {
+          "op": "Select",
+          "owner": "opponent",
+          "origin": "battle",
+          "n": 2,
+          "optional": true,
+          "g173Targets": true,
+          "g190Freeze": "self",
+          "filter": {
+            "creature": true
+          },
+          "title": "攻撃とブロックを止めるクリーチャーを2体まで選ぶ"
+        }
+      ]
+    }
   }
 }

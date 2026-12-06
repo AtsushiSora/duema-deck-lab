@@ -400233,21 +400233,67 @@
       "g2700BattleMekraid": true,
       "supportBatch": "phase-2700",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmrp13-006",
+      "name": "仮面のマジン・クロスノーム",
+      "civ": "光/水",
+      "civilizations": [
+        "光",
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 13000,
+      "race": "メタリカ/チーム銀河/スペシャルズ",
+      "text": "ギャラクシールド [lw05]（このカードを使うコストの代わりに、 [lw05]を支払ってもよい。そうしたら、このカードを表向きにし、新しいシールドとしてシールドゾーンに置く）\n自分のターンのはじめに、このクリーチャーが表向きで自分のシールドゾーンにあれば、コストを支払ったものとして召喚する。\nT・ブレイカー\n相手のカードの効果によって、このクリーチャーが攻撃できない時、その効果を無視する。\nこのクリーチャーが攻撃する時、カードを２枚まで引き、その後、相手のクリーチャーを２体まで選ぶ。次の自分のターンのはじめまで、それらは攻撃もブロックもできない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp13-006",
+      "limit": 4,
+      "g1412GalaxyShield": {
+        "cost": 5,
+        "civilizations": [
+          "光",
+          "水"
+        ]
+      },
+      "breaker": 3,
+      "g2701IgnoreOpponentAttack": true,
+      "g34Attack": [
+        {
+          "op": "DrawUpTo",
+          "n": 2
+        },
+        {
+          "op": "Select",
+          "owner": "opponent",
+          "origin": "battle",
+          "n": 2,
+          "optional": true,
+          "g173Targets": true,
+          "g190Freeze": "self",
+          "filter": {
+            "creature": true
+          },
+          "title": "攻撃とブロックを止めるクリーチャーを2体まで選ぶ"
+        }
+      ],
+      "supportBatch": "phase-2701",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2700,
-    "checkedAt": "2026-12-06T02:35:27.015Z",
-    "baseCount": 11769,
+    "phase": 2701,
+    "checkedAt": "2026-12-06T03:21:50.478Z",
+    "baseCount": 11770,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11770,
+    "totalCount": 11771,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/43348/"
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
-      "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+      "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
     ],
     "history": [
       {
@@ -443806,6 +443852,21 @@
           "https://dm.takaratomy.co.jp/rule/qa/38658/",
           "https://dm.takaratomy.co.jp/rule/qa/38651/",
           "https://dm.takaratomy.co.jp/rule/qa/38636/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2700,
+        "checkedAt": "2026-12-06T02:35:27.015Z",
+        "baseCount": 11769,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11770,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/43348/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
