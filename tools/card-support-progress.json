@@ -954827,7 +954827,7 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-06T16:41:51.204324+00:00",
+      "checkedAt": "2026-12-06T16:57:34.533978+00:00",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
@@ -955311,29 +955311,25 @@
       }
     },
     "lastTurnResult": {
-      "checkedAt": "2026-12-06T16:41:51.204324+00:00",
+      "checkedAt": "2026-12-06T16:57:34.533978+00:00",
       "phases": [],
-      "kind": "printed-phonetics-and-existing-ascii-star-name-maintenance",
+      "kind": "printed-terminal-phonetics-source-followup",
       "supportedNames": 11787,
       "remainingNames": 62,
       "addedNames": 0,
-      "correctedExistingNames": 1,
-      "totalCasesPassed": 119,
-      "checkPassed": true,
-      "capturedOfficialImages": 1950,
-      "visuallyReviewedNameRegions": 240,
-      "verifiedTerminalReadings": 238,
-      "unresolvedReviewedFaces": 2,
-      "downloadedButNotViewed": 1710,
-      "sourceArtifact": "tools/target10000-printed-phonetics-review-2717.json",
-      "artifact": "tools/target10000-name-corrections-2718.json",
+      "newVisuallyReviewedFaces": 360,
+      "newVerifiedTerminalReadings": 353,
+      "cumulativeVisuallyReviewedFaces": 600,
+      "cumulativeVerifiedTerminalReadings": 591,
+      "unresolvedReviewedFaces": 9,
+      "downloadedButNotViewed": 1350,
+      "artifact": "tools/target10000-printed-phonetics-followup-2719.json",
       "existingIdsAndFormatsPreserved": true,
       "publication": {
         "pushed": false,
         "pages": false,
         "netlifyUpdated": false
-      },
-      "latestVerifiedMaintenanceCommit": "f23c9c55e67d033a94bf125f9f1cba5bea04a62b"
+      }
     },
     "registeredLongVerificationPending": [
       {
@@ -955766,7 +955762,7 @@
       "next": "User explicitly deferred both narration cards. Do not implement, count, or re-ask for their judging flow."
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-06T16:41:51.204324+00:00",
+      "checkedAt": "2026-12-06T16:57:34.533978+00:00",
       "status": "registration-incomplete-source-and-user-decisions-pending",
       "workInProgress": false,
       "newNames": 0,
@@ -955801,14 +955797,18 @@
         "jeesan2717-primary-search",
         "candidate2717-ruling-source-audit"
       ],
-      "latestPrintedPhoneticsReview": "tools/target10000-printed-phonetics-review-2717.json",
+      "latestPrintedPhoneticsReview": "tools/target10000-printed-phonetics-followup-2719.json",
       "knownPrintedNameRepairRequired": {
         "id": "dmrp19-s04",
         "oldName": "BAKUOOON",
         "newName": "BAKUOOON <5000GT.Star>",
         "status": "verified-local-maintenance-no-new-type"
       },
-      "latestNameMaintenanceCommit": "f23c9c55e67d033a94bf125f9f1cba5bea04a62b"
+      "latestNameMaintenanceCommit": "f23c9c55e67d033a94bf125f9f1cba5bea04a62b",
+      "latestPrintedPhoneticsValidation": [
+        "reading2719-source-audit"
+      ],
+      "nextImageReviewIndex": 600
     },
     "previousArtistCreditRepair2714": {
       "artifact": "tools/target10000-artist-gap-repair-2714.json",
@@ -956653,71 +956653,46 @@
       }
     },
     "latestPrintedPhoneticsReview": {
-      "checkedAt": "2026-12-06T16:36:06.129823+00:00",
-      "artifact": "tools/target10000-printed-phonetics-review-2717.json",
+      "checkedAt": "2026-12-06T16:57:34.533978+00:00",
+      "artifact": "tools/target10000-printed-phonetics-followup-2719.json",
+      "previousArtifact": "tools/target10000-printed-phonetics-review-2717.json",
       "status": "partial-primary-terminal-reading-corpus",
       "capturedOfficialImages": 1950,
-      "visuallyReviewedFaces": 240,
-      "verifiedTerminalReadings": 238,
-      "endsInN": 35,
-      "doesNotEndInN": 203,
-      "unresolvedReviewedFaces": 2,
-      "downloadedButNotViewed": 1710,
+      "visuallyReviewedFaces": 600,
+      "verifiedTerminalReadings": 591,
+      "endsInN": 82,
+      "doesNotEndInN": 509,
+      "unresolvedReviewedFaces": 9,
+      "downloadedButNotViewed": 1350,
+      "newReview": {
+        "firstIndex": 240,
+        "lastIndex": 599,
+        "visuallyReviewedFaces": 360,
+        "verifiedTerminalReadings": 353,
+        "positiveEndsInN": 47,
+        "negativeEndsInN": 306,
+        "unresolvedReviewedFaces": 7
+      },
       "namesAdded": 0,
       "supportedNames": 11787,
       "remainingNames": 62,
       "results": [
         {
-          "name": "reading2717-first120-images",
+          "name": "reading2719-source-audit",
           "command": [
             "node",
-            "tmp/duema-target-10000/reading2717-fetch.mjs"
+            "tools/audit-printed-phonetics2719.mjs"
           ],
           "code": 0,
           "timedout": false,
-          "seconds": 2.923,
-          "log": "tmp/duema-target-10000/reading2717-first120-images.log",
-          "logSha256": "3814b68bf97c09785d0aa95e181be828ccb1527b5509113fab3ca378bc2c4f80"
-        },
-        {
-          "name": "reading2717-remaining1830-images",
-          "command": [
-            "node",
-            "tmp/duema-target-10000/reading2717-fetch.mjs"
-          ],
-          "code": 0,
-          "timedout": false,
-          "seconds": 57.371,
-          "log": "tmp/duema-target-10000/reading2717-remaining1830-images.log",
-          "logSha256": "2d4c69552d3ad6fe360109732282a24ae1fb9e35a035e4fbe05c1a6478614aae"
-        },
-        {
-          "name": "reading2717-all-title-sheets",
-          "command": [
-            "swift",
-            "tmp/duema-target-10000/reading2717-sheets.swift"
-          ],
-          "code": 0,
-          "timedout": false,
-          "seconds": 19.275,
-          "log": "tmp/duema-target-10000/reading2717-all-title-sheets.log",
-          "logSha256": "8c7464aab3a69e6dcf63dced5b12ea890f64b7aa5e41cb9d4d0dc1daf094ef4e"
-        },
-        {
-          "name": "reading2717-source-audit",
-          "command": [
-            "node",
-            "tools/audit-printed-phonetics2717.mjs"
-          ],
-          "code": 0,
-          "timedout": false,
-          "seconds": 7.341,
-          "log": "tmp/duema-target-10000/reading2717-source-audit.log",
-          "logSha256": "f2313bb8eb14eaf87fa26f59812cd1a473b77b19545a60325309c071ee2900d7"
+          "seconds": 7.51,
+          "log": "tmp/duema-target-10000/reading2719-source-audit.log",
+          "logSha256": "e63b7074b6fcefafc236f1e9031947ed2647998f490d3bd43a4c81400e712c66"
         }
       ],
+      "checkReused": "names2718-check",
       "unregistered": "dmex03-021",
-      "next": "Correct verified BAKUOOON <5000GT.Star> identity without changingID/count; then review1710 remaining saved images and reconcile current name/source/variant corpus. Do not redownload verified images or enable partial Shiritori.",
+      "next": "Continue saved title regions atindex600. Resolve9 visually reviewed phonetic gaps using stronger primary readings, reconcile current complete creature/name-change/alternate-print coverage and historical source exceptions, then implement and test the entire Shiritori ability. Keep narration2 explicitly deferred; do not count source facts or aliases as registrations.",
       "verifiedExistingNameRepair": {
         "artifact": "tools/target10000-name-corrections-2718.json",
         "id": "dmrp19-s04",
@@ -956851,6 +956826,131 @@
         "netlifyUpdated": false
       },
       "localCommit": "bfbffa4034076dff7cc8dccbbdf661df79d42228"
+    },
+    "previousPrintedPhoneticsReview2717": {
+      "checkedAt": "2026-12-06T16:36:06.129823+00:00",
+      "artifact": "tools/target10000-printed-phonetics-review-2717.json",
+      "status": "partial-primary-terminal-reading-corpus",
+      "capturedOfficialImages": 1950,
+      "visuallyReviewedFaces": 240,
+      "verifiedTerminalReadings": 238,
+      "endsInN": 35,
+      "doesNotEndInN": 203,
+      "unresolvedReviewedFaces": 2,
+      "downloadedButNotViewed": 1710,
+      "namesAdded": 0,
+      "supportedNames": 11787,
+      "remainingNames": 62,
+      "results": [
+        {
+          "name": "reading2717-first120-images",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/reading2717-fetch.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.923,
+          "log": "tmp/duema-target-10000/reading2717-first120-images.log",
+          "logSha256": "3814b68bf97c09785d0aa95e181be828ccb1527b5509113fab3ca378bc2c4f80"
+        },
+        {
+          "name": "reading2717-remaining1830-images",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/reading2717-fetch.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 57.371,
+          "log": "tmp/duema-target-10000/reading2717-remaining1830-images.log",
+          "logSha256": "2d4c69552d3ad6fe360109732282a24ae1fb9e35a035e4fbe05c1a6478614aae"
+        },
+        {
+          "name": "reading2717-all-title-sheets",
+          "command": [
+            "swift",
+            "tmp/duema-target-10000/reading2717-sheets.swift"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 19.275,
+          "log": "tmp/duema-target-10000/reading2717-all-title-sheets.log",
+          "logSha256": "8c7464aab3a69e6dcf63dced5b12ea890f64b7aa5e41cb9d4d0dc1daf094ef4e"
+        },
+        {
+          "name": "reading2717-source-audit",
+          "command": [
+            "node",
+            "tools/audit-printed-phonetics2717.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.341,
+          "log": "tmp/duema-target-10000/reading2717-source-audit.log",
+          "logSha256": "f2313bb8eb14eaf87fa26f59812cd1a473b77b19545a60325309c071ee2900d7"
+        }
+      ],
+      "unregistered": "dmex03-021",
+      "next": "Correct verified BAKUOOON <5000GT.Star> identity without changingID/count; then review1710 remaining saved images and reconcile current name/source/variant corpus. Do not redownload verified images or enable partial Shiritori.",
+      "verifiedExistingNameRepair": {
+        "artifact": "tools/target10000-name-corrections-2718.json",
+        "id": "dmrp19-s04",
+        "oldName": "BAKUOOON",
+        "newName": "BAKUOOON <5000GT.Star>",
+        "status": "verified-maintenance-no-new-type",
+        "localCommit": "f23c9c55e67d033a94bf125f9f1cba5bea04a62b"
+      }
+    },
+    "latestPrintedPhoneticsFollowup": {
+      "checkedAt": "2026-12-06T16:57:34.533978+00:00",
+      "artifact": "tools/target10000-printed-phonetics-followup-2719.json",
+      "previousArtifact": "tools/target10000-printed-phonetics-review-2717.json",
+      "status": "partial-primary-terminal-reading-corpus",
+      "capturedOfficialImages": 1950,
+      "visuallyReviewedFaces": 600,
+      "verifiedTerminalReadings": 591,
+      "endsInN": 82,
+      "doesNotEndInN": 509,
+      "unresolvedReviewedFaces": 9,
+      "downloadedButNotViewed": 1350,
+      "newReview": {
+        "firstIndex": 240,
+        "lastIndex": 599,
+        "visuallyReviewedFaces": 360,
+        "verifiedTerminalReadings": 353,
+        "positiveEndsInN": 47,
+        "negativeEndsInN": 306,
+        "unresolvedReviewedFaces": 7
+      },
+      "namesAdded": 0,
+      "supportedNames": 11787,
+      "remainingNames": 62,
+      "results": [
+        {
+          "name": "reading2719-source-audit",
+          "command": [
+            "node",
+            "tools/audit-printed-phonetics2719.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.51,
+          "log": "tmp/duema-target-10000/reading2719-source-audit.log",
+          "logSha256": "e63b7074b6fcefafc236f1e9031947ed2647998f490d3bd43a4c81400e712c66"
+        }
+      ],
+      "checkReused": "names2718-check",
+      "unregistered": "dmex03-021",
+      "next": "Continue saved title regions atindex600. Resolve9 visually reviewed phonetic gaps using stronger primary readings, reconcile current complete creature/name-change/alternate-print coverage and historical source exceptions, then implement and test the entire Shiritori ability. Keep narration2 explicitly deferred; do not count source facts or aliases as registrations.",
+      "verifiedExistingNameRepair": {
+        "artifact": "tools/target10000-name-corrections-2718.json",
+        "id": "dmrp19-s04",
+        "oldName": "BAKUOOON",
+        "newName": "BAKUOOON <5000GT.Star>",
+        "status": "verified-maintenance-no-new-type",
+        "localCommit": "f23c9c55e67d033a94bf125f9f1cba5bea04a62b"
+      }
     }
   },
   "registeredCardVerification": {
@@ -1008866,6 +1008966,15 @@
       "sourceResearchNotRegistration": true,
       "penStillHeld": true,
       "localCommit": "bc792468a170915ed49598fd5ab8085cf0d9fd08"
+    },
+    "latestPrintedPhoneticsSourceResearch": {
+      "artifact": "tools/target10000-printed-phonetics-followup-2719.json",
+      "status": "partial-not-runtime-enabled",
+      "visuallyReviewedFaces": 600,
+      "verifiedTerminalReadings": 591,
+      "unresolvedReviewedFaces": 9,
+      "namesAdded": 0,
+      "unregisteredCard": "dmex03-021"
     }
   },
   "registrationStop": {
