@@ -1,0 +1,79 @@
+{
+  "checkedAt": "2026-12-06T09:26:19.223Z",
+  "kind": "official-name-reading-source-probe",
+  "status": "research-only-not-registered",
+  "candidateCards": [
+    "dm22rp2-007",
+    "dmex03-021"
+  ],
+  "evidence": [
+    {
+      "file": "tmp/duema-target-10000/research/search2712.js",
+      "sha256": "4bb3b243a5ffb0887e4a2372eef977cd4c94634e6bba80468b197cc909e21180"
+    },
+    {
+      "file": "tmp/duema-target-10000/research/common.js2712",
+      "sha256": "967fcae2a527ddcddd0ec19009463189a91d5389cdce0fd210d77ccbcf8192ef"
+    },
+    {
+      "file": "tmp/duema-target-10000/research/format05.js2712",
+      "sha256": "7090bf09a8b5116f1e7a3daaedc81f628f7077b8779fb6afc4bf98dbaf01d992"
+    },
+    {
+      "file": "tmp/duema-target-10000/research/fuse-トロン2712.json",
+      "sha256": "9632b00fb3577200466f04567b560b6be16eac7892a624703adc573d46d1a255"
+    },
+    {
+      "file": "tmp/duema-target-10000/research/fuse-しりとり2712.json",
+      "sha256": "0917336530dc32b4936372e0c15c48b8c9468c328dae73c164e1b96db65ee5b9"
+    }
+  ],
+  "sourceFindings": [
+    {
+      "source": "https://dm.takaratomy.co.jp/common/js/common.js",
+      "finding": "Public autocomplete uses /fuse_search/ and a minimum2-character query. Returned candidate labels are plain written card titles, not full per-face ruby metadata."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/common/js/search.js",
+      "finding": "The official search distinguishes card_name from card_ruby, but this frontend does not embed or expose the full ruby corpus."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/fuse_search/?term=%E3%83%88%E3%83%AD%E3%83%B3",
+      "result": [
+        "トロン",
+        "ストロング・ゲドー 卍",
+        "ストロング・ゴライアス/ 氷結ハンマー",
+        "ポジトロン・サイン",
+        "ザ・ストロング・モモパワー",
+        "ザ・ストロング・スパイラル",
+        "ザ・ストロング・ボンバー",
+        "ザ・ストロング・ヴォイド",
+        "ザ・ストロング・テレポ",
+        "ザ・ストロング・サンダー",
+        "ザ・ストロング・トラップ",
+        "ザ・ストロング・クラッシュ",
+        "ザ・ストロング・ブレス",
+        "ザ・ストロング・ガード",
+        "骨折人形トロンボ / デビル・ハンド",
+        "骨折人形トロンボ",
+        "ホルン＝ストロン",
+        "不朽音奏 トロンベルト",
+        "四極 キジトロン",
+        "起源神ニュートロン",
+        "起源神エレクトロン",
+        "悪魔龍王 デストロンリー",
+        "霊騎サイヤス・トロン",
+        "源神のH エレクトロン",
+        "D2-W革命のボルトロン",
+        "D2-V禁断のボルトロン",
+        "“B-暴” 砲台 ストロンガ/絶対無敵シールド",
+        "D2V2 禁断のギガトロン",
+        "D２V３ 終断のレッドトロン / フォビドゥン・ハンド",
+        "D２V３ 終断のデッドトロン / デッドリー・ビッグバン"
+      ],
+      "finding": "A suggestion list is neither an exhaustive name-containment ruling nor a full pronunciation source. In particular it does not return the official QA42474 DonJungle-S7 ruby example. Do not treat absence as a negative ruling."
+    }
+  ],
+  "reasonHeld": "Neither Monjiro nor Shiritori can be implemented completely from these written-name suggestions; retain previous full-ruby/phonetic evidence hold. No arbitrary guessed reading or runtime rule enabled.",
+  "namesAdded": 0
+}
