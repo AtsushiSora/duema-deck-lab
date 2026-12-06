@@ -1,0 +1,146 @@
+{
+  "kind": "existing-card-basic-information-correction",
+  "status": "verified-local",
+  "checkedAt": "2026-12-06T22:00:55.450Z",
+  "baseline": "55df191605ccaef1ab4ee114a0933249301b01ec",
+  "id": "dm26rp4-010",
+  "name": "邪翔 ブラスター=ブルッチ",
+  "previous": {
+    "civ": "火",
+    "civilizations": [
+      "火"
+    ]
+  },
+  "corrected": {
+    "civ": "闇/火",
+    "civilizations": [
+      "闇",
+      "火"
+    ]
+  },
+  "source": "https://corocoro-news.jp/news/403345/",
+  "image": "https://corocoro-news.jp/wp-content/uploads/2026/12/e3467a7f524f9475574271eedc582442.png",
+  "originalImageFile": "tmp/duema-target-10000/corocoro2725/403345.png",
+  "originalImageSha256": "c7062a8640501aadec33fc1a3f2756c4a45de9583fbab4e5de1969bcfe59ee7e",
+  "independentVideo": "https://www.youtube.com/watch?v=gPH8uChWsgg",
+  "timestampSeconds": 399.471678,
+  "evidenceFile": "tools/official-video-evidence/blaster-civilization2722.jpg",
+  "evidenceSha256": "a7a01853f0b4ee093f2727d45d545ed3179ac0db49ff6b549ab86fe014c868c7",
+  "countBefore": 11804,
+  "countAfter": 11804,
+  "addedNames": 0,
+  "saveFormatChanged": false,
+  "idChanged": false,
+  "previousPublisher8Rechecked": {
+    "dm26rp4-036": [
+      "闇"
+    ],
+    "dm26rp4-027": [
+      "闇",
+      "自然"
+    ],
+    "dm26rp4-058": [
+      "水"
+    ],
+    "dm26rp4-002": [
+      "光"
+    ],
+    "dm26rp4-047": [
+      "水",
+      "闇"
+    ],
+    "dm26rp4-021": [
+      "光",
+      "闇"
+    ],
+    "dm26rp4-023": [
+      "水",
+      "闇"
+    ],
+    "dm26rp4-010": [
+      "闇",
+      "火"
+    ]
+  },
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "verifiedAt": "2026-12-06T22:03:05.351Z",
+  "results": {
+    "focused-blaster2722": {
+      "name": "focused-blaster2722",
+      "command": [
+        "node",
+        "--test",
+        "tests/blaster-civilization2722.test.mjs",
+        "tests/standard2719-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 8.909,
+      "log": "tmp/duema-target-10000/focused-blaster2722.log",
+      "logSha256": "72bf0c3087940f759aae49d16469a30368395fc22b66f126498cb53922fdd24d"
+    },
+    "focused-blaster2722-fixed": {
+      "name": "focused-blaster2722-fixed",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Blaster a Dark field",
+        "tests/standard2719-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.735,
+      "log": "tmp/duema-target-10000/focused-blaster2722-fixed.log",
+      "logSha256": "547032bdc4392f524ffba5f63407f720be44639812442a98f81a65ee07dd18ca"
+    },
+    "check-blaster2722": {
+      "name": "check-blaster2722",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.159,
+      "log": "tmp/duema-target-10000/check-blaster2722.log",
+      "logSha256": "fa7a8d9c136585718deebf720c2b4463d2a2a605767e8ce961de251a1293db49"
+    },
+    "audit-blaster2722": {
+      "name": "audit-blaster2722",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.259,
+      "log": "tmp/duema-target-10000/audit-blaster2722.log",
+      "logSha256": "f7540d6c851f954f9ffca442cf4f83f11e0d10e161c6640ada633b51d7a3f70f"
+    },
+    "invariants-blaster2722": {
+      "name": "invariants-blaster2722",
+      "command": [
+        "node",
+        "tools/audit-blaster-civilization2722.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.903,
+      "log": "tmp/duema-target-10000/invariants-blaster2722.log",
+      "logSha256": "de654dd26def580513b76db9833df2fd824d2e49775443bc327d018e7e9f7f47"
+    }
+  },
+  "coverage": {
+    "distinctCases": 74,
+    "passed": 74,
+    "failed": 0,
+    "aggregation": "Latest observed outcome per named case; initial74 had2 stale fixture count failures, corrected2-only run passed both. Initial run is not labelled overall passing."
+  },
+  "resolvedAttempts": "The Dark-field/multicolor fixture had to include the now-Dark source in its total. Removed one extra Dark creature so the same intended2/3 boundary remains tested.",
+  "fullSuiteStatus": "中断・合否未確認"
+}
