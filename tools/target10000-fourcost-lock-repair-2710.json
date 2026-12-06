@@ -1,0 +1,100 @@
+{
+  "kind": "registered-card-four-zone-cost-lock-repair",
+  "checkedAt": "2026-12-06T08:43:09.348815+00:00",
+  "status": "verified-local",
+  "registeredId": "dmrp22-5A",
+  "namesAdded": 0,
+  "baseline": "03b1b1c4fabfa565ab71f8ec8999a85edcc43075",
+  "primaryEvidence": {
+    "source": "https://dm.takaratomy.co.jp/rule/qa/41427/",
+    "file": "tmp/duema-target-10000/research/qa-41427-fourcost-lock.html",
+    "sha256": "17ee0547bd238d2e564efe3822dd030cd3dea9024c48552fc159fcb2c28500ed",
+    "scope": "Official Diamond Star ruling says a cost-reduction prohibition disables the whole optional reduction ability, including card selection. Applied as a general prohibition rule to Terra Suzak; not represented as a Tiger or Ukon-specific FAQ."
+  },
+  "defect": "four-zone cost selection was offered under noCostReduction, moving selected cards even though the reducing ability is disabled",
+  "storage": "No card IDs, deck rows or serialized save fields changed",
+  "tests": [
+    "tests/standard2707-effects.test.mjs"
+  ],
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "results": {
+    "fourcost-lock-repair-2710-final": {
+      "name": "fourcost-lock-repair-2710-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2707-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 20.626,
+      "log": "tmp/duema-target-10000/fourcost-lock-repair-2710-final.log",
+      "passed": 81,
+      "sha256": "4bc3625c936d297d9bf97cdf3affa2b93c24327321e77e3f3d469dafe183f7d1"
+    },
+    "fourcost-lock-related-2710": {
+      "name": "fourcost-lock-related-2710",
+      "command": [
+        "node",
+        "--test",
+        "tests/mana-payment.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.954,
+      "log": "tmp/duema-target-10000/fourcost-lock-related-2710.log",
+      "passed": 15,
+      "sha256": "3436f24ffa4a2b12ca64cd2f2651132ac066fe2ff843c624348789b6c2711753"
+    },
+    "fourcost-lock-check-2710": {
+      "name": "fourcost-lock-check-2710",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 22.777,
+      "log": "tmp/duema-target-10000/fourcost-lock-check-2710.log",
+      "passed": 0,
+      "sha256": "4b6ba68dfa78a33509ea2ba0552bc0d4805cab360ccd2b2a11571f2957689384"
+    },
+    "fourcost-lock-audit-2710": {
+      "name": "fourcost-lock-audit-2710",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.037,
+      "log": "tmp/duema-target-10000/fourcost-lock-audit-2710.log",
+      "passed": 0,
+      "sha256": "2f802df4f0e2cb7f1c9019532e8b87f906a79e2975df8bccf236755d760cad5c"
+    },
+    "fourcost-lock-invariants-2710": {
+      "name": "fourcost-lock-invariants-2710",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/invariants.mjs",
+        "2710"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.592,
+      "log": "tmp/duema-target-10000/fourcost-lock-invariants-2710.log",
+      "passed": 0,
+      "sha256": "c4853a59ecc20e0b06aabcd41185e5a67f80daefb7c4cc48541c27908eda208f"
+    }
+  },
+  "totalTestsPassed": 96,
+  "supportedNames": 11780,
+  "engineVersion": "0.605.21",
+  "resolvedAttempts": "The first run passed77 and failed4 new fixtures: sealed source lacked a physical seal; encrypted AI picked a different legal evolution base. Corrected the fixtures; all81 focused cases pass on final runtime."
+}

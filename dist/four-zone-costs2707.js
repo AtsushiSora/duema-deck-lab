@@ -4,7 +4,7 @@ export function createFourZoneCosts2707(api,h){
  const zones=['hand','shields','creature','seed'];
  const ref=(x,slot)=>({uid:x.uid,slot,origin:['creature','seed'].includes(slot)?'battle':slot,serial:x.zoneSerial||0,incarnation:x.incarnation||0});
  function source(s,p,c){return s.players[p][c.summonOrigin||'hand']?.find(x=>x.uid===c.executionUid);}
- function enabled(s,p,c){const x=source(s,p,c);return c.g2707FourCost&&c.type==='creature'&&!c.crossing&&(!x||!api.handAbilityIgnored(s,x));}
+ function enabled(s,p,c){const x=source(s,p,c);return c.g2707FourCost&&c.type==='creature'&&!c.crossing&&(!x||!api.handAbilityIgnored(s,x))&&!api.creatures(s,1-p).some(y=>effective(y,s).noCostReduction);}
  function rows(s,p,c,slot){const z=['creature','seed'].includes(slot)?'battle':slot;if(!api.canMoveZone(s,p,z))return[];
   const actor=c.executionUid??s.players[p][c.summonOrigin||'hand']?.find(x=>x.cardId===c.id)?.uid;
   return s.players[p][z].filter(x=>x.uid!==actor&&!x.sealed&&(slot==='shields'?api.shieldCards(x).some(y=>!y.g37ShieldHeld&&!card(y).gCastle):!x.faceDown)&&
@@ -14,7 +14,7 @@ export function createFourZoneCosts2707(api,h){
  function valid(s,t){const x=source(s,t.p,t.c);return x&&(x.zoneSerial||0)===t.serial&&t.selected.every(r=>rows(s,t.p,t.c,r.slot).some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial&&(r.origin!=='battle'||(x.incarnation||0)===r.incarnation)));}
  function quote(t){const old=t.args[4];return {...t.c,...(typeof old==='object'?old:old!==null?{cost:old}:{}),g2707Handled:true,g2707Refs:t.selected,g39Reduction:(old?.g39Reduction||0)+t.selected.length};}
  function begin(s,p,c,args){if(!enabled(s,p,c)||args[1]||args[4]?.fixedPayment||args[4]?.g2707Handled)return false;const x=source(s,p,c);if(!x)return false;put(s,task('g34_FourCost2707',p,c.id,{c,args,serial:x.zoneSerial||0,selected:[]}));return true;}
- function validRefs(s,p,c,refs){return refs.every(r=>rows(s,p,c,r.slot).some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial&&(r.origin!=='battle'||(x.incarnation||0)===r.incarnation)));}
+ function validRefs(s,p,c,refs){return (!refs.length||enabled(s,p,c))&&refs.every(r=>rows(s,p,c,r.slot).some(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial&&(r.origin!=='battle'||(x.incarnation||0)===r.incarnation)));}
  function pay(s,p,x,c,execution){const refs=execution.alternativeCost?.g2707Refs;if(execution.free||!refs?.length)return false;
   (s.players[p].g34Holding??=[]).push(x);put(s,task('g34_FourFinish2707',p,c.id,{uid:x.uid,c,execution}));
   api.move(s,refs.filter(r=>r.origin==='battle').map(r=>({player:p,uid:r.uid,to:'grave',toOwnerGrave:true,destroy:true,controller:p})),{kind:'g2707MixedCost',g2707Costs:{p,source:c.id,refs}});return true;
