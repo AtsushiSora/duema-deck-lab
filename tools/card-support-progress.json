@@ -953930,6 +953930,13 @@
           "id": "dmx22b-103",
           "name": "ハムカツのイラスト百烈ペン",
           "reason": "Official QA33292 requires creature-face artist, not spell-face or joined card-wide authors.15,246/15,252 selectable physical-print detail pages fetched and source-audited;153 image credits visually attributed.370 blank-image credits,312 combined-author print assignments and6 missing detail prints remain. Not implemented or counted. See tools/target10000-physical-artists-research-2709.json."
+        },
+        {
+          "id": "dmx22b-021",
+          "name": "パーロック ー交差の石版ー",
+          "reason": "Official15 clue images and exact6x6 grid now independently yield two fully crossing-consistent solutions. Prior puzzle-content hold resolved. Authoritative in-game timing, persistence, copies and departure/re-entry semantics remain unverified; no always-on dual immunity or partial registration.",
+          "artifact": "tools/target10000-puzzle-primary-research-2716.json",
+          "status": "held-unregistered"
         }
       ],
       "reprintsAndPartialNotCounted": true,
@@ -954617,7 +954624,7 @@
       "next": "User explicitly deferred both narration cards. Do not implement, count, or re-ask for their judging flow."
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-06T14:26:05.259465+00:00",
+      "checkedAt": "2026-12-06T14:37:09.551535+00:00",
       "status": "awaiting-compatibility-and-external-scope-decisions",
       "workInProgress": false,
       "newNames": 0,
@@ -954630,10 +954637,10 @@
       "scopeQuestion": "awaiting-user-answer",
       "narration": "音読カード2枚はユーザー明示指示で保留",
       "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json",
-      "latestIndependentSourceProgress": "tools/target10000-artist-face-attribution-2716.json",
+      "latestIndependentSourceProgress": "tools/target10000-puzzle-primary-research-2716.json",
       "latestIndependentSourceValidation": [
-        "artist2716-face-source-audit",
-        "artist2716-face-name-audit"
+        "puzzle2716-complete-source-audit",
+        "puzzle2716-name-audit"
       ]
     },
     "previousArtistCreditRepair2714": {
@@ -954974,6 +954981,56 @@
       ],
       "applicationCheck": "Unchanged dist/server verified against baseline. Reuse passing check-2715 (27.437s); no full npm test or unchanged long regression repeated.",
       "next": "Continue primary attribution for207 shared-face assignments,16 linked fragments,39 low-resolution credits and29 complete faces without printed credits. Do not infer spell artists by subtraction or treat missing credits as a negative match. Narration2 remains explicitly deferred; external-condition scope and mutual-loss save compatibility decisions remain pending.",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "localCommit": "1c9f02b081a52fa7687f0bd55b48dba0304d7a59"
+    },
+    "latestPuzzlePrimaryResearch": {
+      "checkedAt": "2026-12-06T14:37:09.551535+00:00",
+      "artifact": "tools/target10000-puzzle-primary-research-2716.json",
+      "auditor": "tools/audit-puzzle-primary2716.mjs",
+      "status": "puzzle-content-verified-gameplay-timing-unresolved",
+      "officialClueImagesReviewed": 15,
+      "completeCrosswordSolutionsChecked": 2,
+      "primaryRulingProbes": 12,
+      "allOpenCellsAndIntersectionsChecked": true,
+      "priorIncompletePuzzleSourceHoldResolved": true,
+      "runtimeEnabled": false,
+      "namesAdded": 0,
+      "supportedNames": 11786,
+      "remainingTo11849": 63,
+      "results": [
+        {
+          "name": "puzzle2716-complete-source-audit",
+          "command": [
+            "node",
+            "tools/audit-puzzle-primary2716.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.089,
+          "log": "tmp/duema-target-10000/puzzle2716-complete-source-audit.log",
+          "logSha256": "16ecc8f77bcab658477433dfea061d54ad989d8087a395f22e7ceed17d29cbf2"
+        },
+        {
+          "name": "puzzle2716-name-audit",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.158,
+          "log": "tmp/duema-target-10000/puzzle2716-name-audit.log",
+          "logSha256": "986bda3c3d560abbbedbb82d08eb57a29aea404ed8ee88acd657ba74b94ed28e"
+        }
+      ],
+      "applicationCodeChanged": false,
+      "applicationCheck": "Reuse passing check-2715 at unchanged runtime, server and persistence code; no unchanged long regressions or full npm test replayed.",
+      "next": "Do not repeat the completed clue/solution research. Before registering Parlock, establish authoritative solution timing/persistence/copy/departure semantics and implement/test actual native/manual/account behavior. Pending external-condition scope and mutual-loss compatibility decisions remain pending. Narration2 remains deferred.",
       "publication": {
         "pushed": false,
         "pages": false,
