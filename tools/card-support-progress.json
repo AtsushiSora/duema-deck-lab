@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-06",
   "catalogueNames": 11850,
-  "supportedNames": 11771,
-  "pendingNames": 79,
-  "phase": 2701,
+  "supportedNames": 11772,
+  "pendingNames": 78,
+  "phase": 2702,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -48,13 +48,8 @@
     },
     {
       "ability": "超魂",
-      "pendingNames": 1,
-      "examples": [
-        {
-          "id": "dm25rp4-025",
-          "name": "デル・フィンの虹勲章"
-        }
-      ]
+      "pendingNames": 0,
+      "examples": []
     },
     {
       "ability": "覚醒",
@@ -79,7 +74,6 @@
     "スター進化クリーチャー": 2,
     "NEOクリーチャー": 2,
     "ドラグハート・フォートレス": 1,
-    "タマシード": 1,
     "禁断クリーチャー": 1,
     "GRクリーチャー": 2,
     "幸せのフィールド": 1,
@@ -88,7 +82,7 @@
     "進化クリーチャー(進化V)": 1
   },
   "reasons": {
-    "未対応の能力文": 65,
+    "未対応の能力文": 64,
     "複数面・特殊カードタイプまたは情報不足": 12,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
@@ -908533,11 +908527,604 @@
       },
       "verifiedCodeCommit": "4cc516723027991d27ce6166ee6b5b39d2c69b85",
       "localCommit": "4cc516723027991d27ce6166ee6b5b39d2c69b85"
+    },
+    {
+      "phase": 2702,
+      "checkedAt": "2026-12-06T03:49:49.201Z",
+      "baseline": "dc70216d731d5e57eb42fbf93ad7d697900d5f9f",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11771,
+      "currentNames": 11772,
+      "remainingNames": 77,
+      "added": [
+        {
+          "id": "dm25rp4-025",
+          "name": "デル・フィンの虹勲章"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2702,
+        "baseline": "dc70216d731d5e57eb42fbf93ad7d697900d5f9f",
+        "originalDefinitionsUnchanged": 11771,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11772,
+        "uniqueIds": 11772,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11861,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11771,
+        "existingImageReferenceRowsUnchanged": 16003,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2702": {
+          "name": "official-2702",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2702.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.383,
+          "log": "tmp/duema-target-10000/official-2702.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2702-source-reentry": {
+          "name": "focused-2702-source-reentry",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2702-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 8.283,
+          "log": "tmp/duema-target-10000/focused-2702-source-reentry.log",
+          "passed": 73,
+          "logSha256": "bd850ee9f0bd69b175017ef41c93861e00de6f44e8f2750cf23066b820ab2b7f"
+        },
+        "related-2702-execution": {
+          "name": "related-2702-execution",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2437-effects.test.mjs",
+            "tests/standard2697-effects.test.mjs",
+            "tests/standard2700-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 16.232,
+          "log": "tmp/duema-target-10000/related-2702-execution.log",
+          "passed": 155,
+          "logSha256": "dd00822ed0da94061926ead4cfbeaddf6b779187603fdbef8f27fd365ec69395"
+        },
+        "check-2702": {
+          "name": "check-2702",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 22.338,
+          "log": "tmp/duema-target-10000/check-2702.log",
+          "passed": 0,
+          "logSha256": "428d89b4661b91309b6a742fb9403f06d3ebf97db9bd7605142f5dca8f17e05e"
+        },
+        "audit-2702": {
+          "name": "audit-2702",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.191,
+          "log": "tmp/duema-target-10000/audit-2702.log",
+          "passed": 0,
+          "logSha256": "4dc99310d778514950abed7c899a4b2856834c80093f22bd83944bef454d5e73"
+        },
+        "invariants-2702": {
+          "name": "invariants-2702",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2702"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.81,
+          "log": "tmp/duema-target-10000/invariants-2702.log",
+          "passed": 0,
+          "logSha256": "e73e4638d5eb2df8dab9e8d1b394f1686ce5d1751e4be5bb4a29ab7c443ece41"
+        },
+        "related-2702-joint-short": {
+          "name": "related-2702-joint-short",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=choose|choice|keep|remaining|simultaneous|owner|turn player|sacrifice|equality|protection|mana sending|evolved selected",
+            "tests/standard459-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 13.304,
+          "log": "tmp/duema-target-10000/related-2702-joint-short.log",
+          "passed": 40,
+          "logSha256": "0037616c7848feddb444e14846950cede6c617efddd588cac2fbdccf8dc594e6"
+        },
+        "qa-2702": {
+          "name": "qa-2702",
+          "command": [
+            "node",
+            "--input-type=module",
+            "-e",
+            "import fs from \"node:fs\";import{createHash}from\"node:crypto\";import{textContent}from\"./tools/detail-parser.mjs\";const source=\"https://dm.takaratomy.co.jp/rule/qa/46528/\",r=await fetch(source);if(!r.ok)throw Error(r.status);const h=await r.text();fs.writeFileSync(\"tmp/duema-target-10000/research/qa-46528.html\",h);const text=textContent(h),a=text.lastIndexOf(\"よくある質問 Q\"),body=text.slice(a,a+2000).split(\"一覧へ戻る\")[0];if(!body.includes(\"別の能力\"))throw Error(\"QA mismatch\");const m=JSON.parse(fs.readFileSync(\"tools/support-phase-2702.json\"));m.rules.push(source);m.rulingVerification.push({source,sha256:createHash(\"sha256\").update(h).digest(\"hex\"),checkedAt:new Date().toISOString(),reproduced:true,tests:\"tests/standard2702-effects.test.mjs:QA46528\",ruling:body});fs.writeFileSync(\"tools/support-phase-2702.json\",JSON.stringify(m,null,2)+\"\\n\");console.log(body);"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.923,
+          "log": "tmp/duema-target-10000/qa-2702.log",
+          "passed": 0,
+          "logSha256": "721fd304d008b156795f87afc876d0b707687d5f6aaca519fed1aaa1561bb59c"
+        }
+      },
+      "totalTestsPassed": 268,
+      "manifest": "tools/support-phase-2702.json",
+      "supported": 11772,
+      "pending": 78,
+      "engineVersion": "0.605.11",
+      "held": [],
+      "nextCandidates": [
+        "dmex18-051",
+        "dm24rp4-026",
+        "dmrp22-5A"
+      ],
+      "verificationScope": "Two official full images and all exact print information; Shinkalize, native simultaneous per-player keep-one creature movement to owner mana; inherited unblockable and optional opponent non-creature execution replacement while tapped. Reuse common pre-execution APNAP choices for paid/unpaid, all non-creature kinds, alternative and virtual spell routes. Track each granted ability separately by host and physical soul source; no use consumed on decline, no use/cast/entry on replacement. IDs/save schema preserved.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2702-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2702-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.755,
+          "log": "tmp/duema-target-10000/focused-2702-initial.log",
+          "reason": "Aura fixture now uses actual supported GR host. Native further-evolution fixture uses actual Dragon base. Artificial incarnation arithmetic replaced with native evolution QA46528 and actual Meteor-to-hand then HandUnder attachment; every final focused case passes. No long group started in this phase."
+        },
+        {
+          "name": "focused-2702-aura-fixed",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2702-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.628,
+          "log": "tmp/duema-target-10000/focused-2702-aura-fixed.log",
+          "reason": "Aura fixture now uses actual supported GR host. Native further-evolution fixture uses actual Dragon base. Artificial incarnation arithmetic replaced with native evolution QA46528 and actual Meteor-to-hand then HandUnder attachment; every final focused case passes. No long group started in this phase."
+        },
+        {
+          "name": "focused-2702-expanded",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2702-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.952,
+          "log": "tmp/duema-target-10000/focused-2702-expanded.log",
+          "reason": "Aura fixture now uses actual supported GR host. Native further-evolution fixture uses actual Dragon base. Artificial incarnation arithmetic replaced with native evolution QA46528 and actual Meteor-to-hand then HandUnder attachment; every final focused case passes. No long group started in this phase."
+        },
+        {
+          "name": "focused-2702-regrant",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2702-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 7.12,
+          "log": "tmp/duema-target-10000/focused-2702-regrant.log",
+          "reason": "Aura fixture now uses actual supported GR host. Native further-evolution fixture uses actual Dragon base. Artificial incarnation arithmetic replaced with native evolution QA46528 and actual Meteor-to-hand then HandUnder attachment; every final focused case passes. No long group started in this phase."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 268,
+      "successfulEffectTestExecutions": 268,
+      "testCountInterpretation": "73 distinct focused and195 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2702,
+        "inputs": [
+          {
+            "name": "focused-2702-source-reentry",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2702-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 8.283,
+            "log": "tmp/duema-target-10000/focused-2702-source-reentry.log",
+            "passedCases": [
+              "phase2702 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2702 paid noncreature kind replaced before use registration 0,dm06-085",
+              "phase2702 paid noncreature kind replaced before use registration 0,dm22ex1-086",
+              "phase2702 paid noncreature kind replaced before use registration 0,dm15-008",
+              "phase2702 paid noncreature kind replaced before use registration 0,dmrp08-005",
+              "phase2702 paid noncreature kind replaced before use registration 0,dmex08-020",
+              "phase2702 paid noncreature kind replaced before use registration 0,dm25ex4-SPR01",
+              "phase2702 paid noncreature kind replaced before use registration 0,dmrp09-087",
+              "phase2702 unpaid common execution from 0,hand",
+              "phase2702 unpaid common execution from 0,mana",
+              "phase2702 unpaid common execution from 0,grave",
+              "phase2702 unpaid common execution from 0,deck",
+              "phase2702 unavailable or nonopposing grant does not replace 0,untapped",
+              "phase2702 unavailable or nonopposing grant does not replace 0,ignored",
+              "phase2702 unavailable or nonopposing grant does not replace 0,sealed",
+              "phase2702 unavailable or nonopposing grant does not replace 0,faceDown",
+              "phase2702 unavailable or nonopposing grant does not replace 0,standalone",
+              "phase2702 unavailable or nonopposing grant does not replace 0,own",
+              "phase2702 unavailable or nonopposing grant does not replace 0,noSoul",
+              "phase2702 creature face unaffected and not-put execution also unaffected 0",
+              "phase2702 decline retains ability, using consumes only one actual attempt and resets next turn 0",
+              "phase2702 two inherited copies each replace once, retain both physical source cards 0",
+              "phase2702 unused second host copy stays available and source removal removes only its grant 0",
+              "phase2702 own Mercury gets first choice, replacement cannot chain and DelFin not consumed 0",
+              "phase2702 own Mercury decline then opposing DelFin selection uses only latter 0",
+              "phase2702 replacing face-up shield execution moves physical shield not virtual token 0",
+              "phase2702 Smash Burst twin spell execution replacement moves physical creature to owner mana 0",
+              "phase2702 encrypted account CAS replacement preserves physical IDs and does not announce a cast 0",
+              "phase2702 paid seed CIP leaves one creature per player and gives no counter by itself 0",
+              "phase2702 soul gives unblockable only to active host, suppression or removal loses it 0",
+              "phase2702 paid noncreature kind replaced before use registration 1,dm06-085",
+              "phase2702 paid noncreature kind replaced before use registration 1,dm22ex1-086",
+              "phase2702 paid noncreature kind replaced before use registration 1,dm15-008",
+              "phase2702 paid noncreature kind replaced before use registration 1,dmrp08-005",
+              "phase2702 paid noncreature kind replaced before use registration 1,dmex08-020",
+              "phase2702 paid noncreature kind replaced before use registration 1,dm25ex4-SPR01",
+              "phase2702 paid noncreature kind replaced before use registration 1,dmrp09-087",
+              "phase2702 unpaid common execution from 1,hand",
+              "phase2702 unpaid common execution from 1,mana",
+              "phase2702 unpaid common execution from 1,grave",
+              "phase2702 unpaid common execution from 1,deck",
+              "phase2702 unavailable or nonopposing grant does not replace 1,untapped",
+              "phase2702 unavailable or nonopposing grant does not replace 1,ignored",
+              "phase2702 unavailable or nonopposing grant does not replace 1,sealed",
+              "phase2702 unavailable or nonopposing grant does not replace 1,faceDown",
+              "phase2702 unavailable or nonopposing grant does not replace 1,standalone",
+              "phase2702 unavailable or nonopposing grant does not replace 1,own",
+              "phase2702 unavailable or nonopposing grant does not replace 1,noSoul",
+              "phase2702 creature face unaffected and not-put execution also unaffected 1",
+              "phase2702 decline retains ability, using consumes only one actual attempt and resets next turn 1",
+              "phase2702 two inherited copies each replace once, retain both physical source cards 1",
+              "phase2702 unused second host copy stays available and source removal removes only its grant 1",
+              "phase2702 own Mercury gets first choice, replacement cannot chain and DelFin not consumed 1",
+              "phase2702 own Mercury decline then opposing DelFin selection uses only latter 1",
+              "phase2702 replacing face-up shield execution moves physical shield not virtual token 1",
+              "phase2702 Smash Burst twin spell execution replacement moves physical creature to owner mana 1",
+              "phase2702 encrypted account CAS replacement preserves physical IDs and does not announce a cast 1",
+              "phase2702 paid seed CIP leaves one creature per player and gives no counter by itself 1",
+              "phase2702 soul gives unblockable only to active host, suppression or removal loses it 1",
+              "phase2702 Shinkalize native Dragon evolution grants two abilities only after base stacked 0",
+              "phase2702 effect puts noncreature without execution is never intercepted 0",
+              "phase2702 DREAM ignore-cast prohibition and extra element put cannot be replaced 0",
+              "phase2702 untapping and retapping does not reset the current inherited ability 0",
+              "phase2702 Shinkalize native Dragon evolution grants two abilities only after base stacked 1",
+              "phase2702 effect puts noncreature without execution is never intercepted 1",
+              "phase2702 DREAM ignore-cast prohibition and extra element put cannot be replaced 1",
+              "phase2702 untapping and retapping does not reset the current inherited ability 1",
+              "phase2702 QA46528 further native evolution grants a new separately usable Soul ability 0",
+              "phase2702 QA46528 further native evolution grants a new separately usable Soul ability 1",
+              "phase2702 QA43348 battle-replacement Mekraid execution cannot chain DelFin counter 0",
+              "phase2702 QA43348 battle-replacement Mekraid execution cannot chain DelFin counter 1",
+              "phase2702 physical soul removed and newly attached grants a fresh ability on same host 0",
+              "phase2702 physical soul removed and newly attached grants a fresh ability on same host 1"
+            ],
+            "logSha256": "bd850ee9f0bd69b175017ef41c93861e00de6f44e8f2750cf23066b820ab2b7f"
+          }
+        ],
+        "distinctPassed": 73,
+        "relatedDistinctPassed": 195,
+        "relatedSuccessfulExecutions": 195,
+        "relatedEvidence": [
+          {
+            "name": "related-2702-execution",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2437-effects.test.mjs",
+              "tests/standard2697-effects.test.mjs",
+              "tests/standard2700-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 16.232,
+            "log": "tmp/duema-target-10000/related-2702-execution.log",
+            "passedCases": [
+              "phase2437 full official faces, stats, images, restrictions and original/reprint IDs",
+              "Mercury actual GV3 pays5 with allowed mixed or repeated races, retaining all three physical bases 0,false",
+              "Mercury actual GV3 pays5 with allowed mixed or repeated races, retaining all three physical bases 0,true",
+              "Mercury GV refuses two legal bases plus a wrong race 0",
+              "Latest Mercury own/opponent spell optional replacement pays one physical base before cast registration 0,0,false",
+              "Latest Mercury own/opponent spell optional replacement pays one physical base before cast registration 0,0,true",
+              "Latest Mercury own/opponent spell optional replacement pays one physical base before cast registration 0,1,false",
+              "Latest Mercury own/opponent spell optional replacement pays one physical base before cast registration 0,1,true",
+              "Mercury unavailable with no under card, ignored abilities or seals 0,empty",
+              "Mercury unavailable with no under card, ignored abilities or seals 0,ignored",
+              "Mercury unavailable with no under card, ignored abilities or seals 0,sealed",
+              "Mercury is not once per turn and exhausted base pool stops offering replacement 0",
+              "Rule101.5b both players Mercury: active player can replace first or decline to opponent 0",
+              "Mercury both players may decline and spell executes exactly once 0",
+              "Mercury and Hikarishima are alternative replacements of one execution, never chained 0",
+              "Mercury and Momo mana replacement remain selectable alternatives 0",
+              "QA35431 latest replacement puts Charger/Cyclone in grave without body, intrinsic finish or cast trigger 0,dm08-043",
+              "QA35431 latest replacement puts Charger/Cyclone in grave without body, intrinsic finish or cast trigger 0,dm19-034",
+              "Mercury pre-execution replacement prevents Ora cast response and all independent cast triggers 0",
+              "Mercury decline opens normal Ora cast response after execution is registered 0",
+              "Mercury cannot replace DREAM execution permission, so Meteor bases are retained 0",
+              "Mercury native Smash Burst replaces physical creature card and never executes spell side 0",
+              "Mercury does not pay a base when physical Smash source cannot leave battle 0",
+              "Mercury can decline Lucky Darts then replace its physical shield spell, preserving all UIDs 0",
+              "Mercury preserves physical owner of spell and nested Meteor base 0",
+              "Mercury selection is public and resumes through account CAS without executing spell 0",
+              "Mercury chooses only one source among multiple copies and one buried physical card 0",
+              "Whole-ability copy inherits Mercury replacement and uses the copied host own under card 0",
+              "Replacement Meteor move never chains Carol return or Forever Princess grave shuffle 0,dmx14-031",
+              "Replacement Meteor move never chains Carol return or Forever Princess grave shuffle 0,dmr08s-007",
+              "Virtual Smash replacement returns borrowed physical creature to its owner grave 0",
+              "Mercury ignores non-spell execution and evolution creature can immediately attack for three shields 0",
+              "Mercury extra S-trigger caster is nonactive while active player replacement still has priority 0",
+              "Mercury extra pre-existing saved g33 counter without new player-order property remains compatible 0",
+              "Mercury actual GV3 pays5 with allowed mixed or repeated races, retaining all three physical bases 1,false",
+              "Mercury actual GV3 pays5 with allowed mixed or repeated races, retaining all three physical bases 1,true",
+              "Mercury GV refuses two legal bases plus a wrong race 1",
+              "Latest Mercury own/opponent spell optional replacement pays one physical base before cast registration 1,1,false",
+              "Latest Mercury own/opponent spell optional replacement pays one physical base before cast registration 1,1,true",
+              "Latest Mercury own/opponent spell optional replacement pays one physical base before cast registration 1,0,false",
+              "Latest Mercury own/opponent spell optional replacement pays one physical base before cast registration 1,0,true",
+              "Mercury unavailable with no under card, ignored abilities or seals 1,empty",
+              "Mercury unavailable with no under card, ignored abilities or seals 1,ignored",
+              "Mercury unavailable with no under card, ignored abilities or seals 1,sealed",
+              "Mercury is not once per turn and exhausted base pool stops offering replacement 1",
+              "Rule101.5b both players Mercury: active player can replace first or decline to opponent 1",
+              "Mercury both players may decline and spell executes exactly once 1",
+              "Mercury and Hikarishima are alternative replacements of one execution, never chained 1",
+              "Mercury and Momo mana replacement remain selectable alternatives 1",
+              "QA35431 latest replacement puts Charger/Cyclone in grave without body, intrinsic finish or cast trigger 1,dm08-043",
+              "QA35431 latest replacement puts Charger/Cyclone in grave without body, intrinsic finish or cast trigger 1,dm19-034",
+              "Mercury pre-execution replacement prevents Ora cast response and all independent cast triggers 1",
+              "Mercury decline opens normal Ora cast response after execution is registered 1",
+              "Mercury cannot replace DREAM execution permission, so Meteor bases are retained 1",
+              "Mercury native Smash Burst replaces physical creature card and never executes spell side 1",
+              "Mercury does not pay a base when physical Smash source cannot leave battle 1",
+              "Mercury can decline Lucky Darts then replace its physical shield spell, preserving all UIDs 1",
+              "Mercury preserves physical owner of spell and nested Meteor base 1",
+              "Mercury selection is public and resumes through account CAS without executing spell 1",
+              "Mercury chooses only one source among multiple copies and one buried physical card 1",
+              "Whole-ability copy inherits Mercury replacement and uses the copied host own under card 1",
+              "Replacement Meteor move never chains Carol return or Forever Princess grave shuffle 1,dmx14-031",
+              "Replacement Meteor move never chains Carol return or Forever Princess grave shuffle 1,dmr08s-007",
+              "Virtual Smash replacement returns borrowed physical creature to its owner grave 1",
+              "Mercury ignores non-spell execution and evolution creature can immediately attack for three shields 1",
+              "Mercury extra S-trigger caster is nonactive while active player replacement still has priority 1",
+              "Mercury extra pre-existing saved g33 counter without new player-order property remains compatible 1",
+              "phase2697 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2697 full spell paid4 destroys enemy element then shields before opponent declines 0",
+              "phase2697 QA44378 no enemy target still adds shield and offers recast 0",
+              "phase2697 QA44377 repeated alternate casts retain one owner physical card across AES restore 0",
+              "phase2697 all spells cannot select own or enemy protected elements including later arrivals 0",
+              "phase2697 spell protection expires at turn end 0",
+              "phase2697 free recast respects opponent spell prohibition 0",
+              "phase2697 encrypted two accounts choose repeated physical spell recast independently 0",
+              "phase2697 recast options do not inspect opponent hidden hand or deck 0",
+              "phase2697 full spell paid4 destroys enemy element then shields before opponent declines 1",
+              "phase2697 QA44378 no enemy target still adds shield and offers recast 1",
+              "phase2697 QA44377 repeated alternate casts retain one owner physical card across AES restore 1",
+              "phase2697 all spells cannot select own or enemy protected elements including later arrivals 1",
+              "phase2697 spell protection expires at turn end 1",
+              "phase2697 free recast respects opponent spell prohibition 1",
+              "phase2697 encrypted two accounts choose repeated physical spell recast independently 1",
+              "phase2697 recast options do not inspect opponent hidden hand or deck 1",
+              "phase2697 actual Spiral Gate from either side cannot select protected creature 0",
+              "phase2697 literal QA44378 already protected enemy element still receives shield 0",
+              "phase2697 actual Queen prevents free recast without blocking first paid spell 0",
+              "phase2697 recast execution replacement uses one physical owner spell and records no extra cast 0,false",
+              "phase2697 recast execution replacement uses one physical owner spell and records no extra cast 0,true",
+              "phase2697 opponent Ora can blank only the repeated casting before its body 0",
+              "phase2697 stolen physical spell always returns to original owner after repeated casts 0",
+              "phase2697 actual Spiral Gate from either side cannot select protected creature 1",
+              "phase2697 literal QA44378 already protected enemy element still receives shield 1",
+              "phase2697 actual Queen prevents free recast without blocking first paid spell 1",
+              "phase2697 recast execution replacement uses one physical owner spell and records no extra cast 1,false",
+              "phase2697 recast execution replacement uses one physical owner spell and records no extra cast 1,true",
+              "phase2697 opponent Ora can blank only the repeated casting before its body 1",
+              "phase2697 stolen physical spell always returns to original owner after repeated casts 1",
+              "phase2700 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2700 paid6 Nature9000 MachFighter and Wbreaker full body 0",
+              "phase2700 active attacker chooses replacement and no-card Mekraid still prevents destruction 0",
+              "phase2700 decline original loss destroys opponent without looking at deck 0",
+              "phase2700 QA43348 replacement Mekraid executes legal Giant 0,creature",
+              "phase2700 QA43348 replacement Mekraid executes legal Giant 0,seed",
+              "phase2700 QA43348 replacement Mekraid executes legal Giant 0,spell",
+              "phase2700 nonactive defender owns replacement decision when opponent attacker loses 0",
+              "phase2700 equality pauses simultaneous deaths while Mekraid then only original Giant dies 0",
+              "phase2700 inactive Giant cannot replace enemy battle destruction 0,ignored",
+              "phase2700 inactive Giant cannot replace enemy battle destruction 0,sealed",
+              "phase2700 ordinary spell destruction and unrelated Giants never open Mekraid 0",
+              "phase2700 chosen Giant faces max8 and remaining cards return to chosen bottom order 0",
+              "phase2700 Mekraid look and chosen bottom order stay private across accounts 0",
+              "phase2700 encrypted replacement choice and legal use resume one original battle 0",
+              "phase2700 paid6 Nature9000 MachFighter and Wbreaker full body 1",
+              "phase2700 active attacker chooses replacement and no-card Mekraid still prevents destruction 1",
+              "phase2700 decline original loss destroys opponent without looking at deck 1",
+              "phase2700 QA43348 replacement Mekraid executes legal Giant 1,creature",
+              "phase2700 QA43348 replacement Mekraid executes legal Giant 1,seed",
+              "phase2700 QA43348 replacement Mekraid executes legal Giant 1,spell",
+              "phase2700 nonactive defender owns replacement decision when opponent attacker loses 1",
+              "phase2700 equality pauses simultaneous deaths while Mekraid then only original Giant dies 1",
+              "phase2700 inactive Giant cannot replace enemy battle destruction 1,ignored",
+              "phase2700 inactive Giant cannot replace enemy battle destruction 1,sealed",
+              "phase2700 ordinary spell destruction and unrelated Giants never open Mekraid 1",
+              "phase2700 chosen Giant faces max8 and remaining cards return to chosen bottom order 1",
+              "phase2700 Mekraid look and chosen bottom order stay private across accounts 1",
+              "phase2700 encrypted replacement choice and legal use resume one original battle 1",
+              "phase2700 both Giants equality each controller may replace one loss before simultaneous event 0",
+              "phase2700 Mekraid evolution keeps original battling unit pending destruction 0",
+              "phase2700 actual Slayer late destruction remains after victim battle death was replaced 0",
+              "phase2700 active Giant chooses before victims nonactive Eternal Omega 0,false",
+              "phase2700 active Giant chooses before victims nonactive Eternal Omega 0,true",
+              "phase2700 active victims mandatory Eternal Omega applies before nonactive Giant 0",
+              "phase2700 both own creatures in effect battle never meet opponent-only replacement 0",
+              "phase2700 copied Giant gets replacement using its own live source identity 0",
+              "phase2700 unaffected earlier foreign battle replacement exposes valid numbered online actions 0",
+              "phase2700 Wbreaker player attack really removes two shields without Mekraid 0",
+              "phase2700 paid manual mana encrypted source summon still consumes exactly six 0",
+              "phase2700 both Giants equality each controller may replace one loss before simultaneous event 1",
+              "phase2700 Mekraid evolution keeps original battling unit pending destruction 1",
+              "phase2700 actual Slayer late destruction remains after victim battle death was replaced 1",
+              "phase2700 active Giant chooses before victims nonactive Eternal Omega 1,false",
+              "phase2700 active Giant chooses before victims nonactive Eternal Omega 1,true",
+              "phase2700 active victims mandatory Eternal Omega applies before nonactive Giant 1",
+              "phase2700 both own creatures in effect battle never meet opponent-only replacement 1",
+              "phase2700 copied Giant gets replacement using its own live source identity 1",
+              "phase2700 unaffected earlier foreign battle replacement exposes valid numbered online actions 1",
+              "phase2700 Wbreaker player attack really removes two shields without Mekraid 1",
+              "phase2700 paid manual mana encrypted source summon still consumes exactly six 1",
+              "phase2700 new Star evolution replacing same losing unit supplies its own top-only departure 0",
+              "phase2700 unpaid legal Giant excludes over8 and non-Giant cards yet permits declining every card 0",
+              "phase2700 only actual battling Giant offers replacement despite an additional allied copy 0",
+              "phase2700 new Star evolution replacing same losing unit supplies its own top-only departure 1",
+              "phase2700 unpaid legal Giant excludes over8 and non-Giant cards yet permits declining every card 1",
+              "phase2700 only actual battling Giant offers replacement despite an additional allied copy 1"
+            ],
+            "logSha256": "dd00822ed0da94061926ead4cfbeaddf6b779187603fdbef8f27fd365ec69395"
+          },
+          {
+            "name": "related-2702-joint-short",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=choose|choice|keep|remaining|simultaneous|owner|turn player|sacrifice|equality|protection|mana sending|evolved selected",
+              "tests/standard459-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 13.304,
+            "log": "tmp/duema-target-10000/related-2702-joint-short.log",
+            "passedCases": [
+              "アクア・スラッシュ lets each player choose only their own card 0",
+              "アクア・スラッシュ lets each player choose only their own card 1",
+              "ジャック・豆ルソン lets each player choose only their own card 0",
+              "ジャック・豆ルソン lets each player choose only their own card 1",
+              "ハナサキ・ゲルグラノス lets each player choose only their own card 0",
+              "ハナサキ・ゲルグラノス lets each player choose only their own card 1",
+              "戯具 ドゥラッパ lets each player choose only their own card 0",
+              "戯具 ドゥラッパ lets each player choose only their own card 1",
+              "死神ゼノミックナウ lets each player choose only their own card 0",
+              "死神ゼノミックナウ lets each player choose only their own card 1",
+              "双月怪鳥 パルプ・フィクション lets each player choose only their own card 0",
+              "双月怪鳥 パルプ・フィクション lets each player choose only their own card 1",
+              "堕魔 ヴォビンゴ lets each player choose only their own card 0",
+              "堕魔 ヴォビンゴ lets each player choose only their own card 1",
+              "噴霧怪人ドポイズン lets each player choose only their own card 0",
+              "噴霧怪人ドポイズン lets each player choose only their own card 1",
+              "夜更人形ジェニコ lets each player choose only their own card 0",
+              "夜更人形ジェニコ lets each player choose only their own card 1",
+              "龍装医 スティーツ lets each player choose only their own card 0",
+              "龍装医 スティーツ lets each player choose only their own card 1",
+              "アクア・スラッシュ creates no choice when both hands are empty",
+              "戯具 ドゥラッパ creates no choice when both hands are empty",
+              "双月怪鳥 パルプ・フィクション creates no choice when both hands are empty",
+              "堕魔 ヴォビンゴ creates no choice when both hands are empty",
+              "夜更人形ジェニコ creates no choice when both hands are empty",
+              "龍装医 スティーツ creates no choice when both hands are empty",
+              "the turn player chooses first even if the other player controls the effect",
+              "destruction is a single batch after both choices, including when the source destroys itself",
+              "own choices can select Just Diver creatures and ignore the opponent forced-target restriction",
+              "sealed cards are excluded from the creature choices",
+              "destruction protection and return-to-hand replacement keep their native meaning",
+              "an evolved selected creature moves with every underlying physical card",
+              "mana sending is not destruction and does not apply Dourappa destroy-to-hand",
+              "returning a hand card to deck top neither discards it nor shuffles the remaining deck",
+              "discard replacement keeps effect ownership and turn ownership 0 0",
+              "discard replacement keeps effect ownership and turn ownership 0 1",
+              "discard replacement keeps effect ownership and turn ownership 1 0",
+              "discard replacement keeps effect ownership and turn ownership 1 1",
+              "Jack is actually summoned using Nature Kirifudash before its joint mana choice 0",
+              "Jack is actually summoned using Nature Kirifudash before its joint mana choice 1"
+            ],
+            "logSha256": "0037616c7848feddb444e14846950cede6c617efddd588cac2fbdccf8dc594e6"
+          }
+        ],
+        "sourceHashes": {
+          "dist/shield-photo-rules.js": "6925d7b4ca65f13a341d20ed970b1760e75b777fb2924d346fb0744f6a914442",
+          "dist/engine.js": "15fdac124f555b761b15a5dfc7fe970b633c1916fc498385979adc3e1cef6cfe",
+          "tests/standard2702-effects.test.mjs": "f8fcbdc6a6341e035bf1c8afdc2a345dd46f672e84ababb1d2318e57920945a7"
+        },
+        "scope": "Two official full images and all exact print information; Shinkalize, native simultaneous per-player keep-one creature movement to owner mana; inherited unblockable and optional opponent non-creature execution replacement while tapped. Reuse common pre-execution APNAP choices for paid/unpaid, all non-creature kinds, alternative and virtual spell routes. Track each granted ability separately by host and physical soul source; no use consumed on decline, no use/cast/entry on replacement. IDs/save schema preserved."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11772,
+        "addedNames": 296,
+        "remaining": 77,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2702,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 417,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2701,
-    "nextPhase": 2702,
+    "lastVerifiedPhase": 2702,
+    "nextPhase": 2703,
     "workInProgress": null,
     "nextCandidates": [
       "dmex18-051",
@@ -909445,12 +910032,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2701,
-      "baseline": "5fedd1408da6649069a95e86595351768b4822c0",
-      "supportedNames": 11771,
-      "artifact": "tools/target10000-registration-checkpoint-2701.json",
-      "checkedAt": "2026-12-06T03:32:53.390Z",
-      "localCommit": "4cc516723027991d27ce6166ee6b5b39d2c69b85"
+      "phase": 2702,
+      "baseline": "dc70216d731d5e57eb42fbf93ad7d697900d5f9f",
+      "supportedNames": 11772,
+      "artifact": "tools/target10000-registration-checkpoint-2702.json",
+      "checkedAt": "2026-12-06T03:49:49.201Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -912573,8 +913159,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11771,
-      "remaining": 78,
+      "currentNames": 11772,
+      "remaining": 77,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -912583,48 +913169,48 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2701,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2701.json",
+      "lastPhase": 2702,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2702.json",
       "nextCandidates": [
         "dmex18-051",
         "dm24rp4-026",
         "dmrp22-5A"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "4cc516723027991d27ce6166ee6b5b39d2c69b85",
-      "lastVerifiedCommit": "4cc516723027991d27ce6166ee6b5b39d2c69b85",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11771 plus known pending 79 = catalogue 11850. Target11849 still needs -1 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual normalized supported 11772 + raw catalogue pending 78 = raw catalogue 11850. Goal 11849 needs 77 additional distinct supported names. Pending artwork/title alias candidates are not counted as new supported names; exact canonical identity audit is still required before inferring how many genuinely new discoveries are needed.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11850,
-      "additionalDistinctDiscoveryNeeded": -1,
+      "additionalDistinctDiscoveryNeeded": 0,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
         "dm18-138 -> dm01-108",
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)",
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
-      "additionalDistinctDiscoveryNeededAfterPendingAlias": -1,
-      "addedNames": 295,
-      "knownPendingNames": 79,
-      "additionalDistinctDiscoveriesRequired": -1,
+      "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
+      "addedNames": 296,
+      "knownPendingNames": 78,
+      "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11770,
-        "addedNames": 294,
-        "remaining": 79,
+        "currentNames": 11771,
+        "addedNames": 295,
+        "remaining": 78,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2700,
-        "lastVerifiedCodeCommit": "a3cf465cb6e8bc5bd8648105dfe8e58dde4f4efb",
+        "lastVerifiedPhase": 2701,
+        "lastVerifiedCodeCommit": "4cc516723027991d27ce6166ee6b5b39d2c69b85",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 415,
+          "addedNames": 416,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -944995,7 +945581,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2701,
+      "phase": 2702,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -945533,8 +946119,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11771,
-      "remaining": 78,
+      "currentNames": 11772,
+      "remaining": 77,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -945543,48 +946129,48 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2701,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2701.json",
+      "lastPhase": 2702,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2702.json",
       "nextCandidates": [
         "dmex18-051",
         "dm24rp4-026",
         "dmrp22-5A"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "4cc516723027991d27ce6166ee6b5b39d2c69b85",
-      "lastVerifiedCommit": "4cc516723027991d27ce6166ee6b5b39d2c69b85",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11771 plus known pending 79 = catalogue 11850. Target11849 still needs -1 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual normalized supported 11772 + raw catalogue pending 78 = raw catalogue 11850. Goal 11849 needs 77 additional distinct supported names. Pending artwork/title alias candidates are not counted as new supported names; exact canonical identity audit is still required before inferring how many genuinely new discoveries are needed.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11850,
-      "additionalDistinctDiscoveryNeeded": -1,
+      "additionalDistinctDiscoveryNeeded": 0,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
         "dm18-138 -> dm01-108",
         "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)",
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
-      "additionalDistinctDiscoveryNeededAfterPendingAlias": -1,
-      "addedNames": 416,
-      "knownPendingNames": 79,
-      "additionalDistinctDiscoveriesRequired": -1,
+      "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
+      "addedNames": 417,
+      "knownPendingNames": 78,
+      "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11771,
-        "addedNames": 295,
-        "remaining": 78,
+        "currentNames": 11772,
+        "addedNames": 296,
+        "remaining": 77,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2701,
-        "lastVerifiedCodeCommit": "4cc516723027991d27ce6166ee6b5b39d2c69b85",
+        "lastVerifiedPhase": 2702,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 416,
+          "addedNames": 417,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -946436,17 +947022,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11771,
-      "addedNames": 295,
-      "remaining": 78,
+      "currentNames": 11772,
+      "addedNames": 296,
+      "remaining": 77,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2701,
-      "lastVerifiedCodeCommit": "4cc516723027991d27ce6166ee6b5b39d2c69b85",
+      "lastVerifiedPhase": 2702,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 416,
+        "addedNames": 417,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -946831,13 +947417,13 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-06T03:33:25.185608+00:00",
+      "checkedAt": "2026-12-06T03:50:24.863875+00:00",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11771,
-      "completedNames": 18,
-      "remainingNames": 78,
+      "currentSupportedNames": 11772,
+      "completedNames": 19,
+      "remainingNames": 77,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -946855,7 +947441,8 @@
         2698,
         2699,
         2700,
-        2701
+        2701,
+        2702
       ],
       "added": [
         {
@@ -946929,9 +947516,13 @@
         {
           "id": "dmrp13-006",
           "name": "仮面のマジン・クロスノーム"
+        },
+        {
+          "id": "dm25rp4-025",
+          "name": "デル・フィンの虹勲章"
         }
       ],
-      "latestVerifiedCodeCommit": "4cc516723027991d27ce6166ee6b5b39d2c69b85",
+      "latestVerifiedCodeCommit": null,
       "publication": {
         "pushed": false,
         "pages": false,
@@ -947080,19 +947671,36 @@
         "sha256": "f1066364a179b8aa39daefac1135b056a290184ad7928905816fc1be9bac064e",
         "verifiedBy": "Official two images + focused-2700-6099-final + check-2700 + build-card-printings.mjs; included as a separate verified generated-table commit after main phase2700 commit."
       },
-      "latestVerifiedPhase": 2701
+      "latestVerifiedPhase": 2702,
+      "resolvedHolds": [
+        {
+          "id": "dm25rp4-025",
+          "previousPhase": 1787,
+          "resolvedPhase": 2702,
+          "reason": "Common pre-execution framework now handles all non-creature kinds and physical/virtual paths; 73 focused +195 related cases and check/audits pass. Both full official print images reviewed. No longer unimplemented."
+        }
+      ]
     },
     "lastTurnResult": {
-      "phase": 2701,
-      "addedNames": 1,
-      "supportedNames": 11771,
-      "remaining": 78,
+      "phase": 2702,
+      "verifiedPhases": [
+        2701,
+        2702
+      ],
+      "addedNames": 2,
+      "supportedNames": 11772,
+      "remaining": 77,
       "verification": {
-        "focused": 175,
-        "related": 776,
-        "totalDistinct": 951,
-        "npmRunCheck": "passed",
-        "nameKeyAudit": "passed",
+        "phase2701": {
+          "focused": 175,
+          "related": 776
+        },
+        "phase2702": {
+          "focused": 73,
+          "related": 195
+        },
+        "npmRunCheck": "passed for both phase runtime changes",
+        "nameKeyAudit": "11772 unique actual card names",
         "existingIdsAndSaveFormat": "preserved"
       },
       "publication": {
@@ -947100,7 +947708,12 @@
         "pages": false,
         "netlifyUpdated": false
       },
-      "next": "Continue remaining ordinary candidates; no physical-procedure substitute authorization inferred from pending question."
+      "nextCandidates": [
+        "dmex18-051",
+        "dm24rp4-026",
+        "dmrp22-5A"
+      ],
+      "next": "Continue ordinary candidates. Previously interrupted full/long CPU groups remain unconfirmed and are not repeated. Physical-substitute scope question remains pending; no inferred authorization."
     },
     "registeredLongVerificationPending": [
       {
@@ -999041,10 +999654,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2701,
+    "phase": 2702,
     "threshold": 11849,
-    "supportedNames": 11771,
-    "pendingNames": 79,
+    "supportedNames": 11772,
+    "pendingNames": 78,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -999053,7 +999666,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2701.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2702.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

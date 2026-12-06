@@ -26,10 +26,19 @@ export function createShieldPhotoRules(api){
  // the active player's optional replacement the first opportunity, even on own spells.
  const mercuryUnder=x=>[x,...(x.godLinks||[])].flatMap(y=>(y.under||[]).flatMap(api.layers));
  const mercuries=(s,p)=>creatures(s,p).filter(x=>!api.ignored(s,x)&&effective(x,s).g2437Mercury&&mercuryUnder(x).length);
+ // Each physical Super-Soul grant is a separate once-per-turn ability.
+ const delFinKey2702=(host,source)=>'delFin2702:'+momoKey(host)+':'+source;
+ function delFins2702(s,p){return creatures(s,p).flatMap(x=>{
+  if(!x.tapped||x.sealed||x.faceDown||api.ignored(s,x))return[];
+  const c=effective(x,s),sources=[...(c.g2702DelFinCounter?[{uid:x.uid,source:x.cardId}]:[]),
+   ...(c.g404Inherited||[]).filter(r=>r.grants.g2702DelFinCounter)];
+  return sources.map(r=>{const physical=api.allLayers(x).find(y=>y.uid===r.uid);return{x,source:r.source,key:delFinKey2702(x,r.uid+'@'+(physical?.zoneSerial||0))};}).filter(r=>s.once?.[r.key]!==s.turn);
+ });}
  function executionChoices(s,p,pending){
   const opts=[];
   if(p===1-pending.p&&replaceable(s,pending,'grave')&&creatures(s,p).some(x=>!api.ignored(s,x)&&effective(x,s).g33Hikari))opts.push(...up(s,p).map(x=>opt(card(x).name+'を裏返し、実行するカードを墓地へ',x.uid,30,x.cardId)));
   if(p===1-pending.p&&replaceable(s,pending,'mana'))opts.push(...momos(s,p).map(x=>opt(card(x).name+'で実行するカードをマナへ',{momo:momoKey(x)},30,x.cardId)));
+  if(p===1-pending.p&&replaceable(s,pending,'mana'))opts.push(...delFins2702(s,p).map(r=>opt(card(r.source).name+'：実行するカードをマナへ',{delFin2702:r.key},30,r.source)));
   if(pending.c.type==='spell'&&replaceable(s,pending,'grave'))for(const x of mercuries(s,p))for(const y of mercuryUnder(x))opts.push(opt(card(x).name+'：'+card(y).name+'を墓地に置き、呪文の実行を置き換える',{mercury:momoKey(x),under:y.uid},30,y.cardId));
   return opts;
  }
@@ -100,16 +109,16 @@ export function createShieldPhotoRules(api){
   const pending=s.g33Executions[i],p=controller??1-pending.p;
   if(selection){
    const mercury=selection.mercury&&mercuries(s,p).find(x=>momoKey(x)===selection.mercury),under=mercury&&mercuryUnder(mercury).find(x=>x.uid===selection.under),
-    momo=p===1-pending.p&&selection.momo&&momos(s,p).find(x=>momoKey(x)===selection.momo),shield=p===1-pending.p&&!selection.momo&&!selection.mercury&&up(s,p).find(x=>x.uid===selection),to=momo?'mana':'grave';
-   if((under||momo||shield)&&replaceable(s,pending,to)){
+    momo=p===1-pending.p&&selection.momo&&momos(s,p).find(x=>momoKey(x)===selection.momo),delFin=p===1-pending.p&&selection.delFin2702&&delFins2702(s,p).find(r=>r.key===selection.delFin2702),shield=p===1-pending.p&&!selection.momo&&!selection.mercury&&!selection.delFin2702&&up(s,p).find(x=>x.uid===selection),to=momo||delFin?'mana':'grave';
+   if((under||momo||delFin||shield)&&replaceable(s,pending,to)){
     // The Meteor card and the executed card move as the replacement itself;
     // neither move starts another replacement for this event (rule101.5a).
     s.g33Executions.splice(i,1);
     if(under)api.moveMeteorSources1796(s,p,{uid:mercury.uid,incarnation:mercury.incarnation||0,g2436GodUnder:true,g2437Replacement:true},[{uid:under.uid,to:'grave'}],p);
     if(pending.options.virtualArgs)api.replaceExecutionCard(s,pending.options.g2587Owner??pending.p,pending.options.virtualArgs[0],to);
     else api.placeExecutionReplacement2437(s,pending.p,pending.inst,to);
-    if(momo)(s.g41MomoUsed??={})[momoKey(momo)]=s.turn;else if(shield)shield.faceUp=false;
-    api.log(s,p,'executeReplaced',pending.c.name+'の実行を置き換え、'+(momo?'マナ':'墓地')+'に置いた',{cardId:pending.inst.cardId});return;
+    if(momo)(s.g41MomoUsed??={})[momoKey(momo)]=s.turn;if(delFin)(s.once??={})[delFin.key]=s.turn;if(shield)shield.faceUp=false;
+    api.log(s,p,'executeReplaced',pending.c.name+'の実行を置き換え、'+(momo||delFin?'マナ':'墓地')+'に置いた',{cardId:pending.inst.cardId});return;
    }
   }
   const next=pending.g2437Players?.[pending.g2437Players.indexOf(p)+1];
