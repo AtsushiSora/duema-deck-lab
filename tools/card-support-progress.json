@@ -941435,6 +941435,24 @@
         {
           "id": "dm23bd4-010",
           "reason": "Charger and GStrike alone are partial: printed partner-only mana-as-all-civilizations needs partner-format support; not added."
+        },
+        {
+          "id": "dmx26-007",
+          "name": "ドキンダム・アポカリプス",
+          "reason": "公式QA41266は両者の封印をすべて同時に付け、両者の山札が同時に0なら両者敗北。現行sealは1プレイヤーずつdeckCheckし、finishは単独winnerのみ。通常の封印を両者へ順に呼ぶ部分実装では対応済みにできない。未実装・未加算。",
+          "officialQa": "https://dm.takaratomy.co.jp/rule/qa/41266/"
+        },
+        {
+          "id": "dm22rp1-024",
+          "name": "２番ウッドのタイガーくん",
+          "reason": "公式QA42145の場からマナへの置換は場にとどまり出た時能力を発生させない。手札以外全移動元、墓地行きへの競合置換、マナへの移動を先に置換する既存20モジュール、移動禁止・進化素材・フシギバース支払いをまとめて確認する必要。addZone到着後に場へ出すだけでは部分実装。未実装・未加算。",
+          "officialQa": "https://dm.takaratomy.co.jp/rule/qa/42145/"
+        },
+        {
+          "id": "dm12-005",
+          "name": "太陽王ソウル・フェニックス",
+          "reason": "公式QA35224で一番上だけ離れ、下の2体は元の状態・タップ・召喚酔いなしで残る。進化元が進化クリーチャーの場合は合法な再構築の選択、成立しない進化元の墓地送りも必要。通常スター進化の一つの残存スタックと異なるため流用のみで数えない。未実装・未加算。",
+          "officialQa": "https://dm.takaratomy.co.jp/rule/qa_old/35224/"
         }
       ],
       "reprintsAndPartialNotCounted": true,
@@ -941507,7 +941525,40 @@
         "status": "中断・合否未確認",
         "reason": "Optional broad run stopped at304.198s; attempted negative-pattern split still matched parent filename and stopped399.58s. Those unfinished games are not a pass and must not be repeated unchanged. All20 non-game UI titles explicitly selected and passed; new card has71 distinct focused cases."
       }
-    ]
+    ],
+    "researchAfter2694": {
+      "status": "official-research-not-implementation",
+      "cards": [
+        {
+          "id": "dmx26-007",
+          "name": "ドキンダム・アポカリプス",
+          "reason": "公式QA41266は両者の封印をすべて同時に付け、両者の山札が同時に0なら両者敗北。現行sealは1プレイヤーずつdeckCheckし、finishは単独winnerのみ。通常の封印を両者へ順に呼ぶ部分実装では対応済みにできない。未実装・未加算。",
+          "officialQa": "https://dm.takaratomy.co.jp/rule/qa/41266/"
+        },
+        {
+          "id": "dm22rp1-024",
+          "name": "２番ウッドのタイガーくん",
+          "reason": "公式QA42145の場からマナへの置換は場にとどまり出た時能力を発生させない。手札以外全移動元、墓地行きへの競合置換、マナへの移動を先に置換する既存20モジュール、移動禁止・進化素材・フシギバース支払いをまとめて確認する必要。addZone到着後に場へ出すだけでは部分実装。未実装・未加算。",
+          "officialQa": "https://dm.takaratomy.co.jp/rule/qa/42145/"
+        },
+        {
+          "id": "dm12-005",
+          "name": "太陽王ソウル・フェニックス",
+          "reason": "公式QA35224で一番上だけ離れ、下の2体は元の状態・タップ・召喚酔いなしで残る。進化元が進化クリーチャーの場合は合法な再構築の選択、成立しない進化元の墓地送りも必要。通常スター進化の一つの残存スタックと異なるため流用のみで数えない。未実装・未加算。",
+          "officialQa": "https://dm.takaratomy.co.jp/rule/qa_old/35224/"
+        }
+      ],
+      "file": "tmp/duema-target-10000/research-dmx26-007.json",
+      "imagesReviewed": [
+        "dmx26-007"
+      ],
+      "imagesNotYetReviewed": [
+        "dm22rp1-024",
+        "dm12-005"
+      ],
+      "registrationAdded": 0,
+      "next": "Prefer same native event families across candidates. Compare existing simultaneous-loss representation before Apocalypse; no schema/large compatibility change without consultation. Continue ordinary cards while physical-substitute scope answer is pending."
+    }
   },
   "registeredCardVerification": {
     "checkedAt": "2026-11-20",
