@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-06",
   "catalogueNames": 11850,
-  "supportedNames": 11767,
-  "pendingNames": 83,
-  "phase": 2697,
+  "supportedNames": 11768,
+  "pendingNames": 82,
+  "phase": 2698,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -78,7 +78,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 47,
+    "クリーチャー": 46,
     "進化クリーチャー": 4,
     "呪文": 19,
     "スター進化クリーチャー": 2,
@@ -93,7 +93,7 @@
     "進化クリーチャー(進化V)": 1
   },
   "reasons": {
-    "未対応の能力文": 69,
+    "未対応の能力文": 68,
     "複数面・特殊カードタイプまたは情報不足": 12,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
@@ -905257,18 +905257,675 @@
       },
       "verifiedCodeCommit": "ad371b3725fdb12bd6a83b1a4f5655d6f4e28730",
       "localCommit": "ad371b3725fdb12bd6a83b1a4f5655d6f4e28730"
+    },
+    {
+      "phase": 2698,
+      "checkedAt": "2026-12-06T01:47:27.190Z",
+      "baseline": "413a372b512cb01b0ba1be2891dabcdbc38776a4",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11767,
+      "currentNames": 11768,
+      "remainingNames": 81,
+      "added": [
+        {
+          "id": "dmx12a-014",
+          "name": "聖騎士サーベルフィーリ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2698,
+        "baseline": "413a372b512cb01b0ba1be2891dabcdbc38776a4",
+        "originalDefinitionsUnchanged": 11767,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11768,
+        "uniqueIds": 11768,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11861,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11767,
+        "existingImageReferenceRowsUnchanged": 15996,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2698": {
+          "name": "official-2698",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2698.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.51,
+          "log": "tmp/duema-target-10000/official-2698.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2698-corrected": {
+          "name": "focused-2698-corrected",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2698-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.355,
+          "log": "tmp/duema-target-10000/focused-2698-corrected.log",
+          "passed": 37,
+          "logSha256": "63d394ac2854f78c7aceaf6b91a6b2a3008ca3e7a3e0382e00b5cb74cb01d727"
+        },
+        "related-2698-tap": {
+          "name": "related-2698-tap",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard439-effects.test.mjs",
+            "tests/standard804-effects.test.mjs",
+            "tests/standard1814-effects.test.mjs",
+            "tests/standard1841-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 89.864,
+          "log": "tmp/duema-target-10000/related-2698-tap.log",
+          "passed": 216,
+          "logSha256": "be4922b2cd774d2454c54d51d2ecfce2ee986af0ae381349a6bf2205c9f14d13"
+        },
+        "check-2698": {
+          "name": "check-2698",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.851,
+          "log": "tmp/duema-target-10000/check-2698.log",
+          "passed": 0,
+          "logSha256": "e46dc5ca955000c4bb8fc0c110b71871a1e10b49db727ea378e4d983831ea1d0"
+        },
+        "audit-2698": {
+          "name": "audit-2698",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.156,
+          "log": "tmp/duema-target-10000/audit-2698.log",
+          "passed": 0,
+          "logSha256": "ee236b3a9702ffaf7130051b44a3fdfdaa20a1066c1854811c3afac2ffd67bed"
+        },
+        "invariants-2698": {
+          "name": "invariants-2698",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2698"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.648,
+          "log": "tmp/duema-target-10000/invariants-2698.log",
+          "passed": 0,
+          "logSha256": "e0b799f8f9a8a8a73fb2cf901d5607abc9060275442196f6d7fb9a7b7028e92c"
+        },
+        "focused-2698-extra-corrected": {
+          "name": "focused-2698-extra-corrected",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=outside-icon|borrowed gear|second attack",
+            "tests/standard2698-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.258,
+          "log": "tmp/duema-target-10000/focused-2698-extra-corrected.log",
+          "passed": 6,
+          "logSha256": "8ec124113a7bcabf22c96d5140facca391348abb9f9cb33fc536ebe0ef666b4c"
+        },
+        "focused-2698-source-cost-final": {
+          "name": "focused-2698-source-cost-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=current Saber cost",
+            "tests/standard2698-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.919,
+          "log": "tmp/duema-target-10000/focused-2698-source-cost-final.log",
+          "passed": 2,
+          "logSha256": "1c7be1d4c55fbe68febd7cb29b55266134e3e9c1c7c7df8dc89dff3ef6653b68"
+        },
+        "related-2698-gear": {
+          "name": "related-2698-gear",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Rifle",
+            "tests/standard1706-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.795,
+          "log": "tmp/duema-target-10000/related-2698-gear.log",
+          "passed": 14,
+          "logSha256": "9c6879e3850950a2c3ffd20df719943aa41a166493b5944d6076ffa31059e4c3"
+        }
+      },
+      "totalTestsPassed": 275,
+      "manifest": "tools/support-phase-2698.json",
+      "supported": 11768,
+      "pending": 82,
+      "engineVersion": "0.605.7",
+      "held": [
+        {
+          "id": "dm25-001",
+          "name": "エルメテウス・雷撃・ドラゴン",
+          "reason": "Two official images and QA40367 reviewed. Before-last-shield grave movement must suspend native combined destruction payments/receipt-dependent operations, not return empty movement and bypass callers. Not partially implemented/countable."
+        }
+      ],
+      "nextCandidates": [
+        "dmex12-s05",
+        "dm25-001",
+        "dm22rp1-024"
+      ],
+      "verificationScope": "Three complete official print texts and images including omitted tap icon, cost5/4000/Light RainbowPhantom. Current original says other creature; promo historical wording excludes self as latest print. Borrow current own/enemy tap-icon ability using one Saber tap, never tap donor or declare an attack. Own controller resolves ability and self refers to Saber. Native body reuse including granted aura/gear/fortress tap, source cost/colors preserved as Saber via copySource. General602.1/602.2 separates activating condition from borrowed tap-icon body; donor outside-icon mana activation procedure is not copied. Summoning sickness, tap prohibition, forced attack and choosing restrictions, AES/account restore, IDs/save schema unchanged. No unimplemented physical scope substitution or whole-suite/old-long reruns.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2698-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2698-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.131,
+          "log": "tmp/duema-target-10000/focused-2698-initial.log",
+          "reason": "Raw test grants corrected from nested to native flat shape; false null-vs-absent attack assertion corrected; Fortress recipient fixed to actual Water creature, ArcVine body correctly taps opposing creature, wrong FiveStar ID corrected to dm39-001. Current-cost test correctly excludes protected BlackX rather than every donor (provider itself is also a legal donor). Borrower selection enumeration now explicitly binds Saber ability source, controller and live cost before activation. All final tests pass; no runtime exception or unfinished new-card verification."
+        },
+        {
+          "name": "focused-2698-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2698-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.03,
+          "log": "tmp/duema-target-10000/focused-2698-final.log",
+          "reason": "Raw test grants corrected from nested to native flat shape; false null-vs-absent attack assertion corrected; Fortress recipient fixed to actual Water creature, ArcVine body correctly taps opposing creature, wrong FiveStar ID corrected to dm39-001. Current-cost test correctly excludes protected BlackX rather than every donor (provider itself is also a legal donor). Borrower selection enumeration now explicitly binds Saber ability source, controller and live cost before activation. All final tests pass; no runtime exception or unfinished new-card verification."
+        },
+        {
+          "name": "focused-2698-extra",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=reads Saber|borrowed gear|second attack",
+            "tests/standard2698-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.159,
+          "log": "tmp/duema-target-10000/focused-2698-extra.log",
+          "reason": "Raw test grants corrected from nested to native flat shape; false null-vs-absent attack assertion corrected; Fortress recipient fixed to actual Water creature, ArcVine body correctly taps opposing creature, wrong FiveStar ID corrected to dm39-001. Current-cost test correctly excludes protected BlackX rather than every donor (provider itself is also a legal donor). Borrower selection enumeration now explicitly binds Saber ability source, controller and live cost before activation. All final tests pass; no runtime exception or unfinished new-card verification."
+        },
+        {
+          "name": "focused-2698-source-cost",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=current Saber cost",
+            "tests/standard2698-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.746,
+          "log": "tmp/duema-target-10000/focused-2698-source-cost.log",
+          "reason": "Raw test grants corrected from nested to native flat shape; false null-vs-absent attack assertion corrected; Fortress recipient fixed to actual Water creature, ArcVine body correctly taps opposing creature, wrong FiveStar ID corrected to dm39-001. Current-cost test correctly excludes protected BlackX rather than every donor (provider itself is also a legal donor). Borrower selection enumeration now explicitly binds Saber ability source, controller and live cost before activation. All final tests pass; no runtime exception or unfinished new-card verification."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 275,
+      "successfulEffectTestExecutions": 275,
+      "testCountInterpretation": "45 distinct focused and230 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2698,
+        "inputs": [
+          {
+            "name": "focused-2698-corrected",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2698-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 2.355,
+            "log": "tmp/duema-target-10000/focused-2698-corrected.log",
+            "passedCases": [
+              "phase2698 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2698 own or enemy tapped fresh donor keeps untapped status unchanged while Saber uses body 0,0",
+              "phase2698 own or enemy tapped fresh donor keeps untapped status unchanged while Saber uses body 0,1",
+              "phase2698 paid summon5 has4000 power and cannot activate in entry turn 0",
+              "phase2698 activation obeys borrower restrictions 0,tapped",
+              "phase2698 activation obeys borrower restrictions 0,ignored",
+              "phase2698 activation obeys borrower restrictions 0,sealed",
+              "phase2698 activation obeys borrower restrictions 0,noAttack",
+              "phase2698 activation obeys borrower restrictions 0,tapLock",
+              "phase2698 activation obeys borrower restrictions 0,noDonor",
+              "phase2698 inactive donors and another Saber without tap icon are not eligible 0",
+              "phase2698 enemy untargetable donor cannot be selected by Saber 0",
+              "phase2698 copied target body may select and move Saber itself 0",
+              "phase2698 borrowed own creature selection uses Saber controller mana and grave 0",
+              "phase2698 borrowed self power effect belongs to Saber not donor 0",
+              "phase2698 enemy granted fortress tap ability draws into Saber controller hand 0",
+              "phase2698 enemy granted Light tap ability taps enemy from Saber controller perspective 0",
+              "phase2698 dormant selected donor cannot change to another incarnation across save 0",
+              "phase2698 encrypted two account donor and followup target choices preserve physical UIDs 0",
+              "phase2698 own or enemy tapped fresh donor keeps untapped status unchanged while Saber uses body 1,1",
+              "phase2698 own or enemy tapped fresh donor keeps untapped status unchanged while Saber uses body 1,0",
+              "phase2698 paid summon5 has4000 power and cannot activate in entry turn 1",
+              "phase2698 activation obeys borrower restrictions 1,tapped",
+              "phase2698 activation obeys borrower restrictions 1,ignored",
+              "phase2698 activation obeys borrower restrictions 1,sealed",
+              "phase2698 activation obeys borrower restrictions 1,noAttack",
+              "phase2698 activation obeys borrower restrictions 1,tapLock",
+              "phase2698 activation obeys borrower restrictions 1,noDonor",
+              "phase2698 inactive donors and another Saber without tap icon are not eligible 1",
+              "phase2698 enemy untargetable donor cannot be selected by Saber 1",
+              "phase2698 copied target body may select and move Saber itself 1",
+              "phase2698 borrowed own creature selection uses Saber controller mana and grave 1",
+              "phase2698 borrowed self power effect belongs to Saber not donor 1",
+              "phase2698 enemy granted fortress tap ability draws into Saber controller hand 1",
+              "phase2698 enemy granted Light tap ability taps enemy from Saber controller perspective 1",
+              "phase2698 dormant selected donor cannot change to another incarnation across save 1",
+              "phase2698 encrypted two account donor and followup target choices preserve physical UIDs 1"
+            ],
+            "logSha256": "63d394ac2854f78c7aceaf6b91a6b2a3008ca3e7a3e0382e00b5cb74cb01d727"
+          },
+          {
+            "name": "focused-2698-extra-corrected",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=outside-icon|borrowed gear|second attack",
+              "tests/standard2698-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.258,
+            "log": "tmp/duema-target-10000/focused-2698-extra-corrected.log",
+            "passedCases": [
+              "phase2698 borrowed tap icon uses Saber activation rather than donor outside-icon mana condition 0",
+              "phase2698 borrowed gear tap ability keeps gear and donor independent 0",
+              "phase2698 effect-selected ability does not trigger a second attack or summon 0",
+              "phase2698 borrowed tap icon uses Saber activation rather than donor outside-icon mana condition 1",
+              "phase2698 borrowed gear tap ability keeps gear and donor independent 1",
+              "phase2698 effect-selected ability does not trigger a second attack or summon 1"
+            ],
+            "logSha256": "8ec124113a7bcabf22c96d5140facca391348abb9f9cb33fc536ebe0ef666b4c"
+          },
+          {
+            "name": "focused-2698-source-cost-final",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=current Saber cost",
+              "tests/standard2698-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 0.919,
+            "log": "tmp/duema-target-10000/focused-2698-source-cost-final.log",
+            "passedCases": [
+              "phase2698 ability choice protection reads current Saber cost before activating 0",
+              "phase2698 ability choice protection reads current Saber cost before activating 1"
+            ],
+            "logSha256": "1c7be1d4c55fbe68febd7cb29b55266134e3e9c1c7c7df8dc89dff3ef6653b68"
+          }
+        ],
+        "distinctPassed": 45,
+        "relatedDistinctPassed": 230,
+        "relatedSuccessfulExecutions": 230,
+        "relatedEvidence": [
+          {
+            "name": "related-2698-tap",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard439-effects.test.mjs",
+              "tests/standard804-effects.test.mjs",
+              "tests/standard1814-effects.test.mjs",
+              "tests/standard1841-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 89.864,
+            "log": "tmp/duema-target-10000/related-2698-tap.log",
+            "passedCases": [
+              "phase1814 full official faces, stats, images, restrictions and original/reprint IDs",
+              "Full-cost evolution preserves its exact base and immediately grants itself and every matching own creature one independent tap option dm06-s07:0",
+              "Full-cost evolution preserves its exact base and immediately grants itself and every matching own creature one independent tap option dm06-s07:1",
+              "Full-cost evolution preserves its exact base and immediately grants itself and every matching own creature one independent tap option dm06-011:0",
+              "Full-cost evolution preserves its exact base and immediately grants itself and every matching own creature one independent tap option dm06-011:1",
+              "Full-cost evolution preserves its exact base and immediately grants itself and every matching own creature one independent tap option dm06-035:0",
+              "Full-cost evolution preserves its exact base and immediately grants itself and every matching own creature one independent tap option dm06-035:1",
+              "Full-cost evolution preserves its exact base and immediately grants itself and every matching own creature one independent tap option dm06-s05:0",
+              "Full-cost evolution preserves its exact base and immediately grants itself and every matching own creature one independent tap option dm06-s05:1",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-s07:fresh",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-s07:tapped",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-s07:ignored-recipient",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-s07:sealed-recipient",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-s07:ignored-source",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-s07:sealed-source",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-s07:source-left",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-s07:wrong-color",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-s07:attack-locked",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-011:fresh",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-011:tapped",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-011:ignored-recipient",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-011:sealed-recipient",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-011:ignored-source",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-011:sealed-source",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-011:source-left",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-011:wrong-color",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-011:attack-locked",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-035:fresh",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-035:tapped",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-035:ignored-recipient",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-035:sealed-recipient",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-035:ignored-source",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-035:sealed-source",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-035:source-left",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-035:wrong-color",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-035:attack-locked",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-s05:fresh",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-s05:tapped",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-s05:ignored-recipient",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-s05:sealed-recipient",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-s05:ignored-source",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-s05:sealed-source",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-s05:source-left",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-s05:wrong-color",
+              "Granted tap ability respects live source, recipient, civilization and native attack eligibility dm06-s05:attack-locked",
+              "Executor chooses only own Fire creatures, stacks current-turn power boosts and all boosts expire normally 0",
+              "Executor chooses only own Fire creatures, stacks current-turn power boosts and all boosts expire normally 1",
+              "Arc Vine mandatory targeted tap excludes own and untargetable enemies without starting an attack 0",
+              "Arc Vine mandatory targeted tap excludes own and untargetable enemies without starting an attack 1",
+              "Babylon top-card ramp is mandatory and preserves ordinary multicolor mana tap rules 0:false",
+              "Babylon top-card ramp is mandatory and preserves ordinary multicolor mana tap rules 0:true",
+              "Babylon top-card ramp is mandatory and preserves ordinary multicolor mana tap rules 1:false",
+              "Babylon top-card ramp is mandatory and preserves ordinary multicolor mana tap rules 1:true",
+              "Glazald allows controller blind selection of exactly one enemy hand card without exposing any identity 0",
+              "Glazald allows controller blind selection of exactly one enemy hand card without exposing any identity 1",
+              "An available tap ability may be used even when no legal target or opposing hand exists dm06-011",
+              "An available tap ability may be used even when no legal target or opposing hand exists dm06-s05",
+              "Two providers grant distinct choices without making one tap execute both abilities dm06-s07",
+              "Two providers grant distinct choices without making one tap execute both abilities dm06-011",
+              "Two providers grant distinct choices without making one tap execute both abilities dm06-035",
+              "Two providers grant distinct choices without making one tap execute both abilities dm06-s05",
+              "A native Fire tap ability remains independent and a granted ability never charges its printed eight-mana cost false",
+              "A native Fire tap ability remains independent and a granted ability never charges its printed eight-mana cost true",
+              "A newly entered genuine speed attacker can immediately use Executor instead of attacking",
+              "Babylon obeys a real Ningyo replacement rather than incorrectly forcing the top card into mana",
+              "Evolution rejects unrelated bases and cancellation preserves the hand, mana and original battlefield dm06-s07",
+              "Evolution rejects unrelated bases and cancellation preserves the hand, mana and original battlefield dm06-011",
+              "Evolution rejects unrelated bases and cancellation preserves the hand, mana and original battlefield dm06-035",
+              "Evolution rejects unrelated bases and cancellation preserves the hand, mana and original battlefield dm06-s05",
+              "Actual encrypted duel service executes a projected independent granted tap option and hides blind hand identities 0:dm06-s07",
+              "Actual encrypted duel service executes a projected independent granted tap option and hides blind hand identities 0:dm06-011",
+              "Actual encrypted duel service executes a projected independent granted tap option and hides blind hand identities 0:dm06-035",
+              "Actual encrypted duel service executes a projected independent granted tap option and hides blind hand identities 0:dm06-s05",
+              "Actual encrypted duel service executes a projected independent granted tap option and hides blind hand identities 1:dm06-s07",
+              "Actual encrypted duel service executes a projected independent granted tap option and hides blind hand identities 1:dm06-011",
+              "Actual encrypted duel service executes a projected independent granted tap option and hides blind hand identities 1:dm06-035",
+              "Actual encrypted duel service executes a projected independent granted tap option and hides blind hand identities 1:dm06-s05",
+              "phase1841 full official faces, stats, images, restrictions and original/reprint IDs",
+              "Talisman prohibits only creature TAP activation for either player and all native/granted/payment variants 0,0,innate",
+              "Talisman prohibits only creature TAP activation for either player and all native/granted/payment variants 0,0,manaCost",
+              "Talisman prohibits only creature TAP activation for either player and all native/granted/payment variants 0,0,Grazald",
+              "Talisman prohibits only creature TAP activation for either player and all native/granted/payment variants 0,0,Fort",
+              "Talisman prohibits only creature TAP activation for either player and all native/granted/payment variants 0,1,innate",
+              "Talisman prohibits only creature TAP activation for either player and all native/granted/payment variants 0,1,manaCost",
+              "Talisman prohibits only creature TAP activation for either player and all native/granted/payment variants 0,1,Grazald",
+              "Talisman prohibits only creature TAP activation for either player and all native/granted/payment variants 0,1,Fort",
+              "Talisman prohibits only creature TAP activation for either player and all native/granted/payment variants 1,1,innate",
+              "Talisman prohibits only creature TAP activation for either player and all native/granted/payment variants 1,1,manaCost",
+              "Talisman prohibits only creature TAP activation for either player and all native/granted/payment variants 1,1,Grazald",
+              "Talisman prohibits only creature TAP activation for either player and all native/granted/payment variants 1,1,Fort",
+              "Talisman prohibits only creature TAP activation for either player and all native/granted/payment variants 1,0,innate",
+              "Talisman prohibits only creature TAP activation for either player and all native/granted/payment variants 1,0,manaCost",
+              "Talisman prohibits only creature TAP activation for either player and all native/granted/payment variants 1,0,Grazald",
+              "Talisman prohibits only creature TAP activation for either player and all native/granted/payment variants 1,0,Fort",
+              "Talisman lock is continuous and depends on at least one effective face-up creature source 0,ignored",
+              "Talisman lock is continuous and depends on at least one effective face-up creature source 0,sealed",
+              "Talisman lock is continuous and depends on at least one effective face-up creature source 0,left",
+              "Talisman lock is continuous and depends on at least one effective face-up creature source 0,twoSources",
+              "Talisman lock is continuous and depends on at least one effective face-up creature source 1,ignored",
+              "Talisman lock is continuous and depends on at least one effective face-up creature source 1,sealed",
+              "Talisman lock is continuous and depends on at least one effective face-up creature source 1,left",
+              "Talisman lock is continuous and depends on at least one effective face-up creature source 1,twoSources",
+              "Literal QA_old35197 paid Grazald evolution grants Dark creature TAP but Talisman prevents it 0",
+              "Literal QA_old35197 paid Grazald evolution grants Dark creature TAP but Talisman prevents it 1",
+              "Talisman does not suppress mandatory entry ramp, normal attack or mana-zone Library activation 0",
+              "Talisman does not suppress mandatory entry ramp, normal attack or mana-zone Library activation 1",
+              "Talisman removal by real Demon Hand restores an already-saved innate TAP ability without changing attack eligibility 0",
+              "Talisman removal by real Demon Hand restores an already-saved innate TAP ability without changing attack eligibility 1",
+              "Abyss Dark6 pays full cost,8000 W2, blocker and normal sickness 0",
+              "Abyss Dark6 pays full cost,8000 W2, blocker and normal sickness 1",
+              "Abyss optional Oshioki Moon after actual enemy shield break returns its source to exact bottom and sweeps only current untapped enemies 0,false",
+              "Abyss optional Oshioki Moon after actual enemy shield break returns its source to exact bottom and sweeps only current untapped enemies 0,true",
+              "Abyss optional Oshioki Moon after actual enemy shield break returns its source to exact bottom and sweeps only current untapped enemies 1,false",
+              "Abyss optional Oshioki Moon after actual enemy shield break returns its source to exact bottom and sweeps only current untapped enemies 1,true",
+              "Abyss triggers from real own-turn Kodamanma shield recovery and real Aurora shield-to-mana movement 0",
+              "Abyss triggers from real own-turn Kodamanma shield recovery and real Aurora shield-to-mana movement 1",
+              "Abyss does not trigger for opposing shields or suppressed own source 0,ignored",
+              "Abyss does not trigger for opposing shields or suppressed own source 0,sealed",
+              "Abyss does not trigger for opposing shields or suppressed own source 0,enemyShield",
+              "Abyss does not trigger for opposing shields or suppressed own source 1,ignored",
+              "Abyss does not trigger for opposing shields or suppressed own source 1,sealed",
+              "Abyss does not trigger for opposing shields or suppressed own source 1,enemyShield",
+              "Abyss multiple physical cards leaving one stacked shield only moves source once and never fabricates another sweep 0",
+              "Abyss multiple physical cards leaving one stacked shield only moves source once and never fabricates another sweep 1",
+              "Jobanchu Light3/4000 blocker cannot attack players, but may attack a tapped enemy 0",
+              "Jobanchu Light3/4000 blocker cannot attack players, but may attack a tapped enemy 1",
+              "Jobanchu own-end optional recovery counts any printed face cost9, including its own spell, only once per physical card 0,0",
+              "Jobanchu own-end optional recovery counts any printed face cost9, including its own spell, only once per physical card 0,1",
+              "Jobanchu own-end optional recovery counts any printed face cost9, including its own spell, only once per physical card 0,4",
+              "Jobanchu own-end optional recovery counts any printed face cost9, including its own spell, only once per physical card 1,0",
+              "Jobanchu own-end optional recovery counts any printed face cost9, including its own spell, only once per physical card 1,1",
+              "Jobanchu own-end optional recovery counts any printed face cost9, including its own spell, only once per physical card 1,4",
+              "Jobanchu does not recover at opponent end and actual Apuru blocks own grave recovery 0",
+              "Jobanchu does not recover at opponent end and actual Apuru blocks own grave recovery 1",
+              "Genesis pays Light9, creates two separate hidden shields and snapshots every existing physical shield card until next own START 0",
+              "Genesis pays Light9, creates two separate hidden shields and snapshots every existing physical shield card until next own START 1",
+              "Genesis snapshot grants a genuine creature S-trigger at zero mana and expires before next own turn draw 0",
+              "Genesis snapshot grants a genuine creature S-trigger at zero mana and expires before next own turn draw 1",
+              "Genesis snapshot never grants a later shield or later shield-plus card; existing stacked cards still trigger 0",
+              "Genesis snapshot never grants a later shield or later shield-plus card; existing stacked cards still trigger 1",
+              "Jobanchu and Genesis have no printed S-trigger on either face before any grant 0",
+              "Jobanchu and Genesis have no printed S-trigger on either face before any grant 1",
+              "Actual mana orientation remains mono untapped and one physical ID 0,dm11-015",
+              "Actual mana orientation remains mono untapped and one physical ID 0,dmrp16-s03",
+              "Actual mana orientation remains mono untapped and one physical ID 0,dmex08-049",
+              "Actual mana orientation remains mono untapped and one physical ID 1,dm11-015",
+              "Actual mana orientation remains mono untapped and one physical ID 1,dmrp16-s03",
+              "Actual mana orientation remains mono untapped and one physical ID 1,dmex08-049",
+              "New complete rules remain read-only for AI and independent of hidden enemy identities dm11-015",
+              "New complete rules remain read-only for AI and independent of hidden enemy identities dmrp16-s03",
+              "New complete rules remain read-only for AI and independent of hidden enemy identities dmex08-049",
+              "Encrypted two-account service preserves mandatory optional and shield-grant state across save 0,dm11-015",
+              "Encrypted two-account service preserves mandatory optional and shield-grant state across save 0,dmrp16-s03",
+              "Encrypted two-account service preserves mandatory optional and shield-grant state across save 0,dmex08-049",
+              "Encrypted two-account service preserves mandatory optional and shield-grant state across save 1,dm11-015",
+              "Encrypted two-account service preserves mandatory optional and shield-grant state across save 1,dmrp16-s03",
+              "Encrypted two-account service preserves mandatory optional and shield-grant state across save 1,dmex08-049",
+              "eight complete official definitions, images, mana values, restrictions and two legal fully supported forties",
+              "compiler admits only complete tap abilities and preserves the pinned older phases",
+              "エウロピカ summons without executing the tap ability and respects summoning sickness 0",
+              "シャインシェル・クラスター summons without executing the tap ability and respects summoning sickness 0",
+              "暗殺人形ガマー summons without executing the tap ability and respects summoning sickness 0",
+              "鋭刃の使徒グーレ・チェーン summons without executing the tap ability and respects summoning sickness 0",
+              "巨大神ハウルスク summons without executing the tap ability and respects summoning sickness 0",
+              "春風妖精ポップル summons without executing the tap ability and respects summoning sickness 0",
+              "聖騎士コスモグールド summons without executing the tap ability and respects summoning sickness 0",
+              "魅了妖精チャミリア summons without executing the tap ability and respects summoning sickness 0",
+              "エウロピカ summons without executing the tap ability and respects summoning sickness 1",
+              "シャインシェル・クラスター summons without executing the tap ability and respects summoning sickness 1",
+              "暗殺人形ガマー summons without executing the tap ability and respects summoning sickness 1",
+              "鋭刃の使徒グーレ・チェーン summons without executing the tap ability and respects summoning sickness 1",
+              "巨大神ハウルスク summons without executing the tap ability and respects summoning sickness 1",
+              "春風妖精ポップル summons without executing the tap ability and respects summoning sickness 1",
+              "聖騎士コスモグールド summons without executing the tap ability and respects summoning sickness 1",
+              "魅了妖精チャミリア summons without executing the tap ability and respects summoning sickness 1",
+              "tap draw or ramp pays no mana, counts no attack, does not break shields and cannot repeat while tapped 0 dm06-047",
+              "tap draw or ramp pays no mana, counts no attack, does not break shields and cannot repeat while tapped 0 dm07-053",
+              "tap draw or ramp pays no mana, counts no attack, does not break shields and cannot repeat while tapped 1 dm06-047",
+              "tap draw or ramp pays no mana, counts no attack, does not break shields and cannot repeat while tapped 1 dm07-053",
+              "tap activation can be used again after a genuine turn cycle untaps the creature",
+              "tap activation is unavailable when tapped",
+              "tap activation is unavailable when ignored",
+              "tap activation is unavailable when sealed",
+              "tap activation is unavailable when noAttack",
+              "tap activation is unavailable when sick",
+              "tap activation is unavailable when locked",
+              "tap activation is unavailable when wrongPhase",
+              "tap activation is unavailable when opponent",
+              "speed attacker permits immediate tap activation; GG does not suppress an activated ability, while Genmu ignores it",
+              "tap ability does not fire inherited attack triggers and tap costs still notify first-tap triggers",
+              "Europica can bounce either player, including itself, with protected enemies excluded 0",
+              "Europica can bounce either player, including itself, with protected enemies excluded 1",
+              "Europica pays tap before its effect; captured ability survives departure and JSON restoration",
+              "Gamar only destroys a tapped, targetable enemy creature",
+              "Gure Chain taps an opposing creature without dealing damage or breaking shields",
+              "Howlsk annihilates enemy creatures with current power at most 3000, without targeting or touching seeds and own creatures",
+              "Cosmogould returns a spell from mana, including a twinpact spell face, and rejects creatures",
+              "Chamilia searches a creature, reveals the chosen card and shuffles the rest without drawing",
+              "Chamilia can decline; mandatory target and recovery abilities can activate with no matching cards",
+              "Draw tap ability handles deck exhaustion through normal draw rules",
+              "compulsory legal attack targets do not prohibit the modern tap-ability alternative",
+              "manual mobile and desktop show direct legal tap buttons only during the attack step",
+              "AI values a safe tap draw, avoids deck-out, and does not mutate the game or read hidden enemy identities",
+              "legal forty CPU matchup with JSON continuation and 80 conserved physical cards 0",
+              "legal forty CPU matchup with JSON continuation and 80 conserved physical cards 1",
+              "Phase 804 definitions preserve their canonical saved deck IDs",
+              "バイスフレイム・ドラグーン requires an available attack and eight untapped mana cards",
+              "巡霊者ソルディアス requires an available attack and eight untapped mana cards",
+              "封魔オクトアリクス requires an available attack and eight untapped mana cards",
+              "cancelling the paid tap choice after seven picks leaves mana and creature unchanged",
+              "Vice inspects and discards exactly the selected opposing card after payment",
+              "Soldias returns the twinpact with a spell face from its own graveyard",
+              "Octaryx returns a card from either mana zone to its owner without exposing its face 0",
+              "Octaryx returns a card from either mana zone to its owner without exposing its face 1",
+              "a mandatory attack cannot be replaced with the paid tap ability dmrp13-039",
+              "a mandatory attack cannot be replaced with the paid tap ability dmrp05-026"
+            ],
+            "logSha256": "be4922b2cd774d2454c54d51d2ecfce2ee986af0ae381349a6bf2205c9f14d13"
+          },
+          {
+            "name": "related-2698-gear",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=Rifle",
+              "tests/standard1706-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 9.795,
+            "log": "tmp/duema-target-10000/related-2698-gear.log",
+            "passedCases": [
+              "Rifle taps its host instead of attacking and uses current enemy power through the native choice 0",
+              "Rifle taps its host instead of attacking and uses current enemy power through the native choice 1",
+              "Two Rifles offer distinct abilities and one activation destroys only one creature 0",
+              "Two Rifles offer distinct abilities and one activation destroys only one creature 1",
+              "Rifle respects phase, summoning sickness, tapping, no-attack, suppression and live attachment 0",
+              "Rifle respects phase, summoning sickness, tapping, no-attack, suppression and live attachment 1",
+              "Rifle allows a fresh speed attacker and its already activated ability survives the gear leaving 0",
+              "Rifle allows a fresh speed attacker and its already activated ability survives the gear leaving 1",
+              "Rifle pending target and distinct activation actions survive encrypted online storage without hidden enemy data 0",
+              "Rifle pending target and distinct activation actions survive encrypted online storage without hidden enemy data 1",
+              "Rifle does not combine with or replace a hosts own printed tap ability 0",
+              "Rifle does not combine with or replace a hosts own printed tap ability 1",
+              "Rifle honors enemy target protection and excludes noncreature elements 0",
+              "Rifle honors enemy target protection and excludes noncreature elements 1"
+            ],
+            "logSha256": "9c6879e3850950a2c3ffd20df719943aa41a166493b5944d6076ffa31059e4c3"
+          }
+        ],
+        "sourceHashes": {
+          "dist/engine.js": "d6d12649641945ce4ee43f1bc9c636373b70f4d51817abd483d69d61940e0eca",
+          "dist/six-photo-rules.js": "4f1cd3c582cae7ad3d3e5804fa8264f14b415f5a8dcb426b55bfb517e93701a0",
+          "tests/standard2698-effects.test.mjs": "42a3fe6028756e3f1f393d22b36ca3f2786cdb4d3e0e3901904c67781e711685"
+        },
+        "scope": "Three complete official print texts and images including omitted tap icon, cost5/4000/Light RainbowPhantom. Current original says other creature; promo historical wording excludes self as latest print. Borrow current own/enemy tap-icon ability using one Saber tap, never tap donor or declare an attack. Own controller resolves ability and self refers to Saber. Native body reuse including granted aura/gear/fortress tap, source cost/colors preserved as Saber via copySource. General602.1/602.2 separates activating condition from borrowed tap-icon body; donor outside-icon mana activation procedure is not copied. Summoning sickness, tap prohibition, forced attack and choosing restrictions, AES/account restore, IDs/save schema unchanged. No unimplemented physical scope substitution or whole-suite/old-long reruns."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11768,
+        "addedNames": 292,
+        "remaining": 81,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2698,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 413,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2697,
-    "nextPhase": 2698,
+    "lastVerifiedPhase": 2698,
+    "nextPhase": 2699,
     "workInProgress": null,
     "nextCandidates": [
-      "dm22rp1-024",
-      "dm23rp2-025",
-      "dmrp13-006"
+      "dmex12-s05",
+      "dm25-001",
+      "dm22rp1-024"
     ],
-    "steps": "Continue from verified HEAD toward11849; bundled official research now includes Elmetheus last-shield ordering, Karma Zolostar shield replacement, and Saberfeelie borrowed tap-icon. Scope question physical packs/gacha/venue remains pending. No publication or unchanged full/long reruns.",
+    "steps": "Continue toward11849 from verified HEAD. Next KarmaZolostar shield-to-owner-hand replacement/competing Zaha and ShieldGo official QA. Elmetheus requires before-last-shield move suspension across native combined costs, remains unimplemented; physical substitute scope question unanswered. No publication, full suite or unchanged long runs.",
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -906169,12 +906826,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2697,
-      "baseline": "c1c618e7fdd7df4146f310164ba78676a5b2fd87",
-      "supportedNames": 11767,
-      "artifact": "tools/target10000-registration-checkpoint-2697.json",
-      "checkedAt": "2026-12-06T01:37:08.635Z",
-      "localCommit": "ad371b3725fdb12bd6a83b1a4f5655d6f4e28730"
+      "phase": 2698,
+      "baseline": "413a372b512cb01b0ba1be2891dabcdbc38776a4",
+      "supportedNames": 11768,
+      "artifact": "tools/target10000-registration-checkpoint-2698.json",
+      "checkedAt": "2026-12-06T01:47:27.190Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -909297,8 +909953,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11767,
-      "remaining": 82,
+      "currentNames": 11768,
+      "remaining": 81,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -909307,19 +909963,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2697,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2697.json",
+      "lastPhase": 2698,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2698.json",
       "nextCandidates": [
-        "dm22rp1-024",
-        "dm23rp2-025",
-        "dmrp13-006"
+        "dmex12-s05",
+        "dm25-001",
+        "dm22rp1-024"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "ad371b3725fdb12bd6a83b1a4f5655d6f4e28730",
-      "lastVerifiedCommit": "ad371b3725fdb12bd6a83b1a4f5655d6f4e28730",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11767 plus known pending 83 = catalogue 11850. Target11849 still needs -1 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11768 plus known pending 82 = catalogue 11850. Target11849 still needs -1 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11850,
       "additionalDistinctDiscoveryNeeded": -1,
@@ -909330,25 +909986,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": -1,
-      "addedNames": 291,
-      "knownPendingNames": 83,
+      "addedNames": 292,
+      "knownPendingNames": 82,
       "additionalDistinctDiscoveriesRequired": -1,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11766,
-        "addedNames": 290,
-        "remaining": 83,
+        "currentNames": 11767,
+        "addedNames": 291,
+        "remaining": 82,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2696,
-        "lastVerifiedCodeCommit": "c3c30ffcabad908291773295be379701b7b2b850",
+        "lastVerifiedPhase": 2697,
+        "lastVerifiedCodeCommit": "ad371b3725fdb12bd6a83b1a4f5655d6f4e28730",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 411,
+          "addedNames": 412,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -941719,7 +942375,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2697,
+      "phase": 2698,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -942257,8 +942913,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11767,
-      "remaining": 82,
+      "currentNames": 11768,
+      "remaining": 81,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -942267,19 +942923,19 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2697,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2697.json",
+      "lastPhase": 2698,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2698.json",
       "nextCandidates": [
-        "dm22rp1-024",
-        "dm23rp2-025",
-        "dmrp13-006"
+        "dmex12-s05",
+        "dm25-001",
+        "dm22rp1-024"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "ad371b3725fdb12bd6a83b1a4f5655d6f4e28730",
-      "lastVerifiedCommit": "ad371b3725fdb12bd6a83b1a4f5655d6f4e28730",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11767 plus known pending 83 = catalogue 11850. Target11849 still needs -1 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11768 plus known pending 82 = catalogue 11850. Target11849 still needs -1 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11850,
       "additionalDistinctDiscoveryNeeded": -1,
@@ -942290,25 +942946,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": -1,
-      "addedNames": 412,
-      "knownPendingNames": 83,
+      "addedNames": 413,
+      "knownPendingNames": 82,
       "additionalDistinctDiscoveriesRequired": -1,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11767,
-        "addedNames": 291,
-        "remaining": 82,
+        "currentNames": 11768,
+        "addedNames": 292,
+        "remaining": 81,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2697,
-        "lastVerifiedCodeCommit": "ad371b3725fdb12bd6a83b1a4f5655d6f4e28730",
+        "lastVerifiedPhase": 2698,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 412,
+          "addedNames": 413,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -943160,17 +943816,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11767,
-      "addedNames": 291,
-      "remaining": 82,
+      "currentNames": 11768,
+      "addedNames": 292,
+      "remaining": 81,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2697,
-      "lastVerifiedCodeCommit": "ad371b3725fdb12bd6a83b1a4f5655d6f4e28730",
+      "lastVerifiedPhase": 2698,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 412,
+        "addedNames": 413,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -943570,13 +944226,13 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-06T01:37:25.220402+00:00",
+      "checkedAt": "2026-12-06T01:47:28.053858+00:00",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11767,
-      "completedNames": 14,
-      "remainingNames": 82,
+      "currentSupportedNames": 11768,
+      "completedNames": 15,
+      "remainingNames": 81,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -943590,7 +944246,8 @@
         2694,
         2695,
         2696,
-        2697
+        2697,
+        2698
       ],
       "added": [
         {
@@ -943648,6 +944305,10 @@
         {
           "id": "dm23bd7-009",
           "name": "英知の防壁"
+        },
+        {
+          "id": "dmx12a-014",
+          "name": "聖騎士サーベルフィーリ"
         }
       ],
       "latestVerifiedCodeCommit": "ad371b3725fdb12bd6a83b1a4f5655d6f4e28730",
@@ -943711,6 +944372,11 @@
           "name": "太陽王ソウル・フェニックス",
           "reason": "公式QA35224で一番上だけ離れ、下の2体は元の状態・タップ・召喚酔いなしで残る。進化元が進化クリーチャーの場合は合法な再構築の選択、成立しない進化元の墓地送りも必要。通常スター進化の一つの残存スタックと異なるため流用のみで数えない。未実装・未加算。",
           "officialQa": "https://dm.takaratomy.co.jp/rule/qa_old/35224/"
+        },
+        {
+          "id": "dm25-001",
+          "name": "エルメテウス・雷撃・ドラゴン",
+          "reason": "Two official images and QA40367 reviewed. Before-last-shield grave movement must suspend native combined destruction payments/receipt-dependent operations, not return empty movement and bypass callers. Not partially implemented/countable."
         }
       ],
       "reprintsAndPartialNotCounted": true,
@@ -943722,11 +944388,11 @@
         "dm26rp4-OR1"
       ],
       "previewReleaseDate": "2026-12-19",
-      "next": "Continue from verified HEAD toward11849; bundled official research now includes Elmetheus last-shield ordering, Karma Zolostar shield replacement, and Saberfeelie borrowed tap-icon. Scope question physical packs/gacha/venue remains pending. No publication or unchanged full/long reruns.",
+      "next": "Continue toward11849 from verified HEAD. Next KarmaZolostar shield-to-owner-hand replacement/competing Zaha and ShieldGo official QA. Elmetheus requires before-last-shield move suspension across native combined costs, remains unimplemented; physical substitute scope question unanswered. No publication, full suite or unchanged long runs.",
       "nextCandidates": [
-        "dm22rp1-024",
-        "dm23rp2-025",
-        "dmrp13-006"
+        "dmex12-s05",
+        "dm25-001",
+        "dm22rp1-024"
       ],
       "reviewedAlreadySupported2693": [
         {
@@ -943753,16 +944419,16 @@
       ]
     },
     "lastTurnResult": {
-      "phase": 2697,
+      "phase": 2698,
       "status": "verified-local",
-      "supportedNames": 11767,
-      "remaining": 82,
-      "focusedDistinct": 31,
-      "relatedDistinct": 149,
+      "supportedNames": 11768,
+      "remaining": 81,
+      "focusedDistinct": 45,
+      "relatedDistinct": 230,
       "added": [
-        "dm23bd7-009"
+        "dmx12a-014"
       ],
-      "next": "Continue from verified HEAD toward11849; bundled official research now includes Elmetheus last-shield ordering, Karma Zolostar shield replacement, and Saberfeelie borrowed tap-icon. Scope question physical packs/gacha/venue remains pending. No publication or unchanged full/long reruns.",
+      "next": "Continue toward11849 from verified HEAD. Next KarmaZolostar shield-to-owner-hand replacement/competing Zaha and ShieldGo official QA. Elmetheus requires before-last-shield move suspension across native combined costs, remains unimplemented; physical substitute scope question unanswered. No publication, full suite or unchanged long runs.",
       "publication": {
         "pushed": false,
         "pages": false,
@@ -995688,10 +996354,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2697,
+    "phase": 2698,
     "threshold": 11849,
-    "supportedNames": 11767,
-    "pendingNames": 83,
+    "supportedNames": 11768,
+    "pendingNames": 82,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -995700,7 +996366,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2697.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2698.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

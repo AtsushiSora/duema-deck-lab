@@ -12312,6 +12312,10 @@ export function createSixPhotoRules(api){
  case'g34_AuraGraveReturn1460':{
   for(const ref of t.auras||[]){const x=own.grave.find(x=>x.uid===ref.uid&&(x.zoneSerial||0)===ref.serial);if(x)zoneMove(s,t.p,'grave',x.uid,t.to,t);}break;
  }
+ case'g34_BorrowTap2698':{
+  const x=sourceHost474(s,t)?.x;if(!x)break;const rows=api.borrowedTapOptions2698(s,t.p,x);
+  if(rows.length)choice(s,t,'タップ能力を使う他のクリーチャーを選ぶ',rows.map(r=>opt(r.label,{uid:r.uid,incarnation:r.incarnation,index:r.index},10,card(r.source).id)));break;
+ }
  case'g34_WisdomGuard2697':{
   (s.extLimits??=[]).push({kind:'g2697AllSpellProtection',player:t.p,turn:s.turn,expires:'end',who:s.active});
   start(s,t,[{op:'Target',element:true,to:'grave',filter:{element:true}},{op:'ShieldTop',opponent:true,n:1},{op:'GuardOffer2697'}]);break;
@@ -13495,6 +13499,10 @@ export function createSixPhotoRules(api){
   const x=v&&own.mana.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial&&!x.faceDown&&card(x).type==='aura'&&cost(card(x))<=t.max);
   const host=api.auraHost1352(s,t.p,t.host);
   if(x&&host&&api.canMoveZone(s,t.p,'mana')&&api.canEnter(s,t.p,card(x),{origin:'mana',execution:false,auraHost:t.host})){remove(own.mana,x.uid);if(!api.auraEntryReplacement2353(s,t.p,x,'mana')){clear(x,'battle');api.attachAura1352(s,t.p,x,host,'mana');}}break;
+ }
+ case'g34_BorrowTap2698':{
+  const x=sourceHost474(s,t)?.x,r=x&&api.borrowedTapOptions2698(s,t.p,x).find(r=>r.uid===v.uid&&r.incarnation===v.incarnation&&r.index===v.index);
+  if(r){const source=api.copySource(r.source,t.source);api.log(s,t.p,'borrowTap',card(t.source).name+'で'+r.label+'を使う',{cardId:t.source});put(s,task('g34_Sequence',t.p,source,{uid:t.uid,incarnation:t.incarnation||0,controller:t.p,defs:r.defs}));}break;
  }
  case'g34_GuardOffer2697':if(v)api.recastGuard2697(s,1-t.p,t.uid);break;
  case'g34_AuraPair2696':{
