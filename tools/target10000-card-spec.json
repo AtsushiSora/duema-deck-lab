@@ -209675,5 +209675,117 @@
     "spec": {
       "g2710ManaEntry": true
     }
+  },
+  "dm24rp4-026": {
+    "phase": 2711,
+    "faces": [
+      {
+        "name": "「双斬」の鬼 ウコン大丸＆サコン大丸",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーを召喚する時、自分の手札またはシールドゾーンのカードを、最大１枚ずつ墓地に置いてもよい。こうして墓地に置いたカード１枚につき、このクリーチャーの召喚コストを１少なくする。\nこのクリーチャーが出た時、次のうちいずれか１つを選ぶ。\n▶コスト２以下のクリーチャーを１体、自分の墓地から出す。\n▶相手のクリーチャーを１体選ぶ。その選んだクリーチャーとこのクリーチャーをバトルさせる。",
+        "race": "デモニオ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2711OffboardCost": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "コスト2以下を墓地から出す",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "deploy": true,
+                  "n": 1,
+                  "filter": {
+                    "creature": true,
+                    "max": 2
+                  }
+                }
+              ]
+            },
+            {
+              "label": "相手のクリーチャーとバトル",
+              "defs": [
+                {
+                  "op": "FightEnemy240",
+                  "g998EntryFight": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm24ex3-043": {
+    "phase": 2711,
+    "faces": [
+      {
+        "name": "「双斬」の鬼 ウコン大丸＆サコン大丸",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "このクリーチャーを召喚する時、自分の手札またはシールドゾーンのカードを、最大１枚ずつ墓地に置いてもよい。こうして墓地に置いたカード１枚につき、このクリーチャーの召喚コストを１少なくする。\nこのクリーチャーが出た時、次のうちいずれか１つを選ぶ。\n▶コスト２以下のクリーチャーを１体、自分の墓地から出す。\n▶相手のクリーチャーを１体選ぶ。その選んだクリーチャーとこのクリーチャーをバトルさせる。",
+        "race": "デモニオ",
+        "powerText": "5000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2711OffboardCost": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "コスト2以下を墓地から出す",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "deploy": true,
+                  "n": 1,
+                  "filter": {
+                    "creature": true,
+                    "max": 2
+                  }
+                }
+              ]
+            },
+            {
+              "label": "相手のクリーチャーとバトル",
+              "defs": [
+                {
+                  "op": "FightEnemy240",
+                  "g998EntryFight": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
   }
 }

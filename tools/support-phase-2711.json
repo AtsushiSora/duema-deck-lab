@@ -1,0 +1,248 @@
+{
+  "phase": 2711,
+  "baseline": "0ad3e258d9ab8f4a3a9260cd3842307833534df5",
+  "checkedAt": "2026-12-06T09:10:47.568Z",
+  "baseCount": 11780,
+  "target": 11849,
+  "description": "ウコン大丸＆サコン大丸：手札とシールドの各1枚の実際の墓地到着による軽減と、蘇生・強制バトル",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/31928/",
+    "https://dm.takaratomy.co.jp/rule/qa/41427/"
+  ],
+  "cards": [
+    {
+      "id": "dm24rp4-026",
+      "name": "「双斬」の鬼 ウコン大丸＆サコン大丸",
+      "canonicalId": "dm24rp4-026",
+      "printId": "dm24rp4-026",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp4-026",
+      "faces": [
+        {
+          "name": "「双斬」の鬼 ウコン大丸＆サコン大丸",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "このクリーチャーを召喚する時、自分の手札またはシールドゾーンのカードを、最大１枚ずつ墓地に置いてもよい。こうして墓地に置いたカード１枚につき、このクリーチャーの召喚コストを１少なくする。\nこのクリーチャーが出た時、次のうちいずれか１つを選ぶ。\n▶コスト２以下のクリーチャーを１体、自分の墓地から出す。\n▶相手のクリーチャーを１体選ぶ。その選んだクリーチャーとこのクリーチャーをバトルさせる。",
+          "race": "デモニオ",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g2711OffboardCost": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "g184Modes": true,
+            "modes": [
+              {
+                "label": "コスト2以下を墓地から出す",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "origin": "grave",
+                    "deploy": true,
+                    "n": 1,
+                    "filter": {
+                      "creature": true,
+                      "max": 2
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "相手のクリーチャーとバトル",
+                "defs": [
+                  {
+                    "op": "FightEnemy240",
+                    "g998EntryFight": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24rp4-026.jpg",
+      "imageSha256": "6a2f29a13502a09cab9787df9a012f8fcf45c6410ad5f27114dcab51d9222393",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24rp4-026-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "06d0b4beee88dc66c07c72945bd3c8f3cf9d3646205a4cb4e566141164136c45",
+        "allSearchIds": [
+          "dm24ex3-043",
+          "dm24rp4-026"
+        ],
+        "allExactPrints": [
+          "dm24rp4-026",
+          "dm24ex3-043"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-06T09:10:47.568Z",
+        "sha256": "46f04197d75a9865c0504b4af95a3f6d80cd6741e163d3ef11dacfc9c38fd2f6",
+        "facesMatched": true,
+        "imageSha256": "6a2f29a13502a09cab9787df9a012f8fcf45c6410ad5f27114dcab51d9222393"
+      }
+    }
+  ],
+  "printAliases": [
+    {
+      "id": "dm24ex3-043",
+      "name": "「双斬」の鬼 ウコン大丸＆サコン大丸",
+      "canonicalId": "dm24rp4-026",
+      "printId": "dm24ex3-043",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24ex3-043",
+      "faces": [
+        {
+          "name": "「双斬」の鬼 ウコン大丸＆サコン大丸",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "このクリーチャーを召喚する時、自分の手札またはシールドゾーンのカードを、最大１枚ずつ墓地に置いてもよい。こうして墓地に置いたカード１枚につき、このクリーチャーの召喚コストを１少なくする。\nこのクリーチャーが出た時、次のうちいずれか１つを選ぶ。\n▶コスト２以下のクリーチャーを１体、自分の墓地から出す。\n▶相手のクリーチャーを１体選ぶ。その選んだクリーチャーとこのクリーチャーをバトルさせる。",
+          "race": "デモニオ",
+          "powerText": "5000",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "g2711OffboardCost": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "g184Modes": true,
+            "modes": [
+              {
+                "label": "コスト2以下を墓地から出す",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "origin": "grave",
+                    "deploy": true,
+                    "n": 1,
+                    "filter": {
+                      "creature": true,
+                      "max": 2
+                    }
+                  }
+                ]
+              },
+              {
+                "label": "相手のクリーチャーとバトル",
+                "defs": [
+                  {
+                    "op": "FightEnemy240",
+                    "g998EntryFight": true
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm24ex3-043.jpg",
+      "imageSha256": "52b939a46b7c2ddadf92701162a4ac4d567911fc8af0524a761d410603fd7bb7",
+      "imageEvidenceFile": "tmp/duema-target-10000/research/dm24ex3-043-0.jpg",
+      "imageReviewed": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "06d0b4beee88dc66c07c72945bd3c8f3cf9d3646205a4cb4e566141164136c45",
+        "allSearchIds": [
+          "dm24ex3-043",
+          "dm24rp4-026"
+        ],
+        "allExactPrints": [
+          "dm24rp4-026",
+          "dm24ex3-043"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true
+      },
+      "verification": {
+        "checkedAt": "2026-12-06T09:10:47.568Z",
+        "sha256": "cb629195f3227d528a11bb7fa005e8ed4229122f4e520f89b0c0b8327ba3f6c9",
+        "facesMatched": true,
+        "imageSha256": "52b939a46b7c2ddadf92701162a4ac4d567911fc8af0524a761d410603fd7bb7"
+      }
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/31928/",
+      "sha256": "1c9939621b636d420a33abbe97f80a3b8dab33f50939735f0aad2e3feb70743c",
+      "checkedAt": "2026-12-06T09:10:47.568Z",
+      "reproduced": true,
+      "tests": "tests/standard2711-effects.test.mjs",
+      "ruling": "よくある質問 Q《BAKUOOON・ミッツァイル》の最初の能力で、破壊したクリーチャーの数だけコストを少なくしても召喚するマナが足りない場合でも、自分のクリーチャーを破壊だけすることはできますか? Aいいえ、自分のクリーチャーを破壊できるのは最終的にこのクリーチャーを正しく召喚できる時だけです。 ",
+      "generalRulingAppliedByAnalogy": true
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/41427/",
+      "sha256": "17ee0547bd238d2e564efe3822dd030cd3dea9024c48552fc159fcb2c28500ed",
+      "checkedAt": "2026-12-06T09:10:47.568Z",
+      "reproduced": true,
+      "tests": "tests/standard2711-effects.test.mjs",
+      "ruling": "よくある質問 Q相手の《煌ノ裁徒 ダイヤモン星》がバトルゾーンにいる状況です。自分が《樹食の超人》を召喚する時、コストを少なくできませんが、選んだカードを墓地に置けますか？ Aいいえ、コストを少なくする能力を無効にしますので、カードを選ぶこともできません。 ",
+      "generalRulingAppliedByAnalogy": true
+    }
+  ],
+  "held": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm25-001",
+      "dmex08-005",
+      "dm12-005"
+    ],
+    "rulingScope": "Two complete official printings/images. Actual grave-arrival receipts, card-only stacked shield selection, native hand/shield replacement continuations, atomic payable-cost confirmation per analogous general QA31928, whole optional-ability prohibition per analogous QA41427; complete mandatory choice of cost<=2 grave deployment or fight. Save IDs and existing replay schema preserved; no physical-condition substitutions.",
+    "focusedRun": "focused-2711-final",
+    "relatedRun": "related-2711",
+    "checkRun": "check-2711-final",
+    "resolvedAttempts": "Initial prototype failures were fixture cost/source and shield-choice shape mistakes. The additional automatic insufficient-payment regression exposed stale option scores; corrected rejection choices and remembered only the failed public attempt, resetting on changed visible/own cost state. Final81 cases pass both seats. No old long suite rerun.",
+    "rulingEvidence": {
+      "rulesSource": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+      "rulesSha256": "5e48112937d947d3302603361920c18969c4a276b6d9701a0c41d294804d79b3",
+      "sections": [
+        "601.1a",
+        "601.1b",
+        "601.1d",
+        "601.1e",
+        "601.1f",
+        "601.1g"
+      ],
+      "actualArrival": "Printed こうして墓地に置いた counts actual grave arrival, while phase2707 selects cards count. Native UID+zoneSerial receipts reused; neither selected-count reduction nor a new saved protocol is substituted.",
+      "qa31928": "Different card, general legal-summon-before-sacrifice principle; tested with native grave-to-mana and shield-stay replacements.",
+      "qa41427": "Different card, general cost-reduction prohibition disables the entire optional ability; tested suppressed and live DiamondStar."
+    }
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-06T09:10:47.568Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm24rp4-026": 4,
+      "dm24ex3-043": 4
+    }
+  },
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": []
+}

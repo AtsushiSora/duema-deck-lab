@@ -400576,18 +400576,72 @@
       "g2710ManaEntry": true,
       "supportBatch": "phase-2710",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm24rp4-026",
+      "name": "「双斬」の鬼 ウコン大丸＆サコン大丸",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "デモニオ",
+      "text": "このクリーチャーを召喚する時、自分の手札またはシールドゾーンのカードを、最大１枚ずつ墓地に置いてもよい。こうして墓地に置いたカード１枚につき、このクリーチャーの召喚コストを１少なくする。\nこのクリーチャーが出た時、次のうちいずれか１つを選ぶ。\n▶コスト２以下のクリーチャーを１体、自分の墓地から出す。\n▶相手のクリーチャーを１体選ぶ。その選んだクリーチャーとこのクリーチャーをバトルさせる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp4-026",
+      "limit": 4,
+      "g2711OffboardCost": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "コスト2以下を墓地から出す",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "deploy": true,
+                  "n": 1,
+                  "filter": {
+                    "creature": true,
+                    "max": 2
+                  }
+                }
+              ]
+            },
+            {
+              "label": "相手のクリーチャーとバトル",
+              "defs": [
+                {
+                  "op": "FightEnemy240",
+                  "g998EntryFight": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2711",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2710,
-    "checkedAt": "2026-12-06T08:00:27.459Z",
-    "baseCount": 11779,
+    "phase": 2711,
+    "checkedAt": "2026-12-06T09:10:47.568Z",
+    "baseCount": 11780,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11780,
+    "totalCount": 11781,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/42145/"
+      "https://dm.takaratomy.co.jp/rule/qa/31928/",
+      "https://dm.takaratomy.co.jp/rule/qa/41427/"
     ],
     "next": [
       "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
@@ -444294,6 +444348,21 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/48286/"
+        ],
+        "next": [
+          "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2710,
+        "checkedAt": "2026-12-06T08:00:27.459Z",
+        "baseCount": 11779,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11780,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/42145/"
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
