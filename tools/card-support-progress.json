@@ -954827,7 +954827,7 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-06T15:22:40.020631+00:00",
+      "checkedAt": "2026-12-06T16:19:04.334274+00:00",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
@@ -955311,23 +955311,23 @@
       }
     },
     "lastTurnResult": {
-      "checkedAt": "2026-12-06T15:58:21.274913+00:00",
+      "checkedAt": "2026-12-06T16:19:04.334274+00:00",
       "phases": [],
-      "kind": "primary-artist-reprint-followup",
+      "kind": "existing-name-and-twinpact-naming-maintenance",
       "supportedNames": 11787,
       "remainingNames": 62,
       "addedNames": 0,
-      "additionalCreatureFaceAssignments": 4,
-      "remainingInReviewedCohort": 20,
-      "otherArtistGapsRemain": true,
-      "artifact": "tools/target10000-artist-followup-references-2717.json",
+      "correctedExistingNames": 2,
+      "namingRuntimeFixes": 2,
+      "totalCasesPassed": 128,
+      "checkPassed": true,
+      "artifact": "tools/target10000-name-corrections-2717.json",
       "existingIdsAndFormatsPreserved": true,
       "publication": {
         "pushed": false,
         "pages": false,
         "netlifyUpdated": false
-      },
-      "latestVerifiedSourceCommit": "bc792468a170915ed49598fd5ab8085cf0d9fd08"
+      }
     },
     "registeredLongVerificationPending": [
       {
@@ -955760,7 +955760,7 @@
       "next": "User explicitly deferred both narration cards. Do not implement, count, or re-ask for their judging flow."
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-06T15:58:21.274913+00:00",
+      "checkedAt": "2026-12-06T16:19:04.334274+00:00",
       "status": "registration-incomplete-source-and-user-decisions-pending",
       "workInProgress": false,
       "newNames": 0,
@@ -955779,7 +955779,16 @@
         "artist2717-followup-source-audit",
         "artist2717-followup-name-audit"
       ],
-      "latestIndependentSourceCommit": "bc792468a170915ed49598fd5ab8085cf0d9fd08"
+      "latestIndependentSourceCommit": "bc792468a170915ed49598fd5ab8085cf0d9fd08",
+      "latestNameMaintenance": "tools/target10000-name-corrections-2717.json",
+      "latestNameMaintenanceValidation": [
+        "names2717-focused",
+        "names2717-prior",
+        "names2717-related",
+        "names2717-emotional",
+        "names2717-check",
+        "names2717-name-audit"
+      ]
     },
     "previousArtistCreditRepair2714": {
       "artifact": "tools/target10000-artist-gap-repair-2714.json",
@@ -956184,6 +956193,252 @@
       }
     },
     "latestNameCorrectionMaintenance": {
+      "checkedAt": "2026-12-06T16:19:04.334274+00:00",
+      "status": "verified-local-maintenance-no-new-registration",
+      "artifact": "tools/target10000-name-corrections-2717.json",
+      "baseline": "6a6f514bb422c92eb3036928a86eda4ede5f96c0",
+      "correctedExistingNames": [
+        {
+          "id": "dmrp19-020",
+          "oldName": "デンジャデオン",
+          "newName": "デンジャデオン <ラグマ.Star>"
+        },
+        {
+          "id": "dmbd14-015",
+          "oldName": "爆龍覇 リンクウッド /「お前の相手はオレだ、ザ=デッドマン！」",
+          "newName": "爆龍覇 リンクウッド / 「お前の相手はオレだ、ザ=デッドマン！」"
+        }
+      ],
+      "focusedCasesPassed": 24,
+      "relatedCasesPassed": 104,
+      "totalCasesPassed": 128,
+      "results": [
+        {
+          "name": "names2717-focused",
+          "command": [
+            "node",
+            "--test",
+            "tests/name-corrections2717.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.453,
+          "log": "tmp/duema-target-10000/names2717-focused.log",
+          "passed": 24,
+          "logSha256": "b0448a2d71f232cd6389f7367b7dce871f34a2b5ce8590eecb72d0042fb78933"
+        },
+        {
+          "name": "names2717-prior",
+          "command": [
+            "node",
+            "--test",
+            "tests/name-corrections2716.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 10.713,
+          "log": "tmp/duema-target-10000/names2717-prior.log",
+          "passed": 66,
+          "logSha256": "1e366f3a2139201c1116cef18fc09694629fb2e359c2af52dd88ed81d59148e3"
+        },
+        {
+          "name": "names2717-related",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Denjadeon|デンジャデオン|Linkwood|three canonical",
+            "tests/standard490-effects.test.mjs",
+            "tests/standard1361-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.319,
+          "log": "tmp/duema-target-10000/names2717-related.log",
+          "passed": 15,
+          "logSha256": "81203f806c64843e73059edd035cce272ecd9d0805832d60916cc7e7549d7de8"
+        },
+        {
+          "name": "names2717-emotional",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Emotional|emotional|Atari.*(names|NAME|named)|QA44102",
+            "tests/six-photo.test.mjs",
+            "tests/standard1964-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 16.506,
+          "log": "tmp/duema-target-10000/names2717-emotional.log",
+          "passed": 23,
+          "logSha256": "e73e2eabd851ee7da67a57e17dc76367f3d117f6109a819d9b3976c3c3ecc973"
+        },
+        {
+          "name": "names2717-check",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 25.292,
+          "log": "tmp/duema-target-10000/names2717-check.log",
+          "passed": 0,
+          "logSha256": "bc41f0416d8d89e05860fc7d92f9477e5d416edbf36741af44f938a022bf247e"
+        },
+        {
+          "name": "names2717-name-audit",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.111,
+          "log": "tmp/duema-target-10000/names2717-name-audit.log",
+          "passed": 0,
+          "logSha256": "ef79b9e27d8db5a41b0240941a0e50a06fe37b9ec27f0bcd2d63478dcb6c5042"
+        }
+      ],
+      "engineVersion": "0.605.32",
+      "appVersion": "0.722.38",
+      "supportedNames": 11787,
+      "remainingTo11849": 62,
+      "namesAdded": 0,
+      "checkPassed": true,
+      "emotionalTwinpactNamingFixed": true,
+      "registeredTwinpactDefinitionsChecked": 550,
+      "existingIdsAndFormatsPreserved": true,
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      }
+    },
+    "latestArtistAttributionResearch": {
+      "checkedAt": "2026-12-06T15:45:43.359163+00:00",
+      "status": "verified-primary-source-facts-not-card-registration",
+      "artifact": "tools/target10000-artist-attribution-research-2717.json",
+      "auditor": "tools/audit-artist-attribution2717.mjs",
+      "baseline": "a221c69568e05f03a646e86abba9d9d40cea8a00",
+      "imageComparisons": 87,
+      "newCreatureFaceAssignments": 74,
+      "sharedFaceAssignmentsRemaining": 133,
+      "creatureFaceAssignmentsRemaining": 24,
+      "sameArtCreditIdentityVariantsStillHeld": 4,
+      "differentArtStillHeld": 9,
+      "noSingleAuthorReferenceFaces": 11,
+      "supportedNames": 11787,
+      "remainingTo11849": 62,
+      "namesAdded": 0,
+      "applicationFilesUnchanged": 491,
+      "results": [
+        {
+          "name": "artist2717-source-audit",
+          "command": [
+            "node",
+            "tools/audit-artist-attribution2717.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.701,
+          "log": "tmp/duema-target-10000/artist2717-source-audit.log",
+          "logSha256": "d497329d3c837592d6eeb1619af6f1f2725b2ee9d5da5b2a99632795d718de5e"
+        },
+        {
+          "name": "artist2717-final-name-audit",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.136,
+          "log": "tmp/duema-target-10000/artist2717-final-name-audit.log",
+          "logSha256": "ef79b9e27d8db5a41b0240941a0e50a06fe37b9ec27f0bcd2d63478dcb6c5042"
+        }
+      ],
+      "check": "Reuse check-2716 with application/server bytes unchanged. Exact official HTML/image sources and previous credit evidence validated independently; no runtime or new card enabled.",
+      "next": "For the24 unresolved creature faces, obtain a same-art standalone official credit or another direct official face credit. Keep unrelated shared spell credits unassigned. Other low-resolution/uncredited/fragments and exact missing detail evidence remain open. Pen is not registered until its entire eligible physical-face illustrator corpus is verified. Do not repeat the87 completed comparisons. Target remains11849; narration2 deferred and policy/compatibility questions pending.",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "localCommit": "ddfc3c1b23b2d25c3a573560af3158a588916265",
+      "followUp": "tools/target10000-artist-followup-references-2717.json"
+    },
+    "latestArtistFollowupResearch": {
+      "checkedAt": "2026-12-06T15:58:21.274913+00:00",
+      "kind": "bounded-official-source-followup",
+      "status": "verified-source-facts-not-card-registration",
+      "baseline": "d49355a8f66d461bc6cb0eb07658548777031b46",
+      "artifact": "tools/target10000-artist-followup-references-2717.json",
+      "auditor": "tools/audit-artist-followup2717.mjs",
+      "officialSearches": 16,
+      "indexedMetadataPages": 208,
+      "additionalCreatureFaceAssignments": 4,
+      "cohortAssignmentsConfirmed": 78,
+      "cohortAssignmentsRemaining": 20,
+      "sharedFaceAssignmentsRemaining": 129,
+      "namesAdded": 0,
+      "supportedNames": 11787,
+      "remainingTo11849": 62,
+      "otherGapsUnchanged": {
+        "linkedFragmentsWithoutFullComposite": 16,
+        "lowResolutionCreditFaces": 39,
+        "fullFacesWithoutPrintedCredit": 29,
+        "missingDetailAuthorSource": "dm22rp2-1s"
+      },
+      "results": [
+        {
+          "name": "artist2717-followup-search",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/artist2717-followup-search.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 78.771,
+          "log": "tmp/duema-target-10000/artist2717-followup-search.log",
+          "logSha256": "ff04d28830530673bbbe3d7c55f79ac4bd0709c10299c2f4cf6289712d7fa96f"
+        },
+        {
+          "name": "artist2717-followup-source-audit",
+          "command": [
+            "node",
+            "tools/audit-artist-followup2717.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.475,
+          "log": "tmp/duema-target-10000/artist2717-followup-source-audit.log",
+          "logSha256": "387f3a508e554476242f115fcbbc9ff755146ab8b03c7473f167a5b1f5ee9f2c"
+        },
+        {
+          "name": "artist2717-followup-name-audit",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.627,
+          "log": "tmp/duema-target-10000/artist2717-followup-name-audit.log",
+          "logSha256": "ef79b9e27d8db5a41b0240941a0e50a06fe37b9ec27f0bcd2d63478dcb6c5042"
+        }
+      ],
+      "applicationCheck": "Reuse passing check-2716 (23.266s), since the follow-up source auditor independently verifies all491 dist/server bytes unchanged from d49355a8. No whole npm test or unchanged regression group repeated.",
+      "next": "Do not repeat these16 complete official metadata searches or the four matched comparisons. Keep the20 residual creature-face assignments, separate low-resolution/uncredited/fragments, author identity variants and missing detail source open. Pen remains unregistered until its entire ability corpus is verified. Continue other ordinary candidates where primary rules become sufficient. Narration2 remains explicitly deferred; external-condition scope and mutual-loss compatibility decisions remain unanswered. No push or deployment.",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "localCommit": "bc792468a170915ed49598fd5ab8085cf0d9fd08"
+    },
+    "previousNameCorrectionMaintenance2716": {
       "checkedAt": "2026-12-06T15:03:53.405Z",
       "status": "verified-local-maintenance-no-new-registration",
       "artifact": "tools/target10000-name-corrections-2716.json",
@@ -956328,132 +956583,10 @@
         "netlifyUpdated": false
       },
       "localCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa"
-    },
-    "latestArtistAttributionResearch": {
-      "checkedAt": "2026-12-06T15:45:43.359163+00:00",
-      "status": "verified-primary-source-facts-not-card-registration",
-      "artifact": "tools/target10000-artist-attribution-research-2717.json",
-      "auditor": "tools/audit-artist-attribution2717.mjs",
-      "baseline": "a221c69568e05f03a646e86abba9d9d40cea8a00",
-      "imageComparisons": 87,
-      "newCreatureFaceAssignments": 74,
-      "sharedFaceAssignmentsRemaining": 133,
-      "creatureFaceAssignmentsRemaining": 24,
-      "sameArtCreditIdentityVariantsStillHeld": 4,
-      "differentArtStillHeld": 9,
-      "noSingleAuthorReferenceFaces": 11,
-      "supportedNames": 11787,
-      "remainingTo11849": 62,
-      "namesAdded": 0,
-      "applicationFilesUnchanged": 491,
-      "results": [
-        {
-          "name": "artist2717-source-audit",
-          "command": [
-            "node",
-            "tools/audit-artist-attribution2717.mjs"
-          ],
-          "code": 0,
-          "timedout": false,
-          "seconds": 5.701,
-          "log": "tmp/duema-target-10000/artist2717-source-audit.log",
-          "logSha256": "d497329d3c837592d6eeb1619af6f1f2725b2ee9d5da5b2a99632795d718de5e"
-        },
-        {
-          "name": "artist2717-final-name-audit",
-          "command": [
-            "node",
-            "tools/audit-card-support.mjs"
-          ],
-          "code": 0,
-          "timedout": false,
-          "seconds": 1.136,
-          "log": "tmp/duema-target-10000/artist2717-final-name-audit.log",
-          "logSha256": "ef79b9e27d8db5a41b0240941a0e50a06fe37b9ec27f0bcd2d63478dcb6c5042"
-        }
-      ],
-      "check": "Reuse check-2716 with application/server bytes unchanged. Exact official HTML/image sources and previous credit evidence validated independently; no runtime or new card enabled.",
-      "next": "For the24 unresolved creature faces, obtain a same-art standalone official credit or another direct official face credit. Keep unrelated shared spell credits unassigned. Other low-resolution/uncredited/fragments and exact missing detail evidence remain open. Pen is not registered until its entire eligible physical-face illustrator corpus is verified. Do not repeat the87 completed comparisons. Target remains11849; narration2 deferred and policy/compatibility questions pending.",
-      "publication": {
-        "pushed": false,
-        "pages": false,
-        "netlifyUpdated": false
-      },
-      "localCommit": "ddfc3c1b23b2d25c3a573560af3158a588916265",
-      "followUp": "tools/target10000-artist-followup-references-2717.json"
-    },
-    "latestArtistFollowupResearch": {
-      "checkedAt": "2026-12-06T15:58:21.274913+00:00",
-      "kind": "bounded-official-source-followup",
-      "status": "verified-source-facts-not-card-registration",
-      "baseline": "d49355a8f66d461bc6cb0eb07658548777031b46",
-      "artifact": "tools/target10000-artist-followup-references-2717.json",
-      "auditor": "tools/audit-artist-followup2717.mjs",
-      "officialSearches": 16,
-      "indexedMetadataPages": 208,
-      "additionalCreatureFaceAssignments": 4,
-      "cohortAssignmentsConfirmed": 78,
-      "cohortAssignmentsRemaining": 20,
-      "sharedFaceAssignmentsRemaining": 129,
-      "namesAdded": 0,
-      "supportedNames": 11787,
-      "remainingTo11849": 62,
-      "otherGapsUnchanged": {
-        "linkedFragmentsWithoutFullComposite": 16,
-        "lowResolutionCreditFaces": 39,
-        "fullFacesWithoutPrintedCredit": 29,
-        "missingDetailAuthorSource": "dm22rp2-1s"
-      },
-      "results": [
-        {
-          "name": "artist2717-followup-search",
-          "command": [
-            "node",
-            "tmp/duema-target-10000/artist2717-followup-search.mjs"
-          ],
-          "code": 0,
-          "timedout": false,
-          "seconds": 78.771,
-          "log": "tmp/duema-target-10000/artist2717-followup-search.log",
-          "logSha256": "ff04d28830530673bbbe3d7c55f79ac4bd0709c10299c2f4cf6289712d7fa96f"
-        },
-        {
-          "name": "artist2717-followup-source-audit",
-          "command": [
-            "node",
-            "tools/audit-artist-followup2717.mjs"
-          ],
-          "code": 0,
-          "timedout": false,
-          "seconds": 6.475,
-          "log": "tmp/duema-target-10000/artist2717-followup-source-audit.log",
-          "logSha256": "387f3a508e554476242f115fcbbc9ff755146ab8b03c7473f167a5b1f5ee9f2c"
-        },
-        {
-          "name": "artist2717-followup-name-audit",
-          "command": [
-            "node",
-            "tools/audit-card-support.mjs"
-          ],
-          "code": 0,
-          "timedout": false,
-          "seconds": 1.627,
-          "log": "tmp/duema-target-10000/artist2717-followup-name-audit.log",
-          "logSha256": "ef79b9e27d8db5a41b0240941a0e50a06fe37b9ec27f0bcd2d63478dcb6c5042"
-        }
-      ],
-      "applicationCheck": "Reuse passing check-2716 (23.266s), since the follow-up source auditor independently verifies all491 dist/server bytes unchanged from d49355a8. No whole npm test or unchanged regression group repeated.",
-      "next": "Do not repeat these16 complete official metadata searches or the four matched comparisons. Keep the20 residual creature-face assignments, separate low-resolution/uncredited/fragments, author identity variants and missing detail source open. Pen remains unregistered until its entire ability corpus is verified. Continue other ordinary candidates where primary rules become sufficient. Narration2 remains explicitly deferred; external-condition scope and mutual-loss compatibility decisions remain unanswered. No push or deployment.",
-      "publication": {
-        "pushed": false,
-        "pages": false,
-        "netlifyUpdated": false
-      },
-      "localCommit": "bc792468a170915ed49598fd5ab8085cf0d9fd08"
     }
   },
   "registeredCardVerification": {
-    "checkedAt": "2026-11-20",
+    "checkedAt": "2026-12-06T16:19:04.334274+00:00",
     "registrationCommit": "477ba594",
     "automation": {
       "id": "duema-deck-lab",
@@ -1008339,25 +1008472,128 @@
       "localCommit": "ff55f352825d6562c1c4a9feb872934f947957cf"
     },
     "latestNameIdentityCorrection": {
-      "checkedAt": "2026-12-06T15:03:53.405Z",
+      "checkedAt": "2026-12-06T16:19:04.334274+00:00",
       "status": "verified-local-maintenance-no-new-registration",
-      "artifact": "tools/target10000-name-corrections-2716.json",
-      "baseline": "ed7eae2c7d02f253aeb492382e7a2aa1f1dc37a4",
-      "focusedCasesPassed": 66,
-      "relatedCasesPassed": 66,
-      "totalCasesPassed": 132,
-      "supportedNames": 11786,
-      "remainingTo11849": 63,
+      "artifact": "tools/target10000-name-corrections-2717.json",
+      "baseline": "6a6f514bb422c92eb3036928a86eda4ede5f96c0",
+      "correctedExistingNames": [
+        {
+          "id": "dmrp19-020",
+          "oldName": "デンジャデオン",
+          "newName": "デンジャデオン <ラグマ.Star>"
+        },
+        {
+          "id": "dmbd14-015",
+          "oldName": "爆龍覇 リンクウッド /「お前の相手はオレだ、ザ=デッドマン！」",
+          "newName": "爆龍覇 リンクウッド / 「お前の相手はオレだ、ザ=デッドマン！」"
+        }
+      ],
+      "focusedCasesPassed": 24,
+      "relatedCasesPassed": 104,
+      "totalCasesPassed": 128,
+      "results": [
+        {
+          "name": "names2717-focused",
+          "command": [
+            "node",
+            "--test",
+            "tests/name-corrections2717.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.453,
+          "log": "tmp/duema-target-10000/names2717-focused.log",
+          "passed": 24,
+          "logSha256": "b0448a2d71f232cd6389f7367b7dce871f34a2b5ce8590eecb72d0042fb78933"
+        },
+        {
+          "name": "names2717-prior",
+          "command": [
+            "node",
+            "--test",
+            "tests/name-corrections2716.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 10.713,
+          "log": "tmp/duema-target-10000/names2717-prior.log",
+          "passed": 66,
+          "logSha256": "1e366f3a2139201c1116cef18fc09694629fb2e359c2af52dd88ed81d59148e3"
+        },
+        {
+          "name": "names2717-related",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Denjadeon|デンジャデオン|Linkwood|three canonical",
+            "tests/standard490-effects.test.mjs",
+            "tests/standard1361-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.319,
+          "log": "tmp/duema-target-10000/names2717-related.log",
+          "passed": 15,
+          "logSha256": "81203f806c64843e73059edd035cce272ecd9d0805832d60916cc7e7549d7de8"
+        },
+        {
+          "name": "names2717-emotional",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Emotional|emotional|Atari.*(names|NAME|named)|QA44102",
+            "tests/six-photo.test.mjs",
+            "tests/standard1964-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 16.506,
+          "log": "tmp/duema-target-10000/names2717-emotional.log",
+          "passed": 23,
+          "logSha256": "e73e2eabd851ee7da67a57e17dc76367f3d117f6109a819d9b3976c3c3ecc973"
+        },
+        {
+          "name": "names2717-check",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 25.292,
+          "log": "tmp/duema-target-10000/names2717-check.log",
+          "passed": 0,
+          "logSha256": "bc41f0416d8d89e05860fc7d92f9477e5d416edbf36741af44f938a022bf247e"
+        },
+        {
+          "name": "names2717-name-audit",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.111,
+          "log": "tmp/duema-target-10000/names2717-name-audit.log",
+          "passed": 0,
+          "logSha256": "ef79b9e27d8db5a41b0240941a0e50a06fe37b9ec27f0bcd2d63478dcb6c5042"
+        }
+      ],
+      "engineVersion": "0.605.32",
+      "appVersion": "0.722.38",
+      "supportedNames": 11787,
+      "remainingTo11849": 62,
       "namesAdded": 0,
-      "engineVersion": "0.605.30",
+      "checkPassed": true,
+      "emotionalTwinpactNamingFixed": true,
+      "registeredTwinpactDefinitionsChecked": 550,
       "existingIdsAndFormatsPreserved": true,
       "publication": {
         "pushed": false,
         "pages": false,
         "netlifyUpdated": false
-      },
-      "checkPassed": true,
-      "localCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa"
+      }
     },
     "latestArtistSourceResearch": {
       "artifact": "tools/target10000-artist-followup-references-2717.json",

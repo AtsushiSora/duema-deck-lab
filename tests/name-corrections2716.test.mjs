@@ -13,6 +13,7 @@ import {e,board,add,act,legal,restore,online} from './duelist-family-fixture.mjs
 import {data,snapshot,details} from './target-fixture.mjs';
 const m=JSON.parse(fs.readFileSync('tools/target10000-name-corrections-2716.json'));
 const old=p=>execFileSync('git',['show',m.baseline+':'+p],{maxBuffer:64*1024*1024});
+const recorded=p=>execFileSync('git',['show',m.localCommit+':'+p],{maxBuffer:64*1024*1024});
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const corrected=new Map(m.corrections.map(r=>[r.id,r]));
 const cat=createCatalogue(snapshot,data.cards,details),D='dmx15-002';
@@ -20,27 +21,29 @@ const finish=s=>{for(let i=0;s.decision&&s.winner===null;i++){assert.ok(i<60);e.
 function playGod(s,p){s.active=p;s.phase='main';const x=add(s,p,'hand',D);act(s,'play',a=>a.uid===x.uid&&!a.alternative);assert.equal(s.decision?.task?.op,'g31_CentralName2466');return x;}
 function oldPendingName(s,r){const i=s.decision.choices.findIndex(c=>c.value===r.newName);assert.ok(i>=0);s.decision.choices[i]={...s.decision.choices[i],label:r.oldName,value:r.oldName};return i;}
 
-test('six printed-name corrections retain every original ID and all other definition fields',()=>{
+test('phase2716 recorded correction commit retains every original ID and all other definition fields',()=>{
   const before=JSON.parse(old('dist/cards.json'));
-  assert.equal(data.cards.length,11786);assert.equal(new Set(data.cards.map(c=>nameKey(c.name))).size,11786);
-  assert.deepEqual(data,{...before,cards:before.cards.map(c=>corrected.has(c.id)?{...c,name:corrected.get(c.id).newName}:c)});
+  const after=JSON.parse(recorded('dist/cards.json'));
+  assert.equal(after.cards.length,11786);assert.equal(new Set(after.cards.map(c=>nameKey(c.name))).size,11786);
+  assert.deepEqual(after,{...before,cards:before.cards.map(c=>corrected.has(c.id)?{...c,name:corrected.get(c.id).newName}:c)});
   for(const path of ['dist/details.json','dist/catalogue.json']){
-    const original=JSON.parse(old(path)),actual=path.includes('details')?details:snapshot;
+    const original=JSON.parse(old(path)),actual=JSON.parse(recorded(path));
     const expected=structuredClone(original);
     for(const row of expected.cards){const r=corrected.get(row.id);if(r){row.name=r.newName;if(row.faces)row.faces[0].name=r.newName;}}
     assert.deepEqual(actual,expected);
   }
-  for(const path of ['dist/decks.js','dist/card-printings.js','dist/card-printings-data.js','server/duel-core.mjs'])assert.equal(sha(fs.readFileSync(path)),sha(old(path)),path);
+  for(const path of ['dist/decks.js','dist/card-printings.js','dist/card-printings-data.js','server/duel-core.mjs'])assert.equal(sha(recorded(path)),sha(old(path)),path);
   assert.equal(m.namesAdded,0);
 });
 
-test('naming choices preserve prior creature names and replace combined Twinpact labels with real creature faces',()=>{
+test('phase2716 recorded naming repair is preserved by later naming-choice updates',()=>{
   const prior=JSON.parse(old('dist/god-creature-names2466.js').toString().split('export const GOD_CREATURE_NAMES2466=')[1].replace(/;\s*$/,''));
-  const normalized=[...new Set(prior.map(correctedPrintedName2716))];
-  const removed=normalized.filter(n=>!GOD_CREATURE_NAMES2466.includes(n));
+  const historical=JSON.parse(recorded('dist/god-creature-names2466.js').toString().match(/export const GOD_CREATURE_NAMES2466=(\[[^\n]*\]);/)[1]);
+  const normalized=[...new Set(prior.map(n=>m.corrections.find(r=>r.oldName===n)?.newName??n))];
+  const removed=normalized.filter(n=>!historical.includes(n));
   assert.equal(removed.length,126);
   for(const name of removed)assert.ok(Object.hasOwn(LEGACY_GOD_NAMES2716,name),name);
-  const added=GOD_CREATURE_NAMES2466.filter(n=>!normalized.includes(n));
+  const added=historical.filter(n=>!normalized.includes(n));
   assert.equal(added.length,7);
   for(const name of added)assert.ok(data.cards.some(c=>c.type==='creature'&&c.name===name),name);
   for(const [combined,front] of Object.entries(LEGACY_GOD_NAMES2716)){
@@ -52,6 +55,7 @@ test('naming choices preserve prior creature names and replace combined Twinpact
     assert.equal(correctedGodName2716(combined),front);
   }
   assert.equal(Object.keys(LEGACY_GOD_NAMES2716).length,127);
+  const currentNames=new Set(GOD_CREATURE_NAMES2466);for(const name of historical)assert.ok(currentNames.has(correctedPrintedName2716(name)),name);
   for(const name of ['constructor','toString','__proto__'])assert.equal(correctedGodName2716(name),name);
 });
 
