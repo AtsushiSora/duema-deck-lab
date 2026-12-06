@@ -1,0 +1,666 @@
+{
+  "phase": 2722,
+  "baseline": "98576884abf1d3ed47ee510ae242a8448d8c9075",
+  "checkedAt": "2026-12-06T22:09:47.077Z",
+  "baseCount": 11804,
+  "target": 11849,
+  "description": "Three full official DuelTube multicolor Civil Count creatures. Native shield-group departure, per-card draw, modes, escape and power auras. Conditional tapped break reduction reads effective source abilities. IDs and save schema unchanged.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/rule/qa/41983/",
+    "https://dm.takaratomy.co.jp/rule/qa/42949/",
+    "https://dm.takaratomy.co.jp/rule/qa/43222/",
+    "https://dm.takaratomy.co.jp/rule/qa/43224/",
+    "https://dm.takaratomy.co.jp/rule/qa/31924/"
+  ],
+  "cards": [
+    {
+      "id": "dm26rp4-007",
+      "name": "邪輪 ヨンク=ドメチアーレ",
+      "source": "https://www.youtube.com/watch?v=gPH8uChWsgg",
+      "image": "assets/card-previews/dm26rp4-007.jpg",
+      "imageSha256": "a63c8123e8dfb2f44c4460b361fa636e2dada4d946aff6db08002c726e02ef73",
+      "imageEvidenceFile": "dist/assets/card-previews/dm26rp4-007.jpg",
+      "sourceEvidenceFile": "tools/official-video-evidence/dm26rp4-007.json",
+      "sourceSha256": "2564cde4214ed3315a45f223bd6942c245025db39ac876a69637e401f64a65f3",
+      "timestampSeconds": 110.48,
+      "printedManaValue": 1,
+      "faces": [
+        {
+          "name": "邪輪 ヨンク=ドメチアーレ",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/闇",
+          "civilizations": [
+            "光",
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "W・ブレイカー\nこのクリーチャーが出た時または攻撃する時、次の中から１回選ぶ。\n▷自分の山札の上から１枚をシールド化する。\n▷相手のクリーチャーを１体選び、シールド化する。\nシビルカウント３：自分のシールドが離れた時、自分の闇の、クリーチャーまたはタマシードが合計３つ以上あれば、このクリーチャーは相手のシールドを１つブレイクしてもよい。\nエスケープ（このクリーチャーが破壊される時、かわりに自分のシールドを１つ手札に加えてもよい。その「S・トリガー」は使えない）",
+          "race": "メカ・デル・ディネロ/ブランアビス",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ],
+      "imageReviewed": true,
+      "reviewedAt": "2026-12-06T22:09:47.077Z",
+      "printedId": "26RP4 VR 7/77",
+      "releaseDate": "2026-12-19",
+      "productPreview": true,
+      "publisher": "Takara Tomy DuelTube",
+      "rarity": "VR",
+      "artist": "Ishibashi Yosuke",
+      "allExactPrints": [
+        "dm26rp4-007"
+      ],
+      "searchFile": "tmp/duema-target-10000/corocoro2725/search2722-dm26rp4-007.html",
+      "searchSha256": "bf482c31a2f4e31825dd7e49b9275e65a2dc02be5f8e6a5baf46f78080191e04",
+      "canonicalId": "dm26rp4-007",
+      "printId": "dm26rp4-007",
+      "spec": {
+        "breaker": 2,
+        "escape": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "g184Modes": true,
+            "modes": [
+              {
+                "label": "山札の上から１枚をシールド化",
+                "defs": [
+                  {
+                    "op": "ShieldTop",
+                    "n": 1
+                  }
+                ]
+              },
+              {
+                "label": "相手のクリーチャー１体をシールド化",
+                "defs": [
+                  {
+                    "op": "Target",
+                    "to": "shields",
+                    "toOwnerShields": true,
+                    "filter": {
+                      "creature": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "g34Attack": [
+          {
+            "op": "Choose",
+            "g184Modes": true,
+            "modes": [
+              {
+                "label": "山札の上から１枚をシールド化",
+                "defs": [
+                  {
+                    "op": "ShieldTop",
+                    "n": 1
+                  }
+                ]
+              },
+              {
+                "label": "相手のクリーチャー１体をシールド化",
+                "defs": [
+                  {
+                    "op": "Target",
+                    "to": "shields",
+                    "toOwnerShields": true,
+                    "filter": {
+                      "creature": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "g2317ShieldGroupLeft": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "creatureOrSeed": true,
+              "color": "闇",
+              "faceUp": true,
+              "g258Civil": 3
+            },
+            "defs": [
+              {
+                "op": "Break497",
+                "n": 1,
+                "optional": true,
+                "g747CreatureBreak": true,
+                "g913DepartedBreaker": true,
+                "g1084FixedBreak": true
+              }
+            ]
+          }
+        ]
+      },
+      "officialProductPreview": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "bf482c31a2f4e31825dd7e49b9275e65a2dc02be5f8e6a5baf46f78080191e04",
+        "searchFile": "tmp/duema-target-10000/corocoro2725/search2722-dm26rp4-007.html",
+        "allSearchIds": [],
+        "allExactPrints": [
+          "dm26rp4-007"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true,
+        "officialPreview": {
+          "id": "dm26rp4-007",
+          "name": "邪輪 ヨンク=ドメチアーレ",
+          "source": "https://www.youtube.com/watch?v=gPH8uChWsgg",
+          "image": "assets/card-previews/dm26rp4-007.jpg",
+          "imageSha256": "a63c8123e8dfb2f44c4460b361fa636e2dada4d946aff6db08002c726e02ef73",
+          "imageEvidenceFile": "dist/assets/card-previews/dm26rp4-007.jpg",
+          "sourceEvidenceFile": "tools/official-video-evidence/dm26rp4-007.json",
+          "sourceSha256": "2564cde4214ed3315a45f223bd6942c245025db39ac876a69637e401f64a65f3",
+          "timestampSeconds": 110.48,
+          "printedManaValue": 1,
+          "faces": [
+            {
+              "name": "邪輪 ヨンク=ドメチアーレ",
+              "typeText": "クリーチャー",
+              "civilizationText": "光/闇",
+              "civilizations": [
+                "光",
+                "闇"
+              ],
+              "cost": 5,
+              "costText": "5",
+              "abilityText": "W・ブレイカー\nこのクリーチャーが出た時または攻撃する時、次の中から１回選ぶ。\n▷自分の山札の上から１枚をシールド化する。\n▷相手のクリーチャーを１体選び、シールド化する。\nシビルカウント３：自分のシールドが離れた時、自分の闇の、クリーチャーまたはタマシードが合計３つ以上あれば、このクリーチャーは相手のシールドを１つブレイクしてもよい。\nエスケープ（このクリーチャーが破壊される時、かわりに自分のシールドを１つ手札に加えてもよい。その「S・トリガー」は使えない）",
+              "race": "メカ・デル・ディネロ/ブランアビス",
+              "powerText": "6000",
+              "missingFields": []
+            }
+          ],
+          "imageReviewed": true,
+          "reviewedAt": "2026-12-06T22:09:47.077Z",
+          "printedId": "26RP4 VR 7/77",
+          "releaseDate": "2026-12-19",
+          "productPreview": true,
+          "publisher": "Takara Tomy DuelTube",
+          "rarity": "VR",
+          "artist": "Ishibashi Yosuke",
+          "allExactPrints": [
+            "dm26rp4-007"
+          ],
+          "searchFile": "tmp/duema-target-10000/corocoro2725/search2722-dm26rp4-007.html",
+          "searchSha256": "bf482c31a2f4e31825dd7e49b9275e65a2dc02be5f8e6a5baf46f78080191e04"
+        }
+      },
+      "manaVerification": {
+        "checkedAt": "2026-12-06T22:09:47.077Z",
+        "source": "assets/card-previews/dm26rp4-007.jpg",
+        "sha256": "a63c8123e8dfb2f44c4460b361fa636e2dada4d946aff6db08002c726e02ef73",
+        "printedManaValue": 1,
+        "reviewedAt": "2026-12-06T22:09:47.077Z"
+      },
+      "verification": {
+        "checkedAt": "2026-12-06T22:09:47.077Z",
+        "sha256": "2564cde4214ed3315a45f223bd6942c245025db39ac876a69637e401f64a65f3",
+        "facesMatched": true,
+        "imageSha256": "a63c8123e8dfb2f44c4460b361fa636e2dada4d946aff6db08002c726e02ef73"
+      }
+    },
+    {
+      "id": "dm26rp4-009",
+      "name": "邪句 コトダマ=バンデ",
+      "source": "https://www.youtube.com/watch?v=gPH8uChWsgg",
+      "image": "assets/card-previews/dm26rp4-009.jpg",
+      "imageSha256": "1b7b9916dcc5dd670bc5e1d1ddd80a9095e18ea3d6d6f4707979dd99125d4741",
+      "imageEvidenceFile": "dist/assets/card-previews/dm26rp4-009.jpg",
+      "sourceEvidenceFile": "tools/official-video-evidence/dm26rp4-009.json",
+      "sourceSha256": "5be96df3174abcf1334f4b9a29373c0357d27db3d2a53483426c95e3d9253fbe",
+      "timestampSeconds": 242.08,
+      "printedManaValue": 1,
+      "faces": [
+        {
+          "name": "邪句 コトダマ=バンデ",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/闇",
+          "civilizations": [
+            "水",
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nW・ブレイカー\n自分のターンの終わりに、カードを２枚引いてもよい。そうしたら、自分の手札を１枚捨てる。\nシビルカウント３：自分がカードを引いた時、自分の闇の、クリーチャーまたはタマシードが合計３つ以上あれば、相手は自身の手札を１枚選び、捨てる。",
+          "race": "マジック・コマンド・ドラゴン/アズールアビス",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ],
+      "imageReviewed": true,
+      "reviewedAt": "2026-12-06T22:09:47.077Z",
+      "printedId": "26RP4 VR 9/77",
+      "releaseDate": "2026-12-19",
+      "productPreview": true,
+      "publisher": "Takara Tomy DuelTube",
+      "rarity": "VR",
+      "artist": "nablange",
+      "allExactPrints": [
+        "dm26rp4-009"
+      ],
+      "searchFile": "tmp/duema-target-10000/corocoro2725/search2722-dm26rp4-009.html",
+      "searchSha256": "bf482c31a2f4e31825dd7e49b9275e65a2dc02be5f8e6a5baf46f78080191e04",
+      "canonicalId": "dm26rp4-009",
+      "printId": "dm26rp4-009",
+      "spec": {
+        "gStrike": true,
+        "breaker": 2,
+        "g174End": [
+          {
+            "op": "Offer",
+            "title": "カードを２枚引き、手札を１枚捨てる？",
+            "defs": [
+              {
+                "op": "Draw",
+                "n": 2
+              },
+              {
+                "op": "Discard",
+                "owner": "self",
+                "n": 1
+              }
+            ]
+          }
+        ],
+        "g1528OwnDraw": [
+          {
+            "op": "IfOwn",
+            "filter": {
+              "creatureOrSeed": true,
+              "color": "闇",
+              "faceUp": true,
+              "g258Civil": 3
+            },
+            "defs": [
+              {
+                "op": "Discard",
+                "n": 1
+              }
+            ]
+          }
+        ]
+      },
+      "officialProductPreview": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "bf482c31a2f4e31825dd7e49b9275e65a2dc02be5f8e6a5baf46f78080191e04",
+        "searchFile": "tmp/duema-target-10000/corocoro2725/search2722-dm26rp4-009.html",
+        "allSearchIds": [],
+        "allExactPrints": [
+          "dm26rp4-009"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true,
+        "officialPreview": {
+          "id": "dm26rp4-009",
+          "name": "邪句 コトダマ=バンデ",
+          "source": "https://www.youtube.com/watch?v=gPH8uChWsgg",
+          "image": "assets/card-previews/dm26rp4-009.jpg",
+          "imageSha256": "1b7b9916dcc5dd670bc5e1d1ddd80a9095e18ea3d6d6f4707979dd99125d4741",
+          "imageEvidenceFile": "dist/assets/card-previews/dm26rp4-009.jpg",
+          "sourceEvidenceFile": "tools/official-video-evidence/dm26rp4-009.json",
+          "sourceSha256": "5be96df3174abcf1334f4b9a29373c0357d27db3d2a53483426c95e3d9253fbe",
+          "timestampSeconds": 242.08,
+          "printedManaValue": 1,
+          "faces": [
+            {
+              "name": "邪句 コトダマ=バンデ",
+              "typeText": "クリーチャー",
+              "civilizationText": "水/闇",
+              "civilizations": [
+                "水",
+                "闇"
+              ],
+              "cost": 5,
+              "costText": "5",
+              "abilityText": "G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nW・ブレイカー\n自分のターンの終わりに、カードを２枚引いてもよい。そうしたら、自分の手札を１枚捨てる。\nシビルカウント３：自分がカードを引いた時、自分の闇の、クリーチャーまたはタマシードが合計３つ以上あれば、相手は自身の手札を１枚選び、捨てる。",
+              "race": "マジック・コマンド・ドラゴン/アズールアビス",
+              "powerText": "7000",
+              "missingFields": []
+            }
+          ],
+          "imageReviewed": true,
+          "reviewedAt": "2026-12-06T22:09:47.077Z",
+          "printedId": "26RP4 VR 9/77",
+          "releaseDate": "2026-12-19",
+          "productPreview": true,
+          "publisher": "Takara Tomy DuelTube",
+          "rarity": "VR",
+          "artist": "nablange",
+          "allExactPrints": [
+            "dm26rp4-009"
+          ],
+          "searchFile": "tmp/duema-target-10000/corocoro2725/search2722-dm26rp4-009.html",
+          "searchSha256": "bf482c31a2f4e31825dd7e49b9275e65a2dc02be5f8e6a5baf46f78080191e04"
+        }
+      },
+      "manaVerification": {
+        "checkedAt": "2026-12-06T22:09:47.077Z",
+        "source": "assets/card-previews/dm26rp4-009.jpg",
+        "sha256": "1b7b9916dcc5dd670bc5e1d1ddd80a9095e18ea3d6d6f4707979dd99125d4741",
+        "printedManaValue": 1,
+        "reviewedAt": "2026-12-06T22:09:47.077Z"
+      },
+      "verification": {
+        "checkedAt": "2026-12-06T22:09:47.077Z",
+        "sha256": "5be96df3174abcf1334f4b9a29373c0357d27db3d2a53483426c95e3d9253fbe",
+        "facesMatched": true,
+        "imageSha256": "1b7b9916dcc5dd670bc5e1d1ddd80a9095e18ea3d6d6f4707979dd99125d4741"
+      }
+    },
+    {
+      "id": "dm26rp4-011",
+      "name": "邪嵐 ワニュウ=インワン",
+      "source": "https://www.youtube.com/watch?v=gPH8uChWsgg",
+      "image": "assets/card-previews/dm26rp4-011.jpg",
+      "imageSha256": "65617874fe7a2dbb9cd955130be50517c1e2271360fbf6edf5bf90b17e1cae22",
+      "imageEvidenceFile": "dist/assets/card-previews/dm26rp4-011.jpg",
+      "sourceEvidenceFile": "tools/official-video-evidence/dm26rp4-011.json",
+      "sourceSha256": "13817e93dc8e7b65aac02ba4ab9a3f5a54485aefbf05e5f89297dba0c46066d3",
+      "timestampSeconds": 341.817909,
+      "printedManaValue": 1,
+      "faces": [
+        {
+          "name": "邪嵐 ワニュウ=インワン",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/自然",
+          "civilizations": [
+            "闇",
+            "自然"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nT・ブレイカー\n自分の他のクリーチャーすべてのパワーを+5000し、「パワード・ブレイカー」を与える。\nシビルカウント３：自分の闇の、クリーチャーまたはタマシードが合計３つ以上あれば、相手のタップしているクリーチャーすべてのパワーを-5000し、それらはシールドを１つ少なくブレイクする。（パワー０以下のクリーチャーは破壊される）",
+          "race": "ジャイアント・インセクト/ヴェールアビス",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ],
+      "imageReviewed": true,
+      "reviewedAt": "2026-12-06T22:09:47.077Z",
+      "printedId": "26RP4 VR 11/77",
+      "releaseDate": "2026-12-19",
+      "productPreview": true,
+      "publisher": "Takara Tomy DuelTube",
+      "rarity": "VR",
+      "artist": "Norikatsu Miyoshi",
+      "allExactPrints": [
+        "dm26rp4-011"
+      ],
+      "searchFile": "tmp/duema-target-10000/corocoro2725/search2722-dm26rp4-011.html",
+      "searchSha256": "bf482c31a2f4e31825dd7e49b9275e65a2dc02be5f8e6a5baf46f78080191e04",
+      "canonicalId": "dm26rp4-011",
+      "printId": "dm26rp4-011",
+      "spec": {
+        "machFighter": true,
+        "breaker": 3,
+        "g205Aura": [
+          {
+            "filter": {
+              "creature": true
+            },
+            "power": 5000,
+            "other": true
+          }
+        ],
+        "g208Auras": [
+          {
+            "filter": {
+              "creature": true
+            },
+            "other": true,
+            "grants": {
+              "poweredBreaker": true
+            }
+          }
+        ],
+        "g260Self": {
+          "filter": {
+            "creatureOrSeed": true,
+            "color": "闇",
+            "faceUp": true,
+            "g258Civil": 3
+          },
+          "grants": {
+            "g1342Kabord": true,
+            "g205Aura": [
+              {
+                "filter": {
+                  "creature": true
+                },
+                "power": 5000,
+                "other": true
+              },
+              {
+                "filter": {
+                  "creature": true,
+                  "tapped": true
+                },
+                "power": -5000,
+                "opponent": true
+              }
+            ]
+          }
+        }
+      },
+      "officialProductPreview": true,
+      "allAbilitiesAndBasicInformationMatched": true,
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchSha256": "bf482c31a2f4e31825dd7e49b9275e65a2dc02be5f8e6a5baf46f78080191e04",
+        "searchFile": "tmp/duema-target-10000/corocoro2725/search2722-dm26rp4-011.html",
+        "allSearchIds": [],
+        "allExactPrints": [
+          "dm26rp4-011"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true,
+        "officialPreview": {
+          "id": "dm26rp4-011",
+          "name": "邪嵐 ワニュウ=インワン",
+          "source": "https://www.youtube.com/watch?v=gPH8uChWsgg",
+          "image": "assets/card-previews/dm26rp4-011.jpg",
+          "imageSha256": "65617874fe7a2dbb9cd955130be50517c1e2271360fbf6edf5bf90b17e1cae22",
+          "imageEvidenceFile": "dist/assets/card-previews/dm26rp4-011.jpg",
+          "sourceEvidenceFile": "tools/official-video-evidence/dm26rp4-011.json",
+          "sourceSha256": "13817e93dc8e7b65aac02ba4ab9a3f5a54485aefbf05e5f89297dba0c46066d3",
+          "timestampSeconds": 341.817909,
+          "printedManaValue": 1,
+          "faces": [
+            {
+              "name": "邪嵐 ワニュウ=インワン",
+              "typeText": "クリーチャー",
+              "civilizationText": "闇/自然",
+              "civilizations": [
+                "闇",
+                "自然"
+              ],
+              "cost": 8,
+              "costText": "8",
+              "abilityText": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nT・ブレイカー\n自分の他のクリーチャーすべてのパワーを+5000し、「パワード・ブレイカー」を与える。\nシビルカウント３：自分の闇の、クリーチャーまたはタマシードが合計３つ以上あれば、相手のタップしているクリーチャーすべてのパワーを-5000し、それらはシールドを１つ少なくブレイクする。（パワー０以下のクリーチャーは破壊される）",
+              "race": "ジャイアント・インセクト/ヴェールアビス",
+              "powerText": "12000",
+              "missingFields": []
+            }
+          ],
+          "imageReviewed": true,
+          "reviewedAt": "2026-12-06T22:09:47.077Z",
+          "printedId": "26RP4 VR 11/77",
+          "releaseDate": "2026-12-19",
+          "productPreview": true,
+          "publisher": "Takara Tomy DuelTube",
+          "rarity": "VR",
+          "artist": "Norikatsu Miyoshi",
+          "allExactPrints": [
+            "dm26rp4-011"
+          ],
+          "searchFile": "tmp/duema-target-10000/corocoro2725/search2722-dm26rp4-011.html",
+          "searchSha256": "bf482c31a2f4e31825dd7e49b9275e65a2dc02be5f8e6a5baf46f78080191e04"
+        }
+      },
+      "manaVerification": {
+        "checkedAt": "2026-12-06T22:09:47.077Z",
+        "source": "assets/card-previews/dm26rp4-011.jpg",
+        "sha256": "65617874fe7a2dbb9cd955130be50517c1e2271360fbf6edf5bf90b17e1cae22",
+        "printedManaValue": 1,
+        "reviewedAt": "2026-12-06T22:09:47.077Z"
+      },
+      "verification": {
+        "checkedAt": "2026-12-06T22:09:47.077Z",
+        "sha256": "13817e93dc8e7b65aac02ba4ab9a3f5a54485aefbf05e5f89297dba0c46066d3",
+        "facesMatched": true,
+        "imageSha256": "65617874fe7a2dbb9cd955130be50517c1e2271360fbf6edf5bf90b17e1cae22"
+      }
+    }
+  ],
+  "printAliases": [],
+  "catalogueAdditions": [
+    {
+      "id": "dm26rp4-007",
+      "name": "邪輪 ヨンク=ドメチアーレ",
+      "source": "https://www.youtube.com/watch?v=gPH8uChWsgg",
+      "faces": [
+        {
+          "name": "邪輪 ヨンク=ドメチアーレ",
+          "typeText": "クリーチャー",
+          "civilizationText": "光/闇",
+          "civilizations": [
+            "光",
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "W・ブレイカー\nこのクリーチャーが出た時または攻撃する時、次の中から１回選ぶ。\n▷自分の山札の上から１枚をシールド化する。\n▷相手のクリーチャーを１体選び、シールド化する。\nシビルカウント３：自分のシールドが離れた時、自分の闇の、クリーチャーまたはタマシードが合計３つ以上あれば、このクリーチャーは相手のシールドを１つブレイクしてもよい。\nエスケープ（このクリーチャーが破壊される時、かわりに自分のシールドを１つ手札に加えてもよい。その「S・トリガー」は使えない）",
+          "race": "メカ・デル・ディネロ/ブランアビス",
+          "powerText": "6000",
+          "missingFields": []
+        }
+      ]
+    },
+    {
+      "id": "dm26rp4-009",
+      "name": "邪句 コトダマ=バンデ",
+      "source": "https://www.youtube.com/watch?v=gPH8uChWsgg",
+      "faces": [
+        {
+          "name": "邪句 コトダマ=バンデ",
+          "typeText": "クリーチャー",
+          "civilizationText": "水/闇",
+          "civilizations": [
+            "水",
+            "闇"
+          ],
+          "cost": 5,
+          "costText": "5",
+          "abilityText": "G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nW・ブレイカー\n自分のターンの終わりに、カードを２枚引いてもよい。そうしたら、自分の手札を１枚捨てる。\nシビルカウント３：自分がカードを引いた時、自分の闇の、クリーチャーまたはタマシードが合計３つ以上あれば、相手は自身の手札を１枚選び、捨てる。",
+          "race": "マジック・コマンド・ドラゴン/アズールアビス",
+          "powerText": "7000",
+          "missingFields": []
+        }
+      ]
+    },
+    {
+      "id": "dm26rp4-011",
+      "name": "邪嵐 ワニュウ=インワン",
+      "source": "https://www.youtube.com/watch?v=gPH8uChWsgg",
+      "faces": [
+        {
+          "name": "邪嵐 ワニュウ=インワン",
+          "typeText": "クリーチャー",
+          "civilizationText": "闇/自然",
+          "civilizations": [
+            "闇",
+            "自然"
+          ],
+          "cost": 8,
+          "costText": "8",
+          "abilityText": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nT・ブレイカー\n自分の他のクリーチャーすべてのパワーを+5000し、「パワード・ブレイカー」を与える。\nシビルカウント３：自分の闇の、クリーチャーまたはタマシードが合計３つ以上あれば、相手のタップしているクリーチャーすべてのパワーを-5000し、それらはシールドを１つ少なくブレイクする。（パワー０以下のクリーチャーは破壊される）",
+          "race": "ジャイアント・インセクト/ヴェールアビス",
+          "powerText": "12000",
+          "missingFields": []
+        }
+      ]
+    }
+  ],
+  "rulingVerification": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/41983/",
+      "file": "tmp/duema-target-10000/corocoro2725/rule2722-qa-41983.html",
+      "sha256": "77b4010662fd17b22ea827c515865fe571ba57f658e5d9acb9c63818f3664c87",
+      "reproduced": true,
+      "result": "Dark creatures and tamaseeds count; sealed, under, face-down and wrong-civilization cards excluded."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/42949/",
+      "file": "tmp/duema-target-10000/corocoro2725/rule2722-qa-42949.html",
+      "sha256": "480016152be8c68a637e0a6286e44ab3626758ee193b7524760fbbb9fffa8d6b",
+      "reproduced": true,
+      "result": "Self-inclusive Dark condition tested only at resolution, including gaining/losing a third body during the preceding instruction and source departure."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43222/",
+      "file": "tmp/duema-target-10000/corocoro2725/rule2722-qa-43222.html",
+      "sha256": "85df0a50742232c024820351101adb5a2e39929ebf139b2886d5a05eae8a0e08",
+      "reproduced": true,
+      "result": "Departed effect breaker no longer receives tapped-creature reduction."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/43224/",
+      "file": "tmp/duema-target-10000/corocoro2725/rule2722-qa-43224.html",
+      "sha256": "35212f19ce8cd5f6f462ad76c93d6d26224df05355a80af6816ed9b5bf3b413f",
+      "reproduced": true,
+      "result": "Live tapped effect breaks and ordinary attack breaks reduced, untapped effect breaker unaffected."
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/31924/",
+      "file": "tmp/duema-target-10000/corocoro2725/rule2722-qa-31924.html",
+      "sha256": "30a4641b653309921fe395ac4a033097d365caf4e57df084cbbd26913bed3a30",
+      "reproduced": true,
+      "result": "Powered Breaker uses highest breaker count rather than adding printed breakers."
+    }
+  ],
+  "held": [],
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": [],
+  "validationNotes": {
+    "nextCandidates": [
+      "dm26rp4-041",
+      "https://www.youtube.com/watch?v=SgZHx9JJiak",
+      "https://www.youtube.com/watch?v=P6MywTAqp6A"
+    ],
+    "rulingScope": "Both seats: full printed entry/attack modes, escape, shield group/card separation, shield break permission and source departure; end-turn optional draw2 then discard1, own per-card draw triggers and G Strike; self-inclusive Dark creature/seed count at resolution (QA42949); Mach Fighter, other-only power and Powered Breaker, conditional tapped-enemy power and reduced breaks including effect breaks, stacking, suppression, zero power, authority and AES saves.",
+    "resolvedAttempts": "First focused run49/73: fixture-only errors (noncreature used as battle target, shield.plus instead of native shieldStack, next-turn normal draw, native extended discard decision, moving the third Dark body away while testing gain, and 12000 Powered Breaker expected as2). Corrected fixtures; reran affected names28/28. Additional edge cases26/26. Latest outcome for all99 distinct focused cases passes. Initial check failed because VR runtime rarity index had not been regenerated; ran existing builder, then check passed. No unresolved failure.",
+    "focusedVerification": {
+      "distinctCases": 99,
+      "latestNamedOutcomesPass": true,
+      "initialFailureRetained": true,
+      "changedCasesRerunOnly": true
+    }
+  },
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-06T22:09:47.077Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm26rp4-007": 4,
+      "dm26rp4-009": 4,
+      "dm26rp4-011": 4
+    }
+  }
+}

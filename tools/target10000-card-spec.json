@@ -210998,5 +210998,241 @@
         ]
       }
     }
+  },
+  "dm26rp4-007": {
+    "phase": 2722,
+    "faces": [
+      {
+        "name": "邪輪 ヨンク=ドメチアーレ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "W・ブレイカー\nこのクリーチャーが出た時または攻撃する時、次の中から１回選ぶ。\n▷自分の山札の上から１枚をシールド化する。\n▷相手のクリーチャーを１体選び、シールド化する。\nシビルカウント３：自分のシールドが離れた時、自分の闇の、クリーチャーまたはタマシードが合計３つ以上あれば、このクリーチャーは相手のシールドを１つブレイクしてもよい。\nエスケープ（このクリーチャーが破壊される時、かわりに自分のシールドを１つ手札に加えてもよい。その「S・トリガー」は使えない）",
+        "race": "メカ・デル・ディネロ/ブランアビス",
+        "powerText": "6000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "escape": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "山札の上から１枚をシールド化",
+              "defs": [
+                {
+                  "op": "ShieldTop",
+                  "n": 1
+                }
+              ]
+            },
+            {
+              "label": "相手のクリーチャー１体をシールド化",
+              "defs": [
+                {
+                  "op": "Target",
+                  "to": "shields",
+                  "toOwnerShields": true,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Choose",
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "山札の上から１枚をシールド化",
+              "defs": [
+                {
+                  "op": "ShieldTop",
+                  "n": 1
+                }
+              ]
+            },
+            {
+              "label": "相手のクリーチャー１体をシールド化",
+              "defs": [
+                {
+                  "op": "Target",
+                  "to": "shields",
+                  "toOwnerShields": true,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "g2317ShieldGroupLeft": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "creatureOrSeed": true,
+            "color": "闇",
+            "faceUp": true,
+            "g258Civil": 3
+          },
+          "defs": [
+            {
+              "op": "Break497",
+              "n": 1,
+              "optional": true,
+              "g747CreatureBreak": true,
+              "g913DepartedBreaker": true,
+              "g1084FixedBreak": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm26rp4-009": {
+    "phase": 2722,
+    "faces": [
+      {
+        "name": "邪句 コトダマ=バンデ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "G・ストライク（このカードを自分のシールドゾーンから手札に加える時、表向きにし、相手のクリーチャーを１体選んでもよい。このターン、そのクリーチャーは攻撃できない）\nW・ブレイカー\n自分のターンの終わりに、カードを２枚引いてもよい。そうしたら、自分の手札を１枚捨てる。\nシビルカウント３：自分がカードを引いた時、自分の闇の、クリーチャーまたはタマシードが合計３つ以上あれば、相手は自身の手札を１枚選び、捨てる。",
+        "race": "マジック・コマンド・ドラゴン/アズールアビス",
+        "powerText": "7000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "breaker": 2,
+      "g174End": [
+        {
+          "op": "Offer",
+          "title": "カードを２枚引き、手札を１枚捨てる？",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 2
+            },
+            {
+              "op": "Discard",
+              "owner": "self",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "g1528OwnDraw": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "creatureOrSeed": true,
+            "color": "闇",
+            "faceUp": true,
+            "g258Civil": 3
+          },
+          "defs": [
+            {
+              "op": "Discard",
+              "n": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm26rp4-011": {
+    "phase": 2722,
+    "faces": [
+      {
+        "name": "邪嵐 ワニュウ=インワン",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/自然",
+        "civilizations": [
+          "闇",
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "abilityText": "マッハファイター（このクリーチャーは、出たターンの間、タップまたはアンタップしているクリーチャーを攻撃できる）\nT・ブレイカー\n自分の他のクリーチャーすべてのパワーを+5000し、「パワード・ブレイカー」を与える。\nシビルカウント３：自分の闇の、クリーチャーまたはタマシードが合計３つ以上あれば、相手のタップしているクリーチャーすべてのパワーを-5000し、それらはシールドを１つ少なくブレイクする。（パワー０以下のクリーチャーは破壊される）",
+        "race": "ジャイアント・インセクト/ヴェールアビス",
+        "powerText": "12000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "machFighter": true,
+      "breaker": 3,
+      "g205Aura": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "power": 5000,
+          "other": true
+        }
+      ],
+      "g208Auras": [
+        {
+          "filter": {
+            "creature": true
+          },
+          "other": true,
+          "grants": {
+            "poweredBreaker": true
+          }
+        }
+      ],
+      "g260Self": {
+        "filter": {
+          "creatureOrSeed": true,
+          "color": "闇",
+          "faceUp": true,
+          "g258Civil": 3
+        },
+        "grants": {
+          "g1342Kabord": true,
+          "g205Aura": [
+            {
+              "filter": {
+                "creature": true
+              },
+              "power": 5000,
+              "other": true
+            },
+            {
+              "filter": {
+                "creature": true,
+                "tapped": true
+              },
+              "power": -5000,
+              "opponent": true
+            }
+          ]
+        }
+      }
+    }
   }
 }

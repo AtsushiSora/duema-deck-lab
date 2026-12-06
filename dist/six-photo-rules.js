@@ -208,7 +208,7 @@ export function createSixPhotoRules(api){
   if(!x||x.sealed||x.faceDown||!api.isCreature(s,x)||!s.players[p].battle.includes(x))return n;
   const reductions=s.players[1-p].battle.reduce((count,y)=>{
    if(y.sealed||y.faceDown||!api.isCreature(s,y)||api.ignored(s,y))return count;
-   return count+(x.tapped&&card(y).g1342Kabord?1:0)+(effective(y,s).g1599BreakReduction||0);
+   return count+(x.tapped&&effective(y,s).g1342Kabord?1:0)+(effective(y,s).g1599BreakReduction||0);
   },0);
   // Printed breakers and all additional/reduced shields precede doubling (QA35733).
   const doubles=api.shieldAbilitiesMuted(s,p)?0:mysteryCastles1978(s).filter(r=>r.p===p&&card(r.x).g2412Balsark).length;
