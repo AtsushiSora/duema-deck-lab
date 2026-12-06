@@ -25,3 +25,9 @@ aliases.set('青銅の鎧(ブロンズ・アーム・トライブ)','青銅の�
 aliases.set('終断デルタ ドルハカバ','終断Δ ドルハカバ');
 const verifiedTargets=new Set(aliases.values());
 export const hasVerifiedCardNameAlias=value=>verifiedTargets.has(canonicalCardName(value));
+
+// Six exact historical display names, verified against the complete official printed faces.
+const nameCorrections2716=new Map([["ジョパンダ大佐","ジョパンダ大佐 <ケンジ.Star>"],["初不","初不 <マジェスティック.Star>"],["QX.","QX. <ゴエモンキー!.Star>"],["オウ禍武斗","オウ禍武斗 <サンマ.Star>"],["\\\"罰怒\\\"ブランド Ltd.","“罰怒”ブランド Ltd."],["モモスター -熱丸-","モモスター -熱丸- <トリプル.Star>"]]);
+for(const [oldName,newName] of nameCorrections2716){const target=String(newName).normalize('NFKC').replace(/[“”]/g,'"').replace(/[‘’]/g,"'");aliases.set(oldName,target);verifiedTargets.add(target);}
+// Interpret old saved declarations without mutating the saved object or adding a card name.
+export function correctedPrintedName2716(value){const key=String(value??'').normalize('NFKC').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/\s+/g,' ').trim();return nameCorrections2716.get(key)??value;}

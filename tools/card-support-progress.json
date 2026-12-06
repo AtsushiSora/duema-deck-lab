@@ -954165,6 +954165,26 @@
         "namesAdded": 0,
         "validation": "Proposal checked against actual current terminal predicate, sealing, summary, online completion and tournament code; all43 referenced source hashes match. Application files unchanged.",
         "next": "If explicitly approved, implement the full common outcome path and simultaneous sealing, then focused/affected regressions, check, name audit and verified local commit before registering this card. If deferred, retain the hold. No push or deployment."
+      },
+      "latestMaintenance": {
+        "checkedAt": "2026-12-06T15:03:53.405Z",
+        "status": "verified-local-maintenance-no-new-registration",
+        "artifact": "tools/target10000-name-corrections-2716.json",
+        "baseline": "ed7eae2c7d02f253aeb492382e7a2aa1f1dc37a4",
+        "focusedCasesPassed": 66,
+        "relatedCasesPassed": 66,
+        "totalCasesPassed": 132,
+        "supportedNames": 11786,
+        "remainingTo11849": 63,
+        "namesAdded": 0,
+        "engineVersion": "0.605.30",
+        "existingIdsAndFormatsPreserved": true,
+        "publication": {
+          "pushed": false,
+          "pages": false,
+          "netlifyUpdated": false
+        },
+        "checkPassed": true
       }
     },
     "lastTurnResult": {
@@ -954624,8 +954644,8 @@
       "next": "User explicitly deferred both narration cards. Do not implement, count, or re-ask for their judging flow."
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-06T14:37:09.551535+00:00",
-      "status": "awaiting-compatibility-and-external-scope-decisions",
+      "checkedAt": "2026-12-06T15:03:53.405Z",
+      "status": "registration-incomplete-source-and-user-decisions-pending",
       "workInProgress": false,
       "newNames": 0,
       "supportedNames": 11786,
@@ -954637,10 +954657,14 @@
       "scopeQuestion": "awaiting-user-answer",
       "narration": "音読カード2枚はユーザー明示指示で保留",
       "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json",
-      "latestIndependentSourceProgress": "tools/target10000-puzzle-primary-research-2716.json",
+      "latestIndependentSourceProgress": "tools/target10000-name-corrections-2716.json",
       "latestIndependentSourceValidation": [
-        "puzzle2716-complete-source-audit",
-        "puzzle2716-name-audit"
+        "names2716-focused-complete",
+        "names2716-related-god-final",
+        "names2716-related-atari-final",
+        "names2716-catalogue",
+        "names2716-check-complete",
+        "names2716-name-audit"
       ]
     },
     "previousArtistCreditRepair2714": {
@@ -955031,6 +955055,151 @@
       "applicationCodeChanged": false,
       "applicationCheck": "Reuse passing check-2715 at unchanged runtime, server and persistence code; no unchanged long regressions or full npm test replayed.",
       "next": "Do not repeat the completed clue/solution research. Before registering Parlock, establish authoritative solution timing/persistence/copy/departure semantics and implement/test actual native/manual/account behavior. Pending external-condition scope and mutual-loss compatibility decisions remain pending. Narration2 remains deferred.",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      }
+    },
+    "latestNameCorrectionMaintenance": {
+      "checkedAt": "2026-12-06T15:03:53.405Z",
+      "status": "verified-local-maintenance-no-new-registration",
+      "artifact": "tools/target10000-name-corrections-2716.json",
+      "baseline": "ed7eae2c7d02f253aeb492382e7a2aa1f1dc37a4",
+      "correctedExistingNames": [
+        {
+          "id": "dm26ex1-N018",
+          "oldName": "ジョパンダ大佐",
+          "newName": "ジョパンダ大佐 <ケンジ.Star>"
+        },
+        {
+          "id": "dmrp19-012",
+          "oldName": "初不",
+          "newName": "初不 <マジェスティック.Star>"
+        },
+        {
+          "id": "dmrp19-087",
+          "oldName": "QX.",
+          "newName": "QX. <ゴエモンキー!.Star>"
+        },
+        {
+          "id": "dmrp19-s06",
+          "oldName": "オウ禍武斗",
+          "newName": "オウ禍武斗 <サンマ.Star>"
+        },
+        {
+          "id": "dmsd03-001",
+          "oldName": "\\\"罰怒\\\"ブランド Ltd.",
+          "newName": "“罰怒”ブランド Ltd."
+        },
+        {
+          "id": "promoy20-cp09",
+          "oldName": "モモスター -熱丸-",
+          "newName": "モモスター -熱丸- <トリプル.Star>"
+        }
+      ],
+      "legacyCombinedNameMappings": 127,
+      "invalidCombinedNameChoicesRemoved": 126,
+      "missingAlreadyRegisteredNameChoicesAdded": 7,
+      "focusedCasesPassed": 66,
+      "relatedCasesPassed": 66,
+      "totalCasesPassed": 132,
+      "results": [
+        {
+          "name": "names2716-focused-complete",
+          "command": [
+            "node",
+            "--test",
+            "tests/name-corrections2716.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 8.452,
+          "log": "tmp/duema-target-10000/names2716-focused-complete.log",
+          "passed": 66,
+          "logSha256": "77134db008e88e343ef5dddabdfb7350ce34ec99d9e43398e0408cac9ebeddca"
+        },
+        {
+          "name": "names2716-related-god-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2466-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 49.897,
+          "log": "tmp/duema-target-10000/names2716-related-god-final.log",
+          "passed": 40,
+          "logSha256": "e46f3acb0adcc22519592cd7eed84adcad30dbe8764b39fb4dd5d650cbe95345"
+        },
+        {
+          "name": "names2716-related-atari-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Atari.*(names|NAME|named)|Emotional|QA44102",
+            "tests/standard1964-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 15.371,
+          "log": "tmp/duema-target-10000/names2716-related-atari-final.log",
+          "passed": 22,
+          "logSha256": "6b43dc81cbdb7eaccdd222e6b4ea4f259a0cb63838920076ef9521dcbd0b60ea"
+        },
+        {
+          "name": "names2716-catalogue",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=catalogue|registered|deck|unsupported|canonical|typographic|official detail",
+            "tests/catalogue-draw.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.552,
+          "log": "tmp/duema-target-10000/names2716-catalogue.log",
+          "passed": 4,
+          "logSha256": "1d49c90d96f49d2a27885810fcefdcf8835d1186c8d9538e503e64363a2bc40d"
+        },
+        {
+          "name": "names2716-check-complete",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 24.717,
+          "log": "tmp/duema-target-10000/names2716-check-complete.log",
+          "passed": 0,
+          "logSha256": "a2a2421f46d6e14c9814dcd6610c22067faa110997ff3d70fcc4c2cf5f719e07"
+        },
+        {
+          "name": "names2716-name-audit",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.104,
+          "log": "tmp/duema-target-10000/names2716-name-audit.log",
+          "passed": 0,
+          "logSha256": "986bda3c3d560abbbedbb82d08eb57a29aea404ed8ee88acd657ba74b94ed28e"
+        }
+      ],
+      "engineVersion": "0.605.30",
+      "appVersion": "0.722.38",
+      "supportedNames": 11786,
+      "remainingTo11849": 63,
+      "namesAdded": 0,
+      "existingIdsAndFormatsPreserved": true,
+      "readingCardStillHeld": true,
+      "validationNote": "All final targeted cases and npm run check pass. Earlier failed attempts remain in logs with resolved causes; no full npm test or unchanged long group replayed.",
+      "next": "Keep narration2 deferred and pending policy/compatibility questions unanswered. Continue toward11849 without counting these identity fixes or name-choice metadata changes as registrations. Rebuild the reading source screen against corrected names; complete primary phonetics before implementing Shiritori.",
       "publication": {
         "pushed": false,
         "pages": false,
@@ -1006923,6 +1007092,26 @@
         "verified": "C-boy selected print optional reduction, affordability, manual mana, AES restore, authority service on both sides; spell/forged-art exclusion"
       },
       "localCommit": "ff55f352825d6562c1c4a9feb872934f947957cf"
+    },
+    "latestNameIdentityCorrection": {
+      "checkedAt": "2026-12-06T15:03:53.405Z",
+      "status": "verified-local-maintenance-no-new-registration",
+      "artifact": "tools/target10000-name-corrections-2716.json",
+      "baseline": "ed7eae2c7d02f253aeb492382e7a2aa1f1dc37a4",
+      "focusedCasesPassed": 66,
+      "relatedCasesPassed": 66,
+      "totalCasesPassed": 132,
+      "supportedNames": 11786,
+      "remainingTo11849": 63,
+      "namesAdded": 0,
+      "engineVersion": "0.605.30",
+      "existingIdsAndFormatsPreserved": true,
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "checkPassed": true
     }
   },
   "registrationStop": {

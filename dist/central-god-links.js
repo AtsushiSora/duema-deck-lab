@@ -1,5 +1,6 @@
 import {createNamedGod3602466} from './named-god3602466.js';
-import {GOD_CREATURE_NAMES2466} from './god-creature-names2466.js';
+import {GOD_CREATURE_NAMES2466,correctedGodName2716} from './god-creature-names2466.js';
+import {correctedPrintedName2716} from './card-name-aliases.js';
 import {romanovIndex2502} from './romanov-trio2502.js';
 // A link is an edge between physical cards, never another copy of those cards.
 // Existing saves without edges are read from their original grid/chain layouts.
@@ -89,9 +90,9 @@ export function createCentralGodLinks2285(api){
    if(t.sourceIndex>=t.sources.length){put(s,{...t,op:'g31_CentralLink2285'});return true;}
    const source=vertices(s,t).find(x=>x.uid===t.sources[t.sourceIndex]);
    if(named.is360(source)&&!t.named360?.includes(source.uid)){
-    const useful=new Map(),blocked=new Set(s.players[1-t.p].battle.filter(x=>!x.sealed&&!api.ignored(s,x)).map(x=>x.g34ChosenName).filter(Boolean));
+    const useful=new Map(),blocked=new Set(s.players[1-t.p].battle.filter(x=>!x.sealed&&!api.ignored(s,x)).map(x=>correctedPrintedName2716(x.g34ChosenName)).filter(Boolean));
     for(const x of vertices(s,t).filter(x=>x!==source)){const c=card(x.cardId),names=c.g1859GodGrid?.links.map(l=>l.name)||[];if(c.g1079GodPartner)names.push(card(c.g1079GodPartner).name);for(const name of names)useful.set(name,(useful.get(name)||0)+20);}
-    choice(s,{...t,op:'g31_CentralName2466'},'中央G・リンク360：クリーチャーの名前を選ぶ',GOD_CREATURE_NAMES2466.map(name=>opt(name,name,blocked.has(name)?-100:(useful.get(name)||0)+(source.g2466ChosenName===name?1:0))));return true;
+    choice(s,{...t,op:'g31_CentralName2466'},'中央G・リンク360：クリーチャーの名前を選ぶ',GOD_CREATURE_NAMES2466.map(name=>opt(name,name,blocked.has(name)?-100:(useful.get(name)||0)+(correctedGodName2716(source.g2466ChosenName)===name?1:0))));return true;
    }
    if(named.is360(source)){
     if(stopped(s,t,source.uid)){put(s,{...t,sourceIndex:t.sourceIndex+1,groupIndex:0,groups:null});return true;}
@@ -126,6 +127,7 @@ export function createCentralGodLinks2285(api){
  }
  function chosen(s,t,v){
   if(t.op==='g31_CentralName2466'){
+   v=correctedGodName2716(v);
    if(!GOD_CREATURE_NAMES2466.includes(v))throw Error('クリーチャーの名前を選んでください');
    const source=vertices(s,t).find(x=>x.uid===t.sources[t.sourceIndex]);if(!source)return true;
    source.g2466ChosenName=v;

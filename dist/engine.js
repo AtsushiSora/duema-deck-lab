@@ -1,3 +1,5 @@
+import {correctedPrintedName2716} from './card-name-aliases.js';
+import {correctedGodName2716} from './god-creature-names2466.js';
 import {QR_ABILITIES2713,validQrAbilityReading2713} from './qr-ability2713.js';
 import {psychicStage2658,psychicDefinition2658,psychicVariants2658} from './psychic-stages2658.js';
 import {physicalMatsumoto2626} from './physical-artist2626.js';
@@ -23,7 +25,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.38';
 import {createStrategicAI} from './strategic-ai.js?v=0.722.33-tabletop-20261130';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.605.29';
+export const ENGINE_VERSION='0.605.30';
 export const AI_VERSION='2.3.441';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -51,7 +53,7 @@ function withoutCivilizations1363(c){
 }
 export function card(id){
  const printed=printedCard1363(id),raw=overdriveEntry1439(printed,typeof id==='string'?0:id?.g1439PaidMask||0),s=civilizationContext1363;
- const chosenNames=typeof id==='object'&&id?[id,...(id.godLinks||[])].flatMap(x=>x.g2466ChosenName?[x.g2466ChosenName]:[]):[];
+ const chosenNames=typeof id==='object'&&id?[id,...(id.godLinks||[])].flatMap(x=>x.g2466ChosenName?[correctedGodName2716(x.g2466ChosenName)]:[]):[];
  const named=chosenNames.length?{...raw,additionalNames:[...new Set([...(raw.additionalNames||[]),...chosenNames])]}:raw;
  const c=s?.g1363JoePlayed&&joeOrder1363(s)!==null?withoutCivilizations1363(named):named;
  // Zone consumers must see the physical grave card's current spell colors, while
@@ -184,14 +186,14 @@ function rawSixNamed(s,x){
  if(!s.players.some(p=>p.battle.some(y=>y.g34ChosenName))||!rawSixCreature(s,x))return false;
  const p=s.players.findIndex(owner=>owner.battle.includes(x));
  const identity=p>=0?extra.gearIdentity(s,p,x,card(x)):card(x);
- const names=[identity.name,...(identity.additionalNames||[])];
- const sourceMatches=y=>!y.sealed&&names.includes(y.g34ChosenName)&&card(y).g34Role==='emotional';
+ const names=[identity.name,...(identity.additionalNames||[])].map(correctedPrintedName2716);
+ const sourceMatches=y=>!y.sealed&&names.includes(correctedPrintedName2716(y.g34ChosenName))&&card(y).g34Role==='emotional';
  if(!s.players.some(p=>p.battle.some(sourceMatches)))return false;
  const monoMasked=s.players.some(p=>p.battle.some(y=>card(y).g32Momo&&y.g35Ignored!==s.turn&&!rawNumberIgnored(s,y)&&!rawTravelIgnored(s,y)&&!rawSixMute(s,y)));
  return s.players.some(p=>p.battle.some(y=>sourceMatches(y)&&!rawSixMute(s,y)&&!rawNumberIgnored(s,y)&&!rawTravelIgnored(s,y)&&!(monoMasked&&civilizations(card(y)).length<=1)));
 }
 const atariReading1964=new Set();
-const nameKey1964=name=>String(name||'').normalize('NFKC').replace(/\s/g,'');
+const nameKey1964=name=>String(correctedPrintedName2716(name)||'').normalize('NFKC').replace(/\s/g,'');
 function creatureName1964(c){return c.spellFrontName||(c.spellFace?c.name.slice(0,-c.spellFace.name.length).replace(/[\s/／]+$/,''):c.name);}
 function rawAtariNamed1964(s,x){
  if(!s||atariReading1964.has(x)||!s.players.some(own=>own.battle.some(y=>card(y).g1964Atari&&y.g34ChosenName))||
