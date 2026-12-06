@@ -955328,7 +955328,9 @@
         "pages": false,
         "netlifyUpdated": false
       },
-      "latestVerifiedMaintenanceCommit": "bfbffa4034076dff7cc8dccbbdf661df79d42228"
+      "latestVerifiedMaintenanceCommit": "bfbffa4034076dff7cc8dccbbdf661df79d42228",
+      "latestIndependentRulingSearch": "tools/target10000-candidate-ruling-followup-2717.json",
+      "additionalRelevantCardRulingsFound": 0
     },
     "registeredLongVerificationPending": [
       {
@@ -955761,7 +955763,7 @@
       "next": "User explicitly deferred both narration cards. Do not implement, count, or re-ask for their judging flow."
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-06T16:19:04.334274+00:00",
+      "checkedAt": "2026-12-06T16:23:50.477233+00:00",
       "status": "registration-incomplete-source-and-user-decisions-pending",
       "workInProgress": false,
       "newNames": 0,
@@ -955790,7 +955792,13 @@
         "names2717-check",
         "names2717-name-audit"
       ],
-      "latestNameMaintenanceCommit": "bfbffa4034076dff7cc8dccbbdf661df79d42228"
+      "latestNameMaintenanceCommit": "bfbffa4034076dff7cc8dccbbdf661df79d42228",
+      "latestIndependentRulingSearch": "tools/target10000-candidate-ruling-followup-2717.json",
+      "latestIndependentRulingValidation": [
+        "hero2717-primary-search",
+        "jeesan2717-primary-search",
+        "candidate2717-ruling-source-audit"
+      ]
     },
     "previousArtistCreditRepair2714": {
       "artifact": "tools/target10000-artist-gap-repair-2714.json",
@@ -956586,6 +956594,61 @@
         "netlifyUpdated": false
       },
       "localCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa"
+    },
+    "latestCandidateRulingFollowup": {
+      "checkedAt": "2026-12-06T16:23:50.477233+00:00",
+      "artifact": "tools/target10000-candidate-ruling-followup-2717.json",
+      "queries": 8,
+      "returnedTitles": 6,
+      "relevantCardSpecificRulingsFound": 0,
+      "status": "source-gap-remains-no-new-registration",
+      "namesAdded": 0,
+      "supportedNames": 11787,
+      "remainingTo11849": 62,
+      "results": [
+        {
+          "name": "hero2717-primary-search",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/hero2717-primary.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.959,
+          "log": "tmp/duema-target-10000/hero2717-primary-search.log",
+          "logSha256": "c64528990dda6912b0794510530c412a58293b6a368325f03d784bccd7e9febf"
+        },
+        {
+          "name": "jeesan2717-primary-search",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/jeesan2717-primary.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.604,
+          "log": "tmp/duema-target-10000/jeesan2717-primary-search.log",
+          "logSha256": "fc47847bf55e0ac5209bb1c67e1dafab341db06dc0103d6be4be622f0cb04e65"
+        },
+        {
+          "name": "candidate2717-ruling-source-audit",
+          "command": [
+            "node",
+            "tools/audit-candidate-ruling-followup2717.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.532,
+          "log": "tmp/duema-target-10000/candidate2717-ruling-source-audit.log",
+          "logSha256": "217b67790878d518380f341d73123e9a6c442dfde43eba2d89d84f7329677e3f"
+        }
+      ],
+      "checkReused": "names2717-check",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      }
     }
   },
   "registeredCardVerification": {
