@@ -953596,12 +953596,12 @@
       "phases": [],
       "current96Completed": 30,
       "targetRemaining": 66,
-      "status": "progress-primary-image-repair-and-hidden-print-discovery",
+      "status": "progress-verified-maintenance-and-distinct-new-star-discovery",
       "lastVerifiedRegistrationPhase": 2713,
       "lastVerifiedRegistrationCommit": "02eb65c7ff6821a4e55e5997d7ab56c333721fdc",
-      "latestVerifiedMaintenanceCommit": "7cf83b2e550f64e86278e09807cbaf88692c12e9",
-      "distinctRepairTestsPassed": 172,
-      "checkRun": "artist2715-check",
+      "latestVerifiedMaintenanceCommit": "336051d96a24ed5575580dff5b3ab64bec2de5e4",
+      "distinctRepairTestsPassed": 202,
+      "checkRun": "metalwing2715-check",
       "fullSuiteStatus": "中断・合否未確認",
       "publication": false,
       "netlifyUpdated": false,
@@ -953612,7 +953612,9 @@
         "compositeFragmentsRequiringLinkedSourceMatching": 16,
         "missingDetailPrints": 6
       },
-      "noNewPartiallyImplementedCardsCounted": true
+      "noNewPartiallyImplementedCardsCounted": true,
+      "newUnregisteredCandidate": "dmrp19-s02",
+      "newNamesStillNotCounted": true
     },
     "registeredLongVerificationPending": [
       {
@@ -953925,7 +953927,7 @@
       "unresolved": "18 unread separate face credits;212 shared-image face assignments;39 old blank-credit images;6 detail gaps. Narration human-confirmation choice still awaiting user, no approval inferred.",
       "next": "Complete rotated-back credit review or proceed a different unimplemented ordinary card; do not repeat full scans or long suites."
     },
-    "latestVerifiedMaintenanceCommit": "7cf83b2e550f64e86278e09807cbaf88692c12e9",
+    "latestVerifiedMaintenanceCommit": "336051d96a24ed5575580dff5b3ab64bec2de5e4",
     "latestArtistSameArtReview": {
       "artifact": "tools/target10000-artist-sameart-source-review-2714.json",
       "namesAdded": 0,
@@ -953978,8 +953980,10 @@
       "remainingTo11849": 66,
       "nextPhase": 2714,
       "lastVerifiedRegistrationPhase": 2713,
-      "maintenance": "tools/target10000-artist-gap-repair-2715.json",
-      "noPublication": true
+      "maintenance": "tools/target10000-metalwing-reprint-repair-2715.json",
+      "noPublication": true,
+      "nextCandidate": "dmrp19-s02",
+      "sourceDiscovery": "tools/target10000-hidden-print-discovery-2715.json"
     },
     "previousArtistCreditRepair2714": {
       "artifact": "tools/target10000-artist-gap-repair-2714.json",
@@ -954008,15 +954012,16 @@
     },
     "hiddenPrintDiscoveryWorkInProgress": {
       "script": "tmp/duema-target-10000/discover-hidden2715.mjs",
-      "currentStart": 500,
-      "currentLimit": 2000,
+      "currentStart": null,
+      "currentLimit": null,
       "completedFirstBatch": 500,
       "proof": "tmp/duema-target-10000/hidden-prints2715/batch-0.json",
-      "status": "all-captured-identity-audit-being-finalized",
+      "status": "completed-source-audit",
       "doNotDuplicateIfProcessStillRunning": true,
       "unexaminedBeforeScan": 8800,
       "newSupportedNames": 0,
-      "confirmedNewCandidate": "dmrp19-s02"
+      "confirmedNewCandidate": "dmrp19-s02",
+      "selectedTotal": 8800
     },
     "latestMetalwingReprintCorrection": {
       "artifact": "tools/target10000-metalwing-reprint-repair-2715.json",
@@ -954025,7 +954030,40 @@
       "namesAdded": 0,
       "engineVersion": "0.605.27",
       "distinctTestsPassed": 30,
-      "checkRun": "metalwing2715-check"
+      "checkRun": "metalwing2715-check",
+      "verifiedCodeCommit": "336051d96a24ed5575580dff5b3ab64bec2de5e4"
+    },
+    "latestHiddenPrintDiscovery": {
+      "artifact": "tools/target10000-hidden-print-discovery-2715.json",
+      "status": "source-facts-audited",
+      "exactIdsExamined": 8800,
+      "namedDetails": 8793,
+      "blankOrUnnamedRecords": 7,
+      "identityGroups": 13,
+      "confirmedNewCandidates": [
+        {
+          "id": "dmrp19-s02",
+          "name": "Code:1500 <アダム.Star>",
+          "reason": "Distinct Star creature incorrectly merged as an alias to ordinary Code:1500. Ordinary ID dmRP19-003 must remain unchanged; correct only the mistaken original Star alias, with saved-deck and printing checks."
+        }
+      ],
+      "existingNameGroups": 12,
+      "registeredNamesAdded": 0,
+      "storedStarHeadingCorrectionsPending": 9,
+      "sourceAudit": {
+        "name": "hidden2715-source-audit",
+        "command": [
+          "node",
+          "tools/audit-hidden-print-discovery2715.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 2.84,
+        "log": "tmp/duema-target-10000/hidden2715-source-audit.log",
+        "logSha256": "eeaedb97d2cc038308600605bd27577aba1b28202b34ce4cfe0a8ce9247dd009"
+      },
+      "repeatPolicy": "Do not repeat the complete 8,800-ID scan or previously known nameless gap without changed sources.",
+      "next": "Implement phase2714 Code:1500 <アダム.Star> with all3 official prints, QA40229/40230/40231 and rulechange31661. Verify actual hand arrivals and exact returned-card names, not pre-move snapshot locks."
     }
   },
   "registeredCardVerification": {
