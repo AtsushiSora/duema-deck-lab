@@ -1,0 +1,196 @@
+{
+  "kind": "verified-physical-print-metadata-repair",
+  "status": "verified-local",
+  "checkedAt": "2026-12-06T11:39:41.352572+00:00",
+  "baseline": "ba26082f86f919fdfcb5df30479e356a32cf5400",
+  "addedNames": 0,
+  "supportedNames": 11783,
+  "problem": "Official detail author fields and artist-filter search omit two printed Shigenobu Matsumoto credits. Selected Stenyanko art was wrongly excluded from Matsumoto optional summon-cost reduction; Patchnator physical credit also omitted.",
+  "additionalPrints": [
+    {
+      "id": "dmx26-047",
+      "face": 0,
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx26-047.jpg",
+      "file": "tmp/duema-target-10000/artist-images2709/dmx26-047-0.jpg",
+      "sha256": "e37e0ad997b485c663027adef9e0764f0f55d17355dc14264fb42ef6dae2c51c",
+      "htmlSha256": "bca9e1d51f5cdee08cd9f84dbbee9948943179fdc11e150a3c93006cf3331852",
+      "artists": [
+        "Shigenobu Matsumoto"
+      ],
+      "credit": "Illus. Shigenobu Matsumoto",
+      "reviewed": true,
+      "method": "Official face credit visually read in source image band and footer; literal printed name only, no guessed expansion or identity alias.",
+      "inspectionSheet": "tmp/duema-target-10000/artist2714/sheet-304.jpg",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx26-047",
+      "officialArtistField": "",
+      "printedCredit": "Illus. Shigenobu Matsumoto",
+      "imageEvidenceFile": "tmp/duema-target-10000/artist-images2709/dmx26-047-0.jpg",
+      "imageSha256": "e37e0ad997b485c663027adef9e0764f0f55d17355dc14264fb42ef6dae2c51c"
+    },
+    {
+      "id": "promoy18-070",
+      "face": 0,
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/promoy18-070.jpg",
+      "file": "tmp/duema-target-10000/artist-images2709/promoy18-070-0.jpg",
+      "sha256": "828c51b3cbc33049cb50d1b65a307328186af561e72678385ea732655cf54ed1",
+      "htmlSha256": "65d0ac071680b2e51989fdd5133a386e1d9d2523544121535b1be219f3480529",
+      "artists": [
+        "Shigenobu Matsumoto"
+      ],
+      "credit": "Illus. Shigenobu Matsumoto",
+      "reviewed": true,
+      "method": "Official face credit visually read in source image band and footer; literal printed name only, no guessed expansion or identity alias.",
+      "inspectionSheet": "tmp/duema-target-10000/artist2714/sheet-312.jpg",
+      "inspectionFullImageSheet": "tmp/duema-target-10000/artist2714/full-28.jpg",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy18-070",
+      "officialArtistField": "",
+      "printedCredit": "Illus. Shigenobu Matsumoto",
+      "imageEvidenceFile": "tmp/duema-target-10000/artist-images2709/promoy18-070-0.jpg",
+      "imageSha256": "828c51b3cbc33049cb50d1b65a307328186af561e72678385ea732655cf54ed1"
+    }
+  ],
+  "artistSource": "tools/target10000-physical-artists-research-2709.json",
+  "sourceAudit": "artist2714-literal-source-audit",
+  "scope": "Only two directly reviewed physical-print credit omissions corrected. Full arbitrary-artist handling remains incomplete; Hamukatsu Pen and HC Matsumoto remain unregistered. No added card definitions, IDs, art aliases or saved schema.",
+  "engineVersion": "0.605.25",
+  "fullSuiteStatus": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "results": {
+    "artist2714-literal-source-audit": {
+      "name": "artist2714-literal-source-audit",
+      "command": [
+        "node",
+        "tools/audit-artist-credit-review2714.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.391,
+      "log": "tmp/duema-target-10000/artist2714-literal-source-audit.log",
+      "logSha256": "3ec9417831a2c7fa38fc4015606b570a48563f5fa7d477c012687e90ff1d39bb",
+      "passed": 0
+    },
+    "hero2714-source-audit": {
+      "name": "hero2714-source-audit",
+      "command": [
+        "node",
+        "tools/audit-hero-print-images2714.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.211,
+      "log": "tmp/duema-target-10000/hero2714-source-audit.log",
+      "logSha256": "3083179f6db2502bf5f0b29bf11bf04e2e9971ed6f953a90b4c7bb5387902d15",
+      "passed": 0
+    },
+    "artist2714-repair-focused": {
+      "name": "artist2714-repair-focused",
+      "command": [
+        "node",
+        "--test",
+        "tests/physical-artist-image-credit2714.test.mjs",
+        "tests/physical-artist-image-credit2709.test.mjs",
+        "tests/standard2626-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 5.547,
+      "log": "tmp/duema-target-10000/artist2714-repair-focused.log",
+      "logSha256": "4b2c22a94e1f2eead58e2a4f215d25f2efda96a647a600453144417b8820f4b9",
+      "passed": 76
+    },
+    "artist2714-payment-fixed": {
+      "name": "artist2714-payment-fixed",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^artist image2714 selected Stenyanko becomes affordable with one mana and resumes exact manual payment [01]$",
+        "tests/physical-artist-image-credit2714.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.855,
+      "log": "tmp/duema-target-10000/artist2714-payment-fixed.log",
+      "logSha256": "4274b7f64d43894f57094237296ece5de03e41c4f8d3d5d53a80ecf8d8997ea8",
+      "passed": 2
+    },
+    "artist2714-repair-regression": {
+      "name": "artist2714-repair-regression",
+      "command": [
+        "node",
+        "--test",
+        "tests/card-printings.test.mjs",
+        "tests/mana-payment.test.mjs",
+        "tests/standard2481-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 11.091,
+      "log": "tmp/duema-target-10000/artist2714-repair-regression.log",
+      "logSha256": "9d0b91a97011c012bd8202634f8c0d2a7a0bea55598624579062eb63fe407e8c",
+      "passed": 72
+    },
+    "artist2714-release-check": {
+      "name": "artist2714-release-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 22.309,
+      "log": "tmp/duema-target-10000/artist2714-release-check.log",
+      "logSha256": "6876fc100f88cc4eabff04ecdb9f5998e2e4e5e2d2847ee0f530c82759952c54",
+      "passed": 0
+    },
+    "artist2714-invariants": {
+      "name": "artist2714-invariants",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/artist-invariants2714.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.323,
+      "log": "tmp/duema-target-10000/artist2714-invariants.log",
+      "logSha256": "dade47a395b6661af1608a5e0ba209e0039d7076fa7e7f956f32e747d59800f9",
+      "passed": 0
+    },
+    "artist2714-name-audit": {
+      "name": "artist2714-name-audit",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.136,
+      "log": "tmp/duema-target-10000/artist2714-name-audit.log",
+      "logSha256": "43d0bd7a796ecea309a699e2f91b7e05225dc0ed9925af8c672769bf53c1fb78",
+      "passed": 0
+    }
+  },
+  "distinctTestsPassed": 150,
+  "failedAttemptsResolved": [
+    {
+      "run": "artist2714-repair-focused",
+      "reason": "Two new one-mana fixtures used Fire-only mana for a Darkness creature; changed fixture to a Darkness card. Both exact tests passed; no rules patch required."
+    },
+    {
+      "run": "artist2714-final-check",
+      "reason": "release.json engineVersion omitted in version bump. Synchronized to0.605.25 and complete npm run check passed."
+    }
+  ],
+  "invariants": {
+    "existingDefinitionsAndIdsUnchanged": 11783,
+    "cardsJsonUnchanged": true,
+    "detailsUnchanged": true,
+    "printingAliasesUnchanged": true,
+    "deckHistoryAndSavedFormatUnchanged": true,
+    "engineCoreOnlyVersionChanged": true
+  }
+}
