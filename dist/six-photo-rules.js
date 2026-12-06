@@ -2021,7 +2021,7 @@ export function createSixPhotoRules(api){
   const seen=rows.flatMap(r=>r.seen.map(x=>({id:x.cardId,label:r.label})));
   if(t.hand)seen.push(...s.players[1-t.p].hand.map(x=>({id:x.cardId,label:'相手の手札'})));
   if(!seen.length)return;
-  const uid=t.swap||t.g1262GroupSwap||t.g1682MiniRobo||t.g1893HappyLucky||t.g2334GraveShield?rows[0]?.x.uid:null;
+  const uid=t.swap||t.g1262GroupSwap||t.g1682MiniRobo||t.g1893HappyLucky||t.g2334GraveShield||t.g2704Dowan?rows[0]?.x.uid:null;
   const swap=uid&&(t.g1262GroupSwap?api.canSwapShieldGroup1262(s,t.p,uid):api.canSwapShield585(s,t.p,uid));
   const zone=t.g2589FaceDownBattle?'選んだ裏向きカード':t.opponentDeckTop?(t.hand?'相手の山札の上と手札':'相手の山札の上'):t.hand?'手札とシールド':'シールド';
   api.log(s,t.p,'look',card(t.source).name+'で'+zone+'を確認（内容は非公開）',{cardId:t.source});
@@ -2046,7 +2046,7 @@ export function createSixPhotoRules(api){
     opt('手札に加え、新しいシールドを置く',true,8),opt('加えずにカードを1枚引く',null,6)]);
    return;
   }
-  if(t.g1682MiniRobo){
+  if(t.g1682MiniRobo||t.g2704Dowan){
    choice(s,{...t,op:'g34_PeekRead585',g585Peek:seen,shieldUid:uid,shieldOwner:rows[0].p},
     '確認したシールドを持ち主の山札の一番下に置かせますか？',
     [opt('山札の下に置かせ、新しいシールドを追加する',true,seen.some(r=>faces(card(r.id)).some(c=>c.trigger))?10:0),opt('確認を終える',null,1)]);
@@ -8947,6 +8947,7 @@ export function createSixPhotoRules(api){
   ]);
   break;
  }
+ case'g34_JiggyNumber2704':api.jiggyNumbers2704(s,t,t.number);break;
  case'g34_Peek585':{
   if(t.opponentDeckTop){
    const held=reserved(opp),top=opp.deck.find(x=>!held.has(x.uid));
@@ -14117,7 +14118,7 @@ export function createSixPhotoRules(api){
   }
   if(t.g2139DeckBottom){if(v){const deck=s.players[1-t.p].deck,i=deck.findIndex(x=>x.uid===t.g2139DeckUid&&(x.zoneSerial||0)===t.g2139DeckSerial);if(i>=0){const[x]=deck.splice(i,1);deck.push(x);api.log(s,t.p,'deckOrder',card(t.source).name+'：確認した相手の山札のカードを一番下に戻した',{cardId:t.source});}}break;}
   if(t.g1893HappyLucky){const moved=v?api.moveShield(s,t.p,t.shieldUid,'hand',{noST:true}):[];start(s,t,moved.length?[{op:'ShieldTop',n:1}]:[{op:'Draw',n:1}]);break;}
-  if(t.g1682MiniRobo){if(v)put(s,{...t,op:'g34_MiniOrder1682',ordered:[]});break;}
+  if(t.g1682MiniRobo||t.g2704Dowan){if(v)put(s,{...t,op:'g34_MiniOrder1682',ordered:[]});break;}
   if(t.g1166RevealShield){
    if(v){
     const cards=own.shields.flatMap(api.shieldCards).filter(x=>t.g1166ShieldCards.includes(x.uid));
@@ -15089,6 +15090,7 @@ export function createSixPhotoRules(api){
   }
   break;
  }
+ case'g34_JiggyOffer2704':api.jiggyOffer2704(s,t,!!v);break;
  case'g34_Sapphire2692':api.finishSapphire2692(s,t.defender,t.uids,t.context,!!v);break;
  case'g34_CrimsonPeek1705':
   api.resumeCrimson1705(s,t.defender,t.uids,t.context);

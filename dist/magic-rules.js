@@ -24,6 +24,7 @@ export function createMagicRules(api){
  }return true;}
  function chosen(s,t,value){if(!t.op.startsWith('g9'))return false;const own=s.players[t.p];switch(t.op){
   case'g9Number':{
+   if(t.family==='jiggy2704'){api.log(s,t.p,'declare',String(value)+'を宣言（シールド'+(t.numbers.length+1)+'）',{cardId:t.source});put(s,{...t,op:'g34_JiggyNumber2704',number:value});break;}
    if(t.family==='shug2393'){api.log(s,t.p,'declare',String(value)+'を宣言',{cardId:t.source});put(s,{...t,op:'g34_ShugMode2393',number:value});break;}
    if(t.family==='magma2176'){api.log(s,t.p,'declare',String(value)+'を宣言',{cardId:t.source});put(s,task('g34_MagmaReveal2176',t.p,t.source,{number:value}));break;}
    if(t.family==='drippy2070'){api.log(s,t.p,'declare',String(value)+'を宣言',{cardId:t.source});put(s,task('g34_DrippyReveal2070',t.p,t.source,{number:value}));break;}
