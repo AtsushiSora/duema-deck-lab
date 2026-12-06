@@ -67,7 +67,7 @@ export function createKenjiRules(api){
  effect(s,p,c,uid){const op={kenjiCrymax:'Crymax',kenjiDida:'Dida',kenjiMill:'Mill',kenjiPlan:'Plan',kenjiHeart:'Heart'}[c.effect];if(!op)return false;put(s,task('g25_'+op,p,c.id,{uid}));return true;},
  attack(s,p,x){if(api.selfStopped(s,p))return;const c=effective(x,s);if(c.oniMax&&!c.g2566OniOnly)on(s,p,x,'g25_CryAttack');if(c.pegasus)on(s,p,x,'g25_Pegasus');},
  leaving(s,p,x){if(effective(x,s).zundokoLeave)on(s,p,x,'g25_ReturnMana');},
- manaRedirect(s,p){return s.active===p&&creatures(s,1-p).some(x=>effective(x,s).ningyo);},
+ manaRedirect(s,p){return !api.deferManaRedirect2709(s,p)&&s.active===p&&creatures(s,1-p).some(x=>effective(x,s).ningyo);},
  lossOptions(s,p){return oniCards(s,p).length>=3?creatures(s,p).filter(x=>effective(x,s).oniMax).map(x=>opt(card(x).name+'：表向きのカード3枚を破壊して敗北を回避',{kind:'oni',uid:x.uid},50,x.cardId)):[];},
  mainActions(s,p){const own=s.players[p],out=[],authorities=creatures(s,p).filter(x=>effective(x,s).gaiaMana&&s.g25ManaUsed?.[key(x)]!==s.turn);
   for(const origin of['grave','mana'])for(const x of own[origin]){const c=card(x);if(c.type!=='creature'||origin==='grave'&&!c.graveSummon||origin==='mana'&&!authorities.length||!api.canCast(s,p,c)||!api.canEnter(s,p,c,{origin,execution:true})||c.evolution&&!api.evolutionBases(s,p,c).length||!api.canPay(s,p,{...c,summonOrigin:origin}))continue;for(const permit of origin==='mana'?authorities.map(key):[null])out.push({kind:'play',origin,uid:x.uid,cardId:c.id,cost:api.summonCost(s,p,{...c,summonOrigin:origin}),manaPermit:permit&&'g25:'+permit,label:(origin==='grave'?'墓地':'マナ')+'から'+c.name+'を召喚'});}

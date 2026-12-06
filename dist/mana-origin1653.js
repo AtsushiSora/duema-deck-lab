@@ -8,6 +8,8 @@ export const extraState2605=(s,x)=>extraStates2605.get(s)?.get(x.uid);
 export const deckState2421=(s,x)=>deckStates2421.get(s)?.get(x.uid);
 export const manaState2144=(s,x)=>manaStates2144.get(s)?.get(x.uid);
 const positions=new WeakMap(),lists=new WeakMap(),graveStates2088=new WeakMap(),graveExit2089=new WeakMap();
+const visitSerials2709=new WeakMap();
+export const originalVisitSerial2709=(s,x)=>visitSerials2709.get(s)?.get(x.uid);
 const physical=x=>[x,...['under','godLinks','psychicLinks','shieldStack'].flatMap(k=>(x[k]||[]).flatMap(physical))];
 export function noteZone1653(s,p,zone,...cards){expireExtraCopies2581(s,p,zone,cards);const map=positions.get(s);if(!map)return;for(const x of cards)if(x?.uid)for(const y of physical(x)){
  const deck=deckStates2421.get(s),index=zone==='deck'?s.players[p].deck.findIndex(x=>x.uid===y.uid):-1;
@@ -21,7 +23,7 @@ export function noteZone1653(s,p,zone,...cards){expireExtraCopies2581(s,p,zone,c
  if(previous?.zone==='grave'&&zone!=='grave'&&before)graveExit2089.get(s)?.(previous.p,before.state,zone);
  if(zone==='extra'){const index=s.players[p].extra?.findIndex(x=>x.uid===y.uid)??-1;if(index>=0)extraStates2605.get(s)?.set(y.uid,{p,index,state:structuredClone(y)});}
  if(zone==='mana'){const states=manaStates2144.get(s)||new Map();manaStates2144.set(s,states);states.set(y.uid,{p,index:s.players[p].mana.findIndex(x=>x.uid===y.uid),state:structuredClone(y)});}
- map.set(y.uid,{zone,p,...(zone==='deck'&&index<0&&previous?.zone==='deck'&&previous?.p===p&&previous.deckTop2708?{deckTop2708:true}:{})});if(zone==='grave')graveStates2088.get(s)?.set(y.uid,{p,state:structuredClone(y)});else graveStates2088.get(s)?.delete(y.uid);
+ visitSerials2709.get(s)?.set(y.uid,y.zoneSerial||0);map.set(y.uid,{zone,p,...(zone==='deck'&&index<0&&previous?.zone==='deck'&&previous?.p===p&&previous.deckTop2708?{deckTop2708:true}:{})});if(zone==='grave')graveStates2088.get(s)?.set(y.uid,{p,state:structuredClone(y)});else graveStates2088.get(s)?.delete(y.uid);
 }}
 export const graveState2088=(s,x)=>graveStates2088.get(s)?.get(x.uid);
 // Some older effects commit a library insertion directly. Reconcile those
@@ -34,7 +36,7 @@ export function observeGraveExits2089(s,watched){
 export function trackManaOrigins1653(s,onGraveExit2089){
  graveExit2089.delete(s);shieldStates2699.set(s,new Map());manaStates2144.set(s,new Map());extraStates2605.set(s,new Map());
  deckStates2421.set(s,new Map());
- const map=new Map();positions.set(s,map);graveStates2088.set(s,new Map());
+ const map=new Map();positions.set(s,map);visitSerials2709.set(s,new Map());graveStates2088.set(s,new Map());
  for(const[p,own]of s.players.entries()){
   for(const zone of['deck','hand','grave','mana','battle','shields','extra','gr','seals','abyss']){
    const rows=own[zone]||[];if(!Array.isArray(rows))continue;lists.set(rows,{s,p,zone});noteZone1653(s,p,zone,...rows);

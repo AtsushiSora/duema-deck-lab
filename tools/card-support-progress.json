@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-06T07:20:08.183Z",
+  "checkedAt": "2026-12-06",
   "catalogueNames": 11850,
-  "supportedNames": 11778,
-  "pendingNames": 72,
-  "phase": 2708,
+  "supportedNames": 11779,
+  "pendingNames": 71,
+  "phase": 2709,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -77,13 +77,12 @@
     "禁断クリーチャー": 1,
     "GRクリーチャー": 2,
     "幸せのフィールド": 1,
-    "サイキック・クリーチャー": 1,
     "ドラゴニック・フィールド": 1,
     "進化クリーチャー(進化V)": 1
   },
   "reasons": {
     "未対応の能力文": 60,
-    "複数面・特殊カードタイプまたは情報不足": 10,
+    "複数面・特殊カードタイプまたは情報不足": 9,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
   },
@@ -913915,16 +913914,258 @@
         "pages": false,
         "netlifyUpdated": false
       }
+    },
+    {
+      "phase": 2709,
+      "checkedAt": "2026-12-06T07:50:48.108Z",
+      "baseline": "55b26e6675d665cdf5a6260ca074b5300c5f1611",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11778,
+      "currentNames": 11779,
+      "remainingNames": 70,
+      "added": [
+        {
+          "id": "dm25ex4-024",
+          "name": "時空のネビュラ マティーニ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2709,
+        "baseline": "55b26e6675d665cdf5a6260ca074b5300c5f1611",
+        "originalDefinitionsUnchanged": 11778,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11779,
+        "uniqueIds": 11779,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11861,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11778,
+        "existingImageReferenceRowsUnchanged": 16016,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2709": {
+          "name": "official-2709",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2709.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.496,
+          "log": "tmp/duema-target-10000/official-2709.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2709-all2": {
+          "name": "focused-2709-all2",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2709-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 11.388,
+          "log": "tmp/duema-target-10000/focused-2709-all2.log",
+          "passed": 94,
+          "logSha256": "9c9a662e12f130532f1451e65d54a082d477cbb6d7c0cb335257322cc967d5b2"
+        },
+        "related-2709-replacements": {
+          "name": "related-2709-replacements",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/standard2144-effects.test.mjs",
+            "tests/standard2371-effects.test.mjs",
+            "tests/standard2460-effects.test.mjs",
+            "tests/standard2604-effects.test.mjs",
+            "tests/standard2699-effects.test.mjs",
+            "tests/standard2708-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 118.325,
+          "log": "tmp/duema-target-10000/related-2709-replacements.log",
+          "passed": 504,
+          "logSha256": "3682c194f8e7a6ce9817a264138e2dc0ebce501c52ac2fca08cf4e8bdfd80e98"
+        },
+        "check-2709": {
+          "name": "check-2709",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 24.247,
+          "log": "tmp/duema-target-10000/check-2709.log",
+          "passed": 0,
+          "logSha256": "ef769db3a7df4286a1f90ea4645b8d74e9f0cdfe246ddfdb1d7c0e8cc7e39bcc"
+        },
+        "audit-2709": {
+          "name": "audit-2709",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.094,
+          "log": "tmp/duema-target-10000/audit-2709.log",
+          "passed": 0,
+          "logSha256": "a4ab047e47274318b9a3c6005a3b1b55e6c9a1ffaefb8407df3c46a7665abc02"
+        },
+        "invariants-2709": {
+          "name": "invariants-2709",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2709"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.701,
+          "log": "tmp/duema-target-10000/invariants-2709.log",
+          "passed": 0,
+          "logSha256": "663ed38ce2ebfd43ee53285c78a1288878e217689bfb7f12329a7a6ae403a717"
+        },
+        "related-2709-arrivals": {
+          "name": "related-2709-arrivals",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^(Mana watchers distinguish|QA|Prevented ramp|An ignored or sealed|A Charger|Azami may|A Magnetman|New mana-watch CPU ranking|Mana provenance|Azami observes|Magnetman becomes|Jet Drill mandatory|A queued Azami|Individual evolution|Actual|Extra-zone|Takuya|Asphal|Jabbaranga|Jigenin|Yannus|Rulechange31430|Each|An|A )",
+            "tests/standard1653-effects.test.mjs",
+            "tests/standard1654-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 10.771,
+          "log": "tmp/duema-target-10000/related-2709-arrivals.log",
+          "passed": 269,
+          "logSha256": "435bacfe0b1e39d856ea5923704151280355a9277a5a1b78affb5b410a5b0397"
+        }
+      },
+      "totalTestsPassed": 867,
+      "manifest": "tools/support-phase-2709.json",
+      "supported": 11779,
+      "pending": 71,
+      "engineVersion": "0.605.19",
+      "held": [],
+      "nextCandidates": [
+        "dm22rp1-024",
+        "dm24rp4-026",
+        "dm25-001"
+      ],
+      "verificationScope": "Official single double-sided print, QA48286 simultaneous first mana placement; all original zones, real arrival counters, non-chaining competing replacements, both psychic faces and native G-NEO optional evolution, cost lock through next own turn start. Preserve existing identifiers and storage format.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2709-costs",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2709-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.499,
+          "log": "tmp/duema-target-10000/focused-2709-costs.log",
+          "reason": "The unregistered WonderFull prototype used the same available phase number before being parked; its engineering-only results are separately preserved and are not card verification. Martini initial/expanded failures were test fixture action-kind/value/civilization and nonexistent synthetic shield opcode errors, corrected without relaxing assertions. 94 final card tests, 269 arrival regressions and 504 replacement/psychic regressions pass. The broad related-2709 run was stopped after137.311s in old phase1653 CPU completion work; it is not counted as passed and was replaced by bounded positive-name rule suites, while full-game results remain unconfirmed."
+        },
+        {
+          "name": "focused-2709-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2709-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.365,
+          "log": "tmp/duema-target-10000/focused-2709-initial.log",
+          "reason": "The unregistered WonderFull prototype used the same available phase number before being parked; its engineering-only results are separately preserved and are not card verification. Martini initial/expanded failures were test fixture action-kind/value/civilization and nonexistent synthetic shield opcode errors, corrected without relaxing assertions. 94 final card tests, 269 arrival regressions and 504 replacement/psychic regressions pass. The broad related-2709 run was stopped after137.311s in old phase1653 CPU completion work; it is not counted as passed and was replaced by bounded positive-name rule suites, while full-game results remain unconfirmed."
+        },
+        {
+          "name": "focused-2709-expanded",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2709-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.057,
+          "log": "tmp/duema-target-10000/focused-2709-expanded.log",
+          "reason": "The unregistered WonderFull prototype used the same available phase number before being parked; its engineering-only results are separately preserved and are not card verification. Martini initial/expanded failures were test fixture action-kind/value/civilization and nonexistent synthetic shield opcode errors, corrected without relaxing assertions. 94 final card tests, 269 arrival regressions and 504 replacement/psychic regressions pass. The broad related-2709 run was stopped after137.311s in old phase1653 CPU completion work; it is not counted as passed and was replaced by bounded positive-name rule suites, while full-game results remain unconfirmed."
+        },
+        {
+          "name": "focused-2709-expanded2",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2709-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.604,
+          "log": "tmp/duema-target-10000/focused-2709-expanded2.log",
+          "reason": "The unregistered WonderFull prototype used the same available phase number before being parked; its engineering-only results are separately preserved and are not card verification. Martini initial/expanded failures were test fixture action-kind/value/civilization and nonexistent synthetic shield opcode errors, corrected without relaxing assertions. 94 final card tests, 269 arrival regressions and 504 replacement/psychic regressions pass. The broad related-2709 run was stopped after137.311s in old phase1653 CPU completion work; it is not counted as passed and was replaced by bounded positive-name rule suites, while full-game results remain unconfirmed."
+        },
+        {
+          "name": "focused-2709-complete",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2709-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 10.479,
+          "log": "tmp/duema-target-10000/focused-2709-complete.log",
+          "reason": "The unregistered WonderFull prototype used the same available phase number before being parked; its engineering-only results are separately preserved and are not card verification. Martini initial/expanded failures were test fixture action-kind/value/civilization and nonexistent synthetic shield opcode errors, corrected without relaxing assertions. 94 final card tests, 269 arrival regressions and 504 replacement/psychic regressions pass. The broad related-2709 run was stopped after137.311s in old phase1653 CPU completion work; it is not counted as passed and was replaced by bounded positive-name rule suites, while full-game results remain unconfirmed."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2708,
-    "nextPhase": 2709,
+    "lastVerifiedPhase": 2709,
+    "nextPhase": 2710,
     "workInProgress": null,
     "nextCandidates": [
+      "dm22rp1-024",
       "dm24rp4-026",
-      "dmex18-051",
-      "dmex08-005"
+      "dm25-001"
     ],
     "steps": "Research SoulPhoenix independent evolution-base reconstruction and other native ordinary candidates. Keep physical substitute approval pending; no publication/full suite/old long reruns.",
     "knownIssues": [
@@ -914827,12 +915068,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2708,
-      "baseline": "2045bee35406bc37e2bc41ae35aeb72b3384d097",
-      "supportedNames": 11778,
-      "artifact": "tools/target10000-registration-checkpoint-2708.json",
-      "checkedAt": "2026-12-06T06:12:06.927Z",
-      "localCommit": "820c0ab7ef85850cad99c0edf0c8f9adaf9084d5"
+      "phase": 2709,
+      "baseline": "55b26e6675d665cdf5a6260ca074b5300c5f1611",
+      "supportedNames": 11779,
+      "artifact": "tools/target10000-registration-checkpoint-2709.json",
+      "checkedAt": "2026-12-06T07:50:48.108Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -917952,29 +918192,30 @@
     },
     "activeUserRegistrationGoal": {
       "status": "active",
-      "startNames": 11476,
-      "additionalNamesRequested": 373,
+      "startNames": 11355,
+      "initialPendingNames": 494,
+      "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11778,
-      "remaining": 71,
-      "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
+      "currentNames": 11779,
+      "remaining": 70,
+      "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
-      "userInstruction": "その方法で目標の残り373種類の追加",
+      "userInstruction": "目標494種類を追加して",
       "method": "Grouped official research; complete abilities and focused/regression/check/audit per verified batch. Do not count aliases or partial implementations.",
       "automaticRegistrationPaused": true,
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2708,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2708.json",
+      "lastPhase": 2709,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2709.json",
       "nextCandidates": [
+        "dm22rp1-024",
         "dm24rp4-026",
-        "dmex18-051",
-        "dmex08-005"
+        "dm25-001"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "820c0ab7ef85850cad99c0edf0c8f9adaf9084d5",
-      "lastVerifiedCommit": "820c0ab7ef85850cad99c0edf0c8f9adaf9084d5",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
       "countExplanation": "Actual nameKey supported 11778; known pending 72; catalogue 11850. Raw pending includes reprint/title aliases and physical-condition cards, so it does not guarantee 71 implementable genuinely distinct cards. Do not inflate counts or change the requested target.",
@@ -917988,7 +918229,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 302,
+      "addedNames": 423,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -917996,26 +918237,23 @@
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11777,
-        "addedNames": 301,
-        "remaining": 72,
+        "currentNames": 11778,
+        "addedNames": 302,
+        "remaining": 71,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2707,
-        "lastVerifiedCodeCommit": "9f2c23ed6df327950d79e146c5435f01da91a57f",
+        "lastVerifiedPhase": 2708,
+        "lastVerifiedCodeCommit": "820c0ab7ef85850cad99c0edf0c8f9adaf9084d5",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 422,
+          "addedNames": 423,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
       },
       "pausedAt": "2026-12-05T13:09:08.284Z",
-      "pauseInstruction": "いまの追加が終わったら一旦止めて プッシュして公開して",
-      "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "originalGoalBaseline": "39af1466b4a894317f8fb86e44c7963901036a46",
-      "countScope": "current373-type-user-request"
+      "pauseInstruction": "いまの追加が終わったら一旦止めて プッシュして公開して"
     },
     "resolvedRegistrationValidations": [
       {
@@ -950377,7 +950615,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2708,
+      "phase": 2709,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -950915,8 +951153,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11778,
-      "remaining": 71,
+      "currentNames": 11779,
+      "remaining": 70,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -950925,16 +951163,16 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2708,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2708.json",
+      "lastPhase": 2709,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2709.json",
       "nextCandidates": [
+        "dm22rp1-024",
         "dm24rp4-026",
-        "dmex18-051",
-        "dmex08-005"
+        "dm25-001"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "820c0ab7ef85850cad99c0edf0c8f9adaf9084d5",
-      "lastVerifiedCommit": "820c0ab7ef85850cad99c0edf0c8f9adaf9084d5",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
       "countExplanation": "Actual nameKey supported 11778; known pending 72; catalogue 11850. Raw pending includes reprint/title aliases and physical-condition cards, so it does not guarantee 71 implementable genuinely distinct cards. Do not inflate counts or change the requested target.",
@@ -952128,6 +952366,24 @@
         "phase": 2706,
         "status": "中断・合否未確認",
         "reason": "Negative exclusion pattern could select parent file and run old No04 AI replay. Stopped own group once per attempt. Replaced with explicit88 exact direct names; no interrupted result inferred and no long cases restarted intentionally."
+      },
+      {
+        "phase": 2709,
+        "run": "related-2709",
+        "status": "中断・合否未確認",
+        "seconds": 137.311,
+        "reason": "Own broad related run included old Phase1653 legal forty-card CPU completion scenarios; stopped its own process group. No identical long group rerun. Completed phase1205 output is preserved; no whole-run success claimed.",
+        "targetedReplacement": [
+          "related-2709-arrivals",
+          "related-2709-replacements"
+        ],
+        "remainingFullGameTests": [
+          "Phase1653 legal forty-card CPU game preserves every physical ID and JSON state to completion 0",
+          "Phase1653 legal forty-card CPU game preserves every physical ID and JSON state to completion 1",
+          "Phase1653 legal forty-card CPU game preserves every physical ID and JSON state to completion 2"
+        ],
+        "affectsCurrentChangeVerification": false,
+        "evidence": "The rule-specific original-zone, replacement, simultaneous movement, psychic/G-NEO, visit serial and encrypted account continuations pass in the listed final suites. Full npm test and old long-game results retain their prior unconfirmed status."
       }
     ],
     "newOfficialPreviewDiscovery": {
@@ -952159,13 +952415,13 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-06T07:20:08.183Z",
+      "checkedAt": "2026-12-06T07:50:48.592173+00:00",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11778,
-      "completedNames": 25,
-      "remainingNames": 71,
+      "currentSupportedNames": 11779,
+      "completedNames": 26,
+      "remainingNames": 70,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -952190,7 +952446,8 @@
         2705,
         2706,
         2707,
-        2708
+        2708,
+        2709
       ],
       "added": [
         {
@@ -952292,6 +952549,10 @@
         {
           "id": "dmr09-025",
           "name": "減退の魔将スクリューマー"
+        },
+        {
+          "id": "dm25ex4-024",
+          "name": "時空のネビュラ マティーニ"
         }
       ],
       "latestVerifiedCodeCommit": "820c0ab7ef85850cad99c0edf0c8f9adaf9084d5",
@@ -952446,18 +952707,19 @@
       "latestVerifiedMaintenanceCommit": "ff55f352825d6562c1c4a9feb872934f947957cf"
     },
     "lastTurnResult": {
-      "checkedAt": "2026-12-06T07:20:08.183Z",
-      "verifiedPhase": 2708,
-      "addedNames": 0,
-      "supportedNames": 11778,
-      "remainingTo11849": 71,
-      "result": "Verified a ruling-gap hypothesis by researching six official QAs and exercising an isolated dual-spell prototype. Generic additional-cost evidence is insufficient; no unverified WonderFull support retained. All experimental tracked runtime/data changes reverted to verified baseline. Prototype and measured engineering results preserved outside active tree. New app-substitution scope question sent; no answer inferred.",
+      "checkedAt": "2026-12-06T07:50:48.592173+00:00",
+      "phases": [
+        2709
+      ],
+      "addedNames": 1,
+      "supportedNames": 11779,
+      "remainingTo11849": 70,
+      "result": "Martini both faces verified, with transient simultaneous-mana baselines, pre-arrival replacement priority/no chaining, exact original zone visits, native G-NEO/back entry and exact-cost lock expiry. 94 focused and773 related tests pass; npm run check and actual nameKey/ID/storage audits pass. One broad old CPU run stopped and left unconfirmed; no full npm test rerun. Continue manually with Tiger shared replacement foundation next.",
       "publication": {
         "pushed": false,
         "pages": false,
         "netlifyUpdated": false
-      },
-      "previousGoalTurnClassification": "progress: official evidence and countercheck reject a previously plausible implementation path; state now records exact unresolved cases and avoids repeating it. No production card added."
+      }
     },
     "registeredLongVerificationPending": [
       {
@@ -1004485,10 +1004747,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2708,
+    "phase": 2709,
     "threshold": 11849,
-    "supportedNames": 11778,
-    "pendingNames": 72,
+    "supportedNames": 11779,
+    "pendingNames": 71,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -1004497,7 +1004759,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2708.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2709.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

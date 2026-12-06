@@ -12757,8 +12757,10 @@ export function createSixPhotoRules(api){
   const batch=t.g809Together?[]:null;
   let returnSame2130=0;
   const destTogether=batch?(api.deckDestination1365(s,t.p,'mana',api.deckRedirect(s,t.p)||api.manaRedirect(s,t.p)?'grave':'mana')):null;
+  // Select the original top set before returning any replaced card to the same library.
+  const reserved2709=api.deferManaRedirect2709(s,t.p)?Array.from({length:Math.min(n,s.players[t.p].deck.length)},()=>api.takeTop(s,t.p)).filter(Boolean):null;
   for(let i=0;i<n;i++){
-   const y=api.takeTop(s,t.p);
+   const y=reserved2709?reserved2709[i]:api.takeTop(s,t.p);
    if(!y)break;
    const dest=destTogether||(api.deckDestination1365(s,t.p,'mana',api.deckRedirect(s,t.p)||api.manaRedirect(s,t.p)?'grave':'mana'));
    clear(y,dest);
@@ -15904,6 +15906,14 @@ export function createSixPhotoRules(api){
     put(s,{...t,op:'g34_ManaSwap2002',ref:{uid:y.uid,serial:(y.zoneSerial||0)+1}});
     move(s,[{player:v.p,uid:y.uid,to:'mana',destroy:false,controller:t.p}]);
    }
+   break;
+  }
+  if(t.g2709BounceCostLock){
+   const y=v&&s.players[v.p].battle.find(x=>x.uid===v.uid);
+   if(!y)break;
+   const selected=cost(effective(y,s));
+   move(s,[{player:v.p,uid:y.uid,to:'hand',destroy:false,toOwnerHand:true,controller:t.p}]);
+   start(s,t,[{op:'Lock',limit:{kind:'g1330ExactEntry',cost:selected===Infinity?'∞':selected}}]);
    break;
   }
   if(t.g1330ExtraCostLock){
