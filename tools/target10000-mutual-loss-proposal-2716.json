@@ -1,0 +1,572 @@
+{
+  "kind": "mutual-loss-compatibility-proposal",
+  "status": "awaiting-user-approval-no-runtime-changes",
+  "checkedAt": "2026-12-06T14:14:34.509598+00:00",
+  "baseline": "2e574b5a40fe726885b8a293ec19c8252977523b",
+  "card": {
+    "id": "dmx26-007",
+    "name": "ドキンダム・アポカリプス"
+  },
+  "supportedNames": 11786,
+  "remainingTo11849": 63,
+  "namesAdded": 0,
+  "approvalReason": "The user requires consultation before a major save-compatibility change. A winnerless completed outcome must be carried through saved games, history, statistics and both online clients before this card can be fully supported.",
+  "primaryRuling": {
+    "source": "https://dm.takaratomy.co.jp/rule/qa/41266/",
+    "file": "tmp/duema-target-10000/research/qa-41266.html",
+    "sha256": "8d08bfa719ccc3af2c67cefef3288b87ed56655ada40aa01e68e962a49a67f44",
+    "summary": "All seals attach simultaneously. If both libraries become empty, both players lose. Never declare a single winner merely because its opponent was processed first."
+  },
+  "currentContract": {
+    "winner": "0, 1, or null",
+    "finishedPredicate": "s.winner!==null||s.phase==='rematch'",
+    "sealBehavior": "Check the affected library immediately after each individual seal.",
+    "aggregateBehavior": "A null winner is counted as unresolved.",
+    "onlineBehavior": "Room completion uses gameFinished; result rendering distinguishes winner, draw, rematch.",
+    "tournamentBehavior": "Advance the participant stored as the match winner."
+  },
+  "proposedContract": {
+    "legacyWinner": "Preserve 0,1,null and all old save keys, card IDs, deck IDs and history records.",
+    "newOptionalOutcome": {
+      "kind": "mutual-loss",
+      "losers": [
+        0,
+        1
+      ],
+      "cause": "deck"
+    },
+    "examplesArePartialStates": true,
+    "before": {
+      "winner": null,
+      "phase": "main"
+    },
+    "after": {
+      "winner": null,
+      "phase": "main",
+      "outcome": {
+        "kind": "mutual-loss",
+        "losers": [
+          0,
+          1
+        ],
+        "cause": "deck"
+      }
+    },
+    "completion": "Extend the common finished predicate and terminal guards. A mutual-loss outcome finishes the game without assigning a winner.",
+    "oldSavedData": "If outcome is absent, restore and interpret old games exactly as before. No bulk rewrite or deletion.",
+    "newSavedData": "Store the optional outcome on newly produced mutual-loss games and summaries. Reject execution by incompatible engines using the existing compatibility mechanism.",
+    "online": "Project the outcome to both authorized clients; show both players as losing and disable further moves.",
+    "statistics": "Distinguish completed mutual losses from unresolved games; consistently record each affected player as losing.",
+    "tournament": "Record the winnerless game and offer the existing rematch path. Do not invent a seeded/random winner for this result. If repeated mutual losses prevent advancement, preserve state and explain the need for another match.",
+    "simultaneousSeals": "Build one atomic event from the original two boards, attach all eligible seals, and resolve concurrent deck-loss conditions only after the complete event. Preserve replacement and loss-prevention choices."
+  },
+  "validationRequired": [
+    "Legacy 0/1/null games, stored decks, saved battles, encrypted rooms and historical results remain readable with original IDs.",
+    "QA41266 both-deck-empty, one-deck-empty, deck-stay replacements and loss-prevention combinations.",
+    "Simultaneous attachment and sealed-creature ability suppression use the same original event.",
+    "Manual, CPU, spectator, online both seats, reconnect, replay, summaries and tournament handling.",
+    "No further actions, delayed effects, or AI loops continue after the terminal mutual loss.",
+    "Run focused and affected short regressions, npm run check and actual nameKey audit; never rerun full npm test or old long groups."
+  ],
+  "runtimeConsumers": [
+    {
+      "file": "dist/strategic-ai.js",
+      "sha256": "45c0eac38a2f61a1b535bb368a1a7cf76c7789a6e9761b2eaf7e8c389cc40d0d",
+      "winnerReferenceLines": [
+        255,
+        287,
+        381
+      ]
+    },
+    {
+      "file": "dist/gate-rules.js",
+      "sha256": "ec036525e881f6a6e183447bb58861605f11c4378f6919d204495419d0bebfc3",
+      "winnerReferenceLines": [
+        28
+      ]
+    },
+    {
+      "file": "dist/photo159-shield-rules.js",
+      "sha256": "d46383dd56f9c2934b1e55f551344c0450f91cd495981aa272248e9a14a1e85a",
+      "winnerReferenceLines": [
+        37
+      ]
+    },
+    {
+      "file": "dist/online-ui.js",
+      "sha256": "09a79cdcba296b387b7e5fdb4589e086cf0fc50c5e896b85983be7f45b616c0c",
+      "winnerReferenceLines": [
+        119
+      ]
+    },
+    {
+      "file": "dist/held-execution2578.js",
+      "sha256": "e01f960c723959891b8da17788c2a173266f10257ca3b8f0dc17624cdf1ba500",
+      "winnerReferenceLines": [
+        26,
+        64
+      ]
+    },
+    {
+      "file": "dist/travel-rules.js",
+      "sha256": "132a73629831560fc49b87b436bb9cc0b95b22fcae54c77ec655edcfbc7e30a7",
+      "winnerReferenceLines": [
+        9,
+        125
+      ]
+    },
+    {
+      "file": "dist/kiyonaga-rules.js",
+      "sha256": "7efe738d892a2a8aa4a41091697b9cb9908970a6c479bbf58465cc569782c9c3",
+      "winnerReferenceLines": [
+        35
+      ]
+    },
+    {
+      "file": "dist/gachirobo-rules.js",
+      "sha256": "892bf83ee622c0372b1ba5fd1177b15ed51535fb684385cf518d1d72b2b1b79b",
+      "winnerReferenceLines": [
+        39
+      ]
+    },
+    {
+      "file": "dist/recommended-rules.js",
+      "sha256": "6be2b8bb86b1c893e68413b350553f8c45463f50e3c73b08d280f4a36002cfb5",
+      "winnerReferenceLines": [
+        44,
+        47
+      ]
+    },
+    {
+      "file": "dist/strongest-cpu.js",
+      "sha256": "3850e934624aa27350548d1a68d573048d596dcabbd2b711e41bf59b47eed52d",
+      "winnerReferenceLines": [
+        370
+      ]
+    },
+    {
+      "file": "dist/manual-ui.js",
+      "sha256": "e2abb831fb9383a0d1e9429a89706486b1c6e3e1e0082226c75b8507d4854ac5",
+      "winnerReferenceLines": [
+        38,
+        44,
+        51,
+        252,
+        350,
+        351,
+        352
+      ]
+    },
+    {
+      "file": "dist/volg2377-rules.js",
+      "sha256": "ef54e320a95f4a7674d8a15a89b1ddf1defc0b410fa52ee10c8df4fc9e040ec9",
+      "winnerReferenceLines": [
+        9
+      ]
+    },
+    {
+      "file": "dist/mecha-rules.js",
+      "sha256": "ed3aea42f92d2cb60afb8d660ba3c93f7f0e90ce432d3835925d6ea125a85cf1",
+      "winnerReferenceLines": [
+        77
+      ]
+    },
+    {
+      "file": "dist/redzone-rules.js",
+      "sha256": "9d66ed969d1bac1898be1f1b157f7bcb1b9ccd147f4389fa030cfa2888c5e5bc",
+      "winnerReferenceLines": [
+        146
+      ]
+    },
+    {
+      "file": "dist/photo159-resource-rules.js",
+      "sha256": "7b8cdd0a59caa4d32cca289077a6c8ea6781420331ddf67a7fde9afc9f49f079",
+      "winnerReferenceLines": [
+        9
+      ]
+    },
+    {
+      "file": "dist/giant-rules.js",
+      "sha256": "4a33c4f31d29a45833ff1deca64bb6187d9966d2373164584e47ad7527a6394f",
+      "winnerReferenceLines": [
+        8
+      ]
+    },
+    {
+      "file": "dist/hand-ui.js",
+      "sha256": "770fe722217d377a97e1704adb10f5878d58d1cc16dd17d49a0837ea8246ff00",
+      "winnerReferenceLines": [
+        31
+      ]
+    },
+    {
+      "file": "dist/kenji-rules.js",
+      "sha256": "40aca57b14dda24fee4208859b61ff904a3b896ba8ddd0a031dd063c662f6b6d",
+      "winnerReferenceLines": [
+        21
+      ]
+    },
+    {
+      "file": "dist/viride-rules.js",
+      "sha256": "c63062a8ad7e912776fbae4b918474c23d2e51687c278f8ba35d30b7c25d0fb6",
+      "winnerReferenceLines": [
+        50
+      ]
+    },
+    {
+      "file": "dist/phoenix-rules.js",
+      "sha256": "d651f579fdff9cbd53315d9a55ab0cf3b0a1ca9df92039d58f6aa5ae810217d1",
+      "winnerReferenceLines": [
+        138
+      ]
+    },
+    {
+      "file": "dist/ai-playback.js",
+      "sha256": "8aa498587dcad311f66abbab30ef0e9e6e179ffad9ca6d97def2b9d96fa92f94",
+      "winnerReferenceLines": [
+        52
+      ]
+    },
+    {
+      "file": "dist/battle-visuals.js",
+      "sha256": "7fd7da3e5e3aed81c11d09e740bef7ea900610fa279f365ee12a31763277f5a7",
+      "winnerReferenceLines": [
+        19,
+        23
+      ]
+    },
+    {
+      "file": "dist/opponent-progress.js",
+      "sha256": "3b7e993067f7828030f00a68320c439ca9ab1c5d3034b522023ec683f32a81b9",
+      "winnerReferenceLines": [
+        16,
+        41,
+        45
+      ]
+    },
+    {
+      "file": "dist/local-tournament.js",
+      "sha256": "5eefa75ca665ab828861fc98e5bff0cca6d59aa2d245e225f6402f438ec8b7cf",
+      "winnerReferenceLines": [
+        25,
+        26,
+        29,
+        30,
+        33,
+        34,
+        35,
+        42,
+        44,
+        45,
+        47,
+        51,
+        52
+      ]
+    },
+    {
+      "file": "dist/magic-rules.js",
+      "sha256": "7aaf47f7506725221824eac478e4af4a8303e6a803b90622f94bf0d02b5f5175",
+      "winnerReferenceLines": [
+        87
+      ]
+    },
+    {
+      "file": "dist/champion-seed-rules.js",
+      "sha256": "61d00eb605c762e76a4f3d9d20434477a7b4d5fbb39c79f4d7fe65bf6ede48a1",
+      "winnerReferenceLines": [
+        42
+      ]
+    },
+    {
+      "file": "dist/extended-rules.js",
+      "sha256": "5602df4a79e4fefed689a87c62345dabca7548b57eff5f54043945e851d52203",
+      "winnerReferenceLines": [
+        1143,
+        1432
+      ]
+    },
+    {
+      "file": "dist/girls-rules.js",
+      "sha256": "43bc83e1bf51c276ea1ac845dc7ea0d1dcd0e24e6b8d78096d1c82938369aaa6",
+      "winnerReferenceLines": [
+        7,
+        24
+      ]
+    },
+    {
+      "file": "dist/starter-rules.js",
+      "sha256": "afed1ebc98e23c308a32f380df72afa6448f0ba122564b2d96ffad789dff30e6",
+      "winnerReferenceLines": [
+        29,
+        33
+      ]
+    },
+    {
+      "file": "dist/jaou-rules.js",
+      "sha256": "4c6ebeb6c62ecec5dba3584e345b1805aec8704e1a15b5679d32741dca700fa3",
+      "winnerReferenceLines": [
+        34
+      ]
+    },
+    {
+      "file": "dist/lionel-rules.js",
+      "sha256": "e8a6cfd344e028ef0986907ecc186683dc58ef347a516bc33a9bddeb08bb4f26",
+      "winnerReferenceLines": [
+        95
+      ]
+    },
+    {
+      "file": "dist/six-photo-rules.js",
+      "sha256": "fed2355ca5ccab3d96f0758568518685d3933b7a304fce99313d949710be40ae",
+      "winnerReferenceLines": [
+        1454,
+        2824,
+        3668,
+        3738,
+        3803,
+        3983,
+        3995,
+        4013,
+        4032,
+        4053,
+        4373,
+        4644,
+        5016,
+        5057,
+        5589,
+        5647,
+        6299,
+        6505,
+        7074,
+        7363,
+        7462,
+        9113,
+        9537,
+        9853,
+        9927,
+        9939,
+        9947,
+        9957,
+        10032,
+        10058,
+        10477,
+        10564,
+        11080,
+        11289,
+        11344,
+        11348,
+        11363,
+        11372,
+        11386,
+        11417,
+        11449,
+        11458,
+        11463,
+        11484,
+        11499,
+        11517,
+        11533,
+        11534,
+        11565,
+        12079,
+        13222,
+        13625,
+        14779,
+        15427,
+        15503,
+        17221,
+        19118
+      ]
+    },
+    {
+      "file": "dist/utility-resource-rules.js",
+      "sha256": "222d034341748c7e9bb9f3f16c1f5211eb4c28ed12d52047136aa2334dcd53a9",
+      "winnerReferenceLines": [
+        190
+      ]
+    },
+    {
+      "file": "dist/battle-insights.js",
+      "sha256": "1d2974dec306978fcde2561bcedec1bc922e2891d11c502228b01634c666bfa0",
+      "winnerReferenceLines": [
+        33
+      ]
+    },
+    {
+      "file": "dist/champion-2025-rules.js",
+      "sha256": "b9c0ee2ef7a596f05b7ac43efeca36158d21c3461ac27e45f587f60583644169",
+      "winnerReferenceLines": [
+        11,
+        37
+      ]
+    },
+    {
+      "file": "dist/engine.js",
+      "sha256": "332d2f3d59d0026fb08ba94bd5df7b5b2767a23a171bc1db4a7c4ed119c1f151",
+      "winnerReferenceLines": [
+        1240,
+        1255,
+        1264,
+        1267,
+        1286,
+        1312,
+        1313,
+        1337,
+        1428,
+        1462,
+        1483,
+        1484,
+        1501,
+        1517,
+        2118,
+        3212,
+        3294,
+        3299,
+        3337,
+        3346,
+        3497,
+        4430,
+        4443,
+        4569,
+        4598,
+        5181,
+        5186,
+        5194,
+        5895,
+        5915,
+        6096,
+        6658,
+        6659,
+        6727,
+        6901,
+        7149,
+        7380,
+        7408,
+        7415,
+        7472,
+        7484,
+        7661,
+        8053,
+        8284,
+        8313,
+        8440,
+        8550,
+        8700,
+        8735,
+        8876,
+        8897,
+        8941,
+        8974,
+        9002,
+        10087,
+        10089,
+        10096,
+        10097,
+        10098,
+        10114,
+        11756,
+        11758,
+        11760,
+        11761,
+        11762,
+        11812,
+        11814,
+        11818,
+        11833,
+        11843,
+        11857,
+        11860,
+        11875
+      ]
+    },
+    {
+      "file": "dist/utility-shield-spells.js",
+      "sha256": "da3c7275e775f57ba6f7df6f844c4a90e4bde8bb7ce5f0414fa90c4339fba1d7",
+      "winnerReferenceLines": [
+        56
+      ]
+    },
+    {
+      "file": "dist/zard-rules.js",
+      "sha256": "8e17649e407dcfef89b74ea7c26c304ecfdcc3add6937442b6a551af92b8b389",
+      "winnerReferenceLines": [
+        12
+      ]
+    },
+    {
+      "file": "dist/gransect-rules.js",
+      "sha256": "eacb6aca6db02a806c82ed594fd19b3c472b1286cc5942b604d80f1666ddeb7a",
+      "winnerReferenceLines": [
+        24
+      ]
+    },
+    {
+      "file": "dist/abyss-rules.js",
+      "sha256": "e5a8bc9451bd927760ce46f1edcf66e5b8c8e9bcf19865abd959104312099bb9",
+      "winnerReferenceLines": [
+        62
+      ]
+    },
+    {
+      "file": "dist/tournament-simulation.js",
+      "sha256": "9ee513fd3ece45c02f98b8adacd5c5ff99e02a8a9eeefd0e069131ee9a8993f1",
+      "winnerReferenceLines": [
+        8
+      ]
+    },
+    {
+      "file": "dist/app.js",
+      "sha256": "d9ae9cf836406b3d73da1787ab9120695d7c890e594486d9579898a0ae77c2a4",
+      "winnerReferenceLines": [
+        146,
+        246,
+        252,
+        282,
+        287,
+        289,
+        292,
+        438,
+        446,
+        448,
+        529,
+        537,
+        546,
+        561,
+        564,
+        569,
+        574,
+        580,
+        581,
+        582,
+        613,
+        697,
+        702,
+        717,
+        722,
+        724,
+        732,
+        735,
+        789,
+        800,
+        960,
+        1034,
+        1261
+      ]
+    },
+    {
+      "file": "server/duel-core.mjs",
+      "sha256": "ed6e581a7a3f7963f55ab2820ada6ded78cdd48c0c61c9a301b7c1d30ccb76b8",
+      "winnerReferenceLines": [
+        70,
+        104
+      ]
+    }
+  ],
+  "runtimeConsumerFiles": 43,
+  "implementationStarted": false,
+  "publication": {
+    "push": false,
+    "pages": false,
+    "netlify": false
+  }
+}

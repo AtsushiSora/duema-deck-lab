@@ -953916,7 +953916,9 @@
           "id": "dmx26-007",
           "name": "ドキンダム・アポカリプス",
           "reason": "公式QA41266は両者の封印をすべて同時に付け、両者の山札が同時に0なら両者敗北。現行sealは1プレイヤーずつdeckCheckし、finishは単独winnerのみ。通常の封印を両者へ順に呼ぶ部分実装では対応済みにできない。未実装・未加算。",
-          "officialQa": "https://dm.takaratomy.co.jp/rule/qa/41266/"
+          "officialQa": "https://dm.takaratomy.co.jp/rule/qa/41266/",
+          "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json",
+          "approvalStatus": "awaiting-user-approval"
         },
         {
           "id": "dm12-005",
@@ -954138,6 +954140,24 @@
           "netlifyUpdated": false
         },
         "localCommit": "d265208d9f9ed2b619fbb71d84c064f7262b4358"
+      },
+      "mutualLossCompatibilityConsultation": {
+        "checkedAt": "2026-12-06T14:15:41.076235+00:00",
+        "status": "awaiting-user-approval",
+        "proposal": "tools/target10000-mutual-loss-proposal-2716.json",
+        "cardId": "dmx26-007",
+        "source": "https://dm.takaratomy.co.jp/rule/qa/41266/",
+        "reason": "The user requires consultation before a major save-format or compatibility change. New winnerless completed outcomes affect storage, result history, online projection and tournament advancement.",
+        "existingDataPolicy": "Keep existing IDs, decks, histories and 0/1/null winner values readable; add an optional outcome only for new simultaneous-loss states.",
+        "runtimeConsumerFiles": 43,
+        "runtimeWinnerReferences": 234,
+        "applicationCodeChanged": false,
+        "implementationStarted": false,
+        "supportedNames": 11786,
+        "remainingNames": 63,
+        "namesAdded": 0,
+        "validation": "Proposal checked against actual current terminal predicate, sealing, summary, online completion and tournament code; all43 referenced source hashes match. Application files unchanged.",
+        "next": "If explicitly approved, implement the full common outcome path and simultaneous sealing, then focused/affected regressions, check, name audit and verified local commit before registering this card. If deferred, retain the hold. No push or deployment."
       }
     },
     "lastTurnResult": {
@@ -954597,8 +954617,8 @@
       "next": "User explicitly deferred both narration cards. Do not implement, count, or re-ask for their judging flow."
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-06T14:06:40.394437+00:00",
-      "status": "source-screening-complete",
+      "checkedAt": "2026-12-06T14:15:41.076235+00:00",
+      "status": "awaiting-compatibility-and-external-scope-decisions",
       "workInProgress": false,
       "newNames": 0,
       "supportedNames": 11786,
@@ -954608,7 +954628,8 @@
       "noPublication": true,
       "sourceEvidence": "tools/target10000-physical-print-identity-audit-2716.json",
       "scopeQuestion": "awaiting-user-answer",
-      "narration": "音読カード2枚はユーザー明示指示で保留"
+      "narration": "音読カード2枚はユーザー明示指示で保留",
+      "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json"
     },
     "previousArtistCreditRepair2714": {
       "artifact": "tools/target10000-artist-gap-repair-2714.json",
@@ -954881,6 +954902,24 @@
         "netlifyUpdated": false
       },
       "localCommit": "d265208d9f9ed2b619fbb71d84c064f7262b4358"
+    },
+    "mutualLossCompatibilityConsultation": {
+      "checkedAt": "2026-12-06T14:15:41.076235+00:00",
+      "status": "awaiting-user-approval",
+      "proposal": "tools/target10000-mutual-loss-proposal-2716.json",
+      "cardId": "dmx26-007",
+      "source": "https://dm.takaratomy.co.jp/rule/qa/41266/",
+      "reason": "The user requires consultation before a major save-format or compatibility change. New winnerless completed outcomes affect storage, result history, online projection and tournament advancement.",
+      "existingDataPolicy": "Keep existing IDs, decks, histories and 0/1/null winner values readable; add an optional outcome only for new simultaneous-loss states.",
+      "runtimeConsumerFiles": 43,
+      "runtimeWinnerReferences": 234,
+      "applicationCodeChanged": false,
+      "implementationStarted": false,
+      "supportedNames": 11786,
+      "remainingNames": 63,
+      "namesAdded": 0,
+      "validation": "Proposal checked against actual current terminal predicate, sealing, summary, online completion and tournament code; all43 referenced source hashes match. Application files unchanged.",
+      "next": "If explicitly approved, implement the full common outcome path and simultaneous sealing, then focused/affected regressions, check, name audit and verified local commit before registering this card. If deferred, retain the hold. No push or deployment."
     }
   },
   "registeredCardVerification": {
