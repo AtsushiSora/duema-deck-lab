@@ -400842,18 +400842,109 @@
       "cannotBeAttacked": true,
       "supportBatch": "phase-2716",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-036",
+      "name": "ナギナタ=ギナタ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 2000,
+      "race": "アビスロイヤル",
+      "text": "S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\n自分のターンのはじめに、このクリーチャーを破壊してもよい。そうしたら、相手の手札を２枚見ないで選び、捨てさせる。",
+      "source": "https://corocoro-news.jp/news/403304/",
+      "limit": 4,
+      "trigger": true,
+      "g174Start": [
+        {
+          "op": "SelfSacrifice407",
+          "defs": [
+            {
+              "op": "Discard",
+              "n": 2,
+              "random": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2717",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-027",
+      "name": "邪廻 ナマハゲ=スラム",
+      "civ": "闇/自然",
+      "civilizations": [
+        "闇",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 3000,
+      "race": "ジャイアント・インセクト/ヴェールアビス",
+      "text": "このクリーチャーが出た時、自分のマナゾーンにあるカードを３枚アンタップする。\n相手のカードはマナゾーンにタップして置かれる。",
+      "source": "https://corocoro-news.jp/news/403309/",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": 3,
+          "g210ManaUntap": true,
+          "title": "アンタップするマナを3枚選ぶ"
+        }
+      ],
+      "opponentManaTap": true,
+      "supportBatch": "phase-2717",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-058",
+      "name": "邪形 ウミ=アリミ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 1000,
+      "race": "マジック・デスパペット/アズールアビス",
+      "text": "このクリーチャーが出た時、カードを２枚引き、自分の手札を２枚捨てる。",
+      "source": "https://corocoro-news.jp/news/403322/",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 2
+        },
+        {
+          "op": "Discard",
+          "owner": "self",
+          "n": 2
+        }
+      ],
+      "supportBatch": "phase-2717",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2716,
-    "checkedAt": "2026-12-06T15:16:44.691Z",
-    "baseCount": 11786,
-    "newEffectCards": 1,
+    "phase": 2717,
+    "checkedAt": "2026-12-06T17:59:20.432Z",
+    "baseCount": 11787,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11787,
+    "totalCount": 11790,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37816/"
+      "https://dm.takaratomy.co.jp/rule/rulechange/31661/"
     ],
     "next": [
       "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
@@ -444664,6 +444755,21 @@
         ],
         "next": [
           "11,849種類まで検証済みバッチを手動登録。自動実行はPAUSED。push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2716,
+        "checkedAt": "2026-12-06T15:16:44.691Z",
+        "baseCount": 11786,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11787,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37816/"
+        ],
+        "next": [
+          "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
         ]
       }
     ]

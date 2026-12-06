@@ -5,6 +5,7 @@ import {nameKey} from '../dist/catalogue.js';
 import {canonicalCardName} from '../dist/card-name-aliases.js';
 import {standardCardSpec} from './standard-card-spec.mjs';
 import {championDefinition} from './champion-definition.mjs';
+import {officialPreviewDefinition} from './official-product-preview-evidence.mjs';
 const path=process.argv[2];assert.match(path||'',/^tools\/support-phase-\d+\.json$/);
 const read=f=>JSON.parse(fs.readFileSync(f,'utf8')),write=(f,x)=>fs.writeFileSync(f,JSON.stringify(x,null,2)+'\n');
 const m=read(path),data=read('dist/cards.json'),before=structuredClone(data.cards),details=read('dist/details.json').cards,refs=read('tools/image-reference-prints.json');
@@ -15,7 +16,7 @@ for(const row of m.cards){
  assert.ok(!data.cards.some(c=>c.id===row.id),'Existing ID: '+row.id);
  const detail=details.find(c=>c.id===row.id);assert.deepEqual(row.faces,detail.faces);assert.equal(detail.status,'complete');
  assert.deepEqual(row.spec,standardCardSpec(detail,{phase:m.phase}));assert.ok(row.verification.facesMatched);assert.match(row.verification.sha256,/^[a-f0-9]{64}$/);assert.match(row.verification.imageSha256,/^[a-f0-9]{64}$/);
- assert.ok(row.sameNameProducts);assert.equal(new URL(row.source).hostname,'dm.takaratomy.co.jp');assert.equal(new URL(row.image).hostname,'dm.takaratomy.co.jp');assert.ok(m.regulationVerification.limits[row.id]!==undefined);
+ assert.ok(row.sameNameProducts||row.officialProductPreview);if(row.officialProductPreview)officialPreviewDefinition(row);else{assert.equal(new URL(row.source).hostname,'dm.takaratomy.co.jp');assert.equal(new URL(row.image).hostname,'dm.takaratomy.co.jp');}assert.ok(m.regulationVerification.limits[row.id]!==undefined);
  data.cards.push({...championDefinition(row,'phase-'+m.phase),limit:m.regulationVerification.limits[row.id],supportKind:Object.keys(row.spec).every(k=>['gr','manaValue'].includes(k))?'vanilla':'effect'});
  if(!refs.prints.some(x=>x.id===row.id))refs.prints.push({id:row.id,canonicalId:row.id,name:row.name,image:row.image,source:row.source});
  keys.add(nameKey(row.name));canonical.add(canonicalCardName(row.name));

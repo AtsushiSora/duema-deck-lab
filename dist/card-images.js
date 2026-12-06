@@ -11786,5 +11786,8 @@ export const CARD_IMAGES={
   "dmrp19-s02": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp19-s02.jpg",
   "dmrp19-s03": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmrp19-s03.jpg",
   "dmex08-005": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-005.jpg",
-  "dmx22b-021": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx22b-021.jpg"
+  "dmx22b-021": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx22b-021.jpg",
+  "dm26rp4-036": "https://corocoro-news.jp/wp-content/uploads/2026/11/415d27e2af5bf971196e205ae87953a4.png",
+  "dm26rp4-027": "https://corocoro-news.jp/wp-content/uploads/2026/11/1c9fd3eb39b32344581c12f23d01c746.png",
+  "dm26rp4-058": "https://corocoro-news.jp/wp-content/uploads/2026/11/dfef165a2c0569e0b4a6763f56fe3c50.png"
 };
