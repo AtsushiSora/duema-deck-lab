@@ -29,7 +29,7 @@ export function createGiantRules(api){
  // QA 43071: attempting the movement is enough, even if it is replaced.
  case'g17_AfterScarlet':put(s,task('g17_Mekraid',t.p,t.source));break;
  case'g17_Mekraid':{const uids=protect(s,t.p,3),options=uids.flatMap(uid=>{const x=own.deck.find(x=>x.uid===uid);return faces(card(x)).flatMap((c,face)=>giant(c)&&cost(c)<=8&&api.canExecuteUnpaid(s,t.p,c)&&api.canCast(s,t.p,c)&&(c.type==='spell'||api.canEnter(s,t.p,c,{origin:'deck',execution:true})&&(!c.evolution||api.evolutionBases(s,t.p,c).length))?[opt(c.name,{uid,face},20+cost(c),x.cardId)]:[]);});choice(s,{...t,uids},'上3枚からコスト8以下のジャイアントを使う',[...options,skip()]);break;}
- case'g17_MekUse':{const x=own.deck.find(x=>x.uid===t.uid),c=x&&faces(card(x))[t.face||0];if(!x)break;if(c.evolution||c.neoEvolution)choice(s,t,'メクレイドの進化元を選ぶ',[...(c.neoEvolution?[opt('進化せずに出す',null,1)]:[]),...api.evolutionBases(s,t.p,c).map(x=>opt(card(x).name,x.uid,5,x.cardId))]);else cast(s,t.p,x.uid,true,null,t.face||0,null,'deck','ジャイアント・メクレイド');break;}
+ case'g17_MekUse':{const x=own.deck.find(x=>x.uid===t.uid),c=x&&faces(card(x))[t.face||0];if(!x)break;if(c.evolution||c.neoEvolution)choice(s,t,'メクレイドの進化元を選ぶ',[...(c.neoEvolution?[opt('進化せずに出す',null,1)]:[]),...api.evolutionBases(s,t.p,c).map(x=>opt(card(x).name,x.uid,5,x.cardId))]);else cast(s,t.p,x.uid,true,null,t.face||0,t.g2700Replacement?{g2700Replacement:true}:null,'deck','ジャイアント・メクレイド');break;}
  case'g17_Order':t={...t,uids:t.uids.filter(uid=>own.deck.some(x=>x.uid===uid))};if(!t.uids.length){unprotect(own,t.protected);if(t.after)put(s,t.after);break;}if(t.uids.length===1){const x=remove(own.deck,t.uids[0]);if(x)own.deck.push(x);put(s,{...t,uids:[]});break;}choice(s,t,'残りを山札の下へ置く順序を選ぶ',t.uids.map(uid=>{const x=own.deck.find(x=>x.uid===uid);return opt(card(x).name,uid,0,x.cardId);}));break;
  case'g17_Lake':{const uids=protect(s,t.p,6);put(s,task('g17_LakePick',t.p,t.source,{uids,selected:[],max:Math.min(2,uids.length)}));break;}
  case'g17_LakePick':if(t.selected.length===t.max){for(const uid of t.selected){const x=remove(own.deck,uid);if(x){clear(x,'hand');api.addZone(s,t.p,'hand',x);}}put(s,task('g17_Order',t.p,t.source,{uids:t.uids.filter(x=>!t.selected.includes(x)),protected:t.uids,after:task('g17_RevealHand',t.p,t.source)}));api.deckCheck(s,t.p);}else choice(s,t,'上6枚から手札へ加えるカードを選ぶ（'+t.selected.length+'/2）',t.uids.filter(x=>!t.selected.includes(x)).map(uid=>{const x=own.deck.find(x=>x.uid===uid);return opt(card(x).name,uid,10+cost(card(x)),x.cardId);}));break;
@@ -59,8 +59,8 @@ export function createGiantRules(api){
  case'g17_TermDraw':put(s,task('g17_TermMana',t.p,t.source));if(v)draw(s,t.p,own.hand.length);break;
  case'g17_TermMana':if(v)ramp(s,t.p,own.mana.length);break;
  case'g17_Scarlet':if(v){put(s,task('g17_AfterScarlet',t.p,t.source,{moved:v}));move(s,[{player:t.p,uid:v,to:'mana'}]);}break;
- case'g17_Mekraid':{unprotect(own,v?[v.uid]:[]);put(s,...(v?[task('g17_MekUse',t.p,t.source,{uid:v.uid,face:v.face})]:[]),task('g17_Order',t.p,t.source,{uids:t.uids,protected:t.uids}));break;}
- case'g17_MekUse':cast(s,t.p,t.uid,true,v||null,t.face||0,null,'deck','ジャイアント・メクレイド');break;
+ case'g17_Mekraid':{unprotect(own,v?[v.uid]:[]);put(s,...(v?[task('g17_MekUse',t.p,t.source,{uid:v.uid,face:v.face,...(t.g2700Replacement?{g2700Replacement:true}:{})})]:[]),task('g17_Order',t.p,t.source,{uids:t.uids,protected:t.uids,...(t.after?{after:t.after}:{})}));break;}
+ case'g17_MekUse':cast(s,t.p,t.uid,true,v||null,t.face||0,t.g2700Replacement?{g2700Replacement:true}:null,'deck','ジャイアント・メクレイド');break;
  case'g17_Order':{const x=remove(own.deck,v);if(x)own.deck.push(x);put(s,{...t,uids:t.uids.filter(uid=>uid!==v)});break;}
  case'g17_LakePick':put(s,{...t,selected:[...t.selected,v]});break;
  case'g17_RevealHand':if(v){const x=own.hand.find(x=>x.uid===v);api.log(s,t.p,'reveal','レイクポーチャーで公開：'+card(x).name,{cardId:x.cardId});put(s,task('g17_RevealCost',t.p,t.source,{uid:v}));}break;
