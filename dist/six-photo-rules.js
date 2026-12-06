@@ -63,6 +63,19 @@ export function createSixPhotoRules(api){
   choice(s,t,'ジャンケンの手を選ぶ（両者の決定まで相手には非公開）',[
    opt('グー',0,api.random(s)),opt('チョキ',1,api.random(s)),opt('パー',2,api.random(s))]);
  }
+ function finishRps2695(s,t,winner){
+  const p=t.g1934Controller;
+  if(t.g2601Leave)api.finishRpsLeave2601(s,t,winner===p);
+  else start(s,{...t,p},winner===p?t.winDefs:t.loseDefs);
+ }
+ function deshiRpsSources2695(s,p){return s.players[p].battle.filter(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2695Deshi&&s.once?.['g2695Deshi:'+x.uid+'@'+(x.incarnation||0)]!==s.turn);}
+ function decideRps2695(s,t,winner){
+  const loser=1-winner,rows=deshiRpsSources2695(s,loser);
+  if(!rows.length){finishRps2695(s,t,winner);return;}
+  choice(s,task('g34_DeshiRps2695',loser,t.source,{round:t,winner}),
+   'ジャンケンの負けを勝ちに変える？（各クリーチャーにつき、このターン1度）',[
+    ...rows.map(x=>opt(card(x).name,{uid:x.uid,incarnation:x.incarnation||0},20,x.cardId)),skip()]);
+ }
  const raid764=createChampionRaid(api,'g34_');
  const thunder2597=createThunder2597(api,{start:(...args)=>start(...args)});
  const royal2630=createRoyalSummon2630(api,(s,p,x)=>api.deckSummonAllowed2424(s,p,x)?[null]:[]);
@@ -6961,6 +6974,11 @@ export function createSixPhotoRules(api){
     {op:'Select',origin:'deck',to:'hand',optional:true,n:'all',g530Ids:ids,
      after:[{op:'LookRest530',ids,rest:'shuffle'}]}]});break;
  }
+ case'g34_DeshiFive2695':
+  if(!t.left){if(t.allWon)start(s,t,[{op:'Win871',reason:'デシブコ・グーチーパで5回のジャンケンすべてに勝利'}]);break;}
+  start(s,t,[{op:'Rps1934',winDefs:[{op:'DeshiFive2695',left:t.left-1,allWon:t.allWon}],loseDefs:[{op:'DeshiFive2695',left:t.left-1,allWon:false}]}]);break;
+ case'g34_DeshiRps2695':case'g34_DeshiBattle2695':break;
+ case'g34_DeshiBattleResult2695':api.finishDeshiBattle2695(s,t.selection,t.won);break;
  case'g34_Rps1934':rpsChoice1934(s,t);break;
  case'g34_MultiplyPower1147':{
   const y=sourceHost474(s,t)?.x;
@@ -13151,10 +13169,19 @@ export function createSixPhotoRules(api){
    if(card(x).g1947ScissorsSummon&&!api.handAbilityIgnored(s,x))queue(s,owner,x,[{op:'Execute',origin:'hand',optional:true,filter:{creature:true,exactUid:x.uid}}]);
   }
   if(first===v){const {g1934First,g1934Controller,...next}=t;if(t.g2601Leave)rpsChoice1934(s,{...next,p});else put(s,{...next,p});}
-  else if(t.g2601Leave)api.finishRpsLeave2601(s,t,(first+1)%3===v);
-  else start(s,{...t,p},(first+1)%3===v?t.winDefs:t.loseDefs);
+  else decideRps2695(s,t,(first+1)%3===v?p:1-p);
   break;
  }
+ case'g34_DeshiRps2695':{
+  const x=v&&deshiRpsSources2695(s,t.p).find(x=>x.uid===v.uid&&(x.incarnation||0)===v.incarnation);
+  if(x){(s.once??={})['g2695Deshi:'+x.uid+'@'+(x.incarnation||0)]=s.turn;api.log(s,t.p,'jankenReplace',card(x).name+'でジャンケンの負けを勝ちに置き換えた',{cardId:x.cardId});}
+  finishRps2695(s,t.round,x?t.p:t.winner);break;
+ }
+ case'g34_DeshiBattle2695':
+  if(!v){api.finishDeshiBattle2695(s,null,false);break;}
+  if(api.selectDeshiBattle2695(s,v)){const x=own.battle.find(x=>x.uid===v.uid);start(s,{...t,source:v.source,uid:v.uid,incarnation:v.incarnation,controller:t.p,creatureOrigin:t.p,g1772CarrierCost:cost(effective(x,s)),g2530CreatureAbility:true},[{op:'Rps1934',winDefs:[{op:'DeshiBattleResult2695',selection:v,won:true}],loseDefs:[{op:'DeshiBattleResult2695',selection:v,won:false}]}]);}
+  break;
+ case'g34_DeshiBattleResult2695':api.finishDeshiBattle2695(s,t.selection,t.won);break;
  case'g34_FaceDownShieldHand1932':
   if(own.shields.some(root=>root.uid===v&&api.shieldCards(root).every(y=>!y.faceUp)))api.moveShield(s,t.p,v,'hand',{noST:true});
   break;

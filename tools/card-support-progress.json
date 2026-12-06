@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-06",
   "catalogueNames": 11850,
-  "supportedNames": 11764,
-  "pendingNames": 86,
-  "phase": 2694,
+  "supportedNames": 11765,
+  "pendingNames": 85,
+  "phase": 2695,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -78,7 +78,7 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 48,
+    "クリーチャー": 47,
     "進化クリーチャー": 4,
     "呪文": 20,
     "スター進化クリーチャー": 2,
@@ -94,7 +94,7 @@
     "オレガ・オーラ": 1
   },
   "reasons": {
-    "未対応の能力文": 71,
+    "未対応の能力文": 70,
     "複数面・特殊カードタイプまたは情報不足": 13,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
@@ -110,8 +110,8 @@
         "name": "「我」の極 エゴイスト"
       },
       {
-        "id": "dmex03-033",
-        "name": "「拳」の頂 デシブコ・グーチーパ"
+        "id": "dm24rp4-026",
+        "name": "「双斬」の鬼 ウコン大丸＆サコン大丸"
       }
     ],
     "複数面・特殊カードタイプまたは情報不足": [
@@ -903011,17 +903011,828 @@
       },
       "verifiedCodeCommit": "44666b079f41145756292965b8563c0e75b452d8",
       "localCommit": "44666b079f41145756292965b8563c0e75b452d8"
+    },
+    {
+      "phase": 2695,
+      "checkedAt": "2026-12-06T01:03:31.020274+00:00",
+      "baseline": "6696847c2bbe7cfb238bdef3929908dde1a6dfcf",
+      "status": "verified-local",
+      "kind": "manual-grouped-registration-add494",
+      "target": 11849,
+      "before": 11764,
+      "currentNames": 11765,
+      "remainingNames": 84,
+      "added": [
+        {
+          "id": "dmex03-033",
+          "name": "「拳」の頂 デシブコ・グーチーパ"
+        }
+      ],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2695,
+        "baseline": "6696847c2bbe7cfb238bdef3929908dde1a6dfcf",
+        "originalDefinitionsUnchanged": 11764,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11765,
+        "uniqueIds": 11765,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11861,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11764,
+        "existingImageReferenceRowsUnchanged": 15990,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "official-2695-online": {
+          "name": "official-2695-online",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2695.json",
+            "--resume"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.442,
+          "log": "tmp/duema-target-10000/official-2695-online.log",
+          "passed": 0,
+          "logSha256": "83a6544448b13d40ef8e0dddd7d702862b6ecd57930fdc6d88ec9a1c4bf45633"
+        },
+        "focused-2695-final": {
+          "name": "focused-2695-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2695-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.77,
+          "log": "tmp/duema-target-10000/focused-2695-final.log",
+          "passed": 51,
+          "logSha256": "bdf51a1422cf902bcc16b8d8e9cbdfb12ad2138d35e42e7b80b27769dccc3311"
+        },
+        "related-2695-rps": {
+          "name": "related-2695-rps",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1934-effects.test.mjs",
+            "tests/standard2601-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.013,
+          "log": "tmp/duema-target-10000/related-2695-rps.log",
+          "passed": 126,
+          "logSha256": "71071eba80e2171d35a36bc1d8761f48c401e50befe86f9a0f608b0530be0f98"
+        },
+        "check-2695-source-final": {
+          "name": "check-2695-source-final",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.845,
+          "log": "tmp/duema-target-10000/check-2695-source-final.log",
+          "passed": 0,
+          "logSha256": "1258188eb86820ef6ff1dbb6c5dfc5f4e3447037f1db46198448b9cfceadd966"
+        },
+        "audit-2695": {
+          "name": "audit-2695",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.173,
+          "log": "tmp/duema-target-10000/audit-2695.log",
+          "passed": 0,
+          "logSha256": "48e5db82437deeec3b46d2a296d19857fe82bed15ab620114b09312bebc43336"
+        },
+        "invariants-2695": {
+          "name": "invariants-2695",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2695"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.597,
+          "log": "tmp/duema-target-10000/invariants-2695.log",
+          "passed": 0,
+          "logSha256": "ed07acec2c9a2689115952873260e8eb7300df8ea0b9ab800196e8fba4d5c0ec"
+        },
+        "focused-2695-additional-final": {
+          "name": "focused-2695-additional-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=existing Eternal Omega owner|natural winning battle|second-round summon|ignored Deshi may",
+            "tests/standard2695-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.641,
+          "log": "tmp/duema-target-10000/focused-2695-additional-final.log",
+          "passed": 8,
+          "logSha256": "f11498e0920d492f1a617d821fcd4abbc4a43c2c0692b6c5e37de32f83af4959"
+        },
+        "focused-2695-powerframe": {
+          "name": "focused-2695-powerframe",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=copied definition can|battle-start RPS power frame",
+            "tests/standard2695-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.04,
+          "log": "tmp/duema-target-10000/focused-2695-powerframe.log",
+          "passed": 4,
+          "logSha256": "482a4f6fbedd48e26d2833fe42de5a6a68db8954c20493359188eff8b3d5e5e5"
+        },
+        "related-2695-battle": {
+          "name": "related-2695-battle",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1237-effects.test.mjs",
+            "tests/standard2026-effects.test.mjs",
+            "tests/standard2342-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 47.561,
+          "log": "tmp/duema-target-10000/related-2695-battle.log",
+          "passed": 125,
+          "logSha256": "40e6a28dde0210a782ea4b6a63e3e330ed87308a346ae8ab5fef21a673efebe6"
+        },
+        "focused-2695-owner-battle": {
+          "name": "focused-2695-owner-battle",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=own-versus-own|equal-power|allied lower-power|battle-start RPS power frame|own participants",
+            "tests/standard2695-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.823,
+          "log": "tmp/duema-target-10000/focused-2695-owner-battle.log",
+          "passed": 14,
+          "logSha256": "b361969d2f79b459a5b1be735302a58df7a5a9f64cc432d7c6465f2c1c2a1b81"
+        },
+        "focused-2695-source-context": {
+          "name": "focused-2695-source-context",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=selected copied battle provider|encrypted battle RPS|battle-start RPS power frame|own-versus-own",
+            "tests/standard2695-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.411,
+          "log": "tmp/duema-target-10000/focused-2695-source-context.log",
+          "passed": 10,
+          "logSha256": "e6c71dcb9a86cd4b02fdeb146ea9626dbf7b5a78484d5e0e506d5264dea34619"
+        }
+      },
+      "totalTestsPassed": 338,
+      "manifest": "tools/support-phase-2695.json",
+      "supported": 11765,
+      "pending": 85,
+      "engineVersion": "0.605.4",
+      "held": [
+        {
+          "id": "dmrp10-m03",
+          "reason": "新再録では墓地行き置換の文章が破壊時に変更。旧版全文との差と現行の適用範囲を公式裁定で確認するまで保留。"
+        },
+        {
+          "id": "dmx12b-019",
+          "reason": "ヒーロー・カードアイコンの物理的な版をすべて公式照合し、artId選択に対応する軽減条件が必要。未実装・未加算。"
+        }
+      ],
+      "nextCandidates": [
+        "dm23bd7-009",
+        "dm22rp1-024",
+        "dm23rp2-025",
+        "dmrp10-m03"
+      ],
+      "verificationScope": "Full two official prints, public throw results and private pending throws, one result replacement per decisive round and independent per-incarnation once keys, five decisive rounds even after an earlier loss, summon-only entry, serialized native battle-result interruption retaining powers and Slayer/late events, all battle participants and APNAP sources, ordinary Eternal Omega. Original IDs and save schema retained. No whole npm test or old long games.",
+      "registeredCardVerificationPending": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "incompleteVerification": [],
+      "resolvedAttempts": [
+        {
+          "name": "official-2695",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2695.json",
+            "--resume"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.152,
+          "log": "tmp/duema-target-10000/official-2695.log",
+          "reason": "Official initial stdin/config encoding failure and sandbox DNS failure resolved with UTF-8 declaration and authorized online verifier. Initial effect-run failure fixed missing automatic battle-result dispatcher; fixture object selectors corrected to UID, buff corrected to actual powerModifier. Omega uses mandatory native g34Omega, and native Omega now returns physical cards to owner. Later expanded failures were wrong Slayer ID, failure to decline opponent RPS result replacement, and wrong watcher throw; corrected against actual existing definitions. Additional ignore fixture replaced wrong spell-lock card with a real declared Emotional HardCore. All exact failed focused names passed in final selected runs. Final review corrected same-controller battles by tracking participant indices, not assuming the two owners differ. Added both own-side cases and unrelated opponent exclusion. Selected copied ability provider now retains source UID/incarnation and effective cost. These scopes passed after correction."
+        },
+        {
+          "name": "official-2695-final",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2695.json",
+            "--resume"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.205,
+          "log": "tmp/duema-target-10000/official-2695-final.log",
+          "reason": "Official initial stdin/config encoding failure and sandbox DNS failure resolved with UTF-8 declaration and authorized online verifier. Initial effect-run failure fixed missing automatic battle-result dispatcher; fixture object selectors corrected to UID, buff corrected to actual powerModifier. Omega uses mandatory native g34Omega, and native Omega now returns physical cards to owner. Later expanded failures were wrong Slayer ID, failure to decline opponent RPS result replacement, and wrong watcher throw; corrected against actual existing definitions. Additional ignore fixture replaced wrong spell-lock card with a real declared Emotional HardCore. All exact failed focused names passed in final selected runs. Final review corrected same-controller battles by tracking participant indices, not assuming the two owners differ. Added both own-side cases and unrelated opponent exclusion. Selected copied ability provider now retains source UID/incarnation and effective cost. These scopes passed after correction."
+        },
+        {
+          "name": "focused-2695-initial",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2695-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.705,
+          "log": "tmp/duema-target-10000/focused-2695-initial.log",
+          "reason": "Official initial stdin/config encoding failure and sandbox DNS failure resolved with UTF-8 declaration and authorized online verifier. Initial effect-run failure fixed missing automatic battle-result dispatcher; fixture object selectors corrected to UID, buff corrected to actual powerModifier. Omega uses mandatory native g34Omega, and native Omega now returns physical cards to owner. Later expanded failures were wrong Slayer ID, failure to decline opponent RPS result replacement, and wrong watcher throw; corrected against actual existing definitions. Additional ignore fixture replaced wrong spell-lock card with a real declared Emotional HardCore. All exact failed focused names passed in final selected runs. Final review corrected same-controller battles by tracking participant indices, not assuming the two owners differ. Added both own-side cases and unrelated opponent exclusion. Selected copied ability provider now retains source UID/incarnation and effective cost. These scopes passed after correction."
+        },
+        {
+          "name": "focused-2695-corrected",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2695-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.014,
+          "log": "tmp/duema-target-10000/focused-2695-corrected.log",
+          "reason": "Official initial stdin/config encoding failure and sandbox DNS failure resolved with UTF-8 declaration and authorized online verifier. Initial effect-run failure fixed missing automatic battle-result dispatcher; fixture object selectors corrected to UID, buff corrected to actual powerModifier. Omega uses mandatory native g34Omega, and native Omega now returns physical cards to owner. Later expanded failures were wrong Slayer ID, failure to decline opponent RPS result replacement, and wrong watcher throw; corrected against actual existing definitions. Additional ignore fixture replaced wrong spell-lock card with a real declared Emotional HardCore. All exact failed focused names passed in final selected runs. Final review corrected same-controller battles by tracking participant indices, not assuming the two owners differ. Added both own-side cases and unrelated opponent exclusion. Selected copied ability provider now retains source UID/incarnation and effective cost. These scopes passed after correction."
+        },
+        {
+          "name": "focused-2695-expanded",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2695-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.5,
+          "log": "tmp/duema-target-10000/focused-2695-expanded.log",
+          "reason": "Official initial stdin/config encoding failure and sandbox DNS failure resolved with UTF-8 declaration and authorized online verifier. Initial effect-run failure fixed missing automatic battle-result dispatcher; fixture object selectors corrected to UID, buff corrected to actual powerModifier. Omega uses mandatory native g34Omega, and native Omega now returns physical cards to owner. Later expanded failures were wrong Slayer ID, failure to decline opponent RPS result replacement, and wrong watcher throw; corrected against actual existing definitions. Additional ignore fixture replaced wrong spell-lock card with a real declared Emotional HardCore. All exact failed focused names passed in final selected runs. Final review corrected same-controller battles by tracking participant indices, not assuming the two owners differ. Added both own-side cases and unrelated opponent exclusion. Selected copied ability provider now retains source UID/incarnation and effective cost. These scopes passed after correction."
+        },
+        {
+          "name": "focused-2695-additional",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=existing Eternal Omega owner|natural winning battle|second-round summon|ignored Deshi may",
+            "tests/standard2695-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.393,
+          "log": "tmp/duema-target-10000/focused-2695-additional.log",
+          "reason": "Official initial stdin/config encoding failure and sandbox DNS failure resolved with UTF-8 declaration and authorized online verifier. Initial effect-run failure fixed missing automatic battle-result dispatcher; fixture object selectors corrected to UID, buff corrected to actual powerModifier. Omega uses mandatory native g34Omega, and native Omega now returns physical cards to owner. Later expanded failures were wrong Slayer ID, failure to decline opponent RPS result replacement, and wrong watcher throw; corrected against actual existing definitions. Additional ignore fixture replaced wrong spell-lock card with a real declared Emotional HardCore. All exact failed focused names passed in final selected runs. Final review corrected same-controller battles by tracking participant indices, not assuming the two owners differ. Added both own-side cases and unrelated opponent exclusion. Selected copied ability provider now retains source UID/incarnation and effective cost. These scopes passed after correction."
+        }
+      ],
+      "previousProcessResolution": {
+        "pid": 7095,
+        "observedAt": "2026-11-30T09:25:30.491Z",
+        "state": "not present in initial process audit",
+        "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
+      },
+      "next": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "distinctTestsPassed": 322,
+      "successfulEffectTestExecutions": 338,
+      "testCountInterpretation": "71 distinct focused and251 distinct related cases. Successful bounded executions may overlap after failed/new-case reruns. The evidence audit executes no game effects.",
+      "focusedCoverageEvidence": {
+        "phase": 2695,
+        "inputs": [
+          {
+            "name": "focused-2695-final",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard2695-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 4.77,
+            "log": "tmp/duema-target-10000/focused-2695-final.log",
+            "passedCases": [
+              "phase2695 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2695 official full facts and paid11 summon all five wins grant game win 0",
+              "phase2695 all five rounds still occur after an unconverted first loss 0",
+              "phase2695 per-creature once replacement turns one summon loss into five wins 0",
+              "phase2695 official QA37969 two copies independently replace two different losses 0",
+              "phase2695 used source cannot replace a second loss this turn 0",
+              "phase2695 tied throw retries without spending once ability or five-round counter 0",
+              "phase2695 free non-summon entry never performs five rounds 0",
+              "phase2695 winning generic RPS may be replaced by opponent Deshi only once 0",
+              "phase2695 inactive source cannot replace RPS 0,ignored",
+              "phase2695 inactive source cannot replace RPS 0,sealed",
+              "phase2695 allied lower-power attacker battle is decided by optional RPS 0,false",
+              "phase2695 allied lower-power attacker battle is decided by optional RPS 0,true",
+              "phase2695 declining battle RPS preserves original comparison and destruction 0",
+              "phase2695 Deshi own lower-power battle can win through its own result replacement 0",
+              "phase2695 Eternal Omega returns complete creature to physical owner on departure 0",
+              "phase2695 encrypted battle RPS choice and both secret throws preserve all identities 0",
+              "phase2695 first secret throw remains hidden with active result replacers 0",
+              "phase2695 official full facts and paid11 summon all five wins grant game win 1",
+              "phase2695 all five rounds still occur after an unconverted first loss 1",
+              "phase2695 per-creature once replacement turns one summon loss into five wins 1",
+              "phase2695 official QA37969 two copies independently replace two different losses 1",
+              "phase2695 used source cannot replace a second loss this turn 1",
+              "phase2695 tied throw retries without spending once ability or five-round counter 1",
+              "phase2695 free non-summon entry never performs five rounds 1",
+              "phase2695 winning generic RPS may be replaced by opponent Deshi only once 1",
+              "phase2695 inactive source cannot replace RPS 1,ignored",
+              "phase2695 inactive source cannot replace RPS 1,sealed",
+              "phase2695 allied lower-power attacker battle is decided by optional RPS 1,false",
+              "phase2695 allied lower-power attacker battle is decided by optional RPS 1,true",
+              "phase2695 declining battle RPS preserves original comparison and destruction 1",
+              "phase2695 Deshi own lower-power battle can win through its own result replacement 1",
+              "phase2695 Eternal Omega returns complete creature to physical owner on departure 1",
+              "phase2695 encrypted battle RPS choice and both secret throws preserve all identities 1",
+              "phase2695 first secret throw remains hidden with active result replacers 1",
+              "phase2695 two allied copies can try again when first battle RPS loses and no result replacement used 0",
+              "phase2695 winning battle still resolves losing Slayers late destruction 0",
+              "phase2695 equal-power original losers get APNAP RPS and each can gain battle-winning ability 0",
+              "phase2695 RPS replacement can replace existing mandatory departure RPS after pending leave capture 0",
+              "phase2695 copied source receives both RPS replacement and summon-only ability 0",
+              "phase2695 result replacement use resets on next turn and re-entered incarnation gets independent use 0",
+              "phase2695 other owners active replacer cannot override a replacement already applied to same round 0",
+              "phase2695 existing RPS throw watchers observe real throws even when result is replaced 0",
+              "phase2695 two allied copies can try again when first battle RPS loses and no result replacement used 1",
+              "phase2695 winning battle still resolves losing Slayers late destruction 1",
+              "phase2695 equal-power original losers get APNAP RPS and each can gain battle-winning ability 1",
+              "phase2695 RPS replacement can replace existing mandatory departure RPS after pending leave capture 1",
+              "phase2695 copied source receives both RPS replacement and summon-only ability 1",
+              "phase2695 result replacement use resets on next turn and re-entered incarnation gets independent use 1",
+              "phase2695 other owners active replacer cannot override a replacement already applied to same round 1",
+              "phase2695 existing RPS throw watchers observe real throws even when result is replaced 1"
+            ],
+            "logSha256": "bdf51a1422cf902bcc16b8d8e9cbdfb12ad2138d35e42e7b80b27769dccc3311"
+          },
+          {
+            "name": "focused-2695-additional-final",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=existing Eternal Omega owner|natural winning battle|second-round summon|ignored Deshi may",
+              "tests/standard2695-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.641,
+            "log": "tmp/duema-target-10000/focused-2695-additional-final.log",
+            "passedCases": [
+              "phase2695 existing Eternal Omega owner redirection keeps UID and whole evolution source 0",
+              "phase2695 natural winning battle does not offer unnecessary RPS 0",
+              "phase2695 second-round summon result choice survives encrypted account continuation 0",
+              "phase2695 ignored Deshi may be paid summoned but has no five-round trigger 0",
+              "phase2695 existing Eternal Omega owner redirection keeps UID and whole evolution source 1",
+              "phase2695 natural winning battle does not offer unnecessary RPS 1",
+              "phase2695 second-round summon result choice survives encrypted account continuation 1",
+              "phase2695 ignored Deshi may be paid summoned but has no five-round trigger 1"
+            ],
+            "logSha256": "f11498e0920d492f1a617d821fcd4abbc4a43c2c0692b6c5e37de32f83af4959"
+          },
+          {
+            "name": "focused-2695-powerframe",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=copied definition can|battle-start RPS power frame",
+              "tests/standard2695-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 1.04,
+            "log": "tmp/duema-target-10000/focused-2695-powerframe.log",
+            "passedCases": [
+              "phase2695 copied definition can replace a generic RPS result using its own incarnation 0",
+              "phase2695 battle-start RPS power frame remains intact through later loss-time RPS 0",
+              "phase2695 copied definition can replace a generic RPS result using its own incarnation 1",
+              "phase2695 battle-start RPS power frame remains intact through later loss-time RPS 1"
+            ],
+            "logSha256": "482a4f6fbedd48e26d2833fe42de5a6a68db8954c20493359188eff8b3d5e5e5"
+          },
+          {
+            "name": "focused-2695-owner-battle",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=own-versus-own|equal-power|allied lower-power|battle-start RPS power frame|own participants",
+              "tests/standard2695-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 2.823,
+            "log": "tmp/duema-target-10000/focused-2695-owner-battle.log",
+            "passedCases": [
+              "phase2695 allied lower-power attacker battle is decided by optional RPS 0,false",
+              "phase2695 allied lower-power attacker battle is decided by optional RPS 0,true",
+              "phase2695 allied lower-power attacker battle is decided by optional RPS 1,false",
+              "phase2695 allied lower-power attacker battle is decided by optional RPS 1,true",
+              "phase2695 equal-power original losers get APNAP RPS and each can gain battle-winning ability 0",
+              "phase2695 equal-power original losers get APNAP RPS and each can gain battle-winning ability 1",
+              "phase2695 battle-start RPS power frame remains intact through later loss-time RPS 0",
+              "phase2695 battle-start RPS power frame remains intact through later loss-time RPS 1",
+              "phase2695 own-versus-own effect battle tracks the second participant as loser 0",
+              "phase2695 unrelated opponents Deshi never applies to an own-versus-own battle 0",
+              "phase2695 both equal-power own participants can gain battle-winning abilities 0",
+              "phase2695 own-versus-own effect battle tracks the second participant as loser 1",
+              "phase2695 unrelated opponents Deshi never applies to an own-versus-own battle 1",
+              "phase2695 both equal-power own participants can gain battle-winning abilities 1"
+            ],
+            "logSha256": "b361969d2f79b459a5b1be735302a58df7a5a9f64cc432d7c6465f2c1c2a1b81"
+          },
+          {
+            "name": "focused-2695-source-context",
+            "command": [
+              "node",
+              "--test",
+              "--test-name-pattern=selected copied battle provider|encrypted battle RPS|battle-start RPS power frame|own-versus-own",
+              "tests/standard2695-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 2.411,
+            "log": "tmp/duema-target-10000/focused-2695-source-context.log",
+            "passedCases": [
+              "phase2695 encrypted battle RPS choice and both secret throws preserve all identities 0",
+              "phase2695 encrypted battle RPS choice and both secret throws preserve all identities 1",
+              "phase2695 battle-start RPS power frame remains intact through later loss-time RPS 0",
+              "phase2695 battle-start RPS power frame remains intact through later loss-time RPS 1",
+              "phase2695 own-versus-own effect battle tracks the second participant as loser 0",
+              "phase2695 unrelated opponents Deshi never applies to an own-versus-own battle 0",
+              "phase2695 own-versus-own effect battle tracks the second participant as loser 1",
+              "phase2695 unrelated opponents Deshi never applies to an own-versus-own battle 1",
+              "phase2695 selected copied battle provider retains its own source identity and effective cost 0",
+              "phase2695 selected copied battle provider retains its own source identity and effective cost 1"
+            ],
+            "logSha256": "e6c71dcb9a86cd4b02fdeb146ea9626dbf7b5a78484d5e0e506d5264dea34619"
+          }
+        ],
+        "distinctPassed": 71,
+        "relatedDistinctPassed": 251,
+        "relatedSuccessfulExecutions": 251,
+        "relatedEvidence": [
+          {
+            "name": "related-2695-rps",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard1934-effects.test.mjs",
+              "tests/standard2601-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 9.013,
+            "log": "tmp/duema-target-10000/related-2695-rps.log",
+            "passedCases": [
+              "phase1934 full official faces, stats, images, restrictions and original/reprint IDs",
+              "Bokko actualTAP RPSALL9pairs, tieREPEATbeforewinpayload, correctminus3000 andopponentPAPERwatch 0,0,0",
+              "Bokko actualTAP RPSALL9pairs, tieREPEATbeforewinpayload, correctminus3000 andopponentPAPERwatch 0,0,1",
+              "Bokko actualTAP RPSALL9pairs, tieREPEATbeforewinpayload, correctminus3000 andopponentPAPERwatch 0,0,2",
+              "Bokko actualTAP RPSALL9pairs, tieREPEATbeforewinpayload, correctminus3000 andopponentPAPERwatch 0,1,0",
+              "Bokko actualTAP RPSALL9pairs, tieREPEATbeforewinpayload, correctminus3000 andopponentPAPERwatch 0,1,1",
+              "Bokko actualTAP RPSALL9pairs, tieREPEATbeforewinpayload, correctminus3000 andopponentPAPERwatch 0,1,2",
+              "Bokko actualTAP RPSALL9pairs, tieREPEATbeforewinpayload, correctminus3000 andopponentPAPERwatch 0,2,0",
+              "Bokko actualTAP RPSALL9pairs, tieREPEATbeforewinpayload, correctminus3000 andopponentPAPERwatch 0,2,1",
+              "Bokko actualTAP RPSALL9pairs, tieREPEATbeforewinpayload, correctminus3000 andopponentPAPERwatch 0,2,2",
+              "Bokko actualTAP RPSALL9pairs, tieREPEATbeforewinpayload, correctminus3000 andopponentPAPERwatch 1,0,0",
+              "Bokko actualTAP RPSALL9pairs, tieREPEATbeforewinpayload, correctminus3000 andopponentPAPERwatch 1,0,1",
+              "Bokko actualTAP RPSALL9pairs, tieREPEATbeforewinpayload, correctminus3000 andopponentPAPERwatch 1,0,2",
+              "Bokko actualTAP RPSALL9pairs, tieREPEATbeforewinpayload, correctminus3000 andopponentPAPERwatch 1,1,0",
+              "Bokko actualTAP RPSALL9pairs, tieREPEATbeforewinpayload, correctminus3000 andopponentPAPERwatch 1,1,1",
+              "Bokko actualTAP RPSALL9pairs, tieREPEATbeforewinpayload, correctminus3000 andopponentPAPERwatch 1,1,2",
+              "Bokko actualTAP RPSALL9pairs, tieREPEATbeforewinpayload, correctminus3000 andopponentPAPERwatch 1,2,0",
+              "Bokko actualTAP RPSALL9pairs, tieREPEATbeforewinpayload, correctminus3000 andopponentPAPERwatch 1,2,1",
+              "Bokko actualTAP RPSALL9pairs, tieREPEATbeforewinpayload, correctminus3000 andopponentPAPERwatch 1,2,2",
+              "Literal37339 BokkoTAP triggersOTHERChokki onopponentROCK andOTHERPaNature onSCISSORS, choosercorrect 0,0",
+              "Literal37339 BokkoTAP triggersOTHERChokki onopponentROCK andOTHERPaNature onSCISSORS, choosercorrect 0,1",
+              "Literal37339 BokkoTAP triggersOTHERChokki onopponentROCK andOTHERPaNature onSCISSORS, choosercorrect 0,2",
+              "Literal37339 BokkoTAP triggersOTHERChokki onopponentROCK andOTHERPaNature onSCISSORS, choosercorrect 1,0",
+              "Literal37339 BokkoTAP triggersOTHERChokki onopponentROCK andOTHERPaNature onSCISSORS, choosercorrect 1,1",
+              "Literal37339 BokkoTAP triggersOTHERChokki onopponentROCK andOTHERPaNature onSCISSORS, choosercorrect 1,2",
+              "RPSfirstcommit isSECRET tosecondplayer inserviceprojection regardlesschosenhand andsurvivesencryption 0",
+              "RPSfirstcommit isSECRET tosecondplayer inserviceprojection regardlesschosenhand andsurvivesencryption 1",
+              "RPSrepeatedTIES enqueueEACHglobalthrowwatch butresolveONLYAFTERprimaryabilitycomplete 0",
+              "RPSrepeatedTIES enqueueEACHglobalthrowwatch butresolveONLYAFTERprimaryabilitycomplete 1",
+              "Chokki actualbattle RPSbeforePOWERcomparison winplus5000 currentTURN andenemyROCKmandatoryManaChoice 0,false",
+              "Chokki actualbattle RPSbeforePOWERcomparison winplus5000 currentTURN andenemyROCKmandatoryManaChoice 0,true",
+              "Chokki actualbattle RPSbeforePOWERcomparison winplus5000 currentTURN andenemyROCKmandatoryManaChoice 1,false",
+              "Chokki actualbattle RPSbeforePOWERcomparison winplus5000 currentTURN andenemyROCKmandatoryManaChoice 1,true",
+              "PaNature attackoptionalRPS canDECLINE withoutthrows; winmandatoryenemy<=5000Mana andopSCISSORSoptionalRamp 0,false",
+              "PaNature attackoptionalRPS canDECLINE withoutthrows; winmandatoryenemy<=5000Mana andopSCISSORSoptionalRamp 0,true",
+              "PaNature attackoptionalRPS canDECLINE withoutthrows; winmandatoryenemy<=5000Mana andopSCISSORSoptionalRamp 1,false",
+              "PaNature attackoptionalRPS canDECLINE withoutthrows; winmandatoryenemy<=5000Mana andopSCISSORSoptionalRamp 1,true",
+              "RPSwatchers fromBOTHplayers reacttoTHEIRopponentthrow evenwhiletheirsideisnotsource 0",
+              "RPSwatchers fromBOTHplayers reacttoTHEIRopponentthrow evenwhiletheirsideisnotsource 1",
+              "Bokko TAPinsteadATTACK respectsfreshsummon/tapped/noAttack andactualGenmuignore 0",
+              "Bokko TAPinsteadATTACK respectsfreshsummon/tapped/noAttack andactualGenmuignore 1",
+              "JKsecondaryWATCHERignored byactualGenmu causesNOeffect evenindependentRPSsourcecost>5 0",
+              "JKsecondaryWATCHERignored byactualGenmu causesNOeffect evenindependentRPSsourcecost>5 1",
+              "Encryptedservice RPSBOTHaccounts choices secret/stale-revision-safe legalcontinuation UIDconservation 0",
+              "Encryptedservice RPSBOTHaccounts choices secret/stale-revision-safe legalcontinuation UIDconservation 1",
+              "CPU RPSsecondchoice doesNOTdependonhiddenfirstthrow; seededautomaticchoices terminatewithrealwinorloss 0",
+              "CPU RPSsecondchoice doesNOTdependonhiddenfirstthrow; seededautomaticchoices terminatewithrealwinorloss 1",
+              "phase2601 full official faces, stats, images, restrictions and original/reprint IDs",
+              "phase2601 native attack all RPS decisive pairs grant T3 only on win 0,0,1",
+              "phase2601 native attack all RPS decisive pairs grant T3 only on win 0,1,2",
+              "phase2601 native attack all RPS decisive pairs grant T3 only on win 0,2,0",
+              "phase2601 native attack all RPS decisive pairs grant T3 only on win 0,0,2",
+              "phase2601 native attack all RPS decisive pairs grant T3 only on win 0,1,0",
+              "phase2601 native attack all RPS decisive pairs grant T3 only on win 0,2,1",
+              "phase2601 mandatory destruction RPS all decisive pairs hand onwin grave onloss 0,0,1",
+              "phase2601 mandatory destruction RPS all decisive pairs hand onwin grave onloss 0,1,2",
+              "phase2601 mandatory destruction RPS all decisive pairs hand onwin grave onloss 0,2,0",
+              "phase2601 mandatory destruction RPS all decisive pairs hand onwin grave onloss 0,0,2",
+              "phase2601 mandatory destruction RPS all decisive pairs hand onwin grave onloss 0,1,0",
+              "phase2601 mandatory destruction RPS all decisive pairs hand onwin grave onloss 0,2,1",
+              "phase2601 native paid6 and three-color mana charge preserved 0",
+              "phase2601 ties retry without physical departure and AES keeps both pending throws 0",
+              "phase2601 excluded destruction source ignored sealed replaced or non-destruction 0,ignored",
+              "phase2601 excluded destruction source ignored sealed replaced or non-destruction 0,sealed",
+              "phase2601 excluded destruction source ignored sealed replaced or non-destruction 0,alreadyReplaced",
+              "phase2601 excluded destruction source ignored sealed replaced or non-destruction 0,rawGrave",
+              "phase2601 non-destruction departure never rolls RPS 0,hand",
+              "phase2601 non-destruction departure never rolls RPS 0,mana",
+              "phase2601 non-destruction departure never rolls RPS 0,shields",
+              "phase2601 zero-power destruction successful replacement returns to hand no loop 0",
+              "phase2601 stolen creature successful RPS returns physical owner notcontroller 0",
+              "phase2601 competing mandatory stay uses exactly one replacement 0,replaceRps2601",
+              "phase2601 competing mandatory stay uses exactly one replacement 0,replaceStay577",
+              "phase2601 two copies simultaneous destruction owner orders RPS before either moves 0",
+              "phase2601 APNAP pending departure RPS resolves active side first 0",
+              "phase2601 native copied source gets attack and destruction RPS 0",
+              "phase2601 first throw remains secret for other account including live departure batch 0",
+              "phase2601 encrypted actual twoaccount RPS keeps exact live batch and UID conservation 0,false",
+              "phase2601 encrypted actual twoaccount RPS keeps exact live batch and UID conservation 0,true",
+              "phase2601 native attack all RPS decisive pairs grant T3 only on win 1,0,1",
+              "phase2601 native attack all RPS decisive pairs grant T3 only on win 1,1,2",
+              "phase2601 native attack all RPS decisive pairs grant T3 only on win 1,2,0",
+              "phase2601 native attack all RPS decisive pairs grant T3 only on win 1,0,2",
+              "phase2601 native attack all RPS decisive pairs grant T3 only on win 1,1,0",
+              "phase2601 native attack all RPS decisive pairs grant T3 only on win 1,2,1",
+              "phase2601 mandatory destruction RPS all decisive pairs hand onwin grave onloss 1,0,1",
+              "phase2601 mandatory destruction RPS all decisive pairs hand onwin grave onloss 1,1,2",
+              "phase2601 mandatory destruction RPS all decisive pairs hand onwin grave onloss 1,2,0",
+              "phase2601 mandatory destruction RPS all decisive pairs hand onwin grave onloss 1,0,2",
+              "phase2601 mandatory destruction RPS all decisive pairs hand onwin grave onloss 1,1,0",
+              "phase2601 mandatory destruction RPS all decisive pairs hand onwin grave onloss 1,2,1",
+              "phase2601 native paid6 and three-color mana charge preserved 1",
+              "phase2601 ties retry without physical departure and AES keeps both pending throws 1",
+              "phase2601 excluded destruction source ignored sealed replaced or non-destruction 1,ignored",
+              "phase2601 excluded destruction source ignored sealed replaced or non-destruction 1,sealed",
+              "phase2601 excluded destruction source ignored sealed replaced or non-destruction 1,alreadyReplaced",
+              "phase2601 excluded destruction source ignored sealed replaced or non-destruction 1,rawGrave",
+              "phase2601 non-destruction departure never rolls RPS 1,hand",
+              "phase2601 non-destruction departure never rolls RPS 1,mana",
+              "phase2601 non-destruction departure never rolls RPS 1,shields",
+              "phase2601 zero-power destruction successful replacement returns to hand no loop 1",
+              "phase2601 stolen creature successful RPS returns physical owner notcontroller 1",
+              "phase2601 competing mandatory stay uses exactly one replacement 1,replaceRps2601",
+              "phase2601 competing mandatory stay uses exactly one replacement 1,replaceStay577",
+              "phase2601 two copies simultaneous destruction owner orders RPS before either moves 1",
+              "phase2601 APNAP pending departure RPS resolves active side first 1",
+              "phase2601 native copied source gets attack and destruction RPS 1",
+              "phase2601 first throw remains secret for other account including live departure batch 1",
+              "phase2601 encrypted actual twoaccount RPS keeps exact live batch and UID conservation 1,false",
+              "phase2601 encrypted actual twoaccount RPS keeps exact live batch and UID conservation 1,true",
+              "phase2601 edge actual battle loss pauses before destruction then returns whole creature 0",
+              "phase2601 edge actual attack tie thenwin T3 obtained before blocker selection 0",
+              "phase2601 edge native throw watchers wait through ties and original death before their actions 0",
+              "phase2601 edge native ExLife competing replacement chooses shield instead of RPS 0",
+              "phase2601 edge native nonleave ignore still permits handredirect RPS 0",
+              "phase2601 edge other account cannot act on first owners throw or stale old choice 0",
+              "phase2601 edge actual battle loss pauses before destruction then returns whole creature 1",
+              "phase2601 edge actual attack tie thenwin T3 obtained before blocker selection 1",
+              "phase2601 edge native throw watchers wait through ties and original death before their actions 1",
+              "phase2601 edge native ExLife competing replacement chooses shield instead of RPS 1",
+              "phase2601 edge native nonleave ignore still permits handredirect RPS 1",
+              "phase2601 edge other account cannot act on first owners throw or stale old choice 1",
+              "phase2601 edge forbidden handmovement prevents replacement after winning RPS and original destruction occurs 0",
+              "phase2601 edge forbidden handmovement prevents replacement after winning RPS and original destruction occurs 1",
+              "phase2601 edge encrypted native order choice for simultaneous two RPS units resumes both accounts 0",
+              "phase2601 edge encrypted native order choice for simultaneous two RPS units resumes both accounts 1"
+            ],
+            "logSha256": "71071eba80e2171d35a36bc1d8761f48c401e50befe86f9a0f608b0530be0f98"
+          },
+          {
+            "name": "related-2695-battle",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard1237-effects.test.mjs",
+              "tests/standard2026-effects.test.mjs",
+              "tests/standard2342-effects.test.mjs"
+            ],
+            "code": 0,
+            "timedout": false,
+            "seconds": 47.561,
+            "log": "tmp/duema-target-10000/related-2695-battle.log",
+            "passedCases": [
+              "the official versions preserve the three original IDs and link all related prints",
+              "Deathmarch reproduces the original grave evolution reconstruction ruling with Blood (QA45141)",
+              "Deathmarch needs a dark creature base, and a grave movement lock prevents the summon",
+              "Deathmarch removes a zero-power opponent before comparison and does not get a battle win",
+              "Slayer still destroys Deathmarch after a zero-power participant leaves (old QA35818)",
+              "A nonzero opponent compares reduced power without keeping the modifier after battle",
+              "Deathmarch applies the same debuff when blocking and leaves the shield untouched",
+              "Kensuke grants current tapped allies +2000 and Powered Breaker, and can break two when it attacks",
+              "Kensuke can decline or break one opposing shield after leaving on the opponent turn",
+              "Kensuke leaving on its own turn does not break a shield",
+              "Kotataro lets mana cover creature colors without changing zone civilizations or paying for spells",
+              "Kotataro protects a creature with Guardman and does not block player attacks",
+              "Deathmarch reduction is present during an actual destruction replacement and does not leak after continuing",
+              "Deathmarch resolves after the powered blocker bonus and leaves that blocker’s printed power unchanged",
+              "phase2026 full official faces, stats, images, restrictions and original/reprint IDs",
+              "Literal QA35882 35883 TOPPA actualNEX allBATTLEpaths untapandWIN despiteLESSpower 0,attackCreature",
+              "Literal QA35882 35883 TOPPA actualNEX allBATTLEpaths untapandWIN despiteLESSpower 0,blocked",
+              "Literal QA35882 35883 TOPPA actualNEX allBATTLEpaths untapandWIN despiteLESSpower 0,block",
+              "Literal QA35882 35883 TOPPA actualNEX allBATTLEpaths untapandWIN despiteLESSpower 0,defendingTapped",
+              "Literal QA35882 35883 TOPPA actualNEX allBATTLEpaths untapandWIN despiteLESSpower 0,defendingUntapped",
+              "Literal QA35882 35883 TOPPA actualNEX allBATTLEpaths untapandWIN despiteLESSpower 1,attackCreature",
+              "Literal QA35882 35883 TOPPA actualNEX allBATTLEpaths untapandWIN despiteLESSpower 1,blocked",
+              "Literal QA35882 35883 TOPPA actualNEX allBATTLEpaths untapandWIN despiteLESSpower 1,block",
+              "Literal QA35882 35883 TOPPA actualNEX allBATTLEpaths untapandWIN despiteLESSpower 1,defendingTapped",
+              "Literal QA35882 35883 TOPPA actualNEX allBATTLEpaths untapandWIN despiteLESSpower 1,defendingUntapped",
+              "Literal QA35884 TOPPA winsBATTLE butNEX stillDIESfromcapturedSLAYER 0",
+              "Literal QA35884 TOPPA winsBATTLE butNEX stillDIESfromcapturedSLAYER 1",
+              "TOPPA optionalandNAME CONTROLLER ignoredCONDITIONS 0,decline",
+              "TOPPA optionalandNAME CONTROLLER ignoredCONDITIONS 0,ignored",
+              "TOPPA optionalandNAME CONTROLLER ignoredCONDITIONS 0,wrongName",
+              "TOPPA optionalandNAME CONTROLLER ignoredCONDITIONS 0,opponentNEX",
+              "TOPPA optionalandNAME CONTROLLER ignoredCONDITIONS 1,decline",
+              "TOPPA optionalandNAME CONTROLLER ignoredCONDITIONS 1,ignored",
+              "TOPPA optionalandNAME CONTROLLER ignoredCONDITIONS 1,wrongName",
+              "TOPPA optionalandNAME CONTROLLER ignoredCONDITIONS 1,opponentNEX",
+              "TOPPA victory isONLYthisBATTLE noPERSISTENTalwaysWIN grant 0",
+              "TOPPA victory isONLYthisBATTLE noPERSISTENTalwaysWIN grant 1",
+              "SHUMOCK normalSIX realGRsummon thennextturnATTACK fourSEQUENTIALJtornado andEXTRAturn 0",
+              "SHUMOCK normalSIX realGRsummon thennextturnATTACK fourSEQUENTIALJtornado andEXTRAturn 1",
+              "Literal QA49551 SHUMOCK repeatsONEactualSIGMAfourTIMES atpowerZERO andgainsEXTRAturn 0",
+              "Literal QA49551 SHUMOCK repeatsONEactualSIGMAfourTIMES atpowerZERO andgainsEXTRAturn 1",
+              "SHUMOCK optionalFOUR fullCOUNT andextraTURNrestrictions 0,decline",
+              "SHUMOCK optionalFOUR fullCOUNT andextraTURNrestrictions 0,insufficient",
+              "SHUMOCK optionalFOUR fullCOUNT andextraTURNrestrictions 0,extraBan",
+              "SHUMOCK optionalFOUR fullCOUNT andextraTURNrestrictions 0,alreadyExtra",
+              "SHUMOCK optionalFOUR fullCOUNT andextraTURNrestrictions 1,decline",
+              "SHUMOCK optionalFOUR fullCOUNT andextraTURNrestrictions 1,insufficient",
+              "SHUMOCK optionalFOUR fullCOUNT andextraTURNrestrictions 1,extraBan",
+              "SHUMOCK optionalFOUR fullCOUNT andextraTURNrestrictions 1,alreadyExtra",
+              "NINE_EDGE normalSEVEN privateDECK oneSMALLnonEVOgear perOWNdragon GENERATEthenCROSS shuffleLAST 0",
+              "NINE_EDGE normalSEVEN privateDECK oneSMALLnonEVOgear perOWNdragon GENERATEthenCROSS shuffleLAST 1",
+              "NINE_EDGE optionalPERdragon andLOOK entryRESTRICTIONS 0,skipOne",
+              "NINE_EDGE optionalPERdragon andLOOK entryRESTRICTIONS 0,skipAll",
+              "NINE_EDGE optionalPERdragon andLOOK entryRESTRICTIONS 0,deckLock",
+              "NINE_EDGE optionalPERdragon andLOOK entryRESTRICTIONS 0,mutedEntry",
+              "NINE_EDGE optionalPERdragon andLOOK entryRESTRICTIONS 0,noDragonAlly",
+              "NINE_EDGE optionalPERdragon andLOOK entryRESTRICTIONS 1,skipOne",
+              "NINE_EDGE optionalPERdragon andLOOK entryRESTRICTIONS 1,skipAll",
+              "NINE_EDGE optionalPERdragon andLOOK entryRESTRICTIONS 1,deckLock",
+              "NINE_EDGE optionalPERdragon andLOOK entryRESTRICTIONS 1,mutedEntry",
+              "NINE_EDGE optionalPERdragon andLOOK entryRESTRICTIONS 1,noDragonAlly",
+              "ENCRYPTEDSERVICE fullPAIDcast andbattleTORNADOorGEAR bothSEATS preservephysicalUIDs SCHEMA1 0,dm33-049",
+              "ENCRYPTEDSERVICE fullPAIDcast andbattleTORNADOorGEAR bothSEATS preservephysicalUIDs SCHEMA1 0,dmrp12-s06",
+              "ENCRYPTEDSERVICE fullPAIDcast andbattleTORNADOorGEAR bothSEATS preservephysicalUIDs SCHEMA1 0,dm32-008",
+              "ENCRYPTEDSERVICE fullPAIDcast andbattleTORNADOorGEAR bothSEATS preservephysicalUIDs SCHEMA1 1,dm33-049",
+              "ENCRYPTEDSERVICE fullPAIDcast andbattleTORNADOorGEAR bothSEATS preservephysicalUIDs SCHEMA1 1,dmrp12-s06",
+              "ENCRYPTEDSERVICE fullPAIDcast andbattleTORNADOorGEAR bothSEATS preservephysicalUIDs SCHEMA1 1,dm32-008",
+              "phase2342 full official faces, stats, images, restrictions and original/reprint IDs",
+              "All6 full original/reprint images independently reviewed",
+              "Earthquake actual effect taps exclude spellpaid mana and floor4 controls BOTH ownshield counts 0,0",
+              "Earthquake actual effect taps exclude spellpaid mana and floor4 controls BOTH ownshield counts 0,1",
+              "Earthquake actual effect taps exclude spellpaid mana and floor4 controls BOTH ownshield counts 0,3",
+              "Earthquake actual effect taps exclude spellpaid mana and floor4 controls BOTH ownshield counts 0,4",
+              "Earthquake actual effect taps exclude spellpaid mana and floor4 controls BOTH ownshield counts 0,7",
+              "Earthquake actual effect taps exclude spellpaid mana and floor4 controls BOTH ownshield counts 0,8",
+              "Earthquake actual effect taps exclude spellpaid mana and floor4 controls BOTH ownshield counts 0,12",
+              "Earthquake bothside actualcurrent power threshold excludes flying and compares inclusive 0",
+              "QA40878 literal Zardiclica casts Earthquake free but still can tap effect mana 0",
+              "Earthquake eachplayer chooses own exact shields; no opponent shield choice and physical stackedshield count 0",
+              "QA42631 bothplayers declarations happen before either STrigger effect; encrypted continuation 0",
+              "Ajari counts own facedown mana only continuous3000 each and poweredbreaker 0,0",
+              "Ajari counts own facedown mana only continuous3000 each and poweredbreaker 0,1",
+              "Ajari counts own facedown mana only continuous3000 each and poweredbreaker 0,2",
+              "Ajari counts own facedown mana only continuous3000 each and poweredbreaker 0,3",
+              "QA44602 attack break replaced perselected shieldGROUP by2mill, no shields move nor trigger 0,0",
+              "QA44602 attack break replaced perselected shieldGROUP by2mill, no shields move nor trigger 0,1",
+              "QA44602 attack break replaced perselected shieldGROUP by2mill, no shields move nor trigger 0,3",
+              "QA44602 effect break uses same Ajari replacement, stackedshield still2mill 0",
+              "QA44602 battlewin replaced, original loser not destroyed, neither result triggers, allseats 0,false",
+              "QA44602 battlewin replaced, original loser not destroyed, neither result triggers, allseats 0,true",
+              "Ajari loses and ties normally; no mill without win 0",
+              "Slayer still destroys Ajari after replaced battlewin, opponent remains alive 0",
+              "Ignored Ajari has neither mana power nor result replacement 0",
+              "Ajari direct attack with0shields wins normally without milling 0",
+              "Ajari actual deckout replacement finishes correctly; no loser destruction 0",
+              "Encrypted service manual payment then pending Earthquake effect mana choice preserves physicalIDs 0",
+              "Earthquake actual effect taps exclude spellpaid mana and floor4 controls BOTH ownshield counts 1,0",
+              "Earthquake actual effect taps exclude spellpaid mana and floor4 controls BOTH ownshield counts 1,1",
+              "Earthquake actual effect taps exclude spellpaid mana and floor4 controls BOTH ownshield counts 1,3",
+              "Earthquake actual effect taps exclude spellpaid mana and floor4 controls BOTH ownshield counts 1,4",
+              "Earthquake actual effect taps exclude spellpaid mana and floor4 controls BOTH ownshield counts 1,7",
+              "Earthquake actual effect taps exclude spellpaid mana and floor4 controls BOTH ownshield counts 1,8",
+              "Earthquake actual effect taps exclude spellpaid mana and floor4 controls BOTH ownshield counts 1,12",
+              "Earthquake bothside actualcurrent power threshold excludes flying and compares inclusive 1",
+              "QA40878 literal Zardiclica casts Earthquake free but still can tap effect mana 1",
+              "Earthquake eachplayer chooses own exact shields; no opponent shield choice and physical stackedshield count 1",
+              "QA42631 bothplayers declarations happen before either STrigger effect; encrypted continuation 1",
+              "Ajari counts own facedown mana only continuous3000 each and poweredbreaker 1,0",
+              "Ajari counts own facedown mana only continuous3000 each and poweredbreaker 1,1",
+              "Ajari counts own facedown mana only continuous3000 each and poweredbreaker 1,2",
+              "Ajari counts own facedown mana only continuous3000 each and poweredbreaker 1,3",
+              "QA44602 attack break replaced perselected shieldGROUP by2mill, no shields move nor trigger 1,0",
+              "QA44602 attack break replaced perselected shieldGROUP by2mill, no shields move nor trigger 1,1",
+              "QA44602 attack break replaced perselected shieldGROUP by2mill, no shields move nor trigger 1,3",
+              "QA44602 effect break uses same Ajari replacement, stackedshield still2mill 1",
+              "QA44602 battlewin replaced, original loser not destroyed, neither result triggers, allseats 1,false",
+              "QA44602 battlewin replaced, original loser not destroyed, neither result triggers, allseats 1,true",
+              "Ajari loses and ties normally; no mill without win 1",
+              "Slayer still destroys Ajari after replaced battlewin, opponent remains alive 1",
+              "Ignored Ajari has neither mana power nor result replacement 1",
+              "Ajari direct attack with0shields wins normally without milling 1",
+              "Ajari actual deckout replacement finishes correctly; no loser destruction 1",
+              "Encrypted service manual payment then pending Earthquake effect mana choice preserves physicalIDs 1",
+              "Encrypted actual Ajari attack choice and native replacement battle preserve IDs 0",
+              "Encrypted actual Ajari attack choice and native replacement battle preserve IDs 1"
+            ],
+            "logSha256": "40e6a28dde0210a782ea4b6a63e3e330ed87308a346ae8ab5fef21a673efebe6"
+          }
+        ],
+        "sourceHashes": {
+          "dist/engine.js": "9329092e7d888467d133691417abb686b29c79a66bac1897d93f82aa97d9e4b6",
+          "dist/six-photo-rules.js": "f6a2d3027a14467bc79c39bfe64c4d6fe202fa345404d719d67ef5e2ecceb77f",
+          "tests/standard2695-effects.test.mjs": "6b2704b4cfd29a84e9029b779584fcd85c1522ba14178c04c9502a54bebc1232"
+        },
+        "scope": "Full two official prints, public throw results and private pending throws, one result replacement per decisive round and independent per-incarnation once keys, five decisive rounds even after an earlier loss, summon-only entry, serialized native battle-result interruption retaining powers and Slayer/late events, all battle participants and APNAP sources, ordinary Eternal Omega. Original IDs and save schema retained. No whole npm test or old long games."
+      },
+      "goalCountScopes": {
+        "startNames": 11476,
+        "target": 11849,
+        "requested": 373,
+        "currentNames": 11765,
+        "addedNames": 289,
+        "remaining": 84,
+        "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
+        "lastVerifiedPhase": 2695,
+        "lastVerifiedCodeCommit": null,
+        "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
+        "historicalGoal": {
+          "startNames": 11355,
+          "requested": 494,
+          "addedNames": 410,
+          "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
+        },
+        "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2694,
-    "nextPhase": 2695,
+    "lastVerifiedPhase": 2695,
+    "nextPhase": 2696,
     "workInProgress": null,
     "nextCandidates": [
-      "dm25rp4-025",
-      "dm25ex4-024",
+      "dm23bd7-009",
+      "dm22rp1-024",
       "dm23rp2-025",
-      "dm22rp2-007"
+      "dmrp10-m03"
     ],
     "steps": "Verified2676 adds full4-face original dmbd13-001 on one physical card. Current11742,target11849,remaining107; current373 request added266. All84 distinct focused+154 related, check22.326s, actual nameKey audit and old11741 definitions/IDs/images/save invariants pass. All4 exact printed-name official searches sameID, all4 full images reviewed, official38702 caster destruction choice and40142 actual revolution exchange failure/no flip/continued attack. Shared3-face helpers generalized optional base argument; old0/1/2 saves and sequential awakening/release unchanged. New card fronts7 awaken directly final21, mandatory3-way ParallelRelease, paid7 allfronts/paid21 final, exact source/partner colors, source mute/seals, rainbow onebody, actual Jigen pureflips all4, snapshot/encrypted choices, public opponent top3/twin-cost/Infinity/owner order, actual freeze attack+block expiry, Nature ramp/optional return and final attack draw+ramp+optional fight. Infinity fixture corrected from Genmu-muted SliverQueen5 permission to real unmuted StormHole7, then unbounded cap omitted; public Target preview fixed; no unresolved new-card issue. Next grouped candidates promoy14-037 startHandForbiddenPulse, dmr09-025 exactDeckTopMana provenance, dm23ex3-OR2 entry-trigger suppression distinct from entry rules. Other screened native text dmrp10-009 shield-group replacement/secret look/exchange; dmx12a-014 printed tap-icon borrow needs image; dmx08-010 variable2/3 mana+tap-trigger grave across payments; dmex07-m06 mixedbattlegrave simultaneous cost+orderedBottom and physicalDolszak/sources held; dm25rp4-025 nested soul counterexecution; dm26rp3-004 cross-owner physical twinspell then graveelement entry. Not registered partially. Older pending/full/long arrays unchanged; knownpending103 plus4 genuine discoveries required. No push/publication/Netlify/automation restart.",
     "knownIssues": [
@@ -903924,12 +904735,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2694,
-      "baseline": "a934fe73ba35374ab1323cd57ec692fe7f311c1f",
-      "supportedNames": 11764,
-      "artifact": "tools/target10000-registration-checkpoint-2694.json",
-      "checkedAt": "2026-12-06T00:41:15.534Z",
-      "localCommit": "44666b079f41145756292965b8563c0e75b452d8"
+      "phase": 2695,
+      "baseline": "6696847c2bbe7cfb238bdef3929908dde1a6dfcf",
+      "supportedNames": 11765,
+      "artifact": "tools/target10000-registration-checkpoint-2695.json",
+      "checkedAt": "2026-12-06T00:59:16.558Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -907052,8 +907862,8 @@
       "startNames": 11476,
       "additionalNamesRequested": 373,
       "target": 11849,
-      "currentNames": 11764,
-      "remaining": 85,
+      "currentNames": 11765,
+      "remaining": 84,
       "baseline": "155749d177c501a8a084a8656469ad700b94fa07",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "その方法で目標の残り373種類の追加",
@@ -907062,20 +907872,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2694,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2694.json",
+      "lastPhase": 2695,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2695.json",
       "nextCandidates": [
-        "dm25rp4-025",
-        "dm25ex4-024",
+        "dm23bd7-009",
+        "dm22rp1-024",
         "dm23rp2-025",
-        "dm22rp2-007"
+        "dmrp10-m03"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "44666b079f41145756292965b8563c0e75b452d8",
-      "lastVerifiedCommit": "44666b079f41145756292965b8563c0e75b452d8",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11764 plus known pending 86 = catalogue 11850. Target11849 still needs -1 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11765 plus known pending 85 = catalogue 11850. Target11849 still needs -1 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11850,
       "additionalDistinctDiscoveryNeeded": -1,
@@ -907086,25 +907896,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": -1,
-      "addedNames": 288,
-      "knownPendingNames": 86,
+      "addedNames": 289,
+      "knownPendingNames": 85,
       "additionalDistinctDiscoveriesRequired": -1,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11763,
-        "addedNames": 287,
-        "remaining": 86,
+        "currentNames": 11764,
+        "addedNames": 288,
+        "remaining": 85,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2693,
-        "lastVerifiedCodeCommit": "66bdc1d99228a33f6600664f72d3db9917e64152",
+        "lastVerifiedPhase": 2694,
+        "lastVerifiedCodeCommit": "44666b079f41145756292965b8563c0e75b452d8",
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 408,
+          "addedNames": 409,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -939475,7 +940285,7 @@
       "result": "合否未確認。既存プロセスには触れず、同じ長時間群は再実行していない。"
     },
     "latestVerification": {
-      "phase": 2694,
+      "phase": 2695,
       "registeredCardVerificationPending": [],
       "fullSuiteStatus": "中断・合否未確認",
       "previousProcessResult": "No07 process ended; result remains unconfirmed and is not rerun."
@@ -940013,8 +940823,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11764,
-      "remaining": 85,
+      "currentNames": 11765,
+      "remaining": 84,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -940023,20 +940833,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2694,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2694.json",
+      "lastPhase": 2695,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2695.json",
       "nextCandidates": [
-        "dm25rp4-025",
-        "dm25ex4-024",
+        "dm23bd7-009",
+        "dm22rp1-024",
         "dm23rp2-025",
-        "dm22rp2-007"
+        "dmrp10-m03"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "44666b079f41145756292965b8563c0e75b452d8",
-      "lastVerifiedCommit": "44666b079f41145756292965b8563c0e75b452d8",
+      "lastVerifiedCodeCommit": null,
+      "lastVerifiedCommit": null,
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual nameKey-supported 11764 plus known pending 86 = catalogue 11850. Target11849 still needs -1 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
+      "countExplanation": "Actual nameKey-supported 11765 plus known pending 85 = catalogue 11850. Target11849 still needs -1 genuinely distinct discoveries beyond known catalogue. Reprints/corrected aliases/partial implementations never increase count. originalListRemaining is historical.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11850,
       "additionalDistinctDiscoveryNeeded": -1,
@@ -940047,25 +940857,25 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": -1,
-      "addedNames": 409,
-      "knownPendingNames": 86,
+      "addedNames": 410,
+      "knownPendingNames": 85,
       "additionalDistinctDiscoveriesRequired": -1,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
       "currentUserRequest": {
         "startNames": 11476,
         "target": 11849,
         "requested": 373,
-        "currentNames": 11764,
-        "addedNames": 288,
-        "remaining": 85,
+        "currentNames": 11765,
+        "addedNames": 289,
+        "remaining": 84,
         "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-        "lastVerifiedPhase": 2694,
-        "lastVerifiedCodeCommit": "44666b079f41145756292965b8563c0e75b452d8",
+        "lastVerifiedPhase": 2695,
+        "lastVerifiedCodeCommit": null,
         "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
         "historicalGoal": {
           "startNames": 11355,
           "requested": 494,
-          "addedNames": 409,
+          "addedNames": 410,
           "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
         },
         "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -940917,17 +941727,17 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11764,
-      "addedNames": 288,
-      "remaining": 85,
+      "currentNames": 11765,
+      "addedNames": 289,
+      "remaining": 84,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2694,
-      "lastVerifiedCodeCommit": "44666b079f41145756292965b8563c0e75b452d8",
+      "lastVerifiedPhase": 2695,
+      "lastVerifiedCodeCommit": null,
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
         "startNames": 11355,
         "requested": 494,
-        "addedNames": 409,
+        "addedNames": 410,
         "baseline": "39af1466b4a894317f8fb86e44c7963901036a46"
       },
       "note": "Historical494-type goal and current373-type request are separate scopes; preserve original history."
@@ -941331,9 +942141,9 @@
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11764,
-      "completedNames": 11,
-      "remainingNames": 85,
+      "currentSupportedNames": 11765,
+      "completedNames": 12,
+      "remainingNames": 84,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -941344,7 +942154,8 @@
         2691,
         2692,
         2693,
-        2694
+        2694,
+        2695
       ],
       "added": [
         {
@@ -941390,6 +942201,10 @@
         {
           "id": "dmex08-169",
           "name": "緊急プレミアム殿堂"
+        },
+        {
+          "id": "dmex03-033",
+          "name": "「拳」の頂 デシブコ・グーチーパ"
         }
       ],
       "latestVerifiedCodeCommit": "44666b079f41145756292965b8563c0e75b452d8",
@@ -941464,12 +942279,12 @@
         "dm26rp4-OR1"
       ],
       "previewReleaseDate": "2026-12-19",
-      "next": "Continue ordinary cards toward 11849; no push/publication/Netlify/automation. Legacy long games remain unconfirmed; use explicit positive title filters, never negative exclusions.",
+      "next": "Continue toward11849 from verified HEAD. Next inspect native compound spell casting and Aura grave replacements; physical pack/gacha/venue substitute question remains unanswered. Do not rerun full suite or unchanged old long games. No push/publication/Netlify/automation.",
       "nextCandidates": [
-        "dm22rp2-007",
-        "dm25rp4-025",
-        "dm25ex4-024",
-        "dm23rp2-025"
+        "dm23bd7-009",
+        "dm22rp1-024",
+        "dm23rp2-025",
+        "dmrp10-m03"
       ],
       "reviewedAlreadySupported2693": [
         {
@@ -941496,16 +942311,16 @@
       ]
     },
     "lastTurnResult": {
-      "phase": 2694,
+      "phase": 2695,
       "status": "verified-local",
-      "supportedNames": 11764,
-      "remaining": 85,
+      "supportedNames": 11765,
+      "remaining": 84,
       "focusedDistinct": 71,
-      "relatedDistinct": 288,
+      "relatedDistinct": 251,
       "added": [
-        "dmex08-169"
+        "dmex03-033"
       ],
-      "next": "Continue ordinary cards toward 11849; no push/publication/Netlify/automation. Legacy long games remain unconfirmed; use explicit positive title filters, never negative exclusions.",
+      "next": "Continue toward11849 from verified HEAD. Next inspect native compound spell casting and Aura grave replacements; physical pack/gacha/venue substitute question remains unanswered. Do not rerun full suite or unchanged old long games. No push/publication/Netlify/automation.",
       "publication": {
         "pushed": false,
         "pages": false,
@@ -993431,10 +994246,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2694,
+    "phase": 2695,
     "threshold": 11849,
-    "supportedNames": 11764,
-    "pendingNames": 86,
+    "supportedNames": 11765,
+    "pendingNames": 85,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -993443,7 +994258,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2694.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2695.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
