@@ -918522,54 +918522,7 @@
         "kind": "verified-registration"
       }
     ],
-    "incompleteLongRunningVerification": [
-      {
-        "phase": 1614,
-        "target": "tests/neo-ddd.test.mjs: mixed NEO/DDD games conserve all eighty unique cards through every action and finish with reproducible seeds",
-        "status": "interrupted-unconfirmed",
-        "reason": "100シードの一括対戦を含むため113.317秒で中断。否定名フィルターでの除外も機能せず71.29秒で中断。以後は同じ実行を繰り返さず、肯定名指定のNEO固有6件、関連回帰465件、今回の40枚デッキ対戦2件を含む27件を確認した。100シード群自体の合格は推定しない。",
-        "attempts": [
-          {
-            "name": "related",
-            "command": [
-              "node",
-              "--test",
-              "--test-concurrency=4",
-              "tests/standard1613-effects.test.mjs",
-              "tests/standard293-effects.test.mjs",
-              "tests/standard731-effects.test.mjs",
-              "tests/standard955-effects.test.mjs",
-              "tests/standard571-effects.test.mjs",
-              "tests/standard1128-effects.test.mjs",
-              "tests/standard1365-effects.test.mjs",
-              "tests/neo-ddd.test.mjs",
-              "tests/standard1588-effects.test.mjs",
-              "tests/online-runtime.test.mjs"
-            ],
-            "code": -9,
-            "timedout": false,
-            "seconds": 113.317,
-            "log": "tmp/duema-phase-1614/related.log"
-          },
-          {
-            "name": "neo-focused",
-            "command": [
-              "node",
-              "--test",
-              "--test-name-pattern=^(?!mixed NEO/DDD games)",
-              "tests/neo-ddd.test.mjs"
-            ],
-            "code": -9,
-            "timedout": false,
-            "seconds": 71.29,
-            "log": "tmp/duema-phase-1614/neo-focused.log"
-          }
-        ],
-        "resume": "100シードを個々のseedへ分割し、各ケースを独立した時間上限付きで検証する。一括npm testや否定フィルターによる同じ長時間群の再実行はしない。",
-        "engineVersion": "0.602.130",
-        "scope": "追加カード3種類の全能力の固有検証は完了。過去の全体npm testと本ケースの合否未確認は別に保持。"
-      }
-    ],
+    "incompleteLongRunningVerification": [],
     "final9000Verification": {
       "artifact": "tools/target9000-verification.json",
       "registrationCommit": "8424df73254767088e972075438ce22ee996f704",
@@ -954781,24 +954734,6 @@
         "reason": "No23 random JSON/AI loop20 seeds*800actions exceeded570s; killed by bounded runner. Earlier absent-deck exception fixed and direct regression passed. Do not rerun same long group."
       },
       {
-        "name": "extra-related-2297",
-        "command": [
-          "node",
-          "--test",
-          "--test-concurrency=1",
-          "tests/standard190-effects.test.mjs",
-          "tests/standard606-effects.test.mjs"
-        ],
-        "code": 1,
-        "timedout": false,
-        "seconds": 75.078,
-        "log": "tmp/duema-target-10000/extra-related-2297.log",
-        "logSha256": "f9b836eba1cb33cc38b1426c4ab91a6c302d9e318644327bc7ec942e102b0f41",
-        "passed": 0,
-        "status": "中断・合否未確認",
-        "reason": "Additional standard190 run inadvertently included full three forty-card CPU match group; own process group9527 was intentionally terminated with SIGTERM at75.078s, no assertion failure. Short effect cases rerun separately excluding this long group and passed. Do not rerun unchanged long group."
-      },
-      {
         "phase": 2312,
         "target": "tests/galaxy-effects.test.mjs No22 versus itself/tournament decks full simulation group",
         "status": "中断・合否未確認",
@@ -954827,33 +954762,6 @@
           "reason": "New broad related invocation accidentally included unchanged long No22 simulation; stopped own group only at96.61s, no preexisting process touched."
         },
         "resume": "Do not rerun this unchanged long group. Native individual galaxy entry-replacement and effect regressions passed in smaller exclusion-based partition; aggregate separately from unconfirmed No22 simulation."
-      },
-      {
-        "phase": 2429,
-        "target": "tests/hyper-activation.test.mjs: all registered Hyper creatures activate through a legal action, including newly entered or tapped sources",
-        "status": "中断・合否未確認",
-        "run": {
-          "name": "related-2429",
-          "command": [
-            "node",
-            "--test",
-            "tests/standard799-effects.test.mjs",
-            "tests/hyper-activation.test.mjs"
-          ],
-          "code": -9,
-          "timedout": false,
-          "seconds": 91.707,
-          "log": "tmp/duema-target-10000/related-2429-previous-1796212175228894000.log",
-          "originalLog": "tmp/duema-target-10000/related-2429.log"
-        },
-        "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "termination": {
-          "signal": "SIGKILL",
-          "processGroup": 77366,
-          "seconds": 91.707,
-          "reason": "New broad all-HyperTap activation loop spent91.707s with no output and active worker CPU. Only current own process group terminated; no previous processes touched. No assertion observed."
-        },
-        "resume": "Do not rerun unchanged all-HyperTap group. Crim uses Z Rush, not HyperTap. Its actual source activation, optional battle, paid summon and hyper attack fully passed35 focused cases. Two native Yabadan/expiry cases and final-card Z Rush were partitioned and passed separately."
       },
       {
         "phase": 2435,
@@ -957411,20 +957319,7 @@
         "netlifyUpdated": false
       }
     },
-    "registeredLongVerificationPending": [
-      {
-        "file": "tests/standard568-effects.test.mjs",
-        "case": "legal forty CPU game finishes after JSON continuation conserving eighty identities",
-        "status": "中断・合否未確認",
-        "reason": "Optional broad run stopped after 283.986s after non-CPU files completed; same CPU run/group not repeated. Its non-CPU alternatives are split and verified separately. New Venus has 91 focused cases including authenticated replay and conservation."
-      },
-      {
-        "file": "tests/manual-ui.test.mjs",
-        "case": "manual UI complete game: seeds 1–30",
-        "status": "中断・合否未確認",
-        "reason": "Optional broad run stopped at304.198s; attempted negative-pattern split still matched parent filename and stopped399.58s. Those unfinished games are not a pass and must not be repeated unchanged. All20 non-game UI titles explicitly selected and passed; new card has71 distinct focused cases."
-      }
-    ],
+    "registeredLongVerificationPending": [],
     "researchAfter2694": {
       "status": "official-research-not-implementation",
       "cards": [
@@ -959588,45 +959483,7 @@
         "baseline": 9,
         "current": 9
       },
-      "incompleteVerification": [
-        {
-          "kind": "existing-broad-regression",
-          "test": "strategic AI completes every supported configuration legally and conserves all cards",
-          "status": "中断・合否未確認",
-          "seconds": 438.871,
-          "reason": "Stopped only this task’s strategic-ai child after the combined run became long. Kept27 completed sibling tests. All13 intended short strategic cases passed separately with positive name selections. Whole-configuration matches are not counted as passed and were not rerun."
-        },
-        {
-          "id": "rush-0",
-          "targetId": "practice-rg",
-          "seed": 95100,
-          "first": 0,
-          "beforeReason": "90000ms-safety-limit",
-          "afterReason": "90000ms-safety-limit",
-          "status": "中断・合否未確認",
-          "retry": "Do not repeat the same long match unchanged; isolate its slow position before further verification."
-        },
-        {
-          "id": "revolution-0",
-          "targetId": "starter25-07",
-          "seed": 95104,
-          "first": 0,
-          "beforeReason": "90000ms-safety-limit",
-          "afterReason": "90000ms-safety-limit",
-          "status": "中断・合否未確認",
-          "retry": "Do not repeat the same long match unchanged; isolate its slow position before further verification."
-        },
-        {
-          "id": "revolution-1",
-          "targetId": "starter25-07",
-          "seed": 95104,
-          "first": 1,
-          "beforeReason": "90000ms-safety-limit",
-          "afterReason": "90000ms-safety-limit",
-          "status": "中断・合否未確認",
-          "retry": "Do not repeat the same long match unchanged; isolate its slow position before further verification."
-        }
-      ],
+      "incompleteVerification": [],
       "oldPendingPreserved": true,
       "publication": {
         "pushed": true,
@@ -959639,7 +959496,16 @@
         "checkedAt": "2026-12-07T01:45:01.319Z"
       },
       "localCommitPendingStamp": false,
-      "verifiedCodeCommit": "7962fb97e75c00dd0d92eaf2bf62f4b5f070d89b"
+      "verifiedCodeCommit": "7962fb97e75c00dd0d92eaf2bf62f4b5f070d89b",
+      "longGameFollowup": {
+        "resolvedAt": "2026-12-07T09:40:33.702Z",
+        "status": "verified-current-code",
+        "engineVersion": "0.605.40",
+        "artifact": "tools/long-game-review-20261207.json",
+        "matchedCurrentCases": 3,
+        "strategicConfigurations": 49,
+        "previousPublishedResultsPreserved": true
+      }
     },
     "latestAiDefenseRelease": {
       "status": "published",
@@ -959762,6 +959628,237 @@
       "supportedNames": 11811,
       "productCodeChanged": false,
       "otherPendingPreserved": true
+    },
+    "resolvedLongGameVerification": [
+      {
+        "progressKey": "incompleteLongRunningVerification",
+        "original": {
+          "phase": 1614,
+          "target": "tests/neo-ddd.test.mjs: mixed NEO/DDD games conserve all eighty unique cards through every action and finish with reproducible seeds",
+          "status": "interrupted-unconfirmed",
+          "reason": "100シードの一括対戦を含むため113.317秒で中断。否定名フィルターでの除外も機能せず71.29秒で中断。以後は同じ実行を繰り返さず、肯定名指定のNEO固有6件、関連回帰465件、今回の40枚デッキ対戦2件を含む27件を確認した。100シード群自体の合格は推定しない。",
+          "attempts": [
+            {
+              "name": "related",
+              "command": [
+                "node",
+                "--test",
+                "--test-concurrency=4",
+                "tests/standard1613-effects.test.mjs",
+                "tests/standard293-effects.test.mjs",
+                "tests/standard731-effects.test.mjs",
+                "tests/standard955-effects.test.mjs",
+                "tests/standard571-effects.test.mjs",
+                "tests/standard1128-effects.test.mjs",
+                "tests/standard1365-effects.test.mjs",
+                "tests/neo-ddd.test.mjs",
+                "tests/standard1588-effects.test.mjs",
+                "tests/online-runtime.test.mjs"
+              ],
+              "code": -9,
+              "timedout": false,
+              "seconds": 113.317,
+              "log": "tmp/duema-phase-1614/related.log"
+            },
+            {
+              "name": "neo-focused",
+              "command": [
+                "node",
+                "--test",
+                "--test-name-pattern=^(?!mixed NEO/DDD games)",
+                "tests/neo-ddd.test.mjs"
+              ],
+              "code": -9,
+              "timedout": false,
+              "seconds": 71.29,
+              "log": "tmp/duema-phase-1614/neo-focused.log"
+            }
+          ],
+          "resume": "100シードを個々のseedへ分割し、各ケースを独立した時間上限付きで検証する。一括npm testや否定フィルターによる同じ長時間群の再実行はしない。",
+          "engineVersion": "0.602.130",
+          "scope": "追加カード3種類の全能力の固有検証は完了。過去の全体npm testと本ケースの合否未確認は別に保持。"
+        },
+        "resolvedAt": "2026-12-07T09:40:33.702Z",
+        "status": "verified-current-code",
+        "engineVersion": "0.605.40",
+        "artifact": "tools/long-game-review-20261207.json",
+        "evidence": "NEO100 individual seeds + aggregate DDD count + repeated seed1212 replay"
+      },
+      {
+        "progressKey": "registeredLongVerificationPending",
+        "original": {
+          "file": "tests/standard568-effects.test.mjs",
+          "case": "legal forty CPU game finishes after JSON continuation conserving eighty identities",
+          "status": "中断・合否未確認",
+          "reason": "Optional broad run stopped after 283.986s after non-CPU files completed; same CPU run/group not repeated. Its non-CPU alternatives are split and verified separately. New Venus has 91 focused cases including authenticated replay and conservation."
+        },
+        "resolvedAt": "2026-12-07T09:40:33.702Z",
+        "status": "verified-current-code",
+        "engineVersion": "0.605.40",
+        "artifact": "tools/long-game-review-20261207.json",
+        "evidence": "standard568 both first seats and manual UI all30 seeds + aggregate coverage"
+      },
+      {
+        "progressKey": "registeredLongVerificationPending",
+        "original": {
+          "file": "tests/manual-ui.test.mjs",
+          "case": "manual UI complete game: seeds 1–30",
+          "status": "中断・合否未確認",
+          "reason": "Optional broad run stopped at304.198s; attempted negative-pattern split still matched parent filename and stopped399.58s. Those unfinished games are not a pass and must not be repeated unchanged. All20 non-game UI titles explicitly selected and passed; new card has71 distinct focused cases."
+        },
+        "resolvedAt": "2026-12-07T09:40:33.702Z",
+        "status": "verified-current-code",
+        "engineVersion": "0.605.40",
+        "artifact": "tools/long-game-review-20261207.json",
+        "evidence": "standard568 both first seats and manual UI all30 seeds + aggregate coverage"
+      },
+      {
+        "progressKey": "boundedLongVerificationPending",
+        "original": {
+          "name": "extra-related-2297",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/standard190-effects.test.mjs",
+            "tests/standard606-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 75.078,
+          "log": "tmp/duema-target-10000/extra-related-2297.log",
+          "logSha256": "f9b836eba1cb33cc38b1426c4ab91a6c302d9e318644327bc7ec942e102b0f41",
+          "passed": 0,
+          "status": "中断・合否未確認",
+          "reason": "Additional standard190 run inadvertently included full three forty-card CPU match group; own process group9527 was intentionally terminated with SIGTERM at75.078s, no assertion failure. Short effect cases rerun separately excluding this long group and passed. Do not rerun unchanged long group."
+        },
+        "resolvedAt": "2026-12-07T09:40:33.702Z",
+        "status": "verified-current-code",
+        "engineVersion": "0.605.40",
+        "artifact": "tools/long-game-review-20261207.json",
+        "evidence": "standard190 original three40-card decks, or all registered Hyper source/tap variants"
+      },
+      {
+        "progressKey": "boundedLongVerificationPending",
+        "original": {
+          "phase": 2429,
+          "target": "tests/hyper-activation.test.mjs: all registered Hyper creatures activate through a legal action, including newly entered or tapped sources",
+          "status": "中断・合否未確認",
+          "run": {
+            "name": "related-2429",
+            "command": [
+              "node",
+              "--test",
+              "tests/standard799-effects.test.mjs",
+              "tests/hyper-activation.test.mjs"
+            ],
+            "code": -9,
+            "timedout": false,
+            "seconds": 91.707,
+            "log": "tmp/duema-target-10000/related-2429-previous-1796212175228894000.log",
+            "originalLog": "tmp/duema-target-10000/related-2429.log"
+          },
+          "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "termination": {
+            "signal": "SIGKILL",
+            "processGroup": 77366,
+            "seconds": 91.707,
+            "reason": "New broad all-HyperTap activation loop spent91.707s with no output and active worker CPU. Only current own process group terminated; no previous processes touched. No assertion observed."
+          },
+          "resume": "Do not rerun unchanged all-HyperTap group. Crim uses Z Rush, not HyperTap. Its actual source activation, optional battle, paid summon and hyper attack fully passed35 focused cases. Two native Yabadan/expiry cases and final-card Z Rush were partitioned and passed separately."
+        },
+        "resolvedAt": "2026-12-07T09:40:33.702Z",
+        "status": "verified-current-code",
+        "engineVersion": "0.605.40",
+        "artifact": "tools/long-game-review-20261207.json",
+        "evidence": "standard190 original three40-card decks, or all registered Hyper source/tap variants"
+      },
+      {
+        "progressKey": "latestAiDefenseChange.incompleteVerification",
+        "original": {
+          "kind": "existing-broad-regression",
+          "test": "strategic AI completes every supported configuration legally and conserves all cards",
+          "status": "中断・合否未確認",
+          "seconds": 438.871,
+          "reason": "Stopped only this task’s strategic-ai child after the combined run became long. Kept27 completed sibling tests. All13 intended short strategic cases passed separately with positive name selections. Whole-configuration matches are not counted as passed and were not rerun."
+        },
+        "resolvedAt": "2026-12-07T09:40:33.702Z",
+        "status": "verified-current-code",
+        "engineVersion": "0.605.40",
+        "artifact": "tools/long-game-review-20261207.json",
+        "evidence": "All49 original strategic configurations independently finish and conserve80 identities"
+      },
+      {
+        "progressKey": "latestAiDefenseChange.incompleteVerification",
+        "original": {
+          "id": "rush-0",
+          "targetId": "practice-rg",
+          "seed": 95100,
+          "first": 0,
+          "beforeReason": "90000ms-safety-limit",
+          "afterReason": "90000ms-safety-limit",
+          "status": "中断・合否未確認",
+          "retry": "Do not repeat the same long match unchanged; isolate its slow position before further verification."
+        },
+        "resolvedAt": "2026-12-07T09:40:33.702Z",
+        "status": "verified-current-code",
+        "engineVersion": "0.605.40",
+        "artifact": "tools/long-game-review-20261207.json",
+        "evidence": "All three previously timed-out matched conditions now finish with both frozen baseline and current CPU policies"
+      },
+      {
+        "progressKey": "latestAiDefenseChange.incompleteVerification",
+        "original": {
+          "id": "revolution-0",
+          "targetId": "starter25-07",
+          "seed": 95104,
+          "first": 0,
+          "beforeReason": "90000ms-safety-limit",
+          "afterReason": "90000ms-safety-limit",
+          "status": "中断・合否未確認",
+          "retry": "Do not repeat the same long match unchanged; isolate its slow position before further verification."
+        },
+        "resolvedAt": "2026-12-07T09:40:33.702Z",
+        "status": "verified-current-code",
+        "engineVersion": "0.605.40",
+        "artifact": "tools/long-game-review-20261207.json",
+        "evidence": "All three previously timed-out matched conditions now finish with both frozen baseline and current CPU policies"
+      },
+      {
+        "progressKey": "latestAiDefenseChange.incompleteVerification",
+        "original": {
+          "id": "revolution-1",
+          "targetId": "starter25-07",
+          "seed": 95104,
+          "first": 1,
+          "beforeReason": "90000ms-safety-limit",
+          "afterReason": "90000ms-safety-limit",
+          "status": "中断・合否未確認",
+          "retry": "Do not repeat the same long match unchanged; isolate its slow position before further verification."
+        },
+        "resolvedAt": "2026-12-07T09:40:33.702Z",
+        "status": "verified-current-code",
+        "engineVersion": "0.605.40",
+        "artifact": "tools/long-game-review-20261207.json",
+        "evidence": "All three previously timed-out matched conditions now finish with both frozen baseline and current CPU policies"
+      }
+    ],
+    "latestLongGameReview": {
+      "checkedAt": "2026-12-07T09:40:33.702Z",
+      "status": "verified-local",
+      "baseline": "22d097d8607b114b0e58188a6ed3cc9d52f524c6",
+      "artifact": "tools/long-game-review-20261207.json",
+      "supportedNames": 11811,
+      "caseCount": 194,
+      "resolvedPendingEntries": 9,
+      "wholeNpmTestRerun": false,
+      "otherPendingPreserved": true,
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "verifiedCodeCommit": null
     }
   },
   "registeredCardVerification": {

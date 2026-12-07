@@ -102,11 +102,12 @@ test('card names and log content are escaped, while current public power and gam
 });
 const gameScans=[];
 after(()=>{if(gameScans.length===30)assertGameScanCoverage(gameScans);});
+// Optional leave-replacement controls also have deterministic native coverage in manual-leave-replacement-review.test.mjs.
 function assertGameScanCoverage(scans){assert.ok(scans.reduce((n,x)=>n+x.scenes,0)>500);const types=new Set(scans.flatMap(x=>x.types));for(const type of ['charge','main','attack','effect','dddSummon','deploy','leaveReplace'])assert.ok(types.has(type),type);}
 for(let seed=1;seed<=30;seed++)test('manual UI complete game: seed '+seed,t=>{
  let scenes=0;const types=new Set(),s=e.createGame([target,seed%2?target:PRESETS[0]],{seed:seed*197,first:seed%2});
  while(s.winner===null&&s.actions<2500){const ui=newManualUI(),a=e.chooseAI(s);assert.ok(a,'deadlock seed '+seed);if(a.player===0){ui.hand=s.players[0].hand[0]?.uid||null;ui.attacker=e.getLegalActions(s).find(a=>a.kind==='attack')?.uid||null;const before=structuredClone(s),html=markup(s,ui);assert.deepEqual(s,before);for(const id of buttonIds(html))assert.ok(e.getLegalActions(s).some(a=>a.id===id&&a.player===0));types.add(s.decision?.type||s.phase);scenes++;}e.step(s,a);}
- assert.ok(scenes>0);const result={seed,scenes,types:[...types]};gameScans.push(result);t.diagnostic('manual-ui-coverage '+JSON.stringify(result));
+ assert.notEqual(s.winner,null,'Manual game must finish');assert.equal(e.physicalCards(s).length,80);assert.equal(new Set(e.physicalCards(s).map(x=>x.uid)).size,80);assert.ok(scenes>0);const result={seed,scenes,types:[...types],winner:s.winner,actions:s.actions,turn:s.turn,physicalCards:e.physicalCards(s).length};gameScans.push(result);t.diagnostic('manual-ui-coverage '+JSON.stringify(result));
 });
 
 test('NewWorld fields show stored cards and use state and Mugen choices show progress and board targets',()=>{const s=setup();give(s,0,'battle',['dmrp08-005','dm22ex2-070']);s.players[0].battle[0].under=[inst('dmex08-293')];s.players[0].battle[0].g4WorldUsed=true;let html=markup(s);assert.match(html,/下 1枚 · 使用済/);assert.match(html,/新世壊：/);give(s,0,'grave',Array(3).fill('dmex08-293'));give(s,0,'hand',['dmex16-061']);cast(s,'dmex08-293');assert.match(manualModel(s).help,/宣言/);act(s,'extended',a=>s.decision.choices[a.choice].value===true);act(s,'extended',a=>s.decision.choices[a.choice].value===null);assert.equal(manualModel(s).progress,'0 / 4つ');assert.ok(boardChoice(s,newManualUI(),0,'battle',s.players[0].battle[1].uid));assert.ok(boardChoice(s,newManualUI(),0,'grave',s.players[0].grave[0].uid));assert.equal(boardChoice(s,newManualUI(),1,'grave',s.players[0].grave[0].uid),null);});
