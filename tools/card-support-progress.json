@@ -959637,6 +959637,68 @@
       "approvedAt": "2026-12-06T22:40:39.233Z",
       "localCommitPendingStamp": false,
       "localCommit": "958fa7f365b2a3aac65b0e7e8fff821635c14290"
+    },
+    "latestAiDefenseChange": {
+      "checkedAt": "2026-12-07T01:36:50.417Z",
+      "status": "verified-local-not-published",
+      "artifact": "tools/ai-defense-verification.json",
+      "baseline": "ea670dd305183e5953061b825bd5fe93d82ec10a",
+      "aiVersion": "2.3.442",
+      "engineVersion": "0.605.39",
+      "supportedNames": 11811,
+      "testsPassed": 116,
+      "tacticalFailuresFixed": 8,
+      "matchedComparisonGames": 9,
+      "comparisonWins": {
+        "baseline": 9,
+        "current": 9
+      },
+      "incompleteVerification": [
+        {
+          "kind": "existing-broad-regression",
+          "test": "strategic AI completes every supported configuration legally and conserves all cards",
+          "status": "中断・合否未確認",
+          "seconds": 438.871,
+          "reason": "Stopped only this task’s strategic-ai child after the combined run became long. Kept27 completed sibling tests. All13 intended short strategic cases passed separately with positive name selections. Whole-configuration matches are not counted as passed and were not rerun."
+        },
+        {
+          "id": "rush-0",
+          "targetId": "practice-rg",
+          "seed": 95100,
+          "first": 0,
+          "beforeReason": "90000ms-safety-limit",
+          "afterReason": "90000ms-safety-limit",
+          "status": "中断・合否未確認",
+          "retry": "Do not repeat the same long match unchanged; isolate its slow position before further verification."
+        },
+        {
+          "id": "revolution-0",
+          "targetId": "starter25-07",
+          "seed": 95104,
+          "first": 0,
+          "beforeReason": "90000ms-safety-limit",
+          "afterReason": "90000ms-safety-limit",
+          "status": "中断・合否未確認",
+          "retry": "Do not repeat the same long match unchanged; isolate its slow position before further verification."
+        },
+        {
+          "id": "revolution-1",
+          "targetId": "starter25-07",
+          "seed": 95104,
+          "first": 1,
+          "beforeReason": "90000ms-safety-limit",
+          "afterReason": "90000ms-safety-limit",
+          "status": "中断・合否未確認",
+          "retry": "Do not repeat the same long match unchanged; isolate its slow position before further verification."
+        }
+      ],
+      "oldPendingPreserved": true,
+      "publication": {
+        "pushed": false,
+        "pagesPublished": false,
+        "netlifyUpdated": false
+      },
+      "localCommitPendingStamp": true
     }
   },
   "registeredCardVerification": {

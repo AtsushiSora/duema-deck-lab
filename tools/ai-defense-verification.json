@@ -1,0 +1,1762 @@
+{
+  "checkedAt": "2026-12-07T01:36:50.417Z",
+  "status": "verified-local-not-published",
+  "baseline": "ea670dd305183e5953061b825bd5fe93d82ec10a",
+  "aiVersion": "2.3.442",
+  "engineVersion": "0.605.39",
+  "strongestBuildVersion": 4,
+  "supportedNames": 11811,
+  "addedNames": 0,
+  "scope": "Strengthen strongest CPU combat decisions in the shared CPU policy. Other CPU modes receive the same combat improvement. Deck construction and game rules unchanged.",
+  "changes": [
+    "Match each remaining visible attacker to blockers actually allowed by native power/color/race restrictions. Prefer an available defense that avoids a visible forced loss over one that spends its essential guard early.",
+    "Reserve a vital blocker during creature battles as well as player attacks. A winning trade remains available when it also removes the visible counterattack. Immediate winning attacks retain priority.",
+    "Use only public combat state, opaque library identities with public counts and existing public effect counters. Keep live state, game RNG, hidden shields, opponent hand identities and unknown deck order untouched."
+  ],
+  "bounds": {
+    "attackers": 12,
+    "guards": 5,
+    "shields": 10,
+    "nodes": 1800,
+    "unknown": "Fall back to the established policy when the bounded finish estimate is inconclusive; no wall-clock cutoff inside game decisions."
+  },
+  "validation": {
+    "distinctPassingTests": 116,
+    "passingTestNames": [
+      "CPU blocks a shield-clearing hit when its remaining blockers cannot cover the visible direct attacks",
+      "CPU can execute real Fly change from a Zenith and preserves hidden-mana identities 0",
+      "CPU can execute real Fly change from a Zenith and preserves hidden-mana identities 1",
+      "CPU can remove a tapped enemy instead of making a futile direct attack",
+      "CPU does not reserve defense against follow-ups already prevented from attacking seat0",
+      "CPU does not reserve defense against follow-ups already prevented from attacking seat1",
+      "CPU does not sacrifice its sole blocker to a large hit with no follow-up attackers",
+      "CPU does not stack G Strike on an already stopped creature or consume private information",
+      "CPU does not tap its essential blocker to trade with a harmless tapped blocker seat0",
+      "CPU does not tap its essential blocker to trade with a harmless tapped blocker seat1",
+      "CPU ends the turn instead of repeating direct attacks through temporary loss immunity",
+      "CPU saves the only blocker allowed against Shell Tower at 0 shields seat0",
+      "CPU saves the only blocker allowed against Shell Tower at 0 shields seat1",
+      "CPU saves the only blocker allowed against Shell Tower at 1 shields seat0",
+      "CPU saves the only blocker allowed against Shell Tower at 1 shields seat1",
+      "CPU saves the only blocker allowed against Shell Tower at 2 shields seat0",
+      "CPU saves the only blocker allowed against Shell Tower at 2 shields seat1",
+      "CPU still attacks a tapped threat when the winning battle removes the counterattack seat0",
+      "CPU still attacks a tapped threat when the winning battle removes the counterattack seat1",
+      "CPU still clears shields while the opponent has temporary loss immunity",
+      "CPU uses a spare blocker but retains one against the visible direct counterattack seat0",
+      "CPU uses a spare blocker but retains one against the visible direct counterattack seat1",
+      "Fire can still choose two deployments when two small creatures are available",
+      "Fire combines speed and first-attack untap on a new creature rather than granting speed twice",
+      "Fire deploys its sole small creature once then grants it speed instead of choosing an empty second deployment",
+      "Fire speed target is the new smaller creature rather than an older ready large one",
+      "Fly is not inserted into an unrelated FireNature seed even against a spell deck",
+      "Fly support needs reachable Zeniths and enough real face-down mana producers",
+      "G Strike still chooses a ready large threat when it can attack",
+      "Garawald is summoned into an empty friendly board while declining an unwinnable entry battle",
+      "Mach Fighter planning is invariant to hidden identities, library order and live RNG",
+      "Mach Fighter tempo does not invent safe removal against flare",
+      "Mach Fighter tempo does not invent safe removal against larger",
+      "Mach Fighter tempo does not invent safe removal against locked",
+      "Mach Fighter tempo does not invent safe removal against slayer",
+      "Rose protection against deck loss is not mistaken for protection against a direct attack",
+      "Viride extreme protection postpones direct attacks until that public protection clears",
+      "a G Strike lock on the follow-ups removes the emergency-block requirement",
+      "a complete match through the production worker preserves seeded outcomes and all eighty identities",
+      "a lone Fire creature cannot support adding Star evolutions to a predominantly Nature deck",
+      "a v3 cache is retained but rejected for lazy rebuilding with the new support policy",
+      "a visible immediate win overrides saving the last blocker seat0",
+      "a visible immediate win overrides saving the last blocker seat1",
+      "a winning small target is preferred over the more expensive unbeatable target",
+      "all shared optional battle decisions decline a fight that only loses their own creature",
+      "asynchronous thinking keeps pause available, announces first and waits before executing one validated move",
+      "cancelled or replaced workers cannot deliver an old action or disable the new worker",
+      "changed positions, human choices, dialogs and background state cannot consume a pending choice",
+      "changed saves archive only prior content and do not mutate any original data",
+      "defensive allocation never reads private identities or consumes live RNG",
+      "drafting retains early reducers instead of keeping only their expensive payloads",
+      "endgame decisions do not inspect private identities, deck order, seed or live RNG",
+      "evolution support matches real Fire and Rexstars, excludes spells, self and unknown complex requirements",
+      "finish search supports twelve attackers but remains conservative beyond its fixed node and size caps",
+      "full supported catalogue build adopts Fly with retained sources, remains legal and never mutates source or target decks",
+      "invalid destination and non-forty decks cannot enter a collection through selection",
+      "keeping the blocker actually survives the following native direct attack",
+      "known deck information belongs only to its owner and is returned as a copy",
+      "malformed stored history entries do not prevent a normal save",
+      "mandatory battle choices remain legal when every target is stronger",
+      "new Star evolution can enter a compatible JO deck and retained Fire or Rex bases keep it usable",
+      "new build opening preserves80 cards, human private zones and JSON continuations 0",
+      "new build opening preserves80 cards, human private zones and JSON continuations 1",
+      "new compiled roles recognize draw attack choices, sweep and shield burn, crystal mana and spell lock",
+      "new decks and equivalent row reordering or timestamps do not create redundant revisions",
+      "nine-body finish is taken instead of trading away the only spare hit seat0",
+      "nine-body finish is taken instead of trading away the only spare hit seat1",
+      "old generated builds are regenerated while existing deck and save objects stay intact",
+      "opening support counts copies and ignores a cheap body with no reduction ability",
+      "opening support recognizes the eight real reducers and their expensive payloads",
+      "opponent and own collections can each keep the same forty cards without overwriting each other",
+      "opponent histories stay separate even with matching IDs and deletion affects only its own revisions",
+      "ordinary CPU G Strike stops the ready threat instead of the larger tapped attacker",
+      "ordinary CPU keeps its sole essential blocker at 0 shields seat0",
+      "ordinary CPU keeps its sole essential blocker at 0 shields seat1",
+      "ordinary CPU keeps its sole essential blocker at 1 shields seat0",
+      "ordinary CPU keeps its sole essential blocker at 1 shields seat1",
+      "ordinary CPU keeps its sole essential blocker at 2 shields seat0",
+      "ordinary CPU keeps its sole essential blocker at 2 shields seat1",
+      "own deck copied for an opponent has independent identity and editable card rows",
+      "pause, next, reset and disposal reject late choices without executing another move",
+      "per-deck and global limits bound storage without nesting old snapshots",
+      "power modifiers and active attacking power are used in battle decisions",
+      "production strongest worker builds the new compatible candidate and returns progress without changing input",
+      "production worker applies the defensive choice for both seats without changing the live match",
+      "production worker chooses the identical action while the main event loop remains responsive",
+      "public loss prevention remains visible to defensive planning seat0",
+      "public loss prevention remains visible to defensive planning seat1",
+      "real Star entry AI chooses sweeping small enemies or burning an unguarded shield",
+      "recorded invasion matchup values the available Mach Fighter battle over a draw spell",
+      "reducers without a dense matching payload do not impose a deck constraint",
+      "restoring keeps deck identity, creation and favorite but clears newer content metadata and archives the displaced version",
+      "retained Chara makes the real Val summon payable on three mana seat0",
+      "retained Chara makes the real Val summon payable on three mana seat1",
+      "selecting an existing opponent composition reuses its name and identity even after renaming",
+      "self destruction and opposing draws are not mistaken for positive generic roles",
+      "slayer can justify trading a smaller body for a more valuable enemy",
+      "snapshots cannot recursively retain histories and differences count cards instead of array order",
+      "strategic attacks prioritize a visible lethal route over a favorable trade",
+      "strategic looting builds a spell graveyard while preserving its sole Gospel",
+      "strategic mana accounts for multicolor cards entering tapped",
+      "strategic mana can skip rather than charge its sole affordable attacker",
+      "strategic mana keeps the creature that this charge makes summonable",
+      "strategic own-list sampling enables draw spells without reading actual library",
+      "strategic planner never mutates game state or consumes a configured live RNG",
+      "strategic planning uses a deterministic size bound for large payment positions",
+      "strategic policy casts newly supported removal instead of passing",
+      "strategic policy is invariant to private identities, hidden order, seed and opponent list",
+      "strategic seal removal keeps a valid unknown card in hypothetical graveyards",
+      "strategic search and shuffle lookahead cannot consume nested live random sources",
+      "the Gift discount stays in hypothetical public positions and does not force planner fallbacks",
+      "the corrected recorded line completes natively with legal actions and all eighty identities",
+      "the direct attack is taken once temporary loss immunity expires",
+      "unavailable or failed workers use the established policy and do not repeatedly restart",
+      "worker failure pauses the clock for retry instead of stalling silently or executing a fallback move",
+      "worker results return a choice without executing or mutating the live match; initialization is reused"
+    ],
+    "passedRuns": [
+      {
+        "name": "ai-defense-focused",
+        "command": [
+          "node",
+          "--test",
+          "tests/ai-defense-allocation.test.mjs",
+          "tests/ai-endgame.test.mjs",
+          "tests/ai-tactics.test.mjs",
+          "tests/ai-battle-choices.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 15.907,
+        "log": "tmp/duema-target-10000/ai-defense-focused.log",
+        "logSha256": "f8589d6eae9fb7af2c18315111a7186a7b5023b1716e2a7c11e64df082886183"
+      },
+      {
+        "name": "ai-defense-final-focused",
+        "command": [
+          "node",
+          "--test",
+          "tests/ai-defense-allocation.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 5.93,
+        "log": "tmp/duema-target-10000/ai-defense-final-focused.log",
+        "logSha256": "7a5402fd199e6db5feff85d3905441f25c9f9ca03761f1933b00316586523ea3"
+      },
+      {
+        "name": "ai-defense-public-limits",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=public loss prevention",
+          "tests/ai-defense-allocation.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 2.225,
+        "log": "tmp/duema-target-10000/ai-defense-public-limits.log",
+        "logSha256": "ca38dedd58bdbcbffe80587326c4b21297359e9b44ec5f7f4b2c4e6e34b065ce"
+      },
+      {
+        "name": "ai-defense-worker",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=^production worker applies",
+          "tests/ai-defense-allocation.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.183,
+        "log": "tmp/duema-target-10000/ai-defense-worker.log",
+        "logSha256": "949f44cc47198f3a6e789608a0bdbb0468039eca41bac4e98a52c6d2f9e2a56d"
+      },
+      {
+        "name": "ai-defense-strongest",
+        "command": [
+          "node",
+          "--test",
+          "tests/strongest-cpu-modern.test.mjs",
+          "tests/strongest-cpu-opening.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 12.187,
+        "log": "tmp/duema-target-10000/ai-defense-strongest.log",
+        "logSha256": "ad49498605f4da80636ae43bd840ed423d8bf19cf1180d8b563b1b8ea8782137"
+      },
+      {
+        "name": "ai-defense-strategic-main",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=^strategic mana|^strategic policy casts|^strategic own|^strategic looting|^strategic planning|^known deck",
+          "tests/strategic-ai.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.368,
+        "log": "tmp/duema-target-10000/ai-defense-strategic-main.log",
+        "logSha256": "c2287ea2b75c0834f4e8d54ea51c4cf757ebbb40629b92e17e3910a0ee700b76"
+      },
+      {
+        "name": "ai-defense-strategic-search",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=^strategic attacks|^strategic planner|^strategic search",
+          "tests/strategic-ai.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.129,
+        "log": "tmp/duema-target-10000/ai-defense-strategic-search.log",
+        "logSha256": "5e199ffad59f48524e9e73b37e4337c939d7c3cea885529a6c2fdb6752f940af"
+      },
+      {
+        "name": "ai-defense-strategic-privacy",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=^strategic policy is invariant",
+          "tests/strategic-ai.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 2.297,
+        "log": "tmp/duema-target-10000/ai-defense-strategic-privacy.log",
+        "logSha256": "e945f6077fed4aa19c6dc33addb8ff8751c65716c28d9eb8809c590692ade8f8"
+      },
+      {
+        "name": "ai-defense-strategic-seals",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=^strategic seal removal",
+          "tests/strategic-ai.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.282,
+        "log": "tmp/duema-target-10000/ai-defense-strategic-seals.log",
+        "logSha256": "175919eef528827928dcbd8fddb6d00d9ae6913a3454f3c5f91b7c275a7cfc21"
+      },
+      {
+        "name": "ai-defense-check",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 46.073,
+        "log": "tmp/duema-target-10000/ai-defense-check.log",
+        "logSha256": "b9e1db31d9edd76edd3ef403ba772648668845c514b12ddc6675827b34c7f776"
+      },
+      {
+        "name": "ai-defense-invariants",
+        "command": [
+          "node",
+          "--input-type=module",
+          "-"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.725,
+        "log": "tmp/duema-target-10000/ai-defense-invariants.log",
+        "logSha256": "1ff6c60cf6f5c5d84a8344d589f1ad53b44e90d6025889355b5fa7c703fad9ce"
+      }
+    ],
+    "retainedRelatedCases": {
+      "run": {
+        "name": "ai-defense-related",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=^(?!strategic AI completes every supported configuration)",
+          "tests/strategic-ai.test.mjs",
+          "tests/ai-matchup.test.mjs",
+          "tests/ai-decision.test.mjs",
+          "tests/deck-copy.test.mjs",
+          "tests/deck-history.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 438.871,
+        "log": "tmp/duema-target-10000/ai-defense-related.log",
+        "logSha256": "1ec6501c8ab1fea4fb259d0aa1f75aed868f2cf54bf31d396e44a0ca77be9868"
+      },
+      "passed": 27,
+      "wholeRunPassed": false,
+      "shortStrategicCasesResolvedBy": [
+        "ai-defense-strategic-main",
+        "ai-defense-strategic-search",
+        "ai-defense-strategic-privacy",
+        "ai-defense-strategic-seals"
+      ]
+    },
+    "tacticalBeforeAfter": {
+      "baselineRun": {
+        "name": "ai-defense-baseline-final",
+        "command": [
+          "node",
+          "--test",
+          "tests/ai-defense-allocation.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 1.162,
+        "log": "tmp/duema-target-10000/ai-defense-baseline-final.log",
+        "logSha256": "8c095ada135f6cc6551d30a0dba448926e014bab0026ce1dc35a0fd8f5c23d05"
+      },
+      "baselineFailingCases": 8,
+      "baselinePassingCases": 1,
+      "newFocusedFile": "tests/ai-defense-allocation.test.mjs",
+      "newFocusedCases": 16,
+      "proof": "Six native mixed-power blocker allocations and two dangerous blocker trades failed on the frozen old policy; corrected policy passes, including JSON resume and native follow-up attacks. Additional controls cover safe trades, attack locks, public no-lose effects, privacy/RNG and both seats through the production worker.",
+      "baselineEnvironment": {
+        "DEFENSE_REVIEW_BASELINE": "file:///Users/soratokushi/Documents/duema-deck-lab-github/tmp/ai-defense-baseline/engine.js"
+      },
+      "frozenPolicyPreparation": "Extract dist/engine.js and dist/strategic-ai.js with git show ea670dd3:<path>. Rewrite the engine strategic-ai import to the extracted local module, and all other relative JS imports to the checked-out dist directory. Call setCards with the unchanged11811-card data. The new test file accepts DEFENSE_REVIEW_BASELINE as an optional policy module URL."
+    },
+    "resolvedAttempts": [
+      {
+        "run": {
+          "name": "ai-defense-before",
+          "command": [
+            "node",
+            "--test",
+            "tests/ai-defense-allocation.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.175,
+          "log": "tmp/duema-target-10000/ai-defense-before.log",
+          "logSha256": "d3fe65f023cbedf2ffab5e4c46ef842ade9389d09b7c02a8fe6ae987fcdb5876"
+        },
+        "reason": "Initial 2000-power attacker already handled six block allocations; strengthened reproduction with a native 3000-power attacker, retaining both original trade failures."
+      },
+      {
+        "run": {
+          "name": "ai-defense-after",
+          "command": [
+            "node",
+            "--test",
+            "tests/ai-defense-allocation.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.092,
+          "log": "tmp/duema-target-10000/ai-defense-after.log",
+          "logSha256": "25965505d0d591ba3f7f4f88e69b99a2fc0cdd0220688aa2be41fc300d9c7b38"
+        },
+        "reason": "New sanitized combat view initially omitted opaque library arrays required by native no-lose checks. Added count-preserving unknown library instances and public counters; final focused/regression checks passed."
+      }
+    ],
+    "fullNpmTest": "中断・合否未確認／今回未実行",
+    "olderPendingPreserved": true
+  },
+  "comparison": {
+    "method": "Paired real opposing archetypes with recorded CPU lists. Opponent always uses the frozen baseline AI. Build and CPU turn policy are selected independently; compare targetCaseHash for builder comparisons and caseHash when decks must also match. Physical80-card identities checked after every action. Each isolated case has a bounded process safety limit; game rules and AI decisions never use that wall clock.",
+    "caseHash": "5401b755bde4c79545fb247c3d565901815c2784596a479387412449cff1ce0b",
+    "caseDecks": [
+      {
+        "id": "rush-0",
+        "category": "rush",
+        "first": 0,
+        "seed": 95100,
+        "targetId": "practice-rg",
+        "cpuCards": [
+          {
+            "id": "dm22ex1-098",
+            "count": 2
+          },
+          {
+            "id": "dm23bd6-001",
+            "count": 2
+          },
+          {
+            "id": "dm23rp1-070",
+            "count": 2
+          },
+          {
+            "id": "dm23rp3-013",
+            "count": 4
+          },
+          {
+            "id": "dm24bd5-010",
+            "count": 4
+          },
+          {
+            "id": "dm24ex2-096",
+            "count": 4
+          },
+          {
+            "id": "dm24rp3-018",
+            "count": 2
+          },
+          {
+            "id": "dm24rp4-S11",
+            "count": 2
+          },
+          {
+            "id": "dm25rp3-037",
+            "count": 4
+          },
+          {
+            "id": "dm26ex1-N020",
+            "count": 2
+          },
+          {
+            "id": "dmex06-024",
+            "count": 3
+          },
+          {
+            "id": "dmex17-020",
+            "count": 1
+          },
+          {
+            "id": "dmrp06-028",
+            "count": 4
+          },
+          {
+            "id": "dmrp06-s09",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "rush-1",
+        "category": "rush",
+        "first": 1,
+        "seed": 95100,
+        "targetId": "practice-rg",
+        "cpuCards": [
+          {
+            "id": "dm22ex1-098",
+            "count": 2
+          },
+          {
+            "id": "dm23bd6-001",
+            "count": 2
+          },
+          {
+            "id": "dm23rp1-070",
+            "count": 2
+          },
+          {
+            "id": "dm23rp3-013",
+            "count": 4
+          },
+          {
+            "id": "dm24bd5-010",
+            "count": 4
+          },
+          {
+            "id": "dm24ex2-096",
+            "count": 4
+          },
+          {
+            "id": "dm24rp3-018",
+            "count": 2
+          },
+          {
+            "id": "dm24rp4-S11",
+            "count": 2
+          },
+          {
+            "id": "dm25rp3-037",
+            "count": 4
+          },
+          {
+            "id": "dm26ex1-N020",
+            "count": 2
+          },
+          {
+            "id": "dmex06-024",
+            "count": 3
+          },
+          {
+            "id": "dmex17-020",
+            "count": 1
+          },
+          {
+            "id": "dmrp06-028",
+            "count": 4
+          },
+          {
+            "id": "dmrp06-s09",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "blocker-control-0",
+        "category": "blocker-control",
+        "first": 0,
+        "seed": 95101,
+        "targetId": "practice-wu",
+        "cpuCards": [
+          {
+            "id": "dm22ex1-086",
+            "count": 1
+          },
+          {
+            "id": "dm23ex1-003",
+            "count": 3
+          },
+          {
+            "id": "dm23rp1-013",
+            "count": 1
+          },
+          {
+            "id": "dm23rp2-015",
+            "count": 4
+          },
+          {
+            "id": "dm23rp4-017",
+            "count": 4
+          },
+          {
+            "id": "dm23rp4-S02",
+            "count": 1
+          },
+          {
+            "id": "dm24bd4-007",
+            "count": 4
+          },
+          {
+            "id": "dm24ex1-028",
+            "count": 4
+          },
+          {
+            "id": "dm24rp3-018",
+            "count": 4
+          },
+          {
+            "id": "dm25rp1-006",
+            "count": 1
+          },
+          {
+            "id": "dm25rp3-036",
+            "count": 4
+          },
+          {
+            "id": "dmrp01-041",
+            "count": 4
+          },
+          {
+            "id": "dmrp06-020",
+            "count": 4
+          },
+          {
+            "id": "dmrp15-km1",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "blocker-control-1",
+        "category": "blocker-control",
+        "first": 1,
+        "seed": 95101,
+        "targetId": "practice-wu",
+        "cpuCards": [
+          {
+            "id": "dm22ex1-086",
+            "count": 1
+          },
+          {
+            "id": "dm23ex1-003",
+            "count": 3
+          },
+          {
+            "id": "dm23rp1-013",
+            "count": 1
+          },
+          {
+            "id": "dm23rp2-015",
+            "count": 4
+          },
+          {
+            "id": "dm23rp4-017",
+            "count": 4
+          },
+          {
+            "id": "dm23rp4-S02",
+            "count": 1
+          },
+          {
+            "id": "dm24bd4-007",
+            "count": 4
+          },
+          {
+            "id": "dm24ex1-028",
+            "count": 4
+          },
+          {
+            "id": "dm24rp3-018",
+            "count": 4
+          },
+          {
+            "id": "dm25rp1-006",
+            "count": 1
+          },
+          {
+            "id": "dm25rp3-036",
+            "count": 4
+          },
+          {
+            "id": "dmrp01-041",
+            "count": 4
+          },
+          {
+            "id": "dmrp06-020",
+            "count": 4
+          },
+          {
+            "id": "dmrp15-km1",
+            "count": 1
+          }
+        ]
+      },
+      {
+        "id": "graveyard-0",
+        "category": "graveyard",
+        "first": 0,
+        "seed": 95102,
+        "targetId": "env-scs9-niigata-rose",
+        "cpuCards": [
+          {
+            "id": "dm14-025",
+            "count": 4
+          },
+          {
+            "id": "dm22ex1-011",
+            "count": 4
+          },
+          {
+            "id": "dm22ex2-S07",
+            "count": 2
+          },
+          {
+            "id": "dm23rp4-017",
+            "count": 1
+          },
+          {
+            "id": "dm24ex2-036",
+            "count": 4
+          },
+          {
+            "id": "dm24rp3-019",
+            "count": 1
+          },
+          {
+            "id": "dm30-013",
+            "count": 4
+          },
+          {
+            "id": "dmex02-009",
+            "count": 4
+          },
+          {
+            "id": "dmex17-102",
+            "count": 4
+          },
+          {
+            "id": "dmex18-s13",
+            "count": 4
+          },
+          {
+            "id": "dmr17-l02",
+            "count": 2
+          },
+          {
+            "id": "dmrp01-041",
+            "count": 4
+          },
+          {
+            "id": "dmrp05-049",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "graveyard-1",
+        "category": "graveyard",
+        "first": 1,
+        "seed": 95102,
+        "targetId": "env-scs9-niigata-rose",
+        "cpuCards": [
+          {
+            "id": "dm14-025",
+            "count": 4
+          },
+          {
+            "id": "dm22ex1-011",
+            "count": 4
+          },
+          {
+            "id": "dm22ex2-S07",
+            "count": 2
+          },
+          {
+            "id": "dm23rp4-017",
+            "count": 1
+          },
+          {
+            "id": "dm24ex2-036",
+            "count": 4
+          },
+          {
+            "id": "dm24rp3-019",
+            "count": 1
+          },
+          {
+            "id": "dm30-013",
+            "count": 4
+          },
+          {
+            "id": "dmex02-009",
+            "count": 4
+          },
+          {
+            "id": "dmex17-102",
+            "count": 4
+          },
+          {
+            "id": "dmex18-s13",
+            "count": 4
+          },
+          {
+            "id": "dmr17-l02",
+            "count": 2
+          },
+          {
+            "id": "dmrp01-041",
+            "count": 4
+          },
+          {
+            "id": "dmrp05-049",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "spell-engine-0",
+        "category": "spell-engine",
+        "first": 0,
+        "seed": 95103,
+        "targetId": "env-gospel-practice",
+        "cpuCards": [
+          {
+            "id": "dm22ex1-011",
+            "count": 4
+          },
+          {
+            "id": "dm22ex2-S07",
+            "count": 2
+          },
+          {
+            "id": "dm23rp4-017",
+            "count": 1
+          },
+          {
+            "id": "dm24ex2-036",
+            "count": 4
+          },
+          {
+            "id": "dm24rp3-019",
+            "count": 1
+          },
+          {
+            "id": "dm25rp2-017",
+            "count": 4
+          },
+          {
+            "id": "dmex14-050",
+            "count": 4
+          },
+          {
+            "id": "dmex17-102",
+            "count": 4
+          },
+          {
+            "id": "dmex18-s13",
+            "count": 4
+          },
+          {
+            "id": "dmr17-l02",
+            "count": 2
+          },
+          {
+            "id": "dmrp01-041",
+            "count": 4
+          },
+          {
+            "id": "dmrp05-049",
+            "count": 2
+          },
+          {
+            "id": "dmrp07-s05",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "spell-engine-1",
+        "category": "spell-engine",
+        "first": 1,
+        "seed": 95103,
+        "targetId": "env-gospel-practice",
+        "cpuCards": [
+          {
+            "id": "dm22ex1-011",
+            "count": 4
+          },
+          {
+            "id": "dm22ex2-S07",
+            "count": 2
+          },
+          {
+            "id": "dm23rp4-017",
+            "count": 1
+          },
+          {
+            "id": "dm24ex2-036",
+            "count": 4
+          },
+          {
+            "id": "dm24rp3-019",
+            "count": 1
+          },
+          {
+            "id": "dm25rp2-017",
+            "count": 4
+          },
+          {
+            "id": "dmex14-050",
+            "count": 4
+          },
+          {
+            "id": "dmex17-102",
+            "count": 4
+          },
+          {
+            "id": "dmex18-s13",
+            "count": 4
+          },
+          {
+            "id": "dmr17-l02",
+            "count": 2
+          },
+          {
+            "id": "dmrp01-041",
+            "count": 4
+          },
+          {
+            "id": "dmrp05-049",
+            "count": 2
+          },
+          {
+            "id": "dmrp07-s05",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "revolution-0",
+        "category": "revolution",
+        "first": 0,
+        "seed": 95104,
+        "targetId": "starter25-07",
+        "cpuCards": [
+          {
+            "id": "dm23ex2-037",
+            "count": 4
+          },
+          {
+            "id": "dm23rp1-S1",
+            "count": 4
+          },
+          {
+            "id": "dm23rp3-005",
+            "count": 4
+          },
+          {
+            "id": "dm23rp3-S07",
+            "count": 4
+          },
+          {
+            "id": "dm23rp4-010",
+            "count": 4
+          },
+          {
+            "id": "dm23rp4-S05",
+            "count": 4
+          },
+          {
+            "id": "dm23sd1-011",
+            "count": 2
+          },
+          {
+            "id": "dm23sd1-014",
+            "count": 4
+          },
+          {
+            "id": "dm24rp3-068",
+            "count": 4
+          },
+          {
+            "id": "dm24rp4-040",
+            "count": 2
+          },
+          {
+            "id": "dm26ex4-071",
+            "count": 2
+          },
+          {
+            "id": "dmbd15-006",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "revolution-1",
+        "category": "revolution",
+        "first": 1,
+        "seed": 95104,
+        "targetId": "starter25-07",
+        "cpuCards": [
+          {
+            "id": "dm23ex2-037",
+            "count": 4
+          },
+          {
+            "id": "dm23rp1-S1",
+            "count": 4
+          },
+          {
+            "id": "dm23rp3-005",
+            "count": 4
+          },
+          {
+            "id": "dm23rp3-S07",
+            "count": 4
+          },
+          {
+            "id": "dm23rp4-010",
+            "count": 4
+          },
+          {
+            "id": "dm23rp4-S05",
+            "count": 4
+          },
+          {
+            "id": "dm23sd1-011",
+            "count": 2
+          },
+          {
+            "id": "dm23sd1-014",
+            "count": 4
+          },
+          {
+            "id": "dm24rp3-068",
+            "count": 4
+          },
+          {
+            "id": "dm24rp4-040",
+            "count": 2
+          },
+          {
+            "id": "dm26ex4-071",
+            "count": 2
+          },
+          {
+            "id": "dmbd15-006",
+            "count": 2
+          }
+        ]
+      },
+      {
+        "id": "evolution-0",
+        "category": "evolution",
+        "first": 0,
+        "seed": 95105,
+        "targetId": "starter25-23",
+        "cpuCards": [
+          {
+            "id": "dm23rp3-013",
+            "count": 4
+          },
+          {
+            "id": "dm23rp3-047",
+            "count": 4
+          },
+          {
+            "id": "dm24bd5-010",
+            "count": 4
+          },
+          {
+            "id": "dm24ex2-096",
+            "count": 4
+          },
+          {
+            "id": "dm24rp3-061",
+            "count": 4
+          },
+          {
+            "id": "dm24rp4-S11",
+            "count": 4
+          },
+          {
+            "id": "dm25rp1-019",
+            "count": 4
+          },
+          {
+            "id": "dmex06-024",
+            "count": 3
+          },
+          {
+            "id": "dmex16-081",
+            "count": 4
+          },
+          {
+            "id": "dmex17-020",
+            "count": 1
+          },
+          {
+            "id": "dmrp06-s09",
+            "count": 4
+          }
+        ]
+      },
+      {
+        "id": "evolution-1",
+        "category": "evolution",
+        "first": 1,
+        "seed": 95105,
+        "targetId": "starter25-23",
+        "cpuCards": [
+          {
+            "id": "dm23rp3-013",
+            "count": 4
+          },
+          {
+            "id": "dm23rp3-047",
+            "count": 4
+          },
+          {
+            "id": "dm24bd5-010",
+            "count": 4
+          },
+          {
+            "id": "dm24ex2-096",
+            "count": 4
+          },
+          {
+            "id": "dm24rp3-061",
+            "count": 4
+          },
+          {
+            "id": "dm24rp4-S11",
+            "count": 4
+          },
+          {
+            "id": "dm25rp1-019",
+            "count": 4
+          },
+          {
+            "id": "dmex06-024",
+            "count": 3
+          },
+          {
+            "id": "dmex16-081",
+            "count": 4
+          },
+          {
+            "id": "dmex17-020",
+            "count": 1
+          },
+          {
+            "id": "dmrp06-s09",
+            "count": 4
+          }
+        ]
+      }
+    ],
+    "baselineSummary": {
+      "games": 12,
+      "completed": 9,
+      "cpuWins": 9,
+      "unresolved": 3
+    },
+    "currentSummary": {
+      "games": 12,
+      "completed": 9,
+      "cpuWins": 9,
+      "unresolved": 3
+    },
+    "matchedCompletedGames": [
+      {
+        "id": "rush-1",
+        "beforeWon": true,
+        "afterWon": true,
+        "physicalCardsBefore": 80,
+        "physicalCardsAfter": 80
+      },
+      {
+        "id": "blocker-control-0",
+        "beforeWon": true,
+        "afterWon": true,
+        "physicalCardsBefore": 80,
+        "physicalCardsAfter": 80
+      },
+      {
+        "id": "blocker-control-1",
+        "beforeWon": true,
+        "afterWon": true,
+        "physicalCardsBefore": 80,
+        "physicalCardsAfter": 80
+      },
+      {
+        "id": "graveyard-0",
+        "beforeWon": true,
+        "afterWon": true,
+        "physicalCardsBefore": 80,
+        "physicalCardsAfter": 80
+      },
+      {
+        "id": "spell-engine-0",
+        "beforeWon": true,
+        "afterWon": true,
+        "physicalCardsBefore": 80,
+        "physicalCardsAfter": 80
+      },
+      {
+        "id": "graveyard-1",
+        "beforeWon": true,
+        "afterWon": true,
+        "physicalCardsBefore": 80,
+        "physicalCardsAfter": 80
+      },
+      {
+        "id": "spell-engine-1",
+        "beforeWon": true,
+        "afterWon": true,
+        "physicalCardsBefore": 80,
+        "physicalCardsAfter": 80
+      },
+      {
+        "id": "evolution-0",
+        "beforeWon": true,
+        "afterWon": true,
+        "physicalCardsBefore": 80,
+        "physicalCardsAfter": 80
+      },
+      {
+        "id": "evolution-1",
+        "beforeWon": true,
+        "afterWon": true,
+        "physicalCardsBefore": 80,
+        "physicalCardsAfter": 80
+      }
+    ],
+    "observedWinRegressions": 0,
+    "overallWinRateImprovementProven": false,
+    "interpretation": "All nine jointly completed conditions remain wins for both versions. Three conditions timed out for both policies and are excluded from comparisons. This is not evidence of a general win-rate increase; eight concrete tactical failures are corrected.",
+    "runs": [
+      {
+        "name": "ai-defense-paired-before",
+        "command": [
+          "node",
+          "tools/benchmark-ai-endgame.mjs",
+          "--baseline=ea670dd3",
+          "--policy=baseline",
+          "--case-timeout-ms=90000",
+          "--output=tmp/duema-target-10000/ai-defense-paired-before.json"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 400.972,
+        "log": "tmp/duema-target-10000/ai-defense-paired-before.log",
+        "logSha256": "4963c740d0db2d75fc92b455308059ec0bd1961bfef57828d4092bbf87dcd9cb"
+      },
+      {
+        "name": "ai-defense-paired-after",
+        "command": [
+          "node",
+          "tools/benchmark-ai-endgame.mjs",
+          "--baseline=ea670dd3",
+          "--policy=current",
+          "--case-timeout-ms=90000",
+          "--output=tmp/duema-target-10000/ai-defense-paired-after.json"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 388.28,
+        "log": "tmp/duema-target-10000/ai-defense-paired-after.log",
+        "logSha256": "34ce993293479e31b99c503e97e2212bb8c91f8c59d904f3de25e83c82233be8"
+      }
+    ],
+    "baselineResults": [
+      {
+        "id": "rush-1",
+        "category": "rush",
+        "targetId": "practice-rg",
+        "target": "火自然ビート",
+        "policy": "baseline",
+        "seed": 95100,
+        "first": 1,
+        "winner": 1,
+        "cpuWon": true,
+        "turns": 11,
+        "actions": 81,
+        "unresolved": false,
+        "reason": null,
+        "decisions": 48,
+        "latencyMs": {
+          "median": 30.370042000002286,
+          "p95": 2178.450500000001,
+          "max": 10715.565209
+        },
+        "physicalCards": 80
+      },
+      {
+        "id": "rush-0",
+        "category": "rush",
+        "targetId": "practice-rg",
+        "policy": "baseline",
+        "seed": 95100,
+        "first": 0,
+        "winner": null,
+        "cpuWon": false,
+        "unresolved": true,
+        "reason": "90000ms-safety-limit"
+      },
+      {
+        "id": "blocker-control-0",
+        "category": "blocker-control",
+        "targetId": "practice-wu",
+        "target": "光水ブロッカー",
+        "policy": "baseline",
+        "seed": 95101,
+        "first": 0,
+        "winner": 1,
+        "cpuWon": true,
+        "turns": 10,
+        "actions": 74,
+        "unresolved": false,
+        "reason": null,
+        "decisions": 48,
+        "latencyMs": {
+          "median": 8.430792000013753,
+          "p95": 5200.244166999997,
+          "max": 6952.272583999991
+        },
+        "physicalCards": 80
+      },
+      {
+        "id": "blocker-control-1",
+        "category": "blocker-control",
+        "targetId": "practice-wu",
+        "target": "光水ブロッカー",
+        "policy": "baseline",
+        "seed": 95101,
+        "first": 1,
+        "winner": 1,
+        "cpuWon": true,
+        "turns": 9,
+        "actions": 62,
+        "unresolved": false,
+        "reason": null,
+        "decisions": 42,
+        "latencyMs": {
+          "median": 37.82354199999827,
+          "p95": 3341.719624999998,
+          "max": 5379.698875000002
+        },
+        "physicalCards": 80
+      },
+      {
+        "id": "graveyard-0",
+        "category": "graveyard",
+        "targetId": "env-scs9-niigata-rose",
+        "target": "墓地ソース（ろーず）",
+        "policy": "baseline",
+        "seed": 95102,
+        "first": 0,
+        "winner": 1,
+        "cpuWon": true,
+        "turns": 10,
+        "actions": 65,
+        "unresolved": false,
+        "reason": null,
+        "decisions": 32,
+        "latencyMs": {
+          "median": 52.93491700000595,
+          "p95": 2842.4427500000165,
+          "max": 2940.110040999978
+        },
+        "physicalCards": 80
+      },
+      {
+        "id": "spell-engine-0",
+        "category": "spell-engine",
+        "targetId": "env-gospel-practice",
+        "target": "水晶ゴスペル（無視無視ノンノン）",
+        "policy": "baseline",
+        "seed": 95103,
+        "first": 0,
+        "winner": 1,
+        "cpuWon": true,
+        "turns": 12,
+        "actions": 71,
+        "unresolved": false,
+        "reason": null,
+        "decisions": 33,
+        "latencyMs": {
+          "median": 26.54329199998756,
+          "p95": 1139.1184169999906,
+          "max": 2086.1823330000043
+        },
+        "physicalCards": 80
+      },
+      {
+        "id": "graveyard-1",
+        "category": "graveyard",
+        "targetId": "env-scs9-niigata-rose",
+        "target": "墓地ソース（ろーず）",
+        "policy": "baseline",
+        "seed": 95102,
+        "first": 1,
+        "winner": 1,
+        "cpuWon": true,
+        "turns": 9,
+        "actions": 61,
+        "unresolved": false,
+        "reason": null,
+        "decisions": 31,
+        "latencyMs": {
+          "median": 55.91500000000815,
+          "p95": 2552.1869170000136,
+          "max": 3042.2610830000194
+        },
+        "physicalCards": 80
+      },
+      {
+        "id": "spell-engine-1",
+        "category": "spell-engine",
+        "targetId": "env-gospel-practice",
+        "target": "水晶ゴスペル（無視無視ノンノン）",
+        "policy": "baseline",
+        "seed": 95103,
+        "first": 1,
+        "winner": 1,
+        "cpuWon": true,
+        "turns": 17,
+        "actions": 137,
+        "unresolved": false,
+        "reason": null,
+        "decisions": 60,
+        "latencyMs": {
+          "median": 8.184166999999434,
+          "p95": 1469.1709160000028,
+          "max": 7133.323499999999
+        },
+        "physicalCards": 80
+      },
+      {
+        "id": "revolution-0",
+        "category": "revolution",
+        "targetId": "starter25-07",
+        "policy": "baseline",
+        "seed": 95104,
+        "first": 0,
+        "winner": null,
+        "cpuWon": false,
+        "unresolved": true,
+        "reason": "90000ms-safety-limit"
+      },
+      {
+        "id": "revolution-1",
+        "category": "revolution",
+        "targetId": "starter25-07",
+        "policy": "baseline",
+        "seed": 95104,
+        "first": 1,
+        "winner": null,
+        "cpuWon": false,
+        "unresolved": true,
+        "reason": "90000ms-safety-limit"
+      },
+      {
+        "id": "evolution-0",
+        "category": "evolution",
+        "targetId": "starter25-23",
+        "target": "No.23 火水闇レッドゾーン",
+        "policy": "baseline",
+        "seed": 95105,
+        "first": 0,
+        "winner": 1,
+        "cpuWon": true,
+        "turns": 12,
+        "actions": 84,
+        "unresolved": false,
+        "reason": null,
+        "decisions": 55,
+        "latencyMs": {
+          "median": 28.306417000014335,
+          "p95": 2804.329625000013,
+          "max": 15194.636459000001
+        },
+        "physicalCards": 80
+      },
+      {
+        "id": "evolution-1",
+        "category": "evolution",
+        "targetId": "starter25-23",
+        "target": "No.23 火水闇レッドゾーン",
+        "policy": "baseline",
+        "seed": 95105,
+        "first": 1,
+        "winner": 1,
+        "cpuWon": true,
+        "turns": 11,
+        "actions": 74,
+        "unresolved": false,
+        "reason": null,
+        "decisions": 48,
+        "latencyMs": {
+          "median": 41.42458400002215,
+          "p95": 1961.3412499999977,
+          "max": 5617.827583000006
+        },
+        "physicalCards": 80
+      }
+    ],
+    "currentResults": [
+      {
+        "id": "rush-1",
+        "category": "rush",
+        "targetId": "practice-rg",
+        "target": "火自然ビート",
+        "policy": "current",
+        "seed": 95100,
+        "first": 1,
+        "winner": 1,
+        "cpuWon": true,
+        "turns": 11,
+        "actions": 81,
+        "unresolved": false,
+        "reason": null,
+        "decisions": 48,
+        "latencyMs": {
+          "median": 40.047749999997905,
+          "p95": 2942.7469580000015,
+          "max": 14501.874457999998
+        },
+        "physicalCards": 80
+      },
+      {
+        "id": "rush-0",
+        "category": "rush",
+        "targetId": "practice-rg",
+        "policy": "current",
+        "seed": 95100,
+        "first": 0,
+        "winner": null,
+        "cpuWon": false,
+        "unresolved": true,
+        "reason": "90000ms-safety-limit"
+      },
+      {
+        "id": "blocker-control-1",
+        "category": "blocker-control",
+        "targetId": "practice-wu",
+        "target": "光水ブロッカー",
+        "policy": "current",
+        "seed": 95101,
+        "first": 1,
+        "winner": 1,
+        "cpuWon": true,
+        "turns": 9,
+        "actions": 62,
+        "unresolved": false,
+        "reason": null,
+        "decisions": 42,
+        "latencyMs": {
+          "median": 43.488209000002826,
+          "p95": 4275.984500000006,
+          "max": 5972.831625000021
+        },
+        "physicalCards": 80
+      },
+      {
+        "id": "blocker-control-0",
+        "category": "blocker-control",
+        "targetId": "practice-wu",
+        "target": "光水ブロッカー",
+        "policy": "current",
+        "seed": 95101,
+        "first": 0,
+        "winner": 1,
+        "cpuWon": true,
+        "turns": 10,
+        "actions": 74,
+        "unresolved": false,
+        "reason": null,
+        "decisions": 48,
+        "latencyMs": {
+          "median": 9.428541000001132,
+          "p95": 5952.259999999995,
+          "max": 8567.673584000004
+        },
+        "physicalCards": 80
+      },
+      {
+        "id": "graveyard-0",
+        "category": "graveyard",
+        "targetId": "env-scs9-niigata-rose",
+        "target": "墓地ソース（ろーず）",
+        "policy": "current",
+        "seed": 95102,
+        "first": 0,
+        "winner": 1,
+        "cpuWon": true,
+        "turns": 10,
+        "actions": 65,
+        "unresolved": false,
+        "reason": null,
+        "decisions": 32,
+        "latencyMs": {
+          "median": 58.150958000012906,
+          "p95": 3043.0035420000204,
+          "max": 3251.0287919999973
+        },
+        "physicalCards": 80
+      },
+      {
+        "id": "spell-engine-0",
+        "category": "spell-engine",
+        "targetId": "env-gospel-practice",
+        "target": "水晶ゴスペル（無視無視ノンノン）",
+        "policy": "current",
+        "seed": 95103,
+        "first": 0,
+        "winner": 1,
+        "cpuWon": true,
+        "turns": 12,
+        "actions": 71,
+        "unresolved": false,
+        "reason": null,
+        "decisions": 33,
+        "latencyMs": {
+          "median": 26.616250000020955,
+          "p95": 1089.682375000004,
+          "max": 1910.2835419999901
+        },
+        "physicalCards": 80
+      },
+      {
+        "id": "graveyard-1",
+        "category": "graveyard",
+        "targetId": "env-scs9-niigata-rose",
+        "target": "墓地ソース（ろーず）",
+        "policy": "current",
+        "seed": 95102,
+        "first": 1,
+        "winner": 1,
+        "cpuWon": true,
+        "turns": 9,
+        "actions": 61,
+        "unresolved": false,
+        "reason": null,
+        "decisions": 31,
+        "latencyMs": {
+          "median": 50.57908300001873,
+          "p95": 2744.948833000002,
+          "max": 3241.770792000025
+        },
+        "physicalCards": 80
+      },
+      {
+        "id": "spell-engine-1",
+        "category": "spell-engine",
+        "targetId": "env-gospel-practice",
+        "target": "水晶ゴスペル（無視無視ノンノン）",
+        "policy": "current",
+        "seed": 95103,
+        "first": 1,
+        "winner": 1,
+        "cpuWon": true,
+        "turns": 17,
+        "actions": 137,
+        "unresolved": false,
+        "reason": null,
+        "decisions": 60,
+        "latencyMs": {
+          "median": 6.972957999998471,
+          "p95": 1328.5517089999921,
+          "max": 6140.783625000011
+        },
+        "physicalCards": 80
+      },
+      {
+        "id": "revolution-0",
+        "category": "revolution",
+        "targetId": "starter25-07",
+        "policy": "current",
+        "seed": 95104,
+        "first": 0,
+        "winner": null,
+        "cpuWon": false,
+        "unresolved": true,
+        "reason": "90000ms-safety-limit"
+      },
+      {
+        "id": "revolution-1",
+        "category": "revolution",
+        "targetId": "starter25-07",
+        "policy": "current",
+        "seed": 95104,
+        "first": 1,
+        "winner": null,
+        "cpuWon": false,
+        "unresolved": true,
+        "reason": "90000ms-safety-limit"
+      },
+      {
+        "id": "evolution-0",
+        "category": "evolution",
+        "targetId": "starter25-23",
+        "target": "No.23 火水闇レッドゾーン",
+        "policy": "current",
+        "seed": 95105,
+        "first": 0,
+        "winner": 1,
+        "cpuWon": true,
+        "turns": 12,
+        "actions": 84,
+        "unresolved": false,
+        "reason": null,
+        "decisions": 55,
+        "latencyMs": {
+          "median": 16.181792000017595,
+          "p95": 1849.3193339999998,
+          "max": 9703.816457999987
+        },
+        "physicalCards": 80
+      },
+      {
+        "id": "evolution-1",
+        "category": "evolution",
+        "targetId": "starter25-23",
+        "target": "No.23 火水闇レッドゾーン",
+        "policy": "current",
+        "seed": 95105,
+        "first": 1,
+        "winner": 1,
+        "cpuWon": true,
+        "turns": 11,
+        "actions": 74,
+        "unresolved": false,
+        "reason": null,
+        "decisions": 48,
+        "latencyMs": {
+          "median": 24.882166999974288,
+          "p95": 1211.2282090000226,
+          "max": 3613.6560000000172
+        },
+        "physicalCards": 80
+      }
+    ],
+    "timing": "Host latency was collected with concurrent verification load; not a phone/browser response-time guarantee."
+  },
+  "incompleteVerification": [
+    {
+      "kind": "existing-broad-regression",
+      "test": "strategic AI completes every supported configuration legally and conserves all cards",
+      "status": "中断・合否未確認",
+      "seconds": 438.871,
+      "reason": "Stopped only this task’s strategic-ai child after the combined run became long. Kept27 completed sibling tests. All13 intended short strategic cases passed separately with positive name selections. Whole-configuration matches are not counted as passed and were not rerun."
+    },
+    {
+      "id": "rush-0",
+      "targetId": "practice-rg",
+      "seed": 95100,
+      "first": 0,
+      "beforeReason": "90000ms-safety-limit",
+      "afterReason": "90000ms-safety-limit",
+      "status": "中断・合否未確認",
+      "retry": "Do not repeat the same long match unchanged; isolate its slow position before further verification."
+    },
+    {
+      "id": "revolution-0",
+      "targetId": "starter25-07",
+      "seed": 95104,
+      "first": 0,
+      "beforeReason": "90000ms-safety-limit",
+      "afterReason": "90000ms-safety-limit",
+      "status": "中断・合否未確認",
+      "retry": "Do not repeat the same long match unchanged; isolate its slow position before further verification."
+    },
+    {
+      "id": "revolution-1",
+      "targetId": "starter25-07",
+      "seed": 95104,
+      "first": 1,
+      "beforeReason": "90000ms-safety-limit",
+      "afterReason": "90000ms-safety-limit",
+      "status": "中断・合否未確認",
+      "retry": "Do not repeat the same long match unchanged; isolate its slow position before further verification."
+    }
+  ],
+  "compatibility": {
+    "existingCardIdsAndDefinitionsUnchanged": true,
+    "existingSavedDecksAndHistoryAndFormatsUnchanged": true,
+    "engineVersionUnchanged": true,
+    "derivedBuildVersionUnchanged": true,
+    "serverUnchanged": true,
+    "sourceHashes": {
+      "dist/strategic-ai.js": "ef5c9ddc1e0192fcb1d482580b123ec4b4819dd6126bdf31175783770b7b5471",
+      "dist/engine.js": "d0d58c8b38298449e334e3cba1ea0a28f88fbd20506632bcbba3da90225d0191",
+      "dist/release.json": "8ed3a124f43c3febfbc10eb47d6122799da499f4dfaa097359f3e5b6b5615f27",
+      "tests/ai-defense-allocation.test.mjs": "7664c77d857ace6b5d86d858c70be8aaeb744e8d7810d7a822fccc9aee2390a5"
+    }
+  },
+  "publication": {
+    "pushed": false,
+    "pagesPublished": false,
+    "netlifyUpdated": false
+  },
+  "localCommitPendingStamp": true
+}
