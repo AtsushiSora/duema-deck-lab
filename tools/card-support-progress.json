@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-06",
+  "checkedAt": "2026-12-07",
   "catalogueNames": 11874,
   "supportedNames": 11811,
   "pendingNames": 63,
@@ -918461,18 +918461,7 @@
       "status": "active",
       "phase": 1603
     },
-    "registrationValidationPending": [
-      {
-        "target": "Crim-QA39975-exact-source",
-        "cardIds": [
-          "dmex16-026"
-        ],
-        "source": "https://dm.takaratomy.co.jp/rule/qa/39975/",
-        "reason": "QA39975の公式本文とphase1651の同時Sweepは検証済み。テック団の波壊Go！の全カード一括移動には進化元・付属・封印・リンク構成を含む移動前状態の禁止・置換評価が必要なため、phase1652では部分登録をせず専用バッチへ保留。固有実装のないものを対応済みには数えない。",
-        "status": "pending-exact-source-reproduction",
-        "lastReviewedPhase": 1652
-      }
-    ],
+    "registrationValidationPending": [],
     "resolvedRegistrationCandidates": [
       {
         "id": "dmex04-012",
@@ -922416,6 +922405,20 @@
         "status": "verified",
         "resolvedPhase": 1652,
         "evidence": "tests/standard1652-effects.test.mjs：Prison bounces then randomly discards a real same-name card and burns one shield even when Crim prevents the bounce / Change31638 Prison remembers every linked God name before moving it。両プレイヤー・通常戻し・クリム禁止・リンクしたゴッドの全名前で再現。"
+      },
+      {
+        "target": "Crim-QA39975-exact-source",
+        "cardIds": [
+          "dmex16-026"
+        ],
+        "source": "https://dm.takaratomy.co.jp/rule/qa/39975/",
+        "reason": "QA39975の公式本文とphase1651の同時Sweepは検証済み。テック団の波壊Go！の全カード一括移動には進化元・付属・封印・リンク構成を含む移動前状態の禁止・置換評価が必要なため、phase1652では部分登録をせず専用バッチへ保留。固有実装のないものを対応済みには数えない。",
+        "status": "verified",
+        "lastReviewedPhase": 1652,
+        "previousStatus": "pending-exact-source-reproduction",
+        "resolvedAt": "2026-12-07T06:24:04.965Z",
+        "artifact": "tools/registered-interaction-review-20261207.json",
+        "evidence": "Actual Tech cast/bounce mode at both seats; pre-move Crim restriction, lower card, seal and disabled Crim; encrypted restore and physical UID conservation."
       }
     ],
     "latestUiChange": {
@@ -954472,22 +954475,7 @@
       "completedAt": "2026-11-30T19:09:39.904Z",
       "latestUserInstruction": "10,855種類まで追加して"
     },
-    "additionalRegisteredCardVerificationPending": [
-      {
-        "ids": [
-          "dmex18-011",
-          "dmex18-012"
-        ],
-        "name": "Both frozen King Cells may cast and both remain in mana after the spell",
-        "tests": 2,
-        "status": "baseline-failure-unresolved",
-        "reason": "phase1967 related regression fails play null at both seats, identically reproduced in isolated baseline44eb65db worktree before phase1967 code. These registered King Cell interactions were not verified or fixed by this batch.",
-        "baseline": "44eb65dbcb0c4de583438310ae751ab0e022e5b6",
-        "baselineLog": "tmp/duema-target-10000/baseline-1967-frozen.log",
-        "log": "tmp/duema-target-10000/related-1967.log",
-        "phase": 1967
-      }
-    ],
+    "additionalRegisteredCardVerificationPending": [],
     "additionalRegisteredCardVerificationResolved": [
       {
         "source": "https://dm.takaratomy.co.jp/rule/qa/33593/",
@@ -954528,6 +954516,24 @@
         "tests": "tests/standard2041-effects.test.mjs",
         "log": "tmp/duema-target-10000/focused-2041-final-service.log",
         "evidence": "Actual Decoroze permits actual Molt equipping Gaiheart weapon front at both seats. Answer illustration MoltDREAM/Heartburn not claimed reproduced."
+      },
+      {
+        "ids": [
+          "dmex18-011",
+          "dmex18-012"
+        ],
+        "name": "Both frozen King Cells may cast and both remain in mana after the spell",
+        "tests": 2,
+        "status": "verified",
+        "reason": "phase1967 related regression fails play null at both seats, identically reproduced in isolated baseline44eb65db worktree before phase1967 code. These registered King Cell interactions were not verified or fixed by this batch.",
+        "baseline": "44eb65dbcb0c4de583438310ae751ab0e022e5b6",
+        "baselineLog": "tmp/duema-target-10000/baseline-1967-frozen.log",
+        "log": "tmp/duema-target-10000/related-1967.log",
+        "phase": 1967,
+        "previousStatus": "baseline-failure-unresolved",
+        "resolvedAt": "2026-12-07T06:24:04.965Z",
+        "artifact": "tools/registered-interaction-review-20261207.json",
+        "evidence": "Eight hand/mana origin combinations across both seats with actual Shellfo2; all four old frozen-cell cases passed. Original mana parts remain in mana, hand parts go to grave; exact physical UIDs survive encrypted restoration. Phase1967 failure is no longer reproducible on current implementation."
       }
     ],
     "existingProcessObservation": {
@@ -954633,64 +954639,6 @@
       "log": "tmp/duema-target-10000/related-2147.log",
       "status": "中断・合否未確認",
       "reason": "Newly launched broad regression accidentally included old No03 138 AI games/random choices/460 production worker games; terminated own group after 91.696 seconds. Relevant Reverse cases and other short regressions were split and passed. Do not repeat these long cases."
-    },
-    "godNovaVerificationPending2151": {
-      "status": "static-review-needs-reproduction",
-      "targets": [
-        {
-          "id": "dmex17-033",
-          "name": "極限龍神ヘヴィ"
-        },
-        {
-          "id": "dmc40-002",
-          "name": "龍神ヘヴィ"
-        },
-        {
-          "id": "dmr09-042",
-          "name": "夢幻左神スクエア・プッシャー"
-        },
-        {
-          "id": "dmr09-012",
-          "name": "封魔左神リバティーンズ"
-        },
-        {
-          "id": "dmr11-023",
-          "name": "光器左神ラブパレード"
-        },
-        {
-          "id": "dmd14-001",
-          "name": "光器左神サマソニア"
-        },
-        {
-          "id": "dmx15-s03",
-          "name": "紫電左神ヴィタリック"
-        },
-        {
-          "id": "dmr10-007",
-          "name": "光姫左神ブラッディ・バレンタイン"
-        },
-        {
-          "id": "dmd12-001",
-          "name": "双魔左神ディーヴォ"
-        },
-        {
-          "id": "dmx22b-165",
-          "name": "左神人類 ヨミ"
-        },
-        {
-          "id": "dmd14-002",
-          "name": "霊騎左神ロラパルーザ"
-        },
-        {
-          "id": "dmd14-008",
-          "name": "精霊聖邪ライジング・サン"
-        },
-        {
-          "id": "dmex17-075",
-          "name": "極限左神クロス・ジャスティス"
-        }
-      ],
-      "reason": "phoenix-rules linkOptions has only fixed HDM center and ordinary pairs, no generic Central G-link unlink/relink. engine printedCard1363 also sets g31GodHeavy for generic left parts. Verify existing God Nova registration against full official linking/forced attack rules before publishing. No new God Nova counted in phase2151."
     },
     "registeredVerificationResolutions": [
       {
@@ -956370,18 +956318,7 @@
       "reason": "Official images are the same game cards already supported as dmpcd02-a11, dmpcd02-a13 and dmr23-043. Raw HTML whitespace/Delta spelling differs; not new names. Registration blocked by existing original image reference canonical ID before any cards.json write. Full alias cleanup still pending; no count increment.",
       "research": "tmp/duema-target-10000/research-promoy15-078.json"
     },
-    "additionalRegisteredVerificationPending": [
-      {
-        "ids": [
-          "dm24rp1-S10",
-          "dmr01-025"
-        ],
-        "reason": "Pre-existing phase2047 late-source replay for same-group entries was noticed while checking QAold36512 ordered-entry principle. Existing regression159 passed, but those tests encode late-observer behavior and do not establish rule correctness. These two old registered cards need separate official-rule/actual group reproduction review; not changed, not counted as additions, and not part of new SwordSaint/Protect verification.",
-        "discoveredPhase": 2545,
-        "source": "https://dm.takaratomy.co.jp/rule/qa_old/36512/",
-        "status": "requires-official-order-review"
-      }
-    ],
+    "additionalRegisteredVerificationPending": [],
     "repositoryIndexRecovery": {
       "checkedAt": "2026-12-04T06:07:49.101897+00:00",
       "accidentalMetadataCommit": "19a6a877614a658ea7405157ff3dbc694a94b957",
@@ -959719,6 +959656,102 @@
       "publishedNames": 11811,
       "pagesRun": 47730751708,
       "netlifyDeployUnchanged": "6b0339a3c70a75ba4e6a5808"
+    },
+    "godNovaVerificationResolved2151": {
+      "status": "verified",
+      "targets": [
+        {
+          "id": "dmex17-033",
+          "name": "極限龍神ヘヴィ"
+        },
+        {
+          "id": "dmc40-002",
+          "name": "龍神ヘヴィ"
+        },
+        {
+          "id": "dmr09-042",
+          "name": "夢幻左神スクエア・プッシャー"
+        },
+        {
+          "id": "dmr09-012",
+          "name": "封魔左神リバティーンズ"
+        },
+        {
+          "id": "dmr11-023",
+          "name": "光器左神ラブパレード"
+        },
+        {
+          "id": "dmd14-001",
+          "name": "光器左神サマソニア"
+        },
+        {
+          "id": "dmx15-s03",
+          "name": "紫電左神ヴィタリック"
+        },
+        {
+          "id": "dmr10-007",
+          "name": "光姫左神ブラッディ・バレンタイン"
+        },
+        {
+          "id": "dmd12-001",
+          "name": "双魔左神ディーヴォ"
+        },
+        {
+          "id": "dmx22b-165",
+          "name": "左神人類 ヨミ"
+        },
+        {
+          "id": "dmd14-002",
+          "name": "霊騎左神ロラパルーザ"
+        },
+        {
+          "id": "dmd14-008",
+          "name": "精霊聖邪ライジング・サン"
+        },
+        {
+          "id": "dmex17-075",
+          "name": "極限左神クロス・ジャスティス"
+        }
+      ],
+      "reason": "phoenix-rules linkOptions has only fixed HDM center and ordinary pairs, no generic Central G-link unlink/relink. engine printedCard1363 also sets g31GodHeavy for generic left parts. Verify existing God Nova registration against full official linking/forced attack rules before publishing. No new God Nova counted in phase2151.",
+      "previousStatus": "static-review-needs-reproduction",
+      "resolvedAt": "2026-12-07T06:24:04.965Z",
+      "artifact": "tools/registered-interaction-review-20261207.json",
+      "evidence": "Each of the13 flagged Gods actually summoned and linked at both seats; only classic/extreme Heavy imposes forced targeting; actual DemonHand selects one physical component to leave after encrypted restoration. Central unlink/relink, suppression, departure topology and attack continuation covered by all phase2285 regressions; QA41635 repeated attack covered at both seats."
+    },
+    "additionalRegisteredVerificationResolved": [
+      {
+        "ids": [
+          "dm24rp1-S10",
+          "dmr01-025"
+        ],
+        "reason": "Pre-existing phase2047 late-source replay for same-group entries was noticed while checking QAold36512 ordered-entry principle. Existing regression159 passed, but those tests encode late-observer behavior and do not establish rule correctness. These two old registered cards need separate official-rule/actual group reproduction review; not changed, not counted as additions, and not part of new SwordSaint/Protect verification.",
+        "discoveredPhase": 2545,
+        "source": "https://dm.takaratomy.co.jp/rule/qa_old/36512/",
+        "status": "verified",
+        "previousStatus": "requires-official-order-review",
+        "resolvedAt": "2026-12-07T06:24:04.965Z",
+        "artifact": "tools/registered-interaction-review-20261207.json",
+        "evidence": "Removed retroactive replay to a watcher entering after earlier creatures. Eight actual Anastasis paid-GV/free-summon cases cover early/late watcher ×both seats ×two observers, including encrypted save midway. Corrected synthetic ordered-entry expectations and preserved ordinary/self triggers, suppression, once-use and encrypted-service regressions."
+      }
+    ],
+    "latestRegisteredInteractionReview": {
+      "checkedAt": "2026-12-07T06:24:04.965Z",
+      "status": "verified-local",
+      "artifact": "tools/registered-interaction-review-20261207.json",
+      "baseline": "9418c4343712c063a13e6112052b33109b7a72df",
+      "engineVersion": "0.605.40",
+      "supportedNames": 11811,
+      "addedNames": 0,
+      "groupsResolved": 4,
+      "testsPassed": 195,
+      "verifiedCodeCommit": null,
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "otherPendingPreserved": true
     }
   },
   "registeredCardVerification": {

@@ -1,0 +1,597 @@
+{
+  "checkedAt": "2026-12-07T06:24:04.965Z",
+  "status": "verified-local",
+  "baseline": "9418c4343712c063a13e6112052b33109b7a72df",
+  "artifact": "tools/registered-interaction-review-20261207.json",
+  "engineVersion": "0.605.40",
+  "supportedNames": 11811,
+  "addedNames": 0,
+  "groups": [
+    {
+      "id": "crim-tech",
+      "ids": [
+        "dmex16-026",
+        "dmr23-024",
+        "dmex06-038"
+      ],
+      "status": "verified-existing-implementation",
+      "tests": 8,
+      "evidence": "Actual Tech cast/bounce mode at both seats; pre-move Crim restriction, lower card, seal and disabled Crim; encrypted restore and physical UID conservation.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/39975/"
+      ]
+    },
+    {
+      "id": "god-nova-13",
+      "ids": [
+        "dmex17-033",
+        "dmc40-002",
+        "dmr09-042",
+        "dmr09-012",
+        "dmr11-023",
+        "dmd14-001",
+        "dmx15-s03",
+        "dmr10-007",
+        "dmd12-001",
+        "dmx22b-165",
+        "dmd14-002",
+        "dmd14-008",
+        "dmex17-075"
+      ],
+      "status": "verified-existing-implementation",
+      "tests": 26,
+      "evidence": "Each of the13 flagged Gods actually summoned and linked at both seats; only classic/extreme Heavy imposes forced targeting; actual DemonHand selects one physical component to leave after encrypted restoration. Central unlink/relink, suppression, departure topology and attack continuation covered by all phase2285 regressions; QA41635 repeated attack covered at both seats.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/43751/",
+        "https://dm.takaratomy.co.jp/rule/qa/41639/",
+        "https://dm.takaratomy.co.jp/rule/qa/41635/",
+        "https://dm.takaratomy.co.jp/rule/qa/41636/"
+      ]
+    },
+    {
+      "id": "king-cells",
+      "ids": [
+        "dmex18-011",
+        "dmex18-012"
+      ],
+      "status": "verified-existing-implementation",
+      "tests": 12,
+      "evidence": "Eight hand/mana origin combinations across both seats with actual Shellfo2; all four old frozen-cell cases passed. Original mana parts remain in mana, hand parts go to grave; exact physical UIDs survive encrypted restoration. Phase1967 failure is no longer reproducible on current implementation.",
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/40946/"
+      ]
+    },
+    {
+      "id": "ordered-entry",
+      "ids": [
+        "dm24rp1-S10",
+        "dmr01-025"
+      ],
+      "prerequisiteIds": [
+        "dm23-s02"
+      ],
+      "status": "fixed-and-verified",
+      "tests": 43,
+      "evidence": "Removed retroactive replay to a watcher entering after earlier creatures. Eight actual Anastasis paid-GV/free-summon cases cover early/late watcher ×both seats ×two observers, including encrypted save midway. Corrected synthetic ordered-entry expectations and preserved ordinary/self triggers, suppression, once-use and encrypted-service regressions.",
+      "baselineProof": {
+        "name": "review-native-baseline-proof",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=^Anastasis native ordered",
+          "tmp/duema-target-10000/entry-review-baseline/review.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 8.853,
+        "log": "tmp/duema-target-10000/review-native-baseline-proof.log",
+        "passed": 4,
+        "failed": 4,
+        "expectedFailures": "Only late-entry cases for both observers at both seats fail against frozen9418c434 rules; current same eight cases pass.",
+        "logSha256": "bc8a903edda3d1fbfc193fcbe86af3ee759c2f328331aa1ce19bf23fd9b47730"
+      },
+      "sources": [
+        "https://dm.takaratomy.co.jp/rule/qa/31611/",
+        "https://dm.takaratomy.co.jp/rule/qa_old/36512/",
+        "https://dm.takaratomy.co.jp/card/detail/?id=dm23-s02",
+        "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "name": "review-interactions-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/registered-interaction-review.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 22.787,
+      "log": "tmp/duema-target-10000/review-interactions-final.log",
+      "passed": 42,
+      "logSha256": "d90df6fdee484211d2d054d55f5c40da9f202a48bdb5dc0bc58f043c0f4b0a08"
+    },
+    {
+      "name": "review-king-before",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^Both frozen King Cells|^Frozen Creation",
+        "tests/standard1743-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.972,
+      "log": "tmp/duema-target-10000/review-king-before.log",
+      "passed": 4,
+      "logSha256": "8c571c11d73d5f7696ec189ea8ca63753d718ad158fd7bcd6f3663c02aed093c"
+    },
+    {
+      "name": "review-entry-native",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2047-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.33,
+      "log": "tmp/duema-target-10000/review-entry-native.log",
+      "passed": 43,
+      "logSha256": "258569e4175b396c3668675e5d86f524ed9bd83bfce247043900e3d943c9de1e"
+    },
+    {
+      "name": "review-entry-related",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2183-effects.test.mjs",
+        "tests/standard2285-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 38.118,
+      "log": "tmp/duema-target-10000/review-entry-related.log",
+      "passed": 94,
+      "logSha256": "03c851c7e8d49c270ffca53bd8c0a6d36427aab168e56a25879cfc0294d5dd26"
+    },
+    {
+      "name": "review-god-combat",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^NeverSidend literal QA41635",
+        "tests/standard2211-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.075,
+      "log": "tmp/duema-target-10000/review-god-combat.log",
+      "passed": 2,
+      "logSha256": "3f62a631c301e029342282e1d459f21c6019198fcea7cca3b17d8550c3c2d672"
+    },
+    {
+      "name": "review-server",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^room storage|^creating, joining|^a waiting invitation|^the server validates|^a repeated move request|^concurrent actions|^HTTP server rejects mismatched|^online seals|^selected printings|^online public effect",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.872,
+      "log": "tmp/duema-target-10000/review-server.log",
+      "passed": 10,
+      "logSha256": "0c4025c3e1112802ccafb6f959685f1186eaceaf0d1455c3ccb35f28939af9c0"
+    },
+    {
+      "name": "review-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.132,
+      "log": "tmp/duema-target-10000/review-check.log",
+      "passed": 0,
+      "logSha256": "b7cebb19d37e394f837fa9837e8f50f28e9bb2a72b05d73d8277c70456000b94"
+    },
+    {
+      "name": "review-name-audit",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.043,
+      "log": "tmp/duema-target-10000/review-name-audit.log",
+      "passed": 0,
+      "logSha256": "9eb894741cb8abb9b604184d550f8794d7e7a018e55297524957c3bfefbdfc58"
+    }
+  ],
+  "testsPassed": 195,
+  "invariants": {
+    "baseline": "9418c4343712c063a13e6112052b33109b7a72df",
+    "uniqueNames": 11811,
+    "uniqueIds": 11811,
+    "phase": 2724,
+    "unchangedFiles": {
+      "dist/cards.json": "609b4e65826f436832f75134f318de90eaecc6ad34f49a13624773d19e4076e9",
+      "dist/details.json": "98e67960d7d47718d0e983b36cc9124f2eec0d0709009d6591683e56b673b5e1",
+      "dist/catalogue.js": "c6b3e493707536f92f8ed365ee7b5928fe903eb53309734761e630b99f6327e5",
+      "dist/catalogue.json": "35bcec17fede9c48616e74e3d45499a3cdcc425575c81114c92b930f39192b6d",
+      "server/duel-core.mjs": "f24061b5b0d5ff1eeb429cd8cc5e5b6ee9c8837614e8ef1c38e47c3397f761e3",
+      "dist/account-data.js": "e245ff4ccc31585637476f37f70ee0abfc975bc9b35b0e4c661c099f5d5201a3",
+      "dist/deck-history.js": "e7cb2fe74096402304ae5a2f506705d10719222d4e031d19e4e2c2b6d0f6b4ef",
+      "dist/deck-format.js": "5994663fb93c15c092424973a4cbb28b563b204c3b5efb09a249f1953933ee3d",
+      "dist/deck-import.js": "2b84332de7c9a16deab08a309ba21fffec55e8f32bf9eae36770a2681de44124",
+      "dist/decks.js": "3ce78005ab2c4b1c5198a75f8e1b70fd395bbedc0f19d25e225fb4c4d8e9620a",
+      "dist/element-entry-batch.js": "0fcba6b90a3c4a351b3c672993c5e05b344df900077951274d799c4a3735e99b"
+    },
+    "existingCardDefinitionsAndImageReferencesUnchanged": true,
+    "savedDeckHistoryAndRoomFormatsUnchanged": true,
+    "roomSchemaVersion": 1,
+    "engineVersion": "0.605.40",
+    "aiVersionUnchanged": "2.3.442"
+  },
+  "officialSources": [
+    {
+      "url": "https://dm.takaratomy.co.jp/card/detail/?id=dmex17-033",
+      "finalUrl": "https://dm.takaratomy.co.jp/card/detail/?id=dmex17-033",
+      "status": 200,
+      "bytes": 59327,
+      "sha256": "168dfb9afb5a0acc1ea49cd0fd1c8e45d705f2d68437f982668f041ece273006",
+      "title": "極限龍神ヘヴィ(DMEX17 33/138) | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:26.684706+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/168dfb9afb5a0acc1ea49cd0fd1c8e45d705f2d68437f982668f041ece273006.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/card/detail/?id=dmc40-002",
+      "finalUrl": "https://dm.takaratomy.co.jp/card/detail/?id=dmc40-002",
+      "status": 200,
+      "bytes": 58744,
+      "sha256": "7cb7bad5c8498a9833442e2e8cf8bb75c212d7d1ce88adb2748c9018abaa1e8f",
+      "title": "龍神ヘヴィ(DMC40 2/14) | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:26.627564+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/7cb7bad5c8498a9833442e2e8cf8bb75c212d7d1ce88adb2748c9018abaa1e8f.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/card/detail/?id=dmr09-042",
+      "finalUrl": "https://dm.takaratomy.co.jp/card/detail/?id=dmr09-042",
+      "status": 200,
+      "bytes": 57655,
+      "sha256": "5b4f993e6bb70cd80c97c2acb6d85ce0a03187a4aa08beec534724f4ba58ca94",
+      "title": "夢幻左神スクエア・プッシャー(DMR09 42/110) | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:26.623483+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/5b4f993e6bb70cd80c97c2acb6d85ce0a03187a4aa08beec534724f4ba58ca94.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/card/detail/?id=dmr09-012",
+      "finalUrl": "https://dm.takaratomy.co.jp/card/detail/?id=dmr09-012",
+      "status": 200,
+      "bytes": 57901,
+      "sha256": "af110a0d93f08c88bee92a22d65e269621cf6339ed33b9ee1355ccaad05b985c",
+      "title": "封魔左神リバティーンズ(DMR09 12/110) | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:26.692442+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/af110a0d93f08c88bee92a22d65e269621cf6339ed33b9ee1355ccaad05b985c.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/card/detail/?id=dmr11-023",
+      "finalUrl": "https://dm.takaratomy.co.jp/card/detail/?id=dmr11-023",
+      "status": 200,
+      "bytes": 58005,
+      "sha256": "2931c2bc6f067fec31f267a1c987be7abd636d042af516ef7f307dbfe0e66610",
+      "title": "光器左神ラブパレード(DMR11 23/55) | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:27.439797+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/2931c2bc6f067fec31f267a1c987be7abd636d042af516ef7f307dbfe0e66610.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/card/detail/?id=dmd14-001",
+      "finalUrl": "https://dm.takaratomy.co.jp/card/detail/?id=dmd14-001",
+      "status": 200,
+      "bytes": 57916,
+      "sha256": "42deb2c968e111d7bb1a3fba94281af5175eddf8274ccef01d22f0ac8457815e",
+      "title": "光器左神サマソニア(DMD14 1/13) | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:27.444312+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/42deb2c968e111d7bb1a3fba94281af5175eddf8274ccef01d22f0ac8457815e.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/card/detail/?id=dmx15-s03",
+      "finalUrl": "https://dm.takaratomy.co.jp/card/detail/?id=dmx15-s03",
+      "status": 200,
+      "bytes": 57886,
+      "sha256": "ca7ea0eec9345f8f1caa912bde90ee8a8fafbd46633de3a8cff4bf1309b36119",
+      "title": "紫電左神ヴィタリック(DMX15 S3/S8) | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:27.491002+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/ca7ea0eec9345f8f1caa912bde90ee8a8fafbd46633de3a8cff4bf1309b36119.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/card/detail/?id=dmr10-007",
+      "finalUrl": "https://dm.takaratomy.co.jp/card/detail/?id=dmr10-007",
+      "status": 200,
+      "bytes": 58433,
+      "sha256": "9ea0f13a108ce618fd590b1af755c6f6b0610b8bf967e8bfcd2d6cedf6c5eeef",
+      "title": "光姫左神ブラッディ・バレンタイン(DMR10 7/55) | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:27.538997+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/9ea0f13a108ce618fd590b1af755c6f6b0610b8bf967e8bfcd2d6cedf6c5eeef.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/card/detail/?id=dmd12-001",
+      "finalUrl": "https://dm.takaratomy.co.jp/card/detail/?id=dmd12-001",
+      "status": 200,
+      "bytes": 57781,
+      "sha256": "da7ceab34051102a3243706be64d292904d674c0e17eea9de98e9e8af54aaa2a",
+      "title": "双魔左神ディーヴォ(DMD12 1/21) | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:28.264726+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/da7ceab34051102a3243706be64d292904d674c0e17eea9de98e9e8af54aaa2a.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/card/detail/?id=dmx22b-165",
+      "finalUrl": "https://dm.takaratomy.co.jp/card/detail/?id=dmx22b-165",
+      "status": 200,
+      "bytes": 58148,
+      "sha256": "9aaad8879bd642456e4437ffaab56707f16f50bd5d434d39b089c2af31f4216a",
+      "title": "左神人類 ヨミ(DMX22 165/？？？) | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:28.260166+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/9aaad8879bd642456e4437ffaab56707f16f50bd5d434d39b089c2af31f4216a.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/card/detail/?id=dmd14-002",
+      "finalUrl": "https://dm.takaratomy.co.jp/card/detail/?id=dmd14-002",
+      "status": 200,
+      "bytes": 58195,
+      "sha256": "7705cab3b38ca577f2e6f63e248f91c16ce7393353d58f1e2d57266967408fe2",
+      "title": "霊騎左神ロラパルーザ(DMD14 2/13) | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:28.268091+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/7705cab3b38ca577f2e6f63e248f91c16ce7393353d58f1e2d57266967408fe2.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/card/detail/?id=dmd14-008",
+      "finalUrl": "https://dm.takaratomy.co.jp/card/detail/?id=dmd14-008",
+      "status": 200,
+      "bytes": 57803,
+      "sha256": "a5dae8eb8bad58c8a9500e28744272861e75fc428191c549223a0775a596e29a",
+      "title": "精霊聖邪ライジング・サン(DMD14 8/13) | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:28.318278+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/a5dae8eb8bad58c8a9500e28744272861e75fc428191c549223a0775a596e29a.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/card/detail/?id=dmex17-075",
+      "finalUrl": "https://dm.takaratomy.co.jp/card/detail/?id=dmex17-075",
+      "status": 200,
+      "bytes": 58488,
+      "sha256": "ff584c0e2fc87b6a5cf9186d326dde3f5ecf344e14e5b265cbb5957604b7053b",
+      "title": "極限左神クロス・ジャスティス(DMEX17 75/138) | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:29.038897+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/ff584c0e2fc87b6a5cf9186d326dde3f5ecf344e14e5b265cbb5957604b7053b.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/card/detail/?id=dmex16-026",
+      "finalUrl": "https://dm.takaratomy.co.jp/card/detail/?id=dmex16-026",
+      "status": 200,
+      "bytes": 58286,
+      "sha256": "f92395e9c73cec12ec85d0b8aea1e2e943c29ed8a4a48045bf6b4c9b30651151",
+      "title": "Dの侵略 クリム・ゾーン(DMEX16 26/100) | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:29.060519+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/f92395e9c73cec12ec85d0b8aea1e2e943c29ed8a4a48045bf6b4c9b30651151.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/card/detail/?id=dmr23-024",
+      "finalUrl": "https://dm.takaratomy.co.jp/card/detail/?id=dmr23-024",
+      "status": 200,
+      "bytes": 59287,
+      "sha256": "4015ac9d78e241203073d80b3d81de9034f06e2f4f5e46c12da86c50353b1a7e",
+      "title": "テック団の波壊Go！(DMR23 24/74) | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:29.052997+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/4015ac9d78e241203073d80b3d81de9034f06e2f4f5e46c12da86c50353b1a7e.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/card/detail/?id=dmex18-011",
+      "finalUrl": "https://dm.takaratomy.co.jp/card/detail/?id=dmex18-011",
+      "status": 200,
+      "bytes": 60046,
+      "sha256": "833e94ebdcbca345d8974e68f4a108813757fdb55a9287a9568748d9689941fd",
+      "title": "新世界王の創造(DMEX18 11/75) | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:29.104781+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/833e94ebdcbca345d8974e68f4a108813757fdb55a9287a9568748d9689941fd.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/card/detail/?id=dmex18-012",
+      "finalUrl": "https://dm.takaratomy.co.jp/card/detail/?id=dmex18-012",
+      "status": 200,
+      "bytes": 60722,
+      "sha256": "f18e2fa62145f8da8b84aee3646032ed596005bf60529fce04f3695bcd75cfcb",
+      "title": "新世界王の破壊(DMEX18 12/75) | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:29.849903+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/f18e2fa62145f8da8b84aee3646032ed596005bf60529fce04f3695bcd75cfcb.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp1-S10",
+      "finalUrl": "https://dm.takaratomy.co.jp/card/detail/?id=dm24rp1-S10",
+      "status": 200,
+      "bytes": 58248,
+      "sha256": "541db1a27878ec5a3690bbb3614293b308b836bab91abbf3ceb0f4d063966877",
+      "title": "巨進の超人(DM24RP1 S10/S10) | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:29.854887+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/541db1a27878ec5a3690bbb3614293b308b836bab91abbf3ceb0f4d063966877.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/card/detail/?id=dmr01-025",
+      "finalUrl": "https://dm.takaratomy.co.jp/card/detail/?id=dmr01-025",
+      "status": 200,
+      "bytes": 57928,
+      "sha256": "c4f75fd997de6daa22fa6be85dd6306934e062fa42d0aeba3543801876f1aa69",
+      "title": "催眠鎌カマン・カマーン(DMR01 25/110) | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:29.785632+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/c4f75fd997de6daa22fa6be85dd6306934e062fa42d0aeba3543801876f1aa69.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/card/detail/?id=dm23-s02",
+      "finalUrl": "https://dm.takaratomy.co.jp/card/detail/?id=dm23-s02",
+      "status": 200,
+      "bytes": 58264,
+      "sha256": "e67403083c819f002e655fc3983d59013746beafe59ab8f1f141934f8d0201f0",
+      "title": "超神星ビッグバン・アナスタシス(DM23 S2/S5) | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:30.006324+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/e67403083c819f002e655fc3983d59013746beafe59ab8f1f141934f8d0201f0.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/rule/qa/39975/",
+      "finalUrl": "https://dm.takaratomy.co.jp/rule/qa/39975/",
+      "status": 200,
+      "bytes": 96848,
+      "sha256": "bc74d2b83cd7b76970b33a0b1540bb24ce8a4ecd347c9cbff5a5536b7c483b49",
+      "title": "バトルゾーンに自分の《覇王速 ド・レッド》と《Dの侵略 クリム・ゾーン》がある状況です。相手が《テック団の波壊Go！》を唱え、「バトルゾーンにある相手のコスト５以下のカードをすべて、持ち主の手札に戻す。」を選んだ際、《覇王速 ド・レッド》と《Dの侵略 クリム・ゾーン》はどちらもコスト５以下のカードですが、どうなりますか？ | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:30.703725+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/bc74d2b83cd7b76970b33a0b1540bb24ce8a4ecd347c9cbff5a5536b7c483b49.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/rule/qa/40946/",
+      "finalUrl": "https://dm.takaratomy.co.jp/rule/qa/40946/",
+      "status": 200,
+      "bytes": 99279,
+      "sha256": "340e1d86b11dd59f3ccd43d315829477041822230e3d955c72b1066a3229ce58",
+      "title": "相手の《群蟲 シェルフォ-２》がバトルゾーンにいる状況です。自分のマナゾーンに《新世界王の創造》、手札に《新世界王の破壊》がある場合、これらを≪新世界秩序≫として唱えられますか？ | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:30.730354+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/340e1d86b11dd59f3ccd43d315829477041822230e3d955c72b1066a3229ce58.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/rule/qa/41635/",
+      "finalUrl": "https://dm.takaratomy.co.jp/rule/qa/41635/",
+      "status": 200,
+      "bytes": 115339,
+      "sha256": "71449b9c824a15380608f118942a189e10d4b5a8274cead7f342d66301896db3",
+      "title": "相手の、リンク状態の《極限龍神ヘヴィ》《極限龍神メタル》がタップしてバトルゾーンにいます。自分の攻撃可能なクリーチャーは「EXライフ」シールドのある《紫天連結 ネバーシデンド》だけです。《紫天連結 ネバーシデンド》で一度《極限龍神ヘヴィ》《極限龍神メタル》を攻撃した後、アンタップした《紫天連結 ネバーシデンド》はもう一度《極限龍神ヘヴィ》《極限龍神メタル》に攻撃しなければいけませんか？ | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:30.787445+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/71449b9c824a15380608f118942a189e10d4b5a8274cead7f342d66301896db3.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/rule/qa/41636/",
+      "finalUrl": "https://dm.takaratomy.co.jp/rule/qa/41636/",
+      "status": 200,
+      "bytes": 113997,
+      "sha256": "66e57d14bae20e64bfe46b5ca7207523a6af231424444580a18bfddd572311e2",
+      "title": "相手の、リンク状態の《極限龍神ヘヴィ》《極限龍神メタル》がタップしてバトルゾーンにいます。自分の攻撃可能なクリーチャーは２体いるのですが、そのうち１体で攻撃すれば、もう１体は《極限龍神ヘヴィ》《極限龍神メタル》に攻撃しなくても良いですか？ | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:30.958615+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/66e57d14bae20e64bfe46b5ca7207523a6af231424444580a18bfddd572311e2.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/rule/qa/43751/",
+      "finalUrl": "https://dm.takaratomy.co.jp/rule/qa/43751/",
+      "status": 200,
+      "bytes": 104023,
+      "sha256": "d875173929409993aec74df5e3fa89c3b26e9ec78ea2c1a213a75aaaaf783d32",
+      "title": "自分のリンクしている《妖精左神パールジャム》《神人類 イズモ》がいる状況で、自分は《戦攻右神マッシヴ・アタック》を出そうとしています。この時、《神人類 イズモ》の「中央Ｇ・リンク」で《妖精左神パールジャム》と《神人類 イズモ》のリンクを外してから、《妖精左神パールジャム》《神人類 イズモ》をリンクさせ、その後《戦攻右神マッシヴ・アタック》を「右G・リンク」でリンクして、最終的に３体をリンクしている状態にできますか？また、この際、《妖精左神パールジャム》と《戦攻右神マッシヴ・アタック》の「出した時」「リンクした時」の能力は何回ずつトリガーしますか？ | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:31.573195+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/d875173929409993aec74df5e3fa89c3b26e9ec78ea2c1a213a75aaaaf783d32.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/rule/qa/41639/",
+      "finalUrl": "https://dm.takaratomy.co.jp/rule/qa/41639/",
+      "status": 200,
+      "bytes": 149138,
+      "sha256": "4073aa27d7cb72b0cace8bb87f6b8920b7dc083404c59c02df8ce7e2df899688",
+      "title": "相手の《∞龍 ゲンムエンペラー》と、自分のリンク状態の《神人類 イズモ》《極限超絶神ゼン》がいます。この状況で自分が《極限究極神アク》を出す際、《神人類 イズモ》の「中央G・リンク」で、いったん《神人類 イズモ》と《極限超絶神ゼン》のリンクを外してから、《神人類 イズモ》と《極限究極神アク》のみをリンクさせることはできますか？ | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:31.792375+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/4073aa27d7cb72b0cace8bb87f6b8920b7dc083404c59c02df8ce7e2df899688.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/rule/qa/31611/",
+      "finalUrl": "https://dm.takaratomy.co.jp/rule/qa/31611/",
+      "status": 200,
+      "bytes": 94987,
+      "sha256": "928f44b0723a0ef56e98850e1ce23ed7ee9e195865f7258f787afb460a8de248",
+      "title": "《ラトリエ・ロブション》の能力を使った時、墓地のクリーチャーは同時に出てくるのですか？ | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:31.704346+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/928f44b0723a0ef56e98850e1ce23ed7ee9e195865f7258f787afb460a8de248.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/rule/qa/35518/",
+      "finalUrl": "https://dm.takaratomy.co.jp/rule/qa_old/35518/",
+      "status": 200,
+      "bytes": 93559,
+      "sha256": "e65a78f0644c88df376ee09f9c4ff0e14848d386bf2e4077368a9e2bfef503c8",
+      "title": "デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:32.537324+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/e65a78f0644c88df376ee09f9c4ff0e14848d386bf2e4077368a9e2bfef503c8.html",
+      "useStatus": "not-used-current-page-no-question-body"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/rule/qa_old/36512/",
+      "finalUrl": "https://dm.takaratomy.co.jp/rule/qa_old/36512/",
+      "status": 200,
+      "bytes": 93110,
+      "sha256": "b80087a624e12297f5e430d18860d4ac24e4ae9b0ddb11b779ed0833755a7540",
+      "title": "デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:32.485448+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/b80087a624e12297f5e430d18860d4ac24e4ae9b0ddb11b779ed0833755a7540.html",
+      "useStatus": "archived-answer-readable-card-anchor-empty-use-with-current-QA31611"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/rule/rulechange/316682/",
+      "finalUrl": "https://dm.takaratomy.co.jp/rule/rulechange/316682/",
+      "status": 200,
+      "bytes": 112960,
+      "sha256": "ecc19f860fd756b0b6cc82fc232eced147b66743daf4fed9d94aa7135dc863e8",
+      "title": "一部FAQの回答変更のお知らせ | デュエル・マスターズ",
+      "checkedAt": "2026-12-07T06:21:32.716653+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/ecc19f860fd756b0b6cc82fc232eced147b66743daf4fed9d94aa7135dc863e8.html",
+      "useStatus": "verified-primary-response"
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+      "finalUrl": "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+      "status": 200,
+      "bytes": 2510503,
+      "sha256": "5e48112937d947d3302603361920c18969c4a276b6d9701a0c41d294804d79b3",
+      "title": null,
+      "checkedAt": "2026-12-07T06:21:32.312967+00:00",
+      "rawLog": "tmp/duema-target-10000/registered-review-official/5e48112937d947d3302603361920c18969c4a276b6d9701a0c41d294804d79b3.pdf",
+      "useStatus": "verified-primary-response"
+    }
+  ],
+  "limitations": [
+    "Only these four registered-interaction scopes were resolved. Other pending registered cases, physical-condition cards, old broad/long games and whole npm test retain their previous status.",
+    "No new supported types or printings added; old IDs, images, definitions and storage schemas unchanged.",
+    "QA35518 current endpoint lacks its old question body and is not relied on; ordered-entry ruling uses readable archived36512 together with current31611 and printed Anastasis text."
+  ],
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "verifiedCodeCommit": null
+}

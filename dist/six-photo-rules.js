@@ -693,7 +693,8 @@ export function createSixPhotoRules(api){
  }
  // Delayed effects retain the attacking creature, independently of the watcher.
  const attackHost408=(s,t)=>t.g399Attacker&&s.players[t.p].battle.find(y=>api.allLayers(y).some(z=>z.uid===t.g399Attacker.uid&&(z.incarnation||0)===t.g399Attacker.incarnation));
- // These entry watchers also see earlier members of their simultaneous group.
+ // Check each arrival when it happens. An observer entering later in the same
+ // ordered deployment cannot trigger for an earlier arrival (QAold36512/QA31611).
  function entryWatch2047(s,p,watcher,ev){
   if(ev.p!==p||watcher.sealed||watcher.faceDown||!api.isCreature(s,watcher)||ev.allMuted)return;
   const same=watcher.uid===ev.uid&&(watcher.incarnation||0)===ev.incarnation,c=effective(watcher,s);
@@ -17898,7 +17899,6 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(creature&&!y.sealed&&!y.faceDown){
    const data=effective(y,s,true),ev={p,uid:y.uid,incarnation:y.incarnation||0,names:decoNames2041(data),darkHunter:colors(data).includes('闇')&&race(data,'ハンター'),execution:options.execution===true,selfMuted:!!options.selfMuted,allMuted:!!options.allEntryMuted};
    for(const watcher of creatures(s,p))entryWatch2047(s,p,watcher,ev);
-   if(data.g2047Giant||data.g2047Caman){const seen=new Set();for(const rows of Object.values(s.g2047EntryBatch||{}))for(const prior of rows){const k=prior.uid+'@'+prior.incarnation;if(!seen.has(k)){seen.add(k);entryWatch2047(s,p,y,prior);}}}
    for(const rows of Object.values(s.g2047EntryBatch||{}))rows.push(ev);
   }
 
