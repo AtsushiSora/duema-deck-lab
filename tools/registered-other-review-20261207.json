@@ -1,0 +1,128 @@
+{
+  "checkedAt": "2026-12-07T07:37:41.970Z",
+  "baseline": "0926603669bd7553e97940d0f7aec2576ad3deb8",
+  "status": "scoped-review-no-new-confirmed-defect",
+  "supportedNames": 11811,
+  "newCards": 0,
+  "productCodeChanged": false,
+  "groups": [
+    {
+      "id": "legacy-magibomber-exlife",
+      "passed": 2,
+      "tests": "tests/standard322-effects.test.mjs / tests/requested321-effects.test.mjs",
+      "status": "current-regression-passed"
+    },
+    {
+      "id": "legacy-ultrasaver-self",
+      "passed": 1,
+      "tests": "tests/mecha-effects.test.mjs",
+      "status": "current-regression-passed"
+    },
+    {
+      "id": "escape-sback-order",
+      "passed": 2,
+      "tests": "tests/standard989-effects.test.mjs / tests/standard1037-effects.test.mjs",
+      "status": "current-regression-passed"
+    },
+    {
+      "id": "adam-nameless-eve",
+      "passed": 2,
+      "tests": "tests/standard2466-effects.test.mjs",
+      "status": "current-regression-passed"
+    }
+  ],
+  "results": [
+    {
+      "name": "other-pending-spotcheck",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^Magibomber keeps|^UltraSaver protects|^Escape declares|^Basil declares|^literal QA32475",
+        "tests/standard322-effects.test.mjs",
+        "tests/requested321-effects.test.mjs",
+        "tests/mecha-effects.test.mjs",
+        "tests/standard989-effects.test.mjs",
+        "tests/standard1037-effects.test.mjs",
+        "tests/standard2466-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.481,
+      "log": "tmp/duema-target-10000/other-pending-spotcheck.log",
+      "passed": 7,
+      "logSha256": "71cd09654e89171348f2bcce09423729ff9c24df50a3e4b829b347e2810c3a5e"
+    }
+  ],
+  "check": {
+    "status": "previous-pass-reused",
+    "result": {
+      "name": "review-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.132,
+      "log": "tmp/duema-target-10000/review-check.log",
+      "passed": 0,
+      "logSha256": "b7cebb19d37e394f837fa9837e8f50f28e9bb2a72b05d73d8277c70456000b94"
+    },
+    "reason": "This review changes only evidence and progress records; dist/server and test source unchanged from the commit with the passing application check."
+  },
+  "remaining": {
+    "cpuMatchedGames": [
+      {
+        "id": "rush-0",
+        "targetId": "practice-rg",
+        "seed": 95100,
+        "first": 0,
+        "beforeReason": "90000ms-safety-limit",
+        "afterReason": "90000ms-safety-limit",
+        "status": "中断・合否未確認",
+        "retry": "Do not repeat the same long match unchanged; isolate its slow position before further verification."
+      },
+      {
+        "id": "revolution-0",
+        "targetId": "starter25-07",
+        "seed": 95104,
+        "first": 0,
+        "beforeReason": "90000ms-safety-limit",
+        "afterReason": "90000ms-safety-limit",
+        "status": "中断・合否未確認",
+        "retry": "Do not repeat the same long match unchanged; isolate its slow position before further verification."
+      },
+      {
+        "id": "revolution-1",
+        "targetId": "starter25-07",
+        "seed": 95104,
+        "first": 1,
+        "beforeReason": "90000ms-safety-limit",
+        "afterReason": "90000ms-safety-limit",
+        "status": "中断・合否未確認",
+        "retry": "Do not repeat the same long match unchanged; isolate its slow position before further verification."
+      }
+    ],
+    "otherBroadLongTests": "Retain all prior interrupted/unconfirmed runs; not rerun in this review.",
+    "explicitlyDeferred": {
+      "recordedAt": "2026-11-20T12:06:55.773359+00:00",
+      "instruction": "後回しにしよう",
+      "scope": [
+        "dm25ex2-082: キング・ナイト・マジックの包含裁定",
+        "dm22rp1-2B: ドラン・ゴルギーニ金箔2S/2の公式照合"
+      ],
+      "status": "deferred-by-user",
+      "resolved": false,
+      "inquiriesSent": 0,
+      "resumeCondition": "ユーザーがこの2件の再開を明示した時に再開する。問い合わせ送信には別途明示の送信指示と必須情報・同意が必要。",
+      "automaticRetry": false
+    }
+  },
+  "scopeLimit": "Seven named regressions only. Passing old assertions does not constitute all-card/all-combination verification or resolution of every historical knownIssues note. ADAM pendingResolutionAudit2456 is superseded for literal QA32475 by the two current native named-EVE tests. Other inherited records retained.",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  }
+}
