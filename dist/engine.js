@@ -21,7 +21,7 @@ import {CHALLENGER_IDS,chooseHeroDraw,chooseHeroOpening} from './hero-draw.js?v=
 import {shieldCards,shieldGroup,findShield,attachShield,detachShieldCard} from './shield-state.js';
 import {sinActions1432,sinReduction1432} from './aura1432-rules.js?v=0.722.39';
 import {buzzAdditional1411,tunePayment1411,buzzEntry1411,buzzVariants1411} from './requested1411-rules.js?v=0.722.33-tabletop-20261130';
-import {createExtendedRules} from './extended-rules.js?v=0.722.39';
+import {createExtendedRules} from './extended-rules.js?v=0.722.41';
 import {createStrategicAI} from './strategic-ai.js?v=0.722.40';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
