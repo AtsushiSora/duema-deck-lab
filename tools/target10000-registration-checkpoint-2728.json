@@ -1,0 +1,359 @@
+{
+  "phase": 2728,
+  "checkedAt": "2026-12-10T13:38:21.558Z",
+  "baseline": "298766ab064581f1eb0f84941bfbc620afb705f2",
+  "status": "verified-local",
+  "target": 11849,
+  "before": 11820,
+  "currentNames": 11821,
+  "supported": 11821,
+  "pending": 63,
+  "remainingNames": 28,
+  "added": [
+    {
+      "id": "dm26rp4-073",
+      "name": "トートロットの深像"
+    }
+  ],
+  "reprints": [],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2728,
+    "baseline": "298766ab064581f1eb0f84941bfbc620afb705f2",
+    "originalDefinitionsUnchanged": 11820,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11821,
+    "uniqueIds": 11821,
+    "added": 1,
+    "duplicateNames": 0,
+    "detailsUnchanged": false,
+    "oldDetailsRowsUnchanged": 11894,
+    "newCatalogueNames": 1,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 11820,
+    "existingImageReferenceRowsUnchanged": 16063,
+    "officialPrintsReviewed": 1,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "research-2728": {
+      "name": "research-2728",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/dec10/prepare2728.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.91,
+      "log": "tmp/duema-target-10000/research-2728.log",
+      "passed": 0,
+      "logSha256": "f19e2284abdc81997abb151e4330a813827bb844d40bb066c2ccc234cddb4a92"
+    },
+    "official-2728": {
+      "name": "official-2728",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2728.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.938,
+      "log": "tmp/duema-target-10000/official-2728.log",
+      "passed": 0,
+      "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+    },
+    "focused-2728-death-owner": {
+      "name": "focused-2728-death-owner",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Flying Guys|physical owner",
+        "tests/standard2728-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.809,
+      "log": "tmp/duema-target-10000/focused-2728-death-owner.log",
+      "passed": 6,
+      "logSha256": "5243ea6a571c02319cc613b01590053d8bce9e63c9a53c89fe8ae0dc2c401cb1"
+    },
+    "related-2728-split": {
+      "name": "related-2728-split",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Argent can pick|Argent sends an opposing",
+        "tests/standard1136-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.22,
+      "log": "tmp/duema-target-10000/related-2728-split.log",
+      "passed": 2,
+      "logSha256": "31907af04ab3520b540341068ab0e62cbd6d8d0c0b1cf7ba7c6149b425e12a89"
+    },
+    "check-2728": {
+      "name": "check-2728",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.861,
+      "log": "tmp/duema-target-10000/check-2728.log",
+      "passed": 0,
+      "logSha256": "2526c031f9731fcd2e91c3cc353b14eed9afbd67598305e402c6ec4ea844d049"
+    },
+    "audit-2728": {
+      "name": "audit-2728",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.204,
+      "log": "tmp/duema-target-10000/audit-2728.log",
+      "passed": 0,
+      "logSha256": "21d5a61ad6a4362c4629e820548e627095e25f0cc5ca544f6a79d89101a16d79"
+    },
+    "invariants-2728": {
+      "name": "invariants-2728",
+      "command": [
+        "node",
+        "tools/verify-target10000-invariants.mjs",
+        "2728"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.898,
+      "log": "tmp/duema-target-10000/invariants-2728.log",
+      "passed": 0,
+      "logSha256": "77face9f9ecd52e32ad941fcebe9a7d29ea2afffe985076d145909518d7bcf25"
+    }
+  },
+  "coverage": {
+    "focusedCases": 37,
+    "relatedCases": 2,
+    "totalDistinctCases": 39,
+    "bothSeats": true,
+    "nativePayment": true,
+    "nativeShieldTrigger": true,
+    "casterPairThenOpponentAssignment": true,
+    "entryAndLeaveAllDestinations": true,
+    "partialTargetAvailability": true,
+    "ownerDestinations": true,
+    "destructionReplacementAndDeathTriggers": true,
+    "legacyBooleanSplitPreserved": true,
+    "encryptedSaveAndAuthority": true,
+    "physicalConservation": true,
+    "fullGamesRepeated": false
+  },
+  "focusedCaseAggregation": {
+    "total": 37,
+    "allLatestPass": true,
+    "cases": [
+      {
+        "name": "phase2728 full official faces, stats, images, restrictions and original/reprint IDs",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot caster chooses two distinct creatures; opponent assigns destruction before bounce 0,false",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot caster chooses two distinct creatures; opponent assigns destruction before bounce 0,true",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot chooses every available target when fewer than two; single target is destroyed 0,0",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot chooses every available target when fewer than two; single target is destroyed 0,1",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot initial choice cannot target Onikamas, Tamaseeds or own creatures 0",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot complete leave ability uses original owner after source moves 0,grave",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot complete leave ability uses original owner after source moves 0,hand",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot complete leave ability uses original owner after source moves 0,mana",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot complete leave ability uses original owner after source moves 0,deck",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot destroying an indestructible choice still returns the other creature 0",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot EX-Life replacement keeps chosen body and still bounces the second target 0",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot suppressed source leave does not select or remove targets 0",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot native free shield trigger snapshots both choices and preserves mana 0",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot printed Water/Dark payment, noncreature identity and multicolor charge 0",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot authoritative two-account service allows only opponent to assign destinations 0",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot caster chooses two distinct creatures; opponent assigns destruction before bounce 1,false",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot caster chooses two distinct creatures; opponent assigns destruction before bounce 1,true",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot chooses every available target when fewer than two; single target is destroyed 1,0",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot chooses every available target when fewer than two; single target is destroyed 1,1",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot initial choice cannot target Onikamas, Tamaseeds or own creatures 1",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot complete leave ability uses original owner after source moves 1,grave",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot complete leave ability uses original owner after source moves 1,hand",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot complete leave ability uses original owner after source moves 1,mana",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot complete leave ability uses original owner after source moves 1,deck",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot destroying an indestructible choice still returns the other creature 1",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot EX-Life replacement keeps chosen body and still bounces the second target 1",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot suppressed source leave does not select or remove targets 1",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot native free shield trigger snapshots both choices and preserves mana 1",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot printed Water/Dark payment, noncreature identity and multicolor charge 1",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot authoritative two-account service allows only opponent to assign destinations 1",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot destruction triggers Flying Guys death discard after both moves 0",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot both destinations respect physical owner when control differs 0,false",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot both destinations respect physical owner when control differs 0,true",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot destruction triggers Flying Guys death discard after both moves 1",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot both destinations respect physical owner when control differs 1,false",
+        "passed": true
+      },
+      {
+        "name": "2728 Totolot both destinations respect physical owner when control differs 1,true",
+        "passed": true
+      }
+    ]
+  },
+  "totalTestsPassed": 39,
+  "manifest": "tools/support-phase-2728.json",
+  "priorityEvidence": {
+    "basis": "Four-cost S-trigger chooses two creatures; opposing player assigns destroy and bounce. Repeats when the seed leaves.",
+    "sources": [
+      "https://www.youtube.com/watch?v=y9iQrL_-07g"
+    ],
+    "forecast": true,
+    "tournamentAdoptionClaimed": false
+  },
+  "repairs": [
+    {
+      "kind": "test-fixture-correction",
+      "detail": "Initial death-trigger fixture mistakenly used dm01-040, which is not an eligible creature. Replaced with actual Flying Guy dm07-046 and asserted its death discard after both moves. Both corrected cases and four owner-destination cases pass. No runtime effect failure was found."
+    }
+  ],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2728",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2728-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 6.084,
+      "log": "tmp/duema-target-10000/focused-2728.log",
+      "status": "resolved-before-commit",
+      "reason": "Initial death-trigger fixture mistakenly used dm01-040, which is not an eligible creature. Replaced with actual Flying Guy dm07-046 and asserted its death discard after both moves. Both corrected cases and four owner-destination cases pass. No runtime effect failure was found.",
+      "logSha256": "de60b47f773d87ed33904a4806168bd6a4728e2192d37633042edf7a98bf59ca"
+    }
+  ],
+  "held": [],
+  "nextCandidates": [
+    "dm22rp2-007:あるまじきモンジロー",
+    "dm12-005:太陽王ソウル・フェニックス",
+    "dmex18-051:計略の手 / 陰謀の手",
+    "Fresh official DM26RP4 preview/product list"
+  ],
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "engineVersion": "0.605.45",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  }
+}

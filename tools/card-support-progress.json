@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-10",
-  "catalogueNames": 11883,
-  "supportedNames": 11820,
+  "catalogueNames": 11884,
+  "supportedNames": 11821,
   "pendingNames": 63,
-  "phase": 2727,
-  "added": 3,
+  "phase": 2728,
+  "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
   "nextAbilityGroups": [
@@ -918941,17 +918941,378 @@
         "pages": false,
         "netlifyUpdated": false
       }
+    },
+    {
+      "phase": 2728,
+      "checkedAt": "2026-12-10T13:38:21.558Z",
+      "baseline": "298766ab064581f1eb0f84941bfbc620afb705f2",
+      "status": "verified-local",
+      "target": 11849,
+      "before": 11820,
+      "currentNames": 11821,
+      "supported": 11821,
+      "pending": 63,
+      "remainingNames": 28,
+      "added": [
+        {
+          "id": "dm26rp4-073",
+          "name": "トートロットの深像"
+        }
+      ],
+      "reprints": [],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2728,
+        "baseline": "298766ab064581f1eb0f84941bfbc620afb705f2",
+        "originalDefinitionsUnchanged": 11820,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11821,
+        "uniqueIds": 11821,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": false,
+        "oldDetailsRowsUnchanged": 11894,
+        "newCatalogueNames": 1,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 11820,
+        "existingImageReferenceRowsUnchanged": 16063,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "research-2728": {
+          "name": "research-2728",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/dec10/prepare2728.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.91,
+          "log": "tmp/duema-target-10000/research-2728.log",
+          "passed": 0,
+          "logSha256": "f19e2284abdc81997abb151e4330a813827bb844d40bb066c2ccc234cddb4a92"
+        },
+        "official-2728": {
+          "name": "official-2728",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2728.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.938,
+          "log": "tmp/duema-target-10000/official-2728.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2728-death-owner": {
+          "name": "focused-2728-death-owner",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Flying Guys|physical owner",
+            "tests/standard2728-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.809,
+          "log": "tmp/duema-target-10000/focused-2728-death-owner.log",
+          "passed": 6,
+          "logSha256": "5243ea6a571c02319cc613b01590053d8bce9e63c9a53c89fe8ae0dc2c401cb1"
+        },
+        "related-2728-split": {
+          "name": "related-2728-split",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Argent can pick|Argent sends an opposing",
+            "tests/standard1136-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.22,
+          "log": "tmp/duema-target-10000/related-2728-split.log",
+          "passed": 2,
+          "logSha256": "31907af04ab3520b540341068ab0e62cbd6d8d0c0b1cf7ba7c6149b425e12a89"
+        },
+        "check-2728": {
+          "name": "check-2728",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 24.861,
+          "log": "tmp/duema-target-10000/check-2728.log",
+          "passed": 0,
+          "logSha256": "2526c031f9731fcd2e91c3cc353b14eed9afbd67598305e402c6ec4ea844d049"
+        },
+        "audit-2728": {
+          "name": "audit-2728",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.204,
+          "log": "tmp/duema-target-10000/audit-2728.log",
+          "passed": 0,
+          "logSha256": "21d5a61ad6a4362c4629e820548e627095e25f0cc5ca544f6a79d89101a16d79"
+        },
+        "invariants-2728": {
+          "name": "invariants-2728",
+          "command": [
+            "node",
+            "tools/verify-target10000-invariants.mjs",
+            "2728"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.898,
+          "log": "tmp/duema-target-10000/invariants-2728.log",
+          "passed": 0,
+          "logSha256": "77face9f9ecd52e32ad941fcebe9a7d29ea2afffe985076d145909518d7bcf25"
+        }
+      },
+      "coverage": {
+        "focusedCases": 37,
+        "relatedCases": 2,
+        "totalDistinctCases": 39,
+        "bothSeats": true,
+        "nativePayment": true,
+        "nativeShieldTrigger": true,
+        "casterPairThenOpponentAssignment": true,
+        "entryAndLeaveAllDestinations": true,
+        "partialTargetAvailability": true,
+        "ownerDestinations": true,
+        "destructionReplacementAndDeathTriggers": true,
+        "legacyBooleanSplitPreserved": true,
+        "encryptedSaveAndAuthority": true,
+        "physicalConservation": true,
+        "fullGamesRepeated": false
+      },
+      "focusedCaseAggregation": {
+        "total": 37,
+        "allLatestPass": true,
+        "cases": [
+          {
+            "name": "phase2728 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot caster chooses two distinct creatures; opponent assigns destruction before bounce 0,false",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot caster chooses two distinct creatures; opponent assigns destruction before bounce 0,true",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot chooses every available target when fewer than two; single target is destroyed 0,0",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot chooses every available target when fewer than two; single target is destroyed 0,1",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot initial choice cannot target Onikamas, Tamaseeds or own creatures 0",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot complete leave ability uses original owner after source moves 0,grave",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot complete leave ability uses original owner after source moves 0,hand",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot complete leave ability uses original owner after source moves 0,mana",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot complete leave ability uses original owner after source moves 0,deck",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot destroying an indestructible choice still returns the other creature 0",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot EX-Life replacement keeps chosen body and still bounces the second target 0",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot suppressed source leave does not select or remove targets 0",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot native free shield trigger snapshots both choices and preserves mana 0",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot printed Water/Dark payment, noncreature identity and multicolor charge 0",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot authoritative two-account service allows only opponent to assign destinations 0",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot caster chooses two distinct creatures; opponent assigns destruction before bounce 1,false",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot caster chooses two distinct creatures; opponent assigns destruction before bounce 1,true",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot chooses every available target when fewer than two; single target is destroyed 1,0",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot chooses every available target when fewer than two; single target is destroyed 1,1",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot initial choice cannot target Onikamas, Tamaseeds or own creatures 1",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot complete leave ability uses original owner after source moves 1,grave",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot complete leave ability uses original owner after source moves 1,hand",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot complete leave ability uses original owner after source moves 1,mana",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot complete leave ability uses original owner after source moves 1,deck",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot destroying an indestructible choice still returns the other creature 1",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot EX-Life replacement keeps chosen body and still bounces the second target 1",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot suppressed source leave does not select or remove targets 1",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot native free shield trigger snapshots both choices and preserves mana 1",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot printed Water/Dark payment, noncreature identity and multicolor charge 1",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot authoritative two-account service allows only opponent to assign destinations 1",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot destruction triggers Flying Guys death discard after both moves 0",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot both destinations respect physical owner when control differs 0,false",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot both destinations respect physical owner when control differs 0,true",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot destruction triggers Flying Guys death discard after both moves 1",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot both destinations respect physical owner when control differs 1,false",
+            "passed": true
+          },
+          {
+            "name": "2728 Totolot both destinations respect physical owner when control differs 1,true",
+            "passed": true
+          }
+        ]
+      },
+      "totalTestsPassed": 39,
+      "manifest": "tools/support-phase-2728.json",
+      "priorityEvidence": {
+        "basis": "Four-cost S-trigger chooses two creatures; opposing player assigns destroy and bounce. Repeats when the seed leaves.",
+        "sources": [
+          "https://www.youtube.com/watch?v=y9iQrL_-07g"
+        ],
+        "forecast": true,
+        "tournamentAdoptionClaimed": false
+      },
+      "repairs": [
+        {
+          "kind": "test-fixture-correction",
+          "detail": "Initial death-trigger fixture mistakenly used dm01-040, which is not an eligible creature. Replaced with actual Flying Guy dm07-046 and asserted its death discard after both moves. Both corrected cases and four owner-destination cases pass. No runtime effect failure was found."
+        }
+      ],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2728",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2728-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.084,
+          "log": "tmp/duema-target-10000/focused-2728.log",
+          "status": "resolved-before-commit",
+          "reason": "Initial death-trigger fixture mistakenly used dm01-040, which is not an eligible creature. Replaced with actual Flying Guy dm07-046 and asserted its death discard after both moves. Both corrected cases and four owner-destination cases pass. No runtime effect failure was found.",
+          "logSha256": "de60b47f773d87ed33904a4806168bd6a4728e2192d37633042edf7a98bf59ca"
+        }
+      ],
+      "held": [],
+      "nextCandidates": [
+        "dm22rp2-007:あるまじきモンジロー",
+        "dm12-005:太陽王ソウル・フェニックス",
+        "dmex18-051:計略の手 / 陰謀の手",
+        "Fresh official DM26RP4 preview/product list"
+      ],
+      "registeredCardVerificationPending": [],
+      "incompleteVerification": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "engineVersion": "0.605.45",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2727,
-    "nextPhase": 2728,
+    "lastVerifiedPhase": 2728,
+    "nextPhase": 2729,
     "workInProgress": false,
     "nextCandidates": [
-      "トートロットの深像: official short at21-25sec; source frame26 was a transition and is not an accepted image.",
-      "Official DM26RP4 product/new publisher reveals; existing ordinary practical holds."
+      "dm22rp2-007:あるまじきモンジロー",
+      "dm12-005:太陽王ソウル・フェニックス",
+      "dmex18-051:計略の手 / 陰謀の手",
+      "Fresh official DM26RP4 preview/product list"
     ],
-    "steps": "Read latest commit/status/index/AGENTS/progress/processes and actual nameKey count. Prioritize remaining removal Tamaseed Totolot after a clean full frame review, then fresh official public cards and practical old gaps. Old low-use external-condition cards stay later. Use positive named regression selection; do not repeat full npm test, old long groups or verified96 cases without new impact. No push/publication/Netlify/automation.",
+    "steps": "Read latest commit/status/index/AGENTS/progress/processes and actual nameKey count. All four new removal seeds from the reviewed short are now complete. Review practical old ordinary gaps Monjiro, Soul Phoenix and Wondouble alongside fresh official new set sources. Old low-use external-condition cards stay later. Use positive named regression selection; do not repeat full npm test, old long groups or verified39 cases without new impact. No push/publication/Netlify/automation.",
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -919795,11 +920156,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2727,
-      "baseline": "a1789018bd516d2f63de9191c6b611fe7153355b",
-      "supportedNames": 11820,
-      "artifact": "tools/target10000-registration-checkpoint-2727.json",
-      "checkedAt": "2026-12-10T13:30:57.344Z"
+      "phase": 2728,
+      "baseline": "298766ab064581f1eb0f84941bfbc620afb705f2",
+      "supportedNames": 11821,
+      "artifact": "tools/target10000-registration-checkpoint-2728.json",
+      "checkedAt": "2026-12-10T13:38:21.558Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -922863,8 +923224,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11820,
-      "remaining": 29,
+      "currentNames": 11821,
+      "remaining": 28,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -922873,20 +923234,22 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2727,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2727.json",
+      "lastPhase": 2728,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2728.json",
       "nextCandidates": [
-        "トートロットの深像: official short at21-25sec; source frame26 was a transition and is not an accepted image.",
-        "Official DM26RP4 product/new publisher reveals; existing ordinary practical holds."
+        "dm22rp2-007:あるまじきモンジロー",
+        "dm12-005:太陽王ソウル・フェニックス",
+        "dmex18-051:計略の手 / 陰謀の手",
+        "Fresh official DM26RP4 preview/product list"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "lastVerifiedCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Current live nameKey count11,820; target11,849 leaves29. Three genuine new official video previews added; all69 latest focused case outcomes and27 related cases passed.63 raw local pending entries include alternate-title reprints and external conditions; this is not a complete global/new-set catalogue.",
+      "countExplanation": "Current live nameKey count11,821; target11,849 leaves28. One genuine new official video previews added; all37 latest focused case outcomes and2 related cases passed.63 raw local pending entries include alternate-title reprints and external conditions; this is not a complete global/new-set catalogue.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11883,
+      "knownCatalogueNames": 11884,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -922895,7 +923258,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 465,
+      "addedNames": 466,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -956201,8 +956564,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11820,
-      "remaining": 29,
+      "currentNames": 11821,
+      "remaining": 28,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -956211,20 +956574,22 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2727,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2727.json",
+      "lastPhase": 2728,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2728.json",
       "nextCandidates": [
-        "トートロットの深像: official short at21-25sec; source frame26 was a transition and is not an accepted image.",
-        "Official DM26RP4 product/new publisher reveals; existing ordinary practical holds."
+        "dm22rp2-007:あるまじきモンジロー",
+        "dm12-005:太陽王ソウル・フェニックス",
+        "dmex18-051:計略の手 / 陰謀の手",
+        "Fresh official DM26RP4 preview/product list"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "lastVerifiedCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Current live nameKey count11,820; target11,849 leaves29. Three genuine new official video previews added; all69 latest focused case outcomes and27 related cases passed.63 raw local pending entries include alternate-title reprints and external conditions; this is not a complete global/new-set catalogue.",
+      "countExplanation": "Current live nameKey count11,821; target11,849 leaves28. One genuine new official video previews added; all37 latest focused case outcomes and2 related cases passed.63 raw local pending entries include alternate-title reprints and external conditions; this is not a complete global/new-set catalogue.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11883,
+      "knownCatalogueNames": 11884,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -956233,7 +956598,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 465,
+      "addedNames": 466,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -957561,11 +957926,11 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11820,
+      "currentNames": 11821,
       "addedNames": 338,
-      "remaining": 29,
+      "remaining": 28,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2727,
+      "lastVerifiedPhase": 2728,
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
@@ -957920,13 +958285,13 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-10T13:30:57.344Z",
+      "checkedAt": "2026-12-10T13:38:21.558Z",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11820,
-      "completedNames": 67,
-      "remainingNames": 29,
+      "currentSupportedNames": 11821,
+      "completedNames": 68,
+      "remainingNames": 28,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -957970,7 +958335,8 @@
         2724,
         2725,
         2726,
-        2727
+        2727,
+        2728
       ],
       "added": [
         {
@@ -958290,6 +958656,12 @@
           "name": "ロウの深像",
           "phase": 2727,
           "checkpoint": "tools/target10000-registration-checkpoint-2727.json"
+        },
+        {
+          "id": "dm26rp4-073",
+          "name": "トートロットの深像",
+          "phase": 2728,
+          "checkpoint": "tools/target10000-registration-checkpoint-2728.json"
         }
       ],
       "latestVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
@@ -958432,7 +958804,7 @@
         "sha256": "f1066364a179b8aa39daefac1135b056a290184ad7928905816fc1be9bac064e",
         "verifiedBy": "Official two images + focused-2700-6099-final + check-2700 + build-card-printings.mjs; included as a separate verified generated-table commit after main phase2700 commit."
       },
-      "latestVerifiedPhase": 2727,
+      "latestVerifiedPhase": 2728,
       "resolvedHolds": [
         {
           "id": "dm25rp4-025",
@@ -958602,10 +958974,10 @@
         "checkPassed": true,
         "localCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa"
       },
-      "currentNames": 11820,
-      "addedNames": 67,
-      "remaining": 29,
-      "lastVerifiedPhase": 2727,
+      "currentNames": 11821,
+      "addedNames": 68,
+      "remaining": 28,
+      "lastVerifiedPhase": 2728,
       "latestBasicInformationCorrection": {
         "artifact": "tools/target10000-blaster-civilization-correction-2722.json",
         "id": "dm26rp4-010",
@@ -958615,27 +958987,29 @@
       "narrationPolicy": "tools/target10000-narration-simple-rule2724.json"
     },
     "lastTurnResult": {
-      "checkedAt": "2026-12-10T13:30:57.344Z",
+      "checkedAt": "2026-12-10T13:38:21.558Z",
       "phases": [
-        2727
+        2728
       ],
-      "kind": "practical-decision-spell-and-two-removal-seeds",
-      "supportedNames": 11820,
-      "addedNames": 3,
-      "remainingNames": 29,
+      "kind": "practical-two-target-removal-seed",
+      "supportedNames": 11821,
+      "addedNames": 1,
+      "remainingNames": 28,
       "target": 11849,
-      "artifact": "tools/target10000-registration-checkpoint-2727.json",
+      "artifact": "tools/target10000-registration-checkpoint-2728.json",
       "verification": {
-        "focusedCases": 69,
-        "relatedCases": 27,
-        "totalDistinctCases": 96,
+        "focusedCases": 37,
+        "relatedCases": 2,
+        "totalDistinctCases": 39,
         "bothSeats": true,
         "nativePayment": true,
-        "conditionalShieldTrigger": true,
-        "preselectedPrintedOrderAndDuplicateModes": true,
-        "graveCountAndCurrentManaBoundaries": true,
-        "entryLeaveRemoval": true,
-        "slayerAndOptionalFight": true,
+        "nativeShieldTrigger": true,
+        "casterPairThenOpponentAssignment": true,
+        "entryAndLeaveAllDestinations": true,
+        "partialTargetAvailability": true,
+        "ownerDestinations": true,
+        "destructionReplacementAndDeathTriggers": true,
+        "legacyBooleanSplitPreserved": true,
         "encryptedSaveAndAuthority": true,
         "physicalConservation": true,
         "fullGamesRepeated": false
@@ -959068,20 +959442,20 @@
       "historicalResearchPreserved": true
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-10T13:30:57.344Z",
+      "checkedAt": "2026-12-10T13:38:21.558Z",
       "status": "manual-registration-active-new-primary-discoveries",
       "workInProgress": false,
       "newNames": 0,
-      "supportedNames": 11820,
-      "remainingTo11849": 29,
-      "lastVerifiedRegistrationPhase": 2727,
-      "nextPhase": 2728,
+      "supportedNames": 11821,
+      "remainingTo11849": 28,
+      "lastVerifiedRegistrationPhase": 2728,
+      "nextPhase": 2729,
       "noPublication": true,
       "sourceEvidence": "tools/target10000-physical-print-identity-audit-2716.json",
       "scopeQuestion": "awaiting-user-answer",
       "narration": "2種類ともユーザー承認の自己申告・CPU成功の簡易ルールで実装／検証済み。",
       "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json",
-      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2727.json",
+      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2728.json",
       "latestIndependentSourceValidation": [
         "artist2717-followup-search",
         "artist2717-followup-source-audit",
@@ -959132,7 +959506,7 @@
       ],
       "currentInventoryNewTypeUpperBound": 52,
       "additionalDistinctCandidatesNeededAtLeast": 10,
-      "nextIndependentWork": "Read latest commit/status/index/AGENTS/progress/processes and actual nameKey count. Prioritize remaining removal Tamaseed Totolot after a clean full frame review, then fresh official public cards and practical old gaps. Old low-use external-condition cards stay later. Use positive named regression selection; do not repeat full npm test, old long groups or verified96 cases without new impact. No push/publication/Netlify/automation.",
+      "nextIndependentWork": "Read latest commit/status/index/AGENTS/progress/processes and actual nameKey count. All four new removal seeds from the reviewed short are now complete. Review practical old ordinary gaps Monjiro, Soul Phoenix and Wondouble alongside fresh official new set sources. Old low-use external-condition cards stay later. Use positive named regression selection; do not repeat full npm test, old long groups or verified39 cases without new impact. No push/publication/Netlify/automation.",
       "newNamesThisContinuation": 8
     },
     "previousArtistCreditRepair2714": {
@@ -961205,35 +961579,29 @@
       "netlifyPublishedDeploy": "6b0339a3c70a75ba4e6a5808"
     },
     "latestRegisteredCardAddition": {
-      "phase": 2727,
-      "artifact": "tools/target10000-registration-checkpoint-2727.json",
+      "phase": 2728,
+      "artifact": "tools/target10000-registration-checkpoint-2728.json",
       "coverage": {
-        "focusedCases": 69,
-        "relatedCases": 27,
-        "totalDistinctCases": 96,
+        "focusedCases": 37,
+        "relatedCases": 2,
+        "totalDistinctCases": 39,
         "bothSeats": true,
         "nativePayment": true,
-        "conditionalShieldTrigger": true,
-        "preselectedPrintedOrderAndDuplicateModes": true,
-        "graveCountAndCurrentManaBoundaries": true,
-        "entryLeaveRemoval": true,
-        "slayerAndOptionalFight": true,
+        "nativeShieldTrigger": true,
+        "casterPairThenOpponentAssignment": true,
+        "entryAndLeaveAllDestinations": true,
+        "partialTargetAvailability": true,
+        "ownerDestinations": true,
+        "destructionReplacementAndDeathTriggers": true,
+        "legacyBooleanSplitPreserved": true,
         "encryptedSaveAndAuthority": true,
         "physicalConservation": true,
         "fullGamesRepeated": false
       },
       "added": [
         {
-          "id": "dm26rp4-S011",
-          "name": "原死殻と宙星始の決断"
-        },
-        {
-          "id": "dm26rp4-075",
-          "name": "ダンマの深像"
-        },
-        {
-          "id": "dm26rp4-077",
-          "name": "ロウの深像"
+          "id": "dm26rp4-073",
+          "name": "トートロットの深像"
         }
       ]
     },
@@ -961422,8 +961790,8 @@
       "requestedAt": "2026-12-10T12:50:26.210Z",
       "userInstruction": "目標に追加して",
       "target": 11849,
-      "currentVerifiedNames": 11820,
-      "remainingNames": 29,
+      "currentVerifiedNames": 11821,
+      "remainingNames": 28,
       "addedRequirement": "実用性の高いカードを優先する。ユーザー指定カード、採用実績が確認できるカード、汎用的な初動・マナ加速・ドロー・妨害・除去、主要テーマの不足カード、新弾の有力候補を先に扱う。用途の狭いカードや、会場・身体動作・未開封パックなどの特殊条件カードは後回しにする。採用実績と予測を区別し、選定理由を記録する。実装の容易さだけで優先度を上げない。",
       "retainedRequirements": [
         "公式能力全文・基本情報・画像・使用制限・再録・関連裁定を照合する",
@@ -961436,8 +961804,29 @@
       "codexGoalStatus": "active",
       "codexGoalBodyUpdated": false,
       "limitation": "Available goal tools do not edit objective text; native Codex UI access is disallowed. Priority is attached to both goal records in this progress file and AGENTS.md without resuming the paused goal.",
-      "resumedAt": "2026-12-10T13:30:57.344Z",
+      "resumedAt": "2026-12-10T13:38:21.558Z",
       "statusEvidence": "Existing goal returned active during this manual continuation. Priority requirement remains in AGENTS and both goal records; no automation was started."
+    },
+    "manualSession20261210": {
+      "phases": [
+        2726,
+        2727,
+        2728
+      ],
+      "before": 11814,
+      "currentNames": 11821,
+      "addedNames": 7,
+      "remainingTo11849": 28,
+      "focusedCases": 189,
+      "relatedCases": 77,
+      "totalDistinctCases": 266,
+      "checkPassedEachPhase": true,
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "next": "Review Monjiro, Soul Phoenix and Wondouble as practical old ordinary gaps; refresh official new-set reveals. No count padding by alternate-title prints or unresolved external conditions."
     }
   },
   "registeredCardVerification": {
@@ -1013467,9 +1013856,9 @@
     }
   },
   "registrationStop": {
-    "phase": 2727,
+    "phase": 2728,
     "threshold": 11849,
-    "supportedNames": 11820,
+    "supportedNames": 11821,
     "pendingNames": 63,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
@@ -1013479,7 +1013868,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2727.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2728.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

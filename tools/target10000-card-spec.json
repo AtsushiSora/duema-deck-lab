@@ -211906,5 +211906,66 @@
         }
       ]
     }
+  },
+  "dm26rp4-073": {
+    "phase": 2728,
+    "faces": [
+      {
+        "name": "トートロットの深像",
+        "typeText": "タマシード",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "race": "アビスロイヤル",
+        "powerText": "",
+        "abilityText": "S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nこのタマシードが出た時または離れた時、相手のクリーチャーを２体選ぶ。相手はその中から１体を破壊し、もう１体を手札に戻す。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "seed",
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "owner": "opponent",
+          "n": 2,
+          "filter": {
+            "creature": true
+          },
+          "g173Targets": true,
+          "g193Select": true,
+          "g1136Split": {
+            "first": "grave",
+            "second": "hand",
+            "opponentChooses": true
+          }
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "owner": "opponent",
+          "n": 2,
+          "filter": {
+            "creature": true
+          },
+          "g173Targets": true,
+          "g193Select": true,
+          "g1136Split": {
+            "first": "grave",
+            "second": "hand",
+            "opponentChooses": true
+          }
+        }
+      ]
+    }
   }
 }

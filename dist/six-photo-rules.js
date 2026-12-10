@@ -2506,10 +2506,11 @@ export function createSixPhotoRules(api){
   }
   if(t.g1136Split){
    const rows=t.rows||[];
+   const split=t.g1136Split,first=split.first||'mana';
    if(rows.length===2){
-    choice(s,{...t,op:'g34_Assign1136'},'マナゾーンに置くエレメントを選ぶ',
-     rows.map(r=>{const y=s.players[r.p].battle.find(y=>y.uid===r.uid);return opt(card(y).name,r.uid,-cost(card(y)),y.cardId);}));
-   }else if(rows.length)start(s,t,[{op:'SplitMove1136',target:rows[0],to:'mana'}]);
+    choice(s,{...t,op:'g34_Assign1136'},first==='grave'?'破壊する自分のクリーチャーを選ぶ':'マナゾーンに置くエレメントを選ぶ',
+     rows.map(r=>{const y=s.players[r.p].battle.find(y=>y.uid===r.uid);return opt(card(y).name,r.uid,-cost(card(y)),y.cardId);}),split.opponentChooses?1-t.p:t.p);
+   }else if(rows.length)start(s,t,[{op:'SplitMove1136',target:rows[0],to:first}]);
    return;
   }
   if(t.g2216Million){
@@ -7482,8 +7483,8 @@ export function createSixPhotoRules(api){
  }
  case'g34_SplitMove1136':{
   const {p,uid}=t.target;
-  move(s,[{player:p,uid,to:t.to,destroy:false,controller:t.controller??t.p,
-   ...(t.to==='mana'?{toOwnerMana:true}:{toOwnerShields:true})}]);
+  const ownerFlag={mana:'toOwnerMana',shields:'toOwnerShields',grave:'toOwnerGrave',hand:'toOwnerHand'}[t.to];
+  move(s,[{player:p,uid,to:t.to,destroy:t.to==='grave',controller:t.controller??t.p,[ownerFlag]:true}]);
   break;
  }
  case'g34_BlockedPairBounce1318':{
@@ -13380,7 +13381,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_Assign1136':{
   const mana=t.rows.find(r=>r.uid===v),shield=t.rows.find(r=>r.uid!==v);
-  start(s,t,[{op:'SplitMove1136',target:mana,to:'mana'},{op:'SplitMove1136',target:shield,to:'shields'}]);
+  start(s,t,[{op:'SplitMove1136',target:mana,to:t.g1136Split.first||'mana'},{op:'SplitMove1136',target:shield,to:t.g1136Split.second||'shields'}]);
   break;
  }
  case'g34_PaidTop1164':{

@@ -4,7 +4,7 @@ export function officialPreviewDefinition(row){
  const proof=definitions[row.id];assert.ok(proof?.productPreview&&proof.imageReviewed&&proof.reviewedAt,'Unknown or unreviewed official preview');
  assert.equal(row.source,proof.source);
  if(proof.publisher==='Takara Tomy DuelTube'){
-  const video=['dm26rp4-030','dm26rp4-033','dm26rp4-038','dm26rp4-044','dm26rp4-041'].includes(row.id)?'hwnvwBds_oU':['dm26rp4-012','dm26rp4-013','dm26rp4-017','dm26rp4-018','dm26rp4-019'].includes(row.id)?'_O4BEiDj_Aw':['dm26rp4-007','dm26rp4-009','dm26rp4-011'].includes(row.id)?'gPH8uChWsgg':row.id==='dm26rp4-S007'?'SgZHx9JJiak':['dm26rp4-S001','dm26rp4-053'].includes(row.id)?'P6MywTAqp6A':['dm26rp4-071','dm26rp4-075','dm26rp4-077'].includes(row.id)?'y9iQrL_-07g':row.id==='dm26rp4-S011'?'jCRFXYrcL6M':null;
+  const video=['dm26rp4-030','dm26rp4-033','dm26rp4-038','dm26rp4-044','dm26rp4-041'].includes(row.id)?'hwnvwBds_oU':['dm26rp4-012','dm26rp4-013','dm26rp4-017','dm26rp4-018','dm26rp4-019'].includes(row.id)?'_O4BEiDj_Aw':['dm26rp4-007','dm26rp4-009','dm26rp4-011'].includes(row.id)?'gPH8uChWsgg':row.id==='dm26rp4-S007'?'SgZHx9JJiak':['dm26rp4-S001','dm26rp4-053'].includes(row.id)?'P6MywTAqp6A':['dm26rp4-071','dm26rp4-073','dm26rp4-075','dm26rp4-077'].includes(row.id)?'y9iQrL_-07g':row.id==='dm26rp4-S011'?'jCRFXYrcL6M':null;
   assert.ok(video,'Unknown reviewed video printing');assert.equal(proof.source,'https://www.youtube.com/watch?v='+video);
   assert.equal(proof.image,'assets/card-previews/'+row.id+'.jpg');
   assert.equal(proof.sourceEvidenceFile,'tools/official-video-evidence/'+row.id+'.json');

@@ -402300,15 +402300,72 @@
       ],
       "supportBatch": "phase-2727",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-073",
+      "name": "トートロットの深像",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "seed",
+      "cost": 4,
+      "power": 0,
+      "race": "アビスロイヤル",
+      "text": "S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nこのタマシードが出た時または離れた時、相手のクリーチャーを２体選ぶ。相手はその中から１体を破壊し、もう１体を手札に戻す。",
+      "source": "https://www.youtube.com/watch?v=y9iQrL_-07g",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "owner": "opponent",
+          "n": 2,
+          "filter": {
+            "creature": true
+          },
+          "g173Targets": true,
+          "g193Select": true,
+          "g1136Split": {
+            "first": "grave",
+            "second": "hand",
+            "opponentChooses": true
+          }
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "owner": "opponent",
+          "n": 2,
+          "filter": {
+            "creature": true
+          },
+          "g173Targets": true,
+          "g193Select": true,
+          "g1136Split": {
+            "first": "grave",
+            "second": "hand",
+            "opponentChooses": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2728",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2727,
-    "checkedAt": "2026-12-10T13:25:38.532Z",
-    "baseCount": 11817,
-    "newEffectCards": 3,
+    "phase": 2728,
+    "checkedAt": "2026-12-10T13:34:00.612Z",
+    "baseCount": 11820,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11820,
+    "totalCount": 11821,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
       "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
@@ -446294,6 +446351,22 @@
         "newEffectCards": 3,
         "newVanillaCards": 0,
         "totalCount": 11817,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+          "https://dm.takaratomy.co.jp/product/dm23ex3/"
+        ],
+        "next": [
+          "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
+        ]
+      },
+      {
+        "phase": 2727,
+        "checkedAt": "2026-12-10T13:25:38.532Z",
+        "baseCount": 11817,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11820,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
