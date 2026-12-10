@@ -1,3 +1,4 @@
+import {COLLABORATION_PRINT_NAMES2745} from './collaboration-print-names2745.js';
 // Explicitly verified print-name variations. Do not erase significant spaces globally.
 // Official DMEX17-044 image supplies the missing <ヘヴィ.Star> suffix in its old HTML/catalogue title.
 // The alternate delta glyph denotes the same card (official QA 32408).
@@ -25,6 +26,8 @@ aliases.set('青銅の鎧(ブロンズ・アーム・トライブ)','青銅の�
 aliases.set('終断デルタ ドルハカバ','終断Δ ドルハカバ');
 // Official DMBD14-015 heading supplies the separator spacing; retain old name-only imports.
 aliases.set("爆龍覇 リンクウッド /「お前の相手はオレだ、ザ=デッドマン!」","爆龍覇 リンクウッド / 「お前の相手はオレだ、ザ=デッドマン!」");
+// The character title is cosmetic; the official lower name remains the game name.
+for(const [printName,gameName] of COLLABORATION_PRINT_NAMES2745)aliases.set(canonicalCardName(printName),canonicalCardName(gameName));
 const verifiedTargets=new Set(aliases.values());
 export const hasVerifiedCardNameAlias=value=>verifiedTargets.has(canonicalCardName(value));
 

@@ -1,0 +1,245 @@
+{
+  "phase": 2745,
+  "status": "verified-local",
+  "kind": "printing-identity-only",
+  "checkedAt": "2026-12-10T23:44:39.608Z",
+  "baseline": "b8d2a96a2dd35d56c12606cd49a011eb0d1c8d53",
+  "target": 11887,
+  "currentNames": 11852,
+  "remainingNames": 35,
+  "pending": 42,
+  "added": [],
+  "reprints": [
+    {
+      "id": "dmart10-006",
+      "canonicalId": "dmbd14-012",
+      "name": "アーシー [最終龍覇 ロージア]"
+    },
+    {
+      "id": "dmart10-002",
+      "canonicalId": "dmrp18-km2",
+      "name": "オプティマスプライマル [我我我ガイアール・ブランド]"
+    },
+    {
+      "id": "dmart10-001",
+      "canonicalId": "dmrp02-m02",
+      "name": "オプティマスプライム [“罰怒“ブランド]"
+    },
+    {
+      "id": "dmart26-006",
+      "canonicalId": "dm23bd1-007",
+      "name": "キーナリー装備【ハンマー】vs.凍峰竜 終末縫合王 ザ=キラー・キーナリー"
+    }
+  ],
+  "results": {
+    "official-2745": {
+      "name": "official-2745",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2745.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.957,
+      "log": "tmp/duema-target-10000/official-2745.log",
+      "logSha256": "2551af2faaa6bb8e9e169c87344d9e3ec3ebdbddf5e6dfa844f986807f0b746a"
+    },
+    "focused-2745-fixed": {
+      "name": "focused-2745-fixed",
+      "command": [
+        "node",
+        "--test",
+        "tests/collaboration2745-printings.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.673,
+      "log": "tmp/duema-target-10000/focused-2745-fixed.log",
+      "logSha256": "27a4347ae35fdbd3dac9a8c61cd8655e073591f3fbc27f2a3769a323df50df20"
+    },
+    "related-2745": {
+      "name": "related-2745",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=Gagaga|Master BAD|Kiinary|dmbd14-012",
+        "tests/champion-continuation-effects.test.mjs",
+        "tests/maruru-effects.test.mjs",
+        "tests/standard1479-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.197,
+      "log": "tmp/duema-target-10000/related-2745.log",
+      "logSha256": "201270ce49ae80795759d1026d32ce7c2648e430b79ad7a0e05faaf94f7d9ce9"
+    },
+    "related-2745-printings": {
+      "name": "related-2745-printings",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/card-printings.test.mjs",
+        "tests/card-art.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.856,
+      "log": "tmp/duema-target-10000/related-2745-printings.log",
+      "logSha256": "717b2c41c587a2348a9e3c087b09ca6cb3cb07a537447cf83b135e1228319318"
+    },
+    "related-2745-recognition": {
+      "name": "related-2745-recognition",
+      "command": [
+        "node",
+        "--test",
+        "tests/card-fingerprint.test.mjs",
+        "tests/recognition.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 7.974,
+      "log": "tmp/duema-target-10000/related-2745-recognition.log",
+      "logSha256": "36a80b8b8f0c159ba59c9356bc7d9af49024f4431d292a208b3afc013e05b5ec"
+    },
+    "check-2745-final": {
+      "name": "check-2745-final",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.87,
+      "log": "tmp/duema-target-10000/check-2745-final.log",
+      "logSha256": "30f5a2e26b5b2a5eef2b6038759a5e527f41fe1de620b7cd034872567ade004a"
+    },
+    "invariants-2745-final": {
+      "name": "invariants-2745-final",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/print-batches/invariants.mjs",
+        "2745"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.437,
+      "log": "tmp/duema-target-10000/invariants-2745-final.log",
+      "logSha256": "67ae2353673953249766bc19b854c3c9927c2158e286e1934f5d5285a02d2af9"
+    },
+    "audit-2745": {
+      "name": "audit-2745",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.987,
+      "log": "tmp/duema-target-10000/audit-2745.log",
+      "logSha256": "2feaac590808a68c520796035d2c5a737047d426cfc94162cbe467dcfacc8b73"
+    }
+  },
+  "totalTestsPassed": 60,
+  "cases": [
+    "phase 2745 keeps every battle definition and the normalized type count",
+    "dmart10-006 exact official title and print ID resolve to the existing original",
+    "dmart10-006 uses its verified artwork and preserves canonical deck rows",
+    "dmart10-006 physical artwork survives shuffle and encrypted save without changing actions or RNG",
+    "dmart10-006 paid summoning and all immediate native choices are identical to the original",
+    "dmart10-002 exact official title and print ID resolve to the existing original",
+    "dmart10-002 uses its verified artwork and preserves canonical deck rows",
+    "dmart10-002 physical artwork survives shuffle and encrypted save without changing actions or RNG",
+    "dmart10-002 paid summoning and all immediate native choices are identical to the original",
+    "dmart10-001 exact official title and print ID resolve to the existing original",
+    "dmart10-001 uses its verified artwork and preserves canonical deck rows",
+    "dmart10-001 physical artwork survives shuffle and encrypted save without changing actions or RNG",
+    "dmart10-001 paid summoning and all immediate native choices are identical to the original",
+    "dmart26-006 exact official title and print ID resolve to the existing original",
+    "dmart26-006 uses its verified artwork and preserves canonical deck rows",
+    "dmart26-006 physical artwork survives shuffle and encrypted save without changing actions or RNG",
+    "dmart26-006 paid summoning and all immediate native choices are identical to the original",
+    "Bunbun skips only automatic start untap, and can be untapped by a Gagaga leave trigger",
+    "Gagaga offers three or six intrinsic reduction based on actual fire summons and keeps printed cost eight",
+    "reduced Gagaga must attack, destroys its star top, untaps the team and carries the attack debt into its base",
+    "paying normal cost for Gagaga does not create an attack debt",
+    "Master BAD remembers summoned fire creatures that left, grants fire speed and destroys one chosen ally at end",
+    "Kiinary mandatory choice fixes cost even when bounce is declined",
+    "Kiinary still revives when EXlife replaces the selected bounce",
+    "Kiinary suppresses only entering creature abilities, including Yobinion, not other watchers",
+    "Kiinary leaves opponent attack effects active",
+    "JustDiver is an entry trigger stopped by Kiinary and copied by Orugate",
+    "dmbd14-012 deploys its legal weapon and retains its full creature abilities",
+    "dmbd14-012 shield trigger resolves for no mana and equips using existing mana civilizations",
+    "every supported card uses the image URL verified on its own official page, including Twinpact filenames",
+    "cards without a verified image mapping can still display a real thumbnail, while hidden cards never request an image",
+    "the visual keeps a fixed frame, readable escaped fallback metadata and lazy real images without inline script",
+    "an untrusted image mapping cannot introduce external requests or executable URL schemes",
+    "a failed full image falls back once to its matching thumbnail, then a name card, without repeated broken requests",
+    "an unimplemented Twinpact can use its actual a-suffix filename after the generic thumbnail",
+    "official plus-sign print identifiers keep the verified image and matching thumbnail",
+    "reviewed publisher and locally captured official video card images render; nearby unpinned paths fail closed",
+    "verified dollar-sign physical print keeps its image and hidden card protections",
+    "official printing inventory resolves to the same canonical name without registering cards",
+    "per-copy choices keep counts and canonical IDs; foreign IDs, counts and removed copies cannot retain art",
+    "strict printing previews never silently substitute canonical images; hidden cards have no art URL",
+    "picker shows per-copy and all-copy controls and requires loaded official images",
+    "account backup, same-name overwrite, copies, revisions and editor drafts retain mixed art and old schemas",
+    "game artwork attaches to physical copies before shuffle without changing rules, UID order or RNG",
+    "manual field, mana, hand and grave display pass each physical printing to the shared renderer",
+    "awakened printed backs use only reverse images and fall back to the verified canonical reverse",
+    "compact signatures round-trip and ignore alpha while validating size",
+    "different printings of one name do not compete against each other for confidence",
+    "identical art used by two distinct names stays ambiguous and cannot auto-confirm",
+    "unrelated or missing pixels never become a confident card",
+    "multiple crop variants can recover a shifted card, without changing canonical identity",
+    "text and image disagreement requires review, while a weak image does not override exact text",
+    "published image fingerprints use valid canonical IDs and never auto-confirm as another card",
+    "OCR extracts counts without confusing them with card costs",
+    "OCR suggests a candidate for a mistaken kanji without confirming it",
+    "unknown numbered deck-list rows remain visible for manual correction",
+    "repeated recognized names merge into an editable quantity",
+    "longer twinpact names are not reduced to one half",
+    "single-character names and special construction quantities remain reviewable",
+    "name-only catalogue matching scales without losing confirmation"
+  ],
+  "compatibility": {
+    "phase": 2745,
+    "baseline": "b8d2a96a2dd35d56c12606cd49a011eb0d1c8d53",
+    "oldDefinitionsUnchanged": 11852,
+    "oldImageUrlsUnchanged": true,
+    "oldDetailsAndDeckHistoryUnchanged": true,
+    "oldPrintingsUnchanged": 3479,
+    "newPrints": [
+      "dmart10-006",
+      "dmart10-002",
+      "dmart10-001",
+      "dmart26-006"
+    ],
+    "newTypes": 0,
+    "normalizedNames": 11852,
+    "roomSchemaVersion": 1
+  },
+  "unverified": [
+    "No real authenticated browser acceptance of new art picker; existing renderer and encrypted roundtrip tested.",
+    "Previously recorded full npm test and30 manual UI complete-game seeds remain interrupted/unconfirmed; not rerun."
+  ],
+  "resume": "Continue remaining exact-print identity batches, then35 actual new types. Do not merge the separately recorded already-supported dmart26-005 duplicate, alter IDs/save formats, push, publish, update Netlify or restart automations.",
+  "failuresResolved": [
+    {
+      "run": "focused-2745",
+      "reason": "Test imported the server entropy source and compared JSON-normalized state against undefined properties. Explicit deterministic test RNG and JSON comparison on both sides fixed the fixture; no game change."
+    },
+    {
+      "run": "check-2745",
+      "reason": "Alternate titles reduce canonical catalogue names by4; derived registeredNameCount updated while all original catalogue rows/IDs remain."
+    },
+    {
+      "run": "check-2745-fixed",
+      "reason": "Image fingerprint canonical keys still pointed to cosmetic IDs. Mapped only these4 keys to original IDs, preserving all signatures and print IDs; recognition regression14 passes."
+    }
+  ]
+}
