@@ -1,0 +1,628 @@
+{
+  "phase": 2740,
+  "checkedAt": "2026-12-10T21:07:36.232Z",
+  "baseline": "cadb29be8d38424ed6d0b675b05a1d05f5be29e1",
+  "status": "verified-local",
+  "target": 11849,
+  "before": 11836,
+  "currentNames": 11840,
+  "supported": 11840,
+  "pending": 58,
+  "remainingNames": 9,
+  "added": [
+    {
+      "id": "dmd34-001",
+      "name": "宿命のドギラゴン銀刃"
+    },
+    {
+      "id": "dmd34-003",
+      "name": "超DX ブリキンジェット"
+    },
+    {
+      "id": "dmd34-008",
+      "name": "運命の新星 クシカーツ"
+    },
+    {
+      "id": "dmd34-004",
+      "name": "ドギラゴン・チャンス"
+    }
+  ],
+  "reprints": [],
+  "duplicateNames": 0,
+  "manifest": "tools/support-phase-2740.json",
+  "results": {
+    "official-2740": {
+      "name": "official-2740",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2740.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.532,
+      "log": "tmp/duema-target-10000/official-2740.log",
+      "passed": 0,
+      "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+    },
+    "focused-2740-final": {
+      "name": "focused-2740-final",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/standard2740-effects.test.mjs",
+        "tests/gacha2740-boundaries.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 7.15,
+      "log": "tmp/duema-target-10000/focused-2740-final.log",
+      "passed": 53,
+      "logSha256": "d7b157266244cf151fbb87cf9c8b7aea265c2f9b381ec867023fd7702640035d"
+    },
+    "focused-2740-lki": {
+      "name": "focused-2740-lki",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=nested entry|death trigger|battle deaths",
+        "tests/gacha2740-boundaries.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.049,
+      "log": "tmp/duema-target-10000/focused-2740-lki.log",
+      "passed": 6,
+      "logSha256": "ee694338ec39c1585eb602f4a9acd06b8b24f2ea6e087eddea9543f84afdfb18"
+    },
+    "related-2740-native": {
+      "name": "related-2740-native",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=^(?!.*(?:CPU game|full games|worker|random game|AI game)).*(?:battle|battlefield|equality|replacement|shield-triggered|pending|reconstruct|borrowed|source leaves|last-known|last known)",
+        "tests/standard586-effects.test.mjs",
+        "tests/standard2700-effects.test.mjs",
+        "tests/standard2713-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 8.992,
+      "log": "tmp/duema-target-10000/related-2740-native.log",
+      "passed": 59,
+      "logSha256": "7b2e4ca5ea393d81e1bf5bfdc73d59c65f022878a169d5424d5b1a950e151293"
+    },
+    "check-2740-final": {
+      "name": "check-2740-final",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.384,
+      "log": "tmp/duema-target-10000/check-2740-final.log",
+      "passed": 0,
+      "logSha256": "e2a8a7d3426eff2b88786feb9834f67853787401ab0186f4d501e8024ec2701b"
+    },
+    "audit-2740": {
+      "name": "audit-2740",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.084,
+      "log": "tmp/duema-target-10000/audit-2740.log",
+      "passed": 0,
+      "logSha256": "f3f7d4b27b736cc2a72cc85cf6f3b76f327ed62455fd09492e873d4a15cacd41"
+    },
+    "invariants-2740": {
+      "name": "invariants-2740",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/phase2740/invariants.mjs",
+        "2740"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.354,
+      "log": "tmp/duema-target-10000/invariants-2740.log",
+      "passed": 0,
+      "logSha256": "a392112d387f244d6181282cba06384f4ec484c428bf9bfa72f536b2687414df"
+    }
+  },
+  "coverage": {
+    "distinctPassedCases": 112,
+    "bothSeats": true,
+    "allSixPaperOutcomes": true,
+    "opponentOwnedConsentAndDecline": true,
+    "mandatoryTargetsAndNativeReplacements": true,
+    "completePrintedKeywords": true,
+    "sequentialRolls": true,
+    "triggerDeferral37890": true,
+    "encryptedSaveAndTwoAccounts": true,
+    "deterministicRngAndAiPurity": true,
+    "physicalCardConservation": true,
+    "wholeNpmTestRepeated": false
+  },
+  "totalTestsPassed": 112,
+  "cases": [
+    {
+      "name": "2740 Revolution Change works from a cost3 Fire Nature Dragon without mana 0",
+      "passed": true
+    },
+    {
+      "name": "2740 real S-trigger spell resolves two rolls in opponent turn for zero mana 0",
+      "passed": true
+    },
+    {
+      "name": "2740 entry suppression mutes only the printed entry Gacha ability 0",
+      "passed": true
+    },
+    {
+      "name": "2740 death trigger from face4 waits for all rolls before its own mana payment 0",
+      "passed": true
+    },
+    {
+      "name": "2740 battle deaths remain deferred while native battle completes before next roll 0",
+      "passed": true
+    },
+    {
+      "name": "2740 nested entry gacha triggers only after outer3 rolls even if its source dies 0",
+      "passed": true
+    },
+    {
+      "name": "2740 creature replacement on face4 returns an Aqua Soldier to its owner hand 0",
+      "passed": true
+    },
+    {
+      "name": "2740 fixed RNG endpoints map to face1 and face6 without extra draws 0",
+      "passed": true
+    },
+    {
+      "name": "2740 decline source ability leaves paid spell in grave and never samples RNG 0",
+      "passed": true
+    },
+    {
+      "name": "2740 deck loss on first draw stops the two remaining rolls 0",
+      "passed": true
+    },
+    {
+      "name": "2740 Revolution Change works from a cost3 Fire Nature Dragon without mana 1",
+      "passed": true
+    },
+    {
+      "name": "2740 real S-trigger spell resolves two rolls in opponent turn for zero mana 1",
+      "passed": true
+    },
+    {
+      "name": "2740 entry suppression mutes only the printed entry Gacha ability 1",
+      "passed": true
+    },
+    {
+      "name": "2740 death trigger from face4 waits for all rolls before its own mana payment 1",
+      "passed": true
+    },
+    {
+      "name": "2740 battle deaths remain deferred while native battle completes before next roll 1",
+      "passed": true
+    },
+    {
+      "name": "2740 nested entry gacha triggers only after outer3 rolls even if its source dies 1",
+      "passed": true
+    },
+    {
+      "name": "2740 creature replacement on face4 returns an Aqua Soldier to its owner hand 1",
+      "passed": true
+    },
+    {
+      "name": "2740 fixed RNG endpoints map to face1 and face6 without extra draws 1",
+      "passed": true
+    },
+    {
+      "name": "2740 decline source ability leaves paid spell in grave and never samples RNG 1",
+      "passed": true
+    },
+    {
+      "name": "2740 deck loss on first draw stops the two remaining rolls 1",
+      "passed": true
+    },
+    {
+      "name": "phase2740 full official faces, stats, images, restrictions and original/reprint IDs",
+      "passed": true
+    },
+    {
+      "name": "2740 complete paid paper card and exact roll count dmd34-001 0",
+      "passed": true
+    },
+    {
+      "name": "2740 complete paid paper card and exact roll count dmd34-003 0",
+      "passed": true
+    },
+    {
+      "name": "2740 complete paid paper card and exact roll count dmd34-008 0",
+      "passed": true
+    },
+    {
+      "name": "2740 complete paid paper card and exact roll count dmd34-004 0",
+      "passed": true
+    },
+    {
+      "name": "2740 decline has no random draw and keeps all other creature abilities 0",
+      "passed": true
+    },
+    {
+      "name": "2740 consent is per player and persists through encrypted restoration 0",
+      "passed": true
+    },
+    {
+      "name": "2740 first face moves exactly the physical top into mana 0",
+      "passed": true
+    },
+    {
+      "name": "2740 third face stacks extra breaks and expires at the turn end 0",
+      "passed": true
+    },
+    {
+      "name": "2740 fourth face chooses a legal cost7 body and excludes untargetable and cost8 0",
+      "passed": true
+    },
+    {
+      "name": "2740 fifth face forces even a losing battle with one creature on each side 0",
+      "passed": true
+    },
+    {
+      "name": "2740 sixth face forces a nonevolution from mana without color or cost limits 0",
+      "passed": true
+    },
+    {
+      "name": "2740 QA37890 entry draw waits until all three rolls finish 0",
+      "passed": true
+    },
+    {
+      "name": "2740 no-target result continues the next roll and cannot become a direct attack 0",
+      "passed": true
+    },
+    {
+      "name": "2740 no evolution body is permitted by the sixth face 0",
+      "passed": true
+    },
+    {
+      "name": "2740 roll selection and choice AI leave hidden identities and RNG untouched 0",
+      "passed": true
+    },
+    {
+      "name": "2740 native two-account consent and roll survive encrypted continuation 0",
+      "passed": true
+    },
+    {
+      "name": "2740 complete paid paper card and exact roll count dmd34-001 1",
+      "passed": true
+    },
+    {
+      "name": "2740 complete paid paper card and exact roll count dmd34-003 1",
+      "passed": true
+    },
+    {
+      "name": "2740 complete paid paper card and exact roll count dmd34-008 1",
+      "passed": true
+    },
+    {
+      "name": "2740 complete paid paper card and exact roll count dmd34-004 1",
+      "passed": true
+    },
+    {
+      "name": "2740 decline has no random draw and keeps all other creature abilities 1",
+      "passed": true
+    },
+    {
+      "name": "2740 consent is per player and persists through encrypted restoration 1",
+      "passed": true
+    },
+    {
+      "name": "2740 first face moves exactly the physical top into mana 1",
+      "passed": true
+    },
+    {
+      "name": "2740 third face stacks extra breaks and expires at the turn end 1",
+      "passed": true
+    },
+    {
+      "name": "2740 fourth face chooses a legal cost7 body and excludes untargetable and cost8 1",
+      "passed": true
+    },
+    {
+      "name": "2740 fifth face forces even a losing battle with one creature on each side 1",
+      "passed": true
+    },
+    {
+      "name": "2740 sixth face forces a nonevolution from mana without color or cost limits 1",
+      "passed": true
+    },
+    {
+      "name": "2740 QA37890 entry draw waits until all three rolls finish 1",
+      "passed": true
+    },
+    {
+      "name": "2740 no-target result continues the next roll and cannot become a direct attack 1",
+      "passed": true
+    },
+    {
+      "name": "2740 no evolution body is permitted by the sixth face 1",
+      "passed": true
+    },
+    {
+      "name": "2740 roll selection and choice AI leave hidden identities and RNG untouched 1",
+      "passed": true
+    },
+    {
+      "name": "2740 native two-account consent and roll survive encrypted continuation 1",
+      "passed": true
+    },
+    {
+      "name": "phase2700 active attacker chooses replacement and no-card Mekraid still prevents destruction 0",
+      "passed": true
+    },
+    {
+      "name": "phase2700 QA43348 replacement Mekraid executes legal Giant 0,creature",
+      "passed": true
+    },
+    {
+      "name": "phase2700 QA43348 replacement Mekraid executes legal Giant 0,seed",
+      "passed": true
+    },
+    {
+      "name": "phase2700 QA43348 replacement Mekraid executes legal Giant 0,spell",
+      "passed": true
+    },
+    {
+      "name": "phase2700 nonactive defender owns replacement decision when opponent attacker loses 0",
+      "passed": true
+    },
+    {
+      "name": "phase2700 equality pauses simultaneous deaths while Mekraid then only original Giant dies 0",
+      "passed": true
+    },
+    {
+      "name": "phase2700 inactive Giant cannot replace enemy battle destruction 0,ignored",
+      "passed": true
+    },
+    {
+      "name": "phase2700 inactive Giant cannot replace enemy battle destruction 0,sealed",
+      "passed": true
+    },
+    {
+      "name": "phase2700 encrypted replacement choice and legal use resume one original battle 0",
+      "passed": true
+    },
+    {
+      "name": "phase2700 active attacker chooses replacement and no-card Mekraid still prevents destruction 1",
+      "passed": true
+    },
+    {
+      "name": "phase2700 QA43348 replacement Mekraid executes legal Giant 1,creature",
+      "passed": true
+    },
+    {
+      "name": "phase2700 QA43348 replacement Mekraid executes legal Giant 1,seed",
+      "passed": true
+    },
+    {
+      "name": "phase2700 QA43348 replacement Mekraid executes legal Giant 1,spell",
+      "passed": true
+    },
+    {
+      "name": "phase2700 nonactive defender owns replacement decision when opponent attacker loses 1",
+      "passed": true
+    },
+    {
+      "name": "phase2700 equality pauses simultaneous deaths while Mekraid then only original Giant dies 1",
+      "passed": true
+    },
+    {
+      "name": "phase2700 inactive Giant cannot replace enemy battle destruction 1,ignored",
+      "passed": true
+    },
+    {
+      "name": "phase2700 inactive Giant cannot replace enemy battle destruction 1,sealed",
+      "passed": true
+    },
+    {
+      "name": "phase2700 encrypted replacement choice and legal use resume one original battle 1",
+      "passed": true
+    },
+    {
+      "name": "phase2700 both Giants equality each controller may replace one loss before simultaneous event 0",
+      "passed": true
+    },
+    {
+      "name": "phase2700 Mekraid evolution keeps original battling unit pending destruction 0",
+      "passed": true
+    },
+    {
+      "name": "phase2700 actual Slayer late destruction remains after victim battle death was replaced 0",
+      "passed": true
+    },
+    {
+      "name": "phase2700 both own creatures in effect battle never meet opponent-only replacement 0",
+      "passed": true
+    },
+    {
+      "name": "phase2700 copied Giant gets replacement using its own live source identity 0",
+      "passed": true
+    },
+    {
+      "name": "phase2700 unaffected earlier foreign battle replacement exposes valid numbered online actions 0",
+      "passed": true
+    },
+    {
+      "name": "phase2700 both Giants equality each controller may replace one loss before simultaneous event 1",
+      "passed": true
+    },
+    {
+      "name": "phase2700 Mekraid evolution keeps original battling unit pending destruction 1",
+      "passed": true
+    },
+    {
+      "name": "phase2700 actual Slayer late destruction remains after victim battle death was replaced 1",
+      "passed": true
+    },
+    {
+      "name": "phase2700 both own creatures in effect battle never meet opponent-only replacement 1",
+      "passed": true
+    },
+    {
+      "name": "phase2700 copied Giant gets replacement using its own live source identity 1",
+      "passed": true
+    },
+    {
+      "name": "phase2700 unaffected earlier foreign battle replacement exposes valid numbered online actions 1",
+      "passed": true
+    },
+    {
+      "name": "phase2700 only actual battling Giant offers replacement despite an additional allied copy 0",
+      "passed": true
+    },
+    {
+      "name": "phase2700 only actual battling Giant offers replacement despite an additional allied copy 1",
+      "passed": true
+    },
+    {
+      "name": "qr2713 sat battle win optionally draws one 0",
+      "passed": true
+    },
+    {
+      "name": "qr2713 invalid reading leaves pending native decision untouched 0",
+      "passed": true
+    },
+    {
+      "name": "qr2713 sat battle win optionally draws one 1",
+      "passed": true
+    },
+    {
+      "name": "qr2713 invalid reading leaves pending native decision untouched 1",
+      "passed": true
+    },
+    {
+      "name": "qr2713 evolution retains its printed battle win and independently gained optional draw 0",
+      "passed": true
+    },
+    {
+      "name": "qr2713 grave summons read QR once without spending origin permission before payment 0",
+      "passed": true
+    },
+    {
+      "name": "qr2713 native optional battle win draw can be declined 0",
+      "passed": true
+    },
+    {
+      "name": "qr2713 evolution retains its printed battle win and independently gained optional draw 1",
+      "passed": true
+    },
+    {
+      "name": "qr2713 grave summons read QR once without spending origin permission before payment 1",
+      "passed": true
+    },
+    {
+      "name": "qr2713 native optional battle win draw can be declined 1",
+      "passed": true
+    },
+    {
+      "name": "qr2713 actual Ov Shield execution reads before stacked shield movement and restores pending QR 0,sun",
+      "passed": true
+    },
+    {
+      "name": "qr2713 actual Ov Shield execution reads before stacked shield movement and restores pending QR 0,",
+      "passed": true
+    },
+    {
+      "name": "qr2713 actual Ov Shield execution reads before stacked shield movement and restores pending QR 1,sun",
+      "passed": true
+    },
+    {
+      "name": "qr2713 actual Ov Shield execution reads before stacked shield movement and restores pending QR 1,",
+      "passed": true
+    },
+    {
+      "name": "dm30-011 battles two opposing creatures, with tapping only for Kisana",
+      "passed": true
+    },
+    {
+      "name": "dmrp05-051 battles two opposing creatures, with tapping only for Kisana",
+      "passed": true
+    },
+    {
+      "name": "dm19-s04 battles two opposing creatures, with tapping only for Kisana",
+      "passed": true
+    },
+    {
+      "name": "dm22rp2-065 battles two opposing creatures, with tapping only for Kisana",
+      "passed": true
+    },
+    {
+      "name": "dmrp19-085 battles two opposing creatures, with tapping only for Kisana",
+      "passed": true
+    },
+    {
+      "name": "Kisana taps its only available creature without starting a battle",
+      "passed": true
+    },
+    {
+      "name": "An effect battle can select two allies and does not apply Power Attacker",
+      "passed": true
+    },
+    {
+      "name": "Galactic battle substitution is not offered when two allied creatures fight",
+      "passed": true
+    },
+    {
+      "name": "A shield-triggered effect battle finishes before the attack continues",
+      "passed": true
+    },
+    {
+      "name": "Inaba starts a battle with the actual attacking evolution",
+      "passed": true
+    },
+    {
+      "name": "dmd15-005 adds power only during an applicable battle",
+      "passed": true
+    },
+    {
+      "name": "promoy13-008 adds power only during an applicable battle",
+      "passed": true
+    },
+    {
+      "name": "Tyson breaks three shields by winning a battle",
+      "passed": true
+    }
+  ],
+  "invariants": {
+    "phase": 2740,
+    "baseline": "cadb29be8d38424ed6d0b675b05a1d05f5be29e1",
+    "before": 11836,
+    "after": 11840,
+    "added": 4,
+    "oldDefinitionsUnchanged": 11836,
+    "oldImageUrlsUnchanged": 11836,
+    "duplicateNames": 0,
+    "duplicateIds": 0,
+    "existingCatalogueAndDetailsUnchanged": true,
+    "existingServerAndDeckStorageFilesUnchanged": true,
+    "existingIdsAndSaveFormatPreserved": true
+  },
+  "incompleteVerification": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "engineVersion": "0.605.57",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  }
+}

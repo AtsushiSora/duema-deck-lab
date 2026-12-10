@@ -1,3 +1,4 @@
+import {gachaPending2740} from './gacha2740.js';
 import {gameOutcome,endWithoutWinner} from './game-outcome.js';
 import {canonicalCardName,correctedPrintedName2716} from './card-name-aliases.js';
 import {correctedGodName2716} from './god-creature-names2466.js';
@@ -26,7 +27,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.42';
 import {createStrategicAI} from './strategic-ai.js?v=0.722.42';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.605.56';
+export const ENGINE_VERSION='0.605.57';
 export const AI_VERSION='2.3.442';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -129,7 +130,7 @@ function chainComponents2229(parts,order){
 // Rule804.4: unlinking to one survivor preserves the same creature identity.
 function followGodPowerSource2234(s,p,old,next){
  const compares=t=>['TargetBelowSource692','g34_TargetBelowSource692'].includes(t.op)||t.defs?.some(compares)||t.elseDefs?.some(compares);
- const entries=[...(s.pendingEffects||[]),...(s.triggers?.entries||[]),...(s.judge?.deferredEffects||[])];
+ const entries=[...(s.pendingEffects||[]),...(s.triggers?.entries||[]),...(s.judge?.deferredEffects||[]),...gachaPending2740(s)];
  for(const entry of entries){const t=entry.task;if(t?.p===p&&t.uid===old.uid&&(t.incarnation||0)===(old.incarnation||0)&&compares(t)){
   t.uid=next.uid;t.incarnation=next.incarnation||0;
   if(entry.uid===old.uid){entry.uid=next.uid;entry.incarnation=next.incarnation||0;}
@@ -2830,7 +2831,7 @@ function rememberBattleInformation(s,owner,host,leaving){
  for(const r of s.attackLifecycle?.g2361Ultima||[])if(r.p===owner&&leaving.some(x=>x.uid===r.uid&&(x.incarnation||0)===r.incarnation)){
   const n=power(host,host.uid===s.attack?.attacker,s);r.lastPower=n===Infinity?'∞':n===-Infinity?'-∞':n;
  }
- const pending=[...(s.pendingEffects||[]),...(s.triggers?.entries||[]),...(s.judge?.deferredEffects||[])];
+ const pending=[...(s.pendingEffects||[]),...(s.triggers?.entries||[]),...(s.judge?.deferredEffects||[]),...gachaPending2740(s)];
  const all=[...pending.map(e=>e.task),...(s.extTasks||[])].filter(Boolean);
  const departs=ref=>leaving.some(card=>card.uid===ref.uid&&(card.incarnation||0)===(ref.incarnation||0));
  // A pending Molto Ha mode reads its last equipment state if the source leaves.
@@ -2950,8 +2951,8 @@ function recordLastPower(s,p,c,leaving){extra.cyber.recordBattleCards(s,p,leavin
  // Attack-duration cast restrictions remain through pending effects after the attacker leaves (QA41551).
  const a=s.attackLifecycle;if(a&&a.player===p&&a.uid===c.uid&&a.incarnation===(c.incarnation||0)&&leaving.some(x=>x.uid===c.uid&&(x.incarnation||0)===a.incarnation)&&(effectiveCard(c,s).g277AttackSpellLock||(c.g35Maximum||[]).some(g=>g.turn===s.turn)))a.g494SpellLock=1-p;
  // Attack effects may read the original creature's last cost after an exchange (QA34245).
- for(const t of [...(s.extTasks||[]),s.decision?.task,...(s.pendingEffects||[]).map(e=>e.task),...(s.triggers?.entries||[]).map(e=>e.task),...(s.judge?.deferredEffects||[]).map(e=>e.task)].filter(Boolean)){const r=t.g399Attacker;if(r&&r.cost!==undefined&&leaving.some(x=>x.uid===r.uid&&(x.incarnation||0)===r.incarnation))r.cost=costValue(effectiveCard(c,s))===Infinity?'∞':costValue(effectiveCard(c,s));}
- for(const e of [...(s.pendingEffects||[]),...(s.triggers?.entries||[]),...(s.judge?.deferredEffects||[])])if(e.player===p&&leaving.some(x=>x.uid===e.uid&&(x.incarnation||0)===(e.incarnation||0))){e.lastKnownCost=effectiveCard(c,s).cost;e.lastKnownPower=power(c,c.uid===s.attack?.attacker,s);e.lastKnownCount=layers(c).length;if(e.task)e.task.lastKnownCount=e.lastKnownCount;}
+ for(const t of [...(s.extTasks||[]),s.decision?.task,...(s.pendingEffects||[]).map(e=>e.task),...(s.triggers?.entries||[]).map(e=>e.task),...(s.judge?.deferredEffects||[]).map(e=>e.task),...gachaPending2740(s).map(e=>e.task)].filter(Boolean)){const r=t.g399Attacker;if(r&&r.cost!==undefined&&leaving.some(x=>x.uid===r.uid&&(x.incarnation||0)===r.incarnation))r.cost=costValue(effectiveCard(c,s))===Infinity?'∞':costValue(effectiveCard(c,s));}
+ for(const e of [...(s.pendingEffects||[]),...(s.triggers?.entries||[]),...(s.judge?.deferredEffects||[]),...gachaPending2740(s)])if(e.player===p&&leaving.some(x=>x.uid===e.uid&&(x.incarnation||0)===(e.incarnation||0))){e.lastKnownCost=effectiveCard(c,s).cost;e.lastKnownPower=power(c,c.uid===s.attack?.attacker,s);e.lastKnownCount=layers(c).length;if(e.task)e.task.lastKnownCount=e.lastKnownCount;}
 }
 // Emit one battlefield event only when an existing tapped card really untaps.
 function bellSources2459(s){return s.players.flatMap((own,p)=>own.battle.filter(x=>!x.sealed&&!x.faceDown&&isCreature(s,x)&&effectiveCard(x,s).g2459Bell&&!abilitiesIgnored(s,x)).map(x=>({p,x})));}
@@ -6385,7 +6386,8 @@ function enqueueEffect(s,p,entry,deferred){
  const hasPriority=doubles&&!competing&&s.active===p;
  if(!replacements&&!hasPriority&&s.g24EntryMute===p&&s.players[p].battle.some(x=>(entry.uid?x.uid===entry.uid:x.cardId===entry.source)&&isCreature(s,x)))return;
  if(self&&!replacements&&!hasPriority&&s.players[1-p].battle.some(x=>effectiveCard(x,s).selfEntrySilence))return;
- const queue=deferred??(s.triggers?s.triggers.entries:(s.pendingEffects??=[]));
+ // QA37890: roll-generated triggered abilities wait until this whole gacha ability ends.
+ const queue=s.g2740Gacha?.effects??deferred??(s.triggers?s.triggers.entries:(s.pendingEffects??=[]));
  if(replacements&&!hasPriority&&(!doubles||competing))entry={...entry,g1364EntryReplacement:structuredClone(replacements)};
  if(eligible&&!ctx.g2277Tamaseed){
   if(!ctx.g2479Event)ctx.g2479Event={turn:s.turn,id:s.g2479EntrySerial=(s.g2479EntrySerial||0)+1,player:p,uid:ctx.uid,incarnation:entry.incarnation||0,
