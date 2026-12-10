@@ -1,0 +1,636 @@
+{
+  "phase": 2727,
+  "baseline": "a1789018bd516d2f63de9191c6b611fe7153355b",
+  "checkedAt": "2026-12-10T13:25:38.532Z",
+  "baseCount": 11817,
+  "target": 11849,
+  "description": "Practical new three-color decision spell and two low-cost reusable trigger removal seeds. Published previews, not claimed tournament adoption.",
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/",
+    "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+    "https://dm.takaratomy.co.jp/product/dm23ex3/"
+  ],
+  "priorityEvidence": {
+    "basis": "Six-cost flexible ramp/grave setup, mass power removal and reanimation;two-cost element removal and Slayer-fight seeds repeat on leave.",
+    "sources": [
+      "https://www.youtube.com/watch?v=jCRFXYrcL6M",
+      "https://www.youtube.com/watch?v=y9iQrL_-07g"
+    ],
+    "forecast": true,
+    "tournamentAdoptionClaimed": false
+  },
+  "cards": [
+    {
+      "id": "dm26rp4-S011",
+      "name": "原死殻と宙星始の決断",
+      "source": "https://www.youtube.com/watch?v=jCRFXYrcL6M",
+      "image": "assets/card-previews/dm26rp4-S011.jpg",
+      "imageSha256": "51bf10a31e69edf9cb407d474f3c021e6820433c15cd49e1a7e0d764ee7ff8cc",
+      "imageEvidenceFile": "dist/assets/card-previews/dm26rp4-S011.jpg",
+      "sourceEvidenceFile": "tools/official-video-evidence/dm26rp4-S011.json",
+      "sourceSha256": "02bd191e1bed500c8b6650212e239abae4c165f696e2474b756104bb92066d3f",
+      "printedManaValue": 1,
+      "faces": [
+        {
+          "name": "原死殻と宙星始の決断",
+          "typeText": "呪文",
+          "civilizationText": "水/闇/自然",
+          "civilizations": [
+            "水",
+            "闇",
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "race": "",
+          "powerText": "",
+          "abilityText": "このターン、相手のクリーチャーが相手のマナゾーンのカードをタップせずに出ていたら、自分のシールドゾーンにあるこの呪文に「S・トリガー」を与える。\n次の中から２回選ぶ。同じものを選んでもよい。\n▶自分の山札の上から４枚を見る。その中から１枚をマナゾーンに、残りを墓地に置く。\n▶このターン、相手のクリーチャーすべてのパワーを、自分の墓地にあるカード１枚につき－1000する。\n▶自分のマナゾーンにあるカードの枚数以下のコストのクリーチャーを１体、自分の墓地から出す。",
+          "missingFields": []
+        }
+      ],
+      "imageReviewed": true,
+      "reviewedAt": "2026-12-10T13:25:38.532Z",
+      "printedId": "26RP4 SR S11/S11",
+      "releaseDate": "2026-12-19",
+      "productPreview": true,
+      "publisher": "Takara Tomy DuelTube",
+      "rarity": "SR",
+      "artist": "haisiro",
+      "timestampSeconds": 159,
+      "allExactPrints": [
+        "dm26rp4-S011"
+      ],
+      "searchFile": "tmp/duema-target-10000/dec10/phase2727/search-dm26rp4-S011.html",
+      "searchSha256": "bf482c31a2f4e31825dd7e49b9275e65a2dc02be5f8e6a5baf46f78080191e04",
+      "spec": {
+        "g876ShieldTriggerCondition": {
+          "g2727OpponentUnpaidCreature": true
+        },
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Choose",
+            "g1045Preselect": 2,
+            "g184Modes": true,
+            "modes": [
+              {
+                "label": "山札4枚から1枚をマナ、残りを墓地へ",
+                "defs": [
+                  {
+                    "op": "Look",
+                    "n": 4,
+                    "stages": [
+                      {
+                        "to": "mana",
+                        "n": 1
+                      }
+                    ],
+                    "rest": "grave"
+                  }
+                ]
+              },
+              {
+                "label": "相手すべてを自分の墓地1枚につき－1000",
+                "defs": [
+                  {
+                    "op": "CountPower561",
+                    "zone": "grave",
+                    "filter": {},
+                    "amount": -1000,
+                    "defs": [
+                      {
+                        "op": "GroupPower",
+                        "owner": "opponent",
+                        "filter": {
+                          "creature": true
+                        },
+                        "g561Scale": true,
+                        "spell": true
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "label": "自分のマナ枚数以下のコストを墓地から出す",
+                "defs": [
+                  {
+                    "op": "Select",
+                    "origin": "grave",
+                    "n": 1,
+                    "deploy": true,
+                    "g746OwnManaCost": true,
+                    "filter": {
+                      "creature": true
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "officialProductPreview": true,
+      "canonicalId": "dm26rp4-S011",
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchFile": "tmp/duema-target-10000/dec10/phase2727/search-dm26rp4-S011.html",
+        "searchSha256": "bf482c31a2f4e31825dd7e49b9275e65a2dc02be5f8e6a5baf46f78080191e04",
+        "allSearchIds": [],
+        "allExactPrints": [
+          "dm26rp4-S011"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true,
+        "officialPreview": {
+          "id": "dm26rp4-S011",
+          "name": "原死殻と宙星始の決断",
+          "source": "https://www.youtube.com/watch?v=jCRFXYrcL6M",
+          "image": "assets/card-previews/dm26rp4-S011.jpg",
+          "imageSha256": "51bf10a31e69edf9cb407d474f3c021e6820433c15cd49e1a7e0d764ee7ff8cc",
+          "imageEvidenceFile": "dist/assets/card-previews/dm26rp4-S011.jpg",
+          "sourceEvidenceFile": "tools/official-video-evidence/dm26rp4-S011.json",
+          "sourceSha256": "02bd191e1bed500c8b6650212e239abae4c165f696e2474b756104bb92066d3f",
+          "printedManaValue": 1,
+          "faces": [
+            {
+              "name": "原死殻と宙星始の決断",
+              "typeText": "呪文",
+              "civilizationText": "水/闇/自然",
+              "civilizations": [
+                "水",
+                "闇",
+                "自然"
+              ],
+              "cost": 6,
+              "costText": "6",
+              "race": "",
+              "powerText": "",
+              "abilityText": "このターン、相手のクリーチャーが相手のマナゾーンのカードをタップせずに出ていたら、自分のシールドゾーンにあるこの呪文に「S・トリガー」を与える。\n次の中から２回選ぶ。同じものを選んでもよい。\n▶自分の山札の上から４枚を見る。その中から１枚をマナゾーンに、残りを墓地に置く。\n▶このターン、相手のクリーチャーすべてのパワーを、自分の墓地にあるカード１枚につき－1000する。\n▶自分のマナゾーンにあるカードの枚数以下のコストのクリーチャーを１体、自分の墓地から出す。",
+              "missingFields": []
+            }
+          ],
+          "imageReviewed": true,
+          "reviewedAt": "2026-12-10T13:25:38.532Z",
+          "printedId": "26RP4 SR S11/S11",
+          "releaseDate": "2026-12-19",
+          "productPreview": true,
+          "publisher": "Takara Tomy DuelTube",
+          "rarity": "SR",
+          "artist": "haisiro",
+          "timestampSeconds": 159,
+          "allExactPrints": [
+            "dm26rp4-S011"
+          ],
+          "searchFile": "tmp/duema-target-10000/dec10/phase2727/search-dm26rp4-S011.html",
+          "searchSha256": "bf482c31a2f4e31825dd7e49b9275e65a2dc02be5f8e6a5baf46f78080191e04"
+        }
+      },
+      "manaVerification": {
+        "checkedAt": "2026-12-10T13:25:38.532Z",
+        "source": "assets/card-previews/dm26rp4-S011.jpg",
+        "sha256": "51bf10a31e69edf9cb407d474f3c021e6820433c15cd49e1a7e0d764ee7ff8cc",
+        "printedManaValue": 1,
+        "reviewedAt": "2026-12-10T13:25:38.532Z"
+      },
+      "verification": {
+        "checkedAt": "2026-12-10T13:25:38.532Z",
+        "sha256": "02bd191e1bed500c8b6650212e239abae4c165f696e2474b756104bb92066d3f",
+        "facesMatched": true,
+        "imageSha256": "51bf10a31e69edf9cb407d474f3c021e6820433c15cd49e1a7e0d764ee7ff8cc"
+      }
+    },
+    {
+      "id": "dm26rp4-075",
+      "name": "ダンマの深像",
+      "source": "https://www.youtube.com/watch?v=y9iQrL_-07g",
+      "image": "assets/card-previews/dm26rp4-075.jpg",
+      "imageSha256": "c15c1a9e6fdcef929353fe0215a54ae5b01e529f0a25b53ffdfe06869a9c7eae",
+      "imageEvidenceFile": "dist/assets/card-previews/dm26rp4-075.jpg",
+      "sourceEvidenceFile": "tools/official-video-evidence/dm26rp4-075.json",
+      "sourceSha256": "6b7c8e874f13690fefaca0916755fa98492f3587938ef01fd9160fedc80a7d8c",
+      "printedManaValue": 1,
+      "faces": [
+        {
+          "name": "ダンマの深像",
+          "typeText": "タマシード",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 2,
+          "costText": "2",
+          "race": "アビスロイヤル",
+          "powerText": "",
+          "abilityText": "S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nこのタマシードが出た時または離れた時、相手のコスト４以下のエレメントを１つ選び、破壊する。",
+          "missingFields": []
+        }
+      ],
+      "imageReviewed": true,
+      "reviewedAt": "2026-12-10T13:25:38.532Z",
+      "printedId": "26RP4 C 75/77",
+      "releaseDate": "2026-12-19",
+      "productPreview": true,
+      "publisher": "Takara Tomy DuelTube",
+      "rarity": "C",
+      "artist": "Jun Ishimaru",
+      "timestampSeconds": 33,
+      "allExactPrints": [
+        "dm26rp4-075"
+      ],
+      "searchFile": "tmp/duema-target-10000/dec10/phase2727/search-dm26rp4-075.html",
+      "searchSha256": "bf482c31a2f4e31825dd7e49b9275e65a2dc02be5f8e6a5baf46f78080191e04",
+      "spec": {
+        "type": "seed",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "element": true,
+            "filter": {
+              "max": 4
+            },
+            "to": "grave"
+          }
+        ],
+        "g172Leave": [
+          {
+            "op": "Target",
+            "element": true,
+            "filter": {
+              "max": 4
+            },
+            "to": "grave"
+          }
+        ]
+      },
+      "officialProductPreview": true,
+      "canonicalId": "dm26rp4-075",
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchFile": "tmp/duema-target-10000/dec10/phase2727/search-dm26rp4-075.html",
+        "searchSha256": "bf482c31a2f4e31825dd7e49b9275e65a2dc02be5f8e6a5baf46f78080191e04",
+        "allSearchIds": [],
+        "allExactPrints": [
+          "dm26rp4-075"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true,
+        "officialPreview": {
+          "id": "dm26rp4-075",
+          "name": "ダンマの深像",
+          "source": "https://www.youtube.com/watch?v=y9iQrL_-07g",
+          "image": "assets/card-previews/dm26rp4-075.jpg",
+          "imageSha256": "c15c1a9e6fdcef929353fe0215a54ae5b01e529f0a25b53ffdfe06869a9c7eae",
+          "imageEvidenceFile": "dist/assets/card-previews/dm26rp4-075.jpg",
+          "sourceEvidenceFile": "tools/official-video-evidence/dm26rp4-075.json",
+          "sourceSha256": "6b7c8e874f13690fefaca0916755fa98492f3587938ef01fd9160fedc80a7d8c",
+          "printedManaValue": 1,
+          "faces": [
+            {
+              "name": "ダンマの深像",
+              "typeText": "タマシード",
+              "civilizationText": "闇/火",
+              "civilizations": [
+                "闇",
+                "火"
+              ],
+              "cost": 2,
+              "costText": "2",
+              "race": "アビスロイヤル",
+              "powerText": "",
+              "abilityText": "S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nこのタマシードが出た時または離れた時、相手のコスト４以下のエレメントを１つ選び、破壊する。",
+              "missingFields": []
+            }
+          ],
+          "imageReviewed": true,
+          "reviewedAt": "2026-12-10T13:25:38.532Z",
+          "printedId": "26RP4 C 75/77",
+          "releaseDate": "2026-12-19",
+          "productPreview": true,
+          "publisher": "Takara Tomy DuelTube",
+          "rarity": "C",
+          "artist": "Jun Ishimaru",
+          "timestampSeconds": 33,
+          "allExactPrints": [
+            "dm26rp4-075"
+          ],
+          "searchFile": "tmp/duema-target-10000/dec10/phase2727/search-dm26rp4-075.html",
+          "searchSha256": "bf482c31a2f4e31825dd7e49b9275e65a2dc02be5f8e6a5baf46f78080191e04"
+        }
+      },
+      "manaVerification": {
+        "checkedAt": "2026-12-10T13:25:38.532Z",
+        "source": "assets/card-previews/dm26rp4-075.jpg",
+        "sha256": "c15c1a9e6fdcef929353fe0215a54ae5b01e529f0a25b53ffdfe06869a9c7eae",
+        "printedManaValue": 1,
+        "reviewedAt": "2026-12-10T13:25:38.532Z"
+      },
+      "verification": {
+        "checkedAt": "2026-12-10T13:25:38.532Z",
+        "sha256": "6b7c8e874f13690fefaca0916755fa98492f3587938ef01fd9160fedc80a7d8c",
+        "facesMatched": true,
+        "imageSha256": "c15c1a9e6fdcef929353fe0215a54ae5b01e529f0a25b53ffdfe06869a9c7eae"
+      }
+    },
+    {
+      "id": "dm26rp4-077",
+      "name": "ロウの深像",
+      "source": "https://www.youtube.com/watch?v=y9iQrL_-07g",
+      "image": "assets/card-previews/dm26rp4-077.jpg",
+      "imageSha256": "3564f9998d4c191e6b11e6404a2c24d38388876e63d40f3e393a733cb24e311b",
+      "imageEvidenceFile": "dist/assets/card-previews/dm26rp4-077.jpg",
+      "sourceEvidenceFile": "tools/official-video-evidence/dm26rp4-077.json",
+      "sourceSha256": "ed4020e84ef66927ace32d11a1806e3798221d68b0df35296ef39017752396b9",
+      "printedManaValue": 1,
+      "faces": [
+        {
+          "name": "ロウの深像",
+          "typeText": "タマシード",
+          "civilizationText": "闇/自然",
+          "civilizations": [
+            "闇",
+            "自然"
+          ],
+          "cost": 2,
+          "costText": "2",
+          "race": "アビスロイヤル",
+          "powerText": "",
+          "abilityText": "S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nこのタマシードが出た時または離れた時、自分のクリーチャーを１体選び、このターン、そのクリーチャーに「スレイヤー」を与える。その後、相手のクリーチャーを１体選んでもよい。その２体をバトルさせる。（「スレイヤー」を持つクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）",
+          "missingFields": []
+        }
+      ],
+      "imageReviewed": true,
+      "reviewedAt": "2026-12-10T13:25:38.532Z",
+      "printedId": "26RP4 C 77/77",
+      "releaseDate": "2026-12-19",
+      "productPreview": true,
+      "publisher": "Takara Tomy DuelTube",
+      "rarity": "C",
+      "artist": "Moopic",
+      "timestampSeconds": 46,
+      "allExactPrints": [
+        "dm26rp4-077"
+      ],
+      "searchFile": "tmp/duema-target-10000/dec10/phase2727/search-dm26rp4-077.html",
+      "searchSha256": "bf482c31a2f4e31825dd7e49b9275e65a2dc02be5f8e6a5baf46f78080191e04",
+      "spec": {
+        "type": "seed",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Fight240",
+            "g1891Grant": {
+              "slayer": true
+            },
+            "g1891EnemyOptional": true
+          }
+        ],
+        "g172Leave": [
+          {
+            "op": "Fight240",
+            "g1891Grant": {
+              "slayer": true
+            },
+            "g1891EnemyOptional": true
+          }
+        ]
+      },
+      "officialProductPreview": true,
+      "canonicalId": "dm26rp4-077",
+      "reprintVerification": {
+        "source": "https://dm.takaratomy.co.jp/card/",
+        "searchFile": "tmp/duema-target-10000/dec10/phase2727/search-dm26rp4-077.html",
+        "searchSha256": "bf482c31a2f4e31825dd7e49b9275e65a2dc02be5f8e6a5baf46f78080191e04",
+        "allSearchIds": [],
+        "allExactPrints": [
+          "dm26rp4-077"
+        ],
+        "excluded": [],
+        "allImagesReviewed": true,
+        "officialPreview": {
+          "id": "dm26rp4-077",
+          "name": "ロウの深像",
+          "source": "https://www.youtube.com/watch?v=y9iQrL_-07g",
+          "image": "assets/card-previews/dm26rp4-077.jpg",
+          "imageSha256": "3564f9998d4c191e6b11e6404a2c24d38388876e63d40f3e393a733cb24e311b",
+          "imageEvidenceFile": "dist/assets/card-previews/dm26rp4-077.jpg",
+          "sourceEvidenceFile": "tools/official-video-evidence/dm26rp4-077.json",
+          "sourceSha256": "ed4020e84ef66927ace32d11a1806e3798221d68b0df35296ef39017752396b9",
+          "printedManaValue": 1,
+          "faces": [
+            {
+              "name": "ロウの深像",
+              "typeText": "タマシード",
+              "civilizationText": "闇/自然",
+              "civilizations": [
+                "闇",
+                "自然"
+              ],
+              "cost": 2,
+              "costText": "2",
+              "race": "アビスロイヤル",
+              "powerText": "",
+              "abilityText": "S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nこのタマシードが出た時または離れた時、自分のクリーチャーを１体選び、このターン、そのクリーチャーに「スレイヤー」を与える。その後、相手のクリーチャーを１体選んでもよい。その２体をバトルさせる。（「スレイヤー」を持つクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）",
+              "missingFields": []
+            }
+          ],
+          "imageReviewed": true,
+          "reviewedAt": "2026-12-10T13:25:38.532Z",
+          "printedId": "26RP4 C 77/77",
+          "releaseDate": "2026-12-19",
+          "productPreview": true,
+          "publisher": "Takara Tomy DuelTube",
+          "rarity": "C",
+          "artist": "Moopic",
+          "timestampSeconds": 46,
+          "allExactPrints": [
+            "dm26rp4-077"
+          ],
+          "searchFile": "tmp/duema-target-10000/dec10/phase2727/search-dm26rp4-077.html",
+          "searchSha256": "bf482c31a2f4e31825dd7e49b9275e65a2dc02be5f8e6a5baf46f78080191e04"
+        }
+      },
+      "manaVerification": {
+        "checkedAt": "2026-12-10T13:25:38.532Z",
+        "source": "assets/card-previews/dm26rp4-077.jpg",
+        "sha256": "3564f9998d4c191e6b11e6404a2c24d38388876e63d40f3e393a733cb24e311b",
+        "printedManaValue": 1,
+        "reviewedAt": "2026-12-10T13:25:38.532Z"
+      },
+      "verification": {
+        "checkedAt": "2026-12-10T13:25:38.532Z",
+        "sha256": "ed4020e84ef66927ace32d11a1806e3798221d68b0df35296ef39017752396b9",
+        "facesMatched": true,
+        "imageSha256": "3564f9998d4c191e6b11e6404a2c24d38388876e63d40f3e393a733cb24e311b"
+      }
+    }
+  ],
+  "catalogueAdditions": [
+    {
+      "id": "dm26rp4-S011",
+      "name": "原死殻と宙星始の決断",
+      "source": "https://www.youtube.com/watch?v=jCRFXYrcL6M",
+      "faces": [
+        {
+          "name": "原死殻と宙星始の決断",
+          "typeText": "呪文",
+          "civilizationText": "水/闇/自然",
+          "civilizations": [
+            "水",
+            "闇",
+            "自然"
+          ],
+          "cost": 6,
+          "costText": "6",
+          "race": "",
+          "powerText": "",
+          "abilityText": "このターン、相手のクリーチャーが相手のマナゾーンのカードをタップせずに出ていたら、自分のシールドゾーンにあるこの呪文に「S・トリガー」を与える。\n次の中から２回選ぶ。同じものを選んでもよい。\n▶自分の山札の上から４枚を見る。その中から１枚をマナゾーンに、残りを墓地に置く。\n▶このターン、相手のクリーチャーすべてのパワーを、自分の墓地にあるカード１枚につき－1000する。\n▶自分のマナゾーンにあるカードの枚数以下のコストのクリーチャーを１体、自分の墓地から出す。",
+          "missingFields": []
+        }
+      ]
+    },
+    {
+      "id": "dm26rp4-075",
+      "name": "ダンマの深像",
+      "source": "https://www.youtube.com/watch?v=y9iQrL_-07g",
+      "faces": [
+        {
+          "name": "ダンマの深像",
+          "typeText": "タマシード",
+          "civilizationText": "闇/火",
+          "civilizations": [
+            "闇",
+            "火"
+          ],
+          "cost": 2,
+          "costText": "2",
+          "race": "アビスロイヤル",
+          "powerText": "",
+          "abilityText": "S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nこのタマシードが出た時または離れた時、相手のコスト４以下のエレメントを１つ選び、破壊する。",
+          "missingFields": []
+        }
+      ]
+    },
+    {
+      "id": "dm26rp4-077",
+      "name": "ロウの深像",
+      "source": "https://www.youtube.com/watch?v=y9iQrL_-07g",
+      "faces": [
+        {
+          "name": "ロウの深像",
+          "typeText": "タマシード",
+          "civilizationText": "闇/自然",
+          "civilizations": [
+            "闇",
+            "自然"
+          ],
+          "cost": 2,
+          "costText": "2",
+          "race": "アビスロイヤル",
+          "powerText": "",
+          "abilityText": "S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nこのタマシードが出た時または離れた時、自分のクリーチャーを１体選び、このターン、そのクリーチャーに「スレイヤー」を与える。その後、相手のクリーチャーを１体選んでもよい。その２体をバトルさせる。（「スレイヤー」を持つクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）",
+          "missingFields": []
+        }
+      ]
+    }
+  ],
+  "printAliases": [],
+  "held": [],
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": [],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-10T13:25:38.532Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dm26rp4-S011": 4,
+      "dm26rp4-075": 4,
+      "dm26rp4-077": 4
+    }
+  },
+  "validationNotes": {
+    "rulings": [
+      {
+        "source": "https://dm.takaratomy.co.jp/rule/qa/40186/",
+        "evidenceFile": "tmp/duema-target-10000/dec10/phase2727/ruling-0.html",
+        "sha256": "7025f0ca1b7a183cc3698e3958ca56a64f07737028445b79f7138261b8e46e73",
+        "application": "Choose both modes before resolution; resolve in printed order."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmrp13-091",
+        "evidenceFile": "tmp/duema-target-10000/dec10/phase2727/ruling-1.html",
+        "sha256": "450ce998e7203a10a8f42aa0be2f79e741ae576684659b1935246104e115576f",
+        "application": "Exact reuse of mandatory own Slayer grant followed by optional opposing battle."
+      },
+      {
+        "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm23bd7-006",
+        "evidenceFile": "tmp/duema-target-10000/dec10/phase2727/ruling-2.html",
+        "sha256": "891cbfda769d4489537dd8a91615dda09f9031f4b2fa53968e42ce0bb8a7a74b",
+        "application": "Existing paidMana creature-entry tracker already distinguishes spells, seeds, replaced entries and previous turns."
+      }
+    ],
+    "reuse": "All three complete abilities use existing Choose preselection, Look split, CountPower, GroupPower, mana-count Select, Target element destruction, entry/leave and Fight240 grant handlers. Only one opt-in ownCondition for current-turn opposing unpaid creature history is added.",
+    "previewScope": "Official future-set video previews, with unique-name official index searches returning no hits. No unannounced or unverified reprints claimed. Full source frames cropped without reconstruction; evidence image hashes pin exact files.",
+    "coverage": {
+      "focusedCases": 69,
+      "relatedCases": 27,
+      "totalDistinctCases": 96,
+      "bothSeats": true,
+      "nativePayment": true,
+      "conditionalShieldTrigger": true,
+      "preselectedPrintedOrderAndDuplicateModes": true,
+      "graveCountAndCurrentManaBoundaries": true,
+      "entryLeaveRemoval": true,
+      "slayerAndOptionalFight": true,
+      "encryptedSaveAndAuthority": true,
+      "physicalConservation": true,
+      "fullGamesRepeated": false
+    },
+    "repairs": [
+      {
+        "kind": "test-fixture-correction",
+        "detail": "The battle test expected attack:null, whereas a clean non-attack state has no attack property. Replaced with a falsy check; both revised cases pass. No runtime effect failure was found."
+      }
+    ],
+    "resolvedAttempts": [
+      {
+        "name": "focused-2727",
+        "command": [
+          "node",
+          "--test",
+          "tests/standard2727-effects.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 6.544,
+        "log": "tmp/duema-target-10000/focused-2727.log",
+        "status": "resolved-before-commit",
+        "reason": "The battle test expected attack:null, whereas a clean non-attack state has no attack property. Replaced with a falsy check; both revised cases pass. No runtime effect failure was found.",
+        "logSha256": "5b94b8ed6bea60d4cf2ba21c5307f8efb8f614418af2e33148d260bd0cd6d215"
+      }
+    ],
+    "passedRuns": [
+      "research-2727",
+      "official-2727",
+      "focused-2727-fixture-corrected",
+      "focused-2727-edges",
+      "focused-2727-mana-orientation",
+      "related-2727-fight-entry",
+      "related-2727-modes",
+      "check-2727",
+      "audit-2727",
+      "invariants-2727"
+    ],
+    "nextCandidates": [
+      "トートロットの深像: official short at21-25sec; source frame26 was a transition and is not an accepted image.",
+      "Official DM26RP4 product/new publisher reveals; existing ordinary practical holds."
+    ],
+    "resumeProcedure": "Read latest commit/status/index/AGENTS/progress/processes and actual nameKey count. Prioritize remaining removal Tamaseed Totolot after a clean full frame review, then fresh official public cards and practical old gaps. Old low-use external-condition cards stay later. Use positive named regression selection; do not repeat full npm test, old long groups or verified96 cases without new impact. No push/publication/Netlify/automation."
+  }
+}

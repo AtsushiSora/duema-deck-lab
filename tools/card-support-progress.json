@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-10",
-  "catalogueNames": 11880,
-  "supportedNames": 11817,
+  "catalogueNames": 11883,
+  "supportedNames": 11820,
   "pendingNames": 63,
-  "phase": 2726,
+  "phase": 2727,
   "added": 3,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -918402,17 +918402,556 @@
         "pages": false,
         "netlifyUpdated": false
       }
+    },
+    {
+      "phase": 2727,
+      "checkedAt": "2026-12-10T13:30:57.344Z",
+      "baseline": "a1789018bd516d2f63de9191c6b611fe7153355b",
+      "status": "verified-local",
+      "target": 11849,
+      "before": 11817,
+      "currentNames": 11820,
+      "supported": 11820,
+      "pending": 63,
+      "remainingNames": 29,
+      "added": [
+        {
+          "id": "dm26rp4-S011",
+          "name": "原死殻と宙星始の決断"
+        },
+        {
+          "id": "dm26rp4-075",
+          "name": "ダンマの深像"
+        },
+        {
+          "id": "dm26rp4-077",
+          "name": "ロウの深像"
+        }
+      ],
+      "reprints": [],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2727,
+        "baseline": "a1789018bd516d2f63de9191c6b611fe7153355b",
+        "originalDefinitionsUnchanged": 11817,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11820,
+        "uniqueIds": 11820,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": false,
+        "oldDetailsRowsUnchanged": 11891,
+        "newCatalogueNames": 3,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 11817,
+        "existingImageReferenceRowsUnchanged": 16060,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "research-2727": {
+          "name": "research-2727",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/dec10/prepare2727.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.492,
+          "log": "tmp/duema-target-10000/research-2727.log",
+          "passed": 0,
+          "logSha256": "2d31ef20ea3ca6bd3d38157319a6ae3f2c931e7375ba359c68f0122462f1e1d3"
+        },
+        "official-2727": {
+          "name": "official-2727",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2727.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.031,
+          "log": "tmp/duema-target-10000/official-2727.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2727-fixture-corrected": {
+          "name": "focused-2727-fixture-corrected",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Row Slayer trades",
+            "tests/standard2727-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.259,
+          "log": "tmp/duema-target-10000/focused-2727-fixture-corrected.log",
+          "passed": 2,
+          "logSha256": "b8a5171f049ff671b76ae483d8a450baccf6df8784831545ad6c72112e36005d"
+        },
+        "focused-2727-edges": {
+          "name": "focused-2727-edges",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=zero grave minus|condition survives|one-card mandatory|ignored leaving|no own creature",
+            "tests/standard2727-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.026,
+          "log": "tmp/duema-target-10000/focused-2727-edges.log",
+          "passed": 10,
+          "logSha256": "cbe0821662b67e577764e68cb04540d1b3e0f45d6b7466b40f7d27f0119bdd9c"
+        },
+        "focused-2727-mana-orientation": {
+          "name": "focused-2727-mana-orientation",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=selected multicolor mana",
+            "tests/standard2727-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.922,
+          "log": "tmp/duema-target-10000/focused-2727-mana-orientation.log",
+          "passed": 2,
+          "logSha256": "c8534606c5a848ea112ab6785d025a5e7dcd7db0fdfdb9f435b66ab7b15b8f80"
+        },
+        "related-2727-fight-entry": {
+          "name": "related-2727-fight-entry",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Oni mandatoryownSlayer|Oni NOenemy|LOSTMEMORY actualCREATUREonly|LOSTMEMORY actualBLOCK|LOSTMEMORY ENDgraveability",
+            "tests/standard1891-effects.test.mjs",
+            "tests/standard2115-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.231,
+          "log": "tmp/duema-target-10000/related-2727-fight-entry.log",
+          "passed": 22,
+          "logSha256": "ca38b0ffdccbd9310e5efa9ce6cd995daa5a19be6dcc3114f959c57e2fa57491"
+        },
+        "related-2727-modes": {
+          "name": "related-2727-modes",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Decision preselects|Decision may choose|Decision grants its shield|Demons Light.*counts|Demons Light.*mandatory",
+            "tests/standard1045-effects.test.mjs",
+            "tests/standard561-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.292,
+          "log": "tmp/duema-target-10000/related-2727-modes.log",
+          "passed": 5,
+          "logSha256": "c3c897cfc98a31574689db87bcc9cbdd5015494368ea7ed91dc73f005f922dec"
+        },
+        "check-2727": {
+          "name": "check-2727",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 24.285,
+          "log": "tmp/duema-target-10000/check-2727.log",
+          "passed": 0,
+          "logSha256": "ec28947291d0de99517575ac7fb64869218d0a599867af1f8c652f8587e5bb1d"
+        },
+        "audit-2727": {
+          "name": "audit-2727",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.156,
+          "log": "tmp/duema-target-10000/audit-2727.log",
+          "passed": 0,
+          "logSha256": "92ed9a12c0f4268d9c54f561f1ec793ab41aa129cc2f40e1290200cc01531cf3"
+        },
+        "invariants-2727": {
+          "name": "invariants-2727",
+          "command": [
+            "node",
+            "tools/verify-target10000-invariants.mjs",
+            "2727"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.761,
+          "log": "tmp/duema-target-10000/invariants-2727.log",
+          "passed": 0,
+          "logSha256": "513bc855d0da62eb6ae776db64eb40a569696e73bae4c87df677d2cc2ed9c157"
+        }
+      },
+      "coverage": {
+        "focusedCases": 69,
+        "relatedCases": 27,
+        "totalDistinctCases": 96,
+        "bothSeats": true,
+        "nativePayment": true,
+        "conditionalShieldTrigger": true,
+        "preselectedPrintedOrderAndDuplicateModes": true,
+        "graveCountAndCurrentManaBoundaries": true,
+        "entryLeaveRemoval": true,
+        "slayerAndOptionalFight": true,
+        "encryptedSaveAndAuthority": true,
+        "physicalConservation": true,
+        "fullGamesRepeated": false
+      },
+      "focusedCaseAggregation": {
+        "total": 69,
+        "allLatestPass": true,
+        "cases": [
+          {
+            "name": "phase2727 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "2727 native printed mana, final destination, multicolor charge and identity 0,dm26rp4-S011",
+            "passed": true
+          },
+          {
+            "name": "2727 native printed mana, final destination, multicolor charge and identity 0,dm26rp4-075",
+            "passed": true
+          },
+          {
+            "name": "2727 native printed mana, final destination, multicolor charge and identity 0,dm26rp4-077",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster cannot pay without every printed civilization 0,水",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster cannot pay without every printed civilization 0,闇",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster cannot pay without every printed civilization 0,自然",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster selects both modes before resolution, repeated ramp looks privately and conserves physical cards 0",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster printed order resolves ramp before minus even when minus was chosen first 0",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster double minus counts grave cards once per resolution and affects enemies present then only 0",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster ramp then revival uses the increased mana boundary and newly milled creature 0",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster revival excludes spells, above-mana costs and grave movement locks 0",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster optional trigger requires opponent actual creature entry without tapping mana this turn 0",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster conditional trigger survives encrypted room and costs no mana 0",
+            "passed": true
+          },
+          {
+            "name": "2727 Danma entry destroys an opposing cost-four-or-less creature seed or field 0,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "2727 Danma entry destroys an opposing cost-four-or-less creature seed or field 0,dm26rp4-071",
+            "passed": true
+          },
+          {
+            "name": "2727 Danma entry destroys an opposing cost-four-or-less creature seed or field 0,dmr21-036",
+            "passed": true
+          },
+          {
+            "name": "2727 Danma cannot select protected creatures and high-cost elements 0",
+            "passed": true
+          },
+          {
+            "name": "2727 Row mandatory Slayer grant remains even with no enemy, optional battle can be declined 0",
+            "passed": true
+          },
+          {
+            "name": "2727 Row Slayer trades an outpowered ally with enemy, without declaring an attack 0",
+            "passed": true
+          },
+          {
+            "name": "2727 seeds repeat full leave ability for every zone and allow save continuation 0,dm26rp4-075,grave",
+            "passed": true
+          },
+          {
+            "name": "2727 seeds repeat full leave ability for every zone and allow save continuation 0,dm26rp4-075,hand",
+            "passed": true
+          },
+          {
+            "name": "2727 seeds repeat full leave ability for every zone and allow save continuation 0,dm26rp4-075,mana",
+            "passed": true
+          },
+          {
+            "name": "2727 seeds repeat full leave ability for every zone and allow save continuation 0,dm26rp4-077,grave",
+            "passed": true
+          },
+          {
+            "name": "2727 seeds repeat full leave ability for every zone and allow save continuation 0,dm26rp4-077,hand",
+            "passed": true
+          },
+          {
+            "name": "2727 seeds repeat full leave ability for every zone and allow save continuation 0,dm26rp4-077,mana",
+            "passed": true
+          },
+          {
+            "name": "2727 seeds are real native shield triggers even without Disaster condition 0,dm26rp4-075",
+            "passed": true
+          },
+          {
+            "name": "2727 seeds are real native shield triggers even without Disaster condition 0,dm26rp4-077",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster private deck inspection projects only to the resolving account 0",
+            "passed": true
+          },
+          {
+            "name": "2727 native printed mana, final destination, multicolor charge and identity 1,dm26rp4-S011",
+            "passed": true
+          },
+          {
+            "name": "2727 native printed mana, final destination, multicolor charge and identity 1,dm26rp4-075",
+            "passed": true
+          },
+          {
+            "name": "2727 native printed mana, final destination, multicolor charge and identity 1,dm26rp4-077",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster cannot pay without every printed civilization 1,水",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster cannot pay without every printed civilization 1,闇",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster cannot pay without every printed civilization 1,自然",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster selects both modes before resolution, repeated ramp looks privately and conserves physical cards 1",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster printed order resolves ramp before minus even when minus was chosen first 1",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster double minus counts grave cards once per resolution and affects enemies present then only 1",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster ramp then revival uses the increased mana boundary and newly milled creature 1",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster revival excludes spells, above-mana costs and grave movement locks 1",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster optional trigger requires opponent actual creature entry without tapping mana this turn 1",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster conditional trigger survives encrypted room and costs no mana 1",
+            "passed": true
+          },
+          {
+            "name": "2727 Danma entry destroys an opposing cost-four-or-less creature seed or field 1,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "2727 Danma entry destroys an opposing cost-four-or-less creature seed or field 1,dm26rp4-071",
+            "passed": true
+          },
+          {
+            "name": "2727 Danma entry destroys an opposing cost-four-or-less creature seed or field 1,dmr21-036",
+            "passed": true
+          },
+          {
+            "name": "2727 Danma cannot select protected creatures and high-cost elements 1",
+            "passed": true
+          },
+          {
+            "name": "2727 Row mandatory Slayer grant remains even with no enemy, optional battle can be declined 1",
+            "passed": true
+          },
+          {
+            "name": "2727 Row Slayer trades an outpowered ally with enemy, without declaring an attack 1",
+            "passed": true
+          },
+          {
+            "name": "2727 seeds repeat full leave ability for every zone and allow save continuation 1,dm26rp4-075,grave",
+            "passed": true
+          },
+          {
+            "name": "2727 seeds repeat full leave ability for every zone and allow save continuation 1,dm26rp4-075,hand",
+            "passed": true
+          },
+          {
+            "name": "2727 seeds repeat full leave ability for every zone and allow save continuation 1,dm26rp4-075,mana",
+            "passed": true
+          },
+          {
+            "name": "2727 seeds repeat full leave ability for every zone and allow save continuation 1,dm26rp4-077,grave",
+            "passed": true
+          },
+          {
+            "name": "2727 seeds repeat full leave ability for every zone and allow save continuation 1,dm26rp4-077,hand",
+            "passed": true
+          },
+          {
+            "name": "2727 seeds repeat full leave ability for every zone and allow save continuation 1,dm26rp4-077,mana",
+            "passed": true
+          },
+          {
+            "name": "2727 seeds are real native shield triggers even without Disaster condition 1,dm26rp4-075",
+            "passed": true
+          },
+          {
+            "name": "2727 seeds are real native shield triggers even without Disaster condition 1,dm26rp4-077",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster private deck inspection projects only to the resolving account 1",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster zero grave minus does not count the spell currently resolving 0",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster opponent free creature condition survives that creature leaving 0",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster one-card mandatory ramp loses normally without discarding or duplicating the physical card 0",
+            "passed": true
+          },
+          {
+            "name": "2727 Danma and Row effects do not originate from an ignored leaving seed 0",
+            "passed": true
+          },
+          {
+            "name": "2727 Row with no own creature cannot manufacture an enemy-only battle 0",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster zero grave minus does not count the spell currently resolving 1",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster opponent free creature condition survives that creature leaving 1",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster one-card mandatory ramp loses normally without discarding or duplicating the physical card 1",
+            "passed": true
+          },
+          {
+            "name": "2727 Danma and Row effects do not originate from an ignored leaving seed 1",
+            "passed": true
+          },
+          {
+            "name": "2727 Row with no own creature cannot manufacture an enemy-only battle 1",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster selected multicolor mana enters tapped; mono mana remains untapped 0",
+            "passed": true
+          },
+          {
+            "name": "2727 Disaster selected multicolor mana enters tapped; mono mana remains untapped 1",
+            "passed": true
+          }
+        ]
+      },
+      "totalTestsPassed": 96,
+      "manifest": "tools/support-phase-2727.json",
+      "priorityEvidence": {
+        "basis": "Six-cost flexible ramp/grave setup, mass power removal and reanimation;two-cost element removal and Slayer-fight seeds repeat on leave.",
+        "sources": [
+          "https://www.youtube.com/watch?v=jCRFXYrcL6M",
+          "https://www.youtube.com/watch?v=y9iQrL_-07g"
+        ],
+        "forecast": true,
+        "tournamentAdoptionClaimed": false
+      },
+      "repairs": [
+        {
+          "kind": "test-fixture-correction",
+          "detail": "The battle test expected attack:null, whereas a clean non-attack state has no attack property. Replaced with a falsy check; both revised cases pass. No runtime effect failure was found."
+        }
+      ],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2727",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2727-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.544,
+          "log": "tmp/duema-target-10000/focused-2727.log",
+          "status": "resolved-before-commit",
+          "reason": "The battle test expected attack:null, whereas a clean non-attack state has no attack property. Replaced with a falsy check; both revised cases pass. No runtime effect failure was found.",
+          "logSha256": "5b94b8ed6bea60d4cf2ba21c5307f8efb8f614418af2e33148d260bd0cd6d215"
+        }
+      ],
+      "held": [],
+      "nextCandidates": [
+        "トートロットの深像: official short at21-25sec; source frame26 was a transition and is not an accepted image.",
+        "Official DM26RP4 product/new publisher reveals; existing ordinary practical holds."
+      ],
+      "registeredCardVerificationPending": [],
+      "incompleteVerification": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "engineVersion": "0.605.44",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2726,
-    "nextPhase": 2727,
+    "lastVerifiedPhase": 2727,
+    "nextPhase": 2728,
     "workInProgress": false,
     "nextCandidates": [
-      "https://www.youtube.com/watch?v=jCRFXYrcL6M",
-      "https://www.youtube.com/watch?v=y9iQrL_-07g"
+      "トートロットの深像: official short at21-25sec; source frame26 was a transition and is not an accepted image.",
+      "Official DM26RP4 product/new publisher reveals; existing ordinary practical holds."
     ],
-    "steps": "Read latest commit/status/index/AGENTS/progress/processes and actual nameKey count. Prioritize practical newly public cards: Perfect Disaster, then remaining removal Tamaseeds after full official frame review. Old low-use external-condition cards stay later. Use positive named regression selection; do not repeat full npm test, old long groups or verified131 cases without new impact. No push/publication/Netlify/automation.",
+    "steps": "Read latest commit/status/index/AGENTS/progress/processes and actual nameKey count. Prioritize remaining removal Tamaseed Totolot after a clean full frame review, then fresh official public cards and practical old gaps. Old low-use external-condition cards stay later. Use positive named regression selection; do not repeat full npm test, old long groups or verified96 cases without new impact. No push/publication/Netlify/automation.",
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -919256,11 +919795,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2726,
-      "baseline": "639e7f014e9b1b0d623ccfdaf3a86c894a6903ba",
-      "supportedNames": 11817,
-      "artifact": "tools/target10000-registration-checkpoint-2726.json",
-      "checkedAt": "2026-12-10T13:17:12.244Z"
+      "phase": 2727,
+      "baseline": "a1789018bd516d2f63de9191c6b611fe7153355b",
+      "supportedNames": 11820,
+      "artifact": "tools/target10000-registration-checkpoint-2727.json",
+      "checkedAt": "2026-12-10T13:30:57.344Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -922324,8 +922863,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11817,
-      "remaining": 32,
+      "currentNames": 11820,
+      "remaining": 29,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -922334,20 +922873,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2726,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2726.json",
+      "lastPhase": 2727,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2727.json",
       "nextCandidates": [
-        "https://www.youtube.com/watch?v=jCRFXYrcL6M",
-        "https://www.youtube.com/watch?v=y9iQrL_-07g"
+        "トートロットの深像: official short at21-25sec; source frame26 was a transition and is not an accepted image.",
+        "Official DM26RP4 product/new publisher reveals; existing ordinary practical holds."
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "lastVerifiedCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Current live nameKey count11,817; target11,849 leaves32. Three genuine new official video previews added.63 raw local pending entries include alternate-title reprints and external conditions; this is not a complete global/new-set catalogue.",
+      "countExplanation": "Current live nameKey count11,820; target11,849 leaves29. Three genuine new official video previews added; all69 latest focused case outcomes and27 related cases passed.63 raw local pending entries include alternate-title reprints and external conditions; this is not a complete global/new-set catalogue.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11880,
+      "knownCatalogueNames": 11883,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -922356,7 +922895,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 462,
+      "addedNames": 465,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -955662,8 +956201,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11817,
-      "remaining": 32,
+      "currentNames": 11820,
+      "remaining": 29,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -955672,20 +956211,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2726,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2726.json",
+      "lastPhase": 2727,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2727.json",
       "nextCandidates": [
-        "https://www.youtube.com/watch?v=jCRFXYrcL6M",
-        "https://www.youtube.com/watch?v=y9iQrL_-07g"
+        "トートロットの深像: official short at21-25sec; source frame26 was a transition and is not an accepted image.",
+        "Official DM26RP4 product/new publisher reveals; existing ordinary practical holds."
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "lastVerifiedCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Current live nameKey count11,817; target11,849 leaves32. Three genuine new official video previews added.63 raw local pending entries include alternate-title reprints and external conditions; this is not a complete global/new-set catalogue.",
+      "countExplanation": "Current live nameKey count11,820; target11,849 leaves29. Three genuine new official video previews added; all69 latest focused case outcomes and27 related cases passed.63 raw local pending entries include alternate-title reprints and external conditions; this is not a complete global/new-set catalogue.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11880,
+      "knownCatalogueNames": 11883,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -955694,7 +956233,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 462,
+      "addedNames": 465,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -957022,11 +957561,11 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11817,
+      "currentNames": 11820,
       "addedNames": 338,
-      "remaining": 32,
+      "remaining": 29,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2726,
+      "lastVerifiedPhase": 2727,
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
@@ -957381,13 +957920,13 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-10T13:17:12.244Z",
+      "checkedAt": "2026-12-10T13:30:57.344Z",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11817,
-      "completedNames": 64,
-      "remainingNames": 32,
+      "currentSupportedNames": 11820,
+      "completedNames": 67,
+      "remainingNames": 29,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -957430,7 +957969,8 @@
         2723,
         2724,
         2725,
-        2726
+        2726,
+        2727
       ],
       "added": [
         {
@@ -957732,6 +958272,24 @@
           "name": "フォックの深像",
           "phase": 2726,
           "checkpoint": "tools/target10000-registration-checkpoint-2726.json"
+        },
+        {
+          "id": "dm26rp4-S011",
+          "name": "原死殻と宙星始の決断",
+          "phase": 2727,
+          "checkpoint": "tools/target10000-registration-checkpoint-2727.json"
+        },
+        {
+          "id": "dm26rp4-075",
+          "name": "ダンマの深像",
+          "phase": 2727,
+          "checkpoint": "tools/target10000-registration-checkpoint-2727.json"
+        },
+        {
+          "id": "dm26rp4-077",
+          "name": "ロウの深像",
+          "phase": 2727,
+          "checkpoint": "tools/target10000-registration-checkpoint-2727.json"
         }
       ],
       "latestVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
@@ -957874,7 +958432,7 @@
         "sha256": "f1066364a179b8aa39daefac1135b056a290184ad7928905816fc1be9bac064e",
         "verifiedBy": "Official two images + focused-2700-6099-final + check-2700 + build-card-printings.mjs; included as a separate verified generated-table commit after main phase2700 commit."
       },
-      "latestVerifiedPhase": 2726,
+      "latestVerifiedPhase": 2727,
       "resolvedHolds": [
         {
           "id": "dm25rp4-025",
@@ -958044,10 +958602,10 @@
         "checkPassed": true,
         "localCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa"
       },
-      "currentNames": 11817,
-      "addedNames": 64,
-      "remaining": 32,
-      "lastVerifiedPhase": 2726,
+      "currentNames": 11820,
+      "addedNames": 67,
+      "remaining": 29,
+      "lastVerifiedPhase": 2727,
       "latestBasicInformationCorrection": {
         "artifact": "tools/target10000-blaster-civilization-correction-2722.json",
         "id": "dm26rp4-010",
@@ -958057,26 +958615,27 @@
       "narrationPolicy": "tools/target10000-narration-simple-rule2724.json"
     },
     "lastTurnResult": {
-      "checkedAt": "2026-12-10T13:17:12.244Z",
+      "checkedAt": "2026-12-10T13:30:57.344Z",
       "phases": [
-        2726
+        2727
       ],
-      "kind": "practical-new-Crystal-and-trigger-seed",
-      "supportedNames": 11817,
+      "kind": "practical-decision-spell-and-two-removal-seeds",
+      "supportedNames": 11820,
       "addedNames": 3,
-      "remainingNames": 32,
+      "remainingNames": 29,
       "target": 11849,
-      "artifact": "tools/target10000-registration-checkpoint-2726.json",
+      "artifact": "tools/target10000-registration-checkpoint-2727.json",
       "verification": {
-        "focusedCases": 83,
-        "relatedCases": 48,
-        "totalDistinctCases": 131,
+        "focusedCases": 69,
+        "relatedCases": 27,
+        "totalDistinctCases": 96,
         "bothSeats": true,
         "nativePayment": true,
-        "triggerAndEntryLeave": true,
-        "mandatoryManaAndReveal": true,
-        "dynamicAttackGuard": true,
-        "permissionOverrides": true,
+        "conditionalShieldTrigger": true,
+        "preselectedPrintedOrderAndDuplicateModes": true,
+        "graveCountAndCurrentManaBoundaries": true,
+        "entryLeaveRemoval": true,
+        "slayerAndOptionalFight": true,
         "encryptedSaveAndAuthority": true,
         "physicalConservation": true,
         "fullGamesRepeated": false
@@ -958509,20 +959068,20 @@
       "historicalResearchPreserved": true
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-10T13:17:12.244Z",
+      "checkedAt": "2026-12-10T13:30:57.344Z",
       "status": "manual-registration-active-new-primary-discoveries",
       "workInProgress": false,
       "newNames": 0,
-      "supportedNames": 11817,
-      "remainingTo11849": 32,
-      "lastVerifiedRegistrationPhase": 2726,
-      "nextPhase": 2727,
+      "supportedNames": 11820,
+      "remainingTo11849": 29,
+      "lastVerifiedRegistrationPhase": 2727,
+      "nextPhase": 2728,
       "noPublication": true,
       "sourceEvidence": "tools/target10000-physical-print-identity-audit-2716.json",
       "scopeQuestion": "awaiting-user-answer",
       "narration": "2種類ともユーザー承認の自己申告・CPU成功の簡易ルールで実装／検証済み。",
       "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json",
-      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2726.json",
+      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2727.json",
       "latestIndependentSourceValidation": [
         "artist2717-followup-search",
         "artist2717-followup-source-audit",
@@ -958573,7 +959132,7 @@
       ],
       "currentInventoryNewTypeUpperBound": 52,
       "additionalDistinctCandidatesNeededAtLeast": 10,
-      "nextIndependentWork": "Read latest commit/status/index/AGENTS/progress/processes and actual nameKey count. Prioritize practical newly public cards: Perfect Disaster, then remaining removal Tamaseeds after full official frame review. Old low-use external-condition cards stay later. Use positive named regression selection; do not repeat full npm test, old long groups or verified131 cases without new impact. No push/publication/Netlify/automation.",
+      "nextIndependentWork": "Read latest commit/status/index/AGENTS/progress/processes and actual nameKey count. Prioritize remaining removal Tamaseed Totolot after a clean full frame review, then fresh official public cards and practical old gaps. Old low-use external-condition cards stay later. Use positive named regression selection; do not repeat full npm test, old long groups or verified96 cases without new impact. No push/publication/Netlify/automation.",
       "newNamesThisContinuation": 8
     },
     "previousArtistCreditRepair2714": {
@@ -960646,34 +961205,35 @@
       "netlifyPublishedDeploy": "6b0339a3c70a75ba4e6a5808"
     },
     "latestRegisteredCardAddition": {
-      "phase": 2726,
-      "artifact": "tools/target10000-registration-checkpoint-2726.json",
+      "phase": 2727,
+      "artifact": "tools/target10000-registration-checkpoint-2727.json",
       "coverage": {
-        "focusedCases": 83,
-        "relatedCases": 48,
-        "totalDistinctCases": 131,
+        "focusedCases": 69,
+        "relatedCases": 27,
+        "totalDistinctCases": 96,
         "bothSeats": true,
         "nativePayment": true,
-        "triggerAndEntryLeave": true,
-        "mandatoryManaAndReveal": true,
-        "dynamicAttackGuard": true,
-        "permissionOverrides": true,
+        "conditionalShieldTrigger": true,
+        "preselectedPrintedOrderAndDuplicateModes": true,
+        "graveCountAndCurrentManaBoundaries": true,
+        "entryLeaveRemoval": true,
+        "slayerAndOptionalFight": true,
         "encryptedSaveAndAuthority": true,
         "physicalConservation": true,
         "fullGamesRepeated": false
       },
       "added": [
         {
-          "id": "dm26rp4-S001",
-          "name": "「　」の頂天 クリス＝タブラ＝デウス"
+          "id": "dm26rp4-S011",
+          "name": "原死殻と宙星始の決断"
         },
         {
-          "id": "dm26rp4-053",
-          "name": "水晶のサトリ アマラシキ"
+          "id": "dm26rp4-075",
+          "name": "ダンマの深像"
         },
         {
-          "id": "dm26rp4-071",
-          "name": "フォックの深像"
+          "id": "dm26rp4-077",
+          "name": "ロウの深像"
         }
       ]
     },
@@ -960862,8 +961422,8 @@
       "requestedAt": "2026-12-10T12:50:26.210Z",
       "userInstruction": "目標に追加して",
       "target": 11849,
-      "currentVerifiedNames": 11817,
-      "remainingNames": 32,
+      "currentVerifiedNames": 11820,
+      "remainingNames": 29,
       "addedRequirement": "実用性の高いカードを優先する。ユーザー指定カード、採用実績が確認できるカード、汎用的な初動・マナ加速・ドロー・妨害・除去、主要テーマの不足カード、新弾の有力候補を先に扱う。用途の狭いカードや、会場・身体動作・未開封パックなどの特殊条件カードは後回しにする。採用実績と予測を区別し、選定理由を記録する。実装の容易さだけで優先度を上げない。",
       "retainedRequirements": [
         "公式能力全文・基本情報・画像・使用制限・再録・関連裁定を照合する",
@@ -960876,7 +961436,7 @@
       "codexGoalStatus": "active",
       "codexGoalBodyUpdated": false,
       "limitation": "Available goal tools do not edit objective text; native Codex UI access is disallowed. Priority is attached to both goal records in this progress file and AGENTS.md without resuming the paused goal.",
-      "resumedAt": "2026-12-10T13:17:12.244Z",
+      "resumedAt": "2026-12-10T13:30:57.344Z",
       "statusEvidence": "Existing goal returned active during this manual continuation. Priority requirement remains in AGENTS and both goal records; no automation was started."
     }
   },
@@ -1012907,9 +1013467,9 @@
     }
   },
   "registrationStop": {
-    "phase": 2726,
+    "phase": 2727,
     "threshold": 11849,
-    "supportedNames": 11817,
+    "supportedNames": 11820,
     "pendingNames": 63,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
@@ -1012919,7 +1013479,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2726.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2727.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

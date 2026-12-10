@@ -1161,6 +1161,7 @@ export function createSixPhotoRules(api){
   }
   if(f.g1040FaceDownManaBelow!==undefined)return s.players[p].mana.filter(x=>x.faceDown).length<f.g1040FaceDownManaBelow;
   if(f.g837NoManaAdded)return s.g837ManaAddedTurn?.[p]!==s.turn;
+  if(f.g2727OpponentUnpaidCreature)return s.g2115NoManaCreatures?.turn===s.turn&&!!s.g2115NoManaCreatures.players[1-p];
   if(f.g1037OpponentDiscarded)return !!s.players[1-p].discardedThisTurn;
   if(f.g1037SpellCast)return (s.players[p].spellsThisTurn||0)>0;
   if(f.g936NoDreamOrVehicleEntry)return s.g936DreamOrVehicleEntryTurn!==s.turn;

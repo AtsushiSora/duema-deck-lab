@@ -32,5 +32,8 @@ export const REVIEWED_PREVIEW_IMAGES={
   "dm26rp4-043": "https://corocoro-news.jp/wp-content/uploads/2026/12/192647760c33f5e497d12e08887dfd55.png",
   "dm26rp4-S001": "assets/card-previews/dm26rp4-S001.jpg",
   "dm26rp4-053": "assets/card-previews/dm26rp4-053.jpg",
-  "dm26rp4-071": "assets/card-previews/dm26rp4-071.jpg"
+  "dm26rp4-071": "assets/card-previews/dm26rp4-071.jpg",
+  "dm26rp4-S011": "assets/card-previews/dm26rp4-S011.jpg",
+  "dm26rp4-075": "assets/card-previews/dm26rp4-075.jpg",
+  "dm26rp4-077": "assets/card-previews/dm26rp4-077.jpg"
 };

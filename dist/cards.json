@@ -402134,15 +402134,181 @@
       ],
       "supportBatch": "phase-2726",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-S011",
+      "name": "原死殻と宙星始の決断",
+      "civ": "水/闇/自然",
+      "civilizations": [
+        "水",
+        "闇",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 6,
+      "power": 0,
+      "race": "",
+      "text": "このターン、相手のクリーチャーが相手のマナゾーンのカードをタップせずに出ていたら、自分のシールドゾーンにあるこの呪文に「S・トリガー」を与える。\n次の中から２回選ぶ。同じものを選んでもよい。\n▶自分の山札の上から４枚を見る。その中から１枚をマナゾーンに、残りを墓地に置く。\n▶このターン、相手のクリーチャーすべてのパワーを、自分の墓地にあるカード１枚につき－1000する。\n▶自分のマナゾーンにあるカードの枚数以下のコストのクリーチャーを１体、自分の墓地から出す。",
+      "source": "https://www.youtube.com/watch?v=jCRFXYrcL6M",
+      "limit": 4,
+      "g876ShieldTriggerCondition": {
+        "g2727OpponentUnpaidCreature": true
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Choose",
+          "g1045Preselect": 2,
+          "g184Modes": true,
+          "modes": [
+            {
+              "label": "山札4枚から1枚をマナ、残りを墓地へ",
+              "defs": [
+                {
+                  "op": "Look",
+                  "n": 4,
+                  "stages": [
+                    {
+                      "to": "mana",
+                      "n": 1
+                    }
+                  ],
+                  "rest": "grave"
+                }
+              ]
+            },
+            {
+              "label": "相手すべてを自分の墓地1枚につき－1000",
+              "defs": [
+                {
+                  "op": "CountPower561",
+                  "zone": "grave",
+                  "filter": {},
+                  "amount": -1000,
+                  "defs": [
+                    {
+                      "op": "GroupPower",
+                      "owner": "opponent",
+                      "filter": {
+                        "creature": true
+                      },
+                      "g561Scale": true,
+                      "spell": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "label": "自分のマナ枚数以下のコストを墓地から出す",
+              "defs": [
+                {
+                  "op": "Select",
+                  "origin": "grave",
+                  "n": 1,
+                  "deploy": true,
+                  "g746OwnManaCost": true,
+                  "filter": {
+                    "creature": true
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2727",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-075",
+      "name": "ダンマの深像",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "seed",
+      "cost": 2,
+      "power": 0,
+      "race": "アビスロイヤル",
+      "text": "S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nこのタマシードが出た時または離れた時、相手のコスト４以下のエレメントを１つ選び、破壊する。",
+      "source": "https://www.youtube.com/watch?v=y9iQrL_-07g",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "element": true,
+          "filter": {
+            "max": 4
+          },
+          "to": "grave"
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "Target",
+          "element": true,
+          "filter": {
+            "max": 4
+          },
+          "to": "grave"
+        }
+      ],
+      "supportBatch": "phase-2727",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-077",
+      "name": "ロウの深像",
+      "civ": "闇/自然",
+      "civilizations": [
+        "闇",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "seed",
+      "cost": 2,
+      "power": 0,
+      "race": "アビスロイヤル",
+      "text": "S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nこのタマシードが出た時または離れた時、自分のクリーチャーを１体選び、このターン、そのクリーチャーに「スレイヤー」を与える。その後、相手のクリーチャーを１体選んでもよい。その２体をバトルさせる。（「スレイヤー」を持つクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）",
+      "source": "https://www.youtube.com/watch?v=y9iQrL_-07g",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Fight240",
+          "g1891Grant": {
+            "slayer": true
+          },
+          "g1891EnemyOptional": true
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "Fight240",
+          "g1891Grant": {
+            "slayer": true
+          },
+          "g1891EnemyOptional": true
+        }
+      ],
+      "supportBatch": "phase-2727",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2726,
-    "checkedAt": "2026-12-10T13:09:22.791Z",
-    "baseCount": 11814,
+    "phase": 2727,
+    "checkedAt": "2026-12-10T13:25:38.532Z",
+    "baseCount": 11817,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11817,
+    "totalCount": 11820,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
       "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
@@ -446119,6 +446285,22 @@
         ],
         "next": [
           "Official video: Chris Tabula Deus and newly revealed Tamaseed cycle; preserve unrelated held cards."
+        ]
+      },
+      {
+        "phase": 2726,
+        "checkedAt": "2026-12-10T13:09:22.791Z",
+        "baseCount": 11814,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11817,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+          "https://dm.takaratomy.co.jp/product/dm23ex3/"
+        ],
+        "next": [
+          "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
         ]
       }
     ]
