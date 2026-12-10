@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-10",
-  "catalogueNames": 11887,
-  "supportedNames": 11825,
+  "catalogueNames": 11890,
+  "supportedNames": 11828,
   "pendingNames": 62,
-  "phase": 2730,
+  "phase": 2731,
   "added": 3,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -920356,26 +920356,628 @@
         "pages": false,
         "netlifyUpdated": false
       }
+    },
+    {
+      "phase": 2731,
+      "checkedAt": "2026-12-10T14:29:32.849Z",
+      "baseline": "8441073c63aac61ed1b0cadc8c90d0852b829b27",
+      "status": "verified-local",
+      "target": 11849,
+      "before": 11825,
+      "currentNames": 11828,
+      "supported": 11828,
+      "pending": 62,
+      "remainingNames": 21,
+      "added": [
+        {
+          "id": "dm26rp4-062",
+          "name": "インロー=ゼッテルロー"
+        },
+        {
+          "id": "dm26rp4-052",
+          "name": "マタン=スイセン＆ガ:ナテハ"
+        },
+        {
+          "id": "dm26rp4-S004",
+          "name": "邪龍 ジャデンカ"
+        }
+      ],
+      "reprints": [],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2731,
+        "baseline": "8441073c63aac61ed1b0cadc8c90d0852b829b27",
+        "originalDefinitionsUnchanged": 11825,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11828,
+        "uniqueIds": 11828,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": false,
+        "oldDetailsRowsUnchanged": 11898,
+        "newCatalogueNames": 3,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 11825,
+        "existingImageReferenceRowsUnchanged": 16068,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "research-2731-specific": {
+          "name": "research-2731-specific",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2731/prepare.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.936,
+          "log": "tmp/duema-target-10000/research-2731-specific.log",
+          "passed": 0,
+          "logSha256": "672130e49cea27e32aa2a1abd6484e2ccee328f6c5c7e4c97e9f526db7564f49"
+        },
+        "official-2731-path-fixed": {
+          "name": "official-2731-path-fixed",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2731.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.589,
+          "log": "tmp/duema-target-10000/official-2731-path-fixed.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2731-corrected": {
+          "name": "focused-2731-corrected",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=grave charge obeys|current empty hands|native attack repeats",
+            "tests/standard2731-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.051,
+          "log": "tmp/duema-target-10000/focused-2731-corrected.log",
+          "passed": 6,
+          "logSha256": "51b2e4a057586a0a123e6c3ab8812360ca39fa3686f126da370a38ab38c2cf05"
+        },
+        "focused-2731-boundaries": {
+          "name": "focused-2731-boundaries",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=2731 boundary",
+            "tests/standard2731-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.508,
+          "log": "tmp/duema-target-10000/focused-2731-boundaries.log",
+          "passed": 16,
+          "logSha256": "53b7c8d0cd9bdf67955366fbd3f7d8ff354fcc03806247b8a14830ce927f7d64"
+        },
+        "focused-2731-night-printed": {
+          "name": "focused-2731-night-printed",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=combines with generic Night Rush|discount keeps printed cost",
+            "tests/standard2731-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.518,
+          "log": "tmp/duema-target-10000/focused-2731-night-printed.log",
+          "passed": 6,
+          "logSha256": "87f9e672f9717271e09495e684aeb91d34dedb136b489b013978032fd92a6497"
+        },
+        "related-2731-costs": {
+          "name": "related-2731-costs",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=SoulPearl nativeSasage|Seliviette native|Sasage",
+            "tests/standard1880-effects.test.mjs",
+            "tests/sasage-neo-evolution.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.079,
+          "log": "tmp/duema-target-10000/related-2731-costs.log",
+          "passed": 8,
+          "logSha256": "29f0bfec407ee1f68a63d73bc6372f95caa1394b69bbab2034090e1cb251f5cb"
+        },
+        "related-2731-charge-ui": {
+          "name": "related-2731-charge-ui",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Reality Void pays|Void expires|both public mana|selected card actions retain|non-hand|zone-card|Night Rush",
+            "tests/standard1647-effects.test.mjs",
+            "tests/manual-ui.test.mjs",
+            "tests/online-ui.test.mjs",
+            "tests/standard2725-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.401,
+          "log": "tmp/duema-target-10000/related-2731-charge-ui.log",
+          "passed": 26,
+          "logSha256": "0b617976f0725126e2e8a87f6c93526bf9d60183873a4781371fb942980aae49"
+        },
+        "check-2731": {
+          "name": "check-2731",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.596,
+          "log": "tmp/duema-target-10000/check-2731.log",
+          "passed": 0,
+          "logSha256": "a05607447c6f0bf9f9a8bd89fc2b3521b868091effcd21680e2d4c3ec9c62014"
+        },
+        "audit-2731": {
+          "name": "audit-2731",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.047,
+          "log": "tmp/duema-target-10000/audit-2731.log",
+          "passed": 0,
+          "logSha256": "955fddc2c8c8d5d3d6e4fb580de9033d241eade5447ada3d1909bd5f508d7aa1"
+        },
+        "invariants-2731": {
+          "name": "invariants-2731",
+          "command": [
+            "node",
+            "tools/verify-target10000-invariants.mjs",
+            "2731"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.609,
+          "log": "tmp/duema-target-10000/invariants-2731.log",
+          "passed": 0,
+          "logSha256": "5fbccef27257799cc47925eca618c0f213e73d2f45a1216f77b8badebfc94774"
+        }
+      },
+      "coverage": {
+        "focusedCases": 64,
+        "relatedCases": 34,
+        "totalDistinctCases": 98,
+        "bothSeats": true,
+        "fullNativeSummonAndPayment": true,
+        "graveChargeSingleLimitAndPublicManualControls": true,
+        "realGraveLockHandOnlyLockAndNingyoReplacement": true,
+        "privateBothPlayerDiscardChoiceBeforeMovement": true,
+        "optionalDrawPerActualElementDeathAndDiscard": true,
+        "emptyHandsDynamicPowerAndPoweredBreaker": true,
+        "GStrike": true,
+        "GenmuSuppression": true,
+        "combinedAbyssSacrificeAndGenericNightRush": true,
+        "printedEntryCostAndOneManaFloor": true,
+        "encryptedRestoreAndTwoAccountAuthority": true,
+        "physicalConservation": true,
+        "fullGamesRepeated": false
+      },
+      "focusedCaseAggregation": {
+        "total": 64,
+        "allLatestPass": true,
+        "cases": [
+          {
+            "name": "phase2731 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "2731 printed native summon, payment, mana value and conservation 0,dm26rp4-062",
+            "passed": true
+          },
+          {
+            "name": "2731 printed native summon, payment, mana value and conservation 0,dm26rp4-052",
+            "passed": true
+          },
+          {
+            "name": "2731 printed native summon, payment, mana value and conservation 0,dm26rp4-S004",
+            "passed": true
+          },
+          {
+            "name": "2731 Inro only discounts Abyss creatures, destroys source and retains original printed cost 0",
+            "passed": true
+          },
+          {
+            "name": "2731 Inro combines copies with one-mana minimum and can decline every reduction 0",
+            "passed": true
+          },
+          {
+            "name": "2731 Inro suppressed or sealed is not a reduction donor 0",
+            "passed": true
+          },
+          {
+            "name": "2731 Inro combines with generic Night Rush and preserves delayed bottom 0,dm26rp4-S004",
+            "passed": true
+          },
+          {
+            "name": "2731 Inro combines with generic Night Rush and preserves delayed bottom 0,dm26rp4-039",
+            "passed": true
+          },
+          {
+            "name": "2731 Suisen mills exactly one at entry and grants a single optional grave charge next charge step 0",
+            "passed": true
+          },
+          {
+            "name": "2731 Suisen grave charge obeys single versus multicolor tap and any card type 0",
+            "passed": true
+          },
+          {
+            "name": "2731 Suisen hand charge and skip do not permit a second grave charge 0",
+            "passed": true
+          },
+          {
+            "name": "2731 Suisen does not grant charge from other zones, opponent source, suppression or departed source 0",
+            "passed": true
+          },
+          {
+            "name": "2731 Suisen real grave movement prohibition and Genmu disable permission 0",
+            "passed": true
+          },
+          {
+            "name": "2731 Suisen grave charge is available despite hand-only Reality Void restriction 0",
+            "passed": true
+          },
+          {
+            "name": "2731 Suisen Ningyo replacement consumes charge without a new grave visit 0",
+            "passed": true
+          },
+          {
+            "name": "2731 Jadenca both players privately select two before either hand is discarded 0",
+            "passed": true
+          },
+          {
+            "name": "2731 Jadenca opponent discard draws independently once per physical card with optional decline 0",
+            "passed": true
+          },
+          {
+            "name": "2731 Jadenca current empty hands dynamically change power and powered breaker 0",
+            "passed": true
+          },
+          {
+            "name": "2731 Jadenca actual opponent element destruction draws; bounce or own destruction never draws 0",
+            "passed": true
+          },
+          {
+            "name": "2731 Jadenca Night Rush can attack player but normal summon cannot immediately attack 0",
+            "passed": true
+          },
+          {
+            "name": "2731 Jadenca native attack repeats both-player discard and powered shield break 0",
+            "passed": true
+          },
+          {
+            "name": "2731 new native choices and charge survive encrypted two-account authority 0",
+            "passed": true
+          },
+          {
+            "name": "2731 printed native summon, payment, mana value and conservation 1,dm26rp4-062",
+            "passed": true
+          },
+          {
+            "name": "2731 printed native summon, payment, mana value and conservation 1,dm26rp4-052",
+            "passed": true
+          },
+          {
+            "name": "2731 printed native summon, payment, mana value and conservation 1,dm26rp4-S004",
+            "passed": true
+          },
+          {
+            "name": "2731 Inro only discounts Abyss creatures, destroys source and retains original printed cost 1",
+            "passed": true
+          },
+          {
+            "name": "2731 Inro combines copies with one-mana minimum and can decline every reduction 1",
+            "passed": true
+          },
+          {
+            "name": "2731 Inro suppressed or sealed is not a reduction donor 1",
+            "passed": true
+          },
+          {
+            "name": "2731 Inro combines with generic Night Rush and preserves delayed bottom 1,dm26rp4-S004",
+            "passed": true
+          },
+          {
+            "name": "2731 Inro combines with generic Night Rush and preserves delayed bottom 1,dm26rp4-039",
+            "passed": true
+          },
+          {
+            "name": "2731 Suisen mills exactly one at entry and grants a single optional grave charge next charge step 1",
+            "passed": true
+          },
+          {
+            "name": "2731 Suisen grave charge obeys single versus multicolor tap and any card type 1",
+            "passed": true
+          },
+          {
+            "name": "2731 Suisen hand charge and skip do not permit a second grave charge 1",
+            "passed": true
+          },
+          {
+            "name": "2731 Suisen does not grant charge from other zones, opponent source, suppression or departed source 1",
+            "passed": true
+          },
+          {
+            "name": "2731 Suisen real grave movement prohibition and Genmu disable permission 1",
+            "passed": true
+          },
+          {
+            "name": "2731 Suisen grave charge is available despite hand-only Reality Void restriction 1",
+            "passed": true
+          },
+          {
+            "name": "2731 Suisen Ningyo replacement consumes charge without a new grave visit 1",
+            "passed": true
+          },
+          {
+            "name": "2731 Jadenca both players privately select two before either hand is discarded 1",
+            "passed": true
+          },
+          {
+            "name": "2731 Jadenca opponent discard draws independently once per physical card with optional decline 1",
+            "passed": true
+          },
+          {
+            "name": "2731 Jadenca current empty hands dynamically change power and powered breaker 1",
+            "passed": true
+          },
+          {
+            "name": "2731 Jadenca actual opponent element destruction draws; bounce or own destruction never draws 1",
+            "passed": true
+          },
+          {
+            "name": "2731 Jadenca Night Rush can attack player but normal summon cannot immediately attack 1",
+            "passed": true
+          },
+          {
+            "name": "2731 Jadenca native attack repeats both-player discard and powered shield break 1",
+            "passed": true
+          },
+          {
+            "name": "2731 new native choices and charge survive encrypted two-account authority 1",
+            "passed": true
+          },
+          {
+            "name": "2731 grave charging is visible through real manual and two-account UI controls",
+            "passed": true
+          },
+          {
+            "name": "2731 boundary Genmu suppresses Jadenca entry, death/discard draws, power and attack ability 0",
+            "passed": true
+          },
+          {
+            "name": "2731 boundary real Genmu suppresses Inro donor and Suisen mill 0",
+            "passed": true
+          },
+          {
+            "name": "2731 boundary Jadenca G Strike from shield locks another attacker and never deploys 0",
+            "passed": true
+          },
+          {
+            "name": "2731 boundary Jadenca optional draw is absent for EX-Life or indestructible replacement 0",
+            "passed": true
+          },
+          {
+            "name": "2731 boundary Jadenca sees zero or one opposing card and draw prevention protects hand 0",
+            "passed": true
+          },
+          {
+            "name": "2731 boundary Jadenca triggers no draw when seals are removed 0",
+            "passed": true
+          },
+          {
+            "name": "2731 boundary both-player discard chooses active player first even on opponent entry 0",
+            "passed": true
+          },
+          {
+            "name": "2731 boundary Suisen multiple sources do not create extra charges, and hidden grave is unavailable 0",
+            "passed": true
+          },
+          {
+            "name": "2731 boundary Genmu suppresses Jadenca entry, death/discard draws, power and attack ability 1",
+            "passed": true
+          },
+          {
+            "name": "2731 boundary real Genmu suppresses Inro donor and Suisen mill 1",
+            "passed": true
+          },
+          {
+            "name": "2731 boundary Jadenca G Strike from shield locks another attacker and never deploys 1",
+            "passed": true
+          },
+          {
+            "name": "2731 boundary Jadenca optional draw is absent for EX-Life or indestructible replacement 1",
+            "passed": true
+          },
+          {
+            "name": "2731 boundary Jadenca sees zero or one opposing card and draw prevention protects hand 1",
+            "passed": true
+          },
+          {
+            "name": "2731 boundary Jadenca triggers no draw when seals are removed 1",
+            "passed": true
+          },
+          {
+            "name": "2731 boundary both-player discard chooses active player first even on opponent entry 1",
+            "passed": true
+          },
+          {
+            "name": "2731 boundary Suisen multiple sources do not create extra charges, and hidden grave is unavailable 1",
+            "passed": true
+          },
+          {
+            "name": "2731 Night Rush discount keeps printed cost for Mixel entry despite cheap payment 0",
+            "passed": true
+          },
+          {
+            "name": "2731 Night Rush discount keeps printed cost for Mixel entry despite cheap payment 1",
+            "passed": true
+          }
+        ]
+      },
+      "totalTestsPassed": 98,
+      "manifest": "tools/support-phase-2731.json",
+      "priorityEvidence": {
+        "basis": "Two-mana Abyss discount and Giant grave-charge starter; Night Rush hand-disruption dragon. Printed-theme synergy forecast, not tournament adoption.",
+        "sources": [
+          "https://dm.takaratomy.co.jp/product/dm26rp4/"
+        ],
+        "forecast": true,
+        "tournamentAdoptionClaimed": false
+      },
+      "repairs": [
+        {
+          "kind": "research-query-and-manifest-path",
+          "detail": "Initial space-separated official search also returned28 unrelated EvilDragons; unique Jadenca name search is0. Initial batch output path retained2730; restored the old manifest byte-for-byte and wrote phase2731 before verification."
+        },
+        {
+          "kind": "new-card-spec",
+          "detail": "Jadenca attack hook corrected from non-existent g290Attack to existing g34Attack. Both native attack cases and Genmu boundary now pass."
+        },
+        {
+          "kind": "test-fixtures",
+          "detail": "Used civilizations fallback for historical mana fixture and actual effectiveCard breaker field instead of non-existent breakerCount export. All failed cases subsequently pass."
+        }
+      ],
+      "resolvedAttempts": [
+        {
+          "name": "research-2731",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2731/prepare.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.645,
+          "log": "tmp/duema-target-10000/research-2731.log",
+          "status": "resolved-before-commit",
+          "reason": [
+            {
+              "kind": "research-query-and-manifest-path",
+              "detail": "Initial space-separated official search also returned28 unrelated EvilDragons; unique Jadenca name search is0. Initial batch output path retained2730; restored the old manifest byte-for-byte and wrote phase2731 before verification."
+            },
+            {
+              "kind": "new-card-spec",
+              "detail": "Jadenca attack hook corrected from non-existent g290Attack to existing g34Attack. Both native attack cases and Genmu boundary now pass."
+            },
+            {
+              "kind": "test-fixtures",
+              "detail": "Used civilizations fallback for historical mana fixture and actual effectiveCard breaker field instead of non-existent breakerCount export. All failed cases subsequently pass."
+            }
+          ],
+          "logSha256": "d7519457c0fd477c67770bc8051ec3109feec4cf932e5f16cba6de88b2b99dfc"
+        },
+        {
+          "name": "official-2731",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2731.json"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.148,
+          "log": "tmp/duema-target-10000/official-2731.log",
+          "status": "resolved-before-commit",
+          "reason": [
+            {
+              "kind": "research-query-and-manifest-path",
+              "detail": "Initial space-separated official search also returned28 unrelated EvilDragons; unique Jadenca name search is0. Initial batch output path retained2730; restored the old manifest byte-for-byte and wrote phase2731 before verification."
+            },
+            {
+              "kind": "new-card-spec",
+              "detail": "Jadenca attack hook corrected from non-existent g290Attack to existing g34Attack. Both native attack cases and Genmu boundary now pass."
+            },
+            {
+              "kind": "test-fixtures",
+              "detail": "Used civilizations fallback for historical mana fixture and actual effectiveCard breaker field instead of non-existent breakerCount export. All failed cases subsequently pass."
+            }
+          ],
+          "logSha256": "99550f50876c861e4e0ab215ac4b85f3fc36a5ff5909bdcfe65de674be5897b2"
+        },
+        {
+          "name": "focused-2731",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2731-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 7.57,
+          "log": "tmp/duema-target-10000/focused-2731.log",
+          "status": "resolved-before-commit",
+          "reason": [
+            {
+              "kind": "research-query-and-manifest-path",
+              "detail": "Initial space-separated official search also returned28 unrelated EvilDragons; unique Jadenca name search is0. Initial batch output path retained2730; restored the old manifest byte-for-byte and wrote phase2731 before verification."
+            },
+            {
+              "kind": "new-card-spec",
+              "detail": "Jadenca attack hook corrected from non-existent g290Attack to existing g34Attack. Both native attack cases and Genmu boundary now pass."
+            },
+            {
+              "kind": "test-fixtures",
+              "detail": "Used civilizations fallback for historical mana fixture and actual effectiveCard breaker field instead of non-existent breakerCount export. All failed cases subsequently pass."
+            }
+          ],
+          "logSha256": "4d8b34fdbc71848cdc9fcbabd1a46a007b51433022976af00dc78d1ee504130e"
+        }
+      ],
+      "held": [],
+      "nextCandidates": [
+        "dm26rp4-DM1:アビスガルド=ジャシン帝",
+        "dm26rp4-005:邪炎 バーン=レスク",
+        "dm26rp4-S010:深淵番龍 ダイダラ=メイカー",
+        "dm26rp4-S006:深淵首領 ゴルフ=ゴルファンタジスタ",
+        "dm26rp4-S003:深淵俳聖 コトダマ=ダーゼン",
+        "dm26rp4-046:邪具 ガンマ=ガンマ",
+        "支配の逆転撃",
+        "「水晶」の頂天 スタルフェシー"
+      ],
+      "incompleteVerification": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "engineVersion": "0.605.49",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2730,
-    "nextPhase": 2731,
+    "lastVerifiedPhase": 2731,
+    "nextPhase": 2732,
     "workInProgress": false,
     "nextCandidates": [
       "dm26rp4-DM1:アビスガルド=ジャシン帝",
-      "dm26rp4-S004:邪龍 ジャデンカ",
-      "dm26rp4-062:インロー=ゼッテルロー",
       "dm26rp4-005:邪炎 バーン=レスク",
       "dm26rp4-S010:深淵番龍 ダイダラ=メイカー",
       "dm26rp4-S006:深淵首領 ゴルフ=ゴルファンタジスタ",
       "dm26rp4-S003:深淵俳聖 コトダマ=ダーゼン",
       "dm26rp4-046:邪具 ガンマ=ガンマ",
-      "dm26rp4-052:マタン=スイセン＆ガ:ナテハ",
       "支配の逆転撃",
       "「水晶」の頂天 スタルフェシー"
     ],
-    "steps": "Next phase2731: first read latest commit, status/index, AGENTS, progress, live processes, previous results and actual nameKey count. Both legacy preview titles resolved with original IDs. Continue the9 verified-discovery official product candidates in tools/target10000-preview-gap-review-2730.json, prioritize actual useful starters/floodgates/finishers; source facts and aliases are never new types. No push/publication/Netlify/automation/full npm test.",
+    "steps": "Read latest HEAD/status/index/AGENTS/progress/processes and actual nameKey count. Continue remaining six official product candidates, prioritize useful Gamma/Kotodama/Barn/Giant finishers; verify full abilities and common costs. No unchanged passed full groups, npm test, push/publication/Netlify or automation.",
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -921219,11 +921821,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2730,
-      "baseline": "8adf18f2ad6711c0cbb9dd4e14a32c52e0097624",
-      "supportedNames": 11825,
-      "artifact": "tools/target10000-registration-checkpoint-2730.json",
-      "checkedAt": "2026-12-10T14:08:29.306Z"
+      "phase": 2731,
+      "baseline": "8441073c63aac61ed1b0cadc8c90d0852b829b27",
+      "supportedNames": 11828,
+      "artifact": "tools/target10000-registration-checkpoint-2731.json",
+      "checkedAt": "2026-12-10T14:29:32.849Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -924287,8 +924889,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11825,
-      "remaining": 24,
+      "currentNames": 11828,
+      "remaining": 21,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -924297,18 +924899,15 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2730,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2730.json",
+      "lastPhase": 2731,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2731.json",
       "nextCandidates": [
         "dm26rp4-DM1:アビスガルド=ジャシン帝",
-        "dm26rp4-S004:邪龍 ジャデンカ",
-        "dm26rp4-062:インロー=ゼッテルロー",
         "dm26rp4-005:邪炎 バーン=レスク",
         "dm26rp4-S010:深淵番龍 ダイダラ=メイカー",
         "dm26rp4-S006:深淵首領 ゴルフ=ゴルファンタジスタ",
         "dm26rp4-S003:深淵俳聖 コトダマ=ダーゼン",
         "dm26rp4-046:邪具 ガンマ=ガンマ",
-        "dm26rp4-052:マタン=スイセン＆ガ:ナテハ",
         "支配の逆転撃",
         "「水晶」の頂天 スタルフェシー"
       ],
@@ -924317,9 +924916,9 @@
       "lastVerifiedCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual live nameKey11,825; target11,849 leaves24. Three complete new Matan names; nine unregistered ordinary product-page cards remain. Source-gap audit corrects the prior exhausted-product-list assumption. Raw pending includes alternate-title prints and external conditions.",
+      "countExplanation": "Actual live nameKey11,828;21 to11,849. Three complete original new names. Six ordinary official product-page candidates remain plus2 source-discovery candidates. No alternate print counted.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11887,
+      "knownCatalogueNames": 11890,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -924328,7 +924927,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 470,
+      "addedNames": 473,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -957634,8 +958233,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11825,
-      "remaining": 24,
+      "currentNames": 11828,
+      "remaining": 21,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -957644,18 +958243,15 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2730,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2730.json",
+      "lastPhase": 2731,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2731.json",
       "nextCandidates": [
         "dm26rp4-DM1:アビスガルド=ジャシン帝",
-        "dm26rp4-S004:邪龍 ジャデンカ",
-        "dm26rp4-062:インロー=ゼッテルロー",
         "dm26rp4-005:邪炎 バーン=レスク",
         "dm26rp4-S010:深淵番龍 ダイダラ=メイカー",
         "dm26rp4-S006:深淵首領 ゴルフ=ゴルファンタジスタ",
         "dm26rp4-S003:深淵俳聖 コトダマ=ダーゼン",
         "dm26rp4-046:邪具 ガンマ=ガンマ",
-        "dm26rp4-052:マタン=スイセン＆ガ:ナテハ",
         "支配の逆転撃",
         "「水晶」の頂天 スタルフェシー"
       ],
@@ -957664,9 +958260,9 @@
       "lastVerifiedCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual live nameKey11,825; target11,849 leaves24. Three complete new Matan names; nine unregistered ordinary product-page cards remain. Source-gap audit corrects the prior exhausted-product-list assumption. Raw pending includes alternate-title prints and external conditions.",
+      "countExplanation": "Actual live nameKey11,828;21 to11,849. Three complete original new names. Six ordinary official product-page candidates remain plus2 source-discovery candidates. No alternate print counted.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11887,
+      "knownCatalogueNames": 11890,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -957675,7 +958271,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 470,
+      "addedNames": 473,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -959003,11 +959599,11 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11825,
+      "currentNames": 11828,
       "addedNames": 338,
-      "remaining": 24,
+      "remaining": 21,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2730,
+      "lastVerifiedPhase": 2731,
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
@@ -959362,13 +959958,13 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-10T14:08:29.306Z",
+      "checkedAt": "2026-12-10T14:29:32.849Z",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11825,
-      "completedNames": 72,
-      "remainingNames": 24,
+      "currentSupportedNames": 11828,
+      "completedNames": 75,
+      "remainingNames": 21,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -959415,7 +960011,8 @@
         2727,
         2728,
         2729,
-        2730
+        2730,
+        2731
       ],
       "added": [
         {
@@ -959765,6 +960362,24 @@
           "name": "マタン=マルピア＆ガ:ナテハ",
           "phase": 2730,
           "checkpoint": "tools/target10000-registration-checkpoint-2730.json"
+        },
+        {
+          "id": "dm26rp4-062",
+          "name": "インロー=ゼッテルロー",
+          "phase": 2731,
+          "checkpoint": "tools/target10000-registration-checkpoint-2731.json"
+        },
+        {
+          "id": "dm26rp4-052",
+          "name": "マタン=スイセン＆ガ:ナテハ",
+          "phase": 2731,
+          "checkpoint": "tools/target10000-registration-checkpoint-2731.json"
+        },
+        {
+          "id": "dm26rp4-S004",
+          "name": "邪龍 ジャデンカ",
+          "phase": 2731,
+          "checkpoint": "tools/target10000-registration-checkpoint-2731.json"
         }
       ],
       "latestVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
@@ -959899,7 +960514,7 @@
         "sha256": "f1066364a179b8aa39daefac1135b056a290184ad7928905816fc1be9bac064e",
         "verifiedBy": "Official two images + focused-2700-6099-final + check-2700 + build-card-printings.mjs; included as a separate verified generated-table commit after main phase2700 commit."
       },
-      "latestVerifiedPhase": 2730,
+      "latestVerifiedPhase": 2731,
       "resolvedHolds": [
         {
           "id": "dm25rp4-025",
@@ -960069,10 +960684,10 @@
         "checkPassed": true,
         "localCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa"
       },
-      "currentNames": 11825,
-      "addedNames": 72,
-      "remaining": 24,
-      "lastVerifiedPhase": 2730,
+      "currentNames": 11828,
+      "addedNames": 75,
+      "remaining": 21,
+      "lastVerifiedPhase": 2731,
       "latestBasicInformationCorrection": {
         "artifact": "tools/target10000-blaster-civilization-correction-2722.json",
         "id": "dm26rp4-010",
@@ -960146,32 +960761,32 @@
       ]
     },
     "lastTurnResult": {
-      "checkedAt": "2026-12-10T14:08:29.306Z",
+      "checkedAt": "2026-12-10T14:29:32.849Z",
       "phases": [
-        2730
+        2731
       ],
-      "kind": "practical-Matan-shield-disruption-FireBird-starters",
-      "supportedNames": 11825,
+      "kind": "Abyss-Giant-practical-starters-and-disruption",
+      "supportedNames": 11828,
       "addedNames": 3,
-      "remainingNames": 24,
+      "remainingNames": 21,
       "target": 11849,
-      "artifact": "tools/target10000-registration-checkpoint-2730.json",
+      "artifact": "tools/target10000-registration-checkpoint-2731.json",
       "verification": {
-        "focusedCases": 69,
-        "relatedCases": 32,
-        "totalDistinctCases": 101,
+        "focusedCases": 64,
+        "relatedCases": 34,
+        "totalDistinctCases": 98,
         "bothSeats": true,
-        "nativePaymentAndMulticolorCharge": true,
-        "privatePhysicalShieldSelection": true,
-        "optionalCreatureDeploymentOrMandatoryNoTriggerHand": true,
-        "stackedShieldAndEvolution": true,
-        "inspectedDiscardThenMandatoryDraws": true,
-        "discardPreventionAndDrawReplacement": true,
-        "actualElementDestructionAndTurnBoundary": true,
-        "sealRemovalAndNonDestructionExcluded": true,
-        "powerSpeedAndTripleBreak": true,
+        "fullNativeSummonAndPayment": true,
+        "graveChargeSingleLimitAndPublicManualControls": true,
+        "realGraveLockHandOnlyLockAndNingyoReplacement": true,
+        "privateBothPlayerDiscardChoiceBeforeMovement": true,
+        "optionalDrawPerActualElementDeathAndDiscard": true,
+        "emptyHandsDynamicPowerAndPoweredBreaker": true,
+        "GStrike": true,
         "GenmuSuppression": true,
-        "encryptedSaveAndAuthority": true,
+        "combinedAbyssSacrificeAndGenericNightRush": true,
+        "printedEntryCostAndOneManaFloor": true,
+        "encryptedRestoreAndTwoAccountAuthority": true,
         "physicalConservation": true,
         "fullGamesRepeated": false
       },
@@ -960179,23 +960794,6 @@
         "pushed": false,
         "pages": false,
         "netlifyUpdated": false
-      },
-      "metadataCorrection": {
-        "artifact": "tools/target10000-preview-name-corrections-2730.json",
-        "namesAdded": 0,
-        "coverage": {
-          "focusedCases": 18,
-          "relatedCases": 15,
-          "totalDistinctCases": 33,
-          "originalIdsAndRulesPreserved": true,
-          "savedDeckAndHistoryFormatPreserved": true,
-          "oldNameOnlyImports": true,
-          "oldSavedDeclarations": true,
-          "oldAcquiredNames": true,
-          "encryptedSave": true,
-          "nativeAccountReplay": true,
-          "realRecentCreatureNamesNowSelectable": 25
-        }
       }
     },
     "registeredLongVerificationPending": [],
@@ -960620,20 +961218,20 @@
       "historicalResearchPreserved": true
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-10T14:08:29.306Z",
+      "checkedAt": "2026-12-10T14:29:32.849Z",
       "status": "manual-registration-active-new-primary-discoveries",
       "workInProgress": false,
       "newNames": 0,
-      "supportedNames": 11825,
-      "remainingTo11849": 24,
-      "lastVerifiedRegistrationPhase": 2730,
-      "nextPhase": 2731,
+      "supportedNames": 11828,
+      "remainingTo11849": 21,
+      "lastVerifiedRegistrationPhase": 2731,
+      "nextPhase": 2732,
       "noPublication": true,
       "sourceEvidence": "tools/target10000-physical-print-identity-audit-2716.json",
       "scopeQuestion": "awaiting-user-answer",
       "narration": "2種類ともユーザー承認の自己申告・CPU成功の簡易ルールで実装／検証済み。",
       "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json",
-      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2730.json",
+      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2731.json",
       "latestIndependentSourceValidation": [
         "artist2717-followup-search",
         "artist2717-followup-source-audit",
@@ -960684,7 +961282,7 @@
       ],
       "currentInventoryNewTypeUpperBound": 52,
       "additionalDistinctCandidatesNeededAtLeast": 10,
-      "nextIndependentWork": "Next phase2731: first read latest commit, status/index, AGENTS, progress, live processes, previous results and actual nameKey count. Both legacy preview titles resolved with original IDs. Continue the9 verified-discovery official product candidates in tools/target10000-preview-gap-review-2730.json, prioritize actual useful starters/floodgates/finishers; source facts and aliases are never new types. No push/publication/Netlify/automation/full npm test.",
+      "nextIndependentWork": "Read latest HEAD/status/index/AGENTS/progress/processes and actual nameKey count. Continue remaining six official product candidates, prioritize useful Gamma/Kotodama/Barn/Giant finishers; verify full abilities and common costs. No unchanged passed full groups, npm test, push/publication/Netlify or automation.",
       "newNamesThisContinuation": 8
     },
     "previousArtistCreditRepair2714": {
@@ -962757,39 +963355,39 @@
       "netlifyPublishedDeploy": "6b0339a3c70a75ba4e6a5808"
     },
     "latestRegisteredCardAddition": {
-      "phase": 2730,
-      "artifact": "tools/target10000-registration-checkpoint-2730.json",
+      "phase": 2731,
+      "artifact": "tools/target10000-registration-checkpoint-2731.json",
       "coverage": {
-        "focusedCases": 69,
-        "relatedCases": 32,
-        "totalDistinctCases": 101,
+        "focusedCases": 64,
+        "relatedCases": 34,
+        "totalDistinctCases": 98,
         "bothSeats": true,
-        "nativePaymentAndMulticolorCharge": true,
-        "privatePhysicalShieldSelection": true,
-        "optionalCreatureDeploymentOrMandatoryNoTriggerHand": true,
-        "stackedShieldAndEvolution": true,
-        "inspectedDiscardThenMandatoryDraws": true,
-        "discardPreventionAndDrawReplacement": true,
-        "actualElementDestructionAndTurnBoundary": true,
-        "sealRemovalAndNonDestructionExcluded": true,
-        "powerSpeedAndTripleBreak": true,
+        "fullNativeSummonAndPayment": true,
+        "graveChargeSingleLimitAndPublicManualControls": true,
+        "realGraveLockHandOnlyLockAndNingyoReplacement": true,
+        "privateBothPlayerDiscardChoiceBeforeMovement": true,
+        "optionalDrawPerActualElementDeathAndDiscard": true,
+        "emptyHandsDynamicPowerAndPoweredBreaker": true,
+        "GStrike": true,
         "GenmuSuppression": true,
-        "encryptedSaveAndAuthority": true,
+        "combinedAbyssSacrificeAndGenericNightRush": true,
+        "printedEntryCostAndOneManaFloor": true,
+        "encryptedRestoreAndTwoAccountAuthority": true,
         "physicalConservation": true,
         "fullGamesRepeated": false
       },
       "added": [
         {
-          "id": "dm26rp4-045",
-          "name": "マタン=ピカドール＆ガ:ナテハ"
+          "id": "dm26rp4-062",
+          "name": "インロー=ゼッテルロー"
         },
         {
-          "id": "dm26rp4-048",
-          "name": "マタン=ランラン＆ガ:ナテハ"
+          "id": "dm26rp4-052",
+          "name": "マタン=スイセン＆ガ:ナテハ"
         },
         {
-          "id": "dm26rp4-050",
-          "name": "マタン=マルピア＆ガ:ナテハ"
+          "id": "dm26rp4-S004",
+          "name": "邪龍 ジャデンカ"
         }
       ]
     },
@@ -962978,8 +963576,8 @@
       "requestedAt": "2026-12-10T12:50:26.210Z",
       "userInstruction": "目標に追加して",
       "target": 11849,
-      "currentVerifiedNames": 11825,
-      "remainingNames": 24,
+      "currentVerifiedNames": 11828,
+      "remainingNames": 21,
       "addedRequirement": "実用性の高いカードを優先する。ユーザー指定カード、採用実績が確認できるカード、汎用的な初動・マナ加速・ドロー・妨害・除去、主要テーマの不足カード、新弾の有力候補を先に扱う。用途の狭いカードや、会場・身体動作・未開封パックなどの特殊条件カードは後回しにする。採用実績と予測を区別し、選定理由を記録する。実装の容易さだけで優先度を上げない。",
       "retainedRequirements": [
         "公式能力全文・基本情報・画像・使用制限・再録・関連裁定を照合する",
@@ -962992,7 +963590,7 @@
       "codexGoalStatus": "active",
       "codexGoalBodyUpdated": false,
       "limitation": "Available goal tools do not edit objective text; native Codex UI access is disallowed. Priority is attached to both goal records in this progress file and AGENTS.md without resuming the paused goal.",
-      "resumedAt": "2026-12-10T14:08:29.306Z",
+      "resumedAt": "2026-12-10T14:29:32.849Z",
       "statusEvidence": "Existing goal returned active during this manual continuation. Priority requirement remains in AGENTS and both goal records; no automation was started."
     },
     "manualSession20261210": {
@@ -1015078,9 +1015676,9 @@
     }
   },
   "registrationStop": {
-    "phase": 2730,
+    "phase": 2731,
     "threshold": 11849,
-    "supportedNames": 11825,
+    "supportedNames": 11828,
     "pendingNames": 62,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
@@ -1015090,7 +1015688,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2730.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2731.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

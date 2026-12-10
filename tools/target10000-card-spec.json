@@ -212089,5 +212089,119 @@
         "kind": "elementDeath2730"
       }
     }
+  },
+  "dm26rp4-062": {
+    "phase": 2731,
+    "faces": [
+      {
+        "name": "インロー=ゼッテルロー",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "race": "アビスロイヤル",
+        "powerText": "1000",
+        "abilityText": "自分のアビス・クリーチャーを召喚する時、コストを２少なくしてもよい。そうしたら、このクリーチャーを破壊する。そのアビスのコストは０以下にはならない。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g1880AbyssSacrifice": 2
+    }
+  },
+  "dm26rp4-052": {
+    "phase": 2731,
+    "faces": [
+      {
+        "name": "マタン=スイセン＆ガ:ナテハ",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "race": "ジャイアント・スノーフェアリー/ノワールアビス",
+        "powerText": "2000",
+        "abilityText": "このクリーチャーが出た時、自分の山札の上から１枚を墓地に置く。\n自分は、マナチャージステップのマナチャージを墓地から行ってもよい。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2731GraveCharge": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 1
+        }
+      ]
+    }
+  },
+  "dm26rp4-S004": {
+    "phase": 2731,
+    "faces": [
+      {
+        "name": "邪龍 ジャデンカ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "race": "アビスドラゴン",
+        "powerText": "5000+",
+        "abilityText": "G・ストライク\nナイトラッシュ④\nパワード・ブレイカー\nこのクリーチャーが出た時または攻撃する時、各プレイヤーは自身の手札を２枚選び、捨てる。\n手札がないプレイヤー１人につき、このクリーチャーのパワーを＋5000する。\n相手のエレメントが破壊された時または相手が自身の手札を１枚捨てた時、自分はカードを１枚引いてもよい。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gStrike": true,
+      "g568Alt": {
+        "origin": "grave",
+        "cost": 4,
+        "paymentColors": [],
+        "g2725NightRush": true
+      },
+      "poweredBreaker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "JadencaDiscards2731"
+        }
+      ],
+      "g207CountPower": {
+        "both": true,
+        "g2731EmptyHands": true,
+        "amount": 5000
+      },
+      "g472OpponentDiscard": [
+        {
+          "op": "Draw",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "g303DeathWatch": {
+        "opponent": true,
+        "g1311Element": true,
+        "defs": [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      },
+      "g34Attack": [
+        {
+          "op": "JadencaDiscards2731"
+        }
+      ]
+    }
   }
 }

@@ -1516,6 +1516,7 @@ export function createSixPhotoRules(api){
  function countPower(s,x,c,attacking=false,t=c.g207CountPower){if(t===undefined&&c.g2527GodCountPowers)return c.g2527GodCountPowers.reduce((n,r)=>n+countPower(s,x,c,attacking,r),0);if(!t)return 0;const owner=s.players.findIndex(p=>p.battle.some(y=>y.uid===x.uid));
   if(!t||owner<0||x.sealed||c.type!=='creature'||t.evolution&&!api.isEvolution(x)||t.attackOnly&&!attacking||t.turn==='own'&&s.active!==owner||t.turn==='opponent'&&s.active===owner)return 0;
   const owners=t.both?[0,1]:[t.opponent?1-owner:owner];
+  if(t.g2731EmptyHands)return t.amount*owners.filter(p=>(typeof s.players[p].hand==='number'?s.players[p].hand:s.players[p].hand.length)===0).length;
   if(t.g2342FaceDown)return t.amount*owners.reduce((n,p)=>n+s.players[p].mana.filter(y=>y.faceDown).length,0);
   if(t.g2320Crossed)return t.amount*crossedCount728(s,x);
   if(t.zone==='under')return t.amount*(t.g2219IncludeSelf?api.allLayers(x).length:(x.under||[]).flatMap(api.allLayers).length);
@@ -11960,6 +11961,16 @@ export function createSixPhotoRules(api){
   }
   break;
  }
+ case'g34_JadencaDiscards2731':{
+  const picks=t.picks??[],selected=t.selected??[],p=picks.length===0?s.active:1-s.active;
+  if(picks.length===2){put(s,{...t,op:'g34_JadencaDiscardResult2731',index:0});break;}
+  const hand=api.handProtected(s,{p,causedBy:t.p,source:t.source})?[]:s.players[p].hand;
+  if(selected.length>=Math.min(2,hand.length)){put(s,{...t,picks:[...picks,{p,uids:selected}],selected:[]});break;}
+  choice(s,t,'捨てる自分の手札を2枚選ぶ（'+selected.length+'/2）',hand.filter(x=>!selected.includes(x.uid)).map(x=>opt(card(x).name,x.uid,-cost(card(x)),x.cardId)),p);break;
+ }
+ case'g34_JadencaDiscardResult2731':{
+  const r=t.picks[t.index];if(r)api.discardSelected(s,r.p,r.uids,t.source,t.p,null,{...t,index:t.index+1});break;
+ }
  case'g34_PlayersDiscard1178':{
   const picks=t.picks??[];
   if(picks.length===2){put(s,{...t,op:'g34_PlayersDiscardResult1178',index:0,n:0});break;}
@@ -15501,6 +15512,7 @@ export function createSixPhotoRules(api){
   else api.draw(s,t.p,v);
   break;
  case'g34_HandFollow584':{const x=s.players[discardOwner584(t)].hand.find(y=>y.uid===v);if(x)discardFollow584(s,t,x);break;}
+ case'g34_JadencaDiscards2731':put(s,{...t,selected:[...(t.selected??[]),v]});break;
  case'g34_PlayersDiscard1178':{
   const picks=t.picks??[],p=picks.length===0?s.active:1-s.active;
   put(s,{...t,picks:[...picks,{p,uid:v}]});

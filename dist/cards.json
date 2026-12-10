@@ -402467,15 +402467,120 @@
       },
       "supportBatch": "phase-2730",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-062",
+      "name": "インロー=ゼッテルロー",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 1000,
+      "race": "アビスロイヤル",
+      "text": "自分のアビス・クリーチャーを召喚する時、コストを２少なくしてもよい。そうしたら、このクリーチャーを破壊する。そのアビスのコストは０以下にはならない。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "g1880AbyssSacrifice": 2,
+      "supportBatch": "phase-2731",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-052",
+      "name": "マタン=スイセン＆ガ:ナテハ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 2000,
+      "race": "ジャイアント・スノーフェアリー/ノワールアビス",
+      "text": "このクリーチャーが出た時、自分の山札の上から１枚を墓地に置く。\n自分は、マナチャージステップのマナチャージを墓地から行ってもよい。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "g2731GraveCharge": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 1
+        }
+      ],
+      "supportBatch": "phase-2731",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-S004",
+      "name": "邪龍 ジャデンカ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 5000,
+      "race": "アビスドラゴン",
+      "text": "G・ストライク\nナイトラッシュ④\nパワード・ブレイカー\nこのクリーチャーが出た時または攻撃する時、各プレイヤーは自身の手札を２枚選び、捨てる。\n手札がないプレイヤー１人につき、このクリーチャーのパワーを＋5000する。\n相手のエレメントが破壊された時または相手が自身の手札を１枚捨てた時、自分はカードを１枚引いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "gStrike": true,
+      "g568Alt": {
+        "origin": "grave",
+        "cost": 4,
+        "paymentColors": [],
+        "g2725NightRush": true
+      },
+      "poweredBreaker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "JadencaDiscards2731"
+        }
+      ],
+      "g207CountPower": {
+        "both": true,
+        "g2731EmptyHands": true,
+        "amount": 5000
+      },
+      "g472OpponentDiscard": [
+        {
+          "op": "Draw",
+          "n": 1,
+          "optional": true
+        }
+      ],
+      "g303DeathWatch": {
+        "opponent": true,
+        "g1311Element": true,
+        "defs": [
+          {
+            "op": "Draw",
+            "n": 1,
+            "optional": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2731",
+      "supportKind": "effect",
+      "g34Attack": [
+        {
+          "op": "JadencaDiscards2731"
+        }
+      ]
     }
   ],
   "supportExpansion": {
-    "phase": 2730,
-    "checkedAt": "2026-12-10T14:01:51.736Z",
-    "baseCount": 11822,
+    "phase": 2731,
+    "checkedAt": "2026-12-10T14:20:45.725Z",
+    "baseCount": 11825,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11825,
+    "totalCount": 11828,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
       "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
@@ -446512,6 +446617,22 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa/41266/"
+        ],
+        "next": [
+          "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
+        ]
+      },
+      {
+        "phase": 2730,
+        "checkedAt": "2026-12-10T14:01:51.736Z",
+        "baseCount": 11822,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11825,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+          "https://dm.takaratomy.co.jp/rule/qa/49417/"
         ],
         "next": [
           "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"

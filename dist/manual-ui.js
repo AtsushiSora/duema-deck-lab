@@ -359,8 +359,8 @@ function mainActions(s,ui,m,h){
  const libraryActions=m.actions.filter(a=>a.kind==='libraryDraw1829');
  const libraryHTML=libraryActions.length?`<div class="manual-secondary" aria-label="マナの起動能力">${libraryActions.map(a=>button(a)).join('')}</div>`:'';
  if(s.phase==='charge'){
-  const a=m.actions.find(a=>a.kind==='charge'&&a.uid===ui.hand),skip=m.actions.find(a=>a.kind==='skipCharge');
-  return `${libraryHTML}${selectedHandHTML(s,m,h)}<div class="manual-primary"><button class="btn primary" data-action="battle-step" data-index="${a?.id??''}" ${a?'':'disabled'}>${h.icon('bolt',17)} マナに置く</button>${button(skip,{quiet:true,label:'置かずに進む'})}</div>`;
+  const a=m.actions.find(a=>a.kind==='charge'&&a.uid===ui.hand&&!a.origin),skip=m.actions.find(a=>a.kind==='skipCharge'),grave=m.actions.filter(a=>a.kind==='charge'&&a.origin==='grave');
+  return `${libraryHTML}${selectedHandHTML(s,m,h)}<div class="manual-primary"><button class="btn primary" data-action="battle-step" data-index="${a?.id??''}" ${a?'':'disabled'}>${h.icon('bolt',17)} マナに置く</button>${button(skip,{quiet:true,label:'置かずに進む'})}</div>${grave.length?`<details class="manual-secondary"><summary>墓地からマナに置く（${grave.length}枚）</summary><div class="manual-secondary">${grave.map(a=>button(a)).join('')}</div></details>`:''}`;
  }
  if(s.phase==='main'){
   const plays=m.actions.filter(a=>a.uid===ui.hand&&(a.kind==='play'||a.kind==='mugenStart'||a.kind==='galaxyShield'||a.kind==='pandora')),extra=m.actions.filter(a=>(a.kind==='play'&&a.alternative!=='rinne'&&['mana','grave','deck','extra','battle'].includes(a.origin))||(a.kind==='mugenStart'&&a.uid!==ui.hand)||a.kind==='pandora'&&a.origin!=='hand'||a.kind==='crossGear'||a.kind==='duelist1367'),hypers=m.actions.filter(a=>a.kind==='hyper'),next=m.actions.find(a=>a.kind==='toAttack');
