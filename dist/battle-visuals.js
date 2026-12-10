@@ -1,3 +1,4 @@
+import {gameOutcome} from './game-outcome.js';
 import {getLegalActions,card} from './engine.js';
 
 // Presentation state contains only public board identities and zone counts.
@@ -16,11 +17,11 @@ export function updateBoardFeedback(previous,s,now=Date.now()){
  return {snapshot,feedback:changes.length?{items:changes,at:now}:previous.feedback};
 }
 export function previewAttackAction(s,ui){
- const a=ui.attackChoice;if(!a||s.winner!==null)return null;
+ const a=ui.attackChoice;if(!a||!!gameOutcome(s))return null;
  return getLegalActions(s).find(x=>x.player===0&&x.kind==='attack'&&x.id===a.id&&x.uid===a.uid&&x.target===a.target&&x.shield===a.shield)||null;
 }
 export function attackRoute(s,ui={}){
- const preview=previewAttackAction(s,ui),a=preview||s.attack;if(!a||s.winner!==null)return null;
+ const preview=previewAttackAction(s,ui),a=preview||s.attack;if(!a||!!gameOutcome(s))return null;
  const player=preview?0:s.active,opponent=1-player,attacker=s.players[player].battle.find(x=>x.uid===(a.uid||a.attacker));if(!attacker)return null;
  const from={key:`creature:${player}:${attacker.uid}`,label:card(attacker).name};let to;
  if(a.target!=='player'){

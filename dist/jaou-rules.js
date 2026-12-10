@@ -1,3 +1,4 @@
+import {gameOutcome} from './game-outcome.js';
 import {afterEntry} from './entry-followup.js?v=0.722.3';
 import {policyRemove,policyLook} from './champion-zone-policy.js';
 // No.03: declared attack spells, delayed mana obligations, and spell recasting.
@@ -31,7 +32,7 @@ export function createJaouRules(api){
  case'g3_Order':{if(!t.uids.length){own.g3Protected=(own.g3Protected||[]).filter(uid=>!t.protected.includes(uid));if(t.bounce)put(s,task('g3_Bounce',t.p,t.source));break;}if(t.uids.length===1){const x=remove(own.deck,t.uids[0]);if(x)own.deck.push(x);put(s,{...t,uids:[]});break;}choice(s,t,'残りを山札の下へ置く順序を選ぶ',t.uids.map(uid=>{const x=own.deck.find(x=>x.uid===uid);return opt(card(x).name,uid,0,x.cardId);}));break;}
  case'g3_Bounce':choice(s,t,'手札に戻すクリーチャーを選ぶ',[...targetOptions(s,t.p,[...creatures(s,t.p),...creatures(s,1-t.p)]).map(o=>({...o,score:own.battle.some(x=>x.uid===o.value)?-10:o.score})),skip()]);break;
  case'g3_Minus':choice(s,t,'パワーを－∞する相手のクリーチャーを選ぶ',targetOptions(s,t.p,creatures(s,1-t.p)));break;
- case'g3_Jaoumon':{const uids=[];for(let i=0;i<4&&s.winner===null&&!s.lossEvent;i++){const x=api.takeTop(s,t.p);if(x){clear(x);api.addZone(s,own,'grave',x);uids.push(x.uid);}api.deckCheck(s,t.p);}put(s,task('g3_JaouDeploy',t.p,t.source,{uids}));break;}
+ case'g3_Jaoumon':{const uids=[];for(let i=0;i<4&&!gameOutcome(s)&&!s.lossEvent;i++){const x=api.takeTop(s,t.p);if(x){clear(x);api.addZone(s,own,'grave',x);uids.push(x.uid);}api.deckCheck(s,t.p);}put(s,task('g3_JaouDeploy',t.p,t.source,{uids}));break;}
  case'g3_JaouDeploy':choice(s,t,'今墓地に置いた闇・火のコスト6以下を出す',own.grave.filter(x=>t.uids.includes(x.uid)&&ready(s,t.p,x,'grave')&&!card(x).evolution&&!card(x).sMax&&cost(card(x))<=6&&colors(card(x)).some(c=>['闇','火'].includes(c))).map(x=>opt(card(x).name,x.uid,20+cost(card(x)),x.cardId)));break;
  case'g3_Fight':{const x=own.battle.find(x=>x.uid===t.uid&&(x.incarnation||0)===t.incarnation);if(x)choice(s,t,'出したクリーチャーでバトルしますか？',[...targetOptions(s,t.p,creatures(s,1-t.p)),skip()]);break;}
  case'g3_Fortune':ramp(s,t.p);if(own.mana.length<=5)api.draw(s,t.p,1);break;

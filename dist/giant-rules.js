@@ -1,3 +1,4 @@
+import {gameOutcome} from './game-outcome.js';
 import {policyRemove,policyLook} from './champion-zone-policy.js';
 // No.17: Giant mana permissions, protected looks and optional battle replacement.
 export function createGiantRules(api){
@@ -5,7 +6,7 @@ export function createGiantRules(api){
  const giant=c=>String(c.race).includes('ジャイアント'),snow=c=>String(c.race).includes('スノーフェアリー'),key=x=>x.uid+'@'+(x.incarnation||0);
  const on=(s,p,x,op,more={})=>api.enqueue(s,p,{uid:x.uid,source:x.cardId,effect:'extended',task:task(op,p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,...more})});
  const canPut=(s,p,x,origin)=>!x.faceDown&&card(x).type==='creature'&&api.canEnter(s,p,card(x),{origin,execution:false})&&(!card(x).evolution||api.evolutionBases(s,p,card(x)).length);
- function ramp(s,p,n){for(let i=0;i<n&&s.winner===null&&!s.lossEvent;i++){const x=api.takeTop(s,p);if(x){const to=api.deckDestination1365(s,p,'mana',api.deckRedirect(s,p)?'grave':'mana');clear(x,to);api.addZone(s,s.players[p],to,x);}api.deckCheck(s,p);}}
+ function ramp(s,p,n){for(let i=0;i<n&&!gameOutcome(s)&&!s.lossEvent;i++){const x=api.takeTop(s,p);if(x){const to=api.deckDestination1365(s,p,'mana',api.deckRedirect(s,p)?'grave':'mana');clear(x,to);api.addZone(s,s.players[p],to,x);}api.deckCheck(s,p);}}
  const protect=(s,p,n)=>{const own=s.players[p];const uids=policyLook(s,p,n,own.deck,api).map(x=>x.uid);(own.g17Protected??=[]).push(...uids);return uids;};
  const unprotect=(own,uids)=>own.g17Protected=(own.g17Protected||[]).filter(x=>!uids.includes(x));
  function battleList(s,t,p){

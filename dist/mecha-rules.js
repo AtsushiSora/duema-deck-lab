@@ -1,3 +1,4 @@
+import {gameOutcome} from './game-outcome.js';
 import {policyLook} from './champion-zone-policy.js';
 import {afterEntry} from './entry-followup.js?v=0.722.3';
 // No.19: shield events, protected reveals, typed revolution changes and saved continuations.
@@ -74,7 +75,7 @@ export function createMechaRules(api){
   attack(s,p,x){if(api.selfStopped(s,p))return;const c=effective(x,s);if(c.sheketAttack)on(s,p,x.cardId,'g19SheketAttack');if(c.petrovaAttack)on(s,p,x.cardId,'g19Petrova');if(c.ninjaMechraid)on(s,p,x.cardId,'g19Shield');},
   shieldAdded(s,p){for(const x of creatures(s,p))if(effective(x,s).ninjaMechraid&&(s.g19MekraidUsed||{})[key(x)]!==s.turn)on(s,p,x.cardId,'g19Mekraid',{key:key(x)});},
   beforeBreak(s,defender,uids){const context=s.breakContext;if(!context||context.g19Prepared||defender===context.player)return false;const x=s.players[context.player].battle.find(x=>x.uid===context.sourceUid);if(!x||!effective(x,s).engels)return false;context.g19Prepared=true;put(s,...uids.map(()=>task('g19Shield',context.player,x.cardId)),task('g19BeforeCommit',context.player,x.cardId,{defender,uids:[...uids],context:structuredClone(context)}));return true;},
-  advanceBreak(s){const w=s.g19BreakSequence;if(!w||s.decision||s.extTasks?.length||s.pendingEffects?.length||s.triggers||s.leaving||s.battleResolution||s.g19Interrupt||s.winner!==null)return;delete s.g19BreakSequence;s.breakContext=w.context;s.extTasks=w.tasks;api.breakShields(s,w.defender,w.uids);},
+  advanceBreak(s){const w=s.g19BreakSequence;if(!w||s.decision||s.extTasks?.length||s.pendingEffects?.length||s.triggers||s.leaving||s.battleResolution||s.g19Interrupt||!!gameOutcome(s))return;delete s.g19BreakSequence;s.breakContext=w.context;s.extTasks=w.tasks;api.breakShields(s,w.defender,w.uids);},
   leaveSnapshot(s,rows){return Object.fromEntries(rows.flatMap(({player,uid})=>{const x=s.players[player].battle.find(x=>x.uid===uid);return x&&player!==s.active&&effective(x,s).venerak?[[uid,true]]:[];}));},
   leaving(s,p,x,snapshot){if(snapshot?.[x.uid])on(s,p,x.cardId,'g19VenerakLeave');},
   start(s,p){const due=(s.g19Delayed||[]).filter(x=>x.p===p);s.g19Delayed=(s.g19Delayed||[]).filter(x=>x.p!==p);return due.map(x=>({player:p,source:x.source,effect:'extended',task:task('g19AmeliaReturn',p,x.source)}));},

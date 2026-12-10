@@ -1,3 +1,4 @@
+import {gameOutcome} from './game-outcome.js';
 import {policyRemove,policyLook} from './champion-zone-policy.js';
 // No.20: explicit choices and serializable continuations; no card-name heuristics.
 export function createGateRules(api){
@@ -25,7 +26,7 @@ export function createGateRules(api){
   case'g20ReturnMana':{const list=own.mana.filter(x=>!t.selected.includes(x.uid));if(t.selected.length===t.max||!list.length){for(const uid of t.selected){const x=policyRemove(s,t.p,'mana',uid,api);if(x){clear(x,'hand');api.addZone(s,t.p,'hand',x);}}break;}choice(s,t,'手札に戻すマナを'+t.max+'枚まで選ぶ',[...list.map(x=>opt(card(x).name,x.uid,own.hand.length<3?4:1,x.cardId)),opt('ここまでで確定',null,0)]);break;}
   case'g20Sharappu':choice(s,t,'山札に戻すカードを選ぶ墓地',[opt('自分の墓地',t.p,own.grave.length),opt('相手の墓地',1-t.p,s.players[1-t.p].grave.length),skip()]);break;
   case'g20Shuffle':{const list=s.players[t.owner].grave.filter(x=>!t.selected.includes(x.uid));choice(s,t,'山札に戻すカードを選ぶ（'+t.selected.length+'枚選択）',[...list.map(x=>opt(card(x).name,x.uid,1,x.cardId)),opt('ここまでで確定',null,t.selected.length?2:0)]);break;}
-  case'g20Power':{const x=ramp(s,t.p,1,false)[0];if(x&&card(x).type==='creature'&&Number(card(x).power)>=6000&&s.winner===null)draw(s,t.p,1);break;}
+  case'g20Power':{const x=ramp(s,t.p,1,false)[0];if(x&&card(x).type==='creature'&&Number(card(x).power)>=6000&&!gameOutcome(s))draw(s,t.p,1);break;}
   case'g20Takeback':{const list=[...own.battle,...s.players[1-t.p].battle].filter(x=>cost(card(x))<=3);choice(s,t,'タップしてマナに置くコスト3以下のエレメント',[...targetOptions(s,t.p,list),skip()]);break;}
   case'g20Huge':{const top=policyLook(s,t.p,4,own.deck,api),hits=top.filter(x=>card(x).type==='creature'&&cost(card(x))>=7);log(s,t.p,'reveal','山札の上4枚を公開：'+top.map(x=>card(x).name).join('、'),{cardId:t.source});for(const x of hits){remove(own.deck,x.uid);clear(x,'hand');api.addZone(s,t.p,'hand',x);}put(s,task('g20Bottom',t.p,t.source,{uids:top.filter(x=>!hits.includes(x)).map(x=>x.uid)}));if(hits.length)api.deckCheck(s,t.p);break;}
   case'g20Bottom':if(t.uids.length===1){const x=remove(own.deck,t.uids[0]);if(x)own.deck.push(x);}else if(t.uids.length>1)choice(s,t,'山札の下に置く順序を選ぶ（先に選んだカードが上）',t.uids.map(uid=>{const x=own.deck.find(x=>x.uid===uid);return opt(card(x).name,uid,0,x.cardId);}));break;

@@ -1,3 +1,4 @@
+import {gameOutcome} from './game-outcome.js';
 import {createStayBurst2721} from './stay-burst2721.js';
 import {createOffboardSummonCost2711} from './offboard-summon-cost2711.js';
 import {createFourZoneCosts2707} from './four-zone-costs2707.js';
@@ -2829,7 +2830,7 @@ export function createSixPhotoRules(api){
    api.deckCheck(s,t.p);return;
   }
   api.shuffleLibrary(s,t.p,[],t.source);api.deckCheck(s,t.p);
-  if(refs.length&&s.winner===null)put(s,{...t,op:'g34_SeraphinaCast2240',refs});
+  if(refs.length&&!gameOutcome(s))put(s,{...t,op:'g34_SeraphinaCast2240',refs});
  }
  function groupPowerRows(s,t){
   const ps=t.owner==='both'?[0,1]:[t.owner==='self'?t.p:1-t.p];
@@ -3673,7 +3674,7 @@ export function createSixPhotoRules(api){
   const ids=look(s,{...t,n:2,public:true}),cards=ids.map(uid=>own.deck.find(y=>y.uid===uid)).filter(Boolean);
   const sums=cards.reduce((before,y)=>[...new Set(before.flatMap(n=>faces(api.zoneCard(s,t.p,y,'deck')).map(c=>n+cost(c))))],[0]).map(n=>n===Infinity?'∞':n);
   for(const y of cards){release(s,t.p,y.uid);api.log(s,t.p,'reveal',card(t.source).name+'で公開：'+card(y).name,{cardId:y.cardId});remove(own.deck,y.uid);clear(y,'hand');api.addZone(s,t.p,'hand',y);}
-  api.deckCheck(s,t.p);if(s.winner!==null)break;
+  api.deckCheck(s,t.p);if(!!gameOutcome(s))break;
   if(sums.length===1)put(s,{...t,op:'g34_JoeCost2133',budget:sums[0]});
   else choice(s,{...t,op:'g34_JoeCost2133'},'公開したカードで参照する合計コストを選ぶ',sums.map(n=>opt('合計コスト '+n,n,n==='∞'?100:n)));
   break;
@@ -3743,7 +3744,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_SofaMill2003':{
   const moved=api.mill(s,t.p,2,{together:true})||[];
-  if(s.winner!==null||!moved.length)break;
+  if(!!gameOutcome(s)||!moved.length)break;
   const sums=moved.reduce((prior,y)=>[...new Set(prior.flatMap(n=>faces(card(y)).map(c=>n+cost(c))))],[0]).map(n=>n===Infinity?'∞':n);
   if(sums.length===1)put(s,{...t,op:'g34_SofaCost2003',budget:sums[0]});
   else choice(s,{...t,op:'g34_SofaCost2003'},'墓地に置いた2枚で参照するコストの合計を選ぶ',sums.map(n=>opt('合計コスト '+n,n,n==='∞'?100:n)));
@@ -3808,7 +3809,7 @@ export function createSixPhotoRules(api){
  case'g34_Allegzandros1992':{
   const y=api.takeTop(s,t.p);if(!y){api.deckCheck(s,t.p);break;}
   clear(y);api.addZone(s,t.p,'grave',y);api.deckCheck(s,t.p);
-  if(s.winner!==null||api.deckWasShuffled1365(s,y))break;
+  if(!!gameOutcome(s)||api.deckWasShuffled1365(s,y))break;
   const cs=new Set(faces(card(y)).flatMap(colors));
   start(s,t,[...(cs.has('火')?[{op:'Target',to:'grave',filter:{creature:true,maxPower:4000}}]:[]),...(cs.has('水')?[{op:'Draw',n:1,optional:true}]:[])]);break;
  }
@@ -3988,7 +3989,7 @@ export function createSixPhotoRules(api){
   for(const y of creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown))(s.extLimits??=[]).push({kind:'g521Grant',ref:{uid:y.uid,incarnation:y.incarnation||0},grant:{worldBreaker:true},expires:'end',who:t.p});break;
  case'g34_Leo2178':{
   const moved=api.mill(s,t.p,3,{together:true})||[],n=moved.filter(y=>own.grave.includes(y)&&faces(card(y)).some(f=>f.type==='creature'&&race(f,'ハンター')&&colors(f).some(c=>['闇','火'].includes(c)))).length;
-  if(n&&s.winner===null)start(s,t,[{op:'GroupPower',who:'opponent',power:-1000*n}]);break;
+  if(n&&!gameOutcome(s))start(s,t,[{op:'GroupPower',who:'opponent',power:-1000*n}]);break;
  }
  case'g34_Sun2178':if(api.canAddShield(s,1-t.p))choice(s,t,'相手の軽減召喚：自分の山札の上から1枚をシールドに置く？',[opt('シールドに置く',true,10),skip()],1-t.p);else sunFinish2178(s,t,false);break;
  case'g34_Ganjin2177':{
@@ -4000,7 +4001,7 @@ export function createSixPhotoRules(api){
  case'g34_GanjinShuffle2177':api.shuffleLibrary(s,t.p);api.log(s,t.p,'shuffle',card(t.source).name+'で山札をシャッフル',{cardId:t.source});break;
  case'g34_Deathgate2176':{
   const moved=api.mill(s,t.p,1,{together:true})||[],y=moved[0];
-  if(s.winner===null&&y&&own.grave.includes(y)&&faces(card(y)).some(f=>f.type==='creature'&&colors(f).includes('闇')))
+  if(!gameOutcome(s)&&y&&own.grave.includes(y)&&faces(card(y)).some(f=>f.type==='creature'&&colors(f).includes('闇')))
    start(s,t,[{op:'GokuDestroy2167',g2176Deathgate:true,filter:{creature:true,untapped:true}}]);break;
  }
  case'g34_ActiveSacrifice2176':{
@@ -4018,7 +4019,7 @@ export function createSixPhotoRules(api){
    choice(s,{...t,target:y.uid,serial:y.zoneSerial||0},'公開した同じコストのクリーチャーを出す？',[opt('出す',true,20,y.cardId),skip()]);
   else for(const uid of ids)release(s,t.p,uid);break;
  }
- case'g34_JaouMill2305':{const rows=api.mill(s,t.p,3,{together:true})||[];if(s.winner===null){const refs=rows.filter(y=>own.grave.includes(y)).map(y=>({uid:y.uid,serial:y.zoneSerial||0}));if(refs.length)start(s,t,[{op:'Select',origin:'grave',n:1,optional:true,deploy:true,filter:{race:'デモニオ'},g530Ids:refs.map(r=>r.uid)}]);}break;}
+ case'g34_JaouMill2305':{const rows=api.mill(s,t.p,3,{together:true})||[];if(!gameOutcome(s)){const refs=rows.filter(y=>own.grave.includes(y)).map(y=>({uid:y.uid,serial:y.zoneSerial||0}));if(refs.length)start(s,t,[{op:'Select',origin:'grave',n:1,optional:true,deploy:true,filter:{race:'デモニオ'},g530Ids:refs.map(r=>r.uid)}]);}break;}
  case'g34_FunkRevive2348':
   choice(s,t,'同じ名前のクリーチャーを探すゾーンを選ぶ',[opt('山札','deck',20),opt('マナゾーン','mana',0),opt('手札','hand',10)]);
   break;
@@ -4037,7 +4038,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_Harowei2347':{
   const moved=api.mill(s,t.p,1,{together:true})||[],y=moved[0];
-  if(s.winner!==null)break;
+  if(!!gameOutcome(s))break;
   if(y&&own.grave.includes(y)&&matches(s,t.p,y,{creature:true,nonEvolution:true,max:5}))start(s,t,[{op:'SelfDestroy'},{op:'Put',origin:'grave',target:y.uid,g2002Serial:y.zoneSerial||0}]);
   else start(s,t,[{op:'SelfBoost313',power:6000,breaker:2,g536Source:true},{op:'ShinkaGrant397',grant:{speedAttacker:true}}]);
   break;
@@ -4058,7 +4059,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_MillDeploy2171':{
   const moved=api.mill(s,t.p,1,{together:true})||[],y=moved[0];
-  if(s.winner===null&&y&&own.grave.includes(y)&&matches(s,t.p,y,t.filter))start(s,t,[{op:'Put',origin:'grave',target:y.uid,g2002Serial:y.zoneSerial||0}]);
+  if(!gameOutcome(s)&&y&&own.grave.includes(y)&&matches(s,t.p,y,t.filter))start(s,t,[{op:'Put',origin:'grave',target:y.uid,g2002Serial:y.zoneSerial||0}]);
   break;
  }
  case'g34_SagaUnlink2506':{
@@ -4378,7 +4379,7 @@ export function createSixPhotoRules(api){
   if(rows.length>1)choice(s,t,'選ばれた手札を下に置く順番を選ぶ（上から）',rows.map(y=>opt(card(y).name,y.uid,0,y.cardId)),owner);
   else if(rows.length){const y=remove(s.players[owner].hand,rows[0].uid);clear(y,'under');y.faceUp=true;(h.under??=[]).push(y);}break;
  }
- case'g34_FanPaiMill2388':{const owner=1-t.p,y=(api.mill(s,owner,1,{together:true})||[])[0];if(y&&s.winner===null&&opp.grave.includes(y)&&faces(card(y)).some(c=>c.type==='spell'))start(s,t,[{op:'GraveSpell594',g2248EnemyGrave:true,g2317Ref:{owner,uid:y.uid,serial:y.zoneSerial||0},optional:true,castLabel:card(t.source).name}]);break;}
+ case'g34_FanPaiMill2388':{const owner=1-t.p,y=(api.mill(s,owner,1,{together:true})||[])[0];if(y&&!gameOutcome(s)&&opp.grave.includes(y)&&faces(card(y)).some(c=>c.type==='spell'))start(s,t,[{op:'GraveSpell594',g2248EnemyGrave:true,g2317Ref:{owner,uid:y.uid,serial:y.zoneSerial||0},optional:true,castLabel:card(t.source).name}]);break;}
  case'g34_Helsekai2388':start(s,t,[{op:'Select',origin:'battle',owner:'self',n:creatures(s,t.p).filter(y=>!y.sealed&&!y.faceDown).length,to:'grave',optional:true,filter:{creature:true},g2388Sacrifice:true}]);break;
  case'g34_Tonginus2593':{
   const uk=creatures(s,t.p).some(x=>!x.sealed&&!x.faceDown&&battleNames676(s,x).includes(exactName('神聖牙 UK パンク')));
@@ -4649,7 +4650,7 @@ export function createSixPhotoRules(api){
   const x=own.battle.find(y=>y.uid===ref.uid&&(y.incarnation||0)===ref.incarnation);if(x)move(s,[{player:t.p,uid:x.uid,to:'grave',destroy:true,toOwnerGrave:true,controller:t.p}]);
   break;
  }
- case'g34_DarsisMill2304':{api.mill(s,t.p,1,{together:true,replacement:true});if(s.winner===null)put(s,{...t,op:'g34_DarsisDiscard2304'});break;}
+ case'g34_DarsisMill2304':{api.mill(s,t.p,1,{together:true,replacement:true});if(!gameOutcome(s))put(s,{...t,op:'g34_DarsisDiscard2304'});break;}
  case'g34_DarsisDiscard2304':{const rows=own.hand.filter(y=>!(t.origin==='hand'&&y.uid===t.uid));choice(s,t,'代替コストとして捨てる手札を1枚選ぶ',rows.map(y=>opt(card(y).name,y.uid,10-cost(card(y)),y.cardId)));break;}
  case'g34_PayFloor500':payFloor500(s,t);break;
  case'g34_PayCount499':payCount499(s,t);break;
@@ -5021,7 +5022,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_DrawAfterDiscard517':api.draw(s,t.p,1+(t.discarded&&t.matches?1:0));break;
  case'g34_HandCycle460':handCycle460(s,t);break;
- case'g34_CycleDrawAll460':for(let i=0;i<t.ps.length&&s.winner===null;i++)if(t.counts[i])api.draw(s,t.ps[i],t.counts[i]);break;
+ case'g34_CycleDrawAll460':for(let i=0;i<t.ps.length&&!gameOutcome(s);i++)if(t.counts[i])api.draw(s,t.ps[i],t.counts[i]);break;
  case'g34_CycleDraw460':{
   const n=t.n+t.extra,power=(t.g1223PowerPerDiscard||0)*(t.actualDiscards||0);
   if(power)start(s,t,[{op:'SelfBoost313',power,g536Source:true,g694ClearOnSeal:true}]);
@@ -5062,7 +5063,7 @@ export function createSixPhotoRules(api){
    const costs=[...new Set(faces(api.zoneCard(s,t.p,y,'deck')).map(cost))].map(n=>n===Infinity?'∞':n);
    const to=api.deckDestination1365(s,t.p,'mana',api.deckRedirect(s,t.p)||api.manaRedirect(s,t.p)?'grave':'mana');
    clear(y,to);api.addZone(s,t.p,to,y);api.deckCheck(s,t.p);
-   if(s.winner===null&&to==='mana'&&own.mana.some(x=>x.uid===y.uid)&&creatures(s,t.p).some(x=>!x.sealed&&colors(effective(x,s)).length>1))
+   if(!gameOutcome(s)&&to==='mana'&&own.mana.some(x=>x.uid===y.uid)&&creatures(s,t.p).some(x=>!x.sealed&&colors(effective(x,s)).length>1))
     put(s,{...t,op:'g34_TopCostFace1892',costs});
   }else{
    const ids=look(s,{...t,n:1,public:true}),y=own.deck.find(x=>x.uid===ids[0]);
@@ -5594,7 +5595,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_GraveShuffle545':put(s,task('g22Shuffle',t.p,t.source,
   {optional:t.optional,owner:t.owner,creaturesThenDraw:t.creaturesThenDraw}));break;
- case'g34_MillRecover545':{const y=api.takeTop(s,t.p);if(!y){api.deckCheck(s,t.p);break;}clear(y);api.addZone(s,t.p,'grave',y);const matched=!api.deckWasShuffled1365(s,y)&&matches(s,t.p,y,t.filter);api.deckCheck(s,t.p);if(s.winner!==null)break;if(matched)zoneMove(s,t.p,'grave',y.uid,'hand',t);else start(s,t,t.elseDefs);break;}
+ case'g34_MillRecover545':{const y=api.takeTop(s,t.p);if(!y){api.deckCheck(s,t.p);break;}clear(y);api.addZone(s,t.p,'grave',y);const matched=!api.deckWasShuffled1365(s,y)&&matches(s,t.p,y,t.filter);api.deckCheck(s,t.p);if(!!gameOutcome(s))break;if(matched)zoneMove(s,t.p,'grave',y.uid,'hand',t);else start(s,t,t.elseDefs);break;}
  case'g34_FionaMana2299':start(s,t,[{op:'Select',origin:'mana',n:1,deploy:true,optional:true,filter:{creature:true,belowCost:own.mana.length}}]);break;
  case'g34_CountTarget544':start(s,t,[{...t.def,power:(own[t.zone]?.length||0)*t.amount}]);break;
  case'g34_ShinkaDelay543':if(sourceHost474(s,t)){const r={p:t.p,source:t.source,uid:t.uid,incarnation:t.incarnation||0};if(t.when==='end')(s.g537Delays??=[]).push({...r,when:'turnEnd',turn:s.turn,defs:[{op:'Untap',g191First:true}]});else(s.extLimits??=[]).push({kind:'g543Shinka',...r,when:t.when,expires:'end',who:s.active});}break;
@@ -5652,7 +5653,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_GlennMill2546':{
   const moved=api.mill(s,t.p,1)||[];
-  if(s.winner!==null||!moved.some(y=>race(card(y),'ドラゴン')))break;
+  if(!!gameOutcome(s)||!moved.some(y=>race(card(y),'ドラゴン')))break;
   const x=own.battle.find(y=>y.uid===t.uid&&(y.incarnation||0)===t.incarnation&&!y.faceDown&&!y.g1085Awakened);
   if(x&&card(x.cardId).g2546Glenn)api.flipFace2496(s,{owner:t.p,uid:x.uid,incarnation:x.incarnation||0,face:'back'});
   break;
@@ -6310,7 +6311,7 @@ export function createSixPhotoRules(api){
   if(!top){api.deckCheck(s,t.p);break;}
   const max=Math.max(...faces(api.zoneCard(s,t.p,top,'deck')).map(cost));
   zoneMove(s,t.p,'deck',top.uid,'hand',t);release(s,t.p,top.uid);
-  if(s.winner===null)put(s,{...t,op:'g34_PlanPut1948',max:max===Infinity?'∞':max});
+  if(!gameOutcome(s))put(s,{...t,op:'g34_PlanPut1948',max:max===Infinity?'∞':max});
   break;
  }
  case'g34_PlanPut1948':{
@@ -6516,7 +6517,7 @@ export function createSixPhotoRules(api){
   }
   api.shuffleLibrary(s,enemy);
   api.deckCheck(s,enemy);
-  if(entries.length&&s.winner===null&&!s.lossEvent)choice(s,{...t,entries},'墓地に置いたクリーチャーの「出た時」の能力を使う？',[
+  if(entries.length&&!gameOutcome(s)&&!s.lossEvent)choice(s,{...t,entries},'墓地に置いたクリーチャーの「出た時」の能力を使う？',[
    opt(card(found.x).name+'の能力を使う',true,20,found.x.cardId),skip()
   ]);
   break;
@@ -7085,7 +7086,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_TestaMill2621':{
   const moved=api.mill(s,t.p,5,{together:true})||[];
-  if(s.winner!==null)break;
+  if(!!gameOutcome(s))break;
   const refs=moved.filter(x=>own.grave.includes(x)&&matches(s,t.p,x,{creature:true,g1979NonExile:true,g819CreatureNameIncludes:'テスタ・ロッサ'})).map(x=>({uid:x.uid,serial:x.zoneSerial||0}));
   if(!refs.length)break;
   const delays=s.g537Delays??=[],group=delays.length;
@@ -7374,7 +7375,7 @@ export function createSixPhotoRules(api){
  case'g34_CountDraw':{const n=countDraw(s,t.p,t);if(n)start(s,t,[t.optional==='each'?{op:'DrawUpTo',n,g203Draw:true,...(t.after?{after:t.after}:{})}:t.optional==='amount'?{op:'Draw',n,optional:true}:t.optional==='all'?{op:'Offer',title:'カードを'+n+'枚まとめて引く？',defs:[{op:'Draw',n}]}:{op:'Draw',n}]);break;}
  case'g34_DrawAgainstHand1086':{
   const drawn=api.draw(s,t.p,opp.hand.length);
-  if(drawn>1&&s.winner===null)start(s,t,[{op:'Discard',owner:'self',n:drawn-1}]);
+  if(drawn>1&&!gameOutcome(s))start(s,t,[{op:'Discard',owner:'self',n:drawn-1}]);
   break;
  }
  case'g34_CountBlindDiscard983':{
@@ -9130,7 +9131,7 @@ export function createSixPhotoRules(api){
   if(y){clear(y,'grave');api.addZone(s,t.p,'grave',y);}
   api.deckCheck(s,t.p);
   const host=hit&&sourceHost474(s,t);
-  if(s.winner===null&&host&&host.x.uid===t.uid&&!host.x.sealed){
+  if(!gameOutcome(s)&&host&&host.x.uid===t.uid&&!host.x.sealed){
    start(s,t,[{op:'ExactMove',owner:host.p,target:t.uid,targetIncarnation:t.incarnation,optional:true,to:'grave',
     afterAttempt:[{op:'HatchHunter841',target:y.uid,serial:y.zoneSerial||0}]}]);
   }
@@ -9560,7 +9561,7 @@ export function createSixPhotoRules(api){
    const moved=zoneMove(s,t.p,'deck',y.uid,'hand',t);
    if(!moved)release(s,t.p,y.uid);
    api.deckCheck(s,t.p);
-   if(moved&&creature&&s.winner===null)start(s,t,[{op:'Target',to:'grave',
+   if(moved&&creature&&!gameOutcome(s))start(s,t,[{op:'Target',to:'grave',
     filter:{belowPower:power===Infinity?'∞':power,g199Power:true},
     title:'公開したクリーチャーよりパワーが小さい相手を1体破壊する'}]);
    break;
@@ -9876,7 +9877,7 @@ export function createSixPhotoRules(api){
   const y=api.takeTop(s,t.p);
   if(y){clear(y,'grave');api.addZone(s,t.p,'grave',y);}
   api.deckCheck(s,t.p);
-  if(y&&s.winner===null&&!api.deckWasShuffled1365(s,y)&&matches(s,t.p,y,t.filter)){
+  if(y&&!gameOutcome(s)&&!api.deckWasShuffled1365(s,y)&&matches(s,t.p,y,t.filter)){
    const hatch={op:'HatchHunter841',target:y.uid,serial:y.zoneSerial||0};
    start(s,t,t.optional?[{op:'SelfSacrifice407',defs:[hatch]}]:[{op:'SelfDestroy'},hatch]);
   }
@@ -9950,7 +9951,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_WeatherMill2614':{
   const y=(api.mill(s,1-t.p,1,{together:true})||[])[0];
-  if(y&&s.winner===null)put(s,{...t,op:'g34_WeatherCost2614',costs:[...new Set(faces(card(y)).map(c=>cost(c)===Infinity?'∞':cost(c)))]});
+  if(y&&!gameOutcome(s))put(s,{...t,op:'g34_WeatherCost2614',costs:[...new Set(faces(card(y)).map(c=>cost(c)===Infinity?'∞':cost(c)))]});
   break;
  }
  case'g34_WeatherCost2614':{
@@ -9962,7 +9963,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_CobaltMill2344':{
   const owner=1-t.p,moved=api.mill(s,owner,1,{together:true})||[],y=moved[0];
-  if(!y||s.winner!==null)break;
+  if(!y||!!gameOutcome(s))break;
   const defs=[];
   if(faces(card(y)).some(c=>c.type==='creature'))defs.push({op:'SelfBoost313',power:7000,breaker:3,g536Source:true});
   if(opp.grave.includes(y)&&faces(card(y)).some(c=>c.type==='spell'))defs.push({op:'GraveSpell594',g2248EnemyGrave:true,g2317Ref:{owner,uid:y.uid,serial:y.zoneSerial||0},optional:true,castLabel:card(t.source).name});
@@ -9970,7 +9971,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_RabbitMill2323':{
   const owner=1-t.p,moved=api.mill(s,owner,1,{together:true})||[],y=moved[0];
-  if(s.winner===null&&y&&opp.grave.includes(y)&&faces(card(y)).some(c=>c.type==='spell'))
+  if(!gameOutcome(s)&&y&&opp.grave.includes(y)&&faces(card(y)).some(c=>c.type==='spell'))
    start(s,t,[{op:'GraveSpell594',g2248EnemyGrave:true,g2317Ref:{owner,uid:y.uid,serial:y.zoneSerial||0},optional:true,castLabel:'ウミラビット'}]);
   break;
  }
@@ -9980,7 +9981,7 @@ export function createSixPhotoRules(api){
   for(const id of ids)release(s,owner,id);
   if(x)zoneMove(s,owner,'deck',x.uid,'grave',t);
   api.shuffleLibrary(s,owner);api.deckCheck(s,owner);
-  if(s.winner===null&&ref)start(s,t,[{op:'GraveSpell594',g2248EnemyGrave:true,g2317Ref:ref,optional:false}]);
+  if(!gameOutcome(s)&&ref)start(s,t,[{op:'GraveSpell594',g2248EnemyGrave:true,g2317Ref:ref,optional:false}]);
   break;
  }
  case'g34_OnimaruBases2602':{
@@ -10055,7 +10056,7 @@ export function createSixPhotoRules(api){
   if(!c||!api.canMoveZone(s,1-t.p,'deck')||!api.canCast(s,t.p,c,'deck',1-t.p)||!api.canExecuteUnpaid(s,t.p,c))break;
   remove(opp.deck,x.uid);x.cardOwner??=1-t.p;x.g5Origin='deck';x.finishTo='grave';(own.g34Holding??=[]).push(x);
   api.deckCheck(s,1-t.p);
-  if(s.winner===null)cast(s,t.p,x.uid,true,null,r.face,null,'g34Holding',card(t.source).name);
+  if(!gameOutcome(s))cast(s,t.p,x.uid,true,null,r.face,null,'g34Holding',card(t.source).name);
   break;
  }
  case'g34_KaraGrave2312':choice(s,t,'墓地を超次元ゾーンに置くプレイヤーを選ぶ',[opt('自分',t.p,0),opt('相手',1-t.p,20)]);break;
@@ -10081,7 +10082,7 @@ export function createSixPhotoRules(api){
   const host=sourceHost474(s,t.g399Attacker)?.x,n=host?cost(effective(host,s)):t.g399Attacker?.cost==='∞'?Infinity:t.g399Attacker?.cost;
   const moved=api.mill(s,t.p,1,{together:true});
   const y=moved?.find(y=>own.grave.includes(y)&&matches(s,t.p,y,{creature:true,nonEvolution:true,race:'ハンター',belowCost:n}));
-  if(s.winner===null&&y&&n!==undefined)start(s,t,[{op:'Offer',title:'墓地に置いたハンターを出す？',defs:[{op:'Put',origin:'grave',target:y.uid}]}]);
+  if(!gameOutcome(s)&&y&&n!==undefined)start(s,t,[{op:'Offer',title:'墓地に置いたハンターを出す？',defs:[{op:'Put',origin:'grave',target:y.uid}]}]);
   break;
  }
  case'g34_SelfManaEvolution1701':{
@@ -10500,7 +10501,7 @@ export function createSixPhotoRules(api){
     break;
    }
    if(t.g791OrderRest)distribute255(s,{...t,ids:[]});
-   if(s.winner===null)put(s,{...t,op:t.g255Distribute&&!t.g791OrderRest?'g34_Distribute255':'g34_Order',ids:xs.map(x=>x.uid),ordered:[],after:t.after});
+   if(!gameOutcome(s))put(s,{...t,op:t.g255Distribute&&!t.g791OrderRest?'g34_Distribute255':'g34_Order',ids:xs.map(x=>x.uid),ordered:[],after:t.after});
    break;
   }
   const underHost=stage.g1801Under?sourceHost474(s,t):null;
@@ -10587,7 +10588,7 @@ export function createSixPhotoRules(api){
    start(s,t,[{op:'Select',origin:to,n:1,...(t.g2085ToHand?{to:'hand'}:{deploy:true}),optional:true,filter:{...t.filter,exactUid:y.uid,g1928ZoneSerial:serial}}]);
   api.deckCheck(s,t.p);break;
  }
- case'g34_RampMatch516':{const y=api.takeTop(s,t.p);if(!y){api.deckCheck(s,t.p);break;}const dest=api.deckDestination1365(s,t.p,'mana',api.deckRedirect(s,t.p)||api.manaRedirect(s,t.p)?'grave':'mana');clear(y,dest);if(dest==='mana')y.tapped=true;api.addZone(s,t.p,dest,y);const matched=!api.deckWasShuffled1365(s,y)&&matches(s,t.p,y,t.filter);api.deckCheck(s,t.p);if(s.winner===null)start(s,t,[...(matched?(t.g1864ReturnSpellOnHit?[{op:'SpellFinish416',uid:t.uid,to:'hand'}]:[{op:'Ramp',n:1,tapped:true}]):t.elseDraw?[{op:'Draw',n:1}]:[]),...(t.after||[])]);break;}
+ case'g34_RampMatch516':{const y=api.takeTop(s,t.p);if(!y){api.deckCheck(s,t.p);break;}const dest=api.deckDestination1365(s,t.p,'mana',api.deckRedirect(s,t.p)||api.manaRedirect(s,t.p)?'grave':'mana');clear(y,dest);if(dest==='mana')y.tapped=true;api.addZone(s,t.p,dest,y);const matched=!api.deckWasShuffled1365(s,y)&&matches(s,t.p,y,t.filter);api.deckCheck(s,t.p);if(!gameOutcome(s))start(s,t,[...(matched?(t.g1864ReturnSpellOnHit?[{op:'SpellFinish416',uid:t.uid,to:'hand'}]:[{op:'Ramp',n:1,tapped:true}]):t.elseDraw?[{op:'Draw',n:1}]:[]),...(t.after||[])]);break;}
  case'g34_CreatureCountRamp765':{
   const count=countDraw(s,t.p,{...t,zone:'battle'});
   if(!count)break;
@@ -10646,11 +10647,11 @@ export function createSixPhotoRules(api){
   for(const {p,dest,x} of rows){if(!x)continue;clear(x,dest);if(dest==='mana')x.tapped=true;api.addZone(s,p,dest,x);}
   const opponentPlaced=rows.some(({p,dest,x})=>p!==t.p&&x&&dest==='mana'&&!api.deckWasShuffled1365(s,x)&&s.players[p].mana.some(y=>y.uid===x.uid));
   if(opponentPlaced)start(s,t,[{op:'Ramp',n:1,tapped:true}]);
-  for(const {p,x} of rows)if(x)api.deckCheck(s,p);
+  api.deckChecks(s,rows.filter(r=>r.x).map(r=>r.p));
   break;
  }
  case'g34_EachRamp1532':
-  put(s,...[s.active,1-s.active].map(p=>({...t,op:'g34_Ramp',p,controller:t.controller??t.p})));
+  api.withSimultaneousDeckLosses(s,()=>{for(const p of[s.active,1-s.active])ramp(s,{...t,p,controller:t.controller??t.p},t.n);});
   break;
  case'g34_SaintMaria2075':{
   const untapped=creatures(s,t.p).filter(y=>!y.sealed&&race(effective(y,s),'ハンター'))
@@ -11103,7 +11104,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_GanveeMill2445':{
   const moved=api.mill(s,t.p,7,{together:true})||[];
-  if(s.winner!==null)break;
+  if(!!gameOutcome(s))break;
   const n=moved.filter(y=>own.grave.includes(y)&&faces(card(y)).some(c=>c.type==='creature'&&c.fushigibirth)).length;
   if(n)start(s,t,[{op:'Select',p:1-t.p,controller:t.controller??t.p,origin:'hand',to:'mana',n,title:'マナに置く自分の手札を'+n+'枚選ぶ'},
    {op:'OpponentSelect',n,to:'grave'}]);
@@ -11312,7 +11313,7 @@ export function createSixPhotoRules(api){
   const cs=faces(api.zoneCard(s,owner,y,'deck')),creature=cs.some(c=>c.type==='creature'),spell=cs.some(c=>c.type==='spell');
   api.log(s,t.p,'reveal',card(t.source).name+'で相手の山札の上を公開：'+card(y).name,{cardId:y.cardId});
   clear(y,'grave');api.addZone(s,owner,'grave',y);api.deckCheck(s,owner);
-  if(s.winner!==null)break;
+  if(!!gameOutcome(s))break;
   start(s,t,[...(creature?[{op:'Target',to:'grave',spell:true}]:[]),...(spell?[{op:'FinaleCast2274',owner,target:y.uid,serial:y.zoneSerial||0}]:[]),...(!creature&&!spell?[{op:'Select',origin:'grave',n:1,deploy:true,optional:true,filter:{creature:true}}]:[])]);
   break;
  }
@@ -11367,11 +11368,11 @@ export function createSixPhotoRules(api){
   if(t.optional)choice(s,t,'カードを'+t.n+'枚まで引く',Array.from({length:t.n+1},(_,n)=>opt(n+'枚',n,n<own.deck.length?n*5:-100)));
   else{
    const drawn=api.draw(s,t.owner==='opponent'?1-t.p:t.p,t.n);
-   if(t.g818AfterDraw&&drawn>0&&s.winner===null)start(s,t,t.g818AfterDraw);
+   if(t.g818AfterDraw&&drawn>0&&!gameOutcome(s))start(s,t,t.g818AfterDraw);
   }
   break;
  // Use the same physical top-card selector as normal milling.
- case'g34_MillMatch520':{const y=api.takeTop(s,t.p);if(!y){api.deckCheck(s,t.p);break;}clear(y);api.addZone(s,t.p,'grave',y);const matched=!api.deckWasShuffled1365(s,y)&&matches(s,t.p,y,t.filter);api.deckCheck(s,t.p);if(s.winner!==null||!matched)break;if(t.defs){start(s,t,t.defs);break;}const host=sourceHost474(s,t);if(!host)break;const unit=host.x;if(t.untap){api.untap(s,host.p,unit);}else{if(t.powerAttacker)(unit.powerModifiers??=[]).push({amount:t.powerAttacker,expires:'end',who:s.active,attackOnly:true,grantedAbility:true});if(t.breaker||t.unblockable||t.speedAttacker)(unit.g34Grants??=[]).push({turn:s.turn,...(t.breaker?{g313Breaker:t.breaker}:{}),...(t.unblockable?{unblockable:true}:{}),...(t.speedAttacker?{speedAttacker:true}:{})});}break;}
+ case'g34_MillMatch520':{const y=api.takeTop(s,t.p);if(!y){api.deckCheck(s,t.p);break;}clear(y);api.addZone(s,t.p,'grave',y);const matched=!api.deckWasShuffled1365(s,y)&&matches(s,t.p,y,t.filter);api.deckCheck(s,t.p);if(!!gameOutcome(s)||!matched)break;if(t.defs){start(s,t,t.defs);break;}const host=sourceHost474(s,t);if(!host)break;const unit=host.x;if(t.untap){api.untap(s,host.p,unit);}else{if(t.powerAttacker)(unit.powerModifiers??=[]).push({amount:t.powerAttacker,expires:'end',who:s.active,attackOnly:true,grantedAbility:true});if(t.breaker||t.unblockable||t.speedAttacker)(unit.g34Grants??=[]).push({turn:s.turn,...(t.breaker?{g313Breaker:t.breaker}:{}),...(t.unblockable?{unblockable:true}:{}),...(t.speedAttacker?{speedAttacker:true}:{})});}break;}
  case'g34_ArashiRecover2340':{
   const rows=(t.refs||[]).flatMap(r=>own.grave.filter(x=>x.uid===r.uid&&(x.zoneSerial||0)===r.serial));
   if(rows.length&&api.canMoveZone(s,t.p,'grave'))choice(s,t,'今墓地に置いたカードから1枚を手札に戻す',rows.map(x=>opt(card(x).name,x.uid,8+cost(card(x)),x.cardId)));break;
@@ -11386,7 +11387,7 @@ export function createSixPhotoRules(api){
   }
   api.addZone(s,t.p,'grave',...milled);
   api.deckCheck(s,t.p);
-  if(s.winner===null&&milled.length){
+  if(!gameOutcome(s)&&milled.length){
    if(t.g2340Arashi)put(s,{...t,op:'g34_ArashiRecover2340',refs:milled.filter(y=>own.grave.some(x=>x.uid===y.uid)).map(y=>({uid:y.uid,serial:y.zoneSerial||0}))});
    else start(s,t,[{op:'Select',origin:'grave',to:'hand',n:1,optional:true,g530Ids:milled.map(y=>y.uid),title:'今墓地に置いたカードを1枚まで手札に戻す'}]);
   }
@@ -11395,7 +11396,7 @@ export function createSixPhotoRules(api){
  case'g34_MillExtraBreak745':{
   const first=own.grave.length;
   api.mill(s,t.p,t.n);
-  if(s.winner!==null)break;
+  if(!!gameOutcome(s))break;
   const amount=own.grave.slice(first).filter(y=>faces(api.zoneCard(s,t.p,y,'grave'))
    .some(f=>f.type==='creature'&&race(f,t.race))).length;
   if(amount)start(s,t,[{op:'SelfExtraBreak444',amount,...(t.g969FollowControl?{g969FollowControl:true}:{})}]);
@@ -11409,7 +11410,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_MillPerDragon1201':{
   const moved=api.mill(s,t.p,t.n,{together:true});
-  if(s.winner!==null)break;
+  if(!!gameOutcome(s))break;
   const n=moved.filter(y=>own.grave.includes(y)&&matches(s,t.p,y,{anyFaceRace:'ドラゴン'})).length;
   if(n)start(s,t,[{op:'Select',origin:'battle',owner:'opponent',to:'grave',n,
    g173Targets:true,g193Select:true,filter:{creature:true},title:'同時に破壊する相手のクリーチャーを'+n+'体選ぶ'}]);
@@ -11440,7 +11441,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_KatsMill2488':{
   const moved=api.mill(s,t.p,3,{together:true})||[];
-  if(moved.length&&s.winner===null)put(s,{...t,op:'g34_KatsCost2488',total:0,
+  if(moved.length&&!gameOutcome(s))put(s,{...t,op:'g34_KatsCost2488',total:0,
    costRows:moved.map(x=>[...new Set(faces(card(x)).map(c=>cost(c)===Infinity?'∞':cost(c)))])});
   break;
  }
@@ -11472,7 +11473,7 @@ export function createSixPhotoRules(api){
   put(s,...[s.active,1-s.active].map(p=>({...t,op:'g34_Mill',p,controller:t.controller??t.p})));
   break;
  case'g34_MatrixSearch2209':start(s,t,[{op:'LookDeploy530',n:own.deck.length,public:true,g1660PublicReveal:true,g1603UntilFilter:{creature:true,nonEvolution:true,...(t.max==='∞'?{}:{max:t.max})},filter:{creature:true,nonEvolution:true,...(t.max==='∞'?{}:{max:t.max})},limit:1,g749Required:true,rest:'shuffle'}]);break;
- case'g34_EggBottom2209':{const moved=api.mill(s,t.p,1,{bottom:true,together:true})||[],y=moved[0];if(s.winner===null&&y&&own.grave.includes(y)&&matches(s,t.p,y,{creature:true,nonEvolution:true,g200Colorless:true}))start(s,t,[{op:'SelfSacrifice407',defs:[{op:'Execute',origin:'grave',creatureOnly:true,optional:false,g1578Exact:{uid:y.uid,serial:y.zoneSerial||0},filter:{creature:true,nonEvolution:true,g200Colorless:true}}]}]);break;}
+ case'g34_EggBottom2209':{const moved=api.mill(s,t.p,1,{bottom:true,together:true})||[],y=moved[0];if(!gameOutcome(s)&&y&&own.grave.includes(y)&&matches(s,t.p,y,{creature:true,nonEvolution:true,g200Colorless:true}))start(s,t,[{op:'SelfSacrifice407',defs:[{op:'Execute',origin:'grave',creatureOnly:true,optional:false,g1578Exact:{uid:y.uid,serial:y.zoneSerial||0},filter:{creature:true,nonEvolution:true,g200Colorless:true}}]}]);break;}
  case'g34_CrestReveal2209':{if(api.deckLocked(s,t.p))break;const ids=look(s,{...t,n:3,public:true}),rows=own.deck.filter(y=>ids.includes(y.uid)),light=rows.some(y=>faces(card(y)).some(c=>c.type==='creature'&&colors(c).includes('光'))),water=rows.some(y=>faces(card(y)).some(c=>c.type==='creature'&&colors(c).includes('水'))),spell=rows.some(y=>faces(card(y)).some(c=>c.type==='spell'));for(const uid of ids)release(s,t.p,uid);if(light&&water&&spell){(s.extLimits??=[]).push({kind:'g750CannotAttackPlayer',player:t.p,turn:s.turn,expires:'end',who:s.active,spellSource:t.source,spellCost:cost(card(t.source))});start(s,t,[{op:'Custom',name:'stopAttack'}]);}break;}
  case'g34_SardBoost2208':start(s,t,[{op:'SelfBoost313',power:t.n*3000,g536Source:true},{op:'SelfExtraBreak444',amount:t.n,g969FollowControl:true}]);break;
  case'g34_Panther2207':put(s,task('g34_Select',1-t.p,t.source,{controller:t.controller??t.p,origin:'mana',deploy:true,n:1,filter:{creature:true,nonEvolution:true},g2100OpponentChooser:true}));break;
@@ -11481,12 +11482,12 @@ export function createSixPhotoRules(api){
  case'g34_DriveMana2205':start(s,t,[{op:'Select',origin:'mana',n:1,deploy:true,optional:true,filter:{creatureOrSeed:true,belowCost:own.mana.length}}]);break;
  case'g34_StormMill2204':{
   const moved=api.mill(s,t.p,2,{together:true})||[];
-  if(s.winner===null&&moved.some(y=>faces(card(y)).some(c=>c.type==='creature'&&race(c,'ファイアー・バード'))))start(s,t,[{op:'SelfGrant754',grant:{speedAttacker:true},g770LiveCreature:true}]);
+  if(!gameOutcome(s)&&moved.some(y=>faces(card(y)).some(c=>c.type==='creature'&&race(c,'ファイアー・バード'))))start(s,t,[{op:'SelfGrant754',grant:{speedAttacker:true},g770LiveCreature:true}]);
   break;
  }
  case'g34_NexusMill1820':{
   const moved=api.mill(s,t.p,4,{together:true})||[];
-  if(s.winner!==null)break;
+  if(!!gameOutcome(s))break;
   const rows=moved.filter(y=>own.grave.includes(y)),refs=rows.map(y=>({uid:y.uid,serial:y.zoneSerial||0}));
   // Rule 202.7: each physical twinpact can supply either one of its two names.
   const names=rows.map(y=>[...new Set(faces(card(y)).map(c=>exactName(creatureFaceName(c))))]);
@@ -11507,7 +11508,7 @@ export function createSixPhotoRules(api){
  case'g34_MillSequence1616':{
   const moved=api.mill(s,t.p,t.n,{together:true})||[];
   const refs=moved.filter(y=>own.grave.includes(y)).map(y=>({uid:y.uid,serial:y.zoneSerial||0}));
-  if(s.winner!==null)break;
+  if(!!gameOutcome(s))break;
   if(t.recover){
    const options=api.canMoveZone(s,t.p,'grave')?refs.filter(r=>{const y=own.grave.find(y=>y.uid===r.uid&&(y.zoneSerial||0)===r.serial);return y&&matches(s,t.p,y,t.filter);}).map(r=>{const y=own.grave.find(y=>y.uid===r.uid);return opt(card(y).name,r,10+cost(card(y)),y.cardId);}):[];
    choice(s,{...t,refs},t.g1785PureRecovery?'今墓地に置いたカードから手札に戻すカードを1枚まで選ぶ':'今墓地に置いたカードを選び「このカード、気にいったぜ！」と言う？',[...options,skip()]);
@@ -11522,7 +11523,7 @@ export function createSixPhotoRules(api){
    break;
   }
   const moved=api.mill(s,t.p,2,{together:true})||[];
-  if(s.winner!==null)break;
+  if(!!gameOutcome(s))break;
   const caps=moved.filter(y=>own.grave.includes(y)).map(y=>Math.max(0,...faces(card(y)).map(cost)));
   start(s,t,caps.map(max=>({op:'Select',origin:'extra',deploy:true,n:1,optional:true,g1104PsychicFaces:true,
    filter:{creature:true,g1085Psychic:true,max:max===Infinity?'∞':max},
@@ -11540,7 +11541,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_MillSpell1578':{
   const moved=api.mill(s,t.p,1,{together:true}),y=moved?.[0];
-  if(s.winner===null&&y&&own.grave.includes(y)&&faces(card(y)).some(c=>c.type==='spell'))
+  if(!gameOutcome(s)&&y&&own.grave.includes(y)&&faces(card(y)).some(c=>c.type==='spell'))
    start(s,t,[{op:'Execute',origin:'grave',spellOnly:true,optional:true,g1578Exact:{uid:y.uid,serial:y.zoneSerial||0}}]);
   break;
  }
@@ -11556,8 +11557,8 @@ export function createSixPhotoRules(api){
   if(t.optional)choice(s,t,t.n==='∞'?'山札をすべて墓地に置く？':'山札の上'+n+'枚を墓地に置く？',[opt('置く',true,own.deck.length>n?10:-100),skip()]);
   else{
    const moved=api.mill(s,p,n,{together:t.g1042Together,bottom:!!t.g2169Bottom});
-   if((t.g1880AbyssDiscard||t.g1893SeedDiscard)&&s.winner===null){const count=(moved||[]).filter(y=>s.players[p].grave.includes(y)&&matches(s,p,y,t.g1893SeedDiscard?{seed:true}:{race:'アビス'})).length;if(count)start(s,t,[{op:'Discard',n:count,...(t.g1893SeedDiscard?{random:true}:{})}]);}
-   if(t.afterAllMoved&&s.winner===null&&moved?.length===n&&
+   if((t.g1880AbyssDiscard||t.g1893SeedDiscard)&&!gameOutcome(s)){const count=(moved||[]).filter(y=>s.players[p].grave.includes(y)&&matches(s,p,y,t.g1893SeedDiscard?{seed:true}:{race:'アビス'})).length;if(count)start(s,t,[{op:'Discard',n:count,...(t.g1893SeedDiscard?{random:true}:{})}]);}
+   if(t.afterAllMoved&&!gameOutcome(s)&&moved?.length===n&&
       moved.every(y=>s.players[p].grave.includes(y)&&matches(s,p,y,t.movedFilter)))
     start(s,t,t.afterAllMoved);
   }
@@ -11588,7 +11589,7 @@ export function createSixPhotoRules(api){
    api.addZone(s,t.p,'grave',y);
   }
   api.deckCheck(s,t.p);
-  if(s.winner!==null||!y||!own.grave.includes(y))break;
+  if(!!gameOutcome(s)||!y||!own.grave.includes(y))break;
   const definition=api.zoneCard(s,t.p,y,'grave');
   const creature=faces(definition).find(face=>face.type==='creature');
   if(creature)start(s,t,[{op:'Target',to:'grave',spell:true,filter:{belowPower:creature.power,g199Power:true},
@@ -12102,7 +12103,7 @@ export function createSixPhotoRules(api){
   }
   api.log(s,t.p,'shieldPlus',card(t.source).name+'：各シールドに1枚ずつ裏向きで重ねる',{cardId:t.source});
   api.deckCheck(s,t.p);
-  if(s.winner===null)put(s,...placed.map(group=>task('g34_AlPlus1659',t.p,t.source,{group})));break;
+  if(!gameOutcome(s))put(s,...placed.map(group=>task('g34_AlPlus1659',t.p,t.source,{group})));break;
  }
  case'g34_Poker1659':
   api.log(s,t.p,'look',card(t.source).name+'で自分のシールドを確認（内容は非公開）',{cardId:t.source});
@@ -13648,7 +13649,7 @@ export function createSixPhotoRules(api){
   for(let i=0;i<2;i++){const x=api.takeTop(s,t.p);if(!x)break;clear(x,'extra');api.addAfterDeckReplacement1365(s,t.p,'extra',x);if(own.extra.some(y=>y.uid===x.uid))moved.push(x);}
   if(moved.length)api.log(s,t.p,'extra',card(t.source).name+'：山札から超次元ゾーンへ '+moved.map(x=>card(x).name).join('、'),{cardId:t.source});
   api.deckCheck(s,t.p);
-  if(s.winner===null&&moved.some(x=>faces(api.zoneCard(s,t.p,x,'extra')).some(c=>cost(c)===amount))&&s.attack){
+  if(!gameOutcome(s)&&moved.some(x=>faces(api.zoneCard(s,t.p,x,'extra')).some(c=>cost(c)===amount))&&s.attack){
    const attacker=sourceHost474(s,t.g399Attacker);
    if(attacker&&s.attack.attacker===attacker.x.uid){s.attack=null;api.log(s,t.p,'stopAttack',card(t.source).name+'で同じコストのカードが超次元ゾーンに置かれ、攻撃を中止',{cardId:t.source});}
   }
@@ -14811,7 +14812,7 @@ export function createSixPhotoRules(api){
   const uids=t.uids.filter(uid=>uid!==v);
   if(v)api.shieldTop(s,t.p,card(t.source),null,{count:1,replacement:true});
   s.breakContext={...t.context,g1698NemeOffered:true};
-  if(s.winner===null&&uids.length)api.breakShields(s,t.p,uids);else s.breakContext=null;
+  if(!gameOutcome(s)&&uids.length)api.breakShields(s,t.p,uids);else s.breakContext=null;
   break;
  }
  case'g34_ReturnCastSpell1744':if(v&&!used792(s,t,t)){
@@ -15467,7 +15468,7 @@ export function createSixPhotoRules(api){
   // Keep the next choice behind any replacement for the current draw.
   if(t.g853EachDraw&&next)put(s,next);
   api.draw(s,t.p,1);
-  if(!t.g853EachDraw&&s.winner===null&&next)put(s,next);
+  if(!t.g853EachDraw&&!gameOutcome(s)&&next)put(s,next);
  }break;
  case'g34_StartDraw729':{
   const sources=t.sources.slice(1);
@@ -15543,7 +15544,7 @@ export function createSixPhotoRules(api){
  case'g34_MillTrigger1143':{
   if(!v)break;
   const moved=api.mill(s,t.p,v,{together:true});
-  if(s.winner!==null)break;
+  if(!!gameOutcome(s))break;
   const n=moved.filter(y=>own.grave.includes(y)&&faces(card(y)).some(f=>f.trigger||f.triggerPlus||f.superTrigger)).length;
   if(n)start(s,t,[{op:'Select',origin:'battle',owner:'opponent',to:'grave',n,optional:true,
    g173Targets:true,g193Select:true,filter:{creature:true},title:'破壊する相手のクリーチャーを'+n+'体まで選ぶ'}]);
@@ -17273,7 +17274,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  // Held cards are outside their former zone; a shield stack still counts as one shield.
  shieldCount1918(s,p){return s.players[p].shields.filter(root=>api.shieldCards(root).some(x=>!x.g37ShieldHeld)).length;},
  stateCheck1918(s){
-  if(s.winner!==null||s.lossEvent)return;
+  if(!!gameOutcome(s)||s.lossEvent)return;
   for(const p of[s.active,1-s.active])for(const x of s.players[p].battle){
    const partners=effective(x,s).g2381WorldPartners;
    if(!partners||api.dragonReleaseBlocked2384(s,p)||x.sealed||x.faceDown||x.psychicLinks?.length||x.g2381QueuedInc===(x.incarnation||0))continue;
@@ -19187,7 +19188,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  advanceAfterAttack1197(s){
   if(!s.g1197AfterAttack?.length||s.attackLifecycle||s.attack||s.decision||s.pendingEffects?.length||
    s.extTasks?.length||s.triggers||s.judge||s.leaving||s.battleResolution||s.attackDeclarations||
-   s.g19BreakSequence||s.g19Interrupt||s.breakContext||s.winner!==null)return;
+   s.g19BreakSequence||s.g19Interrupt||s.breakContext||!!gameOutcome(s))return;
   const rows=s.g1197AfterAttack;
   delete s.g1197AfterAttack;
   for(const {p,source,targets,optional} of rows)api.enqueue(s,p,{

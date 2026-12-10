@@ -1,10 +1,11 @@
+import {gameOutcome} from './game-outcome.js';
 import {policyRemove,policyLook} from './champion-zone-policy.js';
 // No.08: dragon entry effects, shared shield groups, and serializable reveal choices.
 export function createGirlsRules(api){
  const {card,cost,colors,effective,creatures,put,task,choice,opt,skip,remove,clear,move,enter}=api;
  const dragon=c=>String(c.race).includes('ドラゴン'),key=x=>x.uid+'@'+(x.incarnation||0);
  const on=(s,p,x,op,more={})=>api.enqueue(s,p,{uid:x.uid,source:x.cardId,effect:'extended',task:task(op,p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,...more})});
- function ramp(s,p,n){const out=[];for(let i=0;i<n&&s.winner===null&&!s.lossEvent;i++){const x=api.takeTop(s,p);if(x){const to=api.deckDestination1365(s,p,'mana',api.deckRedirect(s,p)?'grave':'mana');clear(x,to);if(to==='mana')x.tapped=true;api.addZone(s,s.players[p],to,x);out.push(x);}api.deckCheck(s,p);}return out;}
+ function ramp(s,p,n){const out=[];for(let i=0;i<n&&!gameOutcome(s)&&!s.lossEvent;i++){const x=api.takeTop(s,p);if(x){const to=api.deckDestination1365(s,p,'mana',api.deckRedirect(s,p)?'grave':'mana');clear(x,to);if(to==='mana')x.tapped=true;api.addZone(s,s.players[p],to,x);out.push(x);}api.deckCheck(s,p);}return out;}
  function finishReveal(s,t,toMana=false){const own=s.players[t.p],remaining=t.uids.filter(uid=>own.deck.some(x=>x.uid===uid));delete own.g8Protected;if(toMana){for(const uid of remaining){const x=remove(own.deck,uid),to=api.deckDestination1365(s,t.p,'mana',api.deckRedirect(s,t.p)?'grave':'mana');clear(x,to);if(to==='mana')x.tapped=true;api.addZone(s,own,to,x);}api.deckCheck(s,t.p);}else{if(api.deckLocked(s,t.p))return;for(const uid of remaining){const x=remove(own.deck,uid);own.deck.push(x);}put(s,task('bottomOrder',t.p,t.source,{uids:remaining}));}}
  const canPut=(s,p,x,origin)=>card(x).type==='creature'&&api.canEnter(s,p,card(x),{origin,execution:false})&&(!card(x).evolution||api.evolutionBases(s,p,card(x)).length);
  function run(s,t){if(!t.op.startsWith('g8_'))return false;const own=s.players[t.p],opp=s.players[1-t.p];switch(t.op){
@@ -21,7 +22,7 @@ export function createGirlsRules(api){
  case'g8_Arshu':ramp(s,t.p,1);put(s,{...t,op:'g8_ArshuReturn'});break;
  case'g8_ArshuReturn':choice(s,t,'流星アーシュ：マナからドラゴンを1体手札に戻す',own.mana.filter(x=>!x.faceDown&&card(x).type==='creature'&&dragon(card(x))).map(x=>opt(card(x).name,x.uid,cost(card(x)),x.cardId)));break;
  case'g8_ArshuBounce':choice(s,t,'戻したドラゴンのコスト以下の相手1体を手札へ',api.targetOptions(s,t.p,creatures(s,1-t.p).filter(x=>cost(card(x))<=t.max)));break;
- case'g8_Rupia':{const top=ramp(s,t.p,1)[0];if(top&&dragon(card(top))&&s.winner===null&&!s.lossEvent)ramp(s,t.p,1);break;}
+ case'g8_Rupia':{const top=ramp(s,t.p,1)[0];if(top&&dragon(card(top))&&!gameOutcome(s)&&!s.lossEvent)ramp(s,t.p,1);break;}
  case'g8_Untap':for(const x of creatures(s,t.p))if(colors(card(x)).length>1)api.untap(s,t.p,x);break;
  case'g8_Final':if(!s.finalUsed?.[t.p]){(s.finalUsed??=[false,false])[t.p]=true;(s.finalHistory??=[false,false])[t.p]=true;if(api.deckLocked(s,t.p))break;const uids=policyLook(s,t.p,4,own.deck,api).map(x=>x.uid);own.g8Protected=uids;api.log(s,t.p,'reveal','ドギラゴン閃のファイナル革命で上4枚を公開：'+policyLook(s,t.p,4,own.deck,api).map(x=>card(x).name).join('、'),{cardId:t.source});put(s,{...t,op:'g8_FinalPick',uids,selected:[],budget:6});}break;
  case'g8_FinalPick':{const rows=t.uids.filter(uid=>!t.selected.includes(uid)).map(uid=>own.deck.find(x=>x.uid===uid)).filter(x=>x&&canPut(s,t.p,x,'deck')&&!card(x).evolution&&!card(x).sMax&&colors(card(x)).length>1&&cost(card(x))<=t.budget);choice(s,t,'合計コスト6以下の多色クリーチャーを選ぶ（残り'+t.budget+'）',[...rows.map(x=>opt(card(x).name,x.uid,20+cost(card(x)),x.cardId)),opt('ここまでで確定',null,0)]);break;}

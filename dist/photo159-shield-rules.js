@@ -1,3 +1,4 @@
+import {gameOutcome} from './game-outcome.js';
 // Verified photograph cards: private shield choices and serializable triggered effects.
 export function createPhoto159ShieldRules(api){
  const{card,faces,cost,colors,put,task,choice,opt}=api;
@@ -34,7 +35,7 @@ export function createPhoto159ShieldRules(api){
  function run(s,t){if(!t.op.startsWith('g159S_'))return false;const own=s.players[t.p];switch(t.op){
  case'g159S_Yes':choice(s,t,'墓地から無料で唱えて表向きのシールドにするS・トリガー呪文を1枚まで選ぶ',[...spells(s,t.p,'grave',true).map(({x,c,face})=>opt(c.name,{uid:x.uid,face},20+Math.min(cost(c),20),x.cardId)),opt('唱えない',null,0)]);break;
  case'g159S_YesDestroy':choice(s,t,'唱えた呪文よりコストが小さい相手のクリーチャーを1体破壊する',api.targetOptions(s,t.p,living(s,1-t.p).filter(x=>cost(api.effective(x,s))<t.max)));break;
- case'g159S_Moon':api.shieldTop(s,t.p,card(t.source));if(s.winner===null)api.shieldTop(s,t.p,card(t.source));break;
+ case'g159S_Moon':api.shieldTop(s,t.p,card(t.source));if(!gameOutcome(s))api.shieldTop(s,t.p,card(t.source));break;
  case'g159S_MoonOwn':if(own.shields.length)choice(s,t,'月と破壊と魔王と天使でブレイクする自分のシールドを1つ選ぶ',own.shields.map((x,i)=>opt('シールド '+(i+1),x.uid,10)));break;
  case'g159S_MoonEnemy':if(s.players[1-t.p].shields.length)choice(s,t,'オシオキムーン：相手のシールドを1つブレイクする？',[...s.players[1-t.p].shields.map((x,i)=>opt('シールド '+(i+1),x.uid,10)),opt('ブレイクしない',null,0)]);break;
  case'g159S_Tejina':put(s,{...t,op:'g159S_TejinaPick',p:1-t.p,controller:t.p});break;

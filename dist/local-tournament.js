@@ -29,9 +29,13 @@ export function tournamentObservationInfo(t,matchId){
  const round=t.rounds[r],index=round.findIndex(m=>m.id===matchId),pending=currentTournamentRound(t),next=pending?.find(m=>m.winner===null&&!m.players.includes('human'));
  return {title:tournamentRoundName(t.size,r)+(round.length>1?' 第'+(index+1)+'試合':''),nextMatchId:next?.id||null,awaitingHuman:!!pending&&!next&&pending.some(m=>m.winner===null&&m.players.includes('human')),championName:t.champion?t.players.find(p=>p.id===t.champion)?.deck.name||'':null};
 }
-export function recordTournamentMatch(t,matchId,winner,reason=''){
- const old=t.rounds.flat().find(m=>m.id===matchId);if(!old||!old.players.includes(winner))throw Error('トーナメントの対戦結果を確認してください');if(old.winner!==null)return t;
+export function recordTournamentMatch(t,matchId,winner,reason='',outcome=null){
+ const old=t.rounds.flat().find(m=>m.id===matchId);if(!old||!(old.players.includes(winner)||winner===null&&['draw','mutual-loss','unresolved','rematch'].includes(outcome?.kind)))throw Error('トーナメントの対戦結果を確認してください');if(old.winner!==null)return t;
  const next=copy(t),match=next.rounds.flat().find(m=>m.id===matchId);match.winner=winner;match.reason=String(reason);
+ if(winner===null){
+  match.replays=[...(match.replays||[]),{seed:match.seed,first:match.first,reason:String(reason),outcome:{...outcome}}].slice(-50);
+  match.seed=(match.seed+2654435761)>>>0;match.first=1-match.first;match.reason=String(reason)+' · 再戦待ち';return next;
+ }
  const round=next.rounds.at(-1);if(round.every(m=>m.winner!==null)){if(round.length===1)next.champion=round[0].winner;else next.rounds.push(makeRound(round.map(m=>m.winner),next.rounds.length,tournamentRandom((next.seed+next.rounds.length*2654435761)>>>0)));}
  return next;
 }

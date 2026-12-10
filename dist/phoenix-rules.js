@@ -1,3 +1,4 @@
+import {gameOutcome} from './game-outcome.js';
 import {romanovIndex2502,romanovOrder2502} from './romanov-trio2502.js';
 import {createCentralGodLinks2285,godEdges2285,godComponents2285} from './central-god-links.js';
 import {forceAttackTargets} from './forced-attack-targets.js?v=0.722.38';
@@ -135,7 +136,7 @@ export function createPhoenixRules(api){
    const moved=t.ordered.map(uid=>policyRemove(s,t.p,'deck',uid,api)).filter(Boolean);
    for(const x of moved)clear(x,'deck');if(moved.length)api.addZone(s,t.p,'deck',...moved);
    api.deckCheck(s,t.p);
-   if(t.first&&s.winner===null)put(s,{...t,op:'g31_GateHand2241'});
+   if(t.first&&!gameOutcome(s))put(s,{...t,op:'g31_GateHand2241'});
   }
   break;
  }

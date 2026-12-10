@@ -1,3 +1,4 @@
+import {gameOutcome} from './game-outcome.js';
 import {policyRemove,policyLook} from './champion-zone-policy.js';
 // No.10: library permissions, protected batch deployment and per-draw replacements.
 export function createGachiroboRules(api){
@@ -36,7 +37,7 @@ export function createGachiroboRules(api){
  case'g10_Rice':put(s,task('g17_Ramp',t.p,t.source,{n:1}),task('g17_ReturnMana',t.p,t.source));break;
  case'g10_Guignol':choice(s,t,'グラン・ギニョールの効果を選ぶ',[opt('他のクリーチャーを1体手札に戻す','bounce',creatures(s,1-t.p).length?20:0),opt('上2枚を墓地に置き、その中から1枚まで手札に戻す','mill',10)]);break;
  case'g10_Bounce':choice(s,t,'手札に戻す他のクリーチャーを選ぶ',targetOptions(s,t.p,[...creatures(s,t.p).filter(x=>x.uid!==t.uid||(x.incarnation||0)!==t.incarnation),...creatures(s,1-t.p)]).map(x=>({...x,score:own.battle.some(y=>y.uid===x.value)?-10:x.score})));break;
- case'g10_GuignolMill':{const uids=[];for(let i=0;i<2&&s.winner===null&&!s.lossEvent;i++){const x=api.takeTop(s,t.p);if(x){clear(x);api.addZone(s,own,'grave',x);uids.push(x.uid);}api.deckCheck(s,t.p);}if(s.winner===null)choice(s,{...t,uids},'今墓地に置いたカードを1枚まで手札へ',[...own.grave.filter(x=>uids.includes(x.uid)).map(x=>opt(card(x).name,x.uid,10+cost(card(x)),x.cardId)),skip()]);break;}
+ case'g10_GuignolMill':{const uids=[];for(let i=0;i<2&&!gameOutcome(s)&&!s.lossEvent;i++){const x=api.takeTop(s,t.p);if(x){clear(x);api.addZone(s,own,'grave',x);uids.push(x.uid);}api.deckCheck(s,t.p);}if(!gameOutcome(s))choice(s,{...t,uids},'今墓地に置いたカードを1枚まで手札へ',[...own.grave.filter(x=>uids.includes(x.uid)).map(x=>opt(card(x).name,x.uid,10+cost(card(x)),x.cardId)),skip()]);break;}
  case'g10_RevSummon':{const x=own.hand.find(x=>x.uid===t.uid&&(x.zoneSerial||0)===t.serial);if(x&&!own.shields.length&&api.canEnter(s,t.p,card(x),{origin:'hand',execution:true})&&api.canCast(s,t.p,card(x)))api.cast(s,t.p,x.uid,true,null,0,null,'hand','革命0');break;}
  default:throw Error('未実装のガチロボ効果：'+t.op);
  }return true;}

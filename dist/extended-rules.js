@@ -1,3 +1,4 @@
+import {gameOutcome} from './game-outcome.js';
 import {createDiscardDeployment2638} from './discard-deployment-rules.js';
 import {createExtraExecutionPermissions2295} from './extra-execution-permissions.js';
 import {createGZeroRules} from './gzero-rules.js?v=0.722.3';
@@ -10,7 +11,7 @@ import {createRequested393PuppetRules} from './requested393-puppet-rules.js?v=0.
 import {createPhoto167Rules} from './photo167-rules.js?v=0.722.38';
 import{createUtility161Rules}from'./utility161-rules.js?v=0.227.0';
 import{createPhoto160Rules}from'./photo160-rules.js?v=0.722.39';
-import {createPhoto159Rules} from './photo159-rules.js?v=0.722.38';
+import {createPhoto159Rules} from './photo159-rules.js?v=0.722.42';
 import {createUtilityHandSupport} from './utility-hand-support.js?v=0.161.0';
 import {createUtilityDispectorSeeds} from './utility-dispector-seeds.js?v=0.148.0';
 import {createUtilityNatureDeployment} from './utility-nature-deployment.js?v=0.144.0';
@@ -32,7 +33,7 @@ import {createUtilityFireRules} from './utility-fire-rules.js?v=0.169.0';
 import {createUtilityLightRules} from './utility-light-rules.js?v=0.128.0';
 import {createUtilityLibraryMana} from './utility-library-mana.js?v=0.127.0';
 import {createUtilityBlockRules} from './utility-block-rules.js?v=0.722.3';
-import {createUtilityShieldSpells} from './utility-shield-spells.js?v=0.722.38';
+import {createUtilityShieldSpells} from './utility-shield-spells.js?v=0.722.42';
 import {createUtilityKnightRules} from './utility-knight-rules.js?v=0.124.0';
 import {createUtilityModalRules} from './utility-modal-rules.js?v=0.161.0';
 import {createUtilitySacrificeRules} from './utility-sacrifice-rules.js?v=0.722.3';
@@ -42,7 +43,7 @@ import {createUtilityBattleRules} from './utility-battle-rules.js?v=0.117.0';
 import {createUtilityClassicRules} from './utility-classic-rules.js?v=0.116.0';
 import {createUtilityTopRules} from './utility-top-rules.js?v=0.722.33-tabletop-20261130';
 import {createUtilitySpellRules} from './utility-spell-rules.js?v=0.227.0';
-import {createUtilityResourceRules} from './utility-resource-rules.js?v=0.722.38';
+import {createUtilityResourceRules} from './utility-resource-rules.js?v=0.722.42';
 import {createUtilityRevivalRules} from './utility-revival-rules.js?v=0.116.0';
 import {createUtilityManaRules} from './utility-mana-rules.js?v=0.111.0';
 import {createUtilityDefenseRules} from './utility-defense-rules.js?v=0.168.0';
@@ -54,52 +55,52 @@ import {createUtilityNatureRules} from './utility-nature-rules.js?v=0.722.3';
 import {createUtilityDarkRules} from './utility-dark-rules.js?v=0.105.0';
 import {createSagaChampionRules} from './champion-saga-rules.js?v=0.722.38';
 import {createControlChampionRules} from './champion-control-rules.js?v=0.104.0';
-import {createSeedChampionRules} from './champion-seed-rules.js?v=0.722.33-tabletop-20261130';
+import {createSeedChampionRules} from './champion-seed-rules.js?v=0.722.42';
 import {createChampionCyberRules} from './champion-cyber-rules.js?v=0.722.39';
 import {createChampionFirebirdRules} from './champion-firebird-rules.js?v=0.722.39';
 import {createCombatChampionRules} from './champion-combat-rules.js?v=0.722.38';
 import {createJuniorChampionRules} from './champion-junior-rules.js?v=0.104.0';
-import {createChampion2025Rules} from './champion-2025-rules.js?v=0.722.39';
+import {createChampion2025Rules} from './champion-2025-rules.js?v=0.722.42';
 import {createPhotoRevisionRules} from './photo-revisions-rules.js?v=0.103.0';
 import {createChampionContinuationRules} from './champion-continuation-rules.js?v=0.722.38';
 import {createOriginalChampionRules} from './champion-original-rules.js?v=0.722.33-tabletop-20261130';
 import {createChampionRules} from './champion-rules.js?v=0.722.33-tabletop-20261130';
 import {createEnvironmentRules} from './environment-rules.js?v=0.722.38';
-import {createRecommendedRules} from './recommended-rules.js?v=0.722.19';
-import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.41';
+import {createRecommendedRules} from './recommended-rules.js?v=0.722.42';
+import {createSixPhotoRules} from './six-photo-rules.js?v=0.722.42';
 import {createShieldPhotoRules} from './shield-photo-rules.js?v=0.722.39';
 import {createKenjiPhotoRules} from './kenji-photo-rules.js?v=0.722.39';
-import {createPhoenixRules} from './phoenix-rules.js?v=0.722.39';
+import {createPhoenixRules} from './phoenix-rules.js?v=0.722.42';
 import {createBolshackRules} from './bolshack-rules.js?v=0.722.38';
 import {createBandeRules} from './bande-rules.js';
 import {blockedLibraryTask} from './library-policy.js?v=0.89';
 import {createGolgyRules} from './golgy-rules.js?v=0.722.38';
 import {createVirideRules} from './viride-rules.js';
 import {createHachiRules} from './hachi-rules.js?v=0.722.33-tabletop-20261130';
-import {createAbyssRules} from './abyss-rules.js?v=0.722.38';
-import {createRedzoneRules} from './redzone-rules.js?v=0.722.38';
+import {createAbyssRules} from './abyss-rules.js?v=0.722.42';
+import {createRedzoneRules} from './redzone-rules.js?v=0.722.42';
 import {createMadoRules} from './mado-rules.js?v=0.722.39';
-import {createGirlsRules} from './girls-rules.js?v=0.722.38';
+import {createGirlsRules} from './girls-rules.js?v=0.722.42';
 import {createMaruruRules} from './maruru-rules.js?v=0.722.38';
 import {createGraveRules} from './grave-rules.js?v=0.722.33-tabletop-20261130';
-import {createTravelRules} from './travel-rules.js?v=0.722.38';
-import {createKenjiRules} from './kenji-rules.js?v=0.722.39';
-import {createLionelRules} from './lionel-rules.js?v=0.722.38';
+import {createTravelRules} from './travel-rules.js?v=0.722.42';
+import {createKenjiRules} from './kenji-rules.js?v=0.722.42';
+import {createLionelRules} from './lionel-rules.js?v=0.722.42';
 import {createSamuraiRules} from './samurai-rules.js?v=0.722.39';
-import {createGachiroboRules} from './gachirobo-rules.js?v=0.722.39';
-import {createGiantRules} from './giant-rules.js?v=0.722.39';
-import {createJaouRules} from './jaou-rules.js?v=0.722.38';
-import {createZardRules} from './zard-rules.js?v=0.722.33-tabletop-20261130';
+import {createGachiroboRules} from './gachirobo-rules.js?v=0.722.42';
+import {createGiantRules} from './giant-rules.js?v=0.722.42';
+import {createJaouRules} from './jaou-rules.js?v=0.722.42';
+import {createZardRules} from './zard-rules.js?v=0.722.42';
 import {createHunterRules} from './hunter-rules.js?v=0.722.39';
 import {createArmoredRules} from './armored-rules.js?v=0.722.38';
-import {createMagicRules} from './magic-rules.js?v=0.722.39';
-import {createMechaRules} from './mecha-rules.js?v=0.722.38';
-import {createKiyonagaRules} from './kiyonaga-rules.js?v=0.722.39';
-import {createGransectRules} from './gransect-rules.js?v=0.722.39';
-import {createGateRules} from './gate-rules.js?v=0.722.39';
+import {createMagicRules} from './magic-rules.js?v=0.722.42';
+import {createMechaRules} from './mecha-rules.js?v=0.722.42';
+import {createKiyonagaRules} from './kiyonaga-rules.js?v=0.722.42';
+import {createGransectRules} from './gransect-rules.js?v=0.722.42';
+import {createGateRules} from './gate-rules.js?v=0.722.42';
 import {createGalaxyRules} from './galaxy-rules.js?v=0.722.39';
 import {createGospelRules} from './gospel-rules.js?v=0.722.33-tabletop-20261130';
-import {createStarterRules} from './starter-rules.js?v=0.722.3';
+import {createStarterRules} from './starter-rules.js?v=0.722.42';
 // Serializable continuations for the verified tournament-card effects.
 export function createExtendedRules(api){
  const {card,faces,cost,colors,effective,power,layers,draw,mill,move,enter,cast,remove,removeShield,clear,enqueue,log,random,canEnter,canCast,evolutionBases}=api;
@@ -1140,7 +1141,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
  function finishHyper2536(s){
   if(!s.g2536PendingHyper?.length)return;
   api.powerCleanup(s);
-  if(s.leaving||s.decision||s.lossEvent||s.winner!==null)return;
+  if(s.leaving||s.decision||s.lossEvent||!!gameOutcome(s))return;
   const refs=s.g2536PendingHyper;delete s.g2536PendingHyper;
   for(const r of refs){const x=nowCreature(s,r.p,r.uid);if(x&&(x.incarnation||0)===r.incarnation){x.hyperActive=true;x.hyperResolved=true;}}
  }
@@ -1429,7 +1430,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
    s.extTasks=s.extTasks.filter(t=>!t.escapeSBResolution);
    for(const {escapeSBResolution,...t} of tasks)enqueue(s,t.p,{uid:t.uid,source:t.source,effect:'extended',task:t});
   },
-  advance(s){if(s.lossEvent||s.judge?.stage==='compare'||s.decision||s.leaving||(s.battleResolution&&!s.battleResolution.gateWait)||s.winner!==null)return;let n=0;while(s.extTasks?.length&&!s.decision&&!s.leaving&&(!s.battleResolution||s.battleResolution.gateWait)&&s.winner===null){if(n++>0)break;if(n>200)throw Error('継続効果の処理が長すぎます');const may2461=s.extTasks.findIndex(t=>t.g2461May),replacement=s.extTasks.findIndex(t=>t.op==='g22Replace'&&(s.g22Entries?.length||s.g22Entry));const priority=may2461>=0?may2461:replacement;const t=priority>=0?s.extTasks.splice(priority,1)[0]:s.extTasks.shift();api.withEffect(s,t.controller??t.causedBy??t.p,()=>api.withAbilitySource(s,t.source,()=>run(s,t),t.creatureOrigin,t.elementOrigin1411,t)); }},
+  advance(s){if(s.lossEvent||s.judge?.stage==='compare'||s.decision||s.leaving||(s.battleResolution&&!s.battleResolution.gateWait)||!!gameOutcome(s))return;let n=0;while(s.extTasks?.length&&!s.decision&&!s.leaving&&(!s.battleResolution||s.battleResolution.gateWait)&&!gameOutcome(s)){if(n++>0)break;if(n>200)throw Error('継続効果の処理が長すぎます');const may2461=s.extTasks.findIndex(t=>t.g2461May),replacement=s.extTasks.findIndex(t=>t.op==='g22Replace'&&(s.g22Entries?.length||s.g22Entry));const priority=may2461>=0?may2461:replacement;const t=priority>=0?s.extTasks.splice(priority,1)[0]:s.extTasks.shift();api.withEffect(s,t.controller??t.causedBy??t.p,()=>api.withAbilitySource(s,t.source,()=>run(s,t),t.creatureOrigin,t.elementOrigin1411,t)); }},
   entry(s,p,inst,options={}){requested393D.entry(s,p,inst,options);photo160.entry(s,p,inst,options);photo159.entry(s,p,inst,options);utilityTwinSupport.entry(s,p,inst,options);utilityWaterChain.entry(s,p,inst,options);utilityTop.entry(s,p,inst,options);control.entry(s,p,inst,options);seed.entry(s,p,inst,options);cyber.entry(s,p,inst,options);firebird.entry(s,p,inst,options);combat.entry(s,p,inst,options);junior.entry(s,p,inst,options);original.entry(s,p,inst,options);recommended.entry(s,p,inst,options);six.entry(s,p,inst,options);shieldPhoto.entry(s,p,inst,options);bolshack.entry(s,p,inst,options);bande.entry(s,p,inst,options);golgy.entry(s,p,inst,options);abyss.entry(s,p,inst,options);mado.entry(s,p,inst,options);girls.entry(s,p,inst,options);maruru.entry(s,p,inst,options);grave.entry(s,p,inst,options);travel.entry(s,p,inst,options);lionel.entry(s,p,inst,options);samurai.entry(s,p,inst,options);gachi.entry(s,p,inst,options);giant.entry(s,p,inst,options);hunter.entry(s,p,inst,options);armored.entry(s,p,inst,options);magic.entry(s,p,inst,options);mecha.entry(s,p,inst,options);kiyo.entry(s,p,inst,options);gran.entry(s,p,inst,options);starter.entry(s,p,inst,options);const c=card(inst);if(c.redUntap&&!options.selfMuted&&!api.selfStopped(s,p)&&!api.ignored(s,inst))enqueue(s,p,{uid:inst.uid,source:c.id,effect:'extended',task:task('redUntap',p,c.id,{uid:inst.uid})});if(c.finalRev&&(options.revolution||c.finalRev==='extreme')&&!options.selfMuted&&!api.selfStopped(s,p)&&!api.ignored(s,inst))enqueue(s,p,{uid:inst.uid,source:c.id,effect:'extended',task:task(c.finalRev==='ooparts2588'?'g34_OopartsFinal2588':c.finalRev==='sf2112'?'g34_MiradaSF2112':c.finalRev==='dogiten2403'?'g34_DogitenFinal2403':c.finalRev==='dogiradis1744'?'g34_DogiradisFinal1744':c.finalRev==='extreme'?'g26_Final':c.finalRev==='burst'?'g3_Final':c.finalRev==='dark'?'finalDark':c.finalRev==='nova'?'g8_Final':c.finalRev==='gira'?'g11_Final':'finalLight',p,c.id,{uid:inst.uid})});if(api.isCreature(s,inst)){if(options.execution===false)for(const x of creatures(s,1-p))if(effective(x,s).kakuReturn)enqueue(s,1-p,{uid:x.uid,source:x.cardId,effect:'extended',task:task('kakuReturn',p,x.cardId,{uid:inst.uid})});if(colors(c).length>1)for(const x of creatures(s,p))if(effective(x,s).darkEntryFight&&(!(options.selfMuted||api.selfStopped(s,p))||x.uid!==inst.uid)){const key=x.uid+'@'+(x.incarnation||0);if(s.darkTriggers?.[key]!==s.turn){(s.darkTriggers??={})[key]=s.turn;enqueue(s,p,{uid:x.uid,source:x.cardId,effect:'extended',task:task('darkFight',p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0})});}}for(const x of creatures(s,1-p))if(effective(x,s).opponentEntryDraw)enqueue(s,1-p,{uid:x.uid,source:x.cardId,effect:'extended',task:task('optionalDrawOne',1-p,x.cardId)});}},
   drawn(s,p,n,turnDraw){photo.drawn(s,p,n);const own=s.players[p],before=own.drawsThisTurn||0;own.drawsThisTurn=before+n;magic.drawn(s,p,before,n);six.drawn676(s,p,n,before,turnDraw);for(let i=0;i<n;i++)if(before+i>=1)for(const x of creatures(s,1-p))if(effective(x,s).drawDiscard)enqueue(s,1-p,{uid:x.uid,source:x.cardId,effect:'extended',task:task('discard',p,x.cardId,{causedBy:1-p,n:1})});},
   end(s){const bottom=[];for(const p of [0,1])for(const x of creatures(s,p))for(const y of layers(x))if(y.uraNinja?.turn===s.turn)bottom.push({player:p,uid:x.uid,source:y.cardId,effect:'extended',task:task('ninjaBottom',p,y.cardId,{uid:y.uid,incarnation:y.uraNinja.incarnation})});return [...requested393D.end(s),...photo160.end(s),...photo159.end(s),...utilityFire.end(s),...utilityMana.end(s),...saga.end(s),...combat.end(s),...firebird.end(s),...continuation.end(s),...environment.end(s),...six.end(s),...shieldPhoto.end(s),...photo.end(s),...phoenix.end(s),...bolshack.end(s),...viride.end(s),...abyss.end(s),...mado.end(s),...girls.end(s),...travel.end(s),...samurai.end(s,s.active),...zard.end(s),...armored.end(s),...mecha.end(s),...gate.end(s),...galaxy.end(s),...bottom,...creatures(s,s.active).filter(x=>effective(x,s).endSameName&&x.tapped).map(x=>({uid:x.uid,source:x.cardId,effect:'extended',task:task('endJagan',s.active,x.cardId,{uid:x.uid})}))];},

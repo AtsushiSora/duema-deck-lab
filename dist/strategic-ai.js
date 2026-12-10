@@ -1,3 +1,4 @@
+import {gameOutcome} from './game-outcome.js';
 import {legendProfile,legendKeepBonus} from './legend-strategy.js?v=0.722.3';
 // Bounded planning over public positions. Unknown cards stay unknown: no actual
 // deck order, shields, opponent hand, game seed or game RNG enters this module.
@@ -272,7 +273,7 @@ export function createStrategicAI(api){
   return best;
  }
  function value(s,p){
-  if(s.winner!==null)return s.winner===p?100000:-100000;
+  if(gameOutcome(s))return gameOutcome(s)==='win'?(s.winner===p?100000:-100000):gameOutcome(s)==='mutual-loss'?-100000:0;
   const own=s.players[p],opp=s.players[1-p],mana=own.mana.length;
   const counts=new Map();for(const x of own.hand)counts.set(x.cardId,(counts.get(x.cardId)||0)+1);
   const hand=own.hand.reduce((n,x)=>{const c=card(x),engine=isEngine(c);
@@ -304,7 +305,7 @@ export function createStrategicAI(api){
   step(s,a);
   // Choices within one action are resolved with the established effect policy.
   // A hard bound prevents optional loops from blocking the phone's UI.
-  for(let i=0;s.decision&&s.winner===null&&i<24;i++){
+  for(let i=0;s.decision&&!gameOutcome(s)&&i<24;i++){
    if((s.decision.choices?.length||0)>80)return false;
    const a=decisionChoice(s,rank(s));if(!a)return false;step(s,a);
   }
@@ -406,7 +407,7 @@ export function createStrategicAI(api){
   for(let depth=0;depth<2&&beam.length&&nodes<budget;depth++){
    const nextBeam=[];
    for(const node of beam){
-    const state=node.state;if(state.winner!==null||state.active!==p||state.phase!=='main')continue;
+    const state=node.state;if(gameOutcome(state)||state.active!==p||state.phase!=='main')continue;
     for(const row of candidates(state).slice(0,5)){
      const next=expand(state,row,node.action,node.prior);if(!next)continue;
      results.push(next);nextBeam.push(next);

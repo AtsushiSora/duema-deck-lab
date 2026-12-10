@@ -1,3 +1,4 @@
+import {gameOutcome} from './game-outcome.js';
 // White/green shield engine. Every continuation and selected identity is serializable.
 export function createVirideRules(api){
  // This is an alternative cost, so it can be reduced (QA45560).
@@ -47,7 +48,7 @@ export function createVirideRules(api){
   case'g26_Tap':{const x=s.players[1-t.p].battle.find(x=>x.uid===v);if(x){api.tap(s,1-t.p,x);x.skipUntap=true;}break;}
   case'g26_Ever':if(v){const owner=s.players.findIndex(p=>p.battle.some(x=>x.uid===v));put(s,{...t,op:'g26_EverAfter',owner,target:v});api.move(s,[{player:owner,uid:v,to:'shields',destroy:false}]);}else put(s,{...t,op:'g26_TopShield'});break;
   case'g26_TopShield':if(v)api.shieldTop(s,t.p,card(t.source));break;
-  case'g26_End':put(s,{...t,op:'g26_Select',selected:[]});if(v){for(let i=0;i<2&&s.winner===null;i++){const x=api.takeTop(s,t.p);if(x){const to=api.deckDestination1365(s,t.p,'mana',api.deckRedirect(s,t.p)||api.manaRedirect(s,t.p)?'grave':'mana');api.clear(x,to);api.addZone(s,t.p,to,x);}api.deckCheck(s,t.p);}}break;
+  case'g26_End':put(s,{...t,op:'g26_Select',selected:[]});if(v){for(let i=0;i<2&&!gameOutcome(s);i++){const x=api.takeTop(s,t.p);if(x){const to=api.deckDestination1365(s,t.p,'mana',api.deckRedirect(s,t.p)||api.manaRedirect(s,t.p)?'grave':'mana');api.clear(x,to);api.addZone(s,t.p,to,x);}api.deckCheck(s,t.p);}}break;
   case'g26_Select':put(s,{...t,op:v?'g26_Select':'g26_Order',selected:v?[...t.selected,v]:t.selected});break;
   case'g26_Order':{const r=t.selected.find(r=>r.uid===v);put(s,task('putCreature',t.p,t.source,r),{...t,selected:t.selected.filter(r=>r.uid!==v)});break;}
   case'g26_Saint':if(v)api.saintBreak(s,t.p,v,t.context);else{s.breakContext={...t.context,g26SaintUsed:true};api.breakShields(s,t.p,t.uids);}break;

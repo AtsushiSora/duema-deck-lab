@@ -17,10 +17,10 @@ export function resolveRivalDecks(data,registry){
   const errors=registry.validate(d);if(errors.length||registry.coverage(d).unsupported||!h.signature.length||h.signature.some(id=>!d.cards.some(x=>x.id===id)))throw Error('ライバルの40枚構成を確認してください：'+h.name);return d;
  });
 }
-export function recordHeroResult(progress,heroId,gameId,winner){
- if(!CHALLENGER_IDS.includes(heroId)||![0,1].includes(winner)||!gameId)return progress||{};
+export function recordHeroResult(progress,heroId,gameId,winner,outcome=null){
+ if(!CHALLENGER_IDS.includes(heroId)||!([0,1].includes(winner)||winner===null&&['draw','mutual-loss','unresolved','rematch'].includes(outcome?.kind))||!gameId)return progress||{};
  const old=progress?.[heroId]||{wins:0,losses:0,games:[]};if(old.games?.includes(gameId))return progress;
- return {...progress,[heroId]:{wins:(old.wins||0)+(winner===0?1:0),losses:(old.losses||0)+(winner===1?1:0),games:[gameId,...old.games||[]].slice(0,64)}};
+ return {...progress,[heroId]:{wins:(old.wins||0)+(winner===0?1:0),losses:(old.losses||0)+(winner===1||outcome?.kind==='mutual-loss'?1:0),...(outcome?.kind==='draw'||old.draws?{draws:(old.draws||0)+(outcome?.kind==='draw'?1:0)}:{}),...(outcome?.kind==='mutual-loss'||old.mutualLosses?{mutualLosses:(old.mutualLosses||0)+(outcome?.kind==='mutual-loss'?1:0)}:{}),...(['unresolved','rematch'].includes(outcome?.kind)||old.unresolved?{unresolved:(old.unresolved||0)+(['unresolved','rematch'].includes(outcome?.kind)?1:0)}:{}),games:[gameId,...old.games||[]].slice(0,64)}};
 }
 export function heroChallengeHTML(decks,progress,{art=()=>'',ready=true,group='hero',defeated=null}={}){
  const rival=group==='rival',label=rival?'ライバル':'主人公',ids=rival?RIVAL_IDS:HERO_IDS;

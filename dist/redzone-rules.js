@@ -1,3 +1,4 @@
+import {gameOutcome} from './game-outcome.js';
 // No.23: invasion declarations, sealed cards and the public extra-dimensional zone.
 export function createRedzoneRules(api){
  const {card,cost,colors,effective,power,creatures,put,task,choice,opt,skip,remove,clear,move,draw,enqueue,log,targetOptions}=api;
@@ -143,7 +144,7 @@ export function createRedzoneRules(api){
  },
  attackStart(s,p,a){const old=s.g23Attacks?.[p],count=old?.turn===s.turn?old.count+1:1;(s.g23Attacks??=[null,null])[p]={turn:s.turn,count};const rows=['hand','grave','battle','extra','mana'].flatMap(origin=>s.players[p][origin].filter(x=>x.uid!==a.uid&&!x.sealed&&card(x).invasion?.origins.includes(origin)&&matches(s,a,card(x))).map(x=>({uid:x.uid,source:x.cardId,origin,serial:x.zoneSerial||0,kind:'invade'})));if(count===2&&s.g23BalEntered?.[p]!==s.turn)rows.push(...handRows(s,p,'balchuris','bal'));rows.push(...handRows(s,p,'g790AttackDeclare','ct'));if(colors(effective(a,s)).includes('自然'))rows.push(...handRows(s,p,'g2331PsychicChance','psychic2331').filter(r=>!api.handAbilityIgnored(s,s.players[p].hand.find(x=>x.uid===r.uid))).map(r=>({...r,attacker:{uid:a.uid,incarnation:a.incarnation||0}})));rows.push(...handRows(s,p,'g2335Anyaku','anyaku2335').filter(r=>!api.handAbilityIgnored(s,s.players[p].hand.find(x=>x.uid===r.uid))));const other=handRows(s,1-p,'g2335Anyaku','anyaku2335').filter(r=>!api.handAbilityIgnored(s,s.players[1-p].hand.find(x=>x.uid===r.uid)));put(s,...(rows.length?[task('g23_Declare',p,a.cardId,{remaining:rows,declared:[]})]:[]),...(other.length?[task('g23_Declare',1-p,a.cardId,{remaining:other,declared:[]})]:[]));},
  attackEnd(s,a,x){if(x&&a.number===1&&effective(x,s).redF)on(s,a.player,x,'g23_FEnd');},
- advanceAfter(s){if(!s.g23After?.length||s.attackLifecycle||s.attack||s.decision||s.pendingEffects?.length||s.extTasks?.length||s.triggers||s.judge||s.leaving||s.battleResolution||s.g19BreakSequence||s.g19Interrupt||s.breakContext||s.winner!==null)return;const rows=s.g23After;delete s.g23After;for(const r of rows)enqueue(s,r.p,{uid:r.uid,source:r.source,effect:'extended',task:{...r,op:'g23_BalPut'}});},
+ advanceAfter(s){if(!s.g23After?.length||s.attackLifecycle||s.attack||s.decision||s.pendingEffects?.length||s.extTasks?.length||s.triggers||s.judge||s.leaving||s.battleResolution||s.g19BreakSequence||s.g19Interrupt||s.breakContext||!!gameOutcome(s))return;const rows=s.g23After;delete s.g23After;for(const r of rows)enqueue(s,r.p,{uid:r.uid,source:r.source,effect:'extended',task:{...r,op:'g23_BalPut'}});},
  mainActions(s,p){
   const own=s.players[p],out=[];
   for(const origin of['hand','extra','mana','deck'])for(const x of own[origin]||[]){

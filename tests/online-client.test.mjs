@@ -118,3 +118,9 @@ test('postfix race review: a committed operation response arriving after account
 test('postfix race review: leaving the screen while a read fails does not schedule background retries',async()=>{
  const clock=retryClock();let release,held=false;const wait=new Promise(r=>release=r);const c=createOnlineClient({...clock,getToken:async()=> 'token',fetcher:async()=>{if(held){await wait;throw TypeError('offline');}return reply({room:null});}});c.setIdentity('host');c.setActive(true);await tick();held=true;const pending=c.refresh();await tick();c.setActive(false);release();await pending;assert.equal(clock.tasks.size,0);assert.equal(c.getState().connected,false);held=false;c.setActive(true);await tick();assert.equal(c.getState().connected,true);assert.ok([...clock.tasks.values()].some(x=>x.delay===3000));c.dispose();assert.equal(clock.tasks.size,0);
 });
+test('draw HTTP clients require the other account agreement and reconcile the same winnerless terminal state',async()=>{
+ const n=network(),a=n.clients[0].client,b=n.clients[1].client,waiting=await a.create(PRESETS[0]);await b.join(waiting.code,PRESETS[1]);await a.refresh();
+ const offer=await a.draw('offerDraw');assert.equal(offer.phase,'playing');assert.equal(offer.drawOffer.seat,0);await b.refresh();
+ const done=await b.draw('acceptDraw');await a.refresh();assert.equal(done.game.outcome.kind,'draw');assert.equal(done.game.winner,null);assert.equal(a.getState().room.game.outcome.kind,'draw');assert.deepEqual(done.game.actions,[]);
+ assert.ok(n.requests.some(r=>JSON.parse(r.options.body||'null')?.op==='acceptDraw'));assert.equal(await a.draw('invalid'),null);a.dispose();b.dispose();
+});

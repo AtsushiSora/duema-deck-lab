@@ -1,3 +1,4 @@
+import {gameOutcome} from './game-outcome.js';
 // Costs and object identities are captured before movement; each player chooses their own sacrifice.
 export function createUtilityResourceRules(api){
  const{card,faces,cost,put,task,choice,opt}=api;
@@ -187,7 +188,7 @@ export function createUtilityResourceRules(api){
  case'g61_BubbleTarget':if(v)api.move(s,[{player:1-t.p,uid:v,to:'grave',destroy:true,controller:t.p}]);break;
  case'g61_Stomach':{const p=1-t.p,host=creatures(s,p).find(x=>x.uid===v);if(host){const gears=[0,1].flatMap(owner=>s.players[owner].battle.filter(x=>card(x).type==='gear'&&x.crossedTo&&key(x.crossedTo)===key(host)).map(x=>({player:owner,uid:x.uid,to:'mana',destroy:false,controller:t.p})));api.move(s,[{player:p,uid:host.uid,to:'mana',destroy:false,controller:t.p},...gears]);}break;}
  case'g61_ColiseumPick':{const x=creatures(s,t.p).find(x=>x.uid===v);queue(s,t,'ColiseumPick',{selected:x?[...t.selected,{p:t.p,uid:x.uid,incarnation:x.incarnation||0}]:t.selected,owners:t.owners.slice(1),p:t.owners[1]??t.controller});break;}
- case'g61_InvAura':for(let i=0;i<v&&s.winner===null;i++)api.shieldTop(s,t.p,card(t.source));break;
+ case'g61_InvAura':for(let i=0;i<v&&!gameOutcome(s);i++)api.shieldTop(s,t.p,card(t.source));break;
  case'g61_SmallBurn':if(v)api.move(s,[{player:1-t.p,uid:v,to:'grave',destroy:true,controller:t.p}]);break;
  case'g61_Sensing':{if(!t.ids.includes(v)){release(s,t.p,t.ids);break;}const keep=own.deck.find(x=>x.uid===v);for(const uid of t.ids)if(uid!==v){const x=api.remove(own.deck,uid);if(x){api.clear(x,'grave');api.addZone(s,t.p,'grave',x);}}if(keep){api.remove(own.deck,v);own.deck.unshift(keep);}release(s,t.p,t.ids);api.deckCheck(s,t.p);break;}
  case'g61_Reactor':{const x=api.remove(own.hand,v);if(x){api.clear(x,'deck');const held=new Set(Object.entries(own).filter(([k,v])=>Array.isArray(v)&&/Protected$|Reveals$/.test(k)).flatMap(([,v])=>v)),available=own.deck.map((x,i)=>({x,i})).filter(r=>!held.has(r.x.uid));own.deck.splice(available[1]?.i??own.deck.length,0,x);api.log(s,t.p,'handTop',card(t.source).name+'：手札1枚を山札の上から2枚目へ',{cardId:t.source});}break;}

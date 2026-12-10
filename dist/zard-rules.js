@@ -1,3 +1,4 @@
+import {gameOutcome} from './game-outcome.js';
 import {policyRemove,policyLook} from './champion-zone-policy.js';
 // No.02: five-colour resource choices and SSS invasion continuations.
 export function createZardRules(api){
@@ -9,7 +10,7 @@ export function createZardRules(api){
  const unmark=(s,p,uids)=>{const own=s.players[p];own.g2Protected=(own.g2Protected||[]).filter(x=>!uids.includes(x));};
  const ready=(s,p,x,origin)=>card(x).type==='creature'&&api.canEnter(s,p,card(x),{origin,execution:false})&&(!card(x).evolution||api.evolutionBases(s,p,card(x)).length);
  function inherited(s,a,b){for(const k of['entered','buff','unblocked','tapLocks','buffSources','unblockSpellCost','powerModifiers','skipUntap','gospelSpeed','g19Protected','g19Blocker','g2Blocker','justDiverActive','g9Speed','g9Untap','g9AttackTurn','g9AttackCount'])if(a[k]!==undefined)b[k]=structuredClone(a[k]);api.inherit(s,a,b);}
- function ramp(s,p,n){const own=s.players[p];for(let i=0;i<n&&s.winner===null;i++){const x=api.takeTop(s,p);if(x){const to=api.deckDestination1365(s,p,'mana',api.deckRedirect(s,p)?'grave':'mana');clear(x,to);api.addZone(s,own,to,x);}api.deckCheck(s,p);}}
+ function ramp(s,p,n){const own=s.players[p];for(let i=0;i<n&&!gameOutcome(s);i++){const x=api.takeTop(s,p);if(x){const to=api.deckDestination1365(s,p,'mana',api.deckRedirect(s,p)?'grave':'mana');clear(x,to);api.addZone(s,own,to,x);}api.deckCheck(s,p);}}
  function run(s,t){if(!t.op.startsWith('g2_'))return false;const own=s.players[t.p],opp=s.players[1-t.p];switch(t.op){
   case'g2_Zard':{const list=['hand','grave'].flatMap(origin=>own[origin].flatMap(x=>faces(card(x)).flatMap((c,face)=>c.type==='spell'&&cost(c)<=7&&api.canCast(s,t.p,c,origin)?[opt(c.name+'（'+(origin==='hand'?'手札':'墓地')+'）',{uid:x.uid,origin,face},20+cost(c),x.cardId)]:[])));choice(s,t,'コスト7以下の呪文を唱えますか？',[...list,skip()]);break;}
   case'g2_End':choice(s,t,'ザーディクリカで破壊とドローを行いますか？',[opt('相手1体を破壊し、1枚引く',true,own.deck.length>1?20:-50),skip()]);break;

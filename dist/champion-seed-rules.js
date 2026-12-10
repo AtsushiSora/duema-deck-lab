@@ -1,3 +1,4 @@
+import {gameOutcome} from './game-outcome.js';
 // Original champion seed decks. Every continuation contains references, never card objects.
 export function createSeedChampionRules(api){
  const {card,faces,cost,effective,creatures,put,task,choice,opt,skip,targetOptions}=api;
@@ -39,7 +40,7 @@ export function createSeedChampionRules(api){
  case'g47_ExecuteBase':{const x=own[t.origin]?.find(x=>x.uid===t.target),c=x&&faces(card(x))[t.face||0];if(c)choice(s,t,'進化元を選ぶ',[...(c.neoEvolution?[opt('進化させずに出す',null,1)]:[]),...api.evolutionBases(s,t.p,c).filter(x=>x.uid!==t.target).map(x=>opt(card(x).name,x.uid,10,x.cardId))]);break;}
  case'g47_Fight':{const list=targetOptions(s,t.p,creatures(s,t.p)).map(o=>({...o,score:api.power(s.players[t.p].battle.find(x=>x.uid===o.value),false,s)/1000}));if(list.length)choice(s,t,'バトルする自分のクリーチャーを選ぶ',list);break;}
  case'g47_FightEnemy':{const ownTarget=own.battle.find(x=>key(x)===key(t.self)),list=targetOptions(s,t.p,creatures(s,1-t.p)).map(o=>{const x=opp.battle.find(x=>x.uid===o.value);return {...o,score:o.score+(ownTarget&&api.power(ownTarget,false,s)>=api.power(x,false,s)?50:0)};});if(list.length)choice(s,t,'バトルする相手のクリーチャーを選ぶ',list);break;}
- case'g47_Wakanna':{const top=opp.deck.find(x=>!Object.entries(opp).some(([k,v])=>/Protected$|Reveals$/.test(k)&&Array.isArray(v)&&v.includes(x.uid)));if(!top)break;const max=Math.max(...faces(card(top)).map(cost));api.mill(s,1-t.p,1);if(s.winner===null)queue(s,t,'WakannaTarget',{max});break;}
+ case'g47_Wakanna':{const top=opp.deck.find(x=>!Object.entries(opp).some(([k,v])=>/Protected$|Reveals$/.test(k)&&Array.isArray(v)&&v.includes(x.uid)));if(!top)break;const max=Math.max(...faces(card(top)).map(cost));api.mill(s,1-t.p,1);if(!gameOutcome(s))queue(s,t,'WakannaTarget',{max});break;}
  case'g47_WakannaTarget':choice(s,t,'墓地に置いたカード以下のコストの相手エレメントを手札へ戻す',targetOptions(s,t.p,opp.battle.filter(x=>cost(card(x))<=t.max)));break;
  case'g47_Trap':put(s,task('g34_Target',t.p,t.source,{anyOwner:true,element:true,filter:{creatureOrSeed:true,max:4},to:'mana',title:'コスト4以下のクリーチャーかタマシードをマナへ置く'}));break;
  case'g47_Party':choice(s,t,'墓地をシャッフルして山札の下に置くプレイヤーを選ぶ',[opt('自分',t.p,own.deck.length<8?40:own.grave.length?10:0),opt('相手',1-t.p,opp.grave.length?3:0)]);break;

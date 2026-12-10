@@ -1,6 +1,6 @@
 import {handUnavailableReason} from './card-use-status.js';
 export {handUnavailableReason} from './card-use-status.js';
-import {card,getLegalActions,playFaces,canCastSpell,canEnterCreature,civilizations,summonCost,paymentPool,manaPayment,manaValue,evolutionBases} from './engine.js';
+import {gameFinished,card,getLegalActions,playFaces,canCastSpell,canEnterCreature,civilizations,summonCost,paymentPool,manaPayment,manaValue,evolutionBases} from './engine.js';
 
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const civs=c=>civilizations(c);
@@ -28,7 +28,7 @@ export function handCardModel(s,uid,faceIndex=0,legal=getLegalActions(s)){
  const faceActions=actions.filter(a=>a.kind==='extended'&&(s.decision?.choices?.[a.choice]?.value?.face||0)===index||a.kind==='charge'||a.kind==='galaxyShield'&&index===0||a.kind==='pandora'&&index===0||a.kind==='mugenStart'&&index===0||a.kind==='play'&&(a.face||0)===index);
  const destinations=[...new Set(faceActions.map(a=>a.kind==='extended'?(s.decision?.task?.op==='g28_HandDeck'?'deck':face.type==='spell'?'spell':'battle'):a.kind==='galaxyShield'?'shields':a.kind==='pandora'?'extra':a.kind==='charge'?'mana':a.kind==='mugenStart'||playFaces(c)[a.face||0].type!=='spell'?'battle':'spell'))];
  let status=faceActions.length?(faceActions.some(a=>a.kind==='charge')?'マナに置けます':'使用できます'):!s.decision&&s.phase==='main'&&s.active===0?handUnavailableReason(s,inst,face):'今は使用できません';
- if(s.winner!==null)status='対戦は終了しました。カードの情報を確認できます';
+ if(gameFinished(s))status='対戦は終了しました。カードの情報を確認できます';
  else if(!human)status='相手の操作中です。カードの情報を確認できます';
  else if(s.decision)status='効果の選択中です。下のボタンで選択に戻れます';
  else if(s.phase==='attack')status='攻撃は盤面のクリーチャーから選びます';

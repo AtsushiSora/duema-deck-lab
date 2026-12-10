@@ -1,3 +1,4 @@
+import {gameOutcome} from './game-outcome.js';
 // Serializable effects for the first fully supported DM26-SD1 list.
 export function createStarterRules(api){
  const {card,colors,cost,effective,creatures,put,task,choice,opt,skip,targetOptions,nowCreature,draw,mill,remove,removeShield,clear,enter,move,enqueue,log}=api;
@@ -26,11 +27,11 @@ export function createStarterRules(api){
   case 's6Charon':choice(s,t,'Vチャロンの対象プレイヤーを選ぶ',[opt('自分の手札とシールドを入れ替える',t.p,own.hand.length<2?5:-10),opt('相手の手札とシールドを入れ替える',1-t.p,opp.shields.length&&api.deckRedirect(s)?80:15)]);break;
   case 's6HandOrder':if(t.uids.length)choice(s,t,`山札の下に置く手札の順序を選ぶ（残り${t.uids.length}枚）`,t.uids.map(uid=>{const x=own.hand.find(x=>x.uid===uid);return opt(card(x).name,uid,0,x.cardId);}));else{put(s,task('s6AfterHandDraw',t.p,t.source));draw(s,t.p,t.count);}break;
   case 's6AfterHandDraw':put(s,task('s6ShieldOrder',t.p,t.source,{uids:own.shields.map(x=>x.uid),count:own.shields.length}));break;
-  case 's6ShieldOrder':if(t.uids.length)choice(s,t,`山札の下に置くシールドの順序を選ぶ（残り${t.uids.length}枚）`,t.uids.map(uid=>opt('元のシールド'+(t.positions?.[uid]??own.shields.findIndex(x=>x.uid===uid)+1),uid,0)));else for(let i=0;i<t.count&&s.winner===null;i++)api.shieldTop(s,t.p,card(t.source));break;
+  case 's6ShieldOrder':if(t.uids.length)choice(s,t,`山札の下に置くシールドの順序を選ぶ（残り${t.uids.length}枚）`,t.uids.map(uid=>opt('元のシールド'+(t.positions?.[uid]??own.shields.findIndex(x=>x.uid===uid)+1),uid,0)));else for(let i=0;i<t.count&&!gameOutcome(s);i++)api.shieldTop(s,t.p,card(t.source));break;
   default:throw Error('未実装の構築済みデッキ効果：'+t.op);
  }return true;}
  function chosen(s,t,value){if(!t.op.startsWith('s6'))return false;const own=s.players[t.p];switch(t.op){
-  case 's6MaryEntry':if(value)mill(s,t.p,2);if(s.winner===null)put(s,task('s6MaryRevive',t.p,t.source));break;
+  case 's6MaryEntry':if(value)mill(s,t.p,2);if(!gameOutcome(s))put(s,task('s6MaryRevive',t.p,t.source));break;
   case 's6MaryRevive':case 's6DarkRevive':if(value)put(s,task('putCreature',t.p,t.source,{uid:value,origin:'grave'}));break;
   case 's6FumiDraw':if(value&&(s.s6FumiUsed||{})[t.key]!==s.turn){(s.s6FumiUsed??={})[t.key]=s.turn;draw(s,t.p,1);}break;
   case 's6Sacrifice':if(value&&live(s,t)){put(s,task('discard',1-t.p,t.source,{causedBy:t.p,n:1,random:true}));move(s,[{player:t.p,uid:t.uid,to:'grave'}]);}break;

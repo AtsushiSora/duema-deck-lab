@@ -1,3 +1,4 @@
+import {gameOutcome} from './game-outcome.js';
 // CR409.1e: selected cards wait together, outside their original zone's count.
 // Reuse the native holding area, card execution, zone restrictions and continuations.
 export function createHeldExecution2578(api,{look,release,start}){
@@ -23,7 +24,7 @@ export function createHeldExecution2578(api,{look,release,start}){
    api.deckCheck(s,t.p);
   }
   if(kind==='rainbow')api.deckCheck(s,t.p);
-  if(s.winner===null)put(s,task('g34_HeldNext2578',t.p,t.source,{batch:id,...(kind==='rainbow'?{g1660PublicPeek:t.g1660PublicPeek}:{})}));
+  if(!gameOutcome(s))put(s,task('g34_HeldNext2578',t.p,t.source,{batch:id,...(kind==='rainbow'?{g1660PublicPeek:t.g1660PublicPeek}:{})}));
  }
  function end(s,b){
   const own=s.players[b.p],left=b.refs.map(r=>remove(own.g34Holding||[],r.uid)).filter(Boolean);
@@ -61,7 +62,7 @@ export function createHeldExecution2578(api,{look,release,start}){
   }
   case'g34_DuelandHeld2578':{
    const moved=api.mill(s,t.p,7,{together:true})||[];
-   if(s.winner!==null)break;
+   if(!!gameOutcome(s))break;
    const refs=moved.filter(x=>own.grave.some(y=>y.uid===x.uid)).map(x=>({uid:x.uid,serial:x.zoneSerial||0}));
    put(s,{...t,op:'g34_DuelandSelect2578',refs,selected:[],milled:moved.length});break;
   }

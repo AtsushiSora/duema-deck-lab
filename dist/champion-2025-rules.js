@@ -1,3 +1,4 @@
+import {gameOutcome} from './game-outcome.js';
 import {forceAttackTargets} from './forced-attack-targets.js?v=0.722.38';
 import {policyRemove} from './champion-zone-policy.js';
 // Exact 2025 champion lists: zone choices and delayed targets retain physical identities.
@@ -8,7 +9,7 @@ export function createChampion2025Rules(api){
  const on=(s,p,x,op,more={})=>api.enqueue(s,p,{uid:x.uid,incarnation:x.incarnation||0,source:x.cardId,effect:'extended',task:task('g42_'+op,p,x.cardId,{uid:x.uid,incarnation:x.incarnation||0,...more})});
  const release=(s,p,uid)=>{s.players[p].g34Protected=(s.players[p].g34Protected||[]).filter(x=>x!==uid);};
  function run(s,t){if(!t.op.startsWith('g42_'))return false;const own=s.players[t.p];switch(t.op){
- case'g42_Shields':{const ids=own.shields.map(x=>x.uid);let n=0;for(const uid of ids)if(api.moveShield(s,t.p,uid,'grave').length)n++;for(let i=0;i<n&&s.winner===null;i++)api.shieldTop(s,t.p,card(t.source));api.deckCheck(s,t.p);break;}
+ case'g42_Shields':{const ids=own.shields.map(x=>x.uid);let n=0;for(const uid of ids)if(api.moveShield(s,t.p,uid,'grave').length)n++;for(let i=0;i<n&&!gameOutcome(s);i++)api.shieldTop(s,t.p,card(t.source));api.deckCheck(s,t.p);break;}
  case'g42_BigGuard':{api.shuffleLibrary(s,t.p,[],t.source);if(api.deckLocked(s,t.p))break;const x=own.deck[0];if(!x){api.deckCheck(s,t.p);break;}api.log(s,t.p,'reveal',card(t.source).spellFace.name+'：'+card(x).name,{cardId:x.cardId});if(card(x).type==='creature'&&power(x,false,s)>=12000){(own.g34Protected??=[]).push(x.uid);choice(s,{...t,target:x.uid,targetIncarnation:(x.incarnation||0)+1},'公開したパワー12000以上のクリーチャーをタップして出す？',[opt('タップして出す',true,30,x.cardId),skip()]);}break;}
  case'g42_Lure':if(live(s,t.p,t.target,t.targetIncarnation)&&api.isCreature(s,live(s,t.p,t.target,t.targetIncarnation)))(s.g42Lures??=[]).push({p:t.p,uid:t.target,incarnation:t.targetIncarnation,source:t.source,cost:7});release(s,t.p,t.target);api.deckCheck(s,t.p);break;
  case'g42_MinoAttack':{const rows=creatures(s,t.p).filter(x=>faces(card(x))[1]&&api.canCast(s,t.p,faces(card(x))[1],'battle'));choice(s,t,'バトルゾーンに置いたまま唱えるツインパクトの呪文側を選ぶ',[...rows.map(x=>opt(faces(card(x))[1].name,{uid:x.uid,incarnation:x.incarnation||0,source:x.cardId},20+cost(faces(card(x))[1]),x.cardId)),skip()]);break;}
@@ -34,7 +35,7 @@ export function createChampion2025Rules(api){
  attack(s,p,x){if(card(x).g42Mino&&!api.ignored(s,x)&&!api.selfStopped(s,p))on(s,p,x,'MinoAttack');},
  start(s,p){if(!big(s,p))return[];return s.players[p].grave.filter(x=>card(x).g42Mino).map(x=>({player:p,source:x.cardId,uid:x.uid,effect:'extended',task:task('g42_MinoReturn',p,x.cardId,{uid:x.uid,serial:x.zoneSerial||0})}));},
  forceActions(s,p,actions){return forceAttackTargets(s,p,actions,api);},
- stateCheck(s){if(s.winner!==null||s.lossEvent)return;for(const p of[s.active,1-s.active]){const sources=s.players[p].battle.filter(x=>card(x).g42Eleven&&!api.ignored(s,x)&&api.isCreature(s,x));if(sources.length&&creatures(s,p).filter(x=>colors(effective(x,s)).includes('水')).length>=11){api.finish(s,p,'サイバー・J・イレブン：水のクリーチャー11体以上で勝利','win',null,{uid:sources[0].uid,incarnation:sources[0].incarnation||0});return;}}},
+ stateCheck(s){if(!!gameOutcome(s)||s.lossEvent)return;for(const p of[s.active,1-s.active]){const sources=s.players[p].battle.filter(x=>card(x).g42Eleven&&!api.ignored(s,x)&&api.isCreature(s,x));if(sources.length&&creatures(s,p).filter(x=>colors(effective(x,s)).includes('水')).length>=11){api.finish(s,p,'サイバー・J・イレブン：水のクリーチャー11体以上で勝利','win',null,{uid:sources[0].uid,incarnation:sources[0].incarnation||0});return;}}},
  expire(s,when,p){if(when==='start')s.g42Lures=(s.g42Lures||[]).filter(l=>l.p!==p);},
  };
 }

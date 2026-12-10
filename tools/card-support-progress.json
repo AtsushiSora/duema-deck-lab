@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-10",
+  "checkedAt": "2026-12-10T08:35:04.626094+00:00",
   "catalogueNames": 11877,
   "supportedNames": 11814,
   "pendingNames": 63,
@@ -958536,22 +958536,22 @@
       "localCommit": "d265208d9f9ed2b619fbb71d84c064f7262b4358"
     },
     "mutualLossCompatibilityConsultation": {
-      "checkedAt": "2026-12-06T14:15:41.076235+00:00",
-      "status": "awaiting-user-approval",
+      "checkedAt": "2026-12-10T08:35:04.626094+00:00",
+      "status": "approved-common-outcome-implemented",
       "proposal": "tools/target10000-mutual-loss-proposal-2716.json",
       "cardId": "dmx26-007",
       "source": "https://dm.takaratomy.co.jp/rule/qa/41266/",
-      "reason": "The user requires consultation before a major save-format or compatibility change. New winnerless completed outcomes affect storage, result history, online projection and tournament advancement.",
+      "reason": "User approved the draw/outcome specification by requesting implementation. Optional outcome foundation is implemented; no card is counted without its own full verification.",
       "existingDataPolicy": "Keep existing IDs, decks, histories and 0/1/null winner values readable; add an optional outcome only for new simultaneous-loss states.",
       "runtimeConsumerFiles": 43,
       "runtimeWinnerReferences": 234,
-      "applicationCodeChanged": false,
-      "implementationStarted": false,
-      "supportedNames": 11786,
-      "remainingNames": 63,
+      "applicationCodeChanged": true,
+      "implementationStarted": true,
+      "supportedNames": 11814,
+      "remainingNames": 35,
       "namesAdded": 0,
-      "validation": "Proposal checked against actual current terminal predicate, sealing, summary, online completion and tournament code; all43 referenced source hashes match. Application files unchanged.",
-      "next": "If explicitly approved, implement the full common outcome path and simultaneous sealing, then focused/affected regressions, check, name audit and verified local commit before registering this card. If deferred, retain the hold. No push or deployment."
+      "validation": "tools/game-outcome-verification-20261210.json",
+      "next": "Common outcome approval is resolved. Keep dmx26-007 unregistered until its full official card review and atomic two-board seal entry tests pass."
     },
     "latestArtistFaceAttribution": {
       "checkedAt": "2026-12-06T14:26:05.259465+00:00",
@@ -960480,7 +960480,18 @@
         ],
         "next": "Do not rerun these broad commands. For future long coverage, split individual named cases and retain historical long-game-review-20261207 evidence."
       }
-    ]
+    ],
+    "gameOutcomeVerification": {
+      "checkedAt": "2026-12-10T08:35:04.626094+00:00",
+      "status": "verified-local-not-published",
+      "evidence": "tools/game-outcome-verification-20261210.json",
+      "distinctPassedCases": 235,
+      "supportedNames": 11814,
+      "namesAdded": 0,
+      "interruptedUiGroup": "中断・合否未確認; see evidence. Not rerun.",
+      "fullNpmTest": "中断・合否未確認（今回未実行）",
+      "next": "User may request push/publication separately; Netlify remains unchanged. Registration nextPhase 2726 remains available after this feature work."
+    }
   },
   "registeredCardVerification": {
     "checkedAt": "2026-12-06T16:41:51.204324+00:00",

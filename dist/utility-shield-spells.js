@@ -1,3 +1,4 @@
+import {gameOutcome} from './game-outcome.js';
 // Shield additions preserve one group; only face-up additions reveal the new card.
 export function createUtilityShieldSpells(api){
  const{card,effective,power,creatures,put,task,choice,opt,targetOptions}=api;
@@ -53,7 +54,7 @@ export function createUtilityShieldSpells(api){
    api.log(s,t.p,'shieldPlus',card(t.source).name+'：山札の上'+cards.length+'枚を'+(t.faceUp?'表向き':'裏向き')+'でシールドに重ねる',{cardId:t.source});
   }
   api.deckCheck(s,t.p);
-  if(api.shieldCards(api.findShield(own,group)).length>beforePlus1659&&s.winner===null)put(s,...(t.g2203Peek?[task('g34_CherPeek2203',t.p,t.source,{group})]:[]),task('g34_AlPlus1659',t.p,t.source,{group}));
+  if(api.shieldCards(api.findShield(own,group)).length>beforePlus1659&&!gameOutcome(s))put(s,...(t.g2203Peek?[task('g34_CherPeek2203',t.p,t.source,{group})]:[]),task('g34_AlPlus1659',t.p,t.source,{group}));
   break;
  }
  default:throw Error('未実装のシールド・除去の選択：'+t.op);

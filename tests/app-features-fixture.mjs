@@ -16,3 +16,7 @@ export {onlineDialogContent} from '../dist/online-ui.js';
 export * from '../dist/tabletop-view.js';
 export * from '../dist/card-printings.js';
 export * from '../dist/card-printing-ui.js';
+
+export * from '../dist/game-outcome.js';
+
+export {createPlaymatController,createPlaymatStore} from "../dist/playmat.js";

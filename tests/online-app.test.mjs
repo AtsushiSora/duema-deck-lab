@@ -465,3 +465,14 @@ test('deck editor printing controls retain per-copy artwork through undo, save, 
 });
 
 test('app artwork switches a selected Psychic printing to its reverse after awakening',()=>{const h=harness(),html=h.read("art('dm36-s07',{artId:'dmc67-s01',awakened:true})");assert.match(html,/cardimage\/dmc67-s01b.jpg/);assert.ok(!html.includes('cardimage/dmc67-s01.jpg'));assert.match(html,/勝利の覚醒者ボルシャック・メビウス/);});
+test('draw app menu proposal is approved by the friend and records one reasoned history receipt',async()=>{
+ const h=harness();await h.login();await h.click('online-create');await h.friend();await h.click('online-menu');assert.match(h.dialog.innerHTML,/引き分けを提案する/);
+ await h.click('online-draw-offer',{code:h.read('onlineState.room.code')});assert.equal(h.read('onlineState.room.phase'),'playing');assert.match(h.root.innerHTML,/引き分けを提案中/);
+ const room=h.read('onlineState.room');await h.service.acceptDraw({code:room.code,revision:room.revision,offerId:room.drawOffer.id,requestId:'friend-accept-draw-12345'},{uid:'u2',name:'友達'},'u2');await h.click('online-refresh');
+ assert.equal(h.read('onlineState.room.game.winner'),null);assert.equal(h.read('onlineState.room.game.outcome.kind'),'draw');assert.equal(h.read('saved.onlineHistory[0].result'),'引き分け');assert.match(h.read('saved.onlineHistory[0].reason'),/合意/);await h.click('online-refresh');assert.equal(h.read('saved.onlineHistory.length'),1);h.read('onlineClient.dispose()');
+});
+test('draw app accepts the current friend proposal and ignores a replaced proposal button',async()=>{
+ const h=harness();await h.login();await h.click('online-create');await h.friend();let room=h.read('onlineState.room');await h.service.offerDraw({code:room.code,revision:room.revision,requestId:'friend-offer-draw-12345'},{uid:'u2',name:'友達'},'u2');await h.click('online-refresh');
+ const offer=h.read('onlineState.room.drawOffer.id');await h.dispatch('online-draw-accept',{offer:'stale-offer'});assert.equal(h.read('onlineState.room.phase'),'playing');
+ await h.click('online-draw-accept',{offer});assert.equal(h.read('onlineState.room.phase'),'finished');assert.equal(h.read('saved.onlineHistory[0].result'),'引き分け');assert.doesNotMatch(h.root.innerHTML,/相手の勝利/);h.read('onlineClient.dispose()');
+});

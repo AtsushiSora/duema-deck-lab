@@ -1,3 +1,4 @@
+import {gameOutcome,endWithoutWinner} from './game-outcome.js';
 import {card,effectiveCard,power,isEvolution,canUntap,skipsStartUntap,abilitiesIgnored,attackLocked,canCreatureAttack,exLifeShields,getLegalActions,manaSelectionStatus,playFaces,spellIgnored} from './engine.js';
 import {sourceCardCount} from './card-info.js?v=0.722.3';
 
@@ -30,7 +31,7 @@ export function creatureStatusModel(s,player,uid,{viewer=0,actions=null}={}){
  const rows=[['状態',x.tapped?'タップ中':'アンタップ']];
  if(creature){rows.push(['現在のパワー',number(power(x,x.uid===s.attack?.attacker,s))]);
   const legal=s.active===player&&s.phase==='attack'&&!s.decision?(actions||getLegalActions(s)).some(a=>a.kind==='attack'&&a.uid===uid):null;
-  rows.push(['攻撃',s.winner!==null?'対戦終了':reasons.length?reasons.join(' / '):legal===false?'選べる攻撃先がない':s.active!==player?'現在は'+side(s.active)+'のターン（持ち主の攻撃ステップで判定）':s.decision?'能力・支払いの選択を解決中':s.phase!=='attack'?side(player)+'の攻撃ステップで攻撃可能':'攻撃可能']);
+  rows.push(['攻撃',gameOutcome(s)?'対戦終了':reasons.length?reasons.join(' / '):legal===false?'選べる攻撃先がない':s.active!==player?'現在は'+side(s.active)+'のターン（持ち主の攻撃ステップで判定）':s.decision?'能力・支払いの選択を解決中':s.phase!=='attack'?side(player)+'の攻撃ステップで攻撃可能':'攻撃可能']);
   if(c.g38BattleBonus)effects.push({name:'バトル中のパワー +'+number(c.g38BattleBonus),until:'この能力が有効な間（通常のパワーには含まない）'});
   if(c.noCreatureAttack||c.noAttack&&c.g1226PlayerAttack)effects.push({name:'クリーチャーには攻撃できない',until:'この能力が有効な間'});
   if(c.noPlayerAttack)effects.push({name:'相手プレイヤーには攻撃できない',until:'この能力が有効な間'});
@@ -82,7 +83,7 @@ export function paymentReviewHTML(s){
 export function recordBattleAction(battle,action,options,execute){
  const s=battle.state,before=structuredClone(s),entry={turn:s.turn,number:s.actions,player:action.player,action:structuredClone(action),manualMana:!!options.manualMana,...(options.officialQrReading?{officialQrReading:structuredClone(options.officialQrReading)}:{})};
  battle.beforeLastAction=before;(battle.recentActions??=[]).push(entry);battle.recentActions=battle.recentActions.slice(-60);
- try{const result=execute(s,action,options);entry.after=s.actions;return result;}catch(e){entry.error=String(e.message||e);throw e;}
+ try{const result=execute(s,action,options);entry.after=s.actions;if(!gameOutcome(s)&&(s.actions>=2500||s.turn>=160))endWithoutWinner(s,'unresolved','処理上限のため中断・未決着','processing-limit');return result;}catch(e){entry.error=String(e.message||e);throw e;}
 }
 export function createBattleReport(battle,{appVersion,engineVersion,rules,aiVersion,note='',viewport=null,createdAt=new Date().toISOString()}={}){
  const decks=(battle.decks||[]).map(d=>({id:d.id,name:d.name,cards:structuredClone(d.cards)}));

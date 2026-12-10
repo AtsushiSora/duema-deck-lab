@@ -37,7 +37,7 @@ test('Galaxyshield adds one face-up tile and reveals only public shield cards',(
  give(s,0,'hand',[eva]);
  const evaUid=s.players[0].hand[0].uid;
  const hidden=s.players[1].shields[0],publicCard={...inst('dm01-097'),faceUp:true};
- hidden.shieldStack=[publicCard,{...inst('dm01-075'),cardId:'PRIVATE_SHIELD_STACK'}];
+ hidden.shieldStack=[publicCard,{...inst('dm01-075'),uid:'PRIVATE_SHIELD_STACK'}];
  act(s,'galaxyShield');
  const before=structuredClone(s);
  for(const mobile of [false,true]){

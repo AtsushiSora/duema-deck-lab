@@ -1,3 +1,4 @@
+import {gameOutcome} from './game-outcome.js';
 import {policyRemove,policyTake,policyLook} from './champion-zone-policy.js';
 // Curated utility cards. All continuations contain serializable physical IDs.
 export function createRecommendedRules(api){
@@ -41,10 +42,10 @@ export function createRecommendedRules(api){
    }
    case'g36Bounce':choice(s,t,'手札に戻すクリーチャーを選ぶ',[
     ...api.targetOptions(s,t.p,[...(t.enemyOnly?[]:creatures(s,t.p)),...creatures(s,1-t.p)]).map(o=>({...o,score:own.battle.some(x=>x.uid===o.value)?-10:o.score})),skip()]);break;
-   case'g36Pixie':ramp(s,t.p);if(s.winner===null)put(s,continuation(t,'g36Recover'));break;
+   case'g36Pixie':ramp(s,t.p);if(!gameOutcome(s))put(s,continuation(t,'g36Recover'));break;
    case'g36Recover':choice(s,t,'マナから無色カードを1枚戻してもよい',[
     ...own.mana.filter(x=>!x.faceDown&&faces(card(x)).every(c=>colors(c).length===0)).map(x=>opt(card(x).name,x.uid,10+cost(card(x)),x.cardId)),skip()]);break;
-   case'g36Purify':ramp(s,t.p);if(s.winner===null)put(s,continuation(t,'g36Grave',{selected:[]}));break;
+   case'g36Purify':ramp(s,t.p);if(!gameOutcome(s))put(s,continuation(t,'g36Grave',{selected:[]}));break;
    case'g36Grave':{
     const xs=opp.grave.filter(x=>!t.selected.includes(x.uid));if(!xs.length){shuffleSelected(s,t);break;}
     choice(s,t,'相手の墓地から山札に戻すカードを選ぶ（'+t.selected.length+'枚選択）',[

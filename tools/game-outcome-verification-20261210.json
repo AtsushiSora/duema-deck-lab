@@ -1,0 +1,274 @@
+{
+  "kind": "winnerless-outcomes-verification",
+  "checkedAt": "2026-12-10T08:35:04.626094+00:00",
+  "baseline": "12740bf3dcd51bd699317d9e6beb78125ace9006",
+  "status": "verified-local-not-published",
+  "appVersion": "0.722.42",
+  "engineVersion": "0.605.42",
+  "supportedNames": 11814,
+  "namesAdded": 0,
+  "remainingTo11849": 35,
+  "userAuthorization": "引き分けの仕様案に対する「実装して」。友だち対戦の合意、両者敗北、未決着、履歴・集計と大会再戦を実装。",
+  "contract": {
+    "winner": "Existing 0/1/null values remain unchanged. Optional outcome kind is draw / mutual-loss / unresolved; legacy rematch phase stays valid.",
+    "draw": "Either participant offers; only the other participant can accept or decline. Proposer may withdraw. Revision, request ID and proposal ID protect retries and races. Normal moves remain legal while proposal is pending.",
+    "mutualLoss": "A simultaneous library-loss event evaluates both participants before assigning a winner; prevention and optional replacements resolve first. Both players record a loss, separately tagged as mutual-loss.",
+    "unresolved": "Processing limit ends without a winner or draw. Temporary network failure never decides a game.",
+    "statistics": "Draws and unresolved games are excluded from the win-rate denominator. Mutual loss counts as loss for each participant.",
+    "tournament": "Winnerless result records a replay, preserves entrants and does not advance. Three unsuccessful automated attempts pause the tournament; no random winner."
+  },
+  "primarySources": [
+    {
+      "url": "https://dm.takaratomy.co.jp/rule/qa/41266/",
+      "finding": "Simultaneous seals can empty both libraries; both players lose. Common outcome foundation only, no new Dokindam Apocalypse registration."
+    },
+    {
+      "url": "https://dm.takaratomy.co.jp/rule/qa/42372/",
+      "finding": "Chushi top-two mana movements are simultaneous. Actual registered card tested through both library losses."
+    }
+  ],
+  "validation": [
+    {
+      "label": "final-core",
+      "command": [
+        "node",
+        "--test",
+        "tests/game-outcomes.test.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 1.219,
+      "passedCases": 25,
+      "log": "tmp/duema-target-10000/dec10/outcomes/final-core.log",
+      "logSha256": "6ec06fff9300119872c92595eb9b762dc887710f66db44bc0a3e95e431632944"
+    },
+    {
+      "label": "regression-short-domfixed",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(?:terminal\\ |legacy\\ ongoing,\\ win,\\ room\\ draw\\ and\\ forced\\ rematch\\ retain\\ their\\ meanings|simultaneous\\ empty\\ libraries\\ have\\ two\\ losers\\ regardless\\ of\\ active\\ seat\\ |QA42372\\ Chushi\\ really\\ moves\\ both\\ libraries\\ before\\ simultaneous\\ defeat|only\\ player\\ |one\\ and\\ both\\ loss\\ prevention\\ effects\\ are\\ respected\\ before\\ declaring\\ mutual\\ loss|Maximum\\ loss\\ replacements\\ survive\\ mid\\-choice\\ save\\ |declining\\ both\\ optional\\ replacements\\ gives\\ mutual\\ loss\\ only\\ after\\ both\\ choices|aggregate\\ counts\\ draws,\\ both\\ losses\\ and\\ unresolved\\ separately\\ with\\ draw\\ excluded\\ from\\ win\\ rate|manual\\ result\\ receipts\\ record\\ reasons\\ once,\\ include\\ both\\ loss\\ as\\ loss\\ and\\ preserve\\ legacy\\ data|committed\\ spectator/manual\\ safety\\ limits\\ are\\ unresolved\\ rather\\ than\\ draws|online\\ draw\\ requires\\ the\\ other\\ account\\ approval,\\ publishes\\ no\\ private\\ data,\\ persists\\ and\\ is\\ idempotent|draw\\ decline,\\ cancellation,\\ stale\\ proposals,\\ stale\\ revisions\\ and\\ outsiders\\ cannot\\ end\\ a\\ game|draw\\ proposal\\ controls\\ work\\ for\\ either\\ seat\\ and\\ remain\\ disabled\\ when\\ disconnected|online\\ simultaneous\\ losses\\ and\\ processing\\-limit\\ termination\\ reach\\ both\\ seats\\ identically|ordinary\\ moves\\ continue\\ while\\ a\\ draw\\ proposal\\ is\\ pending,\\ and\\ expiry\\ remains\\ read\\ only|winnerless\\ tournament\\ results\\ keep\\ entrants,\\ record\\ replay\\ and\\ never\\ fabricate\\ advancement|only\\ a\\ human\\ victory\\ records\\ a\\ persistent\\ mark,\\ repeated\\ renders\\ and\\ later\\ losses\\ cannot\\ remove\\ it|copies,\\ renames,\\ random\\ IDs,\\ reordered\\ rows\\ and\\ alternate\\ print\\ IDs\\ share\\ the\\ actual\\ forty\\-card\\ mark|all\\ environment,\\ official\\ starter\\ and\\ character\\ lists\\ can\\ have\\ independent\\ marks\\ without\\ mutating\\ decks|existing\\ protagonist\\ and\\ rival\\ wins\\ retain\\ their\\ badge\\ and\\ now\\ show\\ the\\ saved\\ win/loss\\ counts|app\\ completion\\ hook\\ saves\\ ordinary\\ manual\\ wins\\ once\\ using\\ the\\ started\\ opponent\\ snapshot|opponent\\ pickers\\ show\\ the\\ mark\\ for\\ copies\\ and\\ starter\\ lists\\ while\\ own\\-deck\\ views\\ remain\\ clear|challenge\\ completion\\ preserves\\ legacy\\ progress,\\ records\\ its\\ deck\\ and\\ remains\\ isolated\\ from\\ automatic\\ history|manual\\ records\\ count\\ both\\ outcomes\\ once,\\ survive\\ reloads\\ and\\ track\\ each\\ exact\\ deck\\ composition|character\\ totals\\ retain\\ earlier\\ wins\\ while\\ new\\ deck\\ breakdowns\\ and\\ ordinary\\ matches\\ stay\\ separate|character\\ screen\\ switches\\ generations,\\ shows\\ previews\\ and\\ starts\\ a\\ new\\ normal\\ challenge\\ with\\ separate\\ records|locked\\ bosses\\ cannot\\ start\\ from\\ direct\\ handlers\\ or\\ copied\\ opponents\\ and\\ are\\ absent\\ from\\ tournament\\ candidates|last\\ normal\\ victory\\ unlocks\\ bosses\\ once,\\ preserves\\ old\\ wins\\ and\\ lets\\ a\\ boss\\ start\\ after\\ saved\\ state\\ reload|both\\ public\\ mana\\ strips\\ show\\ every\\ card\\ and\\ its\\ tap\\ state\\ without\\ changing\\ the\\ game|phone\\ restores\\ the\\ classic\\ mana\\ counters,\\ placement\\ highlight\\ and\\ AI\\ anchors\\ without\\ changing\\ the\\ game|the\\ board\\ conceals\\ opposing\\ face\\-down\\ mana\\ identities\\ while\\ its\\ owner\\ can\\ inspect\\ them|Galaxyshield\\ adds\\ one\\ face\\-up\\ tile\\ and\\ reveals\\ only\\ public\\ shield\\ cards|manual\\ screen\\ renders\\ the\\ three\\ phase\\ steps,\\ current\\ guidance,\\ readable\\ cards\\ and\\ only\\ valid\\ engine\\ action\\ buttons|selecting\\ an\\ attacker\\ highlights\\ legal\\ creature\\ and\\ shield\\ targets\\ without\\ executing\\ the\\ attack\\ or\\ reading\\ shield\\ contents|quadruple\\ and\\ infinity\\ breakers\\ expose\\ a\\ player\\ attack\\ and\\ preserve\\ their\\ subsequent\\ shield\\-selection\\ decisions|single\\ effect\\ targets,\\ blockers\\ and\\ evolution\\ bases\\ can\\ be\\ selected\\ from\\ the\\ board,\\ while\\ ambiguous\\ multi\\-target\\ choices\\ cannot|Mugen\\ Crime\\ and\\ mana\\-return\\ selections\\ show\\ the\\ selected\\ count\\ and\\ retain\\ unambiguous\\ board\\ selection|many\\ choices\\ can\\ be\\ filtered\\ without\\ changing\\ action\\ ids,\\ losing\\ decline\\ choices\\ or\\ mutating\\ the\\ engine|the\\ screen\\ never\\ exposes\\ opponent\\ private\\ hand\\ or\\ shield\\ card\\ ids,\\ including\\ while\\ AI\\ is\\ declaring\\ a\\ hand\\ ability|end\\-turn\\ review\\ appears\\ only\\ for\\ an\\ available\\ attack\\ and\\ cannot\\ replace\\ or\\ bypass\\ engine\\ permission|normal\\ and\\ twinpact\\ hand\\ actions\\ expose\\ legal\\ faces,\\ disabled\\ reasons\\ and\\ an\\ ability\\-details\\ button|mana\\ summons\\ remain\\ accessible\\ and\\ the\\ desktop\\ hand\\ stays\\ visible\\ during\\ attacks\\ even\\ after\\ panel\\ minimization|desktop\\ hand\\ stays\\ visible\\ with\\ every\\ card\\ during\\ mana\\ payment\\ without\\ changing\\ the\\ pending\\ decision|card\\ names\\ and\\ log\\ content\\ are\\ escaped,\\ while\\ current\\ public\\ power\\ and\\ game\\ restrictions\\ remain\\ readable|manual\\ UI\\ complete\\ game:\\ seed\\ |NewWorld\\ fields\\ show\\ stored\\ cards\\ and\\ use\\ state\\ and\\ Mugen\\ choices\\ show\\ progress\\ and\\ board\\ targets|Redzone\\ hand\\ and\\ zone\\ controls\\ expose\\ Pandora\\ and\\ extra\\ summons\\ with\\ sealed\\ hosts\\ inert|Murder\\ hand\\ view\\ and\\ sealing\\ targets\\ are\\ usable\\ from\\ the\\ same\\ manual\\ board|board\\ badges\\ count\\ nested\\ evolution\\ sources\\ on\\ both\\ sides\\ and\\ refresh\\ after\\ source\\ removal|both\\ seats\\ see\\ their\\ own\\ field\\ below\\ the\\ opponent\\ and\\ every\\ hand\\ card\\ in\\ a\\ single\\ shelf|selected\\ card\\ actions\\ retain\\ server\\ ids,\\ never\\ fall\\ back\\ to\\ unrelated\\ moves\\ and\\ always\\ allow\\ a\\ return\\ to\\ all\\ choices|inspection\\ remains\\ available\\ while\\ disconnected\\ but\\ submitting\\ a\\ move\\ is\\ disabled,\\ and\\ private\\ faces\\ stay\\ hidden|required\\ choices,\\ number\\ declarations,\\ result\\ and\\ malicious\\ labels\\ remain\\ usable\\ and\\ escaped\\ in\\ the\\ overlay|online\\ board\\ shows\\ stacked\\ shield\\ card\\ counts\\ with\\ no\\ hidden\\ card\\ identities|online\\ fields\\ show\\ NewWorld\\ bases\\ and\\ its\\ one\\-use\\ state\\ instead\\ of\\ creature\\ power|an\\ attached\\ aura\\ identifies\\ its\\ visible\\ host\\ on\\ the\\ online\\ field|online\\ badges\\ and\\ the\\ selected\\-card\\ drawer\\ count\\ all\\ nested\\ sources,\\ while\\ hidden\\ cards\\ expose\\ none|an\\ equipped\\ weapon\\ identifies\\ its\\ host\\ and\\ a\\ released\\ Dragheart\\ requests\\ the\\ reverse\\ art|lobby\\ chooses\\ one\\ shared\\ deck\\ before\\ create\\ or\\ join\\ and\\ removes\\ the\\ AI\\ shortcut|an\\ invitation\\ preserves\\ the\\ escaped\\ code\\ and\\ places\\ joining\\ before\\ room\\ creation|lobby\\ blocks\\ creation\\ and\\ joining\\ when\\ no\\ playable\\ deck\\ exists\\ or\\ a\\ request\\ is\\ pending|a\\ selected\\ playable\\ |grave\\ alternate\\ summons\\ show\\ their\\ methods\\ and\\ never\\ create\\ a\\ move\\ absent\\ from\\ the\\ server|ordinary\\ online\\ moves\\ carry\\ their\\ room\\ revision\\ and\\ retain\\ multi\\-card\\ effect\\ targets\\ when\\ a\\ creature\\ is\\ selected|online\\ attack\\ context\\ names\\ and\\ highlights\\ the\\ attacker\\ and\\ creature\\ target\\ at\\ seat\\ |online\\ shield\\ targets\\ and\\ direct\\ attacks\\ are\\ distinguished\\ without\\ revealing\\ hidden\\ identities|numeric\\ entry\\ is\\ separate\\ from\\ legal\\ candidates,\\ shows\\ its\\ server\\ minimum\\ and\\ escapes\\ drafts|a\\ selected\\ field\\ |a\\ permanent\\ connection\\ error\\ explains\\ that\\ automatic\\ retries\\ are\\ paused\\ while\\ manual\\ reconnect\\ stays\\ available|online\\ dialog\\ renderer\\ rejects\\ invalid\\ scopes,\\ protects\\ hidden\\ faces\\ and\\ labels\\ stale\\ data|online\\ action\\ context\\ |online\\ action\\ context\\ is\\ escaped\\ without\\ exposing\\ an\\ account\\ identifier\\ in\\ the\\ markup|mana\\ list\\ illustrations\\ preserve\\ actions\\ and\\ tapped\\ state\\ while\\ hidden\\ mana\\ never\\ requests\\ a\\ face\\ |online\\ board\\ mana\\ previews\\ use\\ the\\ same\\ public\\ faces\\ for\\ both\\ players\\ and\\ retain\\ the\\ existing\\ zone\\ button|mana\\ payment\\ illustrations\\ use\\ visible\\ cards\\ and\\ preserve\\ selection\\ IDs,\\ confirmation\\ and\\ hidden\\ originals\\ |empty\\ mana\\ and\\ missing\\ image\\ callbacks\\ remain\\ readable|publicly\\ revealed\\ cards\\ stay\\ inspectable\\ by\\ both\\ accounts\\ while\\ private\\ inspection\\ remains\\ actor\\-only\\ |physical\\ artwork\\ is\\ passed\\ for\\ visible\\ online\\ hand,\\ mana,\\ grave\\ and\\ field\\ cards\\ but\\ never\\ hidden\\ mana|result\\ cues\\ synchronize\\ for\\ both\\ accounts,\\ review\\ without\\ HTTP\\ or\\ moves,\\ survive\\ refresh\\ and\\ clear\\ on\\ account\\ changes|two\\ independent\\ clients\\ create,\\ join,\\ synchronize\\ legal\\ moves\\ and\\ show\\ the\\ same\\ resignation\\ result\\ through\\ the\\ HTTP\\ boundary|rejoining\\ on\\ a\\ fresh\\ device\\ resumes\\ the\\ account\\ room\\ and\\ copying\\ an\\ invite\\ contains\\ no\\ token\\ or\\ deck\\ data|background\\ refreshes\\ with\\ the\\ same\\ room\\ do\\ not\\ replace\\ the\\ UI\\ or\\ interrupt\\ a\\ card\\ selection|an\\ account\\ switch\\ clears\\ a\\ prior\\ room\\ immediately\\ and\\ a\\ late\\ response\\ cannot\\ put\\ it\\ back|a\\ timeout\\ or\\ rejected\\ move\\ disables\\ operations\\ until\\ a\\ successful\\ refresh\\ reconciles\\ the\\ server\\ state|polling\\ pauses\\ outside\\ the\\ online\\ screen\\ and\\ identity\\ removal\\ cancels\\ the\\ next\\ scheduled\\ read|online\\ UI\\ exposes\\ Google\\ login\\ and\\ both\\ room\\ entry\\ paths,\\ filters\\ unsupported\\ decks\\ and\\ escapes\\ names|online\\ game\\ UI\\ has\\ horizontal\\ hand,\\ private\\ opponent\\ counts,\\ paginated\\ actions,\\ action\\ drawer\\ and\\ no\\ enabled\\ moves\\ on\\ the\\ wrong\\ turn|a\\ foreground\\ move\\ preempts\\ a\\ background\\ poll\\ instead\\ of\\ silently\\ dropping\\ the\\ user\\ action|a\\ stale\\ or\\ missing\\ server\\ rule\\ hash\\ stops\\ mutations\\ until\\ a\\ matching\\ server\\ has\\ been\\ confirmed|switching\\ accounts\\ during\\ the\\ initial\\ version\\ check\\ cannot\\ submit\\ the\\ earlier\\ account\\ operation|clearing\\ a\\ completed\\ room\\ invalidates\\ a\\ late\\ poll\\ instead\\ of\\ reopening\\ the\\ result\\ screen|clearing\\ a\\ room\\ during\\ a\\ foreground\\ refresh\\ does\\ not\\ leave\\ the\\ client\\ permanently\\ busy|after\\ clearing,\\ a\\ fresh\\ connection\\ can\\ create\\ another\\ room\\ and\\ late\\ work\\ cannot\\ overwrite\\ it|a\\ late\\ cleared\\ request\\ cannot\\ mark\\ a\\ new\\ connection\\ as\\ already\\ verified|permanent\\ |transient\\ |an\\ uncertain\\ committed\\ move\\ is\\ never\\ retried\\ automatically;\\ only\\ a\\ GET\\ reconciles\\ it|identity\\ changes\\ clear\\ paused\\ retries\\ and\\ ignore\\ a\\ late\\ permanent\\ error\\ from\\ the\\ old\\ account|token\\ provider\\ |postfix\\ race\\ review:\\ |postfix\\ race\\ review:\\ lost\\ |postfix\\ race\\ review:\\ a\\ committed\\ operation\\ response\\ arriving\\ after\\ account\\ switch\\ cannot\\ reopen\\ the\\ previous\\ room|postfix\\ race\\ review:\\ leaving\\ the\\ screen\\ while\\ a\\ read\\ fails\\ does\\ not\\ schedule\\ background\\ retries|AI\\ announces\\ first,\\ waits\\ two\\ seconds\\ and\\ executes\\ exactly\\ one\\ validated\\ move;\\ effects\\ wait\\ before\\ the\\ next\\ action|pause\\ cancels\\ queued\\ timers,\\ next\\ advances\\ one\\ presentation\\ stage\\ and\\ stays\\ paused;\\ stale\\ callbacks\\ cannot\\ execute\\ twice|speed\\ changes\\ affect\\ only\\ timing,\\ background/dialog\\ suspension\\ never\\ moves\\ and\\ resume\\ schedules\\ one\\ timer|changed\\ states\\ invalidate\\ announced\\ actions\\ instead\\ of\\ playing\\ a\\ stale\\ id,\\ and\\ disposal\\ permanently\\ stops\\ callbacks|snapshots\\ and\\ announcements\\ contain\\ no\\ opponent\\ private\\ identities,\\ and\\ result\\ cues\\ redact\\ hidden\\ card\\ names\\ and\\ artwork|public\\ attacks\\ identify\\ both\\ endpoints;\\ resolving\\ a\\ summon\\ and\\ draw\\ is\\ explained\\ in\\ log\\ order\\ without\\ another\\ move|paused\\ playback\\ has\\ reachable\\ controls,\\ exposes\\ the\\ full\\ explanation\\ action\\ and\\ escapes\\ text|initial\\ human\\ turns\\ retain\\ the\\ log\\ toolbar\\ without\\ a\\ cue\\ or\\ a\\ pending\\ AI\\ action|a\\ human\\ block\\ decision\\ stops\\ AI\\ execution\\ until\\ the\\ human\\ responds|draw\\ narration\\ never\\ reveals\\ an\\ identity\\ even\\ when\\ an\\ identical\\ card\\ is\\ already\\ public|version\\ ordering\\ handles\\ patch\\ and\\ minor\\ changes,\\ ignores\\ rollback\\ and\\ rejects\\ malformed\\ versions|update\\ checks\\ are\\ no\\-store,\\ deduplicated\\ and\\ throttled\\ until\\ the\\ interval\\ or\\ explicit\\ request|network\\ failures,\\ HTTP\\ errors\\ and\\ invalid\\ manifests\\ remain\\ distinguishable\\ from\\ current\\-version\\ success|the\\ update\\ notice\\ escapes\\ supplied\\ versions\\ and\\ never\\ forces\\ navigation|the\\ per\\-tab\\ update\\ backup\\ preserves\\ pending\\ payment,\\ draft\\ edits\\ and\\ infinity\\ without\\ changing\\ the\\ original|unavailable\\ storage\\ and\\ a\\ failed\\ write\\ abort\\ preparation\\ rather\\ than\\ pretending\\ the\\ update\\ is\\ saved|incompatible\\ or\\ malformed\\ restore\\ data\\ is\\ rejected\\ while\\ the\\ backup\\ remains\\ recoverable|card\\ status\\ combines\\ real\\ tap\\ state,\\ attack\\ restrictions\\ and\\ correct\\ G\\ Strike\\ expiry,\\ and\\ refreshes\\ at\\ turn\\ end|ready\\ and\\ tapped\\ creatures\\ explain\\ the\\ actual\\ phase,\\ player\\ and\\ legal\\ attack\\ availability|nested\\ evolution\\ sources\\ and\\ EX\\ Life\\ shields\\ are\\ public\\ and\\ counted\\ from\\ current\\ physical\\ cards|sealed\\ and\\ facedown\\ cards\\ and\\ facedown\\ sources\\ do\\ not\\ expose\\ names\\ or\\ artwork|temporary\\ power,\\ untap\\ locks\\ and\\ skipped\\ untap\\ show\\ their\\ own\\ durations\\ without\\ changing\\ state|attack\\ status\\ ignores\\ stale\\ incarnations\\ and\\ restrictions\\ ignored\\ by\\ the\\ active\\ board|payment\\ review\\ uses\\ the\\ actual\\ spell\\ face\\ and\\ shows\\ only\\ explicitly\\ selected\\ mana|payment\\ review\\ retains\\ the\\ chosen\\ physical\\ NEO\\ base\\ and\\ names\\ no\\-base\\ summons\\ correctly|multi\\-base\\ grave\\ evolution\\ review\\ keeps\\ every\\ selected\\ base\\ through\\ the\\ deferred\\ payment|recording\\ human\\ and\\ CPU\\ actions\\ is\\ transparent\\ and\\ a\\ saved\\ report\\ reproduces\\ the\\ last\\ move|failed\\ moves\\ are\\ recorded\\ without\\ losing\\ the\\ pre\\-action\\ snapshot\\ and\\ recent\\ action\\ history\\ is\\ bounded|diagnostic\\ and\\ resume\\ encoding\\ preserves\\ infinity\\ and\\ plain\\ Unicode\\ content|all\\ four\\ sizes\\ produce\\ a\\ deterministic\\ bracket\\ with\\ one\\ human\\ and\\ exactly\\ n\\-1\\ matches|advancement\\ requires\\ every\\ match,\\ preserves\\ the\\ prior\\ round,\\ ignores\\ duplicate\\ reports\\ and\\ rejects\\ unrelated\\ winners|human\\ elimination\\ leaves\\ a\\ valid\\ CPU\\ final\\ and\\ surviving\\ human\\ progresses\\ until\\ champion|stored\\ brackets\\ reject\\ missing\\ entrants,\\ forged\\ advancement,\\ incomplete\\ earlier\\ rounds\\ and\\ false\\ champions|unplayed\\ later\\ rounds\\ show\\ neutral\\ placeholders\\ and\\ HTML\\ escapes\\ deck\\ names\\ and\\ reasons|CPU\\ draws\\ replay\\ with\\ swapped\\ first\\ player;\\ three\\ unresolved\\ games\\ remain\\ pending\\ a\\ replay|a\\ forced\\ rematch\\ starts\\ with\\ the\\ same\\ tournament\\ seat\\ and\\ leaves\\ records\\ unchanged|CPU\\ forced\\ rematches\\ keep\\ the\\ first\\ player\\ and\\ cannot\\ award\\ an\\ unresolved\\ bracket\\ win|app\\ creates\\ only\\ valid\\ unique\\ opponents\\ and\\ reports\\ insufficient\\ random\\ candidates\\ without\\ replacing\\ an\\ existing\\ cup|app\\ result\\ random\\ button\\ retains\\ the\\ started\\ own\\ deck\\ and\\ practice,\\ changes\\ opponent\\ and\\ leaves\\ saved\\ decks\\ intact|CPU\\ completion\\ starts\\ the\\ human\\ match\\ only\\ in\\ the\\ tournament\\ view\\ and\\ preserves\\ selected\\ first\\-player\\ preference|stopping\\ CPU\\ calculation\\ preserves\\ completed\\ results;\\ late\\ messages\\ cannot\\ mutate\\ the\\ bracket|human\\ results\\ advance\\ once,\\ count\\ normal\\ records\\ once,\\ clear\\ checkpoints\\ and\\ prevent\\ replay\\ or\\ deck\\ replacement\\ in\\ the\\ cup|checkpoint\\ survives\\ serialization\\ including\\ infinity\\ and\\ resumes\\ exact\\ actions\\ with\\ no\\ new\\ game\\ or\\ record|completed\\ CPU\\ work\\ never\\ pulls\\ a\\ user\\ back\\ from\\ another\\ screen\\ and\\ a\\ retry\\ does\\ not\\ replay\\ settled\\ matches|CPU\\ load\\ errors\\ leave\\ the\\ round\\ resumable\\ and\\ human\\ checkpoints\\ reject\\ a\\ different\\ opponent\\ snapshot|finished\\ match\\ screens\\ expose\\ random\\ continuation\\ for\\ either\\ result\\ and\\ fixed\\-deck\\ cup\\ results\\ return\\ to\\ the\\ bracket|explicit\\ deck\\ slots\\ remain\\ fixed\\ and\\ only\\ unspecified\\ slots\\ are\\ sampled\\ without\\ duplicates|fully\\ selected\\ entrants\\ need\\ no\\ random\\ pool;\\ duplicates,\\ missing\\ choices\\ and\\ exhausted\\ pools\\ are\\ rejected|all\\-CPU\\ brackets\\ with\\ 4\\ through\\ 32\\ entrants\\ validate,\\ finish\\ and\\ survive\\ serialization\\ with\\ no\\ human\\ player|existing\\ v0\\.183\\ human\\ tournaments\\ without\\ mode\\ stay\\ valid;\\ forged\\ CPU\\ mode\\ with\\ a\\ human\\ is\\ rejected|slot\\ picker\\ prevents\\ repeated\\ decks,\\ preserves\\ specified\\ decks\\ across\\ mode\\ and\\ size\\ changes\\ and\\ supports\\ per\\-slot\\ random|randomizing\\ CPU\\ slots\\ preserves\\ a\\ chosen\\ human\\ deck;\\ all\\-CPU\\ randomization\\ clears\\ every\\ slot|all\\-CPU\\ creation\\ works\\ with\\ no\\ personal\\ decks\\ and\\ completes\\ every\\ round\\ automatically\\ without\\ manual\\ records|stopping\\ or\\ leaving\\ an\\ all\\-CPU\\ tournament\\ pauses\\ automatic\\ round\\ chaining\\ and\\ a\\ subsequent\\ start\\ resumes\\ settled\\ results|delete\\ remains\\ available\\ for\\ unfinished,\\ finished\\ and\\ actively\\ running\\ tournaments|opening\\ and\\ cancelling\\ tournament\\ deletion\\ changes\\ no\\ saved\\ data\\ and\\ does\\ not\\ interrupt\\ CPU\\ work|confirmed\\ deletion\\ stops\\ CPU\\ work,\\ persists\\ an\\ empty\\ tournament\\ and\\ ignores\\ every\\ late\\ worker\\ message|deleting\\ a\\ checkpointed\\ human\\ tournament\\ clears\\ only\\ its\\ in\\-memory\\ match\\ and\\ checkpoint\\ without\\ recording\\ a\\ loss|a\\ finished\\ tournament\\ can\\ be\\ deleted\\ without\\ discarding\\ an\\ unrelated\\ manual\\ match|an\\ old\\ deletion\\ confirmation\\ cannot\\ remove\\ a\\ replacement\\ tournament\\ and\\ repeated\\ confirmation\\ is\\ harmless|failed\\ persistence\\ leaves\\ the\\ tournament\\ and\\ running\\ worker\\ intact\\ and\\ confirmation\\ can\\ be\\ retried|tournament\\ setup\\ directly\\ selects\\ a\\ saved\\ custom\\ deck\\ and\\ fixes\\ that\\ forty\\ as\\ the\\ human\\ entrant|own\\ picker\\ opens\\ in\\ the\\ custom\\-only\\ scope,\\ excluding\\ saved\\ opponents,\\ while\\ CPU\\ slots\\ can\\ use\\ custom\\ scope\\ too|custom\\ selection\\ can\\ return\\ to\\ random,\\ survives\\ CPU\\ mode,\\ and\\ unavailable\\ custom\\ decks\\ show\\ a\\ disabled\\ reason|empty\\ custom\\ collection\\ explains\\ how\\ to\\ save\\ a\\ deck\\ and\\ still\\ allows\\ built\\-in\\ or\\ random\\ entrants|fallback\\ uses\\ every\\ remaining\\ preferred\\ deck\\ first,\\ preserves\\ explicit\\ slots\\ and\\ samples\\ only\\ the\\ shortage\\ deterministically|insufficient\\ |empty\\ or\\ unusable\\ custom\\ decks\\ still\\ permit\\ random\\ supplementation,\\ but\\ an\\ insufficient\\ total\\ pool\\ preserves\\ the\\ existing\\ bracket|tournament\\ observation\\ buttons\\ cover\\ pending\\ CPU\\ matches,\\ completed\\ rematches,\\ resumes\\ and\\ busy\\ state|tournament\\ observation\\ uses\\ bracket\\ decks,\\ seed\\ and\\ first\\ player;\\ results\\ advance\\ the\\ correct\\ CPU\\ once\\ with\\ no\\ personal\\ records|tournament\\ observation\\ checkpoints\\ resume\\ exact\\ CPU\\ actions\\ without\\ replacing\\ a\\ human\\ checkpoint,\\ and\\ automatic\\ progress\\ resumes\\ observation|tournament\\ observation\\ completes\\ every\\ round\\ and\\ the\\ final\\ without\\ automatic\\ workers\\ or\\ personal\\ wins|tournament\\ observation\\ rematches\\ are\\ read\\ only\\ to\\ the\\ bracket\\ and\\ never\\ erase\\ another\\ unfinished\\ checkpoint|tournament\\ observation\\ rejects\\ stale\\ cups,\\ human\\ matches,\\ missing\\ matches\\ and\\ worker\\ races;\\ deletion\\ clears\\ its\\ checkpoint|tournament\\ observation\\ restores\\ safely\\ after\\ stale\\ engine\\ versions\\ or\\ mismatched\\ deck\\ snapshots|tournament\\ match\\ titles\\ identify\\ round\\ and\\ match\\ number\\ and\\ choose\\ only\\ unresolved\\ CPU\\ matches|next\\-match\\ observation\\ moves\\ directly\\ through\\ the\\ bracket\\ and\\ keeps\\ the\\ chosen\\ playback\\ speed|automatic\\ observation\\ waits\\ three\\ seconds\\ once,\\ then\\ advances\\ exactly\\ one\\ match\\ with\\ no\\ extra\\ bracket\\ result|continuous\\ observation\\ cancels\\ stale\\ timers\\ for\\ pause,\\ dialogs,\\ background,\\ navigation,\\ disabled\\ settings\\ and\\ replaced\\ games|continuous\\ observation\\ stops\\ at\\ a\\ human\\ match,\\ a\\ final\\ and\\ completed\\-match\\ exhibitions|tournament\\ result\\ controls\\ expose\\ next\\-match\\ action,\\ continuous\\-stop\\ control\\ and\\ round\\ title\\ on\\ phone\\ and\\ desktop)$",
+        "tests/game-outcomes.test.mjs",
+        "tests/opponent-progress.test.mjs",
+        "tests/manual-ui.test.mjs",
+        "tests/online-ui.test.mjs",
+        "tests/online-client.test.mjs",
+        "tests/ai-playback.test.mjs",
+        "tests/app-updates.test.mjs",
+        "tests/battle-insights.test.mjs",
+        "tests/local-tournament.test.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 3.512,
+      "passedCases": 167,
+      "log": "tmp/duema-target-10000/dec10/outcomes/regression-short-domfixed.log",
+      "logSha256": "00be9efb5eb634cd629543f199060f89ba88d626e998cd97a072ed1ba89b4cf3"
+    },
+    {
+      "label": "focused-integration",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^draw (HTTP|app)",
+        "tests/online-client.test.mjs",
+        "tests/online-app.test.mjs",
+        "tests/local-tournament.test.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 0.97,
+      "passedCases": 5,
+      "log": "tmp/duema-target-10000/dec10/outcomes/focused-integration.log",
+      "logSha256": "56e0c148659820c283feb79a553ed46e3523e1627c887d9807e4375e6621669b"
+    },
+    {
+      "label": "engine-server",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(room storage|creating, joining|self-play|a waiting invitation|two accounts racing|the server validates|a repeated move request|concurrent actions|resignation works|HTTP middleware|Firestore transport|online forced rematch|HTTP server rejects|concurrent room creation|Firestore session|opening setup|charge happens|last shield break|empty library|Chushi places|Maximum optional loss|Mandatory Noir|Gabriela rejects|Encrypted mandatory Noir)",
+        "tests/online-server.test.mjs",
+        "tests/engine.test.mjs",
+        "tests/standard1532-effects.test.mjs",
+        "tests/standard2392-effects.test.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 2.004,
+      "passedCases": 38,
+      "log": "tmp/duema-target-10000/dec10/outcomes/engine-server.log",
+      "logSha256": "bed28b981819b7984b1f98d9465f876fd491fd2c37b7a9b61631b6b800cc8ee4"
+    },
+    {
+      "label": "seals-integration",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(Yaya current own creatures seal|Literal48928|draw app strongest|draw app automated|draw app tournament)",
+        "tests/standard2351-effects.test.mjs",
+        "tests/local-tournament.test.mjs",
+        "tests/barom-spawn-seals.test.mjs",
+        "tests/psychic-gear2545-seals.test.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 2.418,
+      "passedCases": 15,
+      "log": "tmp/duema-target-10000/dec10/outcomes/seals-integration.log",
+      "logSha256": "cb94a78bbec5ffe887c01e6ef0cadcf18dc979d62b75a177e0dc0d73660feca6"
+    },
+    {
+      "label": "check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "exitCode": 0,
+      "seconds": 23.225,
+      "passedCases": 0,
+      "log": "tmp/duema-target-10000/dec10/outcomes/check.log",
+      "logSha256": "b8c9a0119c897eaf65ee7fbd84a1952c878b4f9152376d6d25845e37ee064d6e"
+    },
+    {
+      "label": "audit",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "exitCode": 0,
+      "seconds": 1.046,
+      "passedCases": 0,
+      "log": "tmp/duema-target-10000/dec10/outcomes/audit.log",
+      "logSha256": "e9dc4deb5ab9b7ae5194629e23d5d014fd706c0572cec4fed968ac20bd71de97"
+    },
+    {
+      "label": "check-final",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "exitCode": 0,
+      "seconds": 23.027,
+      "log": "tmp/duema-target-10000/dec10/outcomes/check-final.log",
+      "logSha256": "b8c9a0119c897eaf65ee7fbd84a1952c878b4f9152376d6d25845e37ee064d6e",
+      "scope": "Final application source, after narrowing concurrent loss completion to deck-loss events."
+    }
+  ],
+  "distinctPassedCaseNames": 235,
+  "invariants": {
+    "dist/cards.json": {
+      "unchanged": true,
+      "sha256": "a7d232c11206ca7fc8ba1c36d8a1a70bcc35edbf80182e614352179778e5a944"
+    },
+    "dist/details.json": {
+      "unchanged": true,
+      "sha256": "5f81eb6eb01b5b424aac618f52db642062a50baa6ed25bc0f3ee3a975618f7a9"
+    },
+    "dist/catalogue.json": {
+      "unchanged": true,
+      "sha256": "20e651aa79c1bb328548abb0174bc0d0b147aaa41217e91c2a872390d6155069"
+    },
+    "protocolVersion": 1,
+    "tournamentFormatVersion": 1,
+    "savedDecksAndHistoryNotRewritten": true,
+    "oldWinnersReadable": true,
+    "oldEngineVersionGuardRetained": true,
+    "cardsJsonNameKeyUnique": 11814
+  },
+  "correctedDuringValidation": [
+    "Cache-reference updates initially produced duplicate Node engine instances. Restored existing bare shared-engine imports and updated only existing versioned references plus the browser import map.",
+    "Legacy VM fixtures lacked playmat exports/documentElement; added required test environment fields. A privacy fixture used an unknown physical card ID; retained a real card ID and placed the hidden sentinel on its UID instead."
+  ],
+  "interrupted": [
+    {
+      "command": [
+        "node",
+        "--test",
+        "tests/game-outcomes.test.mjs",
+        "tests/opponent-progress.test.mjs",
+        "tests/manual-ui.test.mjs",
+        "tests/online-ui.test.mjs",
+        "tests/online-client.test.mjs",
+        "tests/ai-playback.test.mjs",
+        "tests/app-updates.test.mjs",
+        "tests/battle-insights.test.mjs"
+      ],
+      "seconds": 167.393,
+      "status": "中断・合否未確認",
+      "log": "tmp/duema-target-10000/dec10/outcomes/regression-ui.log",
+      "reason": "Contained existing manual complete-game seeds and presentation-timing full games. Stopped only the newly started process group; did not rerun this broad group. Short affected cases were selected positively and passed."
+    }
+  ],
+  "remaining": {
+    "fullNpmTest": "中断・合否未確認（今回未実行）",
+    "previousLongAndCardHolds": "Preserved in card-support-progress.json; this feature does not claim to resolve unrelated historical pending work.",
+    "dokindamApocalypse": "Remains unregistered until its full card-specific official review and two-board seal ability tests are complete.",
+    "production": "No push, GitHub Pages publication, Netlify deployment or production-account test performed."
+  },
+  "verifiedSourceSha256": {
+    "dist/abyss-rules.js": "a3c56125028c6aa97b5460489e287719ba22d51dd856f7b924075ef7daf233d7",
+    "dist/ai-decision-worker.js": "254fd184c2d0eccd572c5e1b839c00547ad8100a31489393f1c37b29cc057b61",
+    "dist/ai-decision.js": "2cb7999bd8c47f86f6986d6435ba11410d1ab9ef52ece6c9d919c669011e33ba",
+    "dist/ai-playback.js": "dfb46b531b44803c84565675c1f5f336f6b9ed5f59d36ca6054d3d083fe1d53a",
+    "dist/app-updates.js": "a45f22b9f62033c3e511a87a889a171b56d1faed82beabffcf8c412768358b55",
+    "dist/app.js": "4095078e1f3c149f3cb1b97ad761c594a64898e4f9323ef73efc6c30f69c482c",
+    "dist/battle-insights.js": "941faaba39c2d7d6d3cc694cc4bd145739dba827f14758d22c93963aa3f55522",
+    "dist/battle-visuals.js": "551c5aa0ce065cb405fe9752bdf67c9ed9e4eedf79839167808790e0bbfc3b5f",
+    "dist/champion-2025-rules.js": "6f1f36665145b89f64325bc430c21923ec9e5d8b47863b5d31b1b82b6b420d81",
+    "dist/champion-seed-rules.js": "cfa64197be6c71088f61c57e82b9256d19a2ba4ceb172e453bde28887b050c71",
+    "dist/engine.js": "9e0c6d0adfd9719226510fe1b55fc09df5248bb104466902116bb72d1390e053",
+    "dist/extended-rules.js": "a1a7292bf4cc7dac60a5410a384520ac6687a3eb8dd3623bf5456b903845f764",
+    "dist/gachirobo-rules.js": "eaa4b92672f0ed34f55cd25532ee4935b741ab2301f139679a90c46d5f8165e1",
+    "dist/gate-rules.js": "c818a2429385d78aab9d6512264f5a57b6f887b321b200477f1027b8e3bd09b6",
+    "dist/giant-rules.js": "5fee8ea9ad1544056b578544c7c0df7288941fd7ab2b427492d8a74ffda885c2",
+    "dist/girls-rules.js": "bd36eb70b4230512e1f9face223816603e292f72fe3681a7fe60a449221ab37c",
+    "dist/gransect-rules.js": "a9e1a42171bf30e9951ca7fdb6f52364d07b8958f9fe2184f45cd93ffdbfe460",
+    "dist/hand-ui.js": "8af625fbc5df8392bdca26c0450d0379fd8e499878f4b4711067a38c25483f7e",
+    "dist/held-execution2578.js": "a35d8fc096956b0cbee8dcbe78ee13106122afbfdf9bab30f4e9cf3f83b21ed8",
+    "dist/hero-challenge.js": "7e7ebac2da2dd6afb5229ed0bd5424e313343501e05d764d7ba3d254d10715cd",
+    "dist/index.html": "7bc986a917695849bc0c17fc06fe94c6bb3138af78cc01db6137b16cbcb67f8b",
+    "dist/jaou-rules.js": "bb25141fb1fd0de941d85a169e5e6dbd72deaa94b624d5d1a4d4a29a402bf31e",
+    "dist/kenji-rules.js": "b3701d98559f80b669d2f731fc1a6bcbd10e58c3e95555d18878d67fcd5b98e1",
+    "dist/kiyonaga-rules.js": "fb7096e1860e85b797974791cf2f72a0bf936f4b25240c5e560900993d5d2a59",
+    "dist/lionel-rules.js": "37af3d23413fbbdea20715b250f1f2c934299bb22c1e36a1a3d17a7b72daa415",
+    "dist/local-tournament.js": "62d3df99294ae154793b6f79acabf996452409b0cc696fab7655344e08d800a4",
+    "dist/log-card-links.js": "aaef9e6a4ac993eedf442a5d1b4466b9d39ec29f216368ed753610104d7936fd",
+    "dist/magic-rules.js": "c6ac18f92f6f37dab7b519a3153aab6ebb64697788224d282ce6c03471f0af9a",
+    "dist/manual-ui.js": "3cc14e19dd4bd83436728dd1e981e802ffaa185ea248f9df302d0d4d79dba341",
+    "dist/mecha-rules.js": "186072492b000cdda9ea6955114adfc7481892e5543120a65be9dc619f313202",
+    "dist/online-compatibility.js": "6ff88b345262a753b870243e34db4266b01cc2bb7dee60fc2f4846e3a8a8454f",
+    "dist/online-ui.js": "7b718e40c169680ce1f38ebfbb5dd12c839b99dddfd3ddbc74d18241fa9cfb4f",
+    "dist/online.js": "720226ca54eb3391088b03db1676c78e3468716676e015173addb66b131c2eb6",
+    "dist/opponent-progress.js": "4df432b5e444131bdbddd4c7acd596d7a3ef5856e5ecdab697a021de3fa75e28",
+    "dist/phoenix-rules.js": "4982cd5c3d490d060c16f443bd06c0d7c9128fb64c96604b557cd466af2387c5",
+    "dist/photo159-resource-rules.js": "bfff507aac9cfa93c94a600797ad20b8a1cb1adfb8a0550a695ab3a49d69f60a",
+    "dist/photo159-rules.js": "acd25fc712a8466e0f9b32f1475f1bfd6fca14ca92894b39765834dc00c365a9",
+    "dist/photo159-shield-rules.js": "a3e4b894f01517bd8e3ae415c5f74973c0c325429165a202044bd9ccedb02643",
+    "dist/recommended-rules.js": "36c081ad8f566e6bfbca1d7f43369b6ea13eef0575e0a5fad4bab42785394781",
+    "dist/redzone-rules.js": "fe3d46e64089d6e518680a7d25710a402537c9bfbf5219c9657ae5e26928f9dc",
+    "dist/release-notes.js": "1b33bb5bb5893dd5552d8ea30c45bf84244b285c09837c9e4c027e482c5397ee",
+    "dist/release.json": "308cf1321efeb343c80f055f0b31e070f7ed86a9a00ba03a941a26064167fb93",
+    "dist/screenshot-report.js": "660e6e38aeea02e29d87178206e0571f76403f9887c5a27b3f0061f3f5e5aec6",
+    "dist/six-photo-rules.js": "dd6c1b81c579ac2e29fbf1ce326c3df3e33baf2bbbb1a13224819d90381062c4",
+    "dist/starter-rules.js": "5c5e0b6f752afd52655845f02cf4d64534bc1afbf682a222585ba8cee8471701",
+    "dist/strategic-ai.js": "8ed6f34ec17965869afd9ef62183071881ab64462861d58b5cb63117e502955d",
+    "dist/strongest-cpu.js": "0f0e377f5ee156da06141f4dd467331ee7335dda02830cd51040a3ea0a172027",
+    "dist/tournament-simulation.js": "565915ba35c5cc9350a724751ba935002bbf47897d9b925d129aeb8b4c6a5683",
+    "dist/tournament-worker.js": "96c5e7ea657c07306f76cb444f1bb52aa23deae0f161f45e1d82359b249e1180",
+    "dist/travel-rules.js": "17d2c08c0c727cd7c94c8e40fd3a3a8d9a5eed9050e468098885237e059f85ce",
+    "dist/utility-resource-rules.js": "0d460d3b3ae152b0fa281c4362e3f9118770fc9e22f191c361ae8d395af224eb",
+    "dist/utility-shield-spells.js": "c6bb31f2b677e16a30ac360ec1c1c82b4f2945e1b48f0c457c15ded04854f1bd",
+    "dist/viride-rules.js": "1298977c720852a82522bb72f19d0e7278da6e8deb23b791fa498b034c7f87cc",
+    "dist/volg2377-rules.js": "f3244576a860b40bd590892f4e5bb10ca6b42b305bbd7178d98cf4ede7f2268d",
+    "dist/worker.js": "3c703859e57dd59200c2888f4098f4fa0c4071ffb0cc3e9382e3c78d17a247c2",
+    "dist/zard-rules.js": "005bbc30a695186c987ecb400e3ac5fa9fd36a5ee42fb10634829869ec6389d2",
+    "server/duel-core.mjs": "b8fa16e18a12d8c02c132b72d18ea088f0a7059d6b1bb53e68ccc1d9ac2d077e",
+    "server/duel-handler.mjs": "4ab48b98252488a3942fcf034bb7057af78b859ce103985b339cb7c8f71b4092",
+    "tests/app-features-fixture.mjs": "304c3db760216a93bcbeb89f4b501a3eb848cd7b286a7421632445f58ec9289d",
+    "tests/local-tournament.test.mjs": "c3c1e77df472bce0e387320965ac3fb63a7e2f5f319269570ca1029fb2236548",
+    "tests/manual-ui.test.mjs": "473e2c5e66173484c8baf9133cc70d1354d04660f29412cc8525caa06faeea89",
+    "tests/online-app.test.mjs": "0867150d6a228439d6bf7d94b5e212cdcf4b2ae9e1196a28f0d7968af87edbb1",
+    "tests/online-client.test.mjs": "a4d4dc0a795c14f4b982b9abc1ff3cfd4a4e868bc3428aa7905548daf1d8f4dd",
+    "tests/opponent-progress.test.mjs": "f361e7bdabed2d2cae09ded051e7c7257460f7fedcc062e2f996d7e6838924c6",
+    "dist/game-outcome.js": "7f861ef8543052c5ec37901b7b1d94a1152853ae30a6923a96c7acee37ef8c41",
+    "tests/game-outcomes.test.mjs": "6dd67a3cdd188f9520d51a67a908725fdd178cf013ec0d8bded580acec927ec1"
+  }
+}

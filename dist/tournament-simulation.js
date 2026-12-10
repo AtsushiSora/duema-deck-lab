@@ -1,13 +1,12 @@
-import {runGame,runSummary} from './engine.js?v=0.722.41';
+import {runGame,runSummary} from './engine.js?v=0.722.42';
 export function simulateTournamentMatch(decks,{seed,first},simulate=runGame){
- let unresolved=0;
+ let unresolved=0,last=null;
  for(let attempt=0;attempt<3;attempt++){
   const state=simulate(decks,{seed:(seed+Math.imul(attempt,2654435761))>>>0,first:unresolved%2?1-first:first});
-  if(state.phase==='rematch')continue;
-  const result=runSummary(state);
+
+  const result=runSummary(state);last=result;
   if([0,1].includes(result.winner))return {...result,attempts:attempt+1};
-  unresolved++;
+  if(state.phase!=='rematch')unresolved++;
  }
- if(unresolved<3)throw Error('強制ループが発生したため、再試合が必要です');
- return {winner:seed%2,reason:'3試合が未決着のため、抽選で勝ち上がり',attempts:3};
+ return {...last,winner:null,outcome:last?.outcome||{kind:last?.phase==='rematch'?'rematch':'unresolved'},reason:(last?.reason||'3試合で勝者が決まらなかったため')+'。再試合が必要です',attempts:3};
 }
