@@ -402645,22 +402645,73 @@
       ],
       "supportBatch": "phase-2732",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-S003",
+      "name": "深淵俳聖 コトダマ=ダーゼン",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 11000,
+      "race": "マジック・コマンド・ドラゴン/アズールアビス/ACE",
+      "text": "ブロッカー\nW・ブレイカー\nこのタマシードが出た時、カードを２枚引いてもよい。そうしたら、自分の手札を２枚捨てる。\n自分の墓地にカードが10枚以上なければ、バトルゾーンにあるこのタマシードはクリーチャーとして扱わない。\nこのクリーチャーが攻撃する時、自分の山札の上から１枚を墓地に置く。その後、コスト６以下の、クリーチャーではないカードを１枚、自分の墓地からコストを支払わずに実行してもよい。こうして呪文を唱えたなら、相手は自身の山札の上から１枚を墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "seedCreature": true,
+      "g2733GraveACE": 10,
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "title": "カードを2枚引き、自分の手札を2枚捨てる？",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 2
+            },
+            {
+              "op": "Discard",
+              "owner": "self",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Mill",
+          "n": 1
+        },
+        {
+          "op": "Execute",
+          "origin": "grave",
+          "max": 6,
+          "nonCreature": true,
+          "optional": true,
+          "g2733CotoMill": true
+        }
+      ],
+      "supportBatch": "phase-2733",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2732,
-    "checkedAt": "2026-12-10T14:31:58.253Z",
-    "baseCount": 11828,
+    "phase": 2733,
+    "checkedAt": "2026-12-10T14:42:40.189Z",
+    "baseCount": 11829,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11829,
+    "totalCount": 11830,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
       "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
-      "https://dm.takaratomy.co.jp/rule/qa/49417/",
-      "https://dm.takaratomy.co.jp/rule/qa/43072/",
-      "https://dm.takaratomy.co.jp/rule/qa/43867/",
-      "https://dm.takaratomy.co.jp/rule/qa/42944/"
+      "https://dm.takaratomy.co.jp/rule/qa/49417/"
     ],
     "next": [
       "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
@@ -446725,6 +446776,25 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
           "https://dm.takaratomy.co.jp/rule/qa/49417/"
+        ],
+        "next": [
+          "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
+        ]
+      },
+      {
+        "phase": 2732,
+        "checkedAt": "2026-12-10T14:31:58.253Z",
+        "baseCount": 11828,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11829,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+          "https://dm.takaratomy.co.jp/rule/qa/49417/",
+          "https://dm.takaratomy.co.jp/rule/qa/43072/",
+          "https://dm.takaratomy.co.jp/rule/qa/43867/",
+          "https://dm.takaratomy.co.jp/rule/qa/42944/"
         ],
         "next": [
           "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"

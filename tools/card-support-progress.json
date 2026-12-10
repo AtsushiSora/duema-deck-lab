@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-10",
-  "catalogueNames": 11891,
-  "supportedNames": 11829,
+  "catalogueNames": 11892,
+  "supportedNames": 11830,
   "pendingNames": 62,
-  "phase": 2732,
+  "phase": 2733,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -921433,22 +921433,817 @@
         "pages": false,
         "netlifyUpdated": false
       }
+    },
+    {
+      "phase": 2733,
+      "checkedAt": "2026-12-10T14:56:57.763Z",
+      "baseline": "c3ff06e559473721dfca921c0acaadb434704ff4",
+      "status": "verified-local",
+      "target": 11849,
+      "before": 11829,
+      "currentNames": 11830,
+      "supported": 11830,
+      "pending": 62,
+      "remainingNames": 19,
+      "added": [
+        {
+          "id": "dm26rp4-S003",
+          "name": "深淵俳聖 コトダマ=ダーゼン"
+        }
+      ],
+      "reprints": [],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2733,
+        "baseline": "c3ff06e559473721dfca921c0acaadb434704ff4",
+        "originalDefinitionsUnchanged": 11829,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11830,
+        "uniqueIds": 11830,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": false,
+        "oldDetailsRowsUnchanged": 11902,
+        "newCatalogueNames": 1,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 11829,
+        "existingImageReferenceRowsUnchanged": 16072,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "research-2733-prepared": {
+          "name": "research-2733-prepared",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2733/prepare.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.373,
+          "log": "tmp/duema-target-10000/research-2733-prepared.log",
+          "passed": 0,
+          "logSha256": "95c1c1bc3a8b2bb96c4dcab69b869ffdc398f403cd27e9ef5dec4b9872fdd8c1"
+        },
+        "official-2733": {
+          "name": "official-2733",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2733.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.44,
+          "log": "tmp/duema-target-10000/official-2733.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "rulings-2733": {
+          "name": "rulings-2733",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2733/evidence.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.9,
+          "log": "tmp/duema-target-10000/rulings-2733.log",
+          "passed": 0,
+          "logSha256": "7c21b5a9507ae3f29cb394882d9744e53234a897500d54f47397a0fdd2ca7503"
+        },
+        "focused-2733-fixtures-fixed": {
+          "name": "focused-2733-fixtures-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=grave spell including twin|execution excludes",
+            "tests/standard2733-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.28,
+          "log": "tmp/duema-target-10000/focused-2733-fixtures-fixed.log",
+          "passed": 6,
+          "logSha256": "4d6bfb00cd6ef0abefd45a5d61f7e1280ace0f99f7d0fb753da8f825bfd8ab3e"
+        },
+        "focused-2733-boundaries": {
+          "name": "focused-2733-boundaries",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=2733 boundary|execution excludes",
+            "tests/standard2733-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.756,
+          "log": "tmp/duema-target-10000/focused-2733-boundaries.log",
+          "passed": 14,
+          "logSha256": "7c98930d7e8ec4485785882c2a0e55c186949128b7a007cc04d459229801cc2f"
+        },
+        "focused-2733-postcast-regression": {
+          "name": "focused-2733-postcast-regression",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=grave spell including twin|true pre-execution replacement|native two-account",
+            "tests/standard2733-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.17,
+          "log": "tmp/duema-target-10000/focused-2733-postcast-regression.log",
+          "passed": 8,
+          "logSha256": "1a0e288161b9027e91213f49254763b6ac04940b10162eb97d1cadce806717da"
+        },
+        "focused-2733-locked-execution": {
+          "name": "focused-2733-locked-execution",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=locked grave|grave seed or field",
+            "tests/standard2733-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.106,
+          "log": "tmp/duema-target-10000/focused-2733-locked-execution.log",
+          "passed": 6,
+          "logSha256": "591855e5f5040f732d7659112a6aec65821cec398f40bb34e602d170354ca0cc"
+        },
+        "related-2733-ace": {
+          "name": "related-2733-ace",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1176-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.872,
+          "log": "tmp/duema-target-10000/related-2733-ace.log",
+          "passed": 17,
+          "logSha256": "9c326fb492a5847df60adcc9feec90a49a282c568491a135d457e78d6c8aff9b"
+        },
+        "related-2733-locked-execution": {
+          "name": "related-2733-locked-execution",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Romanov Apul|Romanov noncreature grave",
+            "tests/standard2325-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.763,
+          "log": "tmp/duema-target-10000/related-2733-locked-execution.log",
+          "passed": 10,
+          "logSha256": "ecd9630a7657d0e83308ebdb91f77f48f68e19de01d64799544ad18b41466430"
+        },
+        "check-2733-final": {
+          "name": "check-2733-final",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.146,
+          "log": "tmp/duema-target-10000/check-2733-final.log",
+          "passed": 0,
+          "logSha256": "fa381ee42119556da9d8d9bcccb87254313c66a41e6db79e09ba4cdead78feb8"
+        },
+        "audit-2733": {
+          "name": "audit-2733",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.032,
+          "log": "tmp/duema-target-10000/audit-2733.log",
+          "passed": 0,
+          "logSha256": "cd76009c31b95052d8f42ce76422844f1d862ec5ee3424486732e8e88c3936ea"
+        },
+        "invariants-2733": {
+          "name": "invariants-2733",
+          "command": [
+            "node",
+            "tools/verify-target10000-invariants.mjs",
+            "2733"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.658,
+          "log": "tmp/duema-target-10000/invariants-2733.log",
+          "passed": 0,
+          "logSha256": "94271aea95e1c60c5dfa0a7beb1b7502459499fc8fd510995fe0efcd5250d5ae"
+        },
+        "relatedAggregation": {
+          "total": 57,
+          "allLatestPass": true,
+          "cases": [
+            {
+              "name": "phase 1176 definitions retain canonical IDs and official print aliases",
+              "passed": true
+            },
+            {
+              "name": "Ritual can deploy Jashin without granting blocker or a battle",
+              "passed": true
+            },
+            {
+              "name": "Jashin can revive even if its optional turn-start mill is declined: false",
+              "passed": true
+            },
+            {
+              "name": "Jashin can revive even if its optional turn-start mill is declined: true",
+              "passed": true
+            },
+            {
+              "name": "Jashin already in play stays a tamaseed when Genmu enters until its condition is met",
+              "passed": true
+            },
+            {
+              "name": "Doran satisfies the Gaiaash entry condition only with Genmu in this position: false",
+              "passed": true
+            },
+            {
+              "name": "Doran satisfies the Gaiaash entry condition only with Genmu in this position: true",
+              "passed": true
+            },
+            {
+              "name": "Doran taps up to two opponents and locks their next start untap while it is a tamaseed",
+              "passed": true
+            },
+            {
+              "name": "Doran counts allies after deployment and protects the creatures present through the opponent turn",
+              "passed": true
+            },
+            {
+              "name": "S-MAX keeps one Momoking before the Ritual battle: false",
+              "passed": true
+            },
+            {
+              "name": "S-MAX keeps one Momoking before the Ritual battle: true",
+              "passed": true
+            },
+            {
+              "name": "Momoking requires no evolution base and can attack, draw and deploy a tamaseed",
+              "passed": true
+            },
+            {
+              "name": "Never leaves Jashin on the battlefield when it enters as a tamaseed",
+              "passed": true
+            },
+            {
+              "name": "Abyss Rush applies to Jashin after it becomes a creature: false",
+              "passed": true
+            },
+            {
+              "name": "Abyss Rush applies to Jashin after it becomes a creature: true",
+              "passed": true
+            },
+            {
+              "name": "Momoking can prevent a direct attack loss using the field or hand copy: false",
+              "passed": true
+            },
+            {
+              "name": "Momoking can prevent a direct attack loss using the field or hand copy: true",
+              "passed": true
+            },
+            {
+              "name": "Romanov paid5 native blocker W2 exact up-to3 mill choice and decline execution 0,0",
+              "passed": true
+            },
+            {
+              "name": "Romanov paid5 native blocker W2 exact up-to3 mill choice and decline execution 0,1",
+              "passed": true
+            },
+            {
+              "name": "Romanov paid5 native blocker W2 exact up-to3 mill choice and decline execution 0,2",
+              "passed": true
+            },
+            {
+              "name": "Romanov paid5 native blocker W2 exact up-to3 mill choice and decline execution 0,3",
+              "passed": true
+            },
+            {
+              "name": "Romanov noncreature grave execution preserves card type; only spell finishes bottom 0,dm01-086",
+              "passed": true
+            },
+            {
+              "name": "Romanov noncreature grave execution preserves card type; only spell finishes bottom 0,dm16-035",
+              "passed": true
+            },
+            {
+              "name": "Romanov noncreature grave execution preserves card type; only spell finishes bottom 0,dmsd20-015",
+              "passed": true
+            },
+            {
+              "name": "Romanov noncreature grave execution preserves card type; only spell finishes bottom 0,dmr21-047",
+              "passed": true
+            },
+            {
+              "name": "Romanov Apul prevents any grave execution and ignored source suppresses both triggers p0",
+              "passed": true
+            },
+            {
+              "name": "Encrypted service Romanov mill selection then spell execution exact physical owner and bottom destination p0",
+              "passed": true
+            },
+            {
+              "name": "Romanov paid5 native blocker W2 exact up-to3 mill choice and decline execution 1,0",
+              "passed": true
+            },
+            {
+              "name": "Romanov paid5 native blocker W2 exact up-to3 mill choice and decline execution 1,1",
+              "passed": true
+            },
+            {
+              "name": "Romanov paid5 native blocker W2 exact up-to3 mill choice and decline execution 1,2",
+              "passed": true
+            },
+            {
+              "name": "Romanov paid5 native blocker W2 exact up-to3 mill choice and decline execution 1,3",
+              "passed": true
+            },
+            {
+              "name": "Romanov noncreature grave execution preserves card type; only spell finishes bottom 1,dm01-086",
+              "passed": true
+            },
+            {
+              "name": "Romanov noncreature grave execution preserves card type; only spell finishes bottom 1,dm16-035",
+              "passed": true
+            },
+            {
+              "name": "Romanov noncreature grave execution preserves card type; only spell finishes bottom 1,dmsd20-015",
+              "passed": true
+            },
+            {
+              "name": "Romanov noncreature grave execution preserves card type; only spell finishes bottom 1,dmr21-047",
+              "passed": true
+            },
+            {
+              "name": "Romanov Apul prevents any grave execution and ignored source suppresses both triggers p1",
+              "passed": true
+            },
+            {
+              "name": "Encrypted service Romanov mill selection then spell execution exact physical owner and bottom destination p1",
+              "passed": true
+            },
+            {
+              "name": "Romanov executes newly milled spell after mill resolves p0",
+              "passed": true
+            },
+            {
+              "name": "Romanov executes newly milled spell after mill resolves p1",
+              "passed": true
+            },
+            {
+              "name": "Ora optional matching Joker discard blanks Energy Light but preserves cast and payment 0,false",
+              "passed": true
+            },
+            {
+              "name": "Ora optional matching Joker discard blanks Energy Light but preserves cast and payment 0,true",
+              "passed": true
+            },
+            {
+              "name": "Ora blanks printed Charger body and its own mana replacement, retaining physical UID 0",
+              "passed": true
+            },
+            {
+              "name": "Ora account counter decision resumes saved physical spell once 0",
+              "passed": true
+            },
+            {
+              "name": "Ora optional matching Joker discard blanks Energy Light but preserves cast and payment 1,false",
+              "passed": true
+            },
+            {
+              "name": "Ora optional matching Joker discard blanks Energy Light but preserves cast and payment 1,true",
+              "passed": true
+            },
+            {
+              "name": "Ora blanks printed Charger body and its own mana replacement, retaining physical UID 1",
+              "passed": true
+            },
+            {
+              "name": "Ora account counter decision resumes saved physical spell once 1",
+              "passed": true
+            },
+            {
+              "name": "Ora does not mutate printed definitions or suppress the same physical spell on a later cast 0",
+              "passed": true
+            },
+            {
+              "name": "Ora does not mutate printed definitions or suppress the same physical spell on a later cast 1",
+              "passed": true
+            },
+            {
+              "name": "QA35431 latest replacement puts Charger/Cyclone in grave without body, intrinsic finish or cast trigger 0,dm08-043",
+              "passed": true
+            },
+            {
+              "name": "QA35431 latest replacement puts Charger/Cyclone in grave without body, intrinsic finish or cast trigger 0,dm19-034",
+              "passed": true
+            },
+            {
+              "name": "Mercury pre-execution replacement prevents Ora cast response and all independent cast triggers 0",
+              "passed": true
+            },
+            {
+              "name": "Mercury decline opens normal Ora cast response after execution is registered 0",
+              "passed": true
+            },
+            {
+              "name": "QA35431 latest replacement puts Charger/Cyclone in grave without body, intrinsic finish or cast trigger 1,dm08-043",
+              "passed": true
+            },
+            {
+              "name": "QA35431 latest replacement puts Charger/Cyclone in grave without body, intrinsic finish or cast trigger 1,dm19-034",
+              "passed": true
+            },
+            {
+              "name": "Mercury pre-execution replacement prevents Ora cast response and all independent cast triggers 1",
+              "passed": true
+            },
+            {
+              "name": "Mercury decline opens normal Ora cast response after execution is registered 1",
+              "passed": true
+            }
+          ]
+        }
+      },
+      "coverage": {
+        "focusedCases": 49,
+        "relatedCases": 57,
+        "totalDistinctCases": 106,
+        "bothSeats": true,
+        "nativeOptionalDrawTwoDiscardTwo": true,
+        "ownGraveThresholdAndBattleOnlyIdentity": true,
+        "GenmuACEPersistentMute": true,
+        "noncreatureGraveExecutionAllTypes": true,
+        "printedCostAndUnpaidLock": true,
+        "mandatoryOwnMillBeforeExecution": true,
+        "postcastEnemyMillOnlyForActualSpells": true,
+        "truePreExecutionReplacementExcluded": true,
+        "ChargerAndLegacyJudge": true,
+        "OraNullification": true,
+        "lockedZoneExecutionFiltering": true,
+        "encryptedRestoreAndTwoAccountAuthority": true,
+        "physicalConservation": true,
+        "fullGamesRepeated": false
+      },
+      "focusedCaseAggregation": {
+        "total": 49,
+        "allLatestPass": true,
+        "cases": [
+          {
+            "name": "phase2733 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "2733 native optional draw exactly two then mandatory discard exactly two 0,false",
+            "passed": true
+          },
+          {
+            "name": "2733 native optional draw exactly two then mandatory discard exactly two 0,true",
+            "passed": true
+          },
+          {
+            "name": "2733 live grave threshold9/10/11 and other player grave never contributes 0",
+            "passed": true
+          },
+          {
+            "name": "2733 initial loot can activate creature state and preserves summoning sickness 0",
+            "passed": true
+          },
+          {
+            "name": "2733 prints creature identity in hand, grave and mana while seed state only affects battle 0",
+            "passed": true
+          },
+          {
+            "name": "2733 Genmu already present suppresses entering ACE and its loot at any grave count 0",
+            "passed": true
+          },
+          {
+            "name": "2733 QA41998 existing seed remains seed until condition then remains ignored creature 0",
+            "passed": true
+          },
+          {
+            "name": "2733 attack mills own top first and may decline all noncreature execution 0",
+            "passed": true
+          },
+          {
+            "name": "2733 grave spell including twin spell face casts freely and mills opponent exactly one after resolution 0,dm06-085",
+            "passed": true
+          },
+          {
+            "name": "2733 grave spell including twin spell face casts freely and mills opponent exactly one after resolution 0,dm26rp4-029",
+            "passed": true
+          },
+          {
+            "name": "2733 grave seed or field uses native execution without opponent mill 0,dm22ex1-086",
+            "passed": true
+          },
+          {
+            "name": "2733 grave seed or field uses native execution without opponent mill 0,dmrp08-005",
+            "passed": true
+          },
+          {
+            "name": "2733 execution excludes creature fronts, seven-cost spells, outside zones and unpaid lock 0",
+            "passed": true
+          },
+          {
+            "name": "2733 true pre-execution replacement never counts as cast and never mills opponent 0",
+            "passed": true
+          },
+          {
+            "name": "2733 no attack trigger when creature abilities are ignored 0",
+            "passed": true
+          },
+          {
+            "name": "2733 native blocker is usable only in creature state 0",
+            "passed": true
+          },
+          {
+            "name": "2733 native two-account grave-spell choice and queued postcast mill survive encrypted restoration 0",
+            "passed": true
+          },
+          {
+            "name": "2733 native optional draw exactly two then mandatory discard exactly two 1,false",
+            "passed": true
+          },
+          {
+            "name": "2733 native optional draw exactly two then mandatory discard exactly two 1,true",
+            "passed": true
+          },
+          {
+            "name": "2733 live grave threshold9/10/11 and other player grave never contributes 1",
+            "passed": true
+          },
+          {
+            "name": "2733 initial loot can activate creature state and preserves summoning sickness 1",
+            "passed": true
+          },
+          {
+            "name": "2733 prints creature identity in hand, grave and mana while seed state only affects battle 1",
+            "passed": true
+          },
+          {
+            "name": "2733 Genmu already present suppresses entering ACE and its loot at any grave count 1",
+            "passed": true
+          },
+          {
+            "name": "2733 QA41998 existing seed remains seed until condition then remains ignored creature 1",
+            "passed": true
+          },
+          {
+            "name": "2733 attack mills own top first and may decline all noncreature execution 1",
+            "passed": true
+          },
+          {
+            "name": "2733 grave spell including twin spell face casts freely and mills opponent exactly one after resolution 1,dm06-085",
+            "passed": true
+          },
+          {
+            "name": "2733 grave spell including twin spell face casts freely and mills opponent exactly one after resolution 1,dm26rp4-029",
+            "passed": true
+          },
+          {
+            "name": "2733 grave seed or field uses native execution without opponent mill 1,dm22ex1-086",
+            "passed": true
+          },
+          {
+            "name": "2733 grave seed or field uses native execution without opponent mill 1,dmrp08-005",
+            "passed": true
+          },
+          {
+            "name": "2733 execution excludes creature fronts, seven-cost spells, outside zones and unpaid lock 1",
+            "passed": true
+          },
+          {
+            "name": "2733 true pre-execution replacement never counts as cast and never mills opponent 1",
+            "passed": true
+          },
+          {
+            "name": "2733 no attack trigger when creature abilities are ignored 1",
+            "passed": true
+          },
+          {
+            "name": "2733 native blocker is usable only in creature state 1",
+            "passed": true
+          },
+          {
+            "name": "2733 native two-account grave-spell choice and queued postcast mill survive encrypted restoration 1",
+            "passed": true
+          },
+          {
+            "name": "2733 boundary spell resolution restores from grave, ACE becomes seed and enemy mill still happens 0",
+            "passed": true
+          },
+          {
+            "name": "2733 boundary normal Charger finishes in mana before conditional enemy mill 0",
+            "passed": true
+          },
+          {
+            "name": "2733 boundary legacy twin judge Charger carries postcast metadata through native judge 0",
+            "passed": true
+          },
+          {
+            "name": "2733 boundary Ora nullifies spell effect after cast; conditional enemy mill remains 0",
+            "passed": true
+          },
+          {
+            "name": "2733 boundary postcast mill survives save during native targeted spell resolution 0",
+            "passed": true
+          },
+          {
+            "name": "2733 boundary empty own library after mandatory mill ends game before any execution 0",
+            "passed": true
+          },
+          {
+            "name": "2733 boundary spell resolution restores from grave, ACE becomes seed and enemy mill still happens 1",
+            "passed": true
+          },
+          {
+            "name": "2733 boundary normal Charger finishes in mana before conditional enemy mill 1",
+            "passed": true
+          },
+          {
+            "name": "2733 boundary legacy twin judge Charger carries postcast metadata through native judge 1",
+            "passed": true
+          },
+          {
+            "name": "2733 boundary Ora nullifies spell effect after cast; conditional enemy mill remains 1",
+            "passed": true
+          },
+          {
+            "name": "2733 boundary postcast mill survives save during native targeted spell resolution 1",
+            "passed": true
+          },
+          {
+            "name": "2733 boundary empty own library after mandatory mill ends game before any execution 1",
+            "passed": true
+          },
+          {
+            "name": "2733 boundary locked grave excludes seed field gear and spell execution 0",
+            "passed": true
+          },
+          {
+            "name": "2733 boundary locked grave excludes seed field gear and spell execution 1",
+            "passed": true
+          }
+        ]
+      },
+      "totalTestsPassed": 106,
+      "manifest": "tools/support-phase-2733.json",
+      "priorityEvidence": {
+        "basis": "Three-cost Magic/Dragon hand-filtering starter and grave-fueled11000 blocker and spell engine. Practical archetype forecast from printed abilities, not tournament adoption.",
+        "sources": [
+          "https://dm.takaratomy.co.jp/product/dm26rp4/"
+        ],
+        "forecast": true,
+        "tournamentAdoptionClaimed": false
+      },
+      "repairs": [
+        {
+          "kind": "shared-execution-choice-repair",
+          "detail": "Related Romanov regression exposed unavailable noncreature grave execution being offered under Apul. Nonspell choices now use the same native entry validation as actual execution; valid gear, field and seed remain offered when unlocked. Both seats and all affected types verified."
+        },
+        {
+          "kind": "postcast-context",
+          "detail": "Attach postcast enemy mill only after execution is registered, retaining metadata through legacy judge Charger and Ora blanking. True pre-execution replacement does not mill."
+        },
+        {
+          "kind": "fixture-corrections",
+          "detail": "Energy Light draws2; actual Queen Alcadias with a multicolor base supplies unpaid-spell lock; Lost Soul supplies the seven-cost exclusion."
+        }
+      ],
+      "resolvedAttempts": [
+        {
+          "name": "research-2733",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2733/prepare.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.049,
+          "log": "tmp/duema-target-10000/research-2733.log",
+          "status": "resolved-before-commit",
+          "reason": [
+            {
+              "kind": "shared-execution-choice-repair",
+              "detail": "Related Romanov regression exposed unavailable noncreature grave execution being offered under Apul. Nonspell choices now use the same native entry validation as actual execution; valid gear, field and seed remain offered when unlocked. Both seats and all affected types verified."
+            },
+            {
+              "kind": "postcast-context",
+              "detail": "Attach postcast enemy mill only after execution is registered, retaining metadata through legacy judge Charger and Ora blanking. True pre-execution replacement does not mill."
+            },
+            {
+              "kind": "fixture-corrections",
+              "detail": "Energy Light draws2; actual Queen Alcadias with a multicolor base supplies unpaid-spell lock; Lost Soul supplies the seven-cost exclusion."
+            }
+          ],
+          "logSha256": "a19642ad8946acc2c8de2e139722169437c813920a2b41012554932a7af54df1"
+        },
+        {
+          "name": "focused-2733",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2733-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.708,
+          "log": "tmp/duema-target-10000/focused-2733.log",
+          "status": "resolved-before-commit",
+          "reason": [
+            {
+              "kind": "shared-execution-choice-repair",
+              "detail": "Related Romanov regression exposed unavailable noncreature grave execution being offered under Apul. Nonspell choices now use the same native entry validation as actual execution; valid gear, field and seed remain offered when unlocked. Both seats and all affected types verified."
+            },
+            {
+              "kind": "postcast-context",
+              "detail": "Attach postcast enemy mill only after execution is registered, retaining metadata through legacy judge Charger and Ora blanking. True pre-execution replacement does not mill."
+            },
+            {
+              "kind": "fixture-corrections",
+              "detail": "Energy Light draws2; actual Queen Alcadias with a multicolor base supplies unpaid-spell lock; Lost Soul supplies the seven-cost exclusion."
+            }
+          ],
+          "logSha256": "126c52970d04ce3995c4cff0558f61f3f2770eecf0f20b255e1358a982b158d7"
+        },
+        {
+          "name": "related-2733-execution",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Romanov.*(execution|executes)|Mercury.*(pre-execution|Ora cast|Charger)|QA35431|Ora (optional matching Joker|blanks printed Charger|account counter|does not mutate)",
+            "tests/standard2325-effects.test.mjs",
+            "tests/standard2437-effects.test.mjs",
+            "tests/standard2434-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.119,
+          "log": "tmp/duema-target-10000/related-2733-execution.log",
+          "status": "resolved-before-commit",
+          "reason": [
+            {
+              "kind": "shared-execution-choice-repair",
+              "detail": "Related Romanov regression exposed unavailable noncreature grave execution being offered under Apul. Nonspell choices now use the same native entry validation as actual execution; valid gear, field and seed remain offered when unlocked. Both seats and all affected types verified."
+            },
+            {
+              "kind": "postcast-context",
+              "detail": "Attach postcast enemy mill only after execution is registered, retaining metadata through legacy judge Charger and Ora blanking. True pre-execution replacement does not mill."
+            },
+            {
+              "kind": "fixture-corrections",
+              "detail": "Energy Light draws2; actual Queen Alcadias with a multicolor base supplies unpaid-spell lock; Lost Soul supplies the seven-cost exclusion."
+            }
+          ],
+          "logSha256": "072c39717e1247e0d7ea2c7dceab71e1de4f4016425f44c1c9ede9a412cf5f76"
+        }
+      ],
+      "held": [],
+      "nextCandidates": [
+        "dm26rp4-DM1:アビスガルド=ジャシン帝",
+        "dm26rp4-005:邪炎 バーン=レスク",
+        "dm26rp4-S006:深淵首領 ゴルフ=ゴルファンタジスタ",
+        "dm26rp4-046:邪具 ガンマ=ガンマ",
+        "支配の逆転撃",
+        "「水晶」の頂天 スタルフェシー"
+      ],
+      "incompleteVerification": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "engineVersion": "0.605.51",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2732,
-    "nextPhase": 2733,
+    "lastVerifiedPhase": 2733,
+    "nextPhase": 2734,
     "workInProgress": false,
     "nextCandidates": [
       "dm26rp4-DM1:アビスガルド=ジャシン帝",
       "dm26rp4-005:邪炎 バーン=レスク",
       "dm26rp4-S006:深淵首領 ゴルフ=ゴルファンタジスタ",
-      "dm26rp4-S003:深淵俳聖 コトダマ=ダーゼン",
       "dm26rp4-046:邪具 ガンマ=ガンマ",
       "支配の逆転撃",
       "「水晶」の頂天 スタルフェシー"
     ],
-    "steps": "Read latest HEAD/status/index/AGENTS/progress/processes and actual nameKey count. Continue remaining five official product candidates, prioritize useful Gamma/Kotodama/Barn/Giant finishers; verify full abilities and common costs. No unchanged passed full groups, npm test, push/publication/Netlify or automation.",
+    "steps": "Read latest HEAD/status/index/AGENTS/progress/processes and actual nameKey count. Continue remaining four official product candidates, prioritize useful Gamma/Barn/Giant finishers; verify full abilities and common costs. No unchanged passed full groups, npm test, push/publication/Netlify or automation.",
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -922292,11 +923087,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2732,
-      "baseline": "03e66a74e72c94ad33500d6ba36be5d795ee973c",
-      "supportedNames": 11829,
-      "artifact": "tools/target10000-registration-checkpoint-2732.json",
-      "checkedAt": "2026-12-10T14:39:51.949Z"
+      "phase": 2733,
+      "baseline": "c3ff06e559473721dfca921c0acaadb434704ff4",
+      "supportedNames": 11830,
+      "artifact": "tools/target10000-registration-checkpoint-2733.json",
+      "checkedAt": "2026-12-10T14:56:57.763Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -925360,8 +926155,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11829,
-      "remaining": 20,
+      "currentNames": 11830,
+      "remaining": 19,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -925370,13 +926165,12 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2732,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2732.json",
+      "lastPhase": 2733,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2733.json",
       "nextCandidates": [
         "dm26rp4-DM1:アビスガルド=ジャシン帝",
         "dm26rp4-005:邪炎 バーン=レスク",
         "dm26rp4-S006:深淵首領 ゴルフ=ゴルファンタジスタ",
-        "dm26rp4-S003:深淵俳聖 コトダマ=ダーゼン",
         "dm26rp4-046:邪具 ガンマ=ガンマ",
         "支配の逆転撃",
         "「水晶」の頂天 スタルフェシー"
@@ -925386,9 +926180,9 @@
       "lastVerifiedCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual live nameKey11,829;20 to11,849. One complete original new name. Five ordinary official product-page candidates remain plus2 source-discovery candidates. No alternate print counted.",
+      "countExplanation": "Actual live nameKey11,830;19 to11,849. One complete original new name. Four ordinary official product-page candidates remain plus2 source-discovery candidates. No alternate print counted.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11891,
+      "knownCatalogueNames": 11892,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -925397,7 +926191,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 474,
+      "addedNames": 475,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -958703,8 +959497,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11829,
-      "remaining": 20,
+      "currentNames": 11830,
+      "remaining": 19,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -958713,13 +959507,12 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2732,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2732.json",
+      "lastPhase": 2733,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2733.json",
       "nextCandidates": [
         "dm26rp4-DM1:アビスガルド=ジャシン帝",
         "dm26rp4-005:邪炎 バーン=レスク",
         "dm26rp4-S006:深淵首領 ゴルフ=ゴルファンタジスタ",
-        "dm26rp4-S003:深淵俳聖 コトダマ=ダーゼン",
         "dm26rp4-046:邪具 ガンマ=ガンマ",
         "支配の逆転撃",
         "「水晶」の頂天 スタルフェシー"
@@ -958729,9 +959522,9 @@
       "lastVerifiedCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual live nameKey11,829;20 to11,849. One complete original new name. Five ordinary official product-page candidates remain plus2 source-discovery candidates. No alternate print counted.",
+      "countExplanation": "Actual live nameKey11,830;19 to11,849. One complete original new name. Four ordinary official product-page candidates remain plus2 source-discovery candidates. No alternate print counted.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11891,
+      "knownCatalogueNames": 11892,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -958740,7 +959533,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 474,
+      "addedNames": 475,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -960068,11 +960861,11 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11829,
+      "currentNames": 11830,
       "addedNames": 338,
-      "remaining": 20,
+      "remaining": 19,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2732,
+      "lastVerifiedPhase": 2733,
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
@@ -960427,13 +961220,13 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-10T14:39:51.949Z",
+      "checkedAt": "2026-12-10T14:56:57.763Z",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11829,
-      "completedNames": 76,
-      "remainingNames": 20,
+      "currentSupportedNames": 11830,
+      "completedNames": 77,
+      "remainingNames": 19,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -960482,7 +961275,8 @@
         2729,
         2730,
         2731,
-        2732
+        2732,
+        2733
       ],
       "added": [
         {
@@ -960856,6 +961650,12 @@
           "name": "深淵番龍 ダイダラ=メイカー",
           "phase": 2732,
           "checkpoint": "tools/target10000-registration-checkpoint-2732.json"
+        },
+        {
+          "id": "dm26rp4-S003",
+          "name": "深淵俳聖 コトダマ=ダーゼン",
+          "phase": 2733,
+          "checkpoint": "tools/target10000-registration-checkpoint-2733.json"
         }
       ],
       "latestVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
@@ -960990,7 +961790,7 @@
         "sha256": "f1066364a179b8aa39daefac1135b056a290184ad7928905816fc1be9bac064e",
         "verifiedBy": "Official two images + focused-2700-6099-final + check-2700 + build-card-printings.mjs; included as a separate verified generated-table commit after main phase2700 commit."
       },
-      "latestVerifiedPhase": 2732,
+      "latestVerifiedPhase": 2733,
       "resolvedHolds": [
         {
           "id": "dm25rp4-025",
@@ -961160,10 +961960,10 @@
         "checkPassed": true,
         "localCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa"
       },
-      "currentNames": 11829,
-      "addedNames": 76,
-      "remaining": 20,
-      "lastVerifiedPhase": 2732,
+      "currentNames": 11830,
+      "addedNames": 77,
+      "remaining": 19,
+      "lastVerifiedPhase": 2733,
       "latestBasicInformationCorrection": {
         "artifact": "tools/target10000-blaster-civilization-correction-2722.json",
         "id": "dm26rp4-010",
@@ -961237,32 +962037,32 @@
       ]
     },
     "lastTurnResult": {
-      "checkedAt": "2026-12-10T14:39:51.949Z",
+      "checkedAt": "2026-12-10T14:56:57.763Z",
       "phases": [
-        2732
+        2733
       ],
-      "kind": "Giant-finisher-and-locked-origin-summon-rulings",
-      "supportedNames": 11829,
+      "kind": "grave-ACE-and-noncreature-execution",
+      "supportedNames": 11830,
       "addedNames": 1,
-      "remainingNames": 20,
+      "remainingNames": 19,
       "target": 11849,
-      "artifact": "tools/target10000-registration-checkpoint-2732.json",
+      "artifact": "tools/target10000-registration-checkpoint-2733.json",
       "verification": {
-        "focusedCases": 43,
-        "relatedCases": 45,
-        "totalDistinctCases": 88,
+        "focusedCases": 49,
+        "relatedCases": 57,
+        "totalDistinctCases": 106,
         "bothSeats": true,
-        "nativeSympathyAndNaturePayment": true,
-        "mandatory25000PowerReductionAndExpiry": true,
-        "worldBreaker": true,
-        "threeCreatureMixedOriginBudget20": true,
-        "prospectiveEvolutionAndGrantedBlocker": true,
-        "opponentZoneLockAndSpellBan": true,
-        "actualGenmuAndExplicitSuppression": true,
-        "QA43072AkaneSummonAndRamp": true,
-        "QA42944NoManaDepartureEvent": true,
-        "QA43867MegaLastBurst": true,
-        "ordinaryPaidGraveSummonUnderStay": true,
+        "nativeOptionalDrawTwoDiscardTwo": true,
+        "ownGraveThresholdAndBattleOnlyIdentity": true,
+        "GenmuACEPersistentMute": true,
+        "noncreatureGraveExecutionAllTypes": true,
+        "printedCostAndUnpaidLock": true,
+        "mandatoryOwnMillBeforeExecution": true,
+        "postcastEnemyMillOnlyForActualSpells": true,
+        "truePreExecutionReplacementExcluded": true,
+        "ChargerAndLegacyJudge": true,
+        "OraNullification": true,
+        "lockedZoneExecutionFiltering": true,
         "encryptedRestoreAndTwoAccountAuthority": true,
         "physicalConservation": true,
         "fullGamesRepeated": false
@@ -961695,20 +962495,20 @@
       "historicalResearchPreserved": true
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-10T14:39:51.949Z",
+      "checkedAt": "2026-12-10T14:56:57.763Z",
       "status": "manual-registration-active-new-primary-discoveries",
       "workInProgress": false,
       "newNames": 0,
-      "supportedNames": 11829,
-      "remainingTo11849": 20,
-      "lastVerifiedRegistrationPhase": 2732,
-      "nextPhase": 2733,
+      "supportedNames": 11830,
+      "remainingTo11849": 19,
+      "lastVerifiedRegistrationPhase": 2733,
+      "nextPhase": 2734,
       "noPublication": true,
       "sourceEvidence": "tools/target10000-physical-print-identity-audit-2716.json",
       "scopeQuestion": "awaiting-user-answer",
       "narration": "2種類ともユーザー承認の自己申告・CPU成功の簡易ルールで実装／検証済み。",
       "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json",
-      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2732.json",
+      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2733.json",
       "latestIndependentSourceValidation": [
         "artist2717-followup-search",
         "artist2717-followup-source-audit",
@@ -961759,7 +962559,7 @@
       ],
       "currentInventoryNewTypeUpperBound": 52,
       "additionalDistinctCandidatesNeededAtLeast": 10,
-      "nextIndependentWork": "Read latest HEAD/status/index/AGENTS/progress/processes and actual nameKey count. Continue remaining five official product candidates, prioritize useful Gamma/Kotodama/Barn/Giant finishers; verify full abilities and common costs. No unchanged passed full groups, npm test, push/publication/Netlify or automation.",
+      "nextIndependentWork": "Read latest HEAD/status/index/AGENTS/progress/processes and actual nameKey count. Continue remaining four official product candidates, prioritize useful Gamma/Barn/Giant finishers; verify full abilities and common costs. No unchanged passed full groups, npm test, push/publication/Netlify or automation.",
       "newNamesThisContinuation": 8
     },
     "previousArtistCreditRepair2714": {
@@ -963832,32 +964632,32 @@
       "netlifyPublishedDeploy": "6b0339a3c70a75ba4e6a5808"
     },
     "latestRegisteredCardAddition": {
-      "phase": 2732,
-      "artifact": "tools/target10000-registration-checkpoint-2732.json",
+      "phase": 2733,
+      "artifact": "tools/target10000-registration-checkpoint-2733.json",
       "coverage": {
-        "focusedCases": 43,
-        "relatedCases": 45,
-        "totalDistinctCases": 88,
+        "focusedCases": 49,
+        "relatedCases": 57,
+        "totalDistinctCases": 106,
         "bothSeats": true,
-        "nativeSympathyAndNaturePayment": true,
-        "mandatory25000PowerReductionAndExpiry": true,
-        "worldBreaker": true,
-        "threeCreatureMixedOriginBudget20": true,
-        "prospectiveEvolutionAndGrantedBlocker": true,
-        "opponentZoneLockAndSpellBan": true,
-        "actualGenmuAndExplicitSuppression": true,
-        "QA43072AkaneSummonAndRamp": true,
-        "QA42944NoManaDepartureEvent": true,
-        "QA43867MegaLastBurst": true,
-        "ordinaryPaidGraveSummonUnderStay": true,
+        "nativeOptionalDrawTwoDiscardTwo": true,
+        "ownGraveThresholdAndBattleOnlyIdentity": true,
+        "GenmuACEPersistentMute": true,
+        "noncreatureGraveExecutionAllTypes": true,
+        "printedCostAndUnpaidLock": true,
+        "mandatoryOwnMillBeforeExecution": true,
+        "postcastEnemyMillOnlyForActualSpells": true,
+        "truePreExecutionReplacementExcluded": true,
+        "ChargerAndLegacyJudge": true,
+        "OraNullification": true,
+        "lockedZoneExecutionFiltering": true,
         "encryptedRestoreAndTwoAccountAuthority": true,
         "physicalConservation": true,
         "fullGamesRepeated": false
       },
       "added": [
         {
-          "id": "dm26rp4-S010",
-          "name": "深淵番龍 ダイダラ=メイカー"
+          "id": "dm26rp4-S003",
+          "name": "深淵俳聖 コトダマ=ダーゼン"
         }
       ]
     },
@@ -964046,8 +964846,8 @@
       "requestedAt": "2026-12-10T12:50:26.210Z",
       "userInstruction": "目標に追加して",
       "target": 11849,
-      "currentVerifiedNames": 11829,
-      "remainingNames": 20,
+      "currentVerifiedNames": 11830,
+      "remainingNames": 19,
       "addedRequirement": "実用性の高いカードを優先する。ユーザー指定カード、採用実績が確認できるカード、汎用的な初動・マナ加速・ドロー・妨害・除去、主要テーマの不足カード、新弾の有力候補を先に扱う。用途の狭いカードや、会場・身体動作・未開封パックなどの特殊条件カードは後回しにする。採用実績と予測を区別し、選定理由を記録する。実装の容易さだけで優先度を上げない。",
       "retainedRequirements": [
         "公式能力全文・基本情報・画像・使用制限・再録・関連裁定を照合する",
@@ -964060,7 +964860,7 @@
       "codexGoalStatus": "active",
       "codexGoalBodyUpdated": false,
       "limitation": "Available goal tools do not edit objective text; native Codex UI access is disallowed. Priority is attached to both goal records in this progress file and AGENTS.md without resuming the paused goal.",
-      "resumedAt": "2026-12-10T14:39:51.949Z",
+      "resumedAt": "2026-12-10T14:56:57.763Z",
       "statusEvidence": "Existing goal returned active during this manual continuation. Priority requirement remains in AGENTS and both goal records; no automation was started."
     },
     "manualSession20261210": {
@@ -1016146,9 +1016946,9 @@
     }
   },
   "registrationStop": {
-    "phase": 2732,
+    "phase": 2733,
     "threshold": 11849,
-    "supportedNames": 11829,
+    "supportedNames": 11830,
     "pendingNames": 62,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
@@ -1016158,7 +1016958,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2732.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2733.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
