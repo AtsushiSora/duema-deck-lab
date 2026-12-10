@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-10",
   "catalogueNames": 11898,
-  "supportedNames": 11840,
-  "pendingNames": 58,
-  "phase": 2740,
+  "supportedNames": 11844,
+  "pendingNames": 54,
+  "phase": 2741,
   "added": 4,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -64,9 +64,9 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 29,
+    "クリーチャー": 26,
     "進化クリーチャー": 3,
-    "呪文": 17,
+    "呪文": 16,
     "スター進化クリーチャー": 1,
     "NEOクリーチャー": 2,
     "ドラグハート・フォートレス": 1,
@@ -76,7 +76,7 @@
     "進化クリーチャー(進化V)": 1
   },
   "reasons": {
-    "未対応の能力文": 48,
+    "未対応の能力文": 44,
     "複数面・特殊カードタイプまたは情報不足": 8,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
@@ -929557,20 +929557,546 @@
         "pushed": false,
         "pages": false,
         "netlifyUpdated": false
-      }
+      },
+      "resolvedAttempts": [
+        {
+          "name": "focused-2740",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/standard2740-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.329,
+          "log": "tmp/duema-target-10000/focused-2740.log",
+          "status": "resolved-fixture-API-expectations-full-focused-pass-confirmed",
+          "logSha256": "e78293e418808af7330d5ed79c71bf9aa27f6e49d59425d156e5b4e44dae81a4",
+          "replacementRuns": [
+            "focused-2740-final"
+          ]
+        }
+      ]
+    },
+    {
+      "phase": 2741,
+      "checkedAt": "2026-12-10T21:16:58.691Z",
+      "baseline": "f5d000afcf872e1e24e8aed6a88284db82c2aaa3",
+      "status": "verified-local",
+      "target": 11849,
+      "before": 11840,
+      "currentNames": 11844,
+      "supported": 11844,
+      "pending": 54,
+      "remainingNames": 5,
+      "added": [
+        {
+          "id": "dmd35-002",
+          "name": "ドキンダムBLACK"
+        },
+        {
+          "id": "dmd35-003",
+          "name": "轟獣X ゲリランチャー"
+        },
+        {
+          "id": "dmd35-006",
+          "name": "轟烈X ベガスダラー"
+        },
+        {
+          "id": "dmd35-005",
+          "name": "ドキンダム・チャンス"
+        }
+      ],
+      "reprints": [],
+      "duplicateNames": 0,
+      "manifest": "tools/support-phase-2741.json",
+      "results": {
+        "official-2741": {
+          "name": "official-2741",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2741.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.612,
+          "log": "tmp/duema-target-10000/official-2741.log",
+          "passed": 0,
+          "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+        },
+        "focused-2741-final": {
+          "name": "focused-2741-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/standard2741-effects.test.mjs",
+            "tests/gacha2741-boundaries.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.91,
+          "log": "tmp/duema-target-10000/focused-2741-final.log",
+          "passed": 65,
+          "logSha256": "7bb118006ee23b773530cb727c4779114d3d666a2c9b291d22591373160cc1b7"
+        },
+        "focused-2741-nested-st": {
+          "name": "focused-2741-nested-st",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=immediate Zax",
+            "tests/gacha2741-boundaries.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.5,
+          "log": "tmp/duema-target-10000/focused-2741-nested-st.log",
+          "passed": 2,
+          "logSha256": "8be33a544b514b18335b1315d9b94cb157929eb35dd2ccb2b99dac98ff28e4f1"
+        },
+        "related-2741-zero-baiken": {
+          "name": "related-2741-zero-baiken",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=ZERO|Baiken",
+            "tests/standard1315-effects.test.mjs",
+            "tests/standard1346-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.014,
+          "log": "tmp/duema-target-10000/related-2741-zero-baiken.log",
+          "passed": 5,
+          "logSha256": "385a2d1acda4054835a1d8335119130b17a46f4c77a1e9f36b24dd3f7c14e8e4"
+        },
+        "check-2741": {
+          "name": "check-2741",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.514,
+          "log": "tmp/duema-target-10000/check-2741.log",
+          "passed": 0,
+          "logSha256": "b6a424221f2841702809b9e7111370b112cc3a5f55aeec0d3873397c5bae5592"
+        },
+        "audit-2741": {
+          "name": "audit-2741",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.047,
+          "log": "tmp/duema-target-10000/audit-2741.log",
+          "passed": 0,
+          "logSha256": "85221393ed74ce3d21e600e77d054f38067663a5540b78f0fa420d014717eec6"
+        },
+        "invariants-2741": {
+          "name": "invariants-2741",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2740/invariants.mjs",
+            "2741"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.987,
+          "log": "tmp/duema-target-10000/invariants-2741.log",
+          "passed": 0,
+          "logSha256": "f97cc2a1ce6d2531b68083506fd788f0bb1e57954be7e1b03d4fdd5fa6369f48"
+        }
+      },
+      "coverage": {
+        "distinctPassedCases": 72,
+        "bothSeats": true,
+        "allSixPaperOutcomes": true,
+        "opponentOwnedConsentAndDecline": true,
+        "mandatoryTargetsAndNativeReplacements": true,
+        "completePrintedKeywords": true,
+        "sequentialRolls": true,
+        "triggerDeferral37890": true,
+        "encryptedSaveAndTwoAccounts": true,
+        "deterministicRngAndAiPurity": true,
+        "physicalCardConservation": true,
+        "wholeNpmTestRepeated": false
+      },
+      "totalTestsPassed": 72,
+      "cases": [
+        {
+          "name": "2741 manual mana payment completes before opponent consent or any RNG 0",
+          "passed": true
+        },
+        {
+          "name": "2741 invasionZERO deploys Gerila at opponent end after a real free creature entry 0",
+          "passed": true
+        },
+        {
+          "name": "2741 invasionZERO remains unavailable after only a paid enemy summon 0",
+          "passed": true
+        },
+        {
+          "name": "2741 Baiken discard replacement and linked bounce finish before second roll 0",
+          "passed": true
+        },
+        {
+          "name": "2741 grave recovery respects APUL and the second draw still resolves 0",
+          "passed": true
+        },
+        {
+          "name": "2741 grave revival respects APUL and consumes no illegal creature 0",
+          "passed": true
+        },
+        {
+          "name": "2741 power0 death trigger waits until second roll before Stepple mana loss 0",
+          "passed": true
+        },
+        {
+          "name": "2741 milling last deck cards ends game before the next spell roll 0",
+          "passed": true
+        },
+        {
+          "name": "2741 choice AI never samples a hidden gacha outcome 0",
+          "passed": true
+        },
+        {
+          "name": "2741 manual mana payment completes before opponent consent or any RNG 1",
+          "passed": true
+        },
+        {
+          "name": "2741 invasionZERO deploys Gerila at opponent end after a real free creature entry 1",
+          "passed": true
+        },
+        {
+          "name": "2741 invasionZERO remains unavailable after only a paid enemy summon 1",
+          "passed": true
+        },
+        {
+          "name": "2741 Baiken discard replacement and linked bounce finish before second roll 1",
+          "passed": true
+        },
+        {
+          "name": "2741 grave recovery respects APUL and the second draw still resolves 1",
+          "passed": true
+        },
+        {
+          "name": "2741 grave revival respects APUL and consumes no illegal creature 1",
+          "passed": true
+        },
+        {
+          "name": "2741 power0 death trigger waits until second roll before Stepple mana loss 1",
+          "passed": true
+        },
+        {
+          "name": "2741 milling last deck cards ends game before the next spell roll 1",
+          "passed": true
+        },
+        {
+          "name": "2741 choice AI never samples a hidden gacha outcome 1",
+          "passed": true
+        },
+        {
+          "name": "phase2741 full official faces, stats, images, restrictions and original/reprint IDs",
+          "passed": true
+        },
+        {
+          "name": "2741 complete paid paper card and printed attack entry distinction dmd35-002 0",
+          "passed": true
+        },
+        {
+          "name": "2741 complete paid paper card and printed attack entry distinction dmd35-003 0",
+          "passed": true
+        },
+        {
+          "name": "2741 complete paid paper card and printed attack entry distinction dmd35-006 0",
+          "passed": true
+        },
+        {
+          "name": "2741 complete paid paper card and printed attack entry distinction dmd35-005 0",
+          "passed": true
+        },
+        {
+          "name": "2741 first face mills exactly3 physical top cards 0",
+          "passed": true
+        },
+        {
+          "name": "2741 third face returns a chosen evolution creature from grave and never breaks shields 0",
+          "passed": true
+        },
+        {
+          "name": "2741 fourth face lets the opponent choose their own discard across save 0",
+          "passed": true
+        },
+        {
+          "name": "2741 fifth face applies minus9000 then native death or turn expiry 0,false",
+          "passed": true
+        },
+        {
+          "name": "2741 fifth face applies minus9000 then native death or turn expiry 0,true",
+          "passed": true
+        },
+        {
+          "name": "2741 sixth face forces any nonevolution without grave-count or color limits 0",
+          "passed": true
+        },
+        {
+          "name": "2741 sixth face also revives a Nature-only creature 0",
+          "passed": true
+        },
+        {
+          "name": "2741 BLACK field ownership controls exactly1 or2 rolls 0,none",
+          "passed": true
+        },
+        {
+          "name": "2741 BLACK field ownership controls exactly1 or2 rolls 0,self",
+          "passed": true
+        },
+        {
+          "name": "2741 BLACK field ownership controls exactly1 or2 rolls 0,opponent",
+          "passed": true
+        },
+        {
+          "name": "2741 BLACK does not gain extra roll from a field deployed by a deferred entry trigger 0",
+          "passed": true
+        },
+        {
+          "name": "2741 BLACK second roll precedes a queued entry bounce of its own field 0",
+          "passed": true
+        },
+        {
+          "name": "2741 spell first mill is resolved before second mandatory recovery 0",
+          "passed": true
+        },
+        {
+          "name": "2741 spell revive entry draw waits until its second roll finishes 0",
+          "passed": true
+        },
+        {
+          "name": "2741 empty recovery and revival do not fabricate a target 0",
+          "passed": true
+        },
+        {
+          "name": "2741 same opponent agreement covers both printed machine types 0",
+          "passed": true
+        },
+        {
+          "name": "2741 no consent preserves BLACK speed attacker and W breaker 0",
+          "passed": true
+        },
+        {
+          "name": "2741 real S-trigger keeps source spell out of grave until both rolls resolve 0",
+          "passed": true
+        },
+        {
+          "name": "2741 native two-account opponent-owned discard leaves hidden hand private 0",
+          "passed": true
+        },
+        {
+          "name": "2741 complete paid paper card and printed attack entry distinction dmd35-002 1",
+          "passed": true
+        },
+        {
+          "name": "2741 complete paid paper card and printed attack entry distinction dmd35-003 1",
+          "passed": true
+        },
+        {
+          "name": "2741 complete paid paper card and printed attack entry distinction dmd35-006 1",
+          "passed": true
+        },
+        {
+          "name": "2741 complete paid paper card and printed attack entry distinction dmd35-005 1",
+          "passed": true
+        },
+        {
+          "name": "2741 first face mills exactly3 physical top cards 1",
+          "passed": true
+        },
+        {
+          "name": "2741 third face returns a chosen evolution creature from grave and never breaks shields 1",
+          "passed": true
+        },
+        {
+          "name": "2741 fourth face lets the opponent choose their own discard across save 1",
+          "passed": true
+        },
+        {
+          "name": "2741 fifth face applies minus9000 then native death or turn expiry 1,false",
+          "passed": true
+        },
+        {
+          "name": "2741 fifth face applies minus9000 then native death or turn expiry 1,true",
+          "passed": true
+        },
+        {
+          "name": "2741 sixth face forces any nonevolution without grave-count or color limits 1",
+          "passed": true
+        },
+        {
+          "name": "2741 sixth face also revives a Nature-only creature 1",
+          "passed": true
+        },
+        {
+          "name": "2741 BLACK field ownership controls exactly1 or2 rolls 1,none",
+          "passed": true
+        },
+        {
+          "name": "2741 BLACK field ownership controls exactly1 or2 rolls 1,self",
+          "passed": true
+        },
+        {
+          "name": "2741 BLACK field ownership controls exactly1 or2 rolls 1,opponent",
+          "passed": true
+        },
+        {
+          "name": "2741 BLACK does not gain extra roll from a field deployed by a deferred entry trigger 1",
+          "passed": true
+        },
+        {
+          "name": "2741 BLACK second roll precedes a queued entry bounce of its own field 1",
+          "passed": true
+        },
+        {
+          "name": "2741 spell first mill is resolved before second mandatory recovery 1",
+          "passed": true
+        },
+        {
+          "name": "2741 spell revive entry draw waits until its second roll finishes 1",
+          "passed": true
+        },
+        {
+          "name": "2741 empty recovery and revival do not fabricate a target 1",
+          "passed": true
+        },
+        {
+          "name": "2741 same opponent agreement covers both printed machine types 1",
+          "passed": true
+        },
+        {
+          "name": "2741 no consent preserves BLACK speed attacker and W breaker 1",
+          "passed": true
+        },
+        {
+          "name": "2741 real S-trigger keeps source spell out of grave until both rolls resolve 1",
+          "passed": true
+        },
+        {
+          "name": "2741 native two-account opponent-owned discard leaves hidden hand private 1",
+          "passed": true
+        },
+        {
+          "name": "2741 immediate Zax S-trigger nests a complete second gacha and restores outer rolls 0",
+          "passed": true
+        },
+        {
+          "name": "2741 immediate Zax S-trigger nests a complete second gacha and restores outer rolls 1",
+          "passed": true
+        },
+        {
+          "name": "ZERO declares each copy after active end effects and casts chosen copies in order",
+          "passed": true
+        },
+        {
+          "name": "ZERO checks an actual free entrant and allows an optional declaration true",
+          "passed": true
+        },
+        {
+          "name": "ZERO checks an actual free entrant and allows an optional declaration false",
+          "passed": true
+        },
+        {
+          "name": "ZERO does not declare for a paid summon or a spell being cast",
+          "passed": true
+        },
+        {
+          "name": "Baiken can bounce itself before the opposing unpaid-entry trigger resolves (QA32395)",
+          "passed": true
+        }
+      ],
+      "invariants": {
+        "phase": 2741,
+        "baseline": "f5d000afcf872e1e24e8aed6a88284db82c2aaa3",
+        "before": 11840,
+        "after": 11844,
+        "added": 4,
+        "oldDefinitionsUnchanged": 11840,
+        "oldImageUrlsUnchanged": 11840,
+        "duplicateNames": 0,
+        "duplicateIds": 0,
+        "existingCatalogueAndDetailsUnchanged": true,
+        "existingServerAndDeckStorageFilesUnchanged": true,
+        "existingIdsAndSaveFormatPreserved": true
+      },
+      "incompleteVerification": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "engineVersion": "0.605.58",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      },
+      "resolvedAttempts": [
+        {
+          "name": "focused-2741",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/standard2741-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.168,
+          "log": "tmp/duema-target-10000/focused-2741.log",
+          "status": "resolved-fixture-API-expectations-full-focused-pass-confirmed",
+          "logSha256": "0a37b2dfc494a1be74f7b31657eb55645c83b526f1f93d41caf931e998823355",
+          "replacementRuns": [
+            "focused-2741-discard-fixes",
+            "focused-2741-edge-fixes",
+            "focused-2741-final"
+          ]
+        },
+        {
+          "name": "focused-2741-boundaries",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/gacha2741-boundaries.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.579,
+          "log": "tmp/duema-target-10000/focused-2741-boundaries.log",
+          "status": "resolved-fixture-API-expectations-full-focused-pass-confirmed",
+          "logSha256": "0b52f9e5fc7d41f9758b0b1fdbb366f3c2db3559c7b6bfcc28461c3d346094f5",
+          "replacementRuns": [
+            "focused-2741-discard-fixes",
+            "focused-2741-edge-fixes",
+            "focused-2741-final"
+          ]
+        }
+      ]
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2740,
-    "nextPhase": 2741,
+    "lastVerifiedPhase": 2741,
+    "nextPhase": 2742,
     "workInProgress": false,
     "nextCandidates": [
-      "dmd35-002",
-      "dmd35-003",
-      "dmd35-006",
-      "dmd35-005"
+      "Other ordinary cards retain their recorded primary metadata/ruling gaps; do not pad the remaining5 names with reprints or partial implementations."
     ],
-    "steps": "Last verified phase2740, 11840 distinct nameKey names, 9 to11849. User-approved app-randomization only for the8 gacha cards, opponent consent in game. Continue the remaining Dokindam4 with complete native tests, related regression, check/audit/invariants and local commit. No push/publication/Netlify, automation, full npm test or unchanged long groups.",
+    "steps": "Last verified phase2741, 11844 distinct nameKey names, 5 to11849. User-approved app-randomization only for the8 gacha cards, opponent consent in game. All requested gacha8 complete; preserve other original primary-evidence holds and practical priority. No push/publication/Netlify, automation, full npm test or unchanged long groups.",
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -930414,11 +930940,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2740,
-      "baseline": "cadb29be8d38424ed6d0b675b05a1d05f5be29e1",
-      "supportedNames": 11840,
-      "artifact": "tools/target10000-registration-checkpoint-2740.json",
-      "checkedAt": "2026-12-10T21:07:36.232Z"
+      "phase": 2741,
+      "baseline": "f5d000afcf872e1e24e8aed6a88284db82c2aaa3",
+      "supportedNames": 11844,
+      "artifact": "tools/target10000-registration-checkpoint-2741.json",
+      "checkedAt": "2026-12-10T21:16:58.691Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -933482,8 +934008,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11840,
-      "remaining": 9,
+      "currentNames": 11844,
+      "remaining": 5,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -933492,8 +934018,8 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2740,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2740.json",
+      "lastPhase": 2741,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2741.json",
       "nextCandidates": [
         "Refresh official DM26-RP4 product/video reveals for practical ordinary cards; all 51 currently registered official previews reconciled.",
         "dm22rp2-007:あるまじきモンジロー（全文の読み照合根拠を再確認、部分対応は加算しない）",
@@ -933516,7 +934042,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 485,
+      "addedNames": 489,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -966822,8 +967348,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11840,
-      "remaining": 9,
+      "currentNames": 11844,
+      "remaining": 5,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -966832,8 +967358,8 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2740,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2740.json",
+      "lastPhase": 2741,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2741.json",
       "nextCandidates": [
         "Refresh official DM26-RP4 product/video reveals for practical ordinary cards; all 51 currently registered official previews reconciled.",
         "dm22rp2-007:あるまじきモンジロー（全文の読み照合根拠を再確認、部分対応は加算しない）",
@@ -966856,7 +967382,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 485,
+      "addedNames": 489,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -968184,11 +968710,11 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11840,
+      "currentNames": 11844,
       "addedNames": 338,
-      "remaining": 9,
+      "remaining": 5,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2740,
+      "lastVerifiedPhase": 2741,
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
@@ -968543,13 +969069,13 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-10T16:22:30.014Z",
+      "checkedAt": "2026-12-10T21:16:59.154Z",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11836,
-      "completedNames": 83,
-      "remainingNames": 13,
+      "currentSupportedNames": 11844,
+      "completedNames": 91,
+      "remainingNames": 5,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -968605,7 +969131,9 @@
         2736,
         2737,
         2738,
-        2739
+        2739,
+        2740,
+        2741
       ],
       "added": [
         {
@@ -969021,6 +969549,54 @@
           "name": "邪具 ガンマ=ガンマ",
           "phase": 2739,
           "checkpoint": "tools/target10000-registration-checkpoint-2739.json"
+        },
+        {
+          "id": "dmd34-001",
+          "name": "宿命のドギラゴン銀刃",
+          "phase": 2740,
+          "checkpoint": "tools/target10000-registration-checkpoint-2740.json"
+        },
+        {
+          "id": "dmd34-003",
+          "name": "超DX ブリキンジェット",
+          "phase": 2740,
+          "checkpoint": "tools/target10000-registration-checkpoint-2740.json"
+        },
+        {
+          "id": "dmd34-008",
+          "name": "運命の新星 クシカーツ",
+          "phase": 2740,
+          "checkpoint": "tools/target10000-registration-checkpoint-2740.json"
+        },
+        {
+          "id": "dmd34-004",
+          "name": "ドギラゴン・チャンス",
+          "phase": 2740,
+          "checkpoint": "tools/target10000-registration-checkpoint-2740.json"
+        },
+        {
+          "id": "dmd35-002",
+          "name": "ドキンダムBLACK",
+          "phase": 2741,
+          "checkpoint": "tools/target10000-registration-checkpoint-2741.json"
+        },
+        {
+          "id": "dmd35-003",
+          "name": "轟獣X ゲリランチャー",
+          "phase": 2741,
+          "checkpoint": "tools/target10000-registration-checkpoint-2741.json"
+        },
+        {
+          "id": "dmd35-006",
+          "name": "轟烈X ベガスダラー",
+          "phase": 2741,
+          "checkpoint": "tools/target10000-registration-checkpoint-2741.json"
+        },
+        {
+          "id": "dmd35-005",
+          "name": "ドキンダム・チャンス",
+          "phase": 2741,
+          "checkpoint": "tools/target10000-registration-checkpoint-2741.json"
         }
       ],
       "latestVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
@@ -969155,7 +969731,7 @@
         "sha256": "f1066364a179b8aa39daefac1135b056a290184ad7928905816fc1be9bac064e",
         "verifiedBy": "Official two images + focused-2700-6099-final + check-2700 + build-card-printings.mjs; included as a separate verified generated-table commit after main phase2700 commit."
       },
-      "latestVerifiedPhase": 2739,
+      "latestVerifiedPhase": 2741,
       "resolvedHolds": [
         {
           "id": "dm25rp4-025",
@@ -969325,10 +969901,10 @@
         "checkPassed": true,
         "localCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa"
       },
-      "currentNames": 11836,
-      "addedNames": 83,
-      "remaining": 13,
-      "lastVerifiedPhase": 2739,
+      "currentNames": 11844,
+      "addedNames": 91,
+      "remaining": 5,
+      "lastVerifiedPhase": 2741,
       "latestBasicInformationCorrection": {
         "artifact": "tools/target10000-blaster-civilization-correction-2722.json",
         "id": "dm26rp4-010",
@@ -969402,15 +969978,15 @@
       ]
     },
     "lastTurnResult": {
-      "checkedAt": "2026-12-10T21:07:36.232Z",
+      "checkedAt": "2026-12-10T21:16:58.691Z",
       "kind": "user-approved-paper-gacha",
-      "phase": 2740,
-      "supportedNames": 11840,
+      "phase": 2741,
+      "supportedNames": 11844,
       "addedNames": 4,
-      "remainingNames": 9,
-      "artifact": "tools/target10000-registration-checkpoint-2740.json",
+      "remainingNames": 5,
+      "artifact": "tools/target10000-registration-checkpoint-2741.json",
       "coverage": {
-        "distinctPassedCases": 112,
+        "distinctPassedCases": 72,
         "bothSeats": true,
         "allSixPaperOutcomes": true,
         "opponentOwnedConsentAndDecline": true,
@@ -971988,10 +972564,10 @@
       "netlifyPublishedDeploy": "6b0339a3c70a75ba4e6a5808"
     },
     "latestRegisteredCardAddition": {
-      "phase": 2740,
-      "artifact": "tools/target10000-registration-checkpoint-2740.json",
+      "phase": 2741,
+      "artifact": "tools/target10000-registration-checkpoint-2741.json",
       "coverage": {
-        "distinctPassedCases": 112,
+        "distinctPassedCases": 72,
         "bothSeats": true,
         "allSixPaperOutcomes": true,
         "opponentOwnedConsentAndDecline": true,
@@ -972006,20 +972582,20 @@
       },
       "added": [
         {
-          "id": "dmd34-001",
-          "name": "宿命のドギラゴン銀刃"
+          "id": "dmd35-002",
+          "name": "ドキンダムBLACK"
         },
         {
-          "id": "dmd34-003",
-          "name": "超DX ブリキンジェット"
+          "id": "dmd35-003",
+          "name": "轟獣X ゲリランチャー"
         },
         {
-          "id": "dmd34-008",
-          "name": "運命の新星 クシカーツ"
+          "id": "dmd35-006",
+          "name": "轟烈X ベガスダラー"
         },
         {
-          "id": "dmd34-004",
-          "name": "ドギラゴン・チャンス"
+          "id": "dmd35-005",
+          "name": "ドキンダム・チャンス"
         }
       ]
     },
@@ -972299,7 +972875,7 @@
     "latestGachaPrimaryReview": {
       "artifact": "tools/target10000-gacha-check-card-review-2740.json",
       "checkedAt": "2026-12-10T16:42:04.314Z",
-      "status": "primary-research-verified-policy-answer-pending",
+      "status": "implemented-and-verified-local",
       "sourceVerifiedCandidateIds": [
         "dmd34-001",
         "dmd34-003",
@@ -972308,7 +972884,7 @@
       ],
       "supportedNames": 11836,
       "remainingNames": 13,
-      "registered": false,
+      "registered": true,
       "policyQuestion": {
         "status": "approved-by-user",
         "askedVia": "request_user_input_async",
@@ -972317,12 +972893,20 @@
         "defaultWhileUnanswered": "Do not implement app-randomization or count gacha cards. Preserve practical-card-first priority; no assumption of approval from silence.",
         "answer": "それで実装して"
       },
-      "implementationCheckpoint": "tools/target10000-registration-checkpoint-2740.json"
+      "implementationCheckpoint": "tools/target10000-registration-checkpoint-2741.json",
+      "implementationPhases": [
+        2740,
+        2741
+      ],
+      "verificationCheckpoints": [
+        "tools/target10000-registration-checkpoint-2740.json",
+        "tools/target10000-registration-checkpoint-2741.json"
+      ]
     },
     "latestDokindamPrimaryReview": {
       "artifact": "tools/target10000-dokindam-check-card-review-2740.json",
       "checkedAt": "2026-12-10T16:45:30.543Z",
-      "status": "primary-research-verified-policy-answer-pending",
+      "status": "implemented-and-verified-local",
       "supportedNames": 11836,
       "remainingNames": 13,
       "namesAdded": 0,
@@ -972345,7 +972929,16 @@
         "defaultWhileUnanswered": "Do not implement app-randomization or count gacha cards. Preserve practical-card-first priority; no assumption of approval from silence.",
         "answer": "それで実装して"
       },
-      "implementationCheckpoint": "tools/target10000-registration-checkpoint-2740.json"
+      "implementationCheckpoint": "tools/target10000-registration-checkpoint-2741.json",
+      "registered": true,
+      "implementationPhases": [
+        2740,
+        2741
+      ],
+      "verificationCheckpoints": [
+        "tools/target10000-registration-checkpoint-2740.json",
+        "tools/target10000-registration-checkpoint-2741.json"
+      ]
     },
     "registrationBlockedAudit": {
       "artifact": "tools/target10000-registration-blocked-audit-2740.json",
@@ -972374,23 +972967,14 @@
       },
       "gachaPolicyResolved": {
         "instruction": "それで実装して",
-        "approval": {
-          "instruction": "それで実装して",
-          "acceptedAt": "2026-12-10T20:56:18.620Z",
-          "candidateIds": [
-            "dmd34-001",
-            "dmd34-003",
-            "dmd34-008",
-            "dmd34-004",
-            "dmd35-002",
-            "dmd35-003",
-            "dmd35-006",
-            "dmd35-005"
-          ],
-          "scope": "App-randomization for these eight cards with actual opponent consent in friend games. Does not authorize other external-condition simplifications or deployment."
-        },
-        "verifiedPhase": 2740,
-        "artifact": "tools/target10000-registration-checkpoint-2740.json"
+        "approvedScope": "These8 cards use exact paper tables and app randomness with actual opponent consent.",
+        "completedPhases": [
+          2740,
+          2741
+        ],
+        "namesAdded": 8,
+        "currentNames": 11844,
+        "remainingNames": 5
       }
     },
     "gachaAppRandomizationApproval": {
@@ -972407,6 +972991,81 @@
         "dmd35-005"
       ],
       "scope": "App-randomization for these eight cards with actual opponent consent in friend games. Does not authorize other external-condition simplifications or deployment."
+    },
+    "latestGachaImplementation": {
+      "checkedAt": "2026-12-10T21:16:59.154Z",
+      "status": "all8-verified-local-not-published",
+      "before": 11836,
+      "after": 11844,
+      "addedNames": 8,
+      "target": 11849,
+      "remainingNames": 5,
+      "phases": [
+        2740,
+        2741
+      ],
+      "cards": [
+        {
+          "id": "dmd34-001",
+          "name": "宿命のドギラゴン銀刃"
+        },
+        {
+          "id": "dmd34-003",
+          "name": "超DX ブリキンジェット"
+        },
+        {
+          "id": "dmd34-008",
+          "name": "運命の新星 クシカーツ"
+        },
+        {
+          "id": "dmd34-004",
+          "name": "ドギラゴン・チャンス"
+        },
+        {
+          "id": "dmd35-002",
+          "name": "ドキンダムBLACK"
+        },
+        {
+          "id": "dmd35-003",
+          "name": "轟獣X ゲリランチャー"
+        },
+        {
+          "id": "dmd35-006",
+          "name": "轟烈X ベガスダラー"
+        },
+        {
+          "id": "dmd35-005",
+          "name": "ドキンダム・チャンス"
+        }
+      ],
+      "checkpoints": [
+        "tools/target10000-registration-checkpoint-2740.json",
+        "tools/target10000-registration-checkpoint-2741.json"
+      ],
+      "distinctPassedCases": 184,
+      "verification": {
+        "fullOfficialAbilityTextAndStats": true,
+        "originalIdsAndSinglePrints": true,
+        "allSixOutcomesOfBothPaperTables": true,
+        "opponentAgreementAndDecline": true,
+        "mandatoryTargetsAndProtection": true,
+        "fieldCheckAfterFirstRoll": true,
+        "turnEndInvasionZERO": true,
+        "normalAndShieldTriggerCasting": true,
+        "manualManaPayment": true,
+        "baikenReplacement": true,
+        "triggerDeferralAndNestedZaxSpell": true,
+        "encryptedSaveAndTwoAccountAuthority": true,
+        "hiddenOpponentHandNotExposed": true,
+        "oldDefinitionsAndFormatsPreserved": true,
+        "checkPassedEachBatch": true
+      },
+      "fullSuiteStatus": "中断・合否未確認",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      }
     }
   },
   "registeredCardVerification": {
@@ -1024436,10 +1025095,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2740,
+    "phase": 2741,
     "threshold": 11849,
-    "supportedNames": 11840,
-    "pendingNames": 58,
+    "supportedNames": 11844,
+    "pendingNames": 54,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -1024448,7 +1025107,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2740.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2741.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

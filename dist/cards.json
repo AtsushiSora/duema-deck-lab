@@ -403065,15 +403065,125 @@
       ],
       "supportBatch": "phase-2740",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmd35-002",
+      "name": "ドキンダムBLACK",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 6000,
+      "race": "禁断ソニック・コマンド/マスター・イニシャルズ",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーが攻撃する時、ドキンダム・ガチャを１度回して、その能力を使う。その後、自分のフィールドがバトルゾーンにあれば、もう１度ドキンダム・ガチャを回して、その能力を使う。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd35-002",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 2,
+      "g34Attack": [
+        {
+          "op": "Gacha2740",
+          "machine": "dokindam",
+          "n": 1,
+          "extraField": true
+        }
+      ],
+      "supportBatch": "phase-2741",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmd35-003",
+      "name": "轟獣X ゲリランチャー",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "ソニック・コマンド/ゲリラ・コマンド/イニシャルズ",
+      "text": "侵略ZERO：相手のターンの終わりに、そのターン相手がコストを支払わずにクリーチャーをバトルゾーンに出していたら、このクリーチャーを自分の手札からバトルゾーンに出してもよい。\nこのクリーチャーが攻撃する時、ドキンダム・ガチャを１度回して、その能力を使う。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd35-003",
+      "limit": 4,
+      "g1315InvasionZero": true,
+      "g34Attack": [
+        {
+          "op": "Gacha2740",
+          "machine": "dokindam",
+          "n": 1
+        }
+      ],
+      "supportBatch": "phase-2741",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmd35-006",
+      "name": "轟烈X ベガスダラー",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 4000,
+      "race": "ソニック・コマンド/マジック・コマンド/イニシャルズ",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\nこのクリーチャーがバトルゾーンに出た時、ドキンダム・ガチャを１度回して、その能力を使う。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd35-006",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Gacha2740",
+          "machine": "dokindam",
+          "n": 1
+        }
+      ],
+      "supportBatch": "phase-2741",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmd35-005",
+      "name": "ドキンダム・チャンス",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\nドキンダム・ガチャを２度回す。回すたびに、その能力を使う。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmd35-005",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Gacha2740",
+          "machine": "dokindam",
+          "n": 2,
+          "spell": true
+        }
+      ],
+      "supportBatch": "phase-2741",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2740,
-    "checkedAt": "2026-12-10T20:56:18.453Z",
-    "baseCount": 11836,
+    "phase": 2741,
+    "checkedAt": "2026-12-10T21:08:22.899Z",
+    "baseCount": 11840,
     "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 11840,
+    "totalCount": 11844,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
       "https://dm.takaratomy.co.jp/rule/qa_old/37887/",
@@ -447278,6 +447388,27 @@
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
+        ],
+        "next": [
+          "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2740,
+        "checkedAt": "2026-12-10T20:56:18.453Z",
+        "baseCount": 11836,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 11840,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37887/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37888/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37889/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37890/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37891/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37892/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37893/"
         ],
         "next": [
           "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"

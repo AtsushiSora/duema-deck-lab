@@ -1,0 +1,509 @@
+{
+  "phase": 2741,
+  "checkedAt": "2026-12-10T21:16:58.691Z",
+  "baseline": "f5d000afcf872e1e24e8aed6a88284db82c2aaa3",
+  "status": "verified-local",
+  "target": 11849,
+  "before": 11840,
+  "currentNames": 11844,
+  "supported": 11844,
+  "pending": 54,
+  "remainingNames": 5,
+  "added": [
+    {
+      "id": "dmd35-002",
+      "name": "ドキンダムBLACK"
+    },
+    {
+      "id": "dmd35-003",
+      "name": "轟獣X ゲリランチャー"
+    },
+    {
+      "id": "dmd35-006",
+      "name": "轟烈X ベガスダラー"
+    },
+    {
+      "id": "dmd35-005",
+      "name": "ドキンダム・チャンス"
+    }
+  ],
+  "reprints": [],
+  "duplicateNames": 0,
+  "manifest": "tools/support-phase-2741.json",
+  "results": {
+    "official-2741": {
+      "name": "official-2741",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2741.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.612,
+      "log": "tmp/duema-target-10000/official-2741.log",
+      "passed": 0,
+      "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+    },
+    "focused-2741-final": {
+      "name": "focused-2741-final",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/standard2741-effects.test.mjs",
+        "tests/gacha2741-boundaries.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.91,
+      "log": "tmp/duema-target-10000/focused-2741-final.log",
+      "passed": 65,
+      "logSha256": "7bb118006ee23b773530cb727c4779114d3d666a2c9b291d22591373160cc1b7"
+    },
+    "focused-2741-nested-st": {
+      "name": "focused-2741-nested-st",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=immediate Zax",
+        "tests/gacha2741-boundaries.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.5,
+      "log": "tmp/duema-target-10000/focused-2741-nested-st.log",
+      "passed": 2,
+      "logSha256": "8be33a544b514b18335b1315d9b94cb157929eb35dd2ccb2b99dac98ff28e4f1"
+    },
+    "related-2741-zero-baiken": {
+      "name": "related-2741-zero-baiken",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=ZERO|Baiken",
+        "tests/standard1315-effects.test.mjs",
+        "tests/standard1346-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.014,
+      "log": "tmp/duema-target-10000/related-2741-zero-baiken.log",
+      "passed": 5,
+      "logSha256": "385a2d1acda4054835a1d8335119130b17a46f4c77a1e9f36b24dd3f7c14e8e4"
+    },
+    "check-2741": {
+      "name": "check-2741",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.514,
+      "log": "tmp/duema-target-10000/check-2741.log",
+      "passed": 0,
+      "logSha256": "b6a424221f2841702809b9e7111370b112cc3a5f55aeec0d3873397c5bae5592"
+    },
+    "audit-2741": {
+      "name": "audit-2741",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.047,
+      "log": "tmp/duema-target-10000/audit-2741.log",
+      "passed": 0,
+      "logSha256": "85221393ed74ce3d21e600e77d054f38067663a5540b78f0fa420d014717eec6"
+    },
+    "invariants-2741": {
+      "name": "invariants-2741",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/phase2740/invariants.mjs",
+        "2741"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.987,
+      "log": "tmp/duema-target-10000/invariants-2741.log",
+      "passed": 0,
+      "logSha256": "f97cc2a1ce6d2531b68083506fd788f0bb1e57954be7e1b03d4fdd5fa6369f48"
+    }
+  },
+  "coverage": {
+    "distinctPassedCases": 72,
+    "bothSeats": true,
+    "allSixPaperOutcomes": true,
+    "opponentOwnedConsentAndDecline": true,
+    "mandatoryTargetsAndNativeReplacements": true,
+    "completePrintedKeywords": true,
+    "sequentialRolls": true,
+    "triggerDeferral37890": true,
+    "encryptedSaveAndTwoAccounts": true,
+    "deterministicRngAndAiPurity": true,
+    "physicalCardConservation": true,
+    "wholeNpmTestRepeated": false
+  },
+  "totalTestsPassed": 72,
+  "cases": [
+    {
+      "name": "2741 manual mana payment completes before opponent consent or any RNG 0",
+      "passed": true
+    },
+    {
+      "name": "2741 invasionZERO deploys Gerila at opponent end after a real free creature entry 0",
+      "passed": true
+    },
+    {
+      "name": "2741 invasionZERO remains unavailable after only a paid enemy summon 0",
+      "passed": true
+    },
+    {
+      "name": "2741 Baiken discard replacement and linked bounce finish before second roll 0",
+      "passed": true
+    },
+    {
+      "name": "2741 grave recovery respects APUL and the second draw still resolves 0",
+      "passed": true
+    },
+    {
+      "name": "2741 grave revival respects APUL and consumes no illegal creature 0",
+      "passed": true
+    },
+    {
+      "name": "2741 power0 death trigger waits until second roll before Stepple mana loss 0",
+      "passed": true
+    },
+    {
+      "name": "2741 milling last deck cards ends game before the next spell roll 0",
+      "passed": true
+    },
+    {
+      "name": "2741 choice AI never samples a hidden gacha outcome 0",
+      "passed": true
+    },
+    {
+      "name": "2741 manual mana payment completes before opponent consent or any RNG 1",
+      "passed": true
+    },
+    {
+      "name": "2741 invasionZERO deploys Gerila at opponent end after a real free creature entry 1",
+      "passed": true
+    },
+    {
+      "name": "2741 invasionZERO remains unavailable after only a paid enemy summon 1",
+      "passed": true
+    },
+    {
+      "name": "2741 Baiken discard replacement and linked bounce finish before second roll 1",
+      "passed": true
+    },
+    {
+      "name": "2741 grave recovery respects APUL and the second draw still resolves 1",
+      "passed": true
+    },
+    {
+      "name": "2741 grave revival respects APUL and consumes no illegal creature 1",
+      "passed": true
+    },
+    {
+      "name": "2741 power0 death trigger waits until second roll before Stepple mana loss 1",
+      "passed": true
+    },
+    {
+      "name": "2741 milling last deck cards ends game before the next spell roll 1",
+      "passed": true
+    },
+    {
+      "name": "2741 choice AI never samples a hidden gacha outcome 1",
+      "passed": true
+    },
+    {
+      "name": "phase2741 full official faces, stats, images, restrictions and original/reprint IDs",
+      "passed": true
+    },
+    {
+      "name": "2741 complete paid paper card and printed attack entry distinction dmd35-002 0",
+      "passed": true
+    },
+    {
+      "name": "2741 complete paid paper card and printed attack entry distinction dmd35-003 0",
+      "passed": true
+    },
+    {
+      "name": "2741 complete paid paper card and printed attack entry distinction dmd35-006 0",
+      "passed": true
+    },
+    {
+      "name": "2741 complete paid paper card and printed attack entry distinction dmd35-005 0",
+      "passed": true
+    },
+    {
+      "name": "2741 first face mills exactly3 physical top cards 0",
+      "passed": true
+    },
+    {
+      "name": "2741 third face returns a chosen evolution creature from grave and never breaks shields 0",
+      "passed": true
+    },
+    {
+      "name": "2741 fourth face lets the opponent choose their own discard across save 0",
+      "passed": true
+    },
+    {
+      "name": "2741 fifth face applies minus9000 then native death or turn expiry 0,false",
+      "passed": true
+    },
+    {
+      "name": "2741 fifth face applies minus9000 then native death or turn expiry 0,true",
+      "passed": true
+    },
+    {
+      "name": "2741 sixth face forces any nonevolution without grave-count or color limits 0",
+      "passed": true
+    },
+    {
+      "name": "2741 sixth face also revives a Nature-only creature 0",
+      "passed": true
+    },
+    {
+      "name": "2741 BLACK field ownership controls exactly1 or2 rolls 0,none",
+      "passed": true
+    },
+    {
+      "name": "2741 BLACK field ownership controls exactly1 or2 rolls 0,self",
+      "passed": true
+    },
+    {
+      "name": "2741 BLACK field ownership controls exactly1 or2 rolls 0,opponent",
+      "passed": true
+    },
+    {
+      "name": "2741 BLACK does not gain extra roll from a field deployed by a deferred entry trigger 0",
+      "passed": true
+    },
+    {
+      "name": "2741 BLACK second roll precedes a queued entry bounce of its own field 0",
+      "passed": true
+    },
+    {
+      "name": "2741 spell first mill is resolved before second mandatory recovery 0",
+      "passed": true
+    },
+    {
+      "name": "2741 spell revive entry draw waits until its second roll finishes 0",
+      "passed": true
+    },
+    {
+      "name": "2741 empty recovery and revival do not fabricate a target 0",
+      "passed": true
+    },
+    {
+      "name": "2741 same opponent agreement covers both printed machine types 0",
+      "passed": true
+    },
+    {
+      "name": "2741 no consent preserves BLACK speed attacker and W breaker 0",
+      "passed": true
+    },
+    {
+      "name": "2741 real S-trigger keeps source spell out of grave until both rolls resolve 0",
+      "passed": true
+    },
+    {
+      "name": "2741 native two-account opponent-owned discard leaves hidden hand private 0",
+      "passed": true
+    },
+    {
+      "name": "2741 complete paid paper card and printed attack entry distinction dmd35-002 1",
+      "passed": true
+    },
+    {
+      "name": "2741 complete paid paper card and printed attack entry distinction dmd35-003 1",
+      "passed": true
+    },
+    {
+      "name": "2741 complete paid paper card and printed attack entry distinction dmd35-006 1",
+      "passed": true
+    },
+    {
+      "name": "2741 complete paid paper card and printed attack entry distinction dmd35-005 1",
+      "passed": true
+    },
+    {
+      "name": "2741 first face mills exactly3 physical top cards 1",
+      "passed": true
+    },
+    {
+      "name": "2741 third face returns a chosen evolution creature from grave and never breaks shields 1",
+      "passed": true
+    },
+    {
+      "name": "2741 fourth face lets the opponent choose their own discard across save 1",
+      "passed": true
+    },
+    {
+      "name": "2741 fifth face applies minus9000 then native death or turn expiry 1,false",
+      "passed": true
+    },
+    {
+      "name": "2741 fifth face applies minus9000 then native death or turn expiry 1,true",
+      "passed": true
+    },
+    {
+      "name": "2741 sixth face forces any nonevolution without grave-count or color limits 1",
+      "passed": true
+    },
+    {
+      "name": "2741 sixth face also revives a Nature-only creature 1",
+      "passed": true
+    },
+    {
+      "name": "2741 BLACK field ownership controls exactly1 or2 rolls 1,none",
+      "passed": true
+    },
+    {
+      "name": "2741 BLACK field ownership controls exactly1 or2 rolls 1,self",
+      "passed": true
+    },
+    {
+      "name": "2741 BLACK field ownership controls exactly1 or2 rolls 1,opponent",
+      "passed": true
+    },
+    {
+      "name": "2741 BLACK does not gain extra roll from a field deployed by a deferred entry trigger 1",
+      "passed": true
+    },
+    {
+      "name": "2741 BLACK second roll precedes a queued entry bounce of its own field 1",
+      "passed": true
+    },
+    {
+      "name": "2741 spell first mill is resolved before second mandatory recovery 1",
+      "passed": true
+    },
+    {
+      "name": "2741 spell revive entry draw waits until its second roll finishes 1",
+      "passed": true
+    },
+    {
+      "name": "2741 empty recovery and revival do not fabricate a target 1",
+      "passed": true
+    },
+    {
+      "name": "2741 same opponent agreement covers both printed machine types 1",
+      "passed": true
+    },
+    {
+      "name": "2741 no consent preserves BLACK speed attacker and W breaker 1",
+      "passed": true
+    },
+    {
+      "name": "2741 real S-trigger keeps source spell out of grave until both rolls resolve 1",
+      "passed": true
+    },
+    {
+      "name": "2741 native two-account opponent-owned discard leaves hidden hand private 1",
+      "passed": true
+    },
+    {
+      "name": "2741 immediate Zax S-trigger nests a complete second gacha and restores outer rolls 0",
+      "passed": true
+    },
+    {
+      "name": "2741 immediate Zax S-trigger nests a complete second gacha and restores outer rolls 1",
+      "passed": true
+    },
+    {
+      "name": "ZERO declares each copy after active end effects and casts chosen copies in order",
+      "passed": true
+    },
+    {
+      "name": "ZERO checks an actual free entrant and allows an optional declaration true",
+      "passed": true
+    },
+    {
+      "name": "ZERO checks an actual free entrant and allows an optional declaration false",
+      "passed": true
+    },
+    {
+      "name": "ZERO does not declare for a paid summon or a spell being cast",
+      "passed": true
+    },
+    {
+      "name": "Baiken can bounce itself before the opposing unpaid-entry trigger resolves (QA32395)",
+      "passed": true
+    }
+  ],
+  "invariants": {
+    "phase": 2741,
+    "baseline": "f5d000afcf872e1e24e8aed6a88284db82c2aaa3",
+    "before": 11840,
+    "after": 11844,
+    "added": 4,
+    "oldDefinitionsUnchanged": 11840,
+    "oldImageUrlsUnchanged": 11840,
+    "duplicateNames": 0,
+    "duplicateIds": 0,
+    "existingCatalogueAndDetailsUnchanged": true,
+    "existingServerAndDeckStorageFilesUnchanged": true,
+    "existingIdsAndSaveFormatPreserved": true
+  },
+  "incompleteVerification": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "engineVersion": "0.605.58",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "resolvedAttempts": [
+    {
+      "name": "focused-2741",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/standard2741-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 4.168,
+      "log": "tmp/duema-target-10000/focused-2741.log",
+      "status": "resolved-fixture-API-expectations-full-focused-pass-confirmed",
+      "logSha256": "0a37b2dfc494a1be74f7b31657eb55645c83b526f1f93d41caf931e998823355",
+      "replacementRuns": [
+        "focused-2741-discard-fixes",
+        "focused-2741-edge-fixes",
+        "focused-2741-final"
+      ]
+    },
+    {
+      "name": "focused-2741-boundaries",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/gacha2741-boundaries.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.579,
+      "log": "tmp/duema-target-10000/focused-2741-boundaries.log",
+      "status": "resolved-fixture-API-expectations-full-focused-pass-confirmed",
+      "logSha256": "0b52f9e5fc7d41f9758b0b1fdbb366f3c2db3559c7b6bfcc28461c3d346094f5",
+      "replacementRuns": [
+        "focused-2741-discard-fixes",
+        "focused-2741-edge-fixes",
+        "focused-2741-final"
+      ]
+    }
+  ]
+}
