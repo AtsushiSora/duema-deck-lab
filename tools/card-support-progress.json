@@ -922550,7 +922550,10 @@
         }
       },
       "pausedAt": "2026-12-05T13:09:08.284Z",
-      "pauseInstruction": "いまの追加が終わったら一旦止めて プッシュして公開して"
+      "pauseInstruction": "いまの追加が終わったら一旦止めて プッシュして公開して",
+      "selectionPolicy": "resume.cardAdditionPriority",
+      "practicalityPriority": "実用性の高いカードを優先する。ユーザー指定カード、採用実績が確認できるカード、汎用的な初動・マナ加速・ドロー・妨害・除去、主要テーマの不足カード、新弾の有力候補を先に扱う。用途の狭いカードや、会場・身体動作・未開封パックなどの特殊条件カードは後回しにする。採用実績と予測を区別し、選定理由を記録する。実装の容易さだけで優先度を上げない。",
+      "priorityAddedAt": "2026-12-10T12:50:26.210Z"
     },
     "resolvedRegistrationValidations": [
       {
@@ -955888,7 +955891,10 @@
         "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0"
       },
       "pausedAt": "2026-12-05T13:09:08.284Z",
-      "pauseInstruction": "いまの追加が終わったら一旦止めて プッシュして公開して"
+      "pauseInstruction": "いまの追加が終わったら一旦止めて プッシュして公開して",
+      "selectionPolicy": "resume.cardAdditionPriority",
+      "practicalityPriority": "実用性の高いカードを優先する。ユーザー指定カード、採用実績が確認できるカード、汎用的な初動・マナ加速・ドロー・妨害・除去、主要テーマの不足カード、新弾の有力候補を先に扱う。用途の狭いカードや、会場・身体動作・未開封パックなどの特殊条件カードは後回しにする。採用実績と予測を区別し、選定理由を記録する。実装の容易さだけで優先度を上げない。",
+      "priorityAddedAt": "2026-12-10T12:50:26.210Z"
     },
     "researchContinuation": {
       "nextPhase": 2424,
@@ -960540,6 +960546,25 @@
         "netlify": false,
         "automationRestarted": false
       }
+    },
+    "codexGoalAmendment": {
+      "requestedAt": "2026-12-10T12:50:26.210Z",
+      "userInstruction": "目標に追加して",
+      "target": 11849,
+      "currentVerifiedNames": 11814,
+      "remainingNames": 35,
+      "addedRequirement": "実用性の高いカードを優先する。ユーザー指定カード、採用実績が確認できるカード、汎用的な初動・マナ加速・ドロー・妨害・除去、主要テーマの不足カード、新弾の有力候補を先に扱う。用途の狭いカードや、会場・身体動作・未開封パックなどの特殊条件カードは後回しにする。採用実績と予測を区別し、選定理由を記録する。実装の容易さだけで優先度を上げない。",
+      "retainedRequirements": [
+        "公式能力全文・基本情報・画像・使用制限・再録・関連裁定を照合する",
+        "固有・関連回帰テスト、npm run check、実データnameKey監査を通過した差分だけローカルコミットする",
+        "既存ID・保存形式を維持し、部分実装・同名再録を加算しない",
+        "難しい単独候補で全体を止めず、理由を残して次の実用候補へ進む",
+        "push・公開・Netlify更新・定期実行再開は行わない",
+        "全体npm testや同じ長時間群を再実行しない"
+      ],
+      "codexGoalStatus": "paused",
+      "codexGoalBodyUpdated": false,
+      "limitation": "Available goal tools do not edit objective text; native Codex UI access is disallowed. Priority is attached to both goal records in this progress file and AGENTS.md without resuming the paused goal."
     }
   },
   "registeredCardVerification": {
