@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-10",
-  "catalogueNames": 11895,
-  "supportedNames": 11833,
+  "catalogueNames": 11896,
+  "supportedNames": 11834,
   "pendingNames": 62,
-  "phase": 2736,
+  "phase": 2737,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -924040,16 +924040,970 @@
         "pages": false,
         "netlifyUpdated": false
       }
+    },
+    {
+      "phase": 2737,
+      "checkedAt": "2026-12-10T15:42:50.144Z",
+      "baseline": "47aa473b4912e529720575d743bfb42dc8c09f30",
+      "status": "verified-local",
+      "target": 11849,
+      "before": 11833,
+      "currentNames": 11834,
+      "supported": 11834,
+      "pending": 62,
+      "remainingNames": 15,
+      "added": [
+        {
+          "id": "dm26rp4-001",
+          "name": "「水晶」の頂天 スタルフェシー"
+        }
+      ],
+      "reprints": [],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2737,
+        "baseline": "47aa473b4912e529720575d743bfb42dc8c09f30",
+        "originalDefinitionsUnchanged": 11833,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11834,
+        "uniqueIds": 11834,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": false,
+        "oldDetailsRowsUnchanged": 11906,
+        "newCatalogueNames": 1,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 11833,
+        "existingImageReferenceRowsUnchanged": 16076,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "research-2737": {
+          "name": "research-2737",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2737/prepare.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.397,
+          "log": "tmp/duema-target-10000/research-2737.log",
+          "passed": 0,
+          "logSha256": "77e5523adf9f6632a8d390dc53f06a4b1667fe80fe5ebaa895239731a0ebb4ee"
+        },
+        "official-2737": {
+          "name": "official-2737",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2737.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.716,
+          "log": "tmp/duema-target-10000/official-2737.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "rulings-2737": {
+          "name": "rulings-2737",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2737/evidence.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.721,
+          "log": "tmp/duema-target-10000/rulings-2737.log",
+          "passed": 0,
+          "logSha256": "cf14fe8a59ef920eed23beae2c6c3d2745b393de6705020e3ed1389b4e27696a"
+        },
+        "focused-2737-alternate-fixture": {
+          "name": "focused-2737-alternate-fixture",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "two declared|cannot infer|alternate cannot",
+            "tests/standard2737-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.226,
+          "log": "tmp/duema-target-10000/focused-2737-alternate-fixture.log",
+          "passed": 6,
+          "logSha256": "9b87036e0b6216427a2b6f88fa415d0e63702576ec48e1aa7281e55816b97e08"
+        },
+        "focused-2737-paid-fixture": {
+          "name": "focused-2737-paid-fixture",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "no-cost-reduction",
+            "tests/standard2737-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.389,
+          "log": "tmp/duema-target-10000/focused-2737-paid-fixture.log",
+          "passed": 2,
+          "logSha256": "0490ae8d40159a22b90b0fdab8e9177895f397d54a0fee41bc427f9f99e02341"
+        },
+        "related-2737-mana": {
+          "name": "related-2737-mana",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2292-effects.test.mjs",
+            "tests/standard1604-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.958,
+          "log": "tmp/duema-target-10000/related-2737-mana.log",
+          "passed": 88,
+          "logSha256": "f7591835ff7da1cc6116cdca96f690aefc8e0669d6a9b14cb1d06144340c043b"
+        },
+        "related-2737-ddd-split": {
+          "name": "related-2737-ddd-split",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "^(?!mixed NEO/DDD).*DDD|D・D・D",
+            "tests/neo-ddd.test.mjs",
+            "tests/standard2588-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.02,
+          "log": "tmp/duema-target-10000/related-2737-ddd-split.log",
+          "passed": 22,
+          "logSha256": "bfdad6c0e6a7415938ccccda05178fd022cfa3db5b7b20bbb619f1468b069fa4"
+        },
+        "check-2737": {
+          "name": "check-2737",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 25.211,
+          "log": "tmp/duema-target-10000/check-2737.log",
+          "passed": 0,
+          "logSha256": "c697a8f129733b3dfb22b5fc8d1b865dbfea856d2f03a3952acfad136a20d81e"
+        },
+        "audit-2737": {
+          "name": "audit-2737",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.184,
+          "log": "tmp/duema-target-10000/audit-2737.log",
+          "passed": 0,
+          "logSha256": "10cc39fdb25a7e0089c32f5407058559134f347cba367de867e51ef02c9525e0"
+        },
+        "invariants-2737": {
+          "name": "invariants-2737",
+          "command": [
+            "node",
+            "tools/verify-target10000-invariants.mjs",
+            "2737"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.934,
+          "log": "tmp/duema-target-10000/invariants-2737.log",
+          "passed": 0,
+          "logSha256": "c3e84a595f6b708762c748f8d5772e0cb63cb53ea536e95819500633349c901f"
+        },
+        "relatedAggregation": {
+          "total": 110,
+          "allLatestPass": true,
+          "cases": [
+            {
+              "name": "main batch 1604 strict full-face official parsing, images, restrictions and forty-card saved decks",
+              "passed": true
+            },
+            {
+              "name": "「狡智」の頂天 レディオ・ローゼス actually pays its printed cost and retains every physical card through execution and JSON",
+              "passed": true
+            },
+            {
+              "name": "「胡乱」の頂天 クリス＝ビュート actually pays its printed cost and retains every physical card through execution and JSON",
+              "passed": true
+            },
+            {
+              "name": "騎士のコード オルタナティブ actually pays its printed cost and retains every physical card through execution and JSON",
+              "passed": true
+            },
+            {
+              "name": "Crystal Soul pays the exact reduced physical mana count dm23ex3-S04 0",
+              "passed": true
+            },
+            {
+              "name": "Crystal Soul pays the exact reduced physical mana count dm23ex3-S04 1",
+              "passed": true
+            },
+            {
+              "name": "Crystal Soul pays the exact reduced physical mana count dm24ex2-041 0",
+              "passed": true
+            },
+            {
+              "name": "Crystal Soul pays the exact reduced physical mana count dm24ex2-041 1",
+              "passed": true
+            },
+            {
+              "name": "Crystal Soul pays the exact reduced physical mana count dm24ex2-042 0",
+              "passed": true
+            },
+            {
+              "name": "Crystal Soul pays the exact reduced physical mana count dm24ex2-042 1",
+              "passed": true
+            },
+            {
+              "name": "Hu Ran controller selects up to two mana from EACH player atomically, hides existing facedown identities and resumes JSON 0",
+              "passed": true
+            },
+            {
+              "name": "Hu Ran controller selects up to two mana from EACH player atomically, hides existing facedown identities and resumes JSON 1",
+              "passed": true
+            },
+            {
+              "name": "Hu Ran can select zero for both players or reselect a previously facedown card without revealing it",
+              "passed": true
+            },
+            {
+              "name": "Radio summoned entry may bounce zero through three distinct enemy creatures 0",
+              "passed": true
+            },
+            {
+              "name": "Radio summoned entry may bounce zero through three distinct enemy creatures 1",
+              "passed": true
+            },
+            {
+              "name": "Radio summoned entry may bounce zero through three distinct enemy creatures 3",
+              "passed": true
+            },
+            {
+              "name": "Radio draws optionally for enemy creatures, never friendly creatures or enemy noncreature elements",
+              "passed": true
+            },
+            {
+              "name": "Radio bounced by Kappa is preserved only after paying three exact facedown mana",
+              "passed": true
+            },
+            {
+              "name": "Alternative sets the target power to zero, including buffs, and kills it with state based destruction",
+              "passed": true
+            },
+            {
+              "name": "Alternative destroyed ability summons ONLY a colorless Zenith from hand, including summoned entry dm26ex4-002",
+              "passed": true
+            },
+            {
+              "name": "Alternative destroyed ability summons ONLY a colorless Zenith from hand, including summoned entry dm23ex3-S04",
+              "passed": true
+            },
+            {
+              "name": "Alternative destroyed ability summons ONLY a colorless Zenith from hand, including summoned entry dm01-108",
+              "passed": true
+            },
+            {
+              "name": "Alternative death ability does not trigger on a bounce",
+              "passed": true
+            },
+            {
+              "name": "phase2292 full official faces, stats, images, restrictions and original/reprint IDs",
+              "passed": true
+            },
+            {
+              "name": "Deadman family normal paid printed cost/full body 0 dmr15-017",
+              "passed": true
+            },
+            {
+              "name": "Deadman family normal paid printed cost/full body 0 dmrp20-s11",
+              "passed": true
+            },
+            {
+              "name": "Deadman family normal paid printed cost/full body 1 dmr15-017",
+              "passed": true
+            },
+            {
+              "name": "Deadman family normal paid printed cost/full body 1 dmrp20-s11",
+              "passed": true
+            },
+            {
+              "name": "Five-color or six-color-slot alternate payment assigns distinct actual mana, AES mid-payment and real paid entry avoids Magnum 0 dmr15-017",
+              "passed": true
+            },
+            {
+              "name": "Five-color or six-color-slot alternate payment assigns distinct actual mana, AES mid-payment and real paid entry avoids Magnum 0 dmrp20-s11",
+              "passed": true
+            },
+            {
+              "name": "Five-color or six-color-slot alternate payment assigns distinct actual mana, AES mid-payment and real paid entry avoids Magnum 1 dmr15-017",
+              "passed": true
+            },
+            {
+              "name": "Five-color or six-color-slot alternate payment assigns distinct actual mana, AES mid-payment and real paid entry avoids Magnum 1 dmrp20-s11",
+              "passed": true
+            },
+            {
+              "name": "Deadman only creature/spell; DeadNEXT allows real tamaseed and gear too, neither lets KingCell execute QA40948 0",
+              "passed": true
+            },
+            {
+              "name": "Deadman only creature/spell; DeadNEXT allows real tamaseed and gear too, neither lets KingCell execute QA40948 1",
+              "passed": true
+            },
+            {
+              "name": "Mana tap alternate requires full matching, requires distinct zone mana; mana birds cannot fill a missing slot 0 dmr15-017",
+              "passed": true
+            },
+            {
+              "name": "Mana tap alternate requires full matching, requires distinct zone mana; mana birds cannot fill a missing slot 0 dmrp20-s11",
+              "passed": true
+            },
+            {
+              "name": "Mana tap alternate requires full matching, requires distinct zone mana; mana birds cannot fill a missing slot 1 dmr15-017",
+              "passed": true
+            },
+            {
+              "name": "Mana tap alternate requires full matching, requires distinct zone mana; mana birds cannot fill a missing slot 1 dmrp20-s11",
+              "passed": true
+            },
+            {
+              "name": "Ignored source disables alternative and no permission lets a spell leave grave or a card leave mana 0 dmr15-017",
+              "passed": true
+            },
+            {
+              "name": "Ignored source disables alternative and no permission lets a spell leave grave or a card leave mana 0 dmrp20-s11",
+              "passed": true
+            },
+            {
+              "name": "Ignored source disables alternative and no permission lets a spell leave grave or a card leave mana 1 dmr15-017",
+              "passed": true
+            },
+            {
+              "name": "Ignored source disables alternative and no permission lets a spell leave grave or a card leave mana 1 dmrp20-s11",
+              "passed": true
+            },
+            {
+              "name": "QA39948 literal Poppo grave base and Deadman alternative5 pay coexist for actual Dynabolt Star 0",
+              "passed": true
+            },
+            {
+              "name": "QA39948 literal Poppo grave base and Deadman alternative5 pay coexist for actual Dynabolt Star 1",
+              "passed": true
+            },
+            {
+              "name": "DeadNEXT CIP player-wide untapped attack permission covers later allies/enemies and persists after source leaves only this turn 0",
+              "passed": true
+            },
+            {
+              "name": "DeadNEXT CIP player-wide untapped attack permission covers later allies/enemies and persists after source leaves only this turn 1",
+              "passed": true
+            },
+            {
+              "name": "All-color zero-mana cards each fill only one tap slot; cancellation is atomic 0 dmr15-017",
+              "passed": true
+            },
+            {
+              "name": "All-color zero-mana cards each fill only one tap slot; cancellation is atomic 0 dmrp20-s11",
+              "passed": true
+            },
+            {
+              "name": "All-color zero-mana cards each fill only one tap slot; cancellation is atomic 1 dmr15-017",
+              "passed": true
+            },
+            {
+              "name": "All-color zero-mana cards each fill only one tap slot; cancellation is atomic 1 dmrp20-s11",
+              "passed": true
+            },
+            {
+              "name": "A normal play lets the player retain the ordinary payment 0 dmr15-017",
+              "passed": true
+            },
+            {
+              "name": "A normal play lets the player retain the ordinary payment 0 dmrp20-s11",
+              "passed": true
+            },
+            {
+              "name": "A normal play lets the player retain the ordinary payment 1 dmr15-017",
+              "passed": true
+            },
+            {
+              "name": "A normal play lets the player retain the ordinary payment 1 dmrp20-s11",
+              "passed": true
+            },
+            {
+              "name": "QA40948 actual two KingCells cannot combine with color-tap alternative 0 dmr15-017 hand",
+              "passed": true
+            },
+            {
+              "name": "QA40948 actual two KingCells cannot combine with color-tap alternative 0 dmr15-017 mana",
+              "passed": true
+            },
+            {
+              "name": "QA40948 actual two KingCells cannot combine with color-tap alternative 0 dmrp20-s11 hand",
+              "passed": true
+            },
+            {
+              "name": "QA40948 actual two KingCells cannot combine with color-tap alternative 0 dmrp20-s11 mana",
+              "passed": true
+            },
+            {
+              "name": "QA40948 actual two KingCells cannot combine with color-tap alternative 1 dmr15-017 hand",
+              "passed": true
+            },
+            {
+              "name": "QA40948 actual two KingCells cannot combine with color-tap alternative 1 dmr15-017 mana",
+              "passed": true
+            },
+            {
+              "name": "QA40948 actual two KingCells cannot combine with color-tap alternative 1 dmrp20-s11 hand",
+              "passed": true
+            },
+            {
+              "name": "QA40948 actual two KingCells cannot combine with color-tap alternative 1 dmrp20-s11 mana",
+              "passed": true
+            },
+            {
+              "name": "Deadman mandatory Nature fortress entry excludes Light and Fire extra-zone cards 0",
+              "passed": true
+            },
+            {
+              "name": "Deadman mandatory Nature fortress entry excludes Light and Fire extra-zone cards 1",
+              "passed": true
+            },
+            {
+              "name": "Actual encrypted service color-tap choices conserve all physical cards 0 dmr15-017",
+              "passed": true
+            },
+            {
+              "name": "Actual encrypted service color-tap choices conserve all physical cards 0 dmrp20-s11",
+              "passed": true
+            },
+            {
+              "name": "Actual encrypted service color-tap choices conserve all physical cards 1 dmr15-017",
+              "passed": true
+            },
+            {
+              "name": "Actual encrypted service color-tap choices conserve all physical cards 1 dmrp20-s11",
+              "passed": true
+            },
+            {
+              "name": "Existing grave summon permission permits a real paid grave cast, alternative adds no zone permission 0 dmr15-017",
+              "passed": true
+            },
+            {
+              "name": "Existing grave summon permission permits a real paid grave cast, alternative adds no zone permission 0 dmrp20-s11",
+              "passed": true
+            },
+            {
+              "name": "Existing grave summon permission permits a real paid grave cast, alternative adds no zone permission 1 dmr15-017",
+              "passed": true
+            },
+            {
+              "name": "Existing grave summon permission permits a real paid grave cast, alternative adds no zone permission 1 dmrp20-s11",
+              "passed": true
+            },
+            {
+              "name": "Additional BuzzRenda remains payable above five/six tap replacement 0 dmr15-017",
+              "passed": true
+            },
+            {
+              "name": "Additional BuzzRenda remains payable above five/six tap replacement 0 dmrp20-s11",
+              "passed": true
+            },
+            {
+              "name": "Additional BuzzRenda remains payable above five/six tap replacement 1 dmr15-017",
+              "passed": true
+            },
+            {
+              "name": "Additional BuzzRenda remains payable above five/six tap replacement 1 dmrp20-s11",
+              "passed": true
+            },
+            {
+              "name": "Color-tap cost replacement precedes O-drive and reserves the selected mana for the additional cost 0 dmr15-017",
+              "passed": true
+            },
+            {
+              "name": "Color-tap cost replacement precedes O-drive and reserves the selected mana for the additional cost 0 dmrp20-s11",
+              "passed": true
+            },
+            {
+              "name": "Color-tap cost replacement precedes O-drive and reserves the selected mana for the additional cost 1 dmr15-017",
+              "passed": true
+            },
+            {
+              "name": "Color-tap cost replacement precedes O-drive and reserves the selected mana for the additional cost 1 dmrp20-s11",
+              "passed": true
+            },
+            {
+              "name": "DeadNEXT uses a VISION-enabled top seed; public deck-top alone grants no permission 0",
+              "passed": true
+            },
+            {
+              "name": "DeadNEXT uses a VISION-enabled top seed; public deck-top alone grants no permission 1",
+              "passed": true
+            },
+            {
+              "name": "DeadNEXT real EXlife replacement retains body and speed/T3 attack has full printed break count 0",
+              "passed": true
+            },
+            {
+              "name": "DeadNEXT real EXlife replacement retains body and speed/T3 attack has full printed break count 1",
+              "passed": true
+            },
+            {
+              "name": "Source lost during a saved mana picker cancels without consuming any selected mana 0 dmr15-017",
+              "passed": true
+            },
+            {
+              "name": "Source lost during a saved mana picker cancels without consuming any selected mana 0 dmrp20-s11",
+              "passed": true
+            },
+            {
+              "name": "Source lost during a saved mana picker cancels without consuming any selected mana 1 dmr15-017",
+              "passed": true
+            },
+            {
+              "name": "Source lost during a saved mana picker cancels without consuming any selected mana 1 dmrp20-s11",
+              "passed": true
+            },
+            {
+              "name": "DDD declares before attack effects, pays seven only on resolution, evolves the attacker and continues with four breaks",
+              "passed": true
+            },
+            {
+              "name": "DDD can use another base or no base and never transfers the original attack to a different creature",
+              "passed": true
+            },
+            {
+              "name": "DDD cannot pay with missing colors, tapped mana or insufficient mana, and respects the Rod entry limit",
+              "passed": true
+            },
+            {
+              "name": "every hand DDD is declared before any payment or existing attack effect, and a declined declaration cannot be reopened",
+              "passed": true
+            },
+            {
+              "name": "declared DDD rechecks colors after an earlier entry effect returns the only light mana to the library",
+              "passed": true
+            },
+            {
+              "name": "a card acquired after declaration timing cannot add a new DDD declaration to that attack",
+              "passed": true
+            },
+            {
+              "name": "declared DDD still resolves after the attack target leaves, with no phantom continuation of the original attack",
+              "passed": true
+            },
+            {
+              "name": "GG never suppresses hand DDD, spells or shield-entry reactions",
+              "passed": true
+            },
+            {
+              "name": "a pending RS attack judge completes before the remaining DDD, then evolves RS without replaying its attack ability",
+              "passed": true
+            },
+            {
+              "name": "an already triggered RS attack judge still resolves after DDD evolves its source, then the continuing attack uses GG",
+              "passed": true
+            },
+            {
+              "name": "CPU pays for DDD when mana is available and the evolved GG stops the opposing entry trigger",
+              "passed": true
+            },
+            {
+              "name": "DDD rejects fabricated or stale choices without mutating the state, including a base with the wrong civilization",
+              "passed": true
+            },
+            {
+              "name": "phase2588 Russell DDD chooses exactly13 any gravecards shuffles only chosen bottom 0",
+              "passed": true
+            },
+            {
+              "name": "phase2588 literal47938 Apul retains all13 gravecards but does not prohibit DDD summon 0",
+              "passed": true
+            },
+            {
+              "name": "phase2588 Russell DDD declaration with12 cannot summon and regular mana summon stays available 0",
+              "passed": true
+            },
+            {
+              "name": "phase2588 Russell DDD chooses exactly13 any gravecards shuffles only chosen bottom 1",
+              "passed": true
+            },
+            {
+              "name": "phase2588 literal47938 Apul retains all13 gravecards but does not prohibit DDD summon 1",
+              "passed": true
+            },
+            {
+              "name": "phase2588 Russell DDD declaration with12 cannot summon and regular mana summon stays available 1",
+              "passed": true
+            },
+            {
+              "name": "phase2588 Russell DDD Water base both modes and GNEO leave-under instead body 0",
+              "passed": true
+            },
+            {
+              "name": "phase2588 Russell DDD Water base both modes and GNEO leave-under instead body 1",
+              "passed": true
+            },
+            {
+              "name": "phase2588 Chaos actual own DDD pays Light3 without ordinary5 and protects current bodies 0",
+              "passed": true
+            },
+            {
+              "name": "phase2588 Chaos actual own DDD pays Light3 without ordinary5 and protects current bodies 1",
+              "passed": true
+            }
+          ]
+        },
+        "abortedDiagnostic": {
+          "name": "related-2737-ddd",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "DDD|D・D・D",
+            "tests/neo-ddd.test.mjs",
+            "tests/standard2588-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 67.2,
+          "log": "tmp/duema-target-10000/related-2737-ddd.log",
+          "status": "interrupted-selection-corrected",
+          "reason": "Broad DDD name filter also selected the existing 100-game mixed NEO/DDD case. Only this newly started group was stopped at67.2s; rerun split explicitly excludes mixed NEO/DDD games and all22 required short DDD regressions pass. Whole-suite prior unconfirmed status remains."
+        }
+      },
+      "coverage": {
+        "focusedCases": 45,
+        "relatedCases": 110,
+        "totalDistinctCases": 155,
+        "bothSeats": true,
+        "nativeTenCostAnd12321Power": true,
+        "entryPlayerAttackOnlyAndTripleBreaker": true,
+        "optionalAtomicOwnManaUpToThree": true,
+        "faceDownManaTapDDDExactlyThree": true,
+        "DDDDeclaredBeforePaymentAndRechecksResolution": true,
+        "alternativeCostNotUnpaidAndNoSecondAlternative": true,
+        "cancelPaysNothing": true,
+        "mutedHandNoZeroCostFallback": true,
+        "ownFaceDownCountSnapshot": true,
+        "sweepAllEnemyCreaturesToPhysicalOwnerManaFaceDown": true,
+        "evolutionBasesPreserved": true,
+        "opponentFaceDownCountAndSeedsExcluded": true,
+        "nativeSealedIgnoredEntryStop": true,
+        "faceDownManaDoesNotLeakOriginalColors": true,
+        "encryptedRestoreAndTwoAccountAuthority": true,
+        "physicalConservation": true,
+        "fullGamesRepeated": false
+      },
+      "focusedCaseAggregation": {
+        "total": 45,
+        "allLatestPass": true,
+        "cases": [
+          {
+            "name": "phase2737 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "2737 printed ten-cost normal summon flips up to3 only own mana and grants immediate player attack 0,0",
+            "passed": true
+          },
+          {
+            "name": "2737 printed ten-cost normal summon flips up to3 only own mana and grants immediate player attack 0,1",
+            "passed": true
+          },
+          {
+            "name": "2737 printed ten-cost normal summon flips up to3 only own mana and grants immediate player attack 0,2",
+            "passed": true
+          },
+          {
+            "name": "2737 printed ten-cost normal summon flips up to3 only own mana and grants immediate player attack 0,3",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD requires exactly3 distinct untapped face-down mana and cannot use face-up cards 0,two",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD requires exactly3 distinct untapped face-down mana and cannot use face-up cards 0,three",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD requires exactly3 distinct untapped face-down mana and cannot use face-up cards 0,four",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD requires exactly3 distinct untapped face-down mana and cannot use face-up cards 0,tapped",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD requires exactly3 distinct untapped face-down mana and cannot use face-up cards 0,faceup",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD payment cancellation is atomic and leaves executing card in hand 0",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD alternate cannot change to battlefield alternate cost and printed cost remains10 0",
+            "passed": true
+          },
+          {
+            "name": "2737 attack snapshots own face-down mana count and moves all eligible enemy creatures face-down to owner mana 0,0",
+            "passed": true
+          },
+          {
+            "name": "2737 attack snapshots own face-down mana count and moves all eligible enemy creatures face-down to owner mana 0,2",
+            "passed": true
+          },
+          {
+            "name": "2737 attack snapshots own face-down mana count and moves all eligible enemy creatures face-down to owner mana 0,3",
+            "passed": true
+          },
+          {
+            "name": "2737 attack snapshots own face-down mana count and moves all eligible enemy creatures face-down to owner mana 0,4",
+            "passed": true
+          },
+          {
+            "name": "2737 face-down sweep sends borrowed creature and every evolution base to each physical owner 0",
+            "passed": true
+          },
+          {
+            "name": "2737 ignored or sealed body does not sweep and entry ability can be stopped 0",
+            "passed": true
+          },
+          {
+            "name": "2737 native two-account three-card DDD payment is serialized without face-down information leakage 0",
+            "passed": true
+          },
+          {
+            "name": "2737 printed ten-cost normal summon flips up to3 only own mana and grants immediate player attack 1,0",
+            "passed": true
+          },
+          {
+            "name": "2737 printed ten-cost normal summon flips up to3 only own mana and grants immediate player attack 1,1",
+            "passed": true
+          },
+          {
+            "name": "2737 printed ten-cost normal summon flips up to3 only own mana and grants immediate player attack 1,2",
+            "passed": true
+          },
+          {
+            "name": "2737 printed ten-cost normal summon flips up to3 only own mana and grants immediate player attack 1,3",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD requires exactly3 distinct untapped face-down mana and cannot use face-up cards 1,two",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD requires exactly3 distinct untapped face-down mana and cannot use face-up cards 1,three",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD requires exactly3 distinct untapped face-down mana and cannot use face-up cards 1,four",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD requires exactly3 distinct untapped face-down mana and cannot use face-up cards 1,tapped",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD requires exactly3 distinct untapped face-down mana and cannot use face-up cards 1,faceup",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD payment cancellation is atomic and leaves executing card in hand 1",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD alternate cannot change to battlefield alternate cost and printed cost remains10 1",
+            "passed": true
+          },
+          {
+            "name": "2737 attack snapshots own face-down mana count and moves all eligible enemy creatures face-down to owner mana 1,0",
+            "passed": true
+          },
+          {
+            "name": "2737 attack snapshots own face-down mana count and moves all eligible enemy creatures face-down to owner mana 1,2",
+            "passed": true
+          },
+          {
+            "name": "2737 attack snapshots own face-down mana count and moves all eligible enemy creatures face-down to owner mana 1,3",
+            "passed": true
+          },
+          {
+            "name": "2737 attack snapshots own face-down mana count and moves all eligible enemy creatures face-down to owner mana 1,4",
+            "passed": true
+          },
+          {
+            "name": "2737 face-down sweep sends borrowed creature and every evolution base to each physical owner 1",
+            "passed": true
+          },
+          {
+            "name": "2737 ignored or sealed body does not sweep and entry ability can be stopped 1",
+            "passed": true
+          },
+          {
+            "name": "2737 native two-account three-card DDD payment is serialized without face-down information leakage 1",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD no-cost-reduction prohibitor and mana reducers never change exact3 face-down tap cost 0",
+            "passed": true
+          },
+          {
+            "name": "2737 hand ability named mute does not allow DDD or a zero-cost fallback 0",
+            "passed": true
+          },
+          {
+            "name": "2737 two declared copies recheck distinct face-down mana after first summon 0",
+            "passed": true
+          },
+          {
+            "name": "2737 shared color-tap alternatives cannot infer printed colors under face-down mana 0",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD no-cost-reduction prohibitor and mana reducers never change exact3 face-down tap cost 1",
+            "passed": true
+          },
+          {
+            "name": "2737 hand ability named mute does not allow DDD or a zero-cost fallback 1",
+            "passed": true
+          },
+          {
+            "name": "2737 two declared copies recheck distinct face-down mana after first summon 1",
+            "passed": true
+          },
+          {
+            "name": "2737 shared color-tap alternatives cannot infer printed colors under face-down mana 1",
+            "passed": true
+          }
+        ]
+      },
+      "totalTestsPassed": 155,
+      "manifest": "tools/support-phase-2737.json",
+      "priorityEvidence": {
+        "basis": "Crystal/Zenith finisher accessible by three face-down mana tap DDD, with own crystal setup and broad mana removal. Practical printed-ability forecast, not tournament adoption.",
+        "sources": [
+          "https://www.youtube.com/watch?v=Qs7NWvMxnzE"
+        ],
+        "forecast": true,
+        "tournamentAdoptionClaimed": false
+      },
+      "repairs": [
+        {
+          "kind": "native-payment-reuse",
+          "detail": "Added a strictly three-face-down-mana DDD method to native distinct-mana tap payment. Existing colors/extra costs retain native behavior. DDD remains a paid summon and cannot be converted into another alternative."
+        },
+        {
+          "kind": "shared-hidden-information-fix",
+          "detail": "Color-tap pool now resolves face-down mana as the public face-down definition, preventing original hidden civilizations from enabling otherwise impossible alternative payments."
+        },
+        {
+          "kind": "fixture-corrections",
+          "detail": "Used actual cost4 creature, Brakkio entry stopper, Deadman and Gaiash canonical IDs. Two declared copies correctly allow entry/DDD ordering after the first summon."
+        }
+      ],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2737",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2737-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.377,
+          "log": "tmp/duema-target-10000/focused-2737.log",
+          "status": "resolved-before-commit",
+          "reason": [
+            {
+              "kind": "native-payment-reuse",
+              "detail": "Added a strictly three-face-down-mana DDD method to native distinct-mana tap payment. Existing colors/extra costs retain native behavior. DDD remains a paid summon and cannot be converted into another alternative."
+            },
+            {
+              "kind": "shared-hidden-information-fix",
+              "detail": "Color-tap pool now resolves face-down mana as the public face-down definition, preventing original hidden civilizations from enabling otherwise impossible alternative payments."
+            },
+            {
+              "kind": "fixture-corrections",
+              "detail": "Used actual cost4 creature, Brakkio entry stopper, Deadman and Gaiash canonical IDs. Two declared copies correctly allow entry/DDD ordering after the first summon."
+            }
+          ],
+          "logSha256": "92eeb77195089756428b627121fdc2f4165a0c81af64369b4a8b380ac0c2cf22"
+        },
+        {
+          "name": "focused-2737-repair",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "attack snapshots|ignored or sealed|no-cost-reduction|named mute|two declared|cannot infer",
+            "tests/standard2737-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.149,
+          "log": "tmp/duema-target-10000/focused-2737-repair.log",
+          "status": "resolved-before-commit",
+          "reason": [
+            {
+              "kind": "native-payment-reuse",
+              "detail": "Added a strictly three-face-down-mana DDD method to native distinct-mana tap payment. Existing colors/extra costs retain native behavior. DDD remains a paid summon and cannot be converted into another alternative."
+            },
+            {
+              "kind": "shared-hidden-information-fix",
+              "detail": "Color-tap pool now resolves face-down mana as the public face-down definition, preventing original hidden civilizations from enabling otherwise impossible alternative payments."
+            },
+            {
+              "kind": "fixture-corrections",
+              "detail": "Used actual cost4 creature, Brakkio entry stopper, Deadman and Gaiash canonical IDs. Two declared copies correctly allow entry/DDD ordering after the first summon."
+            }
+          ],
+          "logSha256": "78aa1b8fe48d5c2bc8dddc3ad47132a1ed895816aed032475b03a13390d5e519"
+        }
+      ],
+      "held": [],
+      "nextCandidates": [
+        "dm26rp4-DM1:アビスガルド=ジャシン帝",
+        "dm26rp4-046:邪具 ガンマ=ガンマ"
+      ],
+      "incompleteVerification": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "engineVersion": "0.605.54",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2736,
-    "nextPhase": 2737,
+    "lastVerifiedPhase": 2737,
+    "nextPhase": 2738,
     "workInProgress": false,
     "nextCandidates": [
       "dm26rp4-DM1:アビスガルド=ジャシン帝",
-      "dm26rp4-046:邪具 ガンマ=ガンマ",
-      "「水晶」の頂天 スタルフェシー"
+      "dm26rp4-046:邪具 ガンマ=ガンマ"
     ],
     "steps": "Read latest HEAD/status/index/AGENTS/progress/processes and actual nameKey count. Continue remaining two official product candidates, prioritize useful Gamma and Dream Abyssgod; verify full abilities and common costs. No unchanged passed full groups, npm test, push/publication/Netlify or automation.",
     "knownIssues": [
@@ -924895,11 +925849,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2736,
-      "baseline": "b1fef4a8a5a61da2590e11d1e372a2b6d466c0a2",
-      "supportedNames": 11833,
-      "artifact": "tools/target10000-registration-checkpoint-2736.json",
-      "checkedAt": "2026-12-10T15:33:28.356Z"
+      "phase": 2737,
+      "baseline": "47aa473b4912e529720575d743bfb42dc8c09f30",
+      "supportedNames": 11834,
+      "artifact": "tools/target10000-registration-checkpoint-2737.json",
+      "checkedAt": "2026-12-10T15:42:50.144Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -927963,8 +928917,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11833,
-      "remaining": 16,
+      "currentNames": 11834,
+      "remaining": 15,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -927973,21 +928927,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2736,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2736.json",
+      "lastPhase": 2737,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2737.json",
       "nextCandidates": [
         "dm26rp4-DM1:アビスガルド=ジャシン帝",
-        "dm26rp4-046:邪具 ガンマ=ガンマ",
-        "「水晶」の頂天 スタルフェシー"
+        "dm26rp4-046:邪具 ガンマ=ガンマ"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "lastVerifiedCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual live nameKey11,833;16 to11,849. Two ordinary product-page candidates and one new official-video candidate remain. Reconciled S011 and BOX topper reprints are already registered and add zero names.",
+      "countExplanation": "Actual live nameKey11,834;15 to11,849. Two ordinary product-page candidates remain; all independently discovered official-video names are now reconciled as registered. BOX topper reprints add zero names.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11895,
+      "knownCatalogueNames": 11896,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -927996,7 +928949,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 478,
+      "addedNames": 479,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -961302,8 +962255,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11833,
-      "remaining": 16,
+      "currentNames": 11834,
+      "remaining": 15,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -961312,21 +962265,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2736,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2736.json",
+      "lastPhase": 2737,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2737.json",
       "nextCandidates": [
         "dm26rp4-DM1:アビスガルド=ジャシン帝",
-        "dm26rp4-046:邪具 ガンマ=ガンマ",
-        "「水晶」の頂天 スタルフェシー"
+        "dm26rp4-046:邪具 ガンマ=ガンマ"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "lastVerifiedCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual live nameKey11,833;16 to11,849. Two ordinary product-page candidates and one new official-video candidate remain. Reconciled S011 and BOX topper reprints are already registered and add zero names.",
+      "countExplanation": "Actual live nameKey11,834;15 to11,849. Two ordinary product-page candidates remain; all independently discovered official-video names are now reconciled as registered. BOX topper reprints add zero names.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11895,
+      "knownCatalogueNames": 11896,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -961335,7 +962287,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 478,
+      "addedNames": 479,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -962663,11 +963615,11 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11833,
+      "currentNames": 11834,
       "addedNames": 338,
-      "remaining": 16,
+      "remaining": 15,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2736,
+      "lastVerifiedPhase": 2737,
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
@@ -963022,13 +963974,13 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-10T15:33:28.356Z",
+      "checkedAt": "2026-12-10T15:42:50.144Z",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11833,
-      "completedNames": 80,
-      "remainingNames": 16,
+      "currentSupportedNames": 11834,
+      "completedNames": 81,
+      "remainingNames": 15,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -963081,7 +964033,8 @@
         2733,
         2734,
         2735,
-        2736
+        2736,
+        2737
       ],
       "added": [
         {
@@ -963479,6 +964432,12 @@
           "name": "支配の逆転撃",
           "phase": 2736,
           "checkpoint": "tools/target10000-registration-checkpoint-2736.json"
+        },
+        {
+          "id": "dm26rp4-001",
+          "name": "「水晶」の頂天 スタルフェシー",
+          "phase": 2737,
+          "checkpoint": "tools/target10000-registration-checkpoint-2737.json"
         }
       ],
       "latestVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
@@ -963613,7 +964572,7 @@
         "sha256": "f1066364a179b8aa39daefac1135b056a290184ad7928905816fc1be9bac064e",
         "verifiedBy": "Official two images + focused-2700-6099-final + check-2700 + build-card-printings.mjs; included as a separate verified generated-table commit after main phase2700 commit."
       },
-      "latestVerifiedPhase": 2736,
+      "latestVerifiedPhase": 2737,
       "resolvedHolds": [
         {
           "id": "dm25rp4-025",
@@ -963783,10 +964742,10 @@
         "checkPassed": true,
         "localCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa"
       },
-      "currentNames": 11833,
-      "addedNames": 80,
-      "remaining": 16,
-      "lastVerifiedPhase": 2736,
+      "currentNames": 11834,
+      "addedNames": 81,
+      "remaining": 15,
+      "lastVerifiedPhase": 2737,
       "latestBasicInformationCorrection": {
         "artifact": "tools/target10000-blaster-civilization-correction-2722.json",
         "id": "dm26rp4-010",
@@ -963860,30 +964819,35 @@
       ]
     },
     "lastTurnResult": {
-      "checkedAt": "2026-12-10T15:33:28.356Z",
+      "checkedAt": "2026-12-10T15:42:50.144Z",
       "phases": [
-        2736
+        2737
       ],
-      "kind": "reverse-strike-small-grave-revival",
-      "supportedNames": 11833,
+      "kind": "crystal-zenith-facedown-mana-ddd",
+      "supportedNames": 11834,
       "addedNames": 1,
-      "remainingNames": 16,
+      "remainingNames": 15,
       "target": 11849,
-      "artifact": "tools/target10000-registration-checkpoint-2736.json",
+      "artifact": "tools/target10000-registration-checkpoint-2737.json",
       "verification": {
-        "focusedCases": 29,
-        "relatedCases": 6,
-        "totalDistinctCases": 35,
+        "focusedCases": 45,
+        "relatedCases": 110,
+        "totalDistinctCases": 155,
         "bothSeats": true,
-        "optionalMillFourBeforeRevival": true,
-        "zeroOneTwoDistinctSmallCreatures": true,
-        "milledCreaturesEligible": true,
-        "temporaryBlockerNextOwnStart": true,
-        "nativeAttackDefensiveBlockWindow": true,
-        "multicolorDebtAfterUntap": true,
-        "insufficientAndWrongColorsLose": true,
-        "spellProhibitionAndCreatureTargetExcluded": true,
-        "QA45458AttackerFirst": true,
+        "nativeTenCostAnd12321Power": true,
+        "entryPlayerAttackOnlyAndTripleBreaker": true,
+        "optionalAtomicOwnManaUpToThree": true,
+        "faceDownManaTapDDDExactlyThree": true,
+        "DDDDeclaredBeforePaymentAndRechecksResolution": true,
+        "alternativeCostNotUnpaidAndNoSecondAlternative": true,
+        "cancelPaysNothing": true,
+        "mutedHandNoZeroCostFallback": true,
+        "ownFaceDownCountSnapshot": true,
+        "sweepAllEnemyCreaturesToPhysicalOwnerManaFaceDown": true,
+        "evolutionBasesPreserved": true,
+        "opponentFaceDownCountAndSeedsExcluded": true,
+        "nativeSealedIgnoredEntryStop": true,
+        "faceDownManaDoesNotLeakOriginalColors": true,
         "encryptedRestoreAndTwoAccountAuthority": true,
         "physicalConservation": true,
         "fullGamesRepeated": false
@@ -964316,20 +965280,20 @@
       "historicalResearchPreserved": true
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-10T15:33:28.356Z",
+      "checkedAt": "2026-12-10T15:42:50.144Z",
       "status": "manual-registration-active-new-primary-discoveries",
       "workInProgress": false,
       "newNames": 0,
-      "supportedNames": 11833,
-      "remainingTo11849": 16,
-      "lastVerifiedRegistrationPhase": 2736,
-      "nextPhase": 2737,
+      "supportedNames": 11834,
+      "remainingTo11849": 15,
+      "lastVerifiedRegistrationPhase": 2737,
+      "nextPhase": 2738,
       "noPublication": true,
       "sourceEvidence": "tools/target10000-physical-print-identity-audit-2716.json",
       "scopeQuestion": "awaiting-user-answer",
       "narration": "2種類ともユーザー承認の自己申告・CPU成功の簡易ルールで実装／検証済み。",
       "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json",
-      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2736.json",
+      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2737.json",
       "latestIndependentSourceValidation": [
         "artist2717-followup-search",
         "artist2717-followup-source-audit",
@@ -966453,30 +967417,35 @@
       "netlifyPublishedDeploy": "6b0339a3c70a75ba4e6a5808"
     },
     "latestRegisteredCardAddition": {
-      "phase": 2736,
-      "artifact": "tools/target10000-registration-checkpoint-2736.json",
+      "phase": 2737,
+      "artifact": "tools/target10000-registration-checkpoint-2737.json",
       "coverage": {
-        "focusedCases": 29,
-        "relatedCases": 6,
-        "totalDistinctCases": 35,
+        "focusedCases": 45,
+        "relatedCases": 110,
+        "totalDistinctCases": 155,
         "bothSeats": true,
-        "optionalMillFourBeforeRevival": true,
-        "zeroOneTwoDistinctSmallCreatures": true,
-        "milledCreaturesEligible": true,
-        "temporaryBlockerNextOwnStart": true,
-        "nativeAttackDefensiveBlockWindow": true,
-        "multicolorDebtAfterUntap": true,
-        "insufficientAndWrongColorsLose": true,
-        "spellProhibitionAndCreatureTargetExcluded": true,
-        "QA45458AttackerFirst": true,
+        "nativeTenCostAnd12321Power": true,
+        "entryPlayerAttackOnlyAndTripleBreaker": true,
+        "optionalAtomicOwnManaUpToThree": true,
+        "faceDownManaTapDDDExactlyThree": true,
+        "DDDDeclaredBeforePaymentAndRechecksResolution": true,
+        "alternativeCostNotUnpaidAndNoSecondAlternative": true,
+        "cancelPaysNothing": true,
+        "mutedHandNoZeroCostFallback": true,
+        "ownFaceDownCountSnapshot": true,
+        "sweepAllEnemyCreaturesToPhysicalOwnerManaFaceDown": true,
+        "evolutionBasesPreserved": true,
+        "opponentFaceDownCountAndSeedsExcluded": true,
+        "nativeSealedIgnoredEntryStop": true,
+        "faceDownManaDoesNotLeakOriginalColors": true,
         "encryptedRestoreAndTwoAccountAuthority": true,
         "physicalConservation": true,
         "fullGamesRepeated": false
       },
       "added": [
         {
-          "id": "dm26rp4-008",
-          "name": "支配の逆転撃"
+          "id": "dm26rp4-001",
+          "name": "「水晶」の頂天 スタルフェシー"
         }
       ]
     },
@@ -966665,8 +967634,8 @@
       "requestedAt": "2026-12-10T12:50:26.210Z",
       "userInstruction": "目標に追加して",
       "target": 11849,
-      "currentVerifiedNames": 11833,
-      "remainingNames": 16,
+      "currentVerifiedNames": 11834,
+      "remainingNames": 15,
       "addedRequirement": "実用性の高いカードを優先する。ユーザー指定カード、採用実績が確認できるカード、汎用的な初動・マナ加速・ドロー・妨害・除去、主要テーマの不足カード、新弾の有力候補を先に扱う。用途の狭いカードや、会場・身体動作・未開封パックなどの特殊条件カードは後回しにする。採用実績と予測を区別し、選定理由を記録する。実装の容易さだけで優先度を上げない。",
       "retainedRequirements": [
         "公式能力全文・基本情報・画像・使用制限・再録・関連裁定を照合する",
@@ -966679,7 +967648,7 @@
       "codexGoalStatus": "active",
       "codexGoalBodyUpdated": false,
       "limitation": "Available goal tools do not edit objective text; native Codex UI access is disallowed. Priority is attached to both goal records in this progress file and AGENTS.md without resuming the paused goal.",
-      "resumedAt": "2026-12-10T15:33:28.356Z",
+      "resumedAt": "2026-12-10T15:42:50.144Z",
       "statusEvidence": "Existing goal returned active during this manual continuation. Priority requirement remains in AGENTS and both goal records; no automation was started."
     },
     "manualSession20261210": {
@@ -1018765,9 +1019734,9 @@
     }
   },
   "registrationStop": {
-    "phase": 2736,
+    "phase": 2737,
     "threshold": 11849,
-    "supportedNames": 11833,
+    "supportedNames": 11834,
     "pendingNames": 62,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
@@ -1018777,7 +1019746,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2736.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2737.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

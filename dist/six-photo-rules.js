@@ -9454,8 +9454,10 @@ export function createSixPhotoRules(api){
   const options=[...(c.neoEvolution?[opt('進化させずに出す',null,1)]:[]),...bases.map(b=>opt(card(b).name,b.uid,10,b.cardId))];
   if(options.length)choice(s,t,'出すクリーチャーの進化元を選ぶ',options);
  }else doPut(s,t);break;}
+ case'g34_StalfesySweep2737':
+  start(s,t,[{op:'Sweep',to:'mana',toOwnerMana:true,faceDown:true,filter:{creature:true,max:own.mana.filter(y=>y.faceDown).length}}]);break;
  case'g34_ManaDownUpTo1604':{
-  const remaining=t.remaining??[0,1],p=remaining[0],selected=t.selected??[],chosen=t.chosen??[];
+  const remaining=t.remaining??(t.selfOnly2737?[t.p]:[0,1]),p=remaining[0],selected=t.selected??[],chosen=t.chosen??[];
   if(p===undefined){for(const ref of selected)turnManaDown(s,t,ref);break;}
   const rows=s.players[p].mana.filter(y=>!chosen.some(ref=>ref.uid===y.uid));
   if(chosen.length>=t.n||!rows.length){put(s,{...t,remaining:remaining.slice(1),selected:[...selected,...chosen],chosen:[]});break;}
@@ -11749,7 +11751,7 @@ export function createSixPhotoRules(api){
     ...(t.toOwnerDeck?{toOwnerDeck:true}:{}),
     ...(t.g731Shuffling?{g731Shuffling:true,g1614DeferShuffle:!!t.g1614DeferShuffle}:{}),
     ...(t.g1803GroupedTop?{g1803GroupedTop:true}:{}),
-    ...(t.toOwnerMana?{toOwnerMana:true}:{}),...(to==='mana'&&t.tapped?{tapped:true}:{}),
+    ...(t.toOwnerMana?{toOwnerMana:true}:{}),...(to==='mana'&&t.faceDown?{faceDown:true}:{}),...(to==='mana'&&t.tapped?{tapped:true}:{}),
     ...(t.faceUp?{faceUp:true}:{}),...(t.g1117ShieldDraw?{faceUp:true,toOwnerShields:true}:{})})));
   if(rows.length){
    if(t.g994OrderBottom){
@@ -15397,7 +15399,7 @@ export function createSixPhotoRules(api){
   break;
  case'g34_LookAll424':{const chosen=v?t.g424Ids:[];put(s,{...t,op:'g34_LookPick',chosen,stages:t.stages.map((q,i)=>i===t.stage?{...q,n:chosen.length,optional:false,g424AllOrNone:false}:q)});break;}
  case'g34_ManaDownUpTo1604':{
-  const remaining=t.remaining??[0,1],chosen=t.chosen??[],selected=t.selected??[];
+  const remaining=t.remaining??(t.selfOnly2737?[t.p]:[0,1]),chosen=t.chosen??[],selected=t.selected??[];
   put(s,v?{...t,chosen:[...chosen,v]}:{...t,remaining:remaining.slice(1),selected:[...selected,...chosen],chosen:[]});break;
  }
  case'g34_ManaDown426':if(v)turnManaDown(s,t,{...v,p:t.p});break;

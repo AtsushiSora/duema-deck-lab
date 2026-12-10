@@ -6,12 +6,13 @@ export function createManaTapCosts2292(api){
  const same=(a,b)=>a?.uid===b?.uid&&(a.incarnation||0)===(b.incarnation||0);
  function methods(s,p,c){
   if(!c||!types.has(c.type)||c.crossing||c.type==='cell')return [];
-  return creatures(s,p).filter(x=>!x.sealed&&!x.faceDown).flatMap(x=>{
+  const self=c.g28DDD&&c.ddd?.faceDownManaTap===3&&s.players[p].hand.find(x=>x.uid===c.executionUid&&!api.handAbilityIgnored(s,x));
+  return [...(self?[{source:ref(self),cardId:self.cardId,slots:Array(3).fill('裏向き'),ddd2737:true}]:[]),...creatures(s,p).filter(x=>!x.sealed&&!x.faceDown).flatMap(x=>{
    const rule=effective(x,s).g2292ManaTapCost;
    return rule&&(!rule.types||rule.types.includes(c.type))?[{source:ref(x),cardId:x.cardId,slots:rule.slots}]:[];
-  });
+  })];
  }
- function pool(s,p){return s.players[p].mana.filter(x=>!x.tapped).map(x=>({x,colors:api.manaColors(card(x),s,p)}));}
+ function pool(s,p){return s.players[p].mana.filter(x=>!x.tapped).map(x=>({x,colors:[...api.manaColors(card(x.faceDown?'face-down-mana':x),s,p),...(x.faceDown?['裏向き']:[])]}));}
  function canFill(rows,slots,used=new Set()){
   if(!slots.length)return true;
   const color=slots[0];
@@ -27,9 +28,9 @@ export function createManaTapCosts2292(api){
   return paid.selected.every((uid,i)=>rows.some(r=>r.x.uid===uid&&r.colors.includes(method.slots[i])));
  }
  function begin(s,p,c,args){
-  const old=args[4],forced=old?.g2292Pick;
+  const old=args[4],forced=old?.g2737ManaDDD?{source:{uid:c.executionUid}}:old?.g2292Pick;
   if(args[1]||old?.g2292Handled||old?.g2292Paid||old&&!forced&&Object.keys(old).some(k=>!['g1411BuzzN','g1321PsychicBack','g2295DragheartBack','g2295Host'].includes(k)))return false;
-  const options=available(s,p,c).filter(m=>!forced?.source||same(m.source,forced.source));
+  const options=available(s,p,c).filter(m=>!forced?.source||(old?.g2737ManaDDD?m.ddd2737&&m.source.uid===forced.source.uid:same(m.source,forced.source)));
   if(!options.length)return false;
   const base={args,c};
   if(forced&&options.length===1)put(s,task('g34_ManaTap2292',p,c.id,{...base,method:options[0],selected:[]}));
@@ -42,7 +43,7 @@ export function createManaTapCosts2292(api){
   if(t.op==='g34_ManaCost2292'){
    const c=currentCard(s,t);if(!c)return true;
    const normal={...c,summonOrigin:t.args[5],executionUid:t.args[0],g27BaseUid:t.args[2]};
-   const options=available(s,t.p,c);
+   const options=available(s,t.p,c).filter(m=>!c.g28DDD||m.ddd2737);
    choice(s,t,'コストの支払い方を選ぶ',[
     ...(api.canPay(s,t.p,normal)?[opt('通常のコストを支払う','normal',0)]:[]),
     ...options.map(m=>opt(card(m.cardId).name+'：マナを'+m.slots.length+'枚タップ',m.source,Math.max(-10,(Number(c.cost)||0)-m.slots.length)*10,m.cardId)),skip()]);
