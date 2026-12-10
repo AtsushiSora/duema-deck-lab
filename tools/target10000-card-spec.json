@@ -212857,5 +212857,154 @@
         }
       ]
     }
+  },
+  "dmex08-085": {
+    "phase": 2742,
+    "faces": [
+      {
+        "name": "デュエマの神店員 デュエ神さま",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "abilityText": "S・トリガー S・トリガー\nカードを２枚引く。この会場にデュエ神さまがいれば、もう１枚引く。{QR コード}",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 2
+        },
+        {
+          "op": "ExternalFact2742",
+          "fact": "god",
+          "yes": [
+            {
+              "op": "Draw",
+              "n": 1
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmex08-087": {
+    "phase": 2742,
+    "faces": [
+      {
+        "name": "ラップ仙人 デッドマン",
+        "typeText": "呪文",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "相手の手札を１枚見ないで選び、捨てさせる。\n採点機能付きカラオケで１曲歌う。点数が80点以上なら、相手の手札を１枚見ないで選び、捨てさせる。\nリサイタル⑤ （この呪文を墓地からコスト５を支払って唱えてもよい。そうして唱えた後、墓地に置くかわりに自分の山札の一番下に置く）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "graveCast": true,
+      "g416RecycleCost": 5,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Discard",
+          "n": 1,
+          "random": true
+        },
+        {
+          "op": "ExternalFact2742",
+          "fact": "karaoke",
+          "yes": [
+            {
+              "op": "Discard",
+              "n": 1,
+              "random": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmex08-133": {
+    "phase": 2742,
+    "faces": [
+      {
+        "name": "漆黒の四男 一松",
+        "typeText": "GRクリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "このクリーチャーの攻撃の終わりに、この会場に猫がいなければ、このクリーチャーを破壊する。",
+        "race": "ニート",
+        "powerText": "2222",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gr": true,
+      "manaValue": 0,
+      "g474AttackEnd": [
+        {
+          "op": "ExternalFact2742",
+          "fact": "cat",
+          "no": [
+            {
+              "op": "SelfDestroy"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dmex08-134": {
+    "phase": 2742,
+    "faces": [
+      {
+        "name": "漆黒の四男 一松",
+        "typeText": "GRクリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "このクリーチャーの攻撃の終わりに、この会場に猫がいなければ、このクリーチャーを破壊する。",
+        "race": "ニート",
+        "powerText": "2222",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "gr": true,
+      "manaValue": 0,
+      "g474AttackEnd": [
+        {
+          "op": "ExternalFact2742",
+          "fact": "cat",
+          "no": [
+            {
+              "op": "SelfDestroy"
+            }
+          ]
+        }
+      ]
+    }
   }
 }

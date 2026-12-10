@@ -1,0 +1,612 @@
+{
+  "phase": 2742,
+  "checkedAt": "2026-12-10T22:54:12.996Z",
+  "baseline": "f8d5d7dcbe0b7193b6db3e1fe09628b9800cb146",
+  "status": "verified-local",
+  "target": 11887,
+  "before": 11844,
+  "currentNames": 11847,
+  "supported": 11847,
+  "pending": 51,
+  "remainingNames": 40,
+  "added": [
+    {
+      "id": "dmex08-085",
+      "name": "デュエマの神店員 デュエ神さま"
+    },
+    {
+      "id": "dmex08-087",
+      "name": "ラップ仙人 デッドマン"
+    },
+    {
+      "id": "dmex08-133",
+      "name": "漆黒の四男 一松"
+    }
+  ],
+  "reprints": [
+    {
+      "id": "dmex08-134",
+      "canonicalId": "dmex08-133"
+    }
+  ],
+  "manifest": "tools/support-phase-2742.json",
+  "results": {
+    "official-2742": {
+      "name": "official-2742",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2742.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.233,
+      "log": "tmp/duema-target-10000/official-2742.log",
+      "passed": 0,
+      "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+    },
+    "focused-2742-complete": {
+      "name": "focused-2742-complete",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "tests/standard2742-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 6.016,
+      "log": "tmp/duema-target-10000/focused-2742-complete.log",
+      "passed": 60,
+      "logSha256": "008354914f57484b689083fa5dfaf6a38acb2c44af3180d8c4be2e08930d1fa3"
+    },
+    "regression-2742-recycle": {
+      "name": "regression-2742-recycle",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=recycl|Recycl|recycle|grave-only|free hand cast",
+        "tests/standard416-effects.test.mjs",
+        "tests/standard417-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.955,
+      "log": "tmp/duema-target-10000/regression-2742-recycle.log",
+      "passed": 21,
+      "logSha256": "74d7900f00c04d0d05ba148c64a5100be5bfedeb2c8917ae2a0fbf6663eb7c0d"
+    },
+    "regression-2742-ai-online": {
+      "name": "regression-2742-ai-online",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=AI announces first|pause cancels|human block|changed states|presentation timing|a complete two-account game|turn ownership|repeated move request|creating, joining and refreshing",
+        "tests/ai-playback.test.mjs",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 545.203,
+      "log": "tmp/duema-target-10000/regression-2742-ai-online.log",
+      "passed": 9,
+      "logSha256": "ce7371f5de242e62cd0466a84b552ab08c5d6dda9c53ef5225c6f5068ec4cce9"
+    },
+    "regression-2742-controls-auth": {
+      "name": "regression-2742-controls-auth",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=speed changes|changed states|snapshots and announcements|human block|turn ownership|repeated move request|creating, joining and refreshing|room storage",
+        "tests/ai-playback.test.mjs",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.652,
+      "log": "tmp/duema-target-10000/regression-2742-controls-auth.log",
+      "passed": 9,
+      "logSha256": "da20b05c7e166359a131279be16fb42fcd3bb2c07b969634b9fba373ab3c18ae"
+    },
+    "focused-2742-ui-mobile-final": {
+      "name": "focused-2742-ui-mobile-final",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=local human owns|ordinary spectator",
+        "tests/standard2742-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.017,
+      "log": "tmp/duema-target-10000/focused-2742-ui-mobile-final.log",
+      "passed": 7,
+      "logSha256": "44ac89fa005e1669b16f5b6bb25d28595668c6b95f7259362462541b77b6587a"
+    },
+    "check-2742-mobile-final": {
+      "name": "check-2742-mobile-final",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.358,
+      "log": "tmp/duema-target-10000/check-2742-mobile-final.log",
+      "passed": 0,
+      "logSha256": "ae3506946cecaff60b576d7baa8e300d66de4ae0acde2de2cc3f9227d6a56e26"
+    },
+    "invariants-2742-fixed": {
+      "name": "invariants-2742-fixed",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/phase2742/invariants.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.287,
+      "log": "tmp/duema-target-10000/invariants-2742-fixed.log",
+      "passed": 0,
+      "logSha256": "fffcec73a34a0bee7abc8a1afe9fb5d897d80187999a4e3572e92f0112a95dac"
+    },
+    "audit-2742": {
+      "name": "audit-2742",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.14,
+      "log": "tmp/duema-target-10000/audit-2742.log",
+      "passed": 0,
+      "logSha256": "64b048c0f2ef8eb97c656a200694042b4b656c7047df1b16ff38622bb818fd54"
+    }
+  },
+  "cases": [
+    {
+      "name": "phase2742 full official faces, stats, images, restrictions and original/reprint IDs",
+      "passed": true
+    },
+    {
+      "name": "God draws two before actual observation and only a confirmed presence draws the third 0,false",
+      "passed": true
+    },
+    {
+      "name": "Rap blind discard, actual score and recital finish resolve in printed order 0,false,hand",
+      "passed": true
+    },
+    {
+      "name": "Rap blind discard, actual score and recital finish resolve in printed order 0,false,grave",
+      "passed": true
+    },
+    {
+      "name": "Ichimatsu native GR summon, attack end actual cat and GR-bottom return 0,false",
+      "passed": true
+    },
+    {
+      "name": "two accounts report then independently confirm; disagreement never applies a branch 0,false,dmex08-085",
+      "passed": true
+    },
+    {
+      "name": "two accounts report then independently confirm; disagreement never applies a branch 0,false,dmex08-087",
+      "passed": true
+    },
+    {
+      "name": "two accounts report then independently confirm; disagreement never applies a branch 0,false,dmex08-133",
+      "passed": true
+    },
+    {
+      "name": "God draws two before actual observation and only a confirmed presence draws the third 0,true",
+      "passed": true
+    },
+    {
+      "name": "Rap blind discard, actual score and recital finish resolve in printed order 0,true,hand",
+      "passed": true
+    },
+    {
+      "name": "Rap blind discard, actual score and recital finish resolve in printed order 0,true,grave",
+      "passed": true
+    },
+    {
+      "name": "Ichimatsu native GR summon, attack end actual cat and GR-bottom return 0,true",
+      "passed": true
+    },
+    {
+      "name": "two accounts report then independently confirm; disagreement never applies a branch 0,true,dmex08-085",
+      "passed": true
+    },
+    {
+      "name": "two accounts report then independently confirm; disagreement never applies a branch 0,true,dmex08-087",
+      "passed": true
+    },
+    {
+      "name": "two accounts report then independently confirm; disagreement never applies a branch 0,true,dmex08-133",
+      "passed": true
+    },
+    {
+      "name": "God draws two before actual observation and only a confirmed presence draws the third 1,false",
+      "passed": true
+    },
+    {
+      "name": "Rap blind discard, actual score and recital finish resolve in printed order 1,false,hand",
+      "passed": true
+    },
+    {
+      "name": "Rap blind discard, actual score and recital finish resolve in printed order 1,false,grave",
+      "passed": true
+    },
+    {
+      "name": "Ichimatsu native GR summon, attack end actual cat and GR-bottom return 1,false",
+      "passed": true
+    },
+    {
+      "name": "two accounts report then independently confirm; disagreement never applies a branch 1,false,dmex08-085",
+      "passed": true
+    },
+    {
+      "name": "two accounts report then independently confirm; disagreement never applies a branch 1,false,dmex08-087",
+      "passed": true
+    },
+    {
+      "name": "two accounts report then independently confirm; disagreement never applies a branch 1,false,dmex08-133",
+      "passed": true
+    },
+    {
+      "name": "God draws two before actual observation and only a confirmed presence draws the third 1,true",
+      "passed": true
+    },
+    {
+      "name": "Rap blind discard, actual score and recital finish resolve in printed order 1,true,hand",
+      "passed": true
+    },
+    {
+      "name": "Rap blind discard, actual score and recital finish resolve in printed order 1,true,grave",
+      "passed": true
+    },
+    {
+      "name": "Ichimatsu native GR summon, attack end actual cat and GR-bottom return 1,true",
+      "passed": true
+    },
+    {
+      "name": "two accounts report then independently confirm; disagreement never applies a branch 1,true,dmex08-085",
+      "passed": true
+    },
+    {
+      "name": "two accounts report then independently confirm; disagreement never applies a branch 1,true,dmex08-087",
+      "passed": true
+    },
+    {
+      "name": "two accounts report then independently confirm; disagreement never applies a branch 1,true,dmex08-133",
+      "passed": true
+    },
+    {
+      "name": "manual mana is fully selected before any physical score is requested 0",
+      "passed": true
+    },
+    {
+      "name": "Rap finishes Baiken replacement and bounce before asking for the actual song score 0",
+      "passed": true
+    },
+    {
+      "name": "God last-shield trigger resolves for zero mana with actual input before spell finish 0",
+      "passed": true
+    },
+    {
+      "name": "ignored spells and ignored Ichimatsu never ask for a physical observation 0",
+      "passed": true
+    },
+    {
+      "name": "a cat creature on the table does not substitute for an actual cat 0",
+      "passed": true
+    },
+    {
+      "name": "Ichimatsu destroyed during a blocked battle has no surviving attack-end ability 0",
+      "passed": true
+    },
+    {
+      "name": "own grave recital needs five mana, a dark civilization and an accessible grave 0",
+      "passed": true
+    },
+    {
+      "name": "free grave execution does not acquire recital payment or its bottom replacement 0",
+      "passed": true
+    },
+    {
+      "name": "God deck exhaustion stops before a later question or draws beyond available cards 0",
+      "passed": true
+    },
+    {
+      "name": "alternate Ichimatsu artwork retains its canonical ability and actual-cat rule 0",
+      "passed": true
+    },
+    {
+      "name": "local human owns physical input for either CPU; AI never guesses and spectator UI offers both choices 0,dmex08-085",
+      "passed": true
+    },
+    {
+      "name": "local human owns physical input for either CPU; AI never guesses and spectator UI offers both choices 0,dmex08-087",
+      "passed": true
+    },
+    {
+      "name": "local human owns physical input for either CPU; AI never guesses and spectator UI offers both choices 0,dmex08-133",
+      "passed": true
+    },
+    {
+      "name": "manual mana is fully selected before any physical score is requested 1",
+      "passed": true
+    },
+    {
+      "name": "Rap finishes Baiken replacement and bounce before asking for the actual song score 1",
+      "passed": true
+    },
+    {
+      "name": "God last-shield trigger resolves for zero mana with actual input before spell finish 1",
+      "passed": true
+    },
+    {
+      "name": "ignored spells and ignored Ichimatsu never ask for a physical observation 1",
+      "passed": true
+    },
+    {
+      "name": "a cat creature on the table does not substitute for an actual cat 1",
+      "passed": true
+    },
+    {
+      "name": "Ichimatsu destroyed during a blocked battle has no surviving attack-end ability 1",
+      "passed": true
+    },
+    {
+      "name": "own grave recital needs five mana, a dark civilization and an accessible grave 1",
+      "passed": true
+    },
+    {
+      "name": "free grave execution does not acquire recital payment or its bottom replacement 1",
+      "passed": true
+    },
+    {
+      "name": "God deck exhaustion stops before a later question or draws beyond available cards 1",
+      "passed": true
+    },
+    {
+      "name": "alternate Ichimatsu artwork retains its canonical ability and actual-cat rule 1",
+      "passed": true
+    },
+    {
+      "name": "local human owns physical input for either CPU; AI never guesses and spectator UI offers both choices 1,dmex08-085",
+      "passed": true
+    },
+    {
+      "name": "local human owns physical input for either CPU; AI never guesses and spectator UI offers both choices 1,dmex08-087",
+      "passed": true
+    },
+    {
+      "name": "local human owns physical input for either CPU; AI never guesses and spectator UI offers both choices 1,dmex08-133",
+      "passed": true
+    },
+    {
+      "name": "ordinary spectator stays read-only and createGame defaults preserve old save shape",
+      "passed": true
+    },
+    {
+      "name": "a complete unattended simulation requiring actual input ends unresolved, never guesses or reports a draw",
+      "passed": true
+    },
+    {
+      "name": "server rejects another account reporting or confirming and replaying confirmation cannot draw twice 0",
+      "passed": true
+    },
+    {
+      "name": "server rejects another account reporting or confirming and replaying confirmation cannot draw twice 1",
+      "passed": true
+    },
+    {
+      "name": "newly created friend room assigns independent actual observers to the two authenticated seats",
+      "passed": true
+    },
+    {
+      "name": "recycling preserves the required color and cannot use the cheaper printed cost instead 0",
+      "passed": true
+    },
+    {
+      "name": "recycling preserves the required color and cannot use the cheaper printed cost instead 1",
+      "passed": true
+    },
+    {
+      "name": "grave locks and spell prohibitions disable recycling without disabling an otherwise legal hand cast",
+      "passed": true
+    },
+    {
+      "name": "printed spell cost controls locks and Genmu, not the recycling payment",
+      "passed": true
+    },
+    {
+      "name": "spell discounts reduce the recycling payment while keeping printed characteristics unchanged",
+      "passed": true
+    },
+    {
+      "name": "Acashic free alternate cost is not combined with Recycle, while its ordinary grave permission remains free",
+      "passed": true
+    },
+    {
+      "name": "a free hand cast of a Recycle card does not acquire its grave-only finish replacement",
+      "passed": true
+    },
+    {
+      "name": "power-reducing Recycle spell respects Just Diver and current spell protection",
+      "passed": true
+    },
+    {
+      "name": "AI evaluation remains pure and the recycle choice ignores enemy hidden identities",
+      "passed": true
+    },
+    {
+      "name": "極俺秘伝ライオネル・ガード optional free hand cast during attack, current 4000 threshold 0",
+      "passed": true
+    },
+    {
+      "name": "極呪秘伝サスペンス・マインド optional free hand cast during attack, current 4000 threshold 0",
+      "passed": true
+    },
+    {
+      "name": "極勝秘伝カイザー・ビクトリー optional free hand cast during attack, current 4000 threshold 0",
+      "passed": true
+    },
+    {
+      "name": "極智秘伝ローゼス・チューン optional free hand cast during attack, current 4000 threshold 0",
+      "passed": true
+    },
+    {
+      "name": "極命秘伝グレート・クラッシュ optional free hand cast during attack, current 4000 threshold 0",
+      "passed": true
+    },
+    {
+      "name": "極俺秘伝ライオネル・ガード optional free hand cast during attack, current 4000 threshold 1",
+      "passed": true
+    },
+    {
+      "name": "極呪秘伝サスペンス・マインド optional free hand cast during attack, current 4000 threshold 1",
+      "passed": true
+    },
+    {
+      "name": "極勝秘伝カイザー・ビクトリー optional free hand cast during attack, current 4000 threshold 1",
+      "passed": true
+    },
+    {
+      "name": "極智秘伝ローゼス・チューン optional free hand cast during attack, current 4000 threshold 1",
+      "passed": true
+    },
+    {
+      "name": "極命秘伝グレート・クラッシュ optional free hand cast during attack, current 4000 threshold 1",
+      "passed": true
+    },
+    {
+      "name": "color and full four mana are required for recycle and hand payment remains three",
+      "passed": true
+    },
+    {
+      "name": "mandatory drawing or ramping the final deck cards loses before recycle returns its source",
+      "passed": true
+    },
+    {
+      "name": "AI announces first, waits two seconds and executes exactly one validated move; effects wait before the next action",
+      "passed": true
+    },
+    {
+      "name": "pause cancels queued timers, next advances one presentation stage and stays paused; stale callbacks cannot execute twice",
+      "passed": true
+    },
+    {
+      "name": "changed states invalidate announced actions instead of playing a stale id, and disposal permanently stops callbacks",
+      "passed": true
+    },
+    {
+      "name": "a human block decision stops AI execution until the human responds",
+      "passed": true
+    },
+    {
+      "name": "presentation timing preserves the exact seeded engine outcome across complete games",
+      "passed": true
+    },
+    {
+      "name": "creating, joining and refreshing persists the same room without exposing the opponent hand, deck order or random state",
+      "passed": true
+    },
+    {
+      "name": "the server validates turn ownership and stale revisions and never accepts a caller-supplied game state",
+      "passed": true
+    },
+    {
+      "name": "a repeated move request and an uncertain create response are idempotent",
+      "passed": true
+    },
+    {
+      "name": "a complete two-account game passes through encrypted persistence after every action and produces the same winner for both clients",
+      "passed": true
+    },
+    {
+      "name": "speed changes affect only timing, background/dialog suspension never moves and resume schedules one timer",
+      "passed": true
+    },
+    {
+      "name": "snapshots and announcements contain no opponent private identities, and result cues redact hidden card names and artwork",
+      "passed": true
+    },
+    {
+      "name": "room storage is authenticated encryption bound to identity, code, phase, revision and expiration",
+      "passed": true
+    },
+    {
+      "name": "historical original forty survives server validation and encrypted room storage",
+      "passed": true
+    }
+  ],
+  "totalTestsPassed": 94,
+  "coverage": {
+    "actualInputNeverAiGenerated": true,
+    "opponentReviewBothSeats": true,
+    "disputeReasksWithoutResolving": true,
+    "encryptedReportAndReviewRestored": true,
+    "unauthorizedAndReplayRejected": true,
+    "shieldTrigger": true,
+    "recitalPaidFiveAndNativeFinish": true,
+    "blindDiscardAndBaiken": true,
+    "grSummonAndReturn": true,
+    "physicalCatQa40844": true,
+    "ignoredAbilities": true,
+    "manualMana": true,
+    "manualAndSpectatorUi": true,
+    "aiPauseAndUnresolvedSimulation": true,
+    "existingIdsAndDefinitionsPreserved": true,
+    "wholeNpmTestRepeated": false
+  },
+  "compatibility": {
+    "phase": 2742,
+    "baseline": "f8d5d7dcbe0b7193b6db3e1fe09628b9800cb146",
+    "before": 11844,
+    "after": 11847,
+    "added": 3,
+    "oldDefinitionsUnchanged": 11844,
+    "oldImageUrlsUnchanged": 11844,
+    "oldPrintingsUnchanged": 3477,
+    "onlyNewCatalogueAlias": "dmex08-134 → dmex08-133",
+    "duplicateNames": 0,
+    "duplicateIds": 0,
+    "deckStorageAndManualSaveFilesUnchanged": true,
+    "roomSchemaVersion": 1,
+    "newRoomField": "optional externalFactActors2742; encrypted and projected without private data",
+    "saveEvidence": "standard2742 native old-shape/new-shape, report/review and encrypted restore cases"
+  },
+  "failuresResolved": [
+    {
+      "run": "focused-2742",
+      "reason": "Spectator action panel hid actual-result choices; moved actual-result prompt before read-only spectator return.",
+      "verification": "focused-2742-complete"
+    },
+    {
+      "run": "check-2742",
+      "reason": "Alternate art was incorrectly added to canonical-only CARD_IMAGES; retained it in official print aliases and recognition refs instead.",
+      "verification": "check-2742-mobile-final"
+    },
+    {
+      "run": "invariants-2742",
+      "reason": "Audit script referenced nonexistent storage files; corrected to actual deck-history/decks and exact object preservation.",
+      "verification": "invariants-2742-fixed"
+    }
+  ],
+  "unverified": [
+    "Real authenticated browser acceptance of new physical prompts remains unperformed; encrypted authoritative two-seat service integration is tested locally.",
+    "Unchanged full npm test remains interrupted / pass-fail unknown; it was not repeated."
+  ],
+  "nextCandidates": [
+    "promoy12-1225",
+    "dmx12b-013",
+    "promoy15-049"
+  ],
+  "resume": "Continue phase2743 from verified local phase2742. Research already fetched; inspect complete original art, implement all clauses, focused/regression/check/audit/local commit. No push, publication, Netlify or automation."
+}

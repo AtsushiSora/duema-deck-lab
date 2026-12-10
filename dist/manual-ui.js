@@ -30,7 +30,7 @@ export function hyperModeModel(s,player,uid){
  return {action,need,active:!!x.hyperActive,reason};
 }
 export function manualModel(s,ui={}){
- const actions=getLegalActions(s),human=!ui.spectator&&actions[0]?.player===0,hand=ui.spectator?null:s.players[0].hand.find(x=>x.uid===ui.hand)||null;
+ const actions=getLegalActions(s),human=(!ui.spectator||s.decision?.externalFact2742===true)&&actions[0]?.player===0,hand=ui.spectator?null:s.players[0].hand.find(x=>x.uid===ui.hand)||null;
  const attacker=human&&!s.decision&&actions.some(a=>a.kind==='attack'&&a.uid===ui.attacker)?ui.attacker:null;
  const rinne=human&&!s.decision&&s.phase==='main'?actions.filter(a=>a.kind==='play'&&a.origin==='battle'&&a.alternative==='rinne'):[];
  const source=s.decision?.source||s.resolvingSpell?.source||s.judge?.source;
@@ -50,6 +50,7 @@ export function manualModel(s,ui={}){
  }
  const attackChoice=previewAttackAction(s,ui);if(attackChoice){title='攻撃内容を確認しよう';help='矢印で攻撃先を確認して「攻撃を確定」。選び直すこともできます。';}
  if(ui.spectator){title=gameFinished(s)?(outcomeLabel(s)||'CPU '+(s.winner+1)+'の勝利'):'CPU '+((s.decision?.player??s.active)+1)+'の対戦を観戦中';help=gameFinished(s)?s.reason:'一時停止・速度変更・次へで、CPUの行動を確認できます。';}
+ if(s.decision?.externalFact2742===true){title=s.decision.title;help='実際の状況・結果を確認して選んでください。CPUは結果を自動で決めません。';}
  if(s.decision?.task?.op==='g34_Narration2724'){title=human?s.decision.title:'相手が音読の結果を選択中（簡易判定）';help='音読は自己申告、CPU・自動対戦は成功扱いの簡易ルールです。録音・音声認識・タイマーは使いません。';}
  if(gameFinished(s)&&s.winner===null){title=outcomeLabel(s)||'中断・未決着';help=s.reason;}
  return {actions,human,hand,rinne,attacker,attackChoice,source,progress,title,help,context:`${s.actions}:${s.turn}:${s.active}:${s.decision?.type||s.phase}${s.decision?.type==='manaPayment'?':'+s.decision.selected.join(','): ''}`};
@@ -249,7 +250,7 @@ export function rinneActionHTML(a,context,{compact=false}={}){
  return `<button class="${compact?'dock-secondary':'btn primary'}" data-action="manual-zone-choice" data-context="${esc(context)}" data-index="${a.id}" data-focus-key="${compact?'dock-rinne':'rinne'}-${esc(a.uid)}"${compact?` aria-label="${esc(label)}"`:''}>${esc(compact?'輪廻∞ · '+a.cost+'マナ':label)}</button>`;
 }
 function mobileDockHTML(s,ui,m){
- if(ui.spectator&&!gameFinished(s))return '';
+ if(ui.spectator&&!s.decision?.externalFact2742&&!gameFinished(s))return '';
  const primary=manualPrimaryAction(s,ui,m),secondary=m.attackChoice?['manual-cancel-attack','選び直す']:m.attacker?['manual-clear-attacker','選択を解除']:m.hand?['manual-clear-hand','選択を解除']:null;
  const grave=!s.decision&&!gameFinished(s)&&s.active===0&&s.phase==='main'?graveSummonModel(s,0,m.actions):null;
  const rinne=!m.hand&&m.rinne.length===1?rinneActionHTML(m.rinne[0],m.context,{compact:true}):
@@ -348,6 +349,7 @@ function tournamentContinuationHTML(ui){return `${ui.tournamentNextMatch?'<butto
 function tournamentObservationNoteHTML(ui){if(!ui.tournament||ui.tournamentExhibition)return '';return ui.tournamentChampion?`<p class="tournament-observation-note">大会優勝：${esc(ui.tournamentChampion)}</p>`:ui.tournamentAwaitingHuman?'<p class="tournament-observation-note">次は自分の試合です。トーナメント表から開始できます。</p>':ui.tournamentNextMatch&&ui.tournamentAutoWatch?`<p class="tournament-observation-note">${ui.aiPlayback?.paused?'一時停止中のため、次の試合は自動で始めません。':ui.aiPlayback?.hasNext?'処理の表示が終わると、次のCPU戦を連続観戦します。':'3秒後に次のCPU戦を観戦します。'}</p><button class="btn sm" data-action="tournament-auto-watch" aria-pressed="true">連続観戦を止める</button>`:'';}
 function tournamentMatchStripHTML(ui){if(!ui.tournamentTitle)return '';return `<div class="tournament-match-strip"><strong>${esc(ui.tournamentTitle)}${ui.tournamentExhibition?' · 再対戦':''}</strong>${ui.spectator&&!ui.tournamentExhibition?`<button type="button" data-action="tournament-auto-watch" aria-pressed="${!!ui.tournamentAutoWatch}">連続観戦 ${ui.tournamentAutoWatch?'ON':'OFF'}</button>`:''}</div>`;}
 function mainActions(s,ui,m,h){
+ if(m.human&&s.decision?.externalFact2742===true)return `<p class="notice">実際の状況を確認して入力してください。CPUが結果を自動で決めることはありません。</p>${choicesHTML(s,ui,m,h)}`;
  if(gameFinished(s)&&s.winner===null)return `<div class="manual-result"><strong>${outcomeLabel(s)==='再試合'?'再試合が必要です':outcomeLabel(s)}</strong><p>${esc(s.reason)}</p>${resultStatsHTML(ui.resultStats)}${ui.strongestCPU?`<p>最強CPU戦の通算：${ui.strongestRecord?.wins||0}勝 ${ui.strongestRecord?.losses||0}敗${ui.strongestRecord?.draws?` ${ui.strongestRecord.draws}引き分け`:''}</p>`:''}<div class="manual-secondary"><button class="btn primary" data-action="battle-rematch">同じデッキで再試合</button>${ui.tournament?'<button class="btn" data-action="tournament-return">トーナメント表へ</button>':''}</div></div>`;
  if(ui.spectator)return gameFinished(s)?`<div class="manual-result"><strong>CPU ${s.winner+1}の勝利！</strong><p>${esc(s.players[s.winner].name)}</p><p>${esc(s.reason)}</p>${ui.tournamentExhibition?'<p>再対戦のため、大会の結果は変更しません。</p>':''}${tournamentObservationNoteHTML(ui)}<div class="manual-secondary">${ui.tournament?tournamentContinuationHTML(ui):'<button class="btn primary" data-action="battle-again">もう一度観戦</button><button class="btn" data-action="spectator-setup">デッキを選び直す</button>'}<button class="btn" data-action="manual-replay">記録を見返す</button></div></div>`:`<div class="manual-wait"><span class="running-dot"></span><div><strong>CPU ${((s.decision?.player??s.active)+1)}の対戦を観戦中</strong><small>手札を切り替えたり、ログで行動を確認できます。</small></div></div>`;
  if(gameFinished(s)&&ui.strongestCPU)return `<div class="manual-result"><strong>${s.winner===0?'最強CPU撃破！':'最強CPU戦 終了'}</strong><p>${esc(s.reason)}</p><p>最強CPU戦の通算：${ui.strongestRecord?.wins||0}勝 ${ui.strongestRecord?.losses||0}敗</p>${s.winner===0?`<p role="status">${ui.strongestPreparing?'CPUが対策を改良中です。':ui.strongestImproved?'CPUの対策デッキを改良しました。':'次の対戦に向けてCPUの対策を見直します。'}</p>`:''}<div class="manual-secondary"><button class="btn primary" data-action="strongest-rematch" ${ui.strongestPreparing?'disabled aria-busy="true"':''}>${ui.strongestPreparing?'CPUデッキを改良中…':s.winner===0?(ui.strongestImproved?'改良したCPUにもう一度挑戦':'CPUを改良してもう一度挑戦'):'もう一度挑戦'}</button><button class="btn" data-action="strongest-setup">デッキを変えて再構築</button><button class="btn" data-action="manual-replay">記録を見返す</button></div></div>`;

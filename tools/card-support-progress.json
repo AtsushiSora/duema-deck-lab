@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-10",
   "catalogueNames": 11898,
-  "supportedNames": 11844,
-  "pendingNames": 54,
-  "phase": 2741,
-  "added": 4,
+  "supportedNames": 11847,
+  "pendingNames": 51,
+  "phase": 2742,
+  "added": 3,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
   "nextAbilityGroups": [
@@ -66,18 +66,18 @@
   "pendingByType": {
     "クリーチャー": 26,
     "進化クリーチャー": 3,
-    "呪文": 16,
+    "呪文": 14,
     "スター進化クリーチャー": 1,
     "NEOクリーチャー": 2,
     "ドラグハート・フォートレス": 1,
-    "GRクリーチャー": 2,
+    "GRクリーチャー": 1,
     "幸せのフィールド": 1,
     "ドラゴニック・フィールド": 1,
     "進化クリーチャー(進化V)": 1
   },
   "reasons": {
-    "未対応の能力文": 44,
-    "複数面・特殊カードタイプまたは情報不足": 8,
+    "未対応の能力文": 42,
+    "複数面・特殊カードタイプまたは情報不足": 7,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
   },
@@ -930089,17 +930089,632 @@
         }
       ],
       "localCommit": "abf1dcf23a6cb143ef19dd744ff27d2045619083"
+    },
+    {
+      "phase": 2742,
+      "checkedAt": "2026-12-10T22:54:12.996Z",
+      "baseline": "f8d5d7dcbe0b7193b6db3e1fe09628b9800cb146",
+      "status": "verified-local",
+      "target": 11887,
+      "before": 11844,
+      "currentNames": 11847,
+      "supported": 11847,
+      "pending": 51,
+      "remainingNames": 40,
+      "added": [
+        {
+          "id": "dmex08-085",
+          "name": "デュエマの神店員 デュエ神さま"
+        },
+        {
+          "id": "dmex08-087",
+          "name": "ラップ仙人 デッドマン"
+        },
+        {
+          "id": "dmex08-133",
+          "name": "漆黒の四男 一松"
+        }
+      ],
+      "reprints": [
+        {
+          "id": "dmex08-134",
+          "canonicalId": "dmex08-133"
+        }
+      ],
+      "manifest": "tools/support-phase-2742.json",
+      "results": {
+        "official-2742": {
+          "name": "official-2742",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2742.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.233,
+          "log": "tmp/duema-target-10000/official-2742.log",
+          "passed": 0,
+          "logSha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68"
+        },
+        "focused-2742-complete": {
+          "name": "focused-2742-complete",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/standard2742-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.016,
+          "log": "tmp/duema-target-10000/focused-2742-complete.log",
+          "passed": 60,
+          "logSha256": "008354914f57484b689083fa5dfaf6a38acb2c44af3180d8c4be2e08930d1fa3"
+        },
+        "regression-2742-recycle": {
+          "name": "regression-2742-recycle",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=recycl|Recycl|recycle|grave-only|free hand cast",
+            "tests/standard416-effects.test.mjs",
+            "tests/standard417-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.955,
+          "log": "tmp/duema-target-10000/regression-2742-recycle.log",
+          "passed": 21,
+          "logSha256": "74d7900f00c04d0d05ba148c64a5100be5bfedeb2c8917ae2a0fbf6663eb7c0d"
+        },
+        "regression-2742-ai-online": {
+          "name": "regression-2742-ai-online",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=AI announces first|pause cancels|human block|changed states|presentation timing|a complete two-account game|turn ownership|repeated move request|creating, joining and refreshing",
+            "tests/ai-playback.test.mjs",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 545.203,
+          "log": "tmp/duema-target-10000/regression-2742-ai-online.log",
+          "passed": 9,
+          "logSha256": "ce7371f5de242e62cd0466a84b552ab08c5d6dda9c53ef5225c6f5068ec4cce9"
+        },
+        "regression-2742-controls-auth": {
+          "name": "regression-2742-controls-auth",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=speed changes|changed states|snapshots and announcements|human block|turn ownership|repeated move request|creating, joining and refreshing|room storage",
+            "tests/ai-playback.test.mjs",
+            "tests/online-server.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.652,
+          "log": "tmp/duema-target-10000/regression-2742-controls-auth.log",
+          "passed": 9,
+          "logSha256": "da20b05c7e166359a131279be16fb42fcd3bb2c07b969634b9fba373ab3c18ae"
+        },
+        "focused-2742-ui-mobile-final": {
+          "name": "focused-2742-ui-mobile-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=local human owns|ordinary spectator",
+            "tests/standard2742-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.017,
+          "log": "tmp/duema-target-10000/focused-2742-ui-mobile-final.log",
+          "passed": 7,
+          "logSha256": "44ac89fa005e1669b16f5b6bb25d28595668c6b95f7259362462541b77b6587a"
+        },
+        "check-2742-mobile-final": {
+          "name": "check-2742-mobile-final",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 25.358,
+          "log": "tmp/duema-target-10000/check-2742-mobile-final.log",
+          "passed": 0,
+          "logSha256": "ae3506946cecaff60b576d7baa8e300d66de4ae0acde2de2cc3f9227d6a56e26"
+        },
+        "invariants-2742-fixed": {
+          "name": "invariants-2742-fixed",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2742/invariants.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.287,
+          "log": "tmp/duema-target-10000/invariants-2742-fixed.log",
+          "passed": 0,
+          "logSha256": "fffcec73a34a0bee7abc8a1afe9fb5d897d80187999a4e3572e92f0112a95dac"
+        },
+        "audit-2742": {
+          "name": "audit-2742",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.14,
+          "log": "tmp/duema-target-10000/audit-2742.log",
+          "passed": 0,
+          "logSha256": "64b048c0f2ef8eb97c656a200694042b4b656c7047df1b16ff38622bb818fd54"
+        }
+      },
+      "cases": [
+        {
+          "name": "phase2742 full official faces, stats, images, restrictions and original/reprint IDs",
+          "passed": true
+        },
+        {
+          "name": "God draws two before actual observation and only a confirmed presence draws the third 0,false",
+          "passed": true
+        },
+        {
+          "name": "Rap blind discard, actual score and recital finish resolve in printed order 0,false,hand",
+          "passed": true
+        },
+        {
+          "name": "Rap blind discard, actual score and recital finish resolve in printed order 0,false,grave",
+          "passed": true
+        },
+        {
+          "name": "Ichimatsu native GR summon, attack end actual cat and GR-bottom return 0,false",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 0,false,dmex08-085",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 0,false,dmex08-087",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 0,false,dmex08-133",
+          "passed": true
+        },
+        {
+          "name": "God draws two before actual observation and only a confirmed presence draws the third 0,true",
+          "passed": true
+        },
+        {
+          "name": "Rap blind discard, actual score and recital finish resolve in printed order 0,true,hand",
+          "passed": true
+        },
+        {
+          "name": "Rap blind discard, actual score and recital finish resolve in printed order 0,true,grave",
+          "passed": true
+        },
+        {
+          "name": "Ichimatsu native GR summon, attack end actual cat and GR-bottom return 0,true",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 0,true,dmex08-085",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 0,true,dmex08-087",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 0,true,dmex08-133",
+          "passed": true
+        },
+        {
+          "name": "God draws two before actual observation and only a confirmed presence draws the third 1,false",
+          "passed": true
+        },
+        {
+          "name": "Rap blind discard, actual score and recital finish resolve in printed order 1,false,hand",
+          "passed": true
+        },
+        {
+          "name": "Rap blind discard, actual score and recital finish resolve in printed order 1,false,grave",
+          "passed": true
+        },
+        {
+          "name": "Ichimatsu native GR summon, attack end actual cat and GR-bottom return 1,false",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 1,false,dmex08-085",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 1,false,dmex08-087",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 1,false,dmex08-133",
+          "passed": true
+        },
+        {
+          "name": "God draws two before actual observation and only a confirmed presence draws the third 1,true",
+          "passed": true
+        },
+        {
+          "name": "Rap blind discard, actual score and recital finish resolve in printed order 1,true,hand",
+          "passed": true
+        },
+        {
+          "name": "Rap blind discard, actual score and recital finish resolve in printed order 1,true,grave",
+          "passed": true
+        },
+        {
+          "name": "Ichimatsu native GR summon, attack end actual cat and GR-bottom return 1,true",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 1,true,dmex08-085",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 1,true,dmex08-087",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 1,true,dmex08-133",
+          "passed": true
+        },
+        {
+          "name": "manual mana is fully selected before any physical score is requested 0",
+          "passed": true
+        },
+        {
+          "name": "Rap finishes Baiken replacement and bounce before asking for the actual song score 0",
+          "passed": true
+        },
+        {
+          "name": "God last-shield trigger resolves for zero mana with actual input before spell finish 0",
+          "passed": true
+        },
+        {
+          "name": "ignored spells and ignored Ichimatsu never ask for a physical observation 0",
+          "passed": true
+        },
+        {
+          "name": "a cat creature on the table does not substitute for an actual cat 0",
+          "passed": true
+        },
+        {
+          "name": "Ichimatsu destroyed during a blocked battle has no surviving attack-end ability 0",
+          "passed": true
+        },
+        {
+          "name": "own grave recital needs five mana, a dark civilization and an accessible grave 0",
+          "passed": true
+        },
+        {
+          "name": "free grave execution does not acquire recital payment or its bottom replacement 0",
+          "passed": true
+        },
+        {
+          "name": "God deck exhaustion stops before a later question or draws beyond available cards 0",
+          "passed": true
+        },
+        {
+          "name": "alternate Ichimatsu artwork retains its canonical ability and actual-cat rule 0",
+          "passed": true
+        },
+        {
+          "name": "local human owns physical input for either CPU; AI never guesses and spectator UI offers both choices 0,dmex08-085",
+          "passed": true
+        },
+        {
+          "name": "local human owns physical input for either CPU; AI never guesses and spectator UI offers both choices 0,dmex08-087",
+          "passed": true
+        },
+        {
+          "name": "local human owns physical input for either CPU; AI never guesses and spectator UI offers both choices 0,dmex08-133",
+          "passed": true
+        },
+        {
+          "name": "manual mana is fully selected before any physical score is requested 1",
+          "passed": true
+        },
+        {
+          "name": "Rap finishes Baiken replacement and bounce before asking for the actual song score 1",
+          "passed": true
+        },
+        {
+          "name": "God last-shield trigger resolves for zero mana with actual input before spell finish 1",
+          "passed": true
+        },
+        {
+          "name": "ignored spells and ignored Ichimatsu never ask for a physical observation 1",
+          "passed": true
+        },
+        {
+          "name": "a cat creature on the table does not substitute for an actual cat 1",
+          "passed": true
+        },
+        {
+          "name": "Ichimatsu destroyed during a blocked battle has no surviving attack-end ability 1",
+          "passed": true
+        },
+        {
+          "name": "own grave recital needs five mana, a dark civilization and an accessible grave 1",
+          "passed": true
+        },
+        {
+          "name": "free grave execution does not acquire recital payment or its bottom replacement 1",
+          "passed": true
+        },
+        {
+          "name": "God deck exhaustion stops before a later question or draws beyond available cards 1",
+          "passed": true
+        },
+        {
+          "name": "alternate Ichimatsu artwork retains its canonical ability and actual-cat rule 1",
+          "passed": true
+        },
+        {
+          "name": "local human owns physical input for either CPU; AI never guesses and spectator UI offers both choices 1,dmex08-085",
+          "passed": true
+        },
+        {
+          "name": "local human owns physical input for either CPU; AI never guesses and spectator UI offers both choices 1,dmex08-087",
+          "passed": true
+        },
+        {
+          "name": "local human owns physical input for either CPU; AI never guesses and spectator UI offers both choices 1,dmex08-133",
+          "passed": true
+        },
+        {
+          "name": "ordinary spectator stays read-only and createGame defaults preserve old save shape",
+          "passed": true
+        },
+        {
+          "name": "a complete unattended simulation requiring actual input ends unresolved, never guesses or reports a draw",
+          "passed": true
+        },
+        {
+          "name": "server rejects another account reporting or confirming and replaying confirmation cannot draw twice 0",
+          "passed": true
+        },
+        {
+          "name": "server rejects another account reporting or confirming and replaying confirmation cannot draw twice 1",
+          "passed": true
+        },
+        {
+          "name": "newly created friend room assigns independent actual observers to the two authenticated seats",
+          "passed": true
+        },
+        {
+          "name": "recycling preserves the required color and cannot use the cheaper printed cost instead 0",
+          "passed": true
+        },
+        {
+          "name": "recycling preserves the required color and cannot use the cheaper printed cost instead 1",
+          "passed": true
+        },
+        {
+          "name": "grave locks and spell prohibitions disable recycling without disabling an otherwise legal hand cast",
+          "passed": true
+        },
+        {
+          "name": "printed spell cost controls locks and Genmu, not the recycling payment",
+          "passed": true
+        },
+        {
+          "name": "spell discounts reduce the recycling payment while keeping printed characteristics unchanged",
+          "passed": true
+        },
+        {
+          "name": "Acashic free alternate cost is not combined with Recycle, while its ordinary grave permission remains free",
+          "passed": true
+        },
+        {
+          "name": "a free hand cast of a Recycle card does not acquire its grave-only finish replacement",
+          "passed": true
+        },
+        {
+          "name": "power-reducing Recycle spell respects Just Diver and current spell protection",
+          "passed": true
+        },
+        {
+          "name": "AI evaluation remains pure and the recycle choice ignores enemy hidden identities",
+          "passed": true
+        },
+        {
+          "name": "極俺秘伝ライオネル・ガード optional free hand cast during attack, current 4000 threshold 0",
+          "passed": true
+        },
+        {
+          "name": "極呪秘伝サスペンス・マインド optional free hand cast during attack, current 4000 threshold 0",
+          "passed": true
+        },
+        {
+          "name": "極勝秘伝カイザー・ビクトリー optional free hand cast during attack, current 4000 threshold 0",
+          "passed": true
+        },
+        {
+          "name": "極智秘伝ローゼス・チューン optional free hand cast during attack, current 4000 threshold 0",
+          "passed": true
+        },
+        {
+          "name": "極命秘伝グレート・クラッシュ optional free hand cast during attack, current 4000 threshold 0",
+          "passed": true
+        },
+        {
+          "name": "極俺秘伝ライオネル・ガード optional free hand cast during attack, current 4000 threshold 1",
+          "passed": true
+        },
+        {
+          "name": "極呪秘伝サスペンス・マインド optional free hand cast during attack, current 4000 threshold 1",
+          "passed": true
+        },
+        {
+          "name": "極勝秘伝カイザー・ビクトリー optional free hand cast during attack, current 4000 threshold 1",
+          "passed": true
+        },
+        {
+          "name": "極智秘伝ローゼス・チューン optional free hand cast during attack, current 4000 threshold 1",
+          "passed": true
+        },
+        {
+          "name": "極命秘伝グレート・クラッシュ optional free hand cast during attack, current 4000 threshold 1",
+          "passed": true
+        },
+        {
+          "name": "color and full four mana are required for recycle and hand payment remains three",
+          "passed": true
+        },
+        {
+          "name": "mandatory drawing or ramping the final deck cards loses before recycle returns its source",
+          "passed": true
+        },
+        {
+          "name": "AI announces first, waits two seconds and executes exactly one validated move; effects wait before the next action",
+          "passed": true
+        },
+        {
+          "name": "pause cancels queued timers, next advances one presentation stage and stays paused; stale callbacks cannot execute twice",
+          "passed": true
+        },
+        {
+          "name": "changed states invalidate announced actions instead of playing a stale id, and disposal permanently stops callbacks",
+          "passed": true
+        },
+        {
+          "name": "a human block decision stops AI execution until the human responds",
+          "passed": true
+        },
+        {
+          "name": "presentation timing preserves the exact seeded engine outcome across complete games",
+          "passed": true
+        },
+        {
+          "name": "creating, joining and refreshing persists the same room without exposing the opponent hand, deck order or random state",
+          "passed": true
+        },
+        {
+          "name": "the server validates turn ownership and stale revisions and never accepts a caller-supplied game state",
+          "passed": true
+        },
+        {
+          "name": "a repeated move request and an uncertain create response are idempotent",
+          "passed": true
+        },
+        {
+          "name": "a complete two-account game passes through encrypted persistence after every action and produces the same winner for both clients",
+          "passed": true
+        },
+        {
+          "name": "speed changes affect only timing, background/dialog suspension never moves and resume schedules one timer",
+          "passed": true
+        },
+        {
+          "name": "snapshots and announcements contain no opponent private identities, and result cues redact hidden card names and artwork",
+          "passed": true
+        },
+        {
+          "name": "room storage is authenticated encryption bound to identity, code, phase, revision and expiration",
+          "passed": true
+        },
+        {
+          "name": "historical original forty survives server validation and encrypted room storage",
+          "passed": true
+        }
+      ],
+      "totalTestsPassed": 94,
+      "coverage": {
+        "actualInputNeverAiGenerated": true,
+        "opponentReviewBothSeats": true,
+        "disputeReasksWithoutResolving": true,
+        "encryptedReportAndReviewRestored": true,
+        "unauthorizedAndReplayRejected": true,
+        "shieldTrigger": true,
+        "recitalPaidFiveAndNativeFinish": true,
+        "blindDiscardAndBaiken": true,
+        "grSummonAndReturn": true,
+        "physicalCatQa40844": true,
+        "ignoredAbilities": true,
+        "manualMana": true,
+        "manualAndSpectatorUi": true,
+        "aiPauseAndUnresolvedSimulation": true,
+        "existingIdsAndDefinitionsPreserved": true,
+        "wholeNpmTestRepeated": false
+      },
+      "compatibility": {
+        "phase": 2742,
+        "baseline": "f8d5d7dcbe0b7193b6db3e1fe09628b9800cb146",
+        "before": 11844,
+        "after": 11847,
+        "added": 3,
+        "oldDefinitionsUnchanged": 11844,
+        "oldImageUrlsUnchanged": 11844,
+        "oldPrintingsUnchanged": 3477,
+        "onlyNewCatalogueAlias": "dmex08-134 → dmex08-133",
+        "duplicateNames": 0,
+        "duplicateIds": 0,
+        "deckStorageAndManualSaveFilesUnchanged": true,
+        "roomSchemaVersion": 1,
+        "newRoomField": "optional externalFactActors2742; encrypted and projected without private data",
+        "saveEvidence": "standard2742 native old-shape/new-shape, report/review and encrypted restore cases"
+      },
+      "failuresResolved": [
+        {
+          "run": "focused-2742",
+          "reason": "Spectator action panel hid actual-result choices; moved actual-result prompt before read-only spectator return.",
+          "verification": "focused-2742-complete"
+        },
+        {
+          "run": "check-2742",
+          "reason": "Alternate art was incorrectly added to canonical-only CARD_IMAGES; retained it in official print aliases and recognition refs instead.",
+          "verification": "check-2742-mobile-final"
+        },
+        {
+          "run": "invariants-2742",
+          "reason": "Audit script referenced nonexistent storage files; corrected to actual deck-history/decks and exact object preservation.",
+          "verification": "invariants-2742-fixed"
+        }
+      ],
+      "unverified": [
+        "Real authenticated browser acceptance of new physical prompts remains unperformed; encrypted authoritative two-seat service integration is tested locally.",
+        "Unchanged full npm test remains interrupted / pass-fail unknown; it was not repeated."
+      ],
+      "nextCandidates": [
+        "promoy12-1225",
+        "dmx12b-013",
+        "promoy15-049"
+      ],
+      "resume": "Continue phase2743 from verified local phase2742. Research already fetched; inspect complete original art, implement all clauses, focused/regression/check/audit/local commit. No push, publication, Netlify or automation."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2741,
-    "nextPhase": 2742,
+    "lastVerifiedPhase": 2742,
+    "nextPhase": 2743,
     "workInProgress": false,
     "nextCandidates": [
-      "dmex03-021 スーパーしりとりガー:47 original reading gaps plus2 source exceptions remain; inspect newly found official archive image route and current corpus before implementation.",
-      "Other ordinary seven candidates retain specific primary-evidence gaps. Prioritize practical ordinary cards/new official reveals; no count padding by reprints, low-utility external-condition shortcuts or partial implementations."
+      "promoy12-1225",
+      "dmx12b-013",
+      "promoy15-049"
     ],
-    "steps": "Keep next registrationphase2742 available. Revalidate fresh source evidence before implementation, then full official/spec/print/limit/ruling verification, focused and related tests, check, nameKey and compatibility audit, verified local commit. No push/publication/Netlify/automation. Do not ask again for the already answered gacha8 policy.",
+    "steps": [
+      "Continue phase2743 from verified local phase2742. Research already fetched; inspect complete original art, implement all clauses, focused/regression/check/audit/local commit. No push, publication, Netlify or automation."
+    ],
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -930177,7 +930792,7 @@
       "Current11448 (+93 since11355), literal11849 gap401; known catalogue pending399 plus at least2 further genuine discoveries. Phase2473 two royal promo King Cells 王の思念/promoy20-cp13 and 王の覇気/promoy20-cp14 complete; combined creature is not counted separately. Both official component images and complete CP14 combined face substantiate CP13 malformed HTML. Native2-cell Nature7/12000 EXLife1/T3 and optional own-GS Ramp1 complete. Focused55+related287=342 PASS, official/check/audit/invariantsPASS. Fixed any-mana component nonhand entry QA40615, exact original cell membership and whole-unit physical-card sweeps QA40612/40614, old/new JSON saves. Preexisting frozen NewWorldOrder source-enumeration defect reproduced2fail on isolated HEAD, now resolved within287 regression. GenmBaromStar and Villjabelin freshly researched but still unregistered: common mixed hand/creature grave event must preserve selected hand for leave-replacement costs QA42930 and native discard-replacement timing; do not approximate sequentially. Next2474 prioritize Screwmaster dmr09-025 top-deck-to-mana provenance, Dionysus dmr12-004 all-zone other-creature grave replacement, and Tiger dm22rp1-024 nonhand-mana entry replacement. Preserve older21/full-suite/broad-server unconfirmed; no whole npm test or unchanged long groups. No push/Pages/Netlify; timed automation PAUSED.",
       "実データ11,787種類・重複0。目標11,849種類まで残り62種類。音読2種のユーザー保留と未回答の仕様相談を維持。既存ID/保存形式、automation PAUSED、push・公開・Netlify更新なし。"
     ],
-    "registrationStatus": "manual-grouped-registration-active",
+    "registrationStatus": "active-manual-user-request",
     "verificationMode": "ガイアール・ホールの合計8は実カードで確認済み。今回の5種類は既存の超次元展開でも条件を満たす面を選べる。従来のサイキックの他の展開元については、選択肢の順序と旧対戦の再現を展開元ごとに検証する。破壊されない対象の選択、QA 38717とQA 36348の指定カードは依存カードの対応後に確認する。ツインパクト混成100戦はシード1〜100を分割して検証済み。 QA 38714は実カードで確認済み。QA 40363はアシッド・テクノで確認済み。希望のジョー星を必要とする2件は依存カードへの対応後に確認する。 QA 44192はタンクリオ-L8・パトファール-P4・シェケダン・ドメチアーレで確認済み。QA 44196は偽りの嘘 ネメシスの対応後に実カードで確認する。 快速のハッチャキのシールド・ゴー単独の置換は確認済み。ザハ・エルハの対応後に競合を実カードで確認する。",
     "nextRequestedCards": [],
     "printVerificationPending": [
@@ -930312,12 +930927,12 @@
       ]
     },
     "registrationTarget": {
-      "target": 9500,
-      "startCount": 9043,
-      "currentCount": 9219,
-      "remaining": 281,
-      "status": "active",
-      "phase": 1660
+      "target": 11887,
+      "startCount": 11844,
+      "currentCount": 11847,
+      "remaining": 40,
+      "status": "active-manual-user-request",
+      "phase": 2742
     },
     "deferredRegistrationCandidates": [
       {
@@ -930943,12 +931558,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2741,
-      "baseline": "f5d000afcf872e1e24e8aed6a88284db82c2aaa3",
-      "supportedNames": 11844,
-      "artifact": "tools/target10000-registration-checkpoint-2741.json",
-      "checkedAt": "2026-12-10T21:16:58.691Z",
-      "verifiedCommit": "abf1dcf23a6cb143ef19dd744ff27d2045619083"
+      "phase": 2742,
+      "baseline": "f8d5d7dcbe0b7193b6db3e1fe09628b9800cb146",
+      "supportedNames": 11847,
+      "artifact": "tools/target10000-registration-checkpoint-2742.json",
+      "checkedAt": "2026-12-10T22:54:12.996Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -934007,538 +934621,295 @@
       "automaticNetlifyUpdates": false
     },
     "activeUserRegistrationGoal": {
-      "status": "active",
-      "startNames": 11355,
-      "initialPendingNames": 494,
-      "additionalNamesRequested": 494,
-      "target": 11849,
-      "currentNames": 11844,
-      "remaining": 5,
-      "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
-      "startedAt": "2026-12-02T06:04:36.497Z",
-      "userInstruction": "目標494種類を追加して",
-      "method": "Grouped official research; complete abilities and focused/regression/check/audit per verified batch. Do not count aliases or partial implementations.",
-      "automaticRegistrationPaused": true,
+      "status": "active-manual-user-request",
+      "userInstruction": "目標枚数を変更して全部対応して",
+      "scope": "Current released/published pending inventory; do not add future unpublished cards automatically.",
+      "startedAt": "2026-12-10T22:35:17.137Z",
+      "baseline": "f8d5d7dcbe0b7193b6db3e1fe09628b9800cb146",
+      "startNames": 11844,
+      "target": 11887,
+      "currentNames": 11847,
+      "remaining": 40,
+      "targetCards": [
+        {
+          "id": "dmex08-305",
+          "name": "「ライジンオー見参！」",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmx22b-018",
+          "name": "「我」の極 エゴイスト",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "promoy20-039",
+          "name": "20thSP じーさん",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "promoy16-1225",
+          "name": "DECKY THE HALL",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "promoy15-0101",
+          "name": "Forbidden New Year",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "promoy24-1225",
+          "name": "Holy Party Night",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "promoy23-1225",
+          "name": "JUST IN FOOLING",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "promoy12-1225",
+          "name": "Katta's Crew is Coming to Town",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "promoy13-20141225",
+          "name": "Spread Joy to the World!",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "promoy20-thankyou20",
+          "name": "Thank you for Duel Masters 20th!!",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmx22b-064",
+          "name": "Treasure cruise",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "promoy9-006",
+          "name": "アゲアゲ実況 DJ ・ショー",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dm22rp2-007",
+          "name": "あるまじきモンジロー",
+          "category": "ordinary-primary-evidence-incomplete"
+        },
+        {
+          "id": "dmex08-138",
+          "name": "インビンシブル・ナーフ",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmx12b-005",
+          "name": "カモン・ビクトリー",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmx22b-034",
+          "name": "カモン・レジェンド",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dm23bd4-010",
+          "name": "キズナ・チャージャー",
+          "category": "partner-format-required"
+        },
+        {
+          "id": "dmex08-181",
+          "name": "シャカパチを許さぬ者 バチお先生",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmex03-021",
+          "name": "スーパーしりとりガー",
+          "category": "ordinary-primary-evidence-incomplete"
+        },
+        {
+          "id": "dmex08-153",
+          "name": "ちょっと☆きゃわ☆じょらごん",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmex08-208",
+          "name": "デュエプリンス ノエル",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmx22b-065",
+          "name": "デュエマーランド ーレインボー・ドリームー",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmex08-085",
+          "name": "デュエマの神店員 デュエ神さま",
+          "category": "external-condition-policy-awaiting-decision",
+          "status": "verified-local",
+          "phase": 2742
+        },
+        {
+          "id": "dmx22b-103",
+          "name": "ハムカツのイラスト百烈ペン",
+          "category": "ordinary-primary-evidence-incomplete"
+        },
+        {
+          "id": "dmex08-087",
+          "name": "ラップ仙人 デッドマン",
+          "category": "external-condition-policy-awaiting-decision",
+          "status": "verified-local",
+          "phase": 2742
+        },
+        {
+          "id": "promoy7-059",
+          "name": "炎舌実況 DJ・ショー",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmx22b-164",
+          "name": "開発部の守護者 ミッチー",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmex18-051",
+          "name": "計略の手 / 陰謀の手",
+          "category": "ordinary-primary-evidence-incomplete"
+        },
+        {
+          "id": "dmex08-146",
+          "name": "激痛の次男 カラ松",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmx26-001",
+          "name": "結婚してくれやぁ!!",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmx22b-109",
+          "name": "鋼龍 クシャルダオラ",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmex08-045",
+          "name": "死神の精度 レイン",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmex08-133",
+          "name": "漆黒の四男 一松",
+          "category": "external-condition-policy-awaiting-decision",
+          "status": "verified-local",
+          "phase": 2742
+        },
+        {
+          "id": "promoy22-0101",
+          "name": "邪新年 ～ENTER THE DRAGON～",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmx12b-019",
+          "name": "松本大先生",
+          "category": "ordinary-primary-evidence-incomplete"
+        },
+        {
+          "id": "promoy21-thanxdm20yrs02",
+          "name": "切札 ~魂の物語~",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dm12-005",
+          "name": "太陽王ソウル・フェニックス",
+          "category": "ordinary-primary-evidence-incomplete"
+        },
+        {
+          "id": "dmx22b-044",
+          "name": "超電磁 パックE",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmx12b-013",
+          "name": "超竜ファイバード",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmex08-039",
+          "name": "爆アド上ブレヤッホー！",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmx22b-045",
+          "name": "爆笑必至 じーさん",
+          "category": "ordinary-primary-evidence-incomplete"
+        },
+        {
+          "id": "dmex08-201",
+          "name": "母なるパック",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "promoy15-049",
+          "name": "勇者(仮)じーさん",
+          "category": "external-condition-actual-input-approved"
+        }
+      ],
+      "alternateTitlePrints": [
+        {
+          "id": "dmart10-006",
+          "name": "アーシー [最終龍覇 ロージア]"
+        },
+        {
+          "id": "dmart10-002",
+          "name": "オプティマスプライマル [我我我ガイアール・ブランド]"
+        },
+        {
+          "id": "dmart10-001",
+          "name": "オプティマスプライム [“罰怒“ブランド]"
+        },
+        {
+          "id": "dmart26-006",
+          "name": "キーナリー装備【ハンマー】vs.凍峰竜 終末縫合王 ザ=キラー・キーナリー"
+        },
+        {
+          "id": "dmart26-002",
+          "name": "ゲンム装備【ヘビィボウガン】vs.波衣竜 ∞龍 ゲンムエンペラー"
+        },
+        {
+          "id": "dmart10-004",
+          "name": "スカージ [ガチャンコ ガチロボ]"
+        },
+        {
+          "id": "dmart10-005",
+          "name": "チーター [奇天烈 シャッフ]"
+        },
+        {
+          "id": "dmart26-004",
+          "name": "ドギラH装備【大剣】vs.獄焔蛸 紅き団長 ドギラゴン悪"
+        },
+        {
+          "id": "dmart26-001",
+          "name": "ドギラN装備【ガンランス】vs.煌雷竜 蒼き守護神 ドギラゴン閃"
+        },
+        {
+          "id": "dmart10-003",
+          "name": "バンブルビー [切札勝太&カツキング ー熱血の物語ー]"
+        },
+        {
+          "id": "dmart26-003",
+          "name": "鬼丸装備【双剣】vs.鎖刃竜 偽りの希望 鬼丸「終斗」"
+        }
+      ],
+      "alternateTitlePrintsCountedAsNewNames": false,
+      "externalConditionApproval": {
+        "answer": "実際の結果を確認入力する（推奨）",
+        "method": "Actual physical result input; opponent confirms in friend games. CPU never invents facts."
+      },
+      "method": "Verified3–5-type batches with official full faces/art/stats/prints/limits/rulings, focused+related tests,check,actual nameKey count and local commit. Preserve original IDs and save formats.",
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2741,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2741.json",
-      "nextCandidates": [
-        "Refresh official DM26-RP4 product/video reveals for practical ordinary cards; all 51 currently registered official previews reconciled.",
-        "dm22rp2-007:あるまじきモンジロー（全文の読み照合根拠を再確認、部分対応は加算しない）",
-        "dmex18-051:計略の手 / 陰謀の手（両面呪文の支払い・実行裁定を再確認）",
-        "dm12-005:太陽王ソウル・フェニックス（進化元再構成の公式裁定が揃うまで保留）"
-      ],
-      "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
-      "lastVerifiedCodeCommit": "abf1dcf23a6cb143ef19dd744ff27d2045619083",
-      "lastVerifiedCommit": "0061db249a9b1bbe249cbaf5d4dfd550d2710b89",
-      "originalListRemaining": 265,
-      "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual live nameKey11,836;13 to11,849. All51 currently registered official preview definitions reconciled. No renamed reprints, external-condition simplifications or partial implementations added.",
-      "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11898,
-      "additionalDistinctDiscoveryNeeded": 10,
-      "correctedOriginalCatalogueDuplicates": [
-        "promoy15-072 -> dmx26-004",
-        "dm18-138 -> dm01-108",
-        "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)",
-        "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
-      ],
-      "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 489,
-      "knownPendingNames": 72,
-      "additionalDistinctDiscoveriesRequired": 0,
-      "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
-      "currentUserRequest": {
-        "checkedAt": "2026-12-06T15:22:40.020631+00:00",
-        "userRequest": "目標まで残り96種類の追加を一気にお願い",
-        "startSupportedNames": 11753,
-        "target": 11849,
-        "currentSupportedNames": 11787,
-        "completedNames": 34,
-        "remainingNames": 62,
-        "status": "incomplete",
-        "verifiedPhases": [
-          2686,
-          2687,
-          2688,
-          2689,
-          2690,
-          2691,
-          2692,
-          2693,
-          2694,
-          2695,
-          2696,
-          2697,
-          2698,
-          2699,
-          2700,
-          2701,
-          2702,
-          2703,
-          2704,
-          2705,
-          2706,
-          2707,
-          2708,
-          2709,
-          2710,
-          2711,
-          2712,
-          2713,
-          2714,
-          2715,
-          2716
-        ],
-        "added": [
-          {
-            "id": "dmbd07-b-001",
-            "name": "オヴ・シディア†"
-          },
-          {
-            "id": "dm26rp4-061",
-            "name": "ヒョウタン=ヒョウザン"
-          },
-          {
-            "id": "dm26rp4-006",
-            "name": "邪精 チョウチン=アカネ"
-          },
-          {
-            "id": "dm26rp4-S005",
-            "name": "深淵竜爵 ボルカーボルシャック"
-          },
-          {
-            "id": "dm26rp4-S002",
-            "name": "深淵天使 ゴルド=ゴルドラン"
-          },
-          {
-            "id": "promoy14-037",
-            "name": "禁断 ～目醒めの刻～"
-          },
-          {
-            "id": "dmrp14-040",
-            "name": "ドラグ変怪"
-          },
-          {
-            "id": "dm26rp4-OR1",
-            "name": "秘王邪状 メモッタ"
-          },
-          {
-            "id": "dmx15-v01",
-            "name": "神青輝 P・サファイア"
-          },
-          {
-            "id": "dm25ex1-016",
-            "name": "愛銀河ヴィーナス・コズミックノヴァ"
-          },
-          {
-            "id": "dmex08-169",
-            "name": "緊急プレミアム殿堂"
-          },
-          {
-            "id": "dmex03-033",
-            "name": "「拳」の頂 デシブコ・グーチーパ"
-          },
-          {
-            "id": "dmrp10-m03",
-            "name": "大卍罪 ド・ラガンザーク 卍"
-          },
-          {
-            "id": "dm23bd7-009",
-            "name": "英知の防壁"
-          },
-          {
-            "id": "dmx12a-014",
-            "name": "聖騎士サーベルフィーリ"
-          },
-          {
-            "id": "dmex12-s05",
-            "name": "カルマ大司教 ゾロスター"
-          },
-          {
-            "id": "dm23rp2-025",
-            "name": "振舞の超人"
-          },
-          {
-            "id": "dmrp13-006",
-            "name": "仮面のマジン・クロスノーム"
-          },
-          {
-            "id": "dm25rp4-025",
-            "name": "デル・フィンの虹勲章"
-          },
-          {
-            "id": "promoy14-056",
-            "name": "メッチャ無敵なじーさん"
-          },
-          {
-            "id": "dmrp10-009",
-            "name": "ジギー“TND”ボルト/雷雲ドワン"
-          },
-          {
-            "id": "dm26rp3-004",
-            "name": "ミノガミ&オウ禍武斗 / T.２.D."
-          },
-          {
-            "id": "dmex07-m06",
-            "name": "卍夜の降凰祭"
-          },
-          {
-            "id": "dmrp22-5A",
-            "name": "テラ・スザーク ＜ロマノフ.Star＞"
-          },
-          {
-            "id": "dmr09-025",
-            "name": "減退の魔将スクリューマー"
-          },
-          {
-            "id": "dm25ex4-024",
-            "name": "時空のネビュラ マティーニ"
-          },
-          {
-            "id": "dm22rp1-024",
-            "name": "２番ウッドのタイガーくん"
-          },
-          {
-            "id": "dm24rp4-026",
-            "name": "「双斬」の鬼 ウコン大丸＆サコン大丸"
-          },
-          {
-            "id": "dm25-001",
-            "name": "エルメテウス・雷撃・ドラゴン"
-          },
-          {
-            "id": "dmx22b-069",
-            "name": "ロックマンエグゼ＆勝太"
-          },
-          {
-            "id": "dmrp19-s02",
-            "name": "Code:1500 <アダム.Star>"
-          },
-          {
-            "id": "dmrp19-s03",
-            "name": "無龍 <デッゾ.Star>"
-          },
-          {
-            "id": "dmex08-005",
-            "name": "英知ザクス・コット"
-          },
-          {
-            "id": "dmx22b-021",
-            "name": "パーロック ー交差の石版ー"
-          }
-        ],
-        "latestVerifiedCodeCommit": "14255d6e5352a981f7f681dcf58054315cad496c",
-        "publication": {
-          "pushed": false,
-          "pages": false,
-          "netlifyUpdated": false
-        },
-        "scopeQuestion": {
-          "status": "awaiting-user-answer",
-          "question": "音読の2枚は保留のまま。ガチャ・未開封パック・服装や天気などを使うカードは保留か、公式ルールに沿ったアプリ内抽選・条件入力で再現するか",
-          "reason": "Printed physical procedures cannot be reproduced by ordinary autonomous card actions without agreeing an app substitute. Missing official machine effect tables still require official evidence even if substitute is approved.",
-          "examples": [
-            "宿命のドギラゴン銀刃",
-            "ドキンダムBLACK",
-            "カモン・ビクトリー",
-            "「ライジンオー見参！」"
-          ],
-          "authorizationNotInferredFromSilence": true,
-          "lastExplicitlyAskedAt": "2026-12-06T14:06:40.394437+00:00"
-        },
-        "ordinaryRemainingWork": [
-          {
-            "id": "dmex18-051",
-            "reason": "Six official QAs verified and native prototype tested, then removed from active cards: generic Buzzrenda additional-cost guidance does not settle dual-spell reductions/taxes, pending-card finish timing, nullification propagation, repeated civilizations or use limits. Official evidence still insufficient. See tools/target10000-wonder-ruling-review-2709.json; do not retry this inference without new primary material."
-          },
-          {
-            "id": "dm23bd4-010",
-            "reason": "Charger and GStrike alone are partial: printed partner-only mana-as-all-civilizations needs partner-format support; not added."
-          },
-          {
-            "id": "dmx26-007",
-            "name": "ドキンダム・アポカリプス",
-            "reason": "公式QA41266は両者の封印をすべて同時に付け、両者の山札が同時に0なら両者敗北。現行sealは1プレイヤーずつdeckCheckし、finishは単独winnerのみ。通常の封印を両者へ順に呼ぶ部分実装では対応済みにできない。未実装・未加算。",
-            "officialQa": "https://dm.takaratomy.co.jp/rule/qa/41266/",
-            "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json",
-            "approvalStatus": "awaiting-user-approval"
-          },
-          {
-            "id": "dm12-005",
-            "name": "太陽王ソウル・フェニックス",
-            "reason": "Current CR801.4 differs from obsolete reconstruction legality in old QA35224. Two original remaining creature groups must be reconstructed without entry events; exact added/removed/rearranged-source and copied-ability boundaries remain unverified. Not partially implemented/countable.",
-            "officialQa": "https://dm.takaratomy.co.jp/rule/qa_old/35224/"
-          },
-          {
-            "id": "dmx22b-103",
-            "name": "ハムカツのイラスト百烈ペン",
-            "reason": "Official QA33292 requires creature-face artist, not spell-face or joined card-wide authors.15,246/15,252 selectable physical-print detail pages fetched and source-audited;153 image credits visually attributed.370 blank-image credits,312 combined-author print assignments and6 missing detail prints remain. Not implemented or counted. See tools/target10000-physical-artists-research-2709.json."
-          },
-          {
-            "id": "dmx22b-021",
-            "name": "パーロック ー交差の石版ー",
-            "reason": "Official15 clue images and exact6x6 grid now independently yield two fully crossing-consistent solutions. Prior puzzle-content hold resolved. Authoritative in-game timing, persistence, copies and departure/re-entry semantics remain unverified; no always-on dual immunity or partial registration.",
-            "artifact": "tools/target10000-puzzle-primary-research-2716.json",
-            "status": "held-unregistered"
-          }
-        ],
-        "reprintsAndPartialNotCounted": true,
-        "previewAdditions": [
-          "dm26rp4-061",
-          "dm26rp4-006",
-          "dm26rp4-S005",
-          "dm26rp4-S002",
-          "dm26rp4-OR1"
-        ],
-        "previewReleaseDate": "2026-12-19",
-        "next": "Await external-condition scope answer while keeping narration2 deferred. Ordinary candidates remain held for specific reconstruction/material, dual-spell combined-cost and name-ruby evidence; do not rerun unchanged source scans. Need at least10 additional genuinely distinct candidates beyond the current non-deferred inventory. Target remains11849.",
-        "nextCandidates": [
-          "dm12-005",
-          "dm22rp2-007",
-          "dmex18-051"
-        ],
-        "reviewedAlreadySupported2693": [
-          {
-            "reviewedId": "dm28-086",
-            "existingId": "dmpcd02-a11",
-            "name": "助太刀 メモリー・アクセラー",
-            "existingPhase": 1561,
-            "reason": "Official original image and pre-existing verified name alias identify same physical card and full optional cross-attack draw. Not added or counted."
-          },
-          {
-            "reviewedId": "dm28-110",
-            "existingId": "dmpcd02-a13",
-            "name": "覇翼 フェアリー・ アクセラー",
-            "existingPhase": 1576,
-            "reason": "Official original image and pre-existing verified spacing alias identify same physical card and full optional cross-attack ramp. Not added or counted."
-          },
-          {
-            "reviewedId": "dmex17-044",
-            "existingId": "dmex17-044",
-            "name": "ゲンムエンペラー ＜ヘヴィ.Star＞",
-            "existingPhase": 1813,
-            "reason": "Official image supplies suffix omitted from HTML. Exact original ID already fully supported, including enemy linked-God G-Zero (QA40409). Not added or counted."
-          }
-        ],
-        "latestBatch": {
-          "phase": 2715,
-          "added": 1,
-          "focusedCasesPassed": 65,
-          "relatedCasesPassed": 105,
-          "totalCasesPassed": 170,
-          "checkPassed": true,
-          "existingOrdinaryIdsAndSaveFormatsPreserved": true
-        },
-        "ancillaryLongAttempts": [
-          {
-            "phase": 2700,
-            "run": "related-2700",
-            "status": "中断・合否未確認",
-            "seconds": 277.586,
-            "scope": [
-              "No17 completes138 AI games with80 unique cards and deterministic replay",
-              "No17 random legal choices preserve80 unique cards through JSON continuation roundtrips",
-              "production worker completes460 No17 simulations without unresolved outcomes"
-            ],
-            "reason": "Unchanged legacy long simulations were accidentally included, then only this newly-started child was terminated. Do not rerun. Final targeted Giant/departure cases passed separately; long simulations are never counted as passed."
-          },
-          {
-            "phase": 2701,
-            "run": "related-2701-locks",
-            "seconds": 142.412,
-            "status": "中断・合否未確認",
-            "reason": "This-turn pre-fast-path process only was stopped; then a raw/copied trait fast path was added. Not counted passing."
-          },
-          {
-            "phase": 2701,
-            "run": "related-2701-locks-fast",
-            "seconds": 109.795,
-            "status": "中断・合否未確認",
-            "reason": "Stopped only this-turn standard190/567/1643/1721 long CPU children; positive-name split covers affected short attack/block cases. Do not repeat full groups; these broad seeded games remain unconfirmed."
-          }
-        ],
-        "latestPrintingSync": {
-          "phase": 2700,
-          "path": "dist/card-printings-data.js",
-          "addedPrintingPair": [
-            "dm23rp2-025",
-            "dm23rp2x-025"
-          ],
-          "removedRows": 0,
-          "sha256": "f1066364a179b8aa39daefac1135b056a290184ad7928905816fc1be9bac064e",
-          "verifiedBy": "Official two images + focused-2700-6099-final + check-2700 + build-card-printings.mjs; included as a separate verified generated-table commit after main phase2700 commit."
-        },
-        "latestVerifiedPhase": 2715,
-        "resolvedHolds": [
-          {
-            "id": "dm25rp4-025",
-            "previousPhase": 1787,
-            "resolvedPhase": 2702,
-            "reason": "Common pre-execution framework now handles all non-creature kinds and physical/virtual paths; 73 focused +195 related cases and check/audits pass. Both full official print images reviewed. No longer unimplemented."
-          },
-          {
-            "id": "dmx22b-069",
-            "resolvedPhase": 2713,
-            "reason": "Actual official response and all7 primary image abilities fully implemented. Optional no-read, true official-page manual reading, authoritative account fetch, native summon routes, payment/reconnect, evolution ability stacking and privacy verified."
-          },
-          {
-            "id": "dm25-001",
-            "resolvedPhase": 2712,
-            "reason": "Previously resolved native before-last-shield work; remove the stale earlier hold from current remaining work, preserve historical source evidence."
-          },
-          {
-            "id": "dmex08-005",
-            "resolvedPhase": 2715,
-            "reason": "Native before-departure ST interruption now verified with actual original move receipts, direct replacement sacrifices, castle exclusion, Shield Go, immediate terminal spells and deferred creature CIP.170 focused/related cases and check/invariants/name audit passed."
-          }
-        ],
-        "latestVerifiedMaintenanceCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa",
-        "candidateInventory": {
-          "rawPendingNames": 66,
-          "alternateNameReprintsNotNewTypes": 11,
-          "unimplementedNewTypeUpperBound": 55,
-          "additionalCandidatesNeededAtLeast": 10,
-          "existingDuplicateHeld": [
-            "dm24ex2-019",
-            "dmart26-005"
-          ],
-          "countBasis": "Actual dist/cards.json normalized by current dist/catalogue.js nameKey. Existing semantic duplicate not corrected or removed; no claim that its identity verification is complete.",
-          "explicitlyUserDeferredTypes": 2,
-          "nonDeferredTypeUpperBound": 53,
-          "reason": "Raw66 minus11 alternate-title reprints leaves55 possible distinct types; two narration cards are explicitly user-deferred, so at most53 current non-deferred types remain for a63-type target gap."
-        },
-        "latestSourceScreening": {
-          "checkedAt": "2026-12-06T14:06:40.394437+00:00",
-          "kind": "source-screening-no-card-registration",
-          "baseline": "b4e15dde38072ebb8784ab9011c0db67c364b780",
-          "lastVerifiedRegistrationPhase": 2715,
-          "nextPhase": 2716,
-          "supportedNames": 11786,
-          "remainingTo11849": 63,
-          "namesAdded": 0,
-          "artifact": "tools/target10000-physical-print-identity-audit-2716.json",
-          "capturedNamedPhysicalDetails": 24057,
-          "comparedAlternatePrints": 12234,
-          "rawStatOrNotationDifferences": 489,
-          "firstFaceCostDifferences": 0,
-          "faceCountDifferences": 0,
-          "legacyEvolutionTypeAnnotations": 73,
-          "statFindingsStatus": "Primary source metadata differences are recorded; not automatically classified as defects, resolved errata, or distinct new cards. No aliases/card definitions/cosmetic print choices were enabled.",
-          "residualAliasDetails": "tools/target10000-residual-print-details-2716.json",
-          "residualFullImageReviewClaimed": false,
-          "preview": "tools/target10000-preview-refresh-2716.json",
-          "unchangedPreviewImages": 8,
-          "newPreviewImages": 0,
-          "gacha": "tools/target10000-gacha-primary-scope-2716.json",
-          "results": [
-            {
-              "name": "physical2716-source-audit",
-              "command": [
-                "node",
-                "tools/audit-physical-print-identities2716.mjs",
-                "--check"
-              ],
-              "code": 0,
-              "timedout": false,
-              "seconds": 9.566,
-              "log": "tmp/duema-target-10000/physical2716-source-audit.log",
-              "logSha256": "b979ee45fed8291ffe4eeba7c09fbb0dac797642970aa8a91b083fe108e5ea4e"
-            },
-            {
-              "name": "residual2716-source-probe",
-              "command": [
-                "node",
-                "tmp/duema-target-10000/residual-prints2716.mjs"
-              ],
-              "code": 0,
-              "timedout": false,
-              "seconds": 2.697,
-              "log": "tmp/duema-target-10000/residual2716-source-probe.log",
-              "logSha256": "b19eb9eda1d8cac6624593d7158c0e1a9275e6d33f1fa8fa1f5274bc1c2cdf1c"
-            },
-            {
-              "name": "preview2716-current-images",
-              "command": [
-                "node",
-                "tmp/duema-target-10000/rp4-preview-refresh2716.mjs"
-              ],
-              "code": 0,
-              "timedout": false,
-              "seconds": 1.62,
-              "log": "tmp/duema-target-10000/preview2716-current-images.log",
-              "logSha256": "09005cc0907fa3a78a386e3a79b864e32053ebe59109d26f51c9c0b1f0f951f4"
-            },
-            {
-              "name": "gacha2716-primary-scope",
-              "command": [
-                "node",
-                "tmp/duema-target-10000/gacha-scope2716.mjs"
-              ],
-              "code": 0,
-              "timedout": false,
-              "seconds": 1.435,
-              "log": "tmp/duema-target-10000/gacha2716-primary-scope.log",
-              "logSha256": "509c5bbcc14c1aa32e821cbdc88e90d176af439770cd45ef6f4523ea7baef1e3"
-            }
-          ],
-          "applicationCodeChanged": false,
-          "applicationCheck": "Reuse check-2715 at unchanged application code; source audit tooling executed independently. No full npm test or long regression replay.",
-          "next": "Await external-condition scope answer while keeping narration2 deferred. Ordinary candidates remain held for specific reconstruction/material, dual-spell combined-cost and name-ruby evidence; do not rerun unchanged source scans. Need at least10 additional genuinely distinct candidates beyond the current non-deferred inventory. Target remains11849.",
-          "publication": {
-            "pushed": false,
-            "pages": false,
-            "netlifyUpdated": false
-          },
-          "localCommit": "d265208d9f9ed2b619fbb71d84c064f7262b4358"
-        },
-        "mutualLossCompatibilityConsultation": {
-          "checkedAt": "2026-12-06T14:15:41.076235+00:00",
-          "status": "awaiting-user-approval",
-          "proposal": "tools/target10000-mutual-loss-proposal-2716.json",
-          "cardId": "dmx26-007",
-          "source": "https://dm.takaratomy.co.jp/rule/qa/41266/",
-          "reason": "The user requires consultation before a major save-format or compatibility change. New winnerless completed outcomes affect storage, result history, online projection and tournament advancement.",
-          "existingDataPolicy": "Keep existing IDs, decks, histories and 0/1/null winner values readable; add an optional outcome only for new simultaneous-loss states.",
-          "runtimeConsumerFiles": 43,
-          "runtimeWinnerReferences": 234,
-          "applicationCodeChanged": false,
-          "implementationStarted": false,
-          "supportedNames": 11786,
-          "remainingNames": 63,
-          "namesAdded": 0,
-          "validation": "Proposal checked against actual current terminal predicate, sealing, summary, online completion and tournament code; all43 referenced source hashes match. Application files unchanged.",
-          "next": "If explicitly approved, implement the full common outcome path and simultaneous sealing, then focused/affected regressions, check, name audit and verified local commit before registering this card. If deferred, retain the hold. No push or deployment."
-        },
-        "latestMaintenance": {
-          "checkedAt": "2026-12-06T15:03:53.405Z",
-          "status": "verified-local-maintenance-no-new-registration",
-          "artifact": "tools/target10000-name-corrections-2716.json",
-          "baseline": "ed7eae2c7d02f253aeb492382e7a2aa1f1dc37a4",
-          "focusedCasesPassed": 66,
-          "relatedCasesPassed": 66,
-          "totalCasesPassed": 132,
-          "supportedNames": 11786,
-          "remainingTo11849": 63,
-          "namesAdded": 0,
-          "engineVersion": "0.605.30",
-          "existingIdsAndFormatsPreserved": true,
-          "publication": {
-            "pushed": false,
-            "pages": false,
-            "netlifyUpdated": false
-          },
-          "checkPassed": true,
-          "localCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa"
-        }
-      },
-      "pausedAt": "2026-12-05T13:09:08.284Z",
-      "pauseInstruction": "いまの追加が終わったら一旦止めて プッシュして公開して",
-      "selectionPolicy": "resume.cardAdditionPriority",
-      "practicalityPriority": "実用性の高いカードを優先する。ユーザー指定カード、採用実績が確認できるカード、汎用的な初動・マナ加速・ドロー・妨害・除去、主要テーマの不足カード、新弾の有力候補を先に扱う。用途の狭いカードや、会場・身体動作・未開封パックなどの特殊条件カードは後回しにする。採用実績と予測を区別し、選定理由を記録する。実装の容易さだけで優先度を上げない。",
-      "priorityAddedAt": "2026-12-10T12:50:26.210Z"
+      "automaticRegistrationPaused": true,
+      "lastVerifiedPhase": 2742
     },
     "resolvedRegistrationValidations": [
       {
@@ -967347,7 +967718,7 @@
     ],
     "registrationStopped": false,
     "goal11849": {
-      "status": "active",
+      "status": "superseded-not-completed",
       "startNames": 11355,
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
@@ -967879,7 +968250,8 @@
       "pauseInstruction": "いまの追加が終わったら一旦止めて プッシュして公開して",
       "selectionPolicy": "resume.cardAdditionPriority",
       "practicalityPriority": "実用性の高いカードを優先する。ユーザー指定カード、採用実績が確認できるカード、汎用的な初動・マナ加速・ドロー・妨害・除去、主要テーマの不足カード、新弾の有力候補を先に扱う。用途の狭いカードや、会場・身体動作・未開封パックなどの特殊条件カードは後回しにする。採用実績と予測を区別し、選定理由を記録する。実装の容易さだけで優先度を上げない。",
-      "priorityAddedAt": "2026-12-10T12:50:26.210Z"
+      "priorityAddedAt": "2026-12-10T12:50:26.210Z",
+      "supersededBy": 11887
     },
     "researchContinuation": {
       "nextPhase": 2424,
@@ -972674,25 +973046,17 @@
       }
     },
     "codexGoalAmendment": {
-      "requestedAt": "2026-12-10T12:50:26.210Z",
-      "userInstruction": "目標に追加して",
-      "target": 11849,
-      "currentVerifiedNames": 11836,
-      "remainingNames": 13,
-      "addedRequirement": "実用性の高いカードを優先する。ユーザー指定カード、採用実績が確認できるカード、汎用的な初動・マナ加速・ドロー・妨害・除去、主要テーマの不足カード、新弾の有力候補を先に扱う。用途の狭いカードや、会場・身体動作・未開封パックなどの特殊条件カードは後回しにする。採用実績と予測を区別し、選定理由を記録する。実装の容易さだけで優先度を上げない。",
-      "retainedRequirements": [
-        "公式能力全文・基本情報・画像・使用制限・再録・関連裁定を照合する",
-        "固有・関連回帰テスト、npm run check、実データnameKey監査を通過した差分だけローカルコミットする",
-        "既存ID・保存形式を維持し、部分実装・同名再録を加算しない",
-        "難しい単独候補で全体を止めず、理由を残して次の実用候補へ進む",
-        "push・公開・Netlify更新・定期実行再開は行わない",
-        "全体npm testや同じ長時間群を再実行しない"
-      ],
-      "codexGoalStatus": "active",
+      "userInstruction": "目標枚数を変更して全部対応して",
+      "target": 11887,
+      "currentVerifiedNames": 11844,
+      "remainingNames": 43,
+      "externalConditionApproval": {
+        "answer": "実際の結果を確認入力する（推奨）",
+        "method": "Actual physical result input; opponent confirms in friend games. CPU never invents facts."
+      },
       "codexGoalBodyUpdated": false,
-      "limitation": "Available goal tools do not edit objective text; native Codex UI access is disallowed. Priority is attached to both goal records in this progress file and AGENTS.md without resuming the paused goal.",
-      "resumedAt": "2026-12-10T16:22:30.014Z",
-      "statusEvidence": "Existing goal returned active during this manual continuation. Priority requirement remains in AGENTS and both goal records; no automation was started."
+      "codexGoalStatusObserved": "paused",
+      "limitation": "Available goal tools only create a new goal when no unfinished goal exists and update status; cannot edit/resume the unfinished native goal. User request authorizes manual work; repository goal and AGENTS record the new scope without changing internal app files."
     },
     "manualSession20261210": {
       "phases": [
@@ -972836,7 +973200,7 @@
     "registrationBlockedAudit": {
       "artifact": "tools/target10000-registration-blocked-audit-2742.json",
       "checkedAt": "2026-12-10T22:23:21.714Z",
-      "status": "blocked-primary-evidence-after-three-consecutive-resumed-goal-turns",
+      "status": "superseded-by-all-pending-user-scope-and-actual-result-input-approval",
       "supportedNames": 11844,
       "remainingNames": 5,
       "counts": {
@@ -972845,13 +973209,14 @@
         "ordinary-primary-evidence-incomplete": 7,
         "partner-format-required": 1
       },
-      "consecutiveTurns": 3,
+      "consecutiveTurns": 0,
       "reason": "Seven ordinary candidates still lack required complete primary metadata or specific rulings. Existing-handler review has no complete ready candidate.35 other types retain unapproved external-condition requirements,11 alternate-title reprints cannot add distinct names,1 requires partner-format compatibility. The eight user-approved gacha cards are finished, not blocked.",
       "lastVerifiedRegistrationCodeCommit": "abf1dcf23a6cb143ef19dd744ff27d2045619083",
       "uncommittedImplementation": false,
       "gacha8Complete": true,
       "goalTransition": "Blocked audit passed; submit Codex goal blocked transition after verified local progress commit.",
-      "resumption": "Keep next registrationphase2742 available. Revalidate fresh source evidence before implementation, then full official/spec/print/limit/ruling verification, focused and related tests, check, nameKey and compatibility audit, verified local commit. No push/publication/Netlify/automation. Do not ask again for the already answered gacha8 policy."
+      "resumption": "Keep next registrationphase2742 available. Revalidate fresh source evidence before implementation, then full official/spec/print/limit/ruling verification, focused and related tests, check, nameKey and compatibility audit, verified local commit. No push/publication/Netlify/automation. Do not ask again for the already answered gacha8 policy.",
+      "externalPolicyResolved": true
     },
     "gachaAppRandomizationApproval": {
       "instruction": "それで実装して",
@@ -973199,6 +973564,831 @@
       },
       "goalStatus": "blocked-audit-passed-awaiting-tool-transition",
       "artifact": "tools/target10000-registration-blocked-audit-2742.json"
+    },
+    "previousUserRegistrationGoal11849": {
+      "status": "active",
+      "startNames": 11355,
+      "initialPendingNames": 494,
+      "additionalNamesRequested": 494,
+      "target": 11849,
+      "currentNames": 11844,
+      "remaining": 5,
+      "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
+      "startedAt": "2026-12-02T06:04:36.497Z",
+      "userInstruction": "目標494種類を追加して",
+      "method": "Grouped official research; complete abilities and focused/regression/check/audit per verified batch. Do not count aliases or partial implementations.",
+      "automaticRegistrationPaused": true,
+      "push": false,
+      "pages": false,
+      "netlify": false,
+      "lastPhase": 2741,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2741.json",
+      "nextCandidates": [
+        "Refresh official DM26-RP4 product/video reveals for practical ordinary cards; all 51 currently registered official previews reconciled.",
+        "dm22rp2-007:あるまじきモンジロー（全文の読み照合根拠を再確認、部分対応は加算しない）",
+        "dmex18-051:計略の手 / 陰謀の手（両面呪文の支払い・実行裁定を再確認）",
+        "dm12-005:太陽王ソウル・フェニックス（進化元再構成の公式裁定が揃うまで保留）"
+      ],
+      "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
+      "lastVerifiedCodeCommit": "abf1dcf23a6cb143ef19dd744ff27d2045619083",
+      "lastVerifiedCommit": "0061db249a9b1bbe249cbaf5d4dfd550d2710b89",
+      "originalListRemaining": 265,
+      "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
+      "countExplanation": "Actual live nameKey11,836;13 to11,849. All51 currently registered official preview definitions reconciled. No renamed reprints, external-condition simplifications or partial implementations added.",
+      "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
+      "knownCatalogueNames": 11898,
+      "additionalDistinctDiscoveryNeeded": 10,
+      "correctedOriginalCatalogueDuplicates": [
+        "promoy15-072 -> dmx26-004",
+        "dm18-138 -> dm01-108",
+        "dm29+1d-001 -> dmc55-002 (HTML-only middle-dot variant)",
+        "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
+      ],
+      "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
+      "addedNames": 489,
+      "knownPendingNames": 72,
+      "additionalDistinctDiscoveriesRequired": 0,
+      "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
+      "currentUserRequest": {
+        "checkedAt": "2026-12-06T15:22:40.020631+00:00",
+        "userRequest": "目標まで残り96種類の追加を一気にお願い",
+        "startSupportedNames": 11753,
+        "target": 11849,
+        "currentSupportedNames": 11787,
+        "completedNames": 34,
+        "remainingNames": 62,
+        "status": "incomplete",
+        "verifiedPhases": [
+          2686,
+          2687,
+          2688,
+          2689,
+          2690,
+          2691,
+          2692,
+          2693,
+          2694,
+          2695,
+          2696,
+          2697,
+          2698,
+          2699,
+          2700,
+          2701,
+          2702,
+          2703,
+          2704,
+          2705,
+          2706,
+          2707,
+          2708,
+          2709,
+          2710,
+          2711,
+          2712,
+          2713,
+          2714,
+          2715,
+          2716
+        ],
+        "added": [
+          {
+            "id": "dmbd07-b-001",
+            "name": "オヴ・シディア†"
+          },
+          {
+            "id": "dm26rp4-061",
+            "name": "ヒョウタン=ヒョウザン"
+          },
+          {
+            "id": "dm26rp4-006",
+            "name": "邪精 チョウチン=アカネ"
+          },
+          {
+            "id": "dm26rp4-S005",
+            "name": "深淵竜爵 ボルカーボルシャック"
+          },
+          {
+            "id": "dm26rp4-S002",
+            "name": "深淵天使 ゴルド=ゴルドラン"
+          },
+          {
+            "id": "promoy14-037",
+            "name": "禁断 ～目醒めの刻～"
+          },
+          {
+            "id": "dmrp14-040",
+            "name": "ドラグ変怪"
+          },
+          {
+            "id": "dm26rp4-OR1",
+            "name": "秘王邪状 メモッタ"
+          },
+          {
+            "id": "dmx15-v01",
+            "name": "神青輝 P・サファイア"
+          },
+          {
+            "id": "dm25ex1-016",
+            "name": "愛銀河ヴィーナス・コズミックノヴァ"
+          },
+          {
+            "id": "dmex08-169",
+            "name": "緊急プレミアム殿堂"
+          },
+          {
+            "id": "dmex03-033",
+            "name": "「拳」の頂 デシブコ・グーチーパ"
+          },
+          {
+            "id": "dmrp10-m03",
+            "name": "大卍罪 ド・ラガンザーク 卍"
+          },
+          {
+            "id": "dm23bd7-009",
+            "name": "英知の防壁"
+          },
+          {
+            "id": "dmx12a-014",
+            "name": "聖騎士サーベルフィーリ"
+          },
+          {
+            "id": "dmex12-s05",
+            "name": "カルマ大司教 ゾロスター"
+          },
+          {
+            "id": "dm23rp2-025",
+            "name": "振舞の超人"
+          },
+          {
+            "id": "dmrp13-006",
+            "name": "仮面のマジン・クロスノーム"
+          },
+          {
+            "id": "dm25rp4-025",
+            "name": "デル・フィンの虹勲章"
+          },
+          {
+            "id": "promoy14-056",
+            "name": "メッチャ無敵なじーさん"
+          },
+          {
+            "id": "dmrp10-009",
+            "name": "ジギー“TND”ボルト/雷雲ドワン"
+          },
+          {
+            "id": "dm26rp3-004",
+            "name": "ミノガミ&オウ禍武斗 / T.２.D."
+          },
+          {
+            "id": "dmex07-m06",
+            "name": "卍夜の降凰祭"
+          },
+          {
+            "id": "dmrp22-5A",
+            "name": "テラ・スザーク ＜ロマノフ.Star＞"
+          },
+          {
+            "id": "dmr09-025",
+            "name": "減退の魔将スクリューマー"
+          },
+          {
+            "id": "dm25ex4-024",
+            "name": "時空のネビュラ マティーニ"
+          },
+          {
+            "id": "dm22rp1-024",
+            "name": "２番ウッドのタイガーくん"
+          },
+          {
+            "id": "dm24rp4-026",
+            "name": "「双斬」の鬼 ウコン大丸＆サコン大丸"
+          },
+          {
+            "id": "dm25-001",
+            "name": "エルメテウス・雷撃・ドラゴン"
+          },
+          {
+            "id": "dmx22b-069",
+            "name": "ロックマンエグゼ＆勝太"
+          },
+          {
+            "id": "dmrp19-s02",
+            "name": "Code:1500 <アダム.Star>"
+          },
+          {
+            "id": "dmrp19-s03",
+            "name": "無龍 <デッゾ.Star>"
+          },
+          {
+            "id": "dmex08-005",
+            "name": "英知ザクス・コット"
+          },
+          {
+            "id": "dmx22b-021",
+            "name": "パーロック ー交差の石版ー"
+          }
+        ],
+        "latestVerifiedCodeCommit": "14255d6e5352a981f7f681dcf58054315cad496c",
+        "publication": {
+          "pushed": false,
+          "pages": false,
+          "netlifyUpdated": false
+        },
+        "scopeQuestion": {
+          "status": "awaiting-user-answer",
+          "question": "音読の2枚は保留のまま。ガチャ・未開封パック・服装や天気などを使うカードは保留か、公式ルールに沿ったアプリ内抽選・条件入力で再現するか",
+          "reason": "Printed physical procedures cannot be reproduced by ordinary autonomous card actions without agreeing an app substitute. Missing official machine effect tables still require official evidence even if substitute is approved.",
+          "examples": [
+            "宿命のドギラゴン銀刃",
+            "ドキンダムBLACK",
+            "カモン・ビクトリー",
+            "「ライジンオー見参！」"
+          ],
+          "authorizationNotInferredFromSilence": true,
+          "lastExplicitlyAskedAt": "2026-12-06T14:06:40.394437+00:00"
+        },
+        "ordinaryRemainingWork": [
+          {
+            "id": "dmex18-051",
+            "reason": "Six official QAs verified and native prototype tested, then removed from active cards: generic Buzzrenda additional-cost guidance does not settle dual-spell reductions/taxes, pending-card finish timing, nullification propagation, repeated civilizations or use limits. Official evidence still insufficient. See tools/target10000-wonder-ruling-review-2709.json; do not retry this inference without new primary material."
+          },
+          {
+            "id": "dm23bd4-010",
+            "reason": "Charger and GStrike alone are partial: printed partner-only mana-as-all-civilizations needs partner-format support; not added."
+          },
+          {
+            "id": "dmx26-007",
+            "name": "ドキンダム・アポカリプス",
+            "reason": "公式QA41266は両者の封印をすべて同時に付け、両者の山札が同時に0なら両者敗北。現行sealは1プレイヤーずつdeckCheckし、finishは単独winnerのみ。通常の封印を両者へ順に呼ぶ部分実装では対応済みにできない。未実装・未加算。",
+            "officialQa": "https://dm.takaratomy.co.jp/rule/qa/41266/",
+            "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json",
+            "approvalStatus": "awaiting-user-approval"
+          },
+          {
+            "id": "dm12-005",
+            "name": "太陽王ソウル・フェニックス",
+            "reason": "Current CR801.4 differs from obsolete reconstruction legality in old QA35224. Two original remaining creature groups must be reconstructed without entry events; exact added/removed/rearranged-source and copied-ability boundaries remain unverified. Not partially implemented/countable.",
+            "officialQa": "https://dm.takaratomy.co.jp/rule/qa_old/35224/"
+          },
+          {
+            "id": "dmx22b-103",
+            "name": "ハムカツのイラスト百烈ペン",
+            "reason": "Official QA33292 requires creature-face artist, not spell-face or joined card-wide authors.15,246/15,252 selectable physical-print detail pages fetched and source-audited;153 image credits visually attributed.370 blank-image credits,312 combined-author print assignments and6 missing detail prints remain. Not implemented or counted. See tools/target10000-physical-artists-research-2709.json."
+          },
+          {
+            "id": "dmx22b-021",
+            "name": "パーロック ー交差の石版ー",
+            "reason": "Official15 clue images and exact6x6 grid now independently yield two fully crossing-consistent solutions. Prior puzzle-content hold resolved. Authoritative in-game timing, persistence, copies and departure/re-entry semantics remain unverified; no always-on dual immunity or partial registration.",
+            "artifact": "tools/target10000-puzzle-primary-research-2716.json",
+            "status": "held-unregistered"
+          }
+        ],
+        "reprintsAndPartialNotCounted": true,
+        "previewAdditions": [
+          "dm26rp4-061",
+          "dm26rp4-006",
+          "dm26rp4-S005",
+          "dm26rp4-S002",
+          "dm26rp4-OR1"
+        ],
+        "previewReleaseDate": "2026-12-19",
+        "next": "Await external-condition scope answer while keeping narration2 deferred. Ordinary candidates remain held for specific reconstruction/material, dual-spell combined-cost and name-ruby evidence; do not rerun unchanged source scans. Need at least10 additional genuinely distinct candidates beyond the current non-deferred inventory. Target remains11849.",
+        "nextCandidates": [
+          "dm12-005",
+          "dm22rp2-007",
+          "dmex18-051"
+        ],
+        "reviewedAlreadySupported2693": [
+          {
+            "reviewedId": "dm28-086",
+            "existingId": "dmpcd02-a11",
+            "name": "助太刀 メモリー・アクセラー",
+            "existingPhase": 1561,
+            "reason": "Official original image and pre-existing verified name alias identify same physical card and full optional cross-attack draw. Not added or counted."
+          },
+          {
+            "reviewedId": "dm28-110",
+            "existingId": "dmpcd02-a13",
+            "name": "覇翼 フェアリー・ アクセラー",
+            "existingPhase": 1576,
+            "reason": "Official original image and pre-existing verified spacing alias identify same physical card and full optional cross-attack ramp. Not added or counted."
+          },
+          {
+            "reviewedId": "dmex17-044",
+            "existingId": "dmex17-044",
+            "name": "ゲンムエンペラー ＜ヘヴィ.Star＞",
+            "existingPhase": 1813,
+            "reason": "Official image supplies suffix omitted from HTML. Exact original ID already fully supported, including enemy linked-God G-Zero (QA40409). Not added or counted."
+          }
+        ],
+        "latestBatch": {
+          "phase": 2715,
+          "added": 1,
+          "focusedCasesPassed": 65,
+          "relatedCasesPassed": 105,
+          "totalCasesPassed": 170,
+          "checkPassed": true,
+          "existingOrdinaryIdsAndSaveFormatsPreserved": true
+        },
+        "ancillaryLongAttempts": [
+          {
+            "phase": 2700,
+            "run": "related-2700",
+            "status": "中断・合否未確認",
+            "seconds": 277.586,
+            "scope": [
+              "No17 completes138 AI games with80 unique cards and deterministic replay",
+              "No17 random legal choices preserve80 unique cards through JSON continuation roundtrips",
+              "production worker completes460 No17 simulations without unresolved outcomes"
+            ],
+            "reason": "Unchanged legacy long simulations were accidentally included, then only this newly-started child was terminated. Do not rerun. Final targeted Giant/departure cases passed separately; long simulations are never counted as passed."
+          },
+          {
+            "phase": 2701,
+            "run": "related-2701-locks",
+            "seconds": 142.412,
+            "status": "中断・合否未確認",
+            "reason": "This-turn pre-fast-path process only was stopped; then a raw/copied trait fast path was added. Not counted passing."
+          },
+          {
+            "phase": 2701,
+            "run": "related-2701-locks-fast",
+            "seconds": 109.795,
+            "status": "中断・合否未確認",
+            "reason": "Stopped only this-turn standard190/567/1643/1721 long CPU children; positive-name split covers affected short attack/block cases. Do not repeat full groups; these broad seeded games remain unconfirmed."
+          }
+        ],
+        "latestPrintingSync": {
+          "phase": 2700,
+          "path": "dist/card-printings-data.js",
+          "addedPrintingPair": [
+            "dm23rp2-025",
+            "dm23rp2x-025"
+          ],
+          "removedRows": 0,
+          "sha256": "f1066364a179b8aa39daefac1135b056a290184ad7928905816fc1be9bac064e",
+          "verifiedBy": "Official two images + focused-2700-6099-final + check-2700 + build-card-printings.mjs; included as a separate verified generated-table commit after main phase2700 commit."
+        },
+        "latestVerifiedPhase": 2715,
+        "resolvedHolds": [
+          {
+            "id": "dm25rp4-025",
+            "previousPhase": 1787,
+            "resolvedPhase": 2702,
+            "reason": "Common pre-execution framework now handles all non-creature kinds and physical/virtual paths; 73 focused +195 related cases and check/audits pass. Both full official print images reviewed. No longer unimplemented."
+          },
+          {
+            "id": "dmx22b-069",
+            "resolvedPhase": 2713,
+            "reason": "Actual official response and all7 primary image abilities fully implemented. Optional no-read, true official-page manual reading, authoritative account fetch, native summon routes, payment/reconnect, evolution ability stacking and privacy verified."
+          },
+          {
+            "id": "dm25-001",
+            "resolvedPhase": 2712,
+            "reason": "Previously resolved native before-last-shield work; remove the stale earlier hold from current remaining work, preserve historical source evidence."
+          },
+          {
+            "id": "dmex08-005",
+            "resolvedPhase": 2715,
+            "reason": "Native before-departure ST interruption now verified with actual original move receipts, direct replacement sacrifices, castle exclusion, Shield Go, immediate terminal spells and deferred creature CIP.170 focused/related cases and check/invariants/name audit passed."
+          }
+        ],
+        "latestVerifiedMaintenanceCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa",
+        "candidateInventory": {
+          "rawPendingNames": 66,
+          "alternateNameReprintsNotNewTypes": 11,
+          "unimplementedNewTypeUpperBound": 55,
+          "additionalCandidatesNeededAtLeast": 10,
+          "existingDuplicateHeld": [
+            "dm24ex2-019",
+            "dmart26-005"
+          ],
+          "countBasis": "Actual dist/cards.json normalized by current dist/catalogue.js nameKey. Existing semantic duplicate not corrected or removed; no claim that its identity verification is complete.",
+          "explicitlyUserDeferredTypes": 2,
+          "nonDeferredTypeUpperBound": 53,
+          "reason": "Raw66 minus11 alternate-title reprints leaves55 possible distinct types; two narration cards are explicitly user-deferred, so at most53 current non-deferred types remain for a63-type target gap."
+        },
+        "latestSourceScreening": {
+          "checkedAt": "2026-12-06T14:06:40.394437+00:00",
+          "kind": "source-screening-no-card-registration",
+          "baseline": "b4e15dde38072ebb8784ab9011c0db67c364b780",
+          "lastVerifiedRegistrationPhase": 2715,
+          "nextPhase": 2716,
+          "supportedNames": 11786,
+          "remainingTo11849": 63,
+          "namesAdded": 0,
+          "artifact": "tools/target10000-physical-print-identity-audit-2716.json",
+          "capturedNamedPhysicalDetails": 24057,
+          "comparedAlternatePrints": 12234,
+          "rawStatOrNotationDifferences": 489,
+          "firstFaceCostDifferences": 0,
+          "faceCountDifferences": 0,
+          "legacyEvolutionTypeAnnotations": 73,
+          "statFindingsStatus": "Primary source metadata differences are recorded; not automatically classified as defects, resolved errata, or distinct new cards. No aliases/card definitions/cosmetic print choices were enabled.",
+          "residualAliasDetails": "tools/target10000-residual-print-details-2716.json",
+          "residualFullImageReviewClaimed": false,
+          "preview": "tools/target10000-preview-refresh-2716.json",
+          "unchangedPreviewImages": 8,
+          "newPreviewImages": 0,
+          "gacha": "tools/target10000-gacha-primary-scope-2716.json",
+          "results": [
+            {
+              "name": "physical2716-source-audit",
+              "command": [
+                "node",
+                "tools/audit-physical-print-identities2716.mjs",
+                "--check"
+              ],
+              "code": 0,
+              "timedout": false,
+              "seconds": 9.566,
+              "log": "tmp/duema-target-10000/physical2716-source-audit.log",
+              "logSha256": "b979ee45fed8291ffe4eeba7c09fbb0dac797642970aa8a91b083fe108e5ea4e"
+            },
+            {
+              "name": "residual2716-source-probe",
+              "command": [
+                "node",
+                "tmp/duema-target-10000/residual-prints2716.mjs"
+              ],
+              "code": 0,
+              "timedout": false,
+              "seconds": 2.697,
+              "log": "tmp/duema-target-10000/residual2716-source-probe.log",
+              "logSha256": "b19eb9eda1d8cac6624593d7158c0e1a9275e6d33f1fa8fa1f5274bc1c2cdf1c"
+            },
+            {
+              "name": "preview2716-current-images",
+              "command": [
+                "node",
+                "tmp/duema-target-10000/rp4-preview-refresh2716.mjs"
+              ],
+              "code": 0,
+              "timedout": false,
+              "seconds": 1.62,
+              "log": "tmp/duema-target-10000/preview2716-current-images.log",
+              "logSha256": "09005cc0907fa3a78a386e3a79b864e32053ebe59109d26f51c9c0b1f0f951f4"
+            },
+            {
+              "name": "gacha2716-primary-scope",
+              "command": [
+                "node",
+                "tmp/duema-target-10000/gacha-scope2716.mjs"
+              ],
+              "code": 0,
+              "timedout": false,
+              "seconds": 1.435,
+              "log": "tmp/duema-target-10000/gacha2716-primary-scope.log",
+              "logSha256": "509c5bbcc14c1aa32e821cbdc88e90d176af439770cd45ef6f4523ea7baef1e3"
+            }
+          ],
+          "applicationCodeChanged": false,
+          "applicationCheck": "Reuse check-2715 at unchanged application code; source audit tooling executed independently. No full npm test or long regression replay.",
+          "next": "Await external-condition scope answer while keeping narration2 deferred. Ordinary candidates remain held for specific reconstruction/material, dual-spell combined-cost and name-ruby evidence; do not rerun unchanged source scans. Need at least10 additional genuinely distinct candidates beyond the current non-deferred inventory. Target remains11849.",
+          "publication": {
+            "pushed": false,
+            "pages": false,
+            "netlifyUpdated": false
+          },
+          "localCommit": "d265208d9f9ed2b619fbb71d84c064f7262b4358"
+        },
+        "mutualLossCompatibilityConsultation": {
+          "checkedAt": "2026-12-06T14:15:41.076235+00:00",
+          "status": "awaiting-user-approval",
+          "proposal": "tools/target10000-mutual-loss-proposal-2716.json",
+          "cardId": "dmx26-007",
+          "source": "https://dm.takaratomy.co.jp/rule/qa/41266/",
+          "reason": "The user requires consultation before a major save-format or compatibility change. New winnerless completed outcomes affect storage, result history, online projection and tournament advancement.",
+          "existingDataPolicy": "Keep existing IDs, decks, histories and 0/1/null winner values readable; add an optional outcome only for new simultaneous-loss states.",
+          "runtimeConsumerFiles": 43,
+          "runtimeWinnerReferences": 234,
+          "applicationCodeChanged": false,
+          "implementationStarted": false,
+          "supportedNames": 11786,
+          "remainingNames": 63,
+          "namesAdded": 0,
+          "validation": "Proposal checked against actual current terminal predicate, sealing, summary, online completion and tournament code; all43 referenced source hashes match. Application files unchanged.",
+          "next": "If explicitly approved, implement the full common outcome path and simultaneous sealing, then focused/affected regressions, check, name audit and verified local commit before registering this card. If deferred, retain the hold. No push or deployment."
+        },
+        "latestMaintenance": {
+          "checkedAt": "2026-12-06T15:03:53.405Z",
+          "status": "verified-local-maintenance-no-new-registration",
+          "artifact": "tools/target10000-name-corrections-2716.json",
+          "baseline": "ed7eae2c7d02f253aeb492382e7a2aa1f1dc37a4",
+          "focusedCasesPassed": 66,
+          "relatedCasesPassed": 66,
+          "totalCasesPassed": 132,
+          "supportedNames": 11786,
+          "remainingTo11849": 63,
+          "namesAdded": 0,
+          "engineVersion": "0.605.30",
+          "existingIdsAndFormatsPreserved": true,
+          "publication": {
+            "pushed": false,
+            "pages": false,
+            "netlifyUpdated": false
+          },
+          "checkPassed": true,
+          "localCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa"
+        }
+      },
+      "pausedAt": "2026-12-05T13:09:08.284Z",
+      "pauseInstruction": "いまの追加が終わったら一旦止めて プッシュして公開して",
+      "selectionPolicy": "resume.cardAdditionPriority",
+      "practicalityPriority": "実用性の高いカードを優先する。ユーザー指定カード、採用実績が確認できるカード、汎用的な初動・マナ加速・ドロー・妨害・除去、主要テーマの不足カード、新弾の有力候補を先に扱う。用途の狭いカードや、会場・身体動作・未開封パックなどの特殊条件カードは後回しにする。採用実績と予測を区別し、選定理由を記録する。実装の容易さだけで優先度を上げない。",
+      "priorityAddedAt": "2026-12-10T12:50:26.210Z"
+    },
+    "goal11887": {
+      "status": "active-manual-user-request",
+      "userInstruction": "目標枚数を変更して全部対応して",
+      "scope": "Current released/published pending inventory; do not add future unpublished cards automatically.",
+      "startedAt": "2026-12-10T22:35:17.137Z",
+      "baseline": "f8d5d7dcbe0b7193b6db3e1fe09628b9800cb146",
+      "startNames": 11844,
+      "target": 11887,
+      "currentNames": 11847,
+      "remaining": 40,
+      "targetCards": [
+        {
+          "id": "dmex08-305",
+          "name": "「ライジンオー見参！」",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmx22b-018",
+          "name": "「我」の極 エゴイスト",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "promoy20-039",
+          "name": "20thSP じーさん",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "promoy16-1225",
+          "name": "DECKY THE HALL",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "promoy15-0101",
+          "name": "Forbidden New Year",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "promoy24-1225",
+          "name": "Holy Party Night",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "promoy23-1225",
+          "name": "JUST IN FOOLING",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "promoy12-1225",
+          "name": "Katta's Crew is Coming to Town",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "promoy13-20141225",
+          "name": "Spread Joy to the World!",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "promoy20-thankyou20",
+          "name": "Thank you for Duel Masters 20th!!",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmx22b-064",
+          "name": "Treasure cruise",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "promoy9-006",
+          "name": "アゲアゲ実況 DJ ・ショー",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dm22rp2-007",
+          "name": "あるまじきモンジロー",
+          "category": "ordinary-primary-evidence-incomplete"
+        },
+        {
+          "id": "dmex08-138",
+          "name": "インビンシブル・ナーフ",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmx12b-005",
+          "name": "カモン・ビクトリー",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmx22b-034",
+          "name": "カモン・レジェンド",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dm23bd4-010",
+          "name": "キズナ・チャージャー",
+          "category": "partner-format-required"
+        },
+        {
+          "id": "dmex08-181",
+          "name": "シャカパチを許さぬ者 バチお先生",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmex03-021",
+          "name": "スーパーしりとりガー",
+          "category": "ordinary-primary-evidence-incomplete"
+        },
+        {
+          "id": "dmex08-153",
+          "name": "ちょっと☆きゃわ☆じょらごん",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmex08-208",
+          "name": "デュエプリンス ノエル",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmx22b-065",
+          "name": "デュエマーランド ーレインボー・ドリームー",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmex08-085",
+          "name": "デュエマの神店員 デュエ神さま",
+          "category": "external-condition-policy-awaiting-decision",
+          "status": "verified-local",
+          "phase": 2742
+        },
+        {
+          "id": "dmx22b-103",
+          "name": "ハムカツのイラスト百烈ペン",
+          "category": "ordinary-primary-evidence-incomplete"
+        },
+        {
+          "id": "dmex08-087",
+          "name": "ラップ仙人 デッドマン",
+          "category": "external-condition-policy-awaiting-decision",
+          "status": "verified-local",
+          "phase": 2742
+        },
+        {
+          "id": "promoy7-059",
+          "name": "炎舌実況 DJ・ショー",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmx22b-164",
+          "name": "開発部の守護者 ミッチー",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmex18-051",
+          "name": "計略の手 / 陰謀の手",
+          "category": "ordinary-primary-evidence-incomplete"
+        },
+        {
+          "id": "dmex08-146",
+          "name": "激痛の次男 カラ松",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmx26-001",
+          "name": "結婚してくれやぁ!!",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmx22b-109",
+          "name": "鋼龍 クシャルダオラ",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmex08-045",
+          "name": "死神の精度 レイン",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmex08-133",
+          "name": "漆黒の四男 一松",
+          "category": "external-condition-policy-awaiting-decision",
+          "status": "verified-local",
+          "phase": 2742
+        },
+        {
+          "id": "promoy22-0101",
+          "name": "邪新年 ～ENTER THE DRAGON～",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmx12b-019",
+          "name": "松本大先生",
+          "category": "ordinary-primary-evidence-incomplete"
+        },
+        {
+          "id": "promoy21-thanxdm20yrs02",
+          "name": "切札 ~魂の物語~",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dm12-005",
+          "name": "太陽王ソウル・フェニックス",
+          "category": "ordinary-primary-evidence-incomplete"
+        },
+        {
+          "id": "dmx22b-044",
+          "name": "超電磁 パックE",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmx12b-013",
+          "name": "超竜ファイバード",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmex08-039",
+          "name": "爆アド上ブレヤッホー！",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "dmx22b-045",
+          "name": "爆笑必至 じーさん",
+          "category": "ordinary-primary-evidence-incomplete"
+        },
+        {
+          "id": "dmex08-201",
+          "name": "母なるパック",
+          "category": "external-condition-actual-input-approved"
+        },
+        {
+          "id": "promoy15-049",
+          "name": "勇者(仮)じーさん",
+          "category": "external-condition-actual-input-approved"
+        }
+      ],
+      "alternateTitlePrints": [
+        {
+          "id": "dmart10-006",
+          "name": "アーシー [最終龍覇 ロージア]"
+        },
+        {
+          "id": "dmart10-002",
+          "name": "オプティマスプライマル [我我我ガイアール・ブランド]"
+        },
+        {
+          "id": "dmart10-001",
+          "name": "オプティマスプライム [“罰怒“ブランド]"
+        },
+        {
+          "id": "dmart26-006",
+          "name": "キーナリー装備【ハンマー】vs.凍峰竜 終末縫合王 ザ=キラー・キーナリー"
+        },
+        {
+          "id": "dmart26-002",
+          "name": "ゲンム装備【ヘビィボウガン】vs.波衣竜 ∞龍 ゲンムエンペラー"
+        },
+        {
+          "id": "dmart10-004",
+          "name": "スカージ [ガチャンコ ガチロボ]"
+        },
+        {
+          "id": "dmart10-005",
+          "name": "チーター [奇天烈 シャッフ]"
+        },
+        {
+          "id": "dmart26-004",
+          "name": "ドギラH装備【大剣】vs.獄焔蛸 紅き団長 ドギラゴン悪"
+        },
+        {
+          "id": "dmart26-001",
+          "name": "ドギラN装備【ガンランス】vs.煌雷竜 蒼き守護神 ドギラゴン閃"
+        },
+        {
+          "id": "dmart10-003",
+          "name": "バンブルビー [切札勝太&カツキング ー熱血の物語ー]"
+        },
+        {
+          "id": "dmart26-003",
+          "name": "鬼丸装備【双剣】vs.鎖刃竜 偽りの希望 鬼丸「終斗」"
+        }
+      ],
+      "alternateTitlePrintsCountedAsNewNames": false,
+      "externalConditionApproval": {
+        "answer": "実際の結果を確認入力する（推奨）",
+        "method": "Actual physical result input; opponent confirms in friend games. CPU never invents facts."
+      },
+      "method": "Verified3–5-type batches with official full faces/art/stats/prints/limits/rulings, focused+related tests,check,actual nameKey count and local commit. Preserve original IDs and save formats.",
+      "push": false,
+      "pages": false,
+      "netlify": false,
+      "automaticRegistrationPaused": true,
+      "lastVerifiedPhase": 2742
     }
   },
   "registeredCardVerification": {
@@ -973209,8 +974399,8 @@
       "status": "PAUSED",
       "verifiedAt": "2026-11-15"
     },
-    "supportedNames": 8074,
-    "pendingNames": 3751,
+    "supportedNames": 11847,
+    "pendingNames": 51,
     "fullSuiteStatus": "中断・合否未確認",
     "scope": "進捗の全387バッチ、バッチ履歴導入前のGit版、ローカルの既存ログを照合。ログの合格はテスト名とファイルを一意に結び付けられる場合に採用し、過去ログの合格と今回の合格は別の状態にした。名前が保存されていない回や曖昧なログは該当テストの合否を確定していない。カードIDはテストの定義、登録manifestまたは使用フィクスチャから解決できたもの。",
     "inventory": {
@@ -1025063,12 +1026253,12 @@
       }
     },
     "latestRegistrationBatch": {
-      "phase": 1660,
-      "added": 4,
-      "supportedNames": 9219,
-      "pendingNewCards": 0,
-      "artifact": "tools/target9500-registration-checkpoint-1660.json",
-      "relatedRulingVerificationPending": []
+      "phase": 2742,
+      "artifact": "tools/target10000-registration-checkpoint-2742.json",
+      "unverified": [
+        "Real authenticated browser acceptance of new physical prompts remains unperformed; encrypted authoritative two-seat service integration is tested locally.",
+        "Unchanged full npm test remains interrupted / pass-fail unknown; it was not repeated."
+      ]
     },
     "latestArtistMetadataCorrection": {
       "checkedAt": "2026-12-06T06:55:31.560Z",

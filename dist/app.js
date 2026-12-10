@@ -766,7 +766,7 @@ function renderManual(){
 }
 let manualQrPending2713=null;
 async function humanAction(i,confirmed=false,number=undefined,officialQrReading=null){
- if(!battle||battle.spectator)return;const s=battle.state,a=getLegalActions(s)[Number(i)];if(!a||a.player!==0)return;if(number!==undefined){if(s.decision?.task?.op!=='g9Number'||!(number==='∞'||Number.isSafeInteger(number)&&number>=0))return;a.number=number;}manualUI.panelMinimized=false;manualUI.mobilePanel='actions';
+ if(!battle||battle.spectator&&!battle.state.decision?.externalFact2742)return;const s=battle.state,a=getLegalActions(s)[Number(i)];if(!a||a.player!==0)return;if(number!==undefined){if(s.decision?.task?.op!=='g9Number'||!(number==='∞'||Number.isSafeInteger(number)&&number>=0))return;a.number=number;}manualUI.panelMinimized=false;manualUI.mobilePanel='actions';
  if(a.kind==='readQr2713'&&!officialQrReading){
   const pending={owner:battle,state:s,decision:s.decision,index:Number(i)};manualQrPending2713=pending;
   const current=()=>manualQrPending2713===pending&&battle===pending.owner&&battle.state===pending.state&&battle.state.decision===pending.decision;

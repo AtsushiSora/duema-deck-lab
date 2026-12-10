@@ -403175,27 +403175,126 @@
       ],
       "supportBatch": "phase-2741",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-085",
+      "name": "デュエマの神店員 デュエ神さま",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 4,
+      "power": 0,
+      "race": "",
+      "text": "S・トリガー S・トリガー\nカードを２枚引く。この会場にデュエ神さまがいれば、もう１枚引く。{QR コード}",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-085",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 2
+        },
+        {
+          "op": "ExternalFact2742",
+          "fact": "god",
+          "yes": [
+            {
+              "op": "Draw",
+              "n": 1
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2742",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-087",
+      "name": "ラップ仙人 デッドマン",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "相手の手札を１枚見ないで選び、捨てさせる。\n採点機能付きカラオケで１曲歌う。点数が80点以上なら、相手の手札を１枚見ないで選び、捨てさせる。\nリサイタル⑤ （この呪文を墓地からコスト５を支払って唱えてもよい。そうして唱えた後、墓地に置くかわりに自分の山札の一番下に置く）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-087",
+      "limit": 4,
+      "graveCast": true,
+      "g416RecycleCost": 5,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Discard",
+          "n": 1,
+          "random": true
+        },
+        {
+          "op": "ExternalFact2742",
+          "fact": "karaoke",
+          "yes": [
+            {
+              "op": "Discard",
+              "n": 1,
+              "random": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2742",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-133",
+      "name": "漆黒の四男 一松",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 0,
+      "type": "creature",
+      "cost": 3,
+      "power": 2222,
+      "race": "ニート",
+      "text": "このクリーチャーの攻撃の終わりに、この会場に猫がいなければ、このクリーチャーを破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-133",
+      "limit": 4,
+      "gr": true,
+      "g474AttackEnd": [
+        {
+          "op": "ExternalFact2742",
+          "fact": "cat",
+          "no": [
+            {
+              "op": "SelfDestroy"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2742",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2741,
-    "checkedAt": "2026-12-10T21:08:22.899Z",
-    "baseCount": 11840,
-    "newEffectCards": 4,
+    "phase": 2742,
+    "checkedAt": "2026-12-10T22:37:19.056Z",
+    "baseCount": 11844,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11844,
+    "totalCount": 11847,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37887/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37888/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37889/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37890/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37891/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37892/",
-      "https://dm.takaratomy.co.jp/rule/qa_old/37893/"
+      "https://dm.takaratomy.co.jp/rule/qa/40844/"
     ],
     "next": [
-      "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
+      "手動で11,887種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -447400,6 +447499,27 @@
         "newEffectCards": 4,
         "newVanillaCards": 0,
         "totalCount": 11840,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37887/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37888/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37889/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37890/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37891/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37892/",
+          "https://dm.takaratomy.co.jp/rule/qa_old/37893/"
+        ],
+        "next": [
+          "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2741,
+        "checkedAt": "2026-12-10T21:08:22.899Z",
+        "baseCount": 11840,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 11844,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/rule/qa_old/37887/",

@@ -1,0 +1,39 @@
+// User-approved physical conditions are reported by people, never sampled by AI.
+export const EXTERNAL_FACTS2742={
+ god:{question:'この会場にデュエ神さまはいますか？',yes:'いる',no:'いない'},
+ karaoke:{question:'採点機能付きカラオケで実際に1曲歌った結果は80点以上ですか？',yes:'実際に歌い、80点以上だった',no:'80点未満・採点できなかった'},
+ cat:{question:'このクリーチャーの攻撃の終わりに、この会場に猫はいますか？',yes:'いる',no:'いない'}
+};
+export const externalFactInput2742=s=>s.decision?.externalFact2742===true;
+export function createExternalFacts2742(api){
+ const{put,choice,opt}=api;
+ const actors=s=>s.externalFactActors2742||[0,0];
+ function ask(s,t){
+  const f=EXTERNAL_FACTS2742[t.fact];if(!f)return;
+  choice(s,t,'実際の状況を確認：'+f.question,[opt(f.yes,true,0),opt(f.no,false,0)],actors(s)[t.p]);
+  s.decision.externalFact2742=true;
+ }
+ function resolve(s,t,value,reviewer){
+  api.log(s,reviewer,'externalFactConfirmed',EXTERNAL_FACTS2742[t.fact].question+' → '+(value?EXTERNAL_FACTS2742[t.fact].yes:EXTERNAL_FACTS2742[t.fact].no)+'（実際の結果を確認）',{cardId:t.source,fact:t.fact,value});
+  api.start(s,t,value?t.yes||[]:t.no||[]);
+ }
+ function run(s,t){if(t.op!=='g34_ExternalFact2742')return false;ask(s,t);return true;}
+ function chosen(s,t,value){
+  if(!['g34_ExternalFact2742','g34_ExternalFactReview2742'].includes(t.op))return false;
+  if(!EXTERNAL_FACTS2742[t.fact]||typeof value!=='boolean')return true;
+  if(t.op==='g34_ExternalFact2742'){
+   const owner=actors(s)[t.p],reviewer=actors(s)[1-t.p];
+   api.log(s,owner,'externalFactReported',EXTERNAL_FACTS2742[t.fact].question+' → '+(value?EXTERNAL_FACTS2742[t.fact].yes:EXTERNAL_FACTS2742[t.fact].no),{cardId:t.source,fact:t.fact,value});
+   if(owner===reviewer)resolve(s,t,value,owner);
+   else{
+    choice(s,{...t,op:'g34_ExternalFactReview2742',reported:value},'相手の申告を実際に確認してください：'+EXTERNAL_FACTS2742[t.fact].question+'\n申告：'+(value?EXTERNAL_FACTS2742[t.fact].yes:EXTERNAL_FACTS2742[t.fact].no),[
+     opt('確認した',true,0),opt('違うので確認し直す',false,0)
+    ],reviewer);
+    s.decision.externalFact2742=true;
+   }
+  }else if(value)resolve(s,t,t.reported,actors(s)[1-t.p]);
+  else{api.log(s,actors(s)[1-t.p],'externalFactDisputed','申告した実際の状況を確認し直す',{cardId:t.source,fact:t.fact});put(s,{...t,op:'g34_ExternalFact2742'});}
+  return true;
+ }
+ return{run,chosen};
+}

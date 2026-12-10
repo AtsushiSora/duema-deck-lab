@@ -1,3 +1,4 @@
+import {externalFactInput2742} from './external-facts2742.js';
 import {gachaPending2740} from './gacha2740.js';
 import {gameOutcome,endWithoutWinner} from './game-outcome.js';
 import {canonicalCardName,correctedPrintedName2716} from './card-name-aliases.js';
@@ -27,7 +28,7 @@ import {createExtendedRules} from './extended-rules.js?v=0.722.42';
 import {createStrategicAI} from './strategic-ai.js?v=0.722.42';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
-export const ENGINE_VERSION='0.605.58';
+export const ENGINE_VERSION='0.605.59';
 export const AI_VERSION='2.3.442';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
@@ -1192,10 +1193,11 @@ export function random(state){
 }
 export function shuffled(items,seed){const s={rng:seed>>>0},out=[...items];for(let i=out.length-1;i>0;i--){const j=Math.floor(random(s)*(i+1));[out[i],out[j]]=[out[j],out[i]];}return out;}
 const instance=(id,uid,artId)=>({cardId:id,uid,...(artId?{artId}:{}),tapped:false,entered:0,buff:0,unblocked:false});
-export function createGame(decks,{seed=1,first=0,challenge=null}={}){
+export function createGame(decks,{seed=1,first=0,challenge=null,externalFactActors2742=null}={}){
  for(const d of decks){const e=validateDeck(d);if(e.length)throw Error(e.join(' / '));}
  if(!sameDeckFormat(...decks))throw Error('同じフォーマットのデッキを選んでください');
  const s={seed:seed>>>0,rng:(seed^0x317)>>>0,first,active:first,turn:1,round:1,roundEnded:0,phase:'charge',winner:null,reason:'',decision:null,after:[],log:[],actions:0,version:ENGINE_VERSION,metrics:[0,1].map(()=>({played:{},earlyPlayed:{},firstCreature:null,charges:0,breaks:0,triggers:0,turns:0}))};
+ if(externalFactActors2742!==null){if(!Array.isArray(externalFactActors2742)||externalFactActors2742.length!==2||!externalFactActors2742.every(x=>x===0||x===1))throw Error('場外条件の確認者を確認してください');s.externalFactActors2742=[...externalFactActors2742];}
  if(decks.some(d=>d.cards.some(x=>(card(x.id)?.g1365DeckShuffle||card(x.id)?.g2430DeckBottom))))s.g1365DeckRules=true;
  if(decks.some(d=>d.cards.some(x=>card(x.id)?.g2689OpeningForbidden)))s.g2689OpeningPresent=true;
  s.players=decks.map((d,p)=>{
@@ -10278,6 +10280,7 @@ function waveSpellCast(s,p){
 }
 const aiCost=c=>Math.min(20,costValue(c));
 export function rankHeuristicActions(s){
+ if(externalFactInput2742(s))return [];
  const acts=getLegalActions(s);if(!acts.length)return [];const p=acts[0].player,v=observation(s,p),me=v.players[p],them=v.players[1-p];
  const find=(who,uid)=>v.players[who].battle.find(x=>x.uid===uid);
  const currentPower=x=>power(x,x.uid===v.attack?.attacker,v),living=xs=>xs.filter(x=>isCreature(v,x)&&!x.sealed);
@@ -11824,9 +11827,9 @@ export function rankHeuristicActions(s){
  return acts.map(a=>({a,value:score(a)})).sort((a,b)=>b.value-a.value||a.a.id-b.a.id);
 }
 // Retained as a reproducible benchmark baseline; the app always uses chooseAI.
-export const chooseHeuristicAI=s=>rankHeuristicActions(s)[0]?.a??null;
+export const chooseHeuristicAI=s=>externalFactInput2742(s)?null:rankHeuristicActions(s)[0]?.a??null;
 export function chooseAI(s){
- if(gameFinished(s))return null;
+ if(gameFinished(s)||externalFactInput2742(s))return null;
  // User-approved narration shortcut: automated play always reports success.
  if(s.decision?.task?.op==='g34_Narration2724')return getLegalActions(s).find(a=>s.decision.choices[a.choice]?.value===true)??null;
  if(s.decision?.task?.op==='g31_CentralName2466')return getLegalActions(s).reduce((best,a)=>!best||(a.score||0)>(best.score||0)?a:best,null);
@@ -11852,7 +11855,7 @@ export function chooseAI(s){
   return change?actions.find(a=>a.kind==='manaValue2020'&&a.uid===change.uid&&a.value===plan[change.uid]):actions.find(a=>a.kind==='confirmMana')||actions[0];}
  return s.g1363JoePlayed?withCivilizationContext1363(s,()=>strategicAI.choose(s)):strategicAI.choose(s);
 }
-export function runGame(decks,options={}){const s=createGame(decks,options);while(!gameFinished(s)&&s.actions<2500&&s.turn<160){const a=chooseAI(s);if(!a)break;step(s,a);}if(!gameFinished(s))endWithoutWinner(s,'unresolved','処理上限または選べる操作がないため中断・未決着','processing-limit');return s;}
+export function runGame(decks,options={}){const s=createGame(decks,options);while(!gameFinished(s)&&s.actions<2500&&s.turn<160){const a=chooseAI(s);if(!a)break;step(s,a);}if(!gameFinished(s))endWithoutWinner(s,'unresolved',externalFactInput2742(s)?'場外条件の実際の結果入力が必要なため自動対戦を中断・未決着':'処理上限または選べる操作がないため中断・未決着',externalFactInput2742(s)?'external-input-required':'processing-limit');return s;}
 export function runSummary(s){return {seed:s.seed,first:s.first,winner:s.winner,...(s.outcome?{outcome:structuredClone(s.outcome)}:{}),...(s.phase==='rematch'?{phase:'rematch'}:{}),reason:s.reason,turns:s.turn,round:displayTurn(s),metrics:s.metrics,actions:s.actions,version:s.version,aiVersion:AI_VERSION};}
 export function aggregate(games){
  const kind=g=>gameOutcome(g),total=games.length,wins=games.filter(g=>g.winner===0).length,mutualLosses=games.filter(g=>kind(g)==='mutual-loss').length,losses=games.filter(g=>g.winner===1).length+mutualLosses,draws=games.filter(g=>kind(g)==='draw').length,completed=wins+losses+draws,unresolved=total-completed,decided=wins+losses;
