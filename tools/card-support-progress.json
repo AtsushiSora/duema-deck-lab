@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-10",
   "catalogueNames": 11898,
-  "supportedNames": 11847,
-  "pendingNames": 51,
-  "phase": 2742,
+  "supportedNames": 11850,
+  "pendingNames": 48,
+  "phase": 2743,
   "added": 3,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -64,9 +64,9 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 26,
-    "進化クリーチャー": 3,
-    "呪文": 14,
+    "クリーチャー": 25,
+    "進化クリーチャー": 2,
+    "呪文": 13,
     "スター進化クリーチャー": 1,
     "NEOクリーチャー": 2,
     "ドラグハート・フォートレス": 1,
@@ -76,8 +76,8 @@
     "進化クリーチャー(進化V)": 1
   },
   "reasons": {
-    "未対応の能力文": 42,
-    "複数面・特殊カードタイプまたは情報不足": 7,
+    "未対応の能力文": 40,
+    "複数面・特殊カードタイプまたは情報不足": 6,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
   },
@@ -102,12 +102,12 @@
         "name": "DECKY THE HALL"
       },
       {
-        "id": "promoy12-1225",
-        "name": "Katta's Crew is Coming to Town"
-      },
-      {
         "id": "dmx22b-065",
         "name": "デュエマーランド ーレインボー・ドリームー"
+      },
+      {
+        "id": "dmex18-051",
+        "name": "計略の手 / 陰謀の手"
       }
     ],
     "コスト・文明の個別処理が必要": [
@@ -930701,19 +930701,602 @@
         "promoy15-049"
       ],
       "resume": "Continue phase2743 from verified local phase2742. Research already fetched; inspect complete original art, implement all clauses, focused/regression/check/audit/local commit. No push, publication, Netlify or automation."
+    },
+    {
+      "phase": 2743,
+      "checkedAt": "2026-12-10T23:02:42.715Z",
+      "baseline": "9ddb2a0a9b445233769b4aba27cba26ff6e88e58",
+      "status": "verified-local",
+      "target": 11887,
+      "before": 11847,
+      "currentNames": 11850,
+      "supported": 11850,
+      "pending": 48,
+      "remainingNames": 37,
+      "added": [
+        {
+          "id": "promoy12-1225",
+          "name": "Katta's Crew is Coming to Town"
+        },
+        {
+          "id": "dmx12b-013",
+          "name": "超竜ファイバード"
+        },
+        {
+          "id": "promoy15-049",
+          "name": "勇者(仮)じーさん"
+        }
+      ],
+      "reprints": [],
+      "manifest": "tools/support-phase-2743.json",
+      "results": {
+        "official-2743": {
+          "name": "official-2743",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2743.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.366,
+          "log": "tmp/duema-target-10000/official-2743.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2743-fixed": {
+          "name": "focused-2743-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/standard2743-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.478,
+          "log": "tmp/duema-target-10000/focused-2743-fixed.log",
+          "passed": 43,
+          "logSha256": "5ea95ed80b3351cff2c0f5797504d3e5c107577000b6aa1569657f20ba74ce99"
+        },
+        "related-2743-cancel": {
+          "name": "related-2743-cancel",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=BOT|Caeriban",
+            "tests/standard2508-effects.test.mjs",
+            "tests/standard2509-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.212,
+          "log": "tmp/duema-target-10000/related-2743-cancel.log",
+          "passed": 32,
+          "logSha256": "8bbe0e46430d3c1fa83c78acbb8f0f9443223bf50eed8fa864a01917bd12cf95"
+        },
+        "related-2743-input": {
+          "name": "related-2743-input",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=two accounts report|server rejects|local human owns",
+            "tests/standard2742-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.007,
+          "log": "tmp/duema-target-10000/related-2743-input.log",
+          "passed": 20,
+          "logSha256": "34943ab4ed06dca5d2a1fc5c8a023aa7f29bbbebbe143675fbb55a7d69647853"
+        },
+        "related-2743-evolution": {
+          "name": "related-2743-evolution",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=Literal36972",
+            "tests/standard2402-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.049,
+          "log": "tmp/duema-target-10000/related-2743-evolution.log",
+          "passed": 2,
+          "logSha256": "a71dd816fd1afda55b3fcdf579ad3fa8d117f87c5bd4322c9edebbd1e0309b28"
+        },
+        "check-2743": {
+          "name": "check-2743",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 24.067,
+          "log": "tmp/duema-target-10000/check-2743.log",
+          "passed": 0,
+          "logSha256": "ee666b4388f702c6ad4df617db71e7612c1f2cf9af1c68ab9c27faf0a21f1e27"
+        },
+        "invariants-2743": {
+          "name": "invariants-2743",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2743/invariants.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.018,
+          "log": "tmp/duema-target-10000/invariants-2743.log",
+          "passed": 0,
+          "logSha256": "7c7ee3bf7cee23af8ecc790f15a46ab705ee700a1563d96d60c1f55a923cf517"
+        },
+        "audit-2743": {
+          "name": "audit-2743",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.035,
+          "log": "tmp/duema-target-10000/audit-2743.log",
+          "passed": 0,
+          "logSha256": "483c839c52689d4bf6713a090a4cf5919d04188075300e6ebc5ed5c127a60be2"
+        }
+      },
+      "cases": [
+        {
+          "name": "phase2743 full official faces, stats, images, restrictions and original/reprint IDs",
+          "passed": true
+        },
+        {
+          "name": "Katta actual shout and two sealed gifts control drawing, never import fictional pack cards 0,false",
+          "passed": true
+        },
+        {
+          "name": "Firebird mandatory nonevolutions all deploy before the actual Duel Road question 0,false",
+          "passed": true
+        },
+        {
+          "name": "Jisan actual complete motion cancels only after result; otherwise the native attack proceeds 0,false",
+          "passed": true
+        },
+        {
+          "name": "two-seat actual report/confirm preserves spell, evolution and attack continuation 0,false,promoy12-1225",
+          "passed": true
+        },
+        {
+          "name": "two-seat actual report/confirm preserves spell, evolution and attack continuation 0,false,dmx12b-013",
+          "passed": true
+        },
+        {
+          "name": "two-seat actual report/confirm preserves spell, evolution and attack continuation 0,false,promoy15-049",
+          "passed": true
+        },
+        {
+          "name": "Katta actual shout and two sealed gifts control drawing, never import fictional pack cards 0,true",
+          "passed": true
+        },
+        {
+          "name": "Firebird mandatory nonevolutions all deploy before the actual Duel Road question 0,true",
+          "passed": true
+        },
+        {
+          "name": "Jisan actual complete motion cancels only after result; otherwise the native attack proceeds 0,true",
+          "passed": true
+        },
+        {
+          "name": "two-seat actual report/confirm preserves spell, evolution and attack continuation 0,true,promoy12-1225",
+          "passed": true
+        },
+        {
+          "name": "two-seat actual report/confirm preserves spell, evolution and attack continuation 0,true,dmx12b-013",
+          "passed": true
+        },
+        {
+          "name": "two-seat actual report/confirm preserves spell, evolution and attack continuation 0,true,promoy15-049",
+          "passed": true
+        },
+        {
+          "name": "Katta actual shout and two sealed gifts control drawing, never import fictional pack cards 1,false",
+          "passed": true
+        },
+        {
+          "name": "Firebird mandatory nonevolutions all deploy before the actual Duel Road question 1,false",
+          "passed": true
+        },
+        {
+          "name": "Jisan actual complete motion cancels only after result; otherwise the native attack proceeds 1,false",
+          "passed": true
+        },
+        {
+          "name": "two-seat actual report/confirm preserves spell, evolution and attack continuation 1,false,promoy12-1225",
+          "passed": true
+        },
+        {
+          "name": "two-seat actual report/confirm preserves spell, evolution and attack continuation 1,false,dmx12b-013",
+          "passed": true
+        },
+        {
+          "name": "two-seat actual report/confirm preserves spell, evolution and attack continuation 1,false,promoy15-049",
+          "passed": true
+        },
+        {
+          "name": "Katta actual shout and two sealed gifts control drawing, never import fictional pack cards 1,true",
+          "passed": true
+        },
+        {
+          "name": "Firebird mandatory nonevolutions all deploy before the actual Duel Road question 1,true",
+          "passed": true
+        },
+        {
+          "name": "Jisan actual complete motion cancels only after result; otherwise the native attack proceeds 1,true",
+          "passed": true
+        },
+        {
+          "name": "two-seat actual report/confirm preserves spell, evolution and attack continuation 1,true,promoy12-1225",
+          "passed": true
+        },
+        {
+          "name": "two-seat actual report/confirm preserves spell, evolution and attack continuation 1,true,dmx12b-013",
+          "passed": true
+        },
+        {
+          "name": "two-seat actual report/confirm preserves spell, evolution and attack continuation 1,true,promoy15-049",
+          "passed": true
+        },
+        {
+          "name": "Firebird evolution requires an actual Armored Dragon base and eight fire-capable mana 0",
+          "passed": true
+        },
+        {
+          "name": "Duel Road confirmed still allows zero evolution birds and never forces one 0",
+          "passed": true
+        },
+        {
+          "name": "multiple evolution birds use native evolution bases and selection order 0",
+          "passed": true
+        },
+        {
+          "name": "mana movement prohibition prevents both mandatory birds and extra evolution birds 0",
+          "passed": true
+        },
+        {
+          "name": "ignored low-cost abilities never ask, while cost-eight Firebird remains active under Genmu 0",
+          "passed": true
+        },
+        {
+          "name": "attacking another creature does not trigger the player-only physical danger switch 0",
+          "passed": true
+        },
+        {
+          "name": "danger switch can prevent a declared direct attack before it wins 0",
+          "passed": true
+        },
+        {
+          "name": "Jisan with no opposing shield still cancels attack and destroys itself without a fabricated direct win 0",
+          "passed": true
+        },
+        {
+          "name": "Jisan break source is a creature, S-trigger resolves and physical source destruction is not duplicated 0",
+          "passed": true
+        },
+        {
+          "name": "Firebird evolution requires an actual Armored Dragon base and eight fire-capable mana 1",
+          "passed": true
+        },
+        {
+          "name": "Duel Road confirmed still allows zero evolution birds and never forces one 1",
+          "passed": true
+        },
+        {
+          "name": "multiple evolution birds use native evolution bases and selection order 1",
+          "passed": true
+        },
+        {
+          "name": "mana movement prohibition prevents both mandatory birds and extra evolution birds 1",
+          "passed": true
+        },
+        {
+          "name": "ignored low-cost abilities never ask, while cost-eight Firebird remains active under Genmu 1",
+          "passed": true
+        },
+        {
+          "name": "attacking another creature does not trigger the player-only physical danger switch 1",
+          "passed": true
+        },
+        {
+          "name": "danger switch can prevent a declared direct attack before it wins 1",
+          "passed": true
+        },
+        {
+          "name": "Jisan with no opposing shield still cancels attack and destroys itself without a fabricated direct win 1",
+          "passed": true
+        },
+        {
+          "name": "Jisan break source is a creature, S-trigger resolves and physical source destruction is not duplicated 1",
+          "passed": true
+        },
+        {
+          "name": "Starscream ALT mandatory judge flip only win or tie, W2 from new BOT face and no entry 0,win",
+          "passed": true
+        },
+        {
+          "name": "Starscream ALT mandatory judge flip only win or tie, W2 from new BOT face and no entry 0,tie",
+          "passed": true
+        },
+        {
+          "name": "Starscream ALT mandatory judge flip only win or tie, W2 from new BOT face and no entry 0,lose",
+          "passed": true
+        },
+        {
+          "name": "Starscream BOT optional actual untap flips ALT and cancels attack 0,false",
+          "passed": true
+        },
+        {
+          "name": "Starscream BOT optional actual untap flips ALT and cancels attack 0,true",
+          "passed": true
+        },
+        {
+          "name": "48133 untapped BOT attacked by actual Mach Fighter cannot flip or cancel 0",
+          "passed": true
+        },
+        {
+          "name": "encrypted account actual BOT evade choice keeps all original physical IDs and active turn 0",
+          "passed": true
+        },
+        {
+          "name": "Starscream ALT mandatory judge flip only win or tie, W2 from new BOT face and no entry 1,win",
+          "passed": true
+        },
+        {
+          "name": "Starscream ALT mandatory judge flip only win or tie, W2 from new BOT face and no entry 1,tie",
+          "passed": true
+        },
+        {
+          "name": "Starscream ALT mandatory judge flip only win or tie, W2 from new BOT face and no entry 1,lose",
+          "passed": true
+        },
+        {
+          "name": "Starscream BOT optional actual untap flips ALT and cancels attack 1,false",
+          "passed": true
+        },
+        {
+          "name": "Starscream BOT optional actual untap flips ALT and cancels attack 1,true",
+          "passed": true
+        },
+        {
+          "name": "48133 untapped BOT attacked by actual Mach Fighter cannot flip or cancel 1",
+          "passed": true
+        },
+        {
+          "name": "encrypted account actual BOT evade choice keeps all original physical IDs and active turn 1",
+          "passed": true
+        },
+        {
+          "name": "Caeriban optional top2 to public extra cancels only same-cost attacking creature 0,false",
+          "passed": true
+        },
+        {
+          "name": "Caeriban optional top2 to public extra cancels only same-cost attacking creature 0,true",
+          "passed": true
+        },
+        {
+          "name": "Caeriban decline leaves original top cards in place and grants no attack cancellation 0",
+          "passed": true
+        },
+        {
+          "name": "Caeriban compares either cost of a twinpact moved to extra and still moves two under QQ 0",
+          "passed": true
+        },
+        {
+          "name": "48904 Caeriban pending attack watch resolves after original attacked creature is sealed and attack has ended 0",
+          "passed": true
+        },
+        {
+          "name": "Caeriban D switch executes an original extra creature spell or Psychic for free, excludes >7 0,dm01-108",
+          "passed": true
+        },
+        {
+          "name": "Caeriban D switch executes an original extra creature spell or Psychic for free, excludes >7 0,dm17-047",
+          "passed": true
+        },
+        {
+          "name": "Caeriban D switch executes an original extra creature spell or Psychic for free, excludes >7 0,dm25ex4-S06",
+          "passed": true
+        },
+        {
+          "name": "encrypted account optional Caeriban top2 placement and cancellation retain physical cards 0",
+          "passed": true
+        },
+        {
+          "name": "Caeriban optional top2 to public extra cancels only same-cost attacking creature 1,false",
+          "passed": true
+        },
+        {
+          "name": "Caeriban optional top2 to public extra cancels only same-cost attacking creature 1,true",
+          "passed": true
+        },
+        {
+          "name": "Caeriban decline leaves original top cards in place and grants no attack cancellation 1",
+          "passed": true
+        },
+        {
+          "name": "Caeriban compares either cost of a twinpact moved to extra and still moves two under QQ 1",
+          "passed": true
+        },
+        {
+          "name": "48904 Caeriban pending attack watch resolves after original attacked creature is sealed and attack has ended 1",
+          "passed": true
+        },
+        {
+          "name": "Caeriban D switch executes an original extra creature spell or Psychic for free, excludes >7 1,dm01-108",
+          "passed": true
+        },
+        {
+          "name": "Caeriban D switch executes an original extra creature spell or Psychic for free, excludes >7 1,dm17-047",
+          "passed": true
+        },
+        {
+          "name": "Caeriban D switch executes an original extra creature spell or Psychic for free, excludes >7 1,dm25ex4-S06",
+          "passed": true
+        },
+        {
+          "name": "encrypted account optional Caeriban top2 placement and cancellation retain physical cards 1",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 0,false,dmex08-085",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 0,false,dmex08-087",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 0,false,dmex08-133",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 0,true,dmex08-085",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 0,true,dmex08-087",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 0,true,dmex08-133",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 1,false,dmex08-085",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 1,false,dmex08-087",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 1,false,dmex08-133",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 1,true,dmex08-085",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 1,true,dmex08-087",
+          "passed": true
+        },
+        {
+          "name": "two accounts report then independently confirm; disagreement never applies a branch 1,true,dmex08-133",
+          "passed": true
+        },
+        {
+          "name": "local human owns physical input for either CPU; AI never guesses and spectator UI offers both choices 0,dmex08-085",
+          "passed": true
+        },
+        {
+          "name": "local human owns physical input for either CPU; AI never guesses and spectator UI offers both choices 0,dmex08-087",
+          "passed": true
+        },
+        {
+          "name": "local human owns physical input for either CPU; AI never guesses and spectator UI offers both choices 0,dmex08-133",
+          "passed": true
+        },
+        {
+          "name": "local human owns physical input for either CPU; AI never guesses and spectator UI offers both choices 1,dmex08-085",
+          "passed": true
+        },
+        {
+          "name": "local human owns physical input for either CPU; AI never guesses and spectator UI offers both choices 1,dmex08-087",
+          "passed": true
+        },
+        {
+          "name": "local human owns physical input for either CPU; AI never guesses and spectator UI offers both choices 1,dmex08-133",
+          "passed": true
+        },
+        {
+          "name": "server rejects another account reporting or confirming and replaying confirmation cannot draw twice 0",
+          "passed": true
+        },
+        {
+          "name": "server rejects another account reporting or confirming and replaying confirmation cannot draw twice 1",
+          "passed": true
+        },
+        {
+          "name": "Literal36972 simultaneous UK grave pool uses newly selected Outrage as native evolution base 0",
+          "passed": true
+        },
+        {
+          "name": "Literal36972 simultaneous UK grave pool uses newly selected Outrage as native evolution base 1",
+          "passed": true
+        }
+      ],
+      "totalTestsPassed": 97,
+      "coverage": {
+        "bothSeats": true,
+        "actualOptionalGiftAndMotion": true,
+        "opponentConfirmation": true,
+        "mandatoryNonevolutionBirds": true,
+        "optionalEvolutionBirdsAndBases": true,
+        "realDuelRoadNotAppTournament": true,
+        "nativeAttackCancellationAndDirectAttackPrevention": true,
+        "creatureShieldBreakAndNativeTrigger": true,
+        "sourceSelfDestructionOrPriorBounce": true,
+        "encryptedStateAndPhysicalUidConservation": true,
+        "genmuCostBoundary": true,
+        "fullNpmTestRepeated": false
+      },
+      "compatibility": {
+        "phase": 2743,
+        "baseline": "9ddb2a0a9b445233769b4aba27cba26ff6e88e58",
+        "before": 11847,
+        "after": 11850,
+        "added": 3,
+        "oldDefinitionsUnchanged": 11847,
+        "oldImageUrlsUnchanged": 11847,
+        "duplicateNames": 0,
+        "duplicateIds": 0,
+        "detailsCatalogueAndPrintingIdsUnchanged": true,
+        "deckHistoryAndDeckDefinitionsUnchanged": true,
+        "serverAndSaveFormatUnchanged": true,
+        "optionalTaskDataRoundTrip": "standard2743 physical input and both-seat authoritative encryption cases"
+      },
+      "failuresResolved": [
+        {
+          "run": "focused-2743",
+          "reason": "Test setup skipped the native evolution-base decision and incorrectly expected Genmu to ignore a cost8 creature. Corrected tests to select actual legal bases and retain the printed cost boundary; no printed behavior was weakened.",
+          "verification": "focused-2743-fixed"
+        }
+      ],
+      "unverified": [
+        "New physical prompts have no real authenticated browser acceptance run; locally tested encrypted two-account authority and persistence.",
+        "Unchanged full npm test remains interrupted / pass-fail unknown, and passed long phase2742 group was not rerun."
+      ],
+      "nextCandidates": [
+        "dmex08-138",
+        "dmx26-001"
+      ],
+      "resume": "Continue actual-result support, starting with Nerf hit reporting and happiness field after full official ruling/reprint/image review. Do not invent game victory for life winners, hit targets or opened packs. Preserve all remaining source/metadata blockers; no push/publication/Netlify."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2742,
-    "nextPhase": 2743,
+    "lastVerifiedPhase": 2743,
+    "nextPhase": 2744,
     "workInProgress": false,
     "nextCandidates": [
-      "promoy12-1225",
-      "dmx12b-013",
-      "promoy15-049"
+      "dmex08-138",
+      "dmx26-001"
     ],
     "steps": [
-      "Continue phase2743 from verified local phase2742. Research already fetched; inspect complete original art, implement all clauses, focused/regression/check/audit/local commit. No push, publication, Netlify or automation."
+      "Continue actual-result support, starting with Nerf hit reporting and happiness field after full official ruling/reprint/image review. Do not invent game victory for life winners, hit targets or opened packs. Preserve all remaining source/metadata blockers; no push/publication/Netlify."
     ],
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
@@ -930929,10 +931512,10 @@
     "registrationTarget": {
       "target": 11887,
       "startCount": 11844,
-      "currentCount": 11847,
-      "remaining": 40,
+      "currentCount": 11850,
+      "remaining": 37,
       "status": "active-manual-user-request",
-      "phase": 2742
+      "phase": 2743
     },
     "deferredRegistrationCandidates": [
       {
@@ -931558,11 +932141,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2742,
-      "baseline": "f8d5d7dcbe0b7193b6db3e1fe09628b9800cb146",
-      "supportedNames": 11847,
-      "artifact": "tools/target10000-registration-checkpoint-2742.json",
-      "checkedAt": "2026-12-10T22:54:12.996Z"
+      "phase": 2743,
+      "baseline": "9ddb2a0a9b445233769b4aba27cba26ff6e88e58",
+      "supportedNames": 11850,
+      "artifact": "tools/target10000-registration-checkpoint-2743.json",
+      "checkedAt": "2026-12-10T23:02:42.715Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -934628,8 +935211,8 @@
       "baseline": "f8d5d7dcbe0b7193b6db3e1fe09628b9800cb146",
       "startNames": 11844,
       "target": 11887,
-      "currentNames": 11847,
-      "remaining": 40,
+      "currentNames": 11850,
+      "remaining": 37,
       "targetCards": [
         {
           "id": "dmex08-305",
@@ -934669,7 +935252,9 @@
         {
           "id": "promoy12-1225",
           "name": "Katta's Crew is Coming to Town",
-          "category": "external-condition-actual-input-approved"
+          "category": "external-condition-actual-input-approved",
+          "status": "verified-local",
+          "phase": 2743
         },
         {
           "id": "promoy13-20141225",
@@ -934830,7 +935415,9 @@
         {
           "id": "dmx12b-013",
           "name": "超竜ファイバード",
-          "category": "external-condition-actual-input-approved"
+          "category": "external-condition-actual-input-approved",
+          "status": "verified-local",
+          "phase": 2743
         },
         {
           "id": "dmex08-039",
@@ -934850,7 +935437,9 @@
         {
           "id": "promoy15-049",
           "name": "勇者(仮)じーさん",
-          "category": "external-condition-actual-input-approved"
+          "category": "external-condition-actual-input-approved",
+          "status": "verified-local",
+          "phase": 2743
         }
       ],
       "alternateTitlePrints": [
@@ -934909,7 +935498,7 @@
       "pages": false,
       "netlify": false,
       "automaticRegistrationPaused": true,
-      "lastVerifiedPhase": 2742
+      "lastVerifiedPhase": 2743
     },
     "resolvedRegistrationValidations": [
       {
@@ -974107,8 +974696,8 @@
       "baseline": "f8d5d7dcbe0b7193b6db3e1fe09628b9800cb146",
       "startNames": 11844,
       "target": 11887,
-      "currentNames": 11847,
-      "remaining": 40,
+      "currentNames": 11850,
+      "remaining": 37,
       "targetCards": [
         {
           "id": "dmex08-305",
@@ -974148,7 +974737,9 @@
         {
           "id": "promoy12-1225",
           "name": "Katta's Crew is Coming to Town",
-          "category": "external-condition-actual-input-approved"
+          "category": "external-condition-actual-input-approved",
+          "status": "verified-local",
+          "phase": 2743
         },
         {
           "id": "promoy13-20141225",
@@ -974309,7 +974900,9 @@
         {
           "id": "dmx12b-013",
           "name": "超竜ファイバード",
-          "category": "external-condition-actual-input-approved"
+          "category": "external-condition-actual-input-approved",
+          "status": "verified-local",
+          "phase": 2743
         },
         {
           "id": "dmex08-039",
@@ -974329,7 +974922,9 @@
         {
           "id": "promoy15-049",
           "name": "勇者(仮)じーさん",
-          "category": "external-condition-actual-input-approved"
+          "category": "external-condition-actual-input-approved",
+          "status": "verified-local",
+          "phase": 2743
         }
       ],
       "alternateTitlePrints": [
@@ -974388,7 +974983,7 @@
       "pages": false,
       "netlify": false,
       "automaticRegistrationPaused": true,
-      "lastVerifiedPhase": 2742
+      "lastVerifiedPhase": 2743
     }
   },
   "registeredCardVerification": {
@@ -974399,8 +974994,8 @@
       "status": "PAUSED",
       "verifiedAt": "2026-11-15"
     },
-    "supportedNames": 11847,
-    "pendingNames": 51,
+    "supportedNames": 11850,
+    "pendingNames": 48,
     "fullSuiteStatus": "中断・合否未確認",
     "scope": "進捗の全387バッチ、バッチ履歴導入前のGit版、ローカルの既存ログを照合。ログの合格はテスト名とファイルを一意に結び付けられる場合に採用し、過去ログの合格と今回の合格は別の状態にした。名前が保存されていない回や曖昧なログは該当テストの合否を確定していない。カードIDはテストの定義、登録manifestまたは使用フィクスチャから解決できたもの。",
     "inventory": {
@@ -1026253,11 +1026848,11 @@
       }
     },
     "latestRegistrationBatch": {
-      "phase": 2742,
-      "artifact": "tools/target10000-registration-checkpoint-2742.json",
+      "phase": 2743,
+      "artifact": "tools/target10000-registration-checkpoint-2743.json",
       "unverified": [
-        "Real authenticated browser acceptance of new physical prompts remains unperformed; encrypted authoritative two-seat service integration is tested locally.",
-        "Unchanged full npm test remains interrupted / pass-fail unknown; it was not repeated."
+        "New physical prompts have no real authenticated browser acceptance run; locally tested encrypted two-account authority and persistence.",
+        "Unchanged full npm test remains interrupted / pass-fail unknown, and passed long phase2742 group was not rerun."
       ]
     },
     "latestArtistMetadataCorrection": {

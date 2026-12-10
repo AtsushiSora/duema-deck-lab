@@ -403280,18 +403280,125 @@
       ],
       "supportBatch": "phase-2742",
       "supportKind": "effect"
+    },
+    {
+      "id": "promoy12-1225",
+      "name": "Katta's Crew is Coming to Town",
+      "civ": "",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "「メリー・クリスマス！」と叫んで、デュエル・マスターズの未開封ブースターパックを2つ、相手プレイヤーにプレゼントしてもよい。そうした場合、カードを2枚引く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy12-1225",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ExternalFact2742",
+          "fact": "gift",
+          "yes": [
+            {
+              "op": "Draw",
+              "n": 2
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2743",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmx12b-013",
+      "name": "超竜ファイバード",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 8,
+      "power": 13000,
+      "race": "アーマード・ドラゴン",
+      "text": "進化?自分のアーマード・ドラゴン１体の上に置く。\nこのクリーチャーをバトルゾーンに出した時、進化ではないファイアー・バードをすべて、自分のマナゾーンからバトルゾーンに出す。デュエルロードでプレイしている場合は、さらに進化ファイアー・バードを好きな数、自分のマナゾーンからバトルゾーンに出してもよい。\nT・ブレイカー（このクリーチャーはシールドを３枚ブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx12b-013",
+      "limit": 4,
+      "evolution": {
+        "race": "アーマード・ドラゴン"
+      },
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "mana",
+          "n": "all",
+          "allMatches": true,
+          "deploy": true,
+          "filter": {
+            "creature": true,
+            "nonEvolution": true,
+            "race": "ファイアー・バード"
+          },
+          "title": "進化でないファイアー・バードをすべて出す（順序を選ぶ）"
+        },
+        {
+          "op": "ExternalFact2742",
+          "fact": "duelroad",
+          "yes": [
+            {
+              "op": "Select",
+              "origin": "mana",
+              "n": "all",
+              "optional": true,
+              "deploy": true,
+              "g1991FutureEvolution": true,
+              "filter": {
+                "creature": true,
+                "evolution": true,
+                "race": "ファイアー・バード"
+              },
+              "title": "進化ファイアー・バードを出す順に好きな数選ぶ"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2743",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy15-049",
+      "name": "勇者(仮)じーさん",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 4000,
+      "race": "ヒューマノイド邪",
+      "text": "でんぢゃらスイッチ ：クリーチャーが自分を攻撃する時、立ち上がって「でんぢゃらスイッチ、オン！ 」と言い、自分のおヘソを押さえながら、このカードを頭の上に乗せてその場でくるっと一回転してもよい。そうしたら、攻撃を中止させ、このクリーチャーは相手のシールドを１つブレイクし、その後このクリーチャーを破壊する。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy15-049",
+      "limit": 4,
+      "g2743DangerSwitch": true,
+      "supportBatch": "phase-2743",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2742,
-    "checkedAt": "2026-12-10T22:37:19.056Z",
-    "baseCount": 11844,
+    "phase": 2743,
+    "checkedAt": "2026-12-10T22:54:52.563Z",
+    "baseCount": 11847,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11847,
+    "totalCount": 11850,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/40844/"
+      "https://dm.takaratomy.co.jp/event/dtl_202512/",
+      "https://dm.takaratomy.co.jp/rule/qa_old/36972/"
     ],
     "next": [
       "手動で11,887種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
@@ -447532,6 +447639,21 @@
         ],
         "next": [
           "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2742,
+        "checkedAt": "2026-12-10T22:37:19.056Z",
+        "baseCount": 11844,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11847,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/40844/"
+        ],
+        "next": [
+          "手動で11,887種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
         ]
       }
     ]

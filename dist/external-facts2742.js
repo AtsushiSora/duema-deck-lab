@@ -2,7 +2,10 @@
 export const EXTERNAL_FACTS2742={
  god:{question:'この会場にデュエ神さまはいますか？',yes:'いる',no:'いない'},
  karaoke:{question:'採点機能付きカラオケで実際に1曲歌った結果は80点以上ですか？',yes:'実際に歌い、80点以上だった',no:'80点未満・採点できなかった'},
- cat:{question:'このクリーチャーの攻撃の終わりに、この会場に猫はいますか？',yes:'いる',no:'いない'}
+ cat:{question:'このクリーチャーの攻撃の終わりに、この会場に猫はいますか？',yes:'いる',no:'いない'},
+ gift:{question:'「メリー・クリスマス！」と叫び、実物の未開封デュエマ・ブースターパック2つを相手にプレゼントしましたか？',yes:'実際に行った',no:'行わない'},
+ duelroad:{question:'いまデュエルロードでプレイしていますか？（アプリの大会モードという意味ではありません）',yes:'デュエルロードでプレイ中',no:'それ以外'},
+ danger:{question:'カードの「でんぢゃらスイッチ」に書かれた、立ち上がる・掛け声・おヘソを押さえる・カードを乗せて一回転する一連の動作を実際に行いましたか？',yes:'一連の動作を実際に行った',no:'行わない'}
 };
 export const externalFactInput2742=s=>s.decision?.externalFact2742===true;
 export function createExternalFacts2742(api){
