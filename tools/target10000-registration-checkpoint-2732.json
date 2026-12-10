@@ -1,0 +1,472 @@
+{
+  "phase": 2732,
+  "checkedAt": "2026-12-10T14:39:51.949Z",
+  "baseline": "03e66a74e72c94ad33500d6ba36be5d795ee973c",
+  "status": "verified-local",
+  "target": 11849,
+  "before": 11828,
+  "currentNames": 11829,
+  "supported": 11829,
+  "pending": 62,
+  "remainingNames": 20,
+  "added": [
+    {
+      "id": "dm26rp4-S010",
+      "name": "深淵番龍 ダイダラ=メイカー"
+    }
+  ],
+  "reprints": [],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2732,
+    "baseline": "03e66a74e72c94ad33500d6ba36be5d795ee973c",
+    "originalDefinitionsUnchanged": 11828,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11829,
+    "uniqueIds": 11829,
+    "added": 1,
+    "duplicateNames": 0,
+    "detailsUnchanged": false,
+    "oldDetailsRowsUnchanged": 11901,
+    "newCatalogueNames": 1,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 11828,
+    "existingImageReferenceRowsUnchanged": 16071,
+    "officialPrintsReviewed": 1,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "research-2732": {
+      "name": "research-2732",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/phase2732/prepare.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.783,
+      "log": "tmp/duema-target-10000/research-2732.log",
+      "passed": 0,
+      "logSha256": "1fcd57779e378e19dfad69dcb4b782e6b178851819a7d2e16fdfd815d15ad123"
+    },
+    "official-2732": {
+      "name": "official-2732",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2732.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.377,
+      "log": "tmp/duema-target-10000/official-2732.log",
+      "passed": 0,
+      "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+    },
+    "rulings-2732": {
+      "name": "rulings-2732",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/phase2732/evidence.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.962,
+      "log": "tmp/duema-target-10000/rulings-2732.log",
+      "passed": 0,
+      "logSha256": "d24fabc047fe6add2aab8b1768b3431f2532b4887af34616a183eecfcd192fcc"
+    },
+    "focused-2732-expiry": {
+      "name": "focused-2732-expiry",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=entry reduces",
+        "tests/standard2732-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.399,
+      "log": "tmp/duema-target-10000/focused-2732-expiry.log",
+      "passed": 2,
+      "logSha256": "77937735cfb03d26022da85227b5173ae6cfa536ffeb4779d3e2d9d3c9e6500d"
+    },
+    "focused-2732-common-rulings": {
+      "name": "focused-2732-common-rulings",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=QA43867|common declaration|common paid grave",
+        "tests/standard2732-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.348,
+      "log": "tmp/duema-target-10000/focused-2732-common-rulings.log",
+      "passed": 12,
+      "logSha256": "b25f21b6f62bee1a27c1a9e12f801e35ce6240c0f9ea3d355244594820ae06ed"
+    },
+    "related-2732-movement": {
+      "name": "related-2732-movement",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=grave movement lock|locked-zone|non-hand entry restriction|Apul|Genka|Pumpkin|native Execute",
+        "tests/standard402-effects.test.mjs",
+        "tests/standard2328-effects.test.mjs",
+        "tests/standard2479-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.972,
+      "log": "tmp/duema-target-10000/related-2732-movement.log",
+      "passed": 26,
+      "logSha256": "1bd2693799f9392abb32c4c9526a5d3818e324057ffa4f5f39da277602c86121"
+    },
+    "related-2732-deploy": {
+      "name": "related-2732-deploy",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=budget|Budget|evolution|Evolution|printed21|Night Rush discount|Inro combines with",
+        "tests/standard550-effects.test.mjs",
+        "tests/standard2731-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.838,
+      "log": "tmp/duema-target-10000/related-2732-deploy.log",
+      "passed": 19,
+      "logSha256": "92f681fa15c5c6b4c99d560f891df860392c952ead5bf76300d6010cd927cc71"
+    },
+    "check-2732": {
+      "name": "check-2732",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.343,
+      "log": "tmp/duema-target-10000/check-2732.log",
+      "passed": 0,
+      "logSha256": "9170f43754cab4b0a118cddf420c50c54999a0d2de77318d2dfb850329b96a20"
+    },
+    "audit-2732": {
+      "name": "audit-2732",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.048,
+      "log": "tmp/duema-target-10000/audit-2732.log",
+      "passed": 0,
+      "logSha256": "40cd479c2b83a53eccc9c8daa64fe7e6960d0fd130a41353097da47bfb1a8b62"
+    },
+    "invariants-2732": {
+      "name": "invariants-2732",
+      "command": [
+        "node",
+        "tools/verify-target10000-invariants.mjs",
+        "2732"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.607,
+      "log": "tmp/duema-target-10000/invariants-2732.log",
+      "passed": 0,
+      "logSha256": "ac7f57a406ef4dd51f572b269d817c7d2ac612e5afb00f31bbaa41348aa4b077"
+    }
+  },
+  "coverage": {
+    "focusedCases": 43,
+    "relatedCases": 45,
+    "totalDistinctCases": 88,
+    "bothSeats": true,
+    "nativeSympathyAndNaturePayment": true,
+    "mandatory25000PowerReductionAndExpiry": true,
+    "worldBreaker": true,
+    "threeCreatureMixedOriginBudget20": true,
+    "prospectiveEvolutionAndGrantedBlocker": true,
+    "opponentZoneLockAndSpellBan": true,
+    "actualGenmuAndExplicitSuppression": true,
+    "QA43072AkaneSummonAndRamp": true,
+    "QA42944NoManaDepartureEvent": true,
+    "QA43867MegaLastBurst": true,
+    "ordinaryPaidGraveSummonUnderStay": true,
+    "encryptedRestoreAndTwoAccountAuthority": true,
+    "physicalConservation": true,
+    "fullGamesRepeated": false
+  },
+  "focusedCaseAggregation": {
+    "total": 43,
+    "allLatestPass": true,
+    "cases": [
+      {
+        "name": "phase2732 full official faces, stats, images, restrictions and original/reprint IDs",
+        "passed": true
+      },
+      {
+        "name": "2732 native sympathy counts all own grave and mana cards with one mana floor 0",
+        "passed": true
+      },
+      {
+        "name": "2732 sympathy excludes hidden mana, preserves Nature color and ignores opponent cards 0",
+        "passed": true
+      },
+      {
+        "name": "2732 entry reduces current power by25000 then expires; power zero destroys 0",
+        "passed": true
+      },
+      {
+        "name": "2732 world breaker breaks every shield after native attack, declining deployment 0",
+        "passed": true
+      },
+      {
+        "name": "2732 attack chooses up to three creatures across grave and mana within20 total cost 0",
+        "passed": true
+      },
+      {
+        "name": "2732 exact cost budget20 allowed,21 blocked and cannot select a fourth creature 0",
+        "passed": true
+      },
+      {
+        "name": "2732 future evolution permits a chosen mana base and grave evolution together 0",
+        "passed": true
+      },
+      {
+        "name": "2732 granted blocker uses its printed block deployment before battle 0",
+        "passed": true
+      },
+      {
+        "name": "2732 opponent grave and mana cannot move, own zones and opponent hand still can 0",
+        "passed": true
+      },
+      {
+        "name": "2732 printed21 cost is not muted by Genmu, but explicit suppression releases both zones 0",
+        "passed": true
+      },
+      {
+        "name": "2732 locked spells cannot be cast from grave or mana while hand remains allowed 0",
+        "passed": true
+      },
+      {
+        "name": "2732 QA43072 Akane summon pays, stays in mana, triggers own ramp and consumes permission 0",
+        "passed": true
+      },
+      {
+        "name": "2732 QA42944 attempted mana summon never emits mana-leave or mana-entry trigger 0",
+        "passed": true
+      },
+      {
+        "name": "2732 paid grave summon stays in original visit without entry trigger or disappearance 0",
+        "passed": true
+      },
+      {
+        "name": "2732 authoritative native attack and budget choices survive encrypted save 0",
+        "passed": true
+      },
+      {
+        "name": "2732 native sympathy counts all own grave and mana cards with one mana floor 1",
+        "passed": true
+      },
+      {
+        "name": "2732 sympathy excludes hidden mana, preserves Nature color and ignores opponent cards 1",
+        "passed": true
+      },
+      {
+        "name": "2732 entry reduces current power by25000 then expires; power zero destroys 1",
+        "passed": true
+      },
+      {
+        "name": "2732 world breaker breaks every shield after native attack, declining deployment 1",
+        "passed": true
+      },
+      {
+        "name": "2732 attack chooses up to three creatures across grave and mana within20 total cost 1",
+        "passed": true
+      },
+      {
+        "name": "2732 exact cost budget20 allowed,21 blocked and cannot select a fourth creature 1",
+        "passed": true
+      },
+      {
+        "name": "2732 future evolution permits a chosen mana base and grave evolution together 1",
+        "passed": true
+      },
+      {
+        "name": "2732 granted blocker uses its printed block deployment before battle 1",
+        "passed": true
+      },
+      {
+        "name": "2732 opponent grave and mana cannot move, own zones and opponent hand still can 1",
+        "passed": true
+      },
+      {
+        "name": "2732 printed21 cost is not muted by Genmu, but explicit suppression releases both zones 1",
+        "passed": true
+      },
+      {
+        "name": "2732 locked spells cannot be cast from grave or mana while hand remains allowed 1",
+        "passed": true
+      },
+      {
+        "name": "2732 QA43072 Akane summon pays, stays in mana, triggers own ramp and consumes permission 1",
+        "passed": true
+      },
+      {
+        "name": "2732 QA42944 attempted mana summon never emits mana-leave or mana-entry trigger 1",
+        "passed": true
+      },
+      {
+        "name": "2732 paid grave summon stays in original visit without entry trigger or disappearance 1",
+        "passed": true
+      },
+      {
+        "name": "2732 authoritative native attack and budget choices survive encrypted save 1",
+        "passed": true
+      },
+      {
+        "name": "2732 QA43867 native MegaLastBurst only casts after bounce to hand 0,hand",
+        "passed": true
+      },
+      {
+        "name": "2732 QA43867 native MegaLastBurst only casts after bounce to hand 0,mana",
+        "passed": true
+      },
+      {
+        "name": "2732 QA43867 native MegaLastBurst only casts after bounce to hand 0,grave",
+        "passed": true
+      },
+      {
+        "name": "2732 common declaration repair preserves original Apul Akane and exact physical visit 0",
+        "passed": true
+      },
+      {
+        "name": "2732 common declaration repair never bypasses genuine non-hand entry prohibition 0",
+        "passed": true
+      },
+      {
+        "name": "2732 common paid grave summon under stay works through actual two-account payment 0",
+        "passed": true
+      },
+      {
+        "name": "2732 QA43867 native MegaLastBurst only casts after bounce to hand 1,hand",
+        "passed": true
+      },
+      {
+        "name": "2732 QA43867 native MegaLastBurst only casts after bounce to hand 1,mana",
+        "passed": true
+      },
+      {
+        "name": "2732 QA43867 native MegaLastBurst only casts after bounce to hand 1,grave",
+        "passed": true
+      },
+      {
+        "name": "2732 common declaration repair preserves original Apul Akane and exact physical visit 1",
+        "passed": true
+      },
+      {
+        "name": "2732 common declaration repair never bypasses genuine non-hand entry prohibition 1",
+        "passed": true
+      },
+      {
+        "name": "2732 common paid grave summon under stay works through actual two-account payment 1",
+        "passed": true
+      }
+    ]
+  },
+  "totalTestsPassed": 88,
+  "manifest": "tools/support-phase-2732.json",
+  "priorityEvidence": {
+    "basis": "Giant/Abyss finisher converts grave and mana into21-cost discount,25000 removal and repeated three-body pressure while blocking opposing grave/mana movement. Forecast from full printed rules; no tournament adoption claimed.",
+    "sources": [
+      "https://dm.takaratomy.co.jp/product/dm26rp4/"
+    ],
+    "forecast": true,
+    "tournamentAdoptionClaimed": false
+  },
+  "repairs": [
+    {
+      "kind": "shared-ruling-repair",
+      "detail": "Before repair, normal Akane mana summon had zero legal actions under an opposing stay-in-mana effect. General creature declaration and existing retained-origin completion now apply to all ordinary mana/grave summons. Costs and summon triggers occur; physical card/zone serial remains unchanged, without battlefield entry or mana-leave triggers. Official QA43072/42944, native MegaLastBurst QA43867 and both-seat encrypted authority verified."
+    },
+    {
+      "kind": "test-fixture-corrections",
+      "detail": "Replaced infinity-power Genmu with actual30000-power creature; asserted20 from actual7+7+6 costs; selected legal prospective evolution base before evolution; allowed auto-finish when only one deployment candidate remains; used native end turn to expire power rather than manual turn-number mutation."
+    }
+  ],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2732",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2732-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 4.636,
+      "log": "tmp/duema-target-10000/focused-2732.log",
+      "status": "resolved-before-commit",
+      "reason": [
+        {
+          "kind": "shared-ruling-repair",
+          "detail": "Before repair, normal Akane mana summon had zero legal actions under an opposing stay-in-mana effect. General creature declaration and existing retained-origin completion now apply to all ordinary mana/grave summons. Costs and summon triggers occur; physical card/zone serial remains unchanged, without battlefield entry or mana-leave triggers. Official QA43072/42944, native MegaLastBurst QA43867 and both-seat encrypted authority verified."
+        },
+        {
+          "kind": "test-fixture-corrections",
+          "detail": "Replaced infinity-power Genmu with actual30000-power creature; asserted20 from actual7+7+6 costs; selected legal prospective evolution base before evolution; allowed auto-finish when only one deployment candidate remains; used native end turn to expire power rather than manual turn-number mutation."
+        }
+      ],
+      "logSha256": "253c957696d5c27e6531f07321444a3e3377424b68d5a3b90d471218e8b0c8cc"
+    },
+    {
+      "name": "focused-2732-corrected",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=entry reduces|exact cost budget|future evolution|authoritative native|paid grave summon",
+        "tests/standard2732-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.297,
+      "log": "tmp/duema-target-10000/focused-2732-corrected.log",
+      "status": "resolved-before-commit",
+      "reason": [
+        {
+          "kind": "shared-ruling-repair",
+          "detail": "Before repair, normal Akane mana summon had zero legal actions under an opposing stay-in-mana effect. General creature declaration and existing retained-origin completion now apply to all ordinary mana/grave summons. Costs and summon triggers occur; physical card/zone serial remains unchanged, without battlefield entry or mana-leave triggers. Official QA43072/42944, native MegaLastBurst QA43867 and both-seat encrypted authority verified."
+        },
+        {
+          "kind": "test-fixture-corrections",
+          "detail": "Replaced infinity-power Genmu with actual30000-power creature; asserted20 from actual7+7+6 costs; selected legal prospective evolution base before evolution; allowed auto-finish when only one deployment candidate remains; used native end turn to expire power rather than manual turn-number mutation."
+        }
+      ],
+      "logSha256": "83034ce438366d6add4fffa9c991fba11ce86fba721a5bd8835fee536d3180a1"
+    }
+  ],
+  "held": [],
+  "nextCandidates": [
+    "dm26rp4-DM1:アビスガルド=ジャシン帝",
+    "dm26rp4-005:邪炎 バーン=レスク",
+    "dm26rp4-S006:深淵首領 ゴルフ=ゴルファンタジスタ",
+    "dm26rp4-S003:深淵俳聖 コトダマ=ダーゼン",
+    "dm26rp4-046:邪具 ガンマ=ガンマ",
+    "支配の逆転撃",
+    "「水晶」の頂天 スタルフェシー"
+  ],
+  "incompleteVerification": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "engineVersion": "0.605.50",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  }
+}

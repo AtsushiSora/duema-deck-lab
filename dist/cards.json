@@ -402572,19 +402572,95 @@
           "op": "JadencaDiscards2731"
         }
       ]
+    },
+    {
+      "id": "dm26rp4-S010",
+      "name": "深淵番龍 ダイダラ=メイカー",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 21,
+      "power": 25000,
+      "race": "ジャイアント・ドラゴン/ヴェールアビス",
+      "text": "シンパシー：自分の、墓地またはマナゾーンにあるカード\nワールド・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを１体選ぶ。そのターン、そのクリーチャーのパワーを－25000する。\nカードは相手の墓地またはマナゾーンを離れず、呪文は相手の墓地またはマナゾーンから唱えられない。\nこのクリーチャーが攻撃する時またはブロックした時、コストの合計が20以下になるように、クリーチャーを３体まで、自分の墓地またはマナゾーンから出す。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "g212CountDiscount": {
+        "zones": [
+          "grave",
+          "mana"
+        ],
+        "amount": 1,
+        "filter": {}
+      },
+      "worldBreaker": true,
+      "breaker": "∞",
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "filter": {
+            "creature": true
+          },
+          "power": -25000
+        }
+      ],
+      "g44Apul": true,
+      "g34Attack": [
+        {
+          "op": "Select",
+          "zones": [
+            "grave",
+            "mana"
+          ],
+          "n": 3,
+          "optional": true,
+          "deploy": true,
+          "g1991FutureEvolution": true,
+          "g550CostBudget": 20,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g178Block": [
+        {
+          "op": "Select",
+          "zones": [
+            "grave",
+            "mana"
+          ],
+          "n": 3,
+          "optional": true,
+          "deploy": true,
+          "g1991FutureEvolution": true,
+          "g550CostBudget": 20,
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2732",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2731,
-    "checkedAt": "2026-12-10T14:20:45.725Z",
-    "baseCount": 11825,
-    "newEffectCards": 3,
+    "phase": 2732,
+    "checkedAt": "2026-12-10T14:31:58.253Z",
+    "baseCount": 11828,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11828,
+    "totalCount": 11829,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
       "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
-      "https://dm.takaratomy.co.jp/rule/qa/49417/"
+      "https://dm.takaratomy.co.jp/rule/qa/49417/",
+      "https://dm.takaratomy.co.jp/rule/qa/43072/",
+      "https://dm.takaratomy.co.jp/rule/qa/43867/",
+      "https://dm.takaratomy.co.jp/rule/qa/42944/"
     ],
     "next": [
       "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
@@ -446629,6 +446705,22 @@
         "newEffectCards": 3,
         "newVanillaCards": 0,
         "totalCount": 11825,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+          "https://dm.takaratomy.co.jp/rule/qa/49417/"
+        ],
+        "next": [
+          "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
+        ]
+      },
+      {
+        "phase": 2731,
+        "checkedAt": "2026-12-10T14:20:45.725Z",
+        "baseCount": 11825,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11828,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
