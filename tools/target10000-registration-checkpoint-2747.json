@@ -1,0 +1,164 @@
+{
+  "phase": 2747,
+  "status": "verified-local",
+  "kind": "printing-identity-only",
+  "checkedAt": "2026-12-10T23:49:10.599Z",
+  "baseline": "f2551abe2efb24e4c33d08fc35e956da16958438",
+  "target": 11887,
+  "currentNames": 11852,
+  "remainingNames": 35,
+  "pending": 35,
+  "added": [],
+  "reprints": [
+    {
+      "id": "dmart26-001",
+      "canonicalId": "dmbd15-be1",
+      "name": "ドギラN装備【ガンランス】vs.煌雷竜 蒼き守護神 ドギラゴン閃"
+    },
+    {
+      "id": "dmart10-003",
+      "canonicalId": "dmex15-b002",
+      "name": "バンブルビー [切札勝太&カツキング ー熱血の物語ー]"
+    },
+    {
+      "id": "dmart26-003",
+      "canonicalId": "dm23ex3-S07",
+      "name": "鬼丸装備【双剣】vs.鎖刃竜 偽りの希望 鬼丸「終斗」"
+    }
+  ],
+  "results": {
+    "official-2747": {
+      "name": "official-2747",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2747.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.405,
+      "log": "tmp/duema-target-10000/official-2747.log",
+      "logSha256": "afdf4fbbaf257ed7e774102825f34bdc579af0f375d2da775328ac7bfe32f132"
+    },
+    "focused-2747": {
+      "name": "focused-2747",
+      "command": [
+        "node",
+        "--test",
+        "tests/collaboration2747-printings.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.194,
+      "log": "tmp/duema-target-10000/focused-2747.log",
+      "logSha256": "049eb64a5db9dc27bb3d70aede7666c099ba9ef3f1e067592204340bf5f24de8"
+    },
+    "related-2747": {
+      "name": "related-2747",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=^cost reduction|^actual summoning|^own-turn power|^entry battle|^losing and tied|^victory by|^defensive victory|^multiple Onimaru|^victory draw|^Bloody Squito|^drawing the last|^base Onimaru|^Katsuking |^Flash ",
+        "tests/onimaru.test.mjs",
+        "tests/jaou-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.873,
+      "log": "tmp/duema-target-10000/related-2747.log",
+      "logSha256": "06e4dbf5b1e202973434a2a4405b46bb1a817256a5869de9e9645ec0f04bf261"
+    },
+    "check-2747": {
+      "name": "check-2747",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.695,
+      "log": "tmp/duema-target-10000/check-2747.log",
+      "logSha256": "6301dbb129564a7d03a34d32bd145ff84880be932e084ac19d6bd7825779c41a"
+    },
+    "invariants-2747": {
+      "name": "invariants-2747",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/print-batches/invariants.mjs",
+        "2747"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.436,
+      "log": "tmp/duema-target-10000/invariants-2747.log",
+      "logSha256": "6d236c6b3c7968f46bbdfa332cfd304af76fb51b71832df865996e2d285e8e7e"
+    },
+    "audit-2747": {
+      "name": "audit-2747",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.99,
+      "log": "tmp/duema-target-10000/audit-2747.log",
+      "logSha256": "42edb7b53392aab8776d127bfdadca5f564e364a3cf111e20886d08c93095002"
+    }
+  },
+  "totalTestsPassed": 29,
+  "cases": [
+    "phase 2747 keeps every battle definition and the normalized type count",
+    "dmart26-001 exact official title and print ID resolve to the existing original",
+    "dmart26-001 uses its verified artwork and preserves canonical deck rows",
+    "dmart26-001 physical artwork survives shuffle and encrypted save without changing actions or RNG",
+    "dmart26-001 native costs and immediate choices are identical to the original",
+    "dmart10-003 exact official title and print ID resolve to the existing original",
+    "dmart10-003 uses its verified artwork and preserves canonical deck rows",
+    "dmart10-003 physical artwork survives shuffle and encrypted save without changing actions or RNG",
+    "dmart10-003 native costs and immediate choices are identical to the original",
+    "dmart26-003 exact official title and print ID resolve to the existing original",
+    "dmart26-003 uses its verified artwork and preserves canonical deck rows",
+    "dmart26-003 physical artwork survives shuffle and encrypted save without changing actions or RNG",
+    "dmart26-003 native costs and immediate choices are identical to the original",
+    "Katsuking selects exactly one revealed card, orders remaining four, then optionally bounces either player",
+    "Katsuking nonfire/nonnature reveal does not bounce and Revolution0 is continuous with no shields",
+    "Katsuking taking the last library card causes defeat before its optional bounce",
+    "cost reduction checks only the opponents multicolor mana, including tapped five-color mana",
+    "actual summoning pays three only when the condition holds, still needs fire, and retains printed cost",
+    "own-turn power is 10000 for attacks and effect battles, and immediately becomes 6000 on the other turn",
+    "entry battle may be declined and cannot target an owned creature or a hidden card",
+    "entry battle can select an untapped opponent, does not attack or tap, and offers a separate optional draw",
+    "losing and tied entry battles do not trigger victory draw, and the losing creature actually leaves",
+    "victory by any other owned creature offers draw; defeat and ties do not",
+    "defensive victory triggers for the non-active player with 6000 power",
+    "multiple Onimaru copies each trigger once, with individually chosen order and draw/decline decisions",
+    "victory draw resolves before Slayer, including when the winning Onimaru will be destroyed",
+    "Bloody Squito self-destruction also waits until victory draw has finished",
+    "drawing the last library card ends the game before Slayer or any further victory draws",
+    "base Onimaru loses its continuous power and victory ability when covered by evolution"
+  ],
+  "compatibility": {
+    "phase": 2747,
+    "baseline": "f2551abe2efb24e4c33d08fc35e956da16958438",
+    "oldDefinitionsUnchanged": 11852,
+    "oldImageUrlsUnchanged": true,
+    "oldDetailsAndDeckHistoryUnchanged": true,
+    "oldPrintingsUnchanged": 3487,
+    "newPrints": [
+      "dmart26-001",
+      "dmart10-003",
+      "dmart26-003"
+    ],
+    "newTypes": 0,
+    "normalizedNames": 11852,
+    "roomSchemaVersion": 1
+  },
+  "unverified": [
+    "No real authenticated browser acceptance of new art picker; existing renderer and encrypted roundtrip tested.",
+    "Previously recorded full npm test and30 manual UI complete-game seeds remain interrupted/unconfirmed; not rerun."
+  ],
+  "resume": "Continue remaining exact-print identity batches, then35 actual new types. Do not merge the separately recorded already-supported dmart26-005 duplicate, alter IDs/save formats, push, publish, update Netlify or restart automations."
+}
