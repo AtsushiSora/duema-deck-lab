@@ -402784,18 +402784,71 @@
       "g2735ManaLoss": true,
       "supportBatch": "phase-2735",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-008",
+      "name": "支配の逆転撃",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 5,
+      "power": 0,
+      "race": "",
+      "text": "逆転撃 [光/闇(4)]：クリーチャーが自分を攻撃する時、その攻撃中に「逆転撃」を使っていなければ、この呪文を自分の手札からコストを支払わずに唱えてもよい。そうしたら、次の自分のターンのはじめに[光/闇(4)]を支払う。支払えなければ、自分はゲームに負ける。\n自分の山札の上から４枚を墓地に置いてもよい。その後、コスト３以下のクリーチャーを２体まで、自分の墓地から出す。次の自分のターンのはじめまで、それらに「ブロッカー」を与える。",
+      "source": "https://www.youtube.com/watch?v=Qs7NWvMxnzE",
+      "limit": 4,
+      "reverseCast": {
+        "cost": 4,
+        "civilization": [
+          "光",
+          "闇"
+        ]
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Offer",
+          "defs": [
+            {
+              "op": "Mill",
+              "n": 4
+            }
+          ]
+        },
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 2,
+          "optional": true,
+          "deploy": true,
+          "filter": {
+            "creature": true,
+            "max": 3
+          },
+          "g2147GrantUntilStart": {
+            "blocker": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2736",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2735,
-    "checkedAt": "2026-12-10T15:10:15.070Z",
-    "baseCount": 11831,
+    "phase": 2736,
+    "checkedAt": "2026-12-10T15:30:53.884Z",
+    "baseCount": 11832,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11832,
+    "totalCount": 11833,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
+      "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+      "https://dm.takaratomy.co.jp/rule/qa/45458/"
     ],
     "next": [
       "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
@@ -446907,6 +446960,21 @@
         "newEffectCards": 1,
         "newVanillaCards": 0,
         "totalCount": 11831,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
+        ],
+        "next": [
+          "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2735,
+        "checkedAt": "2026-12-10T15:10:15.070Z",
+        "baseCount": 11831,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11832,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
