@@ -402870,20 +402870,74 @@
       ],
       "supportBatch": "phase-2737",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-DM1",
+      "name": "アビスガルド=ジャシン帝",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "アビスロイヤル",
+      "text": "ナイトラッシュ ４\nブロッカー\nW・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを１体選び、深淵送りにする。\nこのクリーチャーが相手のクリーチャーとバトルする時、かわりにそれを深淵送りにする。\n自分のアビスが離れる時、かわりに自分の手札を２枚捨ててもよい。\nこのクリーチャーがシールドをブレイクした時、コスト５以下のアビスを１つ、自分の墓地から出してもよい。このターン、それは相手プレイヤーを攻撃でき、このターンの終わりに山札の下に置かれる。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "dream": true,
+      "g568Alt": {
+        "origin": "grave",
+        "cost": 4,
+        "paymentColors": [],
+        "g2725NightRush": true
+      },
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "abyss",
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g2738BattleAbyss": true,
+      "g2738AbyssGuard": true,
+      "g2435AfterSelfBreak": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 1,
+          "optional": true,
+          "deploy": true,
+          "filter": {
+            "race": "アビス",
+            "max": 5
+          },
+          "g2738ReturnBottom": true
+        }
+      ],
+      "supportBatch": "phase-2738",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2737,
-    "checkedAt": "2026-12-10T15:35:58.831Z",
-    "baseCount": 11833,
+    "phase": 2738,
+    "checkedAt": "2026-12-10T15:46:09.450Z",
+    "baseCount": 11834,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11834,
+    "totalCount": 11835,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
       "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
-      "https://dm.takaratomy.co.jp/rule/qa/47919/",
-      "https://dm.takaratomy.co.jp/rule/qa/47355/"
+      "https://dm.takaratomy.co.jp/rule/qa/40676/",
+      "https://dm.takaratomy.co.jp/rule/qa/43072/",
+      "https://dm.takaratomy.co.jp/rule/qa/35082/"
     ],
     "next": [
       "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
@@ -447029,6 +447083,23 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
           "https://dm.takaratomy.co.jp/rule/qa/45458/"
+        ],
+        "next": [
+          "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2737,
+        "checkedAt": "2026-12-10T15:35:58.831Z",
+        "baseCount": 11833,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11834,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+          "https://dm.takaratomy.co.jp/rule/qa/47919/",
+          "https://dm.takaratomy.co.jp/rule/qa/47355/"
         ],
         "next": [
           "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"

@@ -212522,5 +212522,61 @@
         }
       ]
     }
+  },
+  "dm26rp4-DM1": {
+    "phase": 2738,
+    "faces": [
+      {
+        "name": "アビスガルド=ジャシン帝",
+        "typeText": "ドリーム・クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "race": "アビスロイヤル",
+        "powerText": "7000",
+        "abilityText": "ナイトラッシュ ４\nブロッカー\nW・ブレイカー\nこのクリーチャーが出た時、相手のクリーチャーを１体選び、深淵送りにする。\nこのクリーチャーが相手のクリーチャーとバトルする時、かわりにそれを深淵送りにする。\n自分のアビスが離れる時、かわりに自分の手札を２枚捨ててもよい。\nこのクリーチャーがシールドをブレイクした時、コスト５以下のアビスを１つ、自分の墓地から出してもよい。このターン、それは相手プレイヤーを攻撃でき、このターンの終わりに山札の下に置かれる。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "dream": true,
+      "g568Alt": {
+        "origin": "grave",
+        "cost": 4,
+        "paymentColors": [],
+        "g2725NightRush": true
+      },
+      "blocker": true,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "abyss",
+          "filter": {
+            "creature": true
+          }
+        }
+      ],
+      "g2738BattleAbyss": true,
+      "g2738AbyssGuard": true,
+      "g2435AfterSelfBreak": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 1,
+          "optional": true,
+          "deploy": true,
+          "filter": {
+            "race": "アビス",
+            "max": 5
+          },
+          "g2738ReturnBottom": true
+        }
+      ]
+    }
   }
 }

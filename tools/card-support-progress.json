@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-10",
-  "catalogueNames": 11896,
-  "supportedNames": 11834,
+  "catalogueNames": 11897,
+  "supportedNames": 11835,
   "pendingNames": 62,
-  "phase": 2737,
+  "phase": 2738,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -924995,17 +924995,1233 @@
         "pages": false,
         "netlifyUpdated": false
       }
+    },
+    {
+      "phase": 2738,
+      "checkedAt": "2026-12-10T15:51:51.746Z",
+      "baseline": "2f0de6a7b21e1595cf06a4624f7481351f5ad5e0",
+      "status": "verified-local",
+      "target": 11849,
+      "before": 11834,
+      "currentNames": 11835,
+      "supported": 11835,
+      "pending": 62,
+      "remainingNames": 14,
+      "added": [
+        {
+          "id": "dm26rp4-DM1",
+          "name": "アビスガルド=ジャシン帝"
+        }
+      ],
+      "reprints": [],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2738,
+        "baseline": "2f0de6a7b21e1595cf06a4624f7481351f5ad5e0",
+        "originalDefinitionsUnchanged": 11834,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11835,
+        "uniqueIds": 11835,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": false,
+        "oldDetailsRowsUnchanged": 11907,
+        "newCatalogueNames": 1,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 11834,
+        "existingImageReferenceRowsUnchanged": 16077,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "research-2738": {
+          "name": "research-2738",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2738/prepare.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.549,
+          "log": "tmp/duema-target-10000/research-2738.log",
+          "passed": 0,
+          "logSha256": "c4105fdd0d60a641a4926511e4174f543f1f4b5d797550feaf8fd01fc393d35a"
+        },
+        "official-2738": {
+          "name": "official-2738",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2738.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.286,
+          "log": "tmp/duema-target-10000/official-2738.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "rulings-2738": {
+          "name": "rulings-2738",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2738/evidence.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.574,
+          "log": "tmp/duema-target-10000/rulings-2738.log",
+          "passed": 0,
+          "logSha256": "aad048c69f925145ca238405ccd134a3eaa34b4c02f58f3b151e4064584a94b8"
+        },
+        "focused-2738-combat-fixture": {
+          "name": "focused-2738-combat-fixture",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "Super Guardman may|ignored battle|borrowed Abyss",
+            "tests/standard2738-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.333,
+          "log": "tmp/duema-target-10000/focused-2738-combat-fixture.log",
+          "passed": 6,
+          "logSha256": "0576d392ff377095227a3d9da5e13d8c5df450765237c29b6511efd6c5088a8e"
+        },
+        "related-2738-abyss": {
+          "name": "related-2738-abyss",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1351-effects.test.mjs",
+            "tests/standard2435-effects.test.mjs",
+            "tests/standard2725-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 8.014,
+          "log": "tmp/duema-target-10000/related-2738-abyss.log",
+          "passed": 138,
+          "logSha256": "43b9f3a1c81314531caa740778d9bb6ae05a14fed2e451d60f6f3a4f3fad1ad2"
+        },
+        "related-2738-combat": {
+          "name": "related-2738-combat",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "battle|Battle|Super Guardman|competing|turn-player",
+            "tests/standard2378-effects.test.mjs",
+            "tests/standard2617-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.632,
+          "log": "tmp/duema-target-10000/related-2738-combat.log",
+          "passed": 26,
+          "logSha256": "1da15db02f52aa38181a32a727edb3d57ea7c83adb6b94334fde8abf07753664"
+        },
+        "check-2738": {
+          "name": "check-2738",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.505,
+          "log": "tmp/duema-target-10000/check-2738.log",
+          "passed": 0,
+          "logSha256": "1b7e78b26cb0cf9fb7c1bd8babfe47b00a17982d78f7c575e575a6b4bc07bd32"
+        },
+        "audit-2738": {
+          "name": "audit-2738",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.123,
+          "log": "tmp/duema-target-10000/audit-2738.log",
+          "passed": 0,
+          "logSha256": "b542b4532a7c213fd02a06e7910d9090fe25a9c4fd1d2c5a319d1ec8b47abaa2"
+        },
+        "invariants-2738": {
+          "name": "invariants-2738",
+          "command": [
+            "node",
+            "tools/verify-target10000-invariants.mjs",
+            "2738"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.793,
+          "log": "tmp/duema-target-10000/invariants-2738.log",
+          "passed": 0,
+          "logSha256": "2f32c26a000ee84a9736902c421b3af8c20137eb8e253478b7fca0e07b66d843"
+        },
+        "relatedAggregation": {
+          "total": 164,
+          "allLatestPass": true,
+          "cases": [
+            {
+              "name": "all seven official Abyss Love prints resolve to one battle definition",
+              "passed": true
+            },
+            {
+              "name": "S-NEO chooses at most one eligible base from the board or grave: battle",
+              "passed": true
+            },
+            {
+              "name": "S-NEO chooses at most one eligible base from the board or grave: grave",
+              "passed": true
+            },
+            {
+              "name": "S-NEO chooses at most one eligible base from the board or grave: none",
+              "passed": true
+            },
+            {
+              "name": "QA47945: PERFE protects the same NEO stack from destruction but never from Abyss Send",
+              "passed": true
+            },
+            {
+              "name": "Abyss Send leaves all physical cards in their owners’ public zones: Star evolution",
+              "passed": true
+            },
+            {
+              "name": "Abyss Send leaves all physical cards in their owners’ public zones: Linked God",
+              "passed": true
+            },
+            {
+              "name": "Abyss Send leaves all physical cards in their owners’ public zones: Psychic",
+              "passed": true
+            },
+            {
+              "name": "Abyss Send leaves all physical cards in their owners’ public zones: GR",
+              "passed": true
+            },
+            {
+              "name": "Abyss Send leaves all physical cards in their owners’ public zones: EX Life",
+              "passed": true
+            },
+            {
+              "name": "ordinary leave triggers still resolve after Abyss Send",
+              "passed": true
+            },
+            {
+              "name": "selection protections still apply; choosing no card is legal",
+              "passed": true
+            },
+            {
+              "name": "the optional leave replacement mills exactly five or permits the move: accept",
+              "passed": true
+            },
+            {
+              "name": "the optional leave replacement mills exactly five or permits the move: decline",
+              "passed": true
+            },
+            {
+              "name": "the optional leave replacement mills exactly five or permits the move: four",
+              "passed": true
+            },
+            {
+              "name": "both seats can inspect cards sent to the Abyss without exposing either library",
+              "passed": true
+            },
+            {
+              "name": "phase2435 full official faces, stats, images, restrictions and original/reprint IDs",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis paid7 plain NEO body has Just Diver and cannot attack immediately 0",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis NEO evolves over Water Dark or Fire but not Nature or Light 0,dm01-083",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis NEO evolves over Water Dark or Fire but not Nature or Light 0,dm01-090",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis NEO evolves over Water Dark or Fire but not Nature or Light 0,dm01-097",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis actual DDD5 pays Water Dark Fire during other creature attack 0,false",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis actual DDD5 pays Water Dark Fire during other creature attack 0,true",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis actual triple break queues one mandatory minus infinity even against printed infinite power 0",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis minus infinity excludes enemy Just Diver and ignored source has no break trigger 0",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis direct defeat replacement chooses exactly5 grave cards before ordered bottom movement 0,normal",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis direct defeat replacement chooses exactly5 grave cards before ordered bottom movement 0,copy",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis direct defeat may be declined and fewer than5 grave cards cannot replace 0",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis ignored ability or actual Apul grave movement lock prevents replacement 0,ignored",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis ignored ability or actual Apul grave movement lock prevents replacement 0,locked",
+              "passed": true
+            },
+            {
+              "name": "QA47354 actual Voguem13 stops at first exhaustion10, Dangerasis restores5 without further3 milling 0",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis replacement is repeatable, consumes5 each time and preserves source 0",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis account direct-defeat ordered grave choice survives each saved CAS step 0",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis paid7 plain NEO body has Just Diver and cannot attack immediately 1",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis NEO evolves over Water Dark or Fire but not Nature or Light 1,dm01-083",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis NEO evolves over Water Dark or Fire but not Nature or Light 1,dm01-090",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis NEO evolves over Water Dark or Fire but not Nature or Light 1,dm01-097",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis actual DDD5 pays Water Dark Fire during other creature attack 1,false",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis actual DDD5 pays Water Dark Fire during other creature attack 1,true",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis actual triple break queues one mandatory minus infinity even against printed infinite power 1",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis minus infinity excludes enemy Just Diver and ignored source has no break trigger 1",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis direct defeat replacement chooses exactly5 grave cards before ordered bottom movement 1,normal",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis direct defeat replacement chooses exactly5 grave cards before ordered bottom movement 1,copy",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis direct defeat may be declined and fewer than5 grave cards cannot replace 1",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis ignored ability or actual Apul grave movement lock prevents replacement 1,ignored",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis ignored ability or actual Apul grave movement lock prevents replacement 1,locked",
+              "passed": true
+            },
+            {
+              "name": "QA47354 actual Voguem13 stops at first exhaustion10, Dangerasis restores5 without further3 milling 1",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis replacement is repeatable, consumes5 each time and preserves source 1",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis account direct-defeat ordered grave choice survives each saved CAS step 1",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis DDD cannot pay five mono-colored mana without all three required civilizations 0",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis DDD manual mana retains exact chosen Water Dark Fire and total five 0",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis loss choice has finite encrypted scores even for an Infinity-cost grave card 0",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis voluntary loss replacement is available outside a direct attack 0",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis optional payment competes with mandatory Noir without introducing a defeat skip 0",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis native effect break during end step triggers power reduction without attack 0",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis DDD cannot pay five mono-colored mana without all three required civilizations 1",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis DDD manual mana retains exact chosen Water Dark Fire and total five 1",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis loss choice has finite encrypted scores even for an Infinity-cost grave card 1",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis voluntary loss replacement is available outside a direct attack 1",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis optional payment competes with mandatory Noir without introducing a defeat skip 1",
+              "passed": true
+            },
+            {
+              "name": "Dangerasis native effect break during end step triggers power reduction without attack 1",
+              "passed": true
+            },
+            {
+              "name": "phase2725 full official faces, stats, images, restrictions and original/reprint IDs",
+              "passed": true
+            },
+            {
+              "name": "2725 printed paid face, colors, native destination and conservation 0,dm26rp4-039,0",
+              "passed": true
+            },
+            {
+              "name": "2725 printed paid face, colors, native destination and conservation 0,dm26rp4-039,1",
+              "passed": true
+            },
+            {
+              "name": "2725 printed paid face, colors, native destination and conservation 0,dm26rp4-029,0",
+              "passed": true
+            },
+            {
+              "name": "2725 printed paid face, colors, native destination and conservation 0,dm26rp4-029,1",
+              "passed": true
+            },
+            {
+              "name": "2725 printed paid face, colors, native destination and conservation 0,dm26rp4-043,0",
+              "passed": true
+            },
+            {
+              "name": "2725 printed paid face, colors, native destination and conservation 0,dm26rp4-043,1",
+              "passed": true
+            },
+            {
+              "name": "Night Rush pays three generic mana without Fire, player attack and delayed bottom survive AES restore 0",
+              "passed": true
+            },
+            {
+              "name": "Night Rush reuses grave reduction and one-mana floor 0",
+              "passed": true
+            },
+            {
+              "name": "Night Rush permission is grave-only and not a normal printed-cost grave summon 0",
+              "passed": true
+            },
+            {
+              "name": "Night Rush unavailable without payment or under grave ability suppression 0",
+              "passed": true
+            },
+            {
+              "name": "normal hand summon has Speed Attacker, no Rush expiry and prints four Fire cost 0",
+              "passed": true
+            },
+            {
+              "name": "Night Rush can attack a tapped creature because printed Speed Attacker remains 0",
+              "passed": true
+            },
+            {
+              "name": "Night Rush return does not follow a creature that left and reentered 0",
+              "passed": true
+            },
+            {
+              "name": "Tossin spell bins a whole shield then draws two, including empty shield case 0",
+              "passed": true
+            },
+            {
+              "name": "Huck prevents enemy spell and creature discard, but not self discard 0",
+              "passed": true
+            },
+            {
+              "name": "Huck suppression permits enemy discard again 0",
+              "passed": true
+            },
+            {
+              "name": "Steam Spear privately sees opponent hand and can add an unexposed shield or decline 0",
+              "passed": true
+            },
+            {
+              "name": "Steam Spear is not discard and ignores Huck hand protection 0",
+              "passed": true
+            },
+            {
+              "name": "Giant Thunder grants only selected creature origin, native paid summon and discount 0,grave",
+              "passed": true
+            },
+            {
+              "name": "Giant Thunder grants only selected creature origin, native paid summon and discount 0,mana",
+              "passed": true
+            },
+            {
+              "name": "Giant Thunder empty target still discounts next hand summon and floor is one 0",
+              "passed": true
+            },
+            {
+              "name": "Giant Thunder permissions expire and never follow changed zone visits 0",
+              "passed": true
+            },
+            {
+              "name": "Giant Thunder chooses only creature cards, never spells or face-down mana 0",
+              "passed": true
+            },
+            {
+              "name": "Karakasa off-hand entry is sent to owner mana, hand summon survives and ignored source does not trigger 0",
+              "passed": true
+            },
+            {
+              "name": "new twinpacts have correct multicolor mana, printed creature identity and spell colors 0",
+              "passed": true
+            },
+            {
+              "name": "new permissions and native actions use encrypted authoritative friend battle path 0",
+              "passed": true
+            },
+            {
+              "name": "Steam Spear choices reveal card identities only to controlling player 0",
+              "passed": true
+            },
+            {
+              "name": "2725 printed paid face, colors, native destination and conservation 1,dm26rp4-039,0",
+              "passed": true
+            },
+            {
+              "name": "2725 printed paid face, colors, native destination and conservation 1,dm26rp4-039,1",
+              "passed": true
+            },
+            {
+              "name": "2725 printed paid face, colors, native destination and conservation 1,dm26rp4-029,0",
+              "passed": true
+            },
+            {
+              "name": "2725 printed paid face, colors, native destination and conservation 1,dm26rp4-029,1",
+              "passed": true
+            },
+            {
+              "name": "2725 printed paid face, colors, native destination and conservation 1,dm26rp4-043,0",
+              "passed": true
+            },
+            {
+              "name": "2725 printed paid face, colors, native destination and conservation 1,dm26rp4-043,1",
+              "passed": true
+            },
+            {
+              "name": "Night Rush pays three generic mana without Fire, player attack and delayed bottom survive AES restore 1",
+              "passed": true
+            },
+            {
+              "name": "Night Rush reuses grave reduction and one-mana floor 1",
+              "passed": true
+            },
+            {
+              "name": "Night Rush permission is grave-only and not a normal printed-cost grave summon 1",
+              "passed": true
+            },
+            {
+              "name": "Night Rush unavailable without payment or under grave ability suppression 1",
+              "passed": true
+            },
+            {
+              "name": "normal hand summon has Speed Attacker, no Rush expiry and prints four Fire cost 1",
+              "passed": true
+            },
+            {
+              "name": "Night Rush can attack a tapped creature because printed Speed Attacker remains 1",
+              "passed": true
+            },
+            {
+              "name": "Night Rush return does not follow a creature that left and reentered 1",
+              "passed": true
+            },
+            {
+              "name": "Tossin spell bins a whole shield then draws two, including empty shield case 1",
+              "passed": true
+            },
+            {
+              "name": "Huck prevents enemy spell and creature discard, but not self discard 1",
+              "passed": true
+            },
+            {
+              "name": "Huck suppression permits enemy discard again 1",
+              "passed": true
+            },
+            {
+              "name": "Steam Spear privately sees opponent hand and can add an unexposed shield or decline 1",
+              "passed": true
+            },
+            {
+              "name": "Steam Spear is not discard and ignores Huck hand protection 1",
+              "passed": true
+            },
+            {
+              "name": "Giant Thunder grants only selected creature origin, native paid summon and discount 1,grave",
+              "passed": true
+            },
+            {
+              "name": "Giant Thunder grants only selected creature origin, native paid summon and discount 1,mana",
+              "passed": true
+            },
+            {
+              "name": "Giant Thunder empty target still discounts next hand summon and floor is one 1",
+              "passed": true
+            },
+            {
+              "name": "Giant Thunder permissions expire and never follow changed zone visits 1",
+              "passed": true
+            },
+            {
+              "name": "Giant Thunder chooses only creature cards, never spells or face-down mana 1",
+              "passed": true
+            },
+            {
+              "name": "Karakasa off-hand entry is sent to owner mana, hand summon survives and ignored source does not trigger 1",
+              "passed": true
+            },
+            {
+              "name": "new twinpacts have correct multicolor mana, printed creature identity and spell colors 1",
+              "passed": true
+            },
+            {
+              "name": "new permissions and native actions use encrypted authoritative friend battle path 1",
+              "passed": true
+            },
+            {
+              "name": "Steam Spear choices reveal card identities only to controlling player 1",
+              "passed": true
+            },
+            {
+              "name": "Night Rush is usable under Genmu: granted player attack and return remain, printed Speed Attacker is ignored 0",
+              "passed": true
+            },
+            {
+              "name": "Giant Thunder with no creature target still creates the discount 0",
+              "passed": true
+            },
+            {
+              "name": "Giant Thunder spell effect suppression after resolution disables permission and reduction 0",
+              "passed": true
+            },
+            {
+              "name": "Giant Thunder reduction can apply to another hand creature without consuming chosen-zone permission 0",
+              "passed": true
+            },
+            {
+              "name": "Steam Spear and Giant Thunder selections work through native authoritative service 0",
+              "passed": true
+            },
+            {
+              "name": "Night Rush is usable under Genmu: granted player attack and return remain, printed Speed Attacker is ignored 1",
+              "passed": true
+            },
+            {
+              "name": "Giant Thunder with no creature target still creates the discount 1",
+              "passed": true
+            },
+            {
+              "name": "Giant Thunder spell effect suppression after resolution disables permission and reduction 1",
+              "passed": true
+            },
+            {
+              "name": "Giant Thunder reduction can apply to another hand creature without consuming chosen-zone permission 1",
+              "passed": true
+            },
+            {
+              "name": "Steam Spear and Giant Thunder selections work through native authoritative service 1",
+              "passed": true
+            },
+            {
+              "name": "Tossin spell removes every card in one stacked shield, not just the top card 0",
+              "passed": true
+            },
+            {
+              "name": "Steam Spear respects global no-shield placement while still allowing hand inspection 0",
+              "passed": true
+            },
+            {
+              "name": "Night Rush printed cost remains four for entry restrictions despite payment being three 0",
+              "passed": true
+            },
+            {
+              "name": "Giant Thunder mana summon requires the selected mana itself in the native payment pool 0",
+              "passed": true
+            },
+            {
+              "name": "Tossin spell removes every card in one stacked shield, not just the top card 1",
+              "passed": true
+            },
+            {
+              "name": "Steam Spear respects global no-shield placement while still allowing hand inspection 1",
+              "passed": true
+            },
+            {
+              "name": "Night Rush printed cost remains four for entry restrictions despite payment being three 1",
+              "passed": true
+            },
+            {
+              "name": "Giant Thunder mana summon requires the selected mana itself in the native payment pool 1",
+              "passed": true
+            },
+            {
+              "name": "legacy Pakrio still offers private full-hand inspection under a shield lock 0",
+              "passed": true
+            },
+            {
+              "name": "new multicolor spell halves require both colors, unlike generic Night Rush 0",
+              "passed": true
+            },
+            {
+              "name": "legacy Pakrio still offers private full-hand inspection under a shield lock 1",
+              "passed": true
+            },
+            {
+              "name": "new multicolor spell halves require both colors, unlike generic Night Rush 1",
+              "passed": true
+            },
+            {
+              "name": "Rumble front Slayer trades with larger creature in actual battle 0",
+              "passed": true
+            },
+            {
+              "name": "Rector replaces battle with destruction, never wins battle or triggers opposing Slayer, permits EX Life 0",
+              "passed": true
+            },
+            {
+              "name": "Enemy battlefield Surfer CIP is protected; literal45084 actual Kubrick grave trigger bypasses both faces 0",
+              "passed": true
+            },
+            {
+              "name": "Rumble front Slayer trades with larger creature in actual battle 1",
+              "passed": true
+            },
+            {
+              "name": "Rector replaces battle with destruction, never wins battle or triggers opposing Slayer, permits EX Life 1",
+              "passed": true
+            },
+            {
+              "name": "Enemy battlefield Surfer CIP is protected; literal45084 actual Kubrick grave trigger bypasses both faces 1",
+              "passed": true
+            },
+            {
+              "name": "phase2617 mandatory battle replacement returns exact whole opposing evolution to owner hand and untaps source 0",
+              "passed": true
+            },
+            {
+              "name": "phase2617 QA37020 replacement never creates actual battle victory or destroys opposing body 0",
+              "passed": true
+            },
+            {
+              "name": "phase2617 native effect induced battle uses same mandatory replacement even with source already tapped 0",
+              "passed": true
+            },
+            {
+              "name": "phase2617 ignored source performs normal battle, no automatic untap or return 0",
+              "passed": true
+            },
+            {
+              "name": "phase2617 battle replacement cannot chain opposing EXlife or Psychic release replacement 0",
+              "passed": true
+            },
+            {
+              "name": "phase2617 two Ryuseis compulsory competing replacements follow turn player priority and never chain 0",
+              "passed": true
+            },
+            {
+              "name": "phase2617 competing Rector replacement on turn player prevents nonactive Ryusei replacement 0",
+              "passed": true
+            },
+            {
+              "name": "phase2617 real Jistazio cannot-leave stops return but battle remains replaced and source still untaps 0",
+              "passed": true
+            },
+            {
+              "name": "phase2617 actual Skelhunter prohibits effect untap although opposing body still returns and no battle occurs 0",
+              "passed": true
+            },
+            {
+              "name": "phase2617 encrypted backend pending battle replacement preserves physical IDs and current unit visit 0",
+              "passed": true
+            },
+            {
+              "name": "phase2617 mandatory battle replacement returns exact whole opposing evolution to owner hand and untaps source 1",
+              "passed": true
+            },
+            {
+              "name": "phase2617 QA37020 replacement never creates actual battle victory or destroys opposing body 1",
+              "passed": true
+            },
+            {
+              "name": "phase2617 native effect induced battle uses same mandatory replacement even with source already tapped 1",
+              "passed": true
+            },
+            {
+              "name": "phase2617 ignored source performs normal battle, no automatic untap or return 1",
+              "passed": true
+            },
+            {
+              "name": "phase2617 battle replacement cannot chain opposing EXlife or Psychic release replacement 1",
+              "passed": true
+            },
+            {
+              "name": "phase2617 two Ryuseis compulsory competing replacements follow turn player priority and never chain 1",
+              "passed": true
+            },
+            {
+              "name": "phase2617 competing Rector replacement on turn player prevents nonactive Ryusei replacement 1",
+              "passed": true
+            },
+            {
+              "name": "phase2617 real Jistazio cannot-leave stops return but battle remains replaced and source still untaps 1",
+              "passed": true
+            },
+            {
+              "name": "phase2617 actual Skelhunter prohibits effect untap although opposing body still returns and no battle occurs 1",
+              "passed": true
+            },
+            {
+              "name": "phase2617 encrypted backend pending battle replacement preserves physical IDs and current unit visit 1",
+              "passed": true
+            }
+          ]
+        }
+      },
+      "coverage": {
+        "focusedCases": 57,
+        "relatedCases": 164,
+        "totalDistinctCases": 221,
+        "bothSeats": true,
+        "dreamDuplicateAndPrintedSeven7000": true,
+        "blockerAndDoubleBreaker": true,
+        "genericNightRush4AndLockedGrave": true,
+        "mandatoryEntryAbyssSend": true,
+        "battleAbyssReplacementAttackBlockEffect": true,
+        "noBattleWinOrSlayerOnReplacedBattle": true,
+        "turnPlayerPriorityAndNoReplacementChain": true,
+        "alliedAbyssCreaturesAndSeedsLeaveGuard": true,
+        "exactTwoDiscardAtomicPayment": true,
+        "simultaneousHandCardsReserved": true,
+        "missingHandIgnoredSealedOtherRaceExcluded": true,
+        "oneRevivalPerSimultaneousShieldBreak": true,
+        "optionalGraveSmallAbyssElements": true,
+        "entryPlayerAttackAndEndBottom": true,
+        "delayedPhysicalOwnerDeck": true,
+        "encryptedRestoreAndTwoAccountAuthority": true,
+        "physicalConservation": true,
+        "fullGamesRepeated": false
+      },
+      "focusedCaseAggregation": {
+        "total": 57,
+        "allLatestPass": true,
+        "cases": [
+          {
+            "name": "phase2738 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "2738 normal summon printed7/7000 blocker W and mandatory entry abyss send bypasses leave guards 0",
+            "passed": true
+          },
+          {
+            "name": "2738 Night Rush4 from grave grants player-only entry attack and returns bottom this turn 0",
+            "passed": true
+          },
+          {
+            "name": "2738 QA43072 Night Rush pays4 from locked grave but keeps original card in grave 0",
+            "passed": true
+          },
+          {
+            "name": "2738 battle is replaced by mandatory abyss send without a battle win or slayer 0,attack",
+            "passed": true
+          },
+          {
+            "name": "2738 battle is replaced by mandatory abyss send without a battle win or slayer 0,block",
+            "passed": true
+          },
+          {
+            "name": "2738 battle is replaced by mandatory abyss send without a battle win or slayer 0,effect",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,grave,self",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,grave,ally",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,grave,seed",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,hand,self",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,hand,ally",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,hand,seed",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,mana,self",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,mana,ally",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,mana,seed",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,deck,self",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,deck,ally",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,deck,seed",
+            "passed": true
+          },
+          {
+            "name": "2738 insufficient hand, other race, ignored or sealed protector gives no allied leave guard 0",
+            "passed": true
+          },
+          {
+            "name": "2738 simultaneous two Abyss departures reserve four distinct hand cards once 0",
+            "passed": true
+          },
+          {
+            "name": "2738 simultaneous W break triggers one optional <=5 Abyss element revival and delayed bottom 0,dm23ex1-037",
+            "passed": true
+          },
+          {
+            "name": "2738 simultaneous W break triggers one optional <=5 Abyss element revival and delayed bottom 0,dm25rp4-067",
+            "passed": true
+          },
+          {
+            "name": "2738 break revival may decline and grave movement prohibition gives no candidate 0",
+            "passed": true
+          },
+          {
+            "name": "2738 encrypted two-account allied shield-independent leave payment survives partial selection 0",
+            "passed": true
+          },
+          {
+            "name": "2738 normal summon printed7/7000 blocker W and mandatory entry abyss send bypasses leave guards 1",
+            "passed": true
+          },
+          {
+            "name": "2738 Night Rush4 from grave grants player-only entry attack and returns bottom this turn 1",
+            "passed": true
+          },
+          {
+            "name": "2738 QA43072 Night Rush pays4 from locked grave but keeps original card in grave 1",
+            "passed": true
+          },
+          {
+            "name": "2738 battle is replaced by mandatory abyss send without a battle win or slayer 1,attack",
+            "passed": true
+          },
+          {
+            "name": "2738 battle is replaced by mandatory abyss send without a battle win or slayer 1,block",
+            "passed": true
+          },
+          {
+            "name": "2738 battle is replaced by mandatory abyss send without a battle win or slayer 1,effect",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,grave,self",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,grave,ally",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,grave,seed",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,hand,self",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,hand,ally",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,hand,seed",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,mana,self",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,mana,ally",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,mana,seed",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,deck,self",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,deck,ally",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,deck,seed",
+            "passed": true
+          },
+          {
+            "name": "2738 insufficient hand, other race, ignored or sealed protector gives no allied leave guard 1",
+            "passed": true
+          },
+          {
+            "name": "2738 simultaneous two Abyss departures reserve four distinct hand cards once 1",
+            "passed": true
+          },
+          {
+            "name": "2738 simultaneous W break triggers one optional <=5 Abyss element revival and delayed bottom 1,dm23ex1-037",
+            "passed": true
+          },
+          {
+            "name": "2738 simultaneous W break triggers one optional <=5 Abyss element revival and delayed bottom 1,dm25rp4-067",
+            "passed": true
+          },
+          {
+            "name": "2738 break revival may decline and grave movement prohibition gives no candidate 1",
+            "passed": true
+          },
+          {
+            "name": "2738 encrypted two-account allied shield-independent leave payment survives partial selection 1",
+            "passed": true
+          },
+          {
+            "name": "2738 QA40676 two mandatory abyss battle replacements use turn-player priority without chaining 0",
+            "passed": true
+          },
+          {
+            "name": "2738 Super Guardman may replace battle first and the new battle cannot apply abyss replacement again 0",
+            "passed": true
+          },
+          {
+            "name": "2738 ignored battle ability resolves actual power battle rather than sending to abyss 0",
+            "passed": true
+          },
+          {
+            "name": "2738 revive borrowed Abyss returns to physical owner deck at turn end 0",
+            "passed": true
+          },
+          {
+            "name": "2738 QA40676 two mandatory abyss battle replacements use turn-player priority without chaining 1",
+            "passed": true
+          },
+          {
+            "name": "2738 Super Guardman may replace battle first and the new battle cannot apply abyss replacement again 1",
+            "passed": true
+          },
+          {
+            "name": "2738 ignored battle ability resolves actual power battle rather than sending to abyss 1",
+            "passed": true
+          },
+          {
+            "name": "2738 revive borrowed Abyss returns to physical owner deck at turn end 1",
+            "passed": true
+          }
+        ]
+      },
+      "totalTestsPassed": 221,
+      "manifest": "tools/support-phase-2738.json",
+      "priorityEvidence": {
+        "basis": "Abyss finisher with unblockable zone removal, repeatable shield-break revival of small Abyss engines and hand-based team protection. Practical forecast from printed abilities, not tournament adoption.",
+        "sources": [
+          "https://dm.takaratomy.co.jp/product/dm26rp4/"
+        ],
+        "forecast": true,
+        "tournamentAdoptionClaimed": false
+      },
+      "repairs": [
+        {
+          "kind": "native-replacement-reuse",
+          "detail": "Extended the shared battle replacement selector with mandatory opponent abyss sending; preserves turn-player priority and no chaining. Allied Abyss leave guard reuses atomic two-card hand payment and snapshots the protecting source."
+        },
+        {
+          "kind": "native-revival-reuse",
+          "detail": "Reused one break event trigger, arbitrary eligible Abyss element deployment, entry-player-only attack grant and delayed owner-deck return."
+        },
+        {
+          "kind": "fixture-corrections",
+          "detail": "Used native exact element movement for seed departures, legal fight targets, actual over-budget Abyss cost6, and fixed both-seat owner selection. Negative empty abyss zones use optional-zone access. The ignored-battle opponent uses an actual power30000 card."
+        }
+      ],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2738",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2738-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.322,
+          "log": "tmp/duema-target-10000/focused-2738.log",
+          "status": "resolved-before-commit",
+          "reason": [
+            {
+              "kind": "native-replacement-reuse",
+              "detail": "Extended the shared battle replacement selector with mandatory opponent abyss sending; preserves turn-player priority and no chaining. Allied Abyss leave guard reuses atomic two-card hand payment and snapshots the protecting source."
+            },
+            {
+              "kind": "native-revival-reuse",
+              "detail": "Reused one break event trigger, arbitrary eligible Abyss element deployment, entry-player-only attack grant and delayed owner-deck return."
+            },
+            {
+              "kind": "fixture-corrections",
+              "detail": "Used native exact element movement for seed departures, legal fight targets, actual over-budget Abyss cost6, and fixed both-seat owner selection. Negative empty abyss zones use optional-zone access. The ignored-battle opponent uses an actual power30000 card."
+            }
+          ],
+          "logSha256": "6df5e5556d743cc0d073a25813c236d05dd893e991d22847b2384de295269ed1"
+        },
+        {
+          "name": "focused-2738-fixtures",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "battle is replaced|own Abyss elements|simultaneous two|simultaneous W",
+            "tests/standard2738-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.489,
+          "log": "tmp/duema-target-10000/focused-2738-fixtures.log",
+          "status": "resolved-before-commit",
+          "reason": [
+            {
+              "kind": "native-replacement-reuse",
+              "detail": "Extended the shared battle replacement selector with mandatory opponent abyss sending; preserves turn-player priority and no chaining. Allied Abyss leave guard reuses atomic two-card hand payment and snapshots the protecting source."
+            },
+            {
+              "kind": "native-revival-reuse",
+              "detail": "Reused one break event trigger, arbitrary eligible Abyss element deployment, entry-player-only attack grant and delayed owner-deck return."
+            },
+            {
+              "kind": "fixture-corrections",
+              "detail": "Used native exact element movement for seed departures, legal fight targets, actual over-budget Abyss cost6, and fixed both-seat owner selection. Negative empty abyss zones use optional-zone access. The ignored-battle opponent uses an actual power30000 card."
+            }
+          ],
+          "logSha256": "c44121ef5d8a3de7d7308dcba66b54312680e05c18fb469442969a26514173cd"
+        },
+        {
+          "name": "focused-2738-boundaries",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern",
+            "own Abyss elements|insufficient hand|encrypted two-account|QA40676|Super Guardman may|ignored battle|borrowed Abyss",
+            "tests/standard2738-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.973,
+          "log": "tmp/duema-target-10000/focused-2738-boundaries.log",
+          "status": "resolved-before-commit",
+          "reason": [
+            {
+              "kind": "native-replacement-reuse",
+              "detail": "Extended the shared battle replacement selector with mandatory opponent abyss sending; preserves turn-player priority and no chaining. Allied Abyss leave guard reuses atomic two-card hand payment and snapshots the protecting source."
+            },
+            {
+              "kind": "native-revival-reuse",
+              "detail": "Reused one break event trigger, arbitrary eligible Abyss element deployment, entry-player-only attack grant and delayed owner-deck return."
+            },
+            {
+              "kind": "fixture-corrections",
+              "detail": "Used native exact element movement for seed departures, legal fight targets, actual over-budget Abyss cost6, and fixed both-seat owner selection. Negative empty abyss zones use optional-zone access. The ignored-battle opponent uses an actual power30000 card."
+            }
+          ],
+          "logSha256": "91be9f9b47e39c3c918d89f69cbb4a727e16c21f50896f4fdfa52c9a3b95d2db"
+        }
+      ],
+      "held": [],
+      "nextCandidates": [
+        "dm26rp4-046:邪具 ガンマ=ガンマ"
+      ],
+      "incompleteVerification": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "engineVersion": "0.605.55",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2737,
-    "nextPhase": 2738,
+    "lastVerifiedPhase": 2738,
+    "nextPhase": 2739,
     "workInProgress": false,
     "nextCandidates": [
-      "dm26rp4-DM1:アビスガルド=ジャシン帝",
       "dm26rp4-046:邪具 ガンマ=ガンマ"
     ],
-    "steps": "Read latest HEAD/status/index/AGENTS/progress/processes and actual nameKey count. Continue remaining two official product candidates, prioritize useful Gamma and Dream Abyssgod; verify full abilities and common costs. No unchanged passed full groups, npm test, push/publication/Netlify or automation.",
+    "steps": "Read latest HEAD/status/index/AGENTS/progress/processes and actual nameKey count. Continue Gamma optional shield-for-discount with full cost previews, alternative costs, all permitted origins and source consumption; do not count partial implementation. Reconcile other remaining source evidence independently. No unchanged passed full groups, npm test, push/publication/Netlify or automation.",
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -925849,11 +927065,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2737,
-      "baseline": "47aa473b4912e529720575d743bfb42dc8c09f30",
-      "supportedNames": 11834,
-      "artifact": "tools/target10000-registration-checkpoint-2737.json",
-      "checkedAt": "2026-12-10T15:42:50.144Z"
+      "phase": 2738,
+      "baseline": "2f0de6a7b21e1595cf06a4624f7481351f5ad5e0",
+      "supportedNames": 11835,
+      "artifact": "tools/target10000-registration-checkpoint-2738.json",
+      "checkedAt": "2026-12-10T15:51:51.746Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -928917,8 +930133,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11834,
-      "remaining": 15,
+      "currentNames": 11835,
+      "remaining": 14,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -928927,10 +930143,9 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2737,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2737.json",
+      "lastPhase": 2738,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2738.json",
       "nextCandidates": [
-        "dm26rp4-DM1:アビスガルド=ジャシン帝",
         "dm26rp4-046:邪具 ガンマ=ガンマ"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
@@ -928938,9 +930153,9 @@
       "lastVerifiedCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual live nameKey11,834;15 to11,849. Two ordinary product-page candidates remain; all independently discovered official-video names are now reconciled as registered. BOX topper reprints add zero names.",
+      "countExplanation": "Actual live nameKey11,835;14 to11,849. Gamma is the only currently unregistered ordinary official product-page candidate. Other preview names and BOX topper reprints are reconciled, with no alias counted.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11896,
+      "knownCatalogueNames": 11897,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -928949,7 +930164,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 479,
+      "addedNames": 480,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -962255,8 +963470,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11834,
-      "remaining": 15,
+      "currentNames": 11835,
+      "remaining": 14,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -962265,10 +963480,9 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2737,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2737.json",
+      "lastPhase": 2738,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2738.json",
       "nextCandidates": [
-        "dm26rp4-DM1:アビスガルド=ジャシン帝",
         "dm26rp4-046:邪具 ガンマ=ガンマ"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
@@ -962276,9 +963490,9 @@
       "lastVerifiedCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual live nameKey11,834;15 to11,849. Two ordinary product-page candidates remain; all independently discovered official-video names are now reconciled as registered. BOX topper reprints add zero names.",
+      "countExplanation": "Actual live nameKey11,835;14 to11,849. Gamma is the only currently unregistered ordinary official product-page candidate. Other preview names and BOX topper reprints are reconciled, with no alias counted.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11896,
+      "knownCatalogueNames": 11897,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -962287,7 +963501,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 479,
+      "addedNames": 480,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -963615,11 +964829,11 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11834,
+      "currentNames": 11835,
       "addedNames": 338,
-      "remaining": 15,
+      "remaining": 14,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2737,
+      "lastVerifiedPhase": 2738,
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
@@ -963974,13 +965188,13 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-10T15:42:50.144Z",
+      "checkedAt": "2026-12-10T15:51:51.746Z",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11834,
-      "completedNames": 81,
-      "remainingNames": 15,
+      "currentSupportedNames": 11835,
+      "completedNames": 82,
+      "remainingNames": 14,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -964034,7 +965248,8 @@
         2734,
         2735,
         2736,
-        2737
+        2737,
+        2738
       ],
       "added": [
         {
@@ -964438,6 +965653,12 @@
           "name": "「水晶」の頂天 スタルフェシー",
           "phase": 2737,
           "checkpoint": "tools/target10000-registration-checkpoint-2737.json"
+        },
+        {
+          "id": "dm26rp4-DM1",
+          "name": "アビスガルド=ジャシン帝",
+          "phase": 2738,
+          "checkpoint": "tools/target10000-registration-checkpoint-2738.json"
         }
       ],
       "latestVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
@@ -964572,7 +965793,7 @@
         "sha256": "f1066364a179b8aa39daefac1135b056a290184ad7928905816fc1be9bac064e",
         "verifiedBy": "Official two images + focused-2700-6099-final + check-2700 + build-card-printings.mjs; included as a separate verified generated-table commit after main phase2700 commit."
       },
-      "latestVerifiedPhase": 2737,
+      "latestVerifiedPhase": 2738,
       "resolvedHolds": [
         {
           "id": "dm25rp4-025",
@@ -964742,10 +965963,10 @@
         "checkPassed": true,
         "localCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa"
       },
-      "currentNames": 11834,
-      "addedNames": 81,
-      "remaining": 15,
-      "lastVerifiedPhase": 2737,
+      "currentNames": 11835,
+      "addedNames": 82,
+      "remaining": 14,
+      "lastVerifiedPhase": 2738,
       "latestBasicInformationCorrection": {
         "artifact": "tools/target10000-blaster-civilization-correction-2722.json",
         "id": "dm26rp4-010",
@@ -964819,35 +966040,36 @@
       ]
     },
     "lastTurnResult": {
-      "checkedAt": "2026-12-10T15:42:50.144Z",
+      "checkedAt": "2026-12-10T15:51:51.746Z",
       "phases": [
-        2737
+        2738
       ],
-      "kind": "crystal-zenith-facedown-mana-ddd",
-      "supportedNames": 11834,
+      "kind": "dream-abyss-guard-battle-and-shield-break",
+      "supportedNames": 11835,
       "addedNames": 1,
-      "remainingNames": 15,
+      "remainingNames": 14,
       "target": 11849,
-      "artifact": "tools/target10000-registration-checkpoint-2737.json",
+      "artifact": "tools/target10000-registration-checkpoint-2738.json",
       "verification": {
-        "focusedCases": 45,
-        "relatedCases": 110,
-        "totalDistinctCases": 155,
+        "focusedCases": 57,
+        "relatedCases": 164,
+        "totalDistinctCases": 221,
         "bothSeats": true,
-        "nativeTenCostAnd12321Power": true,
-        "entryPlayerAttackOnlyAndTripleBreaker": true,
-        "optionalAtomicOwnManaUpToThree": true,
-        "faceDownManaTapDDDExactlyThree": true,
-        "DDDDeclaredBeforePaymentAndRechecksResolution": true,
-        "alternativeCostNotUnpaidAndNoSecondAlternative": true,
-        "cancelPaysNothing": true,
-        "mutedHandNoZeroCostFallback": true,
-        "ownFaceDownCountSnapshot": true,
-        "sweepAllEnemyCreaturesToPhysicalOwnerManaFaceDown": true,
-        "evolutionBasesPreserved": true,
-        "opponentFaceDownCountAndSeedsExcluded": true,
-        "nativeSealedIgnoredEntryStop": true,
-        "faceDownManaDoesNotLeakOriginalColors": true,
+        "dreamDuplicateAndPrintedSeven7000": true,
+        "blockerAndDoubleBreaker": true,
+        "genericNightRush4AndLockedGrave": true,
+        "mandatoryEntryAbyssSend": true,
+        "battleAbyssReplacementAttackBlockEffect": true,
+        "noBattleWinOrSlayerOnReplacedBattle": true,
+        "turnPlayerPriorityAndNoReplacementChain": true,
+        "alliedAbyssCreaturesAndSeedsLeaveGuard": true,
+        "exactTwoDiscardAtomicPayment": true,
+        "simultaneousHandCardsReserved": true,
+        "missingHandIgnoredSealedOtherRaceExcluded": true,
+        "oneRevivalPerSimultaneousShieldBreak": true,
+        "optionalGraveSmallAbyssElements": true,
+        "entryPlayerAttackAndEndBottom": true,
+        "delayedPhysicalOwnerDeck": true,
         "encryptedRestoreAndTwoAccountAuthority": true,
         "physicalConservation": true,
         "fullGamesRepeated": false
@@ -965280,20 +966502,20 @@
       "historicalResearchPreserved": true
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-10T15:42:50.144Z",
+      "checkedAt": "2026-12-10T15:51:51.746Z",
       "status": "manual-registration-active-new-primary-discoveries",
       "workInProgress": false,
       "newNames": 0,
-      "supportedNames": 11834,
-      "remainingTo11849": 15,
-      "lastVerifiedRegistrationPhase": 2737,
-      "nextPhase": 2738,
+      "supportedNames": 11835,
+      "remainingTo11849": 14,
+      "lastVerifiedRegistrationPhase": 2738,
+      "nextPhase": 2739,
       "noPublication": true,
       "sourceEvidence": "tools/target10000-physical-print-identity-audit-2716.json",
       "scopeQuestion": "awaiting-user-answer",
       "narration": "2種類ともユーザー承認の自己申告・CPU成功の簡易ルールで実装／検証済み。",
       "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json",
-      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2737.json",
+      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2738.json",
       "latestIndependentSourceValidation": [
         "artist2717-followup-search",
         "artist2717-followup-source-audit",
@@ -965344,7 +966566,7 @@
       ],
       "currentInventoryNewTypeUpperBound": 52,
       "additionalDistinctCandidatesNeededAtLeast": 10,
-      "nextIndependentWork": "Read latest HEAD/status/index/AGENTS/progress/processes and actual nameKey count. Continue remaining two official product candidates, prioritize useful Gamma and Dream Abyssgod; verify full abilities and common costs. No unchanged passed full groups, npm test, push/publication/Netlify or automation.",
+      "nextIndependentWork": "Read latest HEAD/status/index/AGENTS/progress/processes and actual nameKey count. Continue Gamma optional shield-for-discount with full cost previews, alternative costs, all permitted origins and source consumption; do not count partial implementation. Reconcile other remaining source evidence independently. No unchanged passed full groups, npm test, push/publication/Netlify or automation.",
       "newNamesThisContinuation": 8
     },
     "previousArtistCreditRepair2714": {
@@ -967417,35 +968639,36 @@
       "netlifyPublishedDeploy": "6b0339a3c70a75ba4e6a5808"
     },
     "latestRegisteredCardAddition": {
-      "phase": 2737,
-      "artifact": "tools/target10000-registration-checkpoint-2737.json",
+      "phase": 2738,
+      "artifact": "tools/target10000-registration-checkpoint-2738.json",
       "coverage": {
-        "focusedCases": 45,
-        "relatedCases": 110,
-        "totalDistinctCases": 155,
+        "focusedCases": 57,
+        "relatedCases": 164,
+        "totalDistinctCases": 221,
         "bothSeats": true,
-        "nativeTenCostAnd12321Power": true,
-        "entryPlayerAttackOnlyAndTripleBreaker": true,
-        "optionalAtomicOwnManaUpToThree": true,
-        "faceDownManaTapDDDExactlyThree": true,
-        "DDDDeclaredBeforePaymentAndRechecksResolution": true,
-        "alternativeCostNotUnpaidAndNoSecondAlternative": true,
-        "cancelPaysNothing": true,
-        "mutedHandNoZeroCostFallback": true,
-        "ownFaceDownCountSnapshot": true,
-        "sweepAllEnemyCreaturesToPhysicalOwnerManaFaceDown": true,
-        "evolutionBasesPreserved": true,
-        "opponentFaceDownCountAndSeedsExcluded": true,
-        "nativeSealedIgnoredEntryStop": true,
-        "faceDownManaDoesNotLeakOriginalColors": true,
+        "dreamDuplicateAndPrintedSeven7000": true,
+        "blockerAndDoubleBreaker": true,
+        "genericNightRush4AndLockedGrave": true,
+        "mandatoryEntryAbyssSend": true,
+        "battleAbyssReplacementAttackBlockEffect": true,
+        "noBattleWinOrSlayerOnReplacedBattle": true,
+        "turnPlayerPriorityAndNoReplacementChain": true,
+        "alliedAbyssCreaturesAndSeedsLeaveGuard": true,
+        "exactTwoDiscardAtomicPayment": true,
+        "simultaneousHandCardsReserved": true,
+        "missingHandIgnoredSealedOtherRaceExcluded": true,
+        "oneRevivalPerSimultaneousShieldBreak": true,
+        "optionalGraveSmallAbyssElements": true,
+        "entryPlayerAttackAndEndBottom": true,
+        "delayedPhysicalOwnerDeck": true,
         "encryptedRestoreAndTwoAccountAuthority": true,
         "physicalConservation": true,
         "fullGamesRepeated": false
       },
       "added": [
         {
-          "id": "dm26rp4-001",
-          "name": "「水晶」の頂天 スタルフェシー"
+          "id": "dm26rp4-DM1",
+          "name": "アビスガルド=ジャシン帝"
         }
       ]
     },
@@ -967634,8 +968857,8 @@
       "requestedAt": "2026-12-10T12:50:26.210Z",
       "userInstruction": "目標に追加して",
       "target": 11849,
-      "currentVerifiedNames": 11834,
-      "remainingNames": 15,
+      "currentVerifiedNames": 11835,
+      "remainingNames": 14,
       "addedRequirement": "実用性の高いカードを優先する。ユーザー指定カード、採用実績が確認できるカード、汎用的な初動・マナ加速・ドロー・妨害・除去、主要テーマの不足カード、新弾の有力候補を先に扱う。用途の狭いカードや、会場・身体動作・未開封パックなどの特殊条件カードは後回しにする。採用実績と予測を区別し、選定理由を記録する。実装の容易さだけで優先度を上げない。",
       "retainedRequirements": [
         "公式能力全文・基本情報・画像・使用制限・再録・関連裁定を照合する",
@@ -967648,7 +968871,7 @@
       "codexGoalStatus": "active",
       "codexGoalBodyUpdated": false,
       "limitation": "Available goal tools do not edit objective text; native Codex UI access is disallowed. Priority is attached to both goal records in this progress file and AGENTS.md without resuming the paused goal.",
-      "resumedAt": "2026-12-10T15:42:50.144Z",
+      "resumedAt": "2026-12-10T15:51:51.746Z",
       "statusEvidence": "Existing goal returned active during this manual continuation. Priority requirement remains in AGENTS and both goal records; no automation was started."
     },
     "manualSession20261210": {
@@ -1019734,9 +1020957,9 @@
     }
   },
   "registrationStop": {
-    "phase": 2737,
+    "phase": 2738,
     "threshold": 11849,
-    "supportedNames": 11834,
+    "supportedNames": 11835,
     "pendingNames": 62,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
@@ -1019746,7 +1020969,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2737.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2738.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

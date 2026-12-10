@@ -16,6 +16,7 @@ export function createRequested393SuperguardRules(api){
    const fire=opposing&&(originalCard.civilizations||String(originalCard.civ||'').split('/')).includes('火');
    if(opposing&&originalCard.g1949JankenBattle)
     out.push({row,kind:'janken1949',mandatory:true,...ref(p,original),cardId:original.cardId});
+   if(opposing&&originalCard.g2738BattleAbyss)out.push({row,kind:'abyssOther2738',mandatory:true,...ref(p,original),cardId:original.cardId});
    if(opposing&&originalCard.g2378BattleDestroy)out.push({row,kind:'destroyOther2378',mandatory:true,...ref(p,original),cardId:original.cardId});
    if(opposing&&originalCard.g2617BattleReturn)out.push({row,kind:'returnOther2617',mandatory:true,...ref(p,original),cardId:original.cardId});
    const replace=originalCard.g1195BattleMove;
@@ -56,6 +57,7 @@ export function createRequested393SuperguardRules(api){
   choice(s,{...t,p},title,[
    ...rows.map(r=>{
     const x=live(s,r),other=live(s,t.rows[1-r.row]);
+    if(r.kind==='abyssOther2738')return opt(card(x).name+'でバトルのかわりに相手を深淵送りにする',r,40,r.cardId);
     if(r.kind==='destroyOther2378')return opt(card(x).name+'でバトルのかわりに相手を破壊',r,20,r.cardId);
     if(r.kind==='returnOther2617')return opt(card(x).name+'で相手を手札に戻し、自身をアンタップ',r,20,r.cardId);
     if(r.kind==='janken1949')return opt(card(x).name+'でバトルのかわりにジャンケンする',r,15,r.cardId);
@@ -71,6 +73,7 @@ export function createRequested393SuperguardRules(api){
   const selected=v&&candidates(s,t,t.p).find(r=>r.row===v.row&&r.uid===v.uid&&r.incarnation===v.incarnation&&r.kind===v.kind);
   if(!selected){put(s,{...t,p:t.rows[0].p,owners:t.owners.slice(1)});return true;}
   const x=live(s,selected);
+  if(selected.kind==='abyssOther2738'){const other=t.rows[1-selected.row];api.withEffect(s,t.p,()=>api.withAbilitySource(s,x.cardId,()=>api.move(s,[{player:other.p,uid:other.uid,to:'abyss',replacement:true,controller:t.p}]),t.p,t.p,{uid:x.uid,incarnation:x.incarnation||0}));return true;}
   if(selected.kind==='destroyOther2378'){const other=t.rows[1-selected.row];api.withEffect(s,t.p,()=>api.withAbilitySource(s,x.cardId,()=>api.move(s,[{player:other.p,uid:other.uid,to:'grave',destroy:true,controller:t.p}]),t.p,t.p,{uid:x.uid,incarnation:x.incarnation||0}));return true;}
   if(selected.kind==='returnOther2617'){
    const other=t.rows[1-selected.row];
