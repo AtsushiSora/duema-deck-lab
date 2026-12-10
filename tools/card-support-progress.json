@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-10",
-  "catalogueNames": 11893,
-  "supportedNames": 11831,
+  "catalogueNames": 11894,
+  "supportedNames": 11832,
   "pendingNames": 62,
-  "phase": 2734,
+  "phase": 2735,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -922960,20 +922960,723 @@
         "pages": false,
         "netlifyUpdated": false
       }
+    },
+    {
+      "phase": 2735,
+      "checkedAt": "2026-12-10T15:16:58.049Z",
+      "baseline": "2ee08ea6e881ef241ae30428d0c5a1b63a0dfc68",
+      "status": "verified-local",
+      "target": 11849,
+      "before": 11831,
+      "currentNames": 11832,
+      "supported": 11832,
+      "pending": 62,
+      "remainingNames": 17,
+      "added": [
+        {
+          "id": "dm26rp4-S006",
+          "name": "深淵首領 ゴルフ=ゴルファンタジスタ"
+        }
+      ],
+      "reprints": [],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2735,
+        "baseline": "2ee08ea6e881ef241ae30428d0c5a1b63a0dfc68",
+        "originalDefinitionsUnchanged": 11831,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11832,
+        "uniqueIds": 11832,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": false,
+        "oldDetailsRowsUnchanged": 11904,
+        "newCatalogueNames": 1,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 11831,
+        "existingImageReferenceRowsUnchanged": 16074,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "research-2735": {
+          "name": "research-2735",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2735/prepare.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.365,
+          "log": "tmp/duema-target-10000/research-2735.log",
+          "passed": 0,
+          "logSha256": "2ff2d8f1fbe736676e7820a21a2349a1b9a0f098a6d2a689265b88cf2fd114f5"
+        },
+        "official-2735": {
+          "name": "official-2735",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2735.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.378,
+          "log": "tmp/duema-target-10000/official-2735.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "rulings-2735": {
+          "name": "rulings-2735",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2735/evidence.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.86,
+          "log": "tmp/duema-target-10000/rulings-2735.log",
+          "passed": 0,
+          "logSha256": "6996e3ee9b9cb335703df53c603695a784def655a72dd9a44c7a5107cfc4c919"
+        },
+        "focused-2735-fixtures": {
+          "name": "focused-2735-fixtures",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=paid mana summon|two mana-summon|direct attack loss replacement",
+            "tests/standard2735-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.011,
+          "log": "tmp/duema-target-10000/focused-2735-fixtures.log",
+          "passed": 6,
+          "logSha256": "fbcbd8679e690724e993fb1729f85bed4004c9968c7b93783237bf71c347c155"
+        },
+        "focused-2735-win-fixtures": {
+          "name": "focused-2735-win-fixtures",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=deck-empty loss|Formula ability|opponent Shako",
+            "tests/standard2735-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.437,
+          "log": "tmp/duema-target-10000/focused-2735-win-fixtures.log",
+          "passed": 6,
+          "logSha256": "828dc6596055e7bae4f11ec1efc99a631df2d4dbab03040c5c33c320505955dc"
+        },
+        "focused-2735-owner": {
+          "name": "focused-2735-owner",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=physical owner grave",
+            "tests/standard2735-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.861,
+          "log": "tmp/duema-target-10000/focused-2735-owner.log",
+          "passed": 2,
+          "logSha256": "e4033d6d0dafbc6b18e2cd545c9eae0b5099669f8f538963e174cf6f54bcae3b"
+        },
+        "related-2735-loss-guard": {
+          "name": "related-2735-loss-guard",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Minogami replaces defeat|GOLF nativeFOUR|GOLF THREE|GOLF selfMANA|DEFENSE actualiFORMULA|effect battles offer|both players declining|tapped, sealed|superguard.*battle",
+            "tests/six-photo.test.mjs",
+            "tests/standard2066-effects.test.mjs",
+            "tests/standard2069-effects.test.mjs",
+            "tests/requested393-superguard.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.205,
+          "log": "tmp/duema-target-10000/related-2735-loss-guard.log",
+          "passed": 25,
+          "logSha256": "847c23490895933211d5d5347faaaa1d2bc666a8b2748d37a8c9db5f3f693a2e"
+        },
+        "related-2735-mana": {
+          "name": "related-2735-mana",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Ben|ben|Chounin|Distas",
+            "tests/ben-galaxy-shield-effects.test.mjs",
+            "tests/standard1445-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.337,
+          "log": "tmp/duema-target-10000/related-2735-mana.log",
+          "passed": 9,
+          "logSha256": "52f27efced15af20bc3e4cfa33e508ec0e72638b09050b1a8257f3fe913f78b3"
+        },
+        "check-2735": {
+          "name": "check-2735",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.461,
+          "log": "tmp/duema-target-10000/check-2735.log",
+          "passed": 0,
+          "logSha256": "f38f413ad7b0ececa825dea98d6df1e1c27b0c61d60962ffd77efe04eabed45b"
+        },
+        "audit-2735": {
+          "name": "audit-2735",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.098,
+          "log": "tmp/duema-target-10000/audit-2735.log",
+          "passed": 0,
+          "logSha256": "752856c7c36a877ba8363cfb9f82df205fc6931af713867d0c1ae1a24f758f56"
+        },
+        "invariants-2735": {
+          "name": "invariants-2735",
+          "command": [
+            "node",
+            "tools/verify-target10000-invariants.mjs",
+            "2735"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.78,
+          "log": "tmp/duema-target-10000/invariants-2735.log",
+          "passed": 0,
+          "logSha256": "92d6e0358254b708580e206d1fb7140149dd2f8a16c13ddf325de575eede2058"
+        },
+        "relatedAggregation": {
+          "total": 34,
+          "allLatestPass": true,
+          "cases": [
+            {
+              "name": "superguard can replace either battle participant and its owner chooses 0",
+              "passed": true
+            },
+            {
+              "name": "superguard can replace either battle participant and its owner chooses 1",
+              "passed": true
+            },
+            {
+              "name": "effect battles offer superguard even without an attack",
+              "passed": true
+            },
+            {
+              "name": "both players declining resumes the original battle exactly once",
+              "passed": true
+            },
+            {
+              "name": "tapped, sealed, ignored and noncreature donors cannot superguard; participant cannot replace itself",
+              "passed": true
+            },
+            {
+              "name": "superguard does not redirect an attack on the player before any creature battle",
+              "passed": true
+            },
+            {
+              "name": "Minogami replaces defeat with eight distinct mana cards and resumes the interrupted attack",
+              "passed": true
+            },
+            {
+              "name": "GOLF nativeFOURmana leaveREPLACEMENT everyZONE 0,grave",
+              "passed": true
+            },
+            {
+              "name": "GOLF nativeFOURmana leaveREPLACEMENT everyZONE 0,hand",
+              "passed": true
+            },
+            {
+              "name": "GOLF nativeFOURmana leaveREPLACEMENT everyZONE 0,mana",
+              "passed": true
+            },
+            {
+              "name": "GOLF nativeFOURmana leaveREPLACEMENT everyZONE 1,grave",
+              "passed": true
+            },
+            {
+              "name": "GOLF nativeFOURmana leaveREPLACEMENT everyZONE 1,hand",
+              "passed": true
+            },
+            {
+              "name": "GOLF nativeFOURmana leaveREPLACEMENT everyZONE 1,mana",
+              "passed": true
+            },
+            {
+              "name": "GOLF THREEonlyMANA cannotpayFOUR andcancelHOLDSzones 0",
+              "passed": true
+            },
+            {
+              "name": "GOLF THREEonlyMANA cannotpayFOUR andcancelHOLDSzones 1",
+              "passed": true
+            },
+            {
+              "name": "GOLF selfMANAguard SOURCEscopeandLEGACYthree alternative 0,ignore",
+              "passed": true
+            },
+            {
+              "name": "GOLF selfMANAguard SOURCEscopeandLEGACYthree alternative 0,seal",
+              "passed": true
+            },
+            {
+              "name": "GOLF selfMANAguard SOURCEscopeandLEGACYthree alternative 0,sharedThree",
+              "passed": true
+            },
+            {
+              "name": "GOLF selfMANAguard SOURCEscopeandLEGACYthree alternative 1,ignore",
+              "passed": true
+            },
+            {
+              "name": "GOLF selfMANAguard SOURCEscopeandLEGACYthree alternative 1,seal",
+              "passed": true
+            },
+            {
+              "name": "GOLF selfMANAguard SOURCEscopeandLEGACYthree alternative 1,sharedThree",
+              "passed": true
+            },
+            {
+              "name": "DEFENSE actualiFORMULA alternateWIN optionalHANDreplacement exactONEdiscard 40603 0,false",
+              "passed": true
+            },
+            {
+              "name": "DEFENSE actualiFORMULA alternateWIN optionalHANDreplacement exactONEdiscard 40603 0,true",
+              "passed": true
+            },
+            {
+              "name": "DEFENSE actualiFORMULA alternateWIN optionalHANDreplacement exactONEdiscard 40603 1,false",
+              "passed": true
+            },
+            {
+              "name": "DEFENSE actualiFORMULA alternateWIN optionalHANDreplacement exactONEdiscard 40603 1,true",
+              "passed": true
+            },
+            {
+              "name": "literal QA40606/40824 Ben mana GalaxyShield pays6, consumes physical provider use without summon or cast p0",
+              "passed": true
+            },
+            {
+              "name": "multiple Ben sources independently permit one use; same source new turn refreshes p0",
+              "passed": true
+            },
+            {
+              "name": "ignored Ben or absent Ben cannot grant mana GalaxyShield; source movement retains identity validation p0",
+              "passed": true
+            },
+            {
+              "name": "native online service supports manual mana choice and persists Ben once consumption after shield continuation p0",
+              "passed": true
+            },
+            {
+              "name": "literal QA40606/40824 Ben mana GalaxyShield pays6, consumes physical provider use without summon or cast p1",
+              "passed": true
+            },
+            {
+              "name": "multiple Ben sources independently permit one use; same source new turn refreshes p1",
+              "passed": true
+            },
+            {
+              "name": "ignored Ben or absent Ben cannot grant mana GalaxyShield; source movement retains identity validation p1",
+              "passed": true
+            },
+            {
+              "name": "native online service supports manual mana choice and persists Ben once consumption after shield continuation p1",
+              "passed": true
+            },
+            {
+              "name": "Benrini mana drive optionally sacrifices itself, draws, then places one hand card face down as a new shield",
+              "passed": true
+            }
+          ]
+        }
+      },
+      "coverage": {
+        "focusedCases": 59,
+        "relatedCases": 34,
+        "totalDistinctCases": 93,
+        "bothSeats": true,
+        "nativePrinted8AndGenericMana6Condition": true,
+        "graveRampAnySubsetTapped": true,
+        "paidManaSummonOncePerSource": true,
+        "existingBenFreeDistasPreserved": true,
+        "superGuardmanAndSeparateBattleDeathReplacement": true,
+        "exactFiveManaLeaveAnyDestination": true,
+        "optionalRepeatedDirectLossReplacement": true,
+        "insufficientIgnoredSealedLockedUnavailable": true,
+        "ordinaryAbilityWinAndReplacedWinDistinguished": true,
+        "persistentDeckEmptyLoss": true,
+        "CarolAndParoloDoNotChain": true,
+        "physicalOwnerGraves": true,
+        "encryptedRestoreAndTwoAccountAuthority": true,
+        "physicalConservation": true,
+        "fullGamesRepeated": false
+      },
+      "focusedCaseAggregation": {
+        "total": 59,
+        "allLatestPass": true,
+        "cases": [
+          {
+            "name": "phase2735 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "2735 own grave five gates generic six-mana alternative only from mana 0,0",
+            "passed": true
+          },
+          {
+            "name": "2735 own grave five gates generic six-mana alternative only from mana 0,4",
+            "passed": true
+          },
+          {
+            "name": "2735 own grave five gates generic six-mana alternative only from mana 0,5",
+            "passed": true
+          },
+          {
+            "name": "2735 own grave five gates generic six-mana alternative only from mana 0,6",
+            "passed": true
+          },
+          {
+            "name": "2735 native ordinary hand summon pays8 and entry can select any subset of grave cards tapped 0",
+            "passed": true
+          },
+          {
+            "name": "2735 entry ramp may decline or select all and preserves all physical cards 0,0",
+            "passed": true
+          },
+          {
+            "name": "2735 entry ramp may decline or select all and preserves all physical cards 0,3",
+            "passed": true
+          },
+          {
+            "name": "2735 paid mana summon once per physical source per turn excludes spells and never gives free Distas 0",
+            "passed": true
+          },
+          {
+            "name": "2735 two mana-summon sources each allow one and Ben retains its own free Distas option 0",
+            "passed": true
+          },
+          {
+            "name": "2735 leave replacement exact5 distinct mana, atomic payment and AES 0,grave",
+            "passed": true
+          },
+          {
+            "name": "2735 leave replacement exact5 distinct mana, atomic payment and AES 0,hand",
+            "passed": true
+          },
+          {
+            "name": "2735 leave replacement exact5 distinct mana, atomic payment and AES 0,mana",
+            "passed": true
+          },
+          {
+            "name": "2735 leave replacement exact5 distinct mana, atomic payment and AES 0,deck",
+            "passed": true
+          },
+          {
+            "name": "2735 insufficient4 or locked mana cannot pay leave replacement and cancellation moves none 0",
+            "passed": true
+          },
+          {
+            "name": "2735 direct attack loss replacement chooses exactly5 then resumes without one-turn immunity 0",
+            "passed": true
+          },
+          {
+            "name": "2735 unavailable defeat replacement cannot prevent direct loss 0,four",
+            "passed": true
+          },
+          {
+            "name": "2735 unavailable defeat replacement cannot prevent direct loss 0,ignore",
+            "passed": true
+          },
+          {
+            "name": "2735 unavailable defeat replacement cannot prevent direct loss 0,sealed",
+            "passed": true
+          },
+          {
+            "name": "2735 unavailable defeat replacement cannot prevent direct loss 0,apul",
+            "passed": true
+          },
+          {
+            "name": "2735 replacement payment never chains Carol or Parolo mana-grave replacement 0",
+            "passed": true
+          },
+          {
+            "name": "2735 native two-account loss payment restores partial choice and pays once 0",
+            "passed": true
+          },
+          {
+            "name": "2735 own grave five gates generic six-mana alternative only from mana 1,0",
+            "passed": true
+          },
+          {
+            "name": "2735 own grave five gates generic six-mana alternative only from mana 1,4",
+            "passed": true
+          },
+          {
+            "name": "2735 own grave five gates generic six-mana alternative only from mana 1,5",
+            "passed": true
+          },
+          {
+            "name": "2735 own grave five gates generic six-mana alternative only from mana 1,6",
+            "passed": true
+          },
+          {
+            "name": "2735 native ordinary hand summon pays8 and entry can select any subset of grave cards tapped 1",
+            "passed": true
+          },
+          {
+            "name": "2735 entry ramp may decline or select all and preserves all physical cards 1,0",
+            "passed": true
+          },
+          {
+            "name": "2735 entry ramp may decline or select all and preserves all physical cards 1,3",
+            "passed": true
+          },
+          {
+            "name": "2735 paid mana summon once per physical source per turn excludes spells and never gives free Distas 1",
+            "passed": true
+          },
+          {
+            "name": "2735 two mana-summon sources each allow one and Ben retains its own free Distas option 1",
+            "passed": true
+          },
+          {
+            "name": "2735 leave replacement exact5 distinct mana, atomic payment and AES 1,grave",
+            "passed": true
+          },
+          {
+            "name": "2735 leave replacement exact5 distinct mana, atomic payment and AES 1,hand",
+            "passed": true
+          },
+          {
+            "name": "2735 leave replacement exact5 distinct mana, atomic payment and AES 1,mana",
+            "passed": true
+          },
+          {
+            "name": "2735 leave replacement exact5 distinct mana, atomic payment and AES 1,deck",
+            "passed": true
+          },
+          {
+            "name": "2735 insufficient4 or locked mana cannot pay leave replacement and cancellation moves none 1",
+            "passed": true
+          },
+          {
+            "name": "2735 direct attack loss replacement chooses exactly5 then resumes without one-turn immunity 1",
+            "passed": true
+          },
+          {
+            "name": "2735 unavailable defeat replacement cannot prevent direct loss 1,four",
+            "passed": true
+          },
+          {
+            "name": "2735 unavailable defeat replacement cannot prevent direct loss 1,ignore",
+            "passed": true
+          },
+          {
+            "name": "2735 unavailable defeat replacement cannot prevent direct loss 1,sealed",
+            "passed": true
+          },
+          {
+            "name": "2735 unavailable defeat replacement cannot prevent direct loss 1,apul",
+            "passed": true
+          },
+          {
+            "name": "2735 replacement payment never chains Carol or Parolo mana-grave replacement 1",
+            "passed": true
+          },
+          {
+            "name": "2735 native two-account loss payment restores partial choice and pays once 1",
+            "passed": true
+          },
+          {
+            "name": "2735 boundary exactly four grave cards cannot pay six and enemy grave does not qualify 0",
+            "passed": true
+          },
+          {
+            "name": "2735 boundary full grave ramp is selectable and Apul or Ningyo respects native movement 0",
+            "passed": true
+          },
+          {
+            "name": "2735 boundary native Super Guardman takes another creature battle and separately replaces resulting death 0",
+            "passed": true
+          },
+          {
+            "name": "2735 boundary paid mana summon under Apul consumes source permission without entering 0",
+            "passed": true
+          },
+          {
+            "name": "2735 boundary deck-empty loss can be replaced once but persists without deck refill 0",
+            "passed": true
+          },
+          {
+            "name": "2735 boundary ordinary Formula ability win may be replaced without granting immunity 0",
+            "passed": true
+          },
+          {
+            "name": "2735 boundary opponent Shako replaced win cannot be replaced again 0",
+            "passed": true
+          },
+          {
+            "name": "2735 boundary exactly four grave cards cannot pay six and enemy grave does not qualify 1",
+            "passed": true
+          },
+          {
+            "name": "2735 boundary full grave ramp is selectable and Apul or Ningyo respects native movement 1",
+            "passed": true
+          },
+          {
+            "name": "2735 boundary native Super Guardman takes another creature battle and separately replaces resulting death 1",
+            "passed": true
+          },
+          {
+            "name": "2735 boundary paid mana summon under Apul consumes source permission without entering 1",
+            "passed": true
+          },
+          {
+            "name": "2735 boundary deck-empty loss can be replaced once but persists without deck refill 1",
+            "passed": true
+          },
+          {
+            "name": "2735 boundary ordinary Formula ability win may be replaced without granting immunity 1",
+            "passed": true
+          },
+          {
+            "name": "2735 boundary opponent Shako replaced win cannot be replaced again 1",
+            "passed": true
+          },
+          {
+            "name": "2735 boundary loss payment returns controlled mana to each physical owner grave 0",
+            "passed": true
+          },
+          {
+            "name": "2735 boundary loss payment returns controlled mana to each physical owner grave 1",
+            "passed": true
+          }
+        ]
+      },
+      "totalTestsPassed": 93,
+      "manifest": "tools/support-phase-2735.json",
+      "priorityEvidence": {
+        "basis": "Giant/Abyss mana engine with graveyard acceleration and repeatable leave/loss protection. Practical archetype forecast from printed abilities, not tournament adoption.",
+        "sources": [
+          "https://dm.takaratomy.co.jp/product/dm26rp4/"
+        ],
+        "forecast": true,
+        "tournamentAdoptionClaimed": false
+      },
+      "repairs": [
+        {
+          "kind": "shared-rule-reuse",
+          "detail": "Reused mana alternative6 condition, exact-n mana leave guard, native Super Guardman and once-per-source Ben mana permission; the new paid-only flag retains ordinary mana cost even for Distas while legacy Ben remains free."
+        },
+        {
+          "kind": "loss-replacement",
+          "detail": "New exact-five native loss payment retains source and serialized choices, returns all mana cards to physical-owner graves, prevents chained mana-grave replacement, resumes the interrupted game, and does not grant immunity."
+        },
+        {
+          "kind": "fixture-corrections",
+          "detail": "Used actual Distas, Formula and Shako canonical IDs. Captured physical cards after direct-attack setup removed test shields; persistent empty deck creates a new loss event after replacement rather than immediately exhausting repeatable choices."
+        }
+      ],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2735",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2735-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.471,
+          "log": "tmp/duema-target-10000/focused-2735.log",
+          "status": "resolved-before-commit",
+          "reason": [
+            {
+              "kind": "shared-rule-reuse",
+              "detail": "Reused mana alternative6 condition, exact-n mana leave guard, native Super Guardman and once-per-source Ben mana permission; the new paid-only flag retains ordinary mana cost even for Distas while legacy Ben remains free."
+            },
+            {
+              "kind": "loss-replacement",
+              "detail": "New exact-five native loss payment retains source and serialized choices, returns all mana cards to physical-owner graves, prevents chained mana-grave replacement, resumes the interrupted game, and does not grant immunity."
+            },
+            {
+              "kind": "fixture-corrections",
+              "detail": "Used actual Distas, Formula and Shako canonical IDs. Captured physical cards after direct-attack setup removed test shields; persistent empty deck creates a new loss event after replacement rather than immediately exhausting repeatable choices."
+            }
+          ],
+          "logSha256": "03333b2d4f15b39aa2a87a45182df6ce9e54fddc24edc698bca656df88ca851a"
+        },
+        {
+          "name": "focused-2735-boundaries",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=2735 boundary",
+            "tests/standard2735-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.962,
+          "log": "tmp/duema-target-10000/focused-2735-boundaries.log",
+          "status": "resolved-before-commit",
+          "reason": [
+            {
+              "kind": "shared-rule-reuse",
+              "detail": "Reused mana alternative6 condition, exact-n mana leave guard, native Super Guardman and once-per-source Ben mana permission; the new paid-only flag retains ordinary mana cost even for Distas while legacy Ben remains free."
+            },
+            {
+              "kind": "loss-replacement",
+              "detail": "New exact-five native loss payment retains source and serialized choices, returns all mana cards to physical-owner graves, prevents chained mana-grave replacement, resumes the interrupted game, and does not grant immunity."
+            },
+            {
+              "kind": "fixture-corrections",
+              "detail": "Used actual Distas, Formula and Shako canonical IDs. Captured physical cards after direct-attack setup removed test shields; persistent empty deck creates a new loss event after replacement rather than immediately exhausting repeatable choices."
+            }
+          ],
+          "logSha256": "cdebf1ab93245764fb15a93b556e93ab33adc681390b94efb217f1c06df7819d"
+        }
+      ],
+      "held": [],
+      "nextCandidates": [
+        "dm26rp4-DM1:アビスガルド=ジャシン帝",
+        "dm26rp4-046:邪具 ガンマ=ガンマ",
+        "支配の逆転撃",
+        "「水晶」の頂天 スタルフェシー"
+      ],
+      "incompleteVerification": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "engineVersion": "0.605.53",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2734,
-    "nextPhase": 2735,
+    "lastVerifiedPhase": 2735,
+    "nextPhase": 2736,
     "workInProgress": false,
     "nextCandidates": [
       "dm26rp4-DM1:アビスガルド=ジャシン帝",
-      "dm26rp4-S006:深淵首領 ゴルフ=ゴルファンタジスタ",
       "dm26rp4-046:邪具 ガンマ=ガンマ",
       "支配の逆転撃",
       "「水晶」の頂天 スタルフェシー"
     ],
-    "steps": "Read latest HEAD/status/index/AGENTS/progress/processes and actual nameKey count. Continue remaining three official product candidates, prioritize useful Gamma/Giant finishers; verify full abilities and common costs. No unchanged passed full groups, npm test, push/publication/Netlify or automation.",
+    "steps": "Read latest HEAD/status/index/AGENTS/progress/processes and actual nameKey count. Continue remaining two official product candidates, prioritize useful Gamma and Dream Abyssgod; verify full abilities and common costs. No unchanged passed full groups, npm test, push/publication/Netlify or automation.",
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -923817,11 +924520,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2734,
-      "baseline": "2b87ad3bb49d6a289570e67ce884804f97017d3f",
-      "supportedNames": 11831,
-      "artifact": "tools/target10000-registration-checkpoint-2734.json",
-      "checkedAt": "2026-12-10T15:06:22.023Z"
+      "phase": 2735,
+      "baseline": "2ee08ea6e881ef241ae30428d0c5a1b63a0dfc68",
+      "supportedNames": 11832,
+      "artifact": "tools/target10000-registration-checkpoint-2735.json",
+      "checkedAt": "2026-12-10T15:16:58.049Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -926885,8 +927588,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11831,
-      "remaining": 18,
+      "currentNames": 11832,
+      "remaining": 17,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -926895,11 +927598,10 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2734,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2734.json",
+      "lastPhase": 2735,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2735.json",
       "nextCandidates": [
         "dm26rp4-DM1:アビスガルド=ジャシン帝",
-        "dm26rp4-S006:深淵首領 ゴルフ=ゴルファンタジスタ",
         "dm26rp4-046:邪具 ガンマ=ガンマ",
         "支配の逆転撃",
         "「水晶」の頂天 スタルフェシー"
@@ -926909,9 +927611,9 @@
       "lastVerifiedCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual live nameKey11,831;18 to11,849. One complete original new name. Three ordinary official product-page candidates remain plus2 source-discovery candidates. No alternate print counted.",
+      "countExplanation": "Actual live nameKey11,832;17 to11,849. One complete original new name. Two ordinary official product-page candidates remain plus2 source-discovery candidates. No alternate print counted.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11893,
+      "knownCatalogueNames": 11894,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -926920,7 +927622,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 476,
+      "addedNames": 477,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -960226,8 +960928,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11831,
-      "remaining": 18,
+      "currentNames": 11832,
+      "remaining": 17,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -960236,11 +960938,10 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2734,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2734.json",
+      "lastPhase": 2735,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2735.json",
       "nextCandidates": [
         "dm26rp4-DM1:アビスガルド=ジャシン帝",
-        "dm26rp4-S006:深淵首領 ゴルフ=ゴルファンタジスタ",
         "dm26rp4-046:邪具 ガンマ=ガンマ",
         "支配の逆転撃",
         "「水晶」の頂天 スタルフェシー"
@@ -960250,9 +960951,9 @@
       "lastVerifiedCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual live nameKey11,831;18 to11,849. One complete original new name. Three ordinary official product-page candidates remain plus2 source-discovery candidates. No alternate print counted.",
+      "countExplanation": "Actual live nameKey11,832;17 to11,849. One complete original new name. Two ordinary official product-page candidates remain plus2 source-discovery candidates. No alternate print counted.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11893,
+      "knownCatalogueNames": 11894,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -960261,7 +960962,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 476,
+      "addedNames": 477,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -961589,11 +962290,11 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11831,
+      "currentNames": 11832,
       "addedNames": 338,
-      "remaining": 18,
+      "remaining": 17,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2734,
+      "lastVerifiedPhase": 2735,
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
@@ -961948,13 +962649,13 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-10T15:06:22.023Z",
+      "checkedAt": "2026-12-10T15:16:58.049Z",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11831,
-      "completedNames": 78,
-      "remainingNames": 18,
+      "currentSupportedNames": 11832,
+      "completedNames": 79,
+      "remainingNames": 17,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -962005,7 +962706,8 @@
         2731,
         2732,
         2733,
-        2734
+        2734,
+        2735
       ],
       "added": [
         {
@@ -962391,6 +963093,12 @@
           "name": "邪炎 バーン=レスク",
           "phase": 2734,
           "checkpoint": "tools/target10000-registration-checkpoint-2734.json"
+        },
+        {
+          "id": "dm26rp4-S006",
+          "name": "深淵首領 ゴルフ=ゴルファンタジスタ",
+          "phase": 2735,
+          "checkpoint": "tools/target10000-registration-checkpoint-2735.json"
         }
       ],
       "latestVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
@@ -962525,7 +963233,7 @@
         "sha256": "f1066364a179b8aa39daefac1135b056a290184ad7928905816fc1be9bac064e",
         "verifiedBy": "Official two images + focused-2700-6099-final + check-2700 + build-card-printings.mjs; included as a separate verified generated-table commit after main phase2700 commit."
       },
-      "latestVerifiedPhase": 2734,
+      "latestVerifiedPhase": 2735,
       "resolvedHolds": [
         {
           "id": "dm25rp4-025",
@@ -962695,10 +963403,10 @@
         "checkPassed": true,
         "localCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa"
       },
-      "currentNames": 11831,
-      "addedNames": 78,
-      "remaining": 18,
-      "lastVerifiedPhase": 2734,
+      "currentNames": 11832,
+      "addedNames": 79,
+      "remaining": 17,
+      "lastVerifiedPhase": 2735,
       "latestBasicInformationCorrection": {
         "artifact": "tools/target10000-blaster-civilization-correction-2722.json",
         "id": "dm26rp4-010",
@@ -962772,32 +963480,33 @@
       ]
     },
     "lastTurnResult": {
-      "checkedAt": "2026-12-10T15:06:22.023Z",
+      "checkedAt": "2026-12-10T15:16:58.049Z",
       "phases": [
-        2734
+        2735
       ],
-      "kind": "armored-abyss-attack-end-and-next-turn-limit",
-      "supportedNames": 11831,
+      "kind": "giant-mana-engine-and-native-loss-replacement",
+      "supportedNames": 11832,
       "addedNames": 1,
-      "remainingNames": 18,
+      "remainingNames": 17,
       "target": 11849,
-      "artifact": "tools/target10000-registration-checkpoint-2734.json",
+      "artifact": "tools/target10000-registration-checkpoint-2735.json",
       "verification": {
-        "focusedCases": 45,
-        "relatedCases": 36,
-        "totalDistinctCases": 81,
+        "focusedCases": 59,
+        "relatedCases": 34,
+        "totalDistinctCases": 93,
         "bothSeats": true,
-        "nativePaidAndGenericNightRush": true,
-        "speedAttackerAndDoubleBreaker": true,
-        "attackEndTiming": true,
-        "exactFourOtherElementsAllTypes": true,
-        "declineOrInsufficientCountMovesNone": true,
-        "underCardsAndSealsExcluded": true,
-        "indestructibleAndEXLifeAttempts": true,
-        "nextOpponentTurnOneCreatureAndExpiry": true,
-        "ACEEntryIdentityAndResolvedGenmuPersistence": true,
-        "noncreatureEntryAfterAllowance": true,
-        "zoneLockedNightRushDeclaration": true,
+        "nativePrinted8AndGenericMana6Condition": true,
+        "graveRampAnySubsetTapped": true,
+        "paidManaSummonOncePerSource": true,
+        "existingBenFreeDistasPreserved": true,
+        "superGuardmanAndSeparateBattleDeathReplacement": true,
+        "exactFiveManaLeaveAnyDestination": true,
+        "optionalRepeatedDirectLossReplacement": true,
+        "insufficientIgnoredSealedLockedUnavailable": true,
+        "ordinaryAbilityWinAndReplacedWinDistinguished": true,
+        "persistentDeckEmptyLoss": true,
+        "CarolAndParoloDoNotChain": true,
+        "physicalOwnerGraves": true,
         "encryptedRestoreAndTwoAccountAuthority": true,
         "physicalConservation": true,
         "fullGamesRepeated": false
@@ -963230,20 +963939,20 @@
       "historicalResearchPreserved": true
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-10T15:06:22.023Z",
+      "checkedAt": "2026-12-10T15:16:58.049Z",
       "status": "manual-registration-active-new-primary-discoveries",
       "workInProgress": false,
       "newNames": 0,
-      "supportedNames": 11831,
-      "remainingTo11849": 18,
-      "lastVerifiedRegistrationPhase": 2734,
-      "nextPhase": 2735,
+      "supportedNames": 11832,
+      "remainingTo11849": 17,
+      "lastVerifiedRegistrationPhase": 2735,
+      "nextPhase": 2736,
       "noPublication": true,
       "sourceEvidence": "tools/target10000-physical-print-identity-audit-2716.json",
       "scopeQuestion": "awaiting-user-answer",
       "narration": "2種類ともユーザー承認の自己申告・CPU成功の簡易ルールで実装／検証済み。",
       "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json",
-      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2734.json",
+      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2735.json",
       "latestIndependentSourceValidation": [
         "artist2717-followup-search",
         "artist2717-followup-source-audit",
@@ -963294,7 +964003,7 @@
       ],
       "currentInventoryNewTypeUpperBound": 52,
       "additionalDistinctCandidatesNeededAtLeast": 10,
-      "nextIndependentWork": "Read latest HEAD/status/index/AGENTS/progress/processes and actual nameKey count. Continue remaining three official product candidates, prioritize useful Gamma/Giant finishers; verify full abilities and common costs. No unchanged passed full groups, npm test, push/publication/Netlify or automation.",
+      "nextIndependentWork": "Read latest HEAD/status/index/AGENTS/progress/processes and actual nameKey count. Continue remaining two official product candidates, prioritize useful Gamma and Dream Abyssgod; verify full abilities and common costs. No unchanged passed full groups, npm test, push/publication/Netlify or automation.",
       "newNamesThisContinuation": 8
     },
     "previousArtistCreditRepair2714": {
@@ -965367,32 +966076,33 @@
       "netlifyPublishedDeploy": "6b0339a3c70a75ba4e6a5808"
     },
     "latestRegisteredCardAddition": {
-      "phase": 2734,
-      "artifact": "tools/target10000-registration-checkpoint-2734.json",
+      "phase": 2735,
+      "artifact": "tools/target10000-registration-checkpoint-2735.json",
       "coverage": {
-        "focusedCases": 45,
-        "relatedCases": 36,
-        "totalDistinctCases": 81,
+        "focusedCases": 59,
+        "relatedCases": 34,
+        "totalDistinctCases": 93,
         "bothSeats": true,
-        "nativePaidAndGenericNightRush": true,
-        "speedAttackerAndDoubleBreaker": true,
-        "attackEndTiming": true,
-        "exactFourOtherElementsAllTypes": true,
-        "declineOrInsufficientCountMovesNone": true,
-        "underCardsAndSealsExcluded": true,
-        "indestructibleAndEXLifeAttempts": true,
-        "nextOpponentTurnOneCreatureAndExpiry": true,
-        "ACEEntryIdentityAndResolvedGenmuPersistence": true,
-        "noncreatureEntryAfterAllowance": true,
-        "zoneLockedNightRushDeclaration": true,
+        "nativePrinted8AndGenericMana6Condition": true,
+        "graveRampAnySubsetTapped": true,
+        "paidManaSummonOncePerSource": true,
+        "existingBenFreeDistasPreserved": true,
+        "superGuardmanAndSeparateBattleDeathReplacement": true,
+        "exactFiveManaLeaveAnyDestination": true,
+        "optionalRepeatedDirectLossReplacement": true,
+        "insufficientIgnoredSealedLockedUnavailable": true,
+        "ordinaryAbilityWinAndReplacedWinDistinguished": true,
+        "persistentDeckEmptyLoss": true,
+        "CarolAndParoloDoNotChain": true,
+        "physicalOwnerGraves": true,
         "encryptedRestoreAndTwoAccountAuthority": true,
         "physicalConservation": true,
         "fullGamesRepeated": false
       },
       "added": [
         {
-          "id": "dm26rp4-005",
-          "name": "邪炎 バーン=レスク"
+          "id": "dm26rp4-S006",
+          "name": "深淵首領 ゴルフ=ゴルファンタジスタ"
         }
       ]
     },
@@ -965581,8 +966291,8 @@
       "requestedAt": "2026-12-10T12:50:26.210Z",
       "userInstruction": "目標に追加して",
       "target": 11849,
-      "currentVerifiedNames": 11831,
-      "remainingNames": 18,
+      "currentVerifiedNames": 11832,
+      "remainingNames": 17,
       "addedRequirement": "実用性の高いカードを優先する。ユーザー指定カード、採用実績が確認できるカード、汎用的な初動・マナ加速・ドロー・妨害・除去、主要テーマの不足カード、新弾の有力候補を先に扱う。用途の狭いカードや、会場・身体動作・未開封パックなどの特殊条件カードは後回しにする。採用実績と予測を区別し、選定理由を記録する。実装の容易さだけで優先度を上げない。",
       "retainedRequirements": [
         "公式能力全文・基本情報・画像・使用制限・再録・関連裁定を照合する",
@@ -965595,7 +966305,7 @@
       "codexGoalStatus": "active",
       "codexGoalBodyUpdated": false,
       "limitation": "Available goal tools do not edit objective text; native Codex UI access is disallowed. Priority is attached to both goal records in this progress file and AGENTS.md without resuming the paused goal.",
-      "resumedAt": "2026-12-10T15:06:22.023Z",
+      "resumedAt": "2026-12-10T15:16:58.049Z",
       "statusEvidence": "Existing goal returned active during this manual continuation. Priority requirement remains in AGENTS and both goal records; no automation was started."
     },
     "manualSession20261210": {
@@ -1017681,9 +1018391,9 @@
     }
   },
   "registrationStop": {
-    "phase": 2734,
+    "phase": 2735,
     "threshold": 11849,
-    "supportedNames": 11831,
+    "supportedNames": 11832,
     "pendingNames": 62,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
@@ -1017693,7 +1018403,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2734.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2735.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

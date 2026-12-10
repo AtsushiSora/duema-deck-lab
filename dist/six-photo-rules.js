@@ -16573,6 +16573,7 @@ export function createSixPhotoRules(api){
  case'reizuCast':{const y=own.hand.find(y=>y.uid===t.uid);if(y&&api.canPay(s,t.p,{cost:1,civilizations:['火'],fixedPayment:true})&&canPut(s,t.p,y,'hand',true))choice(s,t,'1マナを支払い、バロムレイズを召喚する？',[opt('召喚する',true,40,y.cardId),skip()]);break;}
  case'alternative':alternativePick(s,t);break;
  case'minoLoss':minoLoss(s,t);break;
+ case'manaLoss2735':manaLoss2735(s,t);break;
  case'diceLoss2538':diceReveal2538(s,t);break;
  case'seedLoss2634':seedLoss2634(s,t);break;
  case'crystalLoss2632':crystalLoss2632(s,t);break;
@@ -16602,6 +16603,7 @@ export function createSixPhotoRules(api){
  case'reizuCast':if(v)start(s,t,[E('Put',{origin:'hand',target:t.uid,execution:true,payment:{cost:1,civilizations:['火'],fixedPayment:true}})]);break;
  case'alternative':alternativeChosen(s,t,v);break;
  case'minoLoss':minoLoss(s,{...t,selected:[...(t.selected||[]),v]});break;
+ case'manaLoss2735':manaLoss2735(s,{...t,selected:[...(t.selected||[]),v]});break;
  case'diceLoss2538':diceResolve2538(s,t,v);break;
  case'seedLoss2634':{
   const host=own.battle.find(x=>x.uid===t.uid&&(x.incarnation||0)===t.incarnation),r=seedLossRows2634(s,t.p,host).find(r=>r.x.uid===v?.uid&&r.face===(v.face||0)&&r.serial===v.serial);
@@ -16664,6 +16666,12 @@ export function createSixPhotoRules(api){
    api.completeLossReplacement(s,card(t.source).name+'\u3067\u5893\u5730\u306e5\u679a\u3092\u597d\u304d\u306a\u9806\u5e8f\u3067\u5c71\u672d\u306e\u4e0b\u306b\u7f6e\u304d\u3001\u6557\u5317\u3092\u7f6e\u63db');return;
   }
   choice(s,{...t,op:'g34_Custom',name:'graveLoss2435'},'\u6557\u5317\u306e\u304b\u308f\u308a\u306b\u5c71\u672d\u306e\u4e0b\u3078\u7f6e\u304f\u5893\u5730\u306e\u30ab\u30fc\u30c9\u3092\u9806\u306b\u9078\u3076 ('+selected.length+'/5)',own.grave.filter(x=>!selected.includes(x.uid)).map(x=>opt(card(x).name,x.uid,30-Math.min(30,cost(card(x))),x.cardId)));
+ }
+ function manaLoss2735(s,t){
+  const own=s.players[t.p],selected=t.selected||[],host=own.battle.find(x=>x.uid===t.uid&&(x.incarnation||0)===t.incarnation);
+  if(!host||host.sealed||host.faceDown||!effective(host,s).g2735ManaLoss||!api.canMoveZone(s,t.p,'mana')||own.mana.length<5||!s.lossEvent||s.lossEvent.loser!==t.p||new Set(selected).size!==selected.length||!selected.every(uid=>own.mana.some(x=>x.uid===uid)))throw Error('Mana loss replacement is no longer available');
+  if(selected.length===5){api.payManaLoss2735(s,t.p,selected);api.completeLossReplacement(s,card(t.source).name+'：マナ5枚を墓地に置いて敗北を置換');return;}
+  choice(s,{...t,op:'g34_Custom',name:'manaLoss2735'},'敗北のかわりに墓地に置くマナを選ぶ（'+selected.length+'/5）',own.mana.filter(y=>!selected.includes(y.uid)).map(y=>opt(y.faceDown?'裏向きのマナ':card(y).name,y.uid,-cost(card(y)),y.faceDown?undefined:y.cardId)));
  }
  function minoLoss(s,t){const own=s.players[t.p],selected=t.selected||[];if(selected.length===8){const rows=selected.map(uid=>remove(own.mana,uid)).filter(Boolean);for(const y of rows)clear(y,'deck');own.deck.push(...api.shuffled(rows,Math.floor(api.random(s)*4294967296)));api.completeLossReplacement(s,'始虹帝ミノガミ：マナ8枚をシャッフルして山札の下へ置き敗北を置換');return;}choice(s,t,'敗北のかわりに山札の下へ置くマナを選ぶ（'+selected.length+'/8）',own.mana.filter(y=>!selected.includes(y.uid)).map(y=>opt(card(y).name,y.uid,-cost(card(y)),y.cardId)));}
  function alternativePick(s,t){const own=s.players[t.p],selected=t.selected||[],role=t.role;let rows,title,n;if(role==='sirius'){rows=creatures(s,t.p).filter(y=>angel(effective(y,s))&&!y.tapped);title='タップするエンジェル・コマンド5体';n=5;}else if(role==='zero'&&t.stage!=='destroy'){rows=own.hand.filter(y=>y.uid!==t.uid&&colors(card(y)).includes('闇'));title='捨てる闇の手札3枚';n=3;}else{rows=own.battle.filter(y=>(role==='reiai'||api.isCreature(s,y)&&colors(effective(y,s)).includes('闇'))&&api.canLeave(s,t.p,y));title='破壊する'+(role==='zero'?'闇のクリーチャー3体':'エレメント2つ');n=role==='zero'?3:2;}rows=rows.filter(y=>!selected.includes(y.uid));if(selected.length>=n){if(role==='zero'&&t.stage!=='destroy'){put(s,{...t,stage:'destroy',hand:selected,selected:[]});return;}const spell=own.hand.find(y=>y.uid===t.uid);if(!spell)return;if(role==='sirius')for(const uid of selected){const y=own.battle.find(y=>y.uid===uid);if(y)api.tap(s,t.p,y);}else{if(role==='zero'&&!t.discardPaid){put(s,{...t,discardPaid:true});api.discardSelected(s,t.p,t.hand,t.source,t.p);return;}api.destroyReplacementCards(s,t.p,selected,api.snapshot(s,selected.map(uid=>({player:t.p,uid}))));}const payment=role==='reiai'?{cost:5,civilizations:['光','闇','自然'],fixedPayment:true}:{cost:0,civilizations:[],fixedPayment:true};cast(s,t.p,t.uid,false,null,0,payment,'hand',role==='sirius'?'代替召喚':'代替コスト');return;}if(rows.length<n-selected.length)return;choice(s,t,title+'を選ぶ（'+selected.length+'/'+n+'）',rows.map(y=>opt(card(y).name,y.uid,-cost(card(y)),y.cardId)));}
@@ -17330,6 +17338,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   });
  },
  lossOptions(s,p,context=s.lossEvent){const out=s.players[p].mana.length>=8?active(s,p,'minogami').map(x=>opt(card(x).name+'：マナ8枚を山札の下に置く',{kind:'g34Mino',uid:x.uid},60,x.cardId)):[];
+  if(s.players[p].mana.length>=5&&api.canMoveZone(s,p,'mana'))for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2735ManaLoss)out.push(opt(card(x).name+'：マナ5枚を墓地に置いて敗北を置換',{kind:'manaLoss2735',uid:x.uid},70,x.cardId));
   for(const x of s.players[p].battle)if(seedLossRows2634(s,p,x).length)out.push(opt(card(x).name+'：手札のデモニオをこの上に進化させて敗北を置換',{kind:'seedLoss2634',uid:x.uid},80,x.cardId));
   for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2633CryMax)for(const shield of api.cryShieldOptions2633(s,p))out.push(opt(card(x).name+'：シールド'+(s.players[p].shields.findIndex(y=>api.shieldGroup(y)===shield)+1)+'を墓地に置いて敗北を置換',{kind:'cryShield2633',uid:x.uid,shield},70,x.cardId));
   if(s.players[p].mana.filter(x=>x.faceDown).length>=3)for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2632CrystalKappa)out.push(opt(card(x).name+'：裏向きのマナ3枚を表向きにして敗北を置換',{kind:'crystalLoss2632',uid:x.uid},70,x.cardId));
@@ -17354,6 +17363,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  beginSeedLoss2634(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(x)seedLoss2634(s,{op:'g34_Custom',name:'seedLoss2634',p,source:x.cardId,uid,incarnation:x.incarnation||0});},
  beginCrystalLoss2632(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(x&&hooks.lossOptions(s,p).some(o=>o.value?.kind==='crystalLoss2632'&&o.value.uid===uid))crystalLoss2632(s,{op:'g34_Custom',name:'crystalLoss2632',p,source:x.cardId,uid,incarnation:x.incarnation||0,selected:[]});},
  beginGraveLoss2435(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(x)graveLoss2435(s,{op:'g34_Custom',name:'graveLoss2435',p,source:x.cardId,uid,incarnation:x.incarnation||0,selected:[]});},
+ beginManaLoss2735(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(x&&hooks.lossOptions(s,p).some(o=>o.value?.kind==='manaLoss2735'&&o.value.uid===uid))manaLoss2735(s,{op:'g34_Custom',name:'manaLoss2735',p,source:x.cardId,uid,incarnation:x.incarnation||0,selected:[]});},
  beginLoss(s,p,uid){const x=s.players[p].battle.find(x=>x.uid===uid);if(x)minoLoss(s,{op:'g34_Custom',name:'minoLoss',p,source:x.cardId,uid,selected:[]});},
  muku(s,p,x){return ninja(effective(x,s))?active(s,p,'mukujimmed').filter(y=>!used(s,'g34Muku',y)).map(y=>({uid:y.uid,key:key(y),cardId:y.cardId})):[];},
  useMuku(s,p,k){(s.g34Muku??={})[k]=s.turn;},

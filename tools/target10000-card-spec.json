@@ -212379,5 +212379,54 @@
         "g2725NightRush": true
       }
     }
+  },
+  "dm26rp4-S006": {
+    "phase": 2735,
+    "faces": [
+      {
+        "name": "深淵首領 ゴルフ=ゴルファンタジスタ",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 8,
+        "costText": "8",
+        "race": "ジャイアント・ドラゴン/ヴェールアビス",
+        "powerText": "17000",
+        "abilityText": "自分の墓地にカードが５枚以上あれば、このクリーチャーを６支払って自分のマナゾーンから召喚してもよい。\nスーパーガードマン\nT・ブレイカー\nこのクリーチャーが出た時、自分の墓地にあるカードを好きな枚数、タップしてマナゾーンに置いてもよい。\n各ターンに１度、クリーチャーを自分のマナゾーンから召喚してもよい。\nこのクリーチャーが離れる時または自分がゲームに負ける時、かわりに自分のマナゾーンにあるカードを５枚、墓地に置いてもよい。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g568Alt": {
+        "origin": "mana",
+        "cost": 6,
+        "paymentColors": [],
+        "condition": {
+          "g1484ZoneCount": {
+            "zone": "grave",
+            "min": 5
+          }
+        }
+      },
+      "superGuardman": true,
+      "breaker": 3,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "to": "mana",
+          "n": "all",
+          "optional": true,
+          "tapped": true
+        }
+      ],
+      "g35Role": "ben",
+      "g2735PaidManaSummon": true,
+      "g2066ManaGuard": 5,
+      "g2735ManaLoss": true
+    }
   }
 }
