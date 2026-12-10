@@ -211429,5 +211429,180 @@
         }
       ]
     }
+  },
+  "dm26rp4-039": {
+    "phase": 2725,
+    "faces": [
+      {
+        "name": "邪速 トッシン=ハイク",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 4,
+        "costText": "4",
+        "race": "マジック・ソニック・コマンド/ルージュアビス",
+        "powerText": "4000",
+        "abilityText": "ナイトラッシュ③（このクリーチャーを③支払って自分の墓地から召喚してもよい。そうしたら、このターン、このクリーチャーはプレイヤーを攻撃でき、このターンの終わりに山札の下に置かれる）\nスピードアタッカー（このクリーチャーは召喚酔いしない）",
+        "missingFields": []
+      },
+      {
+        "name": "♪ヒョウリュウモノ エイゴナラバ キャストアウェイ",
+        "typeText": "呪文",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "race": "マジック・アビス・ソング",
+        "powerText": "",
+        "abilityText": "自分のシールドを１つ墓地に置き、カードを２枚引く。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "g568Alt": {
+        "origin": "grave",
+        "cost": 3,
+        "paymentColors": [],
+        "g2725NightRush": true
+      },
+      "spellFace": {
+        "name": "♪ヒョウリュウモノ エイゴナラバ キャストアウェイ",
+        "type": "spell",
+        "cost": 2,
+        "civ": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "race": "マジック・アビス・ソング",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "ShieldGrave",
+            "g239ShieldGrave": true
+          },
+          {
+            "op": "Draw",
+            "n": 2
+          }
+        ]
+      }
+    }
+  },
+  "dm26rp4-029": {
+    "phase": 2725,
+    "faces": [
+      {
+        "name": "邪輪 ハック=ロコモクサス",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "race": "メカ・デル・ディネロ/ブランアビス",
+        "powerText": "2500",
+        "abilityText": "相手の、クリーチャーの能力または呪文によって、自分の手札は捨てられない。",
+        "missingFields": []
+      },
+      {
+        "name": "スチーム・スピア",
+        "typeText": "呪文",
+        "civilizationText": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "race": "メカ・アビス・テック",
+        "powerText": "",
+        "abilityText": "相手の手札を見る。その中から１枚選び、シールド化してもよい。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g591HandShield": true,
+      "spellFace": {
+        "name": "スチーム・スピア",
+        "type": "spell",
+        "cost": 3,
+        "civ": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "race": "メカ・アビス・テック",
+        "effect": "champion",
+        "g48Effect": "Pakrio"
+      }
+    }
+  },
+  "dm26rp4-043": {
+    "phase": 2725,
+    "faces": [
+      {
+        "name": "邪精 カラカサ=スイング",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "race": "ジャイアント・スノーフェアリー/ヴェールアビス",
+        "powerText": "2000",
+        "abilityText": "相手のクリーチャーが手札以外から出た時、それを持ち主のマナゾーンに置く。",
+        "missingFields": []
+      },
+      {
+        "name": "巨打傘打",
+        "typeText": "呪文",
+        "civilizationText": "闇/自然",
+        "civilizations": [
+          "闇",
+          "自然"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "race": "ジャイアント・アビス・スキル",
+        "powerText": "",
+        "abilityText": "自分の墓地またはマナゾーンにあるクリーチャーを１体選ぶ。このターン、そのクリーチャーをそのゾーンから召喚してもよい。\nこのターン、次に召喚する自分のクリーチャーのコストを２少なくする。ただしコストは０以下にはならない。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g601OffHandMana": true,
+      "spellFace": {
+        "name": "巨打傘打",
+        "type": "spell",
+        "cost": 2,
+        "civ": "闇/自然",
+        "civilizations": [
+          "闇",
+          "自然"
+        ],
+        "race": "ジャイアント・アビス・スキル",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "ZoneSummon2725"
+          },
+          {
+            "op": "NextReduction456",
+            "type": "creature",
+            "amount": 2,
+            "g2072SpellEffect": true
+          }
+        ]
+      }
+    }
   }
 }

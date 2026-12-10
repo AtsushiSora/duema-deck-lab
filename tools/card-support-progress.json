@@ -1,10 +1,10 @@
 {
-  "checkedAt": "2026-12-07",
-  "catalogueNames": 11874,
-  "supportedNames": 11811,
+  "checkedAt": "2026-12-10",
+  "catalogueNames": 11877,
+  "supportedNames": 11814,
   "pendingNames": 63,
-  "phase": 2724,
-  "added": 2,
+  "phase": 2725,
+  "added": 3,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
   "nextAbilityGroups": [
@@ -917676,23 +917676,443 @@
       ],
       "verifiedCodeCommit": "958fa7f365b2a3aac65b0e7e8fff821635c14290",
       "localCommit": "958fa7f365b2a3aac65b0e7e8fff821635c14290"
+    },
+    {
+      "phase": 2725,
+      "checkedAt": "2026-12-10T07:28:35.309Z",
+      "baseline": "8ec18326fd24da68eb32c80fe5873a9d9805dbf4",
+      "status": "verified-local",
+      "target": 11849,
+      "before": 11811,
+      "currentNames": 11814,
+      "supported": 11814,
+      "pending": 63,
+      "remainingNames": 35,
+      "added": [
+        {
+          "id": "dm26rp4-039",
+          "name": "邪速 トッシン=ハイク / ♪ヒョウリュウモノ エイゴナラバ キャストアウェイ"
+        },
+        {
+          "id": "dm26rp4-029",
+          "name": "邪輪 ハック=ロコモクサス / スチーム・スピア"
+        },
+        {
+          "id": "dm26rp4-043",
+          "name": "邪精 カラカサ=スイング / 巨打傘打"
+        }
+      ],
+      "reprints": [],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2725,
+        "baseline": "8ec18326fd24da68eb32c80fe5873a9d9805dbf4",
+        "originalDefinitionsUnchanged": 11811,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11814,
+        "uniqueIds": 11814,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": false,
+        "oldDetailsRowsUnchanged": 11885,
+        "newCatalogueNames": 3,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "verifiedMalformedNameAliasesCorrected": 0,
+        "verifiedPrintNameAliasesCorrected": 0,
+        "canonicalNameCountDelta": 0,
+        "existingImageUrlsUnchanged": 11811,
+        "existingImageReferenceRowsUnchanged": 16054,
+        "officialPrintsReviewed": 3,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "research-2725": {
+          "name": "research-2725",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/dec10/prepare2725.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.577,
+          "log": "tmp/duema-target-10000/research-2725.log",
+          "passed": 0,
+          "logSha256": "1198d04ed352d5c13e473ca9c5fb996b3a3e254645943ddd195a25a896da903f"
+        },
+        "official-2725": {
+          "name": "official-2725",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2725.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.249,
+          "log": "tmp/duema-target-10000/official-2725.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2725-corrected": {
+          "name": "focused-2725-corrected",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2725-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.035,
+          "log": "tmp/duema-target-10000/focused-2725-corrected.log",
+          "passed": 65,
+          "logSha256": "52e5f7c9a155629cdc796c50879647ef19f6ce6c64d7e560e6c227e5b8c3f5d0"
+        },
+        "focused-2725-edges": {
+          "name": "focused-2725-edges",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Tossin spell removes every|Steam Spear respects global|Night Rush printed cost remains|Giant Thunder mana summon requires",
+            "tests/standard2725-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.047,
+          "log": "tmp/duema-target-10000/focused-2725-edges.log",
+          "passed": 8,
+          "logSha256": "006afbd286f32112b217597c94225da7c6fe85f3f9733b79fd92263c06548208"
+        },
+        "edge-2725-printed-cost": {
+          "name": "edge-2725-printed-cost",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Night Rush printed cost remains",
+            "tests/standard2725-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.044,
+          "log": "tmp/duema-target-10000/edge-2725-printed-cost.log",
+          "passed": 2,
+          "logSha256": "9661b26345c7b69978d9ab2bf2f78b9d8373e673c59e7df942a96d7de65f26a7"
+        },
+        "focused-2725-inspection-fix": {
+          "name": "focused-2725-inspection-fix",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Steam Spear|legacy Pakrio|new multicolor spell halves",
+            "tests/standard2725-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.292,
+          "log": "tmp/duema-target-10000/focused-2725-inspection-fix.log",
+          "passed": 14,
+          "logSha256": "29e352b9b3203838f79a78f966676c0fc2729787d5e133755c17b0b44759fd11"
+        },
+        "related-2725-native-rush": {
+          "name": "related-2725-native-rush",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^native Abyss Rush|^Jashin grants Abyss Rush|^Abyss Rush player permission",
+            "tests/abyss-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.972,
+          "log": "tmp/duema-target-10000/related-2725-native-rush.log",
+          "passed": 3,
+          "logSha256": "4ca3001cb83ca68c5b4b60e89b464ae3e144474a881ba6503b9b10a01452ec3d"
+        },
+        "related-2725-explicit-cases": {
+          "name": "related-2725-explicit-cases",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=^official alternative-payment|^tapped mana still provides|^conditional cheap summon|^Shelf still references|^バンカー|^dm24rp2-031 blocks|^dmrp08-003|^Nije cannot|^S・バック treats|^self-discard replaces",
+            "tests/standard568-effects.test.mjs",
+            "tests/standard591-effects.test.mjs",
+            "tests/standard601-effects.test.mjs",
+            "tests/standard625-effects.test.mjs",
+            "tests/standard2071-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.351,
+          "log": "tmp/duema-target-10000/related-2725-explicit-cases.log",
+          "passed": 12,
+          "logSha256": "6f11415d9c8bc691da9d937b6c778caccf6b096381e0f992efe44bf97a882bbb"
+        },
+        "related-2725-permission-discount": {
+          "name": "related-2725-permission-discount",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=^Mana|^mana|^the alternative end effect|^a replaced entry|^Ice unused grants|^Ice",
+            "tests/standard1221-effects.test.mjs",
+            "tests/standard1288-effects.test.mjs",
+            "tests/standard2237-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.774,
+          "log": "tmp/duema-target-10000/related-2725-permission-discount.log",
+          "passed": 27,
+          "logSha256": "4d7917d3296bcaf00db85b322f79f9ff63cd912b61b9c05bdf0f6527ce5fa249"
+        },
+        "related-2725-interface": {
+          "name": "related-2725-interface",
+          "command": [
+            "node",
+            "--test",
+            "tests/card-art.test.mjs",
+            "tests/card-printings.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.742,
+          "log": "tmp/duema-target-10000/related-2725-interface.log",
+          "passed": 17,
+          "logSha256": "64f547c382814d740f681eddaa74a500be5d164ca9de773b6c48542e8f406599"
+        },
+        "check-2725-inspection-final": {
+          "name": "check-2725-inspection-final",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.022,
+          "log": "tmp/duema-target-10000/check-2725-inspection-final.log",
+          "passed": 0,
+          "logSha256": "6de7b3122954b42f3750a24bbe08e746aed78261f4ce074729256d7ce7cd5a7c"
+        },
+        "audit-2725": {
+          "name": "audit-2725",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.105,
+          "log": "tmp/duema-target-10000/audit-2725.log",
+          "passed": 0,
+          "logSha256": "e9dc4deb5ab9b7ae5194629e23d5d014fd706c0572cec4fed968ac20bd71de97"
+        },
+        "invariants-2725-fixed": {
+          "name": "invariants-2725-fixed",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/invariants.mjs",
+            "2725"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.711,
+          "log": "tmp/duema-target-10000/invariants-2725-fixed.log",
+          "passed": 0,
+          "logSha256": "d78c9e811e002b97ff725fb31a559302acb6cf0a88f170284fa125eb70c61d1e"
+        }
+      },
+      "coverage": {
+        "uniqueBatchCases": 77,
+        "relatedCaseCount": 59,
+        "totalDistinctCases": 136,
+        "bothSeats": true,
+        "bothFaces": true,
+        "nativePayment": true,
+        "graveManaRestrictions": true,
+        "expiryAndZoneVisitIdentity": true,
+        "privateInspectionAndAuthority": true,
+        "aesSaveRestoreAndPhysicalConservation": true,
+        "completeGamesClaimedPassed": false,
+        "broadAttemptsStoppedAndRecorded": true
+      },
+      "totalTestsPassed": 136,
+      "counting": "77 unique cases in standard2725, validated via initial complete65 +8 edges +4 later cases. Two revised printed-cost cases and10 rechecked inspection cases overlap and are not double counted. Related3+12+27+17=59.",
+      "manifest": "tools/support-phase-2725.json",
+      "repairs": [
+        {
+          "kind": "test-fixture-corrections",
+          "detail": "Initial expectations wrongly prohibited grave activation under Genmu (official QA41987/34193), referenced e.faces instead of public playFaces, assumed BIG cost6 rather than7, and skipped native manual mana-payment before server choices. Corrected fixtures and validated affected cases."
+        },
+        {
+          "kind": "batch-compatibility-regeneration",
+          "detail": "One check saw a stale cards hash after the selected-spell discount suppression flag changed. Regenerated online compatibility and final check passed."
+        },
+        {
+          "kind": "invariant-evidence",
+          "detail": "First invariant run lacked the three catalogueAdditions rows in its manifest; supplied actual source rows and invariant passed. Existing rows unchanged."
+        },
+        {
+          "kind": "complete-private-inspection",
+          "detail": "Steam Spear reuses Pakrio. Added private g585Peek for full hand inspection even when shield placement is prohibited; verified both controllers, opponent projection exclusion and legacy Pakrio."
+        }
+      ],
+      "held": [
+        {
+          "name": "「　」の頂天 クリス=タブラ=デウス / タマシード新サイクル",
+          "reason": "New official video evidence exists; not selected in this 3-card batch. Full source frame/rules review still required; not counted."
+        }
+      ],
+      "nextCandidates": [
+        "https://www.youtube.com/watch?v=P6MywTAqp6A",
+        "https://www.youtube.com/watch?v=y9iQrL_-07g",
+        "Official December9 Tamaseed cycle full video",
+        "https://corocoro-news.jp/news/"
+      ],
+      "registeredCardVerificationPending": [],
+      "incompleteVerification": [],
+      "interruptedBroadVerification": [
+        {
+          "name": "related-2725-effects",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard568-effects.test.mjs",
+            "tests/standard591-effects.test.mjs",
+            "tests/standard601-effects.test.mjs",
+            "tests/standard625-effects.test.mjs",
+            "tests/standard1221-effects.test.mjs",
+            "tests/standard1288-effects.test.mjs",
+            "tests/standard2071-effects.test.mjs",
+            "tests/standard2237-effects.test.mjs",
+            "tests/abyss-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 295.752,
+          "log": "tmp/duema-target-10000/related-2725-effects.log",
+          "status": "中断・合否未確認",
+          "logSha256": "c5ace9513f62269901904d098716d319716e119b90e3a451685c5e6f61ef859c",
+          "reason": "Broad file selections contained No13 full AI/random/worker games, complete borrowed-entry corpus, standard568 full games or costly AI inspection. Only this run process group was stopped; existing work was untouched. These broad groups are not claimed passed; related effect cases were subsequently selected by explicit positive names.",
+          "requiredForThisBatch": false,
+          "replacementRuns": [
+            "related-2725-native-rush",
+            "related-2725-explicit-cases",
+            "related-2725-permission-discount"
+          ],
+          "next": "Do not rerun these broad commands. For future long coverage, split individual named cases and retain historical long-game-review-20261207 evidence."
+        },
+        {
+          "name": "related-2725-scoped",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=^(?!every supported borrowed entry ability)",
+            "tests/standard568-effects.test.mjs",
+            "tests/standard591-effects.test.mjs",
+            "tests/standard601-effects.test.mjs",
+            "tests/standard625-effects.test.mjs",
+            "tests/standard1221-effects.test.mjs",
+            "tests/standard1288-effects.test.mjs",
+            "tests/standard2071-effects.test.mjs",
+            "tests/standard2237-effects.test.mjs",
+            "tests/abyss-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 61.138,
+          "log": "tmp/duema-target-10000/related-2725-scoped.log",
+          "status": "中断・合否未確認",
+          "logSha256": "9ed1457e05014be793da9d45063627d5937c88974884ba7248141acf82bbcf60",
+          "reason": "Broad file selections contained No13 full AI/random/worker games, complete borrowed-entry corpus, standard568 full games or costly AI inspection. Only this run process group was stopped; existing work was untouched. These broad groups are not claimed passed; related effect cases were subsequently selected by explicit positive names.",
+          "requiredForThisBatch": false,
+          "replacementRuns": [
+            "related-2725-native-rush",
+            "related-2725-explicit-cases",
+            "related-2725-permission-discount"
+          ],
+          "next": "Do not rerun these broad commands. For future long coverage, split individual named cases and retain historical long-game-review-20261207 evidence."
+        },
+        {
+          "name": "related-2725-static-payment",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/standard568-effects.test.mjs",
+            "tests/standard591-effects.test.mjs",
+            "tests/standard601-effects.test.mjs",
+            "tests/standard625-effects.test.mjs",
+            "tests/standard1221-effects.test.mjs",
+            "tests/standard1288-effects.test.mjs",
+            "tests/standard2071-effects.test.mjs",
+            "tests/standard2237-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 63.822,
+          "log": "tmp/duema-target-10000/related-2725-static-payment.log",
+          "status": "中断・合否未確認",
+          "logSha256": "aae206b5d39b246382c139b0238227af51b45f9965bbc31a1a1b8dae6644486f",
+          "reason": "Broad file selections contained No13 full AI/random/worker games, complete borrowed-entry corpus, standard568 full games or costly AI inspection. Only this run process group was stopped; existing work was untouched. These broad groups are not claimed passed; related effect cases were subsequently selected by explicit positive names.",
+          "requiredForThisBatch": false,
+          "replacementRuns": [
+            "related-2725-native-rush",
+            "related-2725-explicit-cases",
+            "related-2725-permission-discount"
+          ],
+          "next": "Do not rerun these broad commands. For future long coverage, split individual named cases and retain historical long-game-review-20261207 evidence."
+        },
+        {
+          "name": "related-2725-effect-only",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=^(?!legal forty CPU game finishes)",
+            "tests/standard568-effects.test.mjs",
+            "tests/standard591-effects.test.mjs",
+            "tests/standard601-effects.test.mjs",
+            "tests/standard625-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 90.473,
+          "log": "tmp/duema-target-10000/related-2725-effect-only.log",
+          "status": "中断・合否未確認",
+          "logSha256": "2a8f49397d9a73319b25c263adae995ec9c280154690c99c5ae44caa1663ed60",
+          "reason": "Broad file selections contained No13 full AI/random/worker games, complete borrowed-entry corpus, standard568 full games or costly AI inspection. Only this run process group was stopped; existing work was untouched. These broad groups are not claimed passed; related effect cases were subsequently selected by explicit positive names.",
+          "requiredForThisBatch": false,
+          "replacementRuns": [
+            "related-2725-native-rush",
+            "related-2725-explicit-cases",
+            "related-2725-permission-discount"
+          ],
+          "next": "Do not rerun these broad commands. For future long coverage, split individual named cases and retain historical long-game-review-20261207 evidence."
+        }
+      ],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "engineVersion": "0.605.41",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2724,
-    "nextPhase": 2725,
+    "lastVerifiedPhase": 2725,
+    "nextPhase": 2726,
     "workInProgress": false,
     "nextCandidates": [
       "https://www.youtube.com/watch?v=P6MywTAqp6A",
-      "dm12-005",
-      "dmex18-051",
-      "dm22rp2-007",
-      "dmex03-021",
-      "dmx22b-103",
-      "dmx12b-019",
-      "dmx22b-045"
+      "https://www.youtube.com/watch?v=y9iQrL_-07g",
+      "Official December9 Tamaseed cycle full video",
+      "https://corocoro-news.jp/news/"
     ],
-    "steps": "音読2種類はユーザー承認の簡易判定で実装・検証済み。実データ11,811種類、重複0。目標11,849まで残り38種類。他の外部条件43種・相互敗北の未回答相談と従来の未完了検証は維持。今回の2枚のみ完了、公開・自動登録再開なし。",
+    "steps": "Start from local verified commit; audit nameKey, status, staged diff and running processes. Check fresh publisher sources first, retain difficult old holds. Read test names before execution; select short effects by positive case names. No full npm test or repeated broad AI/worker corpora.",
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -918536,12 +918956,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2724,
-      "baseline": "268d7fc77dfec2979f5ec7154bdf51624076a776",
-      "supportedNames": 11811,
-      "artifact": "tools/target10000-registration-checkpoint-2724.json",
-      "checkedAt": "2026-12-06T22:47:33.461Z",
-      "localCommit": "958fa7f365b2a3aac65b0e7e8fff821635c14290"
+      "phase": 2725,
+      "baseline": "8ec18326fd24da68eb32c80fe5873a9d9805dbf4",
+      "supportedNames": 11814,
+      "artifact": "tools/target10000-registration-checkpoint-2725.json",
+      "checkedAt": "2026-12-10T07:28:35.309Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -921605,8 +922024,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11811,
-      "remaining": 38,
+      "currentNames": 11814,
+      "remaining": 35,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -921615,22 +922034,22 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2724,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2724.json",
+      "lastPhase": 2725,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2725.json",
       "nextCandidates": [
-        "dm12-005",
-        "dm22rp2-007",
-        "dmex03-021",
-        "dmex18-051"
+        "https://www.youtube.com/watch?v=P6MywTAqp6A",
+        "https://www.youtube.com/watch?v=y9iQrL_-07g",
+        "Official December9 Tamaseed cycle full video",
+        "https://corocoro-news.jp/news/"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerifiedCodeCommit": "958fa7f365b2a3aac65b0e7e8fff821635c14290",
       "lastVerifiedCommit": "958fa7f365b2a3aac65b0e7e8fff821635c14290",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Raw65 minus11 alternate-title reprints leaves54 possible distinct types;2 narration cards are explicitly user-deferred, leaving at most52 currently known non-deferred types for a62-type target gap. This is a bounded known-candidate inventory, not a global proof; at least10 additional distinct candidates must be discovered. Parlock was newly registered only after official QA37816 resolved static text substitution.",
+      "countExplanation": "Current live nameKey count11,814; target11,849 leaves35. Three genuine new publisher previews added;63 raw pending entries remain, including alternate-title reprints and unresolved special conditions. This local inventory is not a complete global catalogue.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11850,
+      "knownCatalogueNames": 11877,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -921639,7 +922058,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 456,
+      "addedNames": 459,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -954942,8 +955361,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11811,
-      "remaining": 38,
+      "currentNames": 11814,
+      "remaining": 35,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -954952,22 +955371,22 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2724,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2724.json",
+      "lastPhase": 2725,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2725.json",
       "nextCandidates": [
-        "dm12-005",
-        "dm22rp2-007",
-        "dmex03-021",
-        "dmex18-051"
+        "https://www.youtube.com/watch?v=P6MywTAqp6A",
+        "https://www.youtube.com/watch?v=y9iQrL_-07g",
+        "Official December9 Tamaseed cycle full video",
+        "https://corocoro-news.jp/news/"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerifiedCodeCommit": "958fa7f365b2a3aac65b0e7e8fff821635c14290",
       "lastVerifiedCommit": "958fa7f365b2a3aac65b0e7e8fff821635c14290",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Raw65 minus11 alternate-title reprints leaves54 possible distinct types;2 narration cards are explicitly user-deferred, leaving at most52 currently known non-deferred types for a62-type target gap. This is a bounded known-candidate inventory, not a global proof; at least10 additional distinct candidates must be discovered. Parlock was newly registered only after official QA37816 resolved static text substitution.",
+      "countExplanation": "Current live nameKey count11,814; target11,849 leaves35. Three genuine new publisher previews added;63 raw pending entries remain, including alternate-title reprints and unresolved special conditions. This local inventory is not a complete global catalogue.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11850,
+      "knownCatalogueNames": 11877,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -954976,7 +955395,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 456,
+      "addedNames": 459,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -956301,11 +956720,11 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11811,
-      "addedNames": 335,
-      "remaining": 38,
+      "currentNames": 11814,
+      "addedNames": 338,
+      "remaining": 35,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2724,
+      "lastVerifiedPhase": 2725,
       "lastVerifiedCodeCommit": "958fa7f365b2a3aac65b0e7e8fff821635c14290",
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
@@ -956660,13 +957079,13 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-06T22:47:33.461Z",
+      "checkedAt": "2026-12-10T07:28:35.309Z",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11811,
-      "completedNames": 58,
-      "remainingNames": 38,
+      "currentSupportedNames": 11814,
+      "completedNames": 61,
+      "remainingNames": 35,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -956707,7 +957126,8 @@
         2721,
         2722,
         2723,
-        2724
+        2724,
+        2725
       ],
       "added": [
         {
@@ -956973,6 +957393,24 @@
           "name": "ナレーターの助",
           "phase": 2724,
           "checkpoint": "tools/target10000-registration-checkpoint-2724.json"
+        },
+        {
+          "id": "dm26rp4-039",
+          "name": "邪速 トッシン=ハイク / ♪ヒョウリュウモノ エイゴナラバ キャストアウェイ",
+          "phase": 2725,
+          "checkpoint": "tools/target10000-registration-checkpoint-2725.json"
+        },
+        {
+          "id": "dm26rp4-029",
+          "name": "邪輪 ハック=ロコモクサス / スチーム・スピア",
+          "phase": 2725,
+          "checkpoint": "tools/target10000-registration-checkpoint-2725.json"
+        },
+        {
+          "id": "dm26rp4-043",
+          "name": "邪精 カラカサ=スイング / 巨打傘打",
+          "phase": 2725,
+          "checkpoint": "tools/target10000-registration-checkpoint-2725.json"
         }
       ],
       "latestVerifiedCodeCommit": "958fa7f365b2a3aac65b0e7e8fff821635c14290",
@@ -957115,7 +957553,7 @@
         "sha256": "f1066364a179b8aa39daefac1135b056a290184ad7928905816fc1be9bac064e",
         "verifiedBy": "Official two images + focused-2700-6099-final + check-2700 + build-card-printings.mjs; included as a separate verified generated-table commit after main phase2700 commit."
       },
-      "latestVerifiedPhase": 2724,
+      "latestVerifiedPhase": 2725,
       "resolvedHolds": [
         {
           "id": "dm25rp4-025",
@@ -957285,10 +957723,10 @@
         "checkPassed": true,
         "localCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa"
       },
-      "currentNames": 11811,
-      "addedNames": 58,
-      "remaining": 38,
-      "lastVerifiedPhase": 2724,
+      "currentNames": 11814,
+      "addedNames": 61,
+      "remaining": 35,
+      "lastVerifiedPhase": 2725,
       "latestBasicInformationCorrection": {
         "artifact": "tools/target10000-blaster-civilization-correction-2722.json",
         "id": "dm26rp4-010",
@@ -957298,21 +957736,30 @@
       "narrationPolicy": "tools/target10000-narration-simple-rule2724.json"
     },
     "lastTurnResult": {
-      "checkedAt": "2026-12-06T17:51:19.112275+00:00",
-      "phases": [],
-      "kind": "current-candidate-scope-reconciliation",
-      "supportedNames": 11787,
-      "remainingNames": 62,
-      "addedNames": 0,
-      "rawPendingNames": 65,
-      "alternateReprintsNotCounted": 11,
-      "narrationExplicitlyDeferred": 2,
-      "nonDeferredNewTypeUpperBound": 52,
-      "additionalDistinctCandidatesNeededAtLeast": 10,
-      "staleRegisteredHoldCorrected": "dmx22b-021",
-      "artifact": "tools/target10000-pending-scope-audit-2724.json",
-      "applicationPathsUnchanged": 491,
-      "existingIdsAndFormatsPreserved": true,
+      "checkedAt": "2026-12-10T07:28:35.309Z",
+      "phases": [
+        2725
+      ],
+      "kind": "three-publisher-preview-twinpacts",
+      "supportedNames": 11814,
+      "addedNames": 3,
+      "remainingNames": 35,
+      "target": 11849,
+      "artifact": "tools/target10000-registration-checkpoint-2725.json",
+      "verification": {
+        "uniqueBatchCases": 77,
+        "relatedCaseCount": 59,
+        "totalDistinctCases": 136,
+        "bothSeats": true,
+        "bothFaces": true,
+        "nativePayment": true,
+        "graveManaRestrictions": true,
+        "expiryAndZoneVisitIdentity": true,
+        "privateInspectionAndAuthority": true,
+        "aesSaveRestoreAndPhysicalConservation": true,
+        "completeGamesClaimedPassed": false,
+        "broadAttemptsStoppedAndRecorded": true
+      },
       "publication": {
         "pushed": false,
         "pages": false,
@@ -957741,20 +958188,20 @@
       "historicalResearchPreserved": true
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-06T22:47:33.461Z",
+      "checkedAt": "2026-12-10T07:28:35.309Z",
       "status": "manual-registration-active-new-primary-discoveries",
       "workInProgress": false,
       "newNames": 0,
-      "supportedNames": 11811,
-      "remainingTo11849": 38,
-      "lastVerifiedRegistrationPhase": 2724,
-      "nextPhase": 2725,
+      "supportedNames": 11814,
+      "remainingTo11849": 35,
+      "lastVerifiedRegistrationPhase": 2725,
+      "nextPhase": 2726,
       "noPublication": true,
       "sourceEvidence": "tools/target10000-physical-print-identity-audit-2716.json",
       "scopeQuestion": "awaiting-user-answer",
       "narration": "2種類ともユーザー承認の自己申告・CPU成功の簡易ルールで実装／検証済み。",
       "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json",
-      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2724.json",
+      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2725.json",
       "latestIndependentSourceValidation": [
         "artist2717-followup-search",
         "artist2717-followup-source-audit",
@@ -957805,7 +958252,7 @@
       ],
       "currentInventoryNewTypeUpperBound": 52,
       "additionalDistinctCandidatesNeededAtLeast": 10,
-      "nextIndependentWork": "Seek new primary evidence that resolves actual complete-card gaps, or additional genuinely distinct official cards beyond this local inventory. Do not repeat unchanged SoulPhoenix/Monjiro sources, viewed images or broad/long groups as substitute progress.",
+      "nextIndependentWork": "Start from local verified commit; audit nameKey, status, staged diff and running processes. Check fresh publisher sources first, retain difficult old holds. Read test names before execution; select short effects by positive case names. No full npm test or repeated broad AI/worker corpora.",
       "newNamesThisContinuation": 8
     },
     "previousArtistCreditRepair2714": {
@@ -959876,7 +960323,160 @@
       "pagesUrl": "https://atsushisora.github.io/duema-deck-lab/?app_update=0.722.41",
       "pagesRun": "https://github.com/AtsushiSora/duema-deck-lab/actions/runs/47802360586",
       "netlifyPublishedDeploy": "6b0339a3c70a75ba4e6a5808"
-    }
+    },
+    "latestRegisteredCardAddition": {
+      "phase": 2725,
+      "artifact": "tools/target10000-registration-checkpoint-2725.json",
+      "coverage": {
+        "uniqueBatchCases": 77,
+        "relatedCaseCount": 59,
+        "totalDistinctCases": 136,
+        "bothSeats": true,
+        "bothFaces": true,
+        "nativePayment": true,
+        "graveManaRestrictions": true,
+        "expiryAndZoneVisitIdentity": true,
+        "privateInspectionAndAuthority": true,
+        "aesSaveRestoreAndPhysicalConservation": true,
+        "completeGamesClaimedPassed": false,
+        "broadAttemptsStoppedAndRecorded": true
+      },
+      "added": [
+        {
+          "id": "dm26rp4-039",
+          "name": "邪速 トッシン=ハイク / ♪ヒョウリュウモノ エイゴナラバ キャストアウェイ"
+        },
+        {
+          "id": "dm26rp4-029",
+          "name": "邪輪 ハック=ロコモクサス / スチーム・スピア"
+        },
+        {
+          "id": "dm26rp4-043",
+          "name": "邪精 カラカサ=スイング / 巨打傘打"
+        }
+      ]
+    },
+    "additionalInterrupted2725": [
+      {
+        "name": "related-2725-effects",
+        "command": [
+          "node",
+          "--test",
+          "tests/standard568-effects.test.mjs",
+          "tests/standard591-effects.test.mjs",
+          "tests/standard601-effects.test.mjs",
+          "tests/standard625-effects.test.mjs",
+          "tests/standard1221-effects.test.mjs",
+          "tests/standard1288-effects.test.mjs",
+          "tests/standard2071-effects.test.mjs",
+          "tests/standard2237-effects.test.mjs",
+          "tests/abyss-effects.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 295.752,
+        "log": "tmp/duema-target-10000/related-2725-effects.log",
+        "status": "中断・合否未確認",
+        "logSha256": "c5ace9513f62269901904d098716d319716e119b90e3a451685c5e6f61ef859c",
+        "reason": "Broad file selections contained No13 full AI/random/worker games, complete borrowed-entry corpus, standard568 full games or costly AI inspection. Only this run process group was stopped; existing work was untouched. These broad groups are not claimed passed; related effect cases were subsequently selected by explicit positive names.",
+        "requiredForThisBatch": false,
+        "replacementRuns": [
+          "related-2725-native-rush",
+          "related-2725-explicit-cases",
+          "related-2725-permission-discount"
+        ],
+        "next": "Do not rerun these broad commands. For future long coverage, split individual named cases and retain historical long-game-review-20261207 evidence."
+      },
+      {
+        "name": "related-2725-scoped",
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=1",
+          "--test-name-pattern=^(?!every supported borrowed entry ability)",
+          "tests/standard568-effects.test.mjs",
+          "tests/standard591-effects.test.mjs",
+          "tests/standard601-effects.test.mjs",
+          "tests/standard625-effects.test.mjs",
+          "tests/standard1221-effects.test.mjs",
+          "tests/standard1288-effects.test.mjs",
+          "tests/standard2071-effects.test.mjs",
+          "tests/standard2237-effects.test.mjs",
+          "tests/abyss-effects.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 61.138,
+        "log": "tmp/duema-target-10000/related-2725-scoped.log",
+        "status": "中断・合否未確認",
+        "logSha256": "9ed1457e05014be793da9d45063627d5937c88974884ba7248141acf82bbcf60",
+        "reason": "Broad file selections contained No13 full AI/random/worker games, complete borrowed-entry corpus, standard568 full games or costly AI inspection. Only this run process group was stopped; existing work was untouched. These broad groups are not claimed passed; related effect cases were subsequently selected by explicit positive names.",
+        "requiredForThisBatch": false,
+        "replacementRuns": [
+          "related-2725-native-rush",
+          "related-2725-explicit-cases",
+          "related-2725-permission-discount"
+        ],
+        "next": "Do not rerun these broad commands. For future long coverage, split individual named cases and retain historical long-game-review-20261207 evidence."
+      },
+      {
+        "name": "related-2725-static-payment",
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=1",
+          "tests/standard568-effects.test.mjs",
+          "tests/standard591-effects.test.mjs",
+          "tests/standard601-effects.test.mjs",
+          "tests/standard625-effects.test.mjs",
+          "tests/standard1221-effects.test.mjs",
+          "tests/standard1288-effects.test.mjs",
+          "tests/standard2071-effects.test.mjs",
+          "tests/standard2237-effects.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 63.822,
+        "log": "tmp/duema-target-10000/related-2725-static-payment.log",
+        "status": "中断・合否未確認",
+        "logSha256": "aae206b5d39b246382c139b0238227af51b45f9965bbc31a1a1b8dae6644486f",
+        "reason": "Broad file selections contained No13 full AI/random/worker games, complete borrowed-entry corpus, standard568 full games or costly AI inspection. Only this run process group was stopped; existing work was untouched. These broad groups are not claimed passed; related effect cases were subsequently selected by explicit positive names.",
+        "requiredForThisBatch": false,
+        "replacementRuns": [
+          "related-2725-native-rush",
+          "related-2725-explicit-cases",
+          "related-2725-permission-discount"
+        ],
+        "next": "Do not rerun these broad commands. For future long coverage, split individual named cases and retain historical long-game-review-20261207 evidence."
+      },
+      {
+        "name": "related-2725-effect-only",
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=1",
+          "--test-name-pattern=^(?!legal forty CPU game finishes)",
+          "tests/standard568-effects.test.mjs",
+          "tests/standard591-effects.test.mjs",
+          "tests/standard601-effects.test.mjs",
+          "tests/standard625-effects.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 90.473,
+        "log": "tmp/duema-target-10000/related-2725-effect-only.log",
+        "status": "中断・合否未確認",
+        "logSha256": "2a8f49397d9a73319b25c263adae995ec9c280154690c99c5ae44caa1663ed60",
+        "reason": "Broad file selections contained No13 full AI/random/worker games, complete borrowed-entry corpus, standard568 full games or costly AI inspection. Only this run process group was stopped; existing work was untouched. These broad groups are not claimed passed; related effect cases were subsequently selected by explicit positive names.",
+        "requiredForThisBatch": false,
+        "replacementRuns": [
+          "related-2725-native-rush",
+          "related-2725-explicit-cases",
+          "related-2725-permission-discount"
+        ],
+        "next": "Do not rerun these broad commands. For future long coverage, split individual named cases and retain historical long-game-review-20261207 evidence."
+      }
+    ]
   },
   "registeredCardVerification": {
     "checkedAt": "2026-12-06T16:41:51.204324+00:00",
@@ -1011905,9 +1012505,9 @@
     }
   },
   "registrationStop": {
-    "phase": 2724,
+    "phase": 2725,
     "threshold": 11849,
-    "supportedNames": 11811,
+    "supportedNames": 11814,
     "pendingNames": 63,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
@@ -1011917,7 +1012517,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2724.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2725.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

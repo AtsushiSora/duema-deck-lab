@@ -171,8 +171,13 @@ export function createSixPhotoRules(api){
  // Soul marks are printed characteristics and remain when abilities are ignored.
  const hasSoul=(c,soul)=>c.g558Souls?.includes(soul)||c.text?.includes('【'+soul+'・ソウル】');
  const race=(c,q)=>String(c.race).includes(q),mecha=c=>race(c,'メカ'),ninja=c=>race(c,'シノビ'),demon=c=>race(c,'デーモン・コマンド'),angel=c=>race(c,'エンジェル・コマンド');
+ // One selected creature keeps its origin and visit identity for this turn only.
+ function selectedZonePermits2725(s,p,x,origin){
+  return (s.extLimits||[]).filter(l=>l.kind==='g2725ZoneSummon'&&l.player===p&&l.turn===s.turn&&!l.used&&
+   l.origin===origin&&l.ref.uid===x.uid&&l.ref.serial===(x.zoneSerial||0)&&!spellGrantIgnored(s,l)).map(l=>l.permit);
+ }
  // A restricted origin permission belongs to one incarnation of its provider.
- function zonePermits450(s,p,x,c,origin){const castle=origin==='mana'?manaCastle2596.permits(s,p,x,c):[];if(!['creature','seed'].includes(c.type)||origin==='mana'&&x.faceDown||!api.canMoveZone(s,p,origin))return[];return [...castle,...s.players[p].battle.filter(y=>api.isCreature(s,y)||card(y).type==='weapon'&&card(y).g450ZoneSummon?.g2293Weapon||card(y).type==='seed'&&card(y).g450ZoneSummon?.emptyHand).flatMap(y=>{const r=!y.sealed&&!y.faceDown&&effective(y,s).g450ZoneSummon,k='g450:'+y.uid+'@'+(y.incarnation||0);return r&&(s.active===p||r.g2094AnyTurn)&&(c.type==='creature'||r.seed&&c.type==='seed')&&(r.origin===origin||r.origins?.includes(origin))&&(r.g2187EnemyShieldsMax===undefined||s.players[1-p].shields.length<=r.g2187EnemyShieldsMax)&&(!r.emptyHand||s.players[p].hand.length===0)&&(!r.entryTurn||(y.originalEntryTurn??y.entered)===s.turn)&&(r.unlimited||s.g450ZoneUses?.[p]?.[k]!==s.turn)&&(r.anyShieldsMax===undefined||s.players.some(w=>w.shields.length<=r.anyShieldsMax))&&(!r.filter.evolution||api.isEvolution(x)||!!c.g48HandEvolution)&&matches(s,p,x,r.filter.evolution?{...r.filter,evolution:false}:r.filter)?[k]:[];})];}
+ function zonePermits450(s,p,x,c,origin){const castle=origin==='mana'?manaCastle2596.permits(s,p,x,c):[];if(!['creature','seed'].includes(c.type)||origin==='mana'&&x.faceDown||!api.canMoveZone(s,p,origin))return[];return [...castle,...selectedZonePermits2725(s,p,x,origin),...s.players[p].battle.filter(y=>api.isCreature(s,y)||card(y).type==='weapon'&&card(y).g450ZoneSummon?.g2293Weapon||card(y).type==='seed'&&card(y).g450ZoneSummon?.emptyHand).flatMap(y=>{const r=!y.sealed&&!y.faceDown&&effective(y,s).g450ZoneSummon,k='g450:'+y.uid+'@'+(y.incarnation||0);return r&&(s.active===p||r.g2094AnyTurn)&&(c.type==='creature'||r.seed&&c.type==='seed')&&(r.origin===origin||r.origins?.includes(origin))&&(r.g2187EnemyShieldsMax===undefined||s.players[1-p].shields.length<=r.g2187EnemyShieldsMax)&&(!r.emptyHand||s.players[p].hand.length===0)&&(!r.entryTurn||(y.originalEntryTurn??y.entered)===s.turn)&&(r.unlimited||s.g450ZoneUses?.[p]?.[k]!==s.turn)&&(r.anyShieldsMax===undefined||s.players.some(w=>w.shields.length<=r.anyShieldsMax))&&(!r.filter.evolution||api.isEvolution(x)||!!c.g48HandEvolution)&&matches(s,p,x,r.filter.evolution?{...r.filter,evolution:false}:r.filter)?[k]:[];})];}
  // Count visible Joker cards in both zones; a twinpact is one mana card.
  function jokerCount539(s,p){return s.players[p].battle.filter(y=>!y.sealed&&!y.faceDown&&race(effective(y,s),'ジョーカーズ')).length+s.players[p].mana.filter(y=>!y.faceDown&&faces(card(y)).some(c=>race(c,'ジョーカーズ'))).length;}
  const graveAuraUse1816=(s,p,x)=>(s.extLimits||[]).some(l=>l.kind==='g1816AuraGraveUse'&&l.player===p&&
@@ -5823,6 +5828,12 @@ export function createSixPhotoRules(api){
  case'g34_AegisShuffle1900':{
   const rows=[s.active,1-s.active].flatMap(p=>creatures(s,p).filter(y=>!y.sealed&&!race(effective(y,s,true),'アンノウン')).map(y=>({player:p,uid:y.uid,to:'deck',toOwnerDeck:true,g731Shuffling:true,destroy:false,controller:t.p})));
   if(rows.length)move(s,rows,{kind:'g1900Aegis',player:t.p,source:t.source});
+  break;
+ }
+ case'g34_ZoneSummon2725':{
+  const rows=['grave','mana'].flatMap(origin=>own[origin].filter(x=>!x.faceDown&&api.zoneCard(s,t.p,x,origin).type==='creature')
+   .map(x=>opt(card(x).name+'（'+(origin==='grave'?'墓地':'マナ')+'）',{uid:x.uid,serial:x.zoneSerial||0,origin},10+cost(card(x)),x.cardId)));
+  if(rows.length)choice(s,t,'このターン召喚できるようにする墓地かマナのクリーチャーを選ぶ',rows);
   break;
  }
  case'g34_ManaSummon1288':{
@@ -14483,6 +14494,15 @@ export function createSixPhotoRules(api){
   break;
  }
  case'g34_DiscardReference1961':if(t.costs.includes(v))put(s,{...t,reference:v});break;
+ case'g34_ZoneSummon2725':{
+  const x=v&&own[v.origin]?.find(x=>x.uid===v.uid&&(x.zoneSerial||0)===v.serial&&!x.faceDown);
+  if(x&&['grave','mana'].includes(v.origin)&&api.zoneCard(s,t.p,x,v.origin).type==='creature'){
+   const limits=s.extLimits??=[],permit='g2725:zone:'+t.p+':'+limits.filter(l=>l.kind==='g2725ZoneSummon').length;
+   limits.push({kind:'g2725ZoneSummon',player:t.p,turn:s.turn,who:s.active,expires:'end',origin:v.origin,
+    ref:{uid:x.uid,serial:x.zoneSerial||0},permit,source:t.source,spellCost:cost(faces(card(t.source)).at(-1))});
+  }
+  break;
+ }
  case'g34_InspectHandCost1109':
   if(t.count)start(s,t,[{op:'DrawUpTo',n:t.count,g203Draw:true,g853EachDraw:true}]);
   break;
@@ -17457,6 +17477,9 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(colors(c).length>1)for(const y of s.players[p].grave)
    if(!y.faceDown&&card(y).g922GraveMultiSummon)send(s,p,y,'GraveReturn754',{serial:y.zoneSerial||0});
  }
+ if(c.type==='creature'&&typeof permit==='string'&&permit.startsWith('g2725:zone:')){
+  const granted=s.extLimits?.find(l=>l.kind==='g2725ZoneSummon'&&l.permit===permit);if(granted)granted.used=true;
+ }
  if(c.type==='creature'&&origin==='hand'&&typeof permit==='string'&&permit.startsWith('g1954:'))
   ((s.g450ZoneUses??=[{},{}])[p]??={})[permit]=s.turn;
  if(c.type==='creature'&&origin==='mana'&&typeof permit==='string'&&permit.startsWith('g1288:')){
@@ -19436,7 +19459,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    const evolutionChoices2693=c.g31Evolution?.zone==='shields'?(api.evolutionBases(s,p,c).length?[{uid:null,g2693Shield:true}]:[]):[c.neoEvolution?null:undefined,...(c.neoEvolution||c.evolution?api.evolutionBases(s,p,c):[])].filter(base=>!c.evolution||base);
    for(const permit of new Set(api.costAltPermits568(s,p,x,c,origin)))for(const base of evolutionChoices2693)for(const snowReducers of[undefined,...api.snowVariants(s,p,c)]){
     const payment={...c,...(origin==='mana'?{civilizations:api.manaColors(c,s,p)}:{}),cost:r.cost,printedCost:c.cost,g568PaymentColors:r.paymentColors,...(r.spell?{g40PayNormally:true}:{}),g27BaseUid:base?.uid??null,summonOrigin:origin,executionUid:x.uid,...(snowReducers?{snowReducers}:{})};
-    if(api.canPay(s,p,payment))out.push({kind:'play',alternative:'sixPhoto',role:'paidAlt568',uid:x.uid,cardId:x.cardId,origin,manaPermit:permit,baseUid:base?.uid??null,...(snowReducers?{snowReducers}:{}),cost:api.summonCost(s,p,payment),label:c.name+(r.condition||r.handOnly?'を条件付きの別コストで':'を別コストで')+(origin==='hand'?'':origin==='mana'?'マナから':origin==='deck'?'山札から':origin==='extra'?'超次元ゾーンから':'墓地から')+(c.type==='spell'?'唱える':'召喚')+(base?.g2693Shield?'・シールド進化GV':base?'・'+card(base).name+'の上に'+(c.neoEvolution?'NEO':'')+'進化':c.neoEvolution?'・進化させず':'')});
+    if(api.canPay(s,p,payment))out.push({kind:'play',alternative:'sixPhoto',role:'paidAlt568',uid:x.uid,cardId:x.cardId,origin,manaPermit:permit,baseUid:base?.uid??null,...(snowReducers?{snowReducers}:{}),cost:api.summonCost(s,p,payment),label:c.name+(r.g2725NightRush?'をナイトラッシュで':r.condition||r.handOnly?'を条件付きの別コストで':'を別コストで')+(origin==='hand'?'':origin==='mana'?'マナから':origin==='deck'?'山札から':origin==='extra'?'超次元ゾーンから':'墓地から')+(c.type==='spell'?'唱える':'召喚')+(base?.g2693Shield?'・シールド進化GV':base?'・'+card(base).name+'の上に'+(c.neoEvolution?'NEO':'')+'進化':c.neoEvolution?'・進化させず':'')});
    }
   }
 

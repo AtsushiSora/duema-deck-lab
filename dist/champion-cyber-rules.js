@@ -23,7 +23,7 @@ export function createChampionCyberRules(api){
  case'g48_MaxRaid':if(!own.battle.some(x=>x.uid===t.target))queue(s,t,'Raid',{race:'サイバー',max:5});break;
  case'g48_Shutra':put(s,...[s.active,1-s.active].map(p=>task('g48_ManaHand',p,t.source,{controller:t.p})));break;
  case'g48_ManaHand':if(canMove(s,t.p,'mana'))choice(s,t,'シュトラ：自分のマナを1枚手札に戻す',own.mana.map(x=>opt(card(x).name,x.uid,cost(card(x)),x.cardId)));break;
- case'g48_Pakrio':choice(s,t,'パクリオ：相手の手札からシールドにするカードを選ぶ',[...s.players[1-t.p].hand.filter(()=>api.canAddShield(s,1-t.p)).map(x=>opt(card(x).name,x.uid,cost(card(x))*3,x.cardId)),skip()]);break;
+ case'g48_Pakrio':choice(s,{...t,g585Peek:s.players[1-t.p].hand.map(x=>({id:x.cardId,label:'相手の手札'}))},card(t.source).name+'：相手の手札からシールドにするカードを選ぶ',[...s.players[1-t.p].hand.filter(()=>api.canAddShield(s,1-t.p)).map(x=>opt(card(x).name,x.uid,cost(card(x))*3,x.cardId)),skip()]);break;
  case'g48_Mimi':{const x=live(s,t);queue(s,t,'Raid',{race:'サイバー',max:t.evolved?8:5});break;}
  case'g48_Bounce':bounce(s,t);break;
  case'g48_Chaos':{const x=live(s,t),max=x?cost(effective(x,s)):t.lastCost==='∞'?Infinity:t.lastCost||0;put(s,task('g34_Select',t.p,t.source,{origin:'hand',deploy:true,n:1,optional:true,filter:{creature:true,...(max===Infinity?{}:{max})},title:'超魂X：攻撃クリーチャー以下のコストの手札を出す'}));break;}

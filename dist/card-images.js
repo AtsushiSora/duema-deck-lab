@@ -11810,5 +11810,8 @@ export const CARD_IMAGES={
   "dm26rp4-S007": "assets/card-previews/dm26rp4-S007.jpg",
   "dm26rp4-041": "assets/card-previews/dm26rp4-041.jpg",
   "dmx22b-033": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx22b-033.jpg",
-  "dmex08-205": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-205.jpg"
+  "dmex08-205": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmex08-205.jpg",
+  "dm26rp4-039": "https://corocoro-news.jp/wp-content/uploads/2026/12/7062c9902902931c18fb0b069f2856ab.png",
+  "dm26rp4-029": "https://corocoro-news.jp/wp-content/uploads/2026/12/4668ea4103be06e526cfdc97b5ea0801.png",
+  "dm26rp4-043": "https://corocoro-news.jp/wp-content/uploads/2026/12/192647760c33f5e497d12e08887dfd55.png"
 };
