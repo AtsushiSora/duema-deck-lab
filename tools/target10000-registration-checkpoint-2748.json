@@ -1,0 +1,195 @@
+{
+  "phase": 2748,
+  "status": "verified-local",
+  "checkedAt": "2026-12-10T23:53:04.236Z",
+  "baseline": "748c8d6084ff5d817ba7fe5f9f0e7db3e6432e9a",
+  "target": 11887,
+  "before": 11852,
+  "currentNames": 11853,
+  "supported": 11853,
+  "pending": 34,
+  "remainingNames": 34,
+  "added": [
+    {
+      "id": "dmx22b-164",
+      "name": "開発部の守護者 ミッチー"
+    }
+  ],
+  "reprints": [],
+  "manifest": "tools/support-phase-2748.json",
+  "results": {
+    "official-2748": {
+      "name": "official-2748",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2748.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.329,
+      "log": "tmp/duema-target-10000/official-2748.log",
+      "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+    },
+    "focused-2748-fixed": {
+      "name": "focused-2748-fixed",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2748-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.037,
+      "log": "tmp/duema-target-10000/focused-2748-fixed.log",
+      "logSha256": "cbe3a8a57ed5e11c899b4625368efcb4907bec22d58c23b60de01a161496c08f"
+    },
+    "related-2748": {
+      "name": "related-2748",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-name-pattern=^Kiinary |^Genmu applies|^phase2647.*(Dispector|battle|sealed)|^server rejects another account|^ordinary spectator",
+        "tests/maruru-effects.test.mjs",
+        "tests/standard2647-effects.test.mjs",
+        "tests/standard2742-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 19.224,
+      "log": "tmp/duema-target-10000/related-2748.log",
+      "logSha256": "e77b6e332922d94f023bbe127e6af333f4e048b46967b6c4a93c41ad007a8b88"
+    },
+    "check-2748": {
+      "name": "check-2748",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.028,
+      "log": "tmp/duema-target-10000/check-2748.log",
+      "logSha256": "e3b7cd0ff4386ab876aafb62f53bc0f599defc740be209b7242c7593a24792ad"
+    },
+    "invariants-2748": {
+      "name": "invariants-2748",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/phase2748/invariants.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.108,
+      "log": "tmp/duema-target-10000/invariants-2748.log",
+      "logSha256": "927c2de844dcf99c0a76d9a239732373b05f2349ab4f24727fdcfdccd819ea75"
+    },
+    "audit-2748": {
+      "name": "audit-2748",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.025,
+      "log": "tmp/duema-target-10000/audit-2748.log",
+      "logSha256": "aa0e9cc7e11aa19ccb051c9832e5a9a40baae34bcfdae8455272fc2cecafba01"
+    }
+  },
+  "totalTestsPassed": 53,
+  "cases": [
+    "phase2748 full official faces, stats, images, restrictions and original/reprint IDs",
+    "actual local entry time controls a mandatory exact entrant battle and survives encrypted resume 0,false",
+    "actual local entry time controls a mandatory exact entrant battle and survives encrypted resume 0,true",
+    "normal Fire six-mana summon retains9000 Guardman and WBreaker without an own-entry question 0",
+    "separate online reporter and opponent confirmation never move an entrant before acceptance 0,false",
+    "separate online reporter and opponent confirmation never move an entrant before acceptance 0,true",
+    "no stale battle when the referenced incarnation is unavailable 0,source-left",
+    "no stale battle when the referenced incarnation is unavailable 0,entrant-left",
+    "no stale battle when the referenced incarnation is unavailable 0,entrant-reentered",
+    "no stale battle when the referenced incarnation is unavailable 0,ignored",
+    "automatic battle uses both combat powers 0",
+    "Guardman redirects a creature attack and leaves the protected ally intact 0",
+    "multiple copies observe the same opposing entry independently and never battle another preexisting creature 0",
+    "actual local entry time controls a mandatory exact entrant battle and survives encrypted resume 1,false",
+    "actual local entry time controls a mandatory exact entrant battle and survives encrypted resume 1,true",
+    "normal Fire six-mana summon retains9000 Guardman and WBreaker without an own-entry question 1",
+    "separate online reporter and opponent confirmation never move an entrant before acceptance 1,false",
+    "separate online reporter and opponent confirmation never move an entrant before acceptance 1,true",
+    "no stale battle when the referenced incarnation is unavailable 1,source-left",
+    "no stale battle when the referenced incarnation is unavailable 1,entrant-left",
+    "no stale battle when the referenced incarnation is unavailable 1,entrant-reentered",
+    "no stale battle when the referenced incarnation is unavailable 1,ignored",
+    "automatic battle uses both combat powers 1",
+    "Guardman redirects a creature attack and leaves the protected ally intact 1",
+    "multiple copies observe the same opposing entry independently and never battle another preexisting creature 1",
+    "Genmu applies before Maruru watches second entry (QA46069)",
+    "Kiinary mandatory choice fixes cost even when bounce is declined",
+    "Kiinary still revives when EXlife replaces the selected bounce",
+    "Kiinary suppresses only entering creature abilities, including Yobinion, not other watchers",
+    "Kiinary leaves opponent attack effects active",
+    "phase2647 optional Dispector targeting removes ALL own EXlife groups before battle, preserves unrelated shields 0",
+    "phase2647 choosing no Dispector never removes shields or starts battle 0",
+    "phase2647 no Dispector target for ordinary creatures, sealed or JustDiver-protected bodies 0",
+    "phase2647 battle-only million power depends on current opposing race 0,false",
+    "phase2647 battle-only million power depends on current opposing race 0,true",
+    "phase2647 ignored King loses battle-only million boost 0",
+    "phase2647 actual Memotta copies complete CIP and conditional battle power with original physical ID 0",
+    "phase2647 optional Dispector targeting removes ALL own EXlife groups before battle, preserves unrelated shields 1",
+    "phase2647 choosing no Dispector never removes shields or starts battle 1",
+    "phase2647 no Dispector target for ordinary creatures, sealed or JustDiver-protected bodies 1",
+    "phase2647 battle-only million power depends on current opposing race 1,false",
+    "phase2647 battle-only million power depends on current opposing race 1,true",
+    "phase2647 ignored King loses battle-only million boost 1",
+    "phase2647 actual Memotta copies complete CIP and conditional battle power with original physical ID 1",
+    "phase2647 all shields finish native Zaha replacement decisions before exact battle 0,false",
+    "phase2647 all shields finish native Zaha replacement decisions before exact battle 0,true",
+    "phase2647 shield resolution proceeds but no later battle if source is a new visit 0",
+    "phase2647 all shields finish native Zaha replacement decisions before exact battle 1,false",
+    "phase2647 all shields finish native Zaha replacement decisions before exact battle 1,true",
+    "phase2647 shield resolution proceeds but no later battle if source is a new visit 1",
+    "ordinary spectator stays read-only and createGame defaults preserve old save shape",
+    "server rejects another account reporting or confirming and replaying confirmation cannot draw twice 0",
+    "server rejects another account reporting or confirming and replaying confirmation cannot draw twice 1"
+  ],
+  "compatibility": {
+    "phase": 2748,
+    "baseline": "748c8d6084ff5d817ba7fe5f9f0e7db3e6432e9a",
+    "before": 11852,
+    "after": 11853,
+    "newTypes": 1,
+    "oldDefinitionsUnchanged": 11852,
+    "oldImageUrlsUnchanged": 11852,
+    "oldPrintingsUnchanged": 3490,
+    "duplicateIds": 0,
+    "duplicateNames": 0,
+    "oldCatalogueDetailsDecksHistoryUnchanged": true,
+    "roomSchemaVersion": 1,
+    "nativeBattle": "KingBattle2647 exact source/entrant incarnation, Guardman and WBreaker unchanged",
+    "externalTime": "Human report of event-time at the playing location, opposite-seat confirmation; no automatic wall clock or game-turn substitution"
+  },
+  "coverage": {
+    "actualLocalEntryTimeQa37831": true,
+    "noAutomaticHostOrGameTime": true,
+    "bothSeatsAndMandatoryExactBattle": true,
+    "opponentConfirmationAndDispute": true,
+    "oldIncarnationsCannotBattle": true,
+    "abilityIgnoringAndOwnEntry": true,
+    "guardmanRedirectAndWBreaker": true,
+    "encryptedSavePhysicalUidConservation": true
+  },
+  "failuresResolved": [
+    {
+      "run": "focused-2748",
+      "reason": "Fixture manifest lacked canonicalId and supposed stronger creature had3000 defensive power. Added identity metadata and used verified15000 Gradian;25 focused cases pass. No production rule failure."
+    }
+  ],
+  "unverified": [
+    "Real authenticated browser interaction for this new local-time question is not run; encrypted two-seat service integration passes.",
+    "Previously recorded full npm test and30 complete-game manual UI seeds remain interrupted/unconfirmed and were not rerun."
+  ],
+  "resume": "Continue34 fixed released/published new types, including27-minus-Mitchy physical/special cards and7 metadata/ruling cards plus the partner-format card. All11 alternate-title printings verified in phases2745–2747 without type increase. Preserve separately documented dmart26-005 historical duplicate and all IDs/save formats. No push/publication/Netlify/automation."
+}

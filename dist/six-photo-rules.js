@@ -18193,7 +18193,8 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(watch.ownTurn&&owner!==s.active||used792(s,x,watch.defs?.[0])||watch.filter&&!matches(s,p,y,watch.filter))continue;
    if(watch.g778OverMana&&cost(effective(y,s))<=s.players[owner].mana.length||watch.g1088EntrantOverMana&&cost(effective(y,s))<=s.players[p].mana.length)continue;
    if(watch.g910HigherPower&&currentPower506(s,y)<=currentPower506(s,x))continue;
-   if(watch.g2545FlipCross)send(s,owner,x,'PsychicCross2545',{entrant:{uid:y.uid,incarnation:y.incarnation||0}});
+   if(watch.g2748ClockBattle)queue(s,owner,x,[{op:'ExternalFact2742',fact:'mitchyNight',yes:[{op:'KingBattle2647',enemy:{uid:y.uid,incarnation:y.incarnation||0}}]}]);
+   else if(watch.g2545FlipCross)send(s,owner,x,'PsychicCross2545',{entrant:{uid:y.uid,incarnation:y.incarnation||0}});
    else if(watch.g1533RaceRecovery){
     const races=exactRaces(effective(y,s));
     if(races.length)queue(s,owner,x,[{op:'RaceRecovery1741',g1741Subject:{uid:y.uid,incarnation:y.incarnation||0},g1741Races:races,g1741EntrySelf:x.uid===y.uid}]);
