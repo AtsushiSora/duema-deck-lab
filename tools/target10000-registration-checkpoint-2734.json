@@ -1,0 +1,731 @@
+{
+  "phase": 2734,
+  "checkedAt": "2026-12-10T15:06:22.023Z",
+  "baseline": "2b87ad3bb49d6a289570e67ce884804f97017d3f",
+  "status": "verified-local",
+  "target": 11849,
+  "before": 11830,
+  "currentNames": 11831,
+  "supported": 11831,
+  "pending": 62,
+  "remainingNames": 18,
+  "added": [
+    {
+      "id": "dm26rp4-005",
+      "name": "邪炎 バーン=レスク"
+    }
+  ],
+  "reprints": [],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2734,
+    "baseline": "2b87ad3bb49d6a289570e67ce884804f97017d3f",
+    "originalDefinitionsUnchanged": 11830,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11831,
+    "uniqueIds": 11831,
+    "added": 1,
+    "duplicateNames": 0,
+    "detailsUnchanged": false,
+    "oldDetailsRowsUnchanged": 11903,
+    "newCatalogueNames": 1,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 11830,
+    "existingImageReferenceRowsUnchanged": 16073,
+    "officialPrintsReviewed": 1,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "research-2734": {
+      "name": "research-2734",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/phase2734/prepare.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.459,
+      "log": "tmp/duema-target-10000/research-2734.log",
+      "passed": 0,
+      "logSha256": "578dceb21078462af2b08e240054ddccbb51765ba9c15119a411f1999005fb0e"
+    },
+    "official-2734": {
+      "name": "official-2734",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2734.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.937,
+      "log": "tmp/duema-target-10000/official-2734.log",
+      "passed": 0,
+      "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+    },
+    "rulings-2734-verified": {
+      "name": "rulings-2734-verified",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/phase2734/verify-evidence.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.048,
+      "log": "tmp/duema-target-10000/rulings-2734-verified.log",
+      "passed": 0,
+      "logSha256": "263ca3ad585721a8511d3e0187479b8d4b0a6cbe5f0ea21ea12b2ef945c2b14e"
+    },
+    "focused-2734-last-fixtures": {
+      "name": "focused-2734-last-fixtures",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=full official|mixed exact|next opponent",
+        "tests/standard2734-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.361,
+      "log": "tmp/duema-target-10000/focused-2734-last-fixtures.log",
+      "passed": 5,
+      "logSha256": "a7a110000f11003d7eb5a895887abef3b18f20865d36b3d5f2ca3e81f98d5540"
+    },
+    "focused-2734-boundaries": {
+      "name": "focused-2734-boundaries",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=2734 boundary",
+        "tests/standard2734-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.854,
+      "log": "tmp/duema-target-10000/focused-2734-boundaries.log",
+      "passed": 8,
+      "logSha256": "24687de51aa7dd146f7de7f415e13b844821d50ecbf967cf249dece215f431b4"
+    },
+    "focused-2734-exlife": {
+      "name": "focused-2734-exlife",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=actual EX Life",
+        "tests/standard2734-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.718,
+      "log": "tmp/duema-target-10000/focused-2734-exlife.log",
+      "passed": 2,
+      "logSha256": "144574fc34316d336cda3830e12f46ee8da0406208d8889512ad33d7096356f1"
+    },
+    "related-2734-entry": {
+      "name": "related-2734-entry",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=restriction|single remaining summon|Golgy limits|Jashin already|Doran",
+        "tests/rod-zocia.test.mjs",
+        "tests/multi-origin-choice.test.mjs",
+        "tests/requested320-effects.test.mjs",
+        "tests/standard1176-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.623,
+      "log": "tmp/duema-target-10000/related-2734-entry.log",
+      "passed": 11,
+      "logSha256": "c8797a799ee0368d14c19cdbc3067b2de1ecdd87d047a990df75dd2d1dde85c2"
+    },
+    "related-2734-sacrifice-night": {
+      "name": "related-2734-sacrifice-night",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Night Rush|NightRush|combines|Welcome.*(four|4|sacrifice|exact)|Sasage|sacrifice",
+        "tests/standard2731-effects.test.mjs",
+        "tests/standard2390-effects.test.mjs",
+        "tests/standard1259-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.455,
+      "log": "tmp/duema-target-10000/related-2734-sacrifice-night.log",
+      "passed": 25,
+      "logSha256": "850f6fe2e631d85835835d26973a3f7f5327bd75be0ae3d8fbaa67333de9ac4d"
+    },
+    "check-2734": {
+      "name": "check-2734",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.537,
+      "log": "tmp/duema-target-10000/check-2734.log",
+      "passed": 0,
+      "logSha256": "52a0f1f67915f1e9c3ab0ea6f53b2f1c3c5904de5c971fbb418f8aa28d2354a8"
+    },
+    "audit-2734": {
+      "name": "audit-2734",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.102,
+      "log": "tmp/duema-target-10000/audit-2734.log",
+      "passed": 0,
+      "logSha256": "d7eb6aef270a14d03e50a322573514199bfca517424aa7f19a61bf181ec10a35"
+    },
+    "invariants-2734": {
+      "name": "invariants-2734",
+      "command": [
+        "node",
+        "tools/verify-target10000-invariants.mjs",
+        "2734"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.747,
+      "log": "tmp/duema-target-10000/invariants-2734.log",
+      "passed": 0,
+      "logSha256": "4f41a64a9b4664c8cae04cdf66e65baeea6f9dbac852b1da1e1e6822db4b2a7f"
+    },
+    "relatedAggregation": {
+      "total": 36,
+      "allLatestPass": true,
+      "cases": [
+        {
+          "name": "a single remaining summon allowed by a creature limit still cannot be bypassed through another zone",
+          "passed": true
+        },
+        {
+          "name": "both complete verified definitions and twinpact faces have correct images, mana, restrictions and legal deck coverage",
+          "passed": true
+        },
+        {
+          "name": "Golgy limits opponent entries only and keeps the smallest concurrent one-entry restriction",
+          "passed": true
+        },
+        {
+          "name": "EX life emptying the library loses immediately before removal or delayed restrictions",
+          "passed": true
+        },
+        {
+          "name": "entry removal selects only strictly lower enemy power, and the restriction happens even with no legal target",
+          "passed": true
+        },
+        {
+          "name": "the next-opponent-turn restriction survives removing Rod, expires after that turn, and multiple Rods do not stack it to zero",
+          "passed": true
+        },
+        {
+          "name": "Jashin already in play stays a tamaseed when Genmu enters until its condition is met",
+          "passed": true
+        },
+        {
+          "name": "Doran satisfies the Gaiaash entry condition only with Genmu in this position: false",
+          "passed": true
+        },
+        {
+          "name": "Doran satisfies the Gaiaash entry condition only with Genmu in this position: true",
+          "passed": true
+        },
+        {
+          "name": "Doran taps up to two opponents and locks their next start untap while it is a tamaseed",
+          "passed": true
+        },
+        {
+          "name": "Doran counts allies after deployment and protects the creatures present through the opponent turn",
+          "passed": true
+        },
+        {
+          "name": "tests/standard1259-effects.test.mjs",
+          "passed": true
+        },
+        {
+          "name": "Welcome END optional exactly4 sacrifice, never3 and cancel partial moves none 0,3,false",
+          "passed": true
+        },
+        {
+          "name": "Welcome END optional exactly4 sacrifice, never3 and cancel partial moves none 0,3,true",
+          "passed": true
+        },
+        {
+          "name": "Welcome END optional exactly4 sacrifice, never3 and cancel partial moves none 0,4,false",
+          "passed": true
+        },
+        {
+          "name": "Welcome END optional exactly4 sacrifice, never3 and cancel partial moves none 0,4,true",
+          "passed": true
+        },
+        {
+          "name": "Literal46810 actual DeadBlack prevents ANY Welcome sacrifice offer or destruction before release 0",
+          "passed": true
+        },
+        {
+          "name": "Welcome cost attempts remain paid when four Dragon sacrifices go mana via Niga replacement; still releases 0",
+          "passed": true
+        },
+        {
+          "name": "Encrypted Welcome exact4 cost survives partial selection reload and native release, original IDs conserved 0",
+          "passed": true
+        },
+        {
+          "name": "Welcome END optional exactly4 sacrifice, never3 and cancel partial moves none 1,3,false",
+          "passed": true
+        },
+        {
+          "name": "Welcome END optional exactly4 sacrifice, never3 and cancel partial moves none 1,3,true",
+          "passed": true
+        },
+        {
+          "name": "Welcome END optional exactly4 sacrifice, never3 and cancel partial moves none 1,4,false",
+          "passed": true
+        },
+        {
+          "name": "Welcome END optional exactly4 sacrifice, never3 and cancel partial moves none 1,4,true",
+          "passed": true
+        },
+        {
+          "name": "Literal46810 actual DeadBlack prevents ANY Welcome sacrifice offer or destruction before release 1",
+          "passed": true
+        },
+        {
+          "name": "Welcome cost attempts remain paid when four Dragon sacrifices go mana via Niga replacement; still releases 1",
+          "passed": true
+        },
+        {
+          "name": "Encrypted Welcome exact4 cost survives partial selection reload and native release, original IDs conserved 1",
+          "passed": true
+        },
+        {
+          "name": "2731 Inro combines copies with one-mana minimum and can decline every reduction 0",
+          "passed": true
+        },
+        {
+          "name": "2731 Inro combines with generic Night Rush and preserves delayed bottom 0,dm26rp4-S004",
+          "passed": true
+        },
+        {
+          "name": "2731 Inro combines with generic Night Rush and preserves delayed bottom 0,dm26rp4-039",
+          "passed": true
+        },
+        {
+          "name": "2731 Jadenca Night Rush can attack player but normal summon cannot immediately attack 0",
+          "passed": true
+        },
+        {
+          "name": "2731 Inro combines copies with one-mana minimum and can decline every reduction 1",
+          "passed": true
+        },
+        {
+          "name": "2731 Inro combines with generic Night Rush and preserves delayed bottom 1,dm26rp4-S004",
+          "passed": true
+        },
+        {
+          "name": "2731 Inro combines with generic Night Rush and preserves delayed bottom 1,dm26rp4-039",
+          "passed": true
+        },
+        {
+          "name": "2731 Jadenca Night Rush can attack player but normal summon cannot immediately attack 1",
+          "passed": true
+        },
+        {
+          "name": "2731 Night Rush discount keeps printed cost for Mixel entry despite cheap payment 0",
+          "passed": true
+        },
+        {
+          "name": "2731 Night Rush discount keeps printed cost for Mixel entry despite cheap payment 1",
+          "passed": true
+        }
+      ]
+    }
+  },
+  "coverage": {
+    "focusedCases": 45,
+    "relatedCases": 36,
+    "totalDistinctCases": 81,
+    "bothSeats": true,
+    "nativePaidAndGenericNightRush": true,
+    "speedAttackerAndDoubleBreaker": true,
+    "attackEndTiming": true,
+    "exactFourOtherElementsAllTypes": true,
+    "declineOrInsufficientCountMovesNone": true,
+    "underCardsAndSealsExcluded": true,
+    "indestructibleAndEXLifeAttempts": true,
+    "nextOpponentTurnOneCreatureAndExpiry": true,
+    "ACEEntryIdentityAndResolvedGenmuPersistence": true,
+    "noncreatureEntryAfterAllowance": true,
+    "zoneLockedNightRushDeclaration": true,
+    "encryptedRestoreAndTwoAccountAuthority": true,
+    "physicalConservation": true,
+    "fullGamesRepeated": false
+  },
+  "focusedCaseAggregation": {
+    "total": 45,
+    "allLatestPass": true,
+    "cases": [
+      {
+        "name": "phase2734 full official faces, stats, images, restrictions and original/reprint IDs",
+        "passed": true
+      },
+      {
+        "name": "2734 native paid5 speed attacker WB2 with no four other elements 0",
+        "passed": true
+      },
+      {
+        "name": "2734 mixed exact-four other elements are paid only after attack, excluding source sealed and under cards 0",
+        "passed": true
+      },
+      {
+        "name": "2734 cannot pay fewer than exactly four other elements 0,0",
+        "passed": true
+      },
+      {
+        "name": "2734 cannot pay fewer than exactly four other elements 0,1",
+        "passed": true
+      },
+      {
+        "name": "2734 cannot pay fewer than exactly four other elements 0,2",
+        "passed": true
+      },
+      {
+        "name": "2734 cannot pay fewer than exactly four other elements 0,3",
+        "passed": true
+      },
+      {
+        "name": "2734 declining before complete selection destroys nothing and does not limit 0,0",
+        "passed": true
+      },
+      {
+        "name": "2734 declining before complete selection destroys nothing and does not limit 0,2",
+        "passed": true
+      },
+      {
+        "name": "2734 declining before complete selection destroys nothing and does not limit 0,3",
+        "passed": true
+      },
+      {
+        "name": "2734 next opponent turn permits one creature, excludes second paid or effect entry, then expires 0",
+        "passed": true
+      },
+      {
+        "name": "2734 ordinary tamaseed can enter after first creature without consuming allowance 0",
+        "passed": true
+      },
+      {
+        "name": "2734 QA42140 inactive ACE may enter even after allowance used while creature ACE is blocked 0",
+        "passed": true
+      },
+      {
+        "name": "2734 QA40228 resolved restriction persists after source leaves and actual Genmu entry 0",
+        "passed": true
+      },
+      {
+        "name": "2734 Night Rush3 uses generic mana from grave, attacks immediately and bottom at end without losing limit 0",
+        "passed": true
+      },
+      {
+        "name": "2734 ignored attacker does not offer sacrifice or limit 0",
+        "passed": true
+      },
+      {
+        "name": "2734 attacker destroyed by stronger blocker has no attack-end ability 0",
+        "passed": true
+      },
+      {
+        "name": "2734 native two-account exact-four selection resumes midpayment and restriction survives saved turn 0",
+        "passed": true
+      },
+      {
+        "name": "2734 native paid5 speed attacker WB2 with no four other elements 1",
+        "passed": true
+      },
+      {
+        "name": "2734 mixed exact-four other elements are paid only after attack, excluding source sealed and under cards 1",
+        "passed": true
+      },
+      {
+        "name": "2734 cannot pay fewer than exactly four other elements 1,0",
+        "passed": true
+      },
+      {
+        "name": "2734 cannot pay fewer than exactly four other elements 1,1",
+        "passed": true
+      },
+      {
+        "name": "2734 cannot pay fewer than exactly four other elements 1,2",
+        "passed": true
+      },
+      {
+        "name": "2734 cannot pay fewer than exactly four other elements 1,3",
+        "passed": true
+      },
+      {
+        "name": "2734 declining before complete selection destroys nothing and does not limit 1,0",
+        "passed": true
+      },
+      {
+        "name": "2734 declining before complete selection destroys nothing and does not limit 1,2",
+        "passed": true
+      },
+      {
+        "name": "2734 declining before complete selection destroys nothing and does not limit 1,3",
+        "passed": true
+      },
+      {
+        "name": "2734 next opponent turn permits one creature, excludes second paid or effect entry, then expires 1",
+        "passed": true
+      },
+      {
+        "name": "2734 ordinary tamaseed can enter after first creature without consuming allowance 1",
+        "passed": true
+      },
+      {
+        "name": "2734 QA42140 inactive ACE may enter even after allowance used while creature ACE is blocked 1",
+        "passed": true
+      },
+      {
+        "name": "2734 QA40228 resolved restriction persists after source leaves and actual Genmu entry 1",
+        "passed": true
+      },
+      {
+        "name": "2734 Night Rush3 uses generic mana from grave, attacks immediately and bottom at end without losing limit 1",
+        "passed": true
+      },
+      {
+        "name": "2734 ignored attacker does not offer sacrifice or limit 1",
+        "passed": true
+      },
+      {
+        "name": "2734 attacker destroyed by stronger blocker has no attack-end ability 1",
+        "passed": true
+      },
+      {
+        "name": "2734 native two-account exact-four selection resumes midpayment and restriction survives saved turn 1",
+        "passed": true
+      },
+      {
+        "name": "2734 boundary exact-four destruction attempt succeeds with an indestructible element 0",
+        "passed": true
+      },
+      {
+        "name": "2734 boundary restriction leaves field crossgear and tamaseed entries available after first creature 0",
+        "passed": true
+      },
+      {
+        "name": "2734 boundary two resolved limits never grant an extra creature allowance 0",
+        "passed": true
+      },
+      {
+        "name": "2734 boundary Night Rush may declare under Apul, pay3 and remain exact same grave visit 0",
+        "passed": true
+      },
+      {
+        "name": "2734 boundary exact-four destruction attempt succeeds with an indestructible element 1",
+        "passed": true
+      },
+      {
+        "name": "2734 boundary restriction leaves field crossgear and tamaseed entries available after first creature 1",
+        "passed": true
+      },
+      {
+        "name": "2734 boundary two resolved limits never grant an extra creature allowance 1",
+        "passed": true
+      },
+      {
+        "name": "2734 boundary Night Rush may declare under Apul, pay3 and remain exact same grave visit 1",
+        "passed": true
+      },
+      {
+        "name": "2734 boundary actual EX Life replaces one of four destructions without cancelling restriction 0",
+        "passed": true
+      },
+      {
+        "name": "2734 boundary actual EX Life replaces one of four destructions without cancelling restriction 1",
+        "passed": true
+      }
+    ]
+  },
+  "totalTestsPassed": 81,
+  "manifest": "tools/support-phase-2734.json",
+  "priorityEvidence": {
+    "basis": "Armored/Fire Bird/Abyss attacker with graveyard access and next-turn deployment restriction. Practical archetype forecast from printed abilities, not tournament adoption.",
+    "sources": [
+      "https://dm.takaratomy.co.jp/product/dm26rp4/"
+    ],
+    "forecast": true,
+    "tournamentAdoptionClaimed": false
+  },
+  "repairs": [
+    {
+      "kind": "shared-entry-type-repair",
+      "detail": "One-creature turn allowance now checks actual entering creature state, allowing inactive tamaseed ACE as required by its printed conditional identity."
+    },
+    {
+      "kind": "night-rush-declaration",
+      "detail": "Paid Night Rush now permits a summon declaration while Apul keeps the card in grave: generic mana cost is paid; same physical UID and grave zone serial remain, with no battlefield entry."
+    },
+    {
+      "kind": "element-payment-extension",
+      "detail": "Existing exact-n sacrifice now supports all face-up elements for Barn, excluding itself, sealed roots and under cards. Exact-four attempts survive EX Life or indestructibility."
+    },
+    {
+      "kind": "fixtures-and-preparation",
+      "detail": "Advanced native shield break selection before checking attack-end ability; used canonical Doran ID, real physical seal card, falsy initial limit; added the verified official preview to runtime image map."
+    }
+  ],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2734",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2734-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.469,
+      "log": "tmp/duema-target-10000/focused-2734.log",
+      "status": "resolved-before-commit",
+      "reason": [
+        {
+          "kind": "shared-entry-type-repair",
+          "detail": "One-creature turn allowance now checks actual entering creature state, allowing inactive tamaseed ACE as required by its printed conditional identity."
+        },
+        {
+          "kind": "night-rush-declaration",
+          "detail": "Paid Night Rush now permits a summon declaration while Apul keeps the card in grave: generic mana cost is paid; same physical UID and grave zone serial remain, with no battlefield entry."
+        },
+        {
+          "kind": "element-payment-extension",
+          "detail": "Existing exact-n sacrifice now supports all face-up elements for Barn, excluding itself, sealed roots and under cards. Exact-four attempts survive EX Life or indestructibility."
+        },
+        {
+          "kind": "fixtures-and-preparation",
+          "detail": "Advanced native shield break selection before checking attack-end ability; used canonical Doran ID, real physical seal card, falsy initial limit; added the verified official preview to runtime image map."
+        }
+      ],
+      "logSha256": "2025b12ac7d47cb0d682c674cf5d5d411d40c52ba067ad87115fa2d45838bbd2"
+    },
+    {
+      "name": "focused-2734-fixtures",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=full official|mixed exact|declining|next opponent|ordinary tamaseed|QA42140|QA40228|Night Rush|two-account",
+        "tests/standard2734-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 8.463,
+      "log": "tmp/duema-target-10000/focused-2734-fixtures.log",
+      "status": "resolved-before-commit",
+      "reason": [
+        {
+          "kind": "shared-entry-type-repair",
+          "detail": "One-creature turn allowance now checks actual entering creature state, allowing inactive tamaseed ACE as required by its printed conditional identity."
+        },
+        {
+          "kind": "night-rush-declaration",
+          "detail": "Paid Night Rush now permits a summon declaration while Apul keeps the card in grave: generic mana cost is paid; same physical UID and grave zone serial remain, with no battlefield entry."
+        },
+        {
+          "kind": "element-payment-extension",
+          "detail": "Existing exact-n sacrifice now supports all face-up elements for Barn, excluding itself, sealed roots and under cards. Exact-four attempts survive EX Life or indestructibility."
+        },
+        {
+          "kind": "fixtures-and-preparation",
+          "detail": "Advanced native shield break selection before checking attack-end ability; used canonical Doran ID, real physical seal card, falsy initial limit; added the verified official preview to runtime image map."
+        }
+      ],
+      "logSha256": "4423bf0ef338fff98575aa8a7cc470f34fa1c723761d6bf04c316c5a01ca0312"
+    },
+    {
+      "name": "rulings-2734",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/phase2734/evidence.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 0.727,
+      "log": "tmp/duema-target-10000/rulings-2734.log",
+      "status": "resolved-before-commit",
+      "reason": [
+        {
+          "kind": "shared-entry-type-repair",
+          "detail": "One-creature turn allowance now checks actual entering creature state, allowing inactive tamaseed ACE as required by its printed conditional identity."
+        },
+        {
+          "kind": "night-rush-declaration",
+          "detail": "Paid Night Rush now permits a summon declaration while Apul keeps the card in grave: generic mana cost is paid; same physical UID and grave zone serial remain, with no battlefield entry."
+        },
+        {
+          "kind": "element-payment-extension",
+          "detail": "Existing exact-n sacrifice now supports all face-up elements for Barn, excluding itself, sealed roots and under cards. Exact-four attempts survive EX Life or indestructibility."
+        },
+        {
+          "kind": "fixtures-and-preparation",
+          "detail": "Advanced native shield break selection before checking attack-end ability; used canonical Doran ID, real physical seal card, falsy initial limit; added the verified official preview to runtime image map."
+        }
+      ],
+      "logSha256": "cb5ef6b3ceaec74dae5d52180584da5f32875193806a256b6478f5c2a77fb128"
+    },
+    {
+      "name": "rulings-2734-fetch",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/phase2734/evidence.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 0.848,
+      "log": "tmp/duema-target-10000/rulings-2734-fetch.log",
+      "status": "resolved-before-commit",
+      "reason": [
+        {
+          "kind": "shared-entry-type-repair",
+          "detail": "One-creature turn allowance now checks actual entering creature state, allowing inactive tamaseed ACE as required by its printed conditional identity."
+        },
+        {
+          "kind": "night-rush-declaration",
+          "detail": "Paid Night Rush now permits a summon declaration while Apul keeps the card in grave: generic mana cost is paid; same physical UID and grave zone serial remain, with no battlefield entry."
+        },
+        {
+          "kind": "element-payment-extension",
+          "detail": "Existing exact-n sacrifice now supports all face-up elements for Barn, excluding itself, sealed roots and under cards. Exact-four attempts survive EX Life or indestructibility."
+        },
+        {
+          "kind": "fixtures-and-preparation",
+          "detail": "Advanced native shield break selection before checking attack-end ability; used canonical Doran ID, real physical seal card, falsy initial limit; added the verified official preview to runtime image map."
+        }
+      ],
+      "logSha256": "776d5b5169e7726fce60498ca40ce70df97475379d55ec1d71cbfb9685956e4c"
+    }
+  ],
+  "held": [],
+  "nextCandidates": [
+    "dm26rp4-DM1:アビスガルド=ジャシン帝",
+    "dm26rp4-S006:深淵首領 ゴルフ=ゴルファンタジスタ",
+    "dm26rp4-046:邪具 ガンマ=ガンマ",
+    "支配の逆転撃",
+    "「水晶」の頂天 スタルフェシー"
+  ],
+  "incompleteVerification": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "engineVersion": "0.605.52",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  }
+}

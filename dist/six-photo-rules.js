@@ -7611,7 +7611,7 @@ export function createSixPhotoRules(api){
   const source=t.g1200GraveStart?own.grave.find(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial):null;
   if(t.g1200GraveStart&&!source)break;
   const selected=t.selected??[];
-  const rows=(t.g1894CreatureOrSeed?own.battle.filter(y=>matches(s,t.p,y,{creatureOrSeed:true})):t.g547Seed?own.battle.filter(y=>matches(s,t.p,y,{g295Tamaseed:true})):creatures(s,t.p))
+  const rows=(t.g2734Elements?own.battle.filter(y=>!y.faceDown&&matches(s,t.p,y,{g1826Element:true})):t.g1894CreatureOrSeed?own.battle.filter(y=>matches(s,t.p,y,{creatureOrSeed:true})):t.g547Seed?own.battle.filter(y=>matches(s,t.p,y,{g295Tamaseed:true})):creatures(s,t.p))
    .filter(y=>!y.sealed&&(!t.other||!api.allLayers(y).some(z=>z.uid===t.uid&&(z.incarnation||0)===(t.incarnation||0)))&&
     (!t.filter||matches(s,t.p,y,t.filter))&&(!t.g2500Names||battleNames676(s,y).map(exactName).includes(exactName(t.g2500Names[selected.length])))&&!selected.some(z=>z.uid===y.uid));
   const legal=new Set(targetOptions(s,t.p,rows).map(o=>o.value)),remaining=(t.n??1)-selected.length;
@@ -7627,7 +7627,7 @@ export function createSixPhotoRules(api){
   });
   if(options.length){
    const title=t.g547Seed?'破壊して効果を使う自分のタマシードを1枚選ぶ':'破壊して効果を使う自分のクリーチャーを1体選ぶ';
-   const prompt=t.n>1?'破壊する自分のクリーチャーを'+t.n+'体選ぶ（'+(selected.length+1)+'体目）':title;
+   const prompt=t.g2734Elements?'破壊する他の自分のエレメントを'+t.n+'つ選ぶ（'+(selected.length+1)+'つ目）':t.n>1?'破壊する自分のクリーチャーを'+t.n+'体選ぶ（'+(selected.length+1)+'体目）':title;
    choice(s,t,prompt+(t.mandatory?'':'（任意）'),t.mandatory?options:[...options,skip()]);
   }
   break;
@@ -12719,6 +12719,7 @@ export function createSixPhotoRules(api){
  case'g34_PlayerAttackResponse741':
   (s.extLimits??=[]).push({kind:'g741PlayerAttackResponse',who:t.p,source:t.source,defs:t.defs,expires:'start'});
   break;
+ case'g34_EntryLimitNext2734':opp.entryLimitNextTurn=true;api.log(s,t.p,'entryLimit',card(t.source).name+'：次の相手のターン、出せるクリーチャーは1体まで',{cardId:t.source});break;
  case'g34_Lock':(s.extLimits??=[]).push({...t.limit,player:t.limit.player??(t.g746Self?t.p:1-t.p),who:t.limit.who??(t.g1740UntilEnd?s.active:t.p),expires:t.g1740UntilEnd?'end':'start',
   ...(t.spell?{spellSource:t.source,spellCost:cost(faces(card(t.source)).at(-1))}:{})});break;
  case'g34_UntapTeam934':{
@@ -14752,7 +14753,7 @@ export function createSixPhotoRules(api){
   if(!v||t.g1200GraveStart&&!own.grave.some(y=>y.uid===t.uid&&(y.zoneSerial||0)===t.serial))break;
   const selected=[...(t.selected??[]),v],targets=selected.map(ref=>own.battle.find(y=>
    y.uid===ref.uid&&(y.incarnation||0)===ref.incarnation&&!y.sealed&&
-   (t.g1894CreatureOrSeed?matches(s,t.p,y,{creatureOrSeed:true}):t.g547Seed?matches(s,t.p,y,{g295Tamaseed:true}):api.isCreature(s,y))&&
+   (t.g2734Elements?!y.faceDown&&matches(s,t.p,y,{g1826Element:true}):t.g1894CreatureOrSeed?matches(s,t.p,y,{creatureOrSeed:true}):t.g547Seed?matches(s,t.p,y,{g295Tamaseed:true}):api.isCreature(s,y))&&
    (!t.filter||matches(s,t.p,y,t.filter))&&
    (!t.other||!api.allLayers(y).some(z=>z.uid===t.uid&&(z.incarnation||0)===(t.incarnation||0)))));
   if(targets.some((y,i)=>!y||t.g2500Names&&!battleNames676(s,y).map(exactName).includes(exactName(t.g2500Names[i])))||new Set(targets).size!==targets.length)break;
@@ -19473,7 +19474,7 @@ const grave=s.players[p].grave.flatMap(x=>{
       label:c.name+'：'+payment.label+'タップして唱える'});
   }
   for(const origin of['hand','mana','grave','deck','extra'])for(const x of own[origin]||[]){
-   const c=api.zoneCard(s,p,x,origin),r=c.g568Alt;if(['deck','extra'].includes(origin)&&!r?.condition?.g2693ManaElements)continue;if(x.faceDown||!hasAltPayment568(s,p,origin,r)||!api.canMoveZone(s,p,origin)||!api.canCast(s,p,c,origin)||c.type==='creature'&&!api.canEnter(s,p,c,{origin,execution:true}))continue;
+   const c=api.zoneCard(s,p,x,origin),r=c.g568Alt;if(['deck','extra'].includes(origin)&&!r?.condition?.g2693ManaElements)continue;if(x.faceDown||!hasAltPayment568(s,p,origin,r)||!api.canMoveZone(s,p,origin)&&!(r?.g2725NightRush&&c.type==='creature')||!api.canCast(s,p,c,origin)||c.type==='creature'&&!api.canEnter(s,p,c,{origin,execution:true}))continue;
    if(r.g1269Reduction){
     for(const permit of new Set(api.costAltPermits568(s,p,x,c,origin)))for(const base of api.evolutionBases(s,p,c))
      for(const snowReducers of [undefined,...api.snowVariants(s,p,c)]){

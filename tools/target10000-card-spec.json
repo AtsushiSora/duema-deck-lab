@@ -212337,5 +212337,47 @@
         }
       ]
     }
+  },
+  "dm26rp4-005": {
+    "phase": 2734,
+    "faces": [
+      {
+        "name": "邪炎 バーン=レスク",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "race": "アーマード・ファイアー・バード/アーマード・ワイバーン/ルージュアビス",
+        "powerText": "6000",
+        "abilityText": "ナイトラッシュ ３（このクリーチャーを３支払って自分の墓地から召喚してもよい。そうしたら、このターン、このクリーチャーはプレイヤーを攻撃でき、このターンの終わりに山札の下に置かれる）\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーの攻撃の終わりに、自分の他のエレメントを４つ破壊してもよい。そうしたら、次の相手のターン中、相手はクリーチャーを１体までしか出せない。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g474AttackEnd": [
+        {
+          "op": "SacrificeAlly413",
+          "other": true,
+          "n": 4,
+          "g2734Elements": true,
+          "defs": [
+            {
+              "op": "EntryLimitNext2734"
+            }
+          ]
+        }
+      ],
+      "speedAttacker": true,
+      "g568Alt": {
+        "origin": "grave",
+        "cost": 3,
+        "paymentColors": [],
+        "g2725NightRush": true
+      }
+    }
   }
 }

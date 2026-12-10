@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-10",
-  "catalogueNames": 11892,
-  "supportedNames": 11830,
+  "catalogueNames": 11893,
+  "supportedNames": 11831,
   "pendingNames": 62,
-  "phase": 2733,
+  "phase": 2734,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -922229,21 +922229,751 @@
         "pages": false,
         "netlifyUpdated": false
       }
+    },
+    {
+      "phase": 2734,
+      "checkedAt": "2026-12-10T15:06:22.023Z",
+      "baseline": "2b87ad3bb49d6a289570e67ce884804f97017d3f",
+      "status": "verified-local",
+      "target": 11849,
+      "before": 11830,
+      "currentNames": 11831,
+      "supported": 11831,
+      "pending": 62,
+      "remainingNames": 18,
+      "added": [
+        {
+          "id": "dm26rp4-005",
+          "name": "邪炎 バーン=レスク"
+        }
+      ],
+      "reprints": [],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2734,
+        "baseline": "2b87ad3bb49d6a289570e67ce884804f97017d3f",
+        "originalDefinitionsUnchanged": 11830,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11831,
+        "uniqueIds": 11831,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": false,
+        "oldDetailsRowsUnchanged": 11903,
+        "newCatalogueNames": 1,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 11830,
+        "existingImageReferenceRowsUnchanged": 16073,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "research-2734": {
+          "name": "research-2734",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2734/prepare.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.459,
+          "log": "tmp/duema-target-10000/research-2734.log",
+          "passed": 0,
+          "logSha256": "578dceb21078462af2b08e240054ddccbb51765ba9c15119a411f1999005fb0e"
+        },
+        "official-2734": {
+          "name": "official-2734",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2734.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.937,
+          "log": "tmp/duema-target-10000/official-2734.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "rulings-2734-verified": {
+          "name": "rulings-2734-verified",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2734/verify-evidence.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.048,
+          "log": "tmp/duema-target-10000/rulings-2734-verified.log",
+          "passed": 0,
+          "logSha256": "263ca3ad585721a8511d3e0187479b8d4b0a6cbe5f0ea21ea12b2ef945c2b14e"
+        },
+        "focused-2734-last-fixtures": {
+          "name": "focused-2734-last-fixtures",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=full official|mixed exact|next opponent",
+            "tests/standard2734-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.361,
+          "log": "tmp/duema-target-10000/focused-2734-last-fixtures.log",
+          "passed": 5,
+          "logSha256": "a7a110000f11003d7eb5a895887abef3b18f20865d36b3d5f2ca3e81f98d5540"
+        },
+        "focused-2734-boundaries": {
+          "name": "focused-2734-boundaries",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=2734 boundary",
+            "tests/standard2734-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.854,
+          "log": "tmp/duema-target-10000/focused-2734-boundaries.log",
+          "passed": 8,
+          "logSha256": "24687de51aa7dd146f7de7f415e13b844821d50ecbf967cf249dece215f431b4"
+        },
+        "focused-2734-exlife": {
+          "name": "focused-2734-exlife",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=actual EX Life",
+            "tests/standard2734-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.718,
+          "log": "tmp/duema-target-10000/focused-2734-exlife.log",
+          "passed": 2,
+          "logSha256": "144574fc34316d336cda3830e12f46ee8da0406208d8889512ad33d7096356f1"
+        },
+        "related-2734-entry": {
+          "name": "related-2734-entry",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=restriction|single remaining summon|Golgy limits|Jashin already|Doran",
+            "tests/rod-zocia.test.mjs",
+            "tests/multi-origin-choice.test.mjs",
+            "tests/requested320-effects.test.mjs",
+            "tests/standard1176-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.623,
+          "log": "tmp/duema-target-10000/related-2734-entry.log",
+          "passed": 11,
+          "logSha256": "c8797a799ee0368d14c19cdbc3067b2de1ecdd87d047a990df75dd2d1dde85c2"
+        },
+        "related-2734-sacrifice-night": {
+          "name": "related-2734-sacrifice-night",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Night Rush|NightRush|combines|Welcome.*(four|4|sacrifice|exact)|Sasage|sacrifice",
+            "tests/standard2731-effects.test.mjs",
+            "tests/standard2390-effects.test.mjs",
+            "tests/standard1259-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.455,
+          "log": "tmp/duema-target-10000/related-2734-sacrifice-night.log",
+          "passed": 25,
+          "logSha256": "850f6fe2e631d85835835d26973a3f7f5327bd75be0ae3d8fbaa67333de9ac4d"
+        },
+        "check-2734": {
+          "name": "check-2734",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.537,
+          "log": "tmp/duema-target-10000/check-2734.log",
+          "passed": 0,
+          "logSha256": "52a0f1f67915f1e9c3ab0ea6f53b2f1c3c5904de5c971fbb418f8aa28d2354a8"
+        },
+        "audit-2734": {
+          "name": "audit-2734",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.102,
+          "log": "tmp/duema-target-10000/audit-2734.log",
+          "passed": 0,
+          "logSha256": "d7eb6aef270a14d03e50a322573514199bfca517424aa7f19a61bf181ec10a35"
+        },
+        "invariants-2734": {
+          "name": "invariants-2734",
+          "command": [
+            "node",
+            "tools/verify-target10000-invariants.mjs",
+            "2734"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.747,
+          "log": "tmp/duema-target-10000/invariants-2734.log",
+          "passed": 0,
+          "logSha256": "4f41a64a9b4664c8cae04cdf66e65baeea6f9dbac852b1da1e1e6822db4b2a7f"
+        },
+        "relatedAggregation": {
+          "total": 36,
+          "allLatestPass": true,
+          "cases": [
+            {
+              "name": "a single remaining summon allowed by a creature limit still cannot be bypassed through another zone",
+              "passed": true
+            },
+            {
+              "name": "both complete verified definitions and twinpact faces have correct images, mana, restrictions and legal deck coverage",
+              "passed": true
+            },
+            {
+              "name": "Golgy limits opponent entries only and keeps the smallest concurrent one-entry restriction",
+              "passed": true
+            },
+            {
+              "name": "EX life emptying the library loses immediately before removal or delayed restrictions",
+              "passed": true
+            },
+            {
+              "name": "entry removal selects only strictly lower enemy power, and the restriction happens even with no legal target",
+              "passed": true
+            },
+            {
+              "name": "the next-opponent-turn restriction survives removing Rod, expires after that turn, and multiple Rods do not stack it to zero",
+              "passed": true
+            },
+            {
+              "name": "Jashin already in play stays a tamaseed when Genmu enters until its condition is met",
+              "passed": true
+            },
+            {
+              "name": "Doran satisfies the Gaiaash entry condition only with Genmu in this position: false",
+              "passed": true
+            },
+            {
+              "name": "Doran satisfies the Gaiaash entry condition only with Genmu in this position: true",
+              "passed": true
+            },
+            {
+              "name": "Doran taps up to two opponents and locks their next start untap while it is a tamaseed",
+              "passed": true
+            },
+            {
+              "name": "Doran counts allies after deployment and protects the creatures present through the opponent turn",
+              "passed": true
+            },
+            {
+              "name": "tests/standard1259-effects.test.mjs",
+              "passed": true
+            },
+            {
+              "name": "Welcome END optional exactly4 sacrifice, never3 and cancel partial moves none 0,3,false",
+              "passed": true
+            },
+            {
+              "name": "Welcome END optional exactly4 sacrifice, never3 and cancel partial moves none 0,3,true",
+              "passed": true
+            },
+            {
+              "name": "Welcome END optional exactly4 sacrifice, never3 and cancel partial moves none 0,4,false",
+              "passed": true
+            },
+            {
+              "name": "Welcome END optional exactly4 sacrifice, never3 and cancel partial moves none 0,4,true",
+              "passed": true
+            },
+            {
+              "name": "Literal46810 actual DeadBlack prevents ANY Welcome sacrifice offer or destruction before release 0",
+              "passed": true
+            },
+            {
+              "name": "Welcome cost attempts remain paid when four Dragon sacrifices go mana via Niga replacement; still releases 0",
+              "passed": true
+            },
+            {
+              "name": "Encrypted Welcome exact4 cost survives partial selection reload and native release, original IDs conserved 0",
+              "passed": true
+            },
+            {
+              "name": "Welcome END optional exactly4 sacrifice, never3 and cancel partial moves none 1,3,false",
+              "passed": true
+            },
+            {
+              "name": "Welcome END optional exactly4 sacrifice, never3 and cancel partial moves none 1,3,true",
+              "passed": true
+            },
+            {
+              "name": "Welcome END optional exactly4 sacrifice, never3 and cancel partial moves none 1,4,false",
+              "passed": true
+            },
+            {
+              "name": "Welcome END optional exactly4 sacrifice, never3 and cancel partial moves none 1,4,true",
+              "passed": true
+            },
+            {
+              "name": "Literal46810 actual DeadBlack prevents ANY Welcome sacrifice offer or destruction before release 1",
+              "passed": true
+            },
+            {
+              "name": "Welcome cost attempts remain paid when four Dragon sacrifices go mana via Niga replacement; still releases 1",
+              "passed": true
+            },
+            {
+              "name": "Encrypted Welcome exact4 cost survives partial selection reload and native release, original IDs conserved 1",
+              "passed": true
+            },
+            {
+              "name": "2731 Inro combines copies with one-mana minimum and can decline every reduction 0",
+              "passed": true
+            },
+            {
+              "name": "2731 Inro combines with generic Night Rush and preserves delayed bottom 0,dm26rp4-S004",
+              "passed": true
+            },
+            {
+              "name": "2731 Inro combines with generic Night Rush and preserves delayed bottom 0,dm26rp4-039",
+              "passed": true
+            },
+            {
+              "name": "2731 Jadenca Night Rush can attack player but normal summon cannot immediately attack 0",
+              "passed": true
+            },
+            {
+              "name": "2731 Inro combines copies with one-mana minimum and can decline every reduction 1",
+              "passed": true
+            },
+            {
+              "name": "2731 Inro combines with generic Night Rush and preserves delayed bottom 1,dm26rp4-S004",
+              "passed": true
+            },
+            {
+              "name": "2731 Inro combines with generic Night Rush and preserves delayed bottom 1,dm26rp4-039",
+              "passed": true
+            },
+            {
+              "name": "2731 Jadenca Night Rush can attack player but normal summon cannot immediately attack 1",
+              "passed": true
+            },
+            {
+              "name": "2731 Night Rush discount keeps printed cost for Mixel entry despite cheap payment 0",
+              "passed": true
+            },
+            {
+              "name": "2731 Night Rush discount keeps printed cost for Mixel entry despite cheap payment 1",
+              "passed": true
+            }
+          ]
+        }
+      },
+      "coverage": {
+        "focusedCases": 45,
+        "relatedCases": 36,
+        "totalDistinctCases": 81,
+        "bothSeats": true,
+        "nativePaidAndGenericNightRush": true,
+        "speedAttackerAndDoubleBreaker": true,
+        "attackEndTiming": true,
+        "exactFourOtherElementsAllTypes": true,
+        "declineOrInsufficientCountMovesNone": true,
+        "underCardsAndSealsExcluded": true,
+        "indestructibleAndEXLifeAttempts": true,
+        "nextOpponentTurnOneCreatureAndExpiry": true,
+        "ACEEntryIdentityAndResolvedGenmuPersistence": true,
+        "noncreatureEntryAfterAllowance": true,
+        "zoneLockedNightRushDeclaration": true,
+        "encryptedRestoreAndTwoAccountAuthority": true,
+        "physicalConservation": true,
+        "fullGamesRepeated": false
+      },
+      "focusedCaseAggregation": {
+        "total": 45,
+        "allLatestPass": true,
+        "cases": [
+          {
+            "name": "phase2734 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "2734 native paid5 speed attacker WB2 with no four other elements 0",
+            "passed": true
+          },
+          {
+            "name": "2734 mixed exact-four other elements are paid only after attack, excluding source sealed and under cards 0",
+            "passed": true
+          },
+          {
+            "name": "2734 cannot pay fewer than exactly four other elements 0,0",
+            "passed": true
+          },
+          {
+            "name": "2734 cannot pay fewer than exactly four other elements 0,1",
+            "passed": true
+          },
+          {
+            "name": "2734 cannot pay fewer than exactly four other elements 0,2",
+            "passed": true
+          },
+          {
+            "name": "2734 cannot pay fewer than exactly four other elements 0,3",
+            "passed": true
+          },
+          {
+            "name": "2734 declining before complete selection destroys nothing and does not limit 0,0",
+            "passed": true
+          },
+          {
+            "name": "2734 declining before complete selection destroys nothing and does not limit 0,2",
+            "passed": true
+          },
+          {
+            "name": "2734 declining before complete selection destroys nothing and does not limit 0,3",
+            "passed": true
+          },
+          {
+            "name": "2734 next opponent turn permits one creature, excludes second paid or effect entry, then expires 0",
+            "passed": true
+          },
+          {
+            "name": "2734 ordinary tamaseed can enter after first creature without consuming allowance 0",
+            "passed": true
+          },
+          {
+            "name": "2734 QA42140 inactive ACE may enter even after allowance used while creature ACE is blocked 0",
+            "passed": true
+          },
+          {
+            "name": "2734 QA40228 resolved restriction persists after source leaves and actual Genmu entry 0",
+            "passed": true
+          },
+          {
+            "name": "2734 Night Rush3 uses generic mana from grave, attacks immediately and bottom at end without losing limit 0",
+            "passed": true
+          },
+          {
+            "name": "2734 ignored attacker does not offer sacrifice or limit 0",
+            "passed": true
+          },
+          {
+            "name": "2734 attacker destroyed by stronger blocker has no attack-end ability 0",
+            "passed": true
+          },
+          {
+            "name": "2734 native two-account exact-four selection resumes midpayment and restriction survives saved turn 0",
+            "passed": true
+          },
+          {
+            "name": "2734 native paid5 speed attacker WB2 with no four other elements 1",
+            "passed": true
+          },
+          {
+            "name": "2734 mixed exact-four other elements are paid only after attack, excluding source sealed and under cards 1",
+            "passed": true
+          },
+          {
+            "name": "2734 cannot pay fewer than exactly four other elements 1,0",
+            "passed": true
+          },
+          {
+            "name": "2734 cannot pay fewer than exactly four other elements 1,1",
+            "passed": true
+          },
+          {
+            "name": "2734 cannot pay fewer than exactly four other elements 1,2",
+            "passed": true
+          },
+          {
+            "name": "2734 cannot pay fewer than exactly four other elements 1,3",
+            "passed": true
+          },
+          {
+            "name": "2734 declining before complete selection destroys nothing and does not limit 1,0",
+            "passed": true
+          },
+          {
+            "name": "2734 declining before complete selection destroys nothing and does not limit 1,2",
+            "passed": true
+          },
+          {
+            "name": "2734 declining before complete selection destroys nothing and does not limit 1,3",
+            "passed": true
+          },
+          {
+            "name": "2734 next opponent turn permits one creature, excludes second paid or effect entry, then expires 1",
+            "passed": true
+          },
+          {
+            "name": "2734 ordinary tamaseed can enter after first creature without consuming allowance 1",
+            "passed": true
+          },
+          {
+            "name": "2734 QA42140 inactive ACE may enter even after allowance used while creature ACE is blocked 1",
+            "passed": true
+          },
+          {
+            "name": "2734 QA40228 resolved restriction persists after source leaves and actual Genmu entry 1",
+            "passed": true
+          },
+          {
+            "name": "2734 Night Rush3 uses generic mana from grave, attacks immediately and bottom at end without losing limit 1",
+            "passed": true
+          },
+          {
+            "name": "2734 ignored attacker does not offer sacrifice or limit 1",
+            "passed": true
+          },
+          {
+            "name": "2734 attacker destroyed by stronger blocker has no attack-end ability 1",
+            "passed": true
+          },
+          {
+            "name": "2734 native two-account exact-four selection resumes midpayment and restriction survives saved turn 1",
+            "passed": true
+          },
+          {
+            "name": "2734 boundary exact-four destruction attempt succeeds with an indestructible element 0",
+            "passed": true
+          },
+          {
+            "name": "2734 boundary restriction leaves field crossgear and tamaseed entries available after first creature 0",
+            "passed": true
+          },
+          {
+            "name": "2734 boundary two resolved limits never grant an extra creature allowance 0",
+            "passed": true
+          },
+          {
+            "name": "2734 boundary Night Rush may declare under Apul, pay3 and remain exact same grave visit 0",
+            "passed": true
+          },
+          {
+            "name": "2734 boundary exact-four destruction attempt succeeds with an indestructible element 1",
+            "passed": true
+          },
+          {
+            "name": "2734 boundary restriction leaves field crossgear and tamaseed entries available after first creature 1",
+            "passed": true
+          },
+          {
+            "name": "2734 boundary two resolved limits never grant an extra creature allowance 1",
+            "passed": true
+          },
+          {
+            "name": "2734 boundary Night Rush may declare under Apul, pay3 and remain exact same grave visit 1",
+            "passed": true
+          },
+          {
+            "name": "2734 boundary actual EX Life replaces one of four destructions without cancelling restriction 0",
+            "passed": true
+          },
+          {
+            "name": "2734 boundary actual EX Life replaces one of four destructions without cancelling restriction 1",
+            "passed": true
+          }
+        ]
+      },
+      "totalTestsPassed": 81,
+      "manifest": "tools/support-phase-2734.json",
+      "priorityEvidence": {
+        "basis": "Armored/Fire Bird/Abyss attacker with graveyard access and next-turn deployment restriction. Practical archetype forecast from printed abilities, not tournament adoption.",
+        "sources": [
+          "https://dm.takaratomy.co.jp/product/dm26rp4/"
+        ],
+        "forecast": true,
+        "tournamentAdoptionClaimed": false
+      },
+      "repairs": [
+        {
+          "kind": "shared-entry-type-repair",
+          "detail": "One-creature turn allowance now checks actual entering creature state, allowing inactive tamaseed ACE as required by its printed conditional identity."
+        },
+        {
+          "kind": "night-rush-declaration",
+          "detail": "Paid Night Rush now permits a summon declaration while Apul keeps the card in grave: generic mana cost is paid; same physical UID and grave zone serial remain, with no battlefield entry."
+        },
+        {
+          "kind": "element-payment-extension",
+          "detail": "Existing exact-n sacrifice now supports all face-up elements for Barn, excluding itself, sealed roots and under cards. Exact-four attempts survive EX Life or indestructibility."
+        },
+        {
+          "kind": "fixtures-and-preparation",
+          "detail": "Advanced native shield break selection before checking attack-end ability; used canonical Doran ID, real physical seal card, falsy initial limit; added the verified official preview to runtime image map."
+        }
+      ],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2734",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2734-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.469,
+          "log": "tmp/duema-target-10000/focused-2734.log",
+          "status": "resolved-before-commit",
+          "reason": [
+            {
+              "kind": "shared-entry-type-repair",
+              "detail": "One-creature turn allowance now checks actual entering creature state, allowing inactive tamaseed ACE as required by its printed conditional identity."
+            },
+            {
+              "kind": "night-rush-declaration",
+              "detail": "Paid Night Rush now permits a summon declaration while Apul keeps the card in grave: generic mana cost is paid; same physical UID and grave zone serial remain, with no battlefield entry."
+            },
+            {
+              "kind": "element-payment-extension",
+              "detail": "Existing exact-n sacrifice now supports all face-up elements for Barn, excluding itself, sealed roots and under cards. Exact-four attempts survive EX Life or indestructibility."
+            },
+            {
+              "kind": "fixtures-and-preparation",
+              "detail": "Advanced native shield break selection before checking attack-end ability; used canonical Doran ID, real physical seal card, falsy initial limit; added the verified official preview to runtime image map."
+            }
+          ],
+          "logSha256": "2025b12ac7d47cb0d682c674cf5d5d411d40c52ba067ad87115fa2d45838bbd2"
+        },
+        {
+          "name": "focused-2734-fixtures",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=full official|mixed exact|declining|next opponent|ordinary tamaseed|QA42140|QA40228|Night Rush|two-account",
+            "tests/standard2734-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 8.463,
+          "log": "tmp/duema-target-10000/focused-2734-fixtures.log",
+          "status": "resolved-before-commit",
+          "reason": [
+            {
+              "kind": "shared-entry-type-repair",
+              "detail": "One-creature turn allowance now checks actual entering creature state, allowing inactive tamaseed ACE as required by its printed conditional identity."
+            },
+            {
+              "kind": "night-rush-declaration",
+              "detail": "Paid Night Rush now permits a summon declaration while Apul keeps the card in grave: generic mana cost is paid; same physical UID and grave zone serial remain, with no battlefield entry."
+            },
+            {
+              "kind": "element-payment-extension",
+              "detail": "Existing exact-n sacrifice now supports all face-up elements for Barn, excluding itself, sealed roots and under cards. Exact-four attempts survive EX Life or indestructibility."
+            },
+            {
+              "kind": "fixtures-and-preparation",
+              "detail": "Advanced native shield break selection before checking attack-end ability; used canonical Doran ID, real physical seal card, falsy initial limit; added the verified official preview to runtime image map."
+            }
+          ],
+          "logSha256": "4423bf0ef338fff98575aa8a7cc470f34fa1c723761d6bf04c316c5a01ca0312"
+        },
+        {
+          "name": "rulings-2734",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2734/evidence.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.727,
+          "log": "tmp/duema-target-10000/rulings-2734.log",
+          "status": "resolved-before-commit",
+          "reason": [
+            {
+              "kind": "shared-entry-type-repair",
+              "detail": "One-creature turn allowance now checks actual entering creature state, allowing inactive tamaseed ACE as required by its printed conditional identity."
+            },
+            {
+              "kind": "night-rush-declaration",
+              "detail": "Paid Night Rush now permits a summon declaration while Apul keeps the card in grave: generic mana cost is paid; same physical UID and grave zone serial remain, with no battlefield entry."
+            },
+            {
+              "kind": "element-payment-extension",
+              "detail": "Existing exact-n sacrifice now supports all face-up elements for Barn, excluding itself, sealed roots and under cards. Exact-four attempts survive EX Life or indestructibility."
+            },
+            {
+              "kind": "fixtures-and-preparation",
+              "detail": "Advanced native shield break selection before checking attack-end ability; used canonical Doran ID, real physical seal card, falsy initial limit; added the verified official preview to runtime image map."
+            }
+          ],
+          "logSha256": "cb5ef6b3ceaec74dae5d52180584da5f32875193806a256b6478f5c2a77fb128"
+        },
+        {
+          "name": "rulings-2734-fetch",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2734/evidence.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 0.848,
+          "log": "tmp/duema-target-10000/rulings-2734-fetch.log",
+          "status": "resolved-before-commit",
+          "reason": [
+            {
+              "kind": "shared-entry-type-repair",
+              "detail": "One-creature turn allowance now checks actual entering creature state, allowing inactive tamaseed ACE as required by its printed conditional identity."
+            },
+            {
+              "kind": "night-rush-declaration",
+              "detail": "Paid Night Rush now permits a summon declaration while Apul keeps the card in grave: generic mana cost is paid; same physical UID and grave zone serial remain, with no battlefield entry."
+            },
+            {
+              "kind": "element-payment-extension",
+              "detail": "Existing exact-n sacrifice now supports all face-up elements for Barn, excluding itself, sealed roots and under cards. Exact-four attempts survive EX Life or indestructibility."
+            },
+            {
+              "kind": "fixtures-and-preparation",
+              "detail": "Advanced native shield break selection before checking attack-end ability; used canonical Doran ID, real physical seal card, falsy initial limit; added the verified official preview to runtime image map."
+            }
+          ],
+          "logSha256": "776d5b5169e7726fce60498ca40ce70df97475379d55ec1d71cbfb9685956e4c"
+        }
+      ],
+      "held": [],
+      "nextCandidates": [
+        "dm26rp4-DM1:アビスガルド=ジャシン帝",
+        "dm26rp4-S006:深淵首領 ゴルフ=ゴルファンタジスタ",
+        "dm26rp4-046:邪具 ガンマ=ガンマ",
+        "支配の逆転撃",
+        "「水晶」の頂天 スタルフェシー"
+      ],
+      "incompleteVerification": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "engineVersion": "0.605.52",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2733,
-    "nextPhase": 2734,
+    "lastVerifiedPhase": 2734,
+    "nextPhase": 2735,
     "workInProgress": false,
     "nextCandidates": [
       "dm26rp4-DM1:アビスガルド=ジャシン帝",
-      "dm26rp4-005:邪炎 バーン=レスク",
       "dm26rp4-S006:深淵首領 ゴルフ=ゴルファンタジスタ",
       "dm26rp4-046:邪具 ガンマ=ガンマ",
       "支配の逆転撃",
       "「水晶」の頂天 スタルフェシー"
     ],
-    "steps": "Read latest HEAD/status/index/AGENTS/progress/processes and actual nameKey count. Continue remaining four official product candidates, prioritize useful Gamma/Barn/Giant finishers; verify full abilities and common costs. No unchanged passed full groups, npm test, push/publication/Netlify or automation.",
+    "steps": "Read latest HEAD/status/index/AGENTS/progress/processes and actual nameKey count. Continue remaining three official product candidates, prioritize useful Gamma/Giant finishers; verify full abilities and common costs. No unchanged passed full groups, npm test, push/publication/Netlify or automation.",
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -923087,11 +923817,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2733,
-      "baseline": "c3ff06e559473721dfca921c0acaadb434704ff4",
-      "supportedNames": 11830,
-      "artifact": "tools/target10000-registration-checkpoint-2733.json",
-      "checkedAt": "2026-12-10T14:56:57.763Z"
+      "phase": 2734,
+      "baseline": "2b87ad3bb49d6a289570e67ce884804f97017d3f",
+      "supportedNames": 11831,
+      "artifact": "tools/target10000-registration-checkpoint-2734.json",
+      "checkedAt": "2026-12-10T15:06:22.023Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -926155,8 +926885,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11830,
-      "remaining": 19,
+      "currentNames": 11831,
+      "remaining": 18,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -926165,11 +926895,10 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2733,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2733.json",
+      "lastPhase": 2734,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2734.json",
       "nextCandidates": [
         "dm26rp4-DM1:アビスガルド=ジャシン帝",
-        "dm26rp4-005:邪炎 バーン=レスク",
         "dm26rp4-S006:深淵首領 ゴルフ=ゴルファンタジスタ",
         "dm26rp4-046:邪具 ガンマ=ガンマ",
         "支配の逆転撃",
@@ -926180,9 +926909,9 @@
       "lastVerifiedCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual live nameKey11,830;19 to11,849. One complete original new name. Four ordinary official product-page candidates remain plus2 source-discovery candidates. No alternate print counted.",
+      "countExplanation": "Actual live nameKey11,831;18 to11,849. One complete original new name. Three ordinary official product-page candidates remain plus2 source-discovery candidates. No alternate print counted.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11892,
+      "knownCatalogueNames": 11893,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -926191,7 +926920,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 475,
+      "addedNames": 476,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -959497,8 +960226,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11830,
-      "remaining": 19,
+      "currentNames": 11831,
+      "remaining": 18,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -959507,11 +960236,10 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2733,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2733.json",
+      "lastPhase": 2734,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2734.json",
       "nextCandidates": [
         "dm26rp4-DM1:アビスガルド=ジャシン帝",
-        "dm26rp4-005:邪炎 バーン=レスク",
         "dm26rp4-S006:深淵首領 ゴルフ=ゴルファンタジスタ",
         "dm26rp4-046:邪具 ガンマ=ガンマ",
         "支配の逆転撃",
@@ -959522,9 +960250,9 @@
       "lastVerifiedCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual live nameKey11,830;19 to11,849. One complete original new name. Four ordinary official product-page candidates remain plus2 source-discovery candidates. No alternate print counted.",
+      "countExplanation": "Actual live nameKey11,831;18 to11,849. One complete original new name. Three ordinary official product-page candidates remain plus2 source-discovery candidates. No alternate print counted.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11892,
+      "knownCatalogueNames": 11893,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -959533,7 +960261,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 475,
+      "addedNames": 476,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -960861,11 +961589,11 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11830,
+      "currentNames": 11831,
       "addedNames": 338,
-      "remaining": 19,
+      "remaining": 18,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2733,
+      "lastVerifiedPhase": 2734,
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
@@ -961220,13 +961948,13 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-10T14:56:57.763Z",
+      "checkedAt": "2026-12-10T15:06:22.023Z",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11830,
-      "completedNames": 77,
-      "remainingNames": 19,
+      "currentSupportedNames": 11831,
+      "completedNames": 78,
+      "remainingNames": 18,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -961276,7 +962004,8 @@
         2730,
         2731,
         2732,
-        2733
+        2733,
+        2734
       ],
       "added": [
         {
@@ -961656,6 +962385,12 @@
           "name": "深淵俳聖 コトダマ=ダーゼン",
           "phase": 2733,
           "checkpoint": "tools/target10000-registration-checkpoint-2733.json"
+        },
+        {
+          "id": "dm26rp4-005",
+          "name": "邪炎 バーン=レスク",
+          "phase": 2734,
+          "checkpoint": "tools/target10000-registration-checkpoint-2734.json"
         }
       ],
       "latestVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
@@ -961790,7 +962525,7 @@
         "sha256": "f1066364a179b8aa39daefac1135b056a290184ad7928905816fc1be9bac064e",
         "verifiedBy": "Official two images + focused-2700-6099-final + check-2700 + build-card-printings.mjs; included as a separate verified generated-table commit after main phase2700 commit."
       },
-      "latestVerifiedPhase": 2733,
+      "latestVerifiedPhase": 2734,
       "resolvedHolds": [
         {
           "id": "dm25rp4-025",
@@ -961960,10 +962695,10 @@
         "checkPassed": true,
         "localCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa"
       },
-      "currentNames": 11830,
-      "addedNames": 77,
-      "remaining": 19,
-      "lastVerifiedPhase": 2733,
+      "currentNames": 11831,
+      "addedNames": 78,
+      "remaining": 18,
+      "lastVerifiedPhase": 2734,
       "latestBasicInformationCorrection": {
         "artifact": "tools/target10000-blaster-civilization-correction-2722.json",
         "id": "dm26rp4-010",
@@ -962037,32 +962772,32 @@
       ]
     },
     "lastTurnResult": {
-      "checkedAt": "2026-12-10T14:56:57.763Z",
+      "checkedAt": "2026-12-10T15:06:22.023Z",
       "phases": [
-        2733
+        2734
       ],
-      "kind": "grave-ACE-and-noncreature-execution",
-      "supportedNames": 11830,
+      "kind": "armored-abyss-attack-end-and-next-turn-limit",
+      "supportedNames": 11831,
       "addedNames": 1,
-      "remainingNames": 19,
+      "remainingNames": 18,
       "target": 11849,
-      "artifact": "tools/target10000-registration-checkpoint-2733.json",
+      "artifact": "tools/target10000-registration-checkpoint-2734.json",
       "verification": {
-        "focusedCases": 49,
-        "relatedCases": 57,
-        "totalDistinctCases": 106,
+        "focusedCases": 45,
+        "relatedCases": 36,
+        "totalDistinctCases": 81,
         "bothSeats": true,
-        "nativeOptionalDrawTwoDiscardTwo": true,
-        "ownGraveThresholdAndBattleOnlyIdentity": true,
-        "GenmuACEPersistentMute": true,
-        "noncreatureGraveExecutionAllTypes": true,
-        "printedCostAndUnpaidLock": true,
-        "mandatoryOwnMillBeforeExecution": true,
-        "postcastEnemyMillOnlyForActualSpells": true,
-        "truePreExecutionReplacementExcluded": true,
-        "ChargerAndLegacyJudge": true,
-        "OraNullification": true,
-        "lockedZoneExecutionFiltering": true,
+        "nativePaidAndGenericNightRush": true,
+        "speedAttackerAndDoubleBreaker": true,
+        "attackEndTiming": true,
+        "exactFourOtherElementsAllTypes": true,
+        "declineOrInsufficientCountMovesNone": true,
+        "underCardsAndSealsExcluded": true,
+        "indestructibleAndEXLifeAttempts": true,
+        "nextOpponentTurnOneCreatureAndExpiry": true,
+        "ACEEntryIdentityAndResolvedGenmuPersistence": true,
+        "noncreatureEntryAfterAllowance": true,
+        "zoneLockedNightRushDeclaration": true,
         "encryptedRestoreAndTwoAccountAuthority": true,
         "physicalConservation": true,
         "fullGamesRepeated": false
@@ -962495,20 +963230,20 @@
       "historicalResearchPreserved": true
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-10T14:56:57.763Z",
+      "checkedAt": "2026-12-10T15:06:22.023Z",
       "status": "manual-registration-active-new-primary-discoveries",
       "workInProgress": false,
       "newNames": 0,
-      "supportedNames": 11830,
-      "remainingTo11849": 19,
-      "lastVerifiedRegistrationPhase": 2733,
-      "nextPhase": 2734,
+      "supportedNames": 11831,
+      "remainingTo11849": 18,
+      "lastVerifiedRegistrationPhase": 2734,
+      "nextPhase": 2735,
       "noPublication": true,
       "sourceEvidence": "tools/target10000-physical-print-identity-audit-2716.json",
       "scopeQuestion": "awaiting-user-answer",
       "narration": "2種類ともユーザー承認の自己申告・CPU成功の簡易ルールで実装／検証済み。",
       "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json",
-      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2733.json",
+      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2734.json",
       "latestIndependentSourceValidation": [
         "artist2717-followup-search",
         "artist2717-followup-source-audit",
@@ -962559,7 +963294,7 @@
       ],
       "currentInventoryNewTypeUpperBound": 52,
       "additionalDistinctCandidatesNeededAtLeast": 10,
-      "nextIndependentWork": "Read latest HEAD/status/index/AGENTS/progress/processes and actual nameKey count. Continue remaining four official product candidates, prioritize useful Gamma/Barn/Giant finishers; verify full abilities and common costs. No unchanged passed full groups, npm test, push/publication/Netlify or automation.",
+      "nextIndependentWork": "Read latest HEAD/status/index/AGENTS/progress/processes and actual nameKey count. Continue remaining three official product candidates, prioritize useful Gamma/Giant finishers; verify full abilities and common costs. No unchanged passed full groups, npm test, push/publication/Netlify or automation.",
       "newNamesThisContinuation": 8
     },
     "previousArtistCreditRepair2714": {
@@ -964632,32 +965367,32 @@
       "netlifyPublishedDeploy": "6b0339a3c70a75ba4e6a5808"
     },
     "latestRegisteredCardAddition": {
-      "phase": 2733,
-      "artifact": "tools/target10000-registration-checkpoint-2733.json",
+      "phase": 2734,
+      "artifact": "tools/target10000-registration-checkpoint-2734.json",
       "coverage": {
-        "focusedCases": 49,
-        "relatedCases": 57,
-        "totalDistinctCases": 106,
+        "focusedCases": 45,
+        "relatedCases": 36,
+        "totalDistinctCases": 81,
         "bothSeats": true,
-        "nativeOptionalDrawTwoDiscardTwo": true,
-        "ownGraveThresholdAndBattleOnlyIdentity": true,
-        "GenmuACEPersistentMute": true,
-        "noncreatureGraveExecutionAllTypes": true,
-        "printedCostAndUnpaidLock": true,
-        "mandatoryOwnMillBeforeExecution": true,
-        "postcastEnemyMillOnlyForActualSpells": true,
-        "truePreExecutionReplacementExcluded": true,
-        "ChargerAndLegacyJudge": true,
-        "OraNullification": true,
-        "lockedZoneExecutionFiltering": true,
+        "nativePaidAndGenericNightRush": true,
+        "speedAttackerAndDoubleBreaker": true,
+        "attackEndTiming": true,
+        "exactFourOtherElementsAllTypes": true,
+        "declineOrInsufficientCountMovesNone": true,
+        "underCardsAndSealsExcluded": true,
+        "indestructibleAndEXLifeAttempts": true,
+        "nextOpponentTurnOneCreatureAndExpiry": true,
+        "ACEEntryIdentityAndResolvedGenmuPersistence": true,
+        "noncreatureEntryAfterAllowance": true,
+        "zoneLockedNightRushDeclaration": true,
         "encryptedRestoreAndTwoAccountAuthority": true,
         "physicalConservation": true,
         "fullGamesRepeated": false
       },
       "added": [
         {
-          "id": "dm26rp4-S003",
-          "name": "深淵俳聖 コトダマ=ダーゼン"
+          "id": "dm26rp4-005",
+          "name": "邪炎 バーン=レスク"
         }
       ]
     },
@@ -964846,8 +965581,8 @@
       "requestedAt": "2026-12-10T12:50:26.210Z",
       "userInstruction": "目標に追加して",
       "target": 11849,
-      "currentVerifiedNames": 11830,
-      "remainingNames": 19,
+      "currentVerifiedNames": 11831,
+      "remainingNames": 18,
       "addedRequirement": "実用性の高いカードを優先する。ユーザー指定カード、採用実績が確認できるカード、汎用的な初動・マナ加速・ドロー・妨害・除去、主要テーマの不足カード、新弾の有力候補を先に扱う。用途の狭いカードや、会場・身体動作・未開封パックなどの特殊条件カードは後回しにする。採用実績と予測を区別し、選定理由を記録する。実装の容易さだけで優先度を上げない。",
       "retainedRequirements": [
         "公式能力全文・基本情報・画像・使用制限・再録・関連裁定を照合する",
@@ -964860,7 +965595,7 @@
       "codexGoalStatus": "active",
       "codexGoalBodyUpdated": false,
       "limitation": "Available goal tools do not edit objective text; native Codex UI access is disallowed. Priority is attached to both goal records in this progress file and AGENTS.md without resuming the paused goal.",
-      "resumedAt": "2026-12-10T14:56:57.763Z",
+      "resumedAt": "2026-12-10T15:06:22.023Z",
       "statusEvidence": "Existing goal returned active during this manual continuation. Priority requirement remains in AGENTS and both goal records; no automation was started."
     },
     "manualSession20261210": {
@@ -1016946,9 +1017681,9 @@
     }
   },
   "registrationStop": {
-    "phase": 2733,
+    "phase": 2734,
     "threshold": 11849,
-    "supportedNames": 11830,
+    "supportedNames": 11831,
     "pendingNames": 62,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
@@ -1016958,7 +1017693,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2733.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2734.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

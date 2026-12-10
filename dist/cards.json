@@ -402699,22 +402699,60 @@
       ],
       "supportBatch": "phase-2733",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-005",
+      "name": "邪炎 バーン=レスク",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 6000,
+      "race": "アーマード・ファイアー・バード/アーマード・ワイバーン/ルージュアビス",
+      "text": "ナイトラッシュ ３（このクリーチャーを３支払って自分の墓地から召喚してもよい。そうしたら、このターン、このクリーチャーはプレイヤーを攻撃でき、このターンの終わりに山札の下に置かれる）\nスピードアタッカー\nW・ブレイカー\nこのクリーチャーの攻撃の終わりに、自分の他のエレメントを４つ破壊してもよい。そうしたら、次の相手のターン中、相手はクリーチャーを１体までしか出せない。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "breaker": 2,
+      "g474AttackEnd": [
+        {
+          "op": "SacrificeAlly413",
+          "other": true,
+          "n": 4,
+          "g2734Elements": true,
+          "defs": [
+            {
+              "op": "EntryLimitNext2734"
+            }
+          ]
+        }
+      ],
+      "speedAttacker": true,
+      "g568Alt": {
+        "origin": "grave",
+        "cost": 3,
+        "paymentColors": [],
+        "g2725NightRush": true
+      },
+      "supportBatch": "phase-2734",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2733,
-    "checkedAt": "2026-12-10T14:42:40.189Z",
-    "baseCount": 11829,
+    "phase": 2734,
+    "checkedAt": "2026-12-10T14:58:56.585Z",
+    "baseCount": 11830,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11830,
+    "totalCount": 11831,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
-      "https://dm.takaratomy.co.jp/rule/qa/49417/"
+      "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
     ],
     "next": [
-      "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
+      "手動で11,849種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
     ],
     "history": [
       {
@@ -446795,6 +446833,22 @@
           "https://dm.takaratomy.co.jp/rule/qa/43072/",
           "https://dm.takaratomy.co.jp/rule/qa/43867/",
           "https://dm.takaratomy.co.jp/rule/qa/42944/"
+        ],
+        "next": [
+          "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
+        ]
+      },
+      {
+        "phase": 2733,
+        "checkedAt": "2026-12-10T14:42:40.189Z",
+        "baseCount": 11829,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11830,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+          "https://dm.takaratomy.co.jp/rule/qa/49417/"
         ],
         "next": [
           "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
