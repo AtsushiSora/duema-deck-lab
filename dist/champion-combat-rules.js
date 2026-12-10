@@ -30,9 +30,14 @@ export function createCombatChampionRules(api){
   c.summonOrigin=rows.some(r=>r.origin==='hand')?'hand':'mana';
   if(rows.some(r=>!r.x||c.type!=='spell'&&!allowedZone(s,p,r.origin)))return;
   if(t.g464Reducers!==undefined)c.g464Reducers=t.g464Reducers;
-  if(api.offerExecution464(s,p,c,{...t,op:'g50_KingCast'}))return;
-  const amount=api.summonCost(s,p,c),paidMana=api.pay(s,p,c);
-  if(t.g464Reducers)api.consumeExecution464(s,p,c);
+  c.g2739Costs=t.g2739Costs||[];
+  if(!t.g2739Prepaid){
+   if(api.offerExecution464(s,p,c,{...t,op:'g50_KingCast'}))return;
+   if(!api.validGamma2739(s,p,c))return;
+  }
+  const amount=t.g2739Prepaid?.amount??api.summonCost(s,p,c),paidMana=t.g2739Prepaid?t.g2739Prepaid.paidMana:api.pay(s,p,c);
+  if(!t.g2739Prepaid&&t.g464Reducers)api.consumeExecution464(s,p,c);
+  if(!t.g2739Prepaid&&c.g2739Costs.length){api.payGamma2739(s,p,c,{...t,op:'g50_KingCast',g2739Prepaid:{amount,paidMana}});return;}
   const origins=c.type==='spell'?rows.map(r=>({uid:r.uid,origin:r.origin,tapped:r.x.tapped,serial:r.x.zoneSerial,retain:r.origin==='mana'&&!allowedZone(s,p,'mana')})):null;
   for(const r of rows)remove(own[r.origin],r.uid);
   const top=rows.find(r=>r.x.cardId===t.source)||rows[0],inst=top.x;

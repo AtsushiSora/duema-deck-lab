@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-10",
-  "catalogueNames": 11897,
-  "supportedNames": 11835,
+  "catalogueNames": 11898,
+  "supportedNames": 11836,
   "pendingNames": 62,
-  "phase": 2738,
+  "phase": 2739,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -926212,16 +926212,2741 @@
         "pages": false,
         "netlifyUpdated": false
       }
+    },
+    {
+      "phase": 2739,
+      "checkedAt": "2026-12-10T16:22:30.014Z",
+      "baseline": "bd1cdbd56dbacf76188d5fe00153128d3ad6a1b7",
+      "status": "verified-local",
+      "target": 11849,
+      "before": 11835,
+      "currentNames": 11836,
+      "supported": 11836,
+      "pending": 62,
+      "remainingNames": 13,
+      "added": [
+        {
+          "id": "dm26rp4-046",
+          "name": "邪具 ガンマ=ガンマ"
+        }
+      ],
+      "reprints": [],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2739,
+        "baseline": "bd1cdbd56dbacf76188d5fe00153128d3ad6a1b7",
+        "originalDefinitionsUnchanged": 11835,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11836,
+        "uniqueIds": 11836,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": false,
+        "oldDetailsRowsUnchanged": 11908,
+        "newCatalogueNames": 1,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 11835,
+        "existingImageReferenceRowsUnchanged": 16078,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "research-2739": {
+          "name": "research-2739",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2739/prepare.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.625,
+          "log": "tmp/duema-target-10000/research-2739.log",
+          "passed": 0,
+          "logSha256": "2f40106a72674a1d56987d04c3e7fa320dced1de5ba9b66905c131704660b138"
+        },
+        "official-2739": {
+          "name": "official-2739",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2739.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.651,
+          "log": "tmp/duema-target-10000/official-2739.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "rulings-2739": {
+          "name": "rulings-2739",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2739/rulings.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.407,
+          "log": "tmp/duema-target-10000/rulings-2739.log",
+          "passed": 0,
+          "logSha256": "e5054933c7913000cbb69b64322983d77569bb1527696ef53eef4a77fa3eb206"
+        },
+        "focused-2739-final": {
+          "name": "focused-2739-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/standard2739-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 12.832,
+          "log": "tmp/duema-target-10000/focused-2739-final.log",
+          "passed": 65,
+          "logSha256": "782ea9cc12c4da4bc346fb164cfb0560050f192d26ccd4a6026a788d837ebb00"
+        },
+        "focused-2739-karma-fixed": {
+          "name": "focused-2739-karma-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=Zaha.*Karma|choice AI|serial change",
+            "tests/standard2739-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.048,
+          "log": "tmp/duema-target-10000/focused-2739-karma-fixed.log",
+          "passed": 8,
+          "logSha256": "2e59093e0337f5e3479122393f804b622540db0577c99682c519defe905a868a"
+        },
+        "focused-2739-held-origin": {
+          "name": "focused-2739-held-origin",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=paid shield-origin",
+            "tests/standard2739-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.921,
+          "log": "tmp/duema-target-10000/focused-2739-held-origin.log",
+          "passed": 2,
+          "logSha256": "710b2b523d25a663d1558b3bd86dc708de6d589823367bca58e82fa5d82a79a8"
+        },
+        "related-2739-shields": {
+          "name": "related-2739-shields",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=phase2699|2738|phase2654|phase2533|phase2416|2737|Shield Go|shield stay|Zaha",
+            "tests/standard2699-effects.test.mjs",
+            "tests/standard2738-effects.test.mjs",
+            "tests/standard2654-effects.test.mjs",
+            "tests/standard2533-effects.test.mjs",
+            "tests/standard2416-effects.test.mjs",
+            "tests/standard2737-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 51.891,
+          "log": "tmp/duema-target-10000/related-2739-shields.log",
+          "passed": 263,
+          "logSha256": "c572c35afbdf57ad6b35ae056172e61e6d0f0c23c0d3d2373a753bede1ed27d3"
+        },
+        "related-2739-apul-fixed": {
+          "name": "related-2739-apul-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=phase2707 QA43072",
+            "tests/standard2707-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.99,
+          "log": "tmp/duema-target-10000/related-2739-apul-fixed.log",
+          "passed": 2,
+          "logSha256": "80514ab41c56ea801a328f103cbab295fff000104f370de81b7df8d3a417cd02"
+        },
+        "baseline-2739-apul": {
+          "name": "baseline-2739-apul",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2739/baseline.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.278,
+          "log": "tmp/duema-target-10000/baseline-2739-apul.log",
+          "passed": 0,
+          "logSha256": "5586251aad0b853471ad1b6eb93039cbf199696212de4170f8a52a19730b62a7"
+        },
+        "check-2739": {
+          "name": "check-2739",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.584,
+          "log": "tmp/duema-target-10000/check-2739.log",
+          "passed": 0,
+          "logSha256": "60497b4bde52c2d7189d3722cbbcf4a986b91704fce5b1f7b8241bc5103b172b"
+        },
+        "audit-2739": {
+          "name": "audit-2739",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.141,
+          "log": "tmp/duema-target-10000/audit-2739.log",
+          "passed": 0,
+          "logSha256": "f62fd49fb0697952750eb959d6e3d3a56eba207aaf6e9ec8b6390ec8cf986d4e"
+        },
+        "invariants-2739": {
+          "name": "invariants-2739",
+          "command": [
+            "node",
+            "tools/verify-target10000-invariants.mjs",
+            "2739"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.722,
+          "log": "tmp/duema-target-10000/invariants-2739.log",
+          "passed": 0,
+          "logSha256": "26809f73e2574320d99beeea1fb17bd47cecc8f0b6138cb0bee3426903e1a489"
+        },
+        "check-2739-final": {
+          "name": "check-2739-final",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.471,
+          "log": "tmp/duema-target-10000/check-2739-final.log",
+          "passed": 0,
+          "logSha256": "60497b4bde52c2d7189d3722cbbcf4a986b91704fce5b1f7b8241bc5103b172b"
+        }
+      },
+      "coverage": {
+        "focusedCases": 73,
+        "relatedCases": 507,
+        "totalDistinctCases": 580,
+        "bothSeats": true,
+        "fullPrintedStatsAndRules": true,
+        "optionalPerSourcePerTurn": true,
+        "wholeCompositeShieldPayment": true,
+        "multipleSourcesAndNoDoubleSpending": true,
+        "hiddenShieldIdentityNotExposed": true,
+        "creatureOnlyAndColoredMinima": true,
+        "normalAndEveryPermittedOrigin": true,
+        "nightRushDddSasageKing": true,
+        "quoteFixedBeforeManaAndOtherCosts": true,
+        "sourceConsumedByDestructionCost": true,
+        "shieldStayGoKarmaAndTurnPlayerPriority": true,
+        "manualManaAndExactShieldChoice": true,
+        "cancelStaleReferenceAtomicity": true,
+        "encryptedRestoreAndTwoAccountAuthority": true,
+        "aiPureHiddenIdentityIndependent": true,
+        "physicalConservation": true,
+        "fullGamesRepeated": false
+      },
+      "focusedCaseAggregation": {
+        "total": 73,
+        "allLatestPass": true,
+        "cases": [
+          {
+            "name": "phase2739 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "2739 optional full shield cost and printed 2/1500 light-dark body 0,false",
+            "passed": true
+          },
+          {
+            "name": "2739 optional full shield cost and printed 2/1500 light-dark body 0,true",
+            "passed": true
+          },
+          {
+            "name": "2739 two independent Gamma stack and leave another use available next summon 0",
+            "passed": true
+          },
+          {
+            "name": "2739 one shield cannot pay two reductions without a retaining replacement 0",
+            "passed": true
+          },
+          {
+            "name": "2739 no unpaid discount when provider unavailable 0,none",
+            "passed": true
+          },
+          {
+            "name": "2739 no unpaid discount when provider unavailable 0,ignored",
+            "passed": true
+          },
+          {
+            "name": "2739 no unpaid discount when provider unavailable 0,sealed",
+            "passed": true
+          },
+          {
+            "name": "2739 no unpaid discount when provider unavailable 0,enemyLock",
+            "passed": true
+          },
+          {
+            "name": "2739 never discounts spell or noncreature seed execution 0",
+            "passed": true
+          },
+          {
+            "name": "2739 cancel after selecting shield is atomic and backing out restores provider choices 0",
+            "passed": true
+          },
+          {
+            "name": "2739 stacked shields pay every component without S-Trigger or hidden identity labels 0",
+            "passed": true
+          },
+          {
+            "name": "2739 declared quote stays fixed before shield increases grave (CR601.1e/f) 0",
+            "passed": true
+          },
+          {
+            "name": "2739 reduced quote retains all printed civilization requirements 0",
+            "passed": true
+          },
+          {
+            "name": "2739 permitted paid summon from mana keeps cost and shield plan 0",
+            "passed": true
+          },
+          {
+            "name": "2739 permitted paid summon from grave keeps cost and shield plan 0",
+            "passed": true
+          },
+          {
+            "name": "2739 Night Rush4 combines with Gamma and keeps delayed owner-deck return 0",
+            "passed": true
+          },
+          {
+            "name": "2739 mana-paid DDD cost is reduced but keeps original cost and ability 0",
+            "passed": true
+          },
+          {
+            "name": "2739 free execution never consumes Gamma or a shield 0",
+            "passed": true
+          },
+          {
+            "name": "2739 Gamma shield cost commits before sacrificing its source to Mitsza cost 0",
+            "passed": true
+          },
+          {
+            "name": "2739 Sasage plus Gamma pays mana and shield once before donor death and entry 0",
+            "passed": true
+          },
+          {
+            "name": "2739 King Cells combine with one paid Gamma quote and preserve all physical parts 0",
+            "passed": true
+          },
+          {
+            "name": "2739 QA40665 retaining shield replacement permits two separate paid abilities with same shield 0",
+            "passed": true
+          },
+          {
+            "name": "2739 manual mana selection retains the exact declared shield across encrypted restore 0",
+            "passed": true
+          },
+          {
+            "name": "2739 encrypted two-account reducer, shield selection and fixed payment replay 0",
+            "passed": true
+          },
+          {
+            "name": "2739 spent source refreshes on the opponent turn without cross-player use sharing 0",
+            "passed": true
+          },
+          {
+            "name": "2739 optional full shield cost and printed 2/1500 light-dark body 1,false",
+            "passed": true
+          },
+          {
+            "name": "2739 optional full shield cost and printed 2/1500 light-dark body 1,true",
+            "passed": true
+          },
+          {
+            "name": "2739 two independent Gamma stack and leave another use available next summon 1",
+            "passed": true
+          },
+          {
+            "name": "2739 one shield cannot pay two reductions without a retaining replacement 1",
+            "passed": true
+          },
+          {
+            "name": "2739 no unpaid discount when provider unavailable 1,none",
+            "passed": true
+          },
+          {
+            "name": "2739 no unpaid discount when provider unavailable 1,ignored",
+            "passed": true
+          },
+          {
+            "name": "2739 no unpaid discount when provider unavailable 1,sealed",
+            "passed": true
+          },
+          {
+            "name": "2739 no unpaid discount when provider unavailable 1,enemyLock",
+            "passed": true
+          },
+          {
+            "name": "2739 never discounts spell or noncreature seed execution 1",
+            "passed": true
+          },
+          {
+            "name": "2739 cancel after selecting shield is atomic and backing out restores provider choices 1",
+            "passed": true
+          },
+          {
+            "name": "2739 stacked shields pay every component without S-Trigger or hidden identity labels 1",
+            "passed": true
+          },
+          {
+            "name": "2739 declared quote stays fixed before shield increases grave (CR601.1e/f) 1",
+            "passed": true
+          },
+          {
+            "name": "2739 reduced quote retains all printed civilization requirements 1",
+            "passed": true
+          },
+          {
+            "name": "2739 permitted paid summon from mana keeps cost and shield plan 1",
+            "passed": true
+          },
+          {
+            "name": "2739 permitted paid summon from grave keeps cost and shield plan 1",
+            "passed": true
+          },
+          {
+            "name": "2739 Night Rush4 combines with Gamma and keeps delayed owner-deck return 1",
+            "passed": true
+          },
+          {
+            "name": "2739 mana-paid DDD cost is reduced but keeps original cost and ability 1",
+            "passed": true
+          },
+          {
+            "name": "2739 free execution never consumes Gamma or a shield 1",
+            "passed": true
+          },
+          {
+            "name": "2739 Gamma shield cost commits before sacrificing its source to Mitsza cost 1",
+            "passed": true
+          },
+          {
+            "name": "2739 Sasage plus Gamma pays mana and shield once before donor death and entry 1",
+            "passed": true
+          },
+          {
+            "name": "2739 King Cells combine with one paid Gamma quote and preserve all physical parts 1",
+            "passed": true
+          },
+          {
+            "name": "2739 QA40665 retaining shield replacement permits two separate paid abilities with same shield 1",
+            "passed": true
+          },
+          {
+            "name": "2739 manual mana selection retains the exact declared shield across encrypted restore 1",
+            "passed": true
+          },
+          {
+            "name": "2739 encrypted two-account reducer, shield selection and fixed payment replay 1",
+            "passed": true
+          },
+          {
+            "name": "2739 spent source refreshes on the opponent turn without cross-player use sharing 1",
+            "passed": true
+          },
+          {
+            "name": "2739 a shield reserved for Terra Suzaku cannot also pay Gamma 0",
+            "passed": true
+          },
+          {
+            "name": "2739 same last shield may instead be reserved only for stronger Gamma discount 0",
+            "passed": true
+          },
+          {
+            "name": "2739 Gamma reduction chosen before other once reduction keeps both optional source uses 0",
+            "passed": true
+          },
+          {
+            "name": "2739 one shield is not double-counted in automatic Terra/Gamma quote 0",
+            "passed": true
+          },
+          {
+            "name": "2739 source loss or shield serial change invalidates unpaid declaration atomically 0",
+            "passed": true
+          },
+          {
+            "name": "2739 Sasage Night Rush and manual mana preserve reduced quote through save 0",
+            "passed": true
+          },
+          {
+            "name": "2739 paid shield with competing Shield Go and Zaha retains cost order and required reuse 0",
+            "passed": true
+          },
+          {
+            "name": "2739 a shield reserved for Terra Suzaku cannot also pay Gamma 1",
+            "passed": true
+          },
+          {
+            "name": "2739 same last shield may instead be reserved only for stronger Gamma discount 1",
+            "passed": true
+          },
+          {
+            "name": "2739 Gamma reduction chosen before other once reduction keeps both optional source uses 1",
+            "passed": true
+          },
+          {
+            "name": "2739 one shield is not double-counted in automatic Terra/Gamma quote 1",
+            "passed": true
+          },
+          {
+            "name": "2739 source loss or shield serial change invalidates unpaid declaration atomically 1",
+            "passed": true
+          },
+          {
+            "name": "2739 Sasage Night Rush and manual mana preserve reduced quote through save 1",
+            "passed": true
+          },
+          {
+            "name": "2739 paid shield with competing Shield Go and Zaha retains cost order and required reuse 1",
+            "passed": true
+          },
+          {
+            "name": "2739 active Zaha retains same shield against Karma for two Gamma costs 0",
+            "passed": true
+          },
+          {
+            "name": "2739 Gamma shield choice AI is pure and independent of both players hidden card identities 0",
+            "passed": true
+          },
+          {
+            "name": "2739 active Zaha retains same shield against Karma for two Gamma costs 1",
+            "passed": true
+          },
+          {
+            "name": "2739 Gamma shield choice AI is pure and independent of both players hidden card identities 1",
+            "passed": true
+          },
+          {
+            "name": "2739 nonactive Zaha/Karma payment preserves a repeated shield until final choice 0",
+            "passed": true
+          },
+          {
+            "name": "2739 nonactive Zaha/Karma payment preserves a repeated shield until final choice 1",
+            "passed": true
+          },
+          {
+            "name": "2739 paid shield-origin execution cannot sacrifice its own held shield group 0",
+            "passed": true
+          },
+          {
+            "name": "2739 paid shield-origin execution cannot sacrifice its own held shield group 1",
+            "passed": true
+          }
+        ]
+      },
+      "relatedCaseAggregation": {
+        "total": 507,
+        "allLatestPass": true,
+        "cases": [
+          {
+            "name": "King cells enter mana untapped and can never be played as normal creatures",
+            "passed": true
+          },
+          {
+            "name": "Three King cells combine from hand and mana, pay nine and preserve all cards under extra EX-life",
+            "passed": true
+          },
+          {
+            "name": "Volzeos can spend a Psychic execution reduction on combining King Cells",
+            "passed": true
+          },
+          {
+            "name": "QA49656 Nexus may decline a legal free execution and recover exactly one newly milled card instead 0",
+            "passed": true
+          },
+          {
+            "name": "QA49656 Nexus may decline a legal free execution and recover exactly one newly milled card instead 1",
+            "passed": true
+          },
+          {
+            "name": "QA49658 duplicate actual Chakra names prevent execution but permit optional recovery 0",
+            "passed": true
+          },
+          {
+            "name": "QA49658 duplicate actual Chakra names prevent execution but permit optional recovery 1",
+            "passed": true
+          },
+          {
+            "name": "Nexus respects an actual opposing Apul grave lock for both execution and recovery 0",
+            "passed": true
+          },
+          {
+            "name": "Nexus respects an actual opposing Apul grave lock for both execution and recovery 1",
+            "passed": true
+          },
+          {
+            "name": "Nexus mandatory milling exhausts the deck before offering execution or recovery 0",
+            "passed": true
+          },
+          {
+            "name": "Nexus mandatory milling exhausts the deck before offering execution or recovery 1",
+            "passed": true
+          },
+          {
+            "name": "Yellow offers its named-card execution reduction on either face once per turn and permits saving it 0:0:false",
+            "passed": true
+          },
+          {
+            "name": "Yellow offers its named-card execution reduction on either face once per turn and permits saving it 0:0:true",
+            "passed": true
+          },
+          {
+            "name": "Yellow offers its named-card execution reduction on either face once per turn and permits saving it 0:1:false",
+            "passed": true
+          },
+          {
+            "name": "Yellow offers its named-card execution reduction on either face once per turn and permits saving it 0:1:true",
+            "passed": true
+          },
+          {
+            "name": "Yellow offers its named-card execution reduction on either face once per turn and permits saving it 1:0:false",
+            "passed": true
+          },
+          {
+            "name": "Yellow offers its named-card execution reduction on either face once per turn and permits saving it 1:0:true",
+            "passed": true
+          },
+          {
+            "name": "Yellow offers its named-card execution reduction on either face once per turn and permits saving it 1:1:false",
+            "passed": true
+          },
+          {
+            "name": "Yellow offers its named-card execution reduction on either face once per turn and permits saving it 1:1:true",
+            "passed": true
+          },
+          {
+            "name": "Yellow cost permission requires a live allied source and obeys the actual no-reduction effect ignored",
+            "passed": true
+          },
+          {
+            "name": "Yellow cost permission requires a live allied source and obeys the actual no-reduction effect sealed",
+            "passed": true
+          },
+          {
+            "name": "Raizou attack and battle victory are independent reveals, and a defensive victory also triggers once 0",
+            "passed": true
+          },
+          {
+            "name": "Raizou attack and battle victory are independent reveals, and a defensive victory also triggers once 1",
+            "passed": true
+          },
+          {
+            "name": "Actual encrypted duel service preserves new catalogue IDs, free execution and multi-mana evolution decisions 0:dm26bd1-SP003",
+            "passed": true
+          },
+          {
+            "name": "Actual encrypted duel service preserves new catalogue IDs, free execution and multi-mana evolution decisions 0:dm26bd1-SP004",
+            "passed": true
+          },
+          {
+            "name": "Actual encrypted duel service preserves new catalogue IDs, free execution and multi-mana evolution decisions 0:dm26ex5-S009",
+            "passed": true
+          },
+          {
+            "name": "Actual encrypted duel service preserves new catalogue IDs, free execution and multi-mana evolution decisions 1:dm26bd1-SP003",
+            "passed": true
+          },
+          {
+            "name": "Actual encrypted duel service preserves new catalogue IDs, free execution and multi-mana evolution decisions 1:dm26bd1-SP004",
+            "passed": true
+          },
+          {
+            "name": "Actual encrypted duel service preserves new catalogue IDs, free execution and multi-mana evolution decisions 1:dm26ex5-S009",
+            "passed": true
+          },
+          {
+            "name": "Sazan entry mandatory draw only another own Angel ELEMENT including seeds; no self/opponent/plain count 0,",
+            "passed": true
+          },
+          {
+            "name": "Sazan entry mandatory draw only another own Angel ELEMENT including seeds; no self/opponent/plain count 0,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "Sazan entry mandatory draw only another own Angel ELEMENT including seeds; no self/opponent/plain count 0,dm01-s01",
+            "passed": true
+          },
+          {
+            "name": "Sazan entry mandatory draw only another own Angel ELEMENT including seeds; no self/opponent/plain count 0,dmrp21-049",
+            "passed": true
+          },
+          {
+            "name": "Sazan entry mandatory draw only another own Angel ELEMENT including seeds; no self/opponent/plain count 0,dm25ex1-075",
+            "passed": true
+          },
+          {
+            "name": "Sazan entry mandatory draw only another own Angel ELEMENT including seeds; no self/opponent/plain count 1,",
+            "passed": true
+          },
+          {
+            "name": "Sazan entry mandatory draw only another own Angel ELEMENT including seeds; no self/opponent/plain count 1,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "Sazan entry mandatory draw only another own Angel ELEMENT including seeds; no self/opponent/plain count 1,dm01-s01",
+            "passed": true
+          },
+          {
+            "name": "Sazan entry mandatory draw only another own Angel ELEMENT including seeds; no self/opponent/plain count 1,dmrp21-049",
+            "passed": true
+          },
+          {
+            "name": "Sazan entry mandatory draw only another own Angel ELEMENT including seeds; no self/opponent/plain count 1,dm25ex1-075",
+            "passed": true
+          },
+          {
+            "name": "Sazan optional once Command CARD execution includes creature and noncreature seed, exact chosen provider consumes only on execution 0,dm01-s01,false",
+            "passed": true
+          },
+          {
+            "name": "Sazan optional once Command CARD execution includes creature and noncreature seed, exact chosen provider consumes only on execution 0,dm01-s01,true",
+            "passed": true
+          },
+          {
+            "name": "Sazan optional once Command CARD execution includes creature and noncreature seed, exact chosen provider consumes only on execution 0,dmrp21-049,false",
+            "passed": true
+          },
+          {
+            "name": "Sazan optional once Command CARD execution includes creature and noncreature seed, exact chosen provider consumes only on execution 0,dmrp21-049,true",
+            "passed": true
+          },
+          {
+            "name": "Sazan optional once Command CARD execution includes creature and noncreature seed, exact chosen provider consumes only on execution 0,dm25ex1-075,false",
+            "passed": true
+          },
+          {
+            "name": "Sazan optional once Command CARD execution includes creature and noncreature seed, exact chosen provider consumes only on execution 0,dm25ex1-075,true",
+            "passed": true
+          },
+          {
+            "name": "Sazan optional once Command CARD execution includes creature and noncreature seed, exact chosen provider consumes only on execution 1,dm01-s01,false",
+            "passed": true
+          },
+          {
+            "name": "Sazan optional once Command CARD execution includes creature and noncreature seed, exact chosen provider consumes only on execution 1,dm01-s01,true",
+            "passed": true
+          },
+          {
+            "name": "Sazan optional once Command CARD execution includes creature and noncreature seed, exact chosen provider consumes only on execution 1,dmrp21-049,false",
+            "passed": true
+          },
+          {
+            "name": "Sazan optional once Command CARD execution includes creature and noncreature seed, exact chosen provider consumes only on execution 1,dmrp21-049,true",
+            "passed": true
+          },
+          {
+            "name": "Sazan optional once Command CARD execution includes creature and noncreature seed, exact chosen provider consumes only on execution 1,dm25ex1-075,false",
+            "passed": true
+          },
+          {
+            "name": "Sazan optional once Command CARD execution includes creature and noncreature seed, exact chosen provider consumes only on execution 1,dm25ex1-075,true",
+            "passed": true
+          },
+          {
+            "name": "Sazan decline nonCommand and cancel payment do not consume, separate copies stack and next turn refreshes 0",
+            "passed": true
+          },
+          {
+            "name": "Sazan decline nonCommand and cancel payment do not consume, separate copies stack and next turn refreshes 1",
+            "passed": true
+          },
+          {
+            "name": "Sazan exact seed provider requires active own face-up battle element, reduction prohibition respected ignored",
+            "passed": true
+          },
+          {
+            "name": "Sazan exact seed provider requires active own face-up battle element, reduction prohibition respected sealed",
+            "passed": true
+          },
+          {
+            "name": "Sazan exact seed provider requires active own face-up battle element, reduction prohibition respected under",
+            "passed": true
+          },
+          {
+            "name": "Sazan exact seed provider requires active own face-up battle element, reduction prohibition respected opponent",
+            "passed": true
+          },
+          {
+            "name": "Sazan exact seed provider requires active own face-up battle element, reduction prohibition respected prohibited",
+            "passed": true
+          },
+          {
+            "name": "Ragnacia multicolorcountsDISTINCT notcards colorless0 andzeroabilityignoredpower0dies; realdynamicPower thresholds 0",
+            "passed": true
+          },
+          {
+            "name": "Ragnacia multicolorcountsDISTINCT notcards colorless0 andzeroabilityignoredpower0dies; realdynamicPower thresholds 1",
+            "passed": true
+          },
+          {
+            "name": "SunLupia optionalnameBolshack reduction3minimumTWO paid3or2 perprovider once; same-turn ordinaryunmatchednochoice 0,false",
+            "passed": true
+          },
+          {
+            "name": "SunLupia optionalnameBolshack reduction3minimumTWO paid3or2 perprovider once; same-turn ordinaryunmatchednochoice 0,true",
+            "passed": true
+          },
+          {
+            "name": "SunLupia optionalnameBolshack reduction3minimumTWO paid3or2 perprovider once; same-turn ordinaryunmatchednochoice 1,false",
+            "passed": true
+          },
+          {
+            "name": "SunLupia optionalnameBolshack reduction3minimumTWO paid3or2 perprovider once; same-turn ordinaryunmatchednochoice 1,true",
+            "passed": true
+          },
+          {
+            "name": "SunLupia GStrike genuinefutureattackstop noonceusage 0",
+            "passed": true
+          },
+          {
+            "name": "SunLupia GStrike genuinefutureattackstop noonceusage 1",
+            "passed": true
+          },
+          {
+            "name": "Kamenbee equalpowerTIE alsoBATTLELOSS andbothoptionalchoices maydecline; ignoredabilitynotrigger 0",
+            "passed": true
+          },
+          {
+            "name": "Kamenbee equalpowerTIE alsoBATTLELOSS andbothoptionalchoices maydecline; ignoredabilitynotrigger 1",
+            "passed": true
+          },
+          {
+            "name": "SunLupia onceusage doesnotresetmidturn andrefreshesnextturn; ignoredsource nooffer 0",
+            "passed": true
+          },
+          {
+            "name": "SunLupia onceusage doesnotresetmidturn andrefreshesnextturn; ignoredsource nooffer 1",
+            "passed": true
+          },
+          {
+            "name": "phase2629 native optional execution2 is saved or spent, printed costs intact 0,dm36-063,false",
+            "passed": true
+          },
+          {
+            "name": "phase2629 native optional execution2 is saved or spent, printed costs intact 0,dm36-063,true",
+            "passed": true
+          },
+          {
+            "name": "phase2629 native optional execution2 is saved or spent, printed costs intact 0,dm23rp1-066,false",
+            "passed": true
+          },
+          {
+            "name": "phase2629 native optional execution2 is saved or spent, printed costs intact 0,dm23rp1-066,true",
+            "passed": true
+          },
+          {
+            "name": "phase2629 native optional execution2 is saved or spent, printed costs intact 0,dm01-027,false",
+            "passed": true
+          },
+          {
+            "name": "phase2629 native optional execution2 is saved or spent, printed costs intact 0,dm01-027,true",
+            "passed": true
+          },
+          {
+            "name": "phase2629 unavailable or suppressed provider never reduces 0,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2629 unavailable or suppressed provider never reduces 0,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2629 not enough, opponent entry, source self-entry, sealed count do not awaken 0",
+            "passed": true
+          },
+          {
+            "name": "phase2629 suppressed front does not trigger awakening 0,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2629 native optional execution2 is saved or spent, printed costs intact 1,dm36-063,false",
+            "passed": true
+          },
+          {
+            "name": "phase2629 native optional execution2 is saved or spent, printed costs intact 1,dm36-063,true",
+            "passed": true
+          },
+          {
+            "name": "phase2629 native optional execution2 is saved or spent, printed costs intact 1,dm23rp1-066,false",
+            "passed": true
+          },
+          {
+            "name": "phase2629 native optional execution2 is saved or spent, printed costs intact 1,dm23rp1-066,true",
+            "passed": true
+          },
+          {
+            "name": "phase2629 native optional execution2 is saved or spent, printed costs intact 1,dm01-027,false",
+            "passed": true
+          },
+          {
+            "name": "phase2629 native optional execution2 is saved or spent, printed costs intact 1,dm01-027,true",
+            "passed": true
+          },
+          {
+            "name": "phase2629 unavailable or suppressed provider never reduces 1,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2629 unavailable or suppressed provider never reduces 1,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2629 not enough, opponent entry, source self-entry, sealed count do not awaken 1",
+            "passed": true
+          },
+          {
+            "name": "phase2629 suppressed front does not trigger awakening 1,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2629 ignored back suppresses top3 ability without removing creature identity 0",
+            "passed": true
+          },
+          {
+            "name": "phase2629 ignored back suppresses top3 ability without removing creature identity 1",
+            "passed": true
+          },
+          {
+            "name": "phase2661 front once-use persists through awaken and Release to same front physical visit 0",
+            "passed": true
+          },
+          {
+            "name": "phase2661 front inactive reduction negative 0 ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2661 front inactive reduction negative 0 sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2661 middle cost sum excludes seed, sealed and buried creature, enemy, and counts infinite cost 0",
+            "passed": true
+          },
+          {
+            "name": "phase2661 final force does not create an illegal attack or exist on inactive face 0 sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2661 final force does not create an illegal attack or exist on inactive face 0 ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2661 front once-use persists through awaken and Release to same front physical visit 1",
+            "passed": true
+          },
+          {
+            "name": "phase2661 front inactive reduction negative 1 ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2661 front inactive reduction negative 1 sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2661 middle cost sum excludes seed, sealed and buried creature, enemy, and counts infinite cost 1",
+            "passed": true
+          },
+          {
+            "name": "phase2661 final force does not create an illegal attack or exist on inactive face 1 sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2661 final force does not create an illegal attack or exist on inactive face 1 ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2661 Nature all-elements sweep excludes actual Zeroryu front and sealed ignored cards 0",
+            "passed": true
+          },
+          {
+            "name": "phase2661 Nature FinalDoron no element when only actual Zeroryu front and sealed card preserves shared right 0",
+            "passed": true
+          },
+          {
+            "name": "phase2661 Nature all-elements sweep excludes actual Zeroryu front and sealed ignored cards 1",
+            "passed": true
+          },
+          {
+            "name": "phase2661 Nature FinalDoron no element when only actual Zeroryu front and sealed card preserves shared right 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2707 paid7 zero costs keeps material and evolves on Dark creature 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 QA41450 all four zones are selected before any shield or other card moves 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 each independent single selected zone discounts exactly1 0,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2707 each independent single selected zone discounts exactly1 0,shields",
+            "passed": true
+          },
+          {
+            "name": "phase2707 each independent single selected zone discounts exactly1 0,creature",
+            "passed": true
+          },
+          {
+            "name": "phase2707 each independent single selected zone discounts exactly1 0,seed",
+            "passed": true
+          },
+          {
+            "name": "phase2707 one card per zone and no executing source or buried card can be selected 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 cancel selection restores all zones and leaves all mana untapped 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 stale visit before payment moves no cost and spends no mana 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 QA41657 selected sole evolution base leaves source in hand and keeps six spent mana 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 grave summoning retains source identity and other costs behave identically 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 selected hand Carol stays yet discounts by chosen count 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 printed attack revives four seeds with total6 and excludes fifth or overbudget 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 actual encrypted service preserves all preselection then paid source and base 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 QA41657 actual Canbero Star reconstruction 0,false",
+            "passed": true
+          },
+          {
+            "name": "phase2707 QA41657 actual Canbero Star reconstruction 0,true",
+            "passed": true
+          },
+          {
+            "name": "phase2707 original seed can be an evolution base through Shinkalize 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 active Tamaseed creature is eligible for either slot but never both 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 inactive Tamaseed creature can pay only seed slot 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 QA42048 native Jashin grave discount combines with selected costs 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 no-reduction lock disables the entire optional cost ability QA41427 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 native Zaha stay prevents shield departure but chosen shield still discounts 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 attack chooses zero, exact6, and never offers cost7 or over remaining budget 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 attack does not revive through native APUL grave lock 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 manual mana confirmation precedes all selected cost departures 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 replacement Jashin reserves the same selected hand card without discarding twice 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 native Tokoshie replaces grave source only after paid costs resolve 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 Star evolution removal preserves native reconstructed base and identity 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 GR creature cost returns to own GR while selected-count reduction remains1 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 overlapping EXlife replacement reserves shield before combined cost 0,false",
+            "passed": true
+          },
+          {
+            "name": "phase2707 overlapping EXlife replacement reserves shield before combined cost 0,true",
+            "passed": true
+          },
+          {
+            "name": "phase2707 stacked shield cost moves entire group but discounts once and never uses ST 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 QA41990 outside-battle Tamaseed creature receives Tokoshie replacement 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 real Carnival non-summon deployment never asks for or consumes four-zone costs 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 paid7 zero costs keeps material and evolves on Dark creature 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 QA41450 all four zones are selected before any shield or other card moves 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 each independent single selected zone discounts exactly1 1,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2707 each independent single selected zone discounts exactly1 1,shields",
+            "passed": true
+          },
+          {
+            "name": "phase2707 each independent single selected zone discounts exactly1 1,creature",
+            "passed": true
+          },
+          {
+            "name": "phase2707 each independent single selected zone discounts exactly1 1,seed",
+            "passed": true
+          },
+          {
+            "name": "phase2707 one card per zone and no executing source or buried card can be selected 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 cancel selection restores all zones and leaves all mana untapped 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 stale visit before payment moves no cost and spends no mana 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 QA41657 selected sole evolution base leaves source in hand and keeps six spent mana 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 grave summoning retains source identity and other costs behave identically 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 selected hand Carol stays yet discounts by chosen count 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 printed attack revives four seeds with total6 and excludes fifth or overbudget 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 actual encrypted service preserves all preselection then paid source and base 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 QA41657 actual Canbero Star reconstruction 1,false",
+            "passed": true
+          },
+          {
+            "name": "phase2707 QA41657 actual Canbero Star reconstruction 1,true",
+            "passed": true
+          },
+          {
+            "name": "phase2707 original seed can be an evolution base through Shinkalize 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 active Tamaseed creature is eligible for either slot but never both 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 inactive Tamaseed creature can pay only seed slot 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 QA42048 native Jashin grave discount combines with selected costs 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 no-reduction lock disables the entire optional cost ability QA41427 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 native Zaha stay prevents shield departure but chosen shield still discounts 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 attack chooses zero, exact6, and never offers cost7 or over remaining budget 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 attack does not revive through native APUL grave lock 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 manual mana confirmation precedes all selected cost departures 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 replacement Jashin reserves the same selected hand card without discarding twice 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 native Tokoshie replaces grave source only after paid costs resolve 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 Star evolution removal preserves native reconstructed base and identity 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 GR creature cost returns to own GR while selected-count reduction remains1 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 overlapping EXlife replacement reserves shield before combined cost 1,false",
+            "passed": true
+          },
+          {
+            "name": "phase2707 overlapping EXlife replacement reserves shield before combined cost 1,true",
+            "passed": true
+          },
+          {
+            "name": "phase2707 stacked shield cost moves entire group but discounts once and never uses ST 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 QA41990 outside-battle Tamaseed creature receives Tokoshie replacement 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 real Carnival non-summon deployment never asks for or consumes four-zone costs 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 lock prevents an unaffordable summon despite available four-zone costs 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 suppressed cost lock restores the optional four-zone ability 0,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2707 suppressed cost lock restores the optional four-zone ability 0,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2707 suppressed cost lock restores the optional four-zone ability 0,faceDown",
+            "passed": true
+          },
+          {
+            "name": "phase2707 encrypted account under a cost lock preserves all unchosen resources 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 lock prevents an unaffordable summon despite available four-zone costs 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 suppressed cost lock restores the optional four-zone ability 1,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2707 suppressed cost lock restores the optional four-zone ability 1,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2707 suppressed cost lock restores the optional four-zone ability 1,faceDown",
+            "passed": true
+          },
+          {
+            "name": "phase2707 encrypted account under a cost lock preserves all unchosen resources 1",
+            "passed": true
+          },
+          {
+            "name": "2731 Inro only discounts Abyss creatures, destroys source and retains original printed cost 0",
+            "passed": true
+          },
+          {
+            "name": "2731 Inro combines copies with one-mana minimum and can decline every reduction 0",
+            "passed": true
+          },
+          {
+            "name": "2731 Inro suppressed or sealed is not a reduction donor 0",
+            "passed": true
+          },
+          {
+            "name": "2731 Inro combines with generic Night Rush and preserves delayed bottom 0,dm26rp4-S004",
+            "passed": true
+          },
+          {
+            "name": "2731 Inro combines with generic Night Rush and preserves delayed bottom 0,dm26rp4-039",
+            "passed": true
+          },
+          {
+            "name": "2731 Jadenca opponent discard draws independently once per physical card with optional decline 0",
+            "passed": true
+          },
+          {
+            "name": "2731 Inro only discounts Abyss creatures, destroys source and retains original printed cost 1",
+            "passed": true
+          },
+          {
+            "name": "2731 Inro combines copies with one-mana minimum and can decline every reduction 1",
+            "passed": true
+          },
+          {
+            "name": "2731 Inro suppressed or sealed is not a reduction donor 1",
+            "passed": true
+          },
+          {
+            "name": "2731 Inro combines with generic Night Rush and preserves delayed bottom 1,dm26rp4-S004",
+            "passed": true
+          },
+          {
+            "name": "2731 Inro combines with generic Night Rush and preserves delayed bottom 1,dm26rp4-039",
+            "passed": true
+          },
+          {
+            "name": "2731 Jadenca opponent discard draws independently once per physical card with optional decline 1",
+            "passed": true
+          },
+          {
+            "name": "prior definitions remain pinned and incomplete once-per-turn abilities stay pending",
+            "passed": true
+          },
+          {
+            "name": "暗黒剣 フラヴナグニル may save or spend its own reduction 0/false",
+            "passed": true
+          },
+          {
+            "name": "暗黒剣 フラヴナグニル may save or spend its own reduction 0/true",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精ヴェヌス may save or spend its own reduction 0/false",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精ヴェヌス may save or spend its own reduction 0/true",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精サートゥル may save or spend its own reduction 0/false",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精サートゥル may save or spend its own reduction 0/true",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精マルス may save or spend its own reduction 0/false",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精マルス may save or spend its own reduction 0/true",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精メルクリ may save or spend its own reduction 0/false",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精メルクリ may save or spend its own reduction 0/true",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精ユピ may save or spend its own reduction 0/false",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精ユピ may save or spend its own reduction 0/true",
+            "passed": true
+          },
+          {
+            "name": "暗黒剣 フラヴナグニル may save or spend its own reduction 1/false",
+            "passed": true
+          },
+          {
+            "name": "暗黒剣 フラヴナグニル may save or spend its own reduction 1/true",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精ヴェヌス may save or spend its own reduction 1/false",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精ヴェヌス may save or spend its own reduction 1/true",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精サートゥル may save or spend its own reduction 1/false",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精サートゥル may save or spend its own reduction 1/true",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精マルス may save or spend its own reduction 1/false",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精マルス may save or spend its own reduction 1/true",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精メルクリ may save or spend its own reduction 1/false",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精メルクリ may save or spend its own reduction 1/true",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精ユピ may save or spend its own reduction 1/false",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精ユピ may save or spend its own reduction 1/true",
+            "passed": true
+          },
+          {
+            "name": "暗黒剣 フラヴナグニル may reduce a later summon after an earlier matching creature",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精ヴェヌス may reduce a later summon after an earlier matching creature",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精サートゥル may reduce a later summon after an earlier matching creature",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精マルス may reduce a later summon after an earlier matching creature",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精メルクリ may reduce a later summon after an earlier matching creature",
+            "passed": true
+          },
+          {
+            "name": "奇跡妖精ユピ may reduce a later summon after an earlier matching creature",
+            "passed": true
+          },
+          {
+            "name": "one selected provider is spent while another remains for the next summon",
+            "passed": true
+          },
+          {
+            "name": "separate identical providers may be stacked on one summon",
+            "passed": true
+          },
+          {
+            "name": "the one-mana floor remains and AI does not waste another reduction at that floor",
+            "passed": true
+          },
+          {
+            "name": "without enough mana, confirmation is offered only after sufficient reductions are selected",
+            "passed": true
+          },
+          {
+            "name": "canceling before payment preserves the hand, mana, uses and physical cards",
+            "passed": true
+          },
+          {
+            "name": "a provider summoned earlier in the turn is immediately available for a later matching creature",
+            "passed": true
+          },
+          {
+            "name": "each turn refreshes availability and the opponent keeps an independent use",
+            "passed": true
+          },
+          {
+            "name": "a bounced and replayed provider is a new instance and may use its ability again",
+            "passed": true
+          },
+          {
+            "name": "first-summon reductions and individually chosen once-per-turn reductions remain separate",
+            "passed": true
+          },
+          {
+            "name": "next-use reductions and individually chosen once-per-turn reductions retain their own choices",
+            "passed": true
+          },
+          {
+            "name": "NEO base selection and manual mana payment retain the chosen providers through JSON replay",
+            "passed": true
+          },
+          {
+            "name": "reduced numeric cost does not remove civilization payment requirements",
+            "passed": true
+          },
+          {
+            "name": "phase2416 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2533 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2654 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2654 sole full image DFN5/7000 exact original ID Star Mach WB and saved deck inventory",
+            "passed": true
+          },
+          {
+            "name": "phase2654 optional 0 shield groups pay 5 only move on entry without printed ST 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 optional 1 shield groups pay 4 only move on entry without printed ST 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 optional 2 shield groups pay 3 only move on entry without printed ST 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 one stacked group reduces only1 and moves every physical shield card 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 effect-granted paid summon from mana preserves chosen groups and all arguments 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 effect-granted paid summon from grave preserves chosen groups and all arguments 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 effect-granted paid summon from deck preserves chosen groups and all arguments 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 effect-granted paid summon from extra preserves chosen groups and all arguments 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 effect-granted paid summon from shields preserves chosen groups and all arguments 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 native evolution accepts each printed civilization or water Demonio 0,dm01-097",
+            "passed": true
+          },
+          {
+            "name": "phase2654 native evolution accepts each printed civilization or water Demonio 0,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "phase2654 native evolution accepts each printed civilization or water Demonio 0,dm01-090",
+            "passed": true
+          },
+          {
+            "name": "phase2654 native evolution accepts each printed civilization or water Demonio 0,dmrp22-030",
+            "passed": true
+          },
+          {
+            "name": "phase2654 pure Light or Water nonDemonio is not a legal evolution base 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 cancel and stale source have no shield or mana side effects 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 manual mana cancel restores selected group choice before any shield leaves 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 missing mandatory third mana civilization prevents a three mana reduced summon 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 noReduction still allows chosen shield delayed debt while paying full5 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 free summon and nonsummon Put never select or move shields 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 QA49236 actual Genmu suppresses battlefield ability but never independent selected shield debt 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 attack may discard zero without drawing or deploying 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 attack discard then draw2 requires one eligible Demonio seed including newly discarded card 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 native MachFighter entry may attack untapped enemy and Star destruction preserves base 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 encrypted cost and delayed movement preserve physical identities across save 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 literal QA49608 real Counter and real CrySmax resolve uniqueness before zero power SBA 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 optional 0 shield groups pay 5 only move on entry without printed ST 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 optional 1 shield groups pay 4 only move on entry without printed ST 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 optional 2 shield groups pay 3 only move on entry without printed ST 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 one stacked group reduces only1 and moves every physical shield card 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 effect-granted paid summon from mana preserves chosen groups and all arguments 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 effect-granted paid summon from grave preserves chosen groups and all arguments 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 effect-granted paid summon from deck preserves chosen groups and all arguments 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 effect-granted paid summon from extra preserves chosen groups and all arguments 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 effect-granted paid summon from shields preserves chosen groups and all arguments 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 native evolution accepts each printed civilization or water Demonio 1,dm01-097",
+            "passed": true
+          },
+          {
+            "name": "phase2654 native evolution accepts each printed civilization or water Demonio 1,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "phase2654 native evolution accepts each printed civilization or water Demonio 1,dm01-090",
+            "passed": true
+          },
+          {
+            "name": "phase2654 native evolution accepts each printed civilization or water Demonio 1,dmrp22-030",
+            "passed": true
+          },
+          {
+            "name": "phase2654 pure Light or Water nonDemonio is not a legal evolution base 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 cancel and stale source have no shield or mana side effects 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 manual mana cancel restores selected group choice before any shield leaves 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 missing mandatory third mana civilization prevents a three mana reduced summon 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 noReduction still allows chosen shield delayed debt while paying full5 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 free summon and nonsummon Put never select or move shields 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 QA49236 actual Genmu suppresses battlefield ability but never independent selected shield debt 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 attack may discard zero without drawing or deploying 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 attack discard then draw2 requires one eligible Demonio seed including newly discarded card 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 native MachFighter entry may attack untapped enemy and Star destruction preserves base 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 encrypted cost and delayed movement preserve physical identities across save 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 literal QA49608 real Counter and real CrySmax resolve uniqueness before zero power SBA 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 delayed selected whole group follows promotion and later additions but not a new visit 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 delayed ability resolves after its source has left and has been ignored 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 actual Tokoshie entry replacement means selected shields never leave 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 QA49236 actual Emotional named continuous ignore does not mute hand declaration or delayed entry 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 actual FlameFlowTraining never copies independent entry debt 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 fixed assumed paid3 bypasses printed reduction declaration 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 no shields still offers ordinary5 and no preexisting normal grave summon permission 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 empty hand attack cannot discard then draw or deploy 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 attempted Carol discard replacement still draws2 then required eligible Demonio creature 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 attack nonSummon Demonio deployment is replaced by actual Tokoshie 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 selected shield leaving before finish aborts unpayable stale declaration 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 delayed selected whole group follows promotion and later additions but not a new visit 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 delayed ability resolves after its source has left and has been ignored 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 actual Tokoshie entry replacement means selected shields never leave 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 QA49236 actual Emotional named continuous ignore does not mute hand declaration or delayed entry 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 actual FlameFlowTraining never copies independent entry debt 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 fixed assumed paid3 bypasses printed reduction declaration 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 no shields still offers ordinary5 and no preexisting normal grave summon permission 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 empty hand attack cannot discard then draw or deploy 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 attempted Carol discard replacement still draws2 then required eligible Demonio creature 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 attack nonSummon Demonio deployment is replaced by actual Tokoshie 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 selected shield leaving before finish aborts unpayable stale declaration 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 actual NeoAlpharias frozen shields may be declared since their later move is not summon payment 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 actual entry suppression Kinnary does not suppress previously generated entry debt 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 cost with only3 physical DFN mana can decline0or1 until selecting2 0",
+            "passed": true
+          },
+          {
+            "name": "phase2654 actual NeoAlpharias frozen shields may be declared since their later move is not summon payment 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 actual entry suppression Kinnary does not suppress previously generated entry debt 1",
+            "passed": true
+          },
+          {
+            "name": "phase2654 cost with only3 physical DFN mana can decline0or1 until selecting2 1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "phase2699 paid2 Light Oracle3000 has all three printed rules 0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 both players GR summons are prohibited before revealing a top card 0,0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 both players GR summons are prohibited before revealing a top card 0,1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 QA45581 Aura without existing host returns to original hand without GR reveal 0,0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 QA45581 Aura without existing host returns to original hand without GR reveal 0,1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 both players extra creature deployment is denied without moving card 0,0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 both players extra creature deployment is denied without moving card 0,1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 existing GR accepts Aura and only opponent S-trigger use is prohibited 0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 QA38658 opponent turn replaces either players shield with owner hand 0,0,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2699 QA38658 opponent turn replaces either players shield with owner hand 0,0,deck",
+            "passed": true
+          },
+          {
+            "name": "phase2699 QA38658 opponent turn replaces either players shield with owner hand 0,1,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2699 QA38658 opponent turn replaces either players shield with owner hand 0,1,deck",
+            "passed": true
+          },
+          {
+            "name": "phase2699 own turn does not replace shield burial 0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 QA38651 owner chooses Zaha stay or Karma hand and save replays one move 0,false",
+            "passed": true
+          },
+          {
+            "name": "phase2699 QA38651 owner chooses Zaha stay or Karma hand and save replays one move 0,true",
+            "passed": true
+          },
+          {
+            "name": "phase2699 inactive source does not replace shield burial 0,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2699 inactive source does not replace shield burial 0,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2699 inactive source does not replace shield burial 0,removed",
+            "passed": true
+          },
+          {
+            "name": "phase2699 paid2 Light Oracle3000 has all three printed rules 1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 both players GR summons are prohibited before revealing a top card 1,1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 both players GR summons are prohibited before revealing a top card 1,0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 QA45581 Aura without existing host returns to original hand without GR reveal 1,1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 QA45581 Aura without existing host returns to original hand without GR reveal 1,0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 both players extra creature deployment is denied without moving card 1,1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 both players extra creature deployment is denied without moving card 1,0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 existing GR accepts Aura and only opponent S-trigger use is prohibited 1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 QA38658 opponent turn replaces either players shield with owner hand 1,1,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2699 QA38658 opponent turn replaces either players shield with owner hand 1,1,deck",
+            "passed": true
+          },
+          {
+            "name": "phase2699 QA38658 opponent turn replaces either players shield with owner hand 1,0,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2699 QA38658 opponent turn replaces either players shield with owner hand 1,0,deck",
+            "passed": true
+          },
+          {
+            "name": "phase2699 own turn does not replace shield burial 1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 QA38651 owner chooses Zaha stay or Karma hand and save replays one move 1,false",
+            "passed": true
+          },
+          {
+            "name": "phase2699 QA38651 owner chooses Zaha stay or Karma hand and save replays one move 1,true",
+            "passed": true
+          },
+          {
+            "name": "phase2699 inactive source does not replace shield burial 1,ignored",
+            "passed": true
+          },
+          {
+            "name": "phase2699 inactive source does not replace shield burial 1,sealed",
+            "passed": true
+          },
+          {
+            "name": "phase2699 inactive source does not replace shield burial 1,removed",
+            "passed": true
+          },
+          {
+            "name": "phase2699 QA38594 replaced hand permits only Zoro controllers own S-trigger 0,0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 QA38594 replaced hand permits only Zoro controllers own S-trigger 0,1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 opponent G-strike survives S-trigger lock after redirected shield 0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 QA38636 actual Paranormal ShieldGo break replacement never chains to hand 0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 same-controller faceup ShieldGo competing with hand replacement 0,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2699 same-controller faceup ShieldGo competing with hand replacement 0,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2699 active-player ShieldGo replacement takes APNAP priority and cannot chain 0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 native card burial replacement competes before hand arrival 0,dmx14-031",
+            "passed": true
+          },
+          {
+            "name": "phase2699 native card burial replacement competes before hand arrival 0,dmr08s-007",
+            "passed": true
+          },
+          {
+            "name": "phase2699 same-controller Dionysus chooses one nonchain destination 0,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2699 same-controller Dionysus chooses one nonchain destination 0,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2699 active-player grave replacement wins APNAP over opposing Zoro 0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 both original shield owners return to physical owner even under foreign custody 0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 legacy ShieldGrave588 also returns shield to hand without grave-arrival watchers 0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 two stacked physical cards choose independently before any actual departure 0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 both hand-arrival trigger declarations occur before first spell resolves 0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 real Poppy also prevents Aura GR reveal without affecting Aalkite own prohibition 0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 paid manual mana and encrypted competing shield choice retain all physical IDs 0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 QA38594 replaced hand permits only Zoro controllers own S-trigger 1,1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 QA38594 replaced hand permits only Zoro controllers own S-trigger 1,0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 opponent G-strike survives S-trigger lock after redirected shield 1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 QA38636 actual Paranormal ShieldGo break replacement never chains to hand 1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 same-controller faceup ShieldGo competing with hand replacement 1,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2699 same-controller faceup ShieldGo competing with hand replacement 1,grave",
+            "passed": true
+          },
+          {
+            "name": "phase2699 active-player ShieldGo replacement takes APNAP priority and cannot chain 1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 native card burial replacement competes before hand arrival 1,dmx14-031",
+            "passed": true
+          },
+          {
+            "name": "phase2699 native card burial replacement competes before hand arrival 1,dmr08s-007",
+            "passed": true
+          },
+          {
+            "name": "phase2699 same-controller Dionysus chooses one nonchain destination 1,hand",
+            "passed": true
+          },
+          {
+            "name": "phase2699 same-controller Dionysus chooses one nonchain destination 1,mana",
+            "passed": true
+          },
+          {
+            "name": "phase2699 active-player grave replacement wins APNAP over opposing Zoro 1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 both original shield owners return to physical owner even under foreign custody 1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 legacy ShieldGrave588 also returns shield to hand without grave-arrival watchers 1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 two stacked physical cards choose independently before any actual departure 1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 both hand-arrival trigger declarations occur before first spell resolves 1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 real Poppy also prevents Aura GR reveal without affecting Aalkite own prohibition 1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 paid manual mana and encrypted competing shield choice retain all physical IDs 1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 direct GR deployment and copied continuous source obey the same prohibition 0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 extra prohibition excludes noncreature cards and ordinary non-extra creatures 0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 active-player Zaha mandatory stay wins over opposing Karma without transient movement 0",
+            "passed": true
+          },
+          {
+            "name": "phase2699 direct GR deployment and copied continuous source obey the same prohibition 1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 extra prohibition excludes noncreature cards and ordinary non-extra creatures 1",
+            "passed": true
+          },
+          {
+            "name": "phase2699 active-player Zaha mandatory stay wins over opposing Karma without transient movement 1",
+            "passed": true
+          },
+          {
+            "name": "phase2737 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "2737 printed ten-cost normal summon flips up to3 only own mana and grants immediate player attack 0,0",
+            "passed": true
+          },
+          {
+            "name": "2737 printed ten-cost normal summon flips up to3 only own mana and grants immediate player attack 0,1",
+            "passed": true
+          },
+          {
+            "name": "2737 printed ten-cost normal summon flips up to3 only own mana and grants immediate player attack 0,2",
+            "passed": true
+          },
+          {
+            "name": "2737 printed ten-cost normal summon flips up to3 only own mana and grants immediate player attack 0,3",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD requires exactly3 distinct untapped face-down mana and cannot use face-up cards 0,two",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD requires exactly3 distinct untapped face-down mana and cannot use face-up cards 0,three",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD requires exactly3 distinct untapped face-down mana and cannot use face-up cards 0,four",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD requires exactly3 distinct untapped face-down mana and cannot use face-up cards 0,tapped",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD requires exactly3 distinct untapped face-down mana and cannot use face-up cards 0,faceup",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD payment cancellation is atomic and leaves executing card in hand 0",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD alternate cannot change to battlefield alternate cost and printed cost remains10 0",
+            "passed": true
+          },
+          {
+            "name": "2737 attack snapshots own face-down mana count and moves all eligible enemy creatures face-down to owner mana 0,0",
+            "passed": true
+          },
+          {
+            "name": "2737 attack snapshots own face-down mana count and moves all eligible enemy creatures face-down to owner mana 0,2",
+            "passed": true
+          },
+          {
+            "name": "2737 attack snapshots own face-down mana count and moves all eligible enemy creatures face-down to owner mana 0,3",
+            "passed": true
+          },
+          {
+            "name": "2737 attack snapshots own face-down mana count and moves all eligible enemy creatures face-down to owner mana 0,4",
+            "passed": true
+          },
+          {
+            "name": "2737 face-down sweep sends borrowed creature and every evolution base to each physical owner 0",
+            "passed": true
+          },
+          {
+            "name": "2737 ignored or sealed body does not sweep and entry ability can be stopped 0",
+            "passed": true
+          },
+          {
+            "name": "2737 native two-account three-card DDD payment is serialized without face-down information leakage 0",
+            "passed": true
+          },
+          {
+            "name": "2737 printed ten-cost normal summon flips up to3 only own mana and grants immediate player attack 1,0",
+            "passed": true
+          },
+          {
+            "name": "2737 printed ten-cost normal summon flips up to3 only own mana and grants immediate player attack 1,1",
+            "passed": true
+          },
+          {
+            "name": "2737 printed ten-cost normal summon flips up to3 only own mana and grants immediate player attack 1,2",
+            "passed": true
+          },
+          {
+            "name": "2737 printed ten-cost normal summon flips up to3 only own mana and grants immediate player attack 1,3",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD requires exactly3 distinct untapped face-down mana and cannot use face-up cards 1,two",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD requires exactly3 distinct untapped face-down mana and cannot use face-up cards 1,three",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD requires exactly3 distinct untapped face-down mana and cannot use face-up cards 1,four",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD requires exactly3 distinct untapped face-down mana and cannot use face-up cards 1,tapped",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD requires exactly3 distinct untapped face-down mana and cannot use face-up cards 1,faceup",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD payment cancellation is atomic and leaves executing card in hand 1",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD alternate cannot change to battlefield alternate cost and printed cost remains10 1",
+            "passed": true
+          },
+          {
+            "name": "2737 attack snapshots own face-down mana count and moves all eligible enemy creatures face-down to owner mana 1,0",
+            "passed": true
+          },
+          {
+            "name": "2737 attack snapshots own face-down mana count and moves all eligible enemy creatures face-down to owner mana 1,2",
+            "passed": true
+          },
+          {
+            "name": "2737 attack snapshots own face-down mana count and moves all eligible enemy creatures face-down to owner mana 1,3",
+            "passed": true
+          },
+          {
+            "name": "2737 attack snapshots own face-down mana count and moves all eligible enemy creatures face-down to owner mana 1,4",
+            "passed": true
+          },
+          {
+            "name": "2737 face-down sweep sends borrowed creature and every evolution base to each physical owner 1",
+            "passed": true
+          },
+          {
+            "name": "2737 ignored or sealed body does not sweep and entry ability can be stopped 1",
+            "passed": true
+          },
+          {
+            "name": "2737 native two-account three-card DDD payment is serialized without face-down information leakage 1",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD no-cost-reduction prohibitor and mana reducers never change exact3 face-down tap cost 0",
+            "passed": true
+          },
+          {
+            "name": "2737 hand ability named mute does not allow DDD or a zero-cost fallback 0",
+            "passed": true
+          },
+          {
+            "name": "2737 two declared copies recheck distinct face-down mana after first summon 0",
+            "passed": true
+          },
+          {
+            "name": "2737 shared color-tap alternatives cannot infer printed colors under face-down mana 0",
+            "passed": true
+          },
+          {
+            "name": "2737 DDD no-cost-reduction prohibitor and mana reducers never change exact3 face-down tap cost 1",
+            "passed": true
+          },
+          {
+            "name": "2737 hand ability named mute does not allow DDD or a zero-cost fallback 1",
+            "passed": true
+          },
+          {
+            "name": "2737 two declared copies recheck distinct face-down mana after first summon 1",
+            "passed": true
+          },
+          {
+            "name": "2737 shared color-tap alternatives cannot infer printed colors under face-down mana 1",
+            "passed": true
+          },
+          {
+            "name": "phase2738 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "2738 normal summon printed7/7000 blocker W and mandatory entry abyss send bypasses leave guards 0",
+            "passed": true
+          },
+          {
+            "name": "2738 Night Rush4 from grave grants player-only entry attack and returns bottom this turn 0",
+            "passed": true
+          },
+          {
+            "name": "2738 QA43072 Night Rush pays4 from locked grave but keeps original card in grave 0",
+            "passed": true
+          },
+          {
+            "name": "2738 battle is replaced by mandatory abyss send without a battle win or slayer 0,attack",
+            "passed": true
+          },
+          {
+            "name": "2738 battle is replaced by mandatory abyss send without a battle win or slayer 0,block",
+            "passed": true
+          },
+          {
+            "name": "2738 battle is replaced by mandatory abyss send without a battle win or slayer 0,effect",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,grave,self",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,grave,ally",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,grave,seed",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,hand,self",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,hand,ally",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,hand,seed",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,mana,self",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,mana,ally",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,mana,seed",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,deck,self",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,deck,ally",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 0,deck,seed",
+            "passed": true
+          },
+          {
+            "name": "2738 insufficient hand, other race, ignored or sealed protector gives no allied leave guard 0",
+            "passed": true
+          },
+          {
+            "name": "2738 simultaneous two Abyss departures reserve four distinct hand cards once 0",
+            "passed": true
+          },
+          {
+            "name": "2738 simultaneous W break triggers one optional <=5 Abyss element revival and delayed bottom 0,dm23ex1-037",
+            "passed": true
+          },
+          {
+            "name": "2738 simultaneous W break triggers one optional <=5 Abyss element revival and delayed bottom 0,dm25rp4-067",
+            "passed": true
+          },
+          {
+            "name": "2738 break revival may decline and grave movement prohibition gives no candidate 0",
+            "passed": true
+          },
+          {
+            "name": "2738 encrypted two-account allied shield-independent leave payment survives partial selection 0",
+            "passed": true
+          },
+          {
+            "name": "2738 normal summon printed7/7000 blocker W and mandatory entry abyss send bypasses leave guards 1",
+            "passed": true
+          },
+          {
+            "name": "2738 Night Rush4 from grave grants player-only entry attack and returns bottom this turn 1",
+            "passed": true
+          },
+          {
+            "name": "2738 QA43072 Night Rush pays4 from locked grave but keeps original card in grave 1",
+            "passed": true
+          },
+          {
+            "name": "2738 battle is replaced by mandatory abyss send without a battle win or slayer 1,attack",
+            "passed": true
+          },
+          {
+            "name": "2738 battle is replaced by mandatory abyss send without a battle win or slayer 1,block",
+            "passed": true
+          },
+          {
+            "name": "2738 battle is replaced by mandatory abyss send without a battle win or slayer 1,effect",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,grave,self",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,grave,ally",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,grave,seed",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,hand,self",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,hand,ally",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,hand,seed",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,mana,self",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,mana,ally",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,mana,seed",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,deck,self",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,deck,ally",
+            "passed": true
+          },
+          {
+            "name": "2738 own Abyss elements may discard exact2 instead of leaving to 1,deck,seed",
+            "passed": true
+          },
+          {
+            "name": "2738 insufficient hand, other race, ignored or sealed protector gives no allied leave guard 1",
+            "passed": true
+          },
+          {
+            "name": "2738 simultaneous two Abyss departures reserve four distinct hand cards once 1",
+            "passed": true
+          },
+          {
+            "name": "2738 simultaneous W break triggers one optional <=5 Abyss element revival and delayed bottom 1,dm23ex1-037",
+            "passed": true
+          },
+          {
+            "name": "2738 simultaneous W break triggers one optional <=5 Abyss element revival and delayed bottom 1,dm25rp4-067",
+            "passed": true
+          },
+          {
+            "name": "2738 break revival may decline and grave movement prohibition gives no candidate 1",
+            "passed": true
+          },
+          {
+            "name": "2738 encrypted two-account allied shield-independent leave payment survives partial selection 1",
+            "passed": true
+          },
+          {
+            "name": "2738 QA40676 two mandatory abyss battle replacements use turn-player priority without chaining 0",
+            "passed": true
+          },
+          {
+            "name": "2738 Super Guardman may replace battle first and the new battle cannot apply abyss replacement again 0",
+            "passed": true
+          },
+          {
+            "name": "2738 ignored battle ability resolves actual power battle rather than sending to abyss 0",
+            "passed": true
+          },
+          {
+            "name": "2738 revive borrowed Abyss returns to physical owner deck at turn end 0",
+            "passed": true
+          },
+          {
+            "name": "2738 QA40676 two mandatory abyss battle replacements use turn-player priority without chaining 1",
+            "passed": true
+          },
+          {
+            "name": "2738 Super Guardman may replace battle first and the new battle cannot apply abyss replacement again 1",
+            "passed": true
+          },
+          {
+            "name": "2738 ignored battle ability resolves actual power battle rather than sending to abyss 1",
+            "passed": true
+          },
+          {
+            "name": "2738 revive borrowed Abyss returns to physical owner deck at turn end 1",
+            "passed": true
+          },
+          {
+            "name": "phase2707 QA43072 locked grave summon pays printed7 and remains in the same grave visit 0",
+            "passed": true
+          },
+          {
+            "name": "phase2707 QA43072 locked grave summon pays printed7 and remains in the same grave visit 1",
+            "passed": true
+          }
+        ]
+      },
+      "totalTestsPassed": 580,
+      "manifest": "tools/support-phase-2739.json",
+      "priorityEvidence": {
+        "basis": "Universal creature summon discount and shield-to-grave enabler at printed two mana. Practical forecast from printed abilities, not tournament adoption.",
+        "sources": [
+          "https://dm.takaratomy.co.jp/product/dm26rp4/"
+        ],
+        "forecast": true,
+        "tournamentAdoptionClaimed": false
+      },
+      "repairs": [
+        {
+          "kind": "implementation",
+          "reason": "Sasage marked an execution reducer spent before a second dynamic mana calculation. Preserve fixed 601.1e amount through prepayment, shield cost, donor destruction and final execution; no double payment."
+        },
+        {
+          "kind": "fixture",
+          "reason": "Color payment may still spend two different civilizations even when numerical quote is1; DDD declares on attack then uses summonDDD, printed RedZone cost6; undefined shield serial increment produced NaN and was corrected to explicit serial9."
+        },
+        {
+          "kind": "existing-stale-test",
+          "reason": "Prior phase2707 asserted locked grave summons never declare. Baseline HEAD bd1cdbd5 independently reproduced offered paid summon in both seats. Corrected to QA43072: pay7, stay in same grave visit, no entry and no shield movement.",
+          "baselineEvidence": "tmp/duema-target-10000/phase2739/apul-baseline.json",
+          "baselineSha256": "79ca497c37d0e6c53540823426a1e9b622c3e01fd40e73cc6b9dae18bda32136"
+        },
+        {
+          "kind": "fixture-and-boundary",
+          "reason": "Karma may apply a Zaha stay with active-player priority without a zone visit change; fixture corrected. Required repeated-shield declarations retain that shield through earlier cost actions; final legal replacement remains a choice."
+        }
+      ],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2739",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/standard2739-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 9.173,
+          "log": "tmp/duema-target-10000/focused-2739.log",
+          "status": "resolved-by-recorded-fix-and-focused-rerun",
+          "logSha256": "2ceda2d5b5b88ef75c37f5058bcc17ba54548ce66d7a2682b1e25adf0125f773"
+        },
+        {
+          "name": "focused-2739-fixes",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=civilization requirements|mana-paid DDD|Sasage plus Gamma",
+            "tests/standard2739-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.408,
+          "log": "tmp/duema-target-10000/focused-2739-fixes.log",
+          "status": "resolved-by-recorded-fix-and-focused-rerun",
+          "logSha256": "0090644769f61e30dcfa62d8f6446f1733b2febd69d6de9075bf61b6744b6838"
+        },
+        {
+          "name": "focused-2739-boundaries",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=Terra|last shield|other once|serial change|Sasage Night|competing Shield",
+            "tests/standard2739-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 4.475,
+          "log": "tmp/duema-target-10000/focused-2739-boundaries.log",
+          "status": "resolved-by-recorded-fix-and-focused-rerun",
+          "logSha256": "5d1d631d3ed1693797cdff58ec1dfe16f5a91749da49e820c9bb8a8dc449d1a7"
+        },
+        {
+          "name": "focused-2739-karma-ai",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=Karma new|choice AI",
+            "tests/standard2739-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.617,
+          "log": "tmp/duema-target-10000/focused-2739-karma-ai.log",
+          "status": "resolved-by-recorded-fix-and-focused-rerun",
+          "logSha256": "b98bf87805619bccde2467946407f71547d86e351b70bb7e6c89786aeed8c718"
+        },
+        {
+          "name": "related-2739-costs",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=^(?!.*(?:CPU game|full games|worker|random game|AI game|AI selection remains)).*(?:may save|may reduce|selected provider|separate identical|one-mana floor|without enough|canceling|provider summoned|each turn|bounced|sealed|ignored|first-summon|next-use|NEO base|numeric cost|once|execution|Sazan|Volzeos|King cells|phase2707|Sasage|sasage|2731 Inro)",
+            "tests/standard464-effects.test.mjs",
+            "tests/standard1852-effects.test.mjs",
+            "tests/standard1820-effects.test.mjs",
+            "tests/standard1885-effects.test.mjs",
+            "tests/standard2629-effects.test.mjs",
+            "tests/standard2661-effects.test.mjs",
+            "tests/champion-combat-effects.test.mjs",
+            "tests/standard2731-effects.test.mjs",
+            "tests/standard2707-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 56.588,
+          "log": "tmp/duema-target-10000/related-2739-costs.log",
+          "status": "resolved-by-recorded-fix-and-focused-rerun",
+          "logSha256": "e5c7586cba9cd6ee89f206c544469d032c4029b5421247e554a4e8cd9ce92fdb"
+        }
+      ],
+      "held": [],
+      "nextCandidates": [
+        "Refresh official DM26-RP4 product/video reveals for practical ordinary cards; all 51 currently registered official previews reconciled.",
+        "dm22rp2-007:あるまじきモンジロー（全文の読み照合根拠を再確認、部分対応は加算しない）",
+        "dmex18-051:計略の手 / 陰謀の手（両面呪文の支払い・実行裁定を再確認）",
+        "dm12-005:太陽王ソウル・フェニックス（進化元再構成の公式裁定が揃うまで保留）"
+      ],
+      "incompleteVerification": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "engineVersion": "0.605.56",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2738,
-    "nextPhase": 2739,
+    "lastVerifiedPhase": 2739,
+    "nextPhase": 2740,
     "workInProgress": false,
     "nextCandidates": [
-      "dm26rp4-046:邪具 ガンマ=ガンマ"
+      "Refresh official DM26-RP4 product/video reveals for practical ordinary cards; all 51 currently registered official previews reconciled.",
+      "dm22rp2-007:あるまじきモンジロー（全文の読み照合根拠を再確認、部分対応は加算しない）",
+      "dmex18-051:計略の手 / 陰謀の手（両面呪文の支払い・実行裁定を再確認）",
+      "dm12-005:太陽王ソウル・フェニックス（進化元再構成の公式裁定が揃うまで保留）"
     ],
-    "steps": "Latest verified registration phase2738 at 0061db249a9b1bbe249cbaf5d4dfd550d2710b89. Read latest HEAD/status/index/AGENTS/progress/processes and actual nameKey count. Continue Gamma full-cost planning from tools/target10000-gamma-cost-review-2738.json; no Gamma definition is registered. Preserve practical-first policy while optional external-condition question is unanswered. Do not count reprints or partial work; no push/publication/Netlify, automation, full npm test or unchanged long games.",
+    "steps": "Read HEAD/status/index/AGENTS/progress/processes, count live cards using catalogue.nameKey. Last verified11836,13 remain to11849. Keep practical priority; refresh primary new-card reveals and review remaining ordinary evidence gaps. No partial or reprint count padding, no external-condition shortcut without policy answer. No full npm test/unchanged long groups, push/publication/Netlify or automation.",
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -927065,12 +929790,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2738,
-      "baseline": "2f0de6a7b21e1595cf06a4624f7481351f5ad5e0",
-      "supportedNames": 11835,
-      "artifact": "tools/target10000-registration-checkpoint-2738.json",
-      "checkedAt": "2026-12-10T15:51:51.746Z",
-      "verifiedCommit": "0061db249a9b1bbe249cbaf5d4dfd550d2710b89"
+      "phase": 2739,
+      "baseline": "bd1cdbd56dbacf76188d5fe00153128d3ad6a1b7",
+      "supportedNames": 11836,
+      "artifact": "tools/target10000-registration-checkpoint-2739.json",
+      "checkedAt": "2026-12-10T16:22:30.014Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -930134,8 +932858,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11835,
-      "remaining": 14,
+      "currentNames": 11836,
+      "remaining": 13,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -930144,19 +932868,22 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2738,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2738.json",
+      "lastPhase": 2739,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2739.json",
       "nextCandidates": [
-        "dm26rp4-046:邪具 ガンマ=ガンマ"
+        "Refresh official DM26-RP4 product/video reveals for practical ordinary cards; all 51 currently registered official previews reconciled.",
+        "dm22rp2-007:あるまじきモンジロー（全文の読み照合根拠を再確認、部分対応は加算しない）",
+        "dmex18-051:計略の手 / 陰謀の手（両面呪文の支払い・実行裁定を再確認）",
+        "dm12-005:太陽王ソウル・フェニックス（進化元再構成の公式裁定が揃うまで保留）"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerifiedCodeCommit": "0061db249a9b1bbe249cbaf5d4dfd550d2710b89",
       "lastVerifiedCommit": "0061db249a9b1bbe249cbaf5d4dfd550d2710b89",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual live nameKey11,835;14 to11,849. Gamma is the only currently unregistered ordinary official product-page candidate. Other preview names and BOX topper reprints are reconciled, with no alias counted.",
+      "countExplanation": "Actual live nameKey11,836;13 to11,849. All51 currently registered official preview definitions reconciled. No renamed reprints, external-condition simplifications or partial implementations added.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11897,
+      "knownCatalogueNames": 11898,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -930165,7 +932892,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 480,
+      "addedNames": 481,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -963471,8 +966198,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11835,
-      "remaining": 14,
+      "currentNames": 11836,
+      "remaining": 13,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -963481,19 +966208,22 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2738,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2738.json",
+      "lastPhase": 2739,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2739.json",
       "nextCandidates": [
-        "dm26rp4-046:邪具 ガンマ=ガンマ"
+        "Refresh official DM26-RP4 product/video reveals for practical ordinary cards; all 51 currently registered official previews reconciled.",
+        "dm22rp2-007:あるまじきモンジロー（全文の読み照合根拠を再確認、部分対応は加算しない）",
+        "dmex18-051:計略の手 / 陰謀の手（両面呪文の支払い・実行裁定を再確認）",
+        "dm12-005:太陽王ソウル・フェニックス（進化元再構成の公式裁定が揃うまで保留）"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerifiedCodeCommit": "0061db249a9b1bbe249cbaf5d4dfd550d2710b89",
       "lastVerifiedCommit": "0061db249a9b1bbe249cbaf5d4dfd550d2710b89",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual live nameKey11,835;14 to11,849. Gamma is the only currently unregistered ordinary official product-page candidate. Other preview names and BOX topper reprints are reconciled, with no alias counted.",
+      "countExplanation": "Actual live nameKey11,836;13 to11,849. All51 currently registered official preview definitions reconciled. No renamed reprints, external-condition simplifications or partial implementations added.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11897,
+      "knownCatalogueNames": 11898,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -963502,7 +966232,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 480,
+      "addedNames": 481,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -964830,11 +967560,11 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11835,
+      "currentNames": 11836,
       "addedNames": 338,
-      "remaining": 14,
+      "remaining": 13,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2738,
+      "lastVerifiedPhase": 2739,
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
@@ -965189,13 +967919,13 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-10T15:51:51.746Z",
+      "checkedAt": "2026-12-10T16:22:30.014Z",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11835,
-      "completedNames": 82,
-      "remainingNames": 14,
+      "currentSupportedNames": 11836,
+      "completedNames": 83,
+      "remainingNames": 13,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -965250,7 +967980,8 @@
         2735,
         2736,
         2737,
-        2738
+        2738,
+        2739
       ],
       "added": [
         {
@@ -965660,6 +968391,12 @@
           "name": "アビスガルド=ジャシン帝",
           "phase": 2738,
           "checkpoint": "tools/target10000-registration-checkpoint-2738.json"
+        },
+        {
+          "id": "dm26rp4-046",
+          "name": "邪具 ガンマ=ガンマ",
+          "phase": 2739,
+          "checkpoint": "tools/target10000-registration-checkpoint-2739.json"
         }
       ],
       "latestVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
@@ -965794,7 +968531,7 @@
         "sha256": "f1066364a179b8aa39daefac1135b056a290184ad7928905816fc1be9bac064e",
         "verifiedBy": "Official two images + focused-2700-6099-final + check-2700 + build-card-printings.mjs; included as a separate verified generated-table commit after main phase2700 commit."
       },
-      "latestVerifiedPhase": 2738,
+      "latestVerifiedPhase": 2739,
       "resolvedHolds": [
         {
           "id": "dm25rp4-025",
@@ -965964,10 +968701,10 @@
         "checkPassed": true,
         "localCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa"
       },
-      "currentNames": 11835,
-      "addedNames": 82,
-      "remaining": 14,
-      "lastVerifiedPhase": 2738,
+      "currentNames": 11836,
+      "addedNames": 83,
+      "remaining": 13,
+      "lastVerifiedPhase": 2739,
       "latestBasicInformationCorrection": {
         "artifact": "tools/target10000-blaster-civilization-correction-2722.json",
         "id": "dm26rp4-010",
@@ -966041,37 +968778,36 @@
       ]
     },
     "lastTurnResult": {
-      "checkedAt": "2026-12-10T15:51:51.746Z",
+      "checkedAt": "2026-12-10T16:22:30.014Z",
       "phases": [
-        2738
+        2739
       ],
-      "kind": "dream-abyss-guard-battle-and-shield-break",
-      "supportedNames": 11835,
+      "kind": "gamma-whole-shield-summon-cost",
+      "supportedNames": 11836,
       "addedNames": 1,
-      "remainingNames": 14,
+      "remainingNames": 13,
       "target": 11849,
-      "artifact": "tools/target10000-registration-checkpoint-2738.json",
+      "artifact": "tools/target10000-registration-checkpoint-2739.json",
       "verification": {
-        "focusedCases": 57,
-        "relatedCases": 164,
-        "totalDistinctCases": 221,
+        "focusedCases": 73,
+        "relatedCases": 507,
+        "totalDistinctCases": 580,
         "bothSeats": true,
-        "dreamDuplicateAndPrintedSeven7000": true,
-        "blockerAndDoubleBreaker": true,
-        "genericNightRush4AndLockedGrave": true,
-        "mandatoryEntryAbyssSend": true,
-        "battleAbyssReplacementAttackBlockEffect": true,
-        "noBattleWinOrSlayerOnReplacedBattle": true,
-        "turnPlayerPriorityAndNoReplacementChain": true,
-        "alliedAbyssCreaturesAndSeedsLeaveGuard": true,
-        "exactTwoDiscardAtomicPayment": true,
-        "simultaneousHandCardsReserved": true,
-        "missingHandIgnoredSealedOtherRaceExcluded": true,
-        "oneRevivalPerSimultaneousShieldBreak": true,
-        "optionalGraveSmallAbyssElements": true,
-        "entryPlayerAttackAndEndBottom": true,
-        "delayedPhysicalOwnerDeck": true,
+        "fullPrintedStatsAndRules": true,
+        "optionalPerSourcePerTurn": true,
+        "wholeCompositeShieldPayment": true,
+        "multipleSourcesAndNoDoubleSpending": true,
+        "hiddenShieldIdentityNotExposed": true,
+        "creatureOnlyAndColoredMinima": true,
+        "normalAndEveryPermittedOrigin": true,
+        "nightRushDddSasageKing": true,
+        "quoteFixedBeforeManaAndOtherCosts": true,
+        "sourceConsumedByDestructionCost": true,
+        "shieldStayGoKarmaAndTurnPlayerPriority": true,
+        "manualManaAndExactShieldChoice": true,
+        "cancelStaleReferenceAtomicity": true,
         "encryptedRestoreAndTwoAccountAuthority": true,
+        "aiPureHiddenIdentityIndependent": true,
         "physicalConservation": true,
         "fullGamesRepeated": false
       },
@@ -966503,20 +969239,20 @@
       "historicalResearchPreserved": true
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-10T15:51:51.746Z",
+      "checkedAt": "2026-12-10T16:22:30.014Z",
       "status": "manual-registration-active-new-primary-discoveries",
       "workInProgress": false,
       "newNames": 0,
-      "supportedNames": 11835,
-      "remainingTo11849": 14,
-      "lastVerifiedRegistrationPhase": 2738,
-      "nextPhase": 2739,
+      "supportedNames": 11836,
+      "remainingTo11849": 13,
+      "lastVerifiedRegistrationPhase": 2739,
+      "nextPhase": 2740,
       "noPublication": true,
       "sourceEvidence": "tools/target10000-physical-print-identity-audit-2716.json",
       "scopeQuestion": "awaiting-user-answer",
       "narration": "2種類ともユーザー承認の自己申告・CPU成功の簡易ルールで実装／検証済み。",
       "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json",
-      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2738.json",
+      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2739.json",
       "latestIndependentSourceValidation": [
         "artist2717-followup-search",
         "artist2717-followup-source-audit",
@@ -966567,7 +969303,7 @@
       ],
       "currentInventoryNewTypeUpperBound": 52,
       "additionalDistinctCandidatesNeededAtLeast": 10,
-      "nextIndependentWork": "Read latest HEAD/status/index/AGENTS/progress/processes and actual nameKey count. Continue Gamma optional shield-for-discount with full cost previews, alternative costs, all permitted origins and source consumption; do not count partial implementation. Reconcile other remaining source evidence independently. No unchanged passed full groups, npm test, push/publication/Netlify or automation.",
+      "nextIndependentWork": "Read HEAD/status/index/AGENTS/progress/processes, count live cards using catalogue.nameKey. Last verified11836,13 remain to11849. Keep practical priority; refresh primary new-card reveals and review remaining ordinary evidence gaps. No partial or reprint count padding, no external-condition shortcut without policy answer. No full npm test/unchanged long groups, push/publication/Netlify or automation.",
       "newNamesThisContinuation": 8
     },
     "previousArtistCreditRepair2714": {
@@ -968640,39 +971376,37 @@
       "netlifyPublishedDeploy": "6b0339a3c70a75ba4e6a5808"
     },
     "latestRegisteredCardAddition": {
-      "phase": 2738,
-      "artifact": "tools/target10000-registration-checkpoint-2738.json",
+      "phase": 2739,
+      "artifact": "tools/target10000-registration-checkpoint-2739.json",
       "coverage": {
-        "focusedCases": 57,
-        "relatedCases": 164,
-        "totalDistinctCases": 221,
+        "focusedCases": 73,
+        "relatedCases": 507,
+        "totalDistinctCases": 580,
         "bothSeats": true,
-        "dreamDuplicateAndPrintedSeven7000": true,
-        "blockerAndDoubleBreaker": true,
-        "genericNightRush4AndLockedGrave": true,
-        "mandatoryEntryAbyssSend": true,
-        "battleAbyssReplacementAttackBlockEffect": true,
-        "noBattleWinOrSlayerOnReplacedBattle": true,
-        "turnPlayerPriorityAndNoReplacementChain": true,
-        "alliedAbyssCreaturesAndSeedsLeaveGuard": true,
-        "exactTwoDiscardAtomicPayment": true,
-        "simultaneousHandCardsReserved": true,
-        "missingHandIgnoredSealedOtherRaceExcluded": true,
-        "oneRevivalPerSimultaneousShieldBreak": true,
-        "optionalGraveSmallAbyssElements": true,
-        "entryPlayerAttackAndEndBottom": true,
-        "delayedPhysicalOwnerDeck": true,
+        "fullPrintedStatsAndRules": true,
+        "optionalPerSourcePerTurn": true,
+        "wholeCompositeShieldPayment": true,
+        "multipleSourcesAndNoDoubleSpending": true,
+        "hiddenShieldIdentityNotExposed": true,
+        "creatureOnlyAndColoredMinima": true,
+        "normalAndEveryPermittedOrigin": true,
+        "nightRushDddSasageKing": true,
+        "quoteFixedBeforeManaAndOtherCosts": true,
+        "sourceConsumedByDestructionCost": true,
+        "shieldStayGoKarmaAndTurnPlayerPriority": true,
+        "manualManaAndExactShieldChoice": true,
+        "cancelStaleReferenceAtomicity": true,
         "encryptedRestoreAndTwoAccountAuthority": true,
+        "aiPureHiddenIdentityIndependent": true,
         "physicalConservation": true,
         "fullGamesRepeated": false
       },
       "added": [
         {
-          "id": "dm26rp4-DM1",
-          "name": "アビスガルド=ジャシン帝"
+          "id": "dm26rp4-046",
+          "name": "邪具 ガンマ=ガンマ"
         }
-      ],
-      "localCommit": "0061db249a9b1bbe249cbaf5d4dfd550d2710b89"
+      ]
     },
     "additionalInterrupted2725": [
       {
@@ -968859,8 +971593,8 @@
       "requestedAt": "2026-12-10T12:50:26.210Z",
       "userInstruction": "目標に追加して",
       "target": 11849,
-      "currentVerifiedNames": 11835,
-      "remainingNames": 14,
+      "currentVerifiedNames": 11836,
+      "remainingNames": 13,
       "addedRequirement": "実用性の高いカードを優先する。ユーザー指定カード、採用実績が確認できるカード、汎用的な初動・マナ加速・ドロー・妨害・除去、主要テーマの不足カード、新弾の有力候補を先に扱う。用途の狭いカードや、会場・身体動作・未開封パックなどの特殊条件カードは後回しにする。採用実績と予測を区別し、選定理由を記録する。実装の容易さだけで優先度を上げない。",
       "retainedRequirements": [
         "公式能力全文・基本情報・画像・使用制限・再録・関連裁定を照合する",
@@ -968873,7 +971607,7 @@
       "codexGoalStatus": "active",
       "codexGoalBodyUpdated": false,
       "limitation": "Available goal tools do not edit objective text; native Codex UI access is disallowed. Priority is attached to both goal records in this progress file and AGENTS.md without resuming the paused goal.",
-      "resumedAt": "2026-12-10T15:51:51.746Z",
+      "resumedAt": "2026-12-10T16:22:30.014Z",
       "statusEvidence": "Existing goal returned active during this manual continuation. Priority requirement remains in AGENTS and both goal records; no automation was started."
     },
     "manualSession20261210": {
@@ -968932,26 +971666,18 @@
       "allPassed": true
     },
     "latestSourceReview": {
-      "artifact": "tools/target10000-gamma-cost-review-2738.json",
-      "checkedAt": "2026-12-10T15:56:56.772Z",
-      "status": "research-only-no-partial-card-registration",
-      "supportedNames": 11835,
-      "remainingNames": 14,
-      "registeredOfficialPreviewNames": 50,
-      "nextCandidate": "dm26rp4-046",
-      "requiredWork": [
-        "Snapshot each paid reduction before a reducing source is consumed by Sasage; pass the snapshot through normal play, Night Rush, King Creature and every permitted origin.",
-        "Support multiple physical Gamma once-per-turn sources and complete shield groups with native movement replacements; do not grant an unpaid discount or expose hidden shield identities in selection labels.",
-        "Respect ordered cost reductions (QA49527), changing grave/mana/shield counts, colored minima and payment quotation. The measured cost difference proves that a static minus2 hook alone is incomplete.",
-        "Plan and verify shield-cost selection with other paid reductions; QA41450 requires all cards for one combined cost to be selected before simultaneous movement.",
-        "Add full native focused and affected regressions, then check/audit/invariants and local commit before counting Gamma."
-      ],
+      "artifact": "tools/target10000-registration-checkpoint-2739.json",
+      "checkedAt": "2026-12-10T16:22:30.014Z",
+      "status": "gamma-full-registration-verified-local",
+      "supportedNames": 11836,
+      "remainingNames": 13,
+      "registeredOfficialPreviewNames": 51,
+      "previousResearch": "tools/target10000-gamma-cost-review-2738.json",
       "policyQuestion": {
         "status": "optional-policy-question-pending",
         "question": "Keep prioritizing practical/new officially revealed cards, or also implement external-condition cards using actual-condition confirmation inputs?",
         "defaultWhileUnanswered": "Keep the existing practicality-first policy; no external-condition simplification is authorized by silence."
-      },
-      "registrationCodeCommit": "0061db249a9b1bbe249cbaf5d4dfd550d2710b89"
+      }
     }
   },
   "registeredCardVerification": {
@@ -1020981,9 +1023707,9 @@
     }
   },
   "registrationStop": {
-    "phase": 2738,
+    "phase": 2739,
     "threshold": 11849,
-    "supportedNames": 11835,
+    "supportedNames": 11836,
     "pendingNames": 62,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
@@ -1020993,7 +1023719,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2738.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2739.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

@@ -58,22 +58,32 @@ export function createOriginalChampionRules(api){
  case'g39_PointerShuffle':release(s,t.owner,t.ids);api.shuffleLibrary(s,t.owner,[],t.source);queue(s,t,'PointerReveal');break;
  case'g39_Sasage':{
   const raw=faces(card(t.targetCard))[t.face||0],c=t.g2731Night?{...raw,cost:raw.g568Alt.cost,printedCost:raw.cost,g568PaymentColors:raw.g568Alt.paymentColors}:raw,payment={...c,summonOrigin:t.origin,g39Reduction:t.reduction,executionUid:t.target,
-   ...(c.neoEvolution?{g27BaseUid:t.base||null}:{}),...(t.g464Reducers===undefined?{}:{g464Reducers:t.g464Reducers})};
+   ...(c.neoEvolution?{g27BaseUid:t.base||null}:{}),...(t.g464Reducers===undefined?{}:{g464Reducers:t.g464Reducers}),g2739Costs:t.g2739Costs||[]};
   const tap=t.tapUid&&api.summonTapDonors1293(s,t.p).find(x=>x.uid===t.tapUid);
   if(t.tapUid&&!tap)break;
+  if(!api.validGamma2739(s,t.p,payment))break;
   const view=api.projectSummonTap1293(s,t.p,t.tapUid);
   if(!api.canPay(view,t.p,payment))break;
   if(api.offerExecution464(s,t.p,payment,t,view))break;
+  const returned=t.returnUid&&own.battle.find(x=>x.uid===t.returnUid&&(x.incarnation||0)===(t.returnIncarnation??0)&&!x.sealed&&api.isCreature(s,x));
+  if(t.returnUid&&!returned)break;
   if(tap)api.tap(s,t.p,tap);
   const amount=api.summonCost(s,t.p,payment);
   if(t.g464Reducers)api.consumeExecution464(s,t.p,payment);
-  const returned=t.returnUid&&own.battle.find(x=>x.uid===t.returnUid&&(x.incarnation||0)===(t.returnIncarnation??0)&&!x.sealed&&api.isCreature(s,x));
-  if(t.returnUid&&!returned)break;
+  if(payment.g2739Costs.length){
+   const paidMana=api.pay(s,t.p,{...payment,cost:amount,fixedPayment:true});
+   api.payGamma2739(s,t.p,payment,{...t,op:'g39_GammaSasage2739',amount,g2739Prepaid:{amount,paidMana}});break;
+  }
   if(returned){
    put(s,{...t,op:'g39_ReturnThenSasage2152',amount});
    move(s,[{player:t.p,uid:returned.uid,to:'hand',toOwnerHand:true,destroy:false,controller:t.p}]);
   }else finishSasage2152(s,t,amount);
   break;
+ }
+ case'g39_GammaSasage2739':{
+  const returned=t.returnUid&&own.battle.find(x=>x.uid===t.returnUid&&(x.incarnation||0)===(t.returnIncarnation??0));
+  if(returned){put(s,{...t,op:'g39_ReturnThenSasage2152'});move(s,[{player:t.p,uid:returned.uid,to:'hand',toOwnerHand:true,destroy:false,controller:t.p}]);}
+  else finishSasage2152(s,t,t.amount);break;
  }
  case'g39_ReturnThenSasage2152':finishSasage2152(s,t,t.amount);break;
  case'g39_SasageDestroy':
@@ -82,15 +92,15 @@ export function createOriginalChampionRules(api){
  case'g39_SasageCast':{
   const x=own[t.origin].find(x=>x.uid===t.target);
   if(!x)break;
-  const c=faces(card(x))[t.face||0],payment={cost:t.amount,fixedPayment:true,...(t.g2731Night?{g568PaymentColors:c.g568Alt.paymentColors}:{}),...(t.g1498Grant?{g1498Grant:t.g1498Grant}:{})};
+  const c=faces(card(x))[t.face||0],payment={cost:t.g2739Prepaid?0:t.amount,fixedPayment:true,...(t.g2739Prepaid?{g2739Prepaid:t.g2739Prepaid}:{}),...(t.g2731Night?{g568PaymentColors:c.g568Alt.paymentColors}:{}),...(t.g1498Grant?{g1498Grant:t.g1498Grant}:{})};
   // QA46503: losing the chosen NEO base keeps the card in hand but still pays the declared cost.
   if(t.base&&!api.evolutionBases(s,t.p,c).some(base=>base.uid===t.base)){
-   api.pay(s,t.p,{...c,...payment,summonOrigin:t.origin});
+   if(!t.g2739Prepaid)api.pay(s,t.p,{...c,...payment,summonOrigin:t.origin});
    break;
   }
   if(c.g31Evolution?.zones&&!api.phoenixHasChosenBases(s,t.p,c,t.base,{exclude:t.target})){
    // QA 43585: the declared cost is paid even if a chosen base was sacrificed.
-   api.pay(s,t.p,{...c,...payment,summonOrigin:t.origin});
+   if(!t.g2739Prepaid)api.pay(s,t.p,{...c,...payment,summonOrigin:t.origin});
    break;
   }
   api.cast(s,t.p,x.uid,false,t.base||null,t.face||0,payment,t.origin,'ササゲール',false,t.permit);
