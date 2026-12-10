@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-10",
   "catalogueNames": 11884,
-  "supportedNames": 11821,
-  "pendingNames": 63,
-  "phase": 2728,
+  "supportedNames": 11822,
+  "pendingNames": 62,
+  "phase": 2729,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -74,7 +74,6 @@
     "スター進化クリーチャー": 1,
     "NEOクリーチャー": 2,
     "ドラグハート・フォートレス": 1,
-    "禁断クリーチャー": 1,
     "GRクリーチャー": 2,
     "幸せのフィールド": 1,
     "ドラゴニック・フィールド": 1,
@@ -82,7 +81,7 @@
   },
   "reasons": {
     "未対応の能力文": 52,
-    "複数面・特殊カードタイプまたは情報不足": 9,
+    "複数面・特殊カードタイプまたは情報不足": 8,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
   },
@@ -919300,19 +919299,454 @@
         "pages": false,
         "netlifyUpdated": false
       }
+    },
+    {
+      "phase": 2729,
+      "checkedAt": "2026-12-10T13:51:05.820Z",
+      "baseline": "b8c14d5ea0ae97ad9bb274ec4314447392b6f7c6",
+      "status": "verified-local",
+      "target": 11849,
+      "before": 11821,
+      "currentNames": 11822,
+      "supported": 11822,
+      "pending": 62,
+      "remainingNames": 27,
+      "added": [
+        {
+          "id": "dmx26-007",
+          "name": "ドキンダム・アポカリプス"
+        }
+      ],
+      "reprints": [],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2729,
+        "baseline": "b8c14d5ea0ae97ad9bb274ec4314447392b6f7c6",
+        "originalDefinitionsUnchanged": 11821,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11822,
+        "uniqueIds": 11822,
+        "added": 1,
+        "duplicateNames": 0,
+        "detailsUnchanged": true,
+        "oldDetailsRowsUnchanged": 11895,
+        "newCatalogueNames": 0,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 11821,
+        "existingImageReferenceRowsUnchanged": 16064,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "research-2729": {
+          "name": "research-2729",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/research.mjs",
+            "dmx26-007"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.241,
+          "log": "tmp/duema-target-10000/research-2729.log",
+          "passed": 0,
+          "logSha256": "d1f013c91c5461926e4b2c3bc59feb91bc5920141ea650e3c0523855e3003162"
+        },
+        "official-2729": {
+          "name": "official-2729",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2729.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.022,
+          "log": "tmp/duema-target-10000/official-2729.log",
+          "passed": 0,
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2729-corrected": {
+          "name": "focused-2729-corrected",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=QA41266|opposing deck-stay|QTs global|Dark Command",
+            "tests/standard2729-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.955,
+          "log": "tmp/duema-target-10000/focused-2729-corrected.log",
+          "passed": 8,
+          "logSha256": "20bb4ef97e93768fc48bf167337cbae19059fcdb2362a53857f77322f9017e82"
+        },
+        "focused-2729-extra-corrected": {
+          "name": "focused-2729-extra-corrected",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=suppressed by GG|retains native power",
+            "tests/standard2729-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.156,
+          "log": "tmp/duema-target-10000/focused-2729-extra-corrected.log",
+          "passed": 4,
+          "logSha256": "e4afcc0e51853bf7dbf95b7bca52760223a9d3dd52b9143310d281ae829954ee"
+        },
+        "related-2729-seals": {
+          "name": "related-2729-seals",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^actual Barom Spawn|^ordinary command entry|^Yaya current own creatures seal prohibition|^End X paid5|^End X empty own seals|^Zetto nonHand seal prohibition|^Rule116.2 front Psychic creature|^matching actual Command|^Decalpa draws|^Decalpa chooses two seals|^Decalpa moves the last available seal|^Trooper can send|^simultaneous empty libraries|^QA42372|^one and both loss prevention|^Maximum loss replacements|^declining both optional",
+            "tests/barom-spawn-seals.test.mjs",
+            "tests/standard2351-effects.test.mjs",
+            "tests/standard2218-effects.test.mjs",
+            "tests/psychic-gear2545-seals.test.mjs",
+            "tests/standard1156-effects.test.mjs",
+            "tests/game-outcomes.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 4.943,
+          "log": "tmp/duema-target-10000/related-2729-seals.log",
+          "passed": 37,
+          "logSha256": "85fe067d9e890580d441452abb019c4c80b58e1d193d7f98664e7d18bf253644"
+        },
+        "check-2729": {
+          "name": "check-2729",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.605,
+          "log": "tmp/duema-target-10000/check-2729.log",
+          "passed": 0,
+          "logSha256": "acea6e4cd71a1d99597f5d52e88d1e3af76ec4f6f72a01e3b16e76945795e603"
+        },
+        "audit-2729": {
+          "name": "audit-2729",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.045,
+          "log": "tmp/duema-target-10000/audit-2729.log",
+          "passed": 0,
+          "logSha256": "b8f1dc017da6ef35816aaf87a4ec897df990aedc85b303ff6c1573646010c545"
+        },
+        "invariants-2729": {
+          "name": "invariants-2729",
+          "command": [
+            "node",
+            "tools/verify-target10000-invariants.mjs",
+            "2729"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.668,
+          "log": "tmp/duema-target-10000/invariants-2729.log",
+          "passed": 0,
+          "logSha256": "6dfbe04ade70a5ffee0d8714fb51fb8fa57c4a9033cd966059d1279cf56db286"
+        }
+      },
+      "coverage": {
+        "focusedCases": 45,
+        "relatedCases": 37,
+        "totalDistinctCases": 82,
+        "bothSeats": true,
+        "nativePaymentAndMulticolorCharge": true,
+        "powerAndWBreaker": true,
+        "fullBothBoardSealEvent": true,
+        "originalEventRestrictionsAndReplacements": true,
+        "mutualLibraryLossQA41266": true,
+        "oneLibraryLoss": true,
+        "lossPreventionAndSuppression": true,
+        "commandUnseal": true,
+        "encryptedSaveAndAuthority": true,
+        "physicalConservation": true,
+        "fullGamesRepeated": false
+      },
+      "focusedCaseAggregation": {
+        "total": 45,
+        "allLatestPass": true,
+        "cases": [
+          {
+            "name": "phase2729 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "2729 full native summon seals self and both boards without choices, leaves noncreatures and conserves physical cards 0",
+            "passed": true
+          },
+          {
+            "name": "2729 ignores previously sealed hosts and preserves existing seals 0",
+            "passed": true
+          },
+          {
+            "name": "2729 QA41266 both original libraries exhaust simultaneously regardless of active seat 0",
+            "passed": true
+          },
+          {
+            "name": "2729 only the exhausted library loses after every seal attached 0,0",
+            "passed": true
+          },
+          {
+            "name": "2729 only the exhausted library loses after every seal attached 0,1",
+            "passed": true
+          },
+          {
+            "name": "2729 no-above host cannot be sealed but its neighbors are 0",
+            "passed": true
+          },
+          {
+            "name": "2729 Yaya protects all of its own creatures and no others 0",
+            "passed": true
+          },
+          {
+            "name": "2729 Kira continuous restriction is evaluated for the original event 0",
+            "passed": true
+          },
+          {
+            "name": "2729 opponent-only restriction stays effective even when its source is sealed first 0",
+            "passed": true
+          },
+          {
+            "name": "2729 opponent deck-entry lock is snapshotted before its own source becomes sealed 0",
+            "passed": true
+          },
+          {
+            "name": "2729 original physical owners supply borrowed creatures seals 0",
+            "passed": true
+          },
+          {
+            "name": "2729 opposing deck-stay replacement applies without exposing or removing the top card 0",
+            "passed": true
+          },
+          {
+            "name": "2729 QTs global shuffle replacement leaves every creature and deck intact 0",
+            "passed": true
+          },
+          {
+            "name": "2729 printed multicolor charge and color requirements remain native 0",
+            "passed": true
+          },
+          {
+            "name": "2729 Dark Command unseals the matching Apocalypse normally 0",
+            "passed": true
+          },
+          {
+            "name": "2729 queued entry ability resolves after its source has left 0",
+            "passed": true
+          },
+          {
+            "name": "2729 persistent loss prevention applies after the complete event 0",
+            "passed": true
+          },
+          {
+            "name": "2729 two-account authoritative summon reaches identical mutual-loss completion 0",
+            "passed": true
+          },
+          {
+            "name": "2729 full native summon seals self and both boards without choices, leaves noncreatures and conserves physical cards 1",
+            "passed": true
+          },
+          {
+            "name": "2729 ignores previously sealed hosts and preserves existing seals 1",
+            "passed": true
+          },
+          {
+            "name": "2729 QA41266 both original libraries exhaust simultaneously regardless of active seat 1",
+            "passed": true
+          },
+          {
+            "name": "2729 only the exhausted library loses after every seal attached 1,0",
+            "passed": true
+          },
+          {
+            "name": "2729 only the exhausted library loses after every seal attached 1,1",
+            "passed": true
+          },
+          {
+            "name": "2729 no-above host cannot be sealed but its neighbors are 1",
+            "passed": true
+          },
+          {
+            "name": "2729 Yaya protects all of its own creatures and no others 1",
+            "passed": true
+          },
+          {
+            "name": "2729 Kira continuous restriction is evaluated for the original event 1",
+            "passed": true
+          },
+          {
+            "name": "2729 opponent-only restriction stays effective even when its source is sealed first 1",
+            "passed": true
+          },
+          {
+            "name": "2729 opponent deck-entry lock is snapshotted before its own source becomes sealed 1",
+            "passed": true
+          },
+          {
+            "name": "2729 original physical owners supply borrowed creatures seals 1",
+            "passed": true
+          },
+          {
+            "name": "2729 opposing deck-stay replacement applies without exposing or removing the top card 1",
+            "passed": true
+          },
+          {
+            "name": "2729 QTs global shuffle replacement leaves every creature and deck intact 1",
+            "passed": true
+          },
+          {
+            "name": "2729 printed multicolor charge and color requirements remain native 1",
+            "passed": true
+          },
+          {
+            "name": "2729 Dark Command unseals the matching Apocalypse normally 1",
+            "passed": true
+          },
+          {
+            "name": "2729 queued entry ability resolves after its source has left 1",
+            "passed": true
+          },
+          {
+            "name": "2729 persistent loss prevention applies after the complete event 1",
+            "passed": true
+          },
+          {
+            "name": "2729 two-account authoritative summon reaches identical mutual-loss completion 1",
+            "passed": true
+          },
+          {
+            "name": "2729 full source entry ability is suppressed by GG 0",
+            "passed": true
+          },
+          {
+            "name": "2729 unsealed Apocalypse retains native power and W breaker 0",
+            "passed": true
+          },
+          {
+            "name": "2729 full source entry ability is suppressed by GG 1",
+            "passed": true
+          },
+          {
+            "name": "2729 unsealed Apocalypse retains native power and W breaker 1",
+            "passed": true
+          },
+          {
+            "name": "2729 competing replacements are selected by correct opponent and survive encrypted continuation 0,deckStay2421",
+            "passed": true
+          },
+          {
+            "name": "2729 competing replacements are selected by correct opponent and survive encrypted continuation 0,deckShuffle1365",
+            "passed": true
+          },
+          {
+            "name": "2729 competing replacements are selected by correct opponent and survive encrypted continuation 1,deckStay2421",
+            "passed": true
+          },
+          {
+            "name": "2729 competing replacements are selected by correct opponent and survive encrypted continuation 1,deckShuffle1365",
+            "passed": true
+          }
+        ]
+      },
+      "totalTestsPassed": 82,
+      "manifest": "tools/support-phase-2729.json",
+      "priorityEvidence": {
+        "basis": "Mass removal via seals bypasses ordinary destruction; now verifiable using the user-approved mutual-loss foundation. Practical role inferred from full official rules, no tournament adoption claim.",
+        "sources": [
+          "https://dm.takaratomy.co.jp/card/detail/?id=dmx26-007",
+          "https://dm.takaratomy.co.jp/rule/qa/41266/"
+        ],
+        "forecast": false,
+        "tournamentAdoptionClaimed": false
+      },
+      "repairs": [
+        {
+          "kind": "test-fixture-and-expected-order-corrections",
+          "detail": "Initial fixtures wrongly treated Drag as own-effect protection, used QQQX instead of actual QTs, used a Light-only Command for a Dark/Fire host, expected seat-dependent losers ordering, used unevolved GG and attacked in the summon turn. Corrected to printed opponent-only Drag, dmx12b-010, Dark Command dmrp02-074, stable [0,1], evolved GG and later turn. All failed case outcomes passed after correction; no runtime failure was hidden."
+        }
+      ],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2729",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2729-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 10.081,
+          "log": "tmp/duema-target-10000/focused-2729.log",
+          "status": "resolved-before-commit",
+          "reason": "Initial fixtures wrongly treated Drag as own-effect protection, used QQQX instead of actual QTs, used a Light-only Command for a Dark/Fire host, expected seat-dependent losers ordering, used unevolved GG and attacked in the summon turn. Corrected to printed opponent-only Drag, dmx12b-010, Dark Command dmrp02-074, stable [0,1], evolved GG and later turn. All failed case outcomes passed after correction; no runtime failure was hidden.",
+          "logSha256": "3d7a6b26bf35245ea0a88689ef5ddfa0e99d6dd562b1f9e59532a8427c42b428"
+        },
+        {
+          "name": "focused-2729-extra",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=suppressed by GG|retains native power|competing replacements",
+            "tests/standard2729-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 6.352,
+          "log": "tmp/duema-target-10000/focused-2729-extra.log",
+          "status": "resolved-before-commit",
+          "reason": "Initial fixtures wrongly treated Drag as own-effect protection, used QQQX instead of actual QTs, used a Light-only Command for a Dark/Fire host, expected seat-dependent losers ordering, used unevolved GG and attacked in the summon turn. Corrected to printed opponent-only Drag, dmx12b-010, Dark Command dmrp02-074, stable [0,1], evolved GG and later turn. All failed case outcomes passed after correction; no runtime failure was hidden.",
+          "logSha256": "9de22dbdd209f79329feafcf0ec5e4926da87d3c53434294a628e083d213858c"
+        }
+      ],
+      "held": [
+        {
+          "id": "dm22rp2-007",
+          "name": "あるまじきモンジロー",
+          "reason": "QA42472/42474 require contained full printed names including ruby. Cached terminal phonetics are not the full printed-name corpus. No partial literal-only matching."
+        }
+      ],
+      "nextCandidates": [
+        "dm22rp2-007:full printed-name/ruby corpus required",
+        "dm12-005:current CR801.4 original evolution-group reconstruction",
+        "dmex18-051:new primary dual-spell rulings required",
+        "Fresh official new-set previews"
+      ],
+      "registeredCardVerificationPending": [],
+      "incompleteVerification": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "engineVersion": "0.605.46",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2728,
-    "nextPhase": 2729,
+    "lastVerifiedPhase": 2729,
+    "nextPhase": 2730,
     "workInProgress": false,
     "nextCandidates": [
-      "dm22rp2-007:あるまじきモンジロー",
-      "dm12-005:太陽王ソウル・フェニックス",
-      "dmex18-051:計略の手 / 陰謀の手",
-      "Fresh official DM26RP4 preview/product list"
+      "dm22rp2-007:full printed-name/ruby corpus required",
+      "dm12-005:current CR801.4 original evolution-group reconstruction",
+      "dmex18-051:new primary dual-spell rulings required",
+      "Fresh official new-set previews"
     ],
-    "steps": "Read latest commit/status/index/AGENTS/progress/processes and actual nameKey count. All four new removal seeds from the reviewed short are now complete. Review practical old ordinary gaps Monjiro, Soul Phoenix and Wondouble alongside fresh official new set sources. Old low-use external-condition cards stay later. Use positive named regression selection; do not repeat full npm test, old long groups or verified39 cases without new impact. No push/publication/Netlify/automation.",
+    "steps": "Read latest commit/status/index/AGENTS/progress/processes and actual nameKey count. Continue practical cards first. Apocalypse old approval blocker resolved by user-approved outcome foundation and verified full native event. Monjiro printed ruby, Soul Phoenix original groups, Wondouble primary rulings remain held. Never repeat full npm test, old long groups or unchanged verified cases. No push/publication/Netlify/automation.",
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -920156,11 +920590,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2728,
-      "baseline": "298766ab064581f1eb0f84941bfbc620afb705f2",
-      "supportedNames": 11821,
-      "artifact": "tools/target10000-registration-checkpoint-2728.json",
-      "checkedAt": "2026-12-10T13:38:21.558Z"
+      "phase": 2729,
+      "baseline": "b8c14d5ea0ae97ad9bb274ec4314447392b6f7c6",
+      "supportedNames": 11822,
+      "artifact": "tools/target10000-registration-checkpoint-2729.json",
+      "checkedAt": "2026-12-10T13:51:05.820Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -923224,8 +923658,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11821,
-      "remaining": 28,
+      "currentNames": 11822,
+      "remaining": 27,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -923234,20 +923668,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2728,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2728.json",
+      "lastPhase": 2729,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2729.json",
       "nextCandidates": [
-        "dm22rp2-007:あるまじきモンジロー",
-        "dm12-005:太陽王ソウル・フェニックス",
-        "dmex18-051:計略の手 / 陰謀の手",
-        "Fresh official DM26RP4 preview/product list"
+        "dm22rp2-007:full printed-name/ruby corpus required",
+        "dm12-005:current CR801.4 original evolution-group reconstruction",
+        "dmex18-051:new primary dual-spell rulings required",
+        "Fresh official new-set previews"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "lastVerifiedCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Current live nameKey count11,821; target11,849 leaves28. One genuine new official video previews added; all37 latest focused case outcomes and2 related cases passed.63 raw local pending entries include alternate-title reprints and external conditions; this is not a complete global/new-set catalogue.",
+      "countExplanation": "Actual live nameKey11,822; target11,849 leaves27. Full QA41266 card now registered with approved outcome foundation; raw pending includes alternate-title prints and external conditions, not distinct implementable ordinary cards.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11884,
       "additionalDistinctDiscoveryNeeded": 10,
@@ -923258,7 +923692,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 466,
+      "addedNames": 467,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -956564,8 +956998,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11821,
-      "remaining": 28,
+      "currentNames": 11822,
+      "remaining": 27,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -956574,20 +957008,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2728,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2728.json",
+      "lastPhase": 2729,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2729.json",
       "nextCandidates": [
-        "dm22rp2-007:あるまじきモンジロー",
-        "dm12-005:太陽王ソウル・フェニックス",
-        "dmex18-051:計略の手 / 陰謀の手",
-        "Fresh official DM26RP4 preview/product list"
+        "dm22rp2-007:full printed-name/ruby corpus required",
+        "dm12-005:current CR801.4 original evolution-group reconstruction",
+        "dmex18-051:new primary dual-spell rulings required",
+        "Fresh official new-set previews"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "lastVerifiedCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Current live nameKey count11,821; target11,849 leaves28. One genuine new official video previews added; all37 latest focused case outcomes and2 related cases passed.63 raw local pending entries include alternate-title reprints and external conditions; this is not a complete global/new-set catalogue.",
+      "countExplanation": "Actual live nameKey11,822; target11,849 leaves27. Full QA41266 card now registered with approved outcome foundation; raw pending includes alternate-title prints and external conditions, not distinct implementable ordinary cards.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
       "knownCatalogueNames": 11884,
       "additionalDistinctDiscoveryNeeded": 10,
@@ -956598,7 +957032,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 466,
+      "addedNames": 467,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -957926,11 +958360,11 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11821,
+      "currentNames": 11822,
       "addedNames": 338,
-      "remaining": 28,
+      "remaining": 27,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2728,
+      "lastVerifiedPhase": 2729,
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
@@ -958285,13 +958719,13 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-10T13:38:21.558Z",
+      "checkedAt": "2026-12-10T13:51:05.820Z",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11821,
-      "completedNames": 68,
-      "remainingNames": 28,
+      "currentSupportedNames": 11822,
+      "completedNames": 69,
+      "remainingNames": 27,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -958336,7 +958770,8 @@
         2725,
         2726,
         2727,
-        2728
+        2728,
+        2729
       ],
       "added": [
         {
@@ -958662,6 +959097,12 @@
           "name": "トートロットの深像",
           "phase": 2728,
           "checkpoint": "tools/target10000-registration-checkpoint-2728.json"
+        },
+        {
+          "id": "dmx26-007",
+          "name": "ドキンダム・アポカリプス",
+          "phase": 2729,
+          "checkpoint": "tools/target10000-registration-checkpoint-2729.json"
         }
       ],
       "latestVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
@@ -958691,14 +959132,6 @@
         {
           "id": "dm23bd4-010",
           "reason": "Charger and GStrike alone are partial: printed partner-only mana-as-all-civilizations needs partner-format support; not added."
-        },
-        {
-          "id": "dmx26-007",
-          "name": "ドキンダム・アポカリプス",
-          "reason": "公式QA41266は両者の封印をすべて同時に付け、両者の山札が同時に0なら両者敗北。現行sealは1プレイヤーずつdeckCheckし、finishは単独winnerのみ。通常の封印を両者へ順に呼ぶ部分実装では対応済みにできない。未実装・未加算。",
-          "officialQa": "https://dm.takaratomy.co.jp/rule/qa/41266/",
-          "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json",
-          "approvalStatus": "awaiting-user-approval"
         },
         {
           "id": "dm12-005",
@@ -958804,7 +959237,7 @@
         "sha256": "f1066364a179b8aa39daefac1135b056a290184ad7928905816fc1be9bac064e",
         "verifiedBy": "Official two images + focused-2700-6099-final + check-2700 + build-card-printings.mjs; included as a separate verified generated-table commit after main phase2700 commit."
       },
-      "latestVerifiedPhase": 2728,
+      "latestVerifiedPhase": 2729,
       "resolvedHolds": [
         {
           "id": "dm25rp4-025",
@@ -958974,42 +959407,50 @@
         "checkPassed": true,
         "localCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa"
       },
-      "currentNames": 11821,
-      "addedNames": 68,
-      "remaining": 28,
-      "lastVerifiedPhase": 2728,
+      "currentNames": 11822,
+      "addedNames": 69,
+      "remaining": 27,
+      "lastVerifiedPhase": 2729,
       "latestBasicInformationCorrection": {
         "artifact": "tools/target10000-blaster-civilization-correction-2722.json",
         "id": "dm26rp4-010",
         "addedNames": 0,
         "status": "verified-local"
       },
-      "narrationPolicy": "tools/target10000-narration-simple-rule2724.json"
+      "narrationPolicy": "tools/target10000-narration-simple-rule2724.json",
+      "resolvedOrdinaryWork": [
+        {
+          "id": "dmx26-007",
+          "phase": 2729,
+          "artifact": "tools/target10000-registration-checkpoint-2729.json",
+          "reason": "User-approved common mutual-loss contract was implemented at1683387e; full card now officially verified and tested. No new save format migration."
+        }
+      ]
     },
     "lastTurnResult": {
-      "checkedAt": "2026-12-10T13:38:21.558Z",
+      "checkedAt": "2026-12-10T13:51:05.820Z",
       "phases": [
-        2728
+        2729
       ],
-      "kind": "practical-two-target-removal-seed",
-      "supportedNames": 11821,
+      "kind": "practical-mass-seal-with-simultaneous-loss",
+      "supportedNames": 11822,
       "addedNames": 1,
-      "remainingNames": 28,
+      "remainingNames": 27,
       "target": 11849,
-      "artifact": "tools/target10000-registration-checkpoint-2728.json",
+      "artifact": "tools/target10000-registration-checkpoint-2729.json",
       "verification": {
-        "focusedCases": 37,
-        "relatedCases": 2,
-        "totalDistinctCases": 39,
+        "focusedCases": 45,
+        "relatedCases": 37,
+        "totalDistinctCases": 82,
         "bothSeats": true,
-        "nativePayment": true,
-        "nativeShieldTrigger": true,
-        "casterPairThenOpponentAssignment": true,
-        "entryAndLeaveAllDestinations": true,
-        "partialTargetAvailability": true,
-        "ownerDestinations": true,
-        "destructionReplacementAndDeathTriggers": true,
-        "legacyBooleanSplitPreserved": true,
+        "nativePaymentAndMulticolorCharge": true,
+        "powerAndWBreaker": true,
+        "fullBothBoardSealEvent": true,
+        "originalEventRestrictionsAndReplacements": true,
+        "mutualLibraryLossQA41266": true,
+        "oneLibraryLoss": true,
+        "lossPreventionAndSuppression": true,
+        "commandUnseal": true,
         "encryptedSaveAndAuthority": true,
         "physicalConservation": true,
         "fullGamesRepeated": false
@@ -959442,20 +959883,20 @@
       "historicalResearchPreserved": true
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-10T13:38:21.558Z",
+      "checkedAt": "2026-12-10T13:51:05.820Z",
       "status": "manual-registration-active-new-primary-discoveries",
       "workInProgress": false,
       "newNames": 0,
-      "supportedNames": 11821,
-      "remainingTo11849": 28,
-      "lastVerifiedRegistrationPhase": 2728,
-      "nextPhase": 2729,
+      "supportedNames": 11822,
+      "remainingTo11849": 27,
+      "lastVerifiedRegistrationPhase": 2729,
+      "nextPhase": 2730,
       "noPublication": true,
       "sourceEvidence": "tools/target10000-physical-print-identity-audit-2716.json",
       "scopeQuestion": "awaiting-user-answer",
       "narration": "2種類ともユーザー承認の自己申告・CPU成功の簡易ルールで実装／検証済み。",
       "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json",
-      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2728.json",
+      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2729.json",
       "latestIndependentSourceValidation": [
         "artist2717-followup-search",
         "artist2717-followup-source-audit",
@@ -959506,7 +959947,7 @@
       ],
       "currentInventoryNewTypeUpperBound": 52,
       "additionalDistinctCandidatesNeededAtLeast": 10,
-      "nextIndependentWork": "Read latest commit/status/index/AGENTS/progress/processes and actual nameKey count. All four new removal seeds from the reviewed short are now complete. Review practical old ordinary gaps Monjiro, Soul Phoenix and Wondouble alongside fresh official new set sources. Old low-use external-condition cards stay later. Use positive named regression selection; do not repeat full npm test, old long groups or verified39 cases without new impact. No push/publication/Netlify/automation.",
+      "nextIndependentWork": "Read latest commit/status/index/AGENTS/progress/processes and actual nameKey count. Continue practical cards first. Apocalypse old approval blocker resolved by user-approved outcome foundation and verified full native event. Monjiro printed ruby, Soul Phoenix original groups, Wondouble primary rulings remain held. Never repeat full npm test, old long groups or unchanged verified cases. No push/publication/Netlify/automation.",
       "newNamesThisContinuation": 8
     },
     "previousArtistCreditRepair2714": {
@@ -961579,29 +962020,29 @@
       "netlifyPublishedDeploy": "6b0339a3c70a75ba4e6a5808"
     },
     "latestRegisteredCardAddition": {
-      "phase": 2728,
-      "artifact": "tools/target10000-registration-checkpoint-2728.json",
+      "phase": 2729,
+      "artifact": "tools/target10000-registration-checkpoint-2729.json",
       "coverage": {
-        "focusedCases": 37,
-        "relatedCases": 2,
-        "totalDistinctCases": 39,
+        "focusedCases": 45,
+        "relatedCases": 37,
+        "totalDistinctCases": 82,
         "bothSeats": true,
-        "nativePayment": true,
-        "nativeShieldTrigger": true,
-        "casterPairThenOpponentAssignment": true,
-        "entryAndLeaveAllDestinations": true,
-        "partialTargetAvailability": true,
-        "ownerDestinations": true,
-        "destructionReplacementAndDeathTriggers": true,
-        "legacyBooleanSplitPreserved": true,
+        "nativePaymentAndMulticolorCharge": true,
+        "powerAndWBreaker": true,
+        "fullBothBoardSealEvent": true,
+        "originalEventRestrictionsAndReplacements": true,
+        "mutualLibraryLossQA41266": true,
+        "oneLibraryLoss": true,
+        "lossPreventionAndSuppression": true,
+        "commandUnseal": true,
         "encryptedSaveAndAuthority": true,
         "physicalConservation": true,
         "fullGamesRepeated": false
       },
       "added": [
         {
-          "id": "dm26rp4-073",
-          "name": "トートロットの深像"
+          "id": "dmx26-007",
+          "name": "ドキンダム・アポカリプス"
         }
       ]
     },
@@ -961790,8 +962231,8 @@
       "requestedAt": "2026-12-10T12:50:26.210Z",
       "userInstruction": "目標に追加して",
       "target": 11849,
-      "currentVerifiedNames": 11821,
-      "remainingNames": 28,
+      "currentVerifiedNames": 11822,
+      "remainingNames": 27,
       "addedRequirement": "実用性の高いカードを優先する。ユーザー指定カード、採用実績が確認できるカード、汎用的な初動・マナ加速・ドロー・妨害・除去、主要テーマの不足カード、新弾の有力候補を先に扱う。用途の狭いカードや、会場・身体動作・未開封パックなどの特殊条件カードは後回しにする。採用実績と予測を区別し、選定理由を記録する。実装の容易さだけで優先度を上げない。",
       "retainedRequirements": [
         "公式能力全文・基本情報・画像・使用制限・再録・関連裁定を照合する",
@@ -961804,7 +962245,7 @@
       "codexGoalStatus": "active",
       "codexGoalBodyUpdated": false,
       "limitation": "Available goal tools do not edit objective text; native Codex UI access is disallowed. Priority is attached to both goal records in this progress file and AGENTS.md without resuming the paused goal.",
-      "resumedAt": "2026-12-10T13:38:21.558Z",
+      "resumedAt": "2026-12-10T13:51:05.820Z",
       "statusEvidence": "Existing goal returned active during this manual continuation. Priority requirement remains in AGENTS and both goal records; no automation was started."
     },
     "manualSession20261210": {
@@ -1013856,10 +1014297,10 @@
     }
   },
   "registrationStop": {
-    "phase": 2728,
+    "phase": 2729,
     "threshold": 11849,
-    "supportedNames": 11821,
-    "pendingNames": 63,
+    "supportedNames": 11822,
+    "pendingNames": 62,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
     "status": "manual-current-session",
@@ -1013868,7 +1014309,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2728.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2729.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,

@@ -4446,6 +4446,7 @@ export function createSixPhotoRules(api){
  }
  case'g34_CrystalRelease2542':{const rows=creatures(s,t.p).filter(x=>!x.sealed&&!x.faceDown&&race(effective(x,s),'リキッド・ピープル')),groups=rows.map(x=>[x,...(x.godLinks||[])].map(y=>({uid:y.uid,serial:(y.zoneSerial||0)+1}))),before=s.g1672Destroyed?.turn===s.turn?s.g1672Destroyed.cards[t.p].length:0;put(s,{...t,op:'g34_CrystalDeploy2542',groups,before});if(rows.length)move(s,rows.map(x=>({player:t.p,uid:x.uid,to:'grave',destroy:true,controller:t.p})));break;}
  case'g34_CrystalDeploy2542':{const destroyed=s.g1672Destroyed?.turn===s.turn?s.g1672Destroyed.cards[t.p].slice(t.before):[],n=t.groups.filter(group=>group.some(r=>destroyed.some(d=>d.uid===r.uid&&d.serial===r.serial))).length;if(!n){start(s,t,[{op:'Shuffle405'}]);break;}const filter={creature:true,nonEvolution:true,race:'クリスタル・コマンド・ドラゴン'},ids=look(s,{...t,n:own.deck.length,public:true,g1660PublicReveal:true,g1826PublicReveal:true,g1603UntilFilter:filter,g2182UntilN:n});start(s,t,[{op:'Select',origin:'deck',g530Ids:ids,n:'all',allMatches:true,deploy:true,filter,after:[{op:'LookRest530',ids,rest:'shuffle'}]}]);break;}
+ case'g34_SealAll2729':api.sealAll2729(s);break;
  case'g34_PulseSeal2667':{const host=sourceHost474(s,t);if(host)api.seal(s,host.p,[host.x.uid],6);break;}
  case'g34_PulseRelease2667':{
   const inspect=!api.deckLocked(s,t.p),peek=inspect?own.deck.map(x=>({id:x.cardId,label:'確認した自分の山札'})):[];
