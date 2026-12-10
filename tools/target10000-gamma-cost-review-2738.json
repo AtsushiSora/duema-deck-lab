@@ -1,0 +1,96 @@
+{
+  "checkedAt": "2026-12-10T15:56:56.772Z",
+  "baseline": "0061db249a9b1bbe249cbaf5d4dfd550d2710b89",
+  "status": "research-only-no-partial-card-registration",
+  "supportedNames": 11835,
+  "target": 11849,
+  "remainingNames": 14,
+  "registeredOfficialPreviewNames": 50,
+  "allRegisteredPreviewDefinitionsReconciled": true,
+  "ordinaryProductCandidateRemaining": [
+    {
+      "id": "dm26rp4-046",
+      "name": "邪具 ガンマ=ガンマ",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "image": "https://dm.takaratomy.co.jp/wp-content/themes/dm2019/img/product/dm26rp4/precedence/27.jpg",
+      "imageSha256": "4a0587286630c820f694c0a1376ccdb0c619c2a219987caf563efac206fa2378"
+    }
+  ],
+  "candidate": {
+    "id": "dm26rp4-046",
+    "name": "邪具 ガンマ=ガンマ",
+    "civilizations": [
+      "光",
+      "闇"
+    ],
+    "cost": 2,
+    "power": 1500,
+    "race": "メカ・デル・ステラ/シノビ/ブランアビス",
+    "rarity": "U",
+    "printedId": "26RP4 46/77",
+    "artist": "hatapug",
+    "printedManaValue": 1,
+    "image": "https://dm.takaratomy.co.jp/wp-content/themes/dm2019/img/product/dm26rp4/precedence/27.jpg",
+    "imageSha256": "4a0587286630c820f694c0a1376ccdb0c619c2a219987caf563efac206fa2378",
+    "fullText": "各ターンに１度、自分のクリーチャーを召喚する時、自分のシールドを１つ墓地に置いてもよい。そうしたら、そのクリーチャーの召喚コストを２少なくする。ただしコストは０以下にはならない。",
+    "imageVisuallyReviewed": true,
+    "registered": false,
+    "priorityReason": "Practical unrestricted creature discount starter; full-rule implementation remains the next ordinary candidate, not replaced by low-use count padding."
+  },
+  "rules": [
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/49527/",
+      "file": "tmp/duema-target-10000/phase2739/qa49527.html",
+      "sha256": "3106ca33ed9166203058a72be08965d6e56ae24409e83e516c7fd75756c0b931",
+      "reviewedFullPage": true
+    },
+    {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/41450/",
+      "file": "tmp/duema-target-10000/phase2739/qa41450.html",
+      "sha256": "7944b4ba3cc7c3e07cf53f4918d587706fb569d97d3365fdbb77449c3f098407",
+      "reviewedFullPage": true
+    }
+  ],
+  "measurements": [
+    {
+      "seat": 0,
+      "summonedId": "dm26rp4-S010",
+      "printedCost": 21,
+      "manaCount": 5,
+      "graveBefore": 12,
+      "illustrativeShieldDiscount": 2,
+      "beforeShieldMoveCost": 2,
+      "afterShieldMoveCost": 1,
+      "method": "Read-only native summonCost comparison on two isolated in-memory states; no Gamma definition added and no cost ordering asserted as implemented."
+    },
+    {
+      "seat": 1,
+      "summonedId": "dm26rp4-S010",
+      "printedCost": 21,
+      "manaCount": 5,
+      "graveBefore": 12,
+      "illustrativeShieldDiscount": 2,
+      "beforeShieldMoveCost": 2,
+      "afterShieldMoveCost": 1,
+      "method": "Read-only native summonCost comparison on two isolated in-memory states; no Gamma definition added and no cost ordering asserted as implemented."
+    }
+  ],
+  "requiredWork": [
+    "Snapshot each paid reduction before a reducing source is consumed by Sasage; pass the snapshot through normal play, Night Rush, King Creature and every permitted origin.",
+    "Support multiple physical Gamma once-per-turn sources and complete shield groups with native movement replacements; do not grant an unpaid discount or expose hidden shield identities in selection labels.",
+    "Respect ordered cost reductions (QA49527), changing grave/mana/shield counts, colored minima and payment quotation. The measured cost difference proves that a static minus2 hook alone is incomplete.",
+    "Plan and verify shield-cost selection with other paid reductions; QA41450 requires all cards for one combined cost to be selected before simultaneous movement.",
+    "Add full native focused and affected regressions, then check/audit/invariants and local commit before counting Gamma."
+  ],
+  "deferredScopeQuestion": {
+    "status": "optional-policy-question-pending",
+    "question": "Keep prioritizing practical/new officially revealed cards, or also implement external-condition cards using actual-condition confirmation inputs?",
+    "defaultWhileUnanswered": "Keep the existing practicality-first policy; no external-condition simplification is authorized by silence."
+  },
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  },
+  "existingIdsAndFormatsChanged": false
+}
