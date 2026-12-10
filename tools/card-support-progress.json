@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-10",
   "catalogueNames": 11898,
-  "supportedNames": 11850,
-  "pendingNames": 48,
-  "phase": 2743,
-  "added": 3,
+  "supportedNames": 11852,
+  "pendingNames": 46,
+  "phase": 2744,
+  "added": 2,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
   "nextAbilityGroups": [
@@ -66,18 +66,17 @@
   "pendingByType": {
     "クリーチャー": 25,
     "進化クリーチャー": 2,
-    "呪文": 13,
+    "呪文": 12,
     "スター進化クリーチャー": 1,
     "NEOクリーチャー": 2,
     "ドラグハート・フォートレス": 1,
     "GRクリーチャー": 1,
-    "幸せのフィールド": 1,
     "ドラゴニック・フィールド": 1,
     "進化クリーチャー(進化V)": 1
   },
   "reasons": {
-    "未対応の能力文": 40,
-    "複数面・特殊カードタイプまたは情報不足": 6,
+    "未対応の能力文": 39,
+    "複数面・特殊カードタイプまたは情報不足": 5,
     "コスト・文明の個別処理が必要": 1,
     "未対応の進化V能力": 1
   },
@@ -931285,18 +931284,968 @@
         "dmx26-001"
       ],
       "resume": "Continue actual-result support, starting with Nerf hit reporting and happiness field after full official ruling/reprint/image review. Do not invent game victory for life winners, hit targets or opened packs. Preserve all remaining source/metadata blockers; no push/publication/Netlify."
+    },
+    {
+      "phase": 2744,
+      "checkedAt": "2026-12-10T23:29:33.872Z",
+      "baseline": "dcdf39b8f264c73a43a947782d363858ccceddf2",
+      "status": "verified-local",
+      "target": 11887,
+      "before": 11850,
+      "currentNames": 11852,
+      "supported": 11852,
+      "pending": 46,
+      "remainingNames": 35,
+      "added": [
+        {
+          "id": "dmex08-138",
+          "name": "インビンシブル・ナーフ"
+        },
+        {
+          "id": "dmx26-001",
+          "name": "結婚してくれやぁ!!"
+        }
+      ],
+      "reprints": [
+        {
+          "id": "dmex08-290",
+          "canonicalId": "dmx26-001"
+        }
+      ],
+      "manifest": "tools/support-phase-2744.json",
+      "results": {
+        "official-2744": {
+          "name": "official-2744",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2744.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.333,
+          "log": "tmp/duema-target-10000/official-2744.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2744-final": {
+          "name": "focused-2744-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/standard2744-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 9.973,
+          "log": "tmp/duema-target-10000/focused-2744-final.log",
+          "passed": 40,
+          "logSha256": "9981ca1292e7b46a961ca3291d9e868bddf45dad4c42433150842f1a57ca11d6"
+        },
+        "related-2744-before-event": {
+          "name": "related-2744-before-event",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=immediate Zax|ordinary last shield grave move|owner chooses between Shield Go",
+            "tests/gacha2741-boundaries.test.mjs",
+            "tests/standard2712-effects.test.mjs",
+            "tests/standard1352-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.488,
+          "log": "tmp/duema-target-10000/related-2744-before-event.log",
+          "passed": 8,
+          "logSha256": "223c097f754b2c4c33de59b4f3e5da384bc4a701d34e9257ee281d843ed8886b"
+        },
+        "related-2744-ui-split": {
+          "name": "related-2744-ui-split",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-skip-pattern=^manual UI complete game:",
+            "tests/manual-ui.test.mjs",
+            "tests/online-ui.test.mjs",
+            "tests/card-art.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.724,
+          "log": "tmp/duema-target-10000/related-2744-ui-split.log",
+          "passed": 81,
+          "logSha256": "06e6129269a65b97e6aa28e8d27f799df59ef56b6ccf3a4140a8fcce70857f35"
+        },
+        "check-2744": {
+          "name": "check-2744",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 27.065,
+          "log": "tmp/duema-target-10000/check-2744.log",
+          "passed": 0,
+          "logSha256": "d179116ddb6a23c2eb69d7d10819f7e81d04bd5863d37982094327902c2249db"
+        },
+        "invariants-2744": {
+          "name": "invariants-2744",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2744/invariants.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.454,
+          "log": "tmp/duema-target-10000/invariants-2744.log",
+          "passed": 0,
+          "logSha256": "6729c80ed69d801b6eaba3c88405cac30a88bc2e0c9a9d887c2d976c0e9f131e"
+        },
+        "audit-2744": {
+          "name": "audit-2744",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.11,
+          "log": "tmp/duema-target-10000/audit-2744.log",
+          "passed": 0,
+          "logSha256": "73541ac65ec48aeb7c9b5a34efd268a9879d45ce24f06dd0ed8d64158c64c422"
+        }
+      },
+      "cases": [
+        {
+          "name": "phase2744 full official faces, stats, images, restrictions and original/reprint IDs",
+          "passed": true
+        },
+        {
+          "name": "nested before-event actual observation keeps report and review authority in both accounts 0",
+          "passed": true
+        },
+        {
+          "name": "last-shield immediate Zax S-trigger can ask a nested actual fact and then resume the same confirmed shot 0,false",
+          "passed": true
+        },
+        {
+          "name": "last-shield immediate Zax S-trigger can ask a nested actual fact and then resume the same confirmed shot 0,true",
+          "passed": true
+        },
+        {
+          "name": "five actual misses cost thirteen and finish without any fabricated hit, RNG or S-trigger 0",
+          "passed": true
+        },
+        {
+          "name": "actual enemy and own hits, stacked groups and original card owner follow official33229 0",
+          "passed": true
+        },
+        {
+          "name": "multiple actual contacts and reset selection do not move a shield before confirmation 0",
+          "passed": true
+        },
+        {
+          "name": "unavailable real shooting does not synthesize shots or consume random outcomes 0",
+          "passed": true
+        },
+        {
+          "name": "Nerf encrypted two-account reports and disputes stay non-destructive until opposite-seat review 0",
+          "passed": true
+        },
+        {
+          "name": "shield-stay native replacement finishes before next shot and survives encrypted save 0,stay",
+          "passed": true
+        },
+        {
+          "name": "shield-stay native replacement finishes before next shot and survives encrypted save 0,grave",
+          "passed": true
+        },
+        {
+          "name": "happiness actual flip/proposal and reply preserve game result, once-use and native turn end 0,false,false",
+          "passed": true
+        },
+        {
+          "name": "happiness actual flip/proposal and reply preserve game result, once-use and native turn end 0,false,true",
+          "passed": true
+        },
+        {
+          "name": "happiness actual flip/proposal and reply preserve game result, once-use and native turn end 0,true,false",
+          "passed": true
+        },
+        {
+          "name": "happiness actual flip/proposal and reply preserve game result, once-use and native turn end 0,true,true",
+          "passed": true
+        },
+        {
+          "name": "happiness field coexists with earlier and later D2 fields, and its proposal is not a D2 switch 0",
+          "passed": true
+        },
+        {
+          "name": "opponent turn never triggers own happiness switch, and a departed field cannot be physically flipped 0",
+          "passed": true
+        },
+        {
+          "name": "native zone change resets happiness switch on its new incarnation 0",
+          "passed": true
+        },
+        {
+          "name": "actual used happiness artwork and label are visible in manual and both online views 0",
+          "passed": true
+        },
+        {
+          "name": "actual proposal and opposite-seat confirmation survive each persisted stage 0",
+          "passed": true
+        },
+        {
+          "name": "nested before-event actual observation keeps report and review authority in both accounts 1",
+          "passed": true
+        },
+        {
+          "name": "last-shield immediate Zax S-trigger can ask a nested actual fact and then resume the same confirmed shot 1,false",
+          "passed": true
+        },
+        {
+          "name": "last-shield immediate Zax S-trigger can ask a nested actual fact and then resume the same confirmed shot 1,true",
+          "passed": true
+        },
+        {
+          "name": "five actual misses cost thirteen and finish without any fabricated hit, RNG or S-trigger 1",
+          "passed": true
+        },
+        {
+          "name": "actual enemy and own hits, stacked groups and original card owner follow official33229 1",
+          "passed": true
+        },
+        {
+          "name": "multiple actual contacts and reset selection do not move a shield before confirmation 1",
+          "passed": true
+        },
+        {
+          "name": "unavailable real shooting does not synthesize shots or consume random outcomes 1",
+          "passed": true
+        },
+        {
+          "name": "Nerf encrypted two-account reports and disputes stay non-destructive until opposite-seat review 1",
+          "passed": true
+        },
+        {
+          "name": "shield-stay native replacement finishes before next shot and survives encrypted save 1,stay",
+          "passed": true
+        },
+        {
+          "name": "shield-stay native replacement finishes before next shot and survives encrypted save 1,grave",
+          "passed": true
+        },
+        {
+          "name": "happiness actual flip/proposal and reply preserve game result, once-use and native turn end 1,false,false",
+          "passed": true
+        },
+        {
+          "name": "happiness actual flip/proposal and reply preserve game result, once-use and native turn end 1,false,true",
+          "passed": true
+        },
+        {
+          "name": "happiness actual flip/proposal and reply preserve game result, once-use and native turn end 1,true,false",
+          "passed": true
+        },
+        {
+          "name": "happiness actual flip/proposal and reply preserve game result, once-use and native turn end 1,true,true",
+          "passed": true
+        },
+        {
+          "name": "happiness field coexists with earlier and later D2 fields, and its proposal is not a D2 switch 1",
+          "passed": true
+        },
+        {
+          "name": "opponent turn never triggers own happiness switch, and a departed field cannot be physically flipped 1",
+          "passed": true
+        },
+        {
+          "name": "native zone change resets happiness switch on its new incarnation 1",
+          "passed": true
+        },
+        {
+          "name": "actual used happiness artwork and label are visible in manual and both online views 1",
+          "passed": true
+        },
+        {
+          "name": "actual proposal and opposite-seat confirmation survive each persisted stage 1",
+          "passed": true
+        },
+        {
+          "name": "styles turn the happiness art alone and all real-result choices remain human controls",
+          "passed": true
+        },
+        {
+          "name": "2741 immediate Zax S-trigger nests a complete second gacha and restores outer rolls 0",
+          "passed": true
+        },
+        {
+          "name": "2741 immediate Zax S-trigger nests a complete second gacha and restores outer rolls 1",
+          "passed": true
+        },
+        {
+          "name": "QA40456: the owner chooses between Shield Go and keeping the shield: dmex14-021 stay",
+          "passed": true
+        },
+        {
+          "name": "QA40456: the owner chooses between Shield Go and keeping the shield: dmex14-021 grave",
+          "passed": true
+        },
+        {
+          "name": "QA40456: the owner chooses between Shield Go and keeping the shield: dmx21-026 stay",
+          "passed": true
+        },
+        {
+          "name": "QA40456: the owner chooses between Shield Go and keeping the shield: dmx21-026 grave",
+          "passed": true
+        },
+        {
+          "name": "elm2712 ordinary last shield grave move preserves native receipt 0",
+          "passed": true
+        },
+        {
+          "name": "elm2712 ordinary last shield grave move preserves native receipt 1",
+          "passed": true
+        },
+        {
+          "name": "every supported card uses the image URL verified on its own official page, including Twinpact filenames",
+          "passed": true
+        },
+        {
+          "name": "cards without a verified image mapping can still display a real thumbnail, while hidden cards never request an image",
+          "passed": true
+        },
+        {
+          "name": "the visual keeps a fixed frame, readable escaped fallback metadata and lazy real images without inline script",
+          "passed": true
+        },
+        {
+          "name": "an untrusted image mapping cannot introduce external requests or executable URL schemes",
+          "passed": true
+        },
+        {
+          "name": "a failed full image falls back once to its matching thumbnail, then a name card, without repeated broken requests",
+          "passed": true
+        },
+        {
+          "name": "an unimplemented Twinpact can use its actual a-suffix filename after the generic thumbnail",
+          "passed": true
+        },
+        {
+          "name": "official plus-sign print identifiers keep the verified image and matching thumbnail",
+          "passed": true
+        },
+        {
+          "name": "reviewed publisher and locally captured official video card images render; nearby unpinned paths fail closed",
+          "passed": true
+        },
+        {
+          "name": "verified dollar-sign physical print keeps its image and hidden card protections",
+          "passed": true
+        },
+        {
+          "name": "both public mana strips show every card and its tap state without changing the game",
+          "passed": true
+        },
+        {
+          "name": "phone restores the classic mana counters, placement highlight and AI anchors without changing the game",
+          "passed": true
+        },
+        {
+          "name": "the board conceals opposing face-down mana identities while its owner can inspect them",
+          "passed": true
+        },
+        {
+          "name": "Galaxyshield adds one face-up tile and reveals only public shield cards",
+          "passed": true
+        },
+        {
+          "name": "manual screen renders the three phase steps, current guidance, readable cards and only valid engine action buttons",
+          "passed": true
+        },
+        {
+          "name": "selecting an attacker highlights legal creature and shield targets without executing the attack or reading shield contents",
+          "passed": true
+        },
+        {
+          "name": "quadruple and infinity breakers expose a player attack and preserve their subsequent shield-selection decisions",
+          "passed": true
+        },
+        {
+          "name": "single effect targets, blockers and evolution bases can be selected from the board, while ambiguous multi-target choices cannot",
+          "passed": true
+        },
+        {
+          "name": "Mugen Crime and mana-return selections show the selected count and retain unambiguous board selection",
+          "passed": true
+        },
+        {
+          "name": "many choices can be filtered without changing action ids, losing decline choices or mutating the engine",
+          "passed": true
+        },
+        {
+          "name": "the screen never exposes opponent private hand or shield card ids, including while AI is declaring a hand ability",
+          "passed": true
+        },
+        {
+          "name": "end-turn review appears only for an available attack and cannot replace or bypass engine permission",
+          "passed": true
+        },
+        {
+          "name": "normal and twinpact hand actions expose legal faces, disabled reasons and an ability-details button",
+          "passed": true
+        },
+        {
+          "name": "mana summons remain accessible and the desktop hand stays visible during attacks even after panel minimization",
+          "passed": true
+        },
+        {
+          "name": "desktop hand stays visible with every card during mana payment without changing the pending decision",
+          "passed": true
+        },
+        {
+          "name": "card names and log content are escaped, while current public power and game restrictions remain readable",
+          "passed": true
+        },
+        {
+          "name": "NewWorld fields show stored cards and use state and Mugen choices show progress and board targets",
+          "passed": true
+        },
+        {
+          "name": "Redzone hand and zone controls expose Pandora and extra summons with sealed hosts inert",
+          "passed": true
+        },
+        {
+          "name": "Murder hand view and sealing targets are usable from the same manual board",
+          "passed": true
+        },
+        {
+          "name": "board badges count nested evolution sources on both sides and refresh after source removal",
+          "passed": true
+        },
+        {
+          "name": "both seats see their own field below the opponent and every hand card in a single shelf",
+          "passed": true
+        },
+        {
+          "name": "selected card actions retain server ids, never fall back to unrelated moves and always allow a return to all choices",
+          "passed": true
+        },
+        {
+          "name": "inspection remains available while disconnected but submitting a move is disabled, and private faces stay hidden",
+          "passed": true
+        },
+        {
+          "name": "required choices, number declarations, result and malicious labels remain usable and escaped in the overlay",
+          "passed": true
+        },
+        {
+          "name": "online board shows stacked shield card counts with no hidden card identities",
+          "passed": true
+        },
+        {
+          "name": "online fields show NewWorld bases and its one-use state instead of creature power",
+          "passed": true
+        },
+        {
+          "name": "an attached aura identifies its visible host on the online field",
+          "passed": true
+        },
+        {
+          "name": "online badges and the selected-card drawer count all nested sources, while hidden cards expose none",
+          "passed": true
+        },
+        {
+          "name": "an equipped weapon identifies its host and a released Dragheart requests the reverse art",
+          "passed": true
+        },
+        {
+          "name": "lobby chooses one shared deck before create or join and removes the AI shortcut",
+          "passed": true
+        },
+        {
+          "name": "an invitation preserves the escaped code and places joining before room creation",
+          "passed": true
+        },
+        {
+          "name": "lobby blocks creation and joining when no playable deck exists or a request is pending",
+          "passed": true
+        },
+        {
+          "name": "a selected playable grave card at seat 0 uses its server move instead of advancing the phase",
+          "passed": true
+        },
+        {
+          "name": "a selected playable mana card at seat 0 uses its server move instead of advancing the phase",
+          "passed": true
+        },
+        {
+          "name": "a selected playable extra card at seat 0 uses its server move instead of advancing the phase",
+          "passed": true
+        },
+        {
+          "name": "a selected playable abyss card at seat 0 uses its server move instead of advancing the phase",
+          "passed": true
+        },
+        {
+          "name": "a selected playable grave card at seat 1 uses its server move instead of advancing the phase",
+          "passed": true
+        },
+        {
+          "name": "a selected playable mana card at seat 1 uses its server move instead of advancing the phase",
+          "passed": true
+        },
+        {
+          "name": "a selected playable extra card at seat 1 uses its server move instead of advancing the phase",
+          "passed": true
+        },
+        {
+          "name": "a selected playable abyss card at seat 1 uses its server move instead of advancing the phase",
+          "passed": true
+        },
+        {
+          "name": "grave alternate summons show their methods and never create a move absent from the server",
+          "passed": true
+        },
+        {
+          "name": "ordinary online moves carry their room revision and retain multi-card effect targets when a creature is selected",
+          "passed": true
+        },
+        {
+          "name": "online attack context names and highlights the attacker and creature target at seat 0",
+          "passed": true
+        },
+        {
+          "name": "online attack context names and highlights the attacker and creature target at seat 1",
+          "passed": true
+        },
+        {
+          "name": "online shield targets and direct attacks are distinguished without revealing hidden identities",
+          "passed": true
+        },
+        {
+          "name": "numeric entry is separate from legal candidates, shows its server minimum and escapes drafts",
+          "passed": true
+        },
+        {
+          "name": "a selected field creature keeps contextual controls at seat 0",
+          "passed": true
+        },
+        {
+          "name": "a selected field gear keeps contextual controls at seat 0",
+          "passed": true
+        },
+        {
+          "name": "a selected field field keeps contextual controls at seat 0",
+          "passed": true
+        },
+        {
+          "name": "a selected field seed keeps contextual controls at seat 0",
+          "passed": true
+        },
+        {
+          "name": "a selected field creature keeps contextual controls at seat 1",
+          "passed": true
+        },
+        {
+          "name": "a selected field gear keeps contextual controls at seat 1",
+          "passed": true
+        },
+        {
+          "name": "a selected field field keeps contextual controls at seat 1",
+          "passed": true
+        },
+        {
+          "name": "a selected field seed keeps contextual controls at seat 1",
+          "passed": true
+        },
+        {
+          "name": "a permanent connection error explains that automatic retries are paused while manual reconnect stays available",
+          "passed": true
+        },
+        {
+          "name": "online dialog renderer rejects invalid scopes, protects hidden faces and labels stale data",
+          "passed": true
+        },
+        {
+          "name": "online action context ordinary renders the same opaque scope on every mutating control",
+          "passed": true
+        },
+        {
+          "name": "online action context confirm renders the same opaque scope on every mutating control",
+          "passed": true
+        },
+        {
+          "name": "online action context number renders the same opaque scope on every mutating control",
+          "passed": true
+        },
+        {
+          "name": "online action context mana renders the same opaque scope on every mutating control",
+          "passed": true
+        },
+        {
+          "name": "online action context lobby renders the same opaque scope on every mutating control",
+          "passed": true
+        },
+        {
+          "name": "online action context waiting renders the same opaque scope on every mutating control",
+          "passed": true
+        },
+        {
+          "name": "online action context is escaped without exposing an account identifier in the markup",
+          "passed": true
+        },
+        {
+          "name": "mana list illustrations preserve actions and tapped state while hidden mana never requests a face 0",
+          "passed": true
+        },
+        {
+          "name": "mana list illustrations preserve actions and tapped state while hidden mana never requests a face 1",
+          "passed": true
+        },
+        {
+          "name": "online board mana previews use the same public faces for both players and retain the existing zone button",
+          "passed": true
+        },
+        {
+          "name": "mana payment illustrations use visible cards and preserve selection IDs, confirmation and hidden originals 0",
+          "passed": true
+        },
+        {
+          "name": "mana payment illustrations use visible cards and preserve selection IDs, confirmation and hidden originals 1",
+          "passed": true
+        },
+        {
+          "name": "empty mana and missing image callbacks remain readable",
+          "passed": true
+        },
+        {
+          "name": "publicly revealed cards stay inspectable by both accounts while private inspection remains actor-only 0",
+          "passed": true
+        },
+        {
+          "name": "publicly revealed cards stay inspectable by both accounts while private inspection remains actor-only 1",
+          "passed": true
+        },
+        {
+          "name": "physical artwork is passed for visible online hand, mana, grave and field cards but never hidden mana",
+          "passed": true
+        }
+      ],
+      "totalTestsPassed": 129,
+      "coverage": {
+        "bothSeats": true,
+        "fiveActualShotsNoAiOrRngHits": true,
+        "actualContactsInReportedOrder": true,
+        "opponentReviewAndDispute": true,
+        "ownShieldsQa33229": true,
+        "wholeShieldGroupsAndPhysicalOwner": true,
+        "noAutomaticSTOnGraveMove": true,
+        "nativeShieldStayAndShieldGo": true,
+        "beforeEventNestedHumanInputAuthority": true,
+        "happinessFieldCoexistsQa37931": true,
+        "oncePerIncarnationAndNativeEnd": true,
+        "proposalIsActualInputQa37933": true,
+        "lifeWinnersDoNotEndGame": true,
+        "usedArtAndLabelsBothViews": true,
+        "encryptedSaveAndPhysicalUidConservation": true,
+        "fullNpmTestRepeated": false
+      },
+      "compatibility": {
+        "phase": 2744,
+        "baseline": "dcdf39b8f264c73a43a947782d363858ccceddf2",
+        "before": 11850,
+        "after": 11852,
+        "added": 2,
+        "oldDefinitionsUnchanged": 11850,
+        "oldImageUrlsUnchanged": 11850,
+        "oldPrintingsUnchanged": 3478,
+        "onlyNewCatalogueAlias": "dmex08-290 → dmx26-001",
+        "duplicateIds": 0,
+        "duplicateNames": 0,
+        "deckHistoryAndDeckDefinitionsUnchanged": true,
+        "roomSchemaVersion": 1,
+        "optionalRoomProjection": "happinessSwitched only for the new field",
+        "optionalDecisionMetadata": "externalFact2742,source,externalFactContext2744 only on before-event actual inputs; encrypted replay/save/two-seat tests verify authority and no guessing"
+      },
+      "failuresResolved": [
+        {
+          "run": "focused-2744",
+          "reason": "Test expected a native shield-stay choice for ordinary shields. Ordinary shields stay automatically; fixture changed to a real Shield Go replacement conflict and both stay/grave outcomes were tested."
+        },
+        {
+          "run": "focused-2744-nested-repro",
+          "reason": "Before-event replay wrapper dropped the external-result flag, allowing AI to select a real-world fact. Propagated the flag/source/context; both outcomes, encrypted resume and two-account reporter/reviewer ownership pass in focused-2744-final."
+        }
+      ],
+      "unverified": [
+        "Real authenticated browser acceptance of new physical inputs/rotated art is not run; native rendering and encrypted two-seat service integration pass.",
+        "Old30 complete-game manual UI seeds remain interrupted / unconfirmed; exact cases and evidence are in longUiVerification.",
+        "Unchanged full npm test remains interrupted / pass-fail unknown."
+      ],
+      "longUiVerification": {
+        "status": "interrupted-pass-fail-unconfirmed",
+        "attempt": {
+          "name": "related-2744-ui",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/manual-ui.test.mjs",
+            "tests/online-ui.test.mjs",
+            "tests/card-art.test.mjs"
+          ],
+          "code": -9,
+          "timedout": true,
+          "seconds": 570.015,
+          "log": "tmp/duema-target-10000/related-2744-ui.log",
+          "passed": 0,
+          "logSha256": "546dd250ed4b4e13a4040dfb3ee1089ebdbcfce15ccfadad3804c3018a9badad"
+        },
+        "accidentalBroadFilterStopped": {
+          "name": "related-2744-ui-components",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "--test-name-pattern=^(?!manual UI complete game:)",
+            "tests/manual-ui.test.mjs",
+            "tests/online-ui.test.mjs",
+            "tests/card-art.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 151.629,
+          "log": "tmp/duema-target-10000/related-2744-ui-components.log",
+          "passed": 0,
+          "logSha256": "1ca26803460e49d313ff74436929098320c48469b5b4eb998fec69085267f659"
+        },
+        "reason": "The old UI file includes30 complete-game seeds. The first run hit570s; a negative name regex also matched the empty root, so that new command was stopped and an explicit test-skip-pattern used. No same broad long group will be rerun.",
+        "pendingCases": [
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 1",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 2",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 3",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 4",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 5",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 6",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 7",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 8",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 9",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 10",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 11",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 12",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 13",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 14",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 15",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 16",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 17",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 18",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 19",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 20",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 21",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 22",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 23",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 24",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 25",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 26",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 27",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 28",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 29",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          },
+          {
+            "file": "tests/manual-ui.test.mjs",
+            "name": "manual UI complete game: seed 30",
+            "status": "unconfirmed",
+            "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+          }
+        ],
+        "passedReplacement": "related-2744-ui-split"
+      },
+      "nextCandidates": [
+        "dmart10-006",
+        "dmart10-002",
+        "dmart10-001",
+        "dmart26-006",
+        "dmart26-002",
+        "dmart10-004",
+        "dmart10-005",
+        "dmart26-004",
+        "dmart26-001",
+        "dmart10-003",
+        "dmart26-003"
+      ],
+      "resume": "Next verify11 alternate-title print identities without increasing types. Fresh pair/product/QA research is in ignored tmp/duema-target-10000/collaboration2745. Only4 of22 full images reviewed so far: dmart10-006,dmbd14-012,dmart10-002,dmrp18-km2. Do not silently merge the separately recorded dmart26-005 historical duplicate or change saved IDs. Keep all35 remaining new types and physical/metadata dependencies; no push/publication/Netlify/automation."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2743,
-    "nextPhase": 2744,
+    "lastVerifiedPhase": 2744,
+    "nextPhase": 2745,
     "workInProgress": false,
     "nextCandidates": [
-      "dmex08-138",
-      "dmx26-001"
+      "dmart10-006",
+      "dmart10-002",
+      "dmart10-001",
+      "dmart26-006",
+      "dmart26-002",
+      "dmart10-004",
+      "dmart10-005",
+      "dmart26-004",
+      "dmart26-001",
+      "dmart10-003",
+      "dmart26-003"
     ],
     "steps": [
-      "Continue actual-result support, starting with Nerf hit reporting and happiness field after full official ruling/reprint/image review. Do not invent game victory for life winners, hit targets or opened packs. Preserve all remaining source/metadata blockers; no push/publication/Netlify."
+      "Next verify11 alternate-title print identities without increasing types. Fresh pair/product/QA research is in ignored tmp/duema-target-10000/collaboration2745. Only4 of22 full images reviewed so far: dmart10-006,dmbd14-012,dmart10-002,dmrp18-km2. Do not silently merge the separately recorded dmart26-005 historical duplicate or change saved IDs. Keep all35 remaining new types and physical/metadata dependencies; no push/publication/Netlify/automation."
     ],
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
@@ -931512,10 +932461,10 @@
     "registrationTarget": {
       "target": 11887,
       "startCount": 11844,
-      "currentCount": 11850,
-      "remaining": 37,
+      "currentCount": 11852,
+      "remaining": 35,
       "status": "active-manual-user-request",
-      "phase": 2743
+      "phase": 2744
     },
     "deferredRegistrationCandidates": [
       {
@@ -932141,11 +933090,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2743,
-      "baseline": "9ddb2a0a9b445233769b4aba27cba26ff6e88e58",
-      "supportedNames": 11850,
-      "artifact": "tools/target10000-registration-checkpoint-2743.json",
-      "checkedAt": "2026-12-10T23:02:42.715Z"
+      "phase": 2744,
+      "baseline": "dcdf39b8f264c73a43a947782d363858ccceddf2",
+      "supportedNames": 11852,
+      "artifact": "tools/target10000-registration-checkpoint-2744.json",
+      "checkedAt": "2026-12-10T23:29:33.872Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -935211,8 +936160,8 @@
       "baseline": "f8d5d7dcbe0b7193b6db3e1fe09628b9800cb146",
       "startNames": 11844,
       "target": 11887,
-      "currentNames": 11850,
-      "remaining": 37,
+      "currentNames": 11852,
+      "remaining": 35,
       "targetCards": [
         {
           "id": "dmex08-305",
@@ -935284,7 +936233,9 @@
         {
           "id": "dmex08-138",
           "name": "インビンシブル・ナーフ",
-          "category": "external-condition-actual-input-approved"
+          "category": "external-condition-actual-input-approved",
+          "status": "verified-local",
+          "phase": 2744
         },
         {
           "id": "dmx12b-005",
@@ -935368,7 +936319,9 @@
         {
           "id": "dmx26-001",
           "name": "結婚してくれやぁ!!",
-          "category": "external-condition-actual-input-approved"
+          "category": "external-condition-actual-input-approved",
+          "status": "verified-local",
+          "phase": 2744
         },
         {
           "id": "dmx22b-109",
@@ -935498,7 +936451,7 @@
       "pages": false,
       "netlify": false,
       "automaticRegistrationPaused": true,
-      "lastVerifiedPhase": 2743
+      "lastVerifiedPhase": 2744
     },
     "resolvedRegistrationValidations": [
       {
@@ -974696,8 +975649,8 @@
       "baseline": "f8d5d7dcbe0b7193b6db3e1fe09628b9800cb146",
       "startNames": 11844,
       "target": 11887,
-      "currentNames": 11850,
-      "remaining": 37,
+      "currentNames": 11852,
+      "remaining": 35,
       "targetCards": [
         {
           "id": "dmex08-305",
@@ -974769,7 +975722,9 @@
         {
           "id": "dmex08-138",
           "name": "インビンシブル・ナーフ",
-          "category": "external-condition-actual-input-approved"
+          "category": "external-condition-actual-input-approved",
+          "status": "verified-local",
+          "phase": 2744
         },
         {
           "id": "dmx12b-005",
@@ -974853,7 +975808,9 @@
         {
           "id": "dmx26-001",
           "name": "結婚してくれやぁ!!",
-          "category": "external-condition-actual-input-approved"
+          "category": "external-condition-actual-input-approved",
+          "status": "verified-local",
+          "phase": 2744
         },
         {
           "id": "dmx22b-109",
@@ -974983,7 +975940,229 @@
       "pages": false,
       "netlify": false,
       "automaticRegistrationPaused": true,
-      "lastVerifiedPhase": 2743
+      "lastVerifiedPhase": 2744
+    },
+    "latestLongUiVerification2744": {
+      "status": "interrupted-pass-fail-unconfirmed",
+      "attempt": {
+        "name": "related-2744-ui",
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=1",
+          "tests/manual-ui.test.mjs",
+          "tests/online-ui.test.mjs",
+          "tests/card-art.test.mjs"
+        ],
+        "code": -9,
+        "timedout": true,
+        "seconds": 570.015,
+        "log": "tmp/duema-target-10000/related-2744-ui.log",
+        "passed": 0,
+        "logSha256": "546dd250ed4b4e13a4040dfb3ee1089ebdbcfce15ccfadad3804c3018a9badad"
+      },
+      "accidentalBroadFilterStopped": {
+        "name": "related-2744-ui-components",
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=1",
+          "--test-name-pattern=^(?!manual UI complete game:)",
+          "tests/manual-ui.test.mjs",
+          "tests/online-ui.test.mjs",
+          "tests/card-art.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 151.629,
+        "log": "tmp/duema-target-10000/related-2744-ui-components.log",
+        "passed": 0,
+        "logSha256": "1ca26803460e49d313ff74436929098320c48469b5b4eb998fec69085267f659"
+      },
+      "reason": "The old UI file includes30 complete-game seeds. The first run hit570s; a negative name regex also matched the empty root, so that new command was stopped and an explicit test-skip-pattern used. No same broad long group will be rerun.",
+      "pendingCases": [
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 1",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 2",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 3",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 4",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 5",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 6",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 7",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 8",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 9",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 10",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 11",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 12",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 13",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 14",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 15",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 16",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 17",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 18",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 19",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 20",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 21",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 22",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 23",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 24",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 25",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 26",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 27",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 28",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 29",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        },
+        {
+          "file": "tests/manual-ui.test.mjs",
+          "name": "manual UI complete game: seed 30",
+          "status": "unconfirmed",
+          "reason": "Bundled run interrupted before a complete file result. This is not a new-card effect or new manual-input failure; static/manual/online/art components81 and new native cases40 pass."
+        }
+      ],
+      "passedReplacement": "related-2744-ui-split"
     }
   },
   "registeredCardVerification": {
@@ -974994,8 +976173,8 @@
       "status": "PAUSED",
       "verifiedAt": "2026-11-15"
     },
-    "supportedNames": 11850,
-    "pendingNames": 48,
+    "supportedNames": 11852,
+    "pendingNames": 46,
     "fullSuiteStatus": "中断・合否未確認",
     "scope": "進捗の全387バッチ、バッチ履歴導入前のGit版、ローカルの既存ログを照合。ログの合格はテスト名とファイルを一意に結び付けられる場合に採用し、過去ログの合格と今回の合格は別の状態にした。名前が保存されていない回や曖昧なログは該当テストの合否を確定していない。カードIDはテストの定義、登録manifestまたは使用フィクスチャから解決できたもの。",
     "inventory": {
@@ -1026848,11 +1028027,12 @@
       }
     },
     "latestRegistrationBatch": {
-      "phase": 2743,
-      "artifact": "tools/target10000-registration-checkpoint-2743.json",
+      "phase": 2744,
+      "artifact": "tools/target10000-registration-checkpoint-2744.json",
       "unverified": [
-        "New physical prompts have no real authenticated browser acceptance run; locally tested encrypted two-account authority and persistence.",
-        "Unchanged full npm test remains interrupted / pass-fail unknown, and passed long phase2742 group was not rerun."
+        "Real authenticated browser acceptance of new physical inputs/rotated art is not run; native rendering and encrypted two-seat service integration pass.",
+        "Old30 complete-game manual UI seeds remain interrupted / unconfirmed; exact cases and evidence are in longUiVerification.",
+        "Unchanged full npm test remains interrupted / pass-fail unknown."
       ]
     },
     "latestArtistMetadataCorrection": {

@@ -5,7 +5,10 @@ export const EXTERNAL_FACTS2742={
  cat:{question:'このクリーチャーの攻撃の終わりに、この会場に猫はいますか？',yes:'いる',no:'いない'},
  gift:{question:'「メリー・クリスマス！」と叫び、実物の未開封デュエマ・ブースターパック2つを相手にプレゼントしましたか？',yes:'実際に行った',no:'行わない'},
  duelroad:{question:'いまデュエルロードでプレイしていますか？（アプリの大会モードという意味ではありません）',yes:'デュエルロードでプレイ中',no:'それ以外'},
- danger:{question:'カードの「でんぢゃらスイッチ」に書かれた、立ち上がる・掛け声・おヘソを押さえる・カードを乗せて一回転する一連の動作を実際に行いましたか？',yes:'一連の動作を実際に行った',no:'行わない'}
+ danger:{question:'カードの「でんぢゃらスイッチ」に書かれた、立ち上がる・掛け声・おヘソを押さえる・カードを乗せて一回転する一連の動作を実際に行いましたか？',yes:'一連の動作を実際に行った',no:'行わない'},
+ nerfDistance:{question:'5メートル以上離れた場所から実際に射つ準備ができ、1回ずつ実際の結果を入力できますか？',yes:'実際の結果を1回ずつ入力する',no:'実施できない'},
+ happyFlip:{question:'この幸せのフィールドを実際に上下逆さまにして、相手にプロポーズ（提案）しましたか？',yes:'実際に逆さまにして提案した',no:'行わない'},
+ happyReply:{question:'その実際のプロポーズ（提案）に、相手はOKしましたか？',yes:'相手が実際にOKした',no:'OKしなかった'}
 };
 export const externalFactInput2742=s=>s.decision?.externalFact2742===true;
 export function createExternalFacts2742(api){
