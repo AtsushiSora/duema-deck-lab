@@ -33,3 +33,6 @@ const nameCorrections2716=new Map([["ジョパンダ大佐","ジョパンダ大�
 for(const [oldName,newName] of nameCorrections2716){const target=String(newName).normalize('NFKC').replace(/[“”]/g,'"').replace(/[‘’]/g,"'");aliases.set(oldName,target);verifiedTargets.add(target);}
 // Interpret old saved declarations without mutating the saved object or adding a card name.
 export function correctedPrintedName2716(value){const key=String(value??'').normalize('NFKC').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/\s+/g,' ').trim();return nameCorrections2716.get(key)??value;}
+
+// Full official DM26RP4 image titles; retain old imports and pending declarations.
+for(const [oldName,newName]of [["秘王邪状 メモッタ","秘王邪伏 メモッタ"],["深淵竜爵 ボルカーボルシャック","深淵竜爵 ボルカ=ボルシャック"]]){nameCorrections2716.set(oldName,newName);aliases.set(oldName,newName);verifiedTargets.add(newName);}

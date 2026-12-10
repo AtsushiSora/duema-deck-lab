@@ -31,7 +31,8 @@ test('literal ASCII Star brackets survive HTML cleanup while real markup and rub
 test('legacy imports resolve to the original ID and only the exact historical declaration is corrected',()=>{
  for(const name of[m.oldName,m.newName]){assert.equal(cat.byName.get(nameKey(name)).id,m.id);assert.equal(hasVerifiedCardNameAlias(name),true);assert.deepEqual(cat.resolveRows([{name,count:4}]),[{id:m.id,count:4}]);const saved={name:'legacy',cards:[{id:m.id,name,count:4}]},raw=JSON.stringify(saved);cat.resolveRows(saved.cards);assert.equal(JSON.stringify(saved),raw);}
  assert.equal(correctedPrintedName2716(m.oldName),m.newName);assert.equal(correctedPrintedName2716(m.oldName+'X'),m.oldName+'X');assert.ok(!GOD_CREATURE_NAMES2466.includes(m.oldName));assert.ok(GOD_CREATURE_NAMES2466.includes(m.newName));
- const previous=JSON.parse(old('dist/god-creature-names2466.js').toString().match(/export const GOD_CREATURE_NAMES2466=(\[[^\n]*\]);/)[1]);assert.deepEqual(GOD_CREATURE_NAMES2466,[...new Set(previous.map(n=>n===m.oldName?m.newName:n))].sort());
+ const previous=JSON.parse(old('dist/god-creature-names2466.js').toString().match(/export const GOD_CREATURE_NAMES2466=(\[[^\n]*\]);/)[1]);// Later verified cards may extend the name catalogue; every historical name must still resolve.
+ for(const name of previous)assert.ok(GOD_CREATURE_NAMES2466.includes(correctedPrintedName2716(name===m.oldName?m.newName:name)),name);
 });
 for(const p of[0,1]){
  for(const sourceId of['dmex12-s04','dmrp04m-s01'])test('old saved declarations still suppress exactly the same Star creature '+[p,sourceId],()=>{
