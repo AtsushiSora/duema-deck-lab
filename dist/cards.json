@@ -402383,18 +402383,103 @@
       ],
       "supportBatch": "phase-2729",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-045",
+      "name": "マタン=ピカドール＆ガ:ナテハ",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "マジック・スプラッシュ・クイーン/ノワールアビス",
+      "text": "このクリーチャーが出た時、自分のシールドゾーンにあるカードを１枚見る。それがコスト３以下のクリーチャーなら出してもよい。こうして出さなければ、手札に加える。その「S・トリガー」は使えない。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Peek585",
+          "cardOnly": true,
+          "g2730Picador": true,
+          "who": "self"
+        }
+      ],
+      "supportBatch": "phase-2730",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-048",
+      "name": "マタン=ランラン＆ガ:ナテハ",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "マジック・デスパペット/ノワールアビス",
+      "text": "このクリーチャーが出た時、相手の手札を見て１枚選び、捨てさせる。その後、各プレイヤーはカードを１枚引く。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "InspectHand",
+          "g223Inspect": true,
+          "chooseOne": true,
+          "discard": true
+        },
+        {
+          "op": "PlayersDraw461",
+          "n": 1
+        }
+      ],
+      "supportBatch": "phase-2730",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-050",
+      "name": "マタン=マルピア＆ガ:ナテハ",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 12000,
+      "race": "アーマード・ファイアー・バード/ノワールアビス",
+      "text": "スピードアタッカー（このクリーチャーは召喚酔いしない）\nT・ブレイカー（このクリーチャーはシールドを３つブレイクする）\nこのターンにエレメントが破壊されていなければ、このクリーチャーは攻撃できない。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "speedAttacker": true,
+      "breaker": 3,
+      "g225AttackRequires": {
+        "kind": "elementDeath2730"
+      },
+      "supportBatch": "phase-2730",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2729,
-    "checkedAt": "2026-12-10T13:45:49.311Z",
-    "baseCount": 11821,
-    "newEffectCards": 1,
+    "phase": 2730,
+    "checkedAt": "2026-12-10T14:01:51.736Z",
+    "baseCount": 11822,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11822,
+    "totalCount": 11825,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/41266/"
+      "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+      "https://dm.takaratomy.co.jp/rule/qa/49417/"
     ],
     "next": [
       "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
@@ -446412,6 +446497,21 @@
           "https://dm.takaratomy.co.jp/rule/regulation/",
           "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
           "https://dm.takaratomy.co.jp/product/dm23ex3/"
+        ],
+        "next": [
+          "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
+        ]
+      },
+      {
+        "phase": 2729,
+        "checkedAt": "2026-12-10T13:45:49.311Z",
+        "baseCount": 11821,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11822,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/41266/"
         ],
         "next": [
           "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"

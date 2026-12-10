@@ -1926,6 +1926,7 @@ export function createSixPhotoRules(api){
    case'entries':return(own.enteredThisTurn||0)>=rule.min;
    case'ownBattleWin':return s.g587BattleWins?.turn===s.turn&&s.g587BattleWins.players[p];
    case'creatureDeath':return s.g612CreatureDeathTurn===s.turn;
+   case'elementDeath2730':return s.g2563DestroyedElements?.turn===s.turn&&s.g2563DestroyedElements.cards.some(rows=>rows.length);
    case'tyrannoDrake925':return s.g481Attackers?.turn===s.turn&&
     s.g481Attackers.events.some(e=>e.p===p&&e.tyrannoDrake925);
    case'spells':return(s.g37Spells?.[p]?.turn===s.turn?s.g37Spells[p].n:0)>=rule.min;
@@ -2039,10 +2040,15 @@ export function createSixPhotoRules(api){
   const seen=rows.flatMap(r=>r.seen.map(x=>({id:x.cardId,label:r.label})));
   if(t.hand)seen.push(...s.players[1-t.p].hand.map(x=>({id:x.cardId,label:'相手の手札'})));
   if(!seen.length)return;
-  const uid=t.swap||t.g1262GroupSwap||t.g1682MiniRobo||t.g1893HappyLucky||t.g2334GraveShield||t.g2704Dowan?rows[0]?.x.uid:null;
+  const uid=t.swap||t.g1262GroupSwap||t.g1682MiniRobo||t.g1893HappyLucky||t.g2334GraveShield||t.g2704Dowan||t.g2730Picador?rows[0]?.x.uid:null;
   const swap=uid&&(t.g1262GroupSwap?api.canSwapShieldGroup1262(s,t.p,uid):api.canSwapShield585(s,t.p,uid));
   const zone=t.g2589FaceDownBattle?'選んだ裏向きカード':t.opponentDeckTop?(t.hand?'相手の山札の上と手札':'相手の山札の上'):t.hand?'手札とシールド':'シールド';
   api.log(s,t.p,'look',card(t.source).name+'で'+zone+'を確認（内容は非公開）',{cardId:t.source});
+  if(t.g2730Picador){
+   const x=rows[0].x,deploy=matches(s,t.p,x,{creature:true,max:3})&&canPut(s,t.p,x,'shields');
+   choice(s,{...t,op:'g34_Picador2730',g585Peek:seen,shieldUid:uid,shieldSerial:x.zoneSerial||0},'確認したシールドカードをどうしますか？',[
+    ...(deploy?[opt('バトルゾーンに出す','deploy',15,x.cardId)]:[]),opt('手札に加える（S・トリガーは使えません）','hand',5,x.cardId)]);return;
+  }
   if(t.g2499Mars){
    const refs=rows.map(r=>({uid:r.x.uid,owner:r.p}));
    choice(s,{...t,op:'g34_MarsChoose2499',g585Peek:seen,refs},'確認したシールドのどちらかを山札の下へ置く？',[...rows.map(r=>opt(r.label,{uid:r.x.uid,owner:r.p},8,r.x.cardId)),skip()]);return;
@@ -14611,6 +14617,13 @@ export function createSixPhotoRules(api){
  case'g34_PyramidDeploy2014':{
   const y=own.shields.flatMap(api.shieldCards).find(x=>x.uid===v&&t.refs.some(r=>r.uid===x.uid&&r.serial===(x.zoneSerial||0)));if(!y)break;
   const {g585Peek,...next}=t;put(s,{...next,op:'g34_Put',origin:'shields',target:y.uid,g1294FaceUpShield:true,g1984ShieldGod:true,g2014PrivateShield:true},{...next,op:'g34_PyramidAfter2014',target:y.uid,beforeEntry:y.incarnation||0});break;
+ }
+ case'g34_Picador2730':{
+  const x=own.shields.flatMap(api.shieldCards).find(x=>x.uid===t.shieldUid&&(x.zoneSerial||0)===t.shieldSerial);if(!x)break;
+  if(v==='deploy'&&matches(s,t.p,x,{creature:true,max:3})&&canPut(s,t.p,x,'shields')){
+   const {g585Peek,...next}=t;put(s,{...next,op:'g34_Put',origin:'shields',target:x.uid,g1294FaceUpShield:true,g1984ShieldGod:true,g2014PrivateShield:true});
+  }else api.moveShield(s,t.p,x.uid,'hand',{cardOnly:true,noST:true});
+  break;
  }
  case'g34_MoelPeek2010':{
   const y=v&&own.deck.find(x=>x.uid===v&&x.uid===t.target&&(x.zoneSerial||0)===t.serial);

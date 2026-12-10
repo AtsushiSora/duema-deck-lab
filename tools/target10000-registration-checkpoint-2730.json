@@ -1,0 +1,622 @@
+{
+  "phase": 2730,
+  "checkedAt": "2026-12-10T14:08:29.306Z",
+  "baseline": "8adf18f2ad6711c0cbb9dd4e14a32c52e0097624",
+  "status": "verified-local",
+  "target": 11849,
+  "before": 11822,
+  "currentNames": 11825,
+  "supported": 11825,
+  "pending": 62,
+  "remainingNames": 24,
+  "added": [
+    {
+      "id": "dm26rp4-045",
+      "name": "マタン=ピカドール＆ガ:ナテハ"
+    },
+    {
+      "id": "dm26rp4-048",
+      "name": "マタン=ランラン＆ガ:ナテハ"
+    },
+    {
+      "id": "dm26rp4-050",
+      "name": "マタン=マルピア＆ガ:ナテハ"
+    }
+  ],
+  "reprints": [],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2730,
+    "baseline": "8adf18f2ad6711c0cbb9dd4e14a32c52e0097624",
+    "originalDefinitionsUnchanged": 11822,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11825,
+    "uniqueIds": 11825,
+    "added": 3,
+    "duplicateNames": 0,
+    "detailsUnchanged": false,
+    "oldDetailsRowsUnchanged": 11895,
+    "newCatalogueNames": 3,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 11822,
+    "existingImageReferenceRowsUnchanged": 16065,
+    "officialPrintsReviewed": 1,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "product-2730": {
+      "name": "product-2730",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/phase2730/fetch-product.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.527,
+      "log": "tmp/duema-target-10000/product-2730.log",
+      "passed": 0,
+      "logSha256": "ca08c75ad084c48d8998e32f8da1113ef40260c86fd676114eb48275a6d4f180"
+    },
+    "research-2730": {
+      "name": "research-2730",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/phase2730/prepare.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.179,
+      "log": "tmp/duema-target-10000/research-2730.log",
+      "passed": 0,
+      "logSha256": "c456d49ba8def84cdb1a29d1a2456d7a6ec7745a47777a0f284301bb42b2eec0"
+    },
+    "official-2730": {
+      "name": "official-2730",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2730.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.797,
+      "log": "tmp/duema-target-10000/official-2730.log",
+      "passed": 0,
+      "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+    },
+    "ruling-2730": {
+      "name": "ruling-2730",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/phase2730/evidence.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.921,
+      "log": "tmp/duema-target-10000/ruling-2730.log",
+      "passed": 0,
+      "logSha256": "da7f044df3a432ea90b6750f8d0d0bdadf6f0d4925be32dc5a20e062411fcf54"
+    },
+    "focused-2730-private-final": {
+      "name": "focused-2730-private-final",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Picador privately views",
+        "tests/standard2730-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.27,
+      "log": "tmp/duema-target-10000/focused-2730-private-final.log",
+      "passed": 4,
+      "logSha256": "6a80d1f210997a7d25d93ac612960181105d8111040874f5765ac417b68d6c73"
+    },
+    "focused-2730-suppression-fixed": {
+      "name": "focused-2730-suppression-fixed",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^2730 Genmu",
+        "tests/standard2730-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.093,
+      "log": "tmp/duema-target-10000/focused-2730-suppression-fixed.log",
+      "passed": 6,
+      "logSha256": "a4482cfe58d6dab85728279f1f49bff1164b84ed98995db9a867a0e262c6c194"
+    },
+    "related-2730-private-element": {
+      "name": "related-2730-private-element",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^Only Walker|^PYRAMID privateCHOICES|^PYRAMID STACKEDgroup|^WING mandatoryOWNprivateSHIELDpeek|^HappyLucky privateOWNshieldGROUPpeek|^Funky each player independently|^a mandatory chosen redraw",
+        "tests/standard901-effects.test.mjs",
+        "tests/standard2014-effects.test.mjs",
+        "tests/standard1893-effects.test.mjs",
+        "tests/standard461-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.331,
+      "log": "tmp/duema-target-10000/related-2730-private-element.log",
+      "passed": 32,
+      "logSha256": "809d6015b949effc9dfaf00afd999032bba5a998b1cbb9de1b8beabf45b7c160"
+    },
+    "check-2730": {
+      "name": "check-2730",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.402,
+      "log": "tmp/duema-target-10000/check-2730.log",
+      "passed": 0,
+      "logSha256": "dce43a0f8ea85e38376dd4e1c2d04dcd39e21d198f29ee916ba986d865f3c7b7"
+    },
+    "audit-2730": {
+      "name": "audit-2730",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.036,
+      "log": "tmp/duema-target-10000/audit-2730.log",
+      "passed": 0,
+      "logSha256": "e3cf717592686ea5af5b8cdfa8b9bf061d806193d7d0e89dd56bfa4f4d555d1e"
+    },
+    "invariants-2730": {
+      "name": "invariants-2730",
+      "command": [
+        "node",
+        "tools/verify-target10000-invariants.mjs",
+        "2730"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.652,
+      "log": "tmp/duema-target-10000/invariants-2730.log",
+      "passed": 0,
+      "logSha256": "71ea59527c44496286038f7047e335842959190d3c5943e810bdec63f6211710"
+    }
+  },
+  "coverage": {
+    "focusedCases": 69,
+    "relatedCases": 32,
+    "totalDistinctCases": 101,
+    "bothSeats": true,
+    "nativePaymentAndMulticolorCharge": true,
+    "privatePhysicalShieldSelection": true,
+    "optionalCreatureDeploymentOrMandatoryNoTriggerHand": true,
+    "stackedShieldAndEvolution": true,
+    "inspectedDiscardThenMandatoryDraws": true,
+    "discardPreventionAndDrawReplacement": true,
+    "actualElementDestructionAndTurnBoundary": true,
+    "sealRemovalAndNonDestructionExcluded": true,
+    "powerSpeedAndTripleBreak": true,
+    "GenmuSuppression": true,
+    "encryptedSaveAndAuthority": true,
+    "physicalConservation": true,
+    "fullGamesRepeated": false
+  },
+  "focusedCaseAggregation": {
+    "total": 69,
+    "allLatestPass": true,
+    "cases": [
+      {
+        "name": "phase2730 full official faces, stats, images, restrictions and original/reprint IDs",
+        "passed": true
+      },
+      {
+        "name": "2730 Ranran inspects all opposing cards, chooses one, then both players draw exactly one 0",
+        "passed": true
+      },
+      {
+        "name": "2730 Ranran still draws for both players when opponent hand is empty 0",
+        "passed": true
+      },
+      {
+        "name": "2730 Ranran discard protection does not suppress subsequent both-player draw 0",
+        "passed": true
+      },
+      {
+        "name": "2730 Picador privately views one selected shield, then deploys or adds that same physical card 0,deploy",
+        "passed": true
+      },
+      {
+        "name": "2730 Picador privately views one selected shield, then deploys or adds that same physical card 0,hand",
+        "passed": true
+      },
+      {
+        "name": "2730 Picador noncreature or overcost cards must go to hand without shield trigger 0,dm06-085",
+        "passed": true
+      },
+      {
+        "name": "2730 Picador noncreature or overcost cards must go to hand without shield trigger 0,dm01-s01",
+        "passed": true
+      },
+      {
+        "name": "2730 Picador noncreature or overcost cards must go to hand without shield trigger 0,dm26rp4-071",
+        "passed": true
+      },
+      {
+        "name": "2730 Picador with no shields never invents a card or draw 0",
+        "passed": true
+      },
+      {
+        "name": "2730 Picador selects one physical card within stacked shields and leaves siblings 0",
+        "passed": true
+      },
+      {
+        "name": "2730 Picador respects Kira hand-only entry restriction without losing the shield 0",
+        "passed": true
+      },
+      {
+        "name": "2730 Picador can deploy a low-cost evolution using native base selection 0",
+        "passed": true
+      },
+      {
+        "name": "2730 Picador linked copy chains resolve actual entry abilities without duplicate physical cards 0",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia starts unable to attack either player or creature despite speed attacker 0",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 0,0,dm01-108",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 0,0,dm26rp4-071",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 0,0,dm22ex1-086",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 0,1,dm01-108",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 0,1,dm26rp4-071",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 0,1,dm22ex1-086",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia ordinary zone departures do not count as element destruction 0,hand",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia ordinary zone departures do not count as element destruction 0,mana",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia ordinary zone departures do not count as element destruction 0,deck",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia indestructible prevention and EX-Life replacement do not unlock attacks 0",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia destruction condition expires on the next turn and unlocks genuine triple break 0",
+        "passed": true
+      },
+      {
+        "name": "2730 full native two-account Picador choice preserves private shield until selected movement 0",
+        "passed": true
+      },
+      {
+        "name": "2730 printed multicolor mana charging is tapped and costs require both colors 0,dm26rp4-045",
+        "passed": true
+      },
+      {
+        "name": "2730 printed multicolor mana charging is tapped and costs require both colors 0,dm26rp4-048",
+        "passed": true
+      },
+      {
+        "name": "2730 printed multicolor mana charging is tapped and costs require both colors 0,dm26rp4-050",
+        "passed": true
+      },
+      {
+        "name": "2730 Ranran inspects all opposing cards, chooses one, then both players draw exactly one 1",
+        "passed": true
+      },
+      {
+        "name": "2730 Ranran still draws for both players when opponent hand is empty 1",
+        "passed": true
+      },
+      {
+        "name": "2730 Ranran discard protection does not suppress subsequent both-player draw 1",
+        "passed": true
+      },
+      {
+        "name": "2730 Picador privately views one selected shield, then deploys or adds that same physical card 1,deploy",
+        "passed": true
+      },
+      {
+        "name": "2730 Picador privately views one selected shield, then deploys or adds that same physical card 1,hand",
+        "passed": true
+      },
+      {
+        "name": "2730 Picador noncreature or overcost cards must go to hand without shield trigger 1,dm06-085",
+        "passed": true
+      },
+      {
+        "name": "2730 Picador noncreature or overcost cards must go to hand without shield trigger 1,dm01-s01",
+        "passed": true
+      },
+      {
+        "name": "2730 Picador noncreature or overcost cards must go to hand without shield trigger 1,dm26rp4-071",
+        "passed": true
+      },
+      {
+        "name": "2730 Picador with no shields never invents a card or draw 1",
+        "passed": true
+      },
+      {
+        "name": "2730 Picador selects one physical card within stacked shields and leaves siblings 1",
+        "passed": true
+      },
+      {
+        "name": "2730 Picador respects Kira hand-only entry restriction without losing the shield 1",
+        "passed": true
+      },
+      {
+        "name": "2730 Picador can deploy a low-cost evolution using native base selection 1",
+        "passed": true
+      },
+      {
+        "name": "2730 Picador linked copy chains resolve actual entry abilities without duplicate physical cards 1",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia starts unable to attack either player or creature despite speed attacker 1",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 1,0,dm01-108",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 1,0,dm26rp4-071",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 1,0,dm22ex1-086",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 1,1,dm01-108",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 1,1,dm26rp4-071",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 1,1,dm22ex1-086",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia ordinary zone departures do not count as element destruction 1,hand",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia ordinary zone departures do not count as element destruction 1,mana",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia ordinary zone departures do not count as element destruction 1,deck",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia indestructible prevention and EX-Life replacement do not unlock attacks 1",
+        "passed": true
+      },
+      {
+        "name": "2730 Marupia destruction condition expires on the next turn and unlocks genuine triple break 1",
+        "passed": true
+      },
+      {
+        "name": "2730 full native two-account Picador choice preserves private shield until selected movement 1",
+        "passed": true
+      },
+      {
+        "name": "2730 printed multicolor mana charging is tapped and costs require both colors 1,dm26rp4-045",
+        "passed": true
+      },
+      {
+        "name": "2730 printed multicolor mana charging is tapped and costs require both colors 1,dm26rp4-048",
+        "passed": true
+      },
+      {
+        "name": "2730 printed multicolor mana charging is tapped and costs require both colors 1,dm26rp4-050",
+        "passed": true
+      },
+      {
+        "name": "2730 Ranran own Electron draw replacement resolves without suppressing the opponent draw 0",
+        "passed": true
+      },
+      {
+        "name": "2730 Ranran own Electron draw replacement resolves without suppressing the opponent draw 1",
+        "passed": true
+      },
+      {
+        "name": "2730 Genmu suppresses low-cost entry abilities before any inspection or draw 0,dm26rp4-045",
+        "passed": true
+      },
+      {
+        "name": "2730 Genmu suppresses low-cost entry abilities before any inspection or draw 0,dm26rp4-048",
+        "passed": true
+      },
+      {
+        "name": "2730 unsealing a printed creature card is not element destruction for Marupia 0",
+        "passed": true
+      },
+      {
+        "name": "2730 Genmu ignores Marupias own prohibition after summoning sickness has passed 0",
+        "passed": true
+      },
+      {
+        "name": "2730 Genmu suppresses low-cost entry abilities before any inspection or draw 1,dm26rp4-045",
+        "passed": true
+      },
+      {
+        "name": "2730 Genmu suppresses low-cost entry abilities before any inspection or draw 1,dm26rp4-048",
+        "passed": true
+      },
+      {
+        "name": "2730 unsealing a printed creature card is not element destruction for Marupia 1",
+        "passed": true
+      },
+      {
+        "name": "2730 Genmu ignores Marupias own prohibition after summoning sickness has passed 1",
+        "passed": true
+      }
+    ]
+  },
+  "totalTestsPassed": 101,
+  "manifest": "tools/support-phase-2730.json",
+  "priorityEvidence": {
+    "basis": "Three-mana shield access/extender, hand disruption with replenishment, and early high-power attacker fitting destruction-centered Fire Bird/Abyss shells. Forecast from printed rules, not tournament adoption.",
+    "sources": [
+      "https://dm.takaratomy.co.jp/product/dm26rp4/"
+    ],
+    "forecast": true,
+    "tournamentAdoptionClaimed": false
+  },
+  "repairs": [
+    {
+      "kind": "new-card-spec-correction",
+      "detail": "Initial Picador spec used owner:self, whereas the reused Peek585 primitive uses who:self. Corrected new spec, pins and runtime definition; existing registered definitions unchanged."
+    },
+    {
+      "kind": "test-fixture-corrections",
+      "detail": "Replaced ineligible4-cost GiantInsect evolution fixture with actual2-cost LiquidPeople CrystalBlader; corrected undefined opponent projection test to inspect redacted player data; replaced unrelated Libros draw fixture with Electron and asserted actual replacement; corrected Genmu fixture from Kamekamen to dmrp15-km1. Every failed case outcome passed subsequently."
+    }
+  ],
+  "resolvedAttempts": [
+    {
+      "name": "focused-2730",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2730-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.507,
+      "log": "tmp/duema-target-10000/focused-2730.log",
+      "status": "resolved-before-commit",
+      "reason": [
+        {
+          "kind": "new-card-spec-correction",
+          "detail": "Initial Picador spec used owner:self, whereas the reused Peek585 primitive uses who:self. Corrected new spec, pins and runtime definition; existing registered definitions unchanged."
+        },
+        {
+          "kind": "test-fixture-corrections",
+          "detail": "Replaced ineligible4-cost GiantInsect evolution fixture with actual2-cost LiquidPeople CrystalBlader; corrected undefined opponent projection test to inspect redacted player data; replaced unrelated Libros draw fixture with Electron and asserted actual replacement; corrected Genmu fixture from Kamekamen to dmrp15-km1. Every failed case outcome passed subsequently."
+        }
+      ],
+      "logSha256": "05bfa542504a8277a79b4096ba9d049d786b5edd70a7d4c262e4adfe57fb61c8"
+    },
+    {
+      "name": "focused-2730-private-fixed",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Picador|Electron",
+        "tests/standard2730-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.656,
+      "log": "tmp/duema-target-10000/focused-2730-private-fixed.log",
+      "status": "resolved-before-commit",
+      "reason": [
+        {
+          "kind": "new-card-spec-correction",
+          "detail": "Initial Picador spec used owner:self, whereas the reused Peek585 primitive uses who:self. Corrected new spec, pins and runtime definition; existing registered definitions unchanged."
+        },
+        {
+          "kind": "test-fixture-corrections",
+          "detail": "Replaced ineligible4-cost GiantInsect evolution fixture with actual2-cost LiquidPeople CrystalBlader; corrected undefined opponent projection test to inspect redacted player data; replaced unrelated Libros draw fixture with Electron and asserted actual replacement; corrected Genmu fixture from Kamekamen to dmrp15-km1. Every failed case outcome passed subsequently."
+        }
+      ],
+      "logSha256": "45acd8f8a5ce240c0514415080f771b785c7732e4869c6d3486acaabf6cbed0e"
+    },
+    {
+      "name": "focused-2730-suppression",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^2730 Genmu|^2730 unsealing",
+        "tests/standard2730-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.952,
+      "log": "tmp/duema-target-10000/focused-2730-suppression.log",
+      "status": "resolved-before-commit",
+      "reason": [
+        {
+          "kind": "new-card-spec-correction",
+          "detail": "Initial Picador spec used owner:self, whereas the reused Peek585 primitive uses who:self. Corrected new spec, pins and runtime definition; existing registered definitions unchanged."
+        },
+        {
+          "kind": "test-fixture-corrections",
+          "detail": "Replaced ineligible4-cost GiantInsect evolution fixture with actual2-cost LiquidPeople CrystalBlader; corrected undefined opponent projection test to inspect redacted player data; replaced unrelated Libros draw fixture with Electron and asserted actual replacement; corrected Genmu fixture from Kamekamen to dmrp15-km1. Every failed case outcome passed subsequently."
+        }
+      ],
+      "logSha256": "498642083d2ee4b77b169c473ce59a23da8f6ee24f65a0b00e8cf1a6fcaa5f54"
+    }
+  ],
+  "held": [],
+  "nextCandidates": [
+    "dm26rp4-DM1:アビスガルド=ジャシン帝",
+    "dm26rp4-S004:邪龍 ジャデンカ",
+    "dm26rp4-062:インロー=ゼッテルロー",
+    "dm26rp4-005:邪炎 バーン=レスク",
+    "dm26rp4-S010:深淵番龍 ダイダラ=メイカー",
+    "dm26rp4-S006:深淵首領 ゴルフ=ゴルファンタジスタ",
+    "dm26rp4-S003:深淵俳聖 コトダマ=ダーゼン",
+    "dm26rp4-046:邪具 ガンマ=ガンマ",
+    "dm26rp4-052:マタン=スイセン＆ガ:ナテハ",
+    "支配の逆転撃",
+    "「水晶」の頂天 スタルフェシー"
+  ],
+  "registeredCardVerificationPending": [
+    {
+      "id": "dm26rp4-OR1",
+      "currentName": "秘王邪状 メモッタ",
+      "reason": "Current canonical text says秘王邪状; official06.jpg visibly says秘王邪伏. Reconcile name/aliases without changing original ID or save references."
+    },
+    {
+      "id": "dm26rp4-S005",
+      "currentName": "深淵竜爵 ボルカーボルシャック",
+      "reason": "Current canonical separator appearsasボルカーボルシャック; official07.jpg visibly usesボルカ=ボルシャック. Verify exact title and rules before a scoped metadata correction."
+    }
+  ],
+  "incompleteVerification": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "engineVersion": "0.605.47",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  }
+}

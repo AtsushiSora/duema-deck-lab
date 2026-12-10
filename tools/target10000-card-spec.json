@@ -211996,5 +211996,98 @@
         }
       ]
     }
+  },
+  "dm26rp4-045": {
+    "phase": 2730,
+    "faces": [
+      {
+        "name": "マタン=ピカドール＆ガ:ナテハ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光/闇",
+        "civilizations": [
+          "光",
+          "闇"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "race": "マジック・スプラッシュ・クイーン/ノワールアビス",
+        "powerText": "3000",
+        "abilityText": "このクリーチャーが出た時、自分のシールドゾーンにあるカードを１枚見る。それがコスト３以下のクリーチャーなら出してもよい。こうして出さなければ、手札に加える。その「S・トリガー」は使えない。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Peek585",
+          "cardOnly": true,
+          "g2730Picador": true,
+          "who": "self"
+        }
+      ]
+    }
+  },
+  "dm26rp4-048": {
+    "phase": 2730,
+    "faces": [
+      {
+        "name": "マタン=ランラン＆ガ:ナテハ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "race": "マジック・デスパペット/ノワールアビス",
+        "powerText": "3000",
+        "abilityText": "このクリーチャーが出た時、相手の手札を見て１枚選び、捨てさせる。その後、各プレイヤーはカードを１枚引く。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "InspectHand",
+          "g223Inspect": true,
+          "chooseOne": true,
+          "discard": true
+        },
+        {
+          "op": "PlayersDraw461",
+          "n": 1
+        }
+      ]
+    }
+  },
+  "dm26rp4-050": {
+    "phase": 2730,
+    "faces": [
+      {
+        "name": "マタン=マルピア＆ガ:ナテハ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "race": "アーマード・ファイアー・バード/ノワールアビス",
+        "powerText": "12000",
+        "abilityText": "スピードアタッカー（このクリーチャーは召喚酔いしない）\nT・ブレイカー（このクリーチャーはシールドを３つブレイクする）\nこのターンにエレメントが破壊されていなければ、このクリーチャーは攻撃できない。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "speedAttacker": true,
+      "breaker": 3,
+      "g225AttackRequires": {
+        "kind": "elementDeath2730"
+      }
+    }
   }
 }

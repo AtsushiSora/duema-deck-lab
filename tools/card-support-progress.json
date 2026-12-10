@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-10",
-  "catalogueNames": 11884,
-  "supportedNames": 11822,
+  "catalogueNames": 11887,
+  "supportedNames": 11825,
   "pendingNames": 62,
-  "phase": 2729,
-  "added": 1,
+  "phase": 2730,
+  "added": 3,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
   "nextAbilityGroups": [
@@ -919734,19 +919734,648 @@
         "pages": false,
         "netlifyUpdated": false
       }
+    },
+    {
+      "phase": 2730,
+      "checkedAt": "2026-12-10T14:08:29.306Z",
+      "baseline": "8adf18f2ad6711c0cbb9dd4e14a32c52e0097624",
+      "status": "verified-local",
+      "target": 11849,
+      "before": 11822,
+      "currentNames": 11825,
+      "supported": 11825,
+      "pending": 62,
+      "remainingNames": 24,
+      "added": [
+        {
+          "id": "dm26rp4-045",
+          "name": "マタン=ピカドール＆ガ:ナテハ"
+        },
+        {
+          "id": "dm26rp4-048",
+          "name": "マタン=ランラン＆ガ:ナテハ"
+        },
+        {
+          "id": "dm26rp4-050",
+          "name": "マタン=マルピア＆ガ:ナテハ"
+        }
+      ],
+      "reprints": [],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2730,
+        "baseline": "8adf18f2ad6711c0cbb9dd4e14a32c52e0097624",
+        "originalDefinitionsUnchanged": 11822,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11825,
+        "uniqueIds": 11825,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": false,
+        "oldDetailsRowsUnchanged": 11895,
+        "newCatalogueNames": 3,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 11822,
+        "existingImageReferenceRowsUnchanged": 16065,
+        "officialPrintsReviewed": 1,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "product-2730": {
+          "name": "product-2730",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2730/fetch-product.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.527,
+          "log": "tmp/duema-target-10000/product-2730.log",
+          "passed": 0,
+          "logSha256": "ca08c75ad084c48d8998e32f8da1113ef40260c86fd676114eb48275a6d4f180"
+        },
+        "research-2730": {
+          "name": "research-2730",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2730/prepare.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 3.179,
+          "log": "tmp/duema-target-10000/research-2730.log",
+          "passed": 0,
+          "logSha256": "c456d49ba8def84cdb1a29d1a2456d7a6ec7745a47777a0f284301bb42b2eec0"
+        },
+        "official-2730": {
+          "name": "official-2730",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2730.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.797,
+          "log": "tmp/duema-target-10000/official-2730.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "ruling-2730": {
+          "name": "ruling-2730",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2730/evidence.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.921,
+          "log": "tmp/duema-target-10000/ruling-2730.log",
+          "passed": 0,
+          "logSha256": "da7f044df3a432ea90b6750f8d0d0bdadf6f0d4925be32dc5a20e062411fcf54"
+        },
+        "focused-2730-private-final": {
+          "name": "focused-2730-private-final",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Picador privately views",
+            "tests/standard2730-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.27,
+          "log": "tmp/duema-target-10000/focused-2730-private-final.log",
+          "passed": 4,
+          "logSha256": "6a80d1f210997a7d25d93ac612960181105d8111040874f5765ac417b68d6c73"
+        },
+        "focused-2730-suppression-fixed": {
+          "name": "focused-2730-suppression-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^2730 Genmu",
+            "tests/standard2730-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.093,
+          "log": "tmp/duema-target-10000/focused-2730-suppression-fixed.log",
+          "passed": 6,
+          "logSha256": "a4482cfe58d6dab85728279f1f49bff1164b84ed98995db9a867a0e262c6c194"
+        },
+        "related-2730-private-element": {
+          "name": "related-2730-private-element",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^Only Walker|^PYRAMID privateCHOICES|^PYRAMID STACKEDgroup|^WING mandatoryOWNprivateSHIELDpeek|^HappyLucky privateOWNshieldGROUPpeek|^Funky each player independently|^a mandatory chosen redraw",
+            "tests/standard901-effects.test.mjs",
+            "tests/standard2014-effects.test.mjs",
+            "tests/standard1893-effects.test.mjs",
+            "tests/standard461-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.331,
+          "log": "tmp/duema-target-10000/related-2730-private-element.log",
+          "passed": 32,
+          "logSha256": "809d6015b949effc9dfaf00afd999032bba5a998b1cbb9de1b8beabf45b7c160"
+        },
+        "check-2730": {
+          "name": "check-2730",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.402,
+          "log": "tmp/duema-target-10000/check-2730.log",
+          "passed": 0,
+          "logSha256": "dce43a0f8ea85e38376dd4e1c2d04dcd39e21d198f29ee916ba986d865f3c7b7"
+        },
+        "audit-2730": {
+          "name": "audit-2730",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.036,
+          "log": "tmp/duema-target-10000/audit-2730.log",
+          "passed": 0,
+          "logSha256": "e3cf717592686ea5af5b8cdfa8b9bf061d806193d7d0e89dd56bfa4f4d555d1e"
+        },
+        "invariants-2730": {
+          "name": "invariants-2730",
+          "command": [
+            "node",
+            "tools/verify-target10000-invariants.mjs",
+            "2730"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.652,
+          "log": "tmp/duema-target-10000/invariants-2730.log",
+          "passed": 0,
+          "logSha256": "71ea59527c44496286038f7047e335842959190d3c5943e810bdec63f6211710"
+        }
+      },
+      "coverage": {
+        "focusedCases": 69,
+        "relatedCases": 32,
+        "totalDistinctCases": 101,
+        "bothSeats": true,
+        "nativePaymentAndMulticolorCharge": true,
+        "privatePhysicalShieldSelection": true,
+        "optionalCreatureDeploymentOrMandatoryNoTriggerHand": true,
+        "stackedShieldAndEvolution": true,
+        "inspectedDiscardThenMandatoryDraws": true,
+        "discardPreventionAndDrawReplacement": true,
+        "actualElementDestructionAndTurnBoundary": true,
+        "sealRemovalAndNonDestructionExcluded": true,
+        "powerSpeedAndTripleBreak": true,
+        "GenmuSuppression": true,
+        "encryptedSaveAndAuthority": true,
+        "physicalConservation": true,
+        "fullGamesRepeated": false
+      },
+      "focusedCaseAggregation": {
+        "total": 69,
+        "allLatestPass": true,
+        "cases": [
+          {
+            "name": "phase2730 full official faces, stats, images, restrictions and original/reprint IDs",
+            "passed": true
+          },
+          {
+            "name": "2730 Ranran inspects all opposing cards, chooses one, then both players draw exactly one 0",
+            "passed": true
+          },
+          {
+            "name": "2730 Ranran still draws for both players when opponent hand is empty 0",
+            "passed": true
+          },
+          {
+            "name": "2730 Ranran discard protection does not suppress subsequent both-player draw 0",
+            "passed": true
+          },
+          {
+            "name": "2730 Picador privately views one selected shield, then deploys or adds that same physical card 0,deploy",
+            "passed": true
+          },
+          {
+            "name": "2730 Picador privately views one selected shield, then deploys or adds that same physical card 0,hand",
+            "passed": true
+          },
+          {
+            "name": "2730 Picador noncreature or overcost cards must go to hand without shield trigger 0,dm06-085",
+            "passed": true
+          },
+          {
+            "name": "2730 Picador noncreature or overcost cards must go to hand without shield trigger 0,dm01-s01",
+            "passed": true
+          },
+          {
+            "name": "2730 Picador noncreature or overcost cards must go to hand without shield trigger 0,dm26rp4-071",
+            "passed": true
+          },
+          {
+            "name": "2730 Picador with no shields never invents a card or draw 0",
+            "passed": true
+          },
+          {
+            "name": "2730 Picador selects one physical card within stacked shields and leaves siblings 0",
+            "passed": true
+          },
+          {
+            "name": "2730 Picador respects Kira hand-only entry restriction without losing the shield 0",
+            "passed": true
+          },
+          {
+            "name": "2730 Picador can deploy a low-cost evolution using native base selection 0",
+            "passed": true
+          },
+          {
+            "name": "2730 Picador linked copy chains resolve actual entry abilities without duplicate physical cards 0",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia starts unable to attack either player or creature despite speed attacker 0",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 0,0,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 0,0,dm26rp4-071",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 0,0,dm22ex1-086",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 0,1,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 0,1,dm26rp4-071",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 0,1,dm22ex1-086",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia ordinary zone departures do not count as element destruction 0,hand",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia ordinary zone departures do not count as element destruction 0,mana",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia ordinary zone departures do not count as element destruction 0,deck",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia indestructible prevention and EX-Life replacement do not unlock attacks 0",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia destruction condition expires on the next turn and unlocks genuine triple break 0",
+            "passed": true
+          },
+          {
+            "name": "2730 full native two-account Picador choice preserves private shield until selected movement 0",
+            "passed": true
+          },
+          {
+            "name": "2730 printed multicolor mana charging is tapped and costs require both colors 0,dm26rp4-045",
+            "passed": true
+          },
+          {
+            "name": "2730 printed multicolor mana charging is tapped and costs require both colors 0,dm26rp4-048",
+            "passed": true
+          },
+          {
+            "name": "2730 printed multicolor mana charging is tapped and costs require both colors 0,dm26rp4-050",
+            "passed": true
+          },
+          {
+            "name": "2730 Ranran inspects all opposing cards, chooses one, then both players draw exactly one 1",
+            "passed": true
+          },
+          {
+            "name": "2730 Ranran still draws for both players when opponent hand is empty 1",
+            "passed": true
+          },
+          {
+            "name": "2730 Ranran discard protection does not suppress subsequent both-player draw 1",
+            "passed": true
+          },
+          {
+            "name": "2730 Picador privately views one selected shield, then deploys or adds that same physical card 1,deploy",
+            "passed": true
+          },
+          {
+            "name": "2730 Picador privately views one selected shield, then deploys or adds that same physical card 1,hand",
+            "passed": true
+          },
+          {
+            "name": "2730 Picador noncreature or overcost cards must go to hand without shield trigger 1,dm06-085",
+            "passed": true
+          },
+          {
+            "name": "2730 Picador noncreature or overcost cards must go to hand without shield trigger 1,dm01-s01",
+            "passed": true
+          },
+          {
+            "name": "2730 Picador noncreature or overcost cards must go to hand without shield trigger 1,dm26rp4-071",
+            "passed": true
+          },
+          {
+            "name": "2730 Picador with no shields never invents a card or draw 1",
+            "passed": true
+          },
+          {
+            "name": "2730 Picador selects one physical card within stacked shields and leaves siblings 1",
+            "passed": true
+          },
+          {
+            "name": "2730 Picador respects Kira hand-only entry restriction without losing the shield 1",
+            "passed": true
+          },
+          {
+            "name": "2730 Picador can deploy a low-cost evolution using native base selection 1",
+            "passed": true
+          },
+          {
+            "name": "2730 Picador linked copy chains resolve actual entry abilities without duplicate physical cards 1",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia starts unable to attack either player or creature despite speed attacker 1",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 1,0,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 1,0,dm26rp4-071",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 1,0,dm22ex1-086",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 1,1,dm01-108",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 1,1,dm26rp4-071",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia recognizes real allied or opposing creature, seed and field destruction before entering 1,1,dm22ex1-086",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia ordinary zone departures do not count as element destruction 1,hand",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia ordinary zone departures do not count as element destruction 1,mana",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia ordinary zone departures do not count as element destruction 1,deck",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia indestructible prevention and EX-Life replacement do not unlock attacks 1",
+            "passed": true
+          },
+          {
+            "name": "2730 Marupia destruction condition expires on the next turn and unlocks genuine triple break 1",
+            "passed": true
+          },
+          {
+            "name": "2730 full native two-account Picador choice preserves private shield until selected movement 1",
+            "passed": true
+          },
+          {
+            "name": "2730 printed multicolor mana charging is tapped and costs require both colors 1,dm26rp4-045",
+            "passed": true
+          },
+          {
+            "name": "2730 printed multicolor mana charging is tapped and costs require both colors 1,dm26rp4-048",
+            "passed": true
+          },
+          {
+            "name": "2730 printed multicolor mana charging is tapped and costs require both colors 1,dm26rp4-050",
+            "passed": true
+          },
+          {
+            "name": "2730 Ranran own Electron draw replacement resolves without suppressing the opponent draw 0",
+            "passed": true
+          },
+          {
+            "name": "2730 Ranran own Electron draw replacement resolves without suppressing the opponent draw 1",
+            "passed": true
+          },
+          {
+            "name": "2730 Genmu suppresses low-cost entry abilities before any inspection or draw 0,dm26rp4-045",
+            "passed": true
+          },
+          {
+            "name": "2730 Genmu suppresses low-cost entry abilities before any inspection or draw 0,dm26rp4-048",
+            "passed": true
+          },
+          {
+            "name": "2730 unsealing a printed creature card is not element destruction for Marupia 0",
+            "passed": true
+          },
+          {
+            "name": "2730 Genmu ignores Marupias own prohibition after summoning sickness has passed 0",
+            "passed": true
+          },
+          {
+            "name": "2730 Genmu suppresses low-cost entry abilities before any inspection or draw 1,dm26rp4-045",
+            "passed": true
+          },
+          {
+            "name": "2730 Genmu suppresses low-cost entry abilities before any inspection or draw 1,dm26rp4-048",
+            "passed": true
+          },
+          {
+            "name": "2730 unsealing a printed creature card is not element destruction for Marupia 1",
+            "passed": true
+          },
+          {
+            "name": "2730 Genmu ignores Marupias own prohibition after summoning sickness has passed 1",
+            "passed": true
+          }
+        ]
+      },
+      "totalTestsPassed": 101,
+      "manifest": "tools/support-phase-2730.json",
+      "priorityEvidence": {
+        "basis": "Three-mana shield access/extender, hand disruption with replenishment, and early high-power attacker fitting destruction-centered Fire Bird/Abyss shells. Forecast from printed rules, not tournament adoption.",
+        "sources": [
+          "https://dm.takaratomy.co.jp/product/dm26rp4/"
+        ],
+        "forecast": true,
+        "tournamentAdoptionClaimed": false
+      },
+      "repairs": [
+        {
+          "kind": "new-card-spec-correction",
+          "detail": "Initial Picador spec used owner:self, whereas the reused Peek585 primitive uses who:self. Corrected new spec, pins and runtime definition; existing registered definitions unchanged."
+        },
+        {
+          "kind": "test-fixture-corrections",
+          "detail": "Replaced ineligible4-cost GiantInsect evolution fixture with actual2-cost LiquidPeople CrystalBlader; corrected undefined opponent projection test to inspect redacted player data; replaced unrelated Libros draw fixture with Electron and asserted actual replacement; corrected Genmu fixture from Kamekamen to dmrp15-km1. Every failed case outcome passed subsequently."
+        }
+      ],
+      "resolvedAttempts": [
+        {
+          "name": "focused-2730",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2730-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 3.507,
+          "log": "tmp/duema-target-10000/focused-2730.log",
+          "status": "resolved-before-commit",
+          "reason": [
+            {
+              "kind": "new-card-spec-correction",
+              "detail": "Initial Picador spec used owner:self, whereas the reused Peek585 primitive uses who:self. Corrected new spec, pins and runtime definition; existing registered definitions unchanged."
+            },
+            {
+              "kind": "test-fixture-corrections",
+              "detail": "Replaced ineligible4-cost GiantInsect evolution fixture with actual2-cost LiquidPeople CrystalBlader; corrected undefined opponent projection test to inspect redacted player data; replaced unrelated Libros draw fixture with Electron and asserted actual replacement; corrected Genmu fixture from Kamekamen to dmrp15-km1. Every failed case outcome passed subsequently."
+            }
+          ],
+          "logSha256": "05bfa542504a8277a79b4096ba9d049d786b5edd70a7d4c262e4adfe57fb61c8"
+        },
+        {
+          "name": "focused-2730-private-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Picador|Electron",
+            "tests/standard2730-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 2.656,
+          "log": "tmp/duema-target-10000/focused-2730-private-fixed.log",
+          "status": "resolved-before-commit",
+          "reason": [
+            {
+              "kind": "new-card-spec-correction",
+              "detail": "Initial Picador spec used owner:self, whereas the reused Peek585 primitive uses who:self. Corrected new spec, pins and runtime definition; existing registered definitions unchanged."
+            },
+            {
+              "kind": "test-fixture-corrections",
+              "detail": "Replaced ineligible4-cost GiantInsect evolution fixture with actual2-cost LiquidPeople CrystalBlader; corrected undefined opponent projection test to inspect redacted player data; replaced unrelated Libros draw fixture with Electron and asserted actual replacement; corrected Genmu fixture from Kamekamen to dmrp15-km1. Every failed case outcome passed subsequently."
+            }
+          ],
+          "logSha256": "45acd8f8a5ce240c0514415080f771b785c7732e4869c6d3486acaabf6cbed0e"
+        },
+        {
+          "name": "focused-2730-suppression",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=^2730 Genmu|^2730 unsealing",
+            "tests/standard2730-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.952,
+          "log": "tmp/duema-target-10000/focused-2730-suppression.log",
+          "status": "resolved-before-commit",
+          "reason": [
+            {
+              "kind": "new-card-spec-correction",
+              "detail": "Initial Picador spec used owner:self, whereas the reused Peek585 primitive uses who:self. Corrected new spec, pins and runtime definition; existing registered definitions unchanged."
+            },
+            {
+              "kind": "test-fixture-corrections",
+              "detail": "Replaced ineligible4-cost GiantInsect evolution fixture with actual2-cost LiquidPeople CrystalBlader; corrected undefined opponent projection test to inspect redacted player data; replaced unrelated Libros draw fixture with Electron and asserted actual replacement; corrected Genmu fixture from Kamekamen to dmrp15-km1. Every failed case outcome passed subsequently."
+            }
+          ],
+          "logSha256": "498642083d2ee4b77b169c473ce59a23da8f6ee24f65a0b00e8cf1a6fcaa5f54"
+        }
+      ],
+      "held": [],
+      "nextCandidates": [
+        "dm26rp4-DM1:アビスガルド=ジャシン帝",
+        "dm26rp4-S004:邪龍 ジャデンカ",
+        "dm26rp4-062:インロー=ゼッテルロー",
+        "dm26rp4-005:邪炎 バーン=レスク",
+        "dm26rp4-S010:深淵番龍 ダイダラ=メイカー",
+        "dm26rp4-S006:深淵首領 ゴルフ=ゴルファンタジスタ",
+        "dm26rp4-S003:深淵俳聖 コトダマ=ダーゼン",
+        "dm26rp4-046:邪具 ガンマ=ガンマ",
+        "dm26rp4-052:マタン=スイセン＆ガ:ナテハ",
+        "支配の逆転撃",
+        "「水晶」の頂天 スタルフェシー"
+      ],
+      "registeredCardVerificationPending": [
+        {
+          "id": "dm26rp4-OR1",
+          "currentName": "秘王邪状 メモッタ",
+          "reason": "Current canonical text says秘王邪状; official06.jpg visibly says秘王邪伏. Reconcile name/aliases without changing original ID or save references."
+        },
+        {
+          "id": "dm26rp4-S005",
+          "currentName": "深淵竜爵 ボルカーボルシャック",
+          "reason": "Current canonical separator appearsasボルカーボルシャック; official07.jpg visibly usesボルカ=ボルシャック. Verify exact title and rules before a scoped metadata correction."
+        }
+      ],
+      "incompleteVerification": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "engineVersion": "0.605.47",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2729,
-    "nextPhase": 2730,
+    "lastVerifiedPhase": 2730,
+    "nextPhase": 2731,
     "workInProgress": false,
     "nextCandidates": [
-      "dm22rp2-007:full printed-name/ruby corpus required",
-      "dm12-005:current CR801.4 original evolution-group reconstruction",
-      "dmex18-051:new primary dual-spell rulings required",
-      "Fresh official new-set previews"
+      "dm26rp4-DM1:アビスガルド=ジャシン帝",
+      "dm26rp4-S004:邪龍 ジャデンカ",
+      "dm26rp4-062:インロー=ゼッテルロー",
+      "dm26rp4-005:邪炎 バーン=レスク",
+      "dm26rp4-S010:深淵番龍 ダイダラ=メイカー",
+      "dm26rp4-S006:深淵首領 ゴルフ=ゴルファンタジスタ",
+      "dm26rp4-S003:深淵俳聖 コトダマ=ダーゼン",
+      "dm26rp4-046:邪具 ガンマ=ガンマ",
+      "dm26rp4-052:マタン=スイセン＆ガ:ナテハ",
+      "支配の逆転撃",
+      "「水晶」の頂天 スタルフェシー"
     ],
-    "steps": "Read latest commit/status/index/AGENTS/progress/processes and actual nameKey count. Continue practical cards first. Apocalypse old approval blocker resolved by user-approved outcome foundation and verified full native event. Monjiro printed ruby, Soul Phoenix original groups, Wondouble primary rulings remain held. Never repeat full npm test, old long groups or unchanged verified cases. No push/publication/Netlify/automation.",
+    "steps": "Revalidate latest commit/status/index/AGENTS/progress/live processes and actual nameKey count. Nine ordinary new-set product-page candidates remain after this batch, plus discovered official support spell video and Starufeshi source pending. Prioritize these practical cards and verify two legacy preview title discrepancies while preserving their IDs. Do not repeat unchanged passed cases, full npm test or prior long groups. No push/publication/Netlify/automation.",
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -920590,11 +921219,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2729,
-      "baseline": "b8c14d5ea0ae97ad9bb274ec4314447392b6f7c6",
-      "supportedNames": 11822,
-      "artifact": "tools/target10000-registration-checkpoint-2729.json",
-      "checkedAt": "2026-12-10T13:51:05.820Z"
+      "phase": 2730,
+      "baseline": "8adf18f2ad6711c0cbb9dd4e14a32c52e0097624",
+      "supportedNames": 11825,
+      "artifact": "tools/target10000-registration-checkpoint-2730.json",
+      "checkedAt": "2026-12-10T14:08:29.306Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -923658,8 +924287,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11822,
-      "remaining": 27,
+      "currentNames": 11825,
+      "remaining": 24,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -923668,22 +924297,29 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2729,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2729.json",
+      "lastPhase": 2730,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2730.json",
       "nextCandidates": [
-        "dm22rp2-007:full printed-name/ruby corpus required",
-        "dm12-005:current CR801.4 original evolution-group reconstruction",
-        "dmex18-051:new primary dual-spell rulings required",
-        "Fresh official new-set previews"
+        "dm26rp4-DM1:アビスガルド=ジャシン帝",
+        "dm26rp4-S004:邪龍 ジャデンカ",
+        "dm26rp4-062:インロー=ゼッテルロー",
+        "dm26rp4-005:邪炎 バーン=レスク",
+        "dm26rp4-S010:深淵番龍 ダイダラ=メイカー",
+        "dm26rp4-S006:深淵首領 ゴルフ=ゴルファンタジスタ",
+        "dm26rp4-S003:深淵俳聖 コトダマ=ダーゼン",
+        "dm26rp4-046:邪具 ガンマ=ガンマ",
+        "dm26rp4-052:マタン=スイセン＆ガ:ナテハ",
+        "支配の逆転撃",
+        "「水晶」の頂天 スタルフェシー"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "lastVerifiedCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual live nameKey11,822; target11,849 leaves27. Full QA41266 card now registered with approved outcome foundation; raw pending includes alternate-title prints and external conditions, not distinct implementable ordinary cards.",
+      "countExplanation": "Actual live nameKey11,825; target11,849 leaves24. Three complete new Matan names; nine unregistered ordinary product-page cards remain. Source-gap audit corrects the prior exhausted-product-list assumption. Raw pending includes alternate-title prints and external conditions.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11884,
+      "knownCatalogueNames": 11887,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -923692,7 +924328,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 467,
+      "addedNames": 470,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -956998,8 +957634,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11822,
-      "remaining": 27,
+      "currentNames": 11825,
+      "remaining": 24,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -957008,22 +957644,29 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2729,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2729.json",
+      "lastPhase": 2730,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2730.json",
       "nextCandidates": [
-        "dm22rp2-007:full printed-name/ruby corpus required",
-        "dm12-005:current CR801.4 original evolution-group reconstruction",
-        "dmex18-051:new primary dual-spell rulings required",
-        "Fresh official new-set previews"
+        "dm26rp4-DM1:アビスガルド=ジャシン帝",
+        "dm26rp4-S004:邪龍 ジャデンカ",
+        "dm26rp4-062:インロー=ゼッテルロー",
+        "dm26rp4-005:邪炎 バーン=レスク",
+        "dm26rp4-S010:深淵番龍 ダイダラ=メイカー",
+        "dm26rp4-S006:深淵首領 ゴルフ=ゴルファンタジスタ",
+        "dm26rp4-S003:深淵俳聖 コトダマ=ダーゼン",
+        "dm26rp4-046:邪具 ガンマ=ガンマ",
+        "dm26rp4-052:マタン=スイセン＆ガ:ナテハ",
+        "支配の逆転撃",
+        "「水晶」の頂天 スタルフェシー"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "lastVerifiedCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Actual live nameKey11,822; target11,849 leaves27. Full QA41266 card now registered with approved outcome foundation; raw pending includes alternate-title prints and external conditions, not distinct implementable ordinary cards.",
+      "countExplanation": "Actual live nameKey11,825; target11,849 leaves24. Three complete new Matan names; nine unregistered ordinary product-page cards remain. Source-gap audit corrects the prior exhausted-product-list assumption. Raw pending includes alternate-title prints and external conditions.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11884,
+      "knownCatalogueNames": 11887,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -957032,7 +957675,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 467,
+      "addedNames": 470,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -958360,11 +959003,11 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11822,
+      "currentNames": 11825,
       "addedNames": 338,
-      "remaining": 27,
+      "remaining": 24,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2729,
+      "lastVerifiedPhase": 2730,
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
@@ -958719,13 +959362,13 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-10T13:51:05.820Z",
+      "checkedAt": "2026-12-10T14:08:29.306Z",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11822,
-      "completedNames": 69,
-      "remainingNames": 27,
+      "currentSupportedNames": 11825,
+      "completedNames": 72,
+      "remainingNames": 24,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -958771,7 +959414,8 @@
         2726,
         2727,
         2728,
-        2729
+        2729,
+        2730
       ],
       "added": [
         {
@@ -959103,6 +959747,24 @@
           "name": "ドキンダム・アポカリプス",
           "phase": 2729,
           "checkpoint": "tools/target10000-registration-checkpoint-2729.json"
+        },
+        {
+          "id": "dm26rp4-045",
+          "name": "マタン=ピカドール＆ガ:ナテハ",
+          "phase": 2730,
+          "checkpoint": "tools/target10000-registration-checkpoint-2730.json"
+        },
+        {
+          "id": "dm26rp4-048",
+          "name": "マタン=ランラン＆ガ:ナテハ",
+          "phase": 2730,
+          "checkpoint": "tools/target10000-registration-checkpoint-2730.json"
+        },
+        {
+          "id": "dm26rp4-050",
+          "name": "マタン=マルピア＆ガ:ナテハ",
+          "phase": 2730,
+          "checkpoint": "tools/target10000-registration-checkpoint-2730.json"
         }
       ],
       "latestVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
@@ -959237,7 +959899,7 @@
         "sha256": "f1066364a179b8aa39daefac1135b056a290184ad7928905816fc1be9bac064e",
         "verifiedBy": "Official two images + focused-2700-6099-final + check-2700 + build-card-printings.mjs; included as a separate verified generated-table commit after main phase2700 commit."
       },
-      "latestVerifiedPhase": 2729,
+      "latestVerifiedPhase": 2730,
       "resolvedHolds": [
         {
           "id": "dm25rp4-025",
@@ -959407,10 +960069,10 @@
         "checkPassed": true,
         "localCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa"
       },
-      "currentNames": 11822,
-      "addedNames": 69,
-      "remaining": 27,
-      "lastVerifiedPhase": 2729,
+      "currentNames": 11825,
+      "addedNames": 72,
+      "remaining": 24,
+      "lastVerifiedPhase": 2730,
       "latestBasicInformationCorrection": {
         "artifact": "tools/target10000-blaster-civilization-correction-2722.json",
         "id": "dm26rp4-010",
@@ -959425,32 +960087,90 @@
           "artifact": "tools/target10000-registration-checkpoint-2729.json",
           "reason": "User-approved common mutual-loss contract was implemented at1683387e; full card now officially verified and tested. No new save format migration."
         }
+      ],
+      "newOfficialPreviewCandidates": [
+        {
+          "id": "dm26rp4-DM1",
+          "name": "アビスガルド=ジャシン帝",
+          "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+          "priorityReason": "Primary Abyss engine/finisher; full D-mana, attack restrictions and grave execution need review."
+        },
+        {
+          "id": "dm26rp4-S004",
+          "name": "邪龍 ジャデンカ",
+          "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+          "priorityReason": "Early Abyss disruption and additional attack pressure."
+        },
+        {
+          "id": "dm26rp4-062",
+          "name": "インロー=ゼッテルロー",
+          "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+          "priorityReason": "Two-cost Abyss reduction, sacrifice tied to actual summoned cost."
+        },
+        {
+          "id": "dm26rp4-005",
+          "name": "邪炎 バーン=レスク",
+          "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+          "priorityReason": "Night Rush attacker that locks opposing creatures after its attack."
+        },
+        {
+          "id": "dm26rp4-S010",
+          "name": "深淵番龍 ダイダラ=メイカー",
+          "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+          "priorityReason": "Large Giant finisher with destruction ramp and mana deployment."
+        },
+        {
+          "id": "dm26rp4-S006",
+          "name": "深淵首領 ゴルフ=ゴルファンタジスタ",
+          "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+          "priorityReason": "Grave summon and super Guardman Giant engine."
+        },
+        {
+          "id": "dm26rp4-S003",
+          "name": "深淵俳聖 コトダマ=ダーゼン",
+          "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+          "priorityReason": "Magic Seed/Creature hand-flow and early floodgate."
+        },
+        {
+          "id": "dm26rp4-046",
+          "name": "邪具 ガンマ=ガンマ",
+          "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+          "priorityReason": "Two-cost shield-for-discount starter."
+        },
+        {
+          "id": "dm26rp4-052",
+          "name": "マタン=スイセン＆ガ:ナテハ",
+          "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+          "priorityReason": "Two-cost mill and graveyard mana-charge permission."
+        }
       ]
     },
     "lastTurnResult": {
-      "checkedAt": "2026-12-10T13:51:05.820Z",
+      "checkedAt": "2026-12-10T14:08:29.306Z",
       "phases": [
-        2729
+        2730
       ],
-      "kind": "practical-mass-seal-with-simultaneous-loss",
-      "supportedNames": 11822,
-      "addedNames": 1,
-      "remainingNames": 27,
+      "kind": "practical-Matan-shield-disruption-FireBird-starters",
+      "supportedNames": 11825,
+      "addedNames": 3,
+      "remainingNames": 24,
       "target": 11849,
-      "artifact": "tools/target10000-registration-checkpoint-2729.json",
+      "artifact": "tools/target10000-registration-checkpoint-2730.json",
       "verification": {
-        "focusedCases": 45,
-        "relatedCases": 37,
-        "totalDistinctCases": 82,
+        "focusedCases": 69,
+        "relatedCases": 32,
+        "totalDistinctCases": 101,
         "bothSeats": true,
         "nativePaymentAndMulticolorCharge": true,
-        "powerAndWBreaker": true,
-        "fullBothBoardSealEvent": true,
-        "originalEventRestrictionsAndReplacements": true,
-        "mutualLibraryLossQA41266": true,
-        "oneLibraryLoss": true,
-        "lossPreventionAndSuppression": true,
-        "commandUnseal": true,
+        "privatePhysicalShieldSelection": true,
+        "optionalCreatureDeploymentOrMandatoryNoTriggerHand": true,
+        "stackedShieldAndEvolution": true,
+        "inspectedDiscardThenMandatoryDraws": true,
+        "discardPreventionAndDrawReplacement": true,
+        "actualElementDestructionAndTurnBoundary": true,
+        "sealRemovalAndNonDestructionExcluded": true,
+        "powerSpeedAndTripleBreak": true,
+        "GenmuSuppression": true,
         "encryptedSaveAndAuthority": true,
         "physicalConservation": true,
         "fullGamesRepeated": false
@@ -959883,20 +960603,20 @@
       "historicalResearchPreserved": true
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-10T13:51:05.820Z",
+      "checkedAt": "2026-12-10T14:08:29.306Z",
       "status": "manual-registration-active-new-primary-discoveries",
       "workInProgress": false,
       "newNames": 0,
-      "supportedNames": 11822,
-      "remainingTo11849": 27,
-      "lastVerifiedRegistrationPhase": 2729,
-      "nextPhase": 2730,
+      "supportedNames": 11825,
+      "remainingTo11849": 24,
+      "lastVerifiedRegistrationPhase": 2730,
+      "nextPhase": 2731,
       "noPublication": true,
       "sourceEvidence": "tools/target10000-physical-print-identity-audit-2716.json",
       "scopeQuestion": "awaiting-user-answer",
       "narration": "2種類ともユーザー承認の自己申告・CPU成功の簡易ルールで実装／検証済み。",
       "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json",
-      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2729.json",
+      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2730.json",
       "latestIndependentSourceValidation": [
         "artist2717-followup-search",
         "artist2717-followup-source-audit",
@@ -959947,7 +960667,7 @@
       ],
       "currentInventoryNewTypeUpperBound": 52,
       "additionalDistinctCandidatesNeededAtLeast": 10,
-      "nextIndependentWork": "Read latest commit/status/index/AGENTS/progress/processes and actual nameKey count. Continue practical cards first. Apocalypse old approval blocker resolved by user-approved outcome foundation and verified full native event. Monjiro printed ruby, Soul Phoenix original groups, Wondouble primary rulings remain held. Never repeat full npm test, old long groups or unchanged verified cases. No push/publication/Netlify/automation.",
+      "nextIndependentWork": "Revalidate latest commit/status/index/AGENTS/progress/live processes and actual nameKey count. Nine ordinary new-set product-page candidates remain after this batch, plus discovered official support spell video and Starufeshi source pending. Prioritize these practical cards and verify two legacy preview title discrepancies while preserving their IDs. Do not repeat unchanged passed cases, full npm test or prior long groups. No push/publication/Netlify/automation.",
       "newNamesThisContinuation": 8
     },
     "previousArtistCreditRepair2714": {
@@ -962020,29 +962740,39 @@
       "netlifyPublishedDeploy": "6b0339a3c70a75ba4e6a5808"
     },
     "latestRegisteredCardAddition": {
-      "phase": 2729,
-      "artifact": "tools/target10000-registration-checkpoint-2729.json",
+      "phase": 2730,
+      "artifact": "tools/target10000-registration-checkpoint-2730.json",
       "coverage": {
-        "focusedCases": 45,
-        "relatedCases": 37,
-        "totalDistinctCases": 82,
+        "focusedCases": 69,
+        "relatedCases": 32,
+        "totalDistinctCases": 101,
         "bothSeats": true,
         "nativePaymentAndMulticolorCharge": true,
-        "powerAndWBreaker": true,
-        "fullBothBoardSealEvent": true,
-        "originalEventRestrictionsAndReplacements": true,
-        "mutualLibraryLossQA41266": true,
-        "oneLibraryLoss": true,
-        "lossPreventionAndSuppression": true,
-        "commandUnseal": true,
+        "privatePhysicalShieldSelection": true,
+        "optionalCreatureDeploymentOrMandatoryNoTriggerHand": true,
+        "stackedShieldAndEvolution": true,
+        "inspectedDiscardThenMandatoryDraws": true,
+        "discardPreventionAndDrawReplacement": true,
+        "actualElementDestructionAndTurnBoundary": true,
+        "sealRemovalAndNonDestructionExcluded": true,
+        "powerSpeedAndTripleBreak": true,
+        "GenmuSuppression": true,
         "encryptedSaveAndAuthority": true,
         "physicalConservation": true,
         "fullGamesRepeated": false
       },
       "added": [
         {
-          "id": "dmx26-007",
-          "name": "ドキンダム・アポカリプス"
+          "id": "dm26rp4-045",
+          "name": "マタン=ピカドール＆ガ:ナテハ"
+        },
+        {
+          "id": "dm26rp4-048",
+          "name": "マタン=ランラン＆ガ:ナテハ"
+        },
+        {
+          "id": "dm26rp4-050",
+          "name": "マタン=マルピア＆ガ:ナテハ"
         }
       ]
     },
@@ -962231,8 +962961,8 @@
       "requestedAt": "2026-12-10T12:50:26.210Z",
       "userInstruction": "目標に追加して",
       "target": 11849,
-      "currentVerifiedNames": 11822,
-      "remainingNames": 27,
+      "currentVerifiedNames": 11825,
+      "remainingNames": 24,
       "addedRequirement": "実用性の高いカードを優先する。ユーザー指定カード、採用実績が確認できるカード、汎用的な初動・マナ加速・ドロー・妨害・除去、主要テーマの不足カード、新弾の有力候補を先に扱う。用途の狭いカードや、会場・身体動作・未開封パックなどの特殊条件カードは後回しにする。採用実績と予測を区別し、選定理由を記録する。実装の容易さだけで優先度を上げない。",
       "retainedRequirements": [
         "公式能力全文・基本情報・画像・使用制限・再録・関連裁定を照合する",
@@ -962245,7 +962975,7 @@
       "codexGoalStatus": "active",
       "codexGoalBodyUpdated": false,
       "limitation": "Available goal tools do not edit objective text; native Codex UI access is disallowed. Priority is attached to both goal records in this progress file and AGENTS.md without resuming the paused goal.",
-      "resumedAt": "2026-12-10T13:51:05.820Z",
+      "resumedAt": "2026-12-10T14:08:29.306Z",
       "statusEvidence": "Existing goal returned active during this manual continuation. Priority requirement remains in AGENTS and both goal records; no automation was started."
     },
     "manualSession20261210": {
@@ -962268,7 +962998,20 @@
         "netlifyUpdated": false
       },
       "next": "Review Monjiro, Soul Phoenix and Wondouble as practical old ordinary gaps; refresh official new-set reveals. No count padding by alternate-title prints or unresolved external conditions."
-    }
+    },
+    "previewSourceGapAudit": "tools/target10000-preview-gap-review-2730.json",
+    "previewMetadataVerificationPending": [
+      {
+        "id": "dm26rp4-OR1",
+        "currentName": "秘王邪状 メモッタ",
+        "reason": "Current canonical text says秘王邪状; official06.jpg visibly says秘王邪伏. Reconcile name/aliases without changing original ID or save references."
+      },
+      {
+        "id": "dm26rp4-S005",
+        "currentName": "深淵竜爵 ボルカーボルシャック",
+        "reason": "Current canonical separator appearsasボルカーボルシャック; official07.jpg visibly usesボルカ=ボルシャック. Verify exact title and rules before a scoped metadata correction."
+      }
+    ]
   },
   "registeredCardVerification": {
     "checkedAt": "2026-12-06T16:41:51.204324+00:00",
@@ -1014297,9 +1015040,9 @@
     }
   },
   "registrationStop": {
-    "phase": 2729,
+    "phase": 2730,
     "threshold": 11849,
-    "supportedNames": 11822,
+    "supportedNames": 11825,
     "pendingNames": 62,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
@@ -1014309,7 +1015052,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2729.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2730.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
