@@ -1,0 +1,300 @@
+{
+  "phase": 2726,
+  "checkedAt": "2026-12-10T13:17:12.244Z",
+  "baseline": "639e7f014e9b1b0d623ccfdaf3a86c894a6903ba",
+  "status": "verified-local",
+  "target": 11849,
+  "before": 11814,
+  "currentNames": 11817,
+  "supported": 11817,
+  "pending": 63,
+  "remainingNames": 32,
+  "added": [
+    {
+      "id": "dm26rp4-S001",
+      "name": "「　」の頂天 クリス＝タブラ＝デウス"
+    },
+    {
+      "id": "dm26rp4-053",
+      "name": "水晶のサトリ アマラシキ"
+    },
+    {
+      "id": "dm26rp4-071",
+      "name": "フォックの深像"
+    }
+  ],
+  "reprints": [],
+  "duplicateNames": 0,
+  "invariants": {
+    "phase": 2726,
+    "baseline": "639e7f014e9b1b0d623ccfdaf3a86c894a6903ba",
+    "originalDefinitionsUnchanged": 11814,
+    "existingDefinitionsCorrected": 0,
+    "uniqueNames": 11817,
+    "uniqueIds": 11817,
+    "added": 3,
+    "duplicateNames": 0,
+    "detailsUnchanged": false,
+    "oldDetailsRowsUnchanged": 11888,
+    "newCatalogueNames": 3,
+    "oldSavedIdsAndFormatsPreserved": true,
+    "existingImageUrlsUnchanged": 11814,
+    "existingImageReferenceRowsUnchanged": 16057,
+    "officialPrintsReviewed": 2,
+    "olderPendingPreserved": true
+  },
+  "results": {
+    "research-2726-search-corrected": {
+      "name": "research-2726-search-corrected",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/dec10/prepare2726.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.451,
+      "log": "tmp/duema-target-10000/research-2726-search-corrected.log",
+      "passed": 0,
+      "logSha256": "2df0e709867b43db34c6c1e1b67eea30147e0112f22136e5a7d6ab876594783e"
+    },
+    "official-2726": {
+      "name": "official-2726",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2726.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.008,
+      "log": "tmp/duema-target-10000/official-2726.log",
+      "passed": 0,
+      "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+    },
+    "focused-2726-final": {
+      "name": "focused-2726-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2726-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.859,
+      "log": "tmp/duema-target-10000/focused-2726-final.log",
+      "passed": 83,
+      "logSha256": "3e18bedc2510af37eca039a2b5cf1a5c368a939f900a954a91aa05c581998b5e"
+    },
+    "related-2726-crystal-reveal": {
+      "name": "related-2726-crystal-reveal",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Eternal Kappa|Throne seed optionally|Bakuadolgan recovers|respects a library reveal lock",
+        "tests/standard1603-effects.test.mjs",
+        "tests/standard1822-effects.test.mjs",
+        "tests/standard514-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.456,
+      "log": "tmp/duema-target-10000/related-2726-crystal-reveal.log",
+      "passed": 22,
+      "logSha256": "f1420305ac8dc6f3a2d46b938aeae3a98c919f630ce325261d5e317775c6a60b"
+    },
+    "related-2726-attack": {
+      "name": "related-2726-attack",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=intrinsic and game-rule limits survive|suppressing source permission|Woods QA35852|Woods QA35853|Woods bypasses opposing",
+        "tests/standard2701-effects.test.mjs",
+        "tests/standard1675-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.843,
+      "log": "tmp/duema-target-10000/related-2726-attack.log",
+      "passed": 26,
+      "logSha256": "4b66d48fa6322ca4f134cbd5fbcd30e51ddf928dac4d317d1f9333cba58d6549"
+    },
+    "check-2726-final": {
+      "name": "check-2726-final",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.621,
+      "log": "tmp/duema-target-10000/check-2726-final.log",
+      "passed": 0,
+      "logSha256": "e1585307bc374b1e17d2ae10367ff3096262de94a637736ad6935e260b34a856"
+    },
+    "audit-2726": {
+      "name": "audit-2726",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.199,
+      "log": "tmp/duema-target-10000/audit-2726.log",
+      "passed": 0,
+      "logSha256": "834872f786bc155eafafca7e0cb7a4ba22cc8d1404fde8b820f4bc2d8a9b801e"
+    },
+    "invariants-2726": {
+      "name": "invariants-2726",
+      "command": [
+        "node",
+        "tools/verify-target10000-invariants.mjs",
+        "2726"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.883,
+      "log": "tmp/duema-target-10000/invariants-2726.log",
+      "passed": 0,
+      "logSha256": "ebe027380aa80846685af4b9ea5f345cb3453c7c315bd7ef1d09ecaa2ffd2961"
+    }
+  },
+  "coverage": {
+    "focusedCases": 83,
+    "relatedCases": 48,
+    "totalDistinctCases": 131,
+    "bothSeats": true,
+    "nativePayment": true,
+    "triggerAndEntryLeave": true,
+    "mandatoryManaAndReveal": true,
+    "dynamicAttackGuard": true,
+    "permissionOverrides": true,
+    "encryptedSaveAndAuthority": true,
+    "physicalConservation": true,
+    "fullGamesRepeated": false
+  },
+  "totalTestsPassed": 131,
+  "manifest": "tools/support-phase-2726.json",
+  "priorityEvidence": {
+    "basis": "Starter:2-cost mana setup plus hand replacement;finisher:Crystal Soul and dynamic small-attacker guard;seed:trigger removal on entry and leave.",
+    "sources": [
+      "https://www.youtube.com/watch?v=P6MywTAqp6A",
+      "https://www.youtube.com/watch?v=y9iQrL_-07g",
+      "https://www.duema-bbs.com/makers/deck-maker/submissions/7f4d2f92-508a-4c6e-9b29-53a61f405750"
+    ],
+    "forecast": true,
+    "tournamentAdoptionClaimed": false
+  },
+  "repairs": [
+    {
+      "kind": "search-query-correction",
+      "detail": "Formal Zenith title contains whitespace; initial all-words query matched835 partial-name results. Queried its unique Chris Tabula Deus name, which has zero indexed hits. No result was misclassified as an exact reprint."
+    },
+    {
+      "kind": "test-fixture-corrections",
+      "detail": "Genmu ignores creatures/spells, not Tamaseeds. Fixed expected seed behavior, native charge phase, owner-only privateFace expectation, automatic break of sole shield and optional tap decline when there is no selectable enemy. All revised cases pass in final83."
+    },
+    {
+      "kind": "permission-integration",
+      "detail": "New guard respects existing Woods Blocker attack freedom, Diamond Sword player-only permission, Crossnorm and Red Zone. Guard exits before additional lookups for attackers above threshold."
+    },
+    {
+      "kind": "metadata-generation",
+      "detail": "First check detected missing generated SR rarity for new S1. Rebuilt physical-print metadata and online compatibility; final check passed."
+    }
+  ],
+  "resolvedAttempts": [
+    {
+      "name": "research-2726",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/dec10/prepare2726.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.305,
+      "log": "tmp/duema-target-10000/research-2726.log",
+      "status": "resolved-before-commit",
+      "reason": "Formal Zenith title contains whitespace; initial all-words query matched835 partial-name results. Queried its unique Chris Tabula Deus name, which has zero indexed hits. No result was misclassified as an exact reprint. Genmu ignores creatures/spells, not Tamaseeds. Fixed expected seed behavior, native charge phase, owner-only privateFace expectation, automatic break of sole shield and optional tap decline when there is no selectable enemy. All revised cases pass in final83. New guard respects existing Woods Blocker attack freedom, Diamond Sword player-only permission, Crossnorm and Red Zone. Guard exits before additional lookups for attackers above threshold. First check detected missing generated SR rarity for new S1. Rebuilt physical-print metadata and online compatibility; final check passed.",
+      "logSha256": "c340728f25c3beada73913df69b4893ea954bdd9572d1db421e1912b6744a014"
+    },
+    {
+      "name": "focused-2726",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2726-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 5.313,
+      "log": "tmp/duema-target-10000/focused-2726.log",
+      "status": "resolved-before-commit",
+      "reason": "Formal Zenith title contains whitespace; initial all-words query matched835 partial-name results. Queried its unique Chris Tabula Deus name, which has zero indexed hits. No result was misclassified as an exact reprint. Genmu ignores creatures/spells, not Tamaseeds. Fixed expected seed behavior, native charge phase, owner-only privateFace expectation, automatic break of sole shield and optional tap decline when there is no selectable enemy. All revised cases pass in final83. New guard respects existing Woods Blocker attack freedom, Diamond Sword player-only permission, Crossnorm and Red Zone. Guard exits before additional lookups for attackers above threshold. First check detected missing generated SR rarity for new S1. Rebuilt physical-print metadata and online compatibility; final check passed.",
+      "logSha256": "edc3052acaa4cfd381b38113a323125dcc17f02cc9b161d98bd66f551d27a1b2"
+    },
+    {
+      "name": "focused-2726-fixture-corrected",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Genmu ignores low-cost creatures|Fock ignored leave|Fock pays both|Amara choice preserves|native shield trigger|Amara matching last|Deus blocks",
+        "tests/standard2726-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.495,
+      "log": "tmp/duema-target-10000/focused-2726-fixture-corrected.log",
+      "status": "resolved-before-commit",
+      "reason": "Formal Zenith title contains whitespace; initial all-words query matched835 partial-name results. Queried its unique Chris Tabula Deus name, which has zero indexed hits. No result was misclassified as an exact reprint. Genmu ignores creatures/spells, not Tamaseeds. Fixed expected seed behavior, native charge phase, owner-only privateFace expectation, automatic break of sole shield and optional tap decline when there is no selectable enemy. All revised cases pass in final83. New guard respects existing Woods Blocker attack freedom, Diamond Sword player-only permission, Crossnorm and Red Zone. Guard exits before additional lookups for attackers above threshold. First check detected missing generated SR rarity for new S1. Rebuilt physical-print metadata and online compatibility; final check passed.",
+      "logSha256": "51fe3bd236190715b0e0b722c699c752257455c6b168c0c9f4540a0da9575312"
+    },
+    {
+      "name": "focused-2726-trigger-guards",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=native shield trigger|Diamond Sword|self-destruction|Deus.*guard|Deus threshold|Deus inactive|Crossnorm",
+        "tests/standard2726-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.937,
+      "log": "tmp/duema-target-10000/focused-2726-trigger-guards.log",
+      "status": "resolved-before-commit",
+      "reason": "Formal Zenith title contains whitespace; initial all-words query matched835 partial-name results. Queried its unique Chris Tabula Deus name, which has zero indexed hits. No result was misclassified as an exact reprint. Genmu ignores creatures/spells, not Tamaseeds. Fixed expected seed behavior, native charge phase, owner-only privateFace expectation, automatic break of sole shield and optional tap decline when there is no selectable enemy. All revised cases pass in final83. New guard respects existing Woods Blocker attack freedom, Diamond Sword player-only permission, Crossnorm and Red Zone. Guard exits before additional lookups for attackers above threshold. First check detected missing generated SR rarity for new S1. Rebuilt physical-print metadata and online compatibility; final check passed.",
+      "logSha256": "172be97aac191acb700cc41d7f46b669aa26b1185605d9ecbf4a09542e49545a"
+    },
+    {
+      "name": "check-2726",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 23.439,
+      "log": "tmp/duema-target-10000/check-2726.log",
+      "status": "resolved-before-commit",
+      "reason": "Formal Zenith title contains whitespace; initial all-words query matched835 partial-name results. Queried its unique Chris Tabula Deus name, which has zero indexed hits. No result was misclassified as an exact reprint. Genmu ignores creatures/spells, not Tamaseeds. Fixed expected seed behavior, native charge phase, owner-only privateFace expectation, automatic break of sole shield and optional tap decline when there is no selectable enemy. All revised cases pass in final83. New guard respects existing Woods Blocker attack freedom, Diamond Sword player-only permission, Crossnorm and Red Zone. Guard exits before additional lookups for attackers above threshold. First check detected missing generated SR rarity for new S1. Rebuilt physical-print metadata and online compatibility; final check passed.",
+      "logSha256": "69915c5d95c662b0ecae75d9830f6d1c0fdbfcbcf18584f04046d34d005b4a1f"
+    }
+  ],
+  "held": [],
+  "nextCandidates": [
+    "https://www.youtube.com/watch?v=jCRFXYrcL6M",
+    "https://www.youtube.com/watch?v=y9iQrL_-07g"
+  ],
+  "registeredCardVerificationPending": [],
+  "incompleteVerification": [],
+  "olderPendingPreserved": true,
+  "fullSuiteStatus": "中断・合否未確認",
+  "engineVersion": "0.605.43",
+  "publication": {
+    "pushed": false,
+    "pages": false,
+    "netlifyUpdated": false
+  }
+}

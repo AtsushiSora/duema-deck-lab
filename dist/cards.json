@@ -402019,22 +402019,137 @@
       },
       "supportBatch": "phase-2725",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-S001",
+      "name": "「　」の頂天 クリス＝タブラ＝デウス",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 15,
+      "power": 24842,
+      "race": "ゼニス・セレス",
+      "text": "水晶ソウル３（このカードを実行する時、自分のマナゾーンにある裏向きのカードのマナの数字は３になる）\nブロッカー\nワールド・ブレイカー\n自分のマナゾーンにある裏向きのカードの枚数以下のコストを持つ相手のクリーチャーは、自分または自分のクリーチャーを攻撃できない。\nエターナル・Κ（このクリーチャーが離れる時、かわりに自分のマナゾーンにある裏向きのカードを３枚、表向きにしてもよい）",
+      "source": "https://www.youtube.com/watch?v=P6MywTAqp6A",
+      "limit": 4,
+      "g434CrystalSoul": 3,
+      "blocker": true,
+      "breaker": "∞",
+      "g2726CrystalAttackGuard": true,
+      "g1603Kappa": true,
+      "supportBatch": "phase-2726",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-053",
+      "name": "水晶のサトリ アマラシキ",
+      "civ": "ゼロ",
+      "civilizations": [],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 1000,
+      "race": "オラクル・セレス",
+      "text": "このクリーチャーが出た時、自分のマナゾーンにあるカードを１枚裏向きにし、その後、自分の山札の上から１枚を表向きにする。それがゼニス・カードまたは無色カードなら手札に加える。それ以外なら山札の下に置く。",
+      "source": "https://www.youtube.com/watch?v=P6MywTAqp6A",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "ManaDown426",
+          "required": true,
+          "includeFaceDown": true
+        },
+        {
+          "op": "RevealTop514",
+          "filter": {
+            "any": [
+              {
+                "g228Face": {
+                  "raceAll": [
+                    "ゼニス"
+                  ]
+                }
+              },
+              {
+                "g200Colorless": true
+              }
+            ]
+          },
+          "to": "hand",
+          "elseTo": "deck"
+        }
+      ],
+      "supportBatch": "phase-2726",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-071",
+      "name": "フォックの深像",
+      "civ": "光/闇",
+      "civilizations": [
+        "光",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "seed",
+      "cost": 4,
+      "power": 0,
+      "race": "アビスロイヤル",
+      "text": "S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\nこのタマシードが出た時または離れた時、相手のクリーチャーを１体選び、タップしてもよい。その後、相手は自身のアンタップしているクリーチャーを１体選び、破壊する。",
+      "source": "https://www.youtube.com/watch?v=y9iQrL_-07g",
+      "limit": 4,
+      "trigger": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "tap": true,
+          "optional": true
+        },
+        {
+          "op": "OpponentSelect",
+          "to": "grave",
+          "n": 1,
+          "filter": {
+            "untapped": true
+          }
+        }
+      ],
+      "g172Leave": [
+        {
+          "op": "Target",
+          "tap": true,
+          "optional": true
+        },
+        {
+          "op": "OpponentSelect",
+          "to": "grave",
+          "n": 1,
+          "filter": {
+            "untapped": true
+          }
+        }
+      ],
+      "supportBatch": "phase-2726",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2725,
-    "checkedAt": "2026-12-10T07:10:13.864Z",
-    "baseCount": 11811,
+    "phase": 2726,
+    "checkedAt": "2026-12-10T13:09:22.791Z",
+    "baseCount": 11814,
     "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11814,
+    "totalCount": 11817,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
       "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
-      "https://dm.takaratomy.co.jp/rule/qa/40445/"
+      "https://dm.takaratomy.co.jp/product/dm23ex3/"
     ],
     "next": [
-      "Official video: Chris Tabula Deus and newly revealed Tamaseed cycle; preserve unrelated held cards."
+      "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
     ],
     "history": [
       {
@@ -445988,6 +446103,22 @@
         ],
         "next": [
           "11849種類を目標に、公式照合と固有テストを終えた3〜5種類のバッチを追加する。公開は別途指示がある時だけ。Netlifyは更新しない。"
+        ]
+      },
+      {
+        "phase": 2725,
+        "checkedAt": "2026-12-10T07:10:13.864Z",
+        "baseCount": 11811,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11814,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf",
+          "https://dm.takaratomy.co.jp/rule/qa/40445/"
+        ],
+        "next": [
+          "Official video: Chris Tabula Deus and newly revealed Tamaseed cycle; preserve unrelated held cards."
         ]
       }
     ]

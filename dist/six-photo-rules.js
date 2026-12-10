@@ -9455,9 +9455,9 @@ export function createSixPhotoRules(api){
   ]);break;
  }
  case'g34_ManaDown426':{
-  const rows=own.mana.filter(y=>!y.faceDown);
+  const rows=own.mana.filter(y=>t.includeFaceDown||!y.faceDown);
   if(rows.length)choice(s,t,'裏向きにする自分のマナを1枚選ぶ'+(t.required?'':'（任意）'),[
-   ...rows.map(y=>opt(card(y).name,{uid:y.uid,serial:y.zoneSerial||0},manaDownScore426(s,t,y),y.cardId)),
+   ...rows.map(y=>opt(y.faceDown?'裏向きのマナ '+(own.mana.indexOf(y)+1):card(y).name,{uid:y.uid,serial:y.zoneSerial||0},y.faceDown?0:manaDownScore426(s,t,y),y.faceDown?null:y.cardId)),
    ...(t.required?[]:[skip()])
   ]);
   break;

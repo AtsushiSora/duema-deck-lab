@@ -1,9 +1,9 @@
 {
-  "checkedAt": "2026-12-10T08:35:04.626094+00:00",
-  "catalogueNames": 11877,
-  "supportedNames": 11814,
+  "checkedAt": "2026-12-10",
+  "catalogueNames": 11880,
+  "supportedNames": 11817,
   "pendingNames": 63,
-  "phase": 2725,
+  "phase": 2726,
   "added": 3,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -918102,19 +918102,317 @@
       },
       "verifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "localCommit": "7df875a10590f9efda233d091cd934915bfb3aa0"
+    },
+    {
+      "phase": 2726,
+      "checkedAt": "2026-12-10T13:17:12.244Z",
+      "baseline": "639e7f014e9b1b0d623ccfdaf3a86c894a6903ba",
+      "status": "verified-local",
+      "target": 11849,
+      "before": 11814,
+      "currentNames": 11817,
+      "supported": 11817,
+      "pending": 63,
+      "remainingNames": 32,
+      "added": [
+        {
+          "id": "dm26rp4-S001",
+          "name": "「　」の頂天 クリス＝タブラ＝デウス"
+        },
+        {
+          "id": "dm26rp4-053",
+          "name": "水晶のサトリ アマラシキ"
+        },
+        {
+          "id": "dm26rp4-071",
+          "name": "フォックの深像"
+        }
+      ],
+      "reprints": [],
+      "duplicateNames": 0,
+      "invariants": {
+        "phase": 2726,
+        "baseline": "639e7f014e9b1b0d623ccfdaf3a86c894a6903ba",
+        "originalDefinitionsUnchanged": 11814,
+        "existingDefinitionsCorrected": 0,
+        "uniqueNames": 11817,
+        "uniqueIds": 11817,
+        "added": 3,
+        "duplicateNames": 0,
+        "detailsUnchanged": false,
+        "oldDetailsRowsUnchanged": 11888,
+        "newCatalogueNames": 3,
+        "oldSavedIdsAndFormatsPreserved": true,
+        "existingImageUrlsUnchanged": 11814,
+        "existingImageReferenceRowsUnchanged": 16057,
+        "officialPrintsReviewed": 2,
+        "olderPendingPreserved": true
+      },
+      "results": {
+        "research-2726-search-corrected": {
+          "name": "research-2726-search-corrected",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/dec10/prepare2726.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.451,
+          "log": "tmp/duema-target-10000/research-2726-search-corrected.log",
+          "passed": 0,
+          "logSha256": "2df0e709867b43db34c6c1e1b67eea30147e0112f22136e5a7d6ab876594783e"
+        },
+        "official-2726": {
+          "name": "official-2726",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2726.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.008,
+          "log": "tmp/duema-target-10000/official-2726.log",
+          "passed": 0,
+          "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+        },
+        "focused-2726-final": {
+          "name": "focused-2726-final",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2726-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 5.859,
+          "log": "tmp/duema-target-10000/focused-2726-final.log",
+          "passed": 83,
+          "logSha256": "3e18bedc2510af37eca039a2b5cf1a5c368a939f900a954a91aa05c581998b5e"
+        },
+        "related-2726-crystal-reveal": {
+          "name": "related-2726-crystal-reveal",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Eternal Kappa|Throne seed optionally|Bakuadolgan recovers|respects a library reveal lock",
+            "tests/standard1603-effects.test.mjs",
+            "tests/standard1822-effects.test.mjs",
+            "tests/standard514-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.456,
+          "log": "tmp/duema-target-10000/related-2726-crystal-reveal.log",
+          "passed": 22,
+          "logSha256": "f1420305ac8dc6f3a2d46b938aeae3a98c919f630ce325261d5e317775c6a60b"
+        },
+        "related-2726-attack": {
+          "name": "related-2726-attack",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=intrinsic and game-rule limits survive|suppressing source permission|Woods QA35852|Woods QA35853|Woods bypasses opposing",
+            "tests/standard2701-effects.test.mjs",
+            "tests/standard1675-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.843,
+          "log": "tmp/duema-target-10000/related-2726-attack.log",
+          "passed": 26,
+          "logSha256": "4b66d48fa6322ca4f134cbd5fbcd30e51ddf928dac4d317d1f9333cba58d6549"
+        },
+        "check-2726-final": {
+          "name": "check-2726-final",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.621,
+          "log": "tmp/duema-target-10000/check-2726-final.log",
+          "passed": 0,
+          "logSha256": "e1585307bc374b1e17d2ae10367ff3096262de94a637736ad6935e260b34a856"
+        },
+        "audit-2726": {
+          "name": "audit-2726",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.199,
+          "log": "tmp/duema-target-10000/audit-2726.log",
+          "passed": 0,
+          "logSha256": "834872f786bc155eafafca7e0cb7a4ba22cc8d1404fde8b820f4bc2d8a9b801e"
+        },
+        "invariants-2726": {
+          "name": "invariants-2726",
+          "command": [
+            "node",
+            "tools/verify-target10000-invariants.mjs",
+            "2726"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.883,
+          "log": "tmp/duema-target-10000/invariants-2726.log",
+          "passed": 0,
+          "logSha256": "ebe027380aa80846685af4b9ea5f345cb3453c7c315bd7ef1d09ecaa2ffd2961"
+        }
+      },
+      "coverage": {
+        "focusedCases": 83,
+        "relatedCases": 48,
+        "totalDistinctCases": 131,
+        "bothSeats": true,
+        "nativePayment": true,
+        "triggerAndEntryLeave": true,
+        "mandatoryManaAndReveal": true,
+        "dynamicAttackGuard": true,
+        "permissionOverrides": true,
+        "encryptedSaveAndAuthority": true,
+        "physicalConservation": true,
+        "fullGamesRepeated": false
+      },
+      "totalTestsPassed": 131,
+      "manifest": "tools/support-phase-2726.json",
+      "priorityEvidence": {
+        "basis": "Starter:2-cost mana setup plus hand replacement;finisher:Crystal Soul and dynamic small-attacker guard;seed:trigger removal on entry and leave.",
+        "sources": [
+          "https://www.youtube.com/watch?v=P6MywTAqp6A",
+          "https://www.youtube.com/watch?v=y9iQrL_-07g",
+          "https://www.duema-bbs.com/makers/deck-maker/submissions/7f4d2f92-508a-4c6e-9b29-53a61f405750"
+        ],
+        "forecast": true,
+        "tournamentAdoptionClaimed": false
+      },
+      "repairs": [
+        {
+          "kind": "search-query-correction",
+          "detail": "Formal Zenith title contains whitespace; initial all-words query matched835 partial-name results. Queried its unique Chris Tabula Deus name, which has zero indexed hits. No result was misclassified as an exact reprint."
+        },
+        {
+          "kind": "test-fixture-corrections",
+          "detail": "Genmu ignores creatures/spells, not Tamaseeds. Fixed expected seed behavior, native charge phase, owner-only privateFace expectation, automatic break of sole shield and optional tap decline when there is no selectable enemy. All revised cases pass in final83."
+        },
+        {
+          "kind": "permission-integration",
+          "detail": "New guard respects existing Woods Blocker attack freedom, Diamond Sword player-only permission, Crossnorm and Red Zone. Guard exits before additional lookups for attackers above threshold."
+        },
+        {
+          "kind": "metadata-generation",
+          "detail": "First check detected missing generated SR rarity for new S1. Rebuilt physical-print metadata and online compatibility; final check passed."
+        }
+      ],
+      "resolvedAttempts": [
+        {
+          "name": "research-2726",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/dec10/prepare2726.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.305,
+          "log": "tmp/duema-target-10000/research-2726.log",
+          "status": "resolved-before-commit",
+          "reason": "Formal Zenith title contains whitespace; initial all-words query matched835 partial-name results. Queried its unique Chris Tabula Deus name, which has zero indexed hits. No result was misclassified as an exact reprint. Genmu ignores creatures/spells, not Tamaseeds. Fixed expected seed behavior, native charge phase, owner-only privateFace expectation, automatic break of sole shield and optional tap decline when there is no selectable enemy. All revised cases pass in final83. New guard respects existing Woods Blocker attack freedom, Diamond Sword player-only permission, Crossnorm and Red Zone. Guard exits before additional lookups for attackers above threshold. First check detected missing generated SR rarity for new S1. Rebuilt physical-print metadata and online compatibility; final check passed.",
+          "logSha256": "c340728f25c3beada73913df69b4893ea954bdd9572d1db421e1912b6744a014"
+        },
+        {
+          "name": "focused-2726",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2726-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 5.313,
+          "log": "tmp/duema-target-10000/focused-2726.log",
+          "status": "resolved-before-commit",
+          "reason": "Formal Zenith title contains whitespace; initial all-words query matched835 partial-name results. Queried its unique Chris Tabula Deus name, which has zero indexed hits. No result was misclassified as an exact reprint. Genmu ignores creatures/spells, not Tamaseeds. Fixed expected seed behavior, native charge phase, owner-only privateFace expectation, automatic break of sole shield and optional tap decline when there is no selectable enemy. All revised cases pass in final83. New guard respects existing Woods Blocker attack freedom, Diamond Sword player-only permission, Crossnorm and Red Zone. Guard exits before additional lookups for attackers above threshold. First check detected missing generated SR rarity for new S1. Rebuilt physical-print metadata and online compatibility; final check passed.",
+          "logSha256": "edc3052acaa4cfd381b38113a323125dcc17f02cc9b161d98bd66f551d27a1b2"
+        },
+        {
+          "name": "focused-2726-fixture-corrected",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=Genmu ignores low-cost creatures|Fock ignored leave|Fock pays both|Amara choice preserves|native shield trigger|Amara matching last|Deus blocks",
+            "tests/standard2726-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.495,
+          "log": "tmp/duema-target-10000/focused-2726-fixture-corrected.log",
+          "status": "resolved-before-commit",
+          "reason": "Formal Zenith title contains whitespace; initial all-words query matched835 partial-name results. Queried its unique Chris Tabula Deus name, which has zero indexed hits. No result was misclassified as an exact reprint. Genmu ignores creatures/spells, not Tamaseeds. Fixed expected seed behavior, native charge phase, owner-only privateFace expectation, automatic break of sole shield and optional tap decline when there is no selectable enemy. All revised cases pass in final83. New guard respects existing Woods Blocker attack freedom, Diamond Sword player-only permission, Crossnorm and Red Zone. Guard exits before additional lookups for attackers above threshold. First check detected missing generated SR rarity for new S1. Rebuilt physical-print metadata and online compatibility; final check passed.",
+          "logSha256": "51fe3bd236190715b0e0b722c699c752257455c6b168c0c9f4540a0da9575312"
+        },
+        {
+          "name": "focused-2726-trigger-guards",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=native shield trigger|Diamond Sword|self-destruction|Deus.*guard|Deus threshold|Deus inactive|Crossnorm",
+            "tests/standard2726-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.937,
+          "log": "tmp/duema-target-10000/focused-2726-trigger-guards.log",
+          "status": "resolved-before-commit",
+          "reason": "Formal Zenith title contains whitespace; initial all-words query matched835 partial-name results. Queried its unique Chris Tabula Deus name, which has zero indexed hits. No result was misclassified as an exact reprint. Genmu ignores creatures/spells, not Tamaseeds. Fixed expected seed behavior, native charge phase, owner-only privateFace expectation, automatic break of sole shield and optional tap decline when there is no selectable enemy. All revised cases pass in final83. New guard respects existing Woods Blocker attack freedom, Diamond Sword player-only permission, Crossnorm and Red Zone. Guard exits before additional lookups for attackers above threshold. First check detected missing generated SR rarity for new S1. Rebuilt physical-print metadata and online compatibility; final check passed.",
+          "logSha256": "172be97aac191acb700cc41d7f46b669aa26b1185605d9ecbf4a09542e49545a"
+        },
+        {
+          "name": "check-2726",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 23.439,
+          "log": "tmp/duema-target-10000/check-2726.log",
+          "status": "resolved-before-commit",
+          "reason": "Formal Zenith title contains whitespace; initial all-words query matched835 partial-name results. Queried its unique Chris Tabula Deus name, which has zero indexed hits. No result was misclassified as an exact reprint. Genmu ignores creatures/spells, not Tamaseeds. Fixed expected seed behavior, native charge phase, owner-only privateFace expectation, automatic break of sole shield and optional tap decline when there is no selectable enemy. All revised cases pass in final83. New guard respects existing Woods Blocker attack freedom, Diamond Sword player-only permission, Crossnorm and Red Zone. Guard exits before additional lookups for attackers above threshold. First check detected missing generated SR rarity for new S1. Rebuilt physical-print metadata and online compatibility; final check passed.",
+          "logSha256": "69915c5d95c662b0ecae75d9830f6d1c0fdbfcbcf18584f04046d34d005b4a1f"
+        }
+      ],
+      "held": [],
+      "nextCandidates": [
+        "https://www.youtube.com/watch?v=jCRFXYrcL6M",
+        "https://www.youtube.com/watch?v=y9iQrL_-07g"
+      ],
+      "registeredCardVerificationPending": [],
+      "incompleteVerification": [],
+      "olderPendingPreserved": true,
+      "fullSuiteStatus": "中断・合否未確認",
+      "engineVersion": "0.605.43",
+      "publication": {
+        "pushed": false,
+        "pages": false,
+        "netlifyUpdated": false
+      }
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2725,
-    "nextPhase": 2726,
+    "lastVerifiedPhase": 2726,
+    "nextPhase": 2727,
     "workInProgress": false,
     "nextCandidates": [
-      "https://www.youtube.com/watch?v=P6MywTAqp6A",
-      "https://www.youtube.com/watch?v=y9iQrL_-07g",
-      "Official December9 Tamaseed cycle full video",
-      "https://corocoro-news.jp/news/"
+      "https://www.youtube.com/watch?v=jCRFXYrcL6M",
+      "https://www.youtube.com/watch?v=y9iQrL_-07g"
     ],
-    "steps": "Start from local verified commit; audit nameKey, status, staged diff and running processes. Check fresh publisher sources first, retain difficult old holds. Read test names before execution; select short effects by positive case names. No full npm test or repeated broad AI/worker corpora.",
+    "steps": "Read latest commit/status/index/AGENTS/progress/processes and actual nameKey count. Prioritize practical newly public cards: Perfect Disaster, then remaining removal Tamaseeds after full official frame review. Old low-use external-condition cards stay later. Use positive named regression selection; do not repeat full npm test, old long groups or verified131 cases without new impact. No push/publication/Netlify/automation.",
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
       "Phase 322の旧スキャナーテストは、Phase 419で対応した真実の名 ワクワク・チャップルン（dmr07-001）を依然として未対応一覧に期待する。Phase 742基点とPhase 743作業ツリーで候補11件・対象はブロック一覧にいないことを再現。今回の変更とは分けて扱う。",
@@ -918958,12 +919256,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2725,
-      "baseline": "8ec18326fd24da68eb32c80fe5873a9d9805dbf4",
-      "supportedNames": 11814,
-      "artifact": "tools/target10000-registration-checkpoint-2725.json",
-      "checkedAt": "2026-12-10T07:28:35.309Z",
-      "localCommit": "7df875a10590f9efda233d091cd934915bfb3aa0"
+      "phase": 2726,
+      "baseline": "639e7f014e9b1b0d623ccfdaf3a86c894a6903ba",
+      "supportedNames": 11817,
+      "artifact": "tools/target10000-registration-checkpoint-2726.json",
+      "checkedAt": "2026-12-10T13:17:12.244Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -922027,8 +922324,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11814,
-      "remaining": 35,
+      "currentNames": 11817,
+      "remaining": 32,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -922037,22 +922334,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2725,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2725.json",
+      "lastPhase": 2726,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2726.json",
       "nextCandidates": [
-        "https://www.youtube.com/watch?v=P6MywTAqp6A",
-        "https://www.youtube.com/watch?v=y9iQrL_-07g",
-        "Official December9 Tamaseed cycle full video",
-        "https://corocoro-news.jp/news/"
+        "https://www.youtube.com/watch?v=jCRFXYrcL6M",
+        "https://www.youtube.com/watch?v=y9iQrL_-07g"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "lastVerifiedCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Current live nameKey count11,814; target11,849 leaves35. Three genuine new publisher previews added;63 raw pending entries remain, including alternate-title reprints and unresolved special conditions. This local inventory is not a complete global catalogue.",
+      "countExplanation": "Current live nameKey count11,817; target11,849 leaves32. Three genuine new official video previews added.63 raw local pending entries include alternate-title reprints and external conditions; this is not a complete global/new-set catalogue.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11877,
+      "knownCatalogueNames": 11880,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -922061,7 +922356,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 459,
+      "addedNames": 462,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -955367,8 +955662,8 @@
       "initialPendingNames": 494,
       "additionalNamesRequested": 494,
       "target": 11849,
-      "currentNames": 11814,
-      "remaining": 35,
+      "currentNames": 11817,
+      "remaining": 32,
       "baseline": "39af1466b4a894317f8fb86e44c7963901036a46",
       "startedAt": "2026-12-02T06:04:36.497Z",
       "userInstruction": "目標494種類を追加して",
@@ -955377,22 +955672,20 @@
       "push": false,
       "pages": false,
       "netlify": false,
-      "lastPhase": 2725,
-      "lastCheckpoint": "tools/target10000-registration-checkpoint-2725.json",
+      "lastPhase": 2726,
+      "lastCheckpoint": "tools/target10000-registration-checkpoint-2726.json",
       "nextCandidates": [
-        "https://www.youtube.com/watch?v=P6MywTAqp6A",
-        "https://www.youtube.com/watch?v=y9iQrL_-07g",
-        "Official December9 Tamaseed cycle full video",
-        "https://corocoro-news.jp/news/"
+        "https://www.youtube.com/watch?v=jCRFXYrcL6M",
+        "https://www.youtube.com/watch?v=y9iQrL_-07g"
       ],
       "resumeProcedure": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "lastVerifiedCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "originalListRemaining": 265,
       "additionalDistinctCardDiscoveredDuringVerification": "promoy21-002",
-      "countExplanation": "Current live nameKey count11,814; target11,849 leaves35. Three genuine new publisher previews added;63 raw pending entries remain, including alternate-title reprints and unresolved special conditions. This local inventory is not a complete global catalogue.",
+      "countExplanation": "Current live nameKey count11,817; target11,849 leaves32. Three genuine new official video previews added.63 raw local pending entries include alternate-title reprints and external conditions; this is not a complete global/new-set catalogue.",
       "correctedOriginalCatalogueDuplicate": "promoy15-072 -> dmx26-004; HTML spelling differs from all3 printed official images",
-      "knownCatalogueNames": 11877,
+      "knownCatalogueNames": 11880,
       "additionalDistinctDiscoveryNeeded": 10,
       "correctedOriginalCatalogueDuplicates": [
         "promoy15-072 -> dmx26-004",
@@ -955401,7 +955694,7 @@
         "promoy12-090 -> dmr12-028 (verified whitespace-only name)"
       ],
       "additionalDistinctDiscoveryNeededAfterPendingAlias": 0,
-      "addedNames": 459,
+      "addedNames": 462,
       "knownPendingNames": 72,
       "additionalDistinctDiscoveriesRequired": 0,
       "latestRegisteredCorrection": "tools/aqua-upkeep-6034-verification.json",
@@ -956729,11 +957022,11 @@
       "startNames": 11476,
       "target": 11849,
       "requested": 373,
-      "currentNames": 11814,
+      "currentNames": 11817,
       "addedNames": 338,
-      "remaining": 35,
+      "remaining": 32,
       "baselineCommit": "155749d177c501a8a084a8656469ad700b94fa07",
-      "lastVerifiedPhase": 2725,
+      "lastVerifiedPhase": 2726,
       "lastVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
       "countBasis": "Actual dist/cards.json names normalized with dist/catalogue.js nameKey; same-name printings and partial implementations excluded.",
       "historicalGoal": {
@@ -957088,13 +957381,13 @@
       "reason": "Printed IDs and full text visible in official preview images; not yet in card detail database. Register only after separate source/image evidence and full implementation/tests; release date2026-12-19."
     },
     "current96Request": {
-      "checkedAt": "2026-12-10T07:28:35.309Z",
+      "checkedAt": "2026-12-10T13:17:12.244Z",
       "userRequest": "目標まで残り96種類の追加を一気にお願い",
       "startSupportedNames": 11753,
       "target": 11849,
-      "currentSupportedNames": 11814,
-      "completedNames": 61,
-      "remainingNames": 35,
+      "currentSupportedNames": 11817,
+      "completedNames": 64,
+      "remainingNames": 32,
       "status": "incomplete",
       "verifiedPhases": [
         2686,
@@ -957136,7 +957429,8 @@
         2722,
         2723,
         2724,
-        2725
+        2725,
+        2726
       ],
       "added": [
         {
@@ -957420,6 +957714,24 @@
           "name": "邪精 カラカサ=スイング / 巨打傘打",
           "phase": 2725,
           "checkpoint": "tools/target10000-registration-checkpoint-2725.json"
+        },
+        {
+          "id": "dm26rp4-S001",
+          "name": "「　」の頂天 クリス＝タブラ＝デウス",
+          "phase": 2726,
+          "checkpoint": "tools/target10000-registration-checkpoint-2726.json"
+        },
+        {
+          "id": "dm26rp4-053",
+          "name": "水晶のサトリ アマラシキ",
+          "phase": 2726,
+          "checkpoint": "tools/target10000-registration-checkpoint-2726.json"
+        },
+        {
+          "id": "dm26rp4-071",
+          "name": "フォックの深像",
+          "phase": 2726,
+          "checkpoint": "tools/target10000-registration-checkpoint-2726.json"
         }
       ],
       "latestVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0",
@@ -957562,7 +957874,7 @@
         "sha256": "f1066364a179b8aa39daefac1135b056a290184ad7928905816fc1be9bac064e",
         "verifiedBy": "Official two images + focused-2700-6099-final + check-2700 + build-card-printings.mjs; included as a separate verified generated-table commit after main phase2700 commit."
       },
-      "latestVerifiedPhase": 2725,
+      "latestVerifiedPhase": 2726,
       "resolvedHolds": [
         {
           "id": "dm25rp4-025",
@@ -957732,10 +958044,10 @@
         "checkPassed": true,
         "localCommit": "e2aa328d49bf858e84ea4e18838725aeb6ee6eaa"
       },
-      "currentNames": 11814,
-      "addedNames": 61,
-      "remaining": 35,
-      "lastVerifiedPhase": 2725,
+      "currentNames": 11817,
+      "addedNames": 64,
+      "remaining": 32,
+      "lastVerifiedPhase": 2726,
       "latestBasicInformationCorrection": {
         "artifact": "tools/target10000-blaster-civilization-correction-2722.json",
         "id": "dm26rp4-010",
@@ -957745,36 +958057,35 @@
       "narrationPolicy": "tools/target10000-narration-simple-rule2724.json"
     },
     "lastTurnResult": {
-      "checkedAt": "2026-12-10T07:28:35.309Z",
+      "checkedAt": "2026-12-10T13:17:12.244Z",
       "phases": [
-        2725
+        2726
       ],
-      "kind": "three-publisher-preview-twinpacts",
-      "supportedNames": 11814,
+      "kind": "practical-new-Crystal-and-trigger-seed",
+      "supportedNames": 11817,
       "addedNames": 3,
-      "remainingNames": 35,
+      "remainingNames": 32,
       "target": 11849,
-      "artifact": "tools/target10000-registration-checkpoint-2725.json",
+      "artifact": "tools/target10000-registration-checkpoint-2726.json",
       "verification": {
-        "uniqueBatchCases": 77,
-        "relatedCaseCount": 59,
-        "totalDistinctCases": 136,
+        "focusedCases": 83,
+        "relatedCases": 48,
+        "totalDistinctCases": 131,
         "bothSeats": true,
-        "bothFaces": true,
         "nativePayment": true,
-        "graveManaRestrictions": true,
-        "expiryAndZoneVisitIdentity": true,
-        "privateInspectionAndAuthority": true,
-        "aesSaveRestoreAndPhysicalConservation": true,
-        "completeGamesClaimedPassed": false,
-        "broadAttemptsStoppedAndRecorded": true
+        "triggerAndEntryLeave": true,
+        "mandatoryManaAndReveal": true,
+        "dynamicAttackGuard": true,
+        "permissionOverrides": true,
+        "encryptedSaveAndAuthority": true,
+        "physicalConservation": true,
+        "fullGamesRepeated": false
       },
       "publication": {
         "pushed": false,
         "pages": false,
         "netlifyUpdated": false
-      },
-      "latestVerifiedCodeCommit": "7df875a10590f9efda233d091cd934915bfb3aa0"
+      }
     },
     "registeredLongVerificationPending": [],
     "researchAfter2694": {
@@ -958198,20 +958509,20 @@
       "historicalResearchPreserved": true
     },
     "continuationCheckpoint": {
-      "checkedAt": "2026-12-10T07:28:35.309Z",
+      "checkedAt": "2026-12-10T13:17:12.244Z",
       "status": "manual-registration-active-new-primary-discoveries",
       "workInProgress": false,
       "newNames": 0,
-      "supportedNames": 11814,
-      "remainingTo11849": 35,
-      "lastVerifiedRegistrationPhase": 2725,
-      "nextPhase": 2726,
+      "supportedNames": 11817,
+      "remainingTo11849": 32,
+      "lastVerifiedRegistrationPhase": 2726,
+      "nextPhase": 2727,
       "noPublication": true,
       "sourceEvidence": "tools/target10000-physical-print-identity-audit-2716.json",
       "scopeQuestion": "awaiting-user-answer",
       "narration": "2種類ともユーザー承認の自己申告・CPU成功の簡易ルールで実装／検証済み。",
       "compatibilityProposal": "tools/target10000-mutual-loss-proposal-2716.json",
-      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2725.json",
+      "latestIndependentSourceProgress": "tools/target10000-registration-checkpoint-2726.json",
       "latestIndependentSourceValidation": [
         "artist2717-followup-search",
         "artist2717-followup-source-audit",
@@ -958262,7 +958573,7 @@
       ],
       "currentInventoryNewTypeUpperBound": 52,
       "additionalDistinctCandidatesNeededAtLeast": 10,
-      "nextIndependentWork": "Start from local verified commit; audit nameKey, status, staged diff and running processes. Check fresh publisher sources first, retain difficult old holds. Read test names before execution; select short effects by positive case names. No full npm test or repeated broad AI/worker corpora.",
+      "nextIndependentWork": "Read latest commit/status/index/AGENTS/progress/processes and actual nameKey count. Prioritize practical newly public cards: Perfect Disaster, then remaining removal Tamaseeds after full official frame review. Old low-use external-condition cards stay later. Use positive named regression selection; do not repeat full npm test, old long groups or verified131 cases without new impact. No push/publication/Netlify/automation.",
       "newNamesThisContinuation": 8
     },
     "previousArtistCreditRepair2714": {
@@ -960335,34 +960646,34 @@
       "netlifyPublishedDeploy": "6b0339a3c70a75ba4e6a5808"
     },
     "latestRegisteredCardAddition": {
-      "phase": 2725,
-      "artifact": "tools/target10000-registration-checkpoint-2725.json",
+      "phase": 2726,
+      "artifact": "tools/target10000-registration-checkpoint-2726.json",
       "coverage": {
-        "uniqueBatchCases": 77,
-        "relatedCaseCount": 59,
-        "totalDistinctCases": 136,
+        "focusedCases": 83,
+        "relatedCases": 48,
+        "totalDistinctCases": 131,
         "bothSeats": true,
-        "bothFaces": true,
         "nativePayment": true,
-        "graveManaRestrictions": true,
-        "expiryAndZoneVisitIdentity": true,
-        "privateInspectionAndAuthority": true,
-        "aesSaveRestoreAndPhysicalConservation": true,
-        "completeGamesClaimedPassed": false,
-        "broadAttemptsStoppedAndRecorded": true
+        "triggerAndEntryLeave": true,
+        "mandatoryManaAndReveal": true,
+        "dynamicAttackGuard": true,
+        "permissionOverrides": true,
+        "encryptedSaveAndAuthority": true,
+        "physicalConservation": true,
+        "fullGamesRepeated": false
       },
       "added": [
         {
-          "id": "dm26rp4-039",
-          "name": "邪速 トッシン=ハイク / ♪ヒョウリュウモノ エイゴナラバ キャストアウェイ"
+          "id": "dm26rp4-S001",
+          "name": "「　」の頂天 クリス＝タブラ＝デウス"
         },
         {
-          "id": "dm26rp4-029",
-          "name": "邪輪 ハック=ロコモクサス / スチーム・スピア"
+          "id": "dm26rp4-053",
+          "name": "水晶のサトリ アマラシキ"
         },
         {
-          "id": "dm26rp4-043",
-          "name": "邪精 カラカサ=スイング / 巨打傘打"
+          "id": "dm26rp4-071",
+          "name": "フォックの深像"
         }
       ]
     },
@@ -960551,8 +960862,8 @@
       "requestedAt": "2026-12-10T12:50:26.210Z",
       "userInstruction": "目標に追加して",
       "target": 11849,
-      "currentVerifiedNames": 11814,
-      "remainingNames": 35,
+      "currentVerifiedNames": 11817,
+      "remainingNames": 32,
       "addedRequirement": "実用性の高いカードを優先する。ユーザー指定カード、採用実績が確認できるカード、汎用的な初動・マナ加速・ドロー・妨害・除去、主要テーマの不足カード、新弾の有力候補を先に扱う。用途の狭いカードや、会場・身体動作・未開封パックなどの特殊条件カードは後回しにする。採用実績と予測を区別し、選定理由を記録する。実装の容易さだけで優先度を上げない。",
       "retainedRequirements": [
         "公式能力全文・基本情報・画像・使用制限・再録・関連裁定を照合する",
@@ -960562,9 +960873,11 @@
         "push・公開・Netlify更新・定期実行再開は行わない",
         "全体npm testや同じ長時間群を再実行しない"
       ],
-      "codexGoalStatus": "paused",
+      "codexGoalStatus": "active",
       "codexGoalBodyUpdated": false,
-      "limitation": "Available goal tools do not edit objective text; native Codex UI access is disallowed. Priority is attached to both goal records in this progress file and AGENTS.md without resuming the paused goal."
+      "limitation": "Available goal tools do not edit objective text; native Codex UI access is disallowed. Priority is attached to both goal records in this progress file and AGENTS.md without resuming the paused goal.",
+      "resumedAt": "2026-12-10T13:17:12.244Z",
+      "statusEvidence": "Existing goal returned active during this manual continuation. Priority requirement remains in AGENTS and both goal records; no automation was started."
     }
   },
   "registeredCardVerification": {
@@ -1012594,9 +1012907,9 @@
     }
   },
   "registrationStop": {
-    "phase": 2725,
+    "phase": 2726,
     "threshold": 11849,
-    "supportedNames": 11814,
+    "supportedNames": 11817,
     "pendingNames": 63,
     "checkedAt": "2026-11-28T07:41:21.150Z",
     "registrationStopped": false,
@@ -1012606,7 +1012919,7 @@
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-add500-complete",
     "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2725.json",
+    "checkpoint": "tools/target10000-registration-checkpoint-2726.json",
     "resume": "Continue manually toward 11,849 in verified 3–5-type batches; timed automation remains PAUSED; no push/publication/Netlify. Keep old name aliases separate from new supported types.",
     "previousStop": {
       "phase": 1917,
