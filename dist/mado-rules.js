@@ -38,7 +38,7 @@ export function createMadoRules(api){
    [...available.map(uid=>{
     const x=own.mana.find(x=>x.uid===uid);
     return max>3&&x.faceDown?opt('裏向きのマナ '+(own.mana.indexOf(x)+1),uid,20):opt(card(x).name,uid,20+colors(card(x)).length,x.cardId);
-   }),opt('ここまでで確定',null,0)]);
+   }),...selected.map(uid=>opt('選択を解除：'+(own.mana.find(x=>x.uid===uid)?.faceDown?'裏向きのマナ':card(own.mana.find(x=>x.uid===uid)).name),{removeUid:uid},-100000)),opt('ここまでで確定',null,0)]);
   break;
  }
  default:throw Error('未実装の水魔導具効果：'+t.op);
@@ -51,7 +51,7 @@ export function createMadoRules(api){
  case'g4_Airvo':api.moveBattleCard(s,v.player,v.uid,'hand');break;
  case'g4_Gon':{const x=remove(own.deck,v);if(x){clear(x,'hand');api.addZone(s,t.p,'hand',x);}finishLook(s,t);api.deckCheck(s,t.p);break;}
  case'g4_Blood':{const p=s.players[v],all=policyTake(s,v,'grave',api);for(const x of all)clear(x,'deck');put(s,task('draw',t.p,t.source,{n:1}));api.shuffleLibrary(s,v,all,t.source);log(s,t.p,'graveShuffle',(v===t.p?'自分':'相手')+'の墓地'+all.length+'枚を山札に加えてシャッフル',{cardId:t.source});break;}
- case'g4_Untap':if(v)put(s,{...t,selected:[...t.selected,v]});else for(const uid of t.selected){const x=own.mana.find(x=>x.uid===uid);if(x&&api.canUntapMana(s,x))x.tapped=false;}break;
+ case'g4_Untap':if(v?.removeUid)put(s,{...t,selected:t.selected.filter(uid=>uid!==v.removeUid)});else if(v)put(s,{...t,selected:[...t.selected,v]});else for(const uid of t.selected){const x=own.mana.find(x=>x.uid===uid);if(x&&api.canUntapMana(s,x))x.tapped=false;}break;
  default:throw Error('未実装の水魔導具選択：'+t.op);
  }return true;}
  return {gateWatchers:dark.gateWatchers,gateUsed:dark.gateUsed,run,chosen,materials,discount:dark.discount,mainActions:dark.mainActions,summoned:dark.summoned,

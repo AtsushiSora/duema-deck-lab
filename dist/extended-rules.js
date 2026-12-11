@@ -1139,7 +1139,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
    finishHyper2536(s);return;
   }
   const rows=creatures(s,p).filter(y=>y.uid!==uid&&!y.tapped&&!selected.includes(y.uid));if(rows.length<n-paid.length)return;
-  choice(s,task('hyperCost',p,x.cardId,{uid,n,selected}),n===2?'OVERハイパー化：他の2体を選ぶ':'ハイパー化のため他の1体をタップする',[...targetOptions(s,p,rows),...(n===2?[opt('ハイパー化をやめる',null,-100)]:[])]);
+  choice(s,task('hyperCost',p,x.cardId,{uid,n,selected}),n===2?'OVERハイパー化：他の2体を選ぶ':'ハイパー化のため他の1体をタップする',[...targetOptions(s,p,rows),...selected.map(uid=>opt('選択を解除：'+card(nowCreature(s,p,uid)).name,{removeUid:uid},-100000)),...(n===2?[opt('ハイパー化をやめる',null,-100)]:[])]);
  }
  function finishHyper2536(s){
   if(!s.g2536PendingHyper?.length)return;
@@ -1164,7 +1164,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
   }
   case 'gsTarget':if(value){const x=nowCreature(s,1-t.p,value);if(x){lock(s,t.p,{kind:'attack',reason:'gStrike',player:1-t.p,uid:value,incarnation:x.incarnation||0,expires:'end',who:s.active});log(s,t.p,'gStrike','G・ストライク：場'+(s.players[1-t.p].battle.indexOf(x)+1)+' '+card(x).name+'は'+(locked(s,1-t.p,x,'attack')?'このターン攻撃できない':'攻撃制限を受けない')+'（'+(x.tapped?'タップ中のまま':'アンタップのまま')+'）',{cardId:x.cardId,targetUid:x.uid,tapped:!!x.tapped});}}else log(s,t.p,'gStrike','G・ストライク：対象を選ばず終了',{cardId:t.source});break;
   case 'bottomOrder':{const x=remove(own.deck,value);own.deck.push(x);put(s,{...t,uids:t.uids.filter(x=>x!==value)});break;}
-  case 'hyperCost':if(value)chooseHyperCost(s,t.p,t.uid,[...(t.selected||[]),value]);break;
+  case 'hyperCost':if(value?.removeUid)chooseHyperCost(s,t.p,t.uid,t.selected.filter(uid=>uid!==value.removeUid));else if(value)chooseHyperCost(s,t.p,t.uid,[...(t.selected||[]),value]);break;
   case 'g1088TwinFinish':{
    const f=s.extSpells?.find(x=>x.inst.uid===t.uid);
    if(f)finishTwin1088(s,f,value);

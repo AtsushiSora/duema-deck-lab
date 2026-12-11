@@ -35,7 +35,7 @@ export function createVirideRules(api){
   case'g26_End':choice(s,t,'ドギラゴン逆：山札の上2枚をマナに置く？',[opt('2枚をマナへ置く',true,own.deck.length>4?15:-20),skip()]);break;
   case'g26_Select':{const selected=t.selected||[],remaining=2-selected.length,budget=7-selected.reduce((n,r)=>n+cost(card(r.cardId)),0),list=['hand','mana'].flatMap(origin=>own[origin].filter(x=>!selected.some(r=>r.uid===x.uid)&&card(x).type==='creature'&&cost(card(x))<=budget&&api.canEnter(s,t.p,card(x),{origin,execution:false})&&(!card(x).evolution||api.evolutionBases(s,t.p,card(x)).length)).map(x=>({x,origin})));
    if(!remaining||!list.length){put(s,{...t,op:'g26_Order',selected});break;}
-   choice(s,{...t,selected},'手札・マナから合計7以下の2体までを選ぶ（'+selected.length+'体選択）',[...list.map(({x,origin})=>opt((origin==='mana'?'マナ：':'手札：')+card(x).name,{uid:x.uid,cardId:x.cardId,origin},20+cost(card(x)),x.cardId)),opt('ここまでで確定',null,0)]);break;
+   choice(s,{...t,selected},'手札・マナから合計7以下の2体までを選ぶ（'+selected.length+'体選択）',[...list.map(({x,origin})=>opt((origin==='mana'?'マナ：':'手札：')+card(x).name,{uid:x.uid,cardId:x.cardId,origin},20+cost(card(x)),x.cardId)),...selected.map(r=>opt('選択を解除：'+card(r.cardId).name,{removeUid:r.uid},-100000)),opt('ここまでで確定',null,0)]);break;
   }
   case'g26_Order':{const list=t.selected.filter(r=>own[r.origin].some(x=>x.uid===r.uid));if(list.length===1)put(s,task('putCreature',t.p,t.source,{...list[0]}));else if(list.length>1)choice(s,{...t,selected:list},'先に出すクリーチャーを選ぶ',list.map(r=>opt(card(r.cardId).name,r.uid,10,r.cardId)));break;}
   case'g26_Saint':choice(s,t,'セイント・キャッスルでブレイクを受ける？',[...castles(s,t.p).filter(x=>card(x).g26Saint).map(x=>opt('このセイント・キャッスルだけをブレイクする',api.shieldGroup(x),25,x.cardId)),opt('元のシールドをブレイクする',null,0)]);break;
@@ -49,7 +49,7 @@ export function createVirideRules(api){
   case'g26_Ever':if(v){const owner=s.players.findIndex(p=>p.battle.some(x=>x.uid===v));put(s,{...t,op:'g26_EverAfter',owner,target:v});api.move(s,[{player:owner,uid:v,to:'shields',destroy:false}]);}else put(s,{...t,op:'g26_TopShield'});break;
   case'g26_TopShield':if(v)api.shieldTop(s,t.p,card(t.source));break;
   case'g26_End':put(s,{...t,op:'g26_Select',selected:[]});if(v){for(let i=0;i<2&&!gameOutcome(s);i++){const x=api.takeTop(s,t.p);if(x){const to=api.deckDestination1365(s,t.p,'mana',api.deckRedirect(s,t.p)||api.manaRedirect(s,t.p)?'grave':'mana');api.clear(x,to);api.addZone(s,t.p,to,x);}api.deckCheck(s,t.p);}}break;
-  case'g26_Select':put(s,{...t,op:v?'g26_Select':'g26_Order',selected:v?[...t.selected,v]:t.selected});break;
+  case'g26_Select':if(v?.removeUid)put(s,{...t,selected:t.selected.filter(r=>r.uid!==v.removeUid)});else put(s,{...t,op:v?'g26_Select':'g26_Order',selected:v?[...t.selected,v]:t.selected});break;
   case'g26_Order':{const r=t.selected.find(r=>r.uid===v);put(s,task('putCreature',t.p,t.source,r),{...t,selected:t.selected.filter(r=>r.uid!==v)});break;}
   case'g26_Saint':if(v)api.saintBreak(s,t.p,v,t.context);else{s.breakContext={...t.context,g26SaintUsed:true};api.breakShields(s,t.p,t.uids);}break;
   default:throw Error('未実装のウィリデ選択：'+t.op);

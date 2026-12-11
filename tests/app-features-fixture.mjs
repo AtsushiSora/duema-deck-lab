@@ -1,3 +1,4 @@
+export * from '../dist/battle-track-ui.js';
 export * from '../dist/history-backup.js';
 export * from '../dist/practice-scenarios.js';
 export * from '../dist/editor-draft.js';
@@ -15,7 +16,7 @@ export * from '../dist/release-notes.js';
 export * from '../dist/log-card-links.js';
 export * from '../dist/strongest-cpu.js';
 export * from '../dist/deck-format.js';
-export {onlineDialogContent} from '../dist/online-ui.js';
+export {onlineDialogContent,onlineBoardAttack} from '../dist/online-ui.js';
 export * from '../dist/tabletop-view.js';
 export * from '../dist/card-printings.js';
 export * from '../dist/card-printing-ui.js';

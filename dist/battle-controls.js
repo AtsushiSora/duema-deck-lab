@@ -1,3 +1,4 @@
+import {battleActionLabels} from './battle-interaction-ui.js';
 // Shared presentation policy. Only supplied legal moves can become direct actions.
 export function battlePrimaryAction({actions=[],human=false,finished=false,decision=false,phase,
  selected=false,selectedMoves=[],selectedType,attacker=false,attackChoice=null,endReview=false}={}){
@@ -7,7 +8,7 @@ export function battlePrimaryAction({actions=[],human=false,finished=false,decis
  if(!human)return open('相手のターン','wait',true);
  if(endReview)return open('終了を確認','review');
  if(decision)return open('効果を選ぶ','choices');
- if(attackChoice)return open('攻撃する','confirmAttack');
+ if(attackChoice)return open(battleActionLabels.confirmAttack,'confirmAttack');
  if(phase==='charge')return selected?move(selectedMoves.find(a=>a.kind==='charge'),'マナに置く')||open('使用条件を確認','card'):move(actions.find(a=>a.kind==='skipCharge'),'マナを置かずに進む')||open('マナを選ぶ','choices');
  if(phase==='main'){
   if(selected){

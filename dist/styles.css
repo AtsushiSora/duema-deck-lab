@@ -423,3 +423,25 @@ dialog:has(.printing-grid)>:is(.dialog-head,.dialog-actions){flex-shrink:0}
 .online-happiness-art{display:block}
 
 .virtual-rule-note{margin:12px 0;padding:12px 14px;border:1px solid #d5ae52;border-radius:10px;background:#fff6d8;color:#684b14;font-size:13px;line-height:1.65;overflow-wrap:anywhere}.virtual-rule-note strong{display:block;margin-bottom:4px}.badge.virtual-rule-chip{margin-top:5px;background:#fff0c2;color:#765511;white-space:normal}
+
+/* Shared, readable card-use conditions without changing legal moves. */
+.battle-availability{display:flex;gap:8px;align-items:flex-start;padding:10px 12px;border:1px solid var(--border,#79858a);border-radius:10px;line-height:1.5;overflow-wrap:anywhere;font-size:13px}
+.battle-availability strong{flex:none}.battle-availability.is-unavailable{border-left:4px solid #b07e32}.battle-availability.is-available{border-left:4px solid #278a70}
+.battle-availability-badge{display:block;max-width:100%;padding:2px 4px;background:#17252be8;color:#fff;font-size:10px;line-height:1.35;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+.hand-shelf-card .battle-availability-badge{position:absolute;bottom:0;left:0;right:0}.play-creature>.creature-tap>.battle-availability-badge{position:absolute;bottom:14px;left:0;right:0}
+
+/* Confirm right, cancel left, reachable above the phone safe area in both modes. */
+.battle-action-bar{display:flex!important;flex-wrap:wrap;gap:8px;align-items:stretch;position:sticky;bottom:0;z-index:4;padding:8px 0 max(8px,env(safe-area-inset-bottom));background:var(--battle-surface,var(--surface,#f1f6f5));isolation:isolate}
+.battle-action-bar>.btn{min-height:44px;flex:1 1 110px;margin:0}.battle-action-bar>.primary{order:2}.battle-action-bar>.btn:not(.primary){order:1}
+@media(max-width:760px){.manual-mobile-dock button,.online-match :is(.online-dock,.online-control-dock) button{min-height:44px}.battle-action-bar{flex-wrap:nowrap}.battle-action-bar>.btn{flex-basis:0;font-size:14px;padding:10px 8px}}
+
+.battle-selection-progress{padding:8px 10px;border:1px solid var(--border,#7e9290);border-radius:10px;margin:8px 0;font-size:13px}.battle-selection-progress p{display:flex;flex-wrap:wrap;gap:6px;margin:0}.battle-selection-progress ul{list-style:none;padding:0;margin:6px 0 0;max-height:150px;overflow:auto}.battle-selection-progress li{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0}.battle-selection-progress .btn{min-width:48px;min-height:44px;flex:none}
+
+.battle-track-host{position:relative}.battle-track-hint{position:absolute;right:4px;bottom:2px;z-index:2;background:#152931e8;color:#fff;border-radius:6px;padding:2px 6px;font-size:10px;line-height:1.4;pointer-events:none;max-width:95%;white-space:nowrap}.battle-track-hint[hidden]{display:none}
+
+.online-payment-track{display:flex;gap:8px;overflow-x:auto;align-items:stretch}.online-payment-track>.btn{display:flex;flex-direction:column;flex:0 0 118px;min-height:44px;white-space:normal;padding:6px;border:2px solid var(--border,#718987)}.online-payment-track .online-mana-art{display:block;width:100%;height:auto;aspect-ratio:5/7}.online-payment-track .online-mana-art img{width:100%;height:100%;object-fit:contain}.online-payment-track>.btn[aria-pressed=true]{border:3px solid #129779;box-shadow:0 0 0 2px #fff inset}.online-payment-track .online-mana-copy{font-size:12px}
+.online-attack-targets{display:flex;gap:8px;align-items:center;overflow:auto;padding:6px;flex:none;max-height:90px}.online-attack-targets>*{flex:none}.online-attack-targets button{min-height:44px;font-size:13px}.online-field .is-target{outline:3px solid #18a885;outline-offset:-3px}
+
+.is-mobile-payment .mana-payment-footer{display:none!important}
+.manual-top-tools .battle-view-toggle{white-space:nowrap;min-width:74px;flex-shrink:0}
+@media(max-width:480px){.manual-topbar>[data-action=practice-goal]{font-size:10px;max-width:70px;padding:6px}.manual-top-tools .battle-view-toggle{padding-inline:6px}}

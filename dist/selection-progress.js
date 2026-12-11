@@ -1,0 +1,21 @@
+import {card,getLegalActions} from './engine.js';
+import {escapeBattleText as esc} from './battle-interaction-ui.js';
+const limits={g5Dolsuzaku:4,g26_Select:2,g4_Untap:3,g12Select:2,g19BojiSelect:2,g19Untap:3,g21Shutter:2,g21Fortress:3,g21BreakChoose:9};
+// Only resolve identities visible to the chooser. Never publish this model to the other seat.
+export function selectionProgressModel(s,viewer=s.decision?.player,actions=getLegalActions(s)){
+ const d=s.decision,t=d?.task;if(!d||d.player!==viewer)return null;
+ const values=d.type==='manaPayment'?d.selected:d.type==='extended'?t?.selected:d.chosen||d.selected;
+ if(!Array.isArray(values))return null;
+ const max=d.type==='manaPayment'?null:d.type==='mugen'?card(d.source).mugenCrime:d.type==='leaveMana'?3:d.type==='everShields'?2:d.type==='graveBottomStay1202'?6:d.type==='manaTop'||d.type==='infinityShields'?d.count:t?.op==='hyperCost'?t.n:t?.op==='g4_Gate'?t.n:t?.op==='g4_Untap'?t.max??3:t?.op==='g20Select'?t.max:limits[t?.op];
+ const pool=s.players.flatMap((p,who)=>['battle','mana','grave','extra','abyss',...(who===viewer?['hand']:[])].flatMap(z=>(p[z]||[]).map(x=>({x,zone:z,who}))));
+ const selected=values.map((v,i)=>{const uid=typeof v==='string'?v:v?.uid,row=pool.find(r=>r.x.uid===uid),visible=row&&!row.x.sealed&&(!row.x.faceDown||row.who===viewer),remove=actions.find(a=>d.type==='manaPayment'?a.kind==='selectMana'&&a.uid===uid:a.kind==='extended'&&d.choices[a.choice]?.value?.removeUid===uid);return {uid:uid||String(i),label:visible?card(row.x.cardId).name:'選択したカード '+(i+1),...(remove?{removeAction:remove.id}:{})};});
+ const finish=actions.find(a=>a.kind==='extended'&&d.choices[a.choice]?.value===null&&/確定/.test(a.label));
+ const optional=actions.some(a=>a.kind==='extended'&&d.choices[a.choice]?.value===null&&/確定|選ばない|使わない/.test(a.label));
+ return {count:values.length,...(Number.isFinite(max)?{max,remaining:Math.max(0,max-values.length)}:{}),optional,selected,...(finish?{finishAction:{id:finish.id,label:finish.label}}:{}),autoCommit:!optional&&d.type!=='manaPayment'};
+}
+export function selectionProgressHTML(model,{action='manual-selection-remove',context='',revision}={}){
+ if(!model)return '';const text=model.remaining===undefined?model.count+'枚選択':model.optional?`あと${model.remaining}枚まで選べます`:`あと${model.remaining}枚選んでください`;
+ return `<section class="battle-selection-progress" aria-label="選択済みのカード"><p role="status"><strong>${esc(text)}</strong><span>${model.optional&&model.count===0?'0枚でも確定できます':model.autoCommit?'必要数を選ぶと次へ進みます':model.optional?'少ない枚数でも確定できます':''}</span></p>${model.selected.length?`<ul>${model.selected.map((x,i)=>`<li><span>${i+1}. ${esc(x.label)}</span>${Number.isSafeInteger(x.removeAction)?`<button type="button" class="btn sm" data-action="${esc(action)}" data-index="${x.removeAction}" data-context="${esc(context)}" ${revision===undefined?'':`data-revision="${revision}"`} aria-label="${esc(x.label)}の選択を解除">解除</button>`:''}</li>`).join('')}</ul>`:''}</section>`;
+}
+
+export function selectionFinishHTML(model,{action='manual-selection-remove',context='',revision}={}){return model?.finishAction?`<div class="battle-action-bar"><button type="button" class="btn primary" data-action="${esc(action)}" data-index="${model.finishAction.id}" data-context="${esc(context)}" ${revision===undefined?'':`data-revision="${revision}"`}>${esc(model.finishAction.label)}</button></div>`:'';}
