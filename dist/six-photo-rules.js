@@ -1,3 +1,4 @@
+import{createVirtualShields2766}from'./virtual-shields2766.js';
 import{createVirtualOpening2765}from'./virtual-opening2765.js';
 import{createVirtualSeal2764}from'./virtual-seal2764.js';
 import{createVirtualExecution2763}from'./virtual-execution2763.js';
@@ -134,6 +135,7 @@ export function createSixPhotoRules(api){
  const virtualExecution2763=createVirtualExecution2763({...api,cost,consented:s=>virtual2761.consented(s),askConsent:(s,t)=>virtual2761.askConsent(s,t)});
  const virtualSeal2764=createVirtualSeal2764({...api,consented:s=>virtual2761.consented(s),askConsent:(s,t)=>virtual2761.askConsent(s,t)});
  const virtualOpening2765=createVirtualOpening2765(api);
+ const virtualShields2766=createVirtualShields2766({...api,consented:s=>virtual2761.consented(s),askConsent:(s,t)=>virtual2761.askConsent(s,t)});
  const virtualBook2762=createVirtualBook2762({...api,cost,virtualConsent2761:s=>virtual2761.consented(s),askVirtualConsent2761:(s,t)=>virtual2761.askConsent(s,t)});
  const egoist2757=createEgoist2757(api);
  const conditions2750=createExternalConditions2750({...api,beginEgoist2757:(...a)=>egoist2757.begin(...a),resolveExternalEvent2753:(...a)=>events2753.resolve(...a)});
@@ -1424,7 +1426,7 @@ export function createSixPhotoRules(api){
  }
  function ownShieldGraveOptions(s,p){
   const shields=s.players[p].shields;
-  return shields.flatMap((x,i)=>api.shieldCards(x).some(y=>!y.g37ShieldHeld)
+  return shields.flatMap((x,i)=>x.g2766ShieldPacket||api.shieldCards(x).some(y=>!y.g37ShieldHeld)
    ?[opt('シールド '+(i+1)+(x.faceUp?'：'+card(x).name:''),x.uid,10,x.faceUp?x.cardId:undefined)]
    :[]);
  }
@@ -3442,7 +3444,7 @@ export function createSixPhotoRules(api){
   if(origin==='grave'&&((!c?.g417Chance?.g1548ChanceR&&!(c?.type==='spell'&&graveSpell2605(s,t.p)))||!api.canMoveZone(s,t.p,'grave')))return null;
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
- function run(s,t){if(virtualOpening2765.run(s,t))return true;if(virtualSeal2764.run(s,t))return true;if(virtualExecution2763.run(s,t))return true;if(virtualBook2762.run(s,t))return true;if(virtual2761.run(s,t))return true;if(cruise2758.run(s,t))return true;if(egoist2757.run(s,t))return true;if(number2749.run(s,t))return true;if(rain2755.run(s,t))return true;if(events2753.run(s,t))return true;if(physical2744.run(s,t))return true;if(external2742.run(s,t))return true;if(gacha2740.run(s,t))return true;if(gamma2739.run(s,t))return true;if(stay2721.run(s,t))return true;if(offboard2711.run(s,t))return true;if(four2707.run(s,t))return true;if(carnival2706.run(s,t))return true;if(minogami2705.run(s,t))return true;if(ov2686.run(s,t))return true;if(thunder2597.run(s,t))return true;if(look2589.run(s,t))return true;if(ddd2588.run(s,t))return true;if(shield2587.run(s,t))return true;if(under2586.run(s,t))return true;
+ function run(s,t){if(virtualShields2766.run(s,t))return true;if(virtualOpening2765.run(s,t))return true;if(virtualSeal2764.run(s,t))return true;if(virtualExecution2763.run(s,t))return true;if(virtualBook2762.run(s,t))return true;if(virtual2761.run(s,t))return true;if(cruise2758.run(s,t))return true;if(egoist2757.run(s,t))return true;if(number2749.run(s,t))return true;if(rain2755.run(s,t))return true;if(events2753.run(s,t))return true;if(physical2744.run(s,t))return true;if(external2742.run(s,t))return true;if(gacha2740.run(s,t))return true;if(gamma2739.run(s,t))return true;if(stay2721.run(s,t))return true;if(offboard2711.run(s,t))return true;if(four2707.run(s,t))return true;if(carnival2706.run(s,t))return true;if(minogami2705.run(s,t))return true;if(ov2686.run(s,t))return true;if(thunder2597.run(s,t))return true;if(look2589.run(s,t))return true;if(ddd2588.run(s,t))return true;if(shield2587.run(s,t))return true;if(under2586.run(s,t))return true;
  if(reveal2583.run(s,t))return true;if(mela2582.run(s,t))return true;if(comparison2580.run(s,t))return true;if(migration2677.run(s,t))return true;if(quad2676.run(s,t))return true;if(world2675.run(s,t))return true;if(goldran2670.run(s,t))return true;if(held2578.run(s,t))return true;if(destroyCosts2533.run(s,t))return true;if(shieldCosts2654.run(s,t))return true;if(royal2657.run(s,t))return true;if(stages2658.run(s,t))return true;if(cardTypesMiroku2655.run(s,t))return true;if(extraCosts2532.run(s,t))return true;if(psychic2530.run(s,t))return true;if(dragheart2379.run(s,t))return true;if(psychic2378.run(s,t))return true;if(volg2377.run(s,t))return true;if(jet2375.run(s,t))return true;if(saint2374.run(s,t))return true;if(psychic2373.run(s,t))return true;if(psychic2372.run(s,t))return true;if(gneo2371.run(s,t))return true;if(gokudragon2369.run(s,t))return true;if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
  case'g34_HappyEnd2744':{const host=sourceHost474(s,t);if(host&&!host.x.g1175DSwitched)start(s,t,[{op:'ExternalFact2742',fact:'happyFlip',yes:[{op:'HappyFlip2744'}]}]);break;}
   case'g34_HappyFlip2744':{const host=sourceHost474(s,t);if(!host||host.x.g1175DSwitched)break;host.x.g1175DSwitched=true;api.log(s,t.p,'happySwitch','幸せスイッチで実際に上下逆さまにしてプロポーズした',{cardId:t.source});start(s,t,[{op:'ExternalFact2742',fact:'happyReply',yes:[{op:'HappyLife2744'}]}]);break;}

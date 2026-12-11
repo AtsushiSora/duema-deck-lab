@@ -1,5 +1,5 @@
 // A shield is a group of physical cards; its stable group identity survives a partial move.
-export const shieldCards=x=>x?[x,...(x.shieldStack||[])]:[];
+export const shieldCards=x=>x?[...(x.g2766ShieldPacket?[]:[x]),...(x.shieldStack||[])]:[];
 export const shieldGroup=x=>x.shieldGroup||x.uid;
 export const findShield=(own,uid)=>own.shields.find(x=>x.uid===uid||shieldGroup(x)===uid);
 export function attachShield(own,uid,x,{faceUp=true}={}){const root=findShield(own,uid);if(!root)return false;root.shieldGroup=shieldGroup(root);x.faceUp=faceUp;if(faceUp)x.shieldCardOnly=true;else delete x.shieldCardOnly;(root.shieldStack??=[]).push(x);return true;}

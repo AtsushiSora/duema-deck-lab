@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-11",
   "catalogueNames": 11887,
-  "supportedNames": 11877,
-  "pendingNames": 10,
-  "phase": 2765,
+  "supportedNames": 11878,
+  "pendingNames": 9,
+  "phase": 2766,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -50,23 +50,19 @@
     }
   ],
   "pendingByType": {
-    "呪文": 4,
     "クリーチャー": 3,
+    "呪文": 3,
     "NEOクリーチャー": 1,
     "進化クリーチャー(進化V)": 1,
     "進化クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 8,
+    "未対応の能力文": 7,
     "複数面・特殊カードタイプまたは情報不足": 1,
     "未対応の進化V能力": 1
   },
   "reasonExamples": {
     "未対応の能力文": [
-      {
-        "id": "promoy13-20141225",
-        "name": "Spread Joy to the World!"
-      },
       {
         "id": "dm22rp2-007",
         "name": "あるまじきモンジロー"
@@ -74,6 +70,10 @@
       {
         "id": "dm23bd4-010",
         "name": "キズナ・チャージャー"
+      },
+      {
+        "id": "dmex03-021",
+        "name": "スーパーしりとりガー"
       }
     ],
     "複数面・特殊カードタイプまたは情報不足": [
@@ -940961,14 +940961,300 @@
       ],
       "resume": "Continue PackE native packet-base work independently. Spread awaits the explicit shield-opening / photograph-SNS simplification reply. Preserve official QAs37819/37820/37821 and original physical IDs. No push/publication/Netlify/automation.",
       "remainingVirtualPackReview": "tools/virtual-pack-remaining-review-2765.json"
+    },
+    {
+      "phase": 2766,
+      "status": "verified-local-user-approved-virtual-rule",
+      "checkedAt": "2026-12-11T09:22:28.437Z",
+      "baseline": "45529e0e007ad96880c9f6d1d7c7e570a2cd8640",
+      "before": 11877,
+      "currentNames": 11878,
+      "supported": 11878,
+      "target": 11887,
+      "remainingNames": 9,
+      "actionableRemaining": 8,
+      "added": [
+        {
+          "id": "promoy13-20141225",
+          "name": "Spread Joy to the World!"
+        }
+      ],
+      "manifest": "tools/support-phase-2766.json",
+      "results": {
+        "official-2766": {
+          "name": "official-2766",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2766.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.568,
+          "log": "tmp/duema-target-10000/official-2766.log",
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2766-fixed": {
+          "name": "focused-2766-fixed",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2766-effects.test.mjs"
+          ],
+          "code": 1,
+          "timedout": false,
+          "seconds": 1.472,
+          "log": "tmp/duema-target-10000/focused-2766-fixed.log",
+          "logSha256": "3bfdd450b40835f829ab3e41ed0afe38fc4fefb86c53c10f4dacac3a0938fe35"
+        },
+        "shield-move-2766": {
+          "name": "shield-move-2766",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=whole-shield mana movement",
+            "tests/standard2766-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.868,
+          "log": "tmp/duema-target-10000/shield-move-2766.log",
+          "logSha256": "aeccee73dd30d8a37f454eedfe58a0ba67fb8bfb23edcb7e7be4ed06cd85f246"
+        },
+        "attachments-2766": {
+          "name": "attachments-2766",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=card-only reset",
+            "tests/standard2766-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.866,
+          "log": "tmp/duema-target-10000/attachments-2766.log",
+          "logSha256": "929a80ffcd55ffcd79de16a938b8cf06389d97d0b53be02f82630dfb85332549"
+        },
+        "related-2766": {
+          "name": "related-2766",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2420-effects.test.mjs",
+            "tests/standard2692-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 51.705,
+          "log": "tmp/duema-target-10000/related-2766.log",
+          "logSha256": "f10069d870492914d3ae00b64f505228123ffa1145655db83940f3670eaf4e29"
+        },
+        "check-2766-final": {
+          "name": "check-2766-final",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.586,
+          "log": "tmp/duema-target-10000/check-2766-final.log",
+          "logSha256": "1c30e1cdc019be9e203064ae59356d627b6e84b509bfd3546b4fdd35d0549afd"
+        },
+        "invariants-2766": {
+          "name": "invariants-2766",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2766/invariants.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.504,
+          "log": "tmp/duema-target-10000/invariants-2766.log",
+          "logSha256": "f6cbf7af6fe0362533cc749548701111c52760c9ac9669dc34800ee26febd2bf"
+        },
+        "audit-2766": {
+          "name": "audit-2766",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.906,
+          "log": "tmp/duema-target-10000/audit-2766.log",
+          "logSha256": "a7c65670da019518347f5d7edf284279b311772fd6946a3e008cf37c86f1386b"
+        }
+      },
+      "totalTestsPassed": 112,
+      "cases": [
+        "phase2766 full official faces, stats, images, restrictions and original/reprint IDs",
+        "each player gets one non-card unopened shield; no contents or original physical IDs are generated until leaving 0",
+        "one ordinary native break opens exactly five cards, adds five to hand but counts as one broken shield 0",
+        "native S-Trigger declarations see all five newly opened cards, pay no mana and never turn one pack into five shields 0",
+        "All Delete moves cards but leaves the unopened non-card packet shield without RNG or a bogus deck card 0",
+        "encrypted shield choice keeps packet product but no hidden contents, then only the defender gets the opened private hand 0",
+        "each player gets one non-card unopened shield; no contents or original physical IDs are generated until leaving 1",
+        "one ordinary native break opens exactly five cards, adds five to hand but counts as one broken shield 1",
+        "native S-Trigger declarations see all five newly opened cards, pay no mana and never turn one pack into five shields 1",
+        "All Delete moves cards but leaves the unopened non-card packet shield without RNG or a bogus deck card 1",
+        "encrypted shield choice keeps packet product but no hidden contents, then only the defender gets the opened private hand 1",
+        "the editor warning and in-game agreement explain the approved shield and photo/SNS simplification",
+        "whole-shield mana movement opens into five physical cards of the shield owner and no phantom pack card 0",
+        "whole-shield mana movement opens into five physical cards of the shield owner and no phantom pack card 1",
+        "card-only reset removes an attached real shield card but preserves unopened packet, without drawing its five contents 0",
+        "card-only reset removes an attached real shield card but preserves unopened packet, without drawing its five contents 1",
+        "phase2420 full official faces, stats, images, restrictions and original/reprint IDs",
+        "QA47917 Petroba chooses THREE original groups before revealing, freely reverses top three assignments, faceUP no group count change 0",
+        "Petroba decline every shield never reveals, zero shields cannot offer, no partial stack 0",
+        "Petroba inherited attack counts PHYSICAL shield cards, may put noncreature element but never spell or equal cost 0",
+        "Death Phoenix paid7 entry mandatory enemy destruction, SA W2 and own attack hand/grave strictly below7 spell only 0",
+        "RRR native grave evolution dark creature only, pays5, powered breaker and discards once for each physical card 0",
+        "RRR central actual link with M retains Phoenix underneath, inherited caster uses current aggregate cost to cast7 0",
+        "Endless optional own and enemy pairs chosen by caster, keeps whole evolution bundle and no grave departures 0",
+        "QA49094 whole linked M RRR Phoenix bundle under owner chosen Extreme God part 0,left",
+        "QA49094 whole linked M RRR Phoenix bundle under owner chosen Extreme God part 0,right",
+        "QA49096 actual AllDelete chooses exactly one linked God; Phoenix follows RRR only 0,left",
+        "QA49096 actual AllDelete chooses exactly one linked God; Phoenix follows RRR only 0,center",
+        "QA49602 actual RisingNEX uses linked Endless and Delete as two physical evolution bases 0",
+        "Encrypted Petroba choose destinations then freely assign revealed cards without physical loss 0",
+        "QA47917 Petroba chooses THREE original groups before revealing, freely reverses top three assignments, faceUP no group count change 1",
+        "Petroba decline every shield never reveals, zero shields cannot offer, no partial stack 1",
+        "Petroba inherited attack counts PHYSICAL shield cards, may put noncreature element but never spell or equal cost 1",
+        "Death Phoenix paid7 entry mandatory enemy destruction, SA W2 and own attack hand/grave strictly below7 spell only 1",
+        "RRR native grave evolution dark creature only, pays5, powered breaker and discards once for each physical card 1",
+        "RRR central actual link with M retains Phoenix underneath, inherited caster uses current aggregate cost to cast7 1",
+        "Endless optional own and enemy pairs chosen by caster, keeps whole evolution bundle and no grave departures 1",
+        "QA49094 whole linked M RRR Phoenix bundle under owner chosen Extreme God part 1,left",
+        "QA49094 whole linked M RRR Phoenix bundle under owner chosen Extreme God part 1,right",
+        "QA49096 actual AllDelete chooses exactly one linked God; Phoenix follows RRR only 1,left",
+        "QA49096 actual AllDelete chooses exactly one linked God; Phoenix follows RRR only 1,center",
+        "QA49602 actual RisingNEX uses linked Endless and Delete as two physical evolution bases 1",
+        "Encrypted Petroba choose destinations then freely assign revealed cards without physical loss 1",
+        "Petroba native entire revealed batch replacement 0,dmx12b-010",
+        "Petroba native entire revealed batch replacement 0,dm22ex1-086",
+        "Petroba actual Fuujin prevents adding shields without consuming any deck cards 0",
+        "Death Phoenix borrowed Charger can use native finish replacement and actual Apul prevents grave casting 0",
+        "Petroba fewer deck cards reveals what exists then native deck loss after assignment 0",
+        "RRR no Dark creature grave never offers illegal summon; Phoenix prefix does not pass into evolution 0",
+        "804.4 queued Phoenix cost follows surviving RRR after representative M leaves rather than old aggregate8 0",
+        "Petroba native entire revealed batch replacement 1,dmx12b-010",
+        "Petroba native entire revealed batch replacement 1,dm22ex1-086",
+        "Petroba actual Fuujin prevents adding shields without consuming any deck cards 1",
+        "Death Phoenix borrowed Charger can use native finish replacement and actual Apul prevents grave casting 1",
+        "Petroba fewer deck cards reveals what exists then native deck loss after assignment 1",
+        "RRR no Dark creature grave never offers illegal summon; Phoenix prefix does not pass into evolution 1",
+        "804.4 queued Phoenix cost follows surviving RRR after representative M leaves rather than old aggregate8 1",
+        "Endless actual shield trigger enters free on defending turn and may decline each whole pair 0",
+        "Encrypted owner chooses linked upper God physical part after opponent Endless reserves both pairs 0",
+        "Endless actual shield trigger enters free on defending turn and may decline each whole pair 1",
+        "Encrypted owner chooses linked upper God physical part after opponent Endless reserves both pairs 1",
+        "phase2692 full official faces, stats, images, restrictions and original/reprint IDs",
+        "paid9 colorless9000 attack12000 native speed and triple break 0",
+        "mixed triple reveals all, puts only ST into hand and completes all grave arrivals before declaration 0",
+        "native retained ST may be used and bounce original physical Sapphire 0",
+        "all three trigger declarations survive first ST removing source 0",
+        "live blanket shield ST grant is captured for whole batch before its own shield source leaves 0",
+        "having ST stays distinct from being allowed to cast a locked spell ST 0",
+        "stacked shield splits physical ST from nonST while counting hand group once 0",
+        "ignored or sealed source has ordinary break and reveals no hidden cards 0,true",
+        "ignored or sealed source has ordinary break and reveals no hidden cards 0,false",
+        "same-controller burn competes explicitly and never chains across AES 0,true",
+        "same-controller burn competes explicitly and never chains across AES 0,false",
+        "active attacker replacement excludes defending Alcadia guard before any inspection 0",
+        "native Carol grave shuffle and Dionysus cannot chain on replaced nonST grave move 0",
+        "copied live Sapphire ability works without changing original physical card ID 0",
+        "encrypted account service moves all physical cards before revealing trigger window 0",
+        "paid9 colorless9000 attack12000 native speed and triple break 1",
+        "mixed triple reveals all, puts only ST into hand and completes all grave arrivals before declaration 1",
+        "native retained ST may be used and bounce original physical Sapphire 1",
+        "all three trigger declarations survive first ST removing source 1",
+        "live blanket shield ST grant is captured for whole batch before its own shield source leaves 1",
+        "having ST stays distinct from being allowed to cast a locked spell ST 1",
+        "stacked shield splits physical ST from nonST while counting hand group once 1",
+        "ignored or sealed source has ordinary break and reveals no hidden cards 1,true",
+        "ignored or sealed source has ordinary break and reveals no hidden cards 1,false",
+        "same-controller burn competes explicitly and never chains across AES 1,true",
+        "same-controller burn competes explicitly and never chains across AES 1,false",
+        "active attacker replacement excludes defending Alcadia guard before any inspection 1",
+        "native Carol grave shuffle and Dionysus cannot chain on replaced nonST grave move 1",
+        "copied live Sapphire ability works without changing original physical card ID 1",
+        "encrypted account service moves all physical cards before revealing trigger window 1",
+        "nonactive creature break allows active defender Alcadia before Sapphire classification 0",
+        "queued ST draws see the nonST spell already in grave after replacement 0",
+        "private break choice is not revealed until a replacement is selected on both account projections 0",
+        "nonactive creature break allows active defender Alcadia before Sapphire classification 1",
+        "queued ST draws see the nonST spell already in grave after replacement 1",
+        "private break choice is not revealed until a replacement is selected on both account projections 1",
+        "active defending dm24rp2-028 replacement precedes nonactive Sapphire 0",
+        "active defending dm24-006 replacement precedes nonactive Sapphire 0",
+        "active defending dm24rp2-028 replacement precedes nonactive Sapphire 1",
+        "active defending dm24-006 replacement precedes nonactive Sapphire 1",
+        "ordinary Carol shield grave move still replaces normally when Sapphire is absent 0",
+        "ordinary Carol shield grave move still replaces normally when Sapphire is absent 1",
+        "replacement markers never suppress a later independent grave-to-mana replacement 0",
+        "replacement markers never suppress a later independent grave-to-mana replacement 1",
+        "active defender Shield Saver precedes nonactive Sapphire plus burn choice 0,true",
+        "active defender Shield Saver precedes nonactive Sapphire plus burn choice 0,false",
+        "active defender Shield Saver precedes nonactive Sapphire plus burn choice 1,true",
+        "active defender Shield Saver precedes nonactive Sapphire plus burn choice 1,false",
+        "actual permanent Memotta copy uses Sapphire replacement then native ST bounces original physical Memotta 0",
+        "actual permanent Memotta copy uses Sapphire replacement then native ST bounces original physical Memotta 1"
+      ],
+      "compatibility": {
+        "phase": 2766,
+        "baseline": "45529e0e007ad96880c9f6d1d7c7e570a2cd8640",
+        "before": 11877,
+        "after": 11878,
+        "newTypes": 1,
+        "oldDefinitionsUnchanged": 11877,
+        "oldImageUrlsUnchanged": 11877,
+        "oldPrintingsUnchanged": 3499,
+        "newPrintings": 0,
+        "duplicateIds": 0,
+        "duplicateNames": 0,
+        "catalogueChanges": [],
+        "oldDetailsDecksHistoryUnchanged": true,
+        "roomSchemaVersion": 1,
+        "optionalState": "Only optional virtualConsent2766/virtualSerial2766 and per-new-instance provenance; no old game, deck or history migration",
+        "condition": "Only new unopened packet shields are non-card roots excluded from ordinary card selectors/physical-card audit. Whole shield moves materialize five new native cards with stable group identity; existing physical IDs, deck rows, histories and schema1 stay unchanged. Ordinary card-only reset still removes attachments while retaining the packet.",
+        "compatibility": "Original canonical IDs, print IDs, deck rows, storage keys and histories preserved"
+      },
+      "coverage": {
+        "oneUnopenedPackOneShieldZeroOrdinaryCards": true,
+        "noSamplingBeforeOpening": true,
+        "fiveHandCardsOneBrokenShield": true,
+        "nativeFreeSTDeclarations": true,
+        "nativeWholeShieldManaAndCardOnlyReset": true,
+        "attachedCardsAndOldStackedShieldRegressions": true,
+        "encryptedPrivateHandAndRestore": true,
+        "editorAndMutualConsentNotice": true
+      },
+      "failuresResolved": [
+        {
+          "run": "focused-2766",
+          "reason": "Test RNG counter included ordinary fixture setup, one fixture used a nonexistent generic task, and async fixture reset RNG before awaiting. Corrected fixture boundaries and task; confirmed native slot/shield behavior independently."
+        },
+        {
+          "run": "focused-2766-fixed",
+          "reason": "Two movement cases exposed the legacy whole-shield choice filter excluding non-card packet roots. Added a scoped packet option; shield-move-2766 passed. Added card-only attachment reset/orphan handling and both attachment cases passed."
+        }
+      ],
+      "unverified": [
+        "No live authenticated two-human browser match was run; scoped encrypted authoritative service tests passed.",
+        "Historical full npm test and earlier deferred manual/long validations remain interrupted or unconfirmed.",
+        "No actual photograph or SNS publication is performed, as accepted by the user's reply to the proposed simplified rule.",
+        "超電磁 パックE remains to implement: five-card native evolution bases, partial selection, covered evolution and exactly-once opening."
+      ],
+      "resume": "Implement the final virtual-pack card 超電磁 パックE and verify official QAs37819/37820/37821, native five-card bases, selective removal, covered evolution and private storage. No push/publication/Netlify/automation."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2765,
-    "nextPhase": 2766,
+    "lastVerifiedPhase": 2766,
+    "nextPhase": 2767,
     "workInProgress": false,
     "nextCandidates": [
-      "promoy13-20141225",
       "dm22rp2-007",
       "dmex03-021",
       "dmex08-153",
@@ -940979,7 +941265,7 @@
       "dmx22b-044"
     ],
     "steps": [
-      "Continue PackE native packet-base work independently. Spread awaits the explicit shield-opening / photograph-SNS simplification reply. Preserve official QAs37819/37820/37821 and original physical IDs. No push/publication/Netlify/automation."
+      "Implement the final virtual-pack card 超電磁 パックE and verify official QAs37819/37820/37821, native five-card bases, selective removal, covered evolution and private storage. No push/publication/Netlify/automation."
     ],
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
@@ -941195,11 +941481,11 @@
     "registrationTarget": {
       "target": 11887,
       "startCount": 11844,
-      "currentCount": 11877,
-      "remaining": 10,
+      "currentCount": 11878,
+      "remaining": 9,
       "status": "active-manual-user-request",
-      "phase": 2765,
-      "actionableRemaining": 9
+      "phase": 2766,
+      "actionableRemaining": 8
     },
     "deferredRegistrationCandidates": [
       {
@@ -941825,11 +942111,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2765,
-      "baseline": "65761b16e30477e2c3748e72988b57a6c213476e",
-      "supportedNames": 11877,
-      "artifact": "tools/target10000-registration-checkpoint-2765.json",
-      "checkedAt": "2026-12-11T06:53:00.728Z"
+      "phase": 2766,
+      "baseline": "45529e0e007ad96880c9f6d1d7c7e570a2cd8640",
+      "supportedNames": 11878,
+      "artifact": "tools/target10000-registration-checkpoint-2766.json",
+      "checkedAt": "2026-12-11T09:22:28.437Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -944895,8 +945181,8 @@
       "baseline": "f8d5d7dcbe0b7193b6db3e1fe09628b9800cb146",
       "startNames": 11844,
       "target": 11887,
-      "currentNames": 11877,
-      "remaining": 10,
+      "currentNames": 11878,
+      "remaining": 9,
       "targetCards": [
         {
           "id": "dmex08-305",
@@ -944961,7 +945247,10 @@
         {
           "id": "promoy13-20141225",
           "name": "Spread Joy to the World!",
-          "category": "external-condition-actual-input-approved"
+          "category": "external-condition-actual-input-approved",
+          "status": "verified-local",
+          "phase": 2766,
+          "mode": "user-approved-virtual-pack"
         },
         {
           "id": "promoy20-thankyou20",
@@ -945282,8 +945571,8 @@
       "pages": false,
       "netlify": false,
       "automaticRegistrationPaused": true,
-      "lastVerifiedPhase": 2765,
-      "actionableRemaining": 9
+      "lastVerifiedPhase": 2766,
+      "actionableRemaining": 8
     },
     "resolvedRegistrationValidations": [
       {
@@ -984481,8 +984770,8 @@
       "baseline": "f8d5d7dcbe0b7193b6db3e1fe09628b9800cb146",
       "startNames": 11844,
       "target": 11887,
-      "currentNames": 11877,
-      "remaining": 10,
+      "currentNames": 11878,
+      "remaining": 9,
       "targetCards": [
         {
           "id": "dmex08-305",
@@ -984547,7 +984836,10 @@
         {
           "id": "promoy13-20141225",
           "name": "Spread Joy to the World!",
-          "category": "external-condition-actual-input-approved"
+          "category": "external-condition-actual-input-approved",
+          "status": "verified-local",
+          "phase": 2766,
+          "mode": "user-approved-virtual-pack"
         },
         {
           "id": "promoy20-thankyou20",
@@ -984868,8 +985160,8 @@
       "pages": false,
       "netlify": false,
       "automaticRegistrationPaused": true,
-      "lastVerifiedPhase": 2765,
-      "actionableRemaining": 9
+      "lastVerifiedPhase": 2766,
+      "actionableRemaining": 8
     },
     "latestLongUiVerification2744": {
       "status": "interrupted-pass-fail-unconfirmed",
@@ -985216,14 +985508,6 @@
     },
     "pendingVirtualPackCards2765": [
       {
-        "id": "promoy13-20141225",
-        "name": "Spread Joy to the World!",
-        "status": "awaiting-user-rule-selection",
-        "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy13-20141225",
-        "question": "Open a broken packet into five hand cards with native S-Triggers; omit actual photograph/SNS posting, or defer this card?",
-        "reason": "Printed text has no explicit opened-shield procedure, and the current physical-input policy does not authorize omitting actual photograph/SNS instructions. No guessed implementation or registration."
-      },
-      {
         "id": "dmx22b-044",
         "name": "超電磁 パックE",
         "status": "not-implemented-native-packet-bases",
@@ -985249,7 +985533,12 @@
           "Verify exactly-once opening on shield break/departure, original main-card UID, native owner, encrypted private choices and restoration before registration."
         ]
       }
-    ]
+    ],
+    "spreadSimplification2766": {
+      "approved": true,
+      "userReply": "お願い",
+      "checkpoint": "tools/target10000-registration-checkpoint-2766.json"
+    }
   },
   "registeredCardVerification": {
     "checkedAt": "2026-12-06T16:41:51.204324+00:00",
@@ -985259,8 +985548,8 @@
       "status": "PAUSED",
       "verifiedAt": "2026-11-15"
     },
-    "supportedNames": 11877,
-    "pendingNames": 10,
+    "supportedNames": 11878,
+    "pendingNames": 9,
     "fullSuiteStatus": "中断・合否未確認",
     "scope": "進捗の全387バッチ、バッチ履歴導入前のGit版、ローカルの既存ログを照合。ログの合格はテスト名とファイルを一意に結び付けられる場合に採用し、過去ログの合格と今回の合格は別の状態にした。名前が保存されていない回や曖昧なログは該当テストの合否を確定していない。カードIDはテストの定義、登録manifestまたは使用フィクスチャから解決できたもの。",
     "inventory": {
@@ -1037113,13 +1037402,13 @@
       }
     },
     "latestRegistrationBatch": {
-      "phase": 2765,
-      "artifact": "tools/target10000-registration-checkpoint-2765.json",
+      "phase": 2766,
+      "artifact": "tools/target10000-registration-checkpoint-2766.json",
       "unverified": [
         "No live authenticated two-human browser match was run; scoped encrypted authoritative service tests passed.",
         "Historical full npm test and earlier deferred manual/long validations remain interrupted or unconfirmed.",
-        "related-2765 was manually interrupted after 243.088 seconds because hero-challenge includes 12 complete CPU games and replays. Its pass/fail remains unconfirmed; no broad rerun. Scoped opening regressions (18 cases) and two challenge initial-setup cases passed separately. Full hero-match simulations were not required for the isolated start-setup refactor and remain unconfirmed.",
-        "Two pack cards remain unimplemented: Spread Joy to the World! (shield opening / omission of photo and SNS question pending), 超電磁 パックE (unopened evolution-base counting, partial selection, covered evolution and departure semantics)."
+        "No actual photograph or SNS publication is performed, as accepted by the user's reply to the proposed simplified rule.",
+        "超電磁 パックE remains to implement: five-card native evolution bases, partial selection, covered evolution and exactly-once opening."
       ]
     },
     "latestArtistMetadataCorrection": {
