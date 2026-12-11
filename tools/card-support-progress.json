@@ -1,10 +1,10 @@
 {
   "checkedAt": "2026-12-11",
   "catalogueNames": 11887,
-  "supportedNames": 11855,
-  "pendingNames": 32,
-  "phase": 2750,
-  "added": 1,
+  "supportedNames": 11858,
+  "pendingNames": 29,
+  "phase": 2752,
+  "added": 3,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
   "nextAbilityGroups": [
@@ -55,8 +55,8 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 14,
     "進化クリーチャー": 2,
+    "クリーチャー": 11,
     "呪文": 12,
     "NEOクリーチャー": 1,
     "ドラグハート・フォートレス": 1,
@@ -64,16 +64,12 @@
     "進化クリーチャー(進化V)": 1
   },
   "reasons": {
-    "未対応の能力文": 27,
+    "未対応の能力文": 24,
     "複数面・特殊カードタイプまたは情報不足": 4,
     "未対応の進化V能力": 1
   },
   "reasonExamples": {
     "未対応の能力文": [
-      {
-        "id": "dmex08-305",
-        "name": "「ライジンオー見参！」"
-      },
       {
         "id": "dmx22b-018",
         "name": "「我」の極 エゴイスト"
@@ -81,6 +77,10 @@
       {
         "id": "promoy20-039",
         "name": "20thSP じーさん"
+      },
+      {
+        "id": "promoy15-0101",
+        "name": "Forbidden New Year"
       }
     ],
     "複数面・特殊カードタイプまたは情報不足": [
@@ -934928,16 +934928,598 @@
         "automation": false
       },
       "next": "Continue ordinary primary-evidence work and practical bug fixes. Keep low-use physical cards deferred and do not count the two ordinary held cards as supported."
+    },
+    {
+      "phase": 2752,
+      "status": "verified-local",
+      "checkedAt": "2026-12-11T03:24:30.037Z",
+      "baseline": "80c3cfc3538aa1ed222ed23dca427a7f5484e626",
+      "before": 11855,
+      "currentNames": 11858,
+      "supported": 11858,
+      "pending": 29,
+      "target": 11887,
+      "remainingNames": 29,
+      "added": [
+        {
+          "id": "dmx22b-109",
+          "name": "鋼龍 クシャルダオラ"
+        },
+        {
+          "id": "dmex08-305",
+          "name": "「ライジンオー見参！」"
+        },
+        {
+          "id": "promoy7-059",
+          "name": "炎舌実況 DJ・ショー"
+        }
+      ],
+      "reprints": [
+        {
+          "id": "dmex08-306",
+          "canonicalId": "dmex08-305",
+          "name": "「ライジンオー見参！」",
+          "countedAsNewType": false
+        },
+        {
+          "id": "dmex08-307",
+          "canonicalId": "dmex08-305",
+          "name": "「ライジンオー見参！」",
+          "countedAsNewType": false
+        },
+        {
+          "id": "dmx22b-100",
+          "canonicalId": "promoy7-059",
+          "name": "炎舌実況 DJ・ショー",
+          "countedAsNewType": false
+        }
+      ],
+      "manifest": "tools/support-phase-2752.json",
+      "results": {
+        "official-2752": {
+          "name": "official-2752",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2752.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.415,
+          "log": "tmp/duema-target-10000/official-2752.log",
+          "logSha256": "afdf4fbbaf257ed7e774102825f34bdc579af0f375d2da775328ac7bfe32f132"
+        },
+        "focused-2752-boundaries": {
+          "name": "focused-2752-boundaries",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/standard2752-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 6.598,
+          "log": "tmp/duema-target-10000/focused-2752-boundaries.log",
+          "logSha256": "5cf8c04bc70896f47fa35e17b92c57e7e604c3c12fd71f0becea6c4fe20e170c"
+        },
+        "related-2752-conditions": {
+          "name": "related-2752-conditions",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/standard2750-effects.test.mjs",
+            "tests/external-conditions2750-online.test.mjs",
+            "tests/standard2749-effects.test.mjs",
+            "tests/standard577-effects.test.mjs",
+            "tests/reconstruction-entry2751.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 145.694,
+          "log": "tmp/duema-target-10000/related-2752-conditions.log",
+          "logSha256": "e39e775e294d3c1c114bf2b6f28f4eee4a562549c4ad661642a57a89b573a8a7"
+        },
+        "related-2752-app": {
+          "name": "related-2752-app",
+          "command": [
+            "node",
+            "--test",
+            "--test-concurrency=1",
+            "tests/manual-app.test.mjs",
+            "tests/online-app.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 86.383,
+          "log": "tmp/duema-target-10000/related-2752-app.log",
+          "logSha256": "54206a886e3fcaf2fe813adcfa7c874d7db6214475298eaa6b03474c07c69268"
+        },
+        "check-2752": {
+          "name": "check-2752",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 25.559,
+          "log": "tmp/duema-target-10000/check-2752.log",
+          "logSha256": "6531be1c4e117e2152ef0c6096f6e91ac17c2eb31e9ab5bac7ee9ee2d502fa90"
+        },
+        "invariants-2752": {
+          "name": "invariants-2752",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2752/invariants.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.796,
+          "log": "tmp/duema-target-10000/invariants-2752.log",
+          "logSha256": "3e6ac40b1e0d7fe24619f8eca51cdd84fa7ed77daf0a14fb2b0b5cdd36f0f6d4"
+        },
+        "audit-2752": {
+          "name": "audit-2752",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.931,
+          "log": "tmp/duema-target-10000/audit-2752.log",
+          "logSha256": "fa98d5c533411ff9f41065ea47403f2e71e7e6f9ddab8fcd6f6d62dac8f948e8"
+        }
+      },
+      "totalTestsPassed": 378,
+      "cases": [
+        "phase2752 full official faces, stats, images, restrictions and original/reprint IDs",
+        "native entry asks one retained actual condition before any further effect 0,dmx22b-109",
+        "native entry asks one retained actual condition before any further effect 0,dmex08-305",
+        "native entry asks one retained actual condition before any further effect 0,promoy7-059",
+        "wind condition only excludes opponent choices, not own choices 0,false",
+        "wind condition only excludes opponent choices, not own choices 0,true",
+        "Kushal native attack taps an already tapped target too, locks exactly the next opponent start and breaks two 0",
+        "Raijin native battle uses actual venue condition, not power comparison when true 0,false",
+        "Raijin native battle uses actual venue condition, not power comparison when true 0,true",
+        "Raijin cannot leave to grave until actual attendance changes 0",
+        "Raijin cannot leave to hand until actual attendance changes 0",
+        "Raijin cannot leave to mana until actual attendance changes 0",
+        "Raijin cannot leave to deck until actual attendance changes 0",
+        "Raijin cannot leave to shields until actual attendance changes 0",
+        "Raijin zero-power immunity is checked after actual input, and attendance update resumes state-based destruction 0",
+        "Raijin blocks and wins a stronger attacker without losing shields 0",
+        "DJ actual entry RPS determines speed attacker and native summoning sickness 0,false",
+        "DJ actual entry RPS determines speed attacker and native summoning sickness 0,true",
+        "DJ repeated battle RPS boosts stack until turn end and venue power is continuous 0",
+        "DJ losing the battle RPS grants no bonus and resolves ordinary battle 0",
+        "continuous actual facts survive saved games while copied and ignored abilities retain native semantics 0,dmx22b-109",
+        "continuous actual facts survive saved games while copied and ignored abilities retain native semantics 0,dmex08-305",
+        "continuous actual facts survive saved games while copied and ignored abilities retain native semantics 0,promoy7-059",
+        "new power/protection conditions reject updates during a block choice without mutating it 0",
+        "new venue UI uses each actual condition wording and never labels weather as clothing 0",
+        "both accounts must confirm initial weather and RPS reports, including a disputed actual result 0",
+        "native entry asks one retained actual condition before any further effect 1,dmx22b-109",
+        "native entry asks one retained actual condition before any further effect 1,dmex08-305",
+        "native entry asks one retained actual condition before any further effect 1,promoy7-059",
+        "wind condition only excludes opponent choices, not own choices 1,false",
+        "wind condition only excludes opponent choices, not own choices 1,true",
+        "Kushal native attack taps an already tapped target too, locks exactly the next opponent start and breaks two 1",
+        "Raijin native battle uses actual venue condition, not power comparison when true 1,false",
+        "Raijin native battle uses actual venue condition, not power comparison when true 1,true",
+        "Raijin cannot leave to grave until actual attendance changes 1",
+        "Raijin cannot leave to hand until actual attendance changes 1",
+        "Raijin cannot leave to mana until actual attendance changes 1",
+        "Raijin cannot leave to deck until actual attendance changes 1",
+        "Raijin cannot leave to shields until actual attendance changes 1",
+        "Raijin zero-power immunity is checked after actual input, and attendance update resumes state-based destruction 1",
+        "Raijin blocks and wins a stronger attacker without losing shields 1",
+        "DJ actual entry RPS determines speed attacker and native summoning sickness 1,false",
+        "DJ actual entry RPS determines speed attacker and native summoning sickness 1,true",
+        "DJ repeated battle RPS boosts stack until turn end and venue power is continuous 1",
+        "DJ losing the battle RPS grants no bonus and resolves ordinary battle 1",
+        "continuous actual facts survive saved games while copied and ignored abilities retain native semantics 1,dmx22b-109",
+        "continuous actual facts survive saved games while copied and ignored abilities retain native semantics 1,dmex08-305",
+        "continuous actual facts survive saved games while copied and ignored abilities retain native semantics 1,promoy7-059",
+        "new power/protection conditions reject updates during a block choice without mutating it 1",
+        "new venue UI uses each actual condition wording and never labels weather as clothing 1",
+        "both accounts must confirm initial weather and RPS reports, including a disputed actual result 1",
+        "unknown attendance must be observed before first state-based zero-power destruction 0,false",
+        "unknown attendance must be observed before first state-based zero-power destruction 0,true",
+        "entry under a live power reduction waits for venue confirmation before destroying DJ 0",
+        "ability suppression removes Raijin protection without deleting the confirmed venue fact 0",
+        "unknown attendance must be observed before first state-based zero-power destruction 1,false",
+        "unknown attendance must be observed before first state-based zero-power destruction 1,true",
+        "entry under a live power reduction waits for venue confirmation before destroying DJ 1",
+        "ability suppression removes Raijin protection without deleting the confirmed venue fact 1",
+        "two authenticated clients retain real status until owner requests and opponent confirms; reject/dispute/resume 0",
+        "two authenticated clients retain real status until owner requests and opponent confirms; reject/dispute/resume 1",
+        "condition service rejects stale without a write",
+        "condition service rejects wrong-owner without a write",
+        "condition service rejects third without a write",
+        "condition service rejects bad-key without a write",
+        "condition service rejects bad-type without a write",
+        "condition service rejects pending without a write",
+        "condition service rejects terminal without a write",
+        "condition request retry is idempotent and only one concurrent revision wins",
+        "HTTP route keeps Google, same-origin and matching-rule protections for status changes",
+        "2751 native normal evolution retains buried card entry time and correct summoning sickness after top-only removal 0,false",
+        "2751 native normal evolution retains buried card entry time and correct summoning sickness after top-only removal 0,true",
+        "2751 native normal evolution retains buried card entry time and correct summoning sickness after top-only removal 1,false",
+        "2751 native normal evolution retains buried card entry time and correct summoning sickness after top-only removal 1,true",
+        "2751 native Star destruction also preserves the underlying entry, not the newly summoned top 0,false",
+        "2751 native Star destruction also preserves the underlying entry, not the newly summoned top 0,true",
+        "2751 native Star destruction also preserves the underlying entry, not the newly summoned top 1,false",
+        "2751 native Star destruction also preserves the underlying entry, not the newly summoned top 1,true",
+        "2751 nested native evolutions reconstruct each physical card with its own previous entry 0",
+        "2751 nested native evolutions reconstruct each physical card with its own previous entry 1",
+        "2751 two-account encrypted top-only choice preserves old readiness and permits the real attack 0",
+        "2751 two-account encrypted top-only choice preserves old readiness and permits the real attack 1",
+        "2751 Oni physical-card destruction payment reconstructs an evolution with the surviving visit 0,false",
+        "2751 Oni physical-card destruction payment reconstructs an evolution with the surviving visit 0,true",
+        "2751 Oni physical-card destruction payment reconstructs an evolution with the surviving visit 1,false",
+        "2751 Oni physical-card destruction payment reconstructs an evolution with the surviving visit 1,true",
+        "2751 reconstruction still retains genuine continuous restrictions 0,tap",
+        "2751 reconstruction still retains genuine continuous restrictions 0,power",
+        "2751 reconstruction still retains genuine continuous restrictions 0,same-turn-entry",
+        "2751 reconstruction still retains genuine continuous restrictions 1,tap",
+        "2751 reconstruction still retains genuine continuous restrictions 1,power",
+        "2751 reconstruction still retains genuine continuous restrictions 1,same-turn-entry",
+        "2751 an older saved reconstruction marker restores the original visit without changing storage shape 0",
+        "2751 an older saved reconstruction marker restores the original visit without changing storage shape 1",
+        "2751 leaving and re-entering the battlefield starts a new visit, even after a previous reconstruction 0",
+        "2751 leaving and re-entering the battlefield starts a new visit, even after a previous reconstruction 1",
+        "phase2749 full official faces, stats, images, restrictions and original/reprint IDs",
+        "actual subscriber count determines native battle power, tie/destruction and cleanup 0,0",
+        "actual subscriber count determines native battle power, tie/destruction and cleanup 0,2749",
+        "actual subscriber count determines native battle power, tie/destruction and cleanup 0,2750",
+        "actual subscriber count determines native battle power, tie/destruction and cleanup 0,1000000",
+        "each battle asks again rather than retaining an old subscriber count 0",
+        "digit entry permits correction, rejects empty confirmation and never parses an abbreviated display 0",
+        "seven-mana Light NEO can enter plain or evolve onto one actual Humanoid and breaks three shields 0",
+        "blocking asks for the actual number and cleans it after the defensive battle 0",
+        "ignored Noel never asks and receives no battle bonus 0",
+        "two Noels share one observation of the same actual channel count 0",
+        "continuous bonus disappears when the ability is ignored during a later battle-start choice 0",
+        "manual and spectator mobile screens expose actual digit controls and correction 0",
+        "online keypad keeps all digits and confirm visible despite stale card selection or page 0",
+        "Mitchy event-time confirmation hands the exact resulting battle to Noel number reporter and opponent 0",
+        "real two-account numeric report, rejection, encrypted resume and confirmation preserve authority 0",
+        "actual subscriber count determines native battle power, tie/destruction and cleanup 1,0",
+        "actual subscriber count determines native battle power, tie/destruction and cleanup 1,2749",
+        "actual subscriber count determines native battle power, tie/destruction and cleanup 1,2750",
+        "actual subscriber count determines native battle power, tie/destruction and cleanup 1,1000000",
+        "each battle asks again rather than retaining an old subscriber count 1",
+        "digit entry permits correction, rejects empty confirmation and never parses an abbreviated display 1",
+        "seven-mana Light NEO can enter plain or evolve onto one actual Humanoid and breaks three shields 1",
+        "blocking asks for the actual number and cleans it after the defensive battle 1",
+        "ignored Noel never asks and receives no battle bonus 1",
+        "two Noels share one observation of the same actual channel count 1",
+        "continuous bonus disappears when the ability is ignored during a later battle-start choice 1",
+        "manual and spectator mobile screens expose actual digit controls and correction 1",
+        "online keypad keeps all digits and confirm visible despite stale card selection or page 1",
+        "Mitchy event-time confirmation hands the exact resulting battle to Noel number reporter and opponent 1",
+        "real two-account numeric report, rejection, encrypted resume and confirmation preserve authority 1",
+        "phase2750 full official faces, stats, images, restrictions and original/reprint IDs",
+        "native GR entry requires one actual observation, retained across later actions and copies 0,false",
+        "native GR entry requires one actual observation, retained across later actions and copies 0,true",
+        "explicit updates work on the other turn, retain the actual value and change no card, RNG or game phase 0",
+        "confirmed sunglasses prevent native blocking and removal permits the next ordinary blocker 0",
+        "changing status while the defender chooses blocking restores that decision and removes now-illegal blocks 0",
+        "cancelling an explicit update preserves the confirmed value and exact pending defense 0",
+        "a destroyed GR body returns to GR bottom while the real-world status remains editable 0",
+        "pending effect choices reject manual updates without mutating any state 0",
+        "manual and spectator UI never let AI answer; settings explain retain-until-change and show own controls 0",
+        "ignored ability suppresses unblockability without erasing the confirmed physical fact 0",
+        "native GR entry requires one actual observation, retained across later actions and copies 1,false",
+        "native GR entry requires one actual observation, retained across later actions and copies 1,true",
+        "explicit updates work on the other turn, retain the actual value and change no card, RNG or game phase 1",
+        "confirmed sunglasses prevent native blocking and removal permits the next ordinary blocker 1",
+        "changing status while the defender chooses blocking restores that decision and removes now-illegal blocks 1",
+        "cancelling an explicit update preserves the confirmed value and exact pending defense 1",
+        "a destroyed GR body returns to GR bottom while the real-world status remains editable 1",
+        "pending effect choices reject manual updates without mutating any state 1",
+        "manual and spectator UI never let AI answer; settings explain retain-until-change and show own controls 1",
+        "ignored ability suppresses unblockability without erasing the confirmed physical fact 1",
+        "two sides report independently once and old games retain the original optional-save shape",
+        "copied characteristics require and use the current controller actual observation 0",
+        "copied characteristics require and use the current controller actual observation 1",
+        "updating a multi-defense queue refreshes options without losing previously selected physical blockers 0",
+        "updating a multi-defense queue refreshes options without losing previously selected physical blockers 1",
+        "sealed or suppressed sources do not ask until their ability is actually available",
+        "public AI observation carries confirmed status and preserves the native unblockable evaluation 0",
+        "public AI observation carries confirmed status and preserves the native unblockable evaluation 1",
+        "ルナ・イーグル uses the officially verified full card definition",
+        "光器パーフェクト・マドンナ uses the officially verified full card definition",
+        "高貴の精霊龍 プレミアム・マドンナ uses the officially verified full card definition",
+        "死劇人形ピエール uses the officially verified full card definition",
+        "純潔の信者 パーフェクト・リリィ uses the officially verified full card definition",
+        "純潔の翼 メダロス uses the officially verified full card definition",
+        "宣凶師ベルモーレ uses the officially verified full card definition",
+        "暴投の針棺 uses the officially verified full card definition",
+        "dmx08-006 stays in the battle zone instead of moving to grave",
+        "dmx08-006 stays in the battle zone instead of moving to hand",
+        "dmx08-006 stays in the battle zone instead of moving to mana",
+        "dmx08-006 is destroyed by zero power",
+        "dmr10-009 stays in the battle zone instead of moving to grave",
+        "dmr10-009 stays in the battle zone instead of moving to hand",
+        "dmr10-009 stays in the battle zone instead of moving to mana",
+        "dmr10-009 is destroyed by zero power",
+        "dmrp16-031 stays in the battle zone instead of moving to grave",
+        "dmrp16-031 stays in the battle zone instead of moving to hand",
+        "dmrp16-031 stays in the battle zone instead of moving to mana",
+        "dmrp16-031 is destroyed by zero power",
+        "Premium Madonna only stays during the opposing turn 0",
+        "Premium Madonna only stays during the opposing turn 1",
+        "Medaros requires five face-up light mana for staying 4",
+        "Medaros requires five face-up light mana for staying 5",
+        "Medaros can tap on attack with three light cards in mana 2",
+        "Medaros can tap on attack with three light cards in mana 3",
+        "stay and mana replacement can be chosen separately replaceStay577",
+        "stay and mana replacement can be chosen separately replaceYamata",
+        "positive power survives losing a battle, while ability suppression disables staying",
+        "dm10-047 must block when eligible and may pass when tapped",
+        "dm10-052 must block when eligible and may pass when tapped",
+        "dm12-038 must block when eligible and may pass when tapped",
+        "all required blockers tap but only the last blocks and battles dm10-047",
+        "all required blockers tap but only the last blocks and battles dm10-052",
+        "optional blockers can join a forced defense and resolve last",
+        "legal forty CPU match finishes through JSON continuation conserving cards",
+        "real app summons from the grave inspector using native or inherited Tebulk on phone and desktop false false",
+        "real app summons from the grave inspector using native or inherited Tebulk on phone and desktop false true",
+        "real app summons from the grave inspector using native or inherited Tebulk on phone and desktop true false",
+        "real app summons from the grave inspector using native or inherited Tebulk on phone and desktop true true",
+        "stale grave inspector action cannot execute a different move",
+        "real app wiring selects a hand card without changing the game, then executes only its legal charge",
+        "real app board wiring previews an arrow before confirming exactly one attack, without a modal",
+        "real app end-turn guard can be cancelled and confirmation advances exactly once",
+        "attack preview can be cancelled and retargeted, and stale confirmations cannot execute another action",
+        "mana gain feedback appears after an executed move and is cleared on undo instead of suggesting a reverse move",
+        "real app retains hint/undo behavior, collapsible logs and faster AI timing without modifying the rule version",
+        "phone keeps a single scrollable hand and opens a card only on request",
+        "initial human log toolbar opens and closes without executing a game action",
+        "an AI transition to a required human decision reopens a minimized panel without changing the game",
+        "phone menu retains speed, help, hints, undo and logs without navigating away from the board",
+        "board and both lane scroll directions survive display changes, while a new hand selection brings its controls to the top",
+        "phone single hand exposes later cards and its contextual button charges the selected card",
+        "mandatory effect choices can be viewed on the board, paged and chosen with their original engine ids",
+        "all dense board cards remain in the overview and a paged enlargement can select the last attacker",
+        "shelf selection reopens the same card, clearing removes placement cues, and the last card in a long shelf remains usable",
+        "twinpact face tabs alter only preview and the chosen spell executes only after pressing its legal action",
+        "an inspected hand card stays readable while the opponent acts, then closes if that card leaves the hand",
+        "mobile extra methods exposes a legal PerfectDarkness grave cast and begins its actual modal effect",
+        "Baraghiara can use Rinne from the main controls after a Sympathy summon with eight mana",
+        "mobile extra methods exposes Vamiria hyper activation, including its actual tap-cost choice",
+        "Surfer/Boil face tabs, target details and physical charger completion work on each manual layout",
+        "Koikoi invasion declares and evolves through actual mobile controls over a non-Command attacker",
+        "Bolshack OVER hyper selects two creatures through real mobile, landscape and desktop controls",
+        "Bolshack top-deck choice has working card details and deploys the selected physical card",
+        "mobile extra methods exposes Crossfire G-zero from mana and executes that exact permission",
+        "the actual zone dialog hides opposing crystal mana identities while allowing its owner to inspect them",
+        "mobile Gio inspection exposes reveal reduction and executes selected reveals and evolution through real buttons",
+        "mobile Gate displays selection progress and commits both blockers only after both choices",
+        "mobile board taps execute Guardman as a legal defensive action without opening a blocking window",
+        "mobile dormant Hercules displays as a seed and exposes its one mana summon through the existing methods picker",
+        "mobile Kiyonaga choices select all revealed cards before executing any through real buttons",
+        "mobile Shutter highlights only legal Doki targets and commits a two-body selection together",
+        "mobile Fortress allows choosing each shield from the board and does not move them until confirmation",
+        "mobile Boji selects hand and grave separately before deploying either and shows a two-body progress count",
+        "mobile UltraSaver can select its legal protecting creature directly on the board",
+        "mobile Mekraid displays both Twinpact execution labels and executes the selected spell face through the real control",
+        "mobile number declaration renders editable input and executes custom37 or infinity with undo",
+        "mobile Hime friend tap and opponent multi-element bounce are selectable directly from board",
+        "mobile HyperEnergy selects distinct-cost creatures on board and commits colored payment with undo",
+        "mobile Val-Bolshack selects own and opposing creatures on board; immunity is visible in active effects",
+        "mobile W Mekraid renders2-card progress and executes visible choice actions without changing hand shelf layout",
+        "mobile loss replacement displays the cause, legal sacrifice cards and preserves queued death effects",
+        "mobile Dedodam selection uses the real application to allocate distinct hand and mana cards",
+        "mobile SSS invasion renders declaration and resolves the chosen card while retaining hand scrolling",
+        "mobile Jaoumon declarations explain next-turn reverse cost and execute the selected spell",
+        "mobile Katsuking offers each revealed card, explicit bottom ordering and optional bounce",
+        "mobile Scarlet mana summon is visible in extra methods and executes one exact permission",
+        "mobile Lake selects two real cards and orders the remaining library cards before revealing hand",
+        "mobile Gachirobo allows choosing the next creature and retains all three while protecting EX-life",
+        "mobile Orochi offers paid library summons in extra methods and allows reading top card from menu",
+        "mobile Mugen2 displays two taps and lets player select its two bodies directly from board",
+        "mobile BigBang replacement lists grave creatures once per draw and resumes after selecting",
+        "Samurai gears show attachments and paid cross actions can be selected on mobile",
+        "gear hand inspector uses generate and battlefield destination on mobile",
+        "mobile Lionel seed inspector uses the correct type and use action without selecting an evolution base",
+        "mobile S-MAX keep-one rule and mandatory Johnny hand loss replacement expose legal choices",
+        "mobile Kenji seed search displays live evolution candidates and allows a touch choice",
+        "mobile Journey draws then lets the player discard and copy one actual Joker entry ability",
+        "mobile Chicken inspector offers normal and JOE paid summons and keeps horizontal hand controls",
+        "mobile G3 grants three targets through direct touches on the own board",
+        "mobile DOOM hand action shows minimum cost, selects real grave bases and displays the final payment",
+        "mobile Ura replacement exposes five under cards in chosen order and never calls them evolution bases",
+        "actual mobile AI controls announce, pause, advance one stage, retain speed and suspend for explanatory dialogs",
+        "actual AI stops while hidden and resumes once; undo cancels the old announcement before changing the state",
+        "manual stacked shield button shows public cards and group size without exposing its hidden base",
+        "contextual phone button advances phases directly and rejects a stale displayed context",
+        "contextual attack and end turn controls keep optional attacks optional and execute a confirmed move once",
+        "side shield picker expands touch targets without exposing facedown cards and previews a legal attack",
+        "expanded shield picker keeps faceup stacked cards visible while hidden root identities stay private",
+        "expanded shield picker retains every multi-break combination through pages and accepts only legal actions",
+        "manual payment real app waits for explicit selection and confirmation on phone, and unused/used mana can be inspected",
+        "manual payment cancelling through the actual app preserves the full board and the selected hand",
+        "the card status dialog opens without moving or attacking, and shows effects, sources and EX Life together",
+        "report saving records the last human action and exports diagnostics without account data or an automatic send",
+        "update preserves an in-progress payment and a draft, and the restored payment remains legal",
+        "update aborts on a failed backup and defers incompatible rules until the battle is finished",
+        "a real human direct attack records the defeated opponent and its mark appears after returning to selection",
+        "finished hero battle can change decks, cancel safely and retain the opponent and character rules",
+        "finished rival battle can change decks, cancel safely and retain the opponent and character rules",
+        "ordinary rematch uses the completed matchup snapshot and finished results cannot be counted twice",
+        "zoom preferences survive a real charge and undo, while slider dragging defers only view replacement",
+        "Final End buttons deploy hand blockers and retain effect details in portrait, landscape and desktop",
+        "each effect detail opens its ability text without resolving it and returns to the same filtered choice page",
+        "phone landscape uses the desktop controls and rotation preserves the hand selection and full game state",
+        "Hyper activation is visible in the own-field header and card status without opening the extra-actions menu",
+        "Hyper card status explains unavailable costs, phases, and ignored abilities using legal actions",
+        "OVER Hyper uses the same visible entry and requires both distinct allies before tapping",
+        "fastest playback speed is selectable, cycles back to normal and remains paused without changing game state",
+        "chosen playback speed is saved and applied to new matches, rematches and restored UI preferences",
+        "manual log filtering searches the full match, loads older matching entries and leaves a paused game untouched",
+        "log report form and screenshot preview keep notes, log filters, private cards and game actions safe on phone and desktop",
+        "report preview keeps the captured log context and a different battle starts a fresh report",
+        "opening a public log card returns to the same filtered log and scroll position without a game action",
+        "mobile Gadget Charger rejects a number below six before accepting a custom number",
+        "tabletop view can switch both ways during selection without changing the game or saved deck payload",
+        "unified tabletop AI controls pause, explain and advance exactly one native action",
+        "qr2713 real app reads official response, preserves replay evidence and waits for chosen mana",
+        "qr2713 real app unavailable endpoint presents actual official-page reading, all seven abilities and optional return",
+        "qr2713 closing reader discards delayed response and never silently summons",
+        "retained external conditions are updated from the real match menu and recorded for replay false",
+        "retained external conditions are updated from the real match menu and recorded for replay true",
+        "actual app offers online entry, Google login, deck-backed room creation and an invitation with no token",
+        "actual app receives the second player, renders a fixed board, sends legal moves and keeps the persisted room after navigation",
+        "actual app requires resignation confirmation, records the online result separately and preserves AI history",
+        "online card selection and field overview use an overlay without replacing the board or revealing the opposing hand",
+        "online contextual phase button submits one current move and stale revisions are ignored",
+        "online end turn reviews remaining attacks, cancels safely and rejects a duplicate confirmation",
+        "online attack selection previews its target before the contextual attack button submits it",
+        "online result button can reopen the local result panel after connection loss without sending a move",
+        "Pages friend entry keeps only the external room link, forwards invitations and leaves CPU play in home navigation",
+        "reorganized lobby joins a friend room with the selected deck and preserves saved decks and AI history",
+        "account duel pays only chosen mana after confirmation and keeps pending selections private across refresh",
+        "account duel can select a grave card from its actual zone dialog, choose mana, refresh, and summon through encrypted storage self",
+        "account duel can select a grave card from its actual zone dialog, choose mana, refresh, and summon through encrypted storage granted",
+        "account duel can select a grave card from its actual zone dialog, choose mana, refresh, and summon through encrypted storage abyss",
+        "an ordinary grave creature without permission stays inspectable but never offers a summon or advances the phase",
+        "a stale ordinary action button cannot use a different card after the room revision changes",
+        "an effect target can be selected by tapping its public creature, without losing the server choice dm01-027",
+        "an effect target can be selected by tapping its public creature, without losing the server choice dmrp07-044",
+        "a legal face-down opponent mana target remains selectable without revealing its identity",
+        "own face-down mana opens its original details while the opponent receives no original face",
+        "actual friend board reviews visible changes and opens the log without changing the game or saved decks",
+        "online number candidate commits its own value regardless of the typed draft: 0",
+        "online number candidate commits its own value regardless of the typed draft: 3",
+        "online number candidate commits its own value regardless of the typed draft: 6",
+        "online number candidate commits its own value regardless of the typed draft: ∞",
+        "explicit online number submission validates and commits arbitrary input 37",
+        "explicit online number submission validates and commits arbitrary input ３７",
+        "explicit online number submission validates and commits arbitrary input ∞",
+        "invalid and stale numeric submissions never send a move, and the server rejects values below its own minimum",
+        "number drafts survive feedback review, reconnect, pagination and closing the panel, but never cross revisions or identity changes",
+        "online log opens with the newest event first without changing the underlying chronology or saved data",
+        "room-code input survives background recovery before blur and can be cleared without resurrecting an older code",
+        "selected field Hyper ability opens its choices instead of advancing and resolves through real server moves",
+        "recovery safety: a response lost after a committed charge reconciles without applying the charge twice",
+        "recovery safety: two simultaneous client mutations commit only once",
+        "recovery safety: clearing an ended room does not reopen it on resume or delete its result",
+        "online dialog clears private contents when authentication ends, without deleting decks or histories",
+        "online dialog refreshes the field after a real opposing attack and preserves the list scroll position",
+        "online dialog removes departed creatures, updates open logs and never mutates event chronology",
+        "online dialog marks disconnected data and removes the warning after reconnect",
+        "online dialog closes and erases a hand inspection as soon as the server stops revealing it",
+        "online dialog clears when its room is cleared or closed natively and does not overwrite a public card detail",
+        "online dialog card-target selection offers and resolves a legal fight directly from the target card",
+        "online resignation logout revokes consent before another participant logs in",
+        "online resignation direct account switch rejects old consent and accepts a fresh confirmation",
+        "online resignation button dismissal revokes queued confirmation",
+        "online resignation native dismissal revokes queued confirmation",
+        "online resignation cleared room revokes consent even after resuming the same room",
+        "online resignation finished room closes confirmation and rejects its queued event",
+        "online resignation replacement by public card details revokes old consent without closing the details",
+        "online resignation connection loss revokes consent and requires fresh confirmation after recovery",
+        "online resignation confirmation remains valid after an opponent move in the same room",
+        "online resignation ignores unscoped events and confirmation requests outside a live match",
+        "online action context move rejects delayed events after leaving and returning to the same match",
+        "online action context move requires the original token even when revision and action match",
+        "online action context primary rejects delayed events after leaving and returning to the same match",
+        "online action context primary requires the original token even when revision and action match",
+        "online action context number rejects delayed events after leaving and returning to the same match",
+        "online action context number requires the original token even when revision and action match",
+        "online action context mana rejects delayed events after leaving and returning to the same match",
+        "online action context mana requires the original token even when revision and action match",
+        "online action context confirm rejects delayed events after leaving and returning to the same match",
+        "online action context confirm requires the original token even when revision and action match",
+        "online action context old room events cannot affect a new room with identical revision and action IDs",
+        "online action context auth round trip invalidates old moves even for the same account and room",
+        "online action context another account cannot reuse the previous participant action in another match",
+        "online action context online-create rejects stale lobby controls after navigation",
+        "online action context online-cancel rejects stale lobby controls after navigation",
+        "online action context join requires current consent from the lobby before attaching a deck",
+        "online action context online-primary cannot reuse a prior selection at the same room revision",
+        "online action context online-move cannot reuse a prior selection at the same room revision",
+        "live app sync receives a friend joining and resigning through revision notifications without manual refresh",
+        "live app sync leaves the current selection and operation token intact for an unchanged notification",
+        "phone hand folding and zone display switching stay local and survive fresh room snapshots",
+        "tabletop online view switches locally without submitting any move or changing server revision",
+        "deck editor printing controls retain per-copy artwork through undo, save, JSON and shared links",
+        "app artwork switches a selected Psychic printing to its reverse after awakening",
+        "draw app menu proposal is approved by the friend and records one reasoned history receipt",
+        "draw app accepts the current friend proposal and ignores a replaced proposal button",
+        "real online match menu sends a current owner update and then waits for the other account confirmation"
+      ],
+      "compatibility": {
+        "phase": 2752,
+        "baseline": "80c3cfc3538aa1ed222ed23dca427a7f5484e626",
+        "before": 11855,
+        "after": 11858,
+        "newTypes": 3,
+        "oldDefinitionsUnchanged": 11855,
+        "oldImageUrlsUnchanged": 11855,
+        "oldPrintingsUnchanged": 3491,
+        "newPrintings": 3,
+        "duplicateIds": 0,
+        "duplicateNames": 0,
+        "catalogueChanges": [
+          {
+            "path": "/aliases/dmex08-306",
+            "after": "dmex08-305"
+          },
+          {
+            "path": "/aliases/dmex08-307",
+            "after": "dmex08-305"
+          },
+          {
+            "path": "/aliases/dmx22b-100",
+            "after": "promoy7-059"
+          }
+        ],
+        "oldDetailsDecksHistoryUnchanged": true,
+        "roomSchemaVersion": 1,
+        "optionalState": "externalConditions2752 is absent for games without this condition; no old state is migrated or deleted",
+        "condition": "Actual conditions retained until owner update; actual RPS report at entry/battle with opposite-seat confirmation. No invented input.",
+        "compatibility": "Original canonical IDs, print IDs, deck rows, storage keys and histories preserved"
+      },
+      "coverage": {
+        "actualVenueWindAndMunicipality": true,
+        "initialInputBeforeZeroPowerAndEffects": true,
+        "retainedConditionUpdates": true,
+        "opponentOnlyTargetProtection": true,
+        "nextOpponentStartUntapLock": true,
+        "allBattleWinsAndAllZoneDeparturePrevention": true,
+        "nativeZeroPowerAndAbilitySuppression": true,
+        "actualRpsAtEntryAndEveryBattle": true,
+        "turnEndPowerAndSpeedAttackerExpiration": true,
+        "stackingBattleWins": true,
+        "copiedAndIgnoredAbilities": true,
+        "encryptedBothSeatReportReviewAndDispute": true,
+        "physicalUidAndOldDefinitionsPreserved": true
+      },
+      "failuresResolved": [
+        {
+          "run": "focused-2752",
+          "reason": "Corrected entry-definition property from unused g34Effect to native g34Tasks. Fixed target fixtures that auto-resolved their own selection before assertions. Corrected run passed all51; expanded state-based-boundary run passed59."
+        }
+      ],
+      "unverified": [
+        "Actual two-human authenticated browser session for these three cards has not run. Native actual app VM, both-seat encrypted service, authority, dispute, save/reload, and related regressions passed.",
+        "Historical full npm test, manual UI complete-game seeds and previously interrupted long groups remain interrupted/unconfirmed; unchanged long groups were not rerun."
+      ],
+      "resume": "Continue28 actionable fixed released types, with partner-format Kizuna Charger explicitly deferred by latest user answer. Next shared actual-RPS bounce card Ageage DJ; research Bachi, Bakusho Jiisan and Forbidden New Year is complete but none counted until full native integration and tests. No push/publication/Netlify/automation."
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2751,
-    "nextPhase": 2752,
+    "lastVerifiedPhase": 2752,
+    "nextPhase": 2753,
     "workInProgress": false,
     "nextCandidates": [
-      "dmex18-051",
-      "dm12-005",
-      "dmex08-305",
       "dmx22b-018",
       "promoy20-039",
       "promoy16-1225",
@@ -934951,25 +935533,24 @@
       "dm22rp2-007",
       "dmx12b-005",
       "dmx22b-034",
-      "dm23bd4-010",
       "dmex08-181",
       "dmex03-021",
       "dmex08-153",
       "dmx22b-065",
       "dmx22b-103",
-      "promoy7-059",
-      "dmx22b-109",
+      "dmex18-051",
       "dmex08-045",
       "promoy22-0101",
       "dmx12b-019",
       "promoy21-thanxdm20yrs02",
+      "dm12-005",
       "dmx22b-044",
       "dmex08-039",
       "dmx22b-045",
       "dmex08-201"
     ],
     "steps": [
-      "再開済み。再構築の召喚酔い不具合を修正・検証済み（tools/reconstruction-entry2751-verification.json）。11,855種類、残り32種類。次の登録phase2752。実用性と不具合修正を優先し、低頻度の特殊カードは後回し。計略の手/陰謀の手とソウル・フェニックスは固有裁定の一次根拠待ちで未登録。公開なし。"
+      "Continue28 actionable fixed released types, with partner-format Kizuna Charger explicitly deferred by latest user answer. Next shared actual-RPS bounce card Ageage DJ; research Bachi, Bakusho Jiisan and Forbidden New Year is complete but none counted until full native integration and tests. No push/publication/Netlify/automation."
     ],
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
@@ -935185,10 +935766,11 @@
     "registrationTarget": {
       "target": 11887,
       "startCount": 11844,
-      "currentCount": 11855,
-      "remaining": 32,
+      "currentCount": 11858,
+      "remaining": 29,
       "status": "active-manual-user-request",
-      "phase": 2750
+      "phase": 2752,
+      "actionableRemaining": 28
     },
     "deferredRegistrationCandidates": [
       {
@@ -935814,11 +936396,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2750,
-      "baseline": "5b0a0abbe2b344f4314e487bba3c9d12f69bd50c",
-      "supportedNames": 11855,
-      "artifact": "tools/target10000-registration-checkpoint-2750.json",
-      "checkedAt": "2026-12-11T01:36:49.095Z"
+      "phase": 2752,
+      "baseline": "80c3cfc3538aa1ed222ed23dca427a7f5484e626",
+      "supportedNames": 11858,
+      "artifact": "tools/target10000-registration-checkpoint-2752.json",
+      "checkedAt": "2026-12-11T03:24:30.037Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -938884,13 +939466,15 @@
       "baseline": "f8d5d7dcbe0b7193b6db3e1fe09628b9800cb146",
       "startNames": 11844,
       "target": 11887,
-      "currentNames": 11855,
-      "remaining": 32,
+      "currentNames": 11858,
+      "remaining": 29,
       "targetCards": [
         {
           "id": "dmex08-305",
           "name": "「ライジンオー見参！」",
-          "category": "external-condition-actual-input-approved"
+          "category": "external-condition-actual-input-approved",
+          "status": "verified-local",
+          "phase": 2752
         },
         {
           "id": "dmx22b-018",
@@ -938974,7 +939558,9 @@
         {
           "id": "dm23bd4-010",
           "name": "キズナ・チャージャー",
-          "category": "partner-format-required"
+          "category": "partner-format-required",
+          "status": "user-deferred-partner-format",
+          "reason": "2026-12-11 user selected「1対1では保留し、他の31種類を進める」. Do not introduce multiplayer/partner zones or change existing network/save format."
         },
         {
           "id": "dmex08-181",
@@ -939025,7 +939611,9 @@
         {
           "id": "promoy7-059",
           "name": "炎舌実況 DJ・ショー",
-          "category": "external-condition-actual-input-approved"
+          "category": "external-condition-actual-input-approved",
+          "status": "verified-local",
+          "phase": 2752
         },
         {
           "id": "dmx22b-164",
@@ -939056,7 +939644,9 @@
         {
           "id": "dmx22b-109",
           "name": "鋼龍 クシャルダオラ",
-          "category": "external-condition-actual-input-approved"
+          "category": "external-condition-actual-input-approved",
+          "status": "verified-local",
+          "phase": 2752
         },
         {
           "id": "dmex08-045",
@@ -939214,7 +939804,8 @@
       "pages": false,
       "netlify": false,
       "automaticRegistrationPaused": true,
-      "lastVerifiedPhase": 2750
+      "lastVerifiedPhase": 2752,
+      "actionableRemaining": 28
     },
     "resolvedRegistrationValidations": [
       {
@@ -978412,13 +979003,15 @@
       "baseline": "f8d5d7dcbe0b7193b6db3e1fe09628b9800cb146",
       "startNames": 11844,
       "target": 11887,
-      "currentNames": 11855,
-      "remaining": 32,
+      "currentNames": 11858,
+      "remaining": 29,
       "targetCards": [
         {
           "id": "dmex08-305",
           "name": "「ライジンオー見参！」",
-          "category": "external-condition-actual-input-approved"
+          "category": "external-condition-actual-input-approved",
+          "status": "verified-local",
+          "phase": 2752
         },
         {
           "id": "dmx22b-018",
@@ -978502,7 +979095,9 @@
         {
           "id": "dm23bd4-010",
           "name": "キズナ・チャージャー",
-          "category": "partner-format-required"
+          "category": "partner-format-required",
+          "status": "user-deferred-partner-format",
+          "reason": "2026-12-11 user selected「1対1では保留し、他の31種類を進める」. Do not introduce multiplayer/partner zones or change existing network/save format."
         },
         {
           "id": "dmex08-181",
@@ -978553,7 +979148,9 @@
         {
           "id": "promoy7-059",
           "name": "炎舌実況 DJ・ショー",
-          "category": "external-condition-actual-input-approved"
+          "category": "external-condition-actual-input-approved",
+          "status": "verified-local",
+          "phase": 2752
         },
         {
           "id": "dmx22b-164",
@@ -978584,7 +979181,9 @@
         {
           "id": "dmx22b-109",
           "name": "鋼龍 クシャルダオラ",
-          "category": "external-condition-actual-input-approved"
+          "category": "external-condition-actual-input-approved",
+          "status": "verified-local",
+          "phase": 2752
         },
         {
           "id": "dmex08-045",
@@ -978742,7 +979341,8 @@
       "pages": false,
       "netlify": false,
       "automaticRegistrationPaused": true,
-      "lastVerifiedPhase": 2750
+      "lastVerifiedPhase": 2752,
+      "actionableRemaining": 28
     },
     "latestLongUiVerification2744": {
       "status": "interrupted-pass-fail-unconfirmed",
@@ -979046,6 +979646,13 @@
       "scope": "Goal11887 remains current; older native11849 objective is superseded in existing repository records.",
       "publication": false,
       "automation": false
+    },
+    "latestPartnerFormatDecision": {
+      "checkedAt": "2026-12-11T03:24:30.037Z",
+      "id": "dm23bd4-010",
+      "answer": "1対1では保留し、他の31種類を進める（推奨）",
+      "status": "user-deferred",
+      "countedAsImplemented": false
     }
   },
   "registeredCardVerification": {
@@ -979056,8 +979663,8 @@
       "status": "PAUSED",
       "verifiedAt": "2026-11-15"
     },
-    "supportedNames": 11855,
-    "pendingNames": 32,
+    "supportedNames": 11858,
+    "pendingNames": 29,
     "fullSuiteStatus": "中断・合否未確認",
     "scope": "進捗の全387バッチ、バッチ履歴導入前のGit版、ローカルの既存ログを照合。ログの合格はテスト名とファイルを一意に結び付けられる場合に採用し、過去ログの合格と今回の合格は別の状態にした。名前が保存されていない回や曖昧なログは該当テストの合否を確定していない。カードIDはテストの定義、登録manifestまたは使用フィクスチャから解決できたもの。",
     "inventory": {
@@ -1030910,11 +1031517,11 @@
       }
     },
     "latestRegistrationBatch": {
-      "phase": 2750,
-      "artifact": "tools/target10000-registration-checkpoint-2750.json",
+      "phase": 2752,
+      "artifact": "tools/target10000-registration-checkpoint-2752.json",
       "unverified": [
-        "Real authenticated browser interaction with two people for this new condition menu has not run; two-client authenticated handler/service and actual app VM integration pass.",
-        "Previously recorded full npm test and30 complete-game manual UI seeds remain interrupted/unconfirmed and were not rerun. Two current online regression attempts were manually stopped;19 loop-based full-game cases are deferred for this commit. Individual87 completed cases and the final bounded server/UI group are recorded separately, not as an interrupted-group pass."
+        "Actual two-human authenticated browser session for these three cards has not run. Native actual app VM, both-seat encrypted service, authority, dispute, save/reload, and related regressions passed.",
+        "Historical full npm test, manual UI complete-game seeds and previously interrupted long groups remain interrupted/unconfirmed; unchanged long groups were not rerun."
       ]
     },
     "latestArtistMetadataCorrection": {

@@ -1,16 +1,21 @@
 import {gameOutcome} from './game-outcome.js';
 // Confirm once, then retain the actual state until a person reports a change.
-// This first condition changes blocking only; updates are limited to stable windows.
-export const EXTERNAL_CONDITIONS2750={sunglasses:{label:'サングラス',source:'dmex08-146',question:'このカードを使う側の確認役は、実際にサングラスをかけていますか？',yes:'実際にかけている',no:'かけていない'}};
+// Power and protection changes are accepted only between resolutions; blocking-only updates may preserve defense choices.
+export const EXTERNAL_CONDITIONS2750={
+ sunglasses:{label:'サングラス',source:'dmex08-146',flag:'g2750Sunglasses',question:'このカードを使う側の確認役は、実際にサングラスをかけていますか？',yes:'実際にかけている',no:'かけていない',displayYes:'着用中',displayNo:'未着用',duringDefense:true},
+ windWarning:{label:'風の警報・注意報',source:'dmx22b-109',flag:'g2752Wind',question:'いま遊んでいる市区町村で、名前に「風」の文字を含む警報または注意報が発令されていますか？（強風・暴風など。実際の発令情報を確認）',yes:'実際に発令されている',no:'発令されていない'},
+ children18:{label:'会場の小学生',source:'dmex08-305',flag:'g2752Children',question:'いま、この会場に実際に小学生が18人以上いますか？',yes:'実際に18人以上いる',no:'18人未満'},
+ djShow:{label:'デュエルジャッカー・ショー',source:'promoy7-059',flag:'g2752DjShow',question:'いま、この会場に実際にデュエルジャッカー・ショーがいますか？',yes:'実際にいる',no:'いない'}
+};
 export function createExternalConditions2750(api){
  const actors=s=>s.externalFactActors2742||[0,0],saved=(s,p,key)=>s.externalConditions2750?.[p]?.[key];
- function sources(s,p){return s.players[p].battle.filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&api.effective(x,s)?.g2750Sunglasses&&!api.ignored(s,x));}
- function needs(s){if(!!gameOutcome(s))return null;for(const p of[s.active,1-s.active])if(sources(s,p).length&&typeof saved(s,p,'sunglasses')!=='boolean')return{p,key:'sunglasses'};return null;}
- function stable(s){return !gameOutcome(s)&&!s.lossEvent&&!s.leaving&&!s.battleResolution&&!s.triggers&&!s.extTasks?.length&&!s.pendingEffects?.length&&(!s.decision||s.decision.type==='block'||s.decision.task?.op==='g16DefenseSelect');}
+ function sources(s,p,key){const flag=EXTERNAL_CONDITIONS2750[key].flag;return s.players[p].battle.filter(x=>!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&!api.ignored(s,x)&&api.effective(x,s)?.[flag]);}
+ function needs(s){if(!!gameOutcome(s))return null;for(const p of[s.active,1-s.active])for(const key of Object.keys(EXTERNAL_CONDITIONS2750))if(sources(s,p,key).length&&typeof saved(s,p,key)!=='boolean')return{p,key};return null;}
+ function stable(s,key){return !gameOutcome(s)&&!s.lossEvent&&!s.leaving&&!s.battleResolution&&!s.triggers&&!s.extTasks?.length&&!s.pendingEffects?.length&&(!s.decision||EXTERNAL_CONDITIONS2750[key]?.duringDefense&&(s.decision.type==='block'||s.decision.task?.op==='g16DefenseSelect'));}
  function ask(s,t){const f=EXTERNAL_CONDITIONS2750[t.key];api.choice(s,t,'実際の状況を確認：'+f.question+'\n確認後は、状況が変わった時に「場外の状況」から更新してください。',[api.opt(f.yes,true,0),api.opt(f.no,false,0),...(!t.initial?[api.opt('変更せずに戻る',null,0)]:[])],actors(s)[t.p]);s.decision.externalFact2742=true;}
  function begin(s,p,key,observer,{initial=false}={}){
   if(![0,1].includes(p)||!Object.hasOwn(EXTERNAL_CONDITIONS2750,key)||actors(s)[p]!==observer)throw Error('この側の場外条件は変更できません');
-  if(s.decision?.externalFact2742||!!gameOutcome(s)||!initial&&!stable(s)||typeof saved(s,p,key)!=='boolean'&&!sources(s,p).length)throw Error('効果・支払いの解決後に場外の状況を更新してください');
+  if(s.decision?.externalFact2742||!!gameOutcome(s)||!initial&&!stable(s,key)||typeof saved(s,p,key)!=='boolean'&&!sources(s,p,key).length)throw Error('効果・支払いの解決後に場外の状況を更新してください');
   ask(s,{op:'g34_ExternalStatus2750',p,key,source:EXTERNAL_CONDITIONS2750[key].source,initial:initial||typeof saved(s,p,key)!=='boolean',resumeDecision:s.decision?structuredClone(s.decision):null});
  }
  function restore(s,t,refresh=false){const d=t.resumeDecision?structuredClone(t.resumeDecision):null;if(refresh&&d?.task?.op==='g16DefenseSelect'){s.decision=null;api.put(s,d.task);}else s.decision=d;}
@@ -32,6 +37,6 @@ export function createExternalConditions2750(api){
   return true;
  }
  function ensure(s){if(s.decision?.externalFact2742||s.lossEvent||s.leaving)return;const n=needs(s);if(n)begin(s,n.p,n.key,actors(s)[n.p],{initial:true});}
- function model(s,observer){const out=[];for(const p of[0,1])for(const [key,f]of Object.entries(EXTERNAL_CONDITIONS2750)){const value=saved(s,p,key);if(typeof value!=='boolean'&&!sources(s,p).length)continue;out.push({owner:p,key,label:f.label,value:typeof value==='boolean'?value:null,canUpdate:actors(s)[p]===observer&&stable(s),own:actors(s)[p]===observer});}return out;}
+ function model(s,observer){const out=[];for(const p of[0,1])for(const [key,f]of Object.entries(EXTERNAL_CONDITIONS2750)){const value=saved(s,p,key);if(typeof value!=='boolean'&&!sources(s,p,key).length)continue;out.push({owner:p,key,label:f.label,yes:f.displayYes||f.yes,no:f.displayNo||f.no,value:typeof value==='boolean'?value:null,canUpdate:actors(s)[p]===observer&&stable(s,key),own:actors(s)[p]===observer});}return out;}
  return{begin,chosen,ensure,needs,model};
 }

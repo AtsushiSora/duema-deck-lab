@@ -1,5 +1,6 @@
 // User-approved physical conditions are reported by people, never sampled by AI.
 export const EXTERNAL_FACTS2742={
+ djWin:{question:'実際に相手とじゃんけんをし、あいこなら勝敗が決まるまで繰り返しましたか？その結果、このカードを使う側が勝ちましたか？',yes:'実際にじゃんけんをして勝った',no:'実際にじゃんけんをして負けた'},
  mitchyNight:{question:'相手のクリーチャーが出た実際の時刻は、あなたが遊んでいる場所で午後6時から午前8時の間でしたか？（確認入力をしている今ではなく、出た時の時刻）',yes:'出た時はその時間帯だった',no:'出た時はその時間帯ではなかった'},
  god:{question:'この会場にデュエ神さまはいますか？',yes:'いる',no:'いない'},
  karaoke:{question:'採点機能付きカラオケで実際に1曲歌った結果は80点以上ですか？',yes:'実際に歌い、80点以上だった',no:'80点未満・採点できなかった'},

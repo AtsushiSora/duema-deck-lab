@@ -403514,15 +403514,111 @@
       "g2750Sunglasses": true,
       "supportBatch": "phase-2750",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx22b-109",
+      "name": "鋼龍 クシャルダオラ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 7000,
+      "race": "メタル・コマンド・ドラゴン/ハンター",
+      "text": "W・ブレイカー\nこのクリーチャーが攻撃する時、相手のクリーチャーを１体選び、タップする。そのクリーチャーは、次の相手のターンのはじめにアンタップしない。\n相手がクリーチャーを選ぶ時、その地域で風に関する注意報か警報が出ていれば、このクリーチャーを選べない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx22b-109",
+      "limit": 4,
+      "breaker": 2,
+      "g2752Wind": true,
+      "g34Attack": [
+        {
+          "op": "Target",
+          "tap": true,
+          "lock": true
+        }
+      ],
+      "supportBatch": "phase-2752",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-305",
+      "name": "「ライジンオー見参！」",
+      "civ": "光/水",
+      "civilizations": [
+        "光",
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9000,
+      "race": "キカイヒーロー/グレートメカオー/チルドレン",
+      "text": "ブロッカーブロッカー\nW・ブレイカー\nこの会場に小学生が18人以上いれば、このクリーチャーはすべてのバトルに勝ち、バトルゾーンを離れない。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-305",
+      "limit": 4,
+      "blocker": true,
+      "breaker": 2,
+      "g2752Children": true,
+      "supportBatch": "phase-2752",
+      "supportKind": "effect"
+    },
+    {
+      "id": "promoy7-059",
+      "name": "炎舌実況 DJ・ショー",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 1000,
+      "race": "ヒューマノイド",
+      "text": "このクリーチャーをバトルゾーンに出した時、相手プレイヤーとジャンケンで勝敗を決める。自分が勝った場合、そのターン、このクリーチャーは「スピードアタッカー」を得る。\nこのクリーチャーがバトルする時、相手プレイヤーとジャンケンで勝敗を決める。自分が勝った場合、そのターン、このクリーチャーのパワーは+6000される。\n「デュエルジャッカー・ショー」がこの会場にいる時、このクリーチャーのパワーは+1000される。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy7-059",
+      "limit": 4,
+      "g2752DjShow": true,
+      "effect": "sixPhoto",
+      "g1305BattleTasks": [
+        {
+          "op": "ExternalFact2742",
+          "fact": "djWin",
+          "yes": [
+            {
+              "op": "SelfBoost313",
+              "power": 6000,
+              "g536Source": true
+            }
+          ]
+        }
+      ],
+      "g34Tasks": [
+        {
+          "op": "ExternalFact2742",
+          "fact": "djWin",
+          "yes": [
+            {
+              "op": "SelfGrant754",
+              "grant": {
+                "speedAttacker": true
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2752",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2750,
-    "checkedAt": "2026-12-11T01:18:00.490Z",
-    "baseCount": 11854,
-    "newEffectCards": 1,
+    "phase": 2752,
+    "checkedAt": "2026-12-11T03:17:15.136Z",
+    "baseCount": 11855,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11855,
+    "totalCount": 11858,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
@@ -447839,6 +447935,20 @@
         "newEffectCards": 1,
         "newVanillaCards": 0,
         "totalCount": 11854,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "手動で11,887種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2750,
+        "checkedAt": "2026-12-11T01:18:00.490Z",
+        "baseCount": 11854,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11855,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
         ],

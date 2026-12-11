@@ -17165,6 +17165,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  protected2351:(s,p)=>creatures(s,p).some(x=>!x.sealed&&!x.faceDown&&effective(x,s).g2351Protection),
  canLeave(s,p,x,context={}){
   const c=effective(x,s);
+  if(c.g2752Stay)return false;
   if(context.to==='shields'&&!x.sealed&&api.isCreature(s,x)&&s.players.some((own,owner)=>creatures(s,owner).some(y=>!y.sealed&&!y.faceDown&&effective(y,s).g2354NoCreatureShield)))return false;
   if(context.to==='extra'&&!x.sealed&&!x.faceDown&&api.isCreature(s,x)&&!c.psychic&&hooks.protected2351(s,p))return false;
   // QA_old37249: no departure means no destruction replacement payment.
