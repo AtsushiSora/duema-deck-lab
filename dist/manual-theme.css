@@ -200,3 +200,13 @@ body.manual-playing{
  .manual-playing .compact-creature-state{font-size:8px;line-height:11px}
 }
 .manual-playing .play-creatures.is-tiny .compact-creature-state{display:none}
+
+/* Actual numeric observations use a keypad instead of paged card choices. */
+body.manual-playing .manual-choices.external-number-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.external-number-choices .choice-card{justify-content:center;min-height:44px;padding:8px}
+.external-number-choices .choice-copy{text-align:center;min-width:0}
+.external-number-choices .choice-symbol,.external-number-choices .choice-card>svg{display:none}
+.external-number-choices .choice-row:nth-child(n+11){grid-column:1 / -1}
+
+.online-match .online-actions.external-number-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.online-actions.external-number-choices>.btn:nth-child(n+11){grid-column:1 / -1}
