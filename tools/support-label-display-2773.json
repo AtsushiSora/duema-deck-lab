@@ -1,0 +1,60 @@
+{
+  "phase": 2773,
+  "status": "verified-local",
+  "checkedAt": "2026-12-11T16:13:32.852Z",
+  "baseline": "a95a53a1",
+  "request": "対応済みの表示を無くして",
+  "change": "Remove affirmative support badges from editor catalogue, card details, deck contents and environment card rows. Remove redundant completed wording from ready deck descriptions; keep the supported filter key with an action-oriented label.",
+  "preserved": [
+    "Unsupported-card warnings and prohibition on unsupported effects",
+    "Provisional-rule, simplified-draw and human-confirmation notices",
+    "Supported flags and catalogue filtering logic",
+    "All card IDs, 11886 unique supported names, decks, histories and save format"
+  ],
+  "results": {
+    "ui2773-check": {
+      "name": "ui2773-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.475,
+      "log": "tmp/duema-target-10000/ui2773-check.log",
+      "logSha256": "5e146f8b492178b7d00532f99ff3c00995c017eb504eb9e609575da0881b5f65"
+    },
+    "ui2773-existing": {
+      "name": "ui2773-existing",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=virtual276[127]|printed2769|app2770.*deck editor|canonical catalogue|name-only cards|adding metadata preserves",
+        "tests/manual-app.test.mjs",
+        "tests/card-info.test.mjs",
+        "tests/catalogue-draw.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.85,
+      "log": "tmp/duema-target-10000/ui2773-existing.log",
+      "logSha256": "2005209f229b3ef08bc648b81121447b56d6dbc061295f3c727cf43d9986b03c"
+    }
+  },
+  "relatedTestsPassed": 25,
+  "runtimeInspection": {
+    "method": "Existing real-app VM harness, mobile and desktop editor/detail plus mixed supported/pending deck content; no additional permanent tests for this presentation-only change.",
+    "log": "tmp/duema-target-10000/ui2773-probe.mjs",
+    "completedLabelsAbsent": true,
+    "unsupportedWarningsPresent": true,
+    "underlyingFlagsUnchanged": true
+  },
+  "beforeNames": 11886,
+  "afterNames": 11886,
+  "release": {
+    "pushed": false,
+    "pagesUpdated": false,
+    "netlifyUpdated": false
+  }
+}
