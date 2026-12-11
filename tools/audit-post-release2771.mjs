@@ -5,6 +5,7 @@ import {randomBytes} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {createDuelService,openRoom,projectRoom} from '../server/duel-core.mjs';
 import {setCards,setRandomSource,getLegalActions,physicalCards,validateDeck} from '../dist/engine.js';
+const expectFixed=process.argv.includes('--expect-fixed');
 const cards=JSON.parse(fs.readFileSync(new URL('../dist/cards.json',import.meta.url))).cards;
 setCards(cards);setRandomSource(null);
 const basic=['dm01-108','dm01-075','dm01-083','dm01-097','dm01-050','dm01-042','dm01-054','dm17-048','dm01-106'];
@@ -22,10 +23,13 @@ async function reproduce(first,opening,ruleSet='both'){
  const after=openRoom(rooms.get(waiting.code).doc,key),g=after.game,views=users.map(u=>projectRoom(after,u));
  assert.deepEqual(physicalCards(g).map(x=>x.uid).sort(),physicalBefore);assert.ok(views.every(x=>x.game.players.every(o=>o.mana.length===0)));
  const observed={roomPhase:after.phase,outcome:g.outcome?.kind??null,nextDecision:g.decision?.task?.op??null,actor:getLegalActions(g)[0]?.player??null,physicalCards:physicalBefore.length};
- if(opening){assert.equal(observed.roomPhase,'playing');assert.equal(observed.outcome,null);assert.equal(observed.nextDecision,'g34_AppConsent2770');}
- else{assert.equal(observed.roomPhase,'finished');assert.equal(observed.outcome,'unresolved');assert.equal(observed.nextDecision,null);}
- return {first,opening,ruleSet,initial,observed,expected:{roomPhase:'finished',outcome:'unresolved',nextDecision:null},reproduced:opening,physicalConservation:true};
+ const fixed=observed.roomPhase==='finished'&&observed.outcome==='unresolved'&&observed.nextDecision===null;
+ if(expectFixed||!opening)assert.ok(fixed,'The displayed refusal must finish the room immediately');
+ else if(!fixed){assert.equal(observed.roomPhase,'playing');assert.equal(observed.outcome,null);assert.equal(observed.nextDecision,'g34_AppConsent2770');}
+ return {first,opening,ruleSet,initial,observed,expected:{roomPhase:'finished',outcome:'unresolved',nextDecision:null},reproduced:!fixed,physicalConservation:true};
 }
 const evidence=[];for(const first of[0,1]){for(const ruleSet of['both','wonder','soul'])evidence.push(await reproduce(first,true,ruleSet));evidence.push(await reproduce(first,false));}
 const report={checkedAt:new Date().toISOString(),baseline:execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim(),scope:'Real in-memory authoritative room create/join/move, both first-player settings, pre-hand optional starting creature versus ordinary game.',findings:[{id:'prehand-consent-first-answer-lost-2771',status:'confirmed-open',severity:'medium',cards:['promoy15-0101','dmex18-051','dm12-005'],condition:'A game using Forbidden New Year and at least one provisional-rule card.',behavior:'The initially visible virtual-rule refusal is intercepted by the late provisional-consent guard. The room stays playing and asks another question; it does not apply the submitted refusal. Accepting also adds a redundant virtual consent operation.',expected:'The displayed consent answer is applied once. Refusal ends the match unresolved immediately, with neither winner nor payment.',cause:'createGame returns from the pre-hand setup2765 branch before appRules2770.ensure; step invokes that guard before dispatching the already displayed virtual-consent action.',locations:['dist/engine.js:createGame opening2765 early return','dist/engine.js:step appRules2770.ensure guard'],proposedRepair:'Initialize or sequence both consent flows before exposing the first actionable choice. Preserve setup task and both authenticated participants; do not dispatch a stale action against the replacement question.'}],evidence,productionCodeChanged:false,publication:{push:false,pagesUpdated:false,netlifyUpdated:false},limits:['No live two-human browser match or production mutation was performed.','Historical full npm test remains interrupted/unconfirmed; no full suite or unchanged long group was rerun.']};
-const path=process.argv[2]||'tmp/duema-target-10000/review2771/consent-reproduction.json';fs.writeFileSync(path,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({findings:report.findings.length,reproducedCases:evidence.filter(x=>x.reproduced).length,ordinaryControls:evidence.filter(x=>!x.reproduced).length,path}));
+report.findings=report.findings.filter(()=>evidence.some(x=>x.reproduced));
+report.expectFixed=expectFixed;
+const path=process.argv.slice(2).find(x=>x.endsWith('.json'))||'tmp/duema-target-10000/review2771/consent-reproduction.json';fs.writeFileSync(path,JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify({findings:report.findings.length,reproducedCases:evidence.filter(x=>x.reproduced).length,ordinaryControls:evidence.filter(x=>!x.opening).length,fixedCases:evidence.filter(x=>x.opening&&!x.reproduced).length,path}));
