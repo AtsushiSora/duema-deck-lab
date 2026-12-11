@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-11",
   "catalogueNames": 11887,
-  "supportedNames": 11876,
-  "pendingNames": 11,
-  "phase": 2764,
+  "supportedNames": 11877,
+  "pendingNames": 10,
+  "phase": 2765,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -50,23 +50,19 @@
     }
   ],
   "pendingByType": {
-    "クリーチャー": 4,
     "呪文": 4,
+    "クリーチャー": 3,
     "NEOクリーチャー": 1,
     "進化クリーチャー(進化V)": 1,
     "進化クリーチャー": 1
   },
   "reasons": {
-    "未対応の能力文": 9,
+    "未対応の能力文": 8,
     "複数面・特殊カードタイプまたは情報不足": 1,
     "未対応の進化V能力": 1
   },
   "reasonExamples": {
     "未対応の能力文": [
-      {
-        "id": "promoy15-0101",
-        "name": "Forbidden New Year"
-      },
       {
         "id": "promoy13-20141225",
         "name": "Spread Joy to the World!"
@@ -74,6 +70,10 @@
       {
         "id": "dm22rp2-007",
         "name": "あるまじきモンジロー"
+      },
+      {
+        "id": "dm23bd4-010",
+        "name": "キズナ・チャージャー"
       }
     ],
     "複数面・特殊カードタイプまたは情報不足": [
@@ -940739,14 +940739,235 @@
         "Three pack types remain unimplemented: Spread Joy to the World! (user clarification requested), 超電磁 パックE (native hidden evolution-base and partial-removal semantics), Forbidden New Year (pre-opening setup)."
       ],
       "resume": "Continue remaining three virtual pack cards. Spread shield opening / photograph-post omission question is pending. Preserve CR103.3 pre-hand timing for Forbidden New Year and official PackE under-card movement rulings. No push/publication/Netlify/automation."
+    },
+    {
+      "phase": 2765,
+      "status": "verified-local-user-approved-virtual-rule",
+      "checkedAt": "2026-12-11T06:53:00.728Z",
+      "baseline": "65761b16e30477e2c3748e72988b57a6c213476e",
+      "before": 11876,
+      "currentNames": 11877,
+      "supported": 11877,
+      "target": 11887,
+      "remainingNames": 10,
+      "actionableRemaining": 9,
+      "added": [
+        {
+          "id": "promoy15-0101",
+          "name": "Forbidden New Year"
+        }
+      ],
+      "manifest": "tools/support-phase-2765.json",
+      "results": {
+        "official-2765": {
+          "name": "official-2765",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2765.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.487,
+          "log": "tmp/duema-target-10000/official-2765.log",
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "focused-2765": {
+          "name": "focused-2765",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2765-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.156,
+          "log": "tmp/duema-target-10000/focused-2765.log",
+          "logSha256": "1f7183f665746a34365002ecd11903324408e2053e08bf13e82f5a4c1266fd0e"
+        },
+        "service-2765": {
+          "name": "service-2765",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=actual room creation|card detail explains",
+            "tests/standard2765-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.794,
+          "log": "tmp/duema-target-10000/service-2765.log",
+          "logSha256": "ac79d6a9f2c71e6ad77c7050aced3791f2a58b1fc60b487fc1525b50f019a12c"
+        },
+        "boundaries-2765": {
+          "name": "boundaries-2765",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=deferred setup queues|declining virtual agreement",
+            "tests/standard2765-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.918,
+          "log": "tmp/duema-target-10000/boundaries-2765.log",
+          "logSha256": "0f319a8bd9191f011b22f59954c7f6a53c7335140fc7a3ba30ebec4c62f63437"
+        },
+        "opening-regression-2765": {
+          "name": "opening-regression-2765",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=opening rule includes|opening card is reserved|FIRSTFIELD realCREATEGAME|EncryptedSERVICE FIRSTFIELD|ActualCREATEandJOIN",
+            "tests/standard2689-effects.test.mjs",
+            "tests/standard2123-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.004,
+          "log": "tmp/duema-target-10000/opening-regression-2765.log",
+          "logSha256": "27b8029c2e3a9928a1580a0b0683dd6c34b683196bb16f9ca447406654bd1e0f"
+        },
+        "challenge-opening-2765": {
+          "name": "challenge-opening-2765",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=all four protagonists|challenge is an explicit CPU-seat-only option",
+            "tests/hero-challenge.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.71,
+          "log": "tmp/duema-target-10000/challenge-opening-2765.log",
+          "logSha256": "d1e878f16ac1b7f00c5eb91331e32334836e5165b8d4fad6321020b50786f476"
+        },
+        "check-2765": {
+          "name": "check-2765",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 26.951,
+          "log": "tmp/duema-target-10000/check-2765.log",
+          "logSha256": "69e073e62038149961d3110e5c83581cb82170278b4643a3b770aab64b28c7be"
+        },
+        "invariants-2765": {
+          "name": "invariants-2765",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2765/invariants.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.512,
+          "log": "tmp/duema-target-10000/invariants-2765.log",
+          "logSha256": "e487cbe143fc351a6f58fc18a855b8dc4acd399125d215b6a86d27b721bdadae"
+        },
+        "audit-2765": {
+          "name": "audit-2765",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.966,
+          "log": "tmp/duema-target-10000/audit-2765.log",
+          "logSha256": "2626d0e27d50636e62db43ac9d659f783c260cb2053477462e1a6380ece1801f"
+        }
+      },
+      "totalTestsPassed": 39,
+      "cases": [
+        "phase2765 full official faces, stats, images, restrictions and original/reprint IDs",
+        "starting creature is one of the original forty and prepares before any shield or opening hand, with no sampling of unopened gifts 0",
+        "declining both optional gifts leaves the exact card in the ordinary forty and still deals five plus five 0",
+        "the initial creature can attack on its first turn and breaks three shields using printed 201711 power 0",
+        "ordinary paid9 summon after startup has no gift, while the printed power and T-breaker stay intact 0",
+        "printed opening-hand reservation survives deferred setup without adding a sixth card 0",
+        "both authenticated seats consent before setup; serialized pre-hand choices keep private original physical UIDs 0",
+        "starting creature is one of the original forty and prepares before any shield or opening hand, with no sampling of unopened gifts 1",
+        "declining both optional gifts leaves the exact card in the ordinary forty and still deals five plus five 1",
+        "the initial creature can attack on its first turn and breaks three shields using printed 201711 power 1",
+        "ordinary paid9 summon after startup has no gift, while the printed power and T-breaker stay intact 1",
+        "printed opening-hand reservation survives deferred setup without adding a sixth card 1",
+        "both authenticated seats consent before setup; serialized pre-hand choices keep private original physical UIDs 1",
+        "CR100.5 one starting set shares the limit with native start cards and rejects Original; saved forty-card rows remain unmodified",
+        "actual room creation and join randomize reserved opening-hand IDs and retain all 80 cards through pre-hand consent",
+        "card detail explains the starting set constraint and virtual six-pack gift",
+        "deferred setup queues the first-turn hand field once, using its actual final hand visit 0",
+        "deferred setup queues the first-turn hand field once, using its actual final hand visit 1",
+        "declining virtual agreement aborts pre-opening setup without dealing hidden hands or moving original physical cards",
+        "FIRSTFIELD realCREATEGAME firstPLAYER initialFIVE beforecharge andNOextraFIRSTdraw 0,dm25ex2-056",
+        "FIRSTFIELD realCREATEGAME firstPLAYER initialFIVE beforecharge andNOextraFIRSTdraw 0,dm25ex2-053",
+        "FIRSTFIELD realCREATEGAME firstPLAYER initialFIVE beforecharge andNOextraFIRSTdraw 1,dm25ex2-056",
+        "FIRSTFIELD realCREATEGAME firstPLAYER initialFIVE beforecharge andNOextraFIRSTdraw 1,dm25ex2-053",
+        "EncryptedSERVICE FIRSTFIELD initialCREATEGAME noMana privateHAND thenPUBLICreveal schema1 0,dm25ex2-056",
+        "EncryptedSERVICE FIRSTFIELD initialCREATEGAME noMana privateHAND thenPUBLICreveal schema1 0,dm25ex2-053",
+        "EncryptedSERVICE FIRSTFIELD initialCREATEGAME noMana privateHAND thenPUBLICreveal schema1 1,dm25ex2-056",
+        "EncryptedSERVICE FIRSTFIELD initialCREATEGAME noMana privateHAND thenPUBLICreveal schema1 1,dm25ex2-053",
+        "ActualCREATEandJOIN randomizedPRIVATEuids preserveQUEUEDfirstHANDsource plusPUBLICreveal 0,dm25ex2-056",
+        "ActualCREATEandJOIN randomizedPRIVATEuids preserveQUEUEDfirstHANDsource plusPUBLICreveal 0,dm25ex2-053",
+        "ActualCREATEandJOIN randomizedPRIVATEuids preserveQUEUEDfirstHANDsource plusPUBLICreveal 1,dm25ex2-056",
+        "ActualCREATEandJOIN randomizedPRIVATEuids preserveQUEUEDfirstHANDsource plusPUBLICreveal 1,dm25ex2-053",
+        "opening rule includes 1 physical cards within ordinary five, never shield or start zone 0",
+        "opening rule includes 1 physical cards within ordinary five, never shield or start zone 1",
+        "opening rule includes 4 physical cards within ordinary five, never shield or start zone 0",
+        "opening rule includes 4 physical cards within ordinary five, never shield or start zone 1",
+        "opening card is reserved before another start card consumes six physical seals 0",
+        "opening card is reserved before another start card consumes six physical seals 1",
+        "all four protagonists have legal fully implemented forty-card lists with their actual cut cards",
+        "a challenge is an explicit CPU-seat-only option; theme metadata never changes ordinary matches"
+      ],
+      "compatibility": {
+        "phase": 2765,
+        "baseline": "65761b16e30477e2c3748e72988b57a6c213476e",
+        "before": 11876,
+        "after": 11877,
+        "newTypes": 1,
+        "oldDefinitionsUnchanged": 11876,
+        "oldImageUrlsUnchanged": 11876,
+        "oldPrintingsUnchanged": 3499,
+        "newPrintings": 0,
+        "duplicateIds": 0,
+        "duplicateNames": 0,
+        "catalogueChanges": [],
+        "oldDetailsDecksHistoryUnchanged": true,
+        "roomSchemaVersion": 1,
+        "optionalState": "Only optional virtualConsent2765/virtualSerial2765 and per-new-instance provenance; no old game, deck or history migration",
+        "condition": "CR100.5 one starting battlefield set and CR103.3 before opening shields/hand. Only decks including the new card defer setup through optional g2765Opening; legacy games retain their original initial state and challenge/start-hand logic. All original 80 UIDs retained; new native reserved opening-hand UIDs are randomized by room join. No deck/history or room schema migration.",
+        "compatibility": "Original canonical IDs, print IDs, deck rows, storage keys and histories preserved"
+      },
+      "coverage": {
+        "preHandMutualVirtualConsent": true,
+        "optionalSixUnopenedGiftsNoRandomSampling": true,
+        "originalMainFortyCardIdentity": true,
+        "oneStartingSetInAdvance": true,
+        "fiveShieldsFiveHandNoExtraDraw": true,
+        "firstTurnAttackPrintedPower201711TripleBreaker": true,
+        "paidNineSummonNoSecondGift": true,
+        "reservedOpeningCardsFirstFieldsAndChallengeStart": true,
+        "encryptedChoiceAndActualRoomCreateJoin": true
+      },
+      "failuresResolved": [],
+      "unverified": [
+        "No live authenticated two-human browser match was run; scoped encrypted authoritative service tests passed.",
+        "Historical full npm test and earlier deferred manual/long validations remain interrupted or unconfirmed.",
+        "related-2765 was manually interrupted after 243.088 seconds because hero-challenge includes 12 complete CPU games and replays. Its pass/fail remains unconfirmed; no broad rerun. Scoped opening regressions (18 cases) and two challenge initial-setup cases passed separately. Full hero-match simulations were not required for the isolated start-setup refactor and remain unconfirmed.",
+        "Two pack cards remain unimplemented: Spread Joy to the World! (shield opening / omission of photo and SNS question pending), 超電磁 パックE (unopened evolution-base counting, partial selection, covered evolution and departure semantics)."
+      ],
+      "resume": "Continue PackE native packet-base work independently. Spread awaits the explicit shield-opening / photograph-SNS simplification reply. Preserve official QAs37819/37820/37821 and original physical IDs. No push/publication/Netlify/automation.",
+      "remainingVirtualPackReview": "tools/virtual-pack-remaining-review-2765.json"
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2764,
-    "nextPhase": 2765,
+    "lastVerifiedPhase": 2765,
+    "nextPhase": 2766,
     "workInProgress": false,
     "nextCandidates": [
-      "promoy15-0101",
       "promoy13-20141225",
       "dm22rp2-007",
       "dmex03-021",
@@ -940758,7 +940979,7 @@
       "dmx22b-044"
     ],
     "steps": [
-      "Continue remaining three virtual pack cards. Spread shield opening / photograph-post omission question is pending. Preserve CR103.3 pre-hand timing for Forbidden New Year and official PackE under-card movement rulings. No push/publication/Netlify/automation."
+      "Continue PackE native packet-base work independently. Spread awaits the explicit shield-opening / photograph-SNS simplification reply. Preserve official QAs37819/37820/37821 and original physical IDs. No push/publication/Netlify/automation."
     ],
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
@@ -940974,11 +941195,11 @@
     "registrationTarget": {
       "target": 11887,
       "startCount": 11844,
-      "currentCount": 11876,
-      "remaining": 11,
+      "currentCount": 11877,
+      "remaining": 10,
       "status": "active-manual-user-request",
-      "phase": 2764,
-      "actionableRemaining": 10
+      "phase": 2765,
+      "actionableRemaining": 9
     },
     "deferredRegistrationCandidates": [
       {
@@ -941604,11 +941825,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2764,
-      "baseline": "80c81a05696af0a5e8e3163b8cd64abd8aaf93c1",
-      "supportedNames": 11876,
-      "artifact": "tools/target10000-registration-checkpoint-2764.json",
-      "checkedAt": "2026-12-11T06:44:52.271Z"
+      "phase": 2765,
+      "baseline": "65761b16e30477e2c3748e72988b57a6c213476e",
+      "supportedNames": 11877,
+      "artifact": "tools/target10000-registration-checkpoint-2765.json",
+      "checkedAt": "2026-12-11T06:53:00.728Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -944674,8 +944895,8 @@
       "baseline": "f8d5d7dcbe0b7193b6db3e1fe09628b9800cb146",
       "startNames": 11844,
       "target": 11887,
-      "currentNames": 11876,
-      "remaining": 11,
+      "currentNames": 11877,
+      "remaining": 10,
       "targetCards": [
         {
           "id": "dmex08-305",
@@ -944709,7 +944930,10 @@
         {
           "id": "promoy15-0101",
           "name": "Forbidden New Year",
-          "category": "external-condition-actual-input-approved"
+          "category": "external-condition-actual-input-approved",
+          "status": "verified-local",
+          "phase": 2765,
+          "mode": "user-approved-virtual-pack"
         },
         {
           "id": "promoy24-1225",
@@ -945058,8 +945282,8 @@
       "pages": false,
       "netlify": false,
       "automaticRegistrationPaused": true,
-      "lastVerifiedPhase": 2764,
-      "actionableRemaining": 10
+      "lastVerifiedPhase": 2765,
+      "actionableRemaining": 9
     },
     "resolvedRegistrationValidations": [
       {
@@ -984257,8 +984481,8 @@
       "baseline": "f8d5d7dcbe0b7193b6db3e1fe09628b9800cb146",
       "startNames": 11844,
       "target": 11887,
-      "currentNames": 11876,
-      "remaining": 11,
+      "currentNames": 11877,
+      "remaining": 10,
       "targetCards": [
         {
           "id": "dmex08-305",
@@ -984292,7 +984516,10 @@
         {
           "id": "promoy15-0101",
           "name": "Forbidden New Year",
-          "category": "external-condition-actual-input-approved"
+          "category": "external-condition-actual-input-approved",
+          "status": "verified-local",
+          "phase": 2765,
+          "mode": "user-approved-virtual-pack"
         },
         {
           "id": "promoy24-1225",
@@ -984641,8 +984868,8 @@
       "pages": false,
       "netlify": false,
       "automaticRegistrationPaused": true,
-      "lastVerifiedPhase": 2764,
-      "actionableRemaining": 10
+      "lastVerifiedPhase": 2765,
+      "actionableRemaining": 9
     },
     "latestLongUiVerification2744": {
       "status": "interrupted-pass-fail-unconfirmed",
@@ -984986,7 +985213,43 @@
       "bookIndexCollection": "Do not harvest or copy Dueparture index; its page expressly prohibits collecting/reposting its input data. Only page/script read for feasibility; no random index requests made.",
       "scope": "13 remaining pack/book types; source-specific implementation and verification in batches, no unrelated ordinary-card registration, push or Netlify.",
       "workInProgress": true
-    }
+    },
+    "pendingVirtualPackCards2765": [
+      {
+        "id": "promoy13-20141225",
+        "name": "Spread Joy to the World!",
+        "status": "awaiting-user-rule-selection",
+        "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy13-20141225",
+        "question": "Open a broken packet into five hand cards with native S-Triggers; omit actual photograph/SNS posting, or defer this card?",
+        "reason": "Printed text has no explicit opened-shield procedure, and the current physical-input policy does not authorize omitting actual photograph/SNS instructions. No guessed implementation or registration."
+      },
+      {
+        "id": "dmx22b-044",
+        "name": "超電磁 パックE",
+        "status": "not-implemented-native-packet-bases",
+        "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx22b-044",
+        "rulings": [
+          {
+            "source": "https://dm.takaratomy.co.jp/rule/qa_old/37819/",
+            "finding": "Count the usable DM cards inside the pack, excluding advertisements."
+          },
+          {
+            "source": "https://dm.takaratomy.co.jp/rule/qa_old/37820/",
+            "finding": "A card under PackE can be selected; open the pack then and leave the other DM-backed cards under it even when they are non-creatures."
+          },
+          {
+            "source": "https://dm.takaratomy.co.jp/rule/qa_old/37821/",
+            "finding": "When another evolution covers PackE, its opening ability is absent. On leaving, open the packet and move all actual cards to the destination."
+          }
+        ],
+        "reason": "The one-seal packet marker cannot be reused as a one-card evolution base. Native under-card counts, selective movement, hidden contents and covered-evolution departure must all be handled. Do not mark partial implementation as supported.",
+        "next": [
+          "Introduce a packet-aware base representation that counts five usable cards while keeping unopened contents hidden.",
+          "Verify partial under-card selection, covered evolution and ordinary zone moves against all three official rulings.",
+          "Verify exactly-once opening on shield break/departure, original main-card UID, native owner, encrypted private choices and restoration before registration."
+        ]
+      }
+    ]
   },
   "registeredCardVerification": {
     "checkedAt": "2026-12-06T16:41:51.204324+00:00",
@@ -984996,8 +985259,8 @@
       "status": "PAUSED",
       "verifiedAt": "2026-11-15"
     },
-    "supportedNames": 11876,
-    "pendingNames": 11,
+    "supportedNames": 11877,
+    "pendingNames": 10,
     "fullSuiteStatus": "中断・合否未確認",
     "scope": "進捗の全387バッチ、バッチ履歴導入前のGit版、ローカルの既存ログを照合。ログの合格はテスト名とファイルを一意に結び付けられる場合に採用し、過去ログの合格と今回の合格は別の状態にした。名前が保存されていない回や曖昧なログは該当テストの合否を確定していない。カードIDはテストの定義、登録manifestまたは使用フィクスチャから解決できたもの。",
     "inventory": {
@@ -1036850,12 +1037113,13 @@
       }
     },
     "latestRegistrationBatch": {
-      "phase": 2764,
-      "artifact": "tools/target10000-registration-checkpoint-2764.json",
+      "phase": 2765,
+      "artifact": "tools/target10000-registration-checkpoint-2765.json",
       "unverified": [
         "No live authenticated two-human browser match was run; scoped encrypted authoritative service tests passed.",
         "Historical full npm test and earlier deferred manual/long validations remain interrupted or unconfirmed.",
-        "Three pack types remain unimplemented: Spread Joy to the World! (user clarification requested), 超電磁 パックE (native hidden evolution-base and partial-removal semantics), Forbidden New Year (pre-opening setup)."
+        "related-2765 was manually interrupted after 243.088 seconds because hero-challenge includes 12 complete CPU games and replays. Its pass/fail remains unconfirmed; no broad rerun. Scoped opening regressions (18 cases) and two challenge initial-setup cases passed separately. Full hero-match simulations were not required for the isolated start-setup refactor and remain unconfirmed.",
+        "Two pack cards remain unimplemented: Spread Joy to the World! (shield opening / omission of photo and SNS question pending), 超電磁 パックE (unopened evolution-base counting, partial selection, covered evolution and departure semantics)."
       ]
     },
     "latestArtistMetadataCorrection": {

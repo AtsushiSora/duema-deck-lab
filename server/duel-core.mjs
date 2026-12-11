@@ -95,7 +95,7 @@ export function createDuelService({store,key,now=()=>Date.now(),code=()=>randomB
  if(!sameDeckFormat(s.decks[0],deck))fail('deck/format','ルームと同じフォーマットのデッキを選んでください。',409);
  s.decks[1]=deck;s.guestUid=user.uid;s.profiles[1]=profile(user);s.phase='playing';s.game=createGame(s.decks,{seed:seed(),first:seed()%2,externalFactActors2742:[0,1]});
  const openingUids=new Map();
- for(const p of s.game.players)for(const zone of ['deck','hand','shields','extra','gr','seals'])for(const x of p[zone]||[]){const prior=x.uid;x.uid=uid();openingUids.set(prior,x.uid);}
+ for(const p of s.game.players)for(const zone of ['deck','hand','shields','extra','gr','seals',...(s.game.g2765Opening?['g34Holding']:[])])for(const x of p[zone]||[]){const prior=x.uid;x.uid=uid();openingUids.set(prior,x.uid);}
  // Opening hand abilities are queued before private instance IDs are randomized.
  for(const entry of s.game.pendingEffects||[])if(entry.task?.op==='g34_FirstField2123'){
   entry.uid=openingUids.get(entry.uid)??entry.uid;entry.task.uid=openingUids.get(entry.task.uid)??entry.task.uid;

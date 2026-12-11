@@ -1,0 +1,222 @@
+{
+  "phase": 2765,
+  "status": "verified-local-user-approved-virtual-rule",
+  "checkedAt": "2026-12-11T06:53:00.728Z",
+  "baseline": "65761b16e30477e2c3748e72988b57a6c213476e",
+  "before": 11876,
+  "currentNames": 11877,
+  "supported": 11877,
+  "target": 11887,
+  "remainingNames": 10,
+  "actionableRemaining": 9,
+  "added": [
+    {
+      "id": "promoy15-0101",
+      "name": "Forbidden New Year"
+    }
+  ],
+  "manifest": "tools/support-phase-2765.json",
+  "results": {
+    "official-2765": {
+      "name": "official-2765",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2765.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.487,
+      "log": "tmp/duema-target-10000/official-2765.log",
+      "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+    },
+    "focused-2765": {
+      "name": "focused-2765",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2765-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.156,
+      "log": "tmp/duema-target-10000/focused-2765.log",
+      "logSha256": "1f7183f665746a34365002ecd11903324408e2053e08bf13e82f5a4c1266fd0e"
+    },
+    "service-2765": {
+      "name": "service-2765",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=actual room creation|card detail explains",
+        "tests/standard2765-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.794,
+      "log": "tmp/duema-target-10000/service-2765.log",
+      "logSha256": "ac79d6a9f2c71e6ad77c7050aced3791f2a58b1fc60b487fc1525b50f019a12c"
+    },
+    "boundaries-2765": {
+      "name": "boundaries-2765",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=deferred setup queues|declining virtual agreement",
+        "tests/standard2765-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.918,
+      "log": "tmp/duema-target-10000/boundaries-2765.log",
+      "logSha256": "0f319a8bd9191f011b22f59954c7f6a53c7335140fc7a3ba30ebec4c62f63437"
+    },
+    "opening-regression-2765": {
+      "name": "opening-regression-2765",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=opening rule includes|opening card is reserved|FIRSTFIELD realCREATEGAME|EncryptedSERVICE FIRSTFIELD|ActualCREATEandJOIN",
+        "tests/standard2689-effects.test.mjs",
+        "tests/standard2123-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.004,
+      "log": "tmp/duema-target-10000/opening-regression-2765.log",
+      "logSha256": "27b8029c2e3a9928a1580a0b0683dd6c34b683196bb16f9ca447406654bd1e0f"
+    },
+    "challenge-opening-2765": {
+      "name": "challenge-opening-2765",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=all four protagonists|challenge is an explicit CPU-seat-only option",
+        "tests/hero-challenge.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.71,
+      "log": "tmp/duema-target-10000/challenge-opening-2765.log",
+      "logSha256": "d1e878f16ac1b7f00c5eb91331e32334836e5165b8d4fad6321020b50786f476"
+    },
+    "check-2765": {
+      "name": "check-2765",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 26.951,
+      "log": "tmp/duema-target-10000/check-2765.log",
+      "logSha256": "69e073e62038149961d3110e5c83581cb82170278b4643a3b770aab64b28c7be"
+    },
+    "invariants-2765": {
+      "name": "invariants-2765",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/phase2765/invariants.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.512,
+      "log": "tmp/duema-target-10000/invariants-2765.log",
+      "logSha256": "e487cbe143fc351a6f58fc18a855b8dc4acd399125d215b6a86d27b721bdadae"
+    },
+    "audit-2765": {
+      "name": "audit-2765",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.966,
+      "log": "tmp/duema-target-10000/audit-2765.log",
+      "logSha256": "2626d0e27d50636e62db43ac9d659f783c260cb2053477462e1a6380ece1801f"
+    }
+  },
+  "totalTestsPassed": 39,
+  "cases": [
+    "phase2765 full official faces, stats, images, restrictions and original/reprint IDs",
+    "starting creature is one of the original forty and prepares before any shield or opening hand, with no sampling of unopened gifts 0",
+    "declining both optional gifts leaves the exact card in the ordinary forty and still deals five plus five 0",
+    "the initial creature can attack on its first turn and breaks three shields using printed 201711 power 0",
+    "ordinary paid9 summon after startup has no gift, while the printed power and T-breaker stay intact 0",
+    "printed opening-hand reservation survives deferred setup without adding a sixth card 0",
+    "both authenticated seats consent before setup; serialized pre-hand choices keep private original physical UIDs 0",
+    "starting creature is one of the original forty and prepares before any shield or opening hand, with no sampling of unopened gifts 1",
+    "declining both optional gifts leaves the exact card in the ordinary forty and still deals five plus five 1",
+    "the initial creature can attack on its first turn and breaks three shields using printed 201711 power 1",
+    "ordinary paid9 summon after startup has no gift, while the printed power and T-breaker stay intact 1",
+    "printed opening-hand reservation survives deferred setup without adding a sixth card 1",
+    "both authenticated seats consent before setup; serialized pre-hand choices keep private original physical UIDs 1",
+    "CR100.5 one starting set shares the limit with native start cards and rejects Original; saved forty-card rows remain unmodified",
+    "actual room creation and join randomize reserved opening-hand IDs and retain all 80 cards through pre-hand consent",
+    "card detail explains the starting set constraint and virtual six-pack gift",
+    "deferred setup queues the first-turn hand field once, using its actual final hand visit 0",
+    "deferred setup queues the first-turn hand field once, using its actual final hand visit 1",
+    "declining virtual agreement aborts pre-opening setup without dealing hidden hands or moving original physical cards",
+    "FIRSTFIELD realCREATEGAME firstPLAYER initialFIVE beforecharge andNOextraFIRSTdraw 0,dm25ex2-056",
+    "FIRSTFIELD realCREATEGAME firstPLAYER initialFIVE beforecharge andNOextraFIRSTdraw 0,dm25ex2-053",
+    "FIRSTFIELD realCREATEGAME firstPLAYER initialFIVE beforecharge andNOextraFIRSTdraw 1,dm25ex2-056",
+    "FIRSTFIELD realCREATEGAME firstPLAYER initialFIVE beforecharge andNOextraFIRSTdraw 1,dm25ex2-053",
+    "EncryptedSERVICE FIRSTFIELD initialCREATEGAME noMana privateHAND thenPUBLICreveal schema1 0,dm25ex2-056",
+    "EncryptedSERVICE FIRSTFIELD initialCREATEGAME noMana privateHAND thenPUBLICreveal schema1 0,dm25ex2-053",
+    "EncryptedSERVICE FIRSTFIELD initialCREATEGAME noMana privateHAND thenPUBLICreveal schema1 1,dm25ex2-056",
+    "EncryptedSERVICE FIRSTFIELD initialCREATEGAME noMana privateHAND thenPUBLICreveal schema1 1,dm25ex2-053",
+    "ActualCREATEandJOIN randomizedPRIVATEuids preserveQUEUEDfirstHANDsource plusPUBLICreveal 0,dm25ex2-056",
+    "ActualCREATEandJOIN randomizedPRIVATEuids preserveQUEUEDfirstHANDsource plusPUBLICreveal 0,dm25ex2-053",
+    "ActualCREATEandJOIN randomizedPRIVATEuids preserveQUEUEDfirstHANDsource plusPUBLICreveal 1,dm25ex2-056",
+    "ActualCREATEandJOIN randomizedPRIVATEuids preserveQUEUEDfirstHANDsource plusPUBLICreveal 1,dm25ex2-053",
+    "opening rule includes 1 physical cards within ordinary five, never shield or start zone 0",
+    "opening rule includes 1 physical cards within ordinary five, never shield or start zone 1",
+    "opening rule includes 4 physical cards within ordinary five, never shield or start zone 0",
+    "opening rule includes 4 physical cards within ordinary five, never shield or start zone 1",
+    "opening card is reserved before another start card consumes six physical seals 0",
+    "opening card is reserved before another start card consumes six physical seals 1",
+    "all four protagonists have legal fully implemented forty-card lists with their actual cut cards",
+    "a challenge is an explicit CPU-seat-only option; theme metadata never changes ordinary matches"
+  ],
+  "compatibility": {
+    "phase": 2765,
+    "baseline": "65761b16e30477e2c3748e72988b57a6c213476e",
+    "before": 11876,
+    "after": 11877,
+    "newTypes": 1,
+    "oldDefinitionsUnchanged": 11876,
+    "oldImageUrlsUnchanged": 11876,
+    "oldPrintingsUnchanged": 3499,
+    "newPrintings": 0,
+    "duplicateIds": 0,
+    "duplicateNames": 0,
+    "catalogueChanges": [],
+    "oldDetailsDecksHistoryUnchanged": true,
+    "roomSchemaVersion": 1,
+    "optionalState": "Only optional virtualConsent2765/virtualSerial2765 and per-new-instance provenance; no old game, deck or history migration",
+    "condition": "CR100.5 one starting battlefield set and CR103.3 before opening shields/hand. Only decks including the new card defer setup through optional g2765Opening; legacy games retain their original initial state and challenge/start-hand logic. All original 80 UIDs retained; new native reserved opening-hand UIDs are randomized by room join. No deck/history or room schema migration.",
+    "compatibility": "Original canonical IDs, print IDs, deck rows, storage keys and histories preserved"
+  },
+  "coverage": {
+    "preHandMutualVirtualConsent": true,
+    "optionalSixUnopenedGiftsNoRandomSampling": true,
+    "originalMainFortyCardIdentity": true,
+    "oneStartingSetInAdvance": true,
+    "fiveShieldsFiveHandNoExtraDraw": true,
+    "firstTurnAttackPrintedPower201711TripleBreaker": true,
+    "paidNineSummonNoSecondGift": true,
+    "reservedOpeningCardsFirstFieldsAndChallengeStart": true,
+    "encryptedChoiceAndActualRoomCreateJoin": true
+  },
+  "failuresResolved": [],
+  "unverified": [
+    "No live authenticated two-human browser match was run; scoped encrypted authoritative service tests passed.",
+    "Historical full npm test and earlier deferred manual/long validations remain interrupted or unconfirmed.",
+    "related-2765 was manually interrupted after 243.088 seconds because hero-challenge includes 12 complete CPU games and replays. Its pass/fail remains unconfirmed; no broad rerun. Scoped opening regressions (18 cases) and two challenge initial-setup cases passed separately. Full hero-match simulations were not required for the isolated start-setup refactor and remain unconfirmed.",
+    "Two pack cards remain unimplemented: Spread Joy to the World! (shield opening / omission of photo and SNS question pending), 超電磁 パックE (unopened evolution-base counting, partial selection, covered evolution and departure semantics)."
+  ],
+  "resume": "Continue PackE native packet-base work independently. Spread awaits the explicit shield-opening / photograph-SNS simplification reply. Preserve official QAs37819/37820/37821 and original physical IDs. No push/publication/Netlify/automation.",
+  "remainingVirtualPackReview": "tools/virtual-pack-remaining-review-2765.json"
+}

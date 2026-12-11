@@ -1,0 +1,47 @@
+{
+  "checkedAt": "2026-12-11T06:53:58.534Z",
+  "currentSupportedNames": 11877,
+  "completedThisTurn": [
+    2763,
+    2764,
+    2765
+  ],
+  "remaining": [
+    {
+      "id": "promoy13-20141225",
+      "name": "Spread Joy to the World!",
+      "status": "awaiting-user-rule-selection",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=promoy13-20141225",
+      "question": "Open a broken packet into five hand cards with native S-Triggers; omit actual photograph/SNS posting, or defer this card?",
+      "reason": "Printed text has no explicit opened-shield procedure, and the current physical-input policy does not authorize omitting actual photograph/SNS instructions. No guessed implementation or registration."
+    },
+    {
+      "id": "dmx22b-044",
+      "name": "超電磁 パックE",
+      "status": "not-implemented-native-packet-bases",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx22b-044",
+      "rulings": [
+        {
+          "source": "https://dm.takaratomy.co.jp/rule/qa_old/37819/",
+          "finding": "Count the usable DM cards inside the pack, excluding advertisements."
+        },
+        {
+          "source": "https://dm.takaratomy.co.jp/rule/qa_old/37820/",
+          "finding": "A card under PackE can be selected; open the pack then and leave the other DM-backed cards under it even when they are non-creatures."
+        },
+        {
+          "source": "https://dm.takaratomy.co.jp/rule/qa_old/37821/",
+          "finding": "When another evolution covers PackE, its opening ability is absent. On leaving, open the packet and move all actual cards to the destination."
+        }
+      ],
+      "reason": "The one-seal packet marker cannot be reused as a one-card evolution base. Native under-card counts, selective movement, hidden contents and covered-evolution departure must all be handled. Do not mark partial implementation as supported.",
+      "next": [
+        "Introduce a packet-aware base representation that counts five usable cards while keeping unopened contents hidden.",
+        "Verify partial under-card selection, covered evolution and ordinary zone moves against all three official rulings.",
+        "Verify exactly-once opening on shield break/departure, original main-card UID, native owner, encrypted private choices and restoration before registration."
+      ]
+    }
+  ],
+  "noPush": true,
+  "noNetlify": true
+}
