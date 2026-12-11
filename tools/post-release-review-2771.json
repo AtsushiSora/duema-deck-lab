@@ -1,0 +1,322 @@
+{
+  "checkedAt": "2026-12-11T13:21:39.250Z",
+  "baseline": "0b357794d778cf8c8d42cb8d07527959dddfb736",
+  "scope": "Real in-memory authoritative room create/join/move, both first-player settings, pre-hand optional starting creature versus ordinary game.",
+  "findings": [
+    {
+      "id": "prehand-consent-first-answer-lost-2771",
+      "status": "confirmed-open",
+      "severity": "medium",
+      "cards": [
+        "promoy15-0101",
+        "dmex18-051",
+        "dm12-005"
+      ],
+      "condition": "A game using Forbidden New Year and at least one provisional-rule card.",
+      "behavior": "The initially visible virtual-rule refusal is intercepted by the late provisional-consent guard. The room stays playing and asks another question; it does not apply the submitted refusal. Accepting also adds a redundant virtual consent operation.",
+      "expected": "The displayed consent answer is applied once. Refusal ends the match unresolved immediately, with neither winner nor payment.",
+      "cause": "createGame returns from the pre-hand setup2765 branch before appRules2770.ensure; step invokes that guard before dispatching the already displayed virtual-consent action.",
+      "locations": [
+        "dist/engine.js:createGame opening2765 early return",
+        "dist/engine.js:step appRules2770.ensure guard"
+      ],
+      "proposedRepair": "Initialize or sequence both consent flows before exposing the first actionable choice. Preserve setup task and both authenticated participants; do not dispatch a stale action against the replacement question."
+    }
+  ],
+  "evidence": [
+    {
+      "first": 0,
+      "opening": true,
+      "ruleSet": "both",
+      "initial": {
+        "op": "g34_VirtualConsent2761",
+        "title": "仮想パック・本の簡易ルールに同意しますか？\nパックは選んだ商品の対応済み収録名から、各名が同じ確率・重複ありで5枚を抽選します。実物の封入率とは異なります。全収録名が対応済みの商品だけ選べます。\n本は2002〜2021年の対応済みクリーチャーから候補8体を抽選し、選んだ1体へ全体が変身します。実物のページ配置は再現しません。\nパックシールドは離れる時に5枚へ展開し、ブレイク時は通常のS・トリガーを使えます。写真撮影・SNS投稿は省略します。",
+        "actor": 0,
+        "label": "同意せず、この対戦を中断する",
+        "answer": false
+      },
+      "observed": {
+        "roomPhase": "playing",
+        "outcome": null,
+        "nextDecision": "g34_AppConsent2770",
+        "actor": 0,
+        "physicalCards": 80
+      },
+      "expected": {
+        "roomPhase": "finished",
+        "outcome": "unresolved",
+        "nextDecision": null
+      },
+      "reproduced": true,
+      "physicalConservation": true
+    },
+    {
+      "first": 0,
+      "opening": true,
+      "ruleSet": "wonder",
+      "initial": {
+        "op": "g34_VirtualConsent2761",
+        "title": "仮想パック・本の簡易ルールに同意しますか？\nパックは選んだ商品の対応済み収録名から、各名が同じ確率・重複ありで5枚を抽選します。実物の封入率とは異なります。全収録名が対応済みの商品だけ選べます。\n本は2002〜2021年の対応済みクリーチャーから候補8体を抽選し、選んだ1体へ全体が変身します。実物のページ配置は再現しません。\nパックシールドは離れる時に5枚へ展開し、ブレイク時は通常のS・トリガーを使えます。写真撮影・SNS投稿は省略します。",
+        "actor": 0,
+        "label": "同意せず、この対戦を中断する",
+        "answer": false
+      },
+      "observed": {
+        "roomPhase": "playing",
+        "outcome": null,
+        "nextDecision": "g34_AppConsent2770",
+        "actor": 0,
+        "physicalCards": 80
+      },
+      "expected": {
+        "roomPhase": "finished",
+        "outcome": "unresolved",
+        "nextDecision": null
+      },
+      "reproduced": true,
+      "physicalConservation": true
+    },
+    {
+      "first": 0,
+      "opening": true,
+      "ruleSet": "soul",
+      "initial": {
+        "op": "g34_VirtualConsent2761",
+        "title": "仮想パック・本の簡易ルールに同意しますか？\nパックは選んだ商品の対応済み収録名から、各名が同じ確率・重複ありで5枚を抽選します。実物の封入率とは異なります。全収録名が対応済みの商品だけ選べます。\n本は2002〜2021年の対応済みクリーチャーから候補8体を抽選し、選んだ1体へ全体が変身します。実物のページ配置は再現しません。\nパックシールドは離れる時に5枚へ展開し、ブレイク時は通常のS・トリガーを使えます。写真撮影・SNS投稿は省略します。",
+        "actor": 0,
+        "label": "同意せず、この対戦を中断する",
+        "answer": false
+      },
+      "observed": {
+        "roomPhase": "playing",
+        "outcome": null,
+        "nextDecision": "g34_AppConsent2770",
+        "actor": 0,
+        "physicalCards": 80
+      },
+      "expected": {
+        "roomPhase": "finished",
+        "outcome": "unresolved",
+        "nextDecision": null
+      },
+      "reproduced": true,
+      "physicalConservation": true
+    },
+    {
+      "first": 0,
+      "opening": false,
+      "ruleSet": "both",
+      "initial": {
+        "op": "g34_AppConsent2770",
+        "title": "この2種類はアプリ用暫定仕様です。公式裁定と異なる場合があります。\nワンダブル：両面を合算して1回支払い、軽減・加重も合計に1回。上→下で別々に唱え、各面の制限・無効化を確認します。カードは最後まで保留します。\nソウル：最上段だけ離し、直下の進化元の束ごとに再構築。追加した束も対象とし、新たに出た時の能力は使いません。\n詳細ボタンで仕様全文を確認できます。この対戦で使いますか？",
+        "actor": 0,
+        "label": "同意せず対戦を中断する",
+        "answer": false
+      },
+      "observed": {
+        "roomPhase": "finished",
+        "outcome": "unresolved",
+        "nextDecision": null,
+        "actor": null,
+        "physicalCards": 80
+      },
+      "expected": {
+        "roomPhase": "finished",
+        "outcome": "unresolved",
+        "nextDecision": null
+      },
+      "reproduced": false,
+      "physicalConservation": true
+    },
+    {
+      "first": 1,
+      "opening": true,
+      "ruleSet": "both",
+      "initial": {
+        "op": "g34_VirtualConsent2761",
+        "title": "仮想パック・本の簡易ルールに同意しますか？\nパックは選んだ商品の対応済み収録名から、各名が同じ確率・重複ありで5枚を抽選します。実物の封入率とは異なります。全収録名が対応済みの商品だけ選べます。\n本は2002〜2021年の対応済みクリーチャーから候補8体を抽選し、選んだ1体へ全体が変身します。実物のページ配置は再現しません。\nパックシールドは離れる時に5枚へ展開し、ブレイク時は通常のS・トリガーを使えます。写真撮影・SNS投稿は省略します。",
+        "actor": 0,
+        "label": "同意せず、この対戦を中断する",
+        "answer": false
+      },
+      "observed": {
+        "roomPhase": "playing",
+        "outcome": null,
+        "nextDecision": "g34_AppConsent2770",
+        "actor": 0,
+        "physicalCards": 80
+      },
+      "expected": {
+        "roomPhase": "finished",
+        "outcome": "unresolved",
+        "nextDecision": null
+      },
+      "reproduced": true,
+      "physicalConservation": true
+    },
+    {
+      "first": 1,
+      "opening": true,
+      "ruleSet": "wonder",
+      "initial": {
+        "op": "g34_VirtualConsent2761",
+        "title": "仮想パック・本の簡易ルールに同意しますか？\nパックは選んだ商品の対応済み収録名から、各名が同じ確率・重複ありで5枚を抽選します。実物の封入率とは異なります。全収録名が対応済みの商品だけ選べます。\n本は2002〜2021年の対応済みクリーチャーから候補8体を抽選し、選んだ1体へ全体が変身します。実物のページ配置は再現しません。\nパックシールドは離れる時に5枚へ展開し、ブレイク時は通常のS・トリガーを使えます。写真撮影・SNS投稿は省略します。",
+        "actor": 0,
+        "label": "同意せず、この対戦を中断する",
+        "answer": false
+      },
+      "observed": {
+        "roomPhase": "playing",
+        "outcome": null,
+        "nextDecision": "g34_AppConsent2770",
+        "actor": 0,
+        "physicalCards": 80
+      },
+      "expected": {
+        "roomPhase": "finished",
+        "outcome": "unresolved",
+        "nextDecision": null
+      },
+      "reproduced": true,
+      "physicalConservation": true
+    },
+    {
+      "first": 1,
+      "opening": true,
+      "ruleSet": "soul",
+      "initial": {
+        "op": "g34_VirtualConsent2761",
+        "title": "仮想パック・本の簡易ルールに同意しますか？\nパックは選んだ商品の対応済み収録名から、各名が同じ確率・重複ありで5枚を抽選します。実物の封入率とは異なります。全収録名が対応済みの商品だけ選べます。\n本は2002〜2021年の対応済みクリーチャーから候補8体を抽選し、選んだ1体へ全体が変身します。実物のページ配置は再現しません。\nパックシールドは離れる時に5枚へ展開し、ブレイク時は通常のS・トリガーを使えます。写真撮影・SNS投稿は省略します。",
+        "actor": 0,
+        "label": "同意せず、この対戦を中断する",
+        "answer": false
+      },
+      "observed": {
+        "roomPhase": "playing",
+        "outcome": null,
+        "nextDecision": "g34_AppConsent2770",
+        "actor": 0,
+        "physicalCards": 80
+      },
+      "expected": {
+        "roomPhase": "finished",
+        "outcome": "unresolved",
+        "nextDecision": null
+      },
+      "reproduced": true,
+      "physicalConservation": true
+    },
+    {
+      "first": 1,
+      "opening": false,
+      "ruleSet": "both",
+      "initial": {
+        "op": "g34_AppConsent2770",
+        "title": "この2種類はアプリ用暫定仕様です。公式裁定と異なる場合があります。\nワンダブル：両面を合算して1回支払い、軽減・加重も合計に1回。上→下で別々に唱え、各面の制限・無効化を確認します。カードは最後まで保留します。\nソウル：最上段だけ離し、直下の進化元の束ごとに再構築。追加した束も対象とし、新たに出た時の能力は使いません。\n詳細ボタンで仕様全文を確認できます。この対戦で使いますか？",
+        "actor": 0,
+        "label": "同意せず対戦を中断する",
+        "answer": false
+      },
+      "observed": {
+        "roomPhase": "finished",
+        "outcome": "unresolved",
+        "nextDecision": null,
+        "actor": null,
+        "physicalCards": 80
+      },
+      "expected": {
+        "roomPhase": "finished",
+        "outcome": "unresolved",
+        "nextDecision": null
+      },
+      "reproduced": false,
+      "physicalConservation": true
+    }
+  ],
+  "productionCodeChanged": false,
+  "publication": {
+    "push": false,
+    "pagesUpdated": false,
+    "netlifyUpdated": false
+  },
+  "limits": [
+    "No live two-human browser match or production mutation was performed.",
+    "Historical full npm test remains interrupted/unconfirmed; no full suite or unchanged long group was rerun."
+  ],
+  "checks": {
+    "review2771-online": {
+      "name": "review2771-online",
+      "command": [
+        "node",
+        "--test",
+        "tests/online-client.test.mjs",
+        "tests/online-runtime.test.mjs",
+        "tests/online-live.test.mjs",
+        "tests/online-feedback.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 19.075,
+      "log": "tmp/duema-target-10000/review2771-online.log",
+      "passed": 156,
+      "logSha256": "edac9f0d86fea68b96936a61ba4df63942ac66e70de90321e2fb6e141523e365"
+    },
+    "review2771-storage": {
+      "name": "review2771-storage",
+      "command": [
+        "node",
+        "--test",
+        "tests/card-printings.test.mjs",
+        "tests/deck-copy.test.mjs",
+        "tests/deck-history.test.mjs",
+        "tests/game-outcomes.test.mjs",
+        "tests/external-conditions2750-online.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.464,
+      "log": "tmp/duema-target-10000/review2771-storage.log",
+      "passed": 55,
+      "logSha256": "0e249eeaadfb0c4901da9c0d5e933bcd26d772756a97384d1198438f79d3e5a7"
+    },
+    "additionalCombinationProbe": {
+      "name": "review2771-combinations",
+      "command": [
+        "node",
+        "--test",
+        "tmp/duema-target-10000/review2771/scenarios.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.574,
+      "log": "tmp/duema-target-10000/review2771-combinations.log",
+      "passed": 4,
+      "failed": 4,
+      "distinctConfirmedIssues": 1,
+      "interpretation": "Four failures are two manifestations of the same pre-hand consent interception at both seats; preserved as open findings, not counted as passing checks.",
+      "logSha256": "12578825809548950fa8ae3392f20a5986b73d0059a6dda4e498ffdb9365085f"
+    }
+  },
+  "scopedTestsPassed": 211,
+  "supplementalCombinationCasesPassed": 4,
+  "reproduction": {
+    "command": "node tools/audit-post-release2771.mjs",
+    "script": "tools/audit-post-release2771.mjs",
+    "scriptSha256": "67d55a7f6cd839faad87eb2dabcbce65301d98959be24e1e9666d3206af6edf9",
+    "confirmedCases": 6,
+    "normalGameControls": 2
+  },
+  "supportedNamesAfter": 11886,
+  "supportedNamesBefore": 11886,
+  "existingVerification": {
+    "checkpoint": "tools/target10000-registration-checkpoint-2770.json",
+    "checkRun": "check-2770",
+    "sameProductionCommit": true,
+    "pagesWorkflowRun": 48789459106,
+    "localCheckPreviouslyPassed": true,
+    "githubCheckPreviouslyPassed": true,
+    "rerunUnchangedChecks": false
+  },
+  "status": "completed-review-one-confirmed-open-issue"
+}
