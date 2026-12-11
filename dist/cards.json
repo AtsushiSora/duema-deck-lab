@@ -403737,15 +403737,55 @@
       },
       "supportBatch": "phase-2754",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex08-045",
+      "name": "死神の精度 レイン",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 4000,
+      "race": "サイバー・コマンド/デーモン・コマンド",
+      "text": "音楽が鳴っている間、自分のシールドゾーンにあるこのクリーチャーに「S・トリガー」を与える。\nスレイヤー\nこのクリーチャーがバトルゾーンに出た時、カードを３枚引き、その後、自分の手札を２枚、好きな順序で山札の上に置く。その後、今日この街に雨が降っていなければ、このクリーチャーを山札の一番下に置く。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex08-045",
+      "limit": 4,
+      "slayer": true,
+      "g2755RainMusic": true,
+      "g2755RainToday": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 3
+        },
+        {
+          "op": "Select",
+          "origin": "hand",
+          "to": "deckTop",
+          "n": 2,
+          "g183Return": true,
+          "title": "山札の上へ戻す手札を順に2枚選ぶ（先に選んだカードが一番上）"
+        },
+        {
+          "op": "RainBottom2755"
+        }
+      ],
+      "supportBatch": "phase-2755",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2754,
-    "checkedAt": "2026-12-11T03:42:27.412Z",
-    "baseCount": 11861,
+    "phase": 2755,
+    "checkedAt": "2026-12-11T03:55:39.280Z",
+    "baseCount": 11862,
     "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11862,
+    "totalCount": 11863,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
@@ -448104,6 +448144,20 @@
         "newEffectCards": 3,
         "newVanillaCards": 0,
         "totalCount": 11861,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "手動で11,887種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2754,
+        "checkedAt": "2026-12-11T03:42:27.412Z",
+        "baseCount": 11861,
+        "newEffectCards": 1,
+        "newVanillaCards": 0,
+        "totalCount": 11862,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
         ],

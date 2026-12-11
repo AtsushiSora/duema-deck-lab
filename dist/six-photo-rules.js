@@ -1,3 +1,4 @@
+import {createRain2755} from './rain2755.js';
 import {createExternalEvents2753} from './external-events2753.js';
 import {createExternalConditions2750} from './external-conditions2750.js';
 import {createExternalNumber2749} from './external-number2749.js';
@@ -119,6 +120,7 @@ export function createSixPhotoRules(api){
  const shieldCosts2654=createShieldSummonCosts2654(api);
  const physical2744=createExternalPhysical2744(api);
  const number2749=createExternalNumber2749(api);
+ const rain2755=createRain2755(api,{start:(...a)=>start(...a)});
  const events2753=createExternalEvents2753(api,{look:(...a)=>look(...a),release:(...a)=>release(...a),grant:(...a)=>applyGrant(...a),start:(...a)=>start(...a)});
  const conditions2750=createExternalConditions2750({...api,resolveExternalEvent2753:(...a)=>events2753.resolve(...a)});
  const external2742=createExternalFacts2742({...api,start:(...args)=>start(...args)});
@@ -3426,7 +3428,7 @@ export function createSixPhotoRules(api){
   if(origin==='grave'&&((!c?.g417Chance?.g1548ChanceR&&!(c?.type==='spell'&&graveSpell2605(s,t.p)))||!api.canMoveZone(s,t.p,'grave')))return null;
   return c?.g417Chance&&!api.spellIgnored(s,c)&&api.canCast(s,t.p,c,origin)?c:null;
  }
- function run(s,t){if(number2749.run(s,t))return true;if(events2753.run(s,t))return true;if(physical2744.run(s,t))return true;if(external2742.run(s,t))return true;if(gacha2740.run(s,t))return true;if(gamma2739.run(s,t))return true;if(stay2721.run(s,t))return true;if(offboard2711.run(s,t))return true;if(four2707.run(s,t))return true;if(carnival2706.run(s,t))return true;if(minogami2705.run(s,t))return true;if(ov2686.run(s,t))return true;if(thunder2597.run(s,t))return true;if(look2589.run(s,t))return true;if(ddd2588.run(s,t))return true;if(shield2587.run(s,t))return true;if(under2586.run(s,t))return true;
+ function run(s,t){if(number2749.run(s,t))return true;if(rain2755.run(s,t))return true;if(events2753.run(s,t))return true;if(physical2744.run(s,t))return true;if(external2742.run(s,t))return true;if(gacha2740.run(s,t))return true;if(gamma2739.run(s,t))return true;if(stay2721.run(s,t))return true;if(offboard2711.run(s,t))return true;if(four2707.run(s,t))return true;if(carnival2706.run(s,t))return true;if(minogami2705.run(s,t))return true;if(ov2686.run(s,t))return true;if(thunder2597.run(s,t))return true;if(look2589.run(s,t))return true;if(ddd2588.run(s,t))return true;if(shield2587.run(s,t))return true;if(under2586.run(s,t))return true;
  if(reveal2583.run(s,t))return true;if(mela2582.run(s,t))return true;if(comparison2580.run(s,t))return true;if(migration2677.run(s,t))return true;if(quad2676.run(s,t))return true;if(world2675.run(s,t))return true;if(goldran2670.run(s,t))return true;if(held2578.run(s,t))return true;if(destroyCosts2533.run(s,t))return true;if(shieldCosts2654.run(s,t))return true;if(royal2657.run(s,t))return true;if(stages2658.run(s,t))return true;if(cardTypesMiroku2655.run(s,t))return true;if(extraCosts2532.run(s,t))return true;if(psychic2530.run(s,t))return true;if(dragheart2379.run(s,t))return true;if(psychic2378.run(s,t))return true;if(volg2377.run(s,t))return true;if(jet2375.run(s,t))return true;if(saint2374.run(s,t))return true;if(psychic2373.run(s,t))return true;if(psychic2372.run(s,t))return true;if(gneo2371.run(s,t))return true;if(gokudragon2369.run(s,t))return true;if(paired2368.run(s,t))return true;if(aura2367.run(s,t))return true;if(aura2366.run(s,t))return true;if(zoneCosts2305.run(s,t))return true;if(graveShuffle2304.run(s,t))return true;if(judgeEntry2301.run(s,t))return true;if(manaTap2292.run(s,t))return true;if(fifteen.run(s,t))return true;if(!t.op.startsWith('g34_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
  case'g34_HappyEnd2744':{const host=sourceHost474(s,t);if(host&&!host.x.g1175DSwitched)start(s,t,[{op:'ExternalFact2742',fact:'happyFlip',yes:[{op:'HappyFlip2744'}]}]);break;}
   case'g34_HappyFlip2744':{const host=sourceHost474(s,t);if(!host||host.x.g1175DSwitched)break;host.x.g1175DSwitched=true;api.log(s,t.p,'happySwitch','幸せスイッチで実際に上下逆さまにしてプロポーズした',{cardId:t.source});start(s,t,[{op:'ExternalFact2742',fact:'happyReply',yes:[{op:'HappyLife2744'}]}]);break;}
@@ -17410,6 +17412,7 @@ const grave=s.players[p].grave.flatMap(x=>{
   (l.ref?x&&api.allLayers(x).some(y=>y.uid===l.ref.uid&&(y.incarnation||0)===l.ref.incarnation):l.player===p)&&
   (l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource}))),
  shieldTrigger(s,p,x,c){
+  if(c.g2755RainMusic&&s.externalConditions2750?.[p]?.music===true)return true;
   if(api.zoneCard(s,p,x,'shields',c).g2625Trigger)return true;
   if(c.g2467CastleTrigger&&oracionCastles2467(s,p).length)return true;
   if((s.extLimits||[]).some(l=>l.kind==='g2008AllShieldTriggers'&&l.player===p&&(l.max===undefined||cost(c)<=l.max)&&(l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource}))))return true;

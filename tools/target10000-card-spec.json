@@ -213712,5 +213712,49 @@
         "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx22b-065b.jpg"
       }
     }
+  },
+  "dmex08-045": {
+    "phase": 2755,
+    "faces": [
+      {
+        "name": "死神の精度 レイン",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "音楽が鳴っている間、自分のシールドゾーンにあるこのクリーチャーに「S・トリガー」を与える。\nスレイヤー\nこのクリーチャーがバトルゾーンに出た時、カードを３枚引き、その後、自分の手札を２枚、好きな順序で山札の上に置く。その後、今日この街に雨が降っていなければ、このクリーチャーを山札の一番下に置く。",
+        "race": "サイバー・コマンド/デーモン・コマンド",
+        "powerText": "4000",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "manaValue": 1,
+      "slayer": true,
+      "g2755RainMusic": true,
+      "g2755RainToday": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Draw",
+          "n": 3
+        },
+        {
+          "op": "Select",
+          "origin": "hand",
+          "to": "deckTop",
+          "n": 2,
+          "g183Return": true,
+          "title": "山札の上へ戻す手札を順に2枚選ぶ（先に選んだカードが一番上）"
+        },
+        {
+          "op": "RainBottom2755"
+        }
+      ]
+    }
   }
 }
