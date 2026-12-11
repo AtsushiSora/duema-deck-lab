@@ -116,9 +116,9 @@ export function createShieldPhotoRules(api){
     s.g33Executions.splice(i,1);
     if(under)api.moveMeteorSources1796(s,p,{uid:mercury.uid,incarnation:mercury.incarnation||0,g2436GodUnder:true,g2437Replacement:true},[{uid:under.uid,to:'grave'}],p);
     if(pending.options.virtualArgs)api.replaceExecutionCard(s,pending.options.g2587Owner??pending.p,pending.options.virtualArgs[0],to);
-    else api.placeExecutionReplacement2437(s,pending.p,pending.inst,to);
+    else if(!api.wonderReplaced2770(s,pending,to))api.placeExecutionReplacement2437(s,pending.p,pending.inst,to);
     if(momo)(s.g41MomoUsed??={})[momoKey(momo)]=s.turn;if(delFin)(s.once??={})[delFin.key]=s.turn;if(shield)shield.faceUp=false;
-    api.log(s,p,'executeReplaced',pending.c.name+'の実行を置き換え、'+(momo||delFin?'マナ':'墓地')+'に置いた',{cardId:pending.inst.cardId});return;
+    api.log(s,p,'executeReplaced',pending.c.name+'の実行を置き換え、'+(pending.options.alternativeCost?.g2770Dual?'暫定仕様で下面の処理までカードを保留':(momo||delFin?'マナ':'墓地')+'に置いた'),{cardId:pending.inst.cardId});return;
    }
   }
   const next=pending.g2437Players?.[pending.g2437Players.indexOf(p)+1];

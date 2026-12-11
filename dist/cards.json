@@ -404342,21 +404342,108 @@
       },
       "supportBatch": "phase-2769",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmex18-051",
+      "name": "計略の手 / 陰謀の手",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "spell",
+      "cost": 2,
+      "power": 0,
+      "race": "",
+      "text": "ワンダブル（このカードのコストを両方支払って、両方の呪文を使ってもよい）\n相手の進化でないクリーチャーを１体選び、持ち主の手札に戻す。\n【呪文面】\n相手の手札を１枚見ないで選び、捨てさせる。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmex18-051",
+      "limit": 4,
+      "spellFrontName": "計略の手",
+      "g2770AppRule": "wonder",
+      "g2770Wonder": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "to": "hand",
+          "filter": {
+            "nonEvolution": true
+          }
+        }
+      ],
+      "spellFace": {
+        "type": "spell",
+        "name": "陰謀の手",
+        "cost": 2,
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "race": "",
+        "effect": "sixPhoto",
+        "g2770AppRule": "wonder",
+        "g34Tasks": [
+          {
+            "op": "Discard",
+            "n": 1,
+            "random": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2770",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm12-005",
+      "name": "太陽王ソウル・フェニックス",
+      "civ": "火/自然",
+      "civilizations": [
+        "火",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 13000,
+      "race": "フェニックス",
+      "text": "マナゾーンに置く時、このカードはタップして置く。\n進化V-自分のファイアー・バード１体とアース・ドラゴン１体を重ねた上に置く。\nT・ブレイカー(このクリーチャーはシールドを３枚ブレイクする)\nこのクリーチャーがバトルゾーンを離れる時、一番上のカードだけがバトルゾーンから離れる。(下のカード２枚は、別々のクリーチャーとなる)",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dm12-005",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "evolution": {
+        "g31": true
+      },
+      "g31Evolution": {
+        "zone": "battle",
+        "conditions": [
+          {
+            "race": "ファイアー・バード"
+          },
+          {
+            "race": "アース・ドラゴン"
+          }
+        ]
+      },
+      "breaker": 3,
+      "g2770AppRule": "soul",
+      "g2770Soul": true,
+      "supportBatch": "phase-2770",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2769,
-    "checkedAt": "2026-12-11T12:04:53.526Z",
-    "baseCount": 11880,
-    "newEffectCards": 4,
+    "phase": 2770,
+    "checkedAt": "2026-12-11T12:42:47.787Z",
+    "baseCount": 11884,
+    "newEffectCards": 2,
     "newVanillaCards": 0,
-    "totalCount": 11884,
+    "totalCount": 11886,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
       "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
     ],
     "next": [
-      "Finish remaining two primary-ruling gaps; Kizuna Charger stays deferred in one-versus-one; no push/publication/Netlify"
+      "Only deferred partner Kizuna Charger remains; no push/publication/Netlify"
     ],
     "history": [
       {
@@ -448906,6 +448993,21 @@
         ],
         "next": [
           "Continue approved virtual packs; no push/publication/Netlify"
+        ]
+      },
+      {
+        "phase": 2769,
+        "checkedAt": "2026-12-11T12:04:53.526Z",
+        "baseCount": 11880,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 11884,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/img/dm_rule_20261106.pdf"
+        ],
+        "next": [
+          "Finish remaining two primary-ruling gaps; Kizuna Charger stays deferred in one-versus-one; no push/publication/Netlify"
         ]
       }
     ]
