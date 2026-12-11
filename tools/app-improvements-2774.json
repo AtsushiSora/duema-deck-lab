@@ -1,0 +1,302 @@
+{
+  "phase": 2774,
+  "kind": "app-improvements",
+  "status": "verified-local",
+  "checkedAt": "2026-12-12",
+  "baseline": "79a1232d0834504ffc35fa2a288cbbb987027e17",
+  "request": "Implement all four proposed improvements in order",
+  "commits": [
+    {
+      "step": 1,
+      "commit": "ccd96086",
+      "change": "Bounded deck interaction verification and read-only CI workflow"
+    },
+    {
+      "step": 2,
+      "commit": "b4abe661",
+      "change": "Public action source, target and observed result explanations"
+    },
+    {
+      "step": 3,
+      "commit": "970ede02",
+      "change": "Three guided prepared-board practice scenarios"
+    },
+    {
+      "step": 4,
+      "commit": "05ecba67",
+      "change": "Previewed match-history file export and restore"
+    },
+    {
+      "step": "integration",
+      "commit": "cdc84252",
+      "change": "Effective copied-creature identity and consistent practice round display"
+    }
+  ],
+  "features": {
+    "deckVerification": {
+      "command": "npm run verify:decks",
+      "groups": [
+        "matchups",
+        "mechanics",
+        "network"
+      ],
+      "perGroupTimeoutSeconds": 150,
+      "maxWorkflowMinutes": 9,
+      "workflow": ".github/workflows/deck-regression.yml",
+      "deploymentSteps": false
+    },
+    "actionExplanations": {
+      "manualAndOnline": true,
+      "publicSourcesTargetsAndObservedResultsOnly": true,
+      "hiddenHandShieldIdentitiesExcluded": true,
+      "copiedCreatureUsesEffectiveName": true,
+      "oldGenericEventPrefixPreserved": true
+    },
+    "practice": {
+      "entry": "CPUと手動で対戦 → 盤面から練習する",
+      "scenarios": [
+        "墓地から召喚",
+        "進化元を選ぶ",
+        "シールド0枚で守る"
+      ],
+      "nativeEngineAndAI": true,
+      "physicalCards": 80,
+      "displayRound": 3,
+      "restartAvailable": true,
+      "excludedFromNormalRecords": true
+    },
+    "historyBackup": {
+      "entries": [
+        "戦績・分析",
+        "自動対戦の履歴",
+        "アカウント"
+      ],
+      "method": "Local JSON file export and previewed import; separate from account cloud deck saving",
+      "includes": [
+        "automatic results and embedded deck snapshots",
+        "online result receipts",
+        "manual statistics",
+        "hero statistics"
+      ],
+      "excludes": [
+        "account authentication",
+        "photos",
+        "active battle or room",
+        "saved deck collection or preferences"
+      ],
+      "limits": {
+        "automatic": 100,
+        "online": 100,
+        "bytes": 8388608
+      },
+      "duplicateRunsKeptLocal": true,
+      "conflictingManualAggregates": "Keep local by default; optional explicit replacement, never blindly sum",
+      "quotaFailurePreservesLiveMemoryAndPreviousStorage": true,
+      "stalePreviewOrCancelledConfirmationCannotApply": true
+    }
+  },
+  "results": {
+    "improvements2774-final-tests": {
+      "name": "improvements2774-final-tests",
+      "command": [
+        "node",
+        "--test",
+        "tests/action-explanation.test.mjs",
+        "tests/practice-scenarios.test.mjs",
+        "tests/history-backup.test.mjs",
+        "tests/account.test.mjs",
+        "tests/account-app.test.mjs",
+        "tests/app-updates.test.mjs",
+        "tests/online-feedback.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 8.435,
+      "log": "tmp/duema-target-10000/improvements2774-final-tests.log",
+      "logSha256": "5b0d8ebab487255c204e4ab9fcb7f4efb28a97008ff0c2d16c07af507fe5c964",
+      "testCounts": {
+        "pass": 153,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    "improvements2774-final-command": {
+      "name": "improvements2774-final-command",
+      "command": [
+        "npm",
+        "run",
+        "verify:decks",
+        "--",
+        "--report=tmp/deck-verification/final-2774.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 20.065,
+      "log": "tmp/duema-target-10000/improvements2774-final-command.log",
+      "logSha256": "fe5681d9428d238962e075e59d60fe7d70b1757e358d6342193735f2575d1b16"
+    },
+    "improvements2774-manual-final": {
+      "name": "improvements2774-manual-final",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=manual explanation|practice lessons|entering a lesson|history backup UI|history import|prehand2772 real app",
+        "tests/manual-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.688,
+      "log": "tmp/duema-target-10000/improvements2774-manual-final.log",
+      "logSha256": "9d106bc2ad5725b18256357cef0634613f1c2ed3cbaeb4ab8ea420848506444b",
+      "testCounts": {
+        "pass": 15,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    "improvements2774-practice-round": {
+      "name": "improvements2774-practice-round",
+      "command": [
+        "node",
+        "--test",
+        "tests/practice-scenarios.test.mjs",
+        "tests/turn-count.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.993,
+      "log": "tmp/duema-target-10000/improvements2774-practice-round.log",
+      "logSha256": "ca1ab2c12f278f4aead931325d60ce8561d2b449ca211e3b9669db650a304b76",
+      "testCounts": {
+        "pass": 12,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    "improvements2774-check-final": {
+      "name": "improvements2774-check-final",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.14,
+      "log": "tmp/duema-target-10000/improvements2774-check-final.log",
+      "logSha256": "5e146f8b492178b7d00532f99ff3c00995c017eb504eb9e609575da0881b5f65"
+    }
+  },
+  "deckVerificationReport": {
+    "format": "duema-deck-verification",
+    "version": 1,
+    "startedAt": "2026-12-11T16:49:45.061Z",
+    "scope": "Four curated deck pair openings (32 actions each), explicit mechanics and network/storage regression. This does not certify every possible card combination or complete match.",
+    "groups": [
+      {
+        "name": "matchups",
+        "files": [
+          "tests/popular-deck-regression.test.mjs"
+        ],
+        "code": 0,
+        "signal": null,
+        "timedOut": false,
+        "seconds": 2.76,
+        "log": "tmp/deck-verification/final-2774-matchups.log",
+        "passed": true,
+        "logSha256": "9eeb2c9f25e16d1eeb29b1533cb33bf1e2b4ef1eafa94a726580b49434b14f5c",
+        "testCounts": {
+          "pass": 4,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      {
+        "name": "mechanics",
+        "files": [
+          "tests/prehand-consent2772.test.mjs",
+          "tests/standard2770-soul.test.mjs",
+          "tests/app-rules2770-edges.test.mjs",
+          "tests/qr-ability-online2713.test.mjs"
+        ],
+        "code": 0,
+        "signal": null,
+        "timedOut": false,
+        "seconds": 16.34,
+        "log": "tmp/deck-verification/final-2774-mechanics.log",
+        "passed": true,
+        "logSha256": "a46565e7392e1125e2cad2a2d17295b92df908ffa46dfed86db385b54d1a9ed1",
+        "testCounts": {
+          "pass": 106,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      {
+        "name": "network",
+        "files": [
+          "tests/online-client.test.mjs",
+          "tests/online-feedback.test.mjs",
+          "tests/online-live.test.mjs",
+          "tests/deck-history.test.mjs"
+        ],
+        "code": 0,
+        "signal": null,
+        "timedOut": false,
+        "seconds": 0.79,
+        "log": "tmp/deck-verification/final-2774-network.log",
+        "passed": true,
+        "logSha256": "aaa7237db507681ad84152648dc8161bacb7d58fa60eadeac70034a203d1e303",
+        "testCounts": {
+          "pass": 81,
+          "fail": 0,
+          "skipped": 0
+        }
+      }
+    ],
+    "completedAt": "2026-12-11T16:50:04.959Z",
+    "passed": true
+  },
+  "runtimeInspection": {
+    "method": "Local browser at 127.0.0.1; fresh test profile only",
+    "observed": [
+      "Home → CPU manual setup → practice scenario list",
+      "Grave lesson native card selection and manual choice of two mana",
+      "Bloody Squito enters battle; grave count becomes zero and mana becomes 2/4",
+      "Public action result explanation displayed",
+      "Records screen displays export and import controls with privacy note",
+      "After round fix and reload, lesson topbar shows TURN 3 練習"
+    ],
+    "vmUI": [
+      "Mobile and desktop practice, explanation, export/import confirmation, reset and stale operation guards"
+    ],
+    "productionAuthenticatedTwoAccountMatch": "Not rerun; network/server/client regression is local"
+  },
+  "preserved": [
+    "All original card IDs and 11886 nameKey names",
+    "cards.json/catalogue.json/details.json and engine.js byte-identical to baseline",
+    "Existing local storage key and schema; new backup envelope is separate",
+    "Existing saved deck collection, match replay version checks and account cloud deck save",
+    "Prior unconfirmed full and long-suite records"
+  ],
+  "beforeNames": 11886,
+  "afterNames": 11886,
+  "limitations": [
+    "Four curated openings with 32 actions each; not every deck combination or full-game win-rate certification",
+    "History files must be manually transferred between devices; no automatic cloud history sync",
+    "Old-rule-version results remain viewable but existing replay compatibility guard still applies",
+    "Whole npm test was not run; historic status remains 中断・合否未確認"
+  ],
+  "resolvedDuringVerification": [
+    "Existing charge feedback and generic online log prefix restored after regression failure",
+    "Legacy account test fixture now supplies existing playmat documentElement API and matches removed completed labels",
+    "Prepared practice rounds aligned with engine serial and round-ended mask"
+  ],
+  "release": {
+    "pushed": false,
+    "pagesUpdated": false,
+    "netlifyUpdated": false,
+    "scheduledAutomationCreated": false
+  }
+}
