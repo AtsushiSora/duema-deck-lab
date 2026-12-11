@@ -1,0 +1,58 @@
+{
+  "phase": 2777,
+  "kind": "pages-release",
+  "status": "verified-release-preparation",
+  "checkedAt": "2026-12-12T07:31:20.747974+09:00",
+  "userInstruction": "プッシュして",
+  "version": "0.722.43",
+  "sourceBeforeRelease": "fb4eaf8d8e753090d9c00ad396bcd027f1ce4c83",
+  "remoteBeforePush": "0b357794d778cf8c8d42cb8d07527959dddfb736",
+  "supportedNames": 11886,
+  "addedNames": 0,
+  "features": [
+    "Three selectable battle layouts, including guide mode",
+    "Battle operation guidance, practice boards and history file backup",
+    "Preserve pre-hand consent answers and remove completed support labels"
+  ],
+  "previousValidationArtifacts": [
+    "tools/prehand-consent-fix-2772.json",
+    "tools/support-label-display-2773.json",
+    "tools/app-improvements-2774.json",
+    "tools/battle-ui-improvements-2775.json",
+    "tools/battle-layout-2776.json"
+  ],
+  "validation": [
+    {
+      "name": "check",
+      "command": "npm run check",
+      "status": "passed",
+      "seconds": 25.154,
+      "tests": null,
+      "logSha256": "6bdd0fbd4bb8b27c3bdeca44714a85d0f1e64b12395e24da3443d5fe9e8eeac7"
+    },
+    {
+      "name": "updates-layout",
+      "command": "node --test tests/app-updates.test.mjs tests/battle-layout-modes.test.mjs",
+      "status": "passed",
+      "seconds": 0.994,
+      "tests": 15,
+      "logSha256": "b55ea49f99af646f04efb0f3754b8c82a94527aa2bfcb99b9dffc999be043c0e"
+    }
+  ],
+  "cacheValidation": "Original import map keys retained; changed and new browser modules plus changed styles use 0.722.43 URLs. Release manifest, package and APP_VERSION agree.",
+  "preserved": [
+    "Existing card IDs and save formats",
+    "Full npm test remains 中断・合否未確認",
+    "30 previous full-game manual UI scans remain unconfirmed; not rerun"
+  ],
+  "publicationPlan": {
+    "page": "https://atsushisora.github.io/duema-deck-lab/",
+    "method": "Normal fast-forward push to main; Pages workflow runs on push. Verify deployment through GitHub Actions and published files.",
+    "netlifyUpdated": false,
+    "netlifyWorkflow": "workflow_dispatch only; do not dispatch",
+    "netlifyGithubHookActive": false,
+    "netlifySafetyCommitMarker": "[skip netlify]",
+    "netlifyBaselinePublishedDeploy": "6b0339a3c70a75ba4e6a5808",
+    "skipEvidence": "https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/#skip-a-deploy"
+  }
+}
