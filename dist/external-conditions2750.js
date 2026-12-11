@@ -2,6 +2,8 @@ import {gameOutcome} from './game-outcome.js';
 // Confirm once, then retain the actual state until a person reports a change.
 // Power and protection changes are accepted only between resolutions; blocking-only updates may preserve defense choices.
 export const EXTERNAL_CONDITIONS2750={
+ age2757:{label:'実際の年齢の10の位',source:'dmx22b-018',flag:'g2757Age',numericDigit:true,custom2757:true},
+ palm2757:{label:'エゴイストの手・カードの出来事',source:'dmx22b-018',flag:'g2757Palm',custom2757:true,event:true,duringDefense:true,actionLabel:'実際の出来事を申告する'},
  opponentGrandchild:{label:'相手が自分の孫か',source:'promoy20-039',flag:'g2756Grandchild',question:'いま対戦している相手本人は、このカードを使う人の実際の孫に当たりますか？（CPUやアバターの設定ではなく、実際の関係を確認）',yes:'相手本人は実際に自分の孫',no:'相手は自分の孫ではない'},
  music:{label:'音楽',source:'dmex08-045',flag:'g2755MusicCondition',safeFutureCondition:true,question:'いま、実際に音楽が鳴っていますか？',yes:'実際に音楽が鳴っている',no:'鳴っていない'},
  rainToday:{label:'今日この街の雨',source:'dmex08-045',flag:'g2755RainToday',safeFutureCondition:true,question:'今日、いま遊んでいるこの街で、実際に雨が降りましたか？',yes:'実際に雨が降った',no:'今日は雨が降っていない'},
@@ -14,17 +16,17 @@ export const EXTERNAL_CONDITIONS2750={
 };
 export function createExternalConditions2750(api){
  const actors=s=>s.externalFactActors2742||[0,0],saved=(s,p,key)=>s.externalConditions2750?.[p]?.[key];
- const conditions=Object.entries(EXTERNAL_CONDITIONS2750);
+ const conditions=Object.entries(EXTERNAL_CONDITIONS2750),known=(key,v)=>EXTERNAL_CONDITIONS2750[key].numericDigit?Number.isInteger(v)&&v>=0&&v<=9:typeof v==='boolean';
  function sourceRows(s,p){const out=[];for(const x of s.players[p].battle){if(x.sealed||x.faceDown||!api.isCreature(s,x))continue;const c=api.effective(x,s);if(conditions.some(([,f])=>c?.[f.flag])&&!api.ignored(s,x))out.push({x,c});}return out;}
  function sources(s,p,key,rows=sourceRows(s,p)){const flag=EXTERNAL_CONDITIONS2750[key].flag;return rows.filter(r=>r.c?.[flag]).map(r=>r.x);}
- function needs(s){if(!!gameOutcome(s))return null;for(const p of[s.active,1-s.active]){const unknown=conditions.filter(([key,f])=>!f.event&&typeof saved(s,p,key)!=='boolean');if(!unknown.length)continue;const rows=sourceRows(s,p);for(const[key]of unknown)if(sources(s,p,key,rows).length)return{p,key};}return null;}
+ function needs(s){if(!!gameOutcome(s))return null;for(const p of[s.active,1-s.active]){const unknown=conditions.filter(([key,f])=>!f.event&&!known(key,saved(s,p,key)));if(!unknown.length)continue;const rows=sourceRows(s,p);for(const[key]of unknown)if(sources(s,p,key,rows).length)return{p,key};}return null;}
  function stable(s,key){if(EXTERNAL_CONDITIONS2750[key]?.safeFutureCondition)return !gameOutcome(s)&&!s.lossEvent&&!s.leaving&&!s.battleResolution&&!s.decision?.externalFact2742;return !gameOutcome(s)&&!s.lossEvent&&!s.leaving&&!s.battleResolution&&!s.triggers&&!s.extTasks?.length&&!s.pendingEffects?.length&&(!s.decision||EXTERNAL_CONDITIONS2750[key]?.duringDefense&&(s.decision.type==='block'||s.decision.task?.op==='g16DefenseSelect'));}
- function ask(s,t){const f=EXTERNAL_CONDITIONS2750[t.key];api.choice(s,t,'実際の状況を確認：'+f.question+'\n確認後は、状況が変わった時に「場外の状況」から更新してください。',[api.opt(f.yes,true,0),api.opt(f.no,false,0),...(!t.initial?[api.opt('変更せずに戻る',null,0)]:[])],actors(s)[t.p]);s.decision.externalFact2742=true;}
+ function ask(s,t){const f=EXTERNAL_CONDITIONS2750[t.key];if(f.custom2757){api.beginEgoist2757(s,t);return;}api.choice(s,t,'実際の状況を確認：'+f.question+'\n確認後は、状況が変わった時に「場外の状況」から更新してください。',[api.opt(f.yes,true,0),api.opt(f.no,false,0),...(!t.initial?[api.opt('変更せずに戻る',null,0)]:[])],actors(s)[t.p]);s.decision.externalFact2742=true;}
  function begin(s,p,key,observer,{initial=false}={}){
   if(![0,1].includes(p)||!Object.hasOwn(EXTERNAL_CONDITIONS2750,key)||actors(s)[p]!==observer)throw Error('この側の場外条件は変更できません');
   if(key==='nearLoss'&&api.deckLocked(s,p))throw Error('山札を見ることが禁止されています');
-  if(s.decision?.externalFact2742||!!gameOutcome(s)||!initial&&!stable(s,key)||typeof saved(s,p,key)!=='boolean'&&!sources(s,p,key).length)throw Error('効果・支払いの解決後に場外の状況を更新してください');
-  ask(s,{op:'g34_ExternalStatus2750',p,key,source:EXTERNAL_CONDITIONS2750[key].source,initial:initial||typeof saved(s,p,key)!=='boolean',resumeDecision:s.decision?structuredClone(s.decision):null,...(EXTERNAL_CONDITIONS2750[key].event?{subjects:sources(s,p,key).map(x=>({uid:x.uid,incarnation:x.incarnation||0}))}:{})});
+  if(s.decision?.externalFact2742||!!gameOutcome(s)||!initial&&!stable(s,key)||!known(key,saved(s,p,key))&&!sources(s,p,key).length)throw Error('効果・支払いの解決後に場外の状況を更新してください');
+  ask(s,{op:'g34_ExternalStatus2750',p,key,source:EXTERNAL_CONDITIONS2750[key].source,initial:initial||!known(key,saved(s,p,key)),resumeDecision:s.decision?structuredClone(s.decision):null,...(EXTERNAL_CONDITIONS2750[key].event?{subjects:sources(s,p,key).map(x=>({uid:x.uid,incarnation:x.incarnation||0}))}:{})});
  }
  function restore(s,t,refresh=false){const d=t.resumeDecision?structuredClone(t.resumeDecision):null;if(refresh&&d?.task?.op==='g16DefenseSelect'){s.decision=null;api.put(s,d.task);}else s.decision=d;}
  function confirm(s,t,value){
@@ -45,7 +47,7 @@ export function createExternalConditions2750(api){
   return true;
  }
  function ensure(s){if(s.decision?.externalFact2742||s.lossEvent||s.leaving)return;const n=needs(s);if(n)begin(s,n.p,n.key,actors(s)[n.p],{initial:true});}
- function model(s,observer){const out=[];for(const p of[0,1]){const rows=sourceRows(s,p);for(const [key,f]of conditions){const value=saved(s,p,key);if(typeof value!=='boolean'&&!sources(s,p,key,rows).length)continue;out.push({owner:p,key,label:f.label,...(f.actionLabel?{actionLabel:f.actionLabel}:{}),yes:f.displayYes||f.yes,no:f.displayNo||f.no,value:typeof value==='boolean'?value:null,canUpdate:actors(s)[p]===observer&&stable(s,key)&&!(key==='nearLoss'&&api.deckLocked(s,p)),own:actors(s)[p]===observer});}}return out;}
+ function model(s,observer){const out=[];for(const p of[0,1]){const rows=sourceRows(s,p);for(const [key,f]of conditions){const value=saved(s,p,key);if(!known(key,value)&&!sources(s,p,key,rows).length)continue;out.push({owner:p,key,label:f.label,...(f.actionLabel?{actionLabel:f.actionLabel}:{}),yes:f.displayYes||f.yes,no:f.displayNo||f.no,value:known(key,value)?value:null,...(f.numericDigit&&known(key,value)?{valueLabel:String(value)+'枚ブレイク（10の位）'}:{}),canUpdate:actors(s)[p]===observer&&stable(s,key)&&!(key==='nearLoss'&&api.deckLocked(s,p)),own:actors(s)[p]===observer});}}return out;}
 
  return{begin,chosen,ensure,needs,model};
 }

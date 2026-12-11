@@ -1,5 +1,6 @@
 // User-approved physical conditions are reported by people, never sampled by AI.
 export const EXTERNAL_FACTS2742={
+ palmReady2757:{question:'実際の手を手のひらを下にしてゲーム台に置き、このカードをその上に置く準備ができましたか？ 実物の配置ができてから進めてください。',yes:'実際の配置を確認してオレ進化する',requiredPreparation:true},
  music2755:{question:'いま、実際に音楽が鳴っていますか？',yes:'実際に音楽が鳴っている',no:'鳴っていない'},
  rainToday2755:{question:'今日、いま遊んでいるこの街で、実際に雨が降りましたか？',yes:'実際に雨が降った',no:'今日は雨が降っていない'},
  duen500:{question:'いま、実際の500万デュ円を相手にあげましたか？（マナやアプリ内ポイントでの代用ではありません）',yes:'実際に500万デュ円をあげた',no:'あげない'},
@@ -22,7 +23,7 @@ export function createExternalFacts2742(api){
  const actors=s=>s.externalFactActors2742||[0,0],reporter=t=>t.reportOpponent2754?1-t.p:t.p;
  function ask(s,t){
   const f=EXTERNAL_FACTS2742[t.fact];if(!f)return;
-  choice(s,t,'実際の状況を確認：'+f.question,[opt(f.yes,true,0),opt(f.no,false,0)],actors(s)[reporter(t)]);
+  choice(s,t,'実際の状況を確認：'+f.question,[opt(f.yes,true,0),...(!f.requiredPreparation?[opt(f.no,false,0)]:[])],actors(s)[reporter(t)]);
   s.decision.externalFact2742=true;
  }
  function resolve(s,t,value,reviewer){
