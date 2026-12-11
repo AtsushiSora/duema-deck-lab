@@ -16,11 +16,12 @@ export function createVirtualPacks2761(api){
   choice(s,{...t,op:'g34_VirtualConsent2761',seat},'仮想パック・本の簡易ルールに同意しますか？\nパックは選んだ商品の対応済み収録名から、各名が同じ確率・重複ありで5枚を抽選します。実物の封入率とは異なります。全収録名が対応済みの商品だけ選べます。\n本は2002〜2021年の対応済みクリーチャーから候補8体を抽選し、選んだ1体へ全体が変身します。実物のページ配置は再現しません。',[opt('この対戦の簡易ルールに同意する',true,0),opt('同意せず、この対戦を中断する',false,0)],actors(s)[seat]);s.decision.externalFact2742=true;
  }
  function selectProduct(s,t){const rows=virtualProducts2761(t.mode),filtered=rows.filter(p=>!t.group||group(p)===t.group),page=t.page||0;
-  if(!t.group&&rows.length>12){const present=[...new Set(rows.map(group))];choice(s,{...t,op:'g34_VirtualProductGroup2761'},'開封する仮想パックのシリーズを選ぶ',present.map(k=>opt(groups[k],k,0)));return;}
-  choice(s,{...t,op:'g34_VirtualProduct2761'},'開封する仮想パックを選ぶ（5枚・各収録名が同じ確率・重複あり）',filtered.slice(page*12,page*12+12).map(p=>opt(p.name,p.code,0)).concat(page?[opt('前のページ','prev',0)]:[],(page+1)*12<filtered.length?[opt('次のページ','next',0)]:[],t.group?[opt('シリーズ選択へ戻る','back',0)]:[]));
+  if(!t.group&&rows.length>12){const present=[...new Set(rows.map(group))];choice(s,{...t,op:'g34_VirtualProductGroup2761'},'開封する仮想パックのシリーズを選ぶ',present.map(k=>opt(groups[k],k,0)),t.productChooser??t.p);return;}
+  choice(s,{...t,op:'g34_VirtualProduct2761'},'開封する仮想パックを選ぶ（5枚・各収録名が同じ確率・重複あり）',filtered.slice(page*12,page*12+12).map(p=>opt(p.name,p.code,0)).concat(page?[opt('前のページ','prev',0)]:[],(page+1)*12<filtered.length?[opt('次のページ','next',0)]:[],t.group?[opt('シリーズ選択へ戻る','back',0)]:[]),t.productChooser??t.p);
  }
  function draw(s,t){const product=virtualProducts2761(t.mode).find(p=>p.code===t.product);if(!product)throw Error('仮想パックの商品を確認してください');const ids=Array.from({length:5},()=>product.cards[Math.floor(api.random(s)*product.cards.length)]),rows=api.virtualInstances2761(s,t.p,ids,t.product);(s.players[t.p].g34Holding??=[]).push(...rows);const next={...t,uids:rows.map(x=>x.uid)};api.log(s,t.p,'virtualPackOpened',product.name+'の仮想パックを開封（5枚）',{cardId:t.source});
   if(t.mode==='yappo'){api.virtualGRBatch2761(s,next);return;}
+  if(['decky','holy','dragon'].includes(t.mode)){put(s,{...next,op:'g34_VirtualExecute2763'});return;}
   if(t.mode==='thanks'){for(const x of rows){api.remove(s.players[t.p].g34Holding,x.uid);api.addZone(s,t.p,'hand',x);}api.start(s,t,[{op:'UntapMana',n:999}]);return;}
   if(t.mode==='mother')for(const x of rows)api.log(s,t.p,'reveal',api.card(x).name+'を仮想パックから公開',{cardId:x.cardId,uid:x.uid});
   put(s,{...next,op:'g34_VirtualPick2761',drafter:t.p});

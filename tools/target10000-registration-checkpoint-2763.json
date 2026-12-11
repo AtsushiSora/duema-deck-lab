@@ -1,0 +1,311 @@
+{
+  "phase": 2763,
+  "status": "verified-local-user-approved-virtual-rule",
+  "checkedAt": "2026-12-11T06:36:43.184Z",
+  "baseline": "89c8ecfc46a249bfec2994e28f418f229b3e5dce",
+  "before": 11872,
+  "currentNames": 11875,
+  "supported": 11875,
+  "target": 11887,
+  "remainingNames": 12,
+  "actionableRemaining": 11,
+  "added": [
+    {
+      "id": "promoy16-1225",
+      "name": "DECKY THE HALL"
+    },
+    {
+      "id": "promoy24-1225",
+      "name": "Holy Party Night"
+    },
+    {
+      "id": "promoy22-0101",
+      "name": "邪新年 ～ENTER THE DRAGON～"
+    }
+  ],
+  "manifest": "tools/support-phase-2763.json",
+  "results": {
+    "official-2763-network": {
+      "name": "official-2763-network",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2763.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.491,
+      "log": "tmp/duema-target-10000/official-2763-network.log",
+      "logSha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66"
+    },
+    "focused-2763-fixed": {
+      "name": "focused-2763-fixed",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2763-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.41,
+      "log": "tmp/duema-target-10000/focused-2763-fixed.log",
+      "logSha256": "584cf3e3cb29207ec59994bdc918432f6627235c0ed33ef7843b3233e6d4dd5e"
+    },
+    "boundaries-2763": {
+      "name": "boundaries-2763",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=native evolution bases|native entry draw|active opponent",
+        "tests/standard2763-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 0.985,
+      "log": "tmp/duema-target-10000/boundaries-2763.log",
+      "logSha256": "17e92bcb58325a2dcf3fb1b3c36872066e94adb0527cacccf0db54d2ea84c894"
+    },
+    "boundaries-2763-fixed": {
+      "name": "boundaries-2763-fixed",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=native evolution bases|native entry draw",
+        "tests/standard2763-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.05,
+      "log": "tmp/duema-target-10000/boundaries-2763-fixed.log",
+      "logSha256": "5aad4f1275401f55374a29c901e856105e6516277b6daf0d489c63fafca33f3f"
+    },
+    "entry-2763-final": {
+      "name": "entry-2763-final",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=native entry draw pending",
+        "tests/standard2763-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.931,
+      "log": "tmp/duema-target-10000/entry-2763-final.log",
+      "logSha256": "f41a6c616695b9faa45838c74f70f2d7d2b557b2023606cd7dc5b56f3192fe2a"
+    },
+    "related-2763": {
+      "name": "related-2763",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2761-effects.test.mjs",
+        "tests/standard2697-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 10.379,
+      "log": "tmp/duema-target-10000/related-2763.log",
+      "logSha256": "127a8472a1088ebc7f8285facbfd4158dd2e09e705cb69d139ce4621d8c38f19"
+    },
+    "check-2763": {
+      "name": "check-2763",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.039,
+      "log": "tmp/duema-target-10000/check-2763.log",
+      "logSha256": "bcd9f5106ec65aa596dc4f7b869c119e620c4b41bb2081b2ea128121b94b5aa5"
+    },
+    "invariants-2763": {
+      "name": "invariants-2763",
+      "command": [
+        "node",
+        "tmp/duema-target-10000/phase2763/invariants.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.451,
+      "log": "tmp/duema-target-10000/invariants-2763.log",
+      "logSha256": "01a47a0c4c3deaa0756907e4356e2be9516299917c422011b758c0b58f0e877c"
+    },
+    "audit-2763": {
+      "name": "audit-2763",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.855,
+      "log": "tmp/duema-target-10000/audit-2763.log",
+      "logSha256": "6bfb96bd90dbd9123267bb5ec95bc4e3b8d0b150cd11b6110bcd4f8d28d97cf1"
+    }
+  },
+  "totalTestsPassed": 86,
+  "cases": [
+    "phase2763 full official faces, stats, images, restrictions and original/reprint IDs",
+    "DECKY paid12 then executes any number of generated creatures as native free summons, never hand arrivals 0",
+    "DECKY can use zero cards without creating grave or hand identities for the discarded packet 0",
+    "DECKY casts an actual pack spell and fully resolves it before selecting the next card 0",
+    "DECKY offers both legal Twinpact faces and executes the spell face rather than summoning the front 0",
+    "unpaid execution prohibitions remove pack options rather than silently bypassing the restriction 0",
+    "Evil New Year enters as a field and summons exactly one Dragon; remaining packet cards stay out of game 0",
+    "Evil New Year never deploys a non-Dragon, and permits declining the optional summon 0",
+    "Holy Party protects current and later non-creature elements until end and opens in active-player order 0",
+    "two accounts agree separately; recipient pack choices are private and restored free execution retains physical UIDs 0",
+    "DECKY paid12 then executes any number of generated creatures as native free summons, never hand arrivals 1",
+    "DECKY can use zero cards without creating grave or hand identities for the discarded packet 1",
+    "DECKY casts an actual pack spell and fully resolves it before selecting the next card 1",
+    "DECKY offers both legal Twinpact faces and executes the spell face rather than summoning the front 1",
+    "unpaid execution prohibitions remove pack options rather than silently bypassing the restriction 1",
+    "Evil New Year enters as a field and summons exactly one Dragon; remaining packet cards stay out of game 1",
+    "Evil New Year never deploys a non-Dragon, and permits declining the optional summon 1",
+    "Holy Party protects current and later non-creature elements until end and opens in active-player order 1",
+    "two accounts agree separately; recipient pack choices are private and restored free execution retains physical UIDs 1",
+    "Holy Party resolved on an opponent turn lets the active opponent execute first but caster choose gifts 0",
+    "Holy Party resolved on an opponent turn lets the active opponent execute first but caster choose gifts 1",
+    "DECKY uses native evolution bases for a generated Crystal Lancer 0",
+    "DECKY uses native evolution bases for a generated Crystal Lancer 1",
+    "generated summon keeps native entry draw pending until the parent effect finishes, then draws exactly once 0",
+    "generated summon keeps native entry draw pending until the parent effect finishes, then draws exactly once 1",
+    "phase2697 full official faces, stats, images, restrictions and original/reprint IDs",
+    "phase2697 full spell paid4 destroys enemy element then shields before opponent declines 0",
+    "phase2697 QA44378 no enemy target still adds shield and offers recast 0",
+    "phase2697 QA44377 repeated alternate casts retain one owner physical card across AES restore 0",
+    "phase2697 all spells cannot select own or enemy protected elements including later arrivals 0",
+    "phase2697 spell protection expires at turn end 0",
+    "phase2697 free recast respects opponent spell prohibition 0",
+    "phase2697 encrypted two accounts choose repeated physical spell recast independently 0",
+    "phase2697 recast options do not inspect opponent hidden hand or deck 0",
+    "phase2697 full spell paid4 destroys enemy element then shields before opponent declines 1",
+    "phase2697 QA44378 no enemy target still adds shield and offers recast 1",
+    "phase2697 QA44377 repeated alternate casts retain one owner physical card across AES restore 1",
+    "phase2697 all spells cannot select own or enemy protected elements including later arrivals 1",
+    "phase2697 spell protection expires at turn end 1",
+    "phase2697 free recast respects opponent spell prohibition 1",
+    "phase2697 encrypted two accounts choose repeated physical spell recast independently 1",
+    "phase2697 recast options do not inspect opponent hidden hand or deck 1",
+    "phase2697 actual Spiral Gate from either side cannot select protected creature 0",
+    "phase2697 literal QA44378 already protected enemy element still receives shield 0",
+    "phase2697 actual Queen prevents free recast without blocking first paid spell 0",
+    "phase2697 recast execution replacement uses one physical owner spell and records no extra cast 0,false",
+    "phase2697 recast execution replacement uses one physical owner spell and records no extra cast 0,true",
+    "phase2697 opponent Ora can blank only the repeated casting before its body 0",
+    "phase2697 stolen physical spell always returns to original owner after repeated casts 0",
+    "phase2697 actual Spiral Gate from either side cannot select protected creature 1",
+    "phase2697 literal QA44378 already protected enemy element still receives shield 1",
+    "phase2697 actual Queen prevents free recast without blocking first paid spell 1",
+    "phase2697 recast execution replacement uses one physical owner spell and records no extra cast 1,false",
+    "phase2697 recast execution replacement uses one physical owner spell and records no extra cast 1,true",
+    "phase2697 opponent Ora can blank only the repeated casting before its body 1",
+    "phase2697 stolen physical spell always returns to original owner after repeated casts 1",
+    "phase2761 full official faces, stats, images, restrictions and original/reprint IDs",
+    "virtual products obey official product membership; old term-specific cards cannot choose unrelated modern products",
+    "no virtual RNG or new card identity before local consent; declining leaves an unresolved match 0",
+    "Victory chooses one of exactly five virtual cards; rest go to collection without phantom cards 0",
+    "Legend alternates five choices starting with caster and each physical card belongs to its drafter 0",
+    "Yappo sends original shields to shuffled deck and generates five hidden separate spell shields 0",
+    "Yappo puts all actual GR cards simultaneously without GR summoning or consuming original superGR 0",
+    "Mother pack moves selected own creature to mana before evaluating pack deployment and uses no summon 0",
+    "ThankYou shuffles existing hand and grave, adds all five pack cards, then untaps all mana 0",
+    "online peers independently consent; another seat never sees private pack choices or generated identities 0",
+    "no virtual RNG or new card identity before local consent; declining leaves an unresolved match 1",
+    "Victory chooses one of exactly five virtual cards; rest go to collection without phantom cards 1",
+    "Legend alternates five choices starting with caster and each physical card belongs to its drafter 1",
+    "Yappo sends original shields to shuffled deck and generates five hidden separate spell shields 1",
+    "Yappo puts all actual GR cards simultaneously without GR summoning or consuming original superGR 1",
+    "Mother pack moves selected own creature to mana before evaluating pack deployment and uses no summon 1",
+    "ThankYou shuffles existing hand and grave, adds all five pack cards, then untaps all mana 1",
+    "online peers independently consent; another seat never sees private pack choices or generated identities 1",
+    "Victory native shield trigger is free and still awaits virtual agreement before drawing 0",
+    "virtual GR in an original game still returns to owner superGR after normal departure 0",
+    "summon lock does not block non-summon Yappo deployment 0",
+    "Mother pack with no legal creature keeps all contents in collection and never silently places a spell 0",
+    "new virtual hand identities survive a full extra turn and existing saved deck copy limits remain unchanged 0",
+    "Victory native shield trigger is free and still awaits virtual agreement before drawing 1",
+    "virtual GR in an original game still returns to owner superGR after normal departure 1",
+    "summon lock does not block non-summon Yappo deployment 1",
+    "Mother pack with no legal creature keeps all contents in collection and never silently places a spell 1",
+    "new virtual hand identities survive a full extra turn and existing saved deck copy limits remain unchanged 1",
+    "a real forty-card deck asks consent before the first playable action and retains exact original physical IDs false",
+    "a real forty-card deck asks consent before the first playable action and retains exact original physical IDs true"
+  ],
+  "userApproval": {
+    "userApproval": "パックはランダム、本は演出なしで本来の効果を再現して。Netlifyはまだ更新しないで",
+    "bookFollowup": "簡易抽選で実装する",
+    "virtualPackRules": {
+      "cardsPerPack": 5,
+      "uniformAcrossPrintedCardNames": true,
+      "withReplacement": true,
+      "notRetailCollation": true,
+      "sealedObjectsResolvedOnlyWhenOpened": true,
+      "supportedProductsOnly": true,
+      "wholeProductDisabledWhenAnyPrintIsUnsupported": true
+    },
+    "bookRules": {
+      "historicalCandidates": "2002–2021 supported creatures from identified official products; not a reproduced page index",
+      "randomCandidateCount": 8,
+      "fullCopiableCharacteristics": true,
+      "untilLeavesBattle": true,
+      "noEntryTriggerOnIdentityChange": true
+    },
+    "noPush": true,
+    "noNetlify": true
+  },
+  "compatibility": {
+    "phase": 2763,
+    "baseline": "89c8ecfc46a249bfec2994e28f418f229b3e5dce",
+    "before": 11872,
+    "after": 11875,
+    "newTypes": 3,
+    "oldDefinitionsUnchanged": 11872,
+    "oldImageUrlsUnchanged": 11872,
+    "oldPrintingsUnchanged": 3499,
+    "newPrintings": 0,
+    "duplicateIds": 0,
+    "duplicateNames": 0,
+    "catalogueChanges": [],
+    "oldDetailsDecksHistoryUnchanged": true,
+    "roomSchemaVersion": 1,
+    "optionalState": "Only optional virtualConsent2763/virtualSerial2763 and per-new-instance provenance; no old game, deck or history migration",
+    "condition": "Generated cards execute directly from native g34Holding, no hand insertion, normal free summon/cast/evolution/locks and pending entry windows. Holy Party all-element current-turn protection.",
+    "compatibility": "Original canonical IDs, print IDs, deck rows, storage keys and histories preserved"
+  },
+  "coverage": {
+    "nativeFreeSummonCastTwinpactBothFacesAndEvolution": true,
+    "noArtificialHandArrival": true,
+    "unpaidExecutionLocks": true,
+    "pendingEntryTriggersWaitForParentEffect": true,
+    "holyCurrentAndFutureElementsProtectedUntilEnd": true,
+    "holyActiveFirstCasterChoosesProducts": true,
+    "bothSeatsConsentEncryptedPrivateChoicesAndRestore": true
+  },
+  "failuresResolved": [
+    {
+      "run": "official-2763",
+      "reason": "Sandbox DNS was unavailable. Read-only official verification was rerun with network access and passed."
+    },
+    {
+      "run": "focused-2763",
+      "reason": "Two lock fixtures referenced an unsupported print ID; replaced by existing native three-part linked Garrows."
+    },
+    {
+      "run": "boundaries-2763",
+      "reason": "Old product codes in the fixture used zero padding; corrected to verified pool codes."
+    },
+    {
+      "run": "boundaries-2763-fixed",
+      "reason": "Two assertions incorrectly expected entry draw before DECKY completed. Native trigger ordering correctly keeps it pending; fixed expectation and verified exactly one draw after parent completion in entry-2763-final."
+    }
+  ],
+  "unverified": [
+    "No live authenticated two-human browser match was run; separate consent/private pack and native execution were checked through encrypted authoritative services.",
+    "Historical full npm test and earlier deferred manual/long validations remain interrupted or unconfirmed.",
+    "Four remaining virtual pack cards are not implemented: JUST IN FOOLING, Spread Joy to the World!, 超電磁 パックE and Forbidden New Year."
+  ],
+  "resume": "Continue the remaining four approved virtual pack cards. Preserve pack-as-object semantics and native owner, zones, hidden information and event timing. No push/publication/Netlify/automation."
+}
