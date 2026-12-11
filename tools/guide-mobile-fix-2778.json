@@ -1,0 +1,136 @@
+{
+  "phase": 2778,
+  "kind": "guide-mobile-layout-fix",
+  "status": "verified-local",
+  "checkedAt": "2026-12-12T07:46:31.689520+09:00",
+  "baseline": "e36fc5ec2b8c31ac1a7a1b91d3176f37b9794056",
+  "request": "User screenshot shows very small shield/mana cards, clipped lower grave control and wrapped CPU 2 tab.",
+  "reproduction": {
+    "viewport": [
+      390,
+      572
+    ],
+    "beforeShieldCardHeight": 12,
+    "beforeManaCardHeight": 14,
+    "beforeOwnGraveBottom": 489.719,
+    "beforeOwnGraveParentBottom": 482
+  },
+  "changes": [
+    "Reserve complete resource rows on short portrait viewports and balance player fields",
+    "Use horizontal grave buttons with fixed deck-count line and compact grave artwork on short screens",
+    "Keep spectator hand tabs on one line",
+    "Shorten visual opponent mana label without changing its accessible name or native action",
+    "Recalculate independent card sizes when visible card lanes resize; avoid unchanged style writes",
+    "Reserve more mana height in phone landscape",
+    "Refresh modified layout module and CSS cache URLs"
+  ],
+  "validation": [
+    {
+      "name": "related",
+      "command": "node --test --test-name-pattern=^(?!local tabletop keeps all cards).* tests/battle-layout-modes.test.mjs tests/tabletop-view.test.mjs",
+      "status": "passed",
+      "seconds": 52.893,
+      "tests": 24,
+      "logSha256": "7e52de34a02aeb76444b22007e650e1c8ae63d607594185e80b0953eed309cbb"
+    },
+    {
+      "name": "check",
+      "command": "npm run check",
+      "status": "passed",
+      "seconds": 27.038,
+      "tests": null,
+      "logSha256": "6bdd0fbd4bb8b27c3bdeca44714a85d0f1e64b12395e24da3443d5fe9e8eeac7"
+    }
+  ],
+  "browser": {
+    "surface": "Local app in desktop browser with viewport overrides; not a physical iPhone Safari run",
+    "measurements": [
+      {
+        "viewport": [
+          320,
+          568
+        ],
+        "battleCardHeight": 30,
+        "manaCardHeight": 26,
+        "shieldHeight": 32,
+        "documentFits": true,
+        "graveButtonsAndLinksFit": true,
+        "manaLinksFit": true,
+        "spectatorTabsFit": true
+      },
+      {
+        "viewport": [
+          390,
+          572
+        ],
+        "battleCardHeight": 32,
+        "manaCardHeight": 26,
+        "shieldHeight": 32,
+        "documentFits": true,
+        "graveButtonsAndLinksFit": true,
+        "manaLinksFit": true,
+        "spectatorTabsFit": true
+      },
+      {
+        "viewport": [
+          390,
+          700
+        ],
+        "battleCardHeight": 63,
+        "manaCardHeight": 33,
+        "shieldHeight": 35,
+        "documentFits": true,
+        "graveButtonsAndLinksFit": true,
+        "manaLinksFit": true,
+        "spectatorTabsFit": true
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "battleCardHeight": 23,
+        "manaCardHeight": 32,
+        "shieldHeight": 31,
+        "documentFits": true,
+        "graveButtonsAndLinksFit": true,
+        "manaLinksFit": true,
+        "spectatorTabsFit": true
+      },
+      {
+        "viewport": [
+          1280,
+          720
+        ],
+        "battleCardHeight": 112,
+        "manaCardHeight": 38,
+        "shieldHeight": 31,
+        "documentFits": true,
+        "graveButtonsAndLinksFit": true,
+        "manaLinksFit": true,
+        "spectatorTabsFit": true
+      }
+    ],
+    "interaction": "Opened own grave from guide mode and confirmed Bloody Squito card plus native 2-mana summon action."
+  },
+  "preserved": {
+    "supportedNamesBefore": 11886,
+    "supportedNamesAfter": 11886,
+    "addedNames": 0,
+    "cardIds": true,
+    "saveFormats": true,
+    "normalAndTabletopLayouts": true,
+    "nativeActions": true,
+    "playmatsAndTheme": true
+  },
+  "limitations": [
+    "Full npm test remains 中断・合否未確認; not rerun.",
+    "Previous 30 full-game manual UI scans remain unconfirmed; not rerun.",
+    "An accidentally broad related test launch was stopped because it included two unchanged expensive 24-creature rendering cases; the final targeted run excludes these and passed all 24 selected tests."
+  ],
+  "release": {
+    "pushed": false,
+    "published": false,
+    "netlifyUpdated": false
+  }
+}

@@ -57,3 +57,42 @@ body.guide-playing .hand-shelf-cards{--table-card-height:var(--guide-hand-card-h
 body.guide-playing .hand-shelf-card{width:var(--guide-hand-card-width,57.143px)!important;height:var(--guide-hand-card-height,80px)!important;flex-basis:auto!important}
 /* Leave room for the dismissible first-use tip instead of covering a creature. */
 body.guide-playing .guide-board>.own-field:has(.guide-first-help) .play-creatures{padding-bottom:var(--guide-help-space,60px)!important}
+
+/* Short portrait viewports still reserve a readable card row and a complete grave button. */
+body.guide-playing .guide-board .guide-piles{gap:2px}
+body.guide-playing .guide-board .guide-deck-count{flex:0 0 14px;line-height:14px;white-space:nowrap}
+body.guide-playing .guide-board .guide-grave{flex:1 1 0;min-height:0;flex-direction:row;align-items:center;justify-content:space-between;gap:4px;box-sizing:border-box}
+body.guide-playing .guide-board .guide-grave>strong{flex:none;white-space:nowrap}
+body.guide-playing .guide-board .guide-grave-bottom{min-width:0;gap:3px}
+body.guide-playing .guide-board .guide-grave-art{height:24px;width:17px}
+body.guide-playing .guide-board .play-shields{grid-template-rows:20px minmax(0,1fr)}
+body.guide-playing .hand-shelf-head:has(.spectator-hand-tabs){gap:5px}
+body.guide-playing .spectator-hand-tabs{flex:0 0 auto;flex-wrap:nowrap}
+body.guide-playing .spectator-hand-tabs button{flex:0 0 auto!important;min-width:40px!important;white-space:nowrap;word-break:normal;overflow-wrap:normal}
+@media(max-width:649px) and (max-height:680px){
+ body.guide-playing{--table-hand-size:90px}
+ body.guide-playing .tabletop-board.guide-board{grid-template-rows:minmax(0,.432fr) 10px minmax(0,.568fr)!important}
+ body.guide-playing .guide-board>.opponent-field{grid-template-rows:16px 96px minmax(0,1fr)}
+ body.guide-playing .guide-board>.own-field{grid-template-rows:16px minmax(0,1fr) 154px}
+ body.guide-playing .guide-board .own-field>.guide-resources{grid-template-rows:minmax(0,84fr) minmax(0,65fr)}
+ body.guide-playing .guide-board .guide-grave-art{display:none}
+ body.guide-playing .guide-board .guide-field>.guide-first-help{bottom:162px}
+ body.guide-playing .guide-first-help{left:3%;right:3%;padding:2px 4px 2px 7px!important}
+ body.guide-playing .guide-first-help p{font-size:10px}
+ body.guide-playing .guide-first-help button{min-height:36px;height:36px}
+}
+
+body.guide-playing .guide-board .opponent-field .guide-grave{min-height:0}
+@media(max-width:649px) and (max-height:680px){
+ body.guide-playing .tabletop-status.is-unified{height:44px;min-height:44px;max-height:44px}
+ body.guide-playing .guide-board .tabletop-battle{grid-template-rows:14px minmax(0,1fr)}
+}
+
+/* The opponent column is narrow: its field heading already identifies the player. */
+body.guide-playing .guide-board .opponent-field .board-mana-summary>span:first-child{font-size:0;flex:none;min-width:0}
+body.guide-playing .guide-board .opponent-field .board-mana-summary>span:first-child:before{content:'マナ';font-size:10px}
+body.guide-playing .guide-board .opponent-field .board-mana-summary>span:first-child svg{display:none}
+@media(min-width:650px) and (max-height:600px) and (orientation:landscape){
+ body.guide-playing .guide-board>.own-field{grid-template-rows:18px minmax(0,1fr) 90px}
+ body.guide-playing .guide-board .guide-field>.guide-first-help{bottom:96px}
+}
