@@ -1,3 +1,4 @@
+import {captureActionExplanation,finishActionExplanation} from './action-explanation.js';
 import {gameOutcome,endWithoutWinner} from './game-outcome.js';
 import {card,effectiveCard,power,isEvolution,canUntap,skipsStartUntap,abilitiesIgnored,attackLocked,canCreatureAttack,exLifeShields,getLegalActions,manaSelectionStatus,playFaces,spellIgnored} from './engine.js';
 import {sourceCardCount} from './card-info.js?v=0.722.3';
@@ -83,7 +84,7 @@ export function paymentReviewHTML(s){
 export function recordBattleAction(battle,action,options,execute){
  const s=battle.state,before=structuredClone(s),entry={turn:s.turn,number:s.actions,player:action.player,action:structuredClone(action),manualMana:!!options.manualMana,...(options.officialQrReading?{officialQrReading:structuredClone(options.officialQrReading)}:{})};
  battle.beforeLastAction=before;(battle.recentActions??=[]).push(entry);battle.recentActions=battle.recentActions.slice(-60);
- try{const result=execute(s,action,options);entry.after=s.actions;if(!gameOutcome(s)&&(s.actions>=2500||s.turn>=160))endWithoutWinner(s,'unresolved','処理上限のため中断・未決着','processing-limit');return result;}catch(e){entry.error=String(e.message||e);throw e;}
+ try{const explanationBefore=captureActionExplanation(before,action),result=execute(s,action,options);const explanation=finishActionExplanation(explanationBefore,s,action);if(explanation)battle.actionExplanation=explanation;entry.after=s.actions;if(!gameOutcome(s)&&(s.actions>=2500||s.turn>=160))endWithoutWinner(s,'unresolved','処理上限のため中断・未決着','processing-limit');return result;}catch(e){entry.error=String(e.message||e);throw e;}
 }
 export function createBattleReport(battle,{appVersion,engineVersion,rules,aiVersion,note='',viewport=null,createdAt=new Date().toISOString()}={}){
  const decks=(battle.decks||[]).map(d=>({id:d.id,name:d.name,cards:structuredClone(d.cards)}));

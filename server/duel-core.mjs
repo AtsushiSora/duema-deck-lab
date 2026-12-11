@@ -1,3 +1,4 @@
+import {captureActionExplanation,finishActionExplanation,actionExplanationText} from '../dist/action-explanation.js';
 import {externalConditionStatus2750} from '../dist/engine.js';
 import {gameOutcome,endWithoutWinner} from '../dist/game-outcome.js';
 import {readOfficialQrAbility2713} from './official-qr-ability.mjs';
@@ -133,7 +134,7 @@ export function createDuelService({store,key,now=()=>Date.now(),code=()=>randomB
       fail('move/number','宣言する数字を確認してください。');
      chosen={...a,number:b.number};
     }
-    const actionTurn=s.game.turn,actionRound=displayTurn(s.game),logStart=s.game.log.length,actionsBefore=s.game.actions;
+    const explanationBefore=captureActionExplanation(s.game,a),actionTurn=s.game.turn,actionRound=displayTurn(s.game),logStart=s.game.log.length,actionsBefore=s.game.actions;
     let officialQrReading=null;
     if(a.kind==='readQr2713')try{officialQrReading=await readQrAbility();}catch{fail('qr/unavailable','公式の能力を読み取れませんでした。もう一度試すか、読み取らずに召喚してください。',503);}
     step(s.game,chosen,{manualMana:true,...(officialQrReading?{officialQrReading}:{})});
@@ -149,7 +150,7 @@ export function createDuelService({store,key,now=()=>Date.now(),code=()=>randomB
       charge:'カードをマナに置きました。',play:'カードを使いました。',confirmMana:'マナを支払いました。',
       attack:'攻撃しました。',block:'ブロックしました。',endTurn:'ターンを終了しました。',skipCharge:'マナに置かずに進みました。'
      }[a.kind]||'効果の選択を進めました。';
-     s.events.push({player:seat,turn:actionTurn,round:actionRound,text});
+     const explanation=finishActionExplanation(explanationBefore,s.game,a);s.events.push({player:seat,turn:actionTurn,round:actionRound,text:explanation?text+' '+actionExplanationText(explanation):text,...(explanation?{explanation}:{})});
     }
     s.events=s.events.slice(-80);
     if(gameFinished(s.game))s.phase='finished';
