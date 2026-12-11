@@ -17358,6 +17358,11 @@ const grave=s.players[p].grave.flatMap(x=>{
    const defs={op:'PsychicLink1355',partners,g2381World:true};
    if(psychicLinkChoices1358(s,p,x,defs).length){x.g2381QueuedInc=x.incarnation||0;queue(s,p,x,[defs]);}
   }
+  hooks.continuousShieldWin2756(s);
+ },
+ // QA44106/44105: continuous victory is processed before empty-deck state actions.
+ continuousShieldWin2756(s){
+  if(!!gameOutcome(s)||s.lossEvent)return;
   for(const p of[s.active,1-s.active]){
    if(hooks.shieldCount1918(s,p)<10)continue;
    const source=creatures(s,p).find(x=>!x.sealed&&!x.faceDown&&effective(x,s).g1918ShieldWin);

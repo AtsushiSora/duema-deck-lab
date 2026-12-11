@@ -2,6 +2,7 @@ import {gameOutcome} from './game-outcome.js';
 // Confirm once, then retain the actual state until a person reports a change.
 // Power and protection changes are accepted only between resolutions; blocking-only updates may preserve defense choices.
 export const EXTERNAL_CONDITIONS2750={
+ opponentGrandchild:{label:'相手が自分の孫か',source:'promoy20-039',flag:'g2756Grandchild',question:'いま対戦している相手本人は、このカードを使う人の実際の孫に当たりますか？（CPUやアバターの設定ではなく、実際の関係を確認）',yes:'相手本人は実際に自分の孫',no:'相手は自分の孫ではない'},
  music:{label:'音楽',source:'dmex08-045',flag:'g2755MusicCondition',safeFutureCondition:true,question:'いま、実際に音楽が鳴っていますか？',yes:'実際に音楽が鳴っている',no:'鳴っていない'},
  rainToday:{label:'今日この街の雨',source:'dmex08-045',flag:'g2755RainToday',safeFutureCondition:true,question:'今日、いま遊んでいるこの街で、実際に雨が降りましたか？',yes:'実際に雨が降った',no:'今日は雨が降っていない'},
  sunglasses:{label:'サングラス',source:'dmex08-146',flag:'g2750Sunglasses',question:'このカードを使う側の確認役は、実際にサングラスをかけていますか？',yes:'実際にかけている',no:'かけていない',displayYes:'着用中',displayNo:'未着用',duringDefense:true},
