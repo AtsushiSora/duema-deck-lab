@@ -1,0 +1,162 @@
+{
+  "phase": 2780,
+  "kind": "normal-primary-zone-layout",
+  "status": "verified-local",
+  "checkedAt": "2026-12-12T08:44:25.188989+09:00",
+  "baseline": "d1b6afae6b980a4a796b28825bbaa4e2f1649206",
+  "request": "通常のシールド・墓地を拡大モードのレイアウトにし、バトルゾーン・マナ・手札をメインで大きく表示する。",
+  "changes": [
+    "44px shield rails at the right edge of both fields, reusing original shield tiles and native picker actions",
+    "Grave count button and deck count share a compact top resource row; removed large grave artwork panel",
+    "Both public mana lanes now visible; independent battle, mana and hand sizing",
+    "Mana summaries placed beside card tracks to reserve their height for illustrations",
+    "Preserved playmats, native actions, shield artwork rotation, mode IDs and saved preferences",
+    "First-use help occupies summary rows above the primary lanes",
+    "Removed stale hardcoded tabletop import queries in the two renderers so the release import map selects the current shared module"
+  ],
+  "supportedNamesBefore": 11886,
+  "supportedNamesAfter": 11886,
+  "addedNames": 0,
+  "validation": [
+    {
+      "name": "targeted-regressions-14-tests",
+      "status": "passed",
+      "seconds": 1.849,
+      "logSha256": "104cd2fcab70fb2b4c70557ffd194f66df8047126fd7fc994a4eb050d2d6e9cf"
+    },
+    {
+      "name": "strengthened-online-privacy-2-cases",
+      "status": "passed",
+      "seconds": 0.536,
+      "logSha256": "ad04e5eafefb096835cb876351df8a4ba457406c2a1037ed103e650559c3ea61"
+    },
+    {
+      "name": "final-check",
+      "status": "passed",
+      "seconds": 25.195,
+      "logSha256": "4815810fdf8a878ffa1c45a4b20867c59174955a0e13a328947b802b5bf4b5af"
+    }
+  ],
+  "browser": {
+    "surface": "Local desktop browser with viewport overrides; not a physical iPhone Safari run",
+    "responsive": [
+      {
+        "viewport": [
+          320,
+          568
+        ],
+        "battleCardHeight": 43,
+        "manaCardHeight": 59,
+        "handCardHeight": 78,
+        "documentFits": true,
+        "shieldRailsRightAndVertical": true,
+        "shieldRailWidth": 44,
+        "graveButtonsFit": true,
+        "spectatorTabsFit": true
+      },
+      {
+        "viewport": [
+          390,
+          572
+        ],
+        "battleCardHeight": 44,
+        "manaCardHeight": 60,
+        "handCardHeight": 78,
+        "documentFits": true,
+        "shieldRailsRightAndVertical": true,
+        "shieldRailWidth": 44,
+        "graveButtonsFit": true,
+        "spectatorTabsFit": true
+      },
+      {
+        "viewport": [
+          390,
+          700
+        ],
+        "battleCardHeight": 74,
+        "manaCardHeight": 90,
+        "handCardHeight": 78,
+        "documentFits": true,
+        "shieldRailsRightAndVertical": true,
+        "shieldRailWidth": 44,
+        "graveButtonsFit": true,
+        "spectatorTabsFit": true
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "battleCardHeight": 37,
+        "manaCardHeight": 50,
+        "handCardHeight": 144,
+        "documentFits": true,
+        "shieldRailsRightAndVertical": true,
+        "shieldRailWidth": 44,
+        "graveButtonsFit": true,
+        "spectatorTabsFit": true
+      },
+      {
+        "viewport": [
+          1280,
+          720
+        ],
+        "battleCardHeight": 107,
+        "manaCardHeight": 96,
+        "handCardHeight": 144,
+        "documentFits": true,
+        "shieldRailsRightAndVertical": true,
+        "shieldRailWidth": 44,
+        "graveButtonsFit": true,
+        "spectatorTabsFit": true
+      }
+    ],
+    "actualAppInteractions": [
+      "Live CPU spectator mode and hand tabs inspected",
+      "Practice scene: grave opens card and native summon action",
+      "Mana list opens 4 illustrated cards",
+      "Shield rail count opens 5-shield picker",
+      "First-use guide bottom303.297px is above first own primary lane312px at390x572"
+    ],
+    "stressFixture": {
+      "kind": "Temporary HTML rendered by the actual manualScreenHTML and bound with actual bindGuideScreen; removed after verification",
+      "perPlayer": {
+        "creatures": 12,
+        "mana": 8,
+        "shields": 8,
+        "hand": 8
+      },
+      "viewport": [
+        390,
+        572
+      ],
+      "documentFits": true,
+      "mainLanesScrollHorizontally": true,
+      "shieldRailsScrollVertically": true,
+      "observedBattleScrollLeft": 109,
+      "observedShieldScrollTop": 95,
+      "pageScrollTop": 0,
+      "shieldCaptionColors": [
+        "rgb(23, 60, 49)",
+        "rgb(23, 60, 49)"
+      ],
+      "introDoesNotOverlapPrimaryCards": true
+    }
+  },
+  "preserved": {
+    "cardIds": true,
+    "savedDecksAndBattleFormats": true,
+    "normalAndTabletopModes": true,
+    "privateOpponentHandAndFacedownMana": true,
+    "engineAndServerUnchanged": true
+  },
+  "limitations": [
+    "Full npm test remains 中断・合否未確認 and was not rerun.",
+    "Previously unconfirmed 30 full-game manual UI scans are preserved."
+  ],
+  "release": {
+    "pushed": false,
+    "published": false,
+    "netlifyUpdated": false
+  }
+}

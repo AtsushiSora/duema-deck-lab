@@ -1,98 +1,46 @@
-/* A third, optional layout. The two existing layouts keep their original CSS. */
+/* Normal layout keeps primary card lanes large and compact shields at the edge. */
 .battle-layout-options{display:grid;gap:10px}.battle-layout-option{display:grid;gap:6px;text-align:left;padding:14px;border:1px solid var(--battle-line,#759d8c);border-radius:12px;background:var(--battle-surface,#fff);color:var(--battle-ink,#17392f);font:inherit;cursor:pointer;min-height:72px}.battle-layout-option span{font-size:13px;line-height:1.5}.battle-layout-option[aria-pressed=true]{border:3px solid var(--battle-accent,#16826a)}
-body.guide-playing{--table-hand-size:112px;--table-hand-column-width:118px;--table-card-height:72px;--table-card-width:51.43px;--table-utility-card-height:40px;--table-utility-card-width:28.57px;background:var(--battle-bg,#eff8f4)}
-body.guide-playing .tabletop-status{background:var(--battle-surface,#fff);color:var(--battle-ink,#163e32);border-color:var(--battle-line,#83ac99)}
-body.guide-playing .tabletop-board.guide-board{grid-template-rows:minmax(0,.44fr) 10px minmax(0,.56fr)!important;background:var(--battle-surface,#fff)}
-body.guide-playing .guide-board>.guide-field{display:grid!important;grid-template-rows:20px 90px minmax(0,1fr);gap:3px;padding:4px 6px!important;background-color:var(--battle-bg,#eef7f3);overflow:hidden}
-body.guide-playing .guide-board>.own-field{grid-template-rows:20px minmax(0,1fr) 164px}
-body.guide-playing .guide-board .guide-resources{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1.15fr) minmax(0,.85fr);gap:5px;min-width:0;min-height:0;overflow:hidden}
-body.guide-playing .guide-board .opponent-field>.guide-resources{grid-template-columns:minmax(0,1fr) minmax(140px,1fr);grid-template-rows:32px minmax(0,1fr)}
-body.guide-playing .guide-board .opponent-field .play-mana{grid-column:2!important;grid-row:1!important;display:block!important;padding:0}
-body.guide-playing .guide-board .opponent-field .board-mana-cards{display:none!important}
-body.guide-playing .guide-board .opponent-field .guide-utility{display:contents!important}
-body.guide-playing .guide-board .opponent-field .play-shields{grid-column:1!important;grid-row:1/3!important}
-body.guide-playing .guide-board .opponent-field .guide-piles{grid-column:2!important;grid-row:2!important}
-body.guide-playing .guide-board .guide-utility{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(140px,.85fr);gap:6px;min-height:0;min-width:0;margin:0;padding:0;overflow:hidden}
-body.guide-playing .guide-board :is(.play-mana,.play-shields){border:1px solid var(--battle-line,#76a790);border-radius:10px;background:color-mix(in srgb,var(--battle-surface,#fff) 82%,transparent);padding:3px;min-height:0;overflow:hidden;display:grid!important;grid-template-rows:28px minmax(0,1fr)}
-body.guide-playing .guide-board .tabletop-battle{border:0;border-radius:0;background:transparent;grid-template-rows:16px minmax(0,1fr)}
-body.guide-playing .guide-board :is(.tabletop-zone-heading,.board-mana-summary,.zone-caption,.tabletop-player){background:color-mix(in srgb,var(--battle-surface,#fff) 86%,transparent)!important;color:var(--battle-ink,#173c31)!important;text-shadow:none!important;border-radius:7px;font-size:11px!important}
-body.guide-playing .guide-board .tabletop-zone-heading{background:transparent!important}
-body.guide-playing .guide-board .board-mana-summary{height:28px!important;max-height:28px;min-height:28px;padding:0 4px;gap:5px;border:0;cursor:pointer;justify-content:space-between}
-body.guide-playing .guide-board .board-mana-summary :is(strong,small){font-size:10px;text-shadow:none;color:inherit}
-body.guide-playing .guide-board .board-mana-summary>small{display:none}
-body.guide-playing .guide-board .zone-caption{height:20px!important;max-height:20px;min-height:20px;line-height:20px;font-size:11px!important}
-body.guide-playing .guide-board .zone-caption b{color:inherit;font-size:11px;line-height:20px}
-.guide-view-link{display:inline-block;padding:4px 6px;border:1px solid var(--battle-accent,#14856d);border-radius:7px;color:var(--battle-ink,#16533f);background:var(--battle-surface,#fff);font-size:10px;line-height:15px;white-space:nowrap;font-weight:700}
-.guide-piles{display:flex;flex-direction:column;gap:2px;min-height:0;min-width:0;overflow:hidden}.guide-deck-count{font-size:9px;text-align:right;color:var(--battle-ink,#173e31);background:var(--battle-surface,#fff);border-radius:3px}
-.guide-grave{flex:1;display:flex;flex-direction:column;justify-content:center;gap:2px;text-align:left;min-height:44px;width:100%;padding:3px 6px;border:1px solid var(--battle-accent,#16856e);border-radius:9px;background:color-mix(in srgb,var(--battle-surface,#fff) 90%,transparent);color:var(--battle-ink,#163d31);font:inherit;font-size:11px;cursor:pointer;overflow:hidden}
-.guide-grave-bottom{display:flex;gap:5px;align-items:center;justify-content:space-between;min-height:0}.guide-grave-art{display:block;flex:none;height:26px;width:19px;overflow:hidden}.guide-grave-art :is(.art-card,img){width:100%!important;height:100%!important;object-fit:contain}.guide-grave-art .art-card{display:block!important}
-body.guide-playing .guide-board .opponent-field .guide-grave{display:flex;flex-direction:row;align-items:center;gap:4px;justify-content:space-between;min-height:32px}.opponent-field .guide-grave-art{display:none}
-body.guide-playing .guide-board .board-divider{height:10px;min-height:10px;background:var(--battle-accent,#087d68);color:var(--battle-on-accent,#fff);font-size:9px;line-height:10px}
-body.guide-playing .hand-shelf{background:var(--battle-surface,#fff);color:var(--battle-ink,#163e32)}
-body.guide-playing .guide-board .own-field .board-mana-cards{padding:2px 4px 4px!important}
-body.guide-playing .guide-board .guide-field>.guide-first-help{position:absolute!important;grid-column:auto!important;grid-row:auto!important;bottom:174px;left:5%;right:5%;z-index:6;display:flex;align-items:center;gap:7px;padding:5px 5px 5px 9px;border:1px solid var(--battle-accent,#168a70);border-radius:12px;background:var(--battle-soft,#e0fff1);color:var(--battle-ink,#163d30);box-shadow:0 3px 10px #07261933;pointer-events:auto}
-.guide-first-help:after{content:'';position:absolute;bottom:-7px;right:25px;width:12px;height:12px;transform:rotate(45deg);background:var(--battle-soft,#e0fff1);border-right:1px solid var(--battle-accent,#168a70);border-bottom:1px solid var(--battle-accent,#168a70)}
-.guide-first-help p{font-size:11px;font-weight:700;line-height:1.45;margin:0;flex:1}.guide-help-icon{border-radius:50%;background:var(--battle-accent,#168a70);color:var(--battle-on-accent,#fff);padding:1px 7px;font-weight:700}.guide-first-help button{flex:none;background:transparent;border:0;color:inherit;min-width:36px;min-height:36px;font-size:22px;cursor:pointer}
-@media(max-height:620px){body.guide-playing{--table-hand-size:86px}body.guide-playing .guide-board>.own-field{grid-template-rows:16px minmax(0,1fr) 130px}body.guide-playing .guide-board>.opponent-field{grid-template-rows:16px 75px minmax(0,1fr)}body.guide-playing .guide-board .guide-field>.guide-first-help{bottom:138px}.guide-first-help p{font-size:10px}}
-@media(min-width:650px) and (orientation:landscape){body.guide-playing .guide-board>.own-field{grid-template-rows:18px minmax(0,1fr) 96px}body.guide-playing .guide-board>.opponent-field{grid-template-rows:18px 64px minmax(0,1fr)}body.guide-playing .guide-board .own-field>.guide-resources{grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr)}body.guide-playing .guide-board .guide-field>.guide-first-help{bottom:103px;left:15%;right:15%}}
-/* Override legacy shield row placement only inside the new resource grid. */
-body.guide-playing .guide-board .own-field .guide-utility{grid-template-rows:minmax(0,1fr)}
-body.guide-playing .guide-board .own-field .guide-utility>.play-shields{grid-column:1!important;grid-row:1!important}
-body.guide-playing .guide-board .own-field .guide-utility>.guide-piles{grid-column:2!important;grid-row:1!important;height:100%}
-body.guide-playing .guide-board .guide-resources .board-mana-summary{height:44px!important;min-height:44px;max-height:44px}
-body.guide-playing .guide-board .own-field .play-mana{grid-template-rows:44px minmax(0,1fr)}
-body.guide-playing .guide-board .opponent-field>.guide-resources{grid-template-rows:44px minmax(0,1fr)}
-body.guide-playing .guide-board>.opponent-field{grid-template-rows:20px 106px minmax(0,1fr)}
-.guide-first-help button{min-width:44px;min-height:44px}
-@media(max-height:620px){body.guide-playing .guide-board>.opponent-field{grid-template-rows:16px 96px minmax(0,1fr)}}
-@media(min-width:650px) and (orientation:landscape){body.guide-playing .guide-board>.opponent-field{grid-template-rows:18px 64px minmax(0,1fr)}body.guide-playing .guide-board .opponent-field>.guide-resources{grid-template-columns:1.1fr 1fr 1fr;grid-template-rows:minmax(0,1fr)}body.guide-playing .guide-board .opponent-field .play-mana{grid-column:2!important;grid-row:1!important}body.guide-playing .guide-board .opponent-field .play-shields{display:grid!important;grid-column:1!important;grid-row:1!important}body.guide-playing .guide-board .opponent-field .guide-piles{grid-column:3!important;grid-row:1!important}}
-
-@media(min-width:650px) and (max-height:600px) and (orientation:landscape){body.guide-playing .guide-board>.own-field{grid-template-rows:18px minmax(0,1fr) 72px}body.guide-playing .guide-board .guide-field>.guide-first-help{bottom:78px}.guide-first-help p{font-size:10px}}
-
-/* Preserve contrast over both pale and dark playmat artwork. */
-body.guide-playing .guide-board>.guide-field>.tabletop-player,body.guide-playing .guide-board>.guide-field>.guide-battle>.tabletop-zone-heading{background:var(--battle-surface,#fff)!important;color:var(--battle-ink,#173c31)!important;text-shadow:none!important;padding-inline:5px}
+body.guide-playing{--table-hand-size:112px;--table-hand-column-width:150px;background:var(--battle-bg,#eff8f4)}
+body.guide-playing :is(.tabletop-status,.hand-shelf){background:var(--battle-surface,#fff);color:var(--battle-ink,#163e32);border-color:var(--battle-line,#83ac99)}
+body.guide-playing .tabletop-board.guide-board{grid-template-rows:minmax(0,1fr) 8px minmax(0,1fr)!important;background:var(--battle-surface,#fff)}
+body.guide-playing .guide-board>.guide-field{display:grid!important;grid-template-columns:minmax(0,1fr) 44px!important;grid-template-rows:18px 28px minmax(0,1fr) minmax(0,1fr)!important;gap:3px 5px;padding:4px 6px!important;background-color:var(--battle-bg,#eef7f3);overflow:hidden}
+body.guide-playing .guide-board>.guide-field>.tabletop-player{grid-column:1/-1!important;grid-row:1!important;background:var(--battle-surface,#fff)!important;color:var(--battle-ink,#173c31)!important;text-shadow:none!important;padding-inline:4px}
+body.guide-playing .guide-board>.guide-field>.guide-piles{grid-column:1/-1!important;grid-row:2!important;display:flex;align-items:center;gap:12px;height:100%;padding:0 4px;overflow:hidden;background:var(--battle-surface,#fff);color:var(--battle-ink,#173c31);border-radius:5px;font-size:11px;box-sizing:border-box}
+.guide-deck-count{flex:0 0 auto;white-space:nowrap}
+body.guide-playing .guide-board .guide-grave{display:inline-flex;align-items:center;justify-content:flex-end;gap:5px;flex:1;min-width:0;min-height:0;height:100%;margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;white-space:nowrap;cursor:pointer}
+.guide-view-link{font-size:10px;font-weight:700;line-height:14px;white-space:nowrap;color:inherit}
+body.guide-playing .guide-board>.guide-field>:is(.guide-battle,.play-mana){grid-column:1!important;margin:0;min-width:0;min-height:0;overflow:hidden;border:0;background:transparent}
+body.guide-playing .guide-board>.opponent-field>.play-mana,body.guide-playing .guide-board>.own-field>.guide-battle{grid-row:3!important}
+body.guide-playing .guide-board>.opponent-field>.guide-battle,body.guide-playing .guide-board>.own-field>.play-mana{grid-row:4!important}
+body.guide-playing .guide-board .guide-battle{display:grid!important;grid-template-rows:16px minmax(0,1fr)!important;padding:0;border-radius:0}
+body.guide-playing .guide-board .tabletop-zone-heading{height:16px!important;max-height:16px;line-height:16px;padding:0 4px;border-radius:5px;background:var(--battle-surface,#fff)!important;color:var(--battle-ink,#173c31)!important;font-size:10px;text-shadow:none!important}
+body.guide-playing .guide-board .tabletop-zone-heading strong{font-size:10px;line-height:16px}body.guide-playing .guide-board .tabletop-zone-heading>span{font-size:8px}
+body.guide-playing .guide-board>.guide-field>.play-mana{display:grid!important;grid-template-columns:82px minmax(0,1fr);grid-template-rows:minmax(0,1fr)!important;column-gap:3px;padding:0;border-radius:7px}
+body.guide-playing .guide-board .play-mana>.board-mana-summary{grid-column:1!important;grid-row:1!important;display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:2px;height:100%!important;min-height:0!important;max-height:none!important;width:100%;padding:1px 2px;border:1px solid var(--battle-line,#83ac99);border-radius:7px;background:var(--battle-surface,#fff)!important;color:var(--battle-ink,#173c31)!important;text-shadow:none!important;white-space:normal;overflow:hidden;cursor:pointer;font-size:10px!important;line-height:13px}
+body.guide-playing .guide-board .board-mana-summary :is(strong,small){font-size:10px;line-height:13px;color:inherit}
+body.guide-playing .guide-board .board-mana-summary>small,body.guide-playing .board-mana-summary svg{display:none}
+body.guide-playing .guide-board .play-mana>.board-mana-cards{grid-column:2!important;grid-row:1!important;display:flex!important;padding:2px 3px 9px!important;--table-card-height:var(--guide-mana-card-height,64px);--table-card-width:var(--guide-mana-card-width,45.714px)}
+body.guide-playing .guide-board>.guide-field>.play-shields{grid-column:2!important;grid-row:3/5!important;display:flex!important;flex-direction:column;gap:2px;height:100%!important;width:44px;min-height:0;margin:0;padding:0 0 0 3px;border:0;border-left:1px solid var(--battle-line,#83ac99);border-radius:0;background:transparent;overflow:hidden}
+body.guide-playing .guide-board .play-shields>.zone-caption{flex:0 0 32px;display:flex;align-items:center;justify-content:center;gap:3px;height:32px!important;min-height:32px!important;max-height:32px;max-width:100%;width:100%;padding:0;color:var(--battle-ink,#173c31);background:var(--battle-surface,#fff)!important;text-shadow:none!important;font-size:10px;box-sizing:border-box;border-radius:5px}
+body.guide-playing .guide-board .play-shields>.zone-caption b{font-size:13px;line-height:16px;color:inherit}
+body.guide-playing .guide-board .play-shields>.shield-tiles{display:flex!important;flex-direction:column;flex:1;align-items:stretch;justify-content:flex-start;width:100%;height:100%!important;min-height:0;gap:3px!important;padding:1px!important;overflow-x:hidden!important;overflow-y:auto!important;touch-action:pan-y;scroll-snap-type:y proximity;scrollbar-width:thin}
+body.guide-playing .guide-board .shield-tiles>.board-card-slot{display:block!important;flex:0 0 20px!important;width:100%!important;height:20px!important;min-height:20px;max-height:20px;box-sizing:border-box}
+body.guide-playing .guide-board .shield-tile{flex:0 0 20px!important;display:block;width:100%!important;height:20px!important;min-height:20px!important;margin:0;padding:0;border-radius:4px;box-sizing:border-box;scroll-snap-align:start}
+body.guide-playing .guide-board .play-shields>.shield-faceup-button,body.guide-playing .guide-board .play-shields>[data-action="online-zone"]{position:static!important;flex:0 0 20px;min-height:20px;height:20px;padding:0;font-size:8px;line-height:18px}
+body.guide-playing .guide-board .board-divider{height:8px;min-height:8px;background:var(--battle-accent,#087d68);color:var(--battle-on-accent,#fff);font-size:9px;line-height:8px}
 body.guide-playing .hand-shelf :is(.hand-shelf-head,.hand-shelf-head strong,.hand-shelf-head small,.hand-shelf-head b){color:var(--battle-ink,#173c31)!important;text-shadow:none}
-body.guide-playing .guide-board .own-field .board-mana-cards{--table-card-height:var(--guide-mana-card-height,50px);--table-card-width:var(--guide-mana-card-width,35.714px)}
 body.guide-playing .hand-shelf-cards{--table-card-height:var(--guide-hand-card-height,80px);--table-card-width:var(--guide-hand-card-width,57.143px)}
 body.guide-playing .hand-shelf-card{width:var(--guide-hand-card-width,57.143px)!important;height:var(--guide-hand-card-height,80px)!important;flex-basis:auto!important}
-/* Leave room for the dismissible first-use tip instead of covering a creature. */
-body.guide-playing .guide-board>.own-field:has(.guide-first-help) .play-creatures{padding-bottom:var(--guide-help-space,60px)!important}
-
-/* Short portrait viewports still reserve a readable card row and a complete grave button. */
-body.guide-playing .guide-board .guide-piles{gap:2px}
-body.guide-playing .guide-board .guide-deck-count{flex:0 0 14px;line-height:14px;white-space:nowrap}
-body.guide-playing .guide-board .guide-grave{flex:1 1 0;min-height:0;flex-direction:row;align-items:center;justify-content:space-between;gap:4px;box-sizing:border-box}
-body.guide-playing .guide-board .guide-grave>strong{flex:none;white-space:nowrap}
-body.guide-playing .guide-board .guide-grave-bottom{min-width:0;gap:3px}
-body.guide-playing .guide-board .guide-grave-art{height:24px;width:17px}
-body.guide-playing .guide-board .play-shields{grid-template-rows:20px minmax(0,1fr)}
-body.guide-playing .hand-shelf-head:has(.spectator-hand-tabs){gap:5px}
-body.guide-playing .spectator-hand-tabs{flex:0 0 auto;flex-wrap:nowrap}
-body.guide-playing .spectator-hand-tabs button{flex:0 0 auto!important;min-width:40px!important;white-space:nowrap;word-break:normal;overflow-wrap:normal}
-@media(max-width:649px) and (max-height:680px){
- body.guide-playing{--table-hand-size:90px}
- body.guide-playing .tabletop-board.guide-board{grid-template-rows:minmax(0,.432fr) 10px minmax(0,.568fr)!important}
- body.guide-playing .guide-board>.opponent-field{grid-template-rows:16px 96px minmax(0,1fr)}
- body.guide-playing .guide-board>.own-field{grid-template-rows:16px minmax(0,1fr) 154px}
- body.guide-playing .guide-board .own-field>.guide-resources{grid-template-rows:minmax(0,84fr) minmax(0,65fr)}
- body.guide-playing .guide-board .guide-grave-art{display:none}
- body.guide-playing .guide-board .guide-field>.guide-first-help{bottom:162px}
- body.guide-playing .guide-first-help{left:3%;right:3%;padding:2px 4px 2px 7px!important}
- body.guide-playing .guide-first-help p{font-size:10px}
- body.guide-playing .guide-first-help button{min-height:36px;height:36px}
-}
-
-body.guide-playing .guide-board .opponent-field .guide-grave{min-height:0}
-@media(max-width:649px) and (max-height:680px){
- body.guide-playing .tabletop-status.is-unified{height:44px;min-height:44px;max-height:44px}
- body.guide-playing .guide-board .tabletop-battle{grid-template-rows:14px minmax(0,1fr)}
-}
-
-/* The opponent column is narrow: its field heading already identifies the player. */
-body.guide-playing .guide-board .opponent-field .board-mana-summary>span:first-child{font-size:0;flex:none;min-width:0}
-body.guide-playing .guide-board .opponent-field .board-mana-summary>span:first-child:before{content:'マナ';font-size:10px}
-body.guide-playing .guide-board .opponent-field .board-mana-summary>span:first-child svg{display:none}
-@media(min-width:650px) and (max-height:600px) and (orientation:landscape){
- body.guide-playing .guide-board>.own-field{grid-template-rows:18px minmax(0,1fr) 90px}
- body.guide-playing .guide-board .guide-field>.guide-first-help{bottom:96px}
-}
+body.guide-playing .spectator-hand-tabs{flex:0 0 auto;flex-wrap:nowrap}body.guide-playing .spectator-hand-tabs button{flex:0 0 auto!important;min-width:40px!important;white-space:nowrap;word-break:normal;overflow-wrap:normal}
+/* The first-use introduction covers only the summary rows, leaving card lanes clear. */
+body.guide-playing .guide-board .guide-field>.guide-first-help{position:absolute!important;grid-column:auto!important;grid-row:auto!important;top:3px;left:6px;right:6px;z-index:6;display:flex;align-items:center;gap:7px;min-height:44px;padding:2px 4px 2px 8px;border:1px solid var(--battle-accent,#168a70);border-radius:8px;background:var(--battle-soft,#e0fff1);color:var(--battle-ink,#163d30);box-sizing:border-box}
+.guide-first-help p{font-size:10px;font-weight:700;line-height:14px;margin:0;flex:1}.guide-help-icon{border-radius:50%;background:var(--battle-accent,#168a70);color:var(--battle-on-accent,#fff);padding:1px 7px;font-weight:700}.guide-first-help button{flex:none;background:transparent;border:0;color:inherit;min-width:40px;min-height:38px;font-size:22px;cursor:pointer}
+@media(max-height:680px){body.guide-playing .tabletop-status.is-unified{height:44px;min-height:44px;max-height:44px}}
+@media(max-width:649px){body.guide-playing .hand-shelf-head>small{display:none}}
+@media(min-width:650px) and (max-height:500px) and (orientation:landscape){body.guide-playing .guide-board>.guide-field{grid-template-rows:14px 24px minmax(0,1fr) minmax(0,1fr)!important;gap:2px 4px;padding:2px 5px!important}body.guide-playing .guide-board>.guide-field>.guide-piles{font-size:10px}body.guide-playing .guide-board .play-mana>.board-mana-summary{font-size:9px!important;gap:0}body.guide-playing .guide-board .tabletop-zone-heading>span{display:none}body.guide-playing .guide-board .guide-field>.guide-first-help{top:1px;min-height:38px;padding:0 3px 0 7px}.guide-first-help button{min-height:36px}}
+/* Resource counts and empty lanes must retain contrast with a pale theme as well. */
+body.guide-playing .guide-piles :is(b,strong){color:inherit;font-size:inherit}
+body.guide-playing .guide-board :is(.play-empty,.board-mana-empty){color:var(--battle-ink,#173c31)!important;text-shadow:none}
+body.guide-playing .guide-board .play-empty>span{background:color-mix(in srgb,var(--battle-surface,#fff) 85%,transparent);border-radius:4px;padding:2px 4px}
+/* Playmat styles use pale shield labels; keep them readable on the normal layout's panel. */
+body.guide-playing .guide-board .play-shields>.zone-caption,body.guide-playing .guide-board .play-shields>.zone-caption :is(b,small,svg){color:var(--battle-ink,#173c31)!important;text-shadow:none!important}
