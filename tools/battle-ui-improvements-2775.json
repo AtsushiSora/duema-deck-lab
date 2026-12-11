@@ -1,0 +1,525 @@
+{
+  "phase": 2775,
+  "kind": "battle-ui-improvements",
+  "checkedAt": "2026-12-12",
+  "baseline": "810c4b42",
+  "implementationCommit": "c6ed9641",
+  "status": "verified-targeted-local",
+  "request": "Implement all five recommended battle UI improvements in order, without updating Netlify",
+  "beforeNames": 11886,
+  "afterNames": 11886,
+  "completedInOrder": [
+    {
+      "step": 1,
+      "feature": "Card-specific use conditions",
+      "details": [
+        "Use existing engine/server availability reasons; no second legality implementation",
+        "Display unavailable hand cards and own attack restrictions on the board",
+        "Readable shared availability explanation in selected card inspectors",
+        "Available effect targets take priority over irrelevant attack status"
+      ]
+    },
+    {
+      "step": 2,
+      "feature": "Consistent confirmation and cancellation",
+      "details": [
+        "Shared action bar with primary confirmation on the right, secondary action on the left",
+        "Minimum 44px touch targets",
+        "One bottom payment action pair on mobile; desktop keeps its panel footer",
+        "Cancel pending payment from the dock without moving hand cards or tapping mana",
+        "Compact display mode button remains horizontal at phone width"
+      ]
+    },
+    {
+      "step": 3,
+      "feature": "Multiple-selection progress and review",
+      "details": [
+        "Show count, remaining number where known, optional zero-selection and automatic commit guidance",
+        "Show chooser-only selected-card list",
+        "Mana selection, pending OVER Hyper cost, Viride deployment and Mado untap selection allow safe pre-commit removal",
+        "Confirmation remains reachable below the candidate list",
+        "Only current legal engine action IDs can remove or confirm a selection",
+        "Existing automatic completion at required count is retained; already committed effects are not undone"
+      ]
+    },
+    {
+      "step": 4,
+      "feature": "Offscreen card hints and selection visibility",
+      "details": [
+        "Count entirely offscreen cards to the left/right or above/below",
+        "Hide hints when all cards are visible",
+        "Reveal newly selected cards by scrolling only their own lane",
+        "Retain user scroll position for existing selections",
+        "Dispose scroll/resize observers and accessible descriptions on navigation"
+      ]
+    },
+    {
+      "step": 5,
+      "feature": "CPU and online interaction consistency",
+      "details": [
+        "Shared attack confirmation and payment labels",
+        "Online attack: choose own attacker, tap a highlighted legal target or use the target list, then explicitly confirm",
+        "Pending attack preview is local; no extra server move is sent until confirmation",
+        "Online mana uses illustrated horizontal selection cards and the same action-bar pattern",
+        "Revision/context checks preserve stale-action and duplicate-submit protection"
+      ]
+    }
+  ],
+  "preserved": [
+    "All original card IDs and 11886 distinct nameKey names",
+    "cards.json, catalogue.json, details.json and engine.js unchanged",
+    "Existing save schema, selected arrays, deck data and match histories",
+    "Online protocol version 1 and server-side legal action enforcement",
+    "Hidden opposing hand and facedown card identities"
+  ],
+  "evidence": {
+    "finalRelevantRuns": [
+      "ui2775-final-ui-fixed",
+      "ui2775-final-static",
+      "ui2775-final-selection-controls",
+      "ui2775-final-selection-app",
+      "ui2775-check-complete",
+      "ui2775-online-app",
+      "ui2775-selection",
+      "ui2775-selected-rules"
+    ],
+    "allRuns": {
+      "ui2775-availability-new": {
+        "name": "ui2775-availability-new",
+        "command": [
+          "node",
+          "--test",
+          "tests/battle-interaction-ui.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.598,
+        "log": "tmp/duema-target-10000/ui2775-availability-new.log",
+        "logSha256": "ab1a82e3cc5118b278becc109fcbc8d656fc0ce512f6f81f9195281b022bad64",
+        "testCounts": {
+          "pass": 3,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      "ui2775-selection": {
+        "name": "ui2775-selection",
+        "command": [
+          "node",
+          "--test",
+          "tests/selection-progress.test.mjs",
+          "tests/hyper-activation.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 195.774,
+        "log": "tmp/duema-target-10000/ui2775-selection.log",
+        "logSha256": "05f3ad4cee226e97ace395fdb4c12b252509152f33d20cfba2f8803c0e812c94",
+        "testCounts": {
+          "pass": 8,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      "ui2775-interactions": {
+        "name": "ui2775-interactions",
+        "command": [
+          "node",
+          "--test",
+          "tests/battle-track-ui.test.mjs",
+          "tests/battle-interaction-ui.test.mjs",
+          "tests/selection-progress.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.535,
+        "log": "tmp/duema-target-10000/ui2775-interactions.log",
+        "logSha256": "1b4c4f728462864990cc929fbac1cf1718c4911d434aa27470e42c4d925fa38c",
+        "testCounts": {
+          "pass": 13,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      "ui2775-ui-integrated": {
+        "name": "ui2775-ui-integrated",
+        "command": [
+          "node",
+          "--test",
+          "tests/battle-interaction-ui.test.mjs",
+          "tests/online-ui.test.mjs",
+          "tests/hand-ui.test.mjs",
+          "tests/tabletop-view.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 57.878,
+        "log": "tmp/duema-target-10000/ui2775-ui-integrated.log",
+        "logSha256": "298b85c37661cb6c79ff0cf320d347f47f0773072860d6f2fec66ad2c94a36d9",
+        "testCounts": {
+          "pass": 79,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      "ui2775-manual-app": {
+        "name": "ui2775-manual-app",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=contextual attack|manual payment real app|side shield picker|card status dialog|practice lessons|manual explanation",
+          "tests/manual-app.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 3.1,
+        "log": "tmp/duema-target-10000/ui2775-manual-app.log",
+        "logSha256": "72dc33b18075cb6684a911ea0e9f05cd055e1208779a5b6efa7bb2624b6e42ef",
+        "testCounts": {
+          "pass": 8,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      "ui2775-online-app": {
+        "name": "ui2775-online-app",
+        "command": [
+          "node",
+          "--test",
+          "tests/online-app.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 9.174,
+        "log": "tmp/duema-target-10000/ui2775-online-app.log",
+        "logSha256": "e295e47938f4f78d2db864dca9b616249c6b2ad2b7bd8df03ca445247ef1bb00",
+        "testCounts": {
+          "pass": 81,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      "ui2775-final-app": {
+        "name": "ui2775-final-app",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=ui2775|online attack selection|contextual attack|manual payment real app",
+          "tests/manual-app.test.mjs",
+          "tests/online-app.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.63,
+        "log": "tmp/duema-target-10000/ui2775-final-app.log",
+        "logSha256": "17ef374b513ebf8d4a8c02760b3095fccb2fe7b042b28810530e20d4eb8dd47c",
+        "testCounts": {
+          "pass": 5,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      "ui2775-selected-rules": {
+        "name": "ui2775-selected-rules",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=Galy|Dogi end",
+          "tests/mado-effects.test.mjs",
+          "tests/viride-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.95,
+        "log": "tmp/duema-target-10000/ui2775-selected-rules.log",
+        "logSha256": "7fce32df59a26545261969362aa88d03ba8f71b6bb465ec00dfe977685e820a9",
+        "testCounts": {
+          "pass": 3,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      "ui2775-availability": {
+        "name": "ui2775-availability",
+        "command": [
+          "node",
+          "--test",
+          "tests/manual-ui.test.mjs",
+          "tests/online-ui.test.mjs",
+          "tests/hand-ui.test.mjs",
+          "tests/battle-insights.test.mjs"
+        ],
+        "code": -9,
+        "timedout": true,
+        "seconds": 570.016,
+        "log": "tmp/duema-target-10000/ui2775-availability.log",
+        "logSha256": "c9acf20e025fe9addeaa63a39561146f62af0c9d800687c240878039349be24c",
+        "testCounts": {}
+      },
+      "ui2775-check": {
+        "name": "ui2775-check",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 25.938,
+        "log": "tmp/duema-target-10000/ui2775-check.log",
+        "logSha256": "5e146f8b492178b7d00532f99ff3c00995c017eb504eb9e609575da0881b5f65",
+        "testCounts": {}
+      },
+      "ui2775-selection-final": {
+        "name": "ui2775-selection-final",
+        "command": [
+          "node",
+          "--test",
+          "tests/selection-progress.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.133,
+        "log": "tmp/duema-target-10000/ui2775-selection-final.log",
+        "logSha256": "ad004d8a090900b50e4b2105b7e513835c38e5cf4ed95246f81d2787604c8246",
+        "testCounts": {
+          "pass": 6,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      "ui2775-mobile-adjustments": {
+        "name": "ui2775-mobile-adjustments",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=ui2775|manual payment real app|practice lessons|contextual attack|online attack selection",
+          "tests/manual-app.test.mjs",
+          "tests/online-app.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.785,
+        "log": "tmp/duema-target-10000/ui2775-mobile-adjustments.log",
+        "logSha256": "4d7ef5c68e6f3546396bd7a70bca1c7130228fe3853a0567b1ef8233e1b4da09",
+        "testCounts": {
+          "pass": 7,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      "ui2775-static-manual": {
+        "name": "ui2775-static-manual",
+        "command": [
+          "node",
+          "--test",
+          "--test-skip-pattern=manual UI complete game",
+          "tests/manual-ui.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 2.622,
+        "log": "tmp/duema-target-10000/ui2775-static-manual.log",
+        "logSha256": "0dfa22e61ed6debdfef2747ccc9cd22a5cc696132d6db628a3256474a5b3fcb6",
+        "testCounts": {
+          "pass": 20,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      "ui2775-final-ui": {
+        "name": "ui2775-final-ui",
+        "command": [
+          "node",
+          "--test",
+          "tests/battle-interaction-ui.test.mjs",
+          "tests/battle-track-ui.test.mjs",
+          "tests/selection-progress.test.mjs",
+          "tests/online-ui.test.mjs",
+          "tests/battle-controls.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 1.261,
+        "log": "tmp/duema-target-10000/ui2775-final-ui.log",
+        "logSha256": "3946d9e2e0a0ba123750cb3957435892868a29de458e594856a17e7feccf197d",
+        "testCounts": {
+          "pass": 75,
+          "fail": 1,
+          "skipped": 0
+        }
+      },
+      "ui2775-final-ui-fixed": {
+        "name": "ui2775-final-ui-fixed",
+        "command": [
+          "node",
+          "--test",
+          "tests/battle-interaction-ui.test.mjs",
+          "tests/battle-track-ui.test.mjs",
+          "tests/selection-progress.test.mjs",
+          "tests/online-ui.test.mjs",
+          "tests/battle-controls.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.271,
+        "log": "tmp/duema-target-10000/ui2775-final-ui-fixed.log",
+        "logSha256": "7a0276d65cef6a06efa8d87d80abf98dc12df59746c95917412a6ed88a00a2a2",
+        "testCounts": {
+          "pass": 76,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      "ui2775-check-final": {
+        "name": "ui2775-check-final",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 25.126,
+        "log": "tmp/duema-target-10000/ui2775-check-final.log",
+        "logSha256": "5e146f8b492178b7d00532f99ff3c00995c017eb504eb9e609575da0881b5f65",
+        "testCounts": {}
+      },
+      "ui2775-final-static": {
+        "name": "ui2775-final-static",
+        "command": [
+          "node",
+          "--test",
+          "--test-skip-pattern=manual UI complete game",
+          "tests/manual-ui.test.mjs",
+          "tests/manual-leave-replacement-review.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 2.688,
+        "log": "tmp/duema-target-10000/ui2775-final-static.log",
+        "logSha256": "6f63458f02e9e3aefc120b92386d893aa33be0631cd0c3fe172ad153dacfb252",
+        "testCounts": {
+          "pass": 22,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      "ui2775-final-actual": {
+        "name": "ui2775-final-actual",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=ui2775|online attack selection|manual payment real app|contextual attack",
+          "tests/manual-app.test.mjs",
+          "tests/online-app.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.504,
+        "log": "tmp/duema-target-10000/ui2775-final-actual.log",
+        "logSha256": "9bea168f7362c23ca63560e1bbc520ae929abdbf5557769e17d59374470f5636",
+        "testCounts": {
+          "pass": 6,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      "ui2775-final-selection-controls": {
+        "name": "ui2775-final-selection-controls",
+        "command": [
+          "node",
+          "--test",
+          "tests/battle-interaction-ui.test.mjs",
+          "tests/selection-progress.test.mjs",
+          "tests/battle-controls.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.22,
+        "log": "tmp/duema-target-10000/ui2775-final-selection-controls.log",
+        "logSha256": "a113a6d9f8e6293fac58c9e45238bda57404b334d3d2856b6ea2678208fa33dc",
+        "testCounts": {
+          "pass": 21,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      "ui2775-final-selection-app": {
+        "name": "ui2775-final-selection-app",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=ui2775",
+          "tests/manual-app.test.mjs",
+          "tests/online-app.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.122,
+        "log": "tmp/duema-target-10000/ui2775-final-selection-app.log",
+        "logSha256": "75453c5563b95dd99c366abcac3a5f74b6e94191bdbff97358b20c57225bafa3",
+        "testCounts": {
+          "pass": 3,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      "ui2775-check-complete": {
+        "name": "ui2775-check-complete",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 25.055,
+        "log": "tmp/duema-target-10000/ui2775-check-complete.log",
+        "logSha256": "5e146f8b492178b7d00532f99ff3c00995c017eb504eb9e609575da0881b5f65",
+        "testCounts": {}
+      }
+    },
+    "browser": {
+      "environment": "Local preview only; 390x844 phone viewport then reset",
+      "observed": [
+        "Native grave summoning with explicit mana selection",
+        "Selected-mana list and individual removal",
+        "No duplicated mobile payment action pair",
+        "Confirmation disabled until payment is valid",
+        "Two manually selected mana pay exactly 2; Bloody Squito enters and available mana becomes 2/4",
+        "Availability explains Aqua Hulcus mana shortage after the summon",
+        "Display mode button stays on one line"
+      ],
+      "networkTestMethod": "Existing real-app VM harness with local encrypted duel service and two simulated authenticated identities; no production Netlify session or deployment"
+    }
+  },
+  "unconfirmed": [
+    {
+      "run": "ui2775-availability",
+      "reason": "Combined suite hit 570 seconds and was forcibly stopped. manual-ui.test.mjs includes 30 full-game scans; their completion and outcome were not verified. No failing individual assertion was reported by this timed-out run.",
+      "followup": "Do not repeat the unchanged combined long group. Non-full-game manual UI and replacement cases were verified separately (22 passed); full-game scans remain explicitly unconfirmed.",
+      "scope": "30 full-game manual UI scans",
+      "log": "tmp/duema-target-10000/ui2775-availability.log",
+      "logSha256": "c9acf20e025fe9addeaa63a39561146f62af0c9d800687c240878039349be24c"
+    }
+  ],
+  "resolvedDuringVerification": [
+    "One old battle-controls assertion expected 攻撃する; updated to the deliberately unified 攻撃を確定 label, then all 76 selected UI cases passed",
+    "Mobile browser inspection found duplicate payment controls and a wrapping view toggle; corrected and inspected on a fresh local preview tab",
+    "Selected-card removal and native zero-card confirmation verified through the actual online app handlers"
+  ],
+  "limitations": [
+    "No claim of exhaustive card-combination or full-game UI coverage",
+    "The 30 long full-game manual UI scans remain unconfirmed",
+    "No production authenticated two-person test was run",
+    "Unknown complex selection limits are shown as selected counts instead of guessed remaining counts"
+  ],
+  "fullSuiteStatus": "中断・合否未確認",
+  "release": {
+    "pushed": false,
+    "pagesUpdated": false,
+    "netlifyUpdated": false,
+    "automationCreated": false
+  }
+}
