@@ -1,0 +1,240 @@
+{
+  "phase": 2754,
+  "checkedAt": "2026-12-11T03:42:27.412Z",
+  "baseline": "469e3b6bfd0596a42e254746cbd11f52ced9ce83",
+  "baseCount": 11861,
+  "target": 11887,
+  "cards": [
+    {
+      "id": "dmx22b-065",
+      "canonicalId": "dmx22b-065",
+      "name": "デュエマーランド ーレインボー・ドリームー",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx22b-065",
+      "faces": [
+        {
+          "name": "デュエマーランド ーレインボー・ドリームー",
+          "typeText": "ドラグハート・フォートレス",
+          "civilizationText": "光",
+          "civilizations": [
+            "光"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "龍解―自分のターンのはじめに、相手に500万デュ円をあげてもよい。そうしたら、相手のクリーチャーをすべてタップし、このドラグハートを裏返す。（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        },
+        {
+          "name": "デュエマーランド ーナイト・パレードー",
+          "typeText": "ドラグハート・フォートレス",
+          "civilizationText": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "cost": 3,
+          "costText": "3",
+          "abilityText": "龍解―自分のターンの終わりに、相手は自分に100万デュ円をあげてもよい。あげなかったら、相手は自身の手札を１枚選んで捨て、自分はこのドラグハートを裏返す。",
+          "race": "",
+          "powerText": "",
+          "missingFields": []
+        }
+      ],
+      "spec": {
+        "type": "field",
+        "manaValue": 0,
+        "dragheart": true,
+        "g1824DoubleFortress": true,
+        "g2754Land": true,
+        "g174Start": [
+          {
+            "op": "ExternalFact2742",
+            "fact": "duen500",
+            "yes": [
+              {
+                "op": "TapAll"
+              },
+              {
+                "op": "LandFlip2754"
+              }
+            ]
+          }
+        ],
+        "dragheartBack": {
+          "name": "デュエマーランド ーナイト・パレードー",
+          "type": "field",
+          "cost": 3,
+          "power": 0,
+          "race": "",
+          "civ": "闇",
+          "civilizations": [
+            "闇"
+          ],
+          "g174Start": null,
+          "g174End": [
+            {
+              "op": "ExternalFact2742",
+              "fact": "duen100",
+              "reportOpponent2754": true,
+              "no": [
+                {
+                  "op": "Discard",
+                  "n": 1
+                },
+                {
+                  "op": "LandFlip2754"
+                }
+              ]
+            }
+          ],
+          "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx22b-065b.jpg"
+        }
+      },
+      "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx22b-065a.jpg",
+      "imageSha256": "6669bb92da6370adeb4894a66d10c374a528f8223b66c202eaeafa6e1246983c",
+      "imageEvidenceFile": "tmp/duema-target-10000/phase2754/research/dmx22b-065-0.jpg",
+      "imageReviewed": true,
+      "faceImages": [
+        {
+          "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx22b-065a.jpg",
+          "file": "tmp/duema-target-10000/phase2754/research/dmx22b-065-0.jpg",
+          "sha256": "6669bb92da6370adeb4894a66d10c374a528f8223b66c202eaeafa6e1246983c",
+          "face": 0,
+          "reviewed": true
+        },
+        {
+          "source": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx22b-065b.jpg",
+          "file": "tmp/duema-target-10000/phase2754/research/dmx22b-065-1.jpg",
+          "sha256": "7fde50866953975f4143d57c4461cc38aedbb3e6a20bcf385b0ebd74eab1c247",
+          "face": 1,
+          "reviewed": true
+        }
+      ],
+      "verification": {
+        "checkedAt": "2026-12-11T03:42:27.412Z",
+        "sha256": "d790bf9f801cdd06afcde2049847c3213882044332558bffcf94d5eff2e00ba5",
+        "facesMatched": true
+      },
+      "reprintVerification": {
+        "searchSha256": "a2ed1cf6a0deaa578fb5f906ac4b9772d60cdf1fb7a98a1d888f67f7571852da",
+        "allSearchIds": [
+          "dmx22b-065"
+        ],
+        "allExactPrints": [
+          "dmx22b-065"
+        ],
+        "excluded": []
+      }
+    }
+  ],
+  "printAliases": [],
+  "rules": [
+    "https://dm.takaratomy.co.jp/rule/regulation/"
+  ],
+  "relatedRulings": [],
+  "externalConditionApproval": {
+    "policy": "User-approved actual results with opposite-seat confirmation. Real due-yen handover; no mana substitution, simulated gift, invented amount, AI or RNG. Front reporter is controller; back reporter is opponent. Optional handover may be declined."
+  },
+  "batchReason": "A complete two-fortress physical-condition integration; other next candidates need separate hidden-shield/start-of-game/native pack handling. No partial registration to fill batch size.",
+  "incompleteVerification": [
+    "Actual two-human authenticated browser session for this double-Fortress card has not run. Native actual app VM, both-seat encrypted service, authority, dispute, save/reload, and related regressions passed.",
+    "Historical full npm test, manual UI complete-game seeds and previously interrupted long groups remain interrupted/unconfirmed; unchanged long groups were not rerun."
+  ],
+  "regulationVerification": {
+    "source": "https://dm.takaratomy.co.jp/rule/regulation/",
+    "checkedAt": "2026-12-11T03:42:27.412Z",
+    "sha256": "494f7c5cd8160449664d8e385e4f605efe5f9c1315b1f8cb75683f9ae975358f",
+    "cardNameCount": 127,
+    "scope": "Current premium and restricted headings excluding comments; intrinsic printed one-copy restrictions",
+    "limits": {
+      "dmx22b-065": 4
+    }
+  },
+  "verificationResults": {
+    "checkpoint": "tools/target10000-registration-checkpoint-2754.json",
+    "results": {
+      "official-2754": {
+        "name": "official-2754",
+        "command": [
+          "node",
+          "tools/verify-support-manifest.mjs",
+          "tools/support-phase-2754.json"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.35,
+        "log": "tmp/duema-target-10000/official-2754.log",
+        "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+      },
+      "focused-2754-corrected": {
+        "name": "focused-2754-corrected",
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=1",
+          "tests/standard2754-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 3.785,
+        "log": "tmp/duema-target-10000/focused-2754-corrected.log",
+        "logSha256": "13c4f743e21d5e2b39f259ff9b6e00dc7f0b4c272ebc8e4a4eeeb23f88adf660"
+      },
+      "related-2754": {
+        "name": "related-2754",
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=1",
+          "tests/standard1824-effects.test.mjs",
+          "tests/standard1480-effects.test.mjs",
+          "tests/standard2753-effects.test.mjs",
+          "tests/standard2743-effects.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 28.553,
+        "log": "tmp/duema-target-10000/related-2754.log",
+        "logSha256": "894a5d7f14247d8b006f54752abfe15eb38eb1db0ccd520b6421569d3910fa84"
+      },
+      "check-2754": {
+        "name": "check-2754",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 23.756,
+        "log": "tmp/duema-target-10000/check-2754.log",
+        "logSha256": "2420017e3e8ce79780c7f2be15a6f868fc3a7767e57cb070fc4b03a44eee90ed"
+      },
+      "invariants-2754": {
+        "name": "invariants-2754",
+        "command": [
+          "node",
+          "tmp/duema-target-10000/phase2754/invariants.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.886,
+        "log": "tmp/duema-target-10000/invariants-2754.log",
+        "logSha256": "4f31746070c1aadb8ada582a5b236ac77cee317bcd03751a685a0694f0797410"
+      },
+      "audit-2754": {
+        "name": "audit-2754",
+        "command": [
+          "node",
+          "tools/audit-card-support.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.252,
+        "log": "tmp/duema-target-10000/audit-2754.log",
+        "logSha256": "db1ee298cc4ed0f1cef68ebd3274641a6b1ed2e73d3df9b924a7dea255a31aa2"
+      }
+    },
+    "totalTestsPassed": 198
+  }
+}

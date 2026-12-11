@@ -1,5 +1,7 @@
 // User-approved physical conditions are reported by people, never sampled by AI.
 export const EXTERNAL_FACTS2742={
+ duen500:{question:'いま、実際の500万デュ円を相手にあげましたか？（マナやアプリ内ポイントでの代用ではありません）',yes:'実際に500万デュ円をあげた',no:'あげない'},
+ duen100:{question:'いま、実際の100万デュ円をデュエマーランドを使う相手にあげましたか？（マナやアプリ内ポイントでの代用ではありません）',yes:'実際に100万デュ円をあげた',no:'あげない'},
  djWin:{question:'実際に相手とじゃんけんをし、あいこなら勝敗が決まるまで繰り返しましたか？その結果、このカードを使う側が勝ちましたか？',yes:'実際にじゃんけんをして勝った',no:'実際にじゃんけんをして負けた'},
  mitchyNight:{question:'相手のクリーチャーが出た実際の時刻は、あなたが遊んでいる場所で午後6時から午前8時の間でしたか？（確認入力をしている今ではなく、出た時の時刻）',yes:'出た時はその時間帯だった',no:'出た時はその時間帯ではなかった'},
  god:{question:'この会場にデュエ神さまはいますか？',yes:'いる',no:'いない'},
@@ -15,10 +17,10 @@ export const EXTERNAL_FACTS2742={
 export const externalFactInput2742=s=>s.decision?.externalFact2742===true;
 export function createExternalFacts2742(api){
  const{put,choice,opt}=api;
- const actors=s=>s.externalFactActors2742||[0,0];
+ const actors=s=>s.externalFactActors2742||[0,0],reporter=t=>t.reportOpponent2754?1-t.p:t.p;
  function ask(s,t){
   const f=EXTERNAL_FACTS2742[t.fact];if(!f)return;
-  choice(s,t,'実際の状況を確認：'+f.question,[opt(f.yes,true,0),opt(f.no,false,0)],actors(s)[t.p]);
+  choice(s,t,'実際の状況を確認：'+f.question,[opt(f.yes,true,0),opt(f.no,false,0)],actors(s)[reporter(t)]);
   s.decision.externalFact2742=true;
  }
  function resolve(s,t,value,reviewer){
@@ -30,7 +32,7 @@ export function createExternalFacts2742(api){
   if(!['g34_ExternalFact2742','g34_ExternalFactReview2742'].includes(t.op))return false;
   if(!EXTERNAL_FACTS2742[t.fact]||typeof value!=='boolean')return true;
   if(t.op==='g34_ExternalFact2742'){
-   const owner=actors(s)[t.p],reviewer=actors(s)[1-t.p];
+   const owner=actors(s)[reporter(t)],reviewer=actors(s)[1-reporter(t)];
    api.log(s,owner,'externalFactReported',EXTERNAL_FACTS2742[t.fact].question+' → '+(value?EXTERNAL_FACTS2742[t.fact].yes:EXTERNAL_FACTS2742[t.fact].no),{cardId:t.source,fact:t.fact,value});
    if(owner===reviewer)resolve(s,t,value,owner);
    else{
@@ -39,8 +41,8 @@ export function createExternalFacts2742(api){
     ],reviewer);
     s.decision.externalFact2742=true;
    }
-  }else if(value)resolve(s,t,t.reported,actors(s)[1-t.p]);
-  else{api.log(s,actors(s)[1-t.p],'externalFactDisputed','申告した実際の状況を確認し直す',{cardId:t.source,fact:t.fact});put(s,{...t,op:'g34_ExternalFact2742'});}
+  }else if(value)resolve(s,t,t.reported,actors(s)[1-reporter(t)]);
+  else{api.log(s,actors(s)[1-reporter(t)],'externalFactDisputed','申告した実際の状況を確認し直す',{cardId:t.source,fact:t.fact});put(s,{...t,op:'g34_ExternalFact2742'});}
   return true;
  }
  return{run,chosen};

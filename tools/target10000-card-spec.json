@@ -213629,5 +213629,88 @@
       "g2753NearLoss": true,
       "manaValue": 1
     }
+  },
+  "dmx22b-065": {
+    "phase": 2754,
+    "faces": [
+      {
+        "name": "デュエマーランド ーレインボー・ドリームー",
+        "typeText": "ドラグハート・フォートレス",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "龍解―自分のターンのはじめに、相手に500万デュ円をあげてもよい。そうしたら、相手のクリーチャーをすべてタップし、このドラグハートを裏返す。（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      },
+      {
+        "name": "デュエマーランド ーナイト・パレードー",
+        "typeText": "ドラグハート・フォートレス",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "龍解―自分のターンの終わりに、相手は自分に100万デュ円をあげてもよい。あげなかったら、相手は自身の手札を１枚選んで捨て、自分はこのドラグハートを裏返す。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "field",
+      "manaValue": 0,
+      "dragheart": true,
+      "g1824DoubleFortress": true,
+      "g2754Land": true,
+      "g174Start": [
+        {
+          "op": "ExternalFact2742",
+          "fact": "duen500",
+          "yes": [
+            {
+              "op": "TapAll"
+            },
+            {
+              "op": "LandFlip2754"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "デュエマーランド ーナイト・パレードー",
+        "type": "field",
+        "cost": 3,
+        "power": 0,
+        "race": "",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "g174Start": null,
+        "g174End": [
+          {
+            "op": "ExternalFact2742",
+            "fact": "duen100",
+            "reportOpponent2754": true,
+            "no": [
+              {
+                "op": "Discard",
+                "n": 1
+              },
+              {
+                "op": "LandFlip2754"
+              }
+            ]
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx22b-065b.jpg"
+      }
+    }
   }
 }

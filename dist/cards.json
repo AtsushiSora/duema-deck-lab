@@ -403673,15 +403673,79 @@
       "g2753NearLoss": true,
       "supportBatch": "phase-2753",
       "supportKind": "effect"
+    },
+    {
+      "id": "dmx22b-065",
+      "name": "デュエマーランド ーレインボー・ドリームー",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 0,
+      "type": "field",
+      "cost": 3,
+      "power": 0,
+      "race": "",
+      "text": "龍解―自分のターンのはじめに、相手に500万デュ円をあげてもよい。そうしたら、相手のクリーチャーをすべてタップし、このドラグハートを裏返す。（ゲーム開始時、ドラグハートは自身の超次元ゾーンに置き、ドラグハートまたはそれを装備したクリーチャーがバトルゾーンを離れた場合、そこに戻す）\n【龍解面】\n龍解―自分のターンの終わりに、相手は自分に100万デュ円をあげてもよい。あげなかったら、相手は自身の手札を１枚選んで捨て、自分はこのドラグハートを裏返す。",
+      "source": "https://dm.takaratomy.co.jp/card/detail/?id=dmx22b-065",
+      "limit": 4,
+      "dragheart": true,
+      "g1824DoubleFortress": true,
+      "g2754Land": true,
+      "g174Start": [
+        {
+          "op": "ExternalFact2742",
+          "fact": "duen500",
+          "yes": [
+            {
+              "op": "TapAll"
+            },
+            {
+              "op": "LandFlip2754"
+            }
+          ]
+        }
+      ],
+      "dragheartBack": {
+        "name": "デュエマーランド ーナイト・パレードー",
+        "type": "field",
+        "cost": 3,
+        "power": 0,
+        "race": "",
+        "civ": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "g174Start": null,
+        "g174End": [
+          {
+            "op": "ExternalFact2742",
+            "fact": "duen100",
+            "reportOpponent2754": true,
+            "no": [
+              {
+                "op": "Discard",
+                "n": 1
+              },
+              {
+                "op": "LandFlip2754"
+              }
+            ]
+          }
+        ],
+        "image": "https://dm.takaratomy.co.jp/wp-content/card/cardimage/dmx22b-065b.jpg"
+      },
+      "supportBatch": "phase-2754",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2753,
-    "checkedAt": "2026-12-11T03:27:52.530Z",
-    "baseCount": 11858,
-    "newEffectCards": 3,
+    "phase": 2754,
+    "checkedAt": "2026-12-11T03:42:27.412Z",
+    "baseCount": 11861,
+    "newEffectCards": 1,
     "newVanillaCards": 0,
-    "totalCount": 11861,
+    "totalCount": 11862,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
@@ -448026,6 +448090,20 @@
         "newEffectCards": 3,
         "newVanillaCards": 0,
         "totalCount": 11858,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "手動で11,887種類へ。検証済みバッチのみローカルコミットし、push・公開・Netlify更新なし。"
+        ]
+      },
+      {
+        "phase": 2753,
+        "checkedAt": "2026-12-11T03:27:52.530Z",
+        "baseCount": 11858,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11861,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/regulation/"
         ],
