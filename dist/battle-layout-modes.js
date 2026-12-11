@@ -1,6 +1,6 @@
 // Device-only layout preferences; match snapshots and decks keep their existing format.
 const KEY='duema-battle-layout-v2',LEGACY='duema-battle-tabletop-v1',INTRO='duema-battle-guide-intro-v1';
-export const BATTLE_LAYOUT_MODES=[{id:'normal',name:'拡大モード',description:'カードを拡大しながら、操作パネルで選ぶ従来の表示。'},{id:'tabletop',name:'全体モード',description:'盤面全体を1画面に収める従来の表示。'},{id:'guide',name:'ガイドモード',description:'マナ・墓地に「カードを見る」を表示する、新しいレイアウト。'}];
+export const BATTLE_LAYOUT_MODES=[{id:'normal',name:'拡大モード',description:'カードを拡大しながら、操作パネルで選ぶ従来の表示。'},{id:'tabletop',name:'全体モード',description:'盤面全体を1画面に収める従来の表示。'},{id:'guide',name:'通常',description:'マナ・墓地に「カードを見る」を表示する、新しいレイアウト。'}];
 const normalize=x=>BATTLE_LAYOUT_MODES.some(m=>m.id===x)?x:'normal';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function readBattleLayoutMode(storage){try{storage??=globalThis.localStorage;const x=storage?.getItem(KEY);return x?normalize(x):storage?.getItem(LEGACY)==='tabletop'?'tabletop':'normal';}catch{return 'normal';}}

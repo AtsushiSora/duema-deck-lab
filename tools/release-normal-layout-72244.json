@@ -1,0 +1,52 @@
+{
+  "phase": 2779,
+  "kind": "pages-release",
+  "status": "verified-release-preparation",
+  "checkedAt": "2026-12-12T07:54:16.937130+09:00",
+  "request": "プッシュして。ガイドモード→通常に名前を変えて",
+  "version": "0.722.44",
+  "baseline": "d9c528d4",
+  "features": [
+    "Rename guide layout display name to 通常 in picker and current-layout button",
+    "Include verified mobile card sizing and clipping corrections from d9c528d4"
+  ],
+  "preserved": [
+    "Internal guide mode ID and local preference keys",
+    "Existing normal ID still selects 拡大モード",
+    "Card IDs and saved deck/battle formats"
+  ],
+  "supportedNames": 11886,
+  "addedNames": 0,
+  "validation": [
+    {
+      "name": "check",
+      "status": "passed",
+      "seconds": 25.312,
+      "tests": null,
+      "logSha256": "4815810fdf8a878ffa1c45a4b20867c59174955a0e13a328947b802b5bf4b5af"
+    },
+    {
+      "name": "updates-layout-and-native-switching",
+      "status": "passed",
+      "seconds": 1.867,
+      "tests": 19,
+      "logSha256": "57d4aab3f24712badf89757150fb05adc8e6e1fb51f29d26bbf5f9f9906bfbd2"
+    }
+  ],
+  "reusedEvidence": [
+    "tools/guide-mobile-fix-2778.json"
+  ],
+  "publication": {
+    "method": "Normal main push, automatic GitHub Pages workflow",
+    "page": "https://atsushisora.github.io/duema-deck-lab/",
+    "netlifyUpdated": false,
+    "netlifyHookActive": false,
+    "netlifyWorkflow": "Manual workflow_dispatch only; do not dispatch",
+    "netlifyMarker": "[skip netlify]",
+    "netlifyBaselineDeploy": "6b0339a3c70a75ba4e6a5808"
+  },
+  "limitations": [
+    "Full npm test remains 中断・合否未確認 and was not rerun.",
+    "Previous 30 full-game manual UI scans remain unconfirmed and were not rerun."
+  ]
+}
