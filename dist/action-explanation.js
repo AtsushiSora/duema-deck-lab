@@ -1,9 +1,9 @@
-import {card,playFaces} from './engine.js';
+import {card,playFaces,effectiveCard} from './engine.js';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const zones={battle:'バトルゾーン',mana:'マナ',grave:'墓地',extra:'超次元ゾーン',abyss:'深淵ゾーン'};
 // Only public zone identities and anonymous counts are retained. Never copy choice labels.
 export function captureActionExplanation(s,a){
- const rows=s.players.flatMap((p,player)=>Object.keys(zones).flatMap(zone=>(p[zone]||[]).filter(x=>!x.faceDown&&!x.hidden&&!x.sealed&&!x.sealOf).map(x=>({uid:x.uid,id:x.cardId,name:card(x.cardId)?.name||'',player,zone,tapped:!!x.tapped}))));
+ const rows=s.players.flatMap((p,player)=>Object.keys(zones).flatMap(zone=>(p[zone]||[]).filter(x=>!x.faceDown&&!x.hidden&&!x.sealed&&!x.sealOf).map(x=>{const c=zone==='battle'?effectiveCard(x,s):card(x.cardId);return {uid:x.uid,id:c?.id||x.cardId,name:c?.name||'',player,zone,tapped:!!x.tapped};})));
  const visible=new Map(rows.map(x=>[x.uid,x])),d=s.decision,t=d?.task,v=d?.choices?.[a.choice]?.value;
  const source=visible.get(a.uid)||[t?.uid,t?.sourceUid,d?.uid].map(uid=>visible.get(uid)).find(x=>x?.id===(d?.source||t?.source));
  const ids=[a.target,a.baseUid,typeof v==='string'?v:v?.uid,...(a.targets||[]).map(x=>x.uid)];

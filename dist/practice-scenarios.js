@@ -12,7 +12,7 @@ export function createPracticeBattle(id,{seed=2774}={}){
  const state=createGame(decks,{seed,first:0}),original=physicalCards(state).map(x=>x.uid).sort();
  for(const p of state.players){p.deck.push(...p.hand,...p.shields);p.hand=[];p.shields=[];p.turns=3;}
  const place=(p,id,zone)=>{const own=state.players[p],index=own.deck.findIndex(x=>x.cardId===id);if(index<0)throw Error('練習盤面のカードが不足しています');const[x]=own.deck.splice(index,1);x.cardOwner=p;if(zone==='battle'){x.entered=0;x.originalEntryTurn=0;}x.tapped=false;own[zone].push(x);return x;};
- state.turn=id==='defense'?6:5;state.active=id==='defense'?1:0;state.phase=id==='defense'?'attack':'main';
+ state.turn=id==='defense'?6:5;state.round=3;state.roundEnded=id==='defense'?1:0;state.active=id==='defense'?1:0;state.phase=id==='defense'?'attack':'main';
  if(id==='grave'){place(0,'dm25rp1-006','battle');place(0,'dm01-089','grave');for(let n=0;n<4;n++)place(0,'dm01-027','mana');place(0,'dm01-080','hand');}
  if(id==='evolution'){place(0,'dm02-024','hand');place(0,'dm01-080','battle');for(let n=0;n<4;n++)place(0,'dm01-083','mana');for(let n=0;n<2;n++)place(0,'dm01-084','mana');}
  if(id==='defense'){place(0,'dm01-089','battle');place(1,'dm01-097','battle');}
