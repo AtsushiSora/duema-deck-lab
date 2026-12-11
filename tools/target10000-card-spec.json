@@ -213960,5 +213960,166 @@
       "race": "ドリームメイト",
       "g2758Cruise": true
     }
+  },
+  "dmx12b-005": {
+    "phase": 2761,
+    "faces": [
+      {
+        "name": "カモン・ビクトリー",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "S・トリガー（この呪文をシールドゾーンから手札に加える時、コストを支払わずにすぐ唱えてもよい）\n(エピソード２)または(エピソード３)のブースターパック１袋を開封し、その中から１枚選んで自分の手札に加える。残りを自分のコレクションに加える。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "manaValue": 1,
+      "effect": "sixPhoto",
+      "g2761Virtual": true,
+      "trigger": true,
+      "g34Tasks": [
+        {
+          "op": "VirtualPack2761",
+          "mode": "victory"
+        }
+      ]
+    }
+  },
+  "dmx22b-034": {
+    "phase": 2761,
+    "faces": [
+      {
+        "name": "カモン・レジェンド",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "自分のデュエマREV未開封拡張パックを、相手に見せずに開ける。\n開けた拡張パックの中からカードを１枚手札に加え、残りを相手に渡す。相手はその中から１枚選んで自身の手札に加え、残りを自分に戻す。パックのカードがなくなるまでこれを繰り返す。こうして手札に加えたカードは、各プレイヤーのカードとなる。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "manaValue": 1,
+      "effect": "sixPhoto",
+      "g2761Virtual": true,
+      "g34Tasks": [
+        {
+          "op": "VirtualPack2761",
+          "mode": "legend"
+        }
+      ]
+    }
+  },
+  "dmex08-039": {
+    "phase": 2761,
+    "faces": [
+      {
+        "name": "爆アド上ブレヤッホー！",
+        "typeText": "呪文",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "abilityText": "自分のシールドゾーンにあるカードをすべて山札に加えてシャッフルする。\nデュエマの 「超」超天篇未開封拡張パックを１つ開ける。その中のGRクリーチャーをすべて、表向きにしてバトルゾーンに置く。残りをすべて裏向きにし、それぞれ新しいシールドとして自分のシールドゾーンに置く。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "manaValue": 1,
+      "effect": "sixPhoto",
+      "g2761Virtual": true,
+      "g34Tasks": [
+        {
+          "op": "VirtualPack2761",
+          "mode": "yappo"
+        }
+      ]
+    }
+  },
+  "dmex08-201": {
+    "phase": 2761,
+    "faces": [
+      {
+        "name": "母なるパック",
+        "typeText": "呪文",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "abilityText": "自分のクリーチャーを１体、マナゾーンに置く。\nデュエマの未開封拡張パックを１つ開けて、相手に見せる。その中から、自分のマナゾーンにあるカードの枚数以下のコストを持つクリーチャーを１体選び、バトルゾーンに出す。残りを自分のコレクションに加える。",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "manaValue": 1,
+      "effect": "sixPhoto",
+      "g2761Virtual": true,
+      "g34Tasks": [
+        {
+          "op": "VirtualConsent2761"
+        },
+        {
+          "op": "Target",
+          "owner": "self",
+          "to": "mana",
+          "optional": false,
+          "toOwnerMana": true
+        },
+        {
+          "op": "VirtualPack2761",
+          "mode": "mother"
+        }
+      ]
+    }
+  },
+  "promoy20-thankyou20": {
+    "phase": 2761,
+    "faces": [
+      {
+        "name": "Thank you for Duel Masters 20th!!",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "abilityText": "Shuffle your hand and graveyard into your deck. Then open one of your sealed Duel Masters booster packs and put all cards from it into your hand. Then untap all cards in your mana zone.\n(自分の手札と墓地のカードをすべて山札に加えてシャッフルする。その後、自分のデュエマ未開封パックを１つ開け、その中のカードをすべて手札に加える。その後、自分のマナゾーンにあるカードをすべてアンタップする 。)",
+        "race": "",
+        "powerText": "",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "manaValue": 1,
+      "effect": "sixPhoto",
+      "g2761Virtual": true,
+      "g34Tasks": [
+        {
+          "op": "VirtualPack2761",
+          "mode": "thanks"
+        }
+      ]
+    }
   }
 }

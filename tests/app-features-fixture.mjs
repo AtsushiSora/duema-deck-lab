@@ -21,3 +21,5 @@ export * from '../dist/card-printing-ui.js';
 export * from '../dist/game-outcome.js';
 
 export {createPlaymatController,createPlaymatStore} from "../dist/playmat.js";
+
+export * from '../dist/virtual-rule-info2761.js';
