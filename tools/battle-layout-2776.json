@@ -1,0 +1,289 @@
+{
+  "phase": 2776,
+  "kind": "third-battle-layout",
+  "checkedAt": "2026-12-12",
+  "status": "verified-local",
+  "baseline": "7dc177d2",
+  "implementationCommit": "66cb3c78",
+  "request": "Keep the two existing battle layouts and add the approved mockup as a third layout",
+  "layouts": [
+    {
+      "id": "normal",
+      "label": "拡大モード",
+      "preserved": true
+    },
+    {
+      "id": "tabletop",
+      "label": "全体モード",
+      "preserved": true
+    },
+    {
+      "id": "guide",
+      "label": "ガイドモード",
+      "new": true
+    }
+  ],
+  "entry": "Current layout button ▾ → 対戦画面のレイアウト → one of three modes",
+  "features": [
+    "New guided field arrangement with separated own/opponent battlefields",
+    "Persistent カードを見る › affordances for both mana and graveyards, using original native zone actions",
+    "Chooser-only private information stays private; hidden mana and shields use existing masking",
+    "Dismissible first-use help and replay-help option in the layout chooser",
+    "Device-only v2 preference falls back to the legacy tabletop preference; no deck or match schema changes",
+    "Independent fitting of battle, mana, shield and hand cards",
+    "Phone portrait, phone landscape and desktop; all zones remain available",
+    "Reserved space for the first-use tip, including dynamic tip height; no creature overlap",
+    "Existing per-deck playmat artwork and theme preferences are reused"
+  ],
+  "preserved": [
+    "Card IDs and 11886 distinct nameKey names",
+    "Saved decks, match histories, pending choices, mana payments and current legal action IDs",
+    "cards.json, catalogue.json, details.json, engine.js and server/duel-core.mjs byte-identical to baseline",
+    "Existing automatic/long-suite unconfirmed records"
+  ],
+  "beforeNames": 11886,
+  "afterNames": 11886,
+  "evidence": {
+    "runs": {
+      "layout2776-existing": {
+        "name": "layout2776-existing",
+        "command": [
+          "node",
+          "--test",
+          "tests/tabletop-view.test.mjs",
+          "tests/online-ui.test.mjs",
+          "tests/battle-controls.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 25.691,
+        "log": "tmp/duema-target-10000/layout2776-existing.log",
+        "logSha256": "08ff3f7538561ebe0519c173172962d60343a4b1cb36e9d702d63ecb1ae63595",
+        "testCounts": {
+          "pass": 75,
+          "fail": 2,
+          "skipped": 0
+        }
+      },
+      "layout2776-new": {
+        "name": "layout2776-new",
+        "command": [
+          "node",
+          "--test",
+          "tests/battle-layout-modes.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.002,
+        "log": "tmp/duema-target-10000/layout2776-new.log",
+        "logSha256": "2804a72a211418f83eca37e75be2bc67625b3a2926471242606b231d8d85650d",
+        "testCounts": {
+          "pass": 7,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      "layout2776-actual": {
+        "name": "layout2776-actual",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=layout2776|tabletop.*view|tabletop.*switch",
+          "tests/manual-app.test.mjs",
+          "tests/online-app.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.059,
+        "log": "tmp/duema-target-10000/layout2776-actual.log",
+        "logSha256": "18a9bbce9dce200e44c6a6cb3c3afce915d1f77ff5c0489cf889989faeaf952d",
+        "testCounts": {
+          "pass": 5,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      "layout2776-app-regression": {
+        "name": "layout2776-app-regression",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=layout2776|tabletop|manual payment real app|ui2775|contextual attack",
+          "tests/manual-app.test.mjs",
+          "tests/online-app.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 2.21,
+        "log": "tmp/duema-target-10000/layout2776-app-regression.log",
+        "logSha256": "69cb3e406f5ff55bdd9b1b72d3f171560e14d066b4f51692bf511bdb085f7e31",
+        "testCounts": {
+          "pass": 12,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      "layout2776-regression": {
+        "name": "layout2776-regression",
+        "command": [
+          "node",
+          "--test",
+          "tests/tabletop-view.test.mjs",
+          "tests/battle-layout-modes.test.mjs",
+          "tests/online-ui.test.mjs",
+          "tests/battle-controls.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 51.065,
+        "log": "tmp/duema-target-10000/layout2776-regression.log",
+        "logSha256": "d82be6204dc33d4f71cf1a29d68a19e3fd1c651c7cbba79b82eb3e8b302b85c5",
+        "testCounts": {
+          "pass": 82,
+          "fail": 2,
+          "skipped": 0
+        }
+      },
+      "layout2776-check": {
+        "name": "layout2776-check",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 25.538,
+        "log": "tmp/duema-target-10000/layout2776-check.log",
+        "logSha256": "5e146f8b492178b7d00532f99ff3c00995c017eb504eb9e609575da0881b5f65",
+        "testCounts": {}
+      },
+      "layout2776-sizing": {
+        "name": "layout2776-sizing",
+        "command": [
+          "node",
+          "--test",
+          "tests/battle-layout-modes.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.834,
+        "log": "tmp/duema-target-10000/layout2776-sizing.log",
+        "logSha256": "b70516f8a2d94a6a74c0780a440452d65cac6ac5002305f763c037c94b9b0e26",
+        "testCounts": {
+          "pass": 8,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      "layout2776-corrected-labels": {
+        "name": "layout2776-corrected-labels",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=local tabletop keeps",
+          "tests/tabletop-view.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 50.913,
+        "log": "tmp/duema-target-10000/layout2776-corrected-labels.log",
+        "logSha256": "b17d7ffcfd42e1e4aeefad89e8e11ecc926cda70852308c48b48480080c67ef4",
+        "testCounts": {
+          "pass": 2,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      "layout2776-check-final": {
+        "name": "layout2776-check-final",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 25.38,
+        "log": "tmp/duema-target-10000/layout2776-check-final.log",
+        "logSha256": "5e146f8b492178b7d00532f99ff3c00995c017eb504eb9e609575da0881b5f65",
+        "testCounts": {}
+      },
+      "layout2776-final-targeted": {
+        "name": "layout2776-final-targeted",
+        "command": [
+          "node",
+          "--test",
+          "tests/battle-layout-modes.test.mjs",
+          "tests/battle-interaction-ui.test.mjs",
+          "tests/battle-track-ui.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.989,
+        "log": "tmp/duema-target-10000/layout2776-final-targeted.log",
+        "logSha256": "5f5f82c76f6129c282472eeef71388697663b504ae8f7c0ac829e6f3ae917ce7",
+        "testCounts": {
+          "pass": 16,
+          "fail": 0,
+          "skipped": 0
+        }
+      },
+      "layout2776-final-check": {
+        "name": "layout2776-final-check",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 25.141,
+        "log": "tmp/duema-target-10000/layout2776-final-check.log",
+        "logSha256": "5e146f8b492178b7d00532f99ff3c00995c017eb504eb9e609575da0881b5f65",
+        "testCounts": {}
+      }
+    },
+    "aggregation": "layout2776-regression passed 82 cases and failed only 2 outdated two-mode button-label assertions. After updating those assertions for the three-choice picker, the exact two cases passed in layout2776-corrected-labels. Other affected app, sizing and UI cases passed separately. Counts across runs overlap and are not summed as unique tests.",
+    "runtime": {
+      "environment": "Local browser on 127.0.0.1 only, fresh test tabs; viewport override reset afterwards",
+      "viewportSizes": [
+        [
+          390,
+          844
+        ],
+        [
+          844,
+          390
+        ],
+        [
+          1280,
+          720
+        ]
+      ],
+      "observed": [
+        "Three-choice mode picker",
+        "Both original modes remain reachable in actual app handlers",
+        "Guide mana/grave inspection buttons and native grave summon choices",
+        "Mode switch preserves pending manual mana payment in desktop/mobile VM app tests",
+        "Online mode switching changes neither room revision nor encrypted game state in the real-app service harness",
+        "Phone guide grave button fully visible at y677..728 in 844px viewport",
+        "Final phone first-use tip starts y502; creature ends y499.8, so they do not overlap",
+        "Landscape board 726px plus hand column 118px fits 844px width; opponent shields and own grave remain visible",
+        "Desktop board 1162px plus hand column 118px fits 1280px width",
+        "Help dismissal persists and help can be restored from the picker"
+      ]
+    },
+    "checkPassed": true
+  },
+  "limitations": [
+    "Production authenticated two-person Netlify test not run; no publication requested",
+    "Full npm test and the previous 30 full-game manual UI scans were not repeated; prior 中断・合否未確認 status remains unchanged"
+  ],
+  "release": {
+    "pushed": false,
+    "pagesUpdated": false,
+    "netlifyUpdated": false,
+    "automationCreated": false
+  }
+}
