@@ -1,3 +1,4 @@
+export * from '../dist/practice-scenarios.js';
 export * from '../dist/editor-draft.js';
 export * from '../dist/external-condition-settings2750.js';
 export * from '../dist/deck-save-status.js';
