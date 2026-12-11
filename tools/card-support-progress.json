@@ -1,9 +1,9 @@
 {
   "checkedAt": "2026-12-11",
   "catalogueNames": 11887,
-  "supportedNames": 11879,
-  "pendingNames": 8,
-  "phase": 2767,
+  "supportedNames": 11880,
+  "pendingNames": 7,
+  "phase": 2768,
   "added": 1,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
@@ -52,11 +52,10 @@
   "pendingByType": {
     "クリーチャー": 3,
     "呪文": 3,
-    "NEOクリーチャー": 1,
     "進化クリーチャー(進化V)": 1
   },
   "reasons": {
-    "未対応の能力文": 6,
+    "未対応の能力文": 5,
     "複数面・特殊カードタイプまたは情報不足": 1,
     "未対応の進化V能力": 1
   },
@@ -941740,23 +941739,487 @@
         "Real retail pack collation and book page distribution are intentionally not reproduced: user-approved virtual rules are disclosed in deck selection and mutual consent."
       ],
       "resume": "The 13-card virtual pack/book family is complete through phase2767, count 11,879. No further virtual-pack card is pending. The broader 11,887 goal still has seven other candidates plus user-deferred partner-format Kizuna Charger; resume those only within their existing evidence/implementation requirements. Keep automation paused; no push, publication or Netlify update. Preserve historical interrupted/unconfirmed validations."
+    },
+    {
+      "phase": 2768,
+      "status": "verified-local-user-approved-human-input",
+      "checkedAt": "2026-12-11T11:03:20.093Z",
+      "baseline": "c874b84125f72e94b8929d3b6f0d1611fa1f5993",
+      "before": 11879,
+      "currentNames": 11880,
+      "supported": 11880,
+      "target": 11887,
+      "remainingNames": 7,
+      "actionableRemaining": 6,
+      "added": [
+        {
+          "id": "dmex08-153",
+          "name": "ちょっと☆きゃわ☆じょらごん"
+        }
+      ],
+      "manifest": "tools/support-phase-2768.json",
+      "results": {
+        "official-2768-online": {
+          "name": "official-2768-online",
+          "command": [
+            "node",
+            "tools/verify-support-manifest.mjs",
+            "tools/support-phase-2768.json"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.618,
+          "log": "tmp/duema-target-10000/official-2768-online.log",
+          "logSha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030"
+        },
+        "ruling-2768": {
+          "name": "ruling-2768",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2768/refresh-qa.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.844,
+          "log": "tmp/duema-target-10000/ruling-2768.log",
+          "logSha256": "5525e00649787804b54407314d26a59aa49dc0da72a7739baea67a3f48041bcf"
+        },
+        "final-focused-2768": {
+          "name": "final-focused-2768",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard2768-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 11.642,
+          "log": "tmp/duema-target-10000/final-focused-2768.log",
+          "logSha256": "7552ff9a73b57e641ae2d4e69168822fedd79a86cd839747419d9a66c8f793b0"
+        },
+        "manual-payment-2768-fixed": {
+          "name": "manual-payment-2768-fixed",
+          "command": [
+            "node",
+            "--test",
+            "--test-name-pattern=manual mana confirms",
+            "tests/standard2768-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 1.035,
+          "log": "tmp/duema-target-10000/manual-payment-2768-fixed.log",
+          "logSha256": "a19307bc2d9019e4da43fce77e2ae4e5993042964e048888c2570966a8f74408"
+        },
+        "related-2768-pop": {
+          "name": "related-2768-pop",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1741-effects.test.mjs",
+            "tests/standard2624-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 21.618,
+          "log": "tmp/duema-target-10000/related-2768-pop.log",
+          "logSha256": "0552e23fa7e653103a0f0fd74efce3c6ed2c37c0c29fb7b40ad3822c574eecd2"
+        },
+        "related-2768-targets": {
+          "name": "related-2768-targets",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard1258-effects.test.mjs",
+            "tests/standard1369-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 7.933,
+          "log": "tmp/duema-target-10000/related-2768-targets.log",
+          "logSha256": "81e943e5b06399e96197d1cfa8617576ff116aad78d47ffe54975ce6b488e58e"
+        },
+        "related-2768-neo": {
+          "name": "related-2768-neo",
+          "command": [
+            "node",
+            "--test",
+            "tests/standard171-effects.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 225.562,
+          "log": "tmp/duema-target-10000/related-2768-neo.log",
+          "logSha256": "87224e88c7d280dd191306c649545fd1c315d8f747f6a499b11b18202dd59f91"
+        },
+        "check-2768-release": {
+          "name": "check-2768-release",
+          "command": [
+            "node",
+            "tools/check.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 23.626,
+          "log": "tmp/duema-target-10000/check-2768-release.log",
+          "logSha256": "ef54da99cfb39f58724c291a942fd7d65e9f30def2ab2cffeaddaf6fcd69f519"
+        },
+        "invariants-2768": {
+          "name": "invariants-2768",
+          "command": [
+            "node",
+            "tmp/duema-target-10000/phase2768/invariants.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.496,
+          "log": "tmp/duema-target-10000/invariants-2768.log",
+          "logSha256": "b9c5252a941a14389d4ca07877d78841670177e56088caf3f35c2e413cbab7c3"
+        },
+        "audit-2768": {
+          "name": "audit-2768",
+          "command": [
+            "node",
+            "tools/audit-card-support.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 0.855,
+          "log": "tmp/duema-target-10000/audit-2768.log",
+          "logSha256": "6a9ebe8ca574d50b84564089e0228d42edd6b78fc2cec46145fcc74fb8f3a2d7"
+        }
+      },
+      "totalTestsPassed": 227,
+      "cases": [
+        "phase2768 full official faces, stats, images, restrictions and original/reprint IDs",
+        "whole official colorless NEO card image reviewed; numerical bonus is distinct from power",
+        "ordinary paid entry chooses no NEO base and spends seven mana 0",
+        "actual cute NEO report keeps original source and nested bases, then encrypted restore 0",
+        "human says not cute: no invented assessment, source enters without evolving and base remains 0",
+        "native attack lets a human confirm a hand Jokers and adds that exact physical card under the attacker 0",
+        "native Jolagon Pop can replace departure to grave by exactly one base 0",
+        "native Jolagon Pop can replace departure to hand by exactly one base 0",
+        "native Jolagon Pop can replace departure to mana by exactly one base 0",
+        "native Jolagon Pop can replace departure to deck by exactly one base 0",
+        "native Jolagon Pop can replace departure to shields by exactly one base 0",
+        "numerical cuteness restricts opponent chosen removal but not own choices or nonchosen sweeps 0",
+        "if maximum cannot be chosen by the effect, ordinary legal lower-cuteness target remains 0",
+        "ignored cute ability removes both numerical bonus and choice restriction 0",
+        "higher numerical cuteness on another creature wins over one nested card 0",
+        "separate authenticated human report/review holds the source unchanged until confirmed 0",
+        "ordinary paid entry chooses no NEO base and spends seven mana 1",
+        "actual cute NEO report keeps original source and nested bases, then encrypted restore 1",
+        "human says not cute: no invented assessment, source enters without evolving and base remains 1",
+        "native attack lets a human confirm a hand Jokers and adds that exact physical card under the attacker 1",
+        "native Jolagon Pop can replace departure to grave by exactly one base 1",
+        "native Jolagon Pop can replace departure to hand by exactly one base 1",
+        "native Jolagon Pop can replace departure to mana by exactly one base 1",
+        "native Jolagon Pop can replace departure to deck by exactly one base 1",
+        "native Jolagon Pop can replace departure to shields by exactly one base 1",
+        "numerical cuteness restricts opponent chosen removal but not own choices or nonchosen sweeps 1",
+        "if maximum cannot be chosen by the effect, ordinary legal lower-cuteness target remains 1",
+        "ignored cute ability removes both numerical bonus and choice restriction 1",
+        "higher numerical cuteness on another creature wins over one nested card 1",
+        "separate authenticated human report/review holds the source unchanged until confirmed 1",
+        "Jolagon Pop borrows exactly one literal entry ability and does not summon or replay all effects 0",
+        "non-Jokers base is still usable for Pop but cannot supply a borrowed entry effect 0",
+        "all maximum ties stay selectable; printed +1 bonus participates in the same comparison 0",
+        "native card effect and two simultaneous targets prioritize the highest without reducing the requested count 0",
+        "own choice is unaffected and an unchosen sweep removes every creature without target priority 0",
+        "nested non-creature base cards count toward cuteness, ignored or copied definitions use native effective abilities 0",
+        "Jolagon Pop borrows exactly one literal entry ability and does not summon or replay all effects 1",
+        "non-Jokers base is still usable for Pop but cannot supply a borrowed entry effect 1",
+        "all maximum ties stay selectable; printed +1 bonus participates in the same comparison 1",
+        "native card effect and two simultaneous targets prioritize the highest without reducing the requested count 1",
+        "own choice is unaffected and an unchosen sweep removes every creature without target priority 1",
+        "nested non-creature base cards count toward cuteness, ignored or copied definitions use native effective abilities 1",
+        "two-account attack reveals only the selected confirmed hand creature and keeps other hand cards private 0",
+        "an untargetable highest creature does not prevent selecting an otherwise legal creature 0",
+        "free effect puts a NEO creature with actual report, without a second payment 0",
+        "two-account attack reveals only the selected confirmed hand creature and keeps other hand cards private 1",
+        "an untargetable highest creature does not prevent selecting an otherwise legal creature 1",
+        "free effect puts a NEO creature with actual report, without a second payment 1",
+        "a Jokers with two literal entry abilities offers each separately, then only the selected one resolves 0 0",
+        "a Jokers with two literal entry abilities offers each separately, then only the selected one resolves 0 1",
+        "a Jokers with two literal entry abilities offers each separately, then only the selected one resolves 1 0",
+        "a Jokers with two literal entry abilities offers each separately, then only the selected one resolves 1 1",
+        "a rejected cute evolution report returns before any evolution-only cost reduction or mana payment 0",
+        "a rejected cute evolution report returns before any evolution-only cost reduction or mana payment 1",
+        "manual mana confirms the previously reported cute evolution exactly once and clears preparation on actual entry 0",
+        "manual mana confirms the previously reported cute evolution exactly once and clears preparation on actual entry 1",
+        "phase1741 strict originals all7 official print faces art and limits preserve3 canonical names",
+        "Hydra actual paid6 self entry optionally recovers only matching DarkLord creature and W breaker 0",
+        "Hydra actual paid6 self entry optionally recovers only matching DarkLord creature and W breaker 1",
+        "Hydra other own entry uses actual entrant race and can decline; enemy entry never recovers 0",
+        "Hydra other own entry uses actual entrant race and can decline; enemy entry never recovers 1",
+        "Hydra rejects unrelated tribes and respects locked grave 0",
+        "Hydra rejects unrelated tribes and respects locked grave 1",
+        "QA44360 real Orlgate copies Hydra self entry using its own races, not original DarkLord 0",
+        "QA44360 real Orlgate copies Hydra self entry using its own races, not original DarkLord 1",
+        "Hydra ignored or sealed observer gives no recovery, but queued trigger survives source removal 0",
+        "Hydra ignored or sealed observer gives no recovery, but queued trigger survives source removal 1",
+        "Master paid7 uses distinct Samurai and Knight bases, retains all physical IDs and T breaker 0",
+        "Master paid7 uses distinct Samurai and Knight bases, retains all physical IDs and T breaker 1",
+        "Master cannot use a single Samurai Knight to count as two distinct bases or wrong races 0",
+        "Master cannot use a single Samurai Knight to count as two distinct bases or wrong races 1",
+        "Master chooses only printed STrigger spell from mana, resolves its draw then optionally deploys one Gear 0",
+        "Master chooses only printed STrigger spell from mana, resolves its draw then optionally deploys one Gear 1",
+        "Master may decline mana spell yet still place a mana Gear; no Gear or no spell choice also terminates 0",
+        "Master may decline mana spell yet still place a mana Gear; no Gear or no spell choice also terminates 1",
+        "Master mana charge always enters tapped without changing printed mana1 0",
+        "Master mana charge always enters tapped without changing printed mana1 1",
+        "Venus paid6 accepts three distinct Guardian bases and12500 T breaker 0",
+        "Venus paid6 accepts three distinct Guardian bases and12500 T breaker 1",
+        "QA35420 Venus optional one physical under-card replaces whole creature departure to 0,grave",
+        "QA35420 Venus optional one physical under-card replaces whole creature departure to 0,hand",
+        "QA35420 Venus optional one physical under-card replaces whole creature departure to 0,mana",
+        "QA35420 Venus optional one physical under-card replaces whole creature departure to 0,deck",
+        "QA35420 Venus optional one physical under-card replaces whole creature departure to 0,shields",
+        "QA35420 Venus optional one physical under-card replaces whole creature departure to 1,grave",
+        "QA35420 Venus optional one physical under-card replaces whole creature departure to 1,hand",
+        "QA35420 Venus optional one physical under-card replaces whole creature departure to 1,mana",
+        "QA35420 Venus optional one physical under-card replaces whole creature departure to 1,deck",
+        "QA35420 Venus optional one physical under-card replaces whole creature departure to 1,shields",
+        "Venus may decline replacement or has no replacement with no bases or ignored abilities 0",
+        "Venus may decline replacement or has no replacement with no bases or ignored abilities 1",
+        "Venus battle defeat may replace departure once without destroying the attacking stronger creature 0",
+        "Venus battle defeat may replace departure once without destroying the attacking stronger creature 1",
+        "Venus physical top-only card move is also replaceable and selected nested base means only one physical card 0",
+        "Venus physical top-only card move is also replaceable and selected nested base means only one physical card 1",
+        "phase1741 legal forty decks retain schema and all80 physical card IDs after save 0",
+        "phase1741 legal forty decks retain schema and all80 physical card IDs after save 1",
+        "Hydra positive multi race entry independently offers Dragon and Samurai matches 0",
+        "Hydra positive multi race entry independently offers Dragon and Samurai matches 1",
+        "Venus evolutionGV accepts mixed three eligible tribes and rejects two bases 0",
+        "Venus evolutionGV accepts mixed three eligible tribes and rejects two bases 1",
+        "Venus replaces actual paid opposing removal spell 0 dm01-027",
+        "Venus replaces actual paid opposing removal spell 0 dm01-086",
+        "Venus replaces actual paid opposing removal spell 1 dm01-027",
+        "Venus replaces actual paid opposing removal spell 1 dm01-086",
+        "Venus zero power replacement consumes finite bases then zero power creature is destroyed 0",
+        "Venus zero power replacement consumes finite bases then zero power creature is destroyed 1",
+        "phase1741 Venus replacement actions survive encrypted room save with private choices and pure AI 0",
+        "phase1741 Venus replacement actions survive encrypted room save with private choices and pure AI 1",
+        "phase2624 full official faces, stats, images, restrictions and original/reprint IDs",
+        "phase2624 both reviewed original and signed image hashes; same printed910 cost3 Neet colorless GR zero mana",
+        "phase2624 two printed images resolve one name and preserve signed per-copy GR art in saved deck and game",
+        "phase2624 real GR summon uses exact top physical card, paid summon status, power910 and distinct cute bonus 0",
+        "phase2624 printed cute bonus does not scale with unrelated under cards or create a power bonus 0",
+        "phase2624 native ability suppression removes only cute bonus, retaining printed910 0,ignored",
+        "phase2624 native ability suppression removes only cute bonus, retaining printed910 0,Genmu",
+        "phase2624 native ability suppression removes only cute bonus, retaining printed910 0,Atari",
+        "phase2624 sealed GR body has no active cute bonus across encrypted restore 0",
+        "phase2624 freshly GR summoned creature has sickness; later attack breaks exactly one at power910 0",
+        "phase2624 printed cute ability is not a vanilla card for actual Dracroix attack grant 0",
+        "phase2624 native grave departure returns physical GR to owner bottom 0,grave",
+        "phase2624 native hand departure returns physical GR to owner bottom 0,hand",
+        "phase2624 native mana departure returns physical GR to owner bottom 0,mana",
+        "phase2624 native deck departure returns physical GR to owner bottom 0,deck",
+        "phase2624 native shields departure returns physical GR to owner bottom 0,shields",
+        "phase2624 native extra departure returns physical GR to owner bottom 0,extra",
+        "phase2624 foreign controlled actual GR still returns to physical owner GR 0",
+        "phase2624 native Memotta full-card copy reads cute bonus and910 then expires without changing IDs 0",
+        "phase2624 GR-like copied form keeps physical Memotta hand destination rather than GR rule 0",
+        "phase2624 actual1000 battle beats printed910 regardless of cute bonus and GR returns 0",
+        "phase2624 actual Tokoshie replacement prevents GR body without losing its physical identity 0",
+        "phase2624 ignored cute ability does not remove physical GR departure rule 0",
+        "phase2624 encrypted multiplayer actions preserve cute trait, art and exact physical cards 0",
+        "phase2624 real GR summon uses exact top physical card, paid summon status, power910 and distinct cute bonus 1",
+        "phase2624 printed cute bonus does not scale with unrelated under cards or create a power bonus 1",
+        "phase2624 native ability suppression removes only cute bonus, retaining printed910 1,ignored",
+        "phase2624 native ability suppression removes only cute bonus, retaining printed910 1,Genmu",
+        "phase2624 native ability suppression removes only cute bonus, retaining printed910 1,Atari",
+        "phase2624 sealed GR body has no active cute bonus across encrypted restore 1",
+        "phase2624 freshly GR summoned creature has sickness; later attack breaks exactly one at power910 1",
+        "phase2624 printed cute ability is not a vanilla card for actual Dracroix attack grant 1",
+        "phase2624 native grave departure returns physical GR to owner bottom 1,grave",
+        "phase2624 native hand departure returns physical GR to owner bottom 1,hand",
+        "phase2624 native mana departure returns physical GR to owner bottom 1,mana",
+        "phase2624 native deck departure returns physical GR to owner bottom 1,deck",
+        "phase2624 native shields departure returns physical GR to owner bottom 1,shields",
+        "phase2624 native extra departure returns physical GR to owner bottom 1,extra",
+        "phase2624 foreign controlled actual GR still returns to physical owner GR 1",
+        "phase2624 native Memotta full-card copy reads cute bonus and910 then expires without changing IDs 1",
+        "phase2624 GR-like copied form keeps physical Memotta hand destination rather than GR rule 1",
+        "phase2624 actual1000 battle beats printed910 regardless of cute bonus and GR returns 1",
+        "phase2624 actual Tokoshie replacement prevents GR body without losing its physical identity 1",
+        "phase2624 ignored cute ability does not remove physical GR departure rule 1",
+        "phase2624 encrypted multiplayer actions preserve cute trait, art and exact physical cards 1",
+        "all seven verified prints map to three existing canonical IDs with full definitions and reference art",
+        "Gitaro forces the opponent’s S-trigger to select it even when the opponent’s own creature is eligible",
+        "Gitaro cannot force an illegal choice and a second target can be another creature (QA 45129)",
+        "Gitaro takes the first slot in a two-target spell without removing the second slot",
+        "Slime survives attacking a creature or blocking, but is destroyed after attacking a player",
+        "Tacco blocks but cannot attack, and each own cast adds 4000 until its next start",
+        "Tacco also gains power after its own S-trigger on the opponent’s turn",
+        "all official abilities and basic information are pinned without duplicating canonical names",
+        "Yomino may decline looking, or reveal any number of actual Raios cards and shuffle",
+        "Raijin changes the end-of-turn chooser only while total shields are six or fewer",
+        "QA39545: the spell source stays Jafufuze and the replaced chooser cannot select Barodias",
+        "QA34254: changing the chooser never bypasses Galaxy’s mandatory leave replacement",
+        "ordinary J Tornado keeps the implicit return with its user, then Yomino replaces the explicit bounce selection",
+        "native creature-targeted effects use the replacement chooser but keep the original spell owner",
+        "replacement decisions preserve exact state and legal options across a save",
+        "the original caster sets a two-card limit before the replacement player picks either card",
+        "a protected opposing creature is not selectable just because its owner now makes the choice",
+        "ignored replacement abilities do not change the player who chooses",
+        "both players’ replacements are not applied repeatedly to the same native choice",
+        "a selected count cannot force the replacement chooser into an impossible cost-budget combination",
+        "an own spell remains an own spell when Yomino makes the opponent choose",
+        "ordinary evolution without a printed choose instruction keeps its original controller",
+        "QA43336/43451: the summoner orders the three zones and only the battlefield base changes chooser",
+        "super-infinite evolution without a choose instruction keeps its implicit base choice with the summoner",
+        "count and target choices are visible to the human chooser in desktop and mobile play",
+        "QA44321: Yomino replaces the native choice of the physical God card that will leave",
+        "an implicit physical return without any choose instruction stays with its user",
+        "Raijin replaces only the creature branch of a mixed card choice",
+        "33 official definitions match complete faces, images and limits in four legal forty-card decks",
+        "full execution and saved continuation preserve every physical card: “NNW”サブロー",
+        "full execution and saved continuation preserve every physical card: DAKITE-望竜姿16",
+        "full execution and saved continuation preserve every physical card: インディア・カレッチ",
+        "full execution and saved continuation preserve every physical card: ギーク戦車 ウサギアス",
+        "full execution and saved continuation preserve every physical card: キビノック",
+        "full execution and saved continuation preserve every physical card: サイバー・∀・ラスティ",
+        "full execution and saved continuation preserve every physical card: しらたき姫と七品の小人",
+        "full execution and saved continuation preserve every physical card: ハート・メラッチ",
+        "full execution and saved continuation preserve every physical card: ブレイズザウルス",
+        "full execution and saved continuation preserve every physical card: ベッドウ＝ロウ",
+        "full execution and saved continuation preserve every physical card: モエル・モヒッチ",
+        "full execution and saved continuation preserve every physical card: 哀哭の超人",
+        "full execution and saved continuation preserve every physical card: 球乗りコゾウくん",
+        "full execution and saved continuation preserve every physical card: 禁断C トリグ",
+        "full execution and saved continuation preserve every physical card: 激怒！ 富士山ン",
+        "full execution and saved continuation preserve every physical card: 轟速 S",
+        "full execution and saved continuation preserve every physical card: 支配のオラクルジュエル",
+        "full execution and saved continuation preserve every physical card: 獅子妖精サンジ",
+        "full execution and saved continuation preserve every physical card: 勝嵐電融 トルネビウス",
+        "full execution and saved continuation preserve every physical card: 双勇 ボスカツ闘＆カツえもん武",
+        "full execution and saved continuation preserve every physical card: 弾丸透魂スケルハンター",
+        "full execution and saved continuation preserve every physical card: 怒爵電融 バロンブリック",
+        "full execution and saved continuation preserve every physical card: 奈落のニャンコ・ハンド",
+        "full execution and saved continuation preserve every physical card: 熱血龍 クロブゼット",
+        "full execution and saved continuation preserve every physical card: 熱闘革命 ガイギンガ",
+        "full execution and saved continuation preserve every physical card: 爆撃走 スペイサイド",
+        "full execution and saved continuation preserve every physical card: 爆藍月 Eine k’Reine",
+        "full execution and saved continuation preserve every physical card: 鳳皇 マッハギア",
+        "full execution and saved continuation preserve every physical card: 滅殺鉄拳オニジゴク",
+        "full execution and saved continuation preserve every physical card: 夜明けの超人",
+        "full execution and saved continuation preserve every physical card: 龍装者 レイバーン",
+        "full execution and saved continuation preserve every physical card: 龍装車 ボルシェ",
+        "full execution and saved continuation preserve every physical card: 罠の超人",
+        "new grammar rejects incomplete or changed conditions and preserves previous batch definitions",
+        "every constant battle bonus changes attack and defense results exactly once while normal power stays unchanged",
+        "battle bonuses do not rescue a creature from normal-power removal and are suppressed with ignored abilities",
+        "both entry battles use their battle-only bonus against the chosen opponent",
+        "player-only attackers cannot select creatures and ignored restrictions disappear from legal actions and status",
+        "all optional removal effects allow a genuine decline and enforce current power and targetability",
+        "every cost ceiling excludes more expensive cards and protected enemies, including evolution summons",
+        "Oracle Jewel destroys an untapped target before tapping all remaining opponents, and taps even with no legal destruction target",
+        "CPU uses winning battle bonuses for attacks, blocks and Guardman redirection",
+        "shield triggers execute for their defender without mana and preserve every card",
+        "four CPU fixture matches finish with eighty physical cards conserved across save and resume"
+      ],
+      "compatibility": {
+        "phase": 2768,
+        "baseline": "c874b84125f72e94b8929d3b6f0d1611fa1f5993",
+        "before": 11879,
+        "after": 11880,
+        "newTypes": 1,
+        "oldDefinitionsUnchanged": 11879,
+        "oldImageUrlsUnchanged": 11879,
+        "oldPrintingsUnchanged": 3499,
+        "newPrintings": 0,
+        "duplicateIds": 0,
+        "duplicateNames": 0,
+        "catalogueChanges": [],
+        "oldDetailsDecksHistoryUnchanged": true,
+        "roomSchemaVersion": 1,
+        "optionalState": "Optional one-attempt g2768CutePreparation and existing native under/holding arrays; no old deck, game or history migration",
+        "condition": "11,879 previous battle definitions/images, 3,499 prior printings, canonical IDs, saved decks, histories and room schema 1 remain unchanged. A one-attempt cute preparation and existing native under/holding arrays preserve source UIDs across human confirmation, payment and encrypted save/restore.",
+        "compatibility": "Original canonical IDs, print IDs, deck rows, storage keys and histories preserved"
+      },
+      "coverage": [
+        "Full official text, colorless NEO stats/image, exact single printing, current restrictions and directly refreshed official QA49038.",
+        "Both seats: seven-mana ordinary or NEO entry, actual human cute report, separate account review/dispute, paid-report rejection before evolution discounts, manual mana payment, free effect entry and encrypted original-ID restoration.",
+        "Actual optional attack hand attachment, no AI-generated cute judgement, selected-card-only disclosure during two-account confirmation.",
+        "Numerical cuteness includes all nested bases and existing printed bonuses; native copied/ignored abilities, maximum ties, protection/cost fallback, native simultaneous two-target cardinality, own choices, and nonchosen sweeps.",
+        "Native Jolagon Pop grave/hand/mana/deck/shield replacement, non-Jokers bases, exactly one literal entry ability including a real card with two independent abilities; no fabricated summon or entry event.",
+        "Scoped existing NEO, meteor replacement, printed cuteness, force-target and chooser-replacement regressions; four older fixture CPU matches preserve physical cards through save/restore. No full npm test or unchanged earlier long group was repeated."
+      ],
+      "failuresResolved": [
+        "Early test fixtures used a non-Jokers card as a Jokers evolution base, compared structured target values as raw UIDs, treated a signed art printing as a separate battle definition and used a creature instead of the native tap-two spell. Corrected fixtures and isolated reruns passed; final 54-case focused run passed.",
+        "The first manual-mana fixture expected a cancel action where the native committed payment is intentionally not cancellable. Replaced it with selecting seven mana and confirming payment; both-seat corrected tests passed.",
+        "During review, moved native paid NEO subjective confirmation before payment. A negative report returns to the original choice before evolution-only reductions can be applied; both-seat tests passed.",
+        "Initial official fetch failed under restricted DNS; the network-authorized official verifier succeeded. No unresolved failure remains in this batch."
+      ],
+      "unverified": [
+        "No live authenticated two-human browser match was run; scoped encrypted authoritative service tests passed.",
+        "Historical full npm test and earlier deferred manual/long validations remain interrupted or unconfirmed.",
+        "No live authenticated two-human browser session was performed; scoped encrypted authoritative service tests exercised both accounts.",
+        "Earlier related-2765 broad hero 12-game run remains interrupted/unconfirmed. Its unchanged long group was not repeated.",
+        "Six ordinary candidates still need complete primary evidence/corpus or verified rule semantics. Kizuna Charger remains user-deferred for one-on-one play. These are not counted as implemented."
+      ],
+      "resume": "Phase2768 adds ちょっと☆きゃわ☆じょらごん only. Actual nameKey count 11,880, duplicate names 0. Broad target11,887 has six other candidates plus user-deferred Kizuna Charger. Continue only from concrete new evidence, never count partials or reprints. Keep automation paused and do not push, publish or update Netlify. Preserve earlier interrupted/manual/full-suite items.",
+      "held": [
+        {
+          "id": "dm22rp2-007",
+          "name": "あるまじきモンジロー",
+          "reason": "Official QA42472/42474 matching includes full printed names and ruby. Terminal phonetics alone cannot establish all full-name containment comparisons.",
+          "evidence": "tools/support-phase-2729.json"
+        },
+        {
+          "id": "dmex03-021",
+          "name": "スーパーしりとりガー",
+          "reason": "The complete actual printed terminal-reading corpus is not established: the prior reviewed 1,950 cohort alone still has 47 unresolved faces, plus separate title/source exceptions and later additions. Do not infer ruby from literal spelling.",
+          "evidence": "tools/target10000-printed-phonetics-gap-resolution-2742.json"
+        },
+        {
+          "id": "dmx22b-103",
+          "name": "ハムカツのイラスト百烈ペン",
+          "reason": "Physical creature-face illustrator attribution remains incomplete for shared credits, low-resolution or uncredited faces and linked fragments; missing metadata is not a negative match.",
+          "evidence": "tools/target10000-artist-attribution-research-2717.json"
+        },
+        {
+          "id": "dmx12b-019",
+          "name": "松本大先生",
+          "reason": "Complete physical hero-print coverage and primary evidence for H.G.C. eligibility remain unresolved. Do not classify by illustrator or HC suffix alone.",
+          "evidence": "tools/target10000-hero-print-image-review-2714.json"
+        },
+        {
+          "id": "dmex18-051",
+          "name": "計略の手 / 陰謀の手",
+          "reason": "Specific Wonder dual-cast reducer/tax allocation, next-spell reducer consumption, physical finish timing, nullification and cast-limit semantics remain unresolved by the previous six primary QAs. Parked experimental tests are not rules proof.",
+          "evidence": "tools/target10000-wonder-ruling-review-2709.json"
+        },
+        {
+          "id": "dm12-005",
+          "name": "太陽王ソウル・フェニックス",
+          "reason": "Current CR801.4 group separation after added/removed/rearranged materials or copied ability needs complete specific primary reconstruction evidence; obsolete evolution-legality removal and ordinary Star reconstruction cannot stand in for it.",
+          "evidence": "tools/target10000-followup-rules-research-2713.json"
+        },
+        {
+          "id": "dm23bd4-010",
+          "name": "キズナ・チャージャー",
+          "status": "user-deferred-partner-format",
+          "reason": "User explicitly deferred this partner-format card for one-on-one play; no multiplayer or save/network schema change is authorized."
+        }
+      ]
     }
   ],
   "resume": {
-    "lastVerifiedPhase": 2767,
-    "nextPhase": 2768,
+    "lastVerifiedPhase": 2768,
+    "nextPhase": 2769,
     "workInProgress": false,
     "nextCandidates": [
       "dm22rp2-007",
       "dmex03-021",
-      "dmex08-153",
       "dmx22b-103",
-      "dmex18-051",
       "dmx12b-019",
+      "dmex18-051",
       "dm12-005"
     ],
     "steps": [
-      "The 13-card virtual pack/book family is complete through phase2767, count 11,879. No further virtual-pack card is pending. The broader 11,887 goal still has seven other candidates plus user-deferred partner-format Kizuna Charger; resume those only within their existing evidence/implementation requirements. Keep automation paused; no push, publication or Netlify update. Preserve historical interrupted/unconfirmed validations."
+      "Phase2768 adds ちょっと☆きゃわ☆じょらごん only. Actual nameKey count 11,880, duplicate names 0. Broad target11,887 has six other candidates plus user-deferred Kizuna Charger. Continue only from concrete new evidence, never count partials or reprints. Keep automation paused and do not push, publish or update Netlify. Preserve earlier interrupted/manual/full-suite items."
     ],
     "knownIssues": [
       "初版・同弾別版・再録3種の両面と画像を確認。表裏で異なるターン条件と、移動させる能力の発生源がバトルゾーンにある相手クリーチャーか相手の呪文かを識別して、他の離脱置換と一緒に検証するまで保留。",
@@ -941835,7 +942298,7 @@
       "Current11448 (+93 since11355), literal11849 gap401; known catalogue pending399 plus at least2 further genuine discoveries. Phase2473 two royal promo King Cells 王の思念/promoy20-cp13 and 王の覇気/promoy20-cp14 complete; combined creature is not counted separately. Both official component images and complete CP14 combined face substantiate CP13 malformed HTML. Native2-cell Nature7/12000 EXLife1/T3 and optional own-GS Ramp1 complete. Focused55+related287=342 PASS, official/check/audit/invariantsPASS. Fixed any-mana component nonhand entry QA40615, exact original cell membership and whole-unit physical-card sweeps QA40612/40614, old/new JSON saves. Preexisting frozen NewWorldOrder source-enumeration defect reproduced2fail on isolated HEAD, now resolved within287 regression. GenmBaromStar and Villjabelin freshly researched but still unregistered: common mixed hand/creature grave event must preserve selected hand for leave-replacement costs QA42930 and native discard-replacement timing; do not approximate sequentially. Next2474 prioritize Screwmaster dmr09-025 top-deck-to-mana provenance, Dionysus dmr12-004 all-zone other-creature grave replacement, and Tiger dm22rp1-024 nonhand-mana entry replacement. Preserve older21/full-suite/broad-server unconfirmed; no whole npm test or unchanged long groups. No push/Pages/Netlify; timed automation PAUSED.",
       "実データ11,787種類・重複0。目標11,849種類まで残り62種類。音読2種のユーザー保留と未回答の仕様相談を維持。既存ID/保存形式、automation PAUSED、push・公開・Netlify更新なし。"
     ],
-    "registrationStatus": "active-manual-user-request",
+    "registrationStatus": "manual-primary-evidence-followup-required",
     "verificationMode": "ガイアール・ホールの合計8は実カードで確認済み。今回の5種類は既存の超次元展開でも条件を満たす面を選べる。従来のサイキックの他の展開元については、選択肢の順序と旧対戦の再現を展開元ごとに検証する。破壊されない対象の選択、QA 38717とQA 36348の指定カードは依存カードの対応後に確認する。ツインパクト混成100戦はシード1〜100を分割して検証済み。 QA 38714は実カードで確認済み。QA 40363はアシッド・テクノで確認済み。希望のジョー星を必要とする2件は依存カードへの対応後に確認する。 QA 44192はタンクリオ-L8・パトファール-P4・シェケダン・ドメチアーレで確認済み。QA 44196は偽りの嘘 ネメシスの対応後に実カードで確認する。 快速のハッチャキのシールド・ゴー単独の置換は確認済み。ザハ・エルハの対応後に競合を実カードで確認する。",
     "nextRequestedCards": [],
     "printVerificationPending": [
@@ -941972,11 +942435,11 @@
     "registrationTarget": {
       "target": 11887,
       "startCount": 11844,
-      "currentCount": 11879,
-      "remaining": 8,
+      "currentCount": 11880,
+      "remaining": 7,
       "status": "active-manual-user-request",
-      "phase": 2767,
-      "actionableRemaining": 7
+      "phase": 2768,
+      "actionableRemaining": 6
     },
     "deferredRegistrationCandidates": [
       {
@@ -942602,11 +943065,11 @@
       "partitions": 6
     },
     "registrationCheckpoint": {
-      "phase": 2767,
-      "baseline": "130268441fd32618e552545c2c9d106c01ebf3d7",
-      "supportedNames": 11879,
-      "artifact": "tools/target10000-registration-checkpoint-2767.json",
-      "checkedAt": "2026-12-11T09:40:05.093Z"
+      "phase": 2768,
+      "baseline": "c874b84125f72e94b8929d3b6f0d1611fa1f5993",
+      "supportedNames": 11880,
+      "artifact": "tools/target10000-registration-checkpoint-2768.json",
+      "checkedAt": "2026-12-11T11:03:20.093Z"
     },
     "registrationSession": {
       "phase": 1614,
@@ -945672,8 +946135,8 @@
       "baseline": "f8d5d7dcbe0b7193b6db3e1fe09628b9800cb146",
       "startNames": 11844,
       "target": 11887,
-      "currentNames": 11879,
-      "remaining": 8,
+      "currentNames": 11880,
+      "remaining": 7,
       "targetCards": [
         {
           "id": "dmex08-305",
@@ -945768,7 +946231,10 @@
         {
           "id": "dm22rp2-007",
           "name": "あるまじきモンジロー",
-          "category": "ordinary-primary-evidence-incomplete"
+          "category": "ordinary-primary-evidence-incomplete",
+          "reason": "Official QA42472/42474 matching includes full printed names and ruby. Terminal phonetics alone cannot establish all full-name containment comparisons.",
+          "evidence": "tools/support-phase-2729.json",
+          "status": "held-primary-evidence-incomplete"
         },
         {
           "id": "dmex08-138",
@@ -945798,7 +946264,7 @@
           "name": "キズナ・チャージャー",
           "category": "partner-format-required",
           "status": "user-deferred-partner-format",
-          "reason": "2026-12-11 user selected「1対1では保留し、他の31種類を進める」. Do not introduce multiplayer/partner zones or change existing network/save format."
+          "reason": "User explicitly deferred this partner-format card for one-on-one play; no multiplayer or save/network schema change is authorized."
         },
         {
           "id": "dmex08-181",
@@ -945810,12 +946276,18 @@
         {
           "id": "dmex03-021",
           "name": "スーパーしりとりガー",
-          "category": "ordinary-primary-evidence-incomplete"
+          "category": "ordinary-primary-evidence-incomplete",
+          "reason": "The complete actual printed terminal-reading corpus is not established: the prior reviewed 1,950 cohort alone still has 47 unresolved faces, plus separate title/source exceptions and later additions. Do not infer ruby from literal spelling.",
+          "evidence": "tools/target10000-printed-phonetics-gap-resolution-2742.json",
+          "status": "held-primary-evidence-incomplete"
         },
         {
           "id": "dmex08-153",
           "name": "ちょっと☆きゃわ☆じょらごん",
-          "category": "external-condition-actual-input-approved"
+          "category": "external-condition-actual-input-approved",
+          "status": "verified-local",
+          "phase": 2768,
+          "mode": "user-approved-human-subjective-input"
         },
         {
           "id": "dmex08-208",
@@ -945841,7 +946313,10 @@
         {
           "id": "dmx22b-103",
           "name": "ハムカツのイラスト百烈ペン",
-          "category": "ordinary-primary-evidence-incomplete"
+          "category": "ordinary-primary-evidence-incomplete",
+          "reason": "Physical creature-face illustrator attribution remains incomplete for shared credits, low-resolution or uncredited faces and linked fragments; missing metadata is not a negative match.",
+          "evidence": "tools/target10000-artist-attribution-research-2717.json",
+          "status": "held-primary-evidence-incomplete"
         },
         {
           "id": "dmex08-087",
@@ -945867,7 +946342,10 @@
         {
           "id": "dmex18-051",
           "name": "計略の手 / 陰謀の手",
-          "category": "ordinary-primary-evidence-incomplete"
+          "category": "ordinary-primary-evidence-incomplete",
+          "reason": "Specific Wonder dual-cast reducer/tax allocation, next-spell reducer consumption, physical finish timing, nullification and cast-limit semantics remain unresolved by the previous six primary QAs. Parked experimental tests are not rules proof.",
+          "evidence": "tools/target10000-wonder-ruling-review-2709.json",
+          "status": "held-primary-evidence-incomplete"
         },
         {
           "id": "dmex08-146",
@@ -945915,7 +946393,10 @@
         {
           "id": "dmx12b-019",
           "name": "松本大先生",
-          "category": "ordinary-primary-evidence-incomplete"
+          "category": "ordinary-primary-evidence-incomplete",
+          "reason": "Complete physical hero-print coverage and primary evidence for H.G.C. eligibility remain unresolved. Do not classify by illustrator or HC suffix alone.",
+          "evidence": "tools/target10000-hero-print-image-review-2714.json",
+          "status": "held-primary-evidence-incomplete"
         },
         {
           "id": "promoy21-thanxdm20yrs02",
@@ -945928,7 +946409,10 @@
         {
           "id": "dm12-005",
           "name": "太陽王ソウル・フェニックス",
-          "category": "ordinary-primary-evidence-incomplete"
+          "category": "ordinary-primary-evidence-incomplete",
+          "reason": "Current CR801.4 group separation after added/removed/rearranged materials or copied ability needs complete specific primary reconstruction evidence; obsolete evolution-legality removal and ordinary Star reconstruction cannot stand in for it.",
+          "evidence": "tools/target10000-followup-rules-research-2713.json",
+          "status": "held-primary-evidence-incomplete"
         },
         {
           "id": "dmx22b-044",
@@ -946065,8 +946549,8 @@
       "pages": false,
       "netlify": false,
       "automaticRegistrationPaused": true,
-      "lastVerifiedPhase": 2767,
-      "actionableRemaining": 7
+      "lastVerifiedPhase": 2768,
+      "actionableRemaining": 6
     },
     "resolvedRegistrationValidations": [
       {
@@ -985264,8 +985748,8 @@
       "baseline": "f8d5d7dcbe0b7193b6db3e1fe09628b9800cb146",
       "startNames": 11844,
       "target": 11887,
-      "currentNames": 11879,
-      "remaining": 8,
+      "currentNames": 11880,
+      "remaining": 7,
       "targetCards": [
         {
           "id": "dmex08-305",
@@ -985360,7 +985844,10 @@
         {
           "id": "dm22rp2-007",
           "name": "あるまじきモンジロー",
-          "category": "ordinary-primary-evidence-incomplete"
+          "category": "ordinary-primary-evidence-incomplete",
+          "reason": "Official QA42472/42474 matching includes full printed names and ruby. Terminal phonetics alone cannot establish all full-name containment comparisons.",
+          "evidence": "tools/support-phase-2729.json",
+          "status": "held-primary-evidence-incomplete"
         },
         {
           "id": "dmex08-138",
@@ -985390,7 +985877,7 @@
           "name": "キズナ・チャージャー",
           "category": "partner-format-required",
           "status": "user-deferred-partner-format",
-          "reason": "2026-12-11 user selected「1対1では保留し、他の31種類を進める」. Do not introduce multiplayer/partner zones or change existing network/save format."
+          "reason": "User explicitly deferred this partner-format card for one-on-one play; no multiplayer or save/network schema change is authorized."
         },
         {
           "id": "dmex08-181",
@@ -985402,12 +985889,18 @@
         {
           "id": "dmex03-021",
           "name": "スーパーしりとりガー",
-          "category": "ordinary-primary-evidence-incomplete"
+          "category": "ordinary-primary-evidence-incomplete",
+          "reason": "The complete actual printed terminal-reading corpus is not established: the prior reviewed 1,950 cohort alone still has 47 unresolved faces, plus separate title/source exceptions and later additions. Do not infer ruby from literal spelling.",
+          "evidence": "tools/target10000-printed-phonetics-gap-resolution-2742.json",
+          "status": "held-primary-evidence-incomplete"
         },
         {
           "id": "dmex08-153",
           "name": "ちょっと☆きゃわ☆じょらごん",
-          "category": "external-condition-actual-input-approved"
+          "category": "external-condition-actual-input-approved",
+          "status": "verified-local",
+          "phase": 2768,
+          "mode": "user-approved-human-subjective-input"
         },
         {
           "id": "dmex08-208",
@@ -985433,7 +985926,10 @@
         {
           "id": "dmx22b-103",
           "name": "ハムカツのイラスト百烈ペン",
-          "category": "ordinary-primary-evidence-incomplete"
+          "category": "ordinary-primary-evidence-incomplete",
+          "reason": "Physical creature-face illustrator attribution remains incomplete for shared credits, low-resolution or uncredited faces and linked fragments; missing metadata is not a negative match.",
+          "evidence": "tools/target10000-artist-attribution-research-2717.json",
+          "status": "held-primary-evidence-incomplete"
         },
         {
           "id": "dmex08-087",
@@ -985459,7 +985955,10 @@
         {
           "id": "dmex18-051",
           "name": "計略の手 / 陰謀の手",
-          "category": "ordinary-primary-evidence-incomplete"
+          "category": "ordinary-primary-evidence-incomplete",
+          "reason": "Specific Wonder dual-cast reducer/tax allocation, next-spell reducer consumption, physical finish timing, nullification and cast-limit semantics remain unresolved by the previous six primary QAs. Parked experimental tests are not rules proof.",
+          "evidence": "tools/target10000-wonder-ruling-review-2709.json",
+          "status": "held-primary-evidence-incomplete"
         },
         {
           "id": "dmex08-146",
@@ -985507,7 +986006,10 @@
         {
           "id": "dmx12b-019",
           "name": "松本大先生",
-          "category": "ordinary-primary-evidence-incomplete"
+          "category": "ordinary-primary-evidence-incomplete",
+          "reason": "Complete physical hero-print coverage and primary evidence for H.G.C. eligibility remain unresolved. Do not classify by illustrator or HC suffix alone.",
+          "evidence": "tools/target10000-hero-print-image-review-2714.json",
+          "status": "held-primary-evidence-incomplete"
         },
         {
           "id": "promoy21-thanxdm20yrs02",
@@ -985520,7 +986022,10 @@
         {
           "id": "dm12-005",
           "name": "太陽王ソウル・フェニックス",
-          "category": "ordinary-primary-evidence-incomplete"
+          "category": "ordinary-primary-evidence-incomplete",
+          "reason": "Current CR801.4 group separation after added/removed/rearranged materials or copied ability needs complete specific primary reconstruction evidence; obsolete evolution-legality removal and ordinary Star reconstruction cannot stand in for it.",
+          "evidence": "tools/target10000-followup-rules-research-2713.json",
+          "status": "held-primary-evidence-incomplete"
         },
         {
           "id": "dmx22b-044",
@@ -985657,8 +986162,8 @@
       "pages": false,
       "netlify": false,
       "automaticRegistrationPaused": true,
-      "lastVerifiedPhase": 2767,
-      "actionableRemaining": 7
+      "lastVerifiedPhase": 2768,
+      "actionableRemaining": 6
     },
     "latestLongUiVerification2744": {
       "status": "interrupted-pass-fail-unconfirmed",
@@ -986103,6 +986608,56 @@
         "Book transformation uses the approved historical candidate sample, not a real page index.",
         "Historical interrupted full-suite/long/manual checks remain recorded separately."
       ]
+    },
+    "remainingCardReview2768": {
+      "checkedAt": "2026-12-11T11:03:20.501Z",
+      "supportedNames": 11880,
+      "remainingNames": 7,
+      "actionableRemaining": 6,
+      "cards": [
+        {
+          "id": "dm22rp2-007",
+          "name": "あるまじきモンジロー",
+          "reason": "Official QA42472/42474 matching includes full printed names and ruby. Terminal phonetics alone cannot establish all full-name containment comparisons.",
+          "evidence": "tools/support-phase-2729.json"
+        },
+        {
+          "id": "dmex03-021",
+          "name": "スーパーしりとりガー",
+          "reason": "The complete actual printed terminal-reading corpus is not established: the prior reviewed 1,950 cohort alone still has 47 unresolved faces, plus separate title/source exceptions and later additions. Do not infer ruby from literal spelling.",
+          "evidence": "tools/target10000-printed-phonetics-gap-resolution-2742.json"
+        },
+        {
+          "id": "dmx22b-103",
+          "name": "ハムカツのイラスト百烈ペン",
+          "reason": "Physical creature-face illustrator attribution remains incomplete for shared credits, low-resolution or uncredited faces and linked fragments; missing metadata is not a negative match.",
+          "evidence": "tools/target10000-artist-attribution-research-2717.json"
+        },
+        {
+          "id": "dmx12b-019",
+          "name": "松本大先生",
+          "reason": "Complete physical hero-print coverage and primary evidence for H.G.C. eligibility remain unresolved. Do not classify by illustrator or HC suffix alone.",
+          "evidence": "tools/target10000-hero-print-image-review-2714.json"
+        },
+        {
+          "id": "dmex18-051",
+          "name": "計略の手 / 陰謀の手",
+          "reason": "Specific Wonder dual-cast reducer/tax allocation, next-spell reducer consumption, physical finish timing, nullification and cast-limit semantics remain unresolved by the previous six primary QAs. Parked experimental tests are not rules proof.",
+          "evidence": "tools/target10000-wonder-ruling-review-2709.json"
+        },
+        {
+          "id": "dm12-005",
+          "name": "太陽王ソウル・フェニックス",
+          "reason": "Current CR801.4 group separation after added/removed/rearranged materials or copied ability needs complete specific primary reconstruction evidence; obsolete evolution-legality removal and ordinary Star reconstruction cannot stand in for it.",
+          "evidence": "tools/target10000-followup-rules-research-2713.json"
+        },
+        {
+          "id": "dm23bd4-010",
+          "name": "キズナ・チャージャー",
+          "status": "user-deferred-partner-format",
+          "reason": "User explicitly deferred this partner-format card for one-on-one play; no multiplayer or save/network schema change is authorized."
+        }
+      ]
     }
   },
   "registeredCardVerification": {
@@ -986113,8 +986668,8 @@
       "status": "PAUSED",
       "verifiedAt": "2026-11-15"
     },
-    "supportedNames": 11879,
-    "pendingNames": 8,
+    "supportedNames": 11880,
+    "pendingNames": 7,
     "fullSuiteStatus": "中断・合否未確認",
     "scope": "進捗の全387バッチ、バッチ履歴導入前のGit版、ローカルの既存ログを照合。ログの合格はテスト名とファイルを一意に結び付けられる場合に採用し、過去ログの合格と今回の合格は別の状態にした。名前が保存されていない回や曖昧なログは該当テストの合否を確定していない。カードIDはテストの定義、登録manifestまたは使用フィクスチャから解決できたもの。",
     "inventory": {
@@ -1037967,13 +1038522,14 @@
       }
     },
     "latestRegistrationBatch": {
-      "phase": 2767,
-      "artifact": "tools/target10000-registration-checkpoint-2767.json",
+      "phase": 2768,
+      "artifact": "tools/target10000-registration-checkpoint-2768.json",
       "unverified": [
         "No live authenticated two-human browser match was run; scoped encrypted authoritative service tests passed.",
         "Historical full npm test and earlier deferred manual/long validations remain interrupted or unconfirmed.",
-        "The earlier interrupted related-2765 broad hero 12-game run remains unconfirmed (243.088 seconds); split opening-state coverage passed. Do not repeat the unchanged long group.",
-        "Real retail pack collation and book page distribution are intentionally not reproduced: user-approved virtual rules are disclosed in deck selection and mutual consent."
+        "No live authenticated two-human browser session was performed; scoped encrypted authoritative service tests exercised both accounts.",
+        "Earlier related-2765 broad hero 12-game run remains interrupted/unconfirmed. Its unchanged long group was not repeated.",
+        "Six ordinary candidates still need complete primary evidence/corpus or verified rule semantics. Kizuna Charger remains user-deferred for one-on-one play. These are not counted as implemented."
       ]
     },
     "latestArtistMetadataCorrection": {
