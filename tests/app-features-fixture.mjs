@@ -1,3 +1,4 @@
+export * from '../dist/battle-layout-modes.js';
 export * from '../dist/battle-track-ui.js';
 export * from '../dist/history-backup.js';
 export * from '../dist/practice-scenarios.js';
