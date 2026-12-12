@@ -1,0 +1,383 @@
+{
+  "phase": 2808,
+  "kind": "expanded-sidebar-usability-and-pages-release",
+  "status": "verified-release-preparation",
+  "checkedAt": "2026-12-12T22:19:04.321158+09:00",
+  "baseline": "00df13bf",
+  "version": "0.722.56",
+  "request": "Implement all suggested expanded sidebar improvements and push; retain explicit-only Netlify release policy",
+  "supportedNamesBefore": 11887,
+  "supportedNamesAfter": 11887,
+  "addedNames": 0,
+  "changes": [
+    "Combine deck and hand counts into one row; retain opponent privacy, public-hand and sideways-deck information.",
+    "Widen the expanded sidebar from 54px to 96px and increase primary text from 9px to 11px.",
+    "Use native mana/grave controls with 44x44px touch targets, counts and explicit view labels.",
+    "Arrange full-frame sideways shields into two columns of 35x25px; move face-up inspection into the caption row.",
+    "Use existing vertical overflow hints in a separate reserved row, avoiding card occlusion; show an empty-shield message.",
+    "Preserve native choice IDs, playback anchors and actual card actions; changes remain scoped to expanded renderer and CSS."
+  ],
+  "validation": [
+    {
+      "name": "manual-display-targets",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=both public mana strips|phone restores|the board conceals|Galaxyshield|selecting an attacker|board badges",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 0.969,
+      "log": "/tmp/duema2808-manual-display-targets.log",
+      "logSha256": "4a8a755a86334ff3b24c3cfe1671576c32ebd9cb0616f82b1c59f6bd5da842be",
+      "tests": 6,
+      "status": "passed"
+    },
+    {
+      "name": "online-ui-corrected",
+      "command": [
+        "node",
+        "--test",
+        "tests/online-ui.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 0.257,
+      "log": "/tmp/duema2808-online-ui-corrected.log",
+      "logSha256": "1aa467d53828f9ce2514d810d98d7e4f9080c30da29aa661c7a40587a97f5e04",
+      "tests": 54,
+      "status": "passed"
+    },
+    {
+      "name": "tracks",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-track-ui.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 0.146,
+      "log": "/tmp/duema2808-tracks.log",
+      "logSha256": "0dde1d75f86d369fbbedac3498cfd6a12cdcfe219deb3be02925e8372dbf21cb",
+      "tests": 2,
+      "status": "passed"
+    },
+    {
+      "name": "board-fit",
+      "command": [
+        "node",
+        "--test",
+        "tests/board-fit.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 0.151,
+      "log": "/tmp/duema2808-board-fit.log",
+      "logSha256": "45a4283a28f0094b5a983ec035dd0d807e89358244a11c56705d3ee0a2a7e680",
+      "tests": 8,
+      "status": "passed"
+    },
+    {
+      "name": "native-zones",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=real app summons from the grave inspector|Fortress allows choosing each shield|side shield picker|expanded shield picker",
+        "tests/manual-app.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 7.761,
+      "log": "/tmp/duema2808-native-zones.log",
+      "logSha256": "dfc7320fc392a3aba04de1fa0dcdb3c50fec4d8e9bb4fe38124a842cef51a675",
+      "tests": 8,
+      "status": "passed"
+    },
+    {
+      "name": "updates",
+      "command": [
+        "node",
+        "--test",
+        "tests/app-updates.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 0.605,
+      "log": "/tmp/duema2808-updates.log",
+      "logSha256": "bf2c2f959187f3c1dec1812ffdab68e70c97d22b54788f989bad8b25aaf61600",
+      "tests": 8,
+      "status": "passed"
+    },
+    {
+      "name": "release-notes",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=release notes remain available",
+        "tests/home-navigation.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 0.658,
+      "log": "/tmp/duema2808-release-notes.log",
+      "logSha256": "db4092488beae9d6a3790fd0085573c73ef4e9d9898309e634a4eed8d47d9796",
+      "tests": 1,
+      "status": "passed"
+    },
+    {
+      "name": "check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "seconds": 25.716,
+      "log": "/tmp/duema2808-check.log",
+      "logSha256": "04fbf88a546e9a9578e11b3764d2d4252ae11c5e377474851ee708d14a5ddb60",
+      "tests": null,
+      "status": "passed"
+    }
+  ],
+  "targetedTests": 87,
+  "attempts": [
+    {
+      "name": "manual-ui",
+      "command": [
+        "node",
+        "--test",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 1,
+      "seconds": 142.261,
+      "log": "/tmp/duema2808-manual-ui.log",
+      "logSha256": "f6d47292c3e36012518f412d63ea2ee36acab607fa68f54321d883904e508195",
+      "tests": null,
+      "status": "interrupted-unconfirmed"
+    },
+    {
+      "name": "manual-ui-scoped",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(?!manual UI complete game:)",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 1,
+      "seconds": 95.852,
+      "log": "/tmp/duema2808-manual-ui-scoped.log",
+      "logSha256": "f6d47292c3e36012518f412d63ea2ee36acab607fa68f54321d883904e508195",
+      "tests": null,
+      "status": "interrupted-unconfirmed"
+    },
+    {
+      "name": "manual-display-targets",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=both public mana strips|phone restores|the board conceals|Galaxyshield|selecting an attacker|board badges",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 0.969,
+      "log": "/tmp/duema2808-manual-display-targets.log",
+      "logSha256": "4a8a755a86334ff3b24c3cfe1671576c32ebd9cb0616f82b1c59f6bd5da842be",
+      "tests": 6,
+      "status": "passed"
+    },
+    {
+      "name": "online-ui",
+      "command": [
+        "node",
+        "--test",
+        "tests/online-ui.test.mjs"
+      ],
+      "code": 1,
+      "seconds": 0.26,
+      "log": "/tmp/duema2808-online-ui.log",
+      "logSha256": "e99453f87de9470fd768befe9d773315b259686e1e94218b14d13c5e35113352",
+      "tests": 54,
+      "status": "failed-corrected"
+    },
+    {
+      "name": "online-ui-corrected",
+      "command": [
+        "node",
+        "--test",
+        "tests/online-ui.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 0.257,
+      "log": "/tmp/duema2808-online-ui-corrected.log",
+      "logSha256": "1aa467d53828f9ce2514d810d98d7e4f9080c30da29aa661c7a40587a97f5e04",
+      "tests": 54,
+      "status": "passed"
+    },
+    {
+      "name": "tracks",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-track-ui.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 0.146,
+      "log": "/tmp/duema2808-tracks.log",
+      "logSha256": "0dde1d75f86d369fbbedac3498cfd6a12cdcfe219deb3be02925e8372dbf21cb",
+      "tests": 2,
+      "status": "passed"
+    },
+    {
+      "name": "board-fit",
+      "command": [
+        "node",
+        "--test",
+        "tests/board-fit.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 0.151,
+      "log": "/tmp/duema2808-board-fit.log",
+      "logSha256": "45a4283a28f0094b5a983ec035dd0d807e89358244a11c56705d3ee0a2a7e680",
+      "tests": 8,
+      "status": "passed"
+    },
+    {
+      "name": "native-zones",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=real app summons from the grave inspector|Fortress allows choosing each shield|side shield picker|expanded shield picker",
+        "tests/manual-app.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 7.761,
+      "log": "/tmp/duema2808-native-zones.log",
+      "logSha256": "dfc7320fc392a3aba04de1fa0dcdb3c50fec4d8e9bb4fe38124a842cef51a675",
+      "tests": 8,
+      "status": "passed"
+    },
+    {
+      "name": "updates",
+      "command": [
+        "node",
+        "--test",
+        "tests/app-updates.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 0.605,
+      "log": "/tmp/duema2808-updates.log",
+      "logSha256": "bf2c2f959187f3c1dec1812ffdab68e70c97d22b54788f989bad8b25aaf61600",
+      "tests": 8,
+      "status": "passed"
+    },
+    {
+      "name": "release-notes",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=release notes remain available",
+        "tests/home-navigation.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 0.658,
+      "log": "/tmp/duema2808-release-notes.log",
+      "logSha256": "db4092488beae9d6a3790fd0085573c73ef4e9d9898309e634a4eed8d47d9796",
+      "tests": 1,
+      "status": "passed"
+    },
+    {
+      "name": "check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "seconds": 25.716,
+      "log": "/tmp/duema2808-check.log",
+      "logSha256": "04fbf88a546e9a9578e11b3764d2d4252ae11c5e377474851ee708d14a5ddb60",
+      "tests": null,
+      "status": "passed"
+    }
+  ],
+  "resolvedTestAssertion": "Existing mana-preview test required an exact single CSS class; accept the retained class among multiple classes. All public/hidden image assertions remain intact.",
+  "browser": {
+    "surface": "Local in-app browser viewport overrides with actual manual and online renderers, fitted-board and scroll bindings; not live two-account match.",
+    "fixtureBuilder": "import fs from 'node:fs';\nconst base='/Users/soratokushi/Documents/duema-deck-lab-github';\nconst {setup,give}=await import(base+'/tests/target-fixture.mjs');\nconst {manualScreenHTML,newManualUI}=await import(base+'/dist/manual-ui.js');\nconst {createCardArt}=await import(base+'/dist/card-art.js');\nconst index=fs.readFileSync(base+'/dist/index.html','utf8'),head=index.split('</head>')[0]+'</head>',imports=index.match(/<script type=\"importmap\">.*?<\\/script>/s)[0];\nconst cards=JSON.parse(fs.readFileSync(base+'/dist/cards.json')).cards,byId=new Map(cards.map(c=>[c.id,c])),art=createCardArt();\nfor(const count of[0,1,5,12]){\nconst s=setup();for(const p of[0,1]){give(s,p,'mana',['dm01-108','dm01-097','dm01-075']);give(s,p,'battle',['dm25ex1-057']);give(s,p,'shields',Array(count).fill('dm01-108'));give(s,p,'grave',['dm01-097']);}give(s,0,'hand',Array(6).fill('dm01-097'));if(count)s.players[0].shields[0].faceUp=true;\nconst html=manualScreenHTML(s,{...newManualUI(),mobile:true,tabletop:false,guide:false,spectator:true},{art:id=>art.html(byId.get(id)),icon:()=>''});\nfs.writeFileSync(base+'/dist/.sidebar2808-'+count+'.html',head+'<body class=\"manual-playing manual-spectating expanded-playing\"><div id=\"app\"><div class=\"app-shell\"><main id=\"main\" class=\"manual-page\">'+html+'</main></div></div>'+imports+`<script type=\"module\">import {bindFittedBoard} from './board-fit.js';import {bindBattleTracks} from './battle-track-ui.js';import {createCardArt} from './card-art.js';createCardArt().bind(document);for(const img of document.querySelectorAll('img[data-card-image]'))if(img.complete)img.dispatchEvent(new Event(img.naturalWidth?'load':'error'));bindFittedBoard(document.querySelector('.manual-board-area'));bindBattleTracks(document.querySelector('#main'));</script></body></html>`);\n}\nconst p=JSON.parse(fs.readFileSync(base+'/tools/online-hand-rail-2798.json'));let module=p.browser.fixtureModule;console.log('online module type',typeof module);\nif(typeof module==='string'){\nmodule=module.replace('tabletop:true,guide:true','tabletop:false,guide:false').replaceAll('shieldCount:5','shieldCount:12').replace('bindGuideScreen(root)',\"bindFittedBoard(document.querySelector('.online-board'));bindBattleTracks(document.querySelector('#main'))\").replace(\"const root=document.querySelector('#app');\",\"const root=document.querySelector('#app');art.bind(document);\");\nfs.writeFileSync(base+'/dist/.sidebar2808-online.html',head+'<body class=\"online-playing expanded-playing\"><div class=\"app-shell\"><main id=\"main\"><div id=\"app\"></div></main></div>'+imports+`<script type=\"module\">import {bindFittedBoard} from './board-fit.js';import {bindBattleTracks} from './battle-track-ui.js';`+module+'</script></body></html>');\n}\n",
+    "manual390x572": {
+      "sidebarWidth": 96,
+      "zoneButtonBounds": [
+        44,
+        44
+      ],
+      "countsHeight": 18,
+      "fiveShieldsAllVisible": true,
+      "shieldTrackHeight": 81,
+      "documentOverflow": false
+    },
+    "manual320x568": {
+      "zoneButtonBounds": [
+        44,
+        44
+      ],
+      "shieldBounds": [
+        35,
+        25
+      ],
+      "fiveShieldsAllVisible": true,
+      "shieldTrackHeight": 79,
+      "shieldScrollHeight": 79,
+      "initialHint": "",
+      "documentOverflow": false
+    },
+    "twelveAt320x568": {
+      "initialHiddenBelow": 6,
+      "afterNativeScrollHiddenAbove": 6,
+      "scrollTop": 94,
+      "maxScroll": 94,
+      "lastCardBottom": 435,
+      "trackBottom": 436
+    },
+    "zeroShields": {
+      "phantomTiles": 0,
+      "emptyMessageVisible": true
+    },
+    "online320x568": {
+      "nativeZoneButtonBounds": [
+        44,
+        44
+      ],
+      "shieldsPerPlayer": 12,
+      "hiddenBelow": 8,
+      "documentOverflow": false
+    },
+    "online844x390": {
+      "nativeZoneButtonBounds": [
+        44,
+        44
+      ],
+      "shieldTrackHeight": 63,
+      "documentOverflow": false
+    }
+  },
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "unverified": [
+    "Broad manual UI command interrupted at 142.261 seconds; its 30 complete-game scans remain unconfirmed.",
+    "Exclusion-pattern command also prolonged; buffered output did not identify active case. Interrupted at 95.852 seconds. Explicit positive selection of six relevant display tests passed in 0.969 seconds. Do not rerun broad invocations.",
+    "Earlier broad playback / CPU comparisons remain unconfirmed; see tools/block-arrow-2803.json.",
+    "No physical iPhone Safari or new authenticated live two-account match.",
+    "Previous Azuki post-release index reconciliation and partner-only Kizuna Charger deferral remain recorded."
+  ],
+  "publicationPlan": {
+    "method": "Normal fast-forward main push and existing GitHub Pages workflow",
+    "page": "https://atsushisora.github.io/duema-deck-lab/?app_update=0.722.56",
+    "netlifyUpdated": false,
+    "netlifyGithubHookId": 701628730,
+    "netlifyGithubHookActive": false,
+    "netlifyWorkflow": "workflow_dispatch only; do not dispatch",
+    "netlifyBaselineDeploy": "6b0339a3c70a75ba4e6a5808",
+    "commitMarker": "[skip netlify]",
+    "friendSiteAvailability": "Changes remain absent from the separate friend-battle production site until explicitly released to Netlify."
+  },
+  "preserved": [
+    "All card definitions and IDs",
+    "Saved decks, history and battle formats",
+    "Normal and All layout branches",
+    "Native grave/mana/shield actions and privacy"
+  ]
+}
