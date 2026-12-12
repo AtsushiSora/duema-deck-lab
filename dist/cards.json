@@ -404871,15 +404871,110 @@
       ],
       "supportBatch": "phase-2812",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-035",
+      "name": "シェル=フイテル",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 4,
+      "power": 2000,
+      "race": "アビスロイヤル",
+      "text": "ナイトラッシュ④（このクリーチャーを④支払って自分の墓地から召喚してもよい。そうしたら、このターン、このクリーチャーはプレイヤーを攻撃でき、このターンの終わりに山札の下に置かれる）\nこのクリーチャーが出た時、コスト3以下のクリーチャーを1体、自分の墓地から出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Select",
+          "origin": "grave",
+          "n": 1,
+          "deploy": true,
+          "g236GraveDeploy": true,
+          "filter": {
+            "creature": true,
+            "max": 3
+          },
+          "optional": true,
+          "title": "墓地から出すクリーチャーを1体選ぶ"
+        }
+      ],
+      "g568Alt": {
+        "origin": "grave",
+        "cost": 4,
+        "paymentColors": [],
+        "g2725NightRush": true
+      },
+      "supportBatch": "phase-2813",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-060",
+      "name": "ワヤー=ワーヤ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7000,
+      "race": "アビスロイヤル",
+      "text": "ナイトラッシュ③（このクリーチャーを③支払って自分の墓地から召喚してもよい。そうしたら、このターン、このクリーチャーはプレイヤーを攻撃でき、このターンの終わりに山札の下に置かれる）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "breaker": 2,
+      "g568Alt": {
+        "origin": "grave",
+        "cost": 3,
+        "paymentColors": [],
+        "g2725NightRush": true
+      },
+      "supportBatch": "phase-2813",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-066",
+      "name": "邪翔 ヒッピ=コッピ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 1,
+      "power": 1000,
+      "race": "アーマード・ファイアー・バード/ルージュアビス",
+      "text": "ナイトラッシュ②（このクリーチャーを②支払って自分の墓地から召喚してもよい。そうしたら、このターン、このクリーチャーはプレイヤーを攻撃でき、このターンの終わりに山札の下に置かれる）\nこのクリーチャーは、可能なら毎ターン攻撃する。\nこのクリーチャーの攻撃の終わりに、このクリーチャーを破壊する。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "mustAttack": true,
+      "g474AttackEnd": [
+        {
+          "op": "SelfDestroy"
+        }
+      ],
+      "g568Alt": {
+        "origin": "grave",
+        "cost": 2,
+        "paymentColors": [],
+        "g2725NightRush": true
+      },
+      "supportBatch": "phase-2813",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2812,
-    "checkedAt": "2026-12-12T23:03:51.813Z",
-    "baseCount": 11895,
-    "newEffectCards": 4,
+    "phase": 2813,
+    "checkedAt": "2026-12-12T23:08:38.074Z",
+    "baseCount": 11899,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11899,
+    "totalCount": 11902,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/qa/42955/",
       "https://dm.takaratomy.co.jp/rule/qa/31759/",
@@ -449534,6 +449629,27 @@
         ],
         "next": [
           "依頼されたナイトラッシュ3種類のバッチを完了。通常登録・定期実行は停止したまま。発売後に公式詳細・再録一覧を既存IDのまま再照合。キズナ・チャージャーは保留。push・公開・Netlify更新は別途指示時だけ。"
+        ]
+      },
+      {
+        "phase": 2812,
+        "checkedAt": "2026-12-12T23:03:51.813Z",
+        "baseCount": 11895,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 11899,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/qa/42955/",
+          "https://dm.takaratomy.co.jp/rule/qa/31759/",
+          "https://dm.takaratomy.co.jp/rule/qa/40034/",
+          "https://dm.takaratomy.co.jp/rule/qa/40182/",
+          "https://dm.takaratomy.co.jp/rule/qa/42055/",
+          "https://dm.takaratomy.co.jp/rule/qa/41984/",
+          "https://dm.takaratomy.co.jp/rule/qa/?qa_w=%E3%83%8A%E3%82%A4%E3%83%88%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5",
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
         ]
       }
     ]

@@ -1,0 +1,207 @@
+{
+  "phase": 2813,
+  "kind": "requested-eleven-preview-creatures",
+  "status": "verified-local",
+  "checkedAt": "2026-12-12T23:11:24.017Z",
+  "baseline": "e3b065ad8c3240c06e381377883d91829089f2c5",
+  "before": 11899,
+  "supported": 11902,
+  "rows": 11902,
+  "nameKeyUnique": 11902,
+  "duplicates": 0,
+  "target": 11906,
+  "remaining": 4,
+  "added": [
+    {
+      "id": "dm26rp4-035",
+      "name": "シェル=フイテル"
+    },
+    {
+      "id": "dm26rp4-060",
+      "name": "ワヤー=ワーヤ"
+    },
+    {
+      "id": "dm26rp4-066",
+      "name": "邪翔 ヒッピ=コッピ"
+    }
+  ],
+  "manifest": "tools/support-phase-2813.json",
+  "priority": "User explicitly requested the eleven candidates from the prior list. Utility screening rather than pre-release tournament adoption claims.",
+  "implementation": "Complete official creature definitions reuse existing handlers; no engine, action, saved deck/history or network schema change.",
+  "officialVerification": {
+    "status": "passed",
+    "fullImagesVisuallyReviewed": true,
+    "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+    "limits": {
+      "dm26rp4-035": 4,
+      "dm26rp4-060": 4,
+      "dm26rp4-066": 4
+    }
+  },
+  "invariants": {
+    "dist/cards.json": {
+      "oldRowsUnchanged": 11899,
+      "newRows": 3,
+      "sha256": "c7cf541d161842cd5291826da2e05ef907a575a8cdf72248b41a4a54cdcb803b"
+    },
+    "dist/details.json": {
+      "oldRowsUnchanged": 11922,
+      "newRows": 3,
+      "sha256": "f9ab5610f6689c8b2662c75242778392fccf77d78d7f3e0431d597f49172fd0a"
+    },
+    "dist/catalogue.json": {
+      "oldRowsUnchanged": 11922,
+      "newRows": 3,
+      "sha256": "235f5372375f16b5233874c8f98d04e0c4c873213861ae189ad9f32e6c9a4aa8"
+    }
+  },
+  "tests": 137,
+  "validation": [
+    {
+      "name": "official2813",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2813.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.79,
+      "log": "tmp/duema-add11/official2813.log",
+      "sha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66",
+      "evidence": "tools/official-evidence-2813/validation-official2813.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "focused2813-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2813-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.801,
+      "log": "tmp/duema-add11/focused2813-final.log",
+      "sha256": "cdca0ab823b29c0291583d69a36b5233e47eb07910fb43dbdfece59469b04426",
+      "evidence": "tools/official-evidence-2813/validation-focused2813-final.log.gz",
+      "tests": 75,
+      "failed": 0
+    },
+    {
+      "name": "regression2813",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Night Rush2|Hippi|attack-end|end of attack|SelfDestroy",
+        "tests/standard2811-effects.test.mjs",
+        "tests/standard474-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.184,
+      "log": "tmp/duema-add11/regression2813.log",
+      "sha256": "529f96e6d2388b8d67b5f1adfff77925bafefe0747d89bcfd8e187c776bf0bfc",
+      "evidence": "tools/official-evidence-2813/validation-regression2813.log.gz",
+      "tests": 62,
+      "failed": 0
+    },
+    {
+      "name": "metadata2813",
+      "command": [
+        "node",
+        "tools/check-physical-print-metadata2481.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.151,
+      "log": "tmp/duema-add11/metadata2813.log",
+      "sha256": "8c88f21c2415927751db63343ac94d7dc97459aa9818bf5d33ed421dc504ab90",
+      "evidence": "tools/official-evidence-2813/validation-metadata2813.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "check2813",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.121,
+      "log": "tmp/duema-add11/check2813.log",
+      "sha256": "6f41831bce8bccda01574c6ca1b4a533b607aa001457c780627d35323db861e0",
+      "evidence": "tools/official-evidence-2813/validation-check2813.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "audit2813",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.751,
+      "log": "tmp/duema-add11/audit2813.log",
+      "sha256": "63e7f31780747c86efa0f97d15bdc0a42508589976eaf33814a50284756b8446",
+      "evidence": "tools/official-evidence-2813/validation-audit2813.log.gz",
+      "tests": 0,
+      "failed": 0
+    }
+  ],
+  "correctedAttempts": [
+    {
+      "name": "focused2813",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2813-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.658,
+      "log": "tmp/duema-add11/focused2813.log",
+      "sha256": "acd206486860e25dec30470f5c405dae39c8f4859d31f6b1fd6f7059a593a847",
+      "evidence": "tools/official-evidence-2813/validation-focused2813.log.gz",
+      "tests": 73,
+      "failed": 2
+    }
+  ],
+  "corrections": [
+    "Blocked-attack fixture initially used dm01-075, which is a Light mana card without blocker. Corrected to verified blocker dm01-076; buffed Hippi wins the battle and then dies from its attack-end ability."
+  ],
+  "postReleaseRechecks": [
+    {
+      "id": "dm26rp4-035",
+      "name": "シェル=フイテル",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの全画像・本文・基本情報は照合済み。未発売のためカード検索に未掲載。発売後の詳細ページ・再録一覧を照合し、印刷番号を元にした既存IDを保持する。"
+    },
+    {
+      "id": "dm26rp4-060",
+      "name": "ワヤー=ワーヤ",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの全画像・本文・基本情報は照合済み。未発売のためカード検索に未掲載。発売後の詳細ページ・再録一覧を照合し、印刷番号を元にした既存IDを保持する。"
+    },
+    {
+      "id": "dm26rp4-066",
+      "name": "邪翔 ヒッピ=コッピ",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの全画像・本文・基本情報は照合済み。未発売のためカード検索に未掲載。発売後の詳細ページ・再録一覧を照合し、印刷番号を元にした既存IDを保持する。"
+    }
+  ],
+  "limitations": [
+    "No new physical iPhone or authenticated live two-account browser match; both-seat authoritative service actions and encrypted/JSON restoration tested.",
+    "Historical full npm test, broad long-running test groups and prior deferred ruling/reprint items remain interrupted/unconfirmed.",
+    "Kizuna Charger remains permanently excluded by user request, not a registration candidate."
+  ],
+  "next": "Continue only the remaining 4 user-requested cards from the eleven-card list, next phase 2814. No push/publication/Netlify or automation.",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}

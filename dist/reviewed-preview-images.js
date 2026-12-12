@@ -63,5 +63,8 @@ export const REVIEWED_PREVIEW_IMAGES={
   "dm26rp4-031": "https://dm.takaratomy.co.jp/wp-content/themes/dm2019/img/product/dm26rp4/all-precedence/078.jpg",
   "dm26rp4-042": "https://dm.takaratomy.co.jp/wp-content/themes/dm2019/img/product/dm26rp4/all-precedence/089.jpg",
   "dm26rp4-064": "https://dm.takaratomy.co.jp/wp-content/themes/dm2019/img/product/dm26rp4/all-precedence/111.jpg",
-  "dm26rp4-072": "https://dm.takaratomy.co.jp/wp-content/themes/dm2019/img/product/dm26rp4/all-precedence/119.jpg"
+  "dm26rp4-072": "https://dm.takaratomy.co.jp/wp-content/themes/dm2019/img/product/dm26rp4/all-precedence/119.jpg",
+  "dm26rp4-035": "https://dm.takaratomy.co.jp/wp-content/themes/dm2019/img/product/dm26rp4/all-precedence/082.jpg",
+  "dm26rp4-060": "https://dm.takaratomy.co.jp/wp-content/themes/dm2019/img/product/dm26rp4/all-precedence/107.jpg",
+  "dm26rp4-066": "https://dm.takaratomy.co.jp/wp-content/themes/dm2019/img/product/dm26rp4/all-precedence/113.jpg"
 };
