@@ -1,0 +1,99 @@
+{
+  "phase": 2782,
+  "kind": "remove-normal-deck-name-rows",
+  "status": "verified-local",
+  "checkedAt": "2026-12-12T10:06:12.838630+09:00",
+  "baseline": "ca98a0db5eafa8e6218c712702d112beac56fce0",
+  "request": "Remove the two circled deck-name bars in normal layout.",
+  "changes": [
+    "Omit deck names only in the normal layout; keep both other layouts unchanged",
+    "Merge hand counts and native special-zone controls with deck/grave counts into one row",
+    "Return removed header height to battle/mana card lanes",
+    "Fit first-use guidance within the compact resource row without covering primary cards"
+  ],
+  "preserved": [
+    "Existing card IDs, decks, match snapshots and local preference keys",
+    "Public/private hand-count labels",
+    "Extra-zone, seals, abyss, revealed-hand and hyper action controls",
+    "Native mana, grave and shield action handlers"
+  ],
+  "supportedNamesBefore": 11886,
+  "supportedNamesAfter": 11886,
+  "addedNames": 0,
+  "validation": [
+    {
+      "name": "targeted-layout-and-switching",
+      "status": "passed",
+      "seconds": 1.847,
+      "tests": 15,
+      "logSha256": "cdec8b4ec34c56d435960d77ed30845e04ea94a664d32a8375c7652e14132106"
+    },
+    {
+      "name": "check",
+      "status": "passed",
+      "seconds": 26.037,
+      "tests": null,
+      "logSha256": "1114f59b44399ca5737a87563523a807ad9c53f2031ee1cedb54e2a4196fe95f"
+    }
+  ],
+  "browser": {
+    "surface": "Local desktop browser with viewport overrides; not physical iPhone Safari",
+    "screens": [
+      {
+        "viewport": [
+          390,
+          572
+        ],
+        "nameElements": 0,
+        "countRowHeight": 30,
+        "countRowsFit": true,
+        "documentFits": true,
+        "battleCardHeight": 53,
+        "manaCardHeight": 69
+      },
+      {
+        "viewport": [
+          320,
+          568
+        ],
+        "nameElements": 0,
+        "countRowHeight": 30,
+        "countRowsFit": true,
+        "documentFits": true,
+        "battleCardHeight": 52,
+        "manaCardHeight": 68
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "nameElements": 0,
+        "countRowHeight": 26,
+        "countRowsFit": true,
+        "documentFits": true,
+        "battleCardHeight": 44,
+        "manaCardHeight": 57
+      }
+    ],
+    "help": {
+      "viewport": [
+        844,
+        390
+      ],
+      "tipHeight": 26,
+      "tipBottom": 248,
+      "firstPrimaryTop": 251,
+      "noOverlap": true
+    }
+  },
+  "limitations": [
+    "Full npm test remains 中断・合否未確認; not rerun.",
+    "Previously unconfirmed 30 full-game manual UI scans are preserved."
+  ],
+  "release": {
+    "pushed": false,
+    "published": false,
+    "netlifyUpdated": false
+  }
+}
