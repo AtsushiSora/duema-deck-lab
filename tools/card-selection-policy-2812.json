@@ -1,0 +1,121 @@
+{
+  "phase": 2812,
+  "kind": "user-excluded-card-deck-policy",
+  "checkedAt": "2026-12-13T07:49:43.633608+09:00",
+  "baseline": "2b5bed92",
+  "card": {
+    "id": "dm23bd4-010",
+    "name": "キズナ・チャージャー",
+    "status": "excluded-by-user",
+    "futureCandidate": false,
+    "deckAdoption": false
+  },
+  "changes": [
+    "共有カタログの採用禁止・枚数上限0・構築検証",
+    "デッキ編集検索、増加操作、JSON/テキスト/写真・スクショからの採用を防止",
+    "既存ID・保存済み行の解決、枚数減少・除去、履歴を維持",
+    "候補スキャンと監査からの除外、物理件数と対応対象件数を区別"
+  ],
+  "cardsBefore": 11895,
+  "cardsAfter": 11895,
+  "normalizedUniqueNames": 11895,
+  "added": 0,
+  "catalogueNames": 11896,
+  "excludedNames": 1,
+  "actionablePendingNames": 0,
+  "targetedAndRegressionTestsPassed": 33,
+  "validation": [
+    {
+      "name": "policy",
+      "command": [
+        "node",
+        "--test",
+        "tests/card-selection-policy.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.668,
+      "log": "tmp/duema2812/policy.log",
+      "sha256": "cd45e8808a46bf62a604834cb156340a4971fd4bc50a51f22f9e64c8834ab107"
+    },
+    {
+      "name": "app",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Kizuna|account entry preserves|actual restore preview",
+        "tests/account-app.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.187,
+      "log": "tmp/duema2812/app.log",
+      "sha256": "848a9af0e6d1cf474ef428c3bfeb5e97ff6a9177e3b77e9cd77a53c52b3451c1"
+    },
+    {
+      "name": "catalogue",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=canonical catalogue|same-name normalization|name-only cards|aliased rows|registration does not|typographic quote|official detail links",
+        "tests/catalogue-draw.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.532,
+      "log": "tmp/duema2812/catalogue.log",
+      "sha256": "2dd09c3f1575f6433d6468a629d1e0ab2c18560fdb758072dbb2c86f49feb301"
+    },
+    {
+      "name": "imports",
+      "command": [
+        "node",
+        "--test",
+        "tests/support-import.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.207,
+      "log": "tmp/duema2812/imports.log",
+      "sha256": "7ef0782df74f5f21cf8de08fd92d973fc03033d4163c526617874cd6b3f4265a"
+    },
+    {
+      "name": "app-corrected",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Kizuna|account entry preserves|actual restore preview",
+        "tests/account-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.372,
+      "log": "tmp/duema2812/app-corrected.log",
+      "sha256": "11c3e5b16eb6fe147ecea81d889dce0fe5520040669277cddf5c3f6b2f4346d2"
+    },
+    {
+      "name": "check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.357,
+      "log": "tmp/duema2812/check.log",
+      "sha256": "4e615a635a2fdf76c5f632b796a87543520cdd776ecd686b8c727c65864461b8"
+    }
+  ],
+  "fixtureCorrection": "最初のアプリ統合テストでfixtureのparseList未注入を検出。parseListとparseCandidatesを実モジュールから注入して3件通過。製品コードに起因する失敗ではない。",
+  "candidateResearch": "tools/card-candidate-review-2812.json",
+  "unverified": [
+    "実機スマホ・認証済み2アカウントでの新規対戦は未実行。",
+    "既存の中断・合否未確認の全体npm test、長時間回帰、裁定・再録の保留項目は今回の作業で解消扱いにしない。",
+    "35種類は実装前の候補調査。固有効果テストや登録済み件数に加算していない。"
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}

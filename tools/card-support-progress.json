@@ -3,6 +3,15 @@
   "catalogueNames": 11896,
   "supportedNames": 11895,
   "pendingNames": 1,
+  "actionablePendingNames": 0,
+  "excludedNames": 1,
+  "excludedCards": [
+    {
+      "id": "dm23bd4-010",
+      "name": "キズナ・チャージャー",
+      "reason": "キズナ・チャージャーはデッキに採用できません（追加候補から除外）。"
+    }
+  ],
   "phase": 2811,
   "added": 3,
   "readyForOfficialVerification": [],
@@ -49,20 +58,9 @@
       "examples": []
     }
   ],
-  "pendingByType": {
-    "呪文": 1
-  },
-  "reasons": {
-    "未対応の能力文": 1
-  },
-  "reasonExamples": {
-    "未対応の能力文": [
-      {
-        "id": "dm23bd4-010",
-        "name": "キズナ・チャージャー"
-      }
-    ]
-  },
+  "pendingByType": {},
+  "reasons": {},
+  "reasonExamples": {},
   "fullSuiteStatus": "中断・合否未確認",
   "batchHistory": [
     {
@@ -943901,11 +943899,31 @@
       "next": "Stop after requested three-card batch. Preserve pending partner card and all earlier verification gaps. Reconcile released official detail/reprint entries after 2026-12-19; do not restart automation, bulk registration, push, publication or Netlify.",
       "pushed": false,
       "netlifyUpdated": false
+    },
+    {
+      "phase": 2812,
+      "kind": "user-excluded-card-deck-policy",
+      "checkedAt": "2026-12-13T07:49:43.633608+09:00",
+      "baseline": "2b5bed92",
+      "status": "verified-local",
+      "added": [],
+      "before": 11895,
+      "currentNames": 11895,
+      "target": 11895,
+      "remainingNames": 0,
+      "excludedNames": 1,
+      "artifact": "tools/card-selection-policy-2812.json",
+      "candidateResearch": "tools/card-candidate-review-2812.json",
+      "targetedTests": 33,
+      "check": "passed",
+      "fullSuiteStatusPreserved": "中断・合否未確認",
+      "pushed": false,
+      "netlifyUpdated": false
     }
   ],
   "resume": {
     "lastVerifiedPhase": 2811,
-    "nextPhase": 2812,
+    "nextPhase": 2813,
     "workInProgress": false,
     "nextCandidates": [],
     "steps": [
@@ -943988,7 +944006,7 @@
       "Current11448 (+93 since11355), literal11849 gap401; known catalogue pending399 plus at least2 further genuine discoveries. Phase2473 two royal promo King Cells 王の思念/promoy20-cp13 and 王の覇気/promoy20-cp14 complete; combined creature is not counted separately. Both official component images and complete CP14 combined face substantiate CP13 malformed HTML. Native2-cell Nature7/12000 EXLife1/T3 and optional own-GS Ramp1 complete. Focused55+related287=342 PASS, official/check/audit/invariantsPASS. Fixed any-mana component nonhand entry QA40615, exact original cell membership and whole-unit physical-card sweeps QA40612/40614, old/new JSON saves. Preexisting frozen NewWorldOrder source-enumeration defect reproduced2fail on isolated HEAD, now resolved within287 regression. GenmBaromStar and Villjabelin freshly researched but still unregistered: common mixed hand/creature grave event must preserve selected hand for leave-replacement costs QA42930 and native discard-replacement timing; do not approximate sequentially. Next2474 prioritize Screwmaster dmr09-025 top-deck-to-mana provenance, Dionysus dmr12-004 all-zone other-creature grave replacement, and Tiger dm22rp1-024 nonhand-mana entry replacement. Preserve older21/full-suite/broad-server unconfirmed; no whole npm test or unchanged long groups. No push/Pages/Netlify; timed automation PAUSED.",
       "実データ11,787種類・重複0。目標11,849種類まで残り62種類。音読2種のユーザー保留と未回答の仕様相談を維持。既存ID/保存形式、automation PAUSED、push・公開・Netlify更新なし。"
     ],
-    "registrationStatus": "requested-three-night-rush-batch-complete-only-user-deferred-partner-remains",
+    "registrationStatus": "kizuna-excluded-by-user-no-actionable-catalogue-pending",
     "verificationMode": "ガイアール・ホールの合計8は実カードで確認済み。今回の5種類は既存の超次元展開でも条件を満たす面を選べる。従来のサイキックの他の展開元については、選択肢の順序と旧対戦の再現を展開元ごとに検証する。破壊されない対象の選択、QA 38717とQA 36348の指定カードは依存カードの対応後に確認する。ツインパクト混成100戦はシード1〜100を分割して検証済み。 QA 38714は実カードで確認済み。QA 40363はアシッド・テクノで確認済み。希望のジョー星を必要とする2件は依存カードへの対応後に確認する。 QA 44192はタンクリオ-L8・パトファール-P4・シェケダン・ドメチアーレで確認済み。QA 44196は偽りの嘘 ネメシスの対応後に実カードで確認する。 快速のハッチャキのシールド・ゴー単独の置換は確認済み。ザハ・エルハの対応後に競合を実カードで確認する。",
     "nextRequestedCards": [],
     "printVerificationPending": [
@@ -944123,12 +944141,12 @@
       ]
     },
     "registrationTarget": {
-      "target": 11896,
+      "target": 11895,
       "startCount": 11844,
       "currentCount": 11895,
-      "remaining": 1,
-      "status": "requested-batch-complete-partner-deferred",
-      "phase": 2811,
+      "remaining": 0,
+      "status": "kizuna-excluded-by-user",
+      "phase": 2812,
       "actionableRemaining": 0
     },
     "deferredRegistrationCandidates": [
@@ -947818,15 +947836,15 @@
       "automaticNetlifyUpdates": false
     },
     "activeUserRegistrationGoal": {
-      "status": "active-manual-user-request",
+      "status": "completed-with-user-exclusion",
       "userInstruction": "目標枚数を変更して全部対応して",
       "scope": "Current released/published pending inventory; do not add future unpublished cards automatically.",
       "startedAt": "2026-12-10T22:35:17.137Z",
       "baseline": "f8d5d7dcbe0b7193b6db3e1fe09628b9800cb146",
       "startNames": 11844,
-      "target": 11887,
-      "currentNames": 11886,
-      "remaining": 1,
+      "target": 11886,
+      "currentNames": 11895,
+      "remaining": 0,
       "targetCards": [
         {
           "id": "dmex08-305",
@@ -947954,8 +947972,8 @@
           "id": "dm23bd4-010",
           "name": "キズナ・チャージャー",
           "category": "partner-format-required",
-          "status": "user-deferred-partner-format",
-          "reason": "User explicitly deferred this partner-format card for one-on-one play; no multiplayer or save/network schema change is authorized."
+          "status": "excluded-by-user",
+          "reason": "今後の追加候補から除外し、デッキへの採用も不可。既存ID・保存データは保持。"
         },
         {
           "id": "dmex08-181",
@@ -948248,7 +948266,8 @@
       "netlify": false,
       "automaticRegistrationPaused": true,
       "lastVerifiedPhase": 2770,
-      "actionableRemaining": 0
+      "actionableRemaining": 0,
+      "note": "Original 43-type target now excludes Kizuna Charger by user instruction. Later explicitly requested additions are preserved and included in current names."
     },
     "resolvedRegistrationValidations": [
       {
@@ -989065,6 +989084,17 @@
       ],
       "pushed": false,
       "netlifyUpdated": false
+    },
+    "latestDeckSelectionPolicy": {
+      "phase": 2812,
+      "artifact": "tools/card-selection-policy-2812.json",
+      "status": "verified-local",
+      "registeredNames": 11895,
+      "excludedCards": [
+        "dm23bd4-010"
+      ],
+      "candidateReview": "tools/card-candidate-review-2812.json",
+      "next": "通常登録・定期実行を再開しない。ユーザーが選んだ候補を公式全文・基本情報・画像・制限・再録・裁定と照合して実装する。キズナ・チャージャーは候補に戻さない。"
     }
   },
   "registeredCardVerification": {
@@ -1041244,19 +1041274,19 @@
   },
   "registrationStop": {
     "phase": 2811,
-    "threshold": 11896,
+    "threshold": 11895,
     "supportedNames": 11895,
     "pendingNames": 1,
-    "checkedAt": "2026-12-12T22:33:20.917Z",
+    "checkedAt": "2026-12-13T07:49:43.633608+09:00",
     "registrationStopped": true,
-    "status": "requested-batch-complete-partner-deferred",
+    "status": "kizuna-excluded-by-user",
     "automationId": "duema-deck-lab",
     "automationStatus": "PAUSED",
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
     "mode": "manual-current-session",
     "userInstruction": "500種類追加して",
     "checkpoint": "tools/target10000-registration-checkpoint-2741.json",
-    "resume": "Stop after requested three-card batch. Preserve pending partner card and all earlier verification gaps. Reconcile released official detail/reprint entries after 2026-12-19; do not restart automation, bulk registration, push, publication or Netlify.",
+    "resume": "通常登録・定期実行を再開しない。ユーザーが選んだ候補を公式全文・基本情報・画像・制限・再録・裁定と照合して実装する。キズナ・チャージャーは候補に戻さない。",
     "previousStop": {
       "phase": 1917,
       "threshold": 10000,
@@ -1041329,6 +1041359,8 @@
     "supplement": "Historical pending verification and interrupted full npm test remain preserved. Current registration batch is fully verified; no publication requested.",
     "completionReceipt": "tools/target11355-completion-2409.json",
     "localCommit": "836b7af2765656549a2312a0bb227ca888587b37",
-    "reason": "いまの追加が終わったら一旦止めて プッシュして公開して"
+    "reason": "いまの追加が終わったら一旦止めて プッシュして公開して",
+    "excludedNames": 1,
+    "actionablePendingNames": 0
   }
 }
