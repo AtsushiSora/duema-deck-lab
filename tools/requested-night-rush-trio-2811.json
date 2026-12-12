@@ -1,0 +1,238 @@
+{
+  "phase": 2811,
+  "kind": "requested-three-night-rush-previews",
+  "status": "verified-local",
+  "checkedAt": "2026-12-12T22:33:20.917Z",
+  "baseline": "4cc185231264a1527349e0750428dde718c36f91",
+  "before": 11892,
+  "supported": 11895,
+  "catalogueNames": 11896,
+  "pendingNames": 1,
+  "added": [
+    {
+      "id": "dm26rp4-057",
+      "name": "邪影 シンゴン=リンゴ / ♪コウフクロン サガシタトキ ワカレガール"
+    },
+    {
+      "id": "dm26rp4-055",
+      "name": "邪星 ラウラ=アルデ"
+    },
+    {
+      "id": "dm26rp4-068",
+      "name": "邪精 ネコマタ=サイネリア"
+    }
+  ],
+  "manifest": "tools/support-phase-2811.json",
+  "priority": "User requested the proposed practical candidates: low-cost creature removal spell plus grave summon, reusable-from-grave body/blocker, and optional entry battle. These are utility assessments, not a claim of tournament adoption before release.",
+  "implementation": "Pinned complete printed faces reuse existing g568Alt generic2 Night Rush, blocker, max3 opponent bounce and optional Fight240. No engine, action schema or saved deck/history format changes.",
+  "officialVerification": {
+    "command": [
+      "node",
+      "tools/verify-support-manifest.mjs",
+      "tools/support-phase-2811.json"
+    ],
+    "status": "passed",
+    "fullImagesVisuallyReviewed": true,
+    "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+    "rarities": [
+      "C",
+      "C",
+      "C"
+    ],
+    "limits": {
+      "dm26rp4-057": 4,
+      "dm26rp4-055": 4,
+      "dm26rp4-068": 4
+    }
+  },
+  "invariants": {
+    "dist/cards.json": {
+      "oldRowsUnchanged": 11892,
+      "newRows": 3,
+      "sha256": "e929e54394585e6a52b70f2b39a486716509b5a7564f2dd390c944a8d8f2828e"
+    },
+    "dist/details.json": {
+      "oldRowsUnchanged": 11915,
+      "newRows": 3,
+      "sha256": "e78a22f19414468ce360777e7ac1bd09c62882667afe94ce841f92095d105566"
+    },
+    "dist/catalogue.json": {
+      "oldRowsUnchanged": 11915,
+      "newRows": 3,
+      "sha256": "35aae89879cf9cecd167b7c531d994036fc4c8ff98fe0e1b38f8b53b4ebb10d2"
+    }
+  },
+  "rows": 11895,
+  "nameKeyUnique": 11895,
+  "duplicates": 0,
+  "tests": 115,
+  "focusedTests": 85,
+  "relatedTests": 30,
+  "validation": [
+    {
+      "name": "official-final",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2811.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.424,
+      "log": "tmp/duema2811/official-final.log",
+      "sha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66",
+      "evidence": "tools/official-evidence-2811/validation-official-final.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "focused-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2811-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.715,
+      "log": "tmp/duema2811/focused-final.log",
+      "sha256": "7cafee8fdb66aa156fc51edf236b7ac1e7510abe495066189afa7870e9086dde",
+      "evidence": "tools/official-evidence-2811/validation-focused-final.log.gz",
+      "tests": 85,
+      "failed": 0
+    },
+    {
+      "name": "night-regression",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Night Rush pays three generic|Night Rush reuses grave|Night Rush permission is|Night Rush unavailable|Night Rush can attack|Night Rush return does not|Night Rush is usable under Genmu|Night Rush printed cost remains",
+        "tests/standard2725-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.195,
+      "log": "tmp/duema2811/night-regression.log",
+      "sha256": "4f14fb7048b29a68874db1b60b153e70576f56bcf940d535a859e96a1b9f50a2",
+      "evidence": "tools/official-evidence-2811/validation-night-regression.log.gz",
+      "tests": 16,
+      "failed": 0
+    },
+    {
+      "name": "battle-regression",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=mandatory fights cannot skip|effect battles do not tap|equal power destroys both|a changed incarnation|selection excludes non-creature",
+        "tests/standard240-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.185,
+      "log": "tmp/duema2811/battle-regression.log",
+      "sha256": "77a3584b5807d14a7e05c85ae2be836fa3138a78d3559b6ef0c48b72b92dcf9b",
+      "evidence": "tools/official-evidence-2811/validation-battle-regression.log.gz",
+      "tests": 5,
+      "failed": 0
+    },
+    {
+      "name": "artwork",
+      "command": [
+        "node",
+        "--test",
+        "tests/card-art.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.318,
+      "log": "tmp/duema2811/artwork.log",
+      "sha256": "daa8f2eaf7bd6dc8d8b09bb672c7aff9ff77a61d7562c76089a643f96fd0d558",
+      "evidence": "tools/official-evidence-2811/validation-artwork.log.gz",
+      "tests": 9,
+      "failed": 0
+    },
+    {
+      "name": "check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.892,
+      "log": "tmp/duema2811/check.log",
+      "sha256": "4e615a635a2fdf76c5f632b796a87543520cdd776ecd686b8c727c65864461b8",
+      "evidence": "tools/official-evidence-2811/validation-check.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "audit",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.943,
+      "log": "tmp/duema2811/audit.log",
+      "sha256": "b8d7774c6d26a73ead676615a934d0cb5d41ce63ce40b8caab8a4088629e54fc",
+      "evidence": "tools/official-evidence-2811/validation-audit.log.gz",
+      "tests": 0,
+      "failed": 0
+    }
+  ],
+  "correctedAttempts": [
+    {
+      "name": "focused",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2811-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.515,
+      "log": "tmp/duema2811/focused.log",
+      "sha256": "2930ae6093e35951d3aae43ef2ae980e7faf03f8fd1a0bd451a16214f86b7d9d",
+      "evidence": "tools/official-evidence-2811/validation-focused.log.gz",
+      "tests": 77,
+      "failed": 8
+    }
+  ],
+  "corrections": [
+    "Full official image review corrected Shingon reminder transcription from このカード to このクリーチャー before registration; final official verification passed.",
+    "Initial fixture expected Apul to prohibit the summon action. Official QA40182/42055 confirms it may be paid but stays in grave; corrected all six assertions and verified payment, no entry and card conservation. No engine change was needed.",
+    "Initial exact-cost3 spell target fixture used cost6 dm01-001. Replaced it with actual cost3 dm01-080 and used cost4 Brush as the excluded boundary target."
+  ],
+  "postReleaseRechecks": [
+    {
+      "id": "dm26rp4-057",
+      "name": "邪影 シンゴン=リンゴ / ♪コウフクロン サガシタトキ ワカレガール",
+      "after": "2026-12-19",
+      "reason": "Complete official product preview verified before release; reconcile future official detail/search/reprint listing while preserving the printed-number ID."
+    },
+    {
+      "id": "dm26rp4-055",
+      "name": "邪星 ラウラ=アルデ",
+      "after": "2026-12-19",
+      "reason": "Complete official product preview verified before release; reconcile future official detail/search/reprint listing while preserving the printed-number ID."
+    },
+    {
+      "id": "dm26rp4-068",
+      "name": "邪精 ネコマタ=サイネリア",
+      "after": "2026-12-19",
+      "reason": "Complete official product preview verified before release; reconcile future official detail/search/reprint listing while preserving the printed-number ID."
+    }
+  ],
+  "limitations": [
+    "No new physical iPhone or live authenticated two-account browser match; both-seat encrypted authoritative service moves and JSON/AES continuation passed.",
+    "Historical full npm test, broad manual UI games and prior broad playback/CPU timing comparisons remain interrupted/unconfirmed.",
+    "Partner-only Kizuna Charger remains user-deferred for one-on-one."
+  ],
+  "next": "Stop after requested three-card batch. Preserve pending partner card and all earlier verification gaps. Reconcile released official detail/reprint entries after 2026-12-19; do not restart automation, bulk registration, push, publication or Netlify.",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}
