@@ -1,0 +1,158 @@
+{
+  "phase": 2805,
+  "kind": "expanded-sidebar-sideways-shields",
+  "status": "verified-local",
+  "baseline": "6adbce9f1eadac6f4fdcace6d49c0eee4cea0637",
+  "checkedAt": "2026-12-12T18:23:10.848553+09:00",
+  "request": "Place sideways shields below the graveyard in the side column",
+  "supportedNamesBefore": 11886,
+  "supportedNamesAfter": 11886,
+  "addedNames": 0,
+  "changes": [
+    "Move both players shields into the expanded information sidebar immediately after graveyard resources in manual and friend-battle renderers",
+    "Rotate artwork only: own 90 degrees, opponent 270 degrees; keep numbers upright and face-up artwork visible",
+    "42x30px tiles in a vertically scrolling rail; keep native shield and face-up inspector actions",
+    "Free the former top/bottom shield lane for battle cards; update module and CSS cache keys"
+  ],
+  "validation": [
+    {
+      "name": "board-fit",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 0.149,
+      "log": "/tmp/duema-shields2805-board-fit.log",
+      "logSha256": "8335b87ced5f9c4ecacd481d27c25f200b05a2fbff58487d3ba4cf6cd27faf2f",
+      "tests": 8
+    },
+    {
+      "name": "online-ui",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 0.309,
+      "log": "/tmp/duema-shields2805-online-ui.log",
+      "logSha256": "d74d44a4f69f6fb6ce8c71bd92775f137ceb76030d5d188b1703b07bcdc15b51",
+      "tests": 54
+    },
+    {
+      "name": "manual-shields",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 1.136,
+      "log": "/tmp/duema-shields2805-manual-shields.log",
+      "logSha256": "1861ce6c2c93f04fbfa4953e2a849582fe265afb7c3588f768b5f0d59eeced5e",
+      "tests": 4
+    },
+    {
+      "name": "check",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 25.697,
+      "log": "/tmp/duema-shields2805-check.log",
+      "logSha256": "6143032c39c3ed7177890d2422cac792bfcc3f411bb318464074a8b6f8ff52db",
+      "tests": null
+    },
+    {
+      "name": "final-check",
+      "status": "passed",
+      "exit": 0,
+      "seconds": 25.689,
+      "log": "/tmp/duema-shields2805-final-check.log",
+      "logSha256": "6143032c39c3ed7177890d2422cac792bfcc3f411bb318464074a8b6f8ff52db",
+      "tests": null
+    }
+  ],
+  "browser": {
+    "surface": "Local in-app browser viewport overrides; deterministic actual manualScreenHTML and onlineScreenHTML renderers, not a live two-account match",
+    "manual": {
+      "viewports": [
+        [
+          390,
+          572
+        ],
+        [
+          320,
+          568
+        ],
+        [
+          844,
+          390
+        ]
+      ],
+      "countsPerPlayer": [
+        0,
+        5,
+        12
+      ],
+      "tiles": [
+        42,
+        30
+      ],
+      "zeroPhantomTiles": 0,
+      "graveBottomAndShieldTopAt390": [
+        [
+          152,
+          154
+        ],
+        [
+          347,
+          367
+        ]
+      ],
+      "ownFaceupArtwork": {
+        "loadedImage": [
+          650,
+          907
+        ],
+        "display": "block",
+        "rotatedBounds": [
+          42,
+          30
+        ],
+        "transform": "matrix(0, 1, -1, 0, -15, -21)"
+      },
+      "twelveAt320": {
+        "scrollTop": 354,
+        "maxScroll": 354,
+        "lastBottom": 425,
+        "trackBottom": 426
+      },
+      "documentOverflow": false
+    },
+    "online": {
+      "viewport": [
+        390,
+        572
+      ],
+      "shieldsPerPlayer": 12,
+      "tiles": [
+        42,
+        30
+      ],
+      "belowGraveyard": true,
+      "lastReachable": {
+        "scrollTop": 335,
+        "maxScroll": 335,
+        "lastBottom": 445,
+        "trackBottom": 446
+      },
+      "documentOverflow": false
+    },
+    "normalAndAll": "Separate tabletop renderer branches and expanded-only CSS remain unchanged"
+  },
+  "preserved": [
+    "Card IDs, save data and battle rules",
+    "Native shield choice and public/private identity boundaries",
+    "Normal and All layout branches"
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "limitations": [
+    "Not tested on physical iPhone Safari or in a new live two-account match",
+    "Historical 30 full-game manual UI scans and broad playback/CPU timing comparisons remain unconfirmed; see tools/block-arrow-2803.json",
+    "On short screens, scroll within shield rail to see all cards"
+  ],
+  "release": {
+    "pushed": false,
+    "published": false,
+    "netlifyUpdated": false
+  }
+}

@@ -29,7 +29,7 @@ body.expanded-playing .expanded-side .play-player>:is(strong,small,.player-avata
 body.expanded-playing .expanded-side :is(.play-resources,.play-special-zones){display:flex;flex-direction:column;flex:none;align-items:stretch;justify-content:flex-start;gap:2px;width:100%;height:auto!important;min-height:0;padding:0;background:transparent!important;overflow:visible}
 body.expanded-playing .expanded-side :is(span,button){color:var(--expanded-board-ink,#fff)!important;text-align:center;text-shadow:var(--expanded-board-shadow,-1px -1px 1px #000,1px 1px 1px #000);font-size:9px!important;line-height:12px;white-space:normal;overflow-wrap:anywhere}
 body.expanded-playing .expanded-side b{font-size:inherit;color:inherit}
-body.expanded-playing .expanded-side .play-resources>*{flex:none;min-width:0;max-width:100%;height:auto!important;min-height:24px;padding:2px 1px;border-radius:4px;background:transparent!important}
+body.expanded-playing .expanded-side .play-resources>*{flex:none;min-width:0;max-width:100%;height:auto!important;min-height:18px;padding:1px;border-radius:4px;background:transparent!important}
 body.expanded-playing .expanded-side :is(.field-overview-button,.play-special-zones button,.direct-attack,.field-hyper-button){display:block;flex:none;width:100%;height:auto;min-height:24px;padding:2px;border:1px solid var(--battle-line,#83ac99);border-radius:4px;background:transparent}
 body.expanded-playing .expanded-side .online-mana-preview{display:none}
 body.expanded-playing .play-board .play-creatures{flex:1!important;min-height:0!important;order:1;overflow:auto}
@@ -46,15 +46,19 @@ html[data-playmat]:not([data-playmat="standard"]) body.expanded-playing .own-fie
 @media(max-height:680px){body.expanded-playing .tabletop-status.is-unified{flex-basis:44px;height:44px;min-height:44px;max-height:44px}}
 @media(forced-colors:active){body.expanded-playing .expanded-side{--expanded-board-ink:CanvasText;--expanded-board-shadow:none}}
 
-/* A horizontal shield lane must override the older vertical-rail rules. */
-body.expanded-playing .play-board .play-shields{display:flex!important;flex-direction:row!important;align-items:center;gap:4px;height:38px!important;min-height:38px;max-height:38px;padding:0!important;border:0;background:transparent!important}
-body.expanded-playing .play-shields>.zone-caption{display:flex;flex:0 0 32px;width:32px;min-width:32px;height:32px!important;min-height:32px;max-height:32px;padding:0;border:0;background:transparent!important;font-size:9px}
+/* Keep sideways shields below the graveyard in the information sidebar. */
+body.expanded-playing .expanded-side>.play-shields{display:flex!important;flex:1 1 0!important;flex-direction:column!important;align-items:stretch;gap:2px;width:100%;height:auto!important;min-height:80px;max-height:none;order:2;padding:0!important;border:0;background:transparent!important}
+body.expanded-playing .play-shields>.zone-caption{display:flex;flex:0 0 18px;align-items:center;justify-content:center;gap:2px;width:100%;min-width:0;height:18px!important;min-height:18px;max-height:18px;padding:0;border:0;background:transparent!important;font-size:9px}
 body.expanded-playing .play-shields>.zone-caption:after{display:none!important}
-body.expanded-playing .play-shields>.shield-tiles{display:flex!important;flex:1;align-items:center;gap:4px;width:auto!important;min-width:0;height:34px!important;min-height:34px;padding:1px!important;overflow-x:auto!important;overflow-y:hidden!important;visibility:visible!important;touch-action:pan-x;scrollbar-width:thin}
-body.expanded-playing .shield-tiles>.board-card-slot{display:block;flex:0 0 23px!important;width:23px!important;height:32px!important;min-width:23px;min-height:32px}
-body.expanded-playing .shield-tiles .shield-tile{display:block;flex:0 0 23px!important;width:23px!important;height:32px!important;min-width:23px;min-height:32px;max-width:none;padding:0;background-size:cover}
-body.expanded-playing .shield-tiles .shield-tile>.shield-tile-number{display:block!important}
-body.expanded-playing .play-shields>.shield-faceup-button{flex:0 0 auto;max-width:44px;min-height:28px;padding:1px;background:transparent}
+body.expanded-playing .play-shields>.shield-tiles{display:flex!important;flex:1 1 0;flex-direction:column!important;align-items:center;gap:3px;width:100%!important;min-width:0;height:auto!important;min-height:0;padding:1px!important;overflow-x:hidden!important;overflow-y:auto!important;visibility:visible!important;touch-action:pan-y;scrollbar-width:thin}
+body.expanded-playing .shield-tiles>.board-card-slot{display:block;position:relative;flex:0 0 30px!important;width:42px!important;height:30px!important;min-width:42px;min-height:30px}
+body.expanded-playing .shield-tiles .shield-tile{display:block;position:relative;flex:0 0 30px!important;width:42px!important;height:30px!important;min-width:42px;min-height:30px;max-width:none;padding:0;overflow:hidden;background:#10263c!important}
+body.expanded-playing .shield-tiles .shield-tile:not(.is-face-up)::before{content:'';position:absolute;left:50%;top:50%;width:30px;height:42px;background:url('assets/home-card-back.jpg') center/contain no-repeat;transform:translate(-50%,-50%) rotate(90deg);pointer-events:none}
+body.expanded-playing .shield-tiles .shield-tile>.shield-faceup-art{display:block!important;position:absolute;inset:auto!important;left:50%!important;top:50%!important;width:30px;height:42px;transform:translate(-50%,-50%) rotate(90deg);pointer-events:none}
+body.expanded-playing .opponent-field .shield-tile:not(.is-face-up)::before,body.expanded-playing .opponent-field .shield-tile>.shield-faceup-art{transform:translate(-50%,-50%) rotate(270deg)}
+body.expanded-playing .shield-tiles .shield-tile>.shield-tile-number{display:block!important;font-size:9px!important;line-height:12px;transform:none}
+body.expanded-playing .shield-tiles .shield-tile>.shield-card-count{position:absolute;top:0;right:0;z-index:2;font-size:8px!important;background:#061626e8}
+body.expanded-playing .play-shields>.shield-faceup-button{flex:0 0 auto;max-width:100%;min-height:20px;padding:1px;background:transparent}
 /* Give the hand artwork the complete card frame instead of a cropped strip. */
 body.expanded-playing .hand-shelf-cards{align-items:stretch;min-height:0;padding:3px 2px 6px!important}
 body.expanded-playing .hand-shelf-card{flex:0 0 auto!important;width:auto!important;max-width:none!important;height:100%!important;min-height:0!important;aspect-ratio:5/7;padding:0!important}
