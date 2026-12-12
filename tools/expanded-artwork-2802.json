@@ -1,0 +1,204 @@
+{
+  "phase": 2802,
+  "kind": "expanded-shield-and-hand-artwork",
+  "status": "verified-local",
+  "baseline": "1c8a7d1e",
+  "checkedAt": "2026-12-12T16:01:23.078319+09:00",
+  "request": "Fix the expanded-mode display shown in the supplied screenshot",
+  "rootCause": "Phase 2800 reserved a 38px horizontal shield lane without overriding the older vertical-rail caption height and direction. The 44px caption consumed the lane and caused fitted shield tiles to be hidden. Legacy hand name/cost strips also obscured card artwork.",
+  "changes": [
+    "Explicit horizontal shield lane, transparent 32px caption, visible 34px scrolling track and 23x32px shield cards",
+    "Prevent shield cards from shrinking when more than five are present; preserve native count and face-up inspector buttons",
+    "Fit complete hand artwork at its printed aspect ratio and remove duplicate name/cost strips",
+    "Move bottom spectator hand switches to the right so the cards use the full hand height",
+    "Remove duplicate battle card name/index overlays, retain state and power labels",
+    "Keep the compact header, native selection/zoom, privacy and all other layout modes unchanged"
+  ],
+  "supportedNamesBefore": 11886,
+  "supportedNamesAfter": 11886,
+  "addedNames": 0,
+  "validation": [
+    {
+      "name": "board-fit",
+      "status": "passed",
+      "seconds": 0.104,
+      "tests": 8,
+      "logSha256": "d3bc29ddedbbb3c048c654ca6d9bef22218475a0b8194f3f026154c5be86ae6d"
+    },
+    {
+      "name": "card-art",
+      "status": "passed",
+      "seconds": 0.19,
+      "tests": 9,
+      "logSha256": "f37d4a5680c346c4bb23a389702ab340b5b6b71ceaad9a6306211c00e6766d09"
+    },
+    {
+      "name": "app",
+      "status": "passed",
+      "seconds": 1.207,
+      "tests": 6,
+      "logSha256": "2f5e535112b1deee1d92a2892aa27b2d51a8881fb5e8402fce354909b0f74e78"
+    },
+    {
+      "name": "check",
+      "status": "passed",
+      "seconds": 25.224,
+      "tests": null,
+      "logSha256": "7efbca48d2c6fd45414a9bc22ea2d3f198290a200f255edd6981058e5cf22629"
+    }
+  ],
+  "browser": {
+    "surface": "Local desktop browser with viewport overrides; not physical iPhone Safari",
+    "scenario": "Deterministic real manualScreenHTML and onlineScreenHTML renderers with real artwork binding and bindFittedBoard; not a live two-account match",
+    "fixtures": {
+      "manual": "tests/target-fixture.mjs setup/give; 0, 5 and 12 shields per player; one face-up own shield; own battle with tapped and untapped creatures; opposing Gashagon Twinpact; six-card spectator hand; mobile true, tabletop false",
+      "online": "browser.fixtureModule in tools/online-hand-rail-2798.json; tabletop false, guide false, shieldCount 12, bindFittedBoard instead of bindGuideScreen"
+    },
+    "normalFiveShields": {
+      "viewport": [
+        390,
+        572
+      ],
+      "documentSize": [
+        390,
+        572
+      ],
+      "allTenTilesVisible": true,
+      "tileSize": [
+        23,
+        32
+      ],
+      "trackHeight": 34,
+      "laneHeight": 38,
+      "laneBackground": "rgba(0,0,0,0)",
+      "faceUpOwnFirstShieldVisible": true,
+      "handCardSize": [
+        70,
+        98
+      ],
+      "handArtworkSize": [
+        68,
+        96
+      ],
+      "directHandNameDisplay": "none",
+      "imagesLoaded": true,
+      "cpuSwitches": {
+        "width": 44,
+        "height": 40,
+        "right": 385
+      }
+    },
+    "twelveShields": [
+      {
+        "viewport": [
+          390,
+          572
+        ],
+        "documentSize": [
+          390,
+          572
+        ],
+        "perPlayer": 12,
+        "tileSize": [
+          23,
+          32
+        ],
+        "horizontalScrolling": true,
+        "visibility": "visible"
+      },
+      {
+        "viewport": [
+          320,
+          568
+        ],
+        "documentSize": [
+          320,
+          568
+        ],
+        "perPlayer": 12,
+        "tileSize": [
+          23,
+          32
+        ],
+        "horizontalScrolling": true,
+        "visibility": "visible"
+      }
+    ],
+    "zeroShields": {
+      "viewport": [
+        320,
+        568
+      ],
+      "documentSize": [
+        320,
+        568
+      ],
+      "perPlayer": 0,
+      "phantomTiles": 0
+    },
+    "onlineTwelveShields": {
+      "viewport": [
+        320,
+        568
+      ],
+      "documentSize": [
+        320,
+        568
+      ],
+      "perPlayer": 12,
+      "tileSize": [
+        23,
+        32
+      ],
+      "nativeArrowKeysScrolledToLast": true,
+      "scrollLeft": 110,
+      "maxScroll": 110,
+      "lastCardRight": 254,
+      "trackRight": 255,
+      "handArtworkSize": [
+        54.5703125,
+        78
+      ],
+      "handCardSize": [
+        58.5703125,
+        82
+      ],
+      "directHandNameDisplay": "none"
+    },
+    "onlineLandscape": {
+      "viewport": [
+        844,
+        390
+      ],
+      "documentSize": [
+        844,
+        390
+      ],
+      "perPlayer": 12,
+      "tileSize": [
+        23,
+        32
+      ],
+      "trackHeight": 34,
+      "visibility": "visible"
+    },
+    "battleDuplicateNameDisplay": "none"
+  },
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "limitations": [
+    "Presentation fixtures only; no new live two-account session",
+    "Historical full suite remains unconfirmed and was not rerun",
+    "Previous 30 full-game manual UI scans remain unconfirmed"
+  ],
+  "preserved": [
+    "Original card IDs, saved decks, history and formats",
+    "Native shield selection, face-up inspection and hand card actions",
+    "Tap state and power indicators, current selections, zoom and room revision",
+    "Normal and All layout CSS"
+  ],
+  "release": {
+    "pushed": false,
+    "published": false,
+    "netlifyUpdated": false
+  }
+}
