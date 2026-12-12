@@ -1,0 +1,52 @@
+{
+  "phase": 2787,
+  "kind": "pages-release",
+  "status": "verified-release-preparation",
+  "checkedAt": "2026-12-12T11:03:43.963559+09:00",
+  "request": "プッシュして",
+  "version": "0.722.47",
+  "sourceBeforeRelease": "84491887",
+  "supportedNames": 11886,
+  "addedNames": 0,
+  "features": [
+    "Cycle display with one tap: 通常 → 拡大 → 全部 → 通常",
+    "Normal layout gives battle cards more room and keeps them larger than mana/hand cards",
+    "Move counts to right-side rails and make board labels transparent over playmats"
+  ],
+  "reusedValidation": [
+    "tools/normal-sidebar-2784.json",
+    "tools/normal-transparency-2785.json",
+    "tools/battle-layout-cycle-2786.json"
+  ],
+  "validation": [
+    {
+      "name": "updates",
+      "status": "passed",
+      "seconds": 0.755,
+      "tests": 7,
+      "logSha256": "e062a9478017284f6137a3f0433f77ec18fe4197500db5e84f46ad4528113bc9"
+    },
+    {
+      "name": "check",
+      "status": "passed",
+      "seconds": 25.051,
+      "tests": null,
+      "logSha256": "848df3845a661ee960e58c86e00ec5c71dcab950ce5200f5eff884b77fd0d650"
+    }
+  ],
+  "publicationPlan": {
+    "method": "Normal fast-forward main push; existing GitHub Pages workflow",
+    "page": "https://atsushisora.github.io/duema-deck-lab/?app_update=0.722.47",
+    "netlifyUpdated": false,
+    "netlifyGithubHookActive": false,
+    "netlifyWorkflow": "workflow_dispatch only; do not dispatch",
+    "commitMarker": "[skip netlify]",
+    "netlifyBaselineDeploy": "6b0339a3c70a75ba4e6a5808",
+    "skipMarkerOfficialSource": "https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/#skip-a-deploy"
+  },
+  "preserved": [
+    "Existing card IDs and deck/battle save formats",
+    "Full npm test remains 中断・合否未確認; not rerun",
+    "Previous 30 full-game manual UI scans remain unconfirmed; not rerun"
+  ]
+}
