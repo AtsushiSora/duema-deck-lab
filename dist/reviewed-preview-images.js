@@ -51,5 +51,7 @@ export const REVIEWED_PREVIEW_IMAGES={
   "dm26rp4-001": "assets/card-previews/dm26rp4-001.jpg",
   "dm26rp4-DM1": "https://dm.takaratomy.co.jp/wp-content/themes/dm2019/img/product/dm26rp4/precedence/05.jpg",
   "dm26rp4-046": "https://dm.takaratomy.co.jp/wp-content/themes/dm2019/img/product/dm26rp4/precedence/27.jpg",
-  "dm26rp4-069": "https://dm.takaratomy.co.jp/wp-content/themes/dm2019/img/product/dm26rp4/all-precedence/116.jpg"
+  "dm26rp4-069": "https://dm.takaratomy.co.jp/wp-content/themes/dm2019/img/product/dm26rp4/all-precedence/116.jpg",
+  "dm26rp4-022": "https://dm.takaratomy.co.jp/wp-content/themes/dm2019/img/product/dm26rp4/all-precedence/069.jpg",
+  "dm26rp4-063": "https://dm.takaratomy.co.jp/wp-content/themes/dm2019/img/product/dm26rp4/all-precedence/110.jpg"
 };

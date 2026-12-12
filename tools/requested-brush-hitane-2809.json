@@ -1,0 +1,271 @@
+{
+  "phase": 2809,
+  "kind": "requested-two-official-previews",
+  "status": "verified-local",
+  "checkedAt": "2026-12-12T22:07:15.967Z",
+  "baseline": "38d08acdcaf48021eabfb06c8715cc94942fb4e7",
+  "before": 11887,
+  "supported": 11889,
+  "catalogueNames": 11890,
+  "pendingNames": 1,
+  "added": [
+    {
+      "id": "dm26rp4-022",
+      "name": "邪旋 ブラシ=イッピツ"
+    },
+    {
+      "id": "dm26rp4-063",
+      "name": "ヒタネ=ガーシマ / 「百発百中だぞ」"
+    }
+  ],
+  "manifest": "tools/support-phase-2809.json",
+  "implementation": "Reuse exact pinned specs with existing Draw / opponent-choice Discard / random Discard / triggerPlus / g2721StayBurst handlers. No engine or save-format changes.",
+  "officialVerification": {
+    "status": "passed",
+    "command": [
+      "node",
+      "tools/verify-support-manifest.mjs",
+      "tools/support-phase-2809.json"
+    ],
+    "officialProduct": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+    "fullImagesVisuallyReviewed": true,
+    "printedColors": {
+      "dm26rp4-022": [
+        "水"
+      ],
+      "dm26rp4-063": [
+        "闇"
+      ]
+    },
+    "note": "Brush is mono-Water according to the official full image, despite a secondary list describing Water/Dark. Formal name is 邪旋 ブラシ=イッピツ, correcting requested イッピ."
+  },
+  "invariants": {
+    "dist/cards.json": {
+      "oldRowsUnchanged": 11887,
+      "newRows": 2,
+      "sha256": "d8697f5bd05b83914e8f1d7b22accf28e9a15ab4b6a8e55c575bc1a2bafb8f66"
+    },
+    "dist/details.json": {
+      "oldRowsUnchanged": 11910,
+      "newRows": 2,
+      "sha256": "fd02ce3010a45ee1c64588cdca3d4e23ed453186acedf8756aab8394f4b96771"
+    },
+    "dist/catalogue.json": {
+      "oldRowsUnchanged": 11910,
+      "newRows": 2,
+      "sha256": "04ee0b369320e44284580fee47b56749b4017707f44f096ce2f1fcc1ffade8b1"
+    }
+  },
+  "rows": 11889,
+  "nameKeyUnique": 11889,
+  "duplicates": 0,
+  "tests": 131,
+  "validation": [
+    {
+      "name": "focused-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2809-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.548,
+      "log": "tmp/duema2809/focused-final.log",
+      "sha256": "d84f58bdb2633a203a30a27ea879fe7c381f68d8669e43b647c8aaaacc63bb13",
+      "evidence": "tools/official-evidence-2809/validation-focused-final.log.gz",
+      "tests": 49,
+      "failed": 0
+    },
+    {
+      "name": "stay-regression",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2806-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.229,
+      "log": "tmp/duema2809/stay-regression.log",
+      "sha256": "0a7e27589d5fc418f1d104133dbcd6740f01b8e331c09d80a39bfe6c77682301",
+      "evidence": "tools/official-evidence-2809/validation-stay-regression.log.gz",
+      "tests": 43,
+      "failed": 0
+    },
+    {
+      "name": "trigger-regression",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=simultaneous double break|first single break|one stacked shield|two actual single|creature entry suppression",
+        "tests/standard451-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 7.489,
+      "log": "tmp/duema2809/trigger-regression.log",
+      "sha256": "a784caeee97da6f8e9fe9744e16f082763cfef29de834512f6ee4715adc3f763",
+      "evidence": "tools/official-evidence-2809/validation-trigger-regression.log.gz",
+      "tests": 30,
+      "failed": 0
+    },
+    {
+      "name": "artwork-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/card-art.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.204,
+      "log": "tmp/duema2809/artwork-final.log",
+      "sha256": "73fc32af8ede759ab487d33d0086538cb627599849004a632f57594d2a332a90",
+      "evidence": "tools/official-evidence-2809/validation-artwork-final.log.gz",
+      "tests": 9,
+      "failed": 0
+    },
+    {
+      "name": "compatibility",
+      "command": [
+        "node",
+        "tools/check-online-compatibility.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.243,
+      "log": "tmp/duema2809/compatibility.log",
+      "sha256": "930d9166d7c0a4a0193de8d343ea94d5146eeedb848638347388d7581b54c666",
+      "evidence": "tools/official-evidence-2809/validation-compatibility.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "physical-metadata",
+      "command": [
+        "node",
+        "tools/check-physical-print-metadata2481.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.187,
+      "log": "tmp/duema2809/physical-metadata.log",
+      "sha256": "9c2561dd277be8a36406eb4c336b6d6f30100fb8cf3d943fcf1c273f226e7260",
+      "evidence": "tools/official-evidence-2809/validation-physical-metadata.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "check-final-metadata",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.999,
+      "log": "tmp/duema2809/check-final-metadata.log",
+      "sha256": "3feb02a31b1f48f28d383c4e73671c7d76b31598b018b1af9568d21391a4af9e",
+      "evidence": "tools/official-evidence-2809/validation-check-final-metadata.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "audit",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.998,
+      "log": "tmp/duema2809/audit.log",
+      "sha256": "3c8e058e38d3afd293b20360e544cf02184fb99ca8aad5a5e44166571e7c3ebc",
+      "evidence": "tools/official-evidence-2809/validation-audit.log.gz",
+      "tests": 0,
+      "failed": 0
+    }
+  ],
+  "correctedAttempts": [
+    {
+      "name": "focused",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2809-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.607,
+      "log": "tmp/duema2809/focused.log",
+      "sha256": "22061222dc74bda6780dada9d221c70c49645c1bbb3c665d20865bd4e30f61fc",
+      "evidence": "tools/official-evidence-2809/validation-focused.log.gz",
+      "tests": 39,
+      "failed": 2
+    },
+    {
+      "name": "artwork-compatibility",
+      "command": [
+        "node",
+        "--test",
+        "tests/card-art.test.mjs",
+        "tests/online-compatibility.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 0.253,
+      "log": "tmp/duema2809/artwork-compatibility.log",
+      "sha256": "a06839b04b748e8c5a9bf8a6a2f4fe3409da945386d7888f501d9ee30d388a73",
+      "evidence": "tools/official-evidence-2809/validation-artwork-compatibility.log.gz",
+      "tests": 8,
+      "failed": 1
+    },
+    {
+      "name": "check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 24.695,
+      "log": "tmp/duema2809/check.log",
+      "sha256": "1a39dc7791dcfb9a3a2328d5c2a80a529e13b130b4e5f3184c6c30ffcefa1bc0",
+      "evidence": "tools/official-evidence-2809/validation-check.log.gz",
+      "tests": 0,
+      "failed": 0
+    }
+  ],
+  "corrections": [
+    "Focused fixture initially attempted Stay Burst after Genmu already ignored the creature; corrected the expectation to no legal activation, without modifying engine rules.",
+    "Image regression exposed missing exact preview allowlist entries; added only the two visually verified official URLs.",
+    "First npm run check exposed missing physical rarity evidence; added printed R/C metadata and reran successful short check."
+  ],
+  "postReleaseRechecks": [
+    {
+      "id": "dm26rp4-022",
+      "name": "邪旋 ブラシ=イッピツ",
+      "after": "2026-12-19",
+      "reason": "Full official product preview verified before release; reconcile eventual official detail/search entry and reprint list without replacing the printed-number ID."
+    },
+    {
+      "id": "dm26rp4-063",
+      "name": "ヒタネ=ガーシマ / 「百発百中だぞ」",
+      "after": "2026-12-19",
+      "reason": "Full official product preview verified before release; reconcile eventual official detail/search entry and reprint list without replacing the printed-number ID."
+    }
+  ],
+  "limitations": [
+    "No new physical iPhone or live authenticated two-account browser match; both-seat encrypted authoritative-service moves and JSON continuation passed.",
+    "Historical full npm test, broad manual UI games and prior playback/CPU timing comparisons remain interrupted/unconfirmed.",
+    "Kizuna Charger remains user-deferred for one-on-one."
+  ],
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false,
+  "next": "Stop after this requested two-card batch. Reconcile official post-release details after 2026-12-19 without duplicate registration; do not restart scheduled or bulk registration.",
+  "metadataFinalized": "Stopped batch continuation recorded in supportExpansion.next; regenerated compatibility hash and passed npm run check on final data."
+}
