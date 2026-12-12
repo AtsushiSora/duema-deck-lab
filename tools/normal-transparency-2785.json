@@ -1,0 +1,116 @@
+{
+  "phase": 2785,
+  "kind": "normal-board-transparency",
+  "status": "verified-local",
+  "checkedAt": "2026-12-12T10:39:30.651430+09:00",
+  "baseline": "1dbc01c4",
+  "request": "Make remaining board strips and zone label backgrounds transparent so the playmat stays visible.",
+  "changes": [
+    "Remove fills from battle headings, mana summaries and state labels, sidebar hand/deck/grave/shield counts, special-zone controls and empty-board hints in normal layout",
+    "Keep artwork layers, shield backs and native controls; outline white text on either player playmat and use theme ink when no playmat is selected",
+    "Remove the colored center divider fill; retain the VS label",
+    "Keep other two layouts, menu/dialog surfaces and board geometry unchanged"
+  ],
+  "supportedNamesBefore": 11886,
+  "supportedNamesAfter": 11886,
+  "addedNames": 0,
+  "validation": [
+    {
+      "name": "layout",
+      "status": "passed",
+      "seconds": 0.867,
+      "tests": 12,
+      "logSha256": "8099e809abe292f0dffdbd20d2942023b3ba2abc5a8e7968ac40689aa7e3cdd1"
+    },
+    {
+      "name": "switch",
+      "status": "passed",
+      "seconds": 0.952,
+      "tests": 3,
+      "logSha256": "8569c464d76031b0923287682dd3012e2e574a66443613edc3d5c430998265c0"
+    },
+    {
+      "name": "check",
+      "status": "passed",
+      "seconds": 24.827,
+      "tests": null,
+      "logSha256": "9c87c183a26f08333b54994a149c5da7aa3ce0462ad9416a42f399abdc9c4b17"
+    }
+  ],
+  "browser": {
+    "surface": "Local desktop browser with viewport overrides; not a physical iPhone Safari run",
+    "actualApp": {
+      "viewport": [
+        390,
+        572
+      ],
+      "ownMat": "standard",
+      "opponentMat": "retail-shop-000000031551",
+      "boardLabelsTransparent": true,
+      "playmatImageVisible": true,
+      "nativeManaDialogOpened": true
+    },
+    "contrastFixture": {
+      "kind": "Temporary HTML generated using actual manualScreenHTML and bindGuideScreen, removed after verification",
+      "ownBackground": "white custom mat with zero shade",
+      "opponentBackground": "black custom mat with zero shade",
+      "perPlayer": {
+        "battle": 2,
+        "mana": 8,
+        "hand": 8,
+        "shields": 8,
+        "extra": 1,
+        "grave": 1
+      },
+      "allInspectedBoardLabelFillsTransparent": true,
+      "allInspectedMatLabelsWhiteAndOutlined": true,
+      "shieldBackArtworkRetained": true,
+      "responsive": [
+        {
+          "viewport": [
+            390,
+            572
+          ],
+          "documentSize": [
+            390,
+            572
+          ]
+        },
+        {
+          "viewport": [
+            844,
+            390
+          ],
+          "documentSize": [
+            844,
+            390
+          ]
+        },
+        {
+          "viewport": [
+            320,
+            568
+          ],
+          "documentSize": [
+            320,
+            568
+          ]
+        }
+      ]
+    }
+  },
+  "preserved": [
+    "Existing card IDs, deck/match save formats and mode preference IDs",
+    "Native mana/grave/shield/special-zone actions and private-card masking",
+    "Other two layouts and existing per-deck playmat selection"
+  ],
+  "limitations": [
+    "Full npm test remains 中断・合否未確認; not rerun.",
+    "Previous 30 full-game manual UI scans remain unconfirmed."
+  ],
+  "release": {
+    "pushed": false,
+    "published": false,
+    "netlifyUpdated": false
+  }
+}
