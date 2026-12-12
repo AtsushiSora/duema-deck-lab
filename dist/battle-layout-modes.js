@@ -1,6 +1,7 @@
 // Device-only layout preferences; match snapshots and decks keep their existing format.
 const KEY='duema-battle-layout-v2',LEGACY='duema-battle-tabletop-v1',INTRO='duema-battle-guide-intro-v1';
-export const BATTLE_LAYOUT_MODES=[{id:'normal',name:'拡大モード',description:'カードを拡大しながら、操作パネルで選ぶ従来の表示。'},{id:'tabletop',name:'全体モード',description:'盤面全体を1画面に収める従来の表示。'},{id:'guide',name:'通常',description:'バトルゾーン・マナ・手札を大きく表示。シールドは右側、墓地は枚数ボタンから確認。'}];
+export const BATTLE_LAYOUT_MODES=[{id:'guide',name:'通常',description:'バトルゾーンのカードを最も大きく表示。マナ・手札も並べて確認。'},{id:'normal',name:'拡大',description:'カードを拡大しながら、操作パネルで選ぶ表示。'},{id:'tabletop',name:'全部',description:'すべてのゾーンを1画面に収める表示。'}];
+export function nextBattleLayoutMode(mode){return BATTLE_LAYOUT_MODES[(BATTLE_LAYOUT_MODES.findIndex(m=>m.id===mode)+1)%BATTLE_LAYOUT_MODES.length].id;}
 const normalize=x=>BATTLE_LAYOUT_MODES.some(m=>m.id===x)?x:'normal';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function readBattleLayoutMode(storage){try{storage??=globalThis.localStorage;const x=storage?.getItem(KEY);return x?normalize(x):storage?.getItem(LEGACY)==='tabletop'?'tabletop':'normal';}catch{return 'normal';}}
@@ -20,7 +21,7 @@ export function bindGuideScreen(root,{view=globalThis.window}={}){
  const fit=()=>{frame=null;if(stopped)return;const height=view.visualViewport?.scale&&view.visualViewport.scale!==1?view.innerHeight:view.visualViewport?.height||view.innerHeight;if(height>0)set('--table-viewport-height',Math.floor(height)+'px');
   if(help)set('--guide-help-space',Math.ceil(help.getBoundingClientRect().height+8)+'px');
   const sizes=selector=>[...board.querySelectorAll(selector)].filter(x=>x.clientHeight>0).map(inside),battle=sizes('.play-creatures'),mana=sizes('.board-mana-cards'),utility=sizes('.shield-tiles');if(!battle.length)return;
-  const h=Math.max(12,Math.floor(Math.min(112,...battle))),m=Math.max(12,Math.floor(Math.min(96,...mana))),u=Math.max(12,Math.floor(Math.min(44,...utility))),handH=Math.max(12,Math.floor(Math.min(144,hand?inside(hand):84)));
+  const h=Math.max(12,Math.floor(Math.min(160,...battle))),m=Math.max(12,Math.floor(Math.min(96,Math.floor(h*.78),...mana))),u=Math.max(12,Math.floor(Math.min(44,...utility))),handH=Math.max(12,Math.floor(Math.min(120,Math.floor(h*.85),hand?inside(hand):84)));
   set('--table-card-height',h+'px');set('--table-card-width',h*5/7+'px');set('--table-utility-card-height',u+'px');set('--table-utility-card-width',u*5/7+'px');set('--guide-mana-card-height',m+'px');set('--guide-mana-card-width',m*5/7+'px');set('--guide-hand-card-height',handH+'px');set('--guide-hand-card-width',handH*5/7+'px');
  };
  const schedule=()=>{if(stopped||frame!==null)return;if(view.requestAnimationFrame)frame=view.requestAnimationFrame(fit);else fit();};const Observer=view.ResizeObserver||globalThis.ResizeObserver,observer=Observer?new Observer(schedule):null;for(const x of [board,hand,help,...board.querySelectorAll('.play-creatures,.board-mana-cards,.shield-tiles')].filter(Boolean))observer?.observe(x);view.addEventListener?.('resize',schedule);view.visualViewport?.addEventListener?.('resize',schedule);fit();return ()=>{stopped=true;if(frame!==null)view.cancelAnimationFrame?.(frame);observer?.disconnect();view.removeEventListener?.('resize',schedule);view.visualViewport?.removeEventListener?.('resize',schedule);for(const key of keys)root.style.removeProperty(key);};

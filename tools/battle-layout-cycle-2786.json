@@ -1,0 +1,130 @@
+{
+  "phase": 2786,
+  "kind": "battle-layout-cycle-and-primary-size",
+  "status": "verified-local",
+  "checkedAt": "2026-12-12T10:51:39.486658+09:00",
+  "baseline": "f5b3676c",
+  "request": "Cycle 通常 → 拡大 → 全部 and make battle-zone cards the largest.",
+  "changes": [
+    "One tap on the existing layout button cycles guide → normal → tabletop → guide, labeled 通常 → 拡大 → 全部",
+    "Keep explicit layout selection and first-use help in both manual and online match menus",
+    "Normal layout allocates 60% of each player field to battle and 40% to mana, with reversed row order for the opponent",
+    "Normal layout fits battle cards up to 160px, mana up to 78% and hand up to 85% of the battle height, each still limited by its own available space",
+    "Preserve transparent labels, image rotation, card ratio, independent lane scrolling and native actions"
+  ],
+  "supportedNamesBefore": 11886,
+  "supportedNamesAfter": 11886,
+  "addedNames": 0,
+  "validation": [
+    {
+      "name": "layout",
+      "status": "28 passed; 2 outdated label assertions corrected below",
+      "seconds": 26.376,
+      "tests": 30,
+      "logSha256": "62f2b81abc190b34e941f8a8a4284ccf1c7518d6aeaf3777b66165b02d03de9a"
+    },
+    {
+      "name": "corrected-labels",
+      "status": "passed",
+      "seconds": 51.548,
+      "tests": 2,
+      "logSha256": "58a19c22ef74204cc7dc9b989ced2ce7d4b60fc0e4cde4ecf77ce6b8e8a26a74"
+    },
+    {
+      "name": "app",
+      "status": "7 passed; 2 new tests used an unavailable harness property, corrected below",
+      "seconds": 1.443,
+      "tests": 9,
+      "logSha256": "2e4efff2d913fdddb5eed0c5380acc143b4043ecc6a5ee6cfce833fe6cadc983"
+    },
+    {
+      "name": "app-final",
+      "status": "passed",
+      "seconds": 1.401,
+      "tests": 9,
+      "logSha256": "65a8ec4fa0cc8eff9d43dbe7bc2cc1f9ce8cd06d6943ceffd25ba6c32f108fad"
+    },
+    {
+      "name": "check",
+      "status": "passed",
+      "seconds": 25.289,
+      "tests": null,
+      "logSha256": "9c87c183a26f08333b54994a149c5da7aa3ce0462ad9416a42f399abdc9c4b17"
+    }
+  ],
+  "aggregate": {
+    "uniqueTargetedTests": 39,
+    "passedAfterCorrections": 39,
+    "failedRemaining": 0,
+    "explanation": "Reused the 28 unaffected passing layout tests plus 2 passing corrected label tests, and the final 9 application tests. Initial failures came from outdated label expectations and a new test using h.dialog instead of the manual harness read accessor."
+  },
+  "browser": {
+    "surface": "Local desktop browser with viewport overrides; not a physical iPhone Safari run",
+    "scenario": "Native grave-summon practice board with 1 creature, 4 mana and 1 hand card",
+    "oneTapObservedCycle": [
+      "通常",
+      "拡大",
+      "全部",
+      "通常"
+    ],
+    "turnPreserved": 3,
+    "layoutDialogNotRequired": true,
+    "explicitPickerAccessibleFromMatchMenu": true,
+    "normalSizes": [
+      {
+        "viewport": [
+          390,
+          572
+        ],
+        "documentSize": [
+          390,
+          572
+        ],
+        "battleHeight": 89,
+        "manaHeight": 66,
+        "handHeight": 75
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "documentSize": [
+          844,
+          390
+        ],
+        "battleHeight": 74,
+        "manaHeight": 54,
+        "handHeight": 62
+      },
+      {
+        "viewport": [
+          320,
+          568
+        ],
+        "documentSize": [
+          320,
+          568
+        ],
+        "battleHeight": 88,
+        "manaHeight": 65,
+        "handHeight": 74
+      }
+    ]
+  },
+  "preserved": [
+    "Mode preference IDs and legacy storage fallback",
+    "Existing card IDs, deck and match save formats",
+    "Pending mana payment, hand selection and current game snapshot during cycling",
+    "Online room revision and selected card, with no move submission during cycling"
+  ],
+  "limitations": [
+    "Full npm test remains 中断・合否未確認; not rerun.",
+    "Previous 30 full-game manual UI scans remain unconfirmed."
+  ],
+  "release": {
+    "pushed": false,
+    "published": false,
+    "netlifyUpdated": false
+  }
+}

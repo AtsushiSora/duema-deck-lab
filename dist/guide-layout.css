@@ -3,7 +3,7 @@
 body.guide-playing{--table-hand-size:112px;--table-hand-column-width:150px;background:var(--battle-bg,#eff8f4)}
 body.guide-playing :is(.tabletop-status,.hand-shelf){background:var(--battle-surface,#fff);color:var(--battle-ink,#163e32);border-color:var(--battle-line,#83ac99)}
 body.guide-playing .tabletop-board.guide-board{grid-template-rows:minmax(0,1fr) 8px minmax(0,1fr)!important;background:var(--battle-bg,#eff8f4)}
-body.guide-playing .guide-board>.guide-field{display:grid!important;grid-template-columns:minmax(0,1fr) 54px!important;grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;gap:3px 5px;padding:4px 6px!important;--guide-board-ink:var(--battle-ink,#173c31);--guide-board-shadow:none;background-color:var(--battle-bg,#eef7f3);overflow:hidden}
+body.guide-playing .guide-board>.guide-field{display:grid!important;grid-template-columns:minmax(0,1fr) 54px!important;grid-template-rows:minmax(0,1.2fr) minmax(0,.8fr)!important;gap:3px 5px;padding:4px 6px!important;--guide-board-ink:var(--battle-ink,#173c31);--guide-board-shadow:none;background-color:var(--battle-bg,#eef7f3);overflow:hidden}
 .guide-deck-count{flex:0 0 auto;white-space:nowrap}
 body.guide-playing .guide-board .guide-grave{display:inline-flex;align-items:center;justify-content:flex-end;gap:5px;flex:1;min-width:0;min-height:0;height:100%;margin:0;padding:0;border:0;background:transparent;color:inherit;font:inherit;white-space:nowrap;cursor:pointer}
 .guide-view-link{font-size:10px;font-weight:700;line-height:14px;white-space:nowrap;color:inherit}
@@ -35,7 +35,7 @@ body.guide-playing .guide-board .guide-side>.guide-first-help{position:static!im
 .guide-first-help p{font-size:9px;font-weight:700;line-height:11px;margin:0;flex:1}.guide-help-icon{border-radius:50%;background:var(--battle-accent,#168a70);color:var(--battle-on-accent,#fff);padding:1px 7px;font-weight:700}.guide-first-help button{flex:none;background:transparent;border:0;color:inherit;min-width:40px;min-height:26px;height:26px;font-size:20px;cursor:pointer}
 @media(max-height:680px){body.guide-playing .tabletop-status.is-unified{height:44px;min-height:44px;max-height:44px}}
 @media(max-width:649px){body.guide-playing .hand-shelf-head>small{display:none}}
-@media(min-width:650px) and (max-height:500px) and (orientation:landscape){body.guide-playing .guide-board>.guide-field{grid-template-rows:minmax(0,1fr) minmax(0,1fr)!important;gap:2px 4px;padding:2px 5px!important}body.guide-playing .guide-board .play-mana>.board-mana-summary{font-size:9px!important;gap:0}body.guide-playing .guide-board .tabletop-zone-heading>span{display:none}.guide-first-help button{min-height:24px;height:24px}}
+@media(min-width:650px) and (max-height:500px) and (orientation:landscape){body.guide-playing .guide-board>.guide-field{gap:2px 4px;padding:2px 5px!important}body.guide-playing .guide-board .play-mana>.board-mana-summary{font-size:9px!important;gap:0}body.guide-playing .guide-board .tabletop-zone-heading>span{display:none}.guide-first-help button{min-height:24px;height:24px}}
 /* The default board uses its theme foreground; artwork uses outlined white text. */
 body.guide-playing .guide-piles :is(b,strong){color:inherit;font-size:inherit}
 body.guide-playing .guide-board :is(.play-empty,.board-mana-empty){color:var(--guide-board-ink)!important;text-shadow:var(--guide-board-shadow)}
@@ -62,3 +62,6 @@ html[data-playmat]:not([data-playmat="standard"]) body.guide-playing .guide-boar
 body.guide-playing .guide-board :is(.creature-current-power,.board-mana-state){background:transparent!important;color:var(--guide-board-ink)!important;text-shadow:var(--guide-board-shadow)}
 body.guide-playing .guide-board .play-shields>:is(.shield-faceup-button,[data-action="online-zone"]){background:transparent!important;color:var(--guide-board-ink)!important;text-shadow:var(--guide-board-shadow)}
 @media(forced-colors:active){body.guide-playing .guide-board>.guide-field{--guide-board-ink:CanvasText!important;--guide-board-shadow:none!important}}
+
+/* Opponent mana remains above battle; give battle the larger track on both sides. */
+body.guide-playing .guide-board>.opponent-field{grid-template-rows:minmax(0,.8fr) minmax(0,1.2fr)!important}
