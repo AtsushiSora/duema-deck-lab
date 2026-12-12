@@ -1,0 +1,72 @@
+{
+  "phase": 2796,
+  "kind": "pages-release",
+  "status": "verified-release-preparation",
+  "checkedAt": "2026-12-12T12:36:51.989216+09:00",
+  "request": "Complete requested Pages publication including a release-notes defect found during public verification",
+  "version": "0.722.51",
+  "sourceBeforeRelease": "cd9ea442",
+  "supportedNames": 11886,
+  "addedNames": 0,
+  "features": [
+    "Supply the required empty addedCardIds array for this UI-only release",
+    "Map the legacy release-notes import URL to the current release so cached clients receive the repaired data"
+  ],
+  "reusedValidation": [
+    "tools/fullscreen-exit-2793.json",
+    "tools/spectator-hand-rail-2794.json"
+  ],
+  "validation": [
+    {
+      "name": "release-notes",
+      "status": "passed",
+      "seconds": 0.94,
+      "tests": 1,
+      "logSha256": "8e751974e679c69930140abd5d7249b528c4b5c6d4adfb601d8b2ed7ed2fc3b2"
+    },
+    {
+      "name": "updates",
+      "status": "passed",
+      "seconds": 0.528,
+      "tests": 7,
+      "logSha256": "1603ba2449c93bcfaa58405c132c6f0b750fdcb411402c154fb16018d28e20f6"
+    },
+    {
+      "name": "check",
+      "status": "passed",
+      "seconds": 25.103,
+      "tests": null,
+      "logSha256": "bf24d8724ab0423551235e0bf596d20e99b51241c49763b0d6b7a8721b230ece"
+    }
+  ],
+  "publicationPlan": {
+    "method": "Normal fast-forward main push; existing GitHub Pages workflow",
+    "page": "https://atsushisora.github.io/duema-deck-lab/?app_update=0.722.51",
+    "netlifyUpdated": false,
+    "netlifyGithubHookActive": false,
+    "netlifyGithubHookId": 701628730,
+    "netlifyWorkflow": "workflow_dispatch only; do not dispatch",
+    "commitMarker": "[skip netlify]",
+    "netlifyBaselineDeploy": "6b0339a3c70a75ba4e6a5808"
+  },
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "limitations": [
+    "Historical full suite remains unconfirmed and was not rerun",
+    "Previous 30 full-game manual UI scans remain unconfirmed"
+  ],
+  "preserved": [
+    "Existing card IDs and deck/match save formats",
+    "Other layout modes and wide-screen hand layout",
+    "Native selection and hand switch handlers"
+  ],
+  "previousPublication": {
+    "version": "0.722.50",
+    "commit": "cd9ea44258607c3f23044d752fc8619bb176bf19",
+    "pagesWorkflow": 48925777931,
+    "deckWorkflow": 48925777974,
+    "bothWorkflows": "success",
+    "publicAppBooted": true,
+    "publicNotesError": "Cannot read properties of undefined (reading length)",
+    "rootCause": "showReleaseNotes expects addedCardIds.length; the data omitted addedCardIds"
+  }
+}
