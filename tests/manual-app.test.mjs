@@ -592,3 +592,13 @@ for(const layout of ['normal','tabletop','guide'])for(const spectator of [false,
  await h.click('leave-battle');assert.equal(h.read('battle.state'),s);await h.click('end-battle');
  assert.equal(h.read('battle'),null);assert.equal(h.read('view'),'battle');assert.equal(h.read('aiPlayback'),null);assert.equal(h.timers.size,0);assert.equal(h.read('JSON.stringify(saved.history)'),history);assert.equal(h.read('JSON.stringify(saved.decks)'),decks);
 });
+
+test('cpuRail2794 switching spectator hands retains both controls and leaves the match and decks unchanged',async()=>{
+ const s=setup();s.phase='charge';give(s,0,'hand',['dm01-108']);give(s,1,'hand',['dm01-097','dm01-083']);const h=harness(s,{mobile:true});
+ h.read("battle.spectator=true;battleLayoutMode='guide';tabletopView=true;guideView=true;render();");
+ const before=JSON.stringify(s),decks=h.read('JSON.stringify(saved.decks)');
+ for(const player of ['1','0']){
+  await h.click('spectator-hand',{player});assert.equal(h.read('manualUI.spectatorHand'),Number(player));assert.match(h.root.innerHTML,new RegExp('aria-label="CPU '+(Number(player)+1)+'の手札"'));assert.match(h.root.innerHTML,new RegExp('data-action="spectator-hand" data-player="'+player+'" aria-pressed="true"'));assert.equal(JSON.stringify(s),before);assert.equal(h.read('JSON.stringify(saved.decks)'),decks);
+ }
+ h.read('aiPlayback?.dispose()');
+});

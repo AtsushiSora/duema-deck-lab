@@ -1,0 +1,177 @@
+{
+  "phase": 2794,
+  "kind": "spectator-hand-right-rail",
+  "status": "verified-local",
+  "checkedAt": "2026-12-12T12:30:32.097423+09:00",
+  "baseline": "851832b8",
+  "request": "Move CPU hand selectors into a vertical stack at the right of the bottom hand area and enlarge hand cards using the freed height.",
+  "supportedNamesBefore": 11886,
+  "supportedNamesAfter": 11886,
+  "addedNames": 0,
+  "countMethod": "new Set(JSON.parse(dist/cards.json).cards.map(c => nameKey(c.name))).size; nameKey imported from dist/catalogue.js",
+  "changes": [
+    "Normal layout: bottom spectator hands use a 44px right rail with two 44x40px controls",
+    "Remove the selector header row from the card track so cards use its full height",
+    "Retain the existing 150px side column on wide landscape and desktop screens",
+    "Keep hand background transparent and use the unchanged native spectator-hand handler"
+  ],
+  "validation": [
+    {
+      "name": "layout",
+      "status": "passed",
+      "seconds": 0.825,
+      "tests": 16,
+      "logSha256": "62ab21e7445767317b01e0466b0ed07a0e52f8363180a0b54a866d30746f9e32"
+    },
+    {
+      "name": "app",
+      "status": "passed",
+      "seconds": 1.302,
+      "tests": 9,
+      "logSha256": "5bcf2e63b255723d17edda5f193928e30fff7a065103586ee4a2810cde595b17"
+    },
+    {
+      "name": "check",
+      "status": "passed",
+      "seconds": 24.868,
+      "tests": null,
+      "logSha256": "b15f21f1c050a3d6f96fc34d30a62535647c81721cf04e42469883ecb5b08a62"
+    }
+  ],
+  "browser": {
+    "surface": "Local desktop browser with viewport overrides; not physical iPhone Safari",
+    "scenario": "Paused native CPU-vs-CPU match; switched CPU 1 to CPU 2 and back",
+    "responsive": [
+      {
+        "viewport": [
+          390,
+          572
+        ],
+        "documentSize": [
+          390,
+          572
+        ],
+        "handHeight": 112,
+        "cardHeights": [
+          99
+        ],
+        "previousCardHeight": 78,
+        "previousEvidence": "tools/normal-headless-cards-2791.json",
+        "rail": {
+          "x": 341,
+          "width": 44,
+          "right": 385
+        },
+        "buttons": {
+          "size": [
+            44,
+            40
+          ],
+          "top": [
+            474,
+            518
+          ]
+        },
+        "horizontalCardScrolling": true
+      },
+      {
+        "viewport": [
+          320,
+          568
+        ],
+        "documentSize": [
+          320,
+          568
+        ],
+        "handHeight": 112,
+        "cardHeights": [
+          98
+        ],
+        "rail": {
+          "x": 271,
+          "width": 44,
+          "right": 315
+        },
+        "buttons": {
+          "size": [
+            44,
+            40
+          ],
+          "top": [
+            470,
+            514
+          ]
+        },
+        "horizontalCardScrolling": true
+      },
+      {
+        "viewport": [
+          768,
+          1024
+        ],
+        "documentSize": [
+          768,
+          1024
+        ],
+        "handHeight": 112,
+        "cardHeights": [
+          104
+        ],
+        "rail": {
+          "x": 719,
+          "width": 44,
+          "right": 763
+        },
+        "buttons": {
+          "size": [
+            44,
+            40
+          ],
+          "top": [
+            926,
+            970
+          ]
+        },
+        "horizontalCardScrolling": false
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "documentSize": [
+          844,
+          390
+        ],
+        "handWidth": 150,
+        "handHeight": 346,
+        "cardHeights": [
+          85
+        ],
+        "layout": "existing right-side column with horizontal selectors retained"
+      }
+    ],
+    "handBackground": "rgba(0,0,0,0)",
+    "cpu2RegionBecameVisible": true,
+    "cpu1SelectedAgain": true,
+    "pausedStatusUnchangedOnHandSwitch": true,
+    "exitVisibleAtEveryViewport": true,
+    "confirmedExitReturnedToPreparation": true
+  },
+  "preserved": [
+    "Existing card IDs and deck/match save formats",
+    "Other layout modes and wide-screen hand controls",
+    "Manual and online hand controls",
+    "Fullscreen exit repair from phase 2793"
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "limitations": [
+    "Historical full suite was not rerun and remains unconfirmed",
+    "Previous 30 full-game manual UI scans remain unconfirmed"
+  ],
+  "release": {
+    "pushed": false,
+    "published": false,
+    "netlifyUpdated": false
+  }
+}
