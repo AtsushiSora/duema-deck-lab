@@ -1,0 +1,225 @@
+{
+  "phase": 2815,
+  "kind": "requested-remaining24-previews",
+  "status": "verified-local",
+  "checkedAt": "2026-12-12T23:53:38.420Z",
+  "baseline": "7b7f456ddfc48f0c0317381e9705f4e7694806db",
+  "before": 11906,
+  "supported": 11910,
+  "rows": 11910,
+  "nameKeyUnique": 11910,
+  "duplicates": 0,
+  "target": 11930,
+  "remaining": 20,
+  "added": [
+    {
+      "id": "dm26rp4-028",
+      "name": "邪具 ナルコ=ナルコ"
+    },
+    {
+      "id": "dm26rp4-032",
+      "name": "邪創 カワズ=ヒメカット / ♪カエルカエル スガタカエル ワタシワカル？"
+    },
+    {
+      "id": "dm26rp4-037",
+      "name": "ツルベオ=ソルベ / 「いくらでも汲めるぞ？」"
+    },
+    {
+      "id": "dm26rp4-040",
+      "name": "邪翔 スコーチ=ストライク"
+    }
+  ],
+  "manifest": "tools/support-phase-2815.json",
+  "invariants": {
+    "dist/cards.json": {
+      "oldRowsUnchanged": 11906,
+      "newRows": 4,
+      "sha256": "8e4f9fb143b49b6a700ba54bee20f863ce0e498df72115463cf8ae1b92c18fd0"
+    },
+    "dist/details.json": {
+      "oldRowsUnchanged": 11929,
+      "newRows": 4,
+      "sha256": "67026c667175339322a73254e35eec99682f262d41e0e0df430f23fda06c1b22"
+    },
+    "dist/catalogue.json": {
+      "oldRowsUnchanged": 11929,
+      "newRows": 4,
+      "sha256": "90f6441b8237ee1c609055ad60a689542f8ea65f84a21ccc8e7166d889779bbe"
+    }
+  },
+  "engineChanged": true,
+  "savedDeckHistoryAndNetworkSchemaChanged": false,
+  "tests": 66,
+  "validation": [
+    {
+      "name": "official2815",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2815.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.532,
+      "log": "tmp/duema-rest24/official2815.log",
+      "sha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68",
+      "evidence": "tools/official-evidence-2815/validation-official2815.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "focused2815-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2815-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.469,
+      "log": "tmp/duema-rest24/focused2815-final.log",
+      "sha256": "637e56897e77061f8b536a37e3453ba80d45a6c710ca498ef0a83b2ad7eaeabb",
+      "evidence": "tools/official-evidence-2815/validation-focused2815-final.log.gz",
+      "tests": 49,
+      "failed": 0
+    },
+    {
+      "name": "regression2815",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Aqua|private|Peek|peek|source absent|movement prevention|EX Life",
+        "tests/standard1112-effects.test.mjs",
+        "tests/standard841-effects.test.mjs",
+        "tests/standard407-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.342,
+      "log": "tmp/duema-rest24/regression2815.log",
+      "sha256": "dc3c5d8b4092898ed113b1141981439261f0a518ff96f46b16d7317f49994226",
+      "evidence": "tools/official-evidence-2815/validation-regression2815.log.gz",
+      "tests": 7,
+      "failed": 0
+    },
+    {
+      "name": "metadata2815",
+      "command": [
+        "node",
+        "tools/check-physical-print-metadata2481.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.15,
+      "log": "tmp/duema-rest24/metadata2815.log",
+      "sha256": "fc9428a9ef79d7999805b19ceef9916146742e185ed34b58ecba16f38f6e2030",
+      "evidence": "tools/official-evidence-2815/validation-metadata2815.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "check2815-final",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.319,
+      "log": "tmp/duema-rest24/check2815-final.log",
+      "sha256": "1ad0c57ad18c2c0dd91898dd857c0d9ee56b45ead41ca49d862a7fdce09b1c9c",
+      "evidence": "tools/official-evidence-2815/validation-check2815-final.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "audit2815",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.805,
+      "log": "tmp/duema-rest24/audit2815.log",
+      "sha256": "6eefc6fbb1f2f5705323ceaa23b204b0a7648379ace0828782f740fdb82a9e44",
+      "evidence": "tools/official-evidence-2815/validation-audit2815.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "look-regression2815",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Gaia Egg|Great Blue can cast only|Great Blue leaves",
+        "tests/standard841-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.025,
+      "log": "tmp/duema-rest24/look-regression2815.log",
+      "sha256": "7b272e575367f9358db1a8879dd6cff52671fdfc947d3742dde9ba74fe2fe527",
+      "evidence": "tools/official-evidence-2815/validation-look-regression2815.log.gz",
+      "tests": 10,
+      "failed": 0
+    }
+  ],
+  "correctedAttempts": [
+    {
+      "name": "check2815",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 25.139,
+      "log": "tmp/duema-rest24/check2815.log",
+      "sha256": "90130c4ced86f364b920ad9353877f9415e7ae11876a4b0b8e9b64ab46510419",
+      "evidence": "tools/official-evidence-2815/validation-check2815.log.gz",
+      "tests": 0,
+      "failed": 0
+    }
+  ],
+  "corrections": [
+    "Engine patch version changed to0.605.88 for the new mandatory/either-turn unpaid-entry mode. Updated release.engineVersion to match after check detected the stale manifest. Legacy Aqua optional/opponent-turn behavior remains covered by regression."
+  ],
+  "postReleaseRechecks": [
+    {
+      "id": "dm26rp4-028",
+      "name": "邪具 ナルコ=ナルコ",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの完全画像・本文・基本情報を照合済み。発売後に詳細ページ・再録一覧を再照合する。元の印刷番号IDを保持する。"
+    },
+    {
+      "id": "dm26rp4-032",
+      "name": "邪創 カワズ=ヒメカット / ♪カエルカエル スガタカエル ワタシワカル？",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの完全画像・本文・基本情報を照合済み。発売後に詳細ページ・再録一覧を再照合する。元の印刷番号IDを保持する。"
+    },
+    {
+      "id": "dm26rp4-037",
+      "name": "ツルベオ=ソルベ / 「いくらでも汲めるぞ？」",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの完全画像・本文・基本情報を照合済み。発売後に詳細ページ・再録一覧を再照合する。元の印刷番号IDを保持する。"
+    },
+    {
+      "id": "dm26rp4-040",
+      "name": "邪翔 スコーチ=ストライク",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの完全画像・本文・基本情報を照合済み。発売後に詳細ページ・再録一覧を再照合する。元の印刷番号IDを保持する。"
+    }
+  ],
+  "limitations": [
+    "Physical iPhone and live authenticated two-account browser test not newly executed; encrypted authoritative service and JSON restoration tested.",
+    "Full npm test and prior deferred broad/ruling/reprint validations remain interrupted/unconfirmed.",
+    "Kizuna Charger is excluded permanently by user instruction."
+  ],
+  "next": "Continue remaining20 of requested24; next phase2816. Preserve IDs and saves, no push/publication/Netlify or automation.",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}

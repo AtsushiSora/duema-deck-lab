@@ -18191,7 +18191,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    const offHandMana=g601OffHandMana&&offHand,offHandDestroy=g1161OffHandDestroy&&offHand;
    const nonSummon=options.execution===false&&(!effective(watcher,s).g1889OpponentTurnOnly||s.active===p)?g621NonSummon:null;
    const shieldWithoutMana=g624EntryResponse==='untappedManaShield'&&!options.paidMana&&!y.sealed;
-   const unpaidBounce=g1112UnpaidBounce&&s.active===p&&!y.sealed&&!options.costPaid&&!options.paidMana;
+   const unpaidBounce=g1112UnpaidBounce&&(g1112UnpaidBounce==='mandatoryEitherTurn'||s.active===p)&&!y.sealed&&!options.costPaid&&!options.paidMana;
    if(!y.sealed&&(g624EntryResponse==='opponentTurnNonSummonFight'&&s.active===p&&options.execution===false||
       g624EntryResponse==='multicolorFight'&&colors(effective(y,s)).length>1||
       g624EntryResponse==='outsideHandFight'&&options.origin!==undefined&&options.origin!=='hand'||g624EntryResponse==='tappedFight2338'))
@@ -18204,7 +18204,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    if(shieldWithoutMana)queue(s,1-p,watcher,[{...exact,to:'shields',optional:true,followEvolution:true}]);
    if(nonSummon==='bottom')queue(s,1-p,watcher,[{...exact,to:'deck'}]);
    if(nonSummon==='bounce')queue(s,1-p,watcher,[{...exact,to:'hand',optional:true,followEvolution:'evolutionOnly',filter:{creature:true}}]);
-   if(unpaidBounce)queue(s,1-p,watcher,[{...exact,to:'hand',toOwnerHand:true,optional:true,followEvolution:'evolutionOnly',filter:{creature:true}}]);
+   if(unpaidBounce)queue(s,1-p,watcher,[{...exact,to:'hand',toOwnerHand:true,...(g1112UnpaidBounce==='mandatoryEitherTurn'?{}:{optional:true}),followEvolution:'evolutionOnly',filter:{creature:true}}]);
    if(nonSummon==='skip')queue(s,1-p,watcher,[{
     op:'Offer',title:'今のターンの残りを飛ばしますか？',score:s.active===p?50:-10,
     defs:[{op:'Custom',name:'endTurn'}]

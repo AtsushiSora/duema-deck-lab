@@ -405055,15 +405055,192 @@
       "destroyToMana": true,
       "supportBatch": "phase-2814",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-028",
+      "name": "邪具 ナルコ=ナルコ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 2000,
+      "race": "メカ・デル・ステラ/シノビ/ブランアビス",
+      "text": "S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\n自分のターンのはじめに、このクリーチャーを破壊してもよい。そうしたら、自分の山札の上から3枚を見る。その中から1枚をシールド化し、1枚を手札に加え、残りの1枚を墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "trigger": true,
+      "g174Start": [
+        {
+          "op": "SelfSacrifice407",
+          "defs": [
+            {
+              "op": "Look",
+              "n": 3,
+              "g841DeckPeek": true,
+              "stages": [
+                {
+                  "n": 1,
+                  "to": "shields"
+                },
+                {
+                  "n": 1,
+                  "to": "hand"
+                }
+              ],
+              "rest": "grave"
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2815",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-032",
+      "name": "邪創 カワズ=ヒメカット / ♪カエルカエル スガタカエル ワタシワカル？",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 2000,
+      "race": "マジック・マーメイド/アズールアビス",
+      "text": "相手のクリーチャーがコストを支払わずに出た時、それを持ち主の手札に戻す。\n【呪文面】\n自分の山札の上から3枚を見る。その中から1枚を手札に加え、残りを墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "g1112UnpaidBounce": "mandatoryEitherTurn",
+      "spellFace": {
+        "name": "♪カエルカエル スガタカエル ワタシワカル？",
+        "type": "spell",
+        "cost": 2,
+        "civ": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "race": "マジック・アビス・ソング",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Look",
+            "n": 3,
+            "g841DeckPeek": true,
+            "stages": [
+              {
+                "n": 1,
+                "to": "hand"
+              }
+            ],
+            "rest": "grave"
+          }
+        ]
+      },
+      "supportBatch": "phase-2815",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-037",
+      "name": "ツルベオ=ソルベ / 「いくらでも汲めるぞ？」",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 1000,
+      "race": "アビスロイヤル",
+      "text": "相手のクリーチャーが攻撃する時、そのクリーチャーとこのクリーチャーを破壊する。\n【呪文面】\n自分の墓地にあるカードをすべて手札に戻す。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "g253AttackWatches": [
+        {
+          "who": "opponent",
+          "filter": {
+            "creature": true
+          },
+          "g399Attacker": true,
+          "defs": [
+            {
+              "op": "MutualDestroy430"
+            }
+          ]
+        }
+      ],
+      "spellFace": {
+        "name": "「いくらでも汲めるぞ？」",
+        "type": "spell",
+        "cost": 5,
+        "civ": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "race": "アビスへの誘い",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "RecoverAll326",
+            "zones": [
+              "grave"
+            ],
+            "filter": {}
+          }
+        ]
+      },
+      "supportBatch": "phase-2815",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-040",
+      "name": "邪翔 スコーチ=ストライク",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 2000,
+      "race": "アーマード・ファイアー・バード/ルージュアビス",
+      "text": "S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\n自分のターンのはじめに、このクリーチャーを破壊してもよい。そうしたら、自分の山札の上から1枚を見る。それがコスト5以下のクリーチャーなら出してもよい。こうして出さなければ、それを手札に加える。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "trigger": true,
+      "g174Start": [
+        {
+          "op": "SelfSacrifice407",
+          "defs": [
+            {
+              "op": "LookDeploy530",
+              "n": 1,
+              "limit": 1,
+              "g841DeckPeek": true,
+              "rest": "hand",
+              "filter": {
+                "creature": true,
+                "max": 5
+              }
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2815",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2814,
-    "checkedAt": "2026-12-12T23:12:59.503Z",
-    "baseCount": 11902,
+    "phase": 2815,
+    "checkedAt": "2026-12-12T23:48:44.871Z",
+    "baseCount": 11906,
     "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 11906,
+    "totalCount": 11910,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/qa/42955/",
       "https://dm.takaratomy.co.jp/rule/qa/31759/",
@@ -449748,6 +449925,27 @@
         "newEffectCards": 3,
         "newVanillaCards": 0,
         "totalCount": 11902,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/qa/42955/",
+          "https://dm.takaratomy.co.jp/rule/qa/31759/",
+          "https://dm.takaratomy.co.jp/rule/qa/40034/",
+          "https://dm.takaratomy.co.jp/rule/qa/40182/",
+          "https://dm.takaratomy.co.jp/rule/qa/42055/",
+          "https://dm.takaratomy.co.jp/rule/qa/41984/",
+          "https://dm.takaratomy.co.jp/rule/qa/?qa_w=%E3%83%8A%E3%82%A4%E3%83%88%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5",
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
+        ]
+      },
+      {
+        "phase": 2814,
+        "checkedAt": "2026-12-12T23:12:59.503Z",
+        "baseCount": 11902,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 11906,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/qa/42955/",
           "https://dm.takaratomy.co.jp/rule/qa/31759/",
