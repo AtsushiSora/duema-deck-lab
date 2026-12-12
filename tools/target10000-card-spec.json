@@ -214947,5 +214947,176 @@
         ]
       }
     }
+  },
+  "dm26rp4-056": {
+    "phase": 2810,
+    "faces": [
+      {
+        "name": "邪星 マドンナ=エルナ",
+        "typeText": "クリーチャー",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "race": "メカ・デル・ステラ/ブランアビス",
+        "powerText": "1000",
+        "abilityText": "ステイ・バースト（自分のメインステップ中、このクリーチャーをタップし、自分の手札を１枚捨てることで、このカードの呪文側をバトルゾーンに置いたままコストを支払わずに唱えてもよい）",
+        "missingFields": []
+      },
+      {
+        "name": "パーフェクト・アイ",
+        "typeText": "呪文",
+        "civilizationText": "光",
+        "civilizations": [
+          "光"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "race": "メカ・アビス・テック",
+        "powerText": "",
+        "abilityText": "自分の山札の上から１枚をシールド化する。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2721StayBurst": true,
+      "spellFace": {
+        "name": "パーフェクト・アイ",
+        "type": "spell",
+        "cost": 2,
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "race": "メカ・アビス・テック",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "ShieldTop",
+            "n": 1
+          }
+        ]
+      }
+    }
+  },
+  "dm26rp4-059": {
+    "phase": 2810,
+    "faces": [
+      {
+        "name": "邪魚 ナナメ=アイドル",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "race": "マジック・フィッシュ/アズールアビス",
+        "powerText": "1000",
+        "abilityText": "ステイ・バースト（自分のメインステップ中、このクリーチャーをタップし、自分の手札を１枚捨てることで、このカードの呪文側をバトルゾーンに置いたままコストを支払わずに唱えてもよい）",
+        "missingFields": []
+      },
+      {
+        "name": "♪ココヲサルト カタルキミニ ムーンサルト",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "race": "マジック・アビス・ソング",
+        "powerText": "",
+        "abilityText": "相手のクリーチャーを１体選ぶ。次の自分のターンのはじめまで、そのクリーチャーは攻撃もブロックもできない。\nカードを１枚引く。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2721StayBurst": true,
+      "spellFace": {
+        "name": "♪ココヲサルト カタルキミニ ムーンサルト",
+        "type": "spell",
+        "cost": 2,
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "race": "マジック・アビス・ソング",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "g190Freeze": "self",
+            "title": "攻撃とブロックを止めるクリーチャーを1体選ぶ",
+            "spell": true
+          },
+          {
+            "op": "Draw",
+            "n": 1
+          }
+        ]
+      }
+    }
+  },
+  "dm26rp4-065": {
+    "phase": 2810,
+    "faces": [
+      {
+        "name": "邪翔 カジー=アニー",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 2,
+        "costText": "2",
+        "race": "アーマード・ファイアー・バード/ルージュアビス",
+        "powerText": "1000",
+        "abilityText": "ステイ・バースト（自分のメインステップ中、このクリーチャーをタップし、自分の手札を１枚捨てることで、このカードの呪文側をバトルゾーンに置いたままコストを支払わずに唱えてもよい）",
+        "missingFields": []
+      },
+      {
+        "name": "「下は大火事だッピ！」",
+        "typeText": "呪文",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 1,
+        "costText": "1",
+        "race": "アーマード・アビス・アーツ",
+        "powerText": "",
+        "abilityText": "このターン、自分のクリーチャー１体に「スピードアタッカー」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない）",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "g2721StayBurst": true,
+      "spellFace": {
+        "name": "「下は大火事だッピ！」",
+        "type": "spell",
+        "cost": 1,
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "race": "アーマード・アビス・アーツ",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "g301Grant": true,
+            "grant": {
+              "speedAttacker": true
+            },
+            "title": "このターン、スピードアタッカーを与える自分のクリーチャーを1体選ぶ",
+            "spell": true
+          }
+        ]
+      }
+    }
   }
 }

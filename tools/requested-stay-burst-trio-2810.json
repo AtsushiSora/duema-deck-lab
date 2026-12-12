@@ -1,0 +1,252 @@
+{
+  "phase": 2810,
+  "kind": "requested-three-stay-burst-previews",
+  "status": "verified-local",
+  "checkedAt": "2026-12-12T22:21:25.849Z",
+  "baseline": "95a95b45336d29571f98fd9bb001a658c9b9963a",
+  "before": 11889,
+  "supported": 11892,
+  "catalogueNames": 11893,
+  "pendingNames": 1,
+  "added": [
+    {
+      "id": "dm26rp4-056",
+      "name": "邪星 マドンナ=エルナ / パーフェクト・アイ"
+    },
+    {
+      "id": "dm26rp4-059",
+      "name": "邪魚 ナナメ=アイドル / ♪ココヲサルト カタルキミニ ムーンサルト"
+    },
+    {
+      "id": "dm26rp4-065",
+      "name": "邪翔 カジー=アニー / 「下は大火事だッピ！」"
+    }
+  ],
+  "manifest": "tools/support-phase-2810.json",
+  "priority": "User requested the three proposed cards. Repeatable shielding, attack/block control plus draw and speed-attacker utility are potential deck uses, not a claim of tournament adoption before release.",
+  "implementation": "Pinned complete printed faces use existing g2721StayBurst, ShieldTop, spell-scoped g190Freeze:self + Draw, and temporary speed-attacker Target grant. No engine, action schema, saved deck/history format or old definition changes.",
+  "officialVerification": {
+    "command": [
+      "node",
+      "tools/verify-support-manifest.mjs",
+      "tools/support-phase-2810.json"
+    ],
+    "status": "passed",
+    "fullImagesVisuallyReviewed": true,
+    "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+    "rarities": [
+      "C",
+      "C",
+      "C"
+    ],
+    "limits": {
+      "dm26rp4-056": 4,
+      "dm26rp4-059": 4,
+      "dm26rp4-065": 4
+    }
+  },
+  "invariants": {
+    "dist/cards.json": {
+      "oldRowsUnchanged": 11889,
+      "newRows": 3,
+      "sha256": "724f80e5aba03534c63e4739e92aec0719dc62e9f0aa4b5dc1de20e9bfcc415a"
+    },
+    "dist/details.json": {
+      "oldRowsUnchanged": 11912,
+      "newRows": 3,
+      "sha256": "9bf8132847375349806df1caa86508a776a4b612af02160c8bf4b926b516605c"
+    },
+    "dist/catalogue.json": {
+      "oldRowsUnchanged": 11912,
+      "newRows": 3,
+      "sha256": "e50ce63bb8def2c0232b1646f487acb9945a1090521aa5b04a12d99debf4903a"
+    }
+  },
+  "rows": 11892,
+  "nameKeyUnique": 11892,
+  "duplicates": 0,
+  "tests": 152,
+  "focusedTests": 89,
+  "relatedTests": 63,
+  "validation": [
+    {
+      "name": "official",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2810.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.363,
+      "log": "tmp/duema2810/official.log",
+      "sha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66",
+      "evidence": "tools/official-evidence-2810/validation-official.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "focused-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2810-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 12.413,
+      "log": "tmp/duema2810/focused-final.log",
+      "sha256": "aeea02bcf9d66f605e9b6bdc400d0b93894ea70de0cee7a0ae8c1cb4f1b5ba5c",
+      "evidence": "tools/official-evidence-2810/validation-focused-final.log.gz",
+      "tests": 89,
+      "failed": 0
+    },
+    {
+      "name": "stay-discard-regression",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2809-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.47,
+      "log": "tmp/duema2810/stay-discard-regression.log",
+      "sha256": "8a4b4b99c7bc6f9c164702efe2aa0835e54b014f79378929655e3d0712b8caca",
+      "evidence": "tools/official-evidence-2810/validation-stay-discard-regression.log.gz",
+      "tests": 49,
+      "failed": 0
+    },
+    {
+      "name": "freeze-regression",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=chosen creature stays untapped|restriction lasts through|S-trigger restrictions end",
+        "tests/standard190-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.909,
+      "log": "tmp/duema2810/freeze-regression.log",
+      "sha256": "74570f62fcd33d64ad1991e12397473db85d1466f923cdf1f39c8c3659250a86",
+      "evidence": "tools/official-evidence-2810/validation-freeze-regression.log.gz",
+      "tests": 3,
+      "failed": 0
+    },
+    {
+      "name": "speed-regression",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Pipicchi AI favors|resolved speed grant expires",
+        "tests/standard301-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.293,
+      "log": "tmp/duema2810/speed-regression.log",
+      "sha256": "1cad73cff7b50272a02a314fb27b2a0db5a0e0d773af6a7a27d5f9e4f547f315",
+      "evidence": "tools/official-evidence-2810/validation-speed-regression.log.gz",
+      "tests": 2,
+      "failed": 0
+    },
+    {
+      "name": "artwork",
+      "command": [
+        "node",
+        "--test",
+        "tests/card-art.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.241,
+      "log": "tmp/duema2810/artwork.log",
+      "sha256": "66d0d2db46030e4f1145e1d9289c40f36d47813712c23fca612bc15f6ca3a2bc",
+      "evidence": "tools/official-evidence-2810/validation-artwork.log.gz",
+      "tests": 9,
+      "failed": 0
+    },
+    {
+      "name": "check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.839,
+      "log": "tmp/duema2810/check.log",
+      "sha256": "7b4e1a97947b1d2ab05f4c3cf2c1413add67135f1bb58e09a42fcdafba7c5941",
+      "evidence": "tools/official-evidence-2810/validation-check.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "audit",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.892,
+      "log": "tmp/duema2810/audit.log",
+      "sha256": "8765871c470e3ed786a66460383b61cea626bf02dd5f400833750b350db601ac",
+      "evidence": "tools/official-evidence-2810/validation-audit.log.gz",
+      "tests": 0,
+      "failed": 0
+    }
+  ],
+  "correctedAttempts": [
+    {
+      "name": "focused",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2810-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 11.263,
+      "log": "tmp/duema2810/focused.log",
+      "sha256": "39a549a99adbdb931313677783755607eaf038ceb8b5979178866a00474c89e3",
+      "evidence": "tools/official-evidence-2810/validation-focused.log.gz",
+      "tests": 87,
+      "failed": 2
+    }
+  ],
+  "corrections": [
+    "Two blocking assertions used the non-blocker 予言者リュゾル as fixture; replaced those two defenders with actual blocker 狩猟魚 and reran all focused tests. No production rule change was needed."
+  ],
+  "postReleaseRechecks": [
+    {
+      "id": "dm26rp4-056",
+      "name": "邪星 マドンナ=エルナ / パーフェクト・アイ",
+      "after": "2026-12-19",
+      "reason": "Complete official product preview verified before release. Reconcile future official detail/search/reprint listing without replacing existing printed-number ID."
+    },
+    {
+      "id": "dm26rp4-059",
+      "name": "邪魚 ナナメ=アイドル / ♪ココヲサルト カタルキミニ ムーンサルト",
+      "after": "2026-12-19",
+      "reason": "Complete official product preview verified before release. Reconcile future official detail/search/reprint listing without replacing existing printed-number ID."
+    },
+    {
+      "id": "dm26rp4-065",
+      "name": "邪翔 カジー=アニー / 「下は大火事だッピ！」",
+      "after": "2026-12-19",
+      "reason": "Complete official product preview verified before release. Reconcile future official detail/search/reprint listing without replacing existing printed-number ID."
+    }
+  ],
+  "limitations": [
+    "No new physical iPhone or live authenticated two-account browser match; both-seat encrypted authoritative service actions and save/restore passed.",
+    "Historical full npm test, broad manual UI games and prior broad playback/CPU timing comparisons remain interrupted/unconfirmed.",
+    "Partner-only Kizuna Charger remains user-deferred for one-on-one."
+  ],
+  "next": "Stop after requested three-card batch. Preserve pending partner card and prior verification gaps. Reconcile released official detail/reprint entries after 2026-12-19; do not restart automation, bulk registration, push, publication or Netlify.",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}

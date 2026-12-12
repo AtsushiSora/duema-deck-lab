@@ -404536,22 +404536,141 @@
       },
       "supportBatch": "phase-2809",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-056",
+      "name": "邪星 マドンナ=エルナ / パーフェクト・アイ",
+      "civ": "光",
+      "civilizations": [
+        "光"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 1000,
+      "race": "メカ・デル・ステラ/ブランアビス",
+      "text": "ステイ・バースト（自分のメインステップ中、このクリーチャーをタップし、自分の手札を１枚捨てることで、このカードの呪文側をバトルゾーンに置いたままコストを支払わずに唱えてもよい）\n【呪文面】\n自分の山札の上から１枚をシールド化する。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "g2721StayBurst": true,
+      "spellFace": {
+        "name": "パーフェクト・アイ",
+        "type": "spell",
+        "cost": 2,
+        "civ": "光",
+        "civilizations": [
+          "光"
+        ],
+        "race": "メカ・アビス・テック",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "ShieldTop",
+            "n": 1
+          }
+        ]
+      },
+      "supportBatch": "phase-2810",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-059",
+      "name": "邪魚 ナナメ=アイドル / ♪ココヲサルト カタルキミニ ムーンサルト",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 1000,
+      "race": "マジック・フィッシュ/アズールアビス",
+      "text": "ステイ・バースト（自分のメインステップ中、このクリーチャーをタップし、自分の手札を１枚捨てることで、このカードの呪文側をバトルゾーンに置いたままコストを支払わずに唱えてもよい）\n【呪文面】\n相手のクリーチャーを１体選ぶ。次の自分のターンのはじめまで、そのクリーチャーは攻撃もブロックもできない。\nカードを１枚引く。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "g2721StayBurst": true,
+      "spellFace": {
+        "name": "♪ココヲサルト カタルキミニ ムーンサルト",
+        "type": "spell",
+        "cost": 2,
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "race": "マジック・アビス・ソング",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "g190Freeze": "self",
+            "title": "攻撃とブロックを止めるクリーチャーを1体選ぶ",
+            "spell": true
+          },
+          {
+            "op": "Draw",
+            "n": 1
+          }
+        ]
+      },
+      "supportBatch": "phase-2810",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-065",
+      "name": "邪翔 カジー=アニー / 「下は大火事だッピ！」",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 2,
+      "power": 1000,
+      "race": "アーマード・ファイアー・バード/ルージュアビス",
+      "text": "ステイ・バースト（自分のメインステップ中、このクリーチャーをタップし、自分の手札を１枚捨てることで、このカードの呪文側をバトルゾーンに置いたままコストを支払わずに唱えてもよい）\n【呪文面】\nこのターン、自分のクリーチャー１体に「スピードアタッカー」を与える。（「スピードアタッカー」を持つクリーチャーは召喚酔いしない）",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "g2721StayBurst": true,
+      "spellFace": {
+        "name": "「下は大火事だッピ！」",
+        "type": "spell",
+        "cost": 1,
+        "civ": "火",
+        "civilizations": [
+          "火"
+        ],
+        "race": "アーマード・アビス・アーツ",
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Target",
+            "owner": "self",
+            "g301Grant": true,
+            "grant": {
+              "speedAttacker": true
+            },
+            "title": "このターン、スピードアタッカーを与える自分のクリーチャーを1体選ぶ",
+            "spell": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2810",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2809,
-    "checkedAt": "2026-12-12T22:00:27.348Z",
-    "baseCount": 11887,
-    "newEffectCards": 2,
+    "phase": 2810,
+    "checkedAt": "2026-12-12T22:17:11.670Z",
+    "baseCount": 11889,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11889,
+    "totalCount": 11892,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/?qa_w=S%E3%83%BB%E3%83%88%E3%83%AA%E3%82%AC%E3%83%BC%E3%83%BB%E3%83%97%E3%83%A9%E3%82%B9",
       "https://dm.takaratomy.co.jp/rule/qa/?qa_w=%E3%82%B9%E3%83%86%E3%82%A4%E3%83%BB%E3%83%90%E3%83%BC%E3%82%B9%E3%83%88"
     ],
     "next": [
-      "依頼された2種類のバッチを完了。通常登録・定期実行は停止したまま。発売後の公式詳細・再録一覧を既存IDのまま再照合する。キズナ・チャージャーは保留、push・公開・Netlify更新は別途指示時だけ。"
+      "依頼された3種類のバッチを完了。通常登録・定期実行は停止したまま。発売後の公式詳細・再録一覧を既存IDのまま再照合する。キズナ・チャージャーは保留。push・公開・Netlify更新は別途指示時だけ。"
     ],
     "history": [
       {
@@ -449148,6 +449267,22 @@
         ],
         "next": [
           "パートナー用キズナ・チャージャーの保留を維持。未発売の新規カードは個別依頼時に公式全文照合。"
+        ]
+      },
+      {
+        "phase": 2809,
+        "checkedAt": "2026-12-12T22:00:27.348Z",
+        "baseCount": 11887,
+        "newEffectCards": 2,
+        "newVanillaCards": 0,
+        "totalCount": 11889,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/?qa_w=S%E3%83%BB%E3%83%88%E3%83%AA%E3%82%AC%E3%83%BC%E3%83%BB%E3%83%97%E3%83%A9%E3%82%B9",
+          "https://dm.takaratomy.co.jp/rule/qa/?qa_w=%E3%82%B9%E3%83%86%E3%82%A4%E3%83%BB%E3%83%90%E3%83%BC%E3%82%B9%E3%83%88"
+        ],
+        "next": [
+          "依頼された2種類のバッチを完了。通常登録・定期実行は停止したまま。発売後の公式詳細・再録一覧を既存IDのまま再照合する。キズナ・チャージャーは保留、push・公開・Netlify更新は別途指示時だけ。"
         ]
       }
     ]
