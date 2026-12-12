@@ -1,0 +1,84 @@
+{
+  "phase": 2807,
+  "kind": "pages-release",
+  "status": "verified-release-preparation",
+  "checkedAt": "2026-12-12T21:20:59.605092+09:00",
+  "request": "Push verified Azuki / Stay Burst and expanded sidebar shield changes; retain explicit-only Netlify policy",
+  "version": "0.722.55",
+  "engineVersion": "0.605.87",
+  "sourceBeforeRelease": "e107ac4d",
+  "supportedNames": 11887,
+  "addedNamesSincePreviousPublicRelease": 1,
+  "features": [
+    "Full official-preview Azuki Twinpact and native Stay Burst controls",
+    "Correct Talisman tap-icon restriction exemption for Stay Burst",
+    "Sideways shield cards below graveyards in expanded sidebars"
+  ],
+  "reusedValidation": [
+    "tools/sideways-shields-2805.json",
+    "tools/requested-azuki-stay-burst-2806.json"
+  ],
+  "validation": [
+    {
+      "name": "updates",
+      "command": [
+        "node",
+        "--test",
+        "tests/app-updates.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 0.785,
+      "log": "/tmp/duema2807-updates.log",
+      "logSha256": "6872d4c75be27f56b2172cb15ade66c032a412c0d13653af2f616c0005fee78d",
+      "status": "passed",
+      "tests": 8
+    },
+    {
+      "name": "release-notes",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=home shows release notes|updates|release notes",
+        "tests/home-navigation.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 0.726,
+      "log": "/tmp/duema2807-release-notes.log",
+      "logSha256": "ef4beeaa609d235b9c2107ba2d2e8e08f137504fa61776fa98ee3862b392e2df",
+      "status": "passed",
+      "tests": 1
+    },
+    {
+      "name": "check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "seconds": 25.165,
+      "log": "/tmp/duema2807-check.log",
+      "logSha256": "97895ce60c78d4274d2a079c8d91cfae9461c188e63e94d58ade58633c60d64a",
+      "status": "passed",
+      "tests": null
+    }
+  ],
+  "publicationPlan": {
+    "method": "Normal fast-forward main push; existing GitHub Pages workflow",
+    "page": "https://atsushisora.github.io/duema-deck-lab/?app_update=0.722.55",
+    "netlifyUpdated": false,
+    "netlifyGithubHookActive": false,
+    "netlifyGithubHookId": 701628730,
+    "netlifyWorkflow": "workflow_dispatch only; do not dispatch",
+    "commitMarker": "[skip netlify]",
+    "netlifyBaselineDeploy": "6b0339a3c70a75ba4e6a5808",
+    "liveFriendBattleAvailability": "Netlify retains its prior deployment; this release is not reflected on the friend-battle production site."
+  },
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "limitations": [
+    "No new live two-account browser match; encrypted authority and deterministic native app tests passed in phase2806.",
+    "Historical 30 full-game manual UI scans and broad playback / CPU comparisons remain unconfirmed.",
+    "Azuki official detail/reprint index must be reconciled after the 2026-12-19 release; full official preview already verified.",
+    "Partner-only Kizuna Charger remains user-deferred."
+  ]
+}
