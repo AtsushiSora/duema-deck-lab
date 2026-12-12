@@ -23,9 +23,12 @@ export function previewAttackAction(s,ui){
 export function attackRoute(s,ui={}){
  const preview=previewAttackAction(s,ui),a=preview||s.attack;if(!a||!!gameOutcome(s))return null;
  const player=preview?0:s.active,opponent=1-player,attacker=s.players[player].battle.find(x=>x.uid===(a.uid||a.attacker));if(!attacker)return null;
+ const cue=ui.aiPlayback?.cue,defense=cue?.attackDefense;
+ const pendingDefense=!preview&&cue?.stage==='before'&&cue.turn===s.turn&&defense?.actions===s.actions&&defense.player===opponent&&defense.attacker===attacker.uid&&['block','guardman'].includes(defense.kind)&&getLegalActions(s).some(x=>x.kind===defense.kind&&x.player===opponent&&x.uid===defense.uid);
+ const targetUid=pendingDefense?defense.uid:a.target;
  const from={key:`creature:${player}:${attacker.uid}`,label:card(attacker).name};let to;
- if(a.target!=='player'){
-  const target=s.players[opponent].battle.find(x=>x.uid===a.target);if(!target)return null;
+ if(targetUid!=='player'){
+  const target=s.players[opponent].battle.find(x=>x.uid===targetUid);if(!target)return null;
   to={key:`creature:${opponent}:${target.uid}`,label:card(target).name};
  }else if(a.shield&&s.players[opponent].shields.some(x=>x.uid===a.shield)){
   to={key:`shield:${opponent}:${a.shield}`,label:`${opponent?'相手':'自分'}のシールド ${s.players[opponent].shields.findIndex(x=>x.uid===a.shield)+1}`};
@@ -41,7 +44,7 @@ export function attackArrowGeometry(viewport,from,to,{fromClip=null,toClip=null}
  const v=rect(viewport),w=v.right-v.left,h=v.bottom-v.top;
  if(![v.left,v.top,w,h].every(Number.isFinite)||w<24||h<24)return null;
  const anchor=(r,clip)=>{
-  r=rect(r);if(!Object.values(r).every(Number.isFinite))return null;
+  r=rect(r);if(!Object.values(r).every(Number.isFinite)||r.right<=r.left||r.bottom<=r.top)return null;
   const c=clip?intersect(v,rect(clip)):v,visible=intersect(r,c),clipped=visible.left>=visible.right||visible.top>=visible.bottom;
   const edge=c.left<c.right&&c.top<c.bottom?c:v;
   return {x:clamp(clipped?(r.left+r.right)/2:(visible.left+visible.right)/2,Math.min(edge.left+5,v.right-10),Math.max(edge.right-5,v.left+10))-v.left,y:clamp(clipped?(r.top+r.bottom)/2:(visible.top+visible.bottom)/2,Math.min(edge.top+5,v.bottom-10),Math.max(edge.bottom-5,v.top+10))-v.top,clipped};
@@ -68,7 +71,9 @@ export function bindAttackArrow(area,svg,route,view=globalThis.window){
   svg.querySelector('.attack-arrow-line').setAttribute('d',geometry.path);svg.querySelector('.attack-arrow-origin').setAttribute('cx',geometry.start.x);svg.querySelector('.attack-arrow-origin').setAttribute('cy',geometry.start.y);svg.classList.toggle('has-clipped-end',geometry.clipped);
   const note=area.parentElement.querySelector('.attack-offscreen-note');if(note)note.textContent=geometry.clipped?'画面外の対象あり・盤面をスクロール':'';
  };
- area.parentElement.addEventListener?.('battlezoomchange',draw);area.addEventListener('battlecardsizechange',draw);area.addEventListener('scroll',draw,{capture:true,passive:true});view?.addEventListener('resize',draw);
- const Observer=view?.ResizeObserver||globalThis.ResizeObserver,observer=Observer?new Observer(draw):null;observer?.observe(area);draw();
- return ()=>{area.parentElement.removeEventListener?.('battlezoomchange',draw);area.removeEventListener('battlecardsizechange',draw);area.removeEventListener('scroll',draw,true);view?.removeEventListener('resize',draw);observer?.disconnect();};
+ area.parentElement.addEventListener?.('battlezoomchange',draw);area.addEventListener('battlecardsizechange',draw);area.addEventListener('load',draw,true);area.addEventListener('scroll',draw,{capture:true,passive:true});view?.addEventListener('resize',draw);
+ const Observer=view?.ResizeObserver||globalThis.ResizeObserver,observer=Observer?new Observer(draw):null;
+ const endpoints=[find(route.from.key),find(route.to.key)].filter(Boolean);for(const el of new Set([area,...endpoints,...endpoints.map(el=>el.closest('.play-creatures,.shield-tiles')).filter(Boolean)]))observer?.observe(el);
+ draw();
+ return ()=>{area.parentElement.removeEventListener?.('battlezoomchange',draw);area.removeEventListener('battlecardsizechange',draw);area.removeEventListener('load',draw,true);area.removeEventListener('scroll',draw,true);view?.removeEventListener('resize',draw);observer?.disconnect();};
 }

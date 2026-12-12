@@ -27,7 +27,8 @@ export function aiActionCue(s,a,{spectator=false}={}){
  else if(a.kind==='toAttack')text=subject+'が攻撃のステップに進みます';
  else if(a.kind==='endTurn')text=subject+'がターンを終えます';
  else if(a.kind==='noBlock')text=subject+'はブロックせずに攻撃を受けます';
- return {label:subject+'の行動',text,cardId,keys,zones,turn:s.turn,round:displayTurn(s),stage:'before'};
+ const defense=['block','guardman'].includes(a.kind)&&s.attack&&actor===1-s.active&&s.players[actor].battle.some(x=>x.uid===a.uid&&visible(x))?{kind:a.kind,player:actor,uid:a.uid,attacker:s.attack.attacker,actions:s.actions}:null;
+ return {label:subject+'の行動',text,cardId,keys,zones,turn:s.turn,round:displayTurn(s),stage:'before',...(defense?{attackDefense:defense}:{})};
 }
 export function aiResultCues(before,s,{opponentOnly=false,spectator=false}={}){
  const after=aiPublicSnapshot(s),publicIds=new Set([...before.players,...after.players].flatMap(p=>p.cards.map(x=>x.cardId)));

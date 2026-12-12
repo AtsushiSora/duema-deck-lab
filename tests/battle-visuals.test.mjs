@@ -3,7 +3,43 @@ import assert from 'node:assert/strict';
 import {e,PRESETS,target,GG,inst,give,setup,attack} from './target-fixture.mjs';
 import {publicBoardSnapshot,boardChanges,updateBoardFeedback,previewAttackAction,attackRoute,attackArrowGeometry,bindAttackArrow} from '../dist/battle-visuals.js';
 import {manualScreenHTML,newManualUI} from '../dist/manual-ui.js';
+import {aiActionCue,createAIPlayback} from '../dist/ai-playback.js';
 const h={art:id=>`<i data-card="${id}"></i>`,icon:n=>`<svg data-icon="${n}"></svg>`};
+for(const player of [0,1])test('arrow2803 pending block points to its legal blocker for either attack direction and ignores stale cues '+player,()=>{
+ const s=setup();give(s,player,'battle',['dm25ex1-057']);give(s,1-player,'battle',['dm22ex2-070']);s.active=player;s.phase='attack';
+ e.step(s,e.getLegalActions(s).find(a=>a.kind==='attack'&&a.target==='player'));
+ const block=e.getLegalActions(s).find(a=>a.kind==='block'),cue=aiActionCue(s,block,{spectator:true}),before=structuredClone(s),original=attackRoute(s);
+ const route=attackRoute(s,{aiPlayback:{cue}});assert.equal(route.from.key,original.from.key);assert.equal(route.to.key,`creature:${1-player}:${block.uid}`);assert.equal(route.preview,false);assert.deepEqual(s,before);
+ assert.equal(attackRoute(s,{aiPlayback:{cue:{...cue,stage:'result'}}}).to.key,original.to.key);
+ const stale=structuredClone(s);stale.actions++;assert.equal(attackRoute(stale,{aiPlayback:{cue}}).to.key,original.to.key);
+ const illegal=structuredClone(s);illegal.players[1-player].battle[0].tapped=true;assert.equal(attackRoute(illegal,{aiPlayback:{cue}}).to.key,original.to.key);
+ e.step(s,block);assert.equal(attackRoute(s,{aiPlayback:{cue}}),null);
+});
+test('arrow2803 hidden zero-size targets do not produce arrows aimed at the board origin',()=>{
+ const area={left:0,top:0,width:390,height:400},source={left:130,top:250,width:80,height:100};
+ for(const target of [{left:0,top:0,width:0,height:0},{left:100,top:50,width:0,height:70},{left:100,top:50,width:50,height:0}])assert.equal(attackArrowGeometry(area,source,target),null);
+});
+test('arrow2803 a pending Guardman choice points to the guardian without changing the original attack',()=>{
+ const s=setup();give(s,0,'battle',['dm25ex1-057']);give(s,1,'battle',['dm01-097','dmrp01-027']);s.players[1].battle[0].tapped=true;s.phase='attack';
+ e.step(s,e.getLegalActions(s).find(a=>a.kind==='attack'&&a.target===s.players[1].battle[0].uid));
+ const action=e.getLegalActions(s).find(a=>a.kind==='guardman'),cue=aiActionCue(s,action,{spectator:true}),before=structuredClone(s);
+ assert.equal(attackRoute(s,{aiPlayback:{cue}}).to.key,`creature:1:${action.uid}`);assert.deepEqual(s,before);
+});
+test('arrow2803 paused playback announces the blocker before executing it and clears the route after battle',()=>{
+ const s=setup();give(s,0,'battle',['dm25ex1-057']);give(s,1,'battle',['dm22ex2-070']);s.phase='attack';e.step(s,e.getLegalActions(s).find(a=>a.kind==='attack'&&a.target==='player'));
+ const before=structuredClone(s),p=createAIPlayback({getState:()=>s,spectator:true,choose:state=>e.getLegalActions(state).find(a=>a.kind==='block'),timer:()=>1,cancelTimer(){}});
+ p.start();p.togglePause();assert.deepEqual(s,before);assert.equal(attackRoute(s,{aiPlayback:p.snapshot()}).to.key,`creature:1:${s.players[1].battle[0].uid}`);
+ p.next();assert.equal(s.actions,before.actions+1);assert.equal(attackRoute(s,{aiPlayback:p.snapshot()}),null);p.dispose();
+});
+test('arrow2803 image loading and endpoint resize redraw the arrow without an area resize and clean up listeners',()=>{
+ const listeners=new Map(),observed=[],attrs=new Map();let size=0,left=180,resize,disconnected=false;
+ const rect=(left,top,width,height)=>({left,top,width,height}),source={dataset:{visualKey:'from'},getBoundingClientRect:()=>rect(120,260,70,90),closest:()=>null},target={dataset:{visualKey:'to'},getBoundingClientRect:()=>rect(left,50,size,size),closest:()=>null};
+ const area={getBoundingClientRect:()=>rect(0,0,390,400),parentElement:{getBoundingClientRect:()=>rect(0,0,390,400),querySelector:()=>null},querySelectorAll:()=>[source,target],addEventListener:(key,fn)=>listeners.set(key,fn),removeEventListener:key=>listeners.delete(key)};
+ const svg={style:{},setAttribute:(key,value)=>attrs.set(key,value),querySelector:selector=>({setAttribute:(key,value)=>attrs.set(selector+key,value)}),classList:{toggle(){}}};
+ const stop=bindAttackArrow(area,svg,{from:{key:'from'},to:{key:'to'}},{addEventListener(){},removeEventListener(){},ResizeObserver:class{constructor(fn){resize=fn;}observe(el){observed.push(el);}disconnect(){disconnected=true;}}});
+ assert.equal(svg.style.display,'none');assert.ok(observed.includes(target));size=70;listeners.get('load')();assert.equal(svg.style.display,'block');const first=attrs.get('.attack-arrow-lined');left=240;resize();assert.notEqual(attrs.get('.attack-arrow-lined'),first);
+ size=0;listeners.get('load')();assert.equal(svg.style.display,'none');stop();assert.equal(listeners.size,0);assert.equal(disconnected,true);
+});
 test('feedback tracks only public arrivals and count changes, never private identities or a starting deal',()=>{
  const s=e.createGame([target,target],{seed:72}),initial=updateBoardFeedback(null,s,100);assert.equal(initial.feedback,null);
  const before=publicBoardSnapshot(s);s.players[0].battle.push(inst('dm01-108'));s.players[0].mana.push(inst('dm01-097'));s.players[1].shields.splice(0,2);

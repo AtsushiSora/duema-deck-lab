@@ -1,0 +1,199 @@
+{
+  "phase": 2803,
+  "kind": "block-attack-arrow-correction",
+  "status": "verified-local",
+  "checkedAt": "2026-12-12T16:12:40.713248+09:00",
+  "baseline": "2051a5f3",
+  "request": "Check the arrow in the supplied screenshot",
+  "findings": [
+    "A pending AI block or Guardman announcement did not change the arrow destination until the engine executed the action",
+    "Zero-size hidden destination rectangles were accepted as coordinates near the board origin",
+    "Arrow binding did not redraw on image loads or observe endpoint size changes"
+  ],
+  "changes": [
+    "Add public-only pending defense metadata to before-action cues",
+    "Point at a currently legal pending blocker or Guardman, scoped to matching turn, action count, attacker and defender; reject stale or illegal cues",
+    "Keep the actual attack state unchanged and remove the arrow when combat ends",
+    "Reject zero-area source/destination rectangles instead of guessing their position",
+    "Redraw arrows on image load and endpoint/lane resize, retaining existing scroll, card-size and zoom updates",
+    "Update exact legacy import-map URLs for battle-visuals and ai-playback to avoid stale cached modules"
+  ],
+  "supportedNamesBefore": 11886,
+  "supportedNamesAfter": 11886,
+  "addedNames": 0,
+  "validation": [
+    {
+      "name": "visuals",
+      "status": "passed",
+      "seconds": 0.909,
+      "tests": 13,
+      "logSha256": "66c25fbb03901de58f15f396319093127e0753dc12e2c0729482738fedd7b7fa"
+    },
+    {
+      "name": "cue-format",
+      "status": "passed",
+      "seconds": 0.529,
+      "tests": 4,
+      "logSha256": "6c606aae85c7386bc3ac07f1eb1929b68cdb2f8d346065a4e5bc350475d33649"
+    },
+    {
+      "name": "check",
+      "status": "passed",
+      "seconds": 25.548,
+      "tests": null,
+      "logSha256": "7efbca48d2c6fd45414a9bc22ea2d3f198290a200f255edd6981058e5cf22629"
+    }
+  ],
+  "browser": {
+    "surface": "Local desktop browser viewport overrides; not physical iPhone Safari",
+    "scenario": "Real engine attack declaration by dm25ex1-057 Tensai Heart, legal pending block by dm22ex2-070 Gashagon; frozen before executing block, real renderer and bindFittedBoard/bindGuideScreen/bindTabletopScreen plus bindAttackArrow",
+    "exactHistoricalReplayAvailable": false,
+    "measurements": [
+      {
+        "mode": "expanded",
+        "viewport": [
+          390,
+          572
+        ],
+        "documentSize": [
+          390,
+          572
+        ],
+        "targetRect": {
+          "left": 113.0234375,
+          "top": 92,
+          "right": 218.96875,
+          "bottom": 240
+        },
+        "arrowEnd": {
+          "x": 165.99609375,
+          "y": 173
+        },
+        "tipInsideBlocker": true
+      },
+      {
+        "mode": "expanded",
+        "viewport": [
+          320,
+          568
+        ],
+        "documentSize": [
+          320,
+          568
+        ],
+        "targetRect": {
+          "left": 78.7421875,
+          "top": 92,
+          "right": 183.25,
+          "bottom": 238
+        },
+        "arrowEnd": {
+          "x": 130.99609375,
+          "y": 172
+        },
+        "tipInsideBlocker": true
+      },
+      {
+        "mode": "expanded",
+        "viewport": [
+          844,
+          390
+        ],
+        "documentSize": [
+          844,
+          390
+        ],
+        "targetRect": {
+          "left": 210.015625,
+          "top": 118,
+          "right": 283.03125,
+          "bottom": 220
+        },
+        "arrowEnd": {
+          "x": 246.5234375,
+          "y": 176
+        },
+        "tipInsideBlocker": true
+      },
+      {
+        "mode": "normal",
+        "viewport": [
+          390,
+          572
+        ],
+        "documentSize": [
+          390,
+          572
+        ],
+        "targetRect": {
+          "left": 9,
+          "top": 130.1015625,
+          "right": 84,
+          "bottom": 235.1015625
+        },
+        "arrowEnd": {
+          "x": 47.2915703644371,
+          "y": 189.55666252502803
+        },
+        "tipInsideBlocker": true
+      },
+      {
+        "mode": "all",
+        "viewport": [
+          390,
+          572
+        ],
+        "documentSize": [
+          390,
+          572
+        ],
+        "targetRect": {
+          "left": 7,
+          "top": 212.359375,
+          "right": 37.7109375,
+          "bottom": 255.359375
+        },
+        "arrowEnd": {
+          "x": 22.763346001949113,
+          "y": 240.84748176416312
+        },
+        "tipInsideBlocker": true
+      }
+    ]
+  },
+  "unconfirmedPlaybackRuns": [
+    {
+      "command": "node --test tests/ai-playback.test.mjs",
+      "seconds": 79.183,
+      "status": "interrupted-pass-fail-unconfirmed",
+      "reason": "Broad playback selection invoked slow CPU decision work unrelated to arrow drawing; stopped only the owned test processes and replaced with cue-format and injected-choice block tests. Individual running test was not identified because Node output was buffered.",
+      "logSha256": "00bc8ddac12481e903eb221fe540147f33aee5de23d66fb0134a709e32d98b38"
+    },
+    {
+      "command": "node --test --test-name-pattern=^(?!presentation timing preserves) tests/ai-playback.test.mjs",
+      "seconds": 94.873,
+      "status": "interrupted-pass-fail-unconfirmed",
+      "reason": "Broad playback selection invoked slow CPU decision work unrelated to arrow drawing; stopped only the owned test processes and replaced with cue-format and injected-choice block tests. Individual running test was not identified because Node output was buffered.",
+      "logSha256": "00bc8ddac12481e903eb221fe540147f33aee5de23d66fb0134a709e32d98b38"
+    }
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "limitations": [
+    "The original match replay was not supplied; confirmed reproducible pending-defense and hidden-anchor failure paths rather than reconstructing every detail of the historical match",
+    "Broad playback timing/CPU-choice and complete-game comparisons were interrupted and remain unconfirmed for this revision; not counted as passed",
+    "No live two-account session; manual attack-arrow code path changed, friend battle rules unchanged",
+    "Historical full npm test remains interrupted and unconfirmed; previous 30 full-game manual UI scans remain unconfirmed"
+  ],
+  "preserved": [
+    "Existing card IDs, deck/history/battle save formats",
+    "Actual legal attack/defense decisions and engine combat outcome",
+    "Private hand/deck/shield identities",
+    "Native pause, next, zoom and layout preferences",
+    "Unpublished shield/hand repair from phase 2802"
+  ],
+  "release": {
+    "pushed": false,
+    "published": false,
+    "netlifyUpdated": false
+  }
+}
