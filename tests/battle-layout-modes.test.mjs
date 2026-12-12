@@ -57,3 +57,13 @@ test('layout2786 normal layout keeps battle cards larger than mana and hand in c
   assert.ok(size('--table-card-height')>size('--guide-mana-card-height'));assert.ok(size('--table-card-height')>size('--guide-hand-card-height'));assert.ok(size('--table-card-height')<=available);assert.equal(size('--table-card-width'),size('--table-card-height')*5/7);stop();assert.equal(vars.size,0);
  }
 });
+
+test('headless2791 battle regions retain accessible counts and native actions without a visible heading row',async()=>{
+ const {guideFieldHTML}=await import('../dist/battle-layout-modes.js');
+ const {tabletopFieldHTML}=await import('../dist/tabletop-view.js');
+ for(const own of [false,true]){
+  const parts={own,count:7,mana:'MANA',shields:'SHIELDS',utilities:'PILES',heading:'COUNTS',creatures:'<button data-action="native-creature">CREATURE</button>'};
+  const html=guideFieldHTML(parts);assert.match(html,/guide-battle" aria-label="[^"]+7体"/);assert.doesNotMatch(html,/tabletop-zone-heading/);assert.match(html,/data-action="native-creature"/);assert.match(html,/COUNTSPILESSHIELDS/);
+  assert.match(tabletopFieldHTML(parts),/tabletop-zone-heading/);
+ }
+});

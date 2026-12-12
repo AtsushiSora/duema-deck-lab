@@ -1,0 +1,157 @@
+{
+  "phase": 2791,
+  "kind": "normal-headless-primary-cards",
+  "status": "verified-local",
+  "checkedAt": "2026-12-12T11:57:24.064724+09:00",
+  "baseline": "4b86f82d",
+  "lastPublishedCommit": "e6e19fc2",
+  "request": "Implement all discussed changes since the last push.",
+  "combinedChangesSincePush": [
+    "Transparent normal hand panel (phase 2790)",
+    "Remove the visible hand heading and reclaim the empty header row",
+    "Remove both visible battle-zone heading rows while keeping accessible region labels and counts",
+    "Allocate reclaimed space to larger battle and hand cards, keeping battle cards largest"
+  ],
+  "reusedValidation": [
+    "tools/normal-transparent-hand-2790.json"
+  ],
+  "changes": [
+    "Battle card cap 176px; hand cap 144px and up to 95% of battle height, each constrained to its lane",
+    "Keep native hand/board actions, side hand counts and independent scrolling",
+    "Keep 26px hand header only when it contains spectator tabs or another real action such as a public deck-top inspector",
+    "Preserve mode IDs, legacy settings and existing save formats"
+  ],
+  "supportedNamesBefore": 11886,
+  "supportedNamesAfter": 11886,
+  "addedNames": 0,
+  "validation": [
+    {
+      "name": "layout",
+      "status": "passed",
+      "seconds": 1.017,
+      "tests": 15,
+      "logSha256": "40c900307c03f5046300ba7f3d12bb2c20303a70282772aecc8c53a469b3cd97"
+    },
+    {
+      "name": "switch",
+      "status": "passed",
+      "seconds": 1.128,
+      "tests": 6,
+      "logSha256": "ce4ea950b5bff6c0b0493cb33700490ea3059409dd9320d1dd69cb305878a7ea"
+    },
+    {
+      "name": "check",
+      "status": "passed",
+      "seconds": 25.089,
+      "tests": null,
+      "logSha256": "8ae3a8cb6fcc2775fd7a81e3e2d7dd7dda633069a74975f7c844081e36eb41f0"
+    }
+  ],
+  "browser": {
+    "surface": "Local desktop browser with viewport overrides; not physical iPhone Safari",
+    "fixture": "Native before/after manual renderers plus spectator and online renderers; all temporary files removed",
+    "comparison": {
+      "viewport": [
+        390,
+        572
+      ],
+      "before": {
+        "battleHeight": 89,
+        "handHeight": 75,
+        "manaHeight": 66,
+        "handHeaderHeight": 26,
+        "visibleBattleHeadings": 2
+      },
+      "after": {
+        "battleHeight": 105,
+        "handHeight": 99,
+        "manaHeight": 66,
+        "handHeaderHeight": 0,
+        "visibleBattleHeadings": 0
+      },
+      "documentFits": true,
+      "handBackgroundTransparent": true,
+      "sideHandCountsRetained": true,
+      "battleRegionsAccessible": true
+    },
+    "otherViewports": [
+      {
+        "viewport": [
+          320,
+          568
+        ],
+        "documentSize": [
+          320,
+          568
+        ],
+        "battleHeight": 104,
+        "handHeight": 98,
+        "manaHeight": 65
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "documentSize": [
+          844,
+          390
+        ],
+        "battleHeight": 90,
+        "handHeight": 85,
+        "manaHeight": 54
+      }
+    ],
+    "spectator": {
+      "viewport": [
+        390,
+        572
+      ],
+      "battleHeight": 105,
+      "handHeight": 78,
+      "headerHeight": 26,
+      "handLabelHidden": true,
+      "cpuTabsVisible": true,
+      "cpuButtonHeight": 24,
+      "documentFits": true
+    },
+    "online": {
+      "viewport": [
+        390,
+        572
+      ],
+      "handHeight": 89,
+      "headerHeight": 0,
+      "visibleBattleHeadings": 0,
+      "documentFits": true
+    },
+    "onlinePublicDeckTop": {
+      "viewport": [
+        390,
+        572
+      ],
+      "handHeight": 78,
+      "headerHeight": 26,
+      "inspectorButtonVisible": true,
+      "inspectorButtonHeight": 24,
+      "handLabelHidden": true,
+      "documentFits": true
+    }
+  },
+  "preserved": [
+    "Existing card IDs and deck/match save formats",
+    "Current selections and pending mana payment across layout changes",
+    "Online revision and current card selection, without move submission",
+    "Other two layouts and original native utility/zone actions"
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "limitations": [
+    "Historical full suite remains unconfirmed and was not rerun",
+    "Previous 30 full-game manual UI scans remain unconfirmed"
+  ],
+  "release": {
+    "pushed": false,
+    "published": false,
+    "netlifyUpdated": false
+  }
+}
