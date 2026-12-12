@@ -1,0 +1,44 @@
+{
+  "phase": 2797,
+  "kind": "release-import-cache-repair",
+  "status": "verified-release-preparation",
+  "version": "0.722.51",
+  "baseline": "f0791b0d",
+  "checkedAt": "2026-12-12T12:40:03.434722+09:00",
+  "rootCause": "The legacy versioned app-updates import bypassed the unversioned import map entry, allowing a cached APP_VERSION to survive an update.",
+  "change": "Map the exact legacy app-updates import to the current version; add a regression that resolves the imports actually used by app.js for both version and release notes.",
+  "supportedNames": 11886,
+  "validation": [
+    {
+      "name": "updates",
+      "status": "passed",
+      "seconds": 0.792,
+      "tests": 8,
+      "logSha256": "bb9f2001313691ccb5fff7b342a940a11ff63956bad0178a2a51486c00133bf1"
+    },
+    {
+      "name": "check",
+      "status": "passed",
+      "seconds": 25.361,
+      "tests": null,
+      "logSha256": "bf24d8724ab0423551235e0bf596d20e99b51241c49763b0d6b7a8721b230ece"
+    }
+  ],
+  "previousPublication": {
+    "commit": "f0791b0dd17873074951313c57be0d16c0a08284",
+    "pagesWorkflow": 48926119730,
+    "deckWorkflow": 48926119744,
+    "bothWorkflows": "success",
+    "publicReleaseNotesOpened": true,
+    "cachedVersionShown": "0.722.50"
+  },
+  "publicationPlan": {
+    "method": "Normal main push and GitHub Pages workflow",
+    "commitMarker": "[skip netlify]",
+    "netlifyWorkflow": "workflow_dispatch only; do not dispatch",
+    "netlifyGithubHookActive": false,
+    "netlifyBaselineDeploy": "6b0339a3c70a75ba4e6a5808"
+  },
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "previousLongManualUiScansUnconfirmed": true
+}
