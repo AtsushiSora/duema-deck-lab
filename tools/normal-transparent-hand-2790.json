@@ -1,0 +1,118 @@
+{
+  "phase": 2790,
+  "kind": "normal-transparent-hand-panel",
+  "status": "verified-local",
+  "checkedAt": "2026-12-12T11:41:40.502329+09:00",
+  "baseline": "e6e19fc2",
+  "request": "Make the hand area background transparent.",
+  "changes": [
+    "Remove the normal-layout hand panel fill in every battle theme",
+    "Retain card artwork, selection styling and spectator controls",
+    "Keep toolbar surfaces, hand labels, sizes and other layouts unchanged"
+  ],
+  "supportedNamesBefore": 11886,
+  "supportedNamesAfter": 11886,
+  "addedNames": 0,
+  "validation": [
+    {
+      "name": "layout",
+      "status": "passed",
+      "seconds": 0.846,
+      "tests": 14,
+      "logSha256": "994ef3c7d36ac5e3d376a08d76ab6612055b03610c00a2b2a92633e6d0a42717"
+    },
+    {
+      "name": "check",
+      "status": "passed",
+      "seconds": 24.923,
+      "tests": null,
+      "logSha256": "8ae3a8cb6fcc2775fd7a81e3e2d7dd7dda633069a74975f7c844081e36eb41f0"
+    }
+  ],
+  "browser": {
+    "surface": "Local desktop browser with viewport overrides; not physical iPhone Safari",
+    "fixture": "Temporary native manual, spectator and online renderer HTML; removed after verification",
+    "cases": [
+      {
+        "mode": "manual",
+        "theme": "standard",
+        "viewport": [
+          390,
+          572
+        ],
+        "documentSize": [
+          390,
+          572
+        ],
+        "panelBackground": "rgba(0, 0, 0, 0)",
+        "handHeadingColor": "rgb(21, 43, 64)",
+        "cards": 8,
+        "horizontalOverflowAvailable": true
+      },
+      {
+        "mode": "spectator",
+        "theme": "slate",
+        "viewport": [
+          390,
+          572
+        ],
+        "documentSize": [
+          390,
+          572
+        ],
+        "panelBackground": "rgba(0, 0, 0, 0)",
+        "handHeadingColor": "rgb(244, 246, 248)",
+        "cards": 8,
+        "horizontalOverflowAvailable": true,
+        "cpuTabsVisible": true,
+        "cpu1Pressed": true,
+        "cpu1Background": "rgb(59, 75, 89)",
+        "cpu2Background": "rgb(32, 38, 44)"
+      },
+      {
+        "mode": "online",
+        "theme": "slate",
+        "viewport": [
+          390,
+          572
+        ],
+        "documentSize": [
+          390,
+          572
+        ],
+        "panelBackground": "rgba(0, 0, 0, 0)",
+        "handHeadingColor": "rgb(244, 246, 248)",
+        "cards": 1
+      },
+      {
+        "mode": "online",
+        "theme": "slate",
+        "viewport": [
+          844,
+          390
+        ],
+        "documentSize": [
+          844,
+          390
+        ],
+        "panelBackground": "rgba(0, 0, 0, 0)",
+        "cards": 1
+      }
+    ]
+  },
+  "preserved": [
+    "Card IDs and deck/match save formats",
+    "Native manual and online actions, hand sizes and scrolling",
+    "Spectator hand switching controls and selection treatment"
+  ],
+  "limitations": [
+    "Historical full suite remains unconfirmed and was not rerun",
+    "Previous 30 full-game manual UI scans remain unconfirmed"
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "release": {
+    "pushed": false,
+    "published": false,
+    "netlifyUpdated": false
+  }
+}

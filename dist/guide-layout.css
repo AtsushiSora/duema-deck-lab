@@ -1,7 +1,10 @@
 /* Normal layout keeps primary card lanes large and compact shields at the edge. */
 .battle-layout-options{display:grid;gap:10px}.battle-layout-option{display:grid;gap:6px;text-align:left;padding:14px;border:1px solid var(--battle-line,#759d8c);border-radius:12px;background:var(--battle-surface,#fff);color:var(--battle-ink,#17392f);font:inherit;cursor:pointer;min-height:72px}.battle-layout-option span{font-size:13px;line-height:1.5}.battle-layout-option[aria-pressed=true]{border:3px solid var(--battle-accent,#16826a)}
 body.guide-playing{--table-hand-size:112px;--table-hand-column-width:150px;background:var(--battle-bg,#eff8f4)}
-body.guide-playing :is(.tabletop-status,.hand-shelf){background:var(--battle-surface,#fff);color:var(--battle-ink,#163e32);border-color:var(--battle-line,#83ac99)}
+body.guide-playing :is(.tabletop-status,.hand-shelf){color:var(--battle-ink,#163e32);border-color:var(--battle-line,#83ac99)}
+body.guide-playing .tabletop-status{background:var(--battle-surface,#fff)}
+/* Remove the hand panel fill in every theme while retaining card faces and controls. */
+body.guide-playing .hand-shelf{background:transparent!important}
 body.guide-playing .tabletop-board.guide-board{grid-template-rows:minmax(0,1fr) 8px minmax(0,1fr)!important;background:var(--battle-bg,#eff8f4)}
 body.guide-playing .guide-board>.guide-field{display:grid!important;grid-template-columns:minmax(0,1fr) 54px!important;grid-template-rows:minmax(0,1.2fr) minmax(0,.8fr)!important;gap:3px 5px;padding:4px 6px!important;--guide-board-ink:var(--battle-ink,#173c31);--guide-board-shadow:none;background-color:var(--battle-bg,#eef7f3);overflow:hidden}
 .guide-deck-count{flex:0 0 auto;white-space:nowrap}
