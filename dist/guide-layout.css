@@ -83,3 +83,10 @@ body.guide-playing .hand-shelf .hand-shelf-head>button{height:24px!important;min
  body.guide-playing .hand-shelf.spectator-hands .spectator-hand-tabs{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:4px;width:100%;height:100%;min-height:0}
  body.guide-playing .hand-shelf.spectator-hands .spectator-hand-tabs button{flex:0 0 40px!important;width:100%;height:40px!important;min-height:40px!important;max-height:40px}
 }
+/* A visible deck-top action uses the same side rail in friend battles. */
+@media(max-width:649px),(max-width:999px) and (orientation:portrait){
+ body.guide-playing .online-hand:has(.hand-shelf-head>[data-action="card-detail"]){display:grid!important;grid-template-columns:minmax(0,1fr) 44px;grid-template-rows:minmax(0,1fr);column-gap:4px;padding-inline:4px}
+ body.guide-playing .online-hand:has(.hand-shelf-head>[data-action="card-detail"])>.hand-shelf-cards{grid-column:1;grid-row:1;height:100%;min-width:0;min-height:0}
+ body.guide-playing .online-hand:has(.hand-shelf-head>[data-action="card-detail"])>.hand-shelf-head{grid-column:2;grid-row:1;display:flex!important;align-items:center;justify-content:center;width:44px;height:100%!important;min-height:0!important;max-height:none!important;padding:0}
+ body.guide-playing .online-hand .hand-shelf-head>[data-action="card-detail"]{width:100%;height:auto!important;min-height:40px!important;max-height:100%;padding:4px!important;border:1px solid var(--battle-line,#83ac99);border-radius:7px;background:var(--battle-surface,#fff);color:var(--battle-ink,#173c31);white-space:normal;line-height:14px}
+}

@@ -1,0 +1,140 @@
+{
+  "phase": 2798,
+  "kind": "friend-battle-hand-side-action",
+  "status": "verified-local",
+  "baseline": "a141fef7",
+  "checkedAt": "2026-12-12T12:50:21.443807+09:00",
+  "request": "Apply the larger hand layout to friend battles as well",
+  "supportedNamesBefore": 11886,
+  "supportedNamesAfter": 11886,
+  "addedNames": 0,
+  "changes": [
+    "Use a right-side 44px action rail when the normal bottom online hand has a visible deck-top inspector",
+    "Keep the whole hand height available for cards instead of a header row",
+    "Shorten the visible normal-mode inspector label while preserving its full accessible card name and native card-detail ID",
+    "Map the actual legacy online-ui import to the changed module to avoid stale cached markup"
+  ],
+  "validation": [
+    {
+      "name": "online-ui",
+      "status": "passed",
+      "seconds": 0.29,
+      "tests": 54,
+      "logSha256": "33e58ff76b876940c131406ae2f26705b2e53eb6957895db678c6947e06961f4"
+    },
+    {
+      "name": "online-app",
+      "status": "passed",
+      "seconds": 1.03,
+      "tests": 3,
+      "logSha256": "1ee42a3c14860a272633803582b75579e3d8fe0fb20508fb53a868a423e8d02b"
+    },
+    {
+      "name": "layout",
+      "status": "passed",
+      "seconds": 0.734,
+      "tests": 16,
+      "logSha256": "d156ee261e143b3b28534df33aed0e2e4987d34ea1d471a0187fef93da4c75e8"
+    },
+    {
+      "name": "check",
+      "status": "passed",
+      "seconds": 25.109,
+      "tests": null,
+      "logSha256": "bf24d8724ab0423551235e0bf596d20e99b51241c49763b0d6b7a8721b230ece"
+    }
+  ],
+  "browser": {
+    "surface": "Local desktop browser viewport overrides; rendered friend-battle UI with a deterministic server-shaped fixture, not a live two-account session",
+    "fixtureModule": "\nimport {onlineScreenHTML} from './online-ui.js';\nimport {bindGuideScreen} from './battle-layout-modes.js';\nimport {createCardArt} from './card-art.js';\nconst {cards}=await (await fetch('./cards.json')).json(),byId=new Map(cards.map(c=>[c.id,c])),art=createCardArt();\nconst make=(id,uid)=>({...byId.get(id),uid,under:[]}),ids=['dm01-108','dm01-097','dm01-083'];\nconst params=new URLSearchParams(location.search),seat=Number(params.get('seat')||0);\nconst p=(own)=>({name:own?'YOU':'OPPONENT',deckCount:30,handCount:own?8:5,shieldCount:5,hand:own?Array.from({length:8},(_,i)=>make(ids[i%3],'h'+i)):[],battle:ids.slice(0,2).map((id,i)=>make(id,(own?'own':'opp')+i)),mana:ids.map((id,i)=>make(id,'mana'+own+i)),grave:[],faceUpShields:[]});\nconst players=[p(seat===0),p(seat===1)];if(params.get('top')==='1')players[seat].deckTop=make(ids[0],'top');\nconst state={busy:false,connected:true,room:{seat,revision:7,phase:'playing',game:{turn:1,phase:'charge',first:0,actor:seat,players,actions:[{id:42,kind:'charge',uid:'h0',label:'h0をマナへ'},{id:71,kind:'skipCharge',uid:null,label:'置かずに進む'}]}}};\nconst root=document.querySelector('#app');document.querySelector('#main').innerHTML=onlineScreenHTML(state,{user:{uid:'fixture'},tabletop:true,guide:true,guideHelp:false,art:(id,options)=>art.html({...byId.get(id),...options})});art.bind(document);bindGuideScreen(root);\n",
+    "responsive": [
+      {
+        "viewport": [
+          390,
+          572
+        ],
+        "documentSize": [
+          390,
+          572
+        ],
+        "handHeight": 112,
+        "cardHeight": 89,
+        "railRight": 385,
+        "buttonSize": [
+          44,
+          40
+        ],
+        "horizontalCardScrolling": true
+      },
+      {
+        "viewport": [
+          320,
+          568
+        ],
+        "documentSize": [
+          320,
+          568
+        ],
+        "handHeight": 112,
+        "cardHeight": 88,
+        "railRight": 315,
+        "buttonSize": [
+          44,
+          40
+        ],
+        "horizontalCardScrolling": true
+      },
+      {
+        "viewport": [
+          768,
+          1024
+        ],
+        "documentSize": [
+          768,
+          1024
+        ],
+        "handHeight": 112,
+        "cardHeight": 104,
+        "railRight": 763,
+        "buttonSize": [
+          44,
+          40
+        ]
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "documentSize": [
+          844,
+          390
+        ],
+        "handWidth": 150,
+        "cardHeight": 75,
+        "layout": "Existing right-side hand column retained"
+      }
+    ],
+    "withoutDeckTop": "Header and rail absent; cards use full available width",
+    "handBackground": "rgba(0,0,0,0)",
+    "bothSeatsRendered": true
+  },
+  "preserved": [
+    "Opponent private hand stays hidden; no CPU spectator controls in friend battles",
+    "Room state and revision, selected card and native actions",
+    "Existing card IDs and deck/match save formats",
+    "Other layout modes and landscape hand column"
+  ],
+  "initialTestFailure": "The new assertion assumed no spacing between action and data-id attributes; corrected its whitespace-sensitive pattern. Production behavior was not at fault.",
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "limitations": [
+    "No live two-account network session was run for this presentation-only change",
+    "Historical full suite remains unconfirmed and was not rerun",
+    "Previous 30 full-game manual UI scans remain unconfirmed"
+  ],
+  "release": {
+    "pushed": false,
+    "published": false,
+    "netlifyUpdated": false
+  }
+}

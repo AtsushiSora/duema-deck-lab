@@ -2,6 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {onlineScreenHTML} from '../dist/online-ui.js';
 const c=(uid,name=uid)=>({uid,id:uid,name,cost:3,power:2000,type:'creature',under:[]});
+test('onlineHand2798 both seats retain only their own hand and a compact accessible deck-top action in normal layout',()=>{
+ for(const seat of [0,1])for(const guide of [false,true]){
+  const state=fixture(seat);state.room.game.players[seat].deckTop=c('known-top','確認できる山札のカード');
+  const before=structuredClone(state),html=onlineScreenHTML(state,{user:{},tabletop:true,guide});
+  assert.equal((html.match(/class="hand-shelf-card/g)||[]).length,12);assert.doesNotMatch(html,/spectator-hand|CPU 1|CPU 2/);
+  assert.match(html,/data-action="card-detail"[^>]*data-id="known-top" aria-label="山札の上：確認できる山札のカード"/);
+  assert.match(html,guide?/>山札の上<\/button>/:/>山札の上：確認できる山札のカード<\/button>/);
+  assert.match(html,/手札 5・非公開/);assert.deepEqual(state,before);
+ }
+});
 function fixture(seat=0){const p=(name,own)=>({name,deckCount:30,handCount:own?12:5,shieldCount:5,hand:own?Array.from({length:12},(_,i)=>c('h'+i)):[],battle:[c('b'+name)],mana:[],grave:[],faceUpShields:[]});return {busy:false,connected:true,room:{seat,phase:'playing',game:{turn:1,phase:'charge',first:0,actor:seat,players:[p('host',seat===0),p('guest',seat===1)],actions:[{id:42,kind:'charge',uid:'h0',label:'h0をマナへ'},{id:71,kind:'skipCharge',uid:null,label:'置かずに進む'}]}}};}
 test('both seats see their own field below the opponent and every hand card in a single shelf',()=>{for(const seat of [0,1]){const state=fixture(seat),before=structuredClone(state),html=onlineScreenHTML(state,{user:{uid:'me'}});assert.ok(html.indexOf('opponent-field')<html.indexOf('own-field'));const own=html.slice(html.indexOf('own-field'));assert.match(own,new RegExp(seat===0?'host':'guest'));assert.match(html,/data-fit-grid="shields" data-fit-count="5"/);assert.equal((html.match(/class="shield-tile"/g)||[]).length,10);assert.equal((html.match(/class="hand-shelf-card/g)||[]).length,12);assert.match(html,/online-dock/);assert.ok(!html.includes('id="online-controls"'));assert.deepEqual(state,before);}});
 test('selected card actions retain server ids, never fall back to unrelated moves and always allow a return to all choices',()=>{const state=fixture();let html=onlineScreenHTML(state,{user:{},actionsOpen:true,selected:'h0'});assert.match(html,/data-action="online-move"[^>]*data-index="42"/);assert.ok(!html.includes('data-index="71"'));html=onlineScreenHTML(state,{user:{},actionsOpen:true,selected:'h1'});assert.ok(!html.includes('data-action="online-move"'));assert.match(html,/このカードで選べる操作はありません/);assert.match(html,/data-action="online-all-actions"/);assert.match(html,/data-action="online-actions-close"/);html=onlineScreenHTML(state,{user:{},actionsOpen:true});assert.match(html,/data-index="71"/);});
