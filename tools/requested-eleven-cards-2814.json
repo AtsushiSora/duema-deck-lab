@@ -1,0 +1,219 @@
+{
+  "phase": 2814,
+  "kind": "requested-eleven-preview-creatures",
+  "status": "verified-local",
+  "checkedAt": "2026-12-12T23:16:10.900Z",
+  "baseline": "597a1e04b4dd6ba196bee025080b4a44bc1fb3cd",
+  "before": 11902,
+  "supported": 11906,
+  "rows": 11906,
+  "nameKeyUnique": 11906,
+  "duplicates": 0,
+  "target": 11906,
+  "remaining": 0,
+  "added": [
+    {
+      "id": "dm26rp4-054",
+      "name": "邪輪 ヨンク=ウィリデ"
+    },
+    {
+      "id": "dm26rp4-067",
+      "name": "邪番龍 スナカケ=バンカー"
+    },
+    {
+      "id": "dm26rp4-070",
+      "name": "邪輪 イック=ブルトゥーラ"
+    },
+    {
+      "id": "dm26rp4-076",
+      "name": "邪球 ヒトダマ=コゾウ"
+    }
+  ],
+  "manifest": "tools/support-phase-2814.json",
+  "priority": "User explicitly requested the eleven candidates from the prior list. Utility screening rather than pre-release tournament adoption claims.",
+  "implementation": "Complete official creature definitions reuse existing handlers; no engine, action, saved deck/history or network schema change.",
+  "officialVerification": {
+    "status": "passed",
+    "fullImagesVisuallyReviewed": true,
+    "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+    "limits": {
+      "dm26rp4-054": 4,
+      "dm26rp4-067": 4,
+      "dm26rp4-070": 4,
+      "dm26rp4-076": 4
+    }
+  },
+  "invariants": {
+    "dist/cards.json": {
+      "oldRowsUnchanged": 11902,
+      "newRows": 4,
+      "sha256": "cf70f93bfde31364b2aaa298e79a091cc8acb07acc767b1404cbc3b681acf178"
+    },
+    "dist/details.json": {
+      "oldRowsUnchanged": 11925,
+      "newRows": 4,
+      "sha256": "347ad6e75e0cfae0fa5e282733393c4a20e650a0bfb9203d2d00671845feb531"
+    },
+    "dist/catalogue.json": {
+      "oldRowsUnchanged": 11925,
+      "newRows": 4,
+      "sha256": "c37cfd874076c0a0e10b3fd90182289f4d2e27eebde77826bed8f272e2837a9b"
+    }
+  },
+  "tests": 66,
+  "validation": [
+    {
+      "name": "official2814-final",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2814.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.334,
+      "log": "tmp/duema-add11/official2814-final.log",
+      "sha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68",
+      "evidence": "tools/official-evidence-2814/validation-official2814-final.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "focused2814",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2814-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 9.901,
+      "log": "tmp/duema-add11/focused2814.log",
+      "sha256": "781b41933fcbcee715688da04bed6a55f0ec71010c059863e3f9e26c2e85824f",
+      "evidence": "tools/official-evidence-2814/validation-focused2814.log.gz",
+      "tests": 59,
+      "failed": 0
+    },
+    {
+      "name": "regression2814",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Sympathy sees|only own battlefield|multicolor creature counts|cost reduction prohibition|one mana still|empty grave and spell-only",
+        "tests/standard211-effects.test.mjs",
+        "tests/standard2813-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.964,
+      "log": "tmp/duema-add11/regression2814.log",
+      "sha256": "c5660ffe77ad2a36831aafcafb508888aae59e47a212752db4cf9236cf9d3c4c",
+      "evidence": "tools/official-evidence-2814/validation-regression2814.log.gz",
+      "tests": 7,
+      "failed": 0
+    },
+    {
+      "name": "metadata2814",
+      "command": [
+        "node",
+        "tools/check-physical-print-metadata2481.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.147,
+      "log": "tmp/duema-add11/metadata2814.log",
+      "sha256": "0253ba2f8232807b634df51d98c1f80a5759836dd1effcc2a5e8f9c9dc2a9dd0",
+      "evidence": "tools/official-evidence-2814/validation-metadata2814.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "check2814",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.123,
+      "log": "tmp/duema-add11/check2814.log",
+      "sha256": "c6b627fc3e20212f38bef63cf347f1935ea0991ef283e7f771c722cd6a80109e",
+      "evidence": "tools/official-evidence-2814/validation-check2814.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "audit2814",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.799,
+      "log": "tmp/duema-add11/audit2814.log",
+      "sha256": "4f447190245bbe1b1dbe89230f7cd404b015dba5e189e08d19a7425d12cb50fc",
+      "evidence": "tools/official-evidence-2814/validation-audit2814.log.gz",
+      "tests": 0,
+      "failed": 0
+    }
+  ],
+  "correctedAttempts": [
+    {
+      "name": "official2814",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2814.json"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 0.15,
+      "log": "tmp/duema-add11/official2814.log",
+      "sha256": "37767f99e4fb3ed8cce67063f393a97e31092fe3609428a97ce73d01179592a5",
+      "evidence": "tools/official-evidence-2814/validation-official2814.log.gz",
+      "tests": 0,
+      "failed": 0
+    }
+  ],
+  "corrections": [
+    "The generic compiler did not recognize the printed Sympathy phrasing. Reused the already verified g211Sympathy and graveCreatureReduction handlers, pinning the complete official text; no parser/engine behavior changed.",
+    "Corrected the previous Shell spell-only boundary fixture from cost4 creature dm01-004 to verified cost2 spell dm01-078 and reran that scenario."
+  ],
+  "postReleaseRechecks": [
+    {
+      "id": "dm26rp4-054",
+      "name": "邪輪 ヨンク=ウィリデ",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの全画像・本文・基本情報は照合済み。未発売のためカード検索に未掲載。発売後の詳細ページ・再録一覧を照合し、印刷番号を元にした既存IDを保持する。"
+    },
+    {
+      "id": "dm26rp4-067",
+      "name": "邪番龍 スナカケ=バンカー",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの全画像・本文・基本情報は照合済み。未発売のためカード検索に未掲載。発売後の詳細ページ・再録一覧を照合し、印刷番号を元にした既存IDを保持する。"
+    },
+    {
+      "id": "dm26rp4-070",
+      "name": "邪輪 イック=ブルトゥーラ",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの全画像・本文・基本情報は照合済み。未発売のためカード検索に未掲載。発売後の詳細ページ・再録一覧を照合し、印刷番号を元にした既存IDを保持する。"
+    },
+    {
+      "id": "dm26rp4-076",
+      "name": "邪球 ヒトダマ=コゾウ",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの全画像・本文・基本情報は照合済み。未発売のためカード検索に未掲載。発売後の詳細ページ・再録一覧を照合し、印刷番号を元にした既存IDを保持する。"
+    }
+  ],
+  "limitations": [
+    "No new physical iPhone or authenticated live two-account browser match; both-seat authoritative service actions and encrypted/JSON restoration tested.",
+    "Historical full npm test, broad long-running test groups and prior deferred ruling/reprint items remain interrupted/unconfirmed.",
+    "Kizuna Charger remains permanently excluded by user request, not a registration candidate."
+  ],
+  "next": "Requested eleven-card batch complete. Stop new registration; no push/publication/Netlify or timed automation. Preserve prior unverified items and reconcile previews after release.",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}
