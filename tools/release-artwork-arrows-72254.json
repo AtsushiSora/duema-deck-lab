@@ -1,0 +1,67 @@
+{
+  "phase": 2804,
+  "kind": "pages-release",
+  "status": "verified-release-preparation",
+  "checkedAt": "2026-12-12T16:59:46.288935+09:00",
+  "request": "Push verified artwork and block-arrow changes after the interrupted long AI test was reported",
+  "version": "0.722.54",
+  "sourceBeforeRelease": "275f4689",
+  "supportedNames": 11886,
+  "addedNames": 0,
+  "features": [
+    "Visible horizontal shields and full hand artwork in expanded mode",
+    "Right-side spectator hand switches and removed duplicate card-name strips",
+    "Pending legal blocker/Guardman arrow targets, zero-area target rejection and image/endpoint redraws"
+  ],
+  "reusedValidation": [
+    "tools/expanded-artwork-2802.json",
+    "tools/block-arrow-2803.json"
+  ],
+  "validation": [
+    {
+      "name": "updates",
+      "status": "passed",
+      "seconds": 0.618,
+      "tests": 8,
+      "logSha256": "d68db4609708d638bf84377e93ff9589939975a779f56dfce1093cfbbb58d442"
+    },
+    {
+      "name": "release-notes",
+      "status": "passed",
+      "seconds": 0.742,
+      "tests": 1,
+      "logSha256": "ccb5c3d565f6824ec2488b85ca9923a9a35ccfe62ec0537266b162e09490a823"
+    },
+    {
+      "name": "check",
+      "status": "passed",
+      "seconds": 25.021,
+      "tests": null,
+      "logSha256": "6143032c39c3ed7177890d2422cac792bfcc3f411bb318464074a8b6f8ff52db"
+    }
+  ],
+  "publicationPlan": {
+    "method": "Normal fast-forward main push; existing GitHub Pages workflow",
+    "page": "https://atsushisora.github.io/duema-deck-lab/?app_update=0.722.54",
+    "netlifyUpdated": false,
+    "netlifyGithubHookActive": false,
+    "netlifyGithubHookId": 701628730,
+    "netlifyWorkflow": "workflow_dispatch only; do not dispatch",
+    "commitMarker": "[skip netlify]",
+    "netlifyBaselineDeploy": "6b0339a3c70a75ba4e6a5808",
+    "liveFriendBattleAvailability": "Netlify friend-battle site retains its prior deployment until separately authorized"
+  },
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "playbackTimingComparison": "interrupted-pass-fail-unconfirmed; see artifact commands and measured durations",
+  "limitations": [
+    "Broad playback/CPU-choice and long game comparisons were interrupted; see tools/block-arrow-2803.json for commands and durations; no broad group rerun for this release",
+    "Original historical screenshot match replay was unavailable; reproduction used the same two cards with a real legal block",
+    "No live two-account session for the presentation changes",
+    "Historical full npm test and previous 30 full-game manual UI scans remain unconfirmed"
+  ],
+  "preserved": [
+    "Original card IDs and deck/history/battle formats",
+    "Actual engine decisions and outcomes",
+    "Opponent hidden identities and native selection controls"
+  ]
+}
