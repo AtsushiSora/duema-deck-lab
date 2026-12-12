@@ -1,0 +1,101 @@
+{
+  "phase": 2793,
+  "kind": "restore-fullscreen-exit",
+  "status": "verified-local",
+  "checkedAt": "2026-12-12T12:23:49.852762+09:00",
+  "baseline": "80b35e05",
+  "request": "The exit control has disappeared from the battle screen.",
+  "rootCause": "Fullscreen layouts hide the original topbar exit control, but their replacement toolbar and match menu omitted an exit entry.",
+  "changes": [
+    "Add a visible Exit action to both fullscreen manual/spectator toolbars",
+    "Add exit actions to manual and spectator match menu footers",
+    "Use spectator-specific exit confirmation labels while retaining the existing native end-battle behavior",
+    "Keep the existing cancel/confirmation step and stop AI timers only when exit is confirmed"
+  ],
+  "supportedNamesBefore": 11886,
+  "supportedNamesAfter": 11886,
+  "addedNames": 0,
+  "validation": [
+    {
+      "name": "layout",
+      "status": "passed",
+      "seconds": 0.842,
+      "tests": 16,
+      "logSha256": "5399d8f4ddd2ccc347ea4e2f6d04362b041783c877ceb6d64342f567155f1621"
+    },
+    {
+      "name": "app",
+      "status": "passed",
+      "seconds": 1.551,
+      "tests": 12,
+      "logSha256": "dc7f71348d25c663509070b55d890ab41eafb7a54bd56a497ff5896297ca1db8"
+    },
+    {
+      "name": "check",
+      "status": "passed",
+      "seconds": 24.881,
+      "tests": null,
+      "logSha256": "b15f21f1c050a3d6f96fc34d30a62535647c81721cf04e42469883ecb5b08a62"
+    }
+  ],
+  "browser": {
+    "surface": "Local desktop browser with viewport overrides; not physical iPhone Safari",
+    "scenario": "Native live CPU-vs-CPU spectator match",
+    "responsive": [
+      {
+        "viewport": [
+          390,
+          572
+        ],
+        "documentSize": [
+          390,
+          572
+        ],
+        "exitRect": {
+          "x": 353,
+          "y": 4.5,
+          "width": 32,
+          "height": 34,
+          "right": 385
+        }
+      },
+      {
+        "viewport": [
+          320,
+          568
+        ],
+        "documentSize": [
+          320,
+          568
+        ],
+        "exitWidth": 32,
+        "exitHeight": 34,
+        "exitRight": 315
+      }
+    ],
+    "normalToolbarExitVisible": true,
+    "allLayoutExitVisible": true,
+    "toolbarOpensConfirmation": true,
+    "cancelReturnsToMatch": true,
+    "spectatorMenuExitVisible": true,
+    "menuOpensConfirmation": true,
+    "confirmedExitReturnsToPreparation": true
+  },
+  "preserved": [
+    "Existing card IDs and deck/match save formats",
+    "Current battle state when the confirmation is cancelled",
+    "Saved decks/history after exiting and AI timer cleanup",
+    "Other three-way layout behavior, online revision and current selection",
+    "Existing tournament return behavior and online leave/resign flow"
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "limitations": [
+    "Historical full suite remains unconfirmed and was not rerun",
+    "Previous 30 full-game manual UI scans remain unconfirmed"
+  ],
+  "release": {
+    "pushed": false,
+    "published": false,
+    "netlifyUpdated": false
+  }
+}

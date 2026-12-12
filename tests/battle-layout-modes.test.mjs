@@ -67,3 +67,12 @@ test('headless2791 battle regions retain accessible counts and native actions wi
   assert.match(tabletopFieldHTML(parts),/tabletop-zone-heading/);
  }
 });
+
+test('exit2793 both fullscreen layouts expose exactly one exit action in the visible toolbar',()=>{
+ const s=setup();s.phase='charge';for(const p of [0,1])give(s,p,'mana',[]);
+ for(const spectator of [false,true])for(const guide of [false,true]){
+  const html=manualScreenHTML(s,{...newManualUI(),mobile:true,tabletop:true,guide,spectator},{art,icon});
+  const bar=html.slice(html.indexOf('<section class="tabletop-status'),html.indexOf('<div class="manual-layout"'));
+  assert.equal((bar.match(/data-action="leave-battle"/g)||[]).length,1);assert.match(bar,/class="battle-exit-button"/);assert.match(bar,new RegExp('aria-label="'+(spectator?'観戦':'対戦')+'を終了">終了</button>'));
+ }
+});

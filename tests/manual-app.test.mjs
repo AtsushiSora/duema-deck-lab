@@ -581,3 +581,14 @@ for(const mobile of [false,true])test('layout2786 one-tap cycle preserves pendin
  for(const mode of ['normal','tabletop','guide']){await h.click('battle-view-toggle');assert.equal(h.read('battleLayoutMode'),mode);assert.equal(h.read('dialog.open'),false);assert.equal(JSON.stringify(s),before);assert.equal(h.read('selectedHand'),selection);}
  assert.equal(s.decision.type,'manaPayment');
 });
+
+for(const layout of ['normal','tabletop','guide'])for(const spectator of [false,true])test('exit2793 exit can be cancelled and confirmed from the toolbar and match menu '+layout+' '+spectator,async()=>{
+ const s=setup();s.phase='charge';const h=harness(s,{mobile:true});
+ h.read(`battle.spectator=${spectator};battleLayoutMode='${layout}';tabletopView=${layout!=='normal'};guideView=${layout==='guide'};render();scheduleAI();`);
+ const before=JSON.stringify(s),history=h.read('JSON.stringify(saved.history)'),decks=h.read('JSON.stringify(saved.decks)');
+ await h.click('leave-battle');assert.match(h.read('dialog.innerHTML'),spectator?/観戦を終了しますか？/:/対戦を終了しますか？/);assert.equal(JSON.stringify(s),before);
+ await h.click('close-dialog');assert.equal(h.read('view'),'manual');assert.equal(h.read('battle.state'),s);assert.equal(JSON.stringify(s),before);
+ await h.click('manual-options');assert.match(h.read('dialog.innerHTML'),/data-action="leave-battle"/);
+ await h.click('leave-battle');assert.equal(h.read('battle.state'),s);await h.click('end-battle');
+ assert.equal(h.read('battle'),null);assert.equal(h.read('view'),'battle');assert.equal(h.read('aiPlayback'),null);assert.equal(h.timers.size,0);assert.equal(h.read('JSON.stringify(saved.history)'),history);assert.equal(h.read('JSON.stringify(saved.decks)'),decks);
+});
