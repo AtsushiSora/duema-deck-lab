@@ -215241,5 +215241,132 @@
         "g2725NightRush": true
       }
     }
+  },
+  "dm26rp4-031": {
+    "phase": 2812,
+    "faces": [
+      {
+        "name": "邪蛙 タンサン=ケローラ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "race": "マジック・アウトレイジ/アズールアビス",
+        "powerText": "2000",
+        "abilityText": "S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\n自分のターンのはじめに、このクリーチャーを破壊してもよい。そうしたら、カードを3枚引く。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "g174Start": [
+        {
+          "op": "SelfSacrifice407",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 3
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm26rp4-042": {
+    "phase": 2812,
+    "faces": [
+      {
+        "name": "邪撲 カッパ=オシカツ",
+        "typeText": "クリーチャー",
+        "civilizationText": "自然",
+        "civilizations": [
+          "自然"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "race": "ジャイアント/ヴェールアビス",
+        "powerText": "2000",
+        "abilityText": "S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\n自分のターンのはじめに、このクリーチャーを破壊してもよい。そうしたら、自分の山札の上から2枚をタップしてマナゾーンに置く。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "g174Start": [
+        {
+          "op": "SelfSacrifice407",
+          "defs": [
+            {
+              "op": "Ramp",
+              "n": 2,
+              "tapped": true
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm26rp4-064": {
+    "phase": 2812,
+    "faces": [
+      {
+        "name": "邪兵 エンエン=ケンスケ",
+        "typeText": "クリーチャー",
+        "civilizationText": "火",
+        "civilizations": [
+          "火"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "race": "アーマード・ヒューマノイド/ルージュアビス",
+        "powerText": "4000",
+        "abilityText": "このクリーチャーが出た時、自分の手札をすべて捨ててもよい。そうしたら、カードを3枚引く。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HandCycle460",
+          "to": "grave",
+          "mode": "all",
+          "optional": true,
+          "fixedDraw": 3
+        }
+      ]
+    }
+  },
+  "dm26rp4-072": {
+    "phase": 2812,
+    "faces": [
+      {
+        "name": "邪句 マジソン=コレクター",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "race": "マジック・コマンド/アズールアビス",
+        "powerText": "1000",
+        "abilityText": "ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nこのクリーチャーが破壊された時、そのターンの終わりに、このクリーチャーを自分の墓地から出す。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "g172Death": [
+        {
+          "op": "ScheduleGraveReturn644",
+          "anyTurn": true
+        }
+      ]
+    }
   }
 }

@@ -1,0 +1,221 @@
+{
+  "phase": 2812,
+  "kind": "requested-eleven-preview-creatures",
+  "status": "verified-local",
+  "checkedAt": "2026-12-12T23:07:53.890Z",
+  "baseline": "f6018f9843b1257d7cdb3038aefb012c681ff78b",
+  "before": 11895,
+  "supported": 11899,
+  "rows": 11899,
+  "nameKeyUnique": 11899,
+  "duplicates": 0,
+  "target": 11906,
+  "remaining": 7,
+  "added": [
+    {
+      "id": "dm26rp4-031",
+      "name": "邪蛙 タンサン=ケローラ"
+    },
+    {
+      "id": "dm26rp4-042",
+      "name": "邪撲 カッパ=オシカツ"
+    },
+    {
+      "id": "dm26rp4-064",
+      "name": "邪兵 エンエン=ケンスケ"
+    },
+    {
+      "id": "dm26rp4-072",
+      "name": "邪句 マジソン=コレクター"
+    }
+  ],
+  "manifest": "tools/support-phase-2812.json",
+  "priority": "User explicitly requested the eleven candidates from the prior list. Utility screening rather than pre-release tournament adoption claims.",
+  "implementation": "Complete official creature definitions reuse existing handlers; no engine, action, saved deck/history or network schema change.",
+  "officialVerification": {
+    "status": "passed",
+    "fullImagesVisuallyReviewed": true,
+    "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+    "limits": {
+      "dm26rp4-031": 4,
+      "dm26rp4-042": 4,
+      "dm26rp4-064": 4,
+      "dm26rp4-072": 4
+    }
+  },
+  "invariants": {
+    "dist/cards.json": {
+      "oldRowsUnchanged": 11895,
+      "newRows": 4,
+      "sha256": "0066cea984816c69e094538a7272e01ec4d968faa75b0280178bf7f6fc57de89"
+    },
+    "dist/details.json": {
+      "oldRowsUnchanged": 11918,
+      "newRows": 4,
+      "sha256": "88591bce15bae9e348aeaea9645ee19cbe0d51a043d8c5f381d309908bb2632e"
+    },
+    "dist/catalogue.json": {
+      "oldRowsUnchanged": 11918,
+      "newRows": 4,
+      "sha256": "bd137326be7ab81f582280fb6b2a61a14d840f642a90fecdf56cdcc6cff3b67b"
+    }
+  },
+  "tests": 72,
+  "validation": [
+    {
+      "name": "official2812",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2812.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.065,
+      "log": "tmp/duema-add11/official2812.log",
+      "sha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68",
+      "evidence": "tools/official-evidence-2812/validation-official2812.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "focused2812-complete",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2812-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.874,
+      "log": "tmp/duema-add11/focused2812-complete.log",
+      "sha256": "d3ed67ed79529786deae393d7809e054d4e7915eae6e3779a0bec8223352b0b5",
+      "evidence": "tools/official-evidence-2812/validation-focused2812-complete.log.gz",
+      "tests": 49,
+      "failed": 0
+    },
+    {
+      "name": "regression2812",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=movement prevention|EX Life replacement|source absent|death triggers wait|Hemoglo|optional|discard|hand",
+        "tests/standard407-effects.test.mjs",
+        "tests/standard644-effects.test.mjs",
+        "tests/standard244-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.35,
+      "log": "tmp/duema-add11/regression2812.log",
+      "sha256": "41a380cd1950ab5e98f46c291f520164c3ba9455928d9498457d3bdc89967ccd",
+      "evidence": "tools/official-evidence-2812/validation-regression2812.log.gz",
+      "tests": 23,
+      "failed": 0
+    },
+    {
+      "name": "metadata2812",
+      "command": [
+        "node",
+        "tools/check-physical-print-metadata2481.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.144,
+      "log": "tmp/duema-add11/metadata2812.log",
+      "sha256": "23fa93f9c372f772b1b5d56237598cb2d9860280b88f906a36de815cf5ae76d2",
+      "evidence": "tools/official-evidence-2812/validation-metadata2812.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "check2812",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.11,
+      "log": "tmp/duema-add11/check2812.log",
+      "sha256": "bc90af2f8bc09014aa06d870cfa7cddbd57f3342ab6b65014a46d9cee935c335",
+      "evidence": "tools/official-evidence-2812/validation-check2812.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "audit2812",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.751,
+      "log": "tmp/duema-add11/audit2812.log",
+      "sha256": "c7d21538b98bf6ad8a237774c1e7024d0c6f65ee43dae7ac7dc733baa104dd2a",
+      "evidence": "tools/official-evidence-2812/validation-audit2812.log.gz",
+      "tests": 0,
+      "failed": 0
+    }
+  ],
+  "correctedAttempts": [
+    {
+      "name": "focused2812",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2812-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.911,
+      "log": "tmp/duema-add11/focused2812.log",
+      "sha256": "5e4ca7ea70fe2a128bf0b610ec973f609bb594063751e6effa179226bc5b3034",
+      "evidence": "tools/official-evidence-2812/validation-focused2812.log.gz",
+      "tests": 29,
+      "failed": 16
+    }
+  ],
+  "corrections": [
+    "Initial test fixture used a Nature card as Dark mana; corrected to verified Dark dm01-054.",
+    "Start-of-turn payoff assertions now include the following normal draw. The board reward itself remains exactly3 draws or2 tapped mana.",
+    "Turn-end timing fixture now uses real end-step destruction from dmx15-027 rather than an invalid boolean endStep. All focused assertions passed after fixture corrections."
+  ],
+  "postReleaseRechecks": [
+    {
+      "id": "dm26rp4-031",
+      "name": "邪蛙 タンサン=ケローラ",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの全画像・本文・基本情報は照合済み。未発売のためカード検索に未掲載。発売後の詳細ページ・再録一覧を照合し、印刷番号を元にした既存IDを保持する。"
+    },
+    {
+      "id": "dm26rp4-042",
+      "name": "邪撲 カッパ=オシカツ",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの全画像・本文・基本情報は照合済み。未発売のためカード検索に未掲載。発売後の詳細ページ・再録一覧を照合し、印刷番号を元にした既存IDを保持する。"
+    },
+    {
+      "id": "dm26rp4-064",
+      "name": "邪兵 エンエン=ケンスケ",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの全画像・本文・基本情報は照合済み。未発売のためカード検索に未掲載。発売後の詳細ページ・再録一覧を照合し、印刷番号を元にした既存IDを保持する。"
+    },
+    {
+      "id": "dm26rp4-072",
+      "name": "邪句 マジソン=コレクター",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの全画像・本文・基本情報は照合済み。未発売のためカード検索に未掲載。発売後の詳細ページ・再録一覧を照合し、印刷番号を元にした既存IDを保持する。"
+    }
+  ],
+  "limitations": [
+    "No new physical iPhone or authenticated live two-account browser match; both-seat authoritative service actions and encrypted/JSON restoration tested.",
+    "Historical full npm test, broad long-running test groups and prior deferred ruling/reprint items remain interrupted/unconfirmed.",
+    "Kizuna Charger remains permanently excluded by user request, not a registration candidate."
+  ],
+  "next": "Continue only the remaining 7 user-requested cards from the eleven-card list, next phase 2813. No push/publication/Netlify or automation.",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}

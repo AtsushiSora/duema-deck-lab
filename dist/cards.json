@@ -404756,21 +404756,142 @@
       },
       "supportBatch": "phase-2811",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-031",
+      "name": "邪蛙 タンサン=ケローラ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 2000,
+      "race": "マジック・アウトレイジ/アズールアビス",
+      "text": "S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\n自分のターンのはじめに、このクリーチャーを破壊してもよい。そうしたら、カードを3枚引く。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "trigger": true,
+      "g174Start": [
+        {
+          "op": "SelfSacrifice407",
+          "defs": [
+            {
+              "op": "Draw",
+              "n": 3
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2812",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-042",
+      "name": "邪撲 カッパ=オシカツ",
+      "civ": "自然",
+      "civilizations": [
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 2000,
+      "race": "ジャイアント/ヴェールアビス",
+      "text": "S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\n自分のターンのはじめに、このクリーチャーを破壊してもよい。そうしたら、自分の山札の上から2枚をタップしてマナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "trigger": true,
+      "g174Start": [
+        {
+          "op": "SelfSacrifice407",
+          "defs": [
+            {
+              "op": "Ramp",
+              "n": 2,
+              "tapped": true
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2812",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-064",
+      "name": "邪兵 エンエン=ケンスケ",
+      "civ": "火",
+      "civilizations": [
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 4000,
+      "race": "アーマード・ヒューマノイド/ルージュアビス",
+      "text": "このクリーチャーが出た時、自分の手札をすべて捨ててもよい。そうしたら、カードを3枚引く。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "HandCycle460",
+          "to": "grave",
+          "mode": "all",
+          "optional": true,
+          "fixedDraw": 3
+        }
+      ],
+      "supportBatch": "phase-2812",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-072",
+      "name": "邪句 マジソン=コレクター",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 1000,
+      "race": "マジック・コマンド/アズールアビス",
+      "text": "ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nこのクリーチャーが破壊された時、そのターンの終わりに、このクリーチャーを自分の墓地から出す。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "blocker": true,
+      "g172Death": [
+        {
+          "op": "ScheduleGraveReturn644",
+          "anyTurn": true
+        }
+      ],
+      "supportBatch": "phase-2812",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2811,
-    "checkedAt": "2026-12-12T22:28:03.242Z",
-    "baseCount": 11892,
-    "newEffectCards": 3,
+    "phase": 2812,
+    "checkedAt": "2026-12-12T23:03:51.813Z",
+    "baseCount": 11895,
+    "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 11895,
+    "totalCount": 11899,
     "ruleSource": [
-      "https://dm.takaratomy.co.jp/rule/regulation/",
-      "https://dm.takaratomy.co.jp/rule/qa/?qa_w=%E3%83%8A%E3%82%A4%E3%83%88%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5"
+      "https://dm.takaratomy.co.jp/rule/qa/42955/",
+      "https://dm.takaratomy.co.jp/rule/qa/31759/",
+      "https://dm.takaratomy.co.jp/rule/qa/40034/",
+      "https://dm.takaratomy.co.jp/rule/qa/40182/",
+      "https://dm.takaratomy.co.jp/rule/qa/42055/",
+      "https://dm.takaratomy.co.jp/rule/qa/41984/",
+      "https://dm.takaratomy.co.jp/rule/qa/?qa_w=%E3%83%8A%E3%82%A4%E3%83%88%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5",
+      "https://dm.takaratomy.co.jp/rule/regulation/"
     ],
     "next": [
-      "依頼されたナイトラッシュ3種類のバッチを完了。通常登録・定期実行は停止したまま。発売後に公式詳細・再録一覧を既存IDのまま再照合。キズナ・チャージャーは保留。push・公開・Netlify更新は別途指示時だけ。"
+      "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
     ],
     "history": [
       {
@@ -449398,6 +449519,21 @@
         ],
         "next": [
           "依頼された3種類のバッチを完了。通常登録・定期実行は停止したまま。発売後の公式詳細・再録一覧を既存IDのまま再照合する。キズナ・チャージャーは保留。push・公開・Netlify更新は別途指示時だけ。"
+        ]
+      },
+      {
+        "phase": 2811,
+        "checkedAt": "2026-12-12T22:28:03.242Z",
+        "baseCount": 11892,
+        "newEffectCards": 3,
+        "newVanillaCards": 0,
+        "totalCount": 11895,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/regulation/",
+          "https://dm.takaratomy.co.jp/rule/qa/?qa_w=%E3%83%8A%E3%82%A4%E3%83%88%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5"
+        ],
+        "next": [
+          "依頼されたナイトラッシュ3種類のバッチを完了。通常登録・定期実行は停止したまま。発売後に公式詳細・再録一覧を既存IDのまま再照合。キズナ・チャージャーは保留。push・公開・Netlify更新は別途指示時だけ。"
         ]
       }
     ]
