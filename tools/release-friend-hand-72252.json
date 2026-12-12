@@ -1,0 +1,64 @@
+{
+  "phase": 2799,
+  "kind": "pages-release",
+  "status": "verified-release-preparation",
+  "checkedAt": "2026-12-12T13:12:32.586844+09:00",
+  "request": "Push the verified friend battle hand changes",
+  "version": "0.722.52",
+  "sourceBeforeRelease": "640d0dc1",
+  "supportedNames": 11886,
+  "addedNames": 0,
+  "features": [
+    "Normal online hand uses full card-track height with a side deck-top action",
+    "Compact visible deck-top label with full accessible card name",
+    "Transparent hand panel, opponent privacy and existing wide-screen layout retained"
+  ],
+  "reusedValidation": [
+    "tools/online-hand-rail-2798.json"
+  ],
+  "validation": [
+    {
+      "name": "updates",
+      "status": "passed",
+      "seconds": 0.626,
+      "tests": 8,
+      "logSha256": "8e25c238d33bdacc739b1ac92acd0694cac51c57440e45f4cf52789d6f18503b"
+    },
+    {
+      "name": "release-notes",
+      "status": "passed",
+      "seconds": 0.677,
+      "tests": 1,
+      "logSha256": "e08e12d31d8079b1e08e0527a33dd1dd49a31dfb391703be657959e2c1cc14d1"
+    },
+    {
+      "name": "check",
+      "status": "passed",
+      "seconds": 24.962,
+      "tests": null,
+      "logSha256": "377814caaf27f1d908a52489dee6eddf47773e9a65e315ab41ab394478c1f8a8"
+    }
+  ],
+  "publicationPlan": {
+    "method": "Normal fast-forward main push; existing GitHub Pages workflow",
+    "page": "https://atsushisora.github.io/duema-deck-lab/?app_update=0.722.52",
+    "netlifyUpdated": false,
+    "netlifyGithubHookActive": false,
+    "netlifyGithubHookId": 701628730,
+    "netlifyWorkflow": "workflow_dispatch only; do not dispatch",
+    "commitMarker": "[skip netlify]",
+    "netlifyBaselineDeploy": "6b0339a3c70a75ba4e6a5808",
+    "liveFriendBattleAvailability": "Netlify friend-battle site remains at its previous deployment until a separately authorized update"
+  },
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "limitations": [
+    "No live two-account session run for the presentation-only source change",
+    "Historical full suite remains unconfirmed and was not rerun",
+    "Previous 30 full-game manual UI scans remain unconfirmed"
+  ],
+  "preserved": [
+    "Existing card IDs and deck/match save formats",
+    "Native room revision and move selection",
+    "Other layout modes and landscape hand column"
+  ]
+}
