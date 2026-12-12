@@ -1,0 +1,90 @@
+{
+  "phase": 2788,
+  "kind": "normal-shield-art-fill",
+  "status": "verified-local",
+  "checkedAt": "2026-12-12T11:24:29.852288+09:00",
+  "baseline": "55d50c12",
+  "request": "Fill the short horizontal shield tiles with larger card-back artwork instead of blue side margins.",
+  "changes": [
+    "Use background-size:cover only on normal layout facedown shield artwork",
+    "Keep face-up previews, shield numbers, targeting and card counts untouched",
+    "Retain the existing 180-degree artwork rotation for opponent shields",
+    "Keep tile dimensions and the other two layouts unchanged"
+  ],
+  "supportedNamesBefore": 11886,
+  "supportedNamesAfter": 11886,
+  "addedNames": 0,
+  "validation": [
+    {
+      "name": "layout",
+      "status": "passed",
+      "seconds": 0.855,
+      "tests": 14,
+      "logSha256": "421b12d8669a4b94e6a5d39ef3d863a9711f2578726d95bad6598c8802af0bd8"
+    },
+    {
+      "name": "check",
+      "status": "passed",
+      "seconds": 24.922,
+      "tests": null,
+      "logSha256": "848df3845a661ee960e58c86e00ec5c71dcab950ce5200f5eff884b77fd0d650"
+    }
+  ],
+  "browser": {
+    "surface": "Local desktop browser with viewport overrides; not a physical iPhone Safari run",
+    "fixture": "Temporary HTML generated using native manualScreenHTML and bindGuideScreen/bindTabletopScreen; removed after verification",
+    "normal": [
+      {
+        "viewport": [
+          390,
+          572
+        ],
+        "documentSize": [
+          390,
+          572
+        ],
+        "tileSize": [
+          48,
+          18
+        ],
+        "facedownFit": "cover",
+        "faceupFit": "contain",
+        "ownRotation": "none",
+        "opponentRotation": "matrix(-1, 0, 0, -1, 0, 0)",
+        "allNumbersVisible": true,
+        "publicShieldArtRetained": true
+      },
+      {
+        "viewport": [
+          320,
+          568
+        ],
+        "documentSize": [
+          320,
+          568
+        ],
+        "allFacedownFitCover": true,
+        "tileHeight": 18
+      }
+    ],
+    "allLayout": {
+      "facedownFit": "contain",
+      "opponentRotationPreserved": true,
+      "publicShieldArtCount": 2
+    }
+  },
+  "preserved": [
+    "Existing card IDs, mode preferences and save formats",
+    "Face-up versus facedown visibility rules",
+    "Native shield actions and targeting markup"
+  ],
+  "limitations": [
+    "Full npm test remains 中断・合否未確認; not rerun.",
+    "Previous 30 full-game manual UI scans remain unconfirmed."
+  ],
+  "release": {
+    "pushed": false,
+    "published": false,
+    "netlifyUpdated": false
+  }
+}

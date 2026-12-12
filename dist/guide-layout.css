@@ -24,6 +24,8 @@ body.guide-playing .guide-board .play-shields>.zone-caption b{font-size:13px;lin
 body.guide-playing .guide-board .play-shields>.shield-tiles{display:flex!important;flex-direction:column;flex:1;align-items:stretch;justify-content:flex-start;width:100%;height:100%!important;min-height:0;gap:3px!important;padding:1px!important;overflow-x:hidden!important;overflow-y:auto!important;touch-action:pan-y;scroll-snap-type:y proximity;scrollbar-width:thin}
 body.guide-playing .guide-board .shield-tiles>.board-card-slot{display:block!important;flex:0 0 18px!important;width:100%!important;height:18px!important;min-height:18px;max-height:18px;box-sizing:border-box}
 body.guide-playing .guide-board .shield-tile{flex:0 0 18px!important;display:block;width:100%!important;height:18px!important;min-height:18px!important;margin:0;padding:0;border-radius:4px;box-sizing:border-box;scroll-snap-align:start}
+/* Fill the short shield rail with card-back art; retain face-up card previews. */
+body.guide-playing .guide-board .shield-tile:not(.is-face-up)::before{background-size:cover}
 body.guide-playing .guide-board .play-shields>.shield-faceup-button,body.guide-playing .guide-board .play-shields>[data-action="online-zone"]{position:static!important;flex:0 0 20px;min-height:20px;height:20px;padding:0;font-size:8px;line-height:18px}
 body.guide-playing .guide-board .board-divider{height:8px;min-height:8px;background:transparent!important;color:var(--battle-ink,#173c31);font-size:9px;line-height:8px}
 body.guide-playing .hand-shelf :is(.hand-shelf-head,.hand-shelf-head strong,.hand-shelf-head small,.hand-shelf-head b){color:var(--battle-ink,#173c31)!important;text-shadow:none}
