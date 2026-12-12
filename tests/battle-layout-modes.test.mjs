@@ -3,6 +3,22 @@ import {BATTLE_LAYOUT_MODES,nextBattleLayoutMode,readBattleLayoutMode,saveBattle
 import {manualScreenHTML,newManualUI} from '../dist/manual-ui.js';import {onlineScreenHTML} from '../dist/online-ui.js';
 import {e,setup,give} from './target-fixture.mjs';
 const art=id=>`<span data-art="${id}"></span>`,icon=()=>'';
+for(const spectator of [false,true])test('info2800 expanded manual and spectator share the compact status header and preserve native sidebar actions '+spectator,()=>{
+ const s=setup();give(s,0,'hand',['dm01-108']);give(s,1,'hand',['dm01-097']);const before=structuredClone(s);
+ const html=manualScreenHTML(s,{...newManualUI(),mobile:true,tabletop:false,spectator},{art,icon});
+ assert.match(html,/class="tabletop-status is-unified"/);assert.match(html,/表示：拡大。全部に切り替える/);
+ assert.match(html,/battle-exit-button[^>]*data-action="leave-battle"/);assert.equal((html.match(/class="expanded-side"/g)||[]).length,2);
+ for(const player of [0,1])for(const zone of ['mana','grave'])assert.match(html,new RegExp('data-action="zone-detail" data-player="'+player+'" data-zone="'+zone+'"'));
+ assert.deepEqual(s,before);
+});
+for(const seat of [0,1])test('info2800 expanded friend header and side information retain privacy and server action IDs '+seat,()=>{
+ const p=()=>({name:'deck',deckCount:30,handCount:5,shieldCount:5,hand:[],battle:[],mana:[],grave:[],faceUpShields:[]}),game={turn:1,phase:'main',first:0,actor:seat,players:[p(),p()],actions:[{kind:'toAttack',id:57,label:'攻撃へ'}]};
+ game.players[seat].hand=[{uid:'own',id:'dm01-108',name:'own',type:'creature',cost:2,under:[]}];
+ const state={connected:true,room:{phase:'playing',revision:9,seat,game}},before=structuredClone(state),html=onlineScreenHTML(state,{user:{},tabletop:false,guide:false,art});
+ assert.match(html,/class="tabletop-status is-unified"/);assert.match(html,/表示：拡大。全部に切り替える/);assert.equal((html.match(/class="expanded-side"/g)||[]).length,2);
+ assert.equal((html.match(/data-action="online-card" data-uid="own"/g)||[]).length,1);assert.match(html,/手札・非公開/);assert.match(html,/data-revision="9"/);
+ assert.deepEqual(state,before);
+});
 test('three local-only layouts preserve legacy preferences and tolerate blocked storage',()=>{const m=new Map(),storage={getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v)};assert.equal(BATTLE_LAYOUT_MODES.length,3);assert.equal(readBattleLayoutMode(storage),'normal');m.set('duema-battle-tabletop-v1','tabletop');assert.equal(readBattleLayoutMode(storage),'tabletop');for(const id of ['normal','tabletop','guide']){saveBattleLayoutMode(id,storage);assert.equal(readBattleLayoutMode(storage),id);}assert.equal(saveBattleLayoutMode('bad',storage),'normal');const blocked={getItem(){throw Error();},setItem(){throw Error();}};assert.equal(readBattleLayoutMode(blocked),'normal');assert.equal(saveBattleLayoutMode('guide',blocked),'guide');assert.equal(readGuideIntro(blocked),true);});
 test('first-time guide can be dismissed and restored independently of decks and matches',()=>{const m=new Map(),storage={getItem:k=>m.get(k),setItem:(k,v)=>m.set(k,v)};assert.equal(readGuideIntro(storage),true);saveGuideIntro(false,storage);assert.equal(readGuideIntro(storage),false);saveGuideIntro(true,storage);assert.equal(readGuideIntro(storage),true);const html=battleLayoutPickerHTML('guide');for(const id of ['normal','tabletop','guide'])assert.match(html,new RegExp('data-mode="'+id+'"'));assert.match(html,/通常 · 選択中/);});
 for(const mode of ['normal','tabletop','guide'])test('manual '+mode+' retains native cards, legal moves and both fields without changing the game',()=>{const s=setup();give(s,0,'battle',['dm01-108']);give(s,0,'grave',['dm01-097']);const before=structuredClone(s),html=manualScreenHTML(s,{...newManualUI(),mobile:true,tabletop:mode!=='normal',guide:mode==='guide',guideHelp:true},{art,icon});assert.deepEqual(s,before);if(mode==='guide'){assert.match(html,/guide-board/);assert.equal((html.match(/カードを見る ›/g)||[]).length,2);assert.equal((html.match(/class="guide-first-help"/g)||[]).length,1);assert.match(html,/data-action="zone-detail" data-player="0" data-zone="grave"/);}else assert.doesNotMatch(html,/guide-first-help|guide-board/);assert.match(html,/自分のバトルゾーン/);assert.match(html,/相手のバトルゾーン/);});

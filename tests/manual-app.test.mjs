@@ -578,7 +578,7 @@ for(const mobile of [false,true])test('layout2786 one-tap cycle preserves pendin
  const s=setup();give(s,0,'hand',['dm01-097']);const h=harness(s,{mobile,autoPay:false});await h.click('hand-card',{uid:s.players[0].hand[0].uid});await h.click('battle-step',{index:String(e.getLegalActions(s).find(a=>a.kind==='play').id)});
  await h.click('manual-options');await h.click('battle-layout-picker');await h.click('battle-layout-select',{mode:'guide'});
  const before=JSON.stringify(s),selection=h.read('selectedHand');
- for(const mode of ['normal','tabletop','guide']){await h.click('battle-view-toggle');assert.equal(h.read('battleLayoutMode'),mode);assert.equal(h.read('dialog.open'),false);assert.equal(JSON.stringify(s),before);assert.equal(h.read('selectedHand'),selection);}
+ for(const mode of ['normal','tabletop','guide']){await h.click('battle-view-toggle');assert.equal(h.read('battleLayoutMode'),mode);assert.equal(h.classes.has('expanded-playing'),mode==='normal');assert.equal(h.read('dialog.open'),false);assert.equal(JSON.stringify(s),before);assert.equal(h.read('selectedHand'),selection);}
  assert.equal(s.decision.type,'manaPayment');
 });
 

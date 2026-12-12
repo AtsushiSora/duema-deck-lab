@@ -1,0 +1,47 @@
+/* Expanded cards keep their native zoom and actions; information follows Normal. */
+body.expanded-playing{overflow:hidden!important;background:var(--battle-bg,#eff8f4)}
+body.expanded-playing :is(.site-header,.app-header,.bottom-nav,.sidebar,.manual-topbar,.manual-turnbar,.online-match-head,.online-dock){display:none!important}
+body.expanded-playing :is(#app,.app-shell){display:block!important;width:100%;height:100dvh!important;min-height:0!important;max-height:100dvh!important;margin:0!important;overflow:hidden!important}
+body.expanded-playing #main{display:flex;flex-direction:column;gap:0;width:100%;height:100%!important;min-height:0;max-height:100%;margin:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)!important;overflow:hidden!important;box-sizing:border-box}
+body.expanded-playing .tabletop-status.is-unified{display:flex;flex:0 0 50px;align-items:center;gap:4px;width:100%;height:50px;min-height:50px;max-height:50px;padding:3px 5px;border-bottom:1px solid var(--battle-line,#83ac99);background:var(--battle-surface,#fff);color:var(--battle-ink,#173c31);box-sizing:border-box;z-index:9}
+body.expanded-playing .is-unified .tabletop-status-copy{display:block;flex:1;min-width:0;padding:0;border:0;border-radius:3px;background:transparent;color:inherit;text-align:left;font:inherit;line-height:12px}
+body.expanded-playing .is-unified .tabletop-status-copy strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px;line-height:14px}
+body.expanded-playing .is-unified .tabletop-status-copy>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:10px;line-height:12px}
+body.expanded-playing .is-unified .tabletop-status-copy>small{display:none}
+body.expanded-playing .is-unified .tabletop-tools{display:flex;flex:0 0 auto;align-items:center;gap:3px;max-width:none;flex-wrap:nowrap}
+body.expanded-playing .is-unified .tabletop-tools button{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:34px;min-height:34px;max-width:80px;margin:0;padding:2px 4px;border:1px solid #62947b;border-radius:7px;background:#123e31;color:#f1fff6;font-size:9px;line-height:12px;white-space:nowrap;cursor:pointer}
+body.expanded-playing .is-unified .ai-playback-buttons{display:flex;flex:0 0 auto;width:auto;gap:3px;padding:0}
+body.expanded-playing .is-unified .ai-playback-buttons button{width:30px;max-width:36px;flex:none}
+body.expanded-playing .is-unified .tabletop-tools :is([data-action="manual-ai-pause"],[data-action="manual-ai-next"]){font-size:15px}
+body.expanded-playing .is-unified .tabletop-tools .battle-exit-button{flex:0 0 auto;min-width:32px}
+body.expanded-playing .is-unified .manual-mobile-dock{position:static!important;display:block!important;flex:0 0 auto;width:auto;height:auto;min-height:0;margin:0;padding:0;border:0;background:none;box-shadow:none}
+body.expanded-playing .is-unified .manual-mobile-dock>div{display:flex;gap:3px}
+body.expanded-playing .is-unified .dock-secondary{display:none!important}
+body.expanded-playing .manual-stage>:is(.ai-playback,.manual-mobile-dock){display:none!important}
+body.expanded-playing :is(.manual-layout,.manual-stage){flex:1;min-height:0!important;max-height:100%;overflow:hidden}
+body.expanded-playing .manual-board-frame{flex:1;min-height:0;overflow:hidden}
+body.expanded-playing .online-match{flex:1;width:100%;min-width:0;max-width:100%}
+body.expanded-playing :is(.online-stage,.online-board){min-width:0;max-width:100%}
+body.expanded-playing .play-board>:is(.opponent-field,.own-field){position:relative;display:flex!important;flex-direction:column!important;gap:3px;padding:4px 64px 4px 6px!important;min-height:0;overflow:hidden}
+body.expanded-playing .expanded-side{position:absolute;inset:4px 5px 4px auto;display:flex;flex-direction:column;gap:2px;width:54px;min-height:0;padding-left:3px;border-left:1px solid var(--battle-line,#83ac99);overflow-x:hidden;overflow-y:auto;scrollbar-width:thin;box-sizing:border-box}
+body.expanded-playing .expanded-side .play-player{display:flex!important;flex-direction:column;flex:none;gap:2px;width:100%;height:auto!important;min-height:0!important;padding:0;background:transparent!important;overflow:visible}
+body.expanded-playing .expanded-side .play-player>:is(strong,small,.player-avatar){display:none!important}
+body.expanded-playing .expanded-side :is(.play-resources,.play-special-zones){display:flex;flex-direction:column;flex:none;align-items:stretch;justify-content:flex-start;gap:2px;width:100%;height:auto!important;min-height:0;padding:0;background:transparent!important;overflow:visible}
+body.expanded-playing .expanded-side :is(span,button){color:var(--expanded-board-ink,#fff)!important;text-align:center;text-shadow:var(--expanded-board-shadow,-1px -1px 1px #000,1px 1px 1px #000);font-size:9px!important;line-height:12px;white-space:normal;overflow-wrap:anywhere}
+body.expanded-playing .expanded-side b{font-size:inherit;color:inherit}
+body.expanded-playing .expanded-side .play-resources>*{flex:none;min-width:0;max-width:100%;height:auto!important;min-height:24px;padding:2px 1px;border-radius:4px;background:transparent!important}
+body.expanded-playing .expanded-side :is(.field-overview-button,.play-special-zones button,.direct-attack,.field-hyper-button){display:block;flex:none;width:100%;height:auto;min-height:24px;padding:2px;border:1px solid var(--battle-line,#83ac99);border-radius:4px;background:transparent}
+body.expanded-playing .expanded-side .online-mana-preview{display:none}
+body.expanded-playing .play-board .play-creatures{flex:1!important;min-height:0!important;order:1;overflow:auto}
+body.expanded-playing .play-board .play-shields{flex:0 0 38px;min-height:38px;max-height:38px;order:2;background:transparent}
+body.expanded-playing .play-board .play-mana{flex:0 0 64px;min-height:0;max-height:64px;order:3;background:transparent}
+body.expanded-playing .opponent-field>.play-shields{order:0}
+body.expanded-playing .opponent-field>.play-mana{order:-1}
+body.expanded-playing :is(.hand-shelf,.hand-shelf-head,.play-resources){background:transparent!important}
+body.expanded-playing .hand-shelf-head>:is(strong,small){display:none!important}
+body.expanded-playing .hand-shelf-head:not(:has(button)){display:none!important}
+body.expanded-playing .hand-shelf-head{height:26px;min-height:26px;max-height:26px;flex-wrap:nowrap}
+body.expanded-playing .hand-shelf-head>button{height:24px;min-height:24px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html[data-playmat]:not([data-playmat="standard"]) body.expanded-playing .own-field,html[data-opponent-playmat]:not([data-opponent-playmat="standard"]) body.expanded-playing .opponent-field{--expanded-board-shadow:-1px -1px 1px #000,1px -1px 1px #000,-1px 1px 1px #000,1px 1px 1px #000;--battle-ink:#fff}
+@media(max-height:680px){body.expanded-playing .tabletop-status.is-unified{flex-basis:44px;height:44px;min-height:44px;max-height:44px}}
+@media(forced-colors:active){body.expanded-playing .expanded-side{--expanded-board-ink:CanvasText;--expanded-board-shadow:none}}

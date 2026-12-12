@@ -4,12 +4,12 @@ import {e,setup} from './target-fixture.mjs';
 import {APP_VERSION,UPDATE_RESUME_KEY,newerVersion,createUpdateController,updateNoticeHTML,saveUpdateResume,readUpdateResume,validateBattleResume} from '../dist/app-updates.js';
 const memory=()=>{const entries=new Map();return {getItem:k=>entries.get(k)??null,setItem:(k,v)=>entries.set(k,v),removeItem:k=>entries.delete(k)};};
 const response=(version,engineVersion=e.ENGINE_VERSION)=>({ok:true,json:async()=>({version,engineVersion})});
-test('release2797 app version and notes imports bypass stale legacy URLs through the current import map',()=>{
+test('release2797 app version notes and changed battle views bypass stale legacy URLs through the current import map',()=>{
  const read=name=>readFileSync(new URL('../dist/'+name,import.meta.url),'utf8');
  const imports=JSON.parse(read('index.html').match(/<script type="importmap">(.*?)<\/script>/s)[1]).imports;
- for(const file of ['app-updates.js','release-notes.js']){
+ for(const file of ['app-updates.js','release-notes.js','manual-ui.js','online-ui.js']){
   const source=read('app.js').match(new RegExp("from '(\\./"+file.replaceAll('.','\\.')+"[^']*)'"))[1];
-  const resolved=imports[source]||source;assert.equal(new URL(resolved,'https://example.test/').searchParams.get('v'),APP_VERSION);
+  const resolved=imports[source]||source;assert.equal(new URL(resolved,'https://example.test/').searchParams.get('v')?.split('-')[0],APP_VERSION);
  }
  assert.equal(JSON.parse(read('release.json')).version,APP_VERSION);
 });

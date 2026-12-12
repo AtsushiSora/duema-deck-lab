@@ -488,6 +488,6 @@ test('layout2786 one-tap online cycle changes only the local view while preservi
  const h=harness();await h.login();await h.click('online-create');await h.friend();await h.click('online-card',{uid:h.read('onlineState.room.game.players[0].hand[0].uid')});
  await h.click('online-menu');await h.click('battle-layout-picker');await h.click('battle-layout-select',{mode:'guide'});
  const before=structuredClone(h.game()),revision=h.read('onlineState.room.revision'),selection=h.read('onlineSelected');
- for(const mode of ['normal','tabletop','guide']){await h.click('battle-view-toggle');assert.equal(h.read('battleLayoutMode'),mode);assert.equal(h.dialog.open,false);assert.deepEqual(h.game(),before);assert.equal(h.read('onlineState.room.revision'),revision);assert.equal(h.read('onlineSelected'),selection);}
+ for(const mode of ['normal','tabletop','guide']){await h.click('battle-view-toggle');assert.equal(h.read('battleLayoutMode'),mode);assert.equal(h.classes.has('expanded-playing'),mode==='normal');assert.equal(h.dialog.open,false);assert.deepEqual(h.game(),before);assert.equal(h.read('onlineState.room.revision'),revision);assert.equal(h.read('onlineSelected'),selection);}
  h.read('onlineClient.dispose()');
 });

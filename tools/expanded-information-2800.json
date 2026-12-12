@@ -1,0 +1,197 @@
+{
+  "phase": 2800,
+  "kind": "expanded-mode-information-and-header",
+  "status": "verified-local",
+  "checkedAt": "2026-12-12T13:45:48.344852+09:00",
+  "baseline": "f6f502c8",
+  "request": "Make expanded-mode text information and header match normal mode",
+  "supportedNamesBefore": 11886,
+  "supportedNamesAfter": 11886,
+  "addedNames": 0,
+  "changes": [
+    "Render the existing compact status and controls toolbar in expanded manual/spectator and friend matches",
+    "Replace expanded deck-name/resource bands with a compact transparent 54px side information rail",
+    "Keep native zone, special-zone, field overview, direct attack and hyper actions inside the sidebar",
+    "Hide duplicated turn/header/cue bars while retaining native log, exit, AI and primary actions",
+    "Reclaim hand heading labels and retain native hand controls",
+    "Scope presentation to the device-only expanded-playing class and retain zoom/card selection behavior",
+    "Invalidate legacy manual-ui and online-ui import URLs using the current import map"
+  ],
+  "validation": [
+    {
+      "name": "layout",
+      "status": "passed",
+      "seconds": 0.875,
+      "tests": 20,
+      "logSha256": "3a18ca966a3e358552879c3e0bc3abb22f409aee25b134cb08cd72c472e97c3e"
+    },
+    {
+      "name": "online-ui",
+      "status": "passed",
+      "seconds": 0.211,
+      "tests": 54,
+      "logSha256": "d6676482a960a36acc7f5df2445197c65586c88f24c3e8ff4c2ac73db16a627d"
+    },
+    {
+      "name": "apps",
+      "status": "passed",
+      "seconds": 1.391,
+      "tests": 9,
+      "logSha256": "2b3883e441a4a9269505bfc73565d180806763a830aab7196a99be5ddb9caed4"
+    },
+    {
+      "name": "online-app",
+      "status": "passed",
+      "seconds": 0.96,
+      "tests": 3,
+      "logSha256": "0010126a1ac96f32efc29d7d29b19c54b0a6057f8b4f19497928eb7f8f604aa8"
+    },
+    {
+      "name": "updates",
+      "status": "passed",
+      "seconds": 0.55,
+      "tests": 8,
+      "logSha256": "0086875d047a61e821d55c10f19d235a06c2bb5f19919f12f5a392fb647b99ff"
+    },
+    {
+      "name": "check-final",
+      "status": "passed",
+      "seconds": 25.073,
+      "tests": null,
+      "logSha256": "377814caaf27f1d908a52489dee6eddf47773e9a65e315ab41ab394478c1f8a8"
+    }
+  ],
+  "browser": {
+    "surface": "Local desktop browser viewport overrides; not physical iPhone Safari",
+    "manualScenario": "Native paused CPU-vs-CPU game; normal to expanded to all to normal; native grave dialog and confirmed exit back to setup",
+    "manualResponsive": [
+      {
+        "viewport": [
+          390,
+          572
+        ],
+        "documentSize": [
+          390,
+          572
+        ],
+        "headerHeight": 44,
+        "copyWidth": 137.8046875
+      },
+      {
+        "viewport": [
+          320,
+          568
+        ],
+        "documentSize": [
+          320,
+          568
+        ],
+        "headerHeight": 44,
+        "copyWidth": 67.8046875,
+        "exitRight": 315
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "documentSize": [
+          844,
+          390
+        ],
+        "headerHeight": 44,
+        "copyWidth": 591.8046875,
+        "exitRight": 839
+      },
+      {
+        "viewport": [
+          1280,
+          800
+        ],
+        "documentSize": [
+          1280,
+          800
+        ],
+        "headerHeight": 50,
+        "copyWidth": 1027.8046875,
+        "exitRight": 1275
+      }
+    ],
+    "manualOldHeaderDisplay": "none",
+    "manualDuplicateCueDisplay": "none",
+    "manualDeckNameDisplay": "none",
+    "nativeGraveOpened": true,
+    "nativeExitReturnedToSetup": true,
+    "friendScenario": "Actual onlineScreenHTML renderer with deterministic room-shaped fixture; not a live two-account session",
+    "friendFixture": "Use browser.fixtureModule in tools/online-hand-rail-2798.json with tabletop:false, guide:false, omit bindGuideScreen and set body online-playing expanded-playing",
+    "friendResponsive": [
+      {
+        "viewport": [
+          390,
+          572
+        ],
+        "documentSize": [
+          390,
+          572
+        ],
+        "headerWidth": 390,
+        "copyWidth": 221.8046875,
+        "headerHeight": 44,
+        "sideRailWidth": 54
+      },
+      {
+        "viewport": [
+          320,
+          568
+        ],
+        "documentSize": [
+          320,
+          568
+        ],
+        "headerWidth": 320,
+        "copyWidth": 151.8046875,
+        "headerHeight": 44,
+        "sideRailWidth": 54
+      },
+      {
+        "viewport": [
+          844,
+          390
+        ],
+        "documentSize": [
+          844,
+          390
+        ],
+        "headerWidth": 844,
+        "copyWidth": 675.8046875,
+        "headerHeight": 44,
+        "sideRailWidth": 54
+      }
+    ],
+    "friendOwnCardsRendered": 8,
+    "friendOldHeaderDisplay": "none",
+    "issuesCorrectedDuringVerification": [
+      "Inherited AI controls flex-basis initially left no room for status text; reset it to content width",
+      "An online flex item initially expanded to its hand min-content width; constrain it to viewport width",
+      "Use outlined white sidebar labels over existing expanded dark fields and playmats"
+    ]
+  },
+  "preserved": [
+    "All three layout IDs and saved display preference formats",
+    "Existing card IDs, saved decks, match/history storage",
+    "Pending mana payment, current selection and server room revision",
+    "Opponent hand privacy and native action IDs",
+    "Existing field zoom and details panels"
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "limitations": [
+    "No live two-account network session for this presentation change",
+    "Historical full suite remains unconfirmed and was not rerun",
+    "Previous 30 full-game manual UI scans remain unconfirmed"
+  ],
+  "release": {
+    "pushed": false,
+    "published": false,
+    "netlifyUpdated": false
+  }
+}
