@@ -1,0 +1,380 @@
+{
+  "phase": 2806,
+  "kind": "requested-azuki-and-stay-burst",
+  "status": "verified-local",
+  "checkedAt": "2026-12-12T20:37:02.217023+09:00",
+  "baseline": "10530c09",
+  "before": 11886,
+  "currentNames": 11887,
+  "catalogueNames": 11888,
+  "pendingNames": 1,
+  "target": 11888,
+  "targetReason": "Prior 11887 all-known target plus one explicitly requested complete official preview; partner Kizuna Charger remains deferred.",
+  "added": [
+    {
+      "id": "dm26rp4-069",
+      "name": "邪精 アズキ=ラクロス / ラックある楽球"
+    }
+  ],
+  "manifest": "tools/support-phase-2806.json",
+  "officialVerification": {
+    "command": [
+      "node",
+      "tools/verify-support-manifest.mjs",
+      "tools/support-phase-2806.json"
+    ],
+    "status": "passed",
+    "fullPrintedImageReviewed": true,
+    "printedId": "26RP4 C 69/77",
+    "releaseDate": "2026-12-19",
+    "image": "https://dm.takaratomy.co.jp/wp-content/themes/dm2019/img/product/dm26rp4/all-precedence/116.jpg",
+    "imageSha256": "aeb7a8aa87e4fafa3a248b1875ccd6534db19eedbed891fc504bd44c7782d5b0",
+    "restriction": 4,
+    "reprintSearch": {
+      "source": "https://dm.takaratomy.co.jp/card/",
+      "method": "POST",
+      "query": {
+        "keyword": "邪精 アズキ",
+        "keyword_type[]": "card_name",
+        "pagenum": "1",
+        "sort": "cardname_asc"
+      },
+      "searchFile": "tools/official-evidence-2806/search.html.gz",
+      "searchSha256": "bf482c31a2f4e31825dd7e49b9275e65a2dc02be5f8e6a5baf46f78080191e04",
+      "officialIndexMatches": [],
+      "previewOnlyPrinting": "26RP4 C 69/77",
+      "localExistingNameAndIdMatches": [],
+      "note": "Official search reports no matching cards before release; exact official product preview supplies both faces and printed ID. Recheck when released; preserve dm26rp4-069."
+    },
+    "rulings": {
+      "source": "https://dm.takaratomy.co.jp/rule/qa/?qa_w=%E3%82%B9%E3%83%86%E3%82%A4%E3%83%BB%E3%83%90%E3%83%BC%E3%82%B9%E3%83%88",
+      "evidence": "tools/official-evidence-2806/qa-stay.html.gz",
+      "directStayBurstResults": 0,
+      "basis": "Full printed main-step cost and same-card spell text; not a tap-icon attack substitute",
+      "relatedRules": [
+        "https://dm.takaratomy.co.jp/card/detail/?id=dm11-015",
+        "https://dm.takaratomy.co.jp/rule/qa/45088/",
+        "https://dm.takaratomy.co.jp/rule/qa/44115/"
+      ],
+      "tapIconEvidence": "tools/official-evidence-2806/talisman.jpg"
+    }
+  },
+  "changes": [
+    "Add both complete faces of the Nature2 / power1000 Twinpact, exact self-discard Stay Burst, and mandatory top-deck tapped mana ramp using existing handlers.",
+    "Offer Stay Burst in the native creature status dialog and extra-methods list in all three manual layouts. Spectators and the opposing field never receive this activation control.",
+    "Exclude main-step Stay Burst from Talisman tap-icon restriction while preserving genuine tap-icon restrictions.",
+    "Maintain main-only, own-turn, untapped, unsealed and hand-cost requirements; fresh summon and attack-prohibited creatures may use it.",
+    "Bump engine to 0.605.87 and regenerate online compatibility for 11887 card definitions; add reviewed preview image and printed C-rarity evidence."
+  ],
+  "invariants": {
+    "oldDefinitionsUnchanged": 11886,
+    "oldDetailsRowsUnchanged": 11909,
+    "oldCatalogueRowsUnchanged": 11909,
+    "rows": 11887,
+    "uniqueNames": 11887,
+    "newIds": [
+      "dm26rp4-069"
+    ],
+    "pending": 1
+  },
+  "targetedTests": 225,
+  "validation": [
+    {
+      "name": "final-new-corrected",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2806-effects.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 2.064,
+      "log": "/tmp/duema2806-final-new-corrected.log",
+      "logSha256": "cc7432e45fd07ad9b73c56225ec5f0f69d6d4bb1732981446e48842228ed1202",
+      "tests": 43,
+      "status": "passed"
+    },
+    {
+      "name": "final-manual-corrected",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=stay2806",
+        "tests/manual-app.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 3.329,
+      "log": "/tmp/duema2806-final-manual-corrected.log",
+      "logSha256": "a221a730f6fad354f3eca3b52920894fad635144893eeab199f34597f7379620",
+      "tests": 8,
+      "status": "passed"
+    },
+    {
+      "name": "stay-regression",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2721-effects.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 16.005,
+      "log": "/tmp/duema2806-stay-regression.log",
+      "logSha256": "77e29c9617f7b0eeaeac6f8e200ecf5dbdcb8c67de49b58e981ecd39ec871aa2",
+      "tests": 81,
+      "status": "passed"
+    },
+    {
+      "name": "tap-icon-regression",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Talisman|Grazald",
+        "tests/standard1841-effects.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 3.905,
+      "log": "/tmp/duema2806-tap-icon-regression.log",
+      "logSha256": "557db1a1748a28b4283c0208eacad323349b32079dff6c09c399dd585dcf9b1a",
+      "tests": 30,
+      "status": "passed"
+    },
+    {
+      "name": "online-ui",
+      "command": [
+        "node",
+        "--test",
+        "tests/online-ui.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 0.261,
+      "log": "/tmp/duema2806-online-ui.log",
+      "logSha256": "8f26652a385c6b16bcad2682521a20f1383fe730eb8dbbfe83f01e2823dd30ed",
+      "tests": 54,
+      "status": "passed"
+    },
+    {
+      "name": "card-art",
+      "command": [
+        "node",
+        "--test",
+        "tests/card-art.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 0.208,
+      "log": "/tmp/duema2806-card-art.log",
+      "logSha256": "b5bddeb24da4850fad764f225f665cd18237b6a9f714bd34bef9abd21ec3736f",
+      "tests": 9,
+      "status": "passed"
+    },
+    {
+      "name": "final-check-metadata",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "seconds": 24.788,
+      "log": "/tmp/duema2806-final-check-metadata.log",
+      "logSha256": "4500fff260ea5a9992325ee5998fcb8b76f72293b5f6ba618bf070b8effe8b6d",
+      "tests": null,
+      "status": "passed"
+    }
+  ],
+  "attempts": [
+    {
+      "name": "new",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2806-effects.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 2.096,
+      "log": "/tmp/duema2806-new.log",
+      "logSha256": "aaa7eba987d42e9f19d084a8365883195faee902d2879df8285af9377b05207a",
+      "tests": 41,
+      "status": "passed"
+    },
+    {
+      "name": "manual-stay",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=stay2806",
+        "tests/manual-app.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 2.843,
+      "log": "/tmp/duema2806-manual-stay.log",
+      "logSha256": "d5da904de8371b3788341eb86efcb93bfe18289fb435ed46663963508b396067",
+      "tests": 8,
+      "status": "passed"
+    },
+    {
+      "name": "stay-regression",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2721-effects.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 16.005,
+      "log": "/tmp/duema2806-stay-regression.log",
+      "logSha256": "77e29c9617f7b0eeaeac6f8e200ecf5dbdcb8c67de49b58e981ecd39ec871aa2",
+      "tests": 81,
+      "status": "passed"
+    },
+    {
+      "name": "tap-icon-regression",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Talisman|Grazald",
+        "tests/standard1841-effects.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 3.905,
+      "log": "/tmp/duema2806-tap-icon-regression.log",
+      "logSha256": "557db1a1748a28b4283c0208eacad323349b32079dff6c09c399dd585dcf9b1a",
+      "tests": 30,
+      "status": "passed"
+    },
+    {
+      "name": "online-ui",
+      "command": [
+        "node",
+        "--test",
+        "tests/online-ui.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 0.261,
+      "log": "/tmp/duema2806-online-ui.log",
+      "logSha256": "8f26652a385c6b16bcad2682521a20f1383fe730eb8dbbfe83f01e2823dd30ed",
+      "tests": 54,
+      "status": "passed"
+    },
+    {
+      "name": "check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 1,
+      "seconds": 25.111,
+      "log": "/tmp/duema2806-check.log",
+      "logSha256": "a9e8121623763d649fb37972301a959175e255eb5d55ec3725dade88670a3437",
+      "tests": null,
+      "status": "failed-corrected-before-commit"
+    },
+    {
+      "name": "final-new",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2806-effects.test.mjs"
+      ],
+      "code": 1,
+      "seconds": 1.955,
+      "log": "/tmp/duema2806-final-new.log",
+      "logSha256": "700b9967c8e2c34e02ed4474ec5aafc733fa55d2a7279a9e73222cea902e5096",
+      "tests": 43,
+      "status": "failed-corrected-before-commit"
+    },
+    {
+      "name": "final-new-corrected",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2806-effects.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 2.064,
+      "log": "/tmp/duema2806-final-new-corrected.log",
+      "logSha256": "cc7432e45fd07ad9b73c56225ec5f0f69d6d4bb1732981446e48842228ed1202",
+      "tests": 43,
+      "status": "passed"
+    },
+    {
+      "name": "final-manual-corrected",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=stay2806",
+        "tests/manual-app.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 3.329,
+      "log": "/tmp/duema2806-final-manual-corrected.log",
+      "logSha256": "a221a730f6fad354f3eca3b52920894fad635144893eeab199f34597f7379620",
+      "tests": 8,
+      "status": "passed"
+    },
+    {
+      "name": "final-check-corrected",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 1,
+      "seconds": 25.049,
+      "log": "/tmp/duema2806-final-check-corrected.log",
+      "logSha256": "ccaae5d239636a293e2b3922182dbb239c6972e8608f1e44b4177f4db29ac3e2",
+      "tests": null,
+      "status": "failed-corrected-before-commit"
+    },
+    {
+      "name": "card-art",
+      "command": [
+        "node",
+        "--test",
+        "tests/card-art.test.mjs"
+      ],
+      "code": 0,
+      "seconds": 0.208,
+      "log": "/tmp/duema2806-card-art.log",
+      "logSha256": "b5bddeb24da4850fad764f225f665cd18237b6a9f714bd34bef9abd21ec3736f",
+      "tests": 9,
+      "status": "passed"
+    },
+    {
+      "name": "final-check-metadata",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "seconds": 24.788,
+      "log": "/tmp/duema2806-final-check-metadata.log",
+      "logSha256": "4500fff260ea5a9992325ee5998fcb8b76f72293b5f6ba618bf070b8effe8b6d",
+      "tests": null,
+      "status": "passed"
+    }
+  ],
+  "resolvedValidationIssues": [
+    "Initial broad image builder cannot handle registered product/video preview sources; it failed without changing runtime mappings. Added only the reviewed exact image and whitelist entry; card-art regression passed.",
+    "Initial check required online-compatibility regeneration and the newly reviewed physical printing rarity entry; both completed and final check passed.",
+    "New G-strike test initially omitted fixture extLimits initialization; corrected fixture initialization and both-player tests passed."
+  ],
+  "unverified": [
+    "No physical iPhone or new live authenticated two-account browser match; deterministic native app harness and encrypted authoritative service tests passed.",
+    "Historical full npm test, 30 full-game manual UI scans and prior broad playback/CPU timing comparisons remain interrupted or unconfirmed; see tools/block-arrow-2803.json.",
+    "Official preview is complete and verified; after the 2026-12-19 release, reconcile the official detail/search listing with the preserved dm26rp4-069 ID.",
+    "Partner-only Kizuna Charger remains user-deferred for one-on-one; older app-only provisional rule disclosures remain unchanged."
+  ],
+  "postReleaseRecheck": {
+    "id": "dm26rp4-069",
+    "after": "2026-12-19",
+    "reason": "Official card-index search returned no results before release; reconcile eventual official detail ID/text/reprints without replacing existing IDs."
+  },
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "release": {
+    "pushed": false,
+    "published": false,
+    "netlifyUpdated": false,
+    "newFriendSiteVersionAvailable": false
+  },
+  "evidenceFormat": "Original official HTML response bytes stored as deterministic gzip; hashes describe decompressed bytes. Image files retain exact original bytes."
+}

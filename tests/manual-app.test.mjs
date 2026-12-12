@@ -602,3 +602,12 @@ test('cpuRail2794 switching spectator hands retains both controls and leaves the
  }
  h.read('aiPlayback?.dispose()');
 });
+
+for(const mobile of[false,true])for(const mode of['guide','normal','tabletop'])test('stay2806 own creature inspector offers Stay Burst then exact hand cost in '+[mobile,mode],async()=>{
+ const s=setup();s.active=0;give(s,0,'mana',[]);give(s,0,'battle',['dm26rp4-069']);give(s,0,'hand',['dm01-108','dm01-097']);const x=s.players[0].battle[0],pay=s.players[0].hand[0],top=s.players[0].deck[0];x.entered=s.turn;const h=harness(s,{mobile});h.read(`battleLayoutMode='${mode}';manualUI.tabletop=${mode!=='normal'};manualUI.guide=${mode==='guide'};render()`);const before=JSON.stringify(s);
+ await h.click('manual-creature',{uid:x.uid,player:'0'});assert.match(h.read('dialog.innerHTML'),/>ステイ・バーストを使う</);assert.equal(JSON.stringify(s),before);
+ const a=e.getLegalActions(s).find(a=>a.g2721StayBurst&&a.uid===x.uid);await h.click('battle-step',{index:String(a.id)});assert.equal(s.decision.task.op,'g34_StayCost2721');assert.ok(!x.tapped);assert.equal(s.players[0].hand.length,2);const cost=e.getLegalActions(s).find(a=>s.decision.choices[a.choice]?.value?.uid===pay.uid);await h.click('battle-step',{index:String(cost.id)});assert.equal(s.decision,null);assert.ok(x.tapped);assert.ok(s.players[0].grave.some(y=>y.uid===pay.uid));assert.ok(s.players[0].mana.some(y=>y.uid===top.uid&&y.tapped));assert.ok(s.players[0].battle.some(y=>y.uid===x.uid));h.read('aiPlayback?.dispose()');
+});
+for(const mobile of[false,true])test('stay2806 extra methods includes legal Stay Burst and spectator/opponent inspector cannot offer activation '+mobile,async()=>{
+ const s=setup();s.active=0;give(s,0,'battle',['dm26rp4-069']);give(s,0,'hand',['dm01-108']);const x=s.players[0].battle[0],h=harness(s,{mobile}),before=JSON.stringify(s);await h.click('manual-extra-methods');assert.match(h.read('dialog.innerHTML'),/ステイ・バーストを使う/);assert.equal(JSON.stringify(s),before);await h.click('close-dialog');give(s,1,'battle',['dm26rp4-069']);await h.click('manual-creature',{uid:s.players[1].battle[0].uid,player:'1'});assert.ok(!h.read('dialog.innerHTML').includes('>ステイ・バーストを使う<'));await h.click('close-dialog');h.read('battle.spectator=true;manualUI.spectator=true;render()');await h.click('manual-creature',{uid:x.uid,player:'0'});assert.ok(!h.read('dialog.innerHTML').includes('>ステイ・バーストを使う<'));h.read('aiPlayback?.dispose()');
+});
