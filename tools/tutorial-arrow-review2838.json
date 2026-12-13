@@ -1,0 +1,97 @@
+{
+  "status": "tutorial-arrows-verified-local",
+  "baselineCommit": "cb946e0432e2e6256792542f724231521fd4e5a8",
+  "checkedAt": "2026-12-13T22:18:45.799833+00:00",
+  "request": "光の点滅より矢印がいい",
+  "changes": [
+    "Replace blinking ring with a static yellow arrow with dark outline and white shadow; keep hints closed until requested. No animation or opacity changes.",
+    "Decorative layer outside scrollers follows scroll, resize, card sizing and visual viewport. Clip invisible cards, suppress targets behind the inspector, and retain header confirmation arrows.",
+    "Arrow layer is aria-hidden and pointer-events:none; existing native controls and hint action choices remain intact. Dispose listeners, observer and queued frame on rerender or navigation.",
+    "Clear arrows on lesson completion and hide behind open dialogs. Native game rules, IDs and saved formats are unchanged."
+  ],
+  "supportedNamesBefore": 11926,
+  "supportedNamesAfter": 11926,
+  "added": 0,
+  "relatedTestsPassed": 25,
+  "check": "passed",
+  "validation": [
+    {
+      "name": "tutorial-arrow-final2838",
+      "command": [
+        "node",
+        "--test",
+        "tests/beginner-arrows.test.mjs",
+        "tests/beginner-guidance.test.mjs",
+        "tests/beginner-playback.test.mjs",
+        "tests/beginner-cpu-app.test.mjs",
+        "tests/app-updates.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.355,
+      "log": "tmp/duema-rest24/tutorial-arrow-final2838.log",
+      "sha256": "b517419bad1b986262686b55b5495ff3cb59caba9efec8d227606ede73e545ef",
+      "evidence": "tools/tutorial-arrow-evidence2838/tutorial-arrow-final2838.log.gz"
+    },
+    {
+      "name": "tutorial-arrow-check-complete2838",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.654,
+      "log": "tmp/duema-rest24/tutorial-arrow-check-complete2838.log",
+      "sha256": "45a854199b698ad01050131f6c70e2e52514c0c1930dd255999951f53b832ff2",
+      "evidence": "tools/tutorial-arrow-evidence2838/tutorial-arrow-check-complete2838.log.gz"
+    }
+  ],
+  "browser": {
+    "surface": "Local in-app browser;390x780 plus desktop viewport;not a physical phone",
+    "observed": [
+      "White-background hand-card arrow, animation:none and pointer-events:none",
+      "Inspector shows only its visible action arrow; obscured card arrow hidden",
+      "Payment choices point to actual mana cards; after selecting2, upward arrow identifies header confirmation",
+      "Normal, expanded and all layouts retain the header arrow at valid viewport coordinates",
+      "Clicking the arrow target completes native summon and removes arrow layer (count0)",
+      "No browser console errors; temporary viewport reset and test tabs closed"
+    ],
+    "limitations": [
+      "IAB reload did not load changed assets; used fresh local preview tab with revised module cache key before final checks."
+    ]
+  },
+  "audit": {
+    "command": "node tools/audit-card-support.mjs",
+    "supported": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1
+  },
+  "remainingVerification": [
+    {
+      "target": "Physical iPhone and existing full-suite/long-match/reprint checks",
+      "status": "preserved",
+      "reason": "Arrow UI tested in local responsive390x780 and desktop browser, not a physical device. No full npm test or previously interrupted native CPU search was rerun."
+    }
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false,
+  "resumeSteps": [
+    "Local app → 対戦する → チュートリアル → 練習する → ヒント → 目印を表示.",
+    "Publish only on a new explicit request; do not update Netlify."
+  ],
+  "sourceSHA256": {
+    "dist/beginner-arrows.js": "c3844286c7ad5090e583046cf97b617e85468e67a35c950fc1e666f98a800ec3",
+    "dist/beginner-practice.css": "8d72d8ecb739924c74436b66f4ba2ad49761524f76faec2b70a78a3f0a5c71a8",
+    "dist/beginner-practice.js": "e300f98cd63de520fa2233676ebca0d4bdca361bb3a883d24f0da051bc1dbbb0",
+    "dist/app.js": "3ad389fa236064477daaa22bc2d41b88c6102503fc644d7ac5578ab91cd7e06c",
+    "dist/index.html": "b10b7b91e9a56b860b36bf86ea045d0cbbb9dedef961aa02f489c7b7d5eab714",
+    "tests/beginner-arrows.test.mjs": "cee2a71fe7f74c990d5ee1a5049c57e549ca6d060c5f51f745434eb37a864e57",
+    "tests/beginner-guidance.test.mjs": "dc9ab87e8e2c48932d081d946e3c8d606f49b143033e91b55f75eb9347059dde",
+    "tests/app-features-fixture.mjs": "07d8e809e344475f61358d99b081af2a79a7a735eeff4f2272f5d6197ceb1e8b"
+  }
+}

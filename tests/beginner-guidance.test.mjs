@@ -7,7 +7,7 @@ test('hint stages explain, highlight, show steps and close without changing nati
  const b=prepare('beginner-mana'),before=structuredClone(b),legal=e.getLegalActions(b.state),m=beginnerModel(b);let h=beginnerHintState(m);
  for(let level=0;level<4;level++){
   assert.equal(h.level,level);const html=beginnerCoachHTML(m,'',h.level);
-  assert.equal(html.includes('考え方：'),level>0);assert.equal(html.includes('点滅する枠'),level>=2);assert.equal(html.includes('class="beginner-hint-steps"'),level===3);
+  assert.equal(html.includes('考え方：'),level>0);assert.equal(html.includes('矢印の先'),level>=2);assert.equal(html.includes('class="beginner-hint-steps"'),level===3);
   const el={dataset:{uid:m.handUid},classList:{add(){this.lit=true}}};highlightBeginnerTargets({querySelectorAll:()=>[el]},m,h.level);assert.equal(!!el.classList.lit,level>=2);
   assert.deepEqual(b,before);assert.deepEqual(e.getLegalActions(b.state),legal);h=beginnerHintState(m,h,true);
  }
@@ -38,7 +38,7 @@ test('free practice explains unavailable actions instead of promising a summon o
 test('opponent hidden identities and live RNG do not affect learner guidance',()=>{
  const b=prepare('beginner-free');e.step(b.state,e.getLegalActions(b.state).find(a=>a.kind==='skipCharge'));e.step(b.state,e.getLegalActions(b.state).find(a=>a.kind==='toAttack'));e.step(b.state,e.getLegalActions(b.state).find(a=>a.kind==='endTurn'));
  const before=structuredClone(b),m=beginnerModel(b),changed=structuredClone(b);changed.state.players[1].hand.forEach(x=>x.cardId='dm01-097');changed.state.players[1].deck.reverse();changed.state.rng=999;
- const alternate=beginnerModel(changed);assert.equal(m.reason,alternate.reason);assert.deepEqual(m.steps,alternate.steps);assert.equal(m.hintContext,alternate.hintContext);assert.deepEqual(b,before);assert.ok(!beginnerCoachHTML(m,'',2).includes('点滅する枠'));
+ const alternate=beginnerModel(changed);assert.equal(m.reason,alternate.reason);assert.deepEqual(m.steps,alternate.steps);assert.equal(m.hintContext,alternate.hintContext);assert.deepEqual(b,before);assert.ok(!beginnerCoachHTML(m,'',2).includes('矢印の先'));
 });
 test('all hint text is escaped and completed free practice has a working review action',()=>{
  const m=beginnerModel(prepare('beginner-mana'));assert.ok(!beginnerCoachHTML({...m,reason:'<img>',steps:['<script>']},'',3).includes('<script>'));assert.match(beginnerCoachHTML({...m,reason:'<img>',steps:['<script>']},'',3),/&lt;img&gt;/);

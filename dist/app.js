@@ -1,3 +1,4 @@
+import {bindBeginnerArrows} from './beginner-arrows.js';
 import {beginnerCPUOptions} from './beginner-cpu.js';
 import {nextBattleLayoutMode,readBattleLayoutMode,saveBattleLayoutMode,readGuideIntro,saveGuideIntro,battleLayoutPickerHTML,bindGuideScreen} from './battle-layout-modes.js';
 import {captureBattleTrackSelection,bindBattleTracks} from './battle-track-ui.js';
@@ -781,7 +782,7 @@ function renderManual(){
  const controls=$('.manual-console-content');if(controls){controls.dataset.selectedHand=manualUI.hand||'';controls.scrollTop=handChanged?0:controlsScroll;}
  const choices=$('.manual-choices');if(choices)choices.scrollTop=choiceScroll;
  applyAIHighlights(board,manualUI.aiPlayback?.cue);
- const stopFit=guideView?bindGuideScreen(root,{view:window}):tabletopView?bindTabletopScreen(root,{view:window}):bindFittedBoard(board,window),stopZoom=tabletopView?()=>{}:bindBattleZoom($('.manual-page'),manualUI,{view:window,onInteraction:(busy,cancelled=false)=>{manualZoomDragging=busy;if(cancelled){manualZoomRenderQueued=false;return;}if(!busy&&manualZoomRenderQueued){manualZoomRenderQueued=false;render();}}}),stopArrow=bindAttackArrow(board,$('.attack-overlay'),attackRoute(s,manualUI),window);manualVisualCleanup=()=>{stopZoom();stopFit();stopArrow();};
+ const stopFit=guideView?bindGuideScreen(root,{view:window}):tabletopView?bindTabletopScreen(root,{view:window}):bindFittedBoard(board,window),stopZoom=tabletopView?()=>{}:bindBattleZoom($('.manual-page'),manualUI,{view:window,onInteraction:(busy,cancelled=false)=>{manualZoomDragging=busy;if(cancelled){manualZoomRenderQueued=false;return;}if(!busy&&manualZoomRenderQueued){manualZoomRenderQueued=false;render();}}}),stopArrow=bindAttackArrow(board,$('.attack-overlay'),attackRoute(s,manualUI),window),stopHints=bindBeginnerArrows(root,window);manualVisualCleanup=()=>{stopHints();stopZoom();stopFit();stopArrow();};
  document.querySelectorAll('.play-creatures,.shield-tiles,.board-mana-cards').forEach((el,i)=>{el.scrollLeft=lanes[i]?.left||0;el.scrollTop=lanes[i]?.top||0;});
  if(handChanged&&manualUI.mobilePanel==='card')$('.hand-inspector h3')?.focus({preventScroll:true});
  else if(focusKey&&(!changed||focusKey.startsWith('mana-')||focusKey==='battle-zoom-range'))document.querySelector(`[data-focus-key="${CSS.escape(focusKey)}"]`)?.focus({preventScroll:true});
