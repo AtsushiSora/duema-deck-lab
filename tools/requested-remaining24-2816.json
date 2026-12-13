@@ -1,0 +1,254 @@
+{
+  "phase": 2816,
+  "kind": "requested-remaining24-previews",
+  "status": "verified-local",
+  "checkedAt": "2026-12-13T00:00:47.010Z",
+  "baseline": "eefc31a84c24eaad2c616817831727a2ce6d8a25",
+  "before": 11910,
+  "supported": 11914,
+  "rows": 11914,
+  "nameKeyUnique": 11914,
+  "duplicates": 0,
+  "target": 11930,
+  "remaining": 16,
+  "added": [
+    {
+      "id": "dm26rp4-034",
+      "name": "コバーン=バーンヘイン"
+    },
+    {
+      "id": "dm26rp4-051",
+      "name": "邪柔 ゴクソツ=トモエ"
+    },
+    {
+      "id": "dm26rp4-074",
+      "name": "邪翔 アツアツ=アーム"
+    },
+    {
+      "id": "dm26rp4-016",
+      "name": "ヤー=グラー"
+    }
+  ],
+  "manifest": "tools/support-phase-2816.json",
+  "invariants": {
+    "dist/cards.json": {
+      "oldRowsUnchanged": 11910,
+      "newRows": 4,
+      "sha256": "05a2bc3695f764c0b5abee5686047fca74532cfc95443ee423bf23b98b403476"
+    },
+    "dist/details.json": {
+      "oldRowsUnchanged": 11933,
+      "newRows": 4,
+      "sha256": "610a198f8b5baf56b879e96f4e16b66b3accaafa3da6e642f5f4c7a275de8be9"
+    },
+    "dist/catalogue.json": {
+      "oldRowsUnchanged": 11933,
+      "newRows": 4,
+      "sha256": "f7b8d876a9e195db55f3056ee0d73337dffb239ef090c8cf80e48c427b534fed"
+    }
+  },
+  "engineChanged": true,
+  "savedDeckHistoryAndNetworkSchemaChanged": false,
+  "tests": 65,
+  "validation": [
+    {
+      "name": "official2816-network",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2816.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.524,
+      "log": "tmp/duema-rest24/official2816-network.log",
+      "sha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68",
+      "evidence": "tools/official-evidence-2816/validation-official2816-network.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "focused2816-reviewed",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2816-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.903,
+      "log": "tmp/duema-rest24/focused2816-reviewed.log",
+      "sha256": "79d2f41cbee0b2b90c0cc2d5f631053f6a99b8e8c8b0b4642089f175bfeecaf4",
+      "evidence": "tools/official-evidence-2816/validation-focused2816-reviewed.log.gz",
+      "tests": 33,
+      "failed": 0
+    },
+    {
+      "name": "regression2816",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Haisai|Coppi|Sigi|Discard is|Night Rush",
+        "tests/standard1615-effects.test.mjs",
+        "tests/standard1240-effects.test.mjs",
+        "tests/standard2725-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.25,
+      "log": "tmp/duema-rest24/regression2816.log",
+      "sha256": "149bf402b05793197353b742f1ccac8639479b4782b1c6c913f4ab1dac01800f",
+      "evidence": "tools/official-evidence-2816/validation-regression2816.log.gz",
+      "tests": 32,
+      "failed": 0
+    },
+    {
+      "name": "metadata2816",
+      "command": [
+        "node",
+        "tools/check-physical-print-metadata2481.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.151,
+      "log": "tmp/duema-rest24/metadata2816.log",
+      "sha256": "d2393ae0056e8445801f40004bf7eb7c61f1dcd74d2cbd5288b650216064fa64",
+      "evidence": "tools/official-evidence-2816/validation-metadata2816.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "check2816",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.625,
+      "log": "tmp/duema-rest24/check2816.log",
+      "sha256": "4f68ee2fa179c33e795cfb8149734722f3fd4f5239e4020a35cffbc0119c2ce9",
+      "evidence": "tools/official-evidence-2816/validation-check2816.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "audit2816",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.824,
+      "log": "tmp/duema-rest24/audit2816.log",
+      "sha256": "13e8cb7fa7872bff8b17d553ed03faafc29e4ba4a417ba3e0a321bd4fa368fa7",
+      "evidence": "tools/official-evidence-2816/validation-audit2816.log.gz",
+      "tests": 0,
+      "failed": 0
+    }
+  ],
+  "correctedAttempts": [
+    {
+      "name": "official2816",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2816.json"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 0.151,
+      "log": "tmp/duema-rest24/official2816.log",
+      "sha256": "f873a681f926244924c40d2b6b414c7a82c5d6330ff8473c07cb06b0fa5d8e58",
+      "evidence": "tools/official-evidence-2816/validation-official2816.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "official2816-ready",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2816.json"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 0.2,
+      "log": "tmp/duema-rest24/official2816-ready.log",
+      "sha256": "d102123397631a7028964208bf95ddd71bf8c10fe706792a97267b2d532d3287",
+      "evidence": "tools/official-evidence-2816/validation-official2816-ready.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "focused2816",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2816-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.363,
+      "log": "tmp/duema-rest24/focused2816.log",
+      "sha256": "22c71844cb46fc7710d99825c59fa5df265272b90d1f97a6ce1ad255631d443a",
+      "evidence": "tools/official-evidence-2816/validation-focused2816.log.gz",
+      "tests": 21,
+      "failed": 8
+    },
+    {
+      "name": "focused2816-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2816-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.937,
+      "log": "tmp/duema-rest24/focused2816-final.log",
+      "sha256": "90ba20fc155eb8b1b488d0577d919863d26c18c067e8a95adad31fc0ecd9d2a9",
+      "evidence": "tools/official-evidence-2816/validation-focused2816-final.log.gz",
+      "tests": 33,
+      "failed": 2
+    }
+  ],
+  "corrections": [],
+  "postReleaseRechecks": [
+    {
+      "id": "dm26rp4-034",
+      "name": "コバーン=バーンヘイン",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの完全画像・本文・基本情報を照合済み。発売後に詳細ページ・再録一覧を再照合する。元の印刷番号IDを保持する。"
+    },
+    {
+      "id": "dm26rp4-051",
+      "name": "邪柔 ゴクソツ=トモエ",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの完全画像・本文・基本情報を照合済み。発売後に詳細ページ・再録一覧を再照合する。元の印刷番号IDを保持する。"
+    },
+    {
+      "id": "dm26rp4-074",
+      "name": "邪翔 アツアツ=アーム",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの完全画像・本文・基本情報を照合済み。発売後に詳細ページ・再録一覧を再照合する。元の印刷番号IDを保持する。"
+    },
+    {
+      "id": "dm26rp4-016",
+      "name": "ヤー=グラー",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの完全画像・本文・基本情報を照合済み。発売後に詳細ページ・再録一覧を再照合する。元の印刷番号IDを保持する。"
+    }
+  ],
+  "limitations": [
+    "Physical iPhone and live authenticated two-account browser test not newly executed; encrypted authoritative service and JSON restoration tested.",
+    "Full npm test and prior deferred broad/ruling/reprint validations remain interrupted/unconfirmed.",
+    "Kizuna Charger is excluded permanently by user instruction."
+  ],
+  "next": "Continue remaining16 of requested24; next phase2817. Preserve IDs and saves, no push/publication/Netlify or automation.",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}

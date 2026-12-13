@@ -215792,5 +215792,142 @@
         }
       ]
     }
+  },
+  "dm26rp4-034": {
+    "phase": 2816,
+    "faces": [
+      {
+        "name": "コバーン=バーンヘイン",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "race": "アビスロイヤル",
+        "powerText": "3000",
+        "abilityText": "ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nシビルカウント2：このクリーチャーが自分の山札から墓地に置かれた時、自分の闇の、クリーチャーまたはタマシードが合計2つ以上あれば、このクリーチャーを自分の墓地から出してもよい。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "g1550DeckGrave": true,
+      "g2816DeckGraveCondition": {
+        "creatureOrSeed": true,
+        "color": "闇",
+        "g258Civil": 2
+      }
+    }
+  },
+  "dm26rp4-051": {
+    "phase": 2816,
+    "faces": [
+      {
+        "name": "邪柔 ゴクソツ=トモエ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/自然",
+        "civilizations": [
+          "闇",
+          "自然"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "race": "ジャイアント/ヴェールアビス",
+        "powerText": "12000",
+        "abilityText": "ナイトラッシュ③（このクリーチャーを③支払って自分の墓地から召喚してもよい。そうしたら、このターン、このクリーチャーはプレイヤーを攻撃でき、このターンの終わりに山札の下に置かれる）\nT・ブレイカー（このクリーチャーはシールドを３つブレイクする）\nこのクリーチャーが自分の墓地から出た時、自分のクリーチャーを1体マナゾーンに置く。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 3,
+      "g568Alt": {
+        "origin": "grave",
+        "cost": 3,
+        "paymentColors": [],
+        "g2725NightRush": true
+      },
+      "g2816OriginEntry": {
+        "origin": "grave",
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "battle",
+            "owner": "self",
+            "n": 1,
+            "to": "mana",
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      }
+    }
+  },
+  "dm26rp4-074": {
+    "phase": 2816,
+    "faces": [
+      {
+        "name": "邪翔 アツアツ=アーム",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 3,
+        "costText": "3",
+        "race": "アーマード・ファイアー・バード/ルージュアビス",
+        "powerText": "3000",
+        "abilityText": "このクリーチャーが出た時、自分の山札の上から2枚を墓地に置いてもよい。その後、自分の墓地にあるカードの枚数以下のコストを持つ相手のエレメントを1つ選び、破壊する。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 2,
+          "optional": true
+        },
+        {
+          "op": "Custom",
+          "name": "graveCostDestroy",
+          "element": true
+        }
+      ]
+    }
+  },
+  "dm26rp4-016": {
+    "phase": 2816,
+    "faces": [
+      {
+        "name": "ヤー=グラー",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "race": "アビスロイヤル",
+        "powerText": "5000",
+        "abilityText": "このクリーチャーを召喚する時、自分の手札を1枚捨ててもよい。そうしたら、このクリーチャーの召喚コストを2少なくする。\nブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nこのクリーチャーが出た時、相手のクリーチャーを1体選ぶ。このターン、そのクリーチャーのパワーを-12000する。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "g1240DiscardReduction": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "power": -12000
+        }
+      ]
+    }
   }
 }

@@ -405232,15 +405232,140 @@
       ],
       "supportBatch": "phase-2815",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-034",
+      "name": "コバーン=バーンヘイン",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 3000,
+      "race": "アビスロイヤル",
+      "text": "ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nシビルカウント2：このクリーチャーが自分の山札から墓地に置かれた時、自分の闇の、クリーチャーまたはタマシードが合計2つ以上あれば、このクリーチャーを自分の墓地から出してもよい。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "blocker": true,
+      "g1550DeckGrave": true,
+      "g2816DeckGraveCondition": {
+        "creatureOrSeed": true,
+        "color": "闇",
+        "g258Civil": 2
+      },
+      "supportBatch": "phase-2816",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-051",
+      "name": "邪柔 ゴクソツ=トモエ",
+      "civ": "闇/自然",
+      "civilizations": [
+        "闇",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 6,
+      "power": 12000,
+      "race": "ジャイアント/ヴェールアビス",
+      "text": "ナイトラッシュ③（このクリーチャーを③支払って自分の墓地から召喚してもよい。そうしたら、このターン、このクリーチャーはプレイヤーを攻撃でき、このターンの終わりに山札の下に置かれる）\nT・ブレイカー（このクリーチャーはシールドを３つブレイクする）\nこのクリーチャーが自分の墓地から出た時、自分のクリーチャーを1体マナゾーンに置く。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "breaker": 3,
+      "g568Alt": {
+        "origin": "grave",
+        "cost": 3,
+        "paymentColors": [],
+        "g2725NightRush": true
+      },
+      "g2816OriginEntry": {
+        "origin": "grave",
+        "defs": [
+          {
+            "op": "Select",
+            "origin": "battle",
+            "owner": "self",
+            "n": 1,
+            "to": "mana",
+            "filter": {
+              "creature": true
+            }
+          }
+        ]
+      },
+      "supportBatch": "phase-2816",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-074",
+      "name": "邪翔 アツアツ=アーム",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 3,
+      "power": 3000,
+      "race": "アーマード・ファイアー・バード/ルージュアビス",
+      "text": "このクリーチャーが出た時、自分の山札の上から2枚を墓地に置いてもよい。その後、自分の墓地にあるカードの枚数以下のコストを持つ相手のエレメントを1つ選び、破壊する。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Mill",
+          "n": 2,
+          "optional": true
+        },
+        {
+          "op": "Custom",
+          "name": "graveCostDestroy",
+          "element": true
+        }
+      ],
+      "supportBatch": "phase-2816",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-016",
+      "name": "ヤー=グラー",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "アビスロイヤル",
+      "text": "このクリーチャーを召喚する時、自分の手札を1枚捨ててもよい。そうしたら、このクリーチャーの召喚コストを2少なくする。\nブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nこのクリーチャーが出た時、相手のクリーチャーを1体選ぶ。このターン、そのクリーチャーのパワーを-12000する。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "blocker": true,
+      "g1240DiscardReduction": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "power": -12000
+        }
+      ],
+      "supportBatch": "phase-2816",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2815,
-    "checkedAt": "2026-12-12T23:48:44.871Z",
-    "baseCount": 11906,
+    "phase": 2816,
+    "checkedAt": "2026-12-12T23:58:05.730Z",
+    "baseCount": 11910,
     "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 11910,
+    "totalCount": 11914,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/qa/42955/",
       "https://dm.takaratomy.co.jp/rule/qa/31759/",
@@ -449946,6 +450071,27 @@
         "newEffectCards": 4,
         "newVanillaCards": 0,
         "totalCount": 11906,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/qa/42955/",
+          "https://dm.takaratomy.co.jp/rule/qa/31759/",
+          "https://dm.takaratomy.co.jp/rule/qa/40034/",
+          "https://dm.takaratomy.co.jp/rule/qa/40182/",
+          "https://dm.takaratomy.co.jp/rule/qa/42055/",
+          "https://dm.takaratomy.co.jp/rule/qa/41984/",
+          "https://dm.takaratomy.co.jp/rule/qa/?qa_w=%E3%83%8A%E3%82%A4%E3%83%88%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5",
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
+        ]
+      },
+      {
+        "phase": 2815,
+        "checkedAt": "2026-12-12T23:48:44.871Z",
+        "baseCount": 11906,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 11910,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/qa/42955/",
           "https://dm.takaratomy.co.jp/rule/qa/31759/",

@@ -18017,6 +18017,10 @@ const grave=s.players[p].grave.flatMap(x=>{
   if(creature&&!y.sealed&&!y.faceDown&&!options.selfMuted&&!api.selfStopped(s,p)&&!api.ignored(s,y)&&
    effective(y,s).g2482OffOwnHandDraw&&(options.origin!=='hand'||(options.originOwner??y.cardOwner??p)!==p))
    queue(s,p,y,[{op:'Draw',n:effective(y,s).g2482OffOwnHandDraw}]);
+  if(creature&&!y.sealed&&!y.faceDown&&!options.ignoreEntry&&!options.allEntryMuted&&!options.selfMuted&&!api.selfStopped(s,p)&&!api.ignored(s,y)){
+   const r=effective(y,s).g2816OriginEntry;
+   if(r&&options.origin===r.origin&&(options.originOwner??p)===p)queue(s,p,y,r.defs);
+  }
   // Hand use must be declared before any entry trigger can draw a new copy (QA45443).
   if(creature&&options.execution&&!y.sealed&&!y.faceDown&&cost(effective(y,s))>=6&&manaCondition267(s,p,{color:'水',n:1})){
    const declarations=s.players[p].hand.filter(h=>card(h).g2276Raku&&!api.handAbilityIgnored(s,h));
