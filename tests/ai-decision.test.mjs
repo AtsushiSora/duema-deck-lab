@@ -1,6 +1,11 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {Worker} from 'node:worker_threads';
 import {e,data,setup,give,PRESETS} from './target-fixture.mjs';
 import {createAIDecision} from '../dist/ai-decision.js';
+import {readFileSync} from 'node:fs';
+// Node does not apply the browser import map. Initialize the client's exact
+// policy module with the same cards that browser boot gives its shared engine.
+const clientUrl=new URL('../dist/ai-decision.js',import.meta.url),policyPath=readFileSync(clientUrl,'utf8').match(/from '(\.\/engine\.js[^']*)'/)[1];
+(await import(new URL(policyPath,clientUrl))).setCards(data.cards);
 import {createAIPlayback,aiPlaybackHTML} from '../dist/ai-playback.js';
 const tick=()=>new Promise(r=>setImmediate(r));
 function fakeWorker(){return {messages:[],ended:0,postMessage(m){this.messages.push(m);},terminate(){this.ended++;}};}

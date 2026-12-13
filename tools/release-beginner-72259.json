@@ -1,0 +1,190 @@
+{
+  "version": "0.722.59",
+  "baselinePublicCommit": "6a14ac973dfe42a4fd0c0f25a30649c7fd2ce3ea",
+  "sourceBeforeRelease": "2c3489f3e6b28221d241bff21432a1bc3732401f",
+  "cacheAffectedModules": [
+    "ai-decision-worker.js",
+    "ai-decision.js",
+    "app-updates.js",
+    "app.js",
+    "beginner-practice.js",
+    "character-plans.js",
+    "engine.js",
+    "hero-draw.js",
+    "legend-strategy.js",
+    "manual-ui.js",
+    "release-notes.js",
+    "strategic-ai.js",
+    "strongest-card-roles.js",
+    "strongest-cpu-worker.js",
+    "strongest-cpu.js",
+    "tournament-simulation.js",
+    "tournament-worker.js",
+    "worker.js"
+  ],
+  "workerGraphModules": 231,
+  "workerSourceCacheEdits": [
+    "ai-decision-worker.js",
+    "ai-decision.js",
+    "app.js",
+    "engine.js",
+    "hero-draw.js",
+    "legend-strategy.js",
+    "strategic-ai.js",
+    "strongest-card-roles.js",
+    "strongest-cpu-worker.js",
+    "strongest-cpu.js",
+    "tournament-simulation.js",
+    "tournament-worker.js",
+    "worker.js"
+  ],
+  "kind": "pages-release",
+  "status": "verified-release-preparation",
+  "checkedAt": "2026-12-13T21:57:56.442859+09:00",
+  "engineVersion": "0.605.94",
+  "aiVersion": "2.3.445",
+  "supportedNames": 11926,
+  "addedNames": 0,
+  "reusedValidation": [
+    "tools/beginner-guidance-review2832.json",
+    "tools/beginner-practice-review2831.json",
+    "tools/legend-strength-review2830.json",
+    "tools/cpu-archetype-review2829.json"
+  ],
+  "validation": [
+    {
+      "name": "push2833-cache",
+      "command": [
+        "node",
+        "tools/audit-release-cache2833.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.856,
+      "log": "tmp/duema-rest24/push2833-cache.log",
+      "sha256": "5802ed665d1a2b07feff700744b02d9803bb464f5eae8c46ff97413e2e462900",
+      "evidence": "tools/release-evidence-72259/push2833-cache.log.gz"
+    },
+    {
+      "name": "push2833-release-tests",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(release2797|version ordering|update checks|network failures|the update notice|the per-tab|unavailable storage|incompatible or malformed|release notes remain|hint stages|manual payment retains|fixed block|shield break guidance|free practice explains|opponent hidden identities|all hint text|completed block lesson|update backup)",
+        "tests/app-updates.test.mjs",
+        "tests/home-navigation.test.mjs",
+        "tests/beginner-guidance.test.mjs",
+        "tests/beginner-playback.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.011,
+      "log": "tmp/duema-rest24/push2833-release-tests.log",
+      "sha256": "0e571315b4fd31a7c30fb1c082c25076cba5f5b3f3ead79452cfe5843e08c85f",
+      "evidence": "tools/release-evidence-72259/push2833-release-tests.log.gz"
+    },
+    {
+      "name": "push2833-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.487,
+      "log": "tmp/duema-rest24/push2833-check.log",
+      "sha256": "a68ded5a8728e8fc635d8b980c62b418e63538e4239f87f5e5c92879cb4e4a32",
+      "evidence": "tools/release-evidence-72259/push2833-check.log.gz"
+    },
+    {
+      "name": "push2833-release-tests-fixed",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(release2797|version ordering|update checks|network failures|the update notice|the per-tab|unavailable storage|incompatible or malformed|release notes remain|hint stages|manual payment retains|fixed block|shield break guidance|free practice explains|opponent hidden identities|all hint text|completed block lesson|update backup)",
+        "tests/app-updates.test.mjs",
+        "tests/home-navigation.test.mjs",
+        "tests/beginner-guidance.test.mjs",
+        "tests/beginner-playback.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.99,
+      "log": "tmp/duema-rest24/push2833-release-tests-fixed.log",
+      "sha256": "77d8d1b05059eff3331121974d5d586ad4b328d5cc06b3697e40b8d5cdf822e2",
+      "evidence": "tools/release-evidence-72259/push2833-release-tests-fixed.log.gz"
+    },
+    {
+      "name": "push2833-worker-tests",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(worker results|cancelled or|unavailable or|asynchronous thinking|pause, next|changed positions|worker failure|production worker chooses)",
+        "tests/ai-decision.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.411,
+      "log": "tmp/duema-rest24/push2833-worker-tests.log",
+      "sha256": "d9d1dd3f76fbc1bb8e56c1b1065b0b595ad80222d72238c118abc3aca23e59ad",
+      "evidence": "tools/release-evidence-72259/push2833-worker-tests.log.gz"
+    },
+    {
+      "name": "push2833-worker-tests-fixed",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(worker results|cancelled or|unavailable or|asynchronous thinking|pause, next|changed positions|worker failure|production worker chooses)",
+        "tests/ai-decision.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.484,
+      "log": "tmp/duema-rest24/push2833-worker-tests-fixed.log",
+      "sha256": "cb5763a7304c1c78daf4c49f0d43f4ae6bb865aafd6c363a80e7904fd34efc99",
+      "evidence": "tools/release-evidence-72259/push2833-worker-tests-fixed.log.gz"
+    },
+    {
+      "name": "push2833-cache-final",
+      "command": [
+        "node",
+        "tools/audit-release-cache2833.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.433,
+      "log": "tmp/duema-rest24/push2833-cache-final.log",
+      "sha256": "5802ed665d1a2b07feff700744b02d9803bb464f5eae8c46ff97413e2e462900",
+      "evidence": "tools/release-evidence-72259/push2833-cache-final.log.gz"
+    }
+  ],
+  "cacheAndDataAudit": {
+    "status": "passed",
+    "browserAffectedEdges": 43,
+    "workerAffectedEdges": 17,
+    "workerModules": 231,
+    "runtimeCacheChangesOnly": true,
+    "cardDataUnchanged": true
+  },
+  "testSetupCorrections": [
+    "VM app harness now exports beginner helpers used by app initialization.",
+    "Node fallback-policy test initializes the exact versioned engine import used by the client, matching browser import-map singleton setup; native worker and fallback assertions pass."
+  ],
+  "publicationPlan": {
+    "method": "Normal main push; existing GitHub Pages workflow",
+    "page": "https://atsushisora.github.io/duema-deck-lab/?app_update=0.722.59",
+    "netlifyUpdated": false,
+    "netlifyGithubHookId": 701628730,
+    "netlifyGithubHookActive": false,
+    "netlifyStopBuilds": true,
+    "netlifyRetainedDeploy": "6b0339a3c70a75ba4e6a5808",
+    "netlifyWorkflow": "workflow_dispatch only; do not dispatch"
+  },
+  "limitationsPreserved": [
+    "Full npm test and previously interrupted long-match groups remain interrupted/no verdict. No previously interrupted long group rerun.",
+    "Existing real-device, slow-checkpoint and official post-release/reprint limitations retained in tools/card-support-progress.json.",
+    "Netlify friend site retains its previous release."
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認"
+}

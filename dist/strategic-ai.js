@@ -1,8 +1,8 @@
 import {gameOutcome} from './game-outcome.js';
-import {legendProfile,legendKeepBonus,legendPlanBonus} from './legend-strategy.js?v=0.722.3';
+import {legendProfile,legendKeepBonus,legendPlanBonus} from './legend-strategy.js?v=0.722.59';
 // Bounded planning over public positions. Unknown cards stay unknown: no actual
 // deck order, shields, opponent hand, game seed or game RNG enters this module.
-import {heroCardRole} from './hero-draw.js?v=0.722.3';
+import {heroCardRole} from './hero-draw.js?v=0.722.59';
 import {visibleFinishRoutes} from './attack-plan.js?v=0.722.21';
 export function createStrategicAI(api){
  const {card,faces,effective,power,isCreature,legal,step,rank:baseRank,observe,mark}=api;
