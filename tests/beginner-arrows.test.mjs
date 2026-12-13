@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {beginnerArrowPlacement,bindBeginnerArrows} from '../dist/beginner-arrows.js';
+import {beginnerArrowPlacement,beginnerCaptionPlacement,bindBeginnerArrows} from '../dist/beginner-arrows.js';
 const rect=(left,top,width=70,height=90)=>({left,top,right:left+width,bottom:top+height,width,height});
 test('tutorial arrows point at the target edge and stay inside the visible viewport',()=>{
  const bounds={left:0,top:100,right:390,bottom:780};
@@ -28,4 +28,20 @@ test('a card behind the inspector or another overlay is never marked as an avail
 });
 test('the header payment confirmation remains a pointer target above the tutorial coach',()=>{
  const f=fixture(),baseQuery=f.root.querySelectorAll;f.root.querySelectorAll=q=>q==='.beginner-highlight'?baseQuery(q):[{getBoundingClientRect:()=>rect(0,50,390,150)}];f.target.parentElement=f.root;f.target.box=rect(310,8,75,36);const stop=bindBeginnerArrows(f.root,f.view),arrow=f.root.children[0].children[0];assert.equal(arrow.hidden,false);assert.equal(arrow.dataset.direction,'up');assert.ok(parseFloat(arrow.style.left)<356);stop();
+});
+test('explanations remain in the viewport and avoid the target and instruction panel when room is available',()=>{
+ const bounds={left:0,top:0,right:390,bottom:780},target=rect(20,650),coach=rect(0,50,390,100),pos=beginnerCaptionPlacement({x:38,y:619,direction:'down'},bounds,{width:172,height:50},[target,coach]);assert.ok(pos.x>=0&&pos.x+172<=390&&pos.y>=0&&pos.y+50<=780);assert.ok(pos.y+50<=target.top||pos.x>=target.right||pos.x+172<=target.left);assert.ok(pos.y>=coach.bottom||pos.y+50<=coach.top);
+ const header=beginnerCaptionPlacement({x:330,y:38,direction:'up'},bounds,{width:172,height:50},[rect(0,0,390,50),coach]);assert.ok(header.y>=coach.bottom);
+ const mana=[rect(7,607,45,63),rect(57,607,45,63)],hand=rect(9,712,45,63),near=beginnerCaptionPlacement({x:14.5,y:681,direction:'down'},bounds,{width:172,height:52},[...mana,hand,rect(14.5,681,34,34)]);
+ for(const r of [...mana,hand])assert.ok(near.x+172<=r.left||near.x>=r.right||near.y+52<=r.top||near.y>=r.bottom,'other cards stay visible');
+ const compact=beginnerCaptionPlacement({x:29,y:640,direction:'down'},bounds,{width:142,height:53},[rect(10,560,78,104),rect(96,567,66,90),rect(165,567,66,90),rect(9,674,74,102),rect(29,640,34,34)]);assert.ok(compact.y>620,'normal-layout caption stays beside the hand pointer instead of above the mana lane');
+});
+test('nearby explanations use literal text, follow the arrow and disappear with their target',()=>{
+ const f=fixture();f.target.dataset={beginnerCaption:'<img onerror=bad>\nこの手札をタップ'};const stop=bindBeginnerArrows(f.root,f.view),caption=f.root.children[0].children[1];assert.equal(caption.textContent,f.target.dataset.beginnerCaption);assert.equal(caption.hidden,false);assert.equal(caption.innerHTML,undefined);assert.ok(caption.style.left.endsWith('px'));
+ f.target.box=rect(420,610);f.listeners.get('root:scroll')();f.flush();assert.equal(caption.hidden,true);stop();
+});
+test('closing the initial lesson dialog reveals pointers without a hint click or resizing the screen',()=>{
+ const f=fixture(),dialog={};let modalChanged,detached=false;f.root.ownerDocument.querySelectorAll=()=>[dialog];f.root.ownerDocument.elementFromPoint=()=>dialog;
+ f.view.MutationObserver=class{constructor(fn){modalChanged=fn;}observe(el,options){assert.equal(el,dialog);assert.deepEqual(options.attributeFilter,['open']);}disconnect(){detached=true;}};
+ const stop=bindBeginnerArrows(f.root,f.view),layer=f.root.children[0];f.flush();assert.equal(layer.children[0].hidden,true);f.root.ownerDocument.elementFromPoint=()=>f.target;modalChanged();f.flush();assert.equal(layer.children[0].hidden,false);assert.equal(layer.children[1].hidden,false);stop();assert.equal(detached,true);
 });

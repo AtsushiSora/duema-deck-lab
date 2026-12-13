@@ -1,0 +1,110 @@
+{
+  "status": "automatic-tutorial-arrows-and-nearby-captions-verified-local",
+  "baselineCommit": "5b5b38c0",
+  "checkedAt": "2026-12-13T22:37:59.141739+00:00",
+  "request": "ヒントを押さなくても初めから矢印を表示して説明文も矢印の近くに入れて",
+  "changes": [
+    "Tutorial action pointers are independent of optional hint level and appear automatically for human legal choices. Existing hint stages still provide additional detail.",
+    "Attach short contextual text using textContent to hand selection, card use, attack/block choices, mana selection and payment confirmation. Native primary move IDs and attack confirmation are checked before pointing to header controls.",
+    "Place explanations near arrows within the viewport, avoiding instruction panel, arrows, other captions and card/action button rectangles. Repeated identical explanations are combined.",
+    "Observe caption resize, card load and dialog open state so closing initial lesson instructions reveals arrows without another interaction. Dispose observers, events, frame and overlay on rerender.",
+    "No changes to rules, card IDs, starter decks or saved battle/deck formats."
+  ],
+  "supportedNamesBefore": 11926,
+  "supportedNamesAfter": 11926,
+  "added": 0,
+  "relatedTestsPassed": 34,
+  "check": "passed",
+  "browser": {
+    "surface": "Local in-app browser at390x780;not physical iPhone",
+    "observed": [
+      "Before any hint click, closing the initial lesson dialog shows a hand pointer and contextual explanation.",
+      "Without any hint click, completed native summon flow: hand select → play → select2mana → header confirmation. Captions change at each step and disappear at completion.",
+      "Hidden inspector background targets remain suppressed. No captured browser console errors.",
+      "All layout and normal layout initial captions inspected. Final normal-layout nearby placement refinement is covered by deterministic tests using measured card coordinates.",
+      "Temporary viewport reset and all test tabs closed."
+    ],
+    "lastPlacementRefinement": "Cross-combine available horizontal/vertical gaps and penalize vertical distance, keeping normal-layout hand captions beside the pointer and away from mana cards."
+  },
+  "remainingVerification": [
+    {
+      "target": "Previously recorded full npm test, normal-CPU long search, physical-device and reprint checks",
+      "status": "preserved",
+      "reason": "Scoped tutorial UI change; no interrupted long group or full npm test rerun. No verdict claimed for those prior checks."
+    }
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false,
+  "resumeSteps": [
+    "Local app → 対戦する → チュートリアル → 練習する → 練習に戻る. Arrows and nearby captions appear without a hint click.",
+    "Use ヒント for extra rationale/steps; changing hint level does not remove automatic pointers.",
+    "Publish only with a new explicit request and keep Netlify unchanged unless separately requested."
+  ],
+  "sourceSHA256": {
+    "dist/app.js": "2f8dd44a7e39f8dc61f49f5cc627fd407b08af3b46f18787228e3c30082e7fd7",
+    "dist/beginner-arrows.js": "debd703e6f1c55afc97ab2485d3e3b01f78532b387265560f65a7470d2e9dabf",
+    "dist/beginner-practice.js": "668c1f027e6d22df649e70b3d5f0d71f02018c457a10a6e3a49a9e9ccdb495bb",
+    "dist/beginner-practice.css": "d9c8f8ae9cc8ead30498bd3bf3be7d9131494f3ac04abbb7803dc557f1004750",
+    "dist/index.html": "01667395b0b129c52b84cdc2ebb87999bb90409b35bb4eda2b2ae1a011566cd9",
+    "tests/beginner-arrows.test.mjs": "254ca1eb53caa7f9ddfcbf78904ba00c4a40dd45f408754aff9b4a25c26cd05a",
+    "tests/beginner-guidance.test.mjs": "ec229a787c8d0061c84e95ef7532f0dd09aec533b8726d7fa1812efcc621e944"
+  },
+  "validation": [
+    {
+      "name": "tutorial-auto-verified2839",
+      "command": [
+        "node",
+        "--test",
+        "tests/beginner-arrows.test.mjs",
+        "tests/beginner-guidance.test.mjs",
+        "tests/beginner-playback.test.mjs",
+        "tests/beginner-cpu-app.test.mjs",
+        "tests/app-updates.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.127,
+      "log": "tmp/duema-rest24/tutorial-auto-verified2839.log",
+      "sha256": "505e974ac7524c30545b8c09163357f175a5e5dfe5f23cd2ba1757c44d48b2c7",
+      "evidence": "tools/tutorial-auto-evidence2839/tutorial-auto-verified2839.log.gz"
+    },
+    {
+      "name": "tutorial-auto-ui-regression2839",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=all six lessons|guidance fits|highlighting marks|ready attackers|completed guidance",
+        "tests/beginner-practice.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.71,
+      "log": "tmp/duema-rest24/tutorial-auto-ui-regression2839.log",
+      "sha256": "49cc4b8d60caa15044170de555803eaf223e33bb565b48d796ef5bd29222c006",
+      "evidence": "tools/tutorial-auto-evidence2839/tutorial-auto-ui-regression2839.log.gz"
+    },
+    {
+      "name": "tutorial-auto-check-verified2839",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.673,
+      "log": "tmp/duema-rest24/tutorial-auto-check-verified2839.log",
+      "sha256": "45a854199b698ad01050131f6c70e2e52514c0c1930dd255999951f53b832ff2",
+      "evidence": "tools/tutorial-auto-evidence2839/tutorial-auto-check-verified2839.log.gz"
+    }
+  ],
+  "audit": {
+    "command": "node tools/audit-card-support.mjs",
+    "supported": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1
+  }
+}

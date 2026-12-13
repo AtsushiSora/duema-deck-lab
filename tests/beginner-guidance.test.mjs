@@ -3,12 +3,12 @@ import assert from 'node:assert/strict';
 import {e} from './target-fixture.mjs';
 import {createBeginnerBattle,beginnerModel,beginnerHintState,beginnerCoachHTML,highlightBeginnerTargets} from '../dist/beginner-practice.js';
 const prepare=id=>{const x=createBeginnerBattle(id);return {state:x.state,practiceScenario:x.scenario};};
-test('hint stages explain, highlight, show steps and close without changing native state or legality',()=>{
+test('hint stages add detail while automatic arrows stay visible without changing native state or legality',()=>{
  const b=prepare('beginner-mana'),before=structuredClone(b),legal=e.getLegalActions(b.state),m=beginnerModel(b);let h=beginnerHintState(m);
  for(let level=0;level<4;level++){
   assert.equal(h.level,level);const html=beginnerCoachHTML(m,'',h.level);
   assert.equal(html.includes('考え方：'),level>0);assert.equal(html.includes('矢印の先'),level>=2);assert.equal(html.includes('class="beginner-hint-steps"'),level===3);
-  const el={dataset:{uid:m.handUid},classList:{add(){this.lit=true}}};highlightBeginnerTargets({querySelectorAll:()=>[el]},m,h.level);assert.equal(!!el.classList.lit,level>=2);
+  const el={dataset:{uid:m.handUid},classList:{add(){this.lit=true}}};highlightBeginnerTargets({querySelectorAll:()=>[el]},m,h.level);assert.equal(!!el.classList.lit,true);assert.match(el.dataset.beginnerCaption,/マナ/);
   assert.deepEqual(b,before);assert.deepEqual(e.getLegalActions(b.state),legal);h=beginnerHintState(m,h,true);
  }
  assert.equal(h.level,0);assert.equal(beginnerHintState(null,h).level,0);
@@ -43,4 +43,12 @@ test('opponent hidden identities and live RNG do not affect learner guidance',()
 test('all hint text is escaped and completed free practice has a working review action',()=>{
  const m=beginnerModel(prepare('beginner-mana'));assert.ok(!beginnerCoachHTML({...m,reason:'<img>',steps:['<script>']},'',3).includes('<script>'));assert.match(beginnerCoachHTML({...m,reason:'<img>',steps:['<script>']},'',3),/&lt;img&gt;/);
  const b=prepare('beginner-free');b.state.winner=1;b.state.phase='ended';const done=beginnerModel(b);assert.equal(done.complete,true);assert.match(beginnerCoachHTML(done,'',3),/data-action="practice-goal"/);assert.ok(!beginnerCoachHTML(done).includes('data-action="beginner-hint"'));assert.equal(beginnerHintState(done,{context:done.hintContext,level:3}).level,0);
+});
+test('automatic captions change from hand selection to mana selection and payment confirmation without opening hints',()=>{
+ const b=prepare('beginner-summon'),el=dataset=>({dataset,classList:{add(){this.marked=true}}}),hand=el({uid:b.practiceScenario.subject,action:'manual-hand'});
+ highlightBeginnerTargets({querySelectorAll:()=>[hand]},beginnerModel(b));assert.match(hand.dataset.beginnerCaption,/手札をタップ/);
+ e.step(b.state,e.getLegalActions(b.state).find(a=>a.kind==='play'),{manualMana:true});const mana=e.getLegalActions(b.state).find(a=>a.kind==='selectMana'),choice=el({index:String(mana.id),action:'manual-mana'});highlightBeginnerTargets({querySelectorAll:()=>[choice]},beginnerModel(b));assert.match(choice.dataset.beginnerCaption,/支払うマナ/);
+ for(let n=0;n<2;n++)e.step(b.state,e.getLegalActions(b.state).find(a=>a.kind==='selectMana'&&!b.state.decision.selected.includes(a.uid)));
+ const primary=el({action:'manual-primary'}),before=structuredClone(b);highlightBeginnerTargets({querySelectorAll:()=>[primary]},beginnerModel(b));assert.match(primary.dataset.beginnerCaption,/支払いを確定/);assert.deepEqual(b,before);
+ e.step(b.state,e.getLegalActions(b.state).find(a=>a.kind==='confirmMana'));const done=el({action:'manual-primary'});highlightBeginnerTargets({querySelectorAll:()=>[done]},beginnerModel(b));assert.equal(done.classList.marked,undefined);assert.equal(done.disabled,true);
 });
