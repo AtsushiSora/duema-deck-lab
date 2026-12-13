@@ -1,0 +1,200 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-12-13T21:50:39.046506+09:00",
+  "baselineCommit": "1e3a061562ced85f421f4c14d545700cb0142f94",
+  "status": "beginner-reasons-and-staged-hints-verified-local",
+  "scope": [
+    "Explain the reason for charging, summoning, mana payment, shield/direct attack, blocking and Shield Trigger choices.",
+    "Hint button cycles: reason → yellow actionable targets → numbered steps → close. Initial state has no extra highlight or full procedure.",
+    "Reset hints on a meaningful context change/completion/retry; retain the level while selecting payment mana or changing board layout.",
+    "Payment hints target only mana choices, then the confirm button once legal. Free practice explains when no summon/attack is available.",
+    "Rules, decks, IDs, engine state and existing save formats unchanged; hint level is transient UI state."
+  ],
+  "cards": {
+    "beforeNameKeyUnique": 11926,
+    "afterNameKeyUnique": 11926,
+    "added": 0,
+    "actionablePending": 0,
+    "excluded": [
+      "キズナ・チャージャー"
+    ]
+  },
+  "verification": {
+    "focusedAndRelatedPassed": 37,
+    "completedTestNames": [
+      "release2797 app version notes and changed battle views bypass stale legacy URLs through the current import map",
+      "version ordering handles patch and minor changes, ignores rollback and rejects malformed versions",
+      "update checks are no-store, deduplicated and throttled until the interval or explicit request",
+      "network failures, HTTP errors and invalid manifests remain distinguishable from current-version success",
+      "the update notice escapes supplied versions and never forces navigation",
+      "the per-tab update backup preserves pending payment, draft edits and infinity without changing the original",
+      "unavailable storage and a failed write abort preparation rather than pretending the update is saved",
+      "incompatible or malformed restore data is rejected while the backup remains recoverable",
+      "hint stages explain, highlight, show steps and close without changing native state or legality",
+      "manual payment retains revealed hints as mana is selected and resets them at completion or lesson change",
+      "fixed block and trigger reasoning explains the actual win condition and tap timing",
+      "shield break guidance changes to a direct attack without carrying over stale hints",
+      "free practice explains unavailable actions instead of promising a summon or attack",
+      "opponent hidden identities and live RNG do not affect learner guidance",
+      "all hint text is escaped and completed free practice has a working review action",
+      "completed block lesson prevents queued CPU actions and next/start controls from continuing the battle",
+      "update backup retains the beginner menu and native lesson wrapper without changing its schema",
+      "beginner beginner-mana completes through real native choices, manual mana and saved continuation",
+      "beginner beginner-summon completes through real native choices, manual mana and saved continuation",
+      "beginner beginner-attack completes through real native choices, manual mana and saved continuation",
+      "beginner beginner-block completes through real native choices, manual mana and saved continuation",
+      "beginner beginner-trigger completes through real native choices, manual mana and saved continuation",
+      "starter decks are legal single-civilization forties using only implemented ordinary cards",
+      "fixed lessons are repeatable and never mutate the starter definitions",
+      "free fire practice starts with an ordinary shuffled game and preserves human privacy for60 actions",
+      "free light practice starts with an ordinary shuffled game and preserves human privacy for60 actions",
+      "wrong actions explain the objective without mutating the native legal set or state",
+      "trigger skip and refusing an essential block are explained; payment cancel remains available",
+      "completion flags use an isolated storage key, tolerate unavailable storage and validate imported values",
+      "all six lessons, both free deck choices, clear progress and an escaped coach are rendered",
+      "guidance fits all three battle layouts without replacing normal battle markup",
+      "highlighting marks recommended actions and hand cards while leaving inspection controls intact",
+      "unknown lessons and deck names cannot create a practice state",
+      "free practice payment guidance reflects the real required cost",
+      "completed practice renders only lesson actions instead of normal result/deck-change actions",
+      "ready attackers glow and opponent block decisions have accurate waiting guidance",
+      "completed guidance disables move controls while retaining card inspection"
+    ],
+    "finalAdditionalPaymentAssertions": "passed; no hand highlight during payment; native confirm button highlighted only once payable",
+    "finalCheck": "passed (25.744 seconds)",
+    "runs": [
+      {
+        "name": "beginner2832-guidance",
+        "command": [
+          "node",
+          "--test",
+          "tests/beginner-guidance.test.mjs",
+          "tests/beginner-practice.test.mjs",
+          "tests/beginner-playback.test.mjs",
+          "tests/app-updates.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 17.765,
+        "log": "tmp/duema-rest24/beginner2832-guidance.log",
+        "sha256": "22a1d3887b2bdbaf2eb10c18c4ed8d9dd2d4126d858a1cbc065f81dc54cf387a",
+        "evidenceLog": "tools/beginner-guidance-evidence2832/logs/beginner2832-guidance.log.gz"
+      },
+      {
+        "name": "beginner2832-payment-focus",
+        "command": [
+          "node",
+          "--test",
+          "tests/beginner-guidance.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.954,
+        "log": "tmp/duema-rest24/beginner2832-payment-focus.log",
+        "sha256": "72ff3a79b84837c8db6f35ff10f6d337aacdee70164bf307cdfaa9d4e702df4b",
+        "evidenceLog": "tools/beginner-guidance-evidence2832/logs/beginner2832-payment-focus.log.gz"
+      },
+      {
+        "name": "beginner2832-check",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 25.061,
+        "log": "tmp/duema-rest24/beginner2832-check.log",
+        "sha256": "b31da93b6001bbbfa45c8bffbd4921d3fcfc61801ff33451ef96d1f15ac5148a",
+        "evidenceLog": "tools/beginner-guidance-evidence2832/logs/beginner2832-check.log.gz"
+      },
+      {
+        "name": "beginner2832-final-assets",
+        "command": [
+          "node",
+          "--test",
+          "tests/app-updates.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.681,
+        "log": "tmp/duema-rest24/beginner2832-final-assets.log",
+        "sha256": "32f80258bdca8195865c444ca5351b84c713ec96c32e032e695516227a571cb8",
+        "evidenceLog": "tools/beginner-guidance-evidence2832/logs/beginner2832-final-assets.log.gz"
+      },
+      {
+        "name": "beginner2832-card-audit",
+        "command": [
+          "node",
+          "tools/audit-card-support.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.959,
+        "log": "tmp/duema-rest24/beginner2832-card-audit.log",
+        "sha256": "042b748305d00f3c9a9038990d34a7f69e55e1ec35bb0ff47d696b9fa0d8af51",
+        "evidenceLog": "tools/beginner-guidance-evidence2832/logs/beginner2832-card-audit.log.gz"
+      },
+      {
+        "name": "beginner2832-final-check",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 25.744,
+        "log": "tmp/duema-rest24/beginner2832-final-check.log",
+        "sha256": "b31da93b6001bbbfa45c8bffbd4921d3fcfc61801ff33451ef96d1f15ac5148a",
+        "evidenceLog": "tools/beginner-guidance-evidence2832/logs/beginner2832-final-check.log.gz"
+      }
+    ],
+    "fullSuiteStatusPreserved": "中断・合否未確認"
+  },
+  "preservedFileSha256": {
+    "dist/cards.json": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311",
+    "dist/details.json": "c90e8eaa1d301142fe9c12e9688dd6af66f334ecfaa4c01ab4072197de623b39",
+    "dist/catalogue.json": "a4186e3d804efc5fc96ec80a7c278ff5d3c92e2ec4f64467ec7d9caecf3c66f6",
+    "dist/catalogue.js": "78b5ee32597632fcb375445fef5b544df151f32ad8a29eab3ae8ce01052e0b1e",
+    "dist/engine.js": "ecc01a4e501eb1ef4bd28324065299262a0731b7fa84881d194cda670617d68a",
+    "dist/history-backup.js": "3c762a1d24ce25f552c63b54a96dc2a93030e979682bef02e6120d1df7d165d2",
+    "dist/deck-history.js": "e7cb2fe74096402304ae5a2f506705d10719222d4e031d19e4e2c2b6d0f6b4ef",
+    "dist/app-updates.js": "740240319bb28c08af9c1d1f9b8c34dbfeb91bf6d7bce946c5cae2e624c8b757"
+  },
+  "browser": {
+    "observed": [
+      "Hint starts closed with zero beginner highlights. First press shows rationale with no extra glow; second highlights applicable controls; third adds numbered steps. Closing removes rationale, procedure and glow without clearing the selected mana.",
+      "Phone390×780 screenshot: rationale and numbered steps leave board and hand accessible. Temporary viewport reset.",
+      "Native summon/payment completed; hints reset at payment/completion and remain while selecting individual mana.",
+      "Fresh final local tab loaded app.js?v=0.722.58-beginner-hints2832-r2. DOM confirms payment highlights only manual-mana choices; after selecting two mana, enabled confirmation controls receive the glow.",
+      "Normal/expanded/all display switches preserve open hint level and current payment choices.",
+      "No captured console errors in final tab. Local verification server stopped."
+    ],
+    "limitations": [
+      "No physical iPhone or remote two-account test.",
+      "No complete browser-played free match; existing native sixty-move tests per color passed."
+    ]
+  },
+  "remainingVerification": [
+    {
+      "target": "Prior full suite and long-match groups",
+      "status": "preserved-interrupted-no-verdict",
+      "reason": "No full npm test or previously interrupted long group was rerun. Retain latestBeginnerPractice2831.remainingVerification, latestLegendStrength2830.remainingVerification and existing release/reprint limitations."
+    },
+    {
+      "target": "Physical iPhone and remote friend match",
+      "status": "not-run-this-turn",
+      "reason": "Local viewport and UI verified. This task only changes local beginner guidance; no remote account test or Netlify update."
+    }
+  ],
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false,
+  "resumeSteps": [
+    "Local app → 対戦する → 初心者練習 → ヒント.",
+    "If guidance changes, rerun beginner-guidance and affected beginner/UI regressions, npm run check and nameKey audit; do not restart prior long groups.",
+    "Beginner CPU difficulty and unguided comprehension questions remain future suggestions; this task implements the recommended first two improvements.",
+    "No push/publication/Netlify update without user instruction."
+  ]
+}
