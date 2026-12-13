@@ -1,0 +1,222 @@
+{
+  "phase": 2819,
+  "kind": "requested-remaining24-previews",
+  "status": "verified-local",
+  "checkedAt": "2026-12-13T00:15:13.043Z",
+  "baseline": "419e23923a833b81bc19782cb7e321caccad1539",
+  "before": 11921,
+  "supported": 11925,
+  "rows": 11925,
+  "nameKeyUnique": 11925,
+  "duplicates": 0,
+  "target": 11930,
+  "remaining": 5,
+  "added": [
+    {
+      "id": "dm26rp4-004",
+      "name": "深淵女帝 アビスヘル=ナーヴィ"
+    },
+    {
+      "id": "dm26rp4-020",
+      "name": "邪天 エンヤス=ゴルギーニ"
+    },
+    {
+      "id": "dm26rp4-049",
+      "name": "邪竜 ロースト=フォース"
+    },
+    {
+      "id": "dm26rp4-S009",
+      "name": "深淵鎧竜 ワイルド=ガラワルド"
+    }
+  ],
+  "manifest": "tools/support-phase-2819.json",
+  "invariants": {
+    "dist/cards.json": {
+      "oldRowsUnchanged": 11921,
+      "newRows": 4,
+      "sha256": "d1101401720f5218be439e690d3f6ad9cd97a645c2fa0c54cb503a1f1b7998e7"
+    },
+    "dist/details.json": {
+      "oldRowsUnchanged": 11944,
+      "newRows": 4,
+      "sha256": "7779f30bed692dc92cc0e3e2f0c6b0890aed40d3cfe006b225998ad08c70924e"
+    },
+    "dist/catalogue.json": {
+      "oldRowsUnchanged": 11944,
+      "newRows": 4,
+      "sha256": "19999b64f71848e875264a19f16f333d5a31cb648c86a6f96d853daf99ced4fd"
+    }
+  },
+  "engineChanged": true,
+  "savedDeckHistoryAndNetworkSchemaChanged": false,
+  "tests": 56,
+  "validation": [
+    {
+      "name": "official2819",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2819.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.299,
+      "log": "tmp/duema-rest24/official2819.log",
+      "sha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68",
+      "evidence": "tools/official-evidence-2819/validation-official2819.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "focused2819-restored",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2819-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 5.233,
+      "log": "tmp/duema-rest24/focused2819-restored.log",
+      "sha256": "7a2d34fdcbbe732f4ff57d39575923e9ff414669e6836a69262d7fb517d17aa8",
+      "evidence": "tools/official-evidence-2819/validation-focused2819-restored.log.gz",
+      "tests": 41,
+      "failed": 0
+    },
+    {
+      "name": "regression2819",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=Panesko|panesko|Ater|ATER|replacement|CountDiscount|minimum|shield",
+        "tests/standard785-effects.test.mjs",
+        "tests/standard500-effects.test.mjs",
+        "tests/standard2086-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 8.368,
+      "log": "tmp/duema-rest24/regression2819.log",
+      "sha256": "442afaccf8181a5e22cf64a3232758e50635f6c83899d0a0fb9c9758f9ac7a04",
+      "evidence": "tools/official-evidence-2819/validation-regression2819.log.gz",
+      "tests": 15,
+      "failed": 0
+    },
+    {
+      "name": "metadata2819",
+      "command": [
+        "node",
+        "tools/check-physical-print-metadata2481.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.15,
+      "log": "tmp/duema-rest24/metadata2819.log",
+      "sha256": "e573aed464c5c0932f5f60207645c12ce5d0c101392d46332dea58e6c201ec57",
+      "evidence": "tools/official-evidence-2819/validation-metadata2819.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "check2819",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.357,
+      "log": "tmp/duema-rest24/check2819.log",
+      "sha256": "2c3bb4a68bcd38ae87c3893cdfd70530293d47a08afc52b8e25aa449ad25005d",
+      "evidence": "tools/official-evidence-2819/validation-check2819.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "audit2819",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.739,
+      "log": "tmp/duema-rest24/audit2819.log",
+      "sha256": "96fb89a1cd132f28dfe2326cc6cae800b87c822301a620ed0b6f5c37f534bea8",
+      "evidence": "tools/official-evidence-2819/validation-audit2819.log.gz",
+      "tests": 0,
+      "failed": 0
+    }
+  ],
+  "correctedAttempts": [
+    {
+      "name": "focused2819",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2819-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 5.478,
+      "log": "tmp/duema-rest24/focused2819.log",
+      "sha256": "68cbab3036c8fc3e6eeecf6cb152b7339c2f53f8dc1cf998de5f751568dcd0ea",
+      "evidence": "tools/official-evidence-2819/validation-focused2819.log.gz",
+      "tests": 31,
+      "failed": 10
+    },
+    {
+      "name": "focused2819-corrected",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2819-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 5.642,
+      "log": "tmp/duema-rest24/focused2819-corrected.log",
+      "sha256": "5957830c9511721636d158e0d5a54c3b351bd8b2841430ff510ca9cb5f1a3d6c",
+      "evidence": "tools/official-evidence-2819/validation-focused2819-corrected.log.gz",
+      "tests": 37,
+      "failed": 4
+    }
+  ],
+  "corrections": [],
+  "postReleaseRechecks": [
+    {
+      "id": "dm26rp4-004",
+      "name": "深淵女帝 アビスヘル=ナーヴィ",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの完全画像・本文・基本情報を照合済み。発売後に詳細ページ・再録一覧を再照合する。元の印刷番号IDを保持する。"
+    },
+    {
+      "id": "dm26rp4-020",
+      "name": "邪天 エンヤス=ゴルギーニ",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの完全画像・本文・基本情報を照合済み。発売後に詳細ページ・再録一覧を再照合する。元の印刷番号IDを保持する。"
+    },
+    {
+      "id": "dm26rp4-049",
+      "name": "邪竜 ロースト=フォース",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの完全画像・本文・基本情報を照合済み。発売後に詳細ページ・再録一覧を再照合する。元の印刷番号IDを保持する。"
+    },
+    {
+      "id": "dm26rp4-S009",
+      "name": "深淵鎧竜 ワイルド=ガラワルド",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの完全画像・本文・基本情報を照合済み。発売後に詳細ページ・再録一覧を再照合する。元の印刷番号IDを保持する。"
+    }
+  ],
+  "limitations": [
+    "Physical iPhone and live authenticated two-account browser test not newly executed; encrypted authoritative service and JSON restoration tested.",
+    "Full npm test and prior deferred broad/ruling/reprint validations remain interrupted/unconfirmed.",
+    "Kizuna Charger is excluded permanently by user instruction."
+  ],
+  "next": "Continue remaining5 of requested24; next phase2820. Preserve IDs and saves, no push/publication/Netlify or automation.",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}
