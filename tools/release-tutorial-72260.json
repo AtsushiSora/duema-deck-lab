@@ -1,0 +1,124 @@
+{
+  "kind": "pages-release",
+  "status": "verified-release-preparation",
+  "version": "0.722.60",
+  "engineVersion": "0.605.94",
+  "aiVersion": "2.3.445",
+  "checkedAt": "2026-12-14T03:43:28.414650+09:00",
+  "sourceBeforeRelease": "449daebef17a1ec58d57c4a79ee89064506b13a2",
+  "baselinePublicCommit": "a475a1b882700d733a96396d40449f5ee1826484",
+  "supportedNames": 11926,
+  "addedNames": 0,
+  "reusedValidation": "tools/tutorial-ui-review2834.json",
+  "validation": [
+    {
+      "name": "push2835-tests",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(home opens|fresh entry|header menu|guidance fits|all six lessons|hint stages|manual payment retains|fixed block|shield break guidance|free practice explains|opponent hidden identities|all hint text|release2797|version ordering|update checks|network failures|the update notice|the per-tab|unavailable storage|incompatible or malformed|release notes remain)",
+        "tests/home-navigation.test.mjs",
+        "tests/beginner-practice.test.mjs",
+        "tests/beginner-guidance.test.mjs",
+        "tests/app-updates.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.501,
+      "log": "tmp/duema-rest24/push2835-tests.log",
+      "sha256": "dda43ffa7c3012ecbd4ce302467a03fb9dc5044c4402f2d72879b13c06b59146",
+      "evidence": "tools/release-evidence-72260/push2835-tests.log.gz"
+    },
+    {
+      "name": "push2835-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.525,
+      "log": "tmp/duema-rest24/push2835-check.log",
+      "sha256": "6b741528a3c7eec8b58f78b19a300fd8a3a6b0a57284247d58db0fa3397b8a44",
+      "evidence": "tools/release-evidence-72260/push2835-check.log.gz"
+    },
+    {
+      "name": "push2835-cache",
+      "command": [
+        "node",
+        "tmp/duema-push2835/audit.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.512,
+      "log": "tmp/duema-rest24/push2835-cache.log",
+      "sha256": "ea00336167a365260a6a3e3df2240355b9ea9784e03801c9e81f2cc49f4c5a19",
+      "evidence": "tools/release-evidence-72260/push2835-cache.log.gz"
+    },
+    {
+      "name": "push2835-cache-final",
+      "command": [
+        "node",
+        "tmp/duema-push2835/audit.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.456,
+      "log": "tmp/duema-rest24/push2835-cache-final.log",
+      "sha256": "37131608b8b82c0a8aaa1488923b84428aa054b434c96378df986d7a31097a96",
+      "evidence": "tools/release-evidence-72260/push2835-cache-final.log.gz"
+    },
+    {
+      "name": "push2835-update-fixed",
+      "command": [
+        "node",
+        "--test",
+        "tests/app-updates.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.571,
+      "log": "tmp/duema-rest24/push2835-update-fixed.log",
+      "sha256": "7085462e40d617637228f70334db8d0fbf23642c833355ed1b66615fc9740d2c",
+      "evidence": "tools/release-evidence-72260/push2835-update-fixed.log.gz"
+    },
+    {
+      "name": "push2835-final-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.907,
+      "log": "tmp/duema-rest24/push2835-final-check.log",
+      "sha256": "6b741528a3c7eec8b58f78b19a300fd8a3a6b0a57284247d58db0fa3397b8a44",
+      "evidence": "tools/release-evidence-72260/push2835-final-check.log.gz"
+    }
+  ],
+  "relatedCasesPassedAfterCorrection": 21,
+  "cacheAndDataAudit": {
+    "status": "passed",
+    "script": "tools/release-evidence-72260/audit.mjs",
+    "changedBrowserAliases": 5,
+    "cardAndEngineDataUnchanged": true
+  },
+  "failureResolution": "Initial release regression found online-ui legacy alias still pointing to previous version. Updated that alias; all8 app update regressions pass.20 other selected tests retained.",
+  "publicationPlan": {
+    "method": "Normal main push and existing GitHub Pages workflow",
+    "page": "https://atsushisora.github.io/duema-deck-lab/?app_update=0.722.60",
+    "netlifyUpdated": false,
+    "netlifyGithubHookActive": false,
+    "netlifyStopBuilds": true,
+    "netlifyRetainedDeploy": "6b0339a3c70a75ba4e6a5808",
+    "netlifyWorkflow": "workflow_dispatch only; do not dispatch"
+  },
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "limitationsPreserved": [
+    "Previously interrupted full-suite and long-match groups remain unconfirmed; not rerun.",
+    "Physical iPhone not tested; responsive viewport verification retained.",
+    "Netlify friend site remains on the previous release."
+  ]
+}
