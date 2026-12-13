@@ -1,0 +1,84 @@
+{
+  "kind": "pages-release",
+  "status": "verified-release-preparation",
+  "version": "0.722.62",
+  "engineVersion": "0.605.94",
+  "aiVersion": "2.3.445",
+  "checkedAt": "2026-12-13T23:18:46.869056+00:00",
+  "sourceBeforeRelease": "d6c0fb6c",
+  "baselinePublicCommit": "cb946e04",
+  "supportedNames": 11926,
+  "addedNames": 0,
+  "reusedValidation": [
+    "tools/tutorial-arrow-review2838.json",
+    "tools/tutorial-auto-review2839.json"
+  ],
+  "relatedTestsPassed": 29,
+  "validation": [
+    {
+      "name": "push2840-tests",
+      "command": [
+        "node",
+        "--test",
+        "tests/beginner-arrows.test.mjs",
+        "tests/beginner-guidance.test.mjs",
+        "tests/beginner-playback.test.mjs",
+        "tests/beginner-cpu-app.test.mjs",
+        "tests/app-updates.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.153,
+      "log": "tmp/duema-rest24/push2840-tests.log",
+      "sha256": "69e04341c5dc509254fd710a4261492cdae8272c4227709a51ea999de98608af",
+      "evidence": "tools/release-evidence-72262/push2840-tests.log.gz"
+    },
+    {
+      "name": "push2840-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.267,
+      "log": "tmp/duema-rest24/push2840-check.log",
+      "sha256": "a2b5130953f2496e8d3ac10d8c8147ebaa4791fd2f2fb27a39284ffbb3d1036a",
+      "evidence": "tools/release-evidence-72262/push2840-check.log.gz"
+    },
+    {
+      "name": "push2840-cache",
+      "command": [
+        "node",
+        "tmp/duema-push2840/audit.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.487,
+      "log": "tmp/duema-rest24/push2840-cache.log",
+      "sha256": "0eae3ce6e0839b44b7677e9b4c05b92193004cc8f26125d17414b9c3b9db441b",
+      "evidence": "tools/release-evidence-72262/push2840-cache.log.gz"
+    }
+  ],
+  "cacheAndDataAudit": {
+    "status": "passed",
+    "script": "tools/release-evidence-72262/audit.mjs",
+    "browserCacheEdges": 8,
+    "cardAndEngineDataUnchanged": true
+  },
+  "publicationPlan": {
+    "method": "Normal main push and existing Pages workflow",
+    "page": "https://atsushisora.github.io/duema-deck-lab/?app_update=0.722.62",
+    "netlifyUpdated": false,
+    "netlifyRetainedDeployBeforePush": "6b0339a3c70a75ba4e6a5808",
+    "netlifyWorkflow": "workflow_dispatch only; do not dispatch",
+    "skipMarker": "[skip netlify] on every commit in this push, including newest commit",
+    "skipDocumentation": "https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/",
+    "verification": "Read-only Netlify connector before/after push; no direct token extraction or Netlify mutations."
+  },
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "limitationsPreserved": [
+    "Previously interrupted full-suite/long-match and physical-device checks retain their recorded status; not rerun."
+  ]
+}
