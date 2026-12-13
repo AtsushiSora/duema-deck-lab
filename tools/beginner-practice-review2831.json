@@ -1,0 +1,365 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-12-13T21:24:30.974148+09:00",
+  "baselineCommit": "f62c8e8cb117951ad94489807ffdd74763bb9aed",
+  "status": "beginner-practice-focused-verified-local;existing-long-groups-open",
+  "entry": "対戦する → 初心者練習",
+  "scope": [
+    "Six lessons: charge, manual-payment summon, shield/direct attack, block, S Trigger and ordinary CPU practice.",
+    "Two legal mono-civilization forty-card decks, Fire and Light, using existing cards.",
+    "Five fixed positions retain all eighty original physical UIDs and use native legal moves. No engine rule changes.",
+    "Read-only hints and glowing targets; wrong lesson actions explained/rejected without modifying native legality. CPU stops when a fixed lesson completes.",
+    "Retry, hints, undo, next/menu and device completion flags. Existing advanced practice retained. Excluded from ordinary statistics."
+  ],
+  "cards": {
+    "beforeNameKeyUnique": 11926,
+    "afterNameKeyUnique": 11926,
+    "added": 0,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": [
+      "キズナ・チャージャー"
+    ],
+    "audit": "node tools/audit-card-support.mjs reads dist/cards.json and imports dist/catalogue.js nameKey"
+  },
+  "preservedFileSha256": {
+    "dist/cards.json": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311",
+    "dist/details.json": "c90e8eaa1d301142fe9c12e9688dd6af66f334ecfaa4c01ab4072197de623b39",
+    "dist/catalogue.json": "a4186e3d804efc5fc96ec80a7c278ff5d3c92e2ec4f64467ec7d9caecf3c66f6",
+    "dist/catalogue.js": "78b5ee32597632fcb375445fef5b544df151f32ad8a29eab3ae8ce01052e0b1e",
+    "dist/engine.js": "ecc01a4e501eb1ef4bd28324065299262a0731b7fa84881d194cda670617d68a",
+    "dist/history-backup.js": "3c762a1d24ce25f552c63b54a96dc2a93030e979682bef02e6120d1df7d165d2",
+    "dist/deck-history.js": "e7cb2fe74096402304ae5a2f506705d10719222d4e031d19e4e2c2b6d0f6b4ef"
+  },
+  "storage": {
+    "engineVersionUnchanged": true,
+    "existingDeckAndHistoryFormatsUnchanged": true,
+    "newProgressKey": "duema-beginner-progress-v1",
+    "updateResumeSchema": 1,
+    "resumeChange": "Allow beginner view and preserve native lesson wrapper."
+  },
+  "verification": {
+    "uniqueCompletedTestNames": 92,
+    "completedTestNames": [
+      "AI announces first, waits two seconds and executes exactly one validated move; effects wait before the next action",
+      "Galaxyshield adds one face-up tile and reveals only public shield cards",
+      "Mugen Crime and mana-return selections show the selected count and retain unambiguous board selection",
+      "Murder hand view and sealing targets are usable from the same manual board",
+      "NEO summon choices identify the actual base and separate no-base from a later base selection on phone and PC",
+      "NewWorld fields show stored cards and use state and Mugen choices show progress and board targets",
+      "Redzone hand and zone controls expose Pandora and extra summons with sealed hosts inert",
+      "a human block decision stops AI execution until the human responds",
+      "a twinpact starts on its playable face, switches without playing, and uses that face cost, name and text",
+      "all six lessons, both free deck choices, clear progress and an escaped coach are rendered",
+      "attack selection can be cleared, confirms its target and never invents a mandatory end turn",
+      "beginner beginner-attack completes through real native choices, manual mana and saved continuation",
+      "beginner beginner-block completes through real native choices, manual mana and saved continuation",
+      "beginner beginner-mana completes through real native choices, manual mana and saved continuation",
+      "beginner beginner-summon completes through real native choices, manual mana and saved continuation",
+      "beginner beginner-trigger completes through real native choices, manual mana and saved continuation",
+      "board badges count nested evolution sources on both sides and refresh after source removal",
+      "both public mana strips show every card and its tap state without changing the game",
+      "card names and log content are escaped, while current public power and game restrictions remain readable",
+      "changed states invalidate announced actions instead of playing a stale id, and disposal permanently stops callbacks",
+      "completed block lesson prevents queued CPU actions and next/start controls from continuing the battle",
+      "completed guidance disables move controls while retaining card inspection",
+      "completed practice renders only lesson actions instead of normal result/deck-change actions",
+      "completion flags use an isolated storage key, tolerate unavailable storage and validate imported values",
+      "copied creatures explain their publicly visible current identity rather than the buried original identity",
+      "creature placement and Mugen Crime are highlighted only when the actual legal action is available",
+      "desktop hand stays visible with every card during mana payment without changing the pending decision",
+      "draw narration never reveals an identity even when an identical card is already public",
+      "end-turn review appears only for an available attack and cannot replace or bypass engine permission",
+      "evolution lesson chooses a legal physical base and leaves the old material under the evolution",
+      "explanations are escaped and preferred over anonymous count changes",
+      "fixed lessons are repeatable and never mutate the starter definitions",
+      "free fire practice starts with an ordinary shuffled game and preserves human privacy for60 actions",
+      "free light practice starts with an ordinary shuffled game and preserves human privacy for60 actions",
+      "free practice payment guidance reflects the real required cost",
+      "grave lesson offers actual native grave summon and exact mana payment",
+      "guidance fits all three battle layouts without replacing normal battle markup",
+      "hand cards remain inspectable during opponent turns and required decisions without offering normal plays",
+      "hand selection is pure and exposes only the selected card current legal actions and matching destination",
+      "highlighting marks recommended actions and hand cards while leaving inspection controls intact",
+      "incompatible or malformed restore data is rejected while the backup remains recoverable",
+      "initial human turns retain the log toolbar without a cue or a pending AI action",
+      "mana summons remain accessible and the desktop hand stays visible during attacks even after panel minimization",
+      "manual context tokens never embed the source identity of an opponent pending hand ability",
+      "manual screen renders the three phase steps, current guidance, readable cards and only valid engine action buttons",
+      "many choices can be filtered without changing action ids, losing decline choices or mutating the engine",
+      "network failures, HTTP errors and invalid manifests remain distinguishable from current-version success",
+      "normal and twinpact hand actions expose legal faces, disabled reasons and an ability-details button",
+      "online controls share phase labels and respect server play-face metadata",
+      "online pending confirmations expire when revision, actor or action changes",
+      "opponent turns disable the primary action while own cards stay inspectable",
+      "partial and cancelled mana choices leave the previous explanation intact",
+      "pause cancels queued timers, next advances one presentation stage and stays paused; stale callbacks cannot execute twice",
+      "paused playback has reachable controls, exposes the full explanation action and escapes text",
+      "phone has one hand shelf, one contextual primary action and a header-only menu",
+      "phone landscape selects the desktop arrangement on either side of the width breakpoint",
+      "phone restores the classic mana counters, placement highlight and AI anchors without changing the game",
+      "practice defense uses two legal forty-card decks and survives save/restore",
+      "practice evolution uses two legal forty-card decks and survives save/restore",
+      "practice grave uses two legal forty-card decks and survives save/restore",
+      "primary controls move only through currently legal charge, main and attack actions",
+      "private choices and face-down mana never contribute identities or choice labels",
+      "public attacks identify both endpoints; resolving a summon and draw is explained in log order without another move",
+      "public source, chosen public target and actual movement are explained at either seat 0",
+      "public source, chosen public target and actual movement are explained at either seat 1",
+      "public spell play is explained after resolution, not before payment",
+      "quadruple and infinity breakers expose a player attack and preserve their subsequent shield-selection decisions",
+      "ready attackers glow and opponent block decisions have accurate waiting guidance",
+      "release2797 app version notes and changed battle views bypass stale legacy URLs through the current import map",
+      "required effects supersede all normal phase actions, including during the opponent turn",
+      "selected twinpact uses its selected legal face, while alternative methods remain explicit",
+      "selecting an attacker highlights legal creature and shield targets without executing the attack or reading shield contents",
+      "selecting either same-name evolution base still pays mana and evolves only that physical creature",
+      "single effect targets, blockers and evolution bases can be selected from the board, while ambiguous multi-target choices cannot",
+      "snapshots and announcements contain no opponent private identities, and result cues redact hidden card names and artwork",
+      "speed changes affect only timing, background/dialog suspension never moves and resume schedules one timer",
+      "starter decks are legal single-civilization forties using only implemented ordinary cards",
+      "the board conceals opposing face-down mana identities while its owner can inspect them",
+      "the per-tab update backup preserves pending payment, draft edits and infinity without changing the original",
+      "the screen never exposes opponent private hand or shield card ids, including while AI is declaring a hand ability",
+      "the scrollable shelf contains every own card in order with full accessible names and no opposing secrets",
+      "the update notice escapes supplied versions and never forces navigation",
+      "trigger skip and refusing an essential block are explained; payment cancel remains available",
+      "unavailable spells show their restriction, stale hand ids fail closed, and metadata text is escaped",
+      "unavailable storage and a failed write abort preparation rather than pretending the update is saved",
+      "unknown lessons and deck names cannot create a practice state",
+      "unknown lessons do not create a game",
+      "update backup retains the beginner menu and native lesson wrapper without changing its schema",
+      "update checks are no-store, deduplicated and throttled until the interval or explicit request",
+      "version ordering handles patch and minor changes, ignores rollback and rejects malformed versions",
+      "wrong actions explain the objective without mutating the native legal set or state",
+      "zero-shield lesson really blocks a direct attack and does not silently award a win"
+    ],
+    "fullSuiteStatus": "中断・合否未確認",
+    "check": "passed on final production sources (25.360 seconds)",
+    "runs": [
+      {
+        "name": "beginner2831-focused",
+        "command": [
+          "node",
+          "--test",
+          "tests/beginner-practice.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 16.294,
+        "log": "tmp/duema-rest24/beginner2831-focused.log",
+        "sha256": "6337cbfe96ca77af78d8ff8883f355082b4d18415cf2278b4e741f000edfaa01",
+        "evidenceLog": "tools/beginner-practice-evidence2831/logs/beginner2831-focused.log.gz"
+      },
+      {
+        "name": "beginner2831-focused-corrected",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=beginner beginner-summon",
+          "tests/beginner-practice.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.655,
+        "log": "tmp/duema-rest24/beginner2831-focused-corrected.log",
+        "sha256": "4281017af8290721ea9a597302aea0849f6c609c9ca39255e2537a574267d040",
+        "evidenceLog": "tools/beginner-practice-evidence2831/logs/beginner2831-focused-corrected.log.gz"
+      },
+      {
+        "name": "beginner2831-check",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 26.871,
+        "log": "tmp/duema-rest24/beginner2831-check.log",
+        "sha256": "b31da93b6001bbbfa45c8bffbd4921d3fcfc61801ff33451ef96d1f15ac5148a",
+        "evidenceLog": "tools/beginner-practice-evidence2831/logs/beginner2831-check.log.gz"
+      },
+      {
+        "name": "beginner2831-related",
+        "command": [
+          "node",
+          "--test",
+          "tests/practice-scenarios.test.mjs",
+          "tests/manual-ui.test.mjs",
+          "tests/battle-controls.test.mjs",
+          "tests/hand-ui.test.mjs",
+          "tests/battle-layout.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 46.746,
+        "log": "tmp/duema-rest24/beginner2831-related.log",
+        "sha256": "3b9a328e43ea75e4f3e04824e6312180f545c68e2bf41327a892404207e9ab29",
+        "evidenceLog": "tools/beginner-practice-evidence2831/logs/beginner2831-related.log.gz"
+      },
+      {
+        "name": "beginner2831-manual-focused",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=^(both public|phone restores|the board conceals|Galaxyshield|manual screen renders|selecting an attacker|quadruple and infinity|single effect|Mugen Crime|many choices|the screen never|end-turn review|normal and twinpact|mana summons|desktop hand|card names|NewWorld|Redzone hand|Murder hand|board badges)",
+          "tests/manual-ui.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 2.597,
+        "log": "tmp/duema-rest24/beginner2831-manual-focused.log",
+        "sha256": "0ac815cf5027bb193e772a89592b4ad18fceda043bccc5511e45d80862ce4186",
+        "evidenceLog": "tools/beginner-practice-evidence2831/logs/beginner2831-manual-focused.log.gz"
+      },
+      {
+        "name": "beginner2831-new-final",
+        "command": [
+          "node",
+          "--test",
+          "tests/beginner-practice.test.mjs",
+          "tests/beginner-playback.test.mjs",
+          "tests/app-updates.test.mjs",
+          "tests/action-explanation.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 16.339,
+        "log": "tmp/duema-rest24/beginner2831-new-final.log",
+        "sha256": "d9b73a58cc2786ccb03cdd24e7686393057bd86089c10a6e27b5bc1499443769",
+        "evidenceLog": "tools/beginner-practice-evidence2831/logs/beginner2831-new-final.log.gz"
+      },
+      {
+        "name": "beginner2831-final-guidance",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=^(free practice payment|ready attackers|completed practice)",
+          "tests/beginner-practice.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.664,
+        "log": "tmp/duema-rest24/beginner2831-final-guidance.log",
+        "sha256": "1a9fce69756b790330c8b99f342fef522b84f89dd01395fdebf0721d4d4edd9a",
+        "evidenceLog": "tools/beginner-practice-evidence2831/logs/beginner2831-final-guidance.log.gz"
+      },
+      {
+        "name": "beginner2831-playback-regression",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=^(AI announces|pause cancels|speed changes|changed states|snapshots and|public attacks|paused playback|initial human|a human block|draw narration)",
+          "tests/ai-playback.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.929,
+        "log": "tmp/duema-rest24/beginner2831-playback-regression.log",
+        "sha256": "79b271d4d5930a9ada66ca0c91e5f0e2c71e032308155a65cd9ba6444332ca1b",
+        "evidenceLog": "tools/beginner-practice-evidence2831/logs/beginner2831-playback-regression.log.gz"
+      },
+      {
+        "name": "beginner2831-cache-regression",
+        "command": [
+          "node",
+          "--test",
+          "tests/app-updates.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.954,
+        "log": "tmp/duema-rest24/beginner2831-cache-regression.log",
+        "sha256": "68fe7dd2e0b6d641936bbbfe95593454e12be58642d0896877c581d4f5e39883",
+        "evidenceLog": "tools/beginner-practice-evidence2831/logs/beginner2831-cache-regression.log.gz"
+      },
+      {
+        "name": "beginner2831-final-check",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 25.275,
+        "log": "tmp/duema-rest24/beginner2831-final-check.log",
+        "sha256": "b31da93b6001bbbfa45c8bffbd4921d3fcfc61801ff33451ef96d1f15ac5148a",
+        "evidenceLog": "tools/beginner-practice-evidence2831/logs/beginner2831-final-check.log.gz"
+      },
+      {
+        "name": "beginner2831-completed-controls",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=^completed guidance",
+          "tests/beginner-practice.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.605,
+        "log": "tmp/duema-rest24/beginner2831-completed-controls.log",
+        "sha256": "14a38743be9035f596aa18524e3e2535ee8ceac4d585c02ee9675f12b08863b7",
+        "evidenceLog": "tools/beginner-practice-evidence2831/logs/beginner2831-completed-controls.log.gz"
+      },
+      {
+        "name": "beginner2831-commit-check",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 25.36,
+        "log": "tmp/duema-rest24/beginner2831-commit-check.log",
+        "sha256": "b31da93b6001bbbfa45c8bffbd4921d3fcfc61801ff33451ef96d1f15ac5148a",
+        "evidenceLog": "tools/beginner-practice-evidence2831/logs/beginner2831-commit-check.log.gz"
+      }
+    ],
+    "initialFailureResolution": "First summon helper searched payMana instead of native confirmMana. Helper corrected; real summon payment and full focused group passed. Separate native cost-five spell confirms guidance uses the real payment cost; no engine change."
+  },
+  "browser": {
+    "url": "http://127.0.0.1:4183/",
+    "observed": [
+      "All five fixed lessons completed with real controls, including two-mana payment, shield break/direct attack, block and free Holy Spark.",
+      "Wrong skip-charge and skip-trigger choices explained while position retained.",
+      "Next/menu, both free deck starts (five hand/five shields/thirty deck), retry retaining color with new shuffle, persisted completion badges.",
+      "Mana/grave inspection and battle-log dialog accessible.",
+      "390×780 viewport: readable coach buttons, highlights, decisions, board/hand. All three layouts retain guidance. Viewport reset.",
+      "Reload preserved completion flags and current practice through existing backup.",
+      "No captured console errors. Local verification server stopped."
+    ],
+    "limitations": [
+      "No physical iPhone test.",
+      "Free games exercised for sixty native moves per color plus browser start/retry; no claim of complete browser-played free match."
+    ]
+  },
+  "remainingVerification": [
+    {
+      "target": "tests/manual-ui.test.mjs: manual UI complete game: seed 1..30",
+      "status": "interrupted-no-verdict",
+      "reason": "Initial broad related-test invocation included the thirty complete-game loop. Only this task's child was terminated after46.746 seconds. Retain25 completed other cases and20 separately passed positive-selected manual UI cases; no full-game verdict inferred.",
+      "followUp": "Do not restart this group. Split by explicit seed with saved checkpoints if complete-game coverage is needed."
+    },
+    {
+      "target": "Physical iPhone and remote two-account friend match",
+      "status": "not-run-this-turn",
+      "reason": "Local browser and390×780 viewport tested. Physical hardware and remote Netlify/Firestore not exercised; this change adds local beginner practice only."
+    },
+    {
+      "target": "Previously open full-match, timing and post-release checks",
+      "status": "preserved",
+      "reason": "Keep latestLegendStrength2830.remainingVerification, requestedRemaining24Limitations and requestedRemaining24PostReleaseRechecks unchanged. Full npm test remains interrupted/no verdict."
+    }
+  ],
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false,
+  "resumeSteps": [
+    "Local app: 対戦する → 初心者練習.",
+    "After relevant changes, run beginner-practice and beginner-playback tests, affected positive-selected UI/playback regressions, npm run check and nameKey audit.",
+    "Do not restart full npm test or interrupted long groups. No push/publication/Netlify without user instruction."
+  ]
+}
