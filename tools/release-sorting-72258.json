@@ -1,0 +1,68 @@
+{
+  "kind": "pages-release",
+  "status": "verified-release-preparation",
+  "version": "0.722.58",
+  "engineVersion": "0.605.94",
+  "checkedAt": "2026-12-13T11:13:43.339410+09:00",
+  "sourceBeforeRelease": "b726a2c6",
+  "baselinePublicCommit": "8e98d2305eece6ee6cd4f60b53484f81f730d08f",
+  "supportedNames": 11926,
+  "addedNames": 0,
+  "reusedValidation": "tools/card-sorting-2822.json",
+  "validation": [
+    {
+      "name": "push2823-release-tests",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=release2797|version ordering|update checks|network failures|update notice|per-tab update|unavailable storage|incompatible or malformed|release notes remain|card sorting|name and number orders|card numbers use|names handle",
+        "tests/app-updates.test.mjs",
+        "tests/home-navigation.test.mjs",
+        "tests/card-sorting.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.384,
+      "log": "tmp/duema-rest24/push2823-release-tests.log",
+      "sha256": "a4f9703502e790fee63dd28cff63e095318cdbed64766e8ac39e48354cb9a177",
+      "evidence": "tools/release-evidence-72258/push2823-release-tests.log.gz"
+    },
+    {
+      "name": "push2823-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.9,
+      "log": "tmp/duema-rest24/push2823-check.log",
+      "sha256": "b31da93b6001bbbfa45c8bffbd4921d3fcfc61801ff33451ef96d1f15ac5148a",
+      "evidence": "tools/release-evidence-72258/push2823-check.log.gz"
+    }
+  ],
+  "cacheAndDataAudit": {
+    "status": "passed",
+    "version": "0.722.58",
+    "normalizedUnique": 11926,
+    "cardDataUnchanged": true,
+    "changedModuleCacheAliasesVerified": true
+  },
+  "publicationPlan": {
+    "method": "Normal main push and existing GitHub Pages workflow",
+    "page": "https://atsushisora.github.io/duema-deck-lab/?app_update=0.722.58",
+    "netlifyUpdated": false,
+    "netlifyGithubHookId": 701628730,
+    "netlifyGithubHookActive": false,
+    "netlifyStopBuilds": true,
+    "netlifyRetainedDeploy": "6b0339a3c70a75ba4e6a5808",
+    "netlifyWorkflow": "workflow_dispatch only; do not dispatch"
+  },
+  "limitationsPreserved": [
+    "既存の取り込みテスト1件は1〜40の文言を期待し、現行60枚対応の仕様と不一致。変更前のHEADでも再現し、tools/card-sorting-2822.jsonに根拠を保持。",
+    "過去の全体npm testは中断・合否未確認のまま。既存の裁定・再録・実機・長時間検証の未完了記録を保持。",
+    "Netlifyの友だち対戦サイトは以前の公開版を維持。"
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認"
+}
