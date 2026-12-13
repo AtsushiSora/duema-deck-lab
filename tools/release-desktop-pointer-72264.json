@@ -1,0 +1,78 @@
+{
+  "kind": "pages-release-desktop-pointer-fix",
+  "status": "verified-release-preparation",
+  "version": "0.722.64",
+  "baselineCommit": "2cc6b318",
+  "supportedNames": 11926,
+  "addedNames": 0,
+  "checkedAt": "2026-12-13T23:36:09.654702+00:00",
+  "changes": [
+    "Ignore display:contents ancestor boxes when clipping tutorial pointers; those elements do not form a clipping box.",
+    "Preserve clipping and overlay suppression for real boxes.",
+    "Refresh tutorial and card identity module URLs to v0.722.64."
+  ],
+  "validation": [
+    {
+      "name": "push2842-tests",
+      "command": [
+        "node",
+        "--test",
+        "tests/beginner-arrows.test.mjs",
+        "tests/beginner-guidance.test.mjs",
+        "tests/beginner-playback.test.mjs",
+        "tests/beginner-cpu-app.test.mjs",
+        "tests/app-updates.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.361,
+      "log": "tmp/duema-rest24/push2842-tests.log",
+      "sha256": "5984107fbd96b911d6266847e15887c31e43198c00268e7aa666ccf99bca72b6",
+      "evidence": "tools/release-evidence-72264/push2842-tests.log.gz"
+    },
+    {
+      "name": "push2842-cache",
+      "command": [
+        "node",
+        "tools/release-evidence-72264/audit.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.625,
+      "log": "tmp/duema-rest24/push2842-cache.log",
+      "sha256": "7fbc5c89acf560f08a361d826c74ee1e8ecb878ce5155f4ec3f3044e6847dc53",
+      "evidence": "tools/release-evidence-72264/push2842-cache.log.gz"
+    },
+    {
+      "name": "push2842-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.238,
+      "log": "tmp/duema-rest24/push2842-check.log",
+      "sha256": "7d86ff2e9b0a2b56a2a7891048ad73ca74a2408afd72a593e27a54030b2a9553",
+      "evidence": "tools/release-evidence-72264/push2842-check.log.gz"
+    }
+  ],
+  "relatedTestsPassed": 30,
+  "browserValidation": {
+    "local": "passed",
+    "desktop": "Summon lesson goal dialog dismissed; optional hint untouched; visible hand arrow and nearby caption.",
+    "mobile390x780": "Same automatic arrow and caption remain inside viewport; optional hint untouched.",
+    "public72263": "App boots and home shows v0.722.63; desktop clipping issue found and fixed in this release.",
+    "physicalDevice": "Not executed; prior status preserved."
+  },
+  "publicationPlan": {
+    "method": "Normal main push; existing Pages workflow",
+    "page": "https://atsushisora.github.io/duema-deck-lab/?app_update=0.722.64",
+    "netlifyUpdated": false,
+    "netlifyRetainedDeploy": "6b0339a3c70a75ba4e6a5808",
+    "skipMarker": "[skip netlify]",
+    "netlifyWorkflow": "workflow_dispatch only; not dispatched"
+  },
+  "fullSuiteStatusPreserved": "中断・合否未確認"
+}

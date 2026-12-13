@@ -26,6 +26,12 @@ test('a card behind the inspector or another overlay is never marked as an avail
  const f=fixture(),overlay={};f.root.ownerDocument.elementFromPoint=()=>overlay;const stop=bindBeginnerArrows(f.root,f.view);assert.equal(f.root.children[0].children[0].hidden,true);
  f.root.ownerDocument.elementFromPoint=()=>f.target;f.listeners.get('view:resize')();f.flush();assert.equal(f.root.children[0].children[0].hidden,false);stop();
 });
+test('desktop hand pointers pass through display contents wrappers but respect real clipping boxes',()=>{
+ const f=fixture(),clip=f.target.parentElement,wrapper={parentElement:f.root,css:{display:'contents',overflowX:'hidden',overflowY:'hidden'},getBoundingClientRect:()=>rect(0,0,0,0)};
+ clip.parentElement=wrapper;f.root.ownerDocument.elementFromPoint=()=>f.target;
+ const stop=bindBeginnerArrows(f.root,f.view),layer=f.root.children[0];assert.equal(layer.children[0].hidden,false);assert.equal(layer.children[1].hidden,false);
+ wrapper.css.display='block';f.listeners.get('view:resize')();f.flush();assert.equal(layer.children[0].hidden,true);assert.equal(layer.children[1].hidden,true);stop();
+});
 test('the header payment confirmation remains a pointer target above the tutorial coach',()=>{
  const f=fixture(),baseQuery=f.root.querySelectorAll;f.root.querySelectorAll=q=>q==='.beginner-highlight'?baseQuery(q):[{getBoundingClientRect:()=>rect(0,50,390,150)}];f.target.parentElement=f.root;f.target.box=rect(310,8,75,36);const stop=bindBeginnerArrows(f.root,f.view),arrow=f.root.children[0].children[0];assert.equal(arrow.hidden,false);assert.equal(arrow.dataset.direction,'up');assert.ok(parseFloat(arrow.style.left)<356);stop();
 });
