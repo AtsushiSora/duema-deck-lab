@@ -1,0 +1,171 @@
+{
+  "status": "tutorial-easy-cpu-and-contrast-verified-local",
+  "baselineCommit": "ad64cbfd99c222b657be96b42999b16e5346babf",
+  "checkedAt": "2026-12-13T19:03:59.467789+00:00",
+  "request": "チュートリアルに初心者向けCPUを追加し、白い背景でも点滅目印を見やすくする。Netlifyは更新しない。",
+  "changes": [
+    "Tutorial lesson6 CPU selector defaults to easy and also offers the existing normal CPU. Fire/Light legal starter forties stay unchanged.",
+    "Easy CPU uses current legal moves, cheap summons, useful public-target spells, direct attacks, native blocks and triggers; no search, opponent private identities, library-order lookahead or random draws.",
+    "Only beginner-free with explicit cpu=easy injects the chooser into existing validated playback. Ordinary, strongest, spectator, fixed lessons and old saved free lessons retain their existing chooser.",
+    "Optional practiceScenario.cpu metadata survives battle encoding, update backup, reset and rematch; no original IDs, save schema or existing data is removed.",
+    "1.4second yellow/purple ring keeps a white/dark double edge and opacity1 on both phases. Reduced motion retains a static visible purple outline."
+  ],
+  "supportedNamesBefore": 11926,
+  "supportedNamesAfter": 11926,
+  "added": 0,
+  "testsPassed": 59,
+  "runs": [
+    {
+      "name": "tutorial-easy2836",
+      "command": [
+        "node",
+        "--test",
+        "tests/beginner-cpu.test.mjs",
+        "tests/beginner-practice.test.mjs",
+        "tests/beginner-guidance.test.mjs",
+        "tests/beginner-playback.test.mjs",
+        "tests/app-updates.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 41.737,
+      "log": "tmp/duema-rest24/tutorial-easy2836.log",
+      "sha256": "c49531f3fdef77ad49e7c8e7320f7adcded18bf20835dfe23fdd69d4d405cb22",
+      "evidenceLog": "tools/tutorial-easy-cpu-evidence2836/tutorial-easy2836.log.gz",
+      "evidenceSHA256": "8fe17cc7deb4abab08640f4e571c4725592e410e867a7ea647316db06a0fa5b2"
+    },
+    {
+      "name": "tutorial-app2836",
+      "command": [
+        "node",
+        "--test",
+        "tests/beginner-cpu-app.test.mjs",
+        "tests/app-improvements.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.052,
+      "log": "tmp/duema-rest24/tutorial-app2836.log",
+      "sha256": "dc866bf3271d97eadbc6de858266caa4d957ca75c804672eb3608295d2e8ba7a",
+      "evidenceLog": "tools/tutorial-easy-cpu-evidence2836/tutorial-app2836.log.gz",
+      "evidenceSHA256": "34fad427d5d77dbf4ac0f2edb2fc0066f8d07e691a9c2bde58c9d328b8d006e7"
+    },
+    {
+      "name": "tutorial-safe-playback2836",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=snapshots and announcements|public attacks identify|paused playback has|initial human turns|draw narration",
+        "tests/ai-playback.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.615,
+      "log": "tmp/duema-rest24/tutorial-safe-playback2836.log",
+      "sha256": "3088cd5e4a15e5f28043ff0c95904f3504f2c31421bd0a86601aa0ea244e32d8",
+      "evidenceLog": "tools/tutorial-easy-cpu-evidence2836/tutorial-safe-playback2836.log.gz",
+      "evidenceSHA256": "773d9479f6bff740be9e0785d4b00b7cb72c811ac62cce4d1a5b59cf471d6dc6"
+    },
+    {
+      "name": "tutorial-playback-regression2836",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(?!presentation timing)",
+        "tests/ai-playback.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 110.654,
+      "log": "tmp/duema-rest24/tutorial-playback-regression2836.log",
+      "sha256": "00bc8ddac12481e903eb221fe540147f33aee5de23d66fb0134a709e32d98b38",
+      "evidenceLog": "tools/tutorial-easy-cpu-evidence2836/tutorial-playback-regression2836.log.gz",
+      "evidenceSHA256": "9caffd39a689c81bdf323df3fd6c385987eb694ffe36d196969bc6e19a64aed1"
+    },
+    {
+      "name": "tutorial-check2836",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 27.883,
+      "log": "tmp/duema-rest24/tutorial-check2836.log",
+      "sha256": "6b741528a3c7eec8b58f78b19a300fd8a3a6b0a57284247d58db0fa3397b8a44",
+      "evidenceLog": "tools/tutorial-easy-cpu-evidence2836/tutorial-check2836.log.gz",
+      "evidenceSHA256": "c476e0a8d03adb21b360b5923441a446ed31ca8236a20c3c29237e68ef3b56b2"
+    }
+  ],
+  "check": "passed",
+  "nativeGames": [
+    {
+      "humanDeck": "fire",
+      "seed": 283602,
+      "moves": 84,
+      "winner": 1,
+      "turn": 12,
+      "seconds": 23.181
+    },
+    {
+      "humanDeck": "light",
+      "seed": 283602,
+      "moves": 58,
+      "winner": 0,
+      "turn": 9,
+      "seconds": 16.806
+    }
+  ],
+  "nativeGameScope": "Both sides used the simple policy to exercise all native actions through a result. A serialized checkpoint after40 actions ran in parallel to the end with exact state equality and all80 original physical UIDs. These two runs are completion/restore evidence, not a measured human win rate.",
+  "browser": {
+    "surface": "Local in-app browser;390x780 viewport and desktop default;not a physical phone or public site",
+    "observed": [
+      "Lesson6 accessible CPU select, default easy, Fire start, easy coach and reset label",
+      "Normal selection, Light start and reset keep normal label",
+      "Standard white/green normal layout and all layout retain readable highlight edges",
+      "Computed blink phases yellow rgb(255,220,109) and purple rgb(113,50,179), opacity1,1.4s",
+      "Application reduced motion setting gives1e-06s one iteration, static purple edge retained; setting restored",
+      "No captured browser console errors;temporary viewport reset"
+    ],
+    "published": false
+  },
+  "audit": {
+    "command": "node tools/audit-card-support.mjs",
+    "supported": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1
+  },
+  "remainingVerification": [
+    {
+      "target": "Optional existing normal-CPU playback regression subset",
+      "status": "中断・合否未確認",
+      "reason": "Native normal-CPU search did not emit a completed case result; manually stopped the newly launched process group after110.654s. No assertion failure was reported. Did not restart these search cases. Five independent non-search playback/privacy checks passed separately."
+    },
+    {
+      "target": "Previously recorded full npm test, long-match groups, physical-device and official reprint/release checks",
+      "status": "preserved",
+      "reason": "This scoped tutorial change does not establish a verdict for unrelated interrupted or pending checks. Full npm test was not run."
+    }
+  ],
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false,
+  "resumeSteps": [
+    "Local app → 対戦する → チュートリアル →6.CPUと練習対戦 → 相手の強さ → 火/光の練習デッキで対戦.",
+    "ヒント → 目印を表示 shows the high contrast blinking outline.",
+    "Only publish when explicitly requested; keep Netlify unchanged unless separately requested."
+  ],
+  "sourceSHA256": {
+    "dist/beginner-cpu.js": "3d727d543dc233c972ad360d271886381edff60b15d7030422d4b2279ea8db1e",
+    "dist/beginner-practice.js": "8b8c1abfcc5598fbc8efbb7a1b520b21811d1b59f0fa9ba74563b10353634d32",
+    "dist/beginner-practice.css": "47b21cd24c2c7a2ab63e2a77cca56834df495eb28b30cc93731ed9f882aeda44",
+    "dist/app.js": "726569d001e32d1ca2374168f7a5786c73852d01ec0b849a84d1fc92c82a690f",
+    "dist/index.html": "e31ed76ca9055771733717b5c458164635d8ef4cf8ba1fe97b3c389594f025b7",
+    "tests/beginner-cpu.test.mjs": "53baa3fa4277321fd226d5f4faa805e0601d682627df052662d3be4455ad9a97",
+    "tests/beginner-cpu-app.test.mjs": "d4369d27b6c5c2f348d8c825501c02ace7dc514625e47602fddf620b48ea529e",
+    "tests/beginner-guidance.test.mjs": "6bad1fb1cbca048af94c3546e7ef440677f9d312ecf156175f13ba1c818f1b9a",
+    "tests/app-features-fixture.mjs": "2881a11524cb1661bab0494bb8e2ac1653a1ab8a16445be58923f27a44fa4c14"
+  }
+}

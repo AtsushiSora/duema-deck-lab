@@ -1,3 +1,4 @@
+import {beginnerCPUOptions} from './beginner-cpu.js';
 import {nextBattleLayoutMode,readBattleLayoutMode,saveBattleLayoutMode,readGuideIntro,saveGuideIntro,battleLayoutPickerHTML,bindGuideScreen} from './battle-layout-modes.js';
 import {captureBattleTrackSelection,bindBattleTracks} from './battle-track-ui.js';
 import {HISTORY_BACKUP_LIMIT,HISTORY_BACKUP_MAX_BYTES,makeHistoryBackup,encodeHistoryBackup,decodeHistoryBackup,mergeHistoryBackup,historyBackupFingerprint,historyBackupCounts,historyBackupHTML,storeHistoryRestore} from './history-backup.js';
@@ -696,13 +697,13 @@ function characterAvailable(d){return !d?.hero||characterUnlockState(d.hero.id,{
 function syncCharacterUnlocks(){const next=recordCharacterUnlocks(saved.characterUnlocks,saved.heroProgress,saved.manualResults);if(next!==saved.characterUnlocks){saved.characterUnlocks=next;persist();}}
 function renderPracticeScenarios(){shell(`${pageHead('盤面から練習','試したい操作のお題を選んでください。','','PRACTICE')}<p class="small mb16">専用の練習デッキを使います。保存したデッキは変更せず、練習結果は通常の戦績に加えません。</p><div class="environment-grid">${PRACTICE_SCENARIOS.map(x=>`<article class="panel"><div class="row gap8">${art(x.cardId)}<h2>${esc(x.title)}</h2></div><p class="mt16">${esc(x.goal)}</p><button class="btn primary full mt16" data-action="practice-start" data-scenario="${x.id}">この盤面から練習する</button></article>`).join('')}</div><button class="btn mt16" data-action="nav" data-view="battle">対戦の準備に戻る</button>`);}
 function renderBeginnerPractice(){shell(`${pageHead('チュートリアル','ルールとアプリの操作を、一つずつ覚えよう。','','FIRST DUEL')}${beginnerMenuHTML(beginnerProgress,art)}<div class="row wrap gap8 mt16"><button class="btn" data-action="practice-scenarios">墓地・進化などの盤面練習</button><button class="btn" data-action="nav" data-view="duel">遊び方を選ぶ</button></div>`);}
-function requestBeginnerStart(id,deck='fire'){
- if(!isBeginnerLesson(id)||!['fire','light'].includes(deck))return;
- if(battle&&!gameFinished(battle.state)&&!battle.practiceScenario?.beginner){showDialog('チュートリアルに切り替えますか？','<p>進行中の対戦を終了して、練習を始めます。</p>',`<button class="btn" data-action="nav" data-view="manual">元の対戦に戻る</button><button class="btn primary" data-action="beginner-confirm-start" data-lesson="${id}">練習を始める</button>`);pendingPracticeStart={id,deck,battle};return;}
- startPracticeScenario(id,deck);
+function requestBeginnerStart(id,deck='fire',cpu='easy'){
+ if(!isBeginnerLesson(id)||!['fire','light'].includes(deck)||!['easy','normal'].includes(cpu))return;
+ if(battle&&!gameFinished(battle.state)&&!battle.practiceScenario?.beginner){showDialog('チュートリアルに切り替えますか？','<p>進行中の対戦を終了して、練習を始めます。</p>',`<button class="btn" data-action="nav" data-view="manual">元の対戦に戻る</button><button class="btn primary" data-action="beginner-confirm-start" data-lesson="${id}">練習を始める</button>`);pendingPracticeStart={id,deck,cpu,battle};return;}
+ startPracticeScenario(id,deck,cpu);
 }
-function showPracticeGoal(){if(!battle?.practiceScenario)return;if(battle.practiceScenario.beginner){const m=beginnerModel(battle);showDialog(m.title,`<p>${esc(m.instruction)}</p><p class="mt16">${esc(m.complete?m.reason:'まずは自分で試してみましょう。困った時は「ヒント」を押すと、考え方から順に確認できます。')}</p><p class="small mt16">ヒントは「考え方 → 目印 → 手順」の順に表示できます。マナ・墓地は押すとカードを確認できます。練習は通常の戦績に加えません。</p>`,`<button class="btn" data-action="practice-reset">もう一度</button><button class="btn primary" data-action="close-dialog">練習に戻る</button>`);return;}const x=battle.practiceScenario;showDialog(x.title,`<p>${esc(x.goal)}</p><p class="small mt16">ヒント・待ったが使えます。練習結果は戦績に加えません。</p>`,`<button class="btn" data-action="practice-reset">はじめからやり直す</button><button class="btn primary" data-action="close-dialog">練習に戻る</button>`);}
-function startPracticeScenario(id,deck='fire'){const prepared=isBeginnerLesson(id)?createBeginnerBattle(id,{deck,seed:id==='beginner-free'?randomSeed():2831}):createPracticeBattle(id);beginnerFeedback='';beginnerHint={context:null,level:0};closeDialog();beginManualBattle(...prepared.decks,{practice:true,preparedPractice:prepared,firstPlayer:prepared.state.first});showPracticeGoal();}
+function showPracticeGoal(){if(!battle?.practiceScenario)return;if(battle.practiceScenario.beginner){const m=beginnerModel(battle);showDialog(m.title,`<p>${esc(m.instruction)}</p>${m.free?`<p class="mt16">相手：${esc(m.cpuLabel)}</p>`:''}<p class="mt16">${esc(m.complete?m.reason:'まずは自分で試してみましょう。困った時は「ヒント」を押すと、考え方から順に確認できます。')}</p><p class="small mt16">ヒントは「考え方 → 目印 → 手順」の順に表示できます。マナ・墓地は押すとカードを確認できます。練習は通常の戦績に加えません。</p>`,`<button class="btn" data-action="practice-reset">もう一度</button><button class="btn primary" data-action="close-dialog">練習に戻る</button>`);return;}const x=battle.practiceScenario;showDialog(x.title,`<p>${esc(x.goal)}</p><p class="small mt16">ヒント・待ったが使えます。練習結果は戦績に加えません。</p>`,`<button class="btn" data-action="practice-reset">はじめからやり直す</button><button class="btn primary" data-action="close-dialog">練習に戻る</button>`);}
+function startPracticeScenario(id,deck='fire',cpu='easy'){const prepared=isBeginnerLesson(id)?createBeginnerBattle(id,{deck,cpu,seed:id==='beginner-free'?randomSeed():2831}):createPracticeBattle(id);beginnerFeedback='';beginnerHint={context:null,level:0};closeDialog();beginManualBattle(...prepared.decks,{practice:true,preparedPractice:prepared,firstPlayer:prepared.state.first});showPracticeGoal();}
 function beginManualBattle(d,o,{practice=false,challengeId=null,select=false,tournamentId=null,tournamentMatchId=null,firstPlayer=null,seed=randomSeed(),spectator=false,tournamentExhibition=false,strongestCPU=null,preparedPractice=null}={}){
  if(!characterAvailable(o)){toast('このボスはまだ解放されていません。世代内の通常キャラ全員に勝利してください');return;}
  cancelTournamentAutoAdvance();
@@ -716,7 +717,7 @@ function beginManualBattle(d,o,{practice=false,challengeId=null,select=false,tou
 function startBattle(){const d=matchDeck(),o=selectedOpponent();if(!o){toast('相手を選択してください');return;}const errors=[...validateDeck(d),...validateDeck(o)];if(errors.length){toast(errors[0]);return;}try{beginManualBattle(d,o,{practice:mode==='manual'&&practice,spectator:mode==='spectate'});rememberMatchSetup(d,o);}catch(e){toast(e.message);}}
 function rematchManualBattle(){
  if(!battle||!gameFinished(battle.state))return;
- if(battle.practiceScenario){startPracticeScenario(battle.practiceScenario.id,battle.practiceScenario.deck||'fire');return;}
+ if(battle.practiceScenario){startPracticeScenario(battle.practiceScenario.id,battle.practiceScenario.deck||'fire',battle.practiceScenario.cpu||'normal');return;}
  recordManualOutcome();
  const {decks,practice,challengeId,tournamentId,tournamentMatchId,spectator,tournamentExhibition,strongestCPU,state}=battle;
  beginManualBattle(...decks,{practice,challengeId,tournamentId,tournamentMatchId,spectator,tournamentExhibition,strongestCPU,firstPlayer:state.first});
@@ -819,7 +820,7 @@ function ensureAIPlayback(){
  if(!battle)return null;
  if(aiPlayback&&aiPlaybackBattle===battle)return aiPlayback;
  aiPlayback?.dispose();const owner=battle;aiPlaybackBattle=owner;
- aiPlayback=createAIPlayback({spectator:!!owner.spectator,cards:battleCards,getState:()=>owner.state,execute:(s,a)=>recordBattleAction(owner,a,{manualMana:false},step),isActive:()=>battle===owner&&view==='manual'&&!document.hidden,isBlocked:()=>!!dialog.open||!!(owner.practiceScenario?.beginner&&!owner.practiceScenario.free&&beginnerModel(owner)?.complete),timer:(fn,delay)=>setTimeout(fn,delay),cancelTimer:id=>clearTimeout(id),speed:AI_SPEEDS[saved.playbackSpeed]?saved.playbackSpeed:manualUI.aiSpeed||'normal',onChange:()=>{if(battle===owner&&view==='manual')render();}});
+ aiPlayback=createAIPlayback({...beginnerCPUOptions(owner),spectator:!!owner.spectator,cards:battleCards,getState:()=>owner.state,execute:(s,a)=>recordBattleAction(owner,a,{manualMana:false},step),isActive:()=>battle===owner&&view==='manual'&&!document.hidden,isBlocked:()=>!!dialog.open||!!(owner.practiceScenario?.beginner&&!owner.practiceScenario.free&&beginnerModel(owner)?.complete),timer:(fn,delay)=>setTimeout(fn,delay),cancelTimer:id=>clearTimeout(id),speed:AI_SPEEDS[saved.playbackSpeed]?saved.playbackSpeed:manualUI.aiSpeed||'normal',onChange:()=>{if(battle===owner&&view==='manual')render();}});
  return aiPlayback;
 }
 function scheduleAI(){clearTimeout(battleTimer);ensureAIPlayback()?.start();}
@@ -1391,9 +1392,9 @@ document.addEventListener('click',async event=>{
  else if(action==='practice-start'){if(!PRACTICE_SCENARIOS.some(x=>x.id===el.dataset.scenario))return;if(battle&&!gameFinished(battle.state)&&!battle.practiceScenario){showDialog('練習に切り替えますか？','<p>進行中の対戦を終了して、選んだ練習盤面を開きます。</p>',`<button class="btn" data-action="close-dialog">対戦を続ける</button><button class="btn primary" data-action="practice-confirm-start" data-scenario="${el.dataset.scenario}">練習を始める</button>`);pendingPracticeStart={id:el.dataset.scenario,battle};}else startPracticeScenario(el.dataset.scenario);}
  else if(action==='practice-confirm-start'){const pending=pendingPracticeStart;if(dialog.open&&view==='practice'&&pending?.battle===battle&&pending?.id===el.dataset.scenario)startPracticeScenario(pending.id);}
  else if(action==='practice-goal')showPracticeGoal();
- else if(action==='practice-reset'){if(battle?.practiceScenario)startPracticeScenario(battle.practiceScenario.id,battle.practiceScenario.deck||'fire');}
- else if(action==='beginner-start')requestBeginnerStart(el.dataset.lesson,el.dataset.deck||'fire');
- else if(action==='beginner-confirm-start'){const p=pendingPracticeStart;if(dialog.open&&view==='beginner'&&p?.battle===battle&&p.id===el.dataset.lesson)startPracticeScenario(p.id,p.deck);}
+ else if(action==='practice-reset'){if(battle?.practiceScenario)startPracticeScenario(battle.practiceScenario.id,battle.practiceScenario.deck||'fire',battle.practiceScenario.cpu||'normal');}
+ else if(action==='beginner-start')requestBeginnerStart(el.dataset.lesson,el.dataset.deck||'fire',$('#beginner-cpu')?.value||'easy');
+ else if(action==='beginner-confirm-start'){const p=pendingPracticeStart;if(dialog.open&&view==='beginner'&&p?.battle===battle&&p.id===el.dataset.lesson)startPracticeScenario(p.id,p.deck,p.cpu);}
  else if(action==='beginner-menu'){closeDialog();view='beginner';render();}
  else if(action==='beginner-hint'){const m=beginnerModel(battle);if(m&&!m.complete){beginnerHint=beginnerHintState(m,beginnerHint,true);render();}}
  else if(action==='beginner-next'){const m=beginnerModel(battle);if(!m?.complete||m.next!==el.dataset.lesson)return;if(m.next==='beginner-free'){view='beginner';render();document.getElementById('beginner-free')?.scrollIntoView({block:'start'});}else requestBeginnerStart(m.next);}

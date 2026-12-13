@@ -1,3 +1,4 @@
+export * from '../dist/beginner-cpu.js';
 export * from '../dist/beginner-practice.js';
 export * from '../dist/battle-layout-modes.js';
 export * from '../dist/battle-track-ui.js';
