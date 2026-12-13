@@ -1,0 +1,70 @@
+{
+  "kind": "pages-release-cache-fix",
+  "status": "verified-release-preparation",
+  "version": "0.722.63",
+  "baselineCommit": "05f4112c",
+  "supportedNames": 11926,
+  "addedNames": 0,
+  "checkedAt": "2026-12-13T23:30:30.248004+00:00",
+  "changes": [
+    "Version card-name-aliases.js and its previously unversioned collaboration-print-names2745.js dependency to bypass stale module responses.",
+    "Refresh tutorial release module and stylesheet URLs with v0.722.63."
+  ],
+  "diagnosis": {
+    "pagesRelease72262": "success",
+    "deployOnlyRetry": "success",
+    "artifactAudit": {
+      "files": 350,
+      "different": 0,
+      "empty": 0
+    },
+    "publicHTTPAfterRedeploy": {
+      "files": 9,
+      "different": 0
+    },
+    "browser": "Still cached missing collaboration export before this versioned-reference fix."
+  },
+  "validation": [
+    {
+      "name": "push2841-cache",
+      "command": [
+        "node",
+        "tools/release-evidence-72263/audit.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.719,
+      "log": "tmp/duema-rest24/push2841-cache.log",
+      "sha256": "3ae978f6ca06c558560aa30ef06080c2066a00566a293bf49754da04ce3002e7",
+      "evidence": "tools/release-evidence-72263/push2841-cache.log.gz"
+    },
+    {
+      "name": "push2841-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.232,
+      "log": "tmp/duema-rest24/push2841-check.log",
+      "sha256": "2539c23bb3ad69368a71796d8cafd6d22363b9bc337e0d97df7e5caeaf761de0",
+      "evidence": "tools/release-evidence-72263/push2841-check.log.gz"
+    }
+  ],
+  "reusedRelatedTests": {
+    "artifact": "tools/release-tutorial-72262.json",
+    "passed": 29,
+    "reason": "Only release metadata/import-map URLs changed; tutorial code unchanged."
+  },
+  "publicationPlan": {
+    "method": "Normal main push; existing Pages workflow",
+    "page": "https://atsushisora.github.io/duema-deck-lab/?app_update=0.722.63",
+    "netlifyUpdated": false,
+    "netlifyRetainedDeploy": "6b0339a3c70a75ba4e6a5808",
+    "skipMarker": "[skip netlify]",
+    "netlifyWorkflow": "workflow_dispatch only; not dispatched"
+  },
+  "fullSuiteStatusPreserved": "中断・合否未確認"
+}
