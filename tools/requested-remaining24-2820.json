@@ -1,0 +1,192 @@
+{
+  "phase": 2820,
+  "kind": "requested-remaining24-previews",
+  "status": "verified-local",
+  "checkedAt": "2026-12-13T00:20:44.457Z",
+  "baseline": "013aaa156e8cdcc52cf83e556df3d140c3dd1f0a",
+  "before": 11925,
+  "supported": 11926,
+  "rows": 11926,
+  "nameKeyUnique": 11926,
+  "duplicates": 0,
+  "target": 11930,
+  "remaining": 4,
+  "added": [
+    {
+      "id": "dm26rp4-SPR1",
+      "name": "久遠の本質の月面"
+    }
+  ],
+  "manifest": "tools/support-phase-2820.json",
+  "invariants": {
+    "dist/cards.json": {
+      "oldRowsUnchanged": 11925,
+      "newRows": 1,
+      "sha256": "2190a3b2ba69eac0e129fa0e5f2c89b876279ee9539d564e24519fa4e15ce163"
+    },
+    "dist/details.json": {
+      "oldRowsUnchanged": 11948,
+      "newRows": 1,
+      "sha256": "c90e8eaa1d301142fe9c12e9688dd6af66f334ecfaa4c01ab4072197de623b39"
+    },
+    "dist/catalogue.json": {
+      "oldRowsUnchanged": 11948,
+      "newRows": 1,
+      "sha256": "a4186e3d804efc5fc96ec80a7c278ff5d3c92e2ec4f64467ec7d9caecf3c66f6"
+    }
+  },
+  "engineChanged": true,
+  "savedDeckHistoryAndNetworkSchemaChanged": false,
+  "tests": 57,
+  "validation": [
+    {
+      "name": "official2820",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2820.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.7,
+      "log": "tmp/duema-rest24/official2820.log",
+      "sha256": "27017780b8aa199e53aefbcbfc4ca7ed66ff1f5d05752c9a5b0695d5a1197030",
+      "evidence": "tools/official-evidence-2820/validation-official2820.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "focused2820-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2820-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.229,
+      "log": "tmp/duema-rest24/focused2820-final.log",
+      "sha256": "26631f68caeaec992cdf164bdf71db512d1b0269e812b3258ede629041749b09",
+      "evidence": "tools/official-evidence-2820/validation-focused2820-final.log.gz",
+      "tests": 25,
+      "failed": 0
+    },
+    {
+      "name": "regression2820-scores",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=mana|Mana|discard|Discard|Tsurugi|Turbo",
+        "tests/standard972-effects.test.mjs",
+        "tests/standard2403-effects.test.mjs",
+        "tests/standard2399-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.749,
+      "log": "tmp/duema-rest24/regression2820-scores.log",
+      "sha256": "4342046774e98f24f7fb9d32a0ce93041e92e18147a11bc467959090e888b023",
+      "evidence": "tools/official-evidence-2820/validation-regression2820-scores.log.gz",
+      "tests": 32,
+      "failed": 0
+    },
+    {
+      "name": "metadata2820",
+      "command": [
+        "node",
+        "tools/check-physical-print-metadata2481.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.206,
+      "log": "tmp/duema-rest24/metadata2820.log",
+      "sha256": "59551038a7ad358ab438426621579ea92eae8fe702e760de97b56ececa913d6b",
+      "evidence": "tools/official-evidence-2820/validation-metadata2820.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "check2820-final",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.262,
+      "log": "tmp/duema-rest24/check2820-final.log",
+      "sha256": "4eecdde5d40ec267b86cc6172eb8b0dc912bd329b1318b487214d4a55e480d96",
+      "evidence": "tools/official-evidence-2820/validation-check2820-final.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "audit2820",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.047,
+      "log": "tmp/duema-rest24/audit2820.log",
+      "sha256": "042b748305d00f3c9a9038990d34a7f69e55e1ec35bb0ff47d696b9fa0d8af51",
+      "evidence": "tools/official-evidence-2820/validation-audit2820.log.gz",
+      "tests": 0,
+      "failed": 0
+    }
+  ],
+  "correctedAttempts": [
+    {
+      "name": "focused2820",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2820-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.215,
+      "log": "tmp/duema-rest24/focused2820.log",
+      "sha256": "49cb2428d2f7e25070f11b33cadf991f2a69fc89cef37a047fa2ff4be748e133",
+      "evidence": "tools/official-evidence-2820/validation-focused2820.log.gz",
+      "tests": 11,
+      "failed": 12
+    },
+    {
+      "name": "focused2820-discard-scores",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2820-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.298,
+      "log": "tmp/duema-rest24/focused2820-discard-scores.log",
+      "sha256": "b66c00ded8d6c6bc74464a3689d4d3a3d42ff67f1e91b7a726cce85a9140d3f3",
+      "evidence": "tools/official-evidence-2820/validation-focused2820-discard-scores.log.gz",
+      "tests": 19,
+      "failed": 4
+    }
+  ],
+  "corrections": [],
+  "postReleaseRechecks": [
+    {
+      "id": "dm26rp4-SPR1",
+      "name": "久遠の本質の月面",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの完全画像・本文・基本情報を照合済み。発売後に詳細ページ・再録一覧を再照合する。元の印刷番号IDを保持する。"
+    }
+  ],
+  "limitations": [
+    "Physical iPhone and live authenticated two-account browser test not newly executed; encrypted authoritative service and JSON restoration tested.",
+    "Full npm test and prior deferred broad/ruling/reprint validations remain interrupted/unconfirmed.",
+    "Kizuna Charger is excluded permanently by user instruction."
+  ],
+  "next": "Continue remaining4 of requested24; next phase2821. Preserve IDs and saves, no push/publication/Netlify or automation.",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}

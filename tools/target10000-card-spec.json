@@ -216449,5 +216449,40 @@
         }
       ]
     }
+  },
+  "dm26rp4-SPR1": {
+    "phase": 2820,
+    "faces": [
+      {
+        "name": "久遠の本質の月面",
+        "typeText": "ディメンジョン・フィールド",
+        "civilizationText": "無色",
+        "civilizations": [],
+        "cost": 2,
+        "costText": "2",
+        "race": "",
+        "powerText": "",
+        "abilityText": "このフィールドが出た時、自分の手札を2枚まで捨てる。その後、こうして捨てたセル1つにつき、カードを2枚引く。\n自分のマナゾーンにあるツインパクトカードは、すべての文明を持つ。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "type": "field",
+      "g972TwinManaColors": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Discard",
+          "owner": "self",
+          "n": 2,
+          "optional": true,
+          "afterDiscardCount": {
+            "op": "draw",
+            "g2820Cells": true,
+            "g1528AllowZero": true
+          }
+        }
+      ]
+    }
   }
 }

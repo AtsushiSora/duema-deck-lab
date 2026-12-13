@@ -485,7 +485,7 @@ export function createExtendedRules(api){
    case 'muteAttackLock':lock(s,t.p,{kind:'attack',player:1-t.p,expires:'end',who:s.active});break;
    case 'optionalDrawOne':choice(s,t,'カードを1枚引きますか？',[opt('1枚引く',true,own.deck.length>1?10:-10),skip()]);break;
    case 'optionalLoot':choice(s,t,`カードを${t.n}枚引いて、1枚捨てますか？`,[opt('引いてから1枚捨てる',true,own.deck.length>t.n?20:-10),skip()]);break;
-   case 'discardSelect':{const available=own.hand.filter(x=>!t.selected.includes(x.uid));if(t.selected.length>=t.n||!available.length){beginDiscardBatch(s,t,t.selected);break;}choice(s,t,'捨てる手札を選ぶ（'+t.selected.length+'枚選択済み）',[...available.map(x=>opt(card(x).name,x.uid,t.selfDiscard?-cost(card(x)):cost(card(x)),x.cardId)),...(t.optional?[opt('ここまでで確定',null,0)]:[])]);break;}
+   case 'discardSelect':{const available=own.hand.filter(x=>!t.selected.includes(x.uid));if(t.selected.length>=t.n||!available.length){beginDiscardBatch(s,t,t.selected);break;}choice(s,t,'捨てる手札を選ぶ（'+t.selected.length+'枚選択済み）',[...available.map(x=>opt(card(x).name,x.uid,((t.selfDiscard?-1:1)*Math.min(1000,cost(card(x))))||0,x.cardId)),...(t.optional?[opt('ここまでで確定',null,0)]:[])]);break;}
    case 'discardBatch':{
     const b=s.extDiscardBatches[t.batchId];
     if(!b)break;
@@ -497,7 +497,7 @@ export function createExtendedRules(api){
      if(b.actual&&t.afterDiscard248)put(s,t.afterDiscard248);
      if(t.afterDiscard321)put(s,{...t.afterDiscard321,discarded:!!b.actual,
       ...(t.afterDiscard321.g1223PowerPerDiscard?{actualDiscards:b.actual}:{})});
-     if(t.afterDiscardCount&&(b.actual||t.afterDiscardCount.g1528AllowZero))put(s,{...t.afterDiscardCount,n:t.afterDiscardCount.g2535NameIncludes?(b.namedMatches2535||0):b.actual,...(t.afterDiscardCount.g2662DiscardCosts?{costs:b.costs2662||[]}:{} )});
+     if(t.afterDiscardCount&&(b.actual||t.afterDiscardCount.g1528AllowZero))put(s,{...t.afterDiscardCount,n:t.afterDiscardCount.g2820Cells?2*(b.cells2820||0):t.afterDiscardCount.g2535NameIncludes?(b.namedMatches2535||0):b.actual,...(t.afterDiscardCount.g2662DiscardCosts?{costs:b.costs2662||[]}:{} )});
      if(b.randomDiscardAfter&&b.actual)put(s,task('discard',1-b.p,b.source,{causedBy:b.p,n:b.actual,random:true}));
      // Finish the simultaneous discard before a replacement's following sentence (QA49034).
      if(b.afterReplacements2588?.length)put(s,...b.afterReplacements2588);
@@ -1085,6 +1085,7 @@ if(!f.g1746Finish&&f.spell?.g420CycloneReturn&&!api.spellIgnored(s,f.spell)){f.t
   travel.discarded(s,t,x,discarded);zard.discarded(s,t,x,discarded);magic.discarded(s,t,x,discarded);galaxy.discarded(s,t,x,discarded);gospel.discarded(s,t,x,discarded);photo160.discarded(s,t,x,discarded);
   const count=(t.discarded||0)+(discarded?1:0);if(t.batchId&&s.extDiscardBatches?.[t.batchId])s.extDiscardBatches[t.batchId].actual+=discarded?1:0;
   if(discarded){
+   if(t.batchId&&t.afterDiscardCount?.g2820Cells&&card(x).type==='cell')s.extDiscardBatches[t.batchId].cells2820=(s.extDiscardBatches[t.batchId].cells2820||0)+1;
    if(t.batchId&&t.afterDiscardCount?.g2662DiscardCosts){const b=s.extDiscardBatches[t.batchId];b.costs2662=[...new Set([...(b.costs2662||[]),...faces(api.zoneCard(s,t.p,x,'hand')).map(c=>cost(c)===Infinity?'∞':cost(c))])];}
    if(t.batchId&&t.afterDiscardCount?.g2535NameIncludes&&faces(card(x)).some(c=>[c.name,c.g1117NameReading,...(c.additionalNames||[])].some(n=>n?.includes(t.afterDiscardCount.g2535NameIncludes))))s.extDiscardBatches[t.batchId].namedMatches2535=(s.extDiscardBatches[t.batchId].namedMatches2535||0)+1;
    noteSmallSpellDiscard2066(s,t.p,x,group);
