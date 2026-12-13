@@ -1,0 +1,8 @@
+import {e,setup,give,inst,act} from './target-fixture.mjs';
+export {e,give,inst,act};
+export const ids={gate:'dm16-007',welkius:'dmrp09-s03',light:'dm01-075',dark:'dm01-090',water:'dm01-083',world:'dmrp08-005',device:'dmrp07-071',payoff:'dmrp08-s04',lord:'dm22rp1-1B',abyss:'dm23ex1-037',kuro:'dm23rp3-015',large:'dm01-004',shauna:'dm01-s01'};
+export function base(p=0){const s=setup();s.active=p;s.turn=6;for(const q of [0,1])for(const z of ['hand','battle','mana','grave'])give(s,q,z,[]);return s;}
+export function charge(kind,p=0){const s=base(p);s.phase='charge';const c=kind==='gate'?ids.light:ids.dark,n=kind==='gate'?4:2;give(s,p,'mana',Array(n).fill(c));give(s,p,'hand',kind==='gate'?[ids.gate,ids.welkius,c]:[ids.lord,c]);if(kind==='abyss')give(s,p,'grave',[ids.abyss,ids.abyss]);return s;}
+export function removal(p=0,{source='dm01-027',engine=ids.kuro}={}){const s=base(p);give(s,p,'mana',['dm01-075','dm01-083','dm01-090','dm01-097','dm01-108'].flatMap(id=>Array(3).fill(id)));give(s,p,'hand',[source]);give(s,1-p,'battle',[engine,ids.large]);act(s,'play',a=>a.cardId===source);return s;}
+export function attack(p=0){const s=base(p);s.phase='attack';give(s,p,'battle',[ids.shauna]);give(s,1-p,'battle',[ids.kuro]);s.players[1-p].battle[0].tapped=true;return s;}
+export function world(p=0,{under=4,used=false,payoff=true,phase='attack'}={}){const s=base(p);s.phase=phase;give(s,p,'battle',[ids.world,ids.shauna]);const field=s.players[p].battle[0];field.under=Array.from({length:under},()=>inst(ids.device));if(used)field.g4WorldUsed=true;if(payoff)give(s,p,'hand',[ids.payoff]);return s;}

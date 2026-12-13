@@ -1,0 +1,448 @@
+{
+  "kind": "major-archetype-native-cpu-strategy",
+  "checkedAt": "2026-12-13T17:32:28.272259+09:00",
+  "baselineCommit": "29d987f0d5814b1e9a8458595667d555b9d36550",
+  "status": "focused-verified-local-with-existing-global-verification-open",
+  "versions": {
+    "engineUnchanged": "0.605.94",
+    "previousAI": "2.3.443",
+    "currentAI": "2.3.444",
+    "strongestBuildUnchanged": 4
+  },
+  "scope": "Shared native CPU move policy used by strongest mode and other CPU modes. Hero-specific opening/retention policy remains separate. Card definitions, engine rules, deck construction, card IDs and serialized state schema are unchanged.",
+  "changes": [
+    {
+      "behavior": "Retain eligible Heaven Gate plus Light non-evolution blocker, or Abyss Lord with actual Abyss creatures in the grave, while still charging expendable cards to reach the deployment turn.",
+      "evidence": "Both-seat charge tests and real Gate-to-Welkius / Lord-to-grave-summon routes conserve physical cards. Near-mana pair equity was reduced during development to avoid hoarding the combo instead of using it."
+    },
+    {
+      "behavior": "Value New World plus Magic Device preparation and a known castable extra-turn payoff. At a ready unused New World, end the attack step for that route before giving away shield cards, except an already visible win.",
+      "evidence": "Both-seat real fourth-device storage and actual Galiyazer casting, extra-turn activation and JSON restoration; used/not-ready/no-payoff and visible-lethal counterexamples."
+    },
+    {
+      "behavior": "Prioritize active resource engines as removal targets and safe battle victims, while retaining hard decisive scores, essential guard reservation, cannot-leave / ignored ability handling and reduced disruption weight at0/1 shields.",
+      "evidence": "Real Demon Hand and Gunvito remove Kurokami instead of Seamine in both seats. Protected/ignored and low-shield counterexamples, real favorable battle, visible lethal and self-sacrifice-owner exclusion."
+    }
+  ],
+  "comparison": {
+    "artifact": "tools/cpu-archetype-evidence2829/comparison.json",
+    "positions": 18,
+    "changedChoices": 13,
+    "changedCases": [
+      "gate-charge-seat0",
+      "abyss-charge-seat0",
+      "engine-removal-seat0",
+      "compiled-removal-seat0",
+      "safe-engine-battle-seat0",
+      "ready-world-seat0",
+      "gate-charge-seat1",
+      "abyss-charge-seat1",
+      "engine-removal-seat1",
+      "compiled-removal-seat1",
+      "safe-engine-battle-seat1",
+      "ready-world-seat1",
+      "world-fourth-device-seat1"
+    ],
+    "limit": "Constructed tactical positions, not natural40-card games. Not a measured match win-rate improvement."
+  },
+  "validation": {
+    "distinctCompletedCases": 184,
+    "breakdown": {
+      "archetypeCases": 37,
+      "combatDefenseStrongestLegendRegressionCases": 97,
+      "positiveSelectedPlannerCases": 13,
+      "nativeWorkerPositions": 37
+    },
+    "nativeRequests": 74,
+    "nativeFallbacks": 0,
+    "nativeManifest": "tools/cpu-archetype-cases2829.json",
+    "nativeResults": "tools/cpu-archetype-evidence2829/worker-results.json",
+    "workerTiming": {
+      "medianMs": 239.56,
+      "p95NearestRankMs": 2893.42,
+      "maxMs": 5274.66
+    },
+    "privacy": "Five archetype situations retain opponent hand counts while changing private identities, hidden library/shield identities, seed and opponent list. No live RNG consumed; live states unchanged.",
+    "check": "passed",
+    "cardAudit": "passed",
+    "cardCounts": {
+      "rows": 11926,
+      "normalizedUnique": 11926,
+      "uniqueIds": 11926
+    },
+    "wholeNpmTest": "not-run; existing interrupted/no-verdict retained",
+    "broad49ConfigurationGroup": "not-run; earlier interruption retained",
+    "maximumRunSeconds": 41.596,
+    "runs": [
+      {
+        "name": "cpu2829-probe",
+        "command": [
+          "node",
+          "tmp/duema-cpu2829/probe.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.117,
+        "log": "tmp/duema-rest24/cpu2829-probe.log",
+        "sha256": "2b1f6c73360921778076fd642d1b3733d9dabc651342a9b23bb40bdcea372dc7",
+        "evidenceLog": "tools/cpu-archetype-evidence2829/logs/cpu2829-probe.log.gz",
+        "classification": "preliminary probe or superseded development test; not added to final pass count"
+      },
+      {
+        "name": "cpu2829-route-baseline",
+        "command": [
+          "node",
+          "tmp/duema-cpu2829/probe-routes.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.023,
+        "log": "tmp/duema-rest24/cpu2829-route-baseline.log",
+        "sha256": "b1f40555f9ba3f750387f3fd87071dd6b9533e2d576b40b35e0e1f4860fcc5bc",
+        "evidenceLog": "tools/cpu-archetype-evidence2829/logs/cpu2829-route-baseline.log.gz",
+        "classification": "preliminary probe or superseded development test; not added to final pass count"
+      },
+      {
+        "name": "cpu2829-details-baseline",
+        "command": [
+          "node",
+          "tmp/duema-cpu2829/probe-details.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.371,
+        "log": "tmp/duema-rest24/cpu2829-details-baseline.log",
+        "sha256": "9eb0805d4e030ab1f29863933092f6bd66c0d379a277d45d40362f17613b03c8",
+        "evidenceLog": "tools/cpu-archetype-evidence2829/logs/cpu2829-details-baseline.log.gz",
+        "classification": "preliminary probe or superseded development test; not added to final pass count"
+      },
+      {
+        "name": "cpu2829-route-after",
+        "command": [
+          "node",
+          "tmp/duema-cpu2829/probe-routes.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.995,
+        "log": "tmp/duema-rest24/cpu2829-route-after.log",
+        "sha256": "b8f68ca0890ec2abf20da667d61017d665bb59c41b4f2416c17848891003dd07",
+        "evidenceLog": "tools/cpu-archetype-evidence2829/logs/cpu2829-route-after.log.gz",
+        "classification": "preliminary probe or superseded development test; not added to final pass count"
+      },
+      {
+        "name": "cpu2829-details-after",
+        "command": [
+          "node",
+          "tmp/duema-cpu2829/probe-details.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.083,
+        "log": "tmp/duema-rest24/cpu2829-details-after.log",
+        "sha256": "e4bcc14ccd8d9300ca3ec3479292f9255b276496e45918f740027ec847048276",
+        "evidenceLog": "tools/cpu-archetype-evidence2829/logs/cpu2829-details-after.log.gz",
+        "classification": "preliminary probe or superseded development test; not added to final pass count"
+      },
+      {
+        "name": "cpu2829-routes-real",
+        "command": [
+          "node",
+          "tmp/duema-cpu2829/probe-routes-real.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.017,
+        "log": "tmp/duema-rest24/cpu2829-routes-real.log",
+        "sha256": "be4356a9a719df9a7ce86f1d7b4cd15891bdd3c86d023e84c2ac0dbb83314d28",
+        "evidenceLog": "tools/cpu-archetype-evidence2829/logs/cpu2829-routes-real.log.gz",
+        "classification": "preliminary probe or superseded development test; not added to final pass count"
+      },
+      {
+        "name": "cpu2829-details-refined",
+        "command": [
+          "node",
+          "tmp/duema-cpu2829/probe-details.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.182,
+        "log": "tmp/duema-rest24/cpu2829-details-refined.log",
+        "sha256": "f42618e293037ebffca301a71e54efb9b11ae95270a1e910dbc903971645b054",
+        "evidenceLog": "tools/cpu-archetype-evidence2829/logs/cpu2829-details-refined.log.gz",
+        "classification": "preliminary probe or superseded development test; not added to final pass count"
+      },
+      {
+        "name": "cpu2829-routes-refined",
+        "command": [
+          "node",
+          "tmp/duema-cpu2829/probe-routes-real.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.006,
+        "log": "tmp/duema-rest24/cpu2829-routes-refined.log",
+        "sha256": "13902158b40b7338db1791011cc8f4e900bab62af2839487fe168bd73d037182",
+        "evidenceLog": "tools/cpu-archetype-evidence2829/logs/cpu2829-routes-refined.log.gz",
+        "classification": "preliminary probe or superseded development test; not added to final pass count"
+      },
+      {
+        "name": "cpu2829-archetypes",
+        "command": [
+          "node",
+          "--test",
+          "tests/cpu-archetypes2829.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 4.391,
+        "log": "tmp/duema-rest24/cpu2829-archetypes.log",
+        "sha256": "353f5e8ae2bd444c5444b05cd45e8a1643e907614e4fc1baa4de2423b4fc9206",
+        "evidenceLog": "tools/cpu-archetype-evidence2829/logs/cpu2829-archetypes.log.gz",
+        "classification": "preliminary probe or superseded development test; not added to final pass count"
+      },
+      {
+        "name": "cpu2829-archetypes-refined",
+        "command": [
+          "node",
+          "--test",
+          "tests/cpu-archetypes2829.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 4.424,
+        "log": "tmp/duema-rest24/cpu2829-archetypes-refined.log",
+        "sha256": "9bcd5623355639fbfa724e57eb8bc38b6d0e7e607447de1a3643964b8c662fd9",
+        "evidenceLog": "tools/cpu-archetype-evidence2829/logs/cpu2829-archetypes-refined.log.gz",
+        "classification": "preliminary probe or superseded development test; not added to final pass count"
+      },
+      {
+        "name": "cpu2829-archetypes-complete",
+        "command": [
+          "node",
+          "--test",
+          "tests/cpu-archetypes2829.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 6.219,
+        "log": "tmp/duema-rest24/cpu2829-archetypes-complete.log",
+        "sha256": "c377528d8a73756abdc8d64501d31b2fb3dc71a1b2ba15d3967c2e83c3ab8707",
+        "evidenceLog": "tools/cpu-archetype-evidence2829/logs/cpu2829-archetypes-complete.log.gz",
+        "classification": "preliminary probe or superseded development test; not added to final pass count"
+      },
+      {
+        "name": "cpu2829-combat-regression",
+        "command": [
+          "node",
+          "--test",
+          "tests/ai-tactics.test.mjs",
+          "tests/ai-battle-choices.test.mjs",
+          "tests/ai-endgame.test.mjs",
+          "tests/ai-defense-allocation.test.mjs",
+          "tests/cpu-strength2828.test.mjs",
+          "tests/strongest-cpu-modern.test.mjs",
+          "tests/legend-strategy.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 20.374,
+        "log": "tmp/duema-rest24/cpu2829-combat-regression.log",
+        "sha256": "2941cb34976bc1a5b92d9f86db2ce2e8101c853298d250a1ebc94f2a0ad2a212",
+        "evidenceLog": "tools/cpu-archetype-evidence2829/logs/cpu2829-combat-regression.log.gz",
+        "classification": "final validation/comparison"
+      },
+      {
+        "name": "cpu2829-planner-regression",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=strategic mana|strategic policy|strategic own-list|strategic looting|strategic planning|known deck information|strategic attacks|strategic planner|strategic search|strategic seal removal",
+          "tests/strategic-ai.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 2.28,
+        "log": "tmp/duema-rest24/cpu2829-planner-regression.log",
+        "sha256": "4736f56a5d490cb48ba32475a3661b09cf1cddab87d1026b15b2e7a43c6fc85e",
+        "evidenceLog": "tools/cpu-archetype-evidence2829/logs/cpu2829-planner-regression.log.gz",
+        "classification": "final validation/comparison"
+      },
+      {
+        "name": "cpu2829-archetypes-final",
+        "command": [
+          "node",
+          "--test",
+          "tests/cpu-archetypes2829.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 9.289,
+        "log": "tmp/duema-rest24/cpu2829-archetypes-final.log",
+        "sha256": "92c9f79b7e92c90afaa1c1504d3e37bb6abba750cc5499f9e05bee9af6d124b3",
+        "evidenceLog": "tools/cpu-archetype-evidence2829/logs/cpu2829-archetypes-final.log.gz",
+        "classification": "preliminary probe or superseded development test; not added to final pass count"
+      },
+      {
+        "name": "cpu2829-comparison",
+        "command": [
+          "node",
+          "tmp/duema-cpu2829/freeze-and-compare.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 4.579,
+        "log": "tmp/duema-rest24/cpu2829-comparison.log",
+        "sha256": "3a5076786a8c18852efcfe8555670d340c6e59f0396c7ad71d734f187884053c",
+        "evidenceLog": "tools/cpu-archetype-evidence2829/logs/cpu2829-comparison.log.gz",
+        "classification": "final validation/comparison"
+      },
+      {
+        "name": "cpu2829-archetypes-verified",
+        "command": [
+          "node",
+          "--test",
+          "tests/cpu-archetypes2829.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 9.677,
+        "log": "tmp/duema-rest24/cpu2829-archetypes-verified.log",
+        "sha256": "024ec583697ab7659ea49cfb10533d81ff9d1162b8a7aed4c8ee3ae35d977a75",
+        "evidenceLog": "tools/cpu-archetype-evidence2829/logs/cpu2829-archetypes-verified.log.gz",
+        "classification": "final validation/comparison"
+      },
+      {
+        "name": "cpu2829-native-worker",
+        "command": [
+          "node",
+          "--test",
+          "tests/cpu-midlate2826.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 41.596,
+        "log": "tmp/duema-rest24/cpu2829-native-worker.log",
+        "sha256": "5799a336a1889ff10d7e4ea0fad25b3751bfd5dc52eff80bc4a22bbca42be4fe",
+        "evidenceLog": "tools/cpu-archetype-evidence2829/logs/cpu2829-native-worker.log.gz",
+        "classification": "final validation/comparison"
+      },
+      {
+        "name": "cpu2829-card-audit",
+        "command": [
+          "node",
+          "tools/audit-card-support.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.776,
+        "log": "tmp/duema-rest24/cpu2829-card-audit.log",
+        "sha256": "042b748305d00f3c9a9038990d34a7f69e55e1ec35bb0ff47d696b9fa0d8af51",
+        "evidenceLog": "tools/cpu-archetype-evidence2829/logs/cpu2829-card-audit.log.gz",
+        "classification": "final validation/comparison"
+      },
+      {
+        "name": "cpu2829-check",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 25.131,
+        "log": "tmp/duema-rest24/cpu2829-check.log",
+        "sha256": "b31da93b6001bbbfa45c8bffbd4921d3fcfc61801ff33451ef96d1f15ac5148a",
+        "evidenceLog": "tools/cpu-archetype-evidence2829/logs/cpu2829-check.log.gz",
+        "classification": "final validation/comparison"
+      },
+      {
+        "name": "cpu2829-hidden-hand",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=archetype choices",
+          "tests/cpu-archetypes2829.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.637,
+        "log": "tmp/duema-rest24/cpu2829-hidden-hand.log",
+        "sha256": "e498368b6ebde002b6d740b2a71579d6442e4dbb7de433b12c99b24f567806bb",
+        "evidenceLog": "tools/cpu-archetype-evidence2829/logs/cpu2829-hidden-hand.log.gz",
+        "classification": "final validation/comparison"
+      },
+      {
+        "name": "cpu2829-timing",
+        "command": [
+          "node",
+          "tmp/duema-cpu2829/compare-timing.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 31.403,
+        "log": "tmp/duema-rest24/cpu2829-timing.log",
+        "sha256": "80d8395ef598c9ad13cf709c14437416ebfa4eefc297d7a92d30726f74da8169",
+        "evidenceLog": "tools/cpu-archetype-evidence2829/logs/cpu2829-timing.log.gz",
+        "classification": "final validation/comparison"
+      }
+    ]
+  },
+  "timingComparison": [
+    {
+      "id": "new-abyss-main",
+      "baselineMedianMs": 4764.85,
+      "currentMedianMs": 4733.89,
+      "changePercent": -0.65,
+      "sameAction": true,
+      "sameNodes": true,
+      "status": "still-above2000ms;not-a-speed-improvement-claim"
+    },
+    {
+      "id": "magic-charge",
+      "baselineMedianMs": 2946.3,
+      "currentMedianMs": 3056.34,
+      "changePercent": 3.73,
+      "sameAction": true,
+      "sameNodes": true,
+      "status": "still-above2000ms;not-a-speed-improvement-claim"
+    }
+  ],
+  "sourceHashes": {
+    "dist/engine.js": "c31dd14df4be4cc204e35c7bdf69b2b18b8689a4ee4fe07a13ab2ba0312dc6e9",
+    "dist/strategic-ai.js": "adca2e5d47fba6dffbe99a4baa91829ef76f2ccf3dd0f686aeb2ddd5fb559155",
+    "tests/cpu-archetype-fixture2829.mjs": "c4b5b90b5b497dd88600ac1c1800cccbf7b3f16e19e2b81dabc22387ed09a284",
+    "tests/cpu-archetypes2829.test.mjs": "ea1f713c6b48f27140d27b2b912393ced53494b1d455de7e4bbaf3b9da577f9b",
+    "tests/cpu-midlate2826.test.mjs": "991810ce52f5579aff39b22b1253e81e3de1f3e41a5fb1600bae67527bbd2086",
+    "dist/cards.json": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311",
+    "dist/catalogue.js": "78b5ee32597632fcb375445fef5b544df151f32ad8a29eab3ae8ce01052e0b1e"
+  },
+  "developmentCorrections": [
+    "First Gate route check exposed excessive retained pair value; tuned down and final both-seat routes pass. Abyss near-mana equity similarly tuned before final regressions.",
+    "Some preliminary probes accidentally used Gregoria as Gate, Santa Crosske as Magic Device or an Abyss spell as a grave creature. Those probes are not evidence of a successful combo; final frozen comparison and test fixtures use corrected real IDs.",
+    "Development test expectations were corrected: immediate grave summon requires one mana remaining after Lord, Bad Dog requires Fire mana, and self-sacrifice exclusion asserts unchanged base choice rather than assuming the existing policy would preserve Kurokami.",
+    "Original privacy fixture had an empty enemy hand. Final targeted rerun explicitly contains two enemy hand cards before changing their identities."
+  ],
+  "remainingVerification": [
+    {
+      "target": "tests/strategic-ai.test.mjs: strategic AI completes every supported configuration legally and conserves all cards",
+      "status": "interrupted-no-verdict",
+      "reason": "Negative name filter unexpectedly included the49-configuration long case. Stopped this turn's child after189.5seconds (overall group353.277seconds). No per-configuration checkpoints were emitted, so no configuration completion is inferred.",
+      "followUp": "If broader coverage is required, run separately bounded configurations with explicit positive selection and saved checkpoints. Do not restart this whole file/group."
+    },
+    {
+      "target": "native CPU timing: new-abyss-main and magic-charge",
+      "status": "improved-in2828-but-remains-slow",
+      "reason": "Current same-process median approximately4.73s and3.06s on this Mac; unchanged actions and node budgets. Focused tactical improvement does not resolve these existing latency findings."
+    },
+    {
+      "target": "real-device and remote friend-match validation",
+      "status": "not-run-this-turn",
+      "reason": "Native worker and encrypted room save restoration verified. No physical iPhone / remote Firestore two-account test or Netlify update this turn."
+    }
+  ],
+  "otherPendingRecords": "Four unreleased Dimension Cell rules/reprint checks and previous registered-card checks are retained untouched in progress. Kizuna Charger stays excluded.",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}

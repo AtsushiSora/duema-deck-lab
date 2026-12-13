@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T16:58:22.632990+09:00",
+  "checkedAt": "2026-12-13T17:32:28.272259+09:00",
   "catalogueNames": 11927,
   "supportedNames": 11926,
   "pendingNames": 1,
@@ -989851,6 +989851,61 @@
       "fullSuiteStatusPreserved": "中断・合否未確認",
       "pushed": false,
       "netlifyUpdated": false
+    },
+    "latestCpuArchetypeStrategy2829": {
+      "artifact": "tools/cpu-archetype-review2829.json",
+      "status": "focused-verified-local-with-existing-global-verification-open",
+      "baselineCommit": "29d987f0d5814b1e9a8458595667d555b9d36550",
+      "aiVersion": "2.3.444",
+      "supportedNames": 11926,
+      "distinctCompletedCases": 184,
+      "nativeWorkerPositions": 37,
+      "nativeRequests": 74,
+      "nativeFallbacks": 0,
+      "check": "passed",
+      "comparisonChangedChoices": 13,
+      "timingComparison": [
+        {
+          "id": "new-abyss-main",
+          "baselineMedianMs": 4764.85,
+          "currentMedianMs": 4733.89,
+          "changePercent": -0.65,
+          "sameAction": true,
+          "sameNodes": true,
+          "status": "still-above2000ms;not-a-speed-improvement-claim"
+        },
+        {
+          "id": "magic-charge",
+          "baselineMedianMs": 2946.3,
+          "currentMedianMs": 3056.34,
+          "changePercent": 3.73,
+          "sameAction": true,
+          "sameNodes": true,
+          "status": "still-above2000ms;not-a-speed-improvement-claim"
+        }
+      ],
+      "remainingVerification": [
+        {
+          "target": "tests/strategic-ai.test.mjs: strategic AI completes every supported configuration legally and conserves all cards",
+          "status": "interrupted-no-verdict",
+          "reason": "Negative name filter unexpectedly included the49-configuration long case. Stopped this turn's child after189.5seconds (overall group353.277seconds). No per-configuration checkpoints were emitted, so no configuration completion is inferred.",
+          "followUp": "If broader coverage is required, run separately bounded configurations with explicit positive selection and saved checkpoints. Do not restart this whole file/group."
+        },
+        {
+          "target": "native CPU timing: new-abyss-main and magic-charge",
+          "status": "improved-in2828-but-remains-slow",
+          "reason": "Current same-process median approximately4.73s and3.06s on this Mac; unchanged actions and node budgets. Focused tactical improvement does not resolve these existing latency findings."
+        },
+        {
+          "target": "real-device and remote friend-match validation",
+          "status": "not-run-this-turn",
+          "reason": "Native worker and encrypted room save restoration verified. No physical iPhone / remote Firestore two-account test or Netlify update this turn."
+        }
+      ],
+      "fullSuiteStatusPreserved": "中断・合否未確認",
+      "pushed": false,
+      "published": false,
+      "netlifyUpdated": false
     }
   },
   "registeredCardVerification": {
@@ -1042358,6 +1042413,61 @@
       ],
       "fullSuiteStatusPreserved": "中断・合否未確認",
       "pushed": false,
+      "netlifyUpdated": false
+    },
+    "latestCpuArchetypeStrategy2829": {
+      "artifact": "tools/cpu-archetype-review2829.json",
+      "status": "focused-verified-local-with-existing-global-verification-open",
+      "baselineCommit": "29d987f0d5814b1e9a8458595667d555b9d36550",
+      "aiVersion": "2.3.444",
+      "supportedNames": 11926,
+      "distinctCompletedCases": 184,
+      "nativeWorkerPositions": 37,
+      "nativeRequests": 74,
+      "nativeFallbacks": 0,
+      "check": "passed",
+      "comparisonChangedChoices": 13,
+      "timingComparison": [
+        {
+          "id": "new-abyss-main",
+          "baselineMedianMs": 4764.85,
+          "currentMedianMs": 4733.89,
+          "changePercent": -0.65,
+          "sameAction": true,
+          "sameNodes": true,
+          "status": "still-above2000ms;not-a-speed-improvement-claim"
+        },
+        {
+          "id": "magic-charge",
+          "baselineMedianMs": 2946.3,
+          "currentMedianMs": 3056.34,
+          "changePercent": 3.73,
+          "sameAction": true,
+          "sameNodes": true,
+          "status": "still-above2000ms;not-a-speed-improvement-claim"
+        }
+      ],
+      "remainingVerification": [
+        {
+          "target": "tests/strategic-ai.test.mjs: strategic AI completes every supported configuration legally and conserves all cards",
+          "status": "interrupted-no-verdict",
+          "reason": "Negative name filter unexpectedly included the49-configuration long case. Stopped this turn's child after189.5seconds (overall group353.277seconds). No per-configuration checkpoints were emitted, so no configuration completion is inferred.",
+          "followUp": "If broader coverage is required, run separately bounded configurations with explicit positive selection and saved checkpoints. Do not restart this whole file/group."
+        },
+        {
+          "target": "native CPU timing: new-abyss-main and magic-charge",
+          "status": "improved-in2828-but-remains-slow",
+          "reason": "Current same-process median approximately4.73s and3.06s on this Mac; unchanged actions and node budgets. Focused tactical improvement does not resolve these existing latency findings."
+        },
+        {
+          "target": "real-device and remote friend-match validation",
+          "status": "not-run-this-turn",
+          "reason": "Native worker and encrypted room save restoration verified. No physical iPhone / remote Firestore two-account test or Netlify update this turn."
+        }
+      ],
+      "fullSuiteStatusPreserved": "中断・合否未確認",
+      "pushed": false,
+      "published": false,
       "netlifyUpdated": false
     }
   },

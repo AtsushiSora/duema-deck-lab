@@ -59,6 +59,52 @@ export function createStrategicAI(api){
  function clone(s){const out=structuredClone(s);mark(out);return out;}
  const isEngine=c=>c.g40Acashic||c.g40Fiona||c.g40Chuchu||c.graveSpellReduction||c.gachiAttack||c.newWorld||c.kurokami||c.abyssLord||c.samuraiGenerate;
  const hero=(s,p)=>s.challenge&&s.challenge.seat===p?s.challenge.heroId:null;
+ function worldPayoff(s,p,ready=true){
+  const own=s.players[p],field=own.battle.find(x=>!x.sealed&&!x.faceDown&&!x.g4WorldUsed&&effective(x,s).newWorld&&(!ready||(x.under?.length||0)>=4));
+  return !!field&&['hand','grave'].some(origin=>own[origin].some(x=>faces(card(x)).some(c=>c.effect==='dolsuzakuTurn'&&api.canCast(s,p,c,origin))));
+ }
+ function comboPlan(s,p){
+  const keep=new Map(),own=s.players[p];let equity=0;
+  if(hero(s,p)||!own)return {keep,equity};
+  const hand=own.hand.map(x=>({x,c:card(x),faces:faces(card(x))}));
+  const retain=(rows,amount)=>{for(const {x}of rows)keep.set(x.uid,(keep.get(x.uid)||0)+amount/rows.length);};
+  const gates=hand.filter(r=>r.faces.some(f=>f.effect==='heavensGate'));
+  const blockers=hand.filter(({c})=>body(c)&&!c.evolution&&c.blocker&&api.colors(c).includes('光'));
+  if(own.mana.length>=3&&gates.length&&blockers.length){retain(gates,24);retain(blockers,28);equity+=own.mana.length>=5?28:own.mana.length===4?8:4;}
+  const devices=hand.filter(r=>r.faces.some(f=>f.type==='spell'&&/魔導具/.test(f.race||'')));
+  const worlds=hand.filter(r=>r.c.newWorld),field=own.battle.find(x=>!x.sealed&&!x.faceDown&&effective(x,s).newWorld);
+  if(!field&&worlds.length&&devices.length>=2){retain(worlds,22);retain(devices,12);equity+=28;}
+  if(field)equity+=(devices.length||field.under?.length?18:0)+Math.min(4,field.under?.length||0)*6+(devices.length?12:0);
+  if(worldPayoff(s,p))equity+=60;
+  const graveAbyss=own.grave.filter(x=>body(card(x))&&/アビス/.test(card(x).race||'')).length;
+  const lord=own.battle.some(x=>!x.sealed&&!x.faceDown&&effective(x,s).abyssLordGrave);
+  const lords=hand.filter(r=>r.c.abyssLordGrave);
+  if(!lord&&own.mana.length>=2&&graveAbyss&&lords.length){retain(lords,28);equity+=(own.mana.length>=3?28:4)+Math.min(3,graveAbyss)*3;}
+  if(lord)equity+=Math.min(5,graveAbyss)*6;
+  return {keep,equity};
+ }
+ function engineThreat(s,p,x){
+  if(!x||x.sealed||x.faceDown)return 0;const c=effective(x,s),own=s.players[p];
+  if(c.newWorld)return 22+Math.min(4,x.under?.length||0)*8;
+  if(c.kurokami)return 24;
+  if(c.abyssLordGrave)return 18+Math.min(4,own.grave.filter(y=>body(card(y))&&/アビス/.test(card(y).race||'')).length)*6;
+  if(c.g40Acashic)return 30;
+  if(c.wellkius||c.g88Lodriess||c.gospelAttack)return 16+Math.min(4,own.hand.length)*2;
+  return 0;
+ }
+ function removalChoice(s,rows,p){
+  const d=s.decision,t=d?.task;
+  const ordinary=d?.type==='effect'&&['destroy','destroySmall','destroyUntapped','destroy6000','destroyBattleCard3','bounce','bounceOptional','bounceSmall','bounceBlockers'].includes(d.effect);
+  const compiled=t?.op==='g34_Target'&&t.p===p&&!t.anyOwner&&t.owner!=='self'&&t.owner!==p&&['grave','hand','mana','shields','bottom','top','deck'].includes(t.to);
+  if(!ordinary&&!compiled)return null;
+  const urgency=s.players[p].shields.length<=1?.25:1,to=compiled?t.to:d.effect.startsWith('bounce')?'hand':'grave';
+  return rows.map(r=>{
+   if(r.value<=-1000||r.value>=1000)return r;
+   const v=compiled?d.choices[r.a.choice]?.value:null,targets=ordinary?r.a.targets||[]:v&&typeof v==='object'?[{player:v.p,uid:v.uid}]:[];
+   const bonus=targets.reduce((n,v)=>{const x=v.player===1-p&&s.players[1-p].battle.find(x=>x.uid===v.uid);return n+(x&&api.canRemove(s,1-p,x,to)?engineThreat(s,1-p,x)*urgency:0);},0);
+   return {...r,value:r.value+bonus};
+  }).sort((a,b)=>b.value-a.value||a.a.id-b.a.id)[0]?.a;
+ }
  // Play/charge priorities only. Opening hands and corrected draws keep their
  // existing policy; adding a route here gives no extra cards or discounts.
  function characterRole(id,x){
@@ -71,11 +117,11 @@ export function createStrategicAI(api){
   return heroCardRole(id,x.cardId);
  }
  function legendPosition(s,p){const own=s.players[p];return {heroId:hero(s,p),mana:own.mana.length,hand:own.hand.map(y=>({id:y.cardId,uid:y.uid,faces:faces(card(y))})),battle:own.battle.map(y=>({...effective(y,s),id:y.cardId})),manaCards:own.mana.map(card),grave:own.grave.map(card)};}
- function keepValue(s,p,x,legendView=null){
-  const id=hero(s,p),own=s.players[p],c=card(x);if(!id&&!c.g40Fiona&&!c.g40Acashic&&!c.g40Chuchu)return 0;
+ function keepValue(s,p,x,legendView=null,combo=null){
+  const id=hero(s,p),own=s.players[p],c=card(x),retained=(combo||comboPlan(s,p).keep).get(x.uid)||0;if(!id&&!c.g40Fiona&&!c.g40Acashic&&!c.g40Chuchu)return retained;
   const hasField=own.battle.some(y=>card(y).g40Acashic&&effective(y,s).g40Acashic),manaField=own.mana.some(y=>card(y).g40Acashic),fiona=own.hand.some(y=>card(y).g40Fiona);
   const champion=c.g40Fiona&&!hasField&&(manaField||own.hand.some(y=>card(y).g40Acashic))?35:c.g40Acashic&&!hasField&&!manaField&&fiona?-30:c.g40Chuchu&&own.mana.length<4?15:0;
-  if(!id)return champion;
+  if(!id)return champion+retained;
   const role=characterRole(id,x),copies=own.hand.filter(y=>y.cardId===x.cardId).length;
   let v=role==='setup'?(own.mana.length<4?26:3):role==='engine'?24:role==='bridge'?17:0;
   // A gate without a legal recipient is not a route. Keep the only suitable
@@ -89,9 +135,9 @@ export function createStrategicAI(api){
   return champion+v/Math.max(1,copies)+extra;
  }
  function rank(s){
-  const rows=baseRank(s),p=rows[0]?.a.player;if(!hero(s,p)&&!s.players[p]?.hand.some(x=>card(x).g40Fiona||card(x).g40Acashic||card(x).g40Chuchu))return rows;
+  const rows=baseRank(s),p=rows[0]?.a.player;if(!rows.length)return rows;const combo=comboPlan(s,p).keep;if(!hero(s,p)&&!combo.size&&!s.players[p]?.hand.some(x=>card(x).g40Fiona||card(x).g40Acashic||card(x).g40Chuchu))return rows;
   const own=s.players[p],legendView=legendProfile(hero(s,p))?legendPosition(s,p):null,keepCache=new Map();
-  const keep=x=>{if(!keepCache.has(x.uid))keepCache.set(x.uid,keepValue(s,p,x,legendView));return keepCache.get(x.uid);};return rows.map(r=>{
+  const keep=x=>{if(!keepCache.has(x.uid))keepCache.set(x.uid,keepValue(s,p,x,legendView,combo));return keepCache.get(x.uid);};return rows.map(r=>{
    const a=r.a,x=own.hand.find(x=>x.uid===a.uid);let value=r.value;
    if(a.kind==='charge'&&x)value-=keep(x);
    if(a.kind==='play'&&x)value+=keep(x)*.6;
@@ -117,6 +163,7 @@ export function createStrategicAI(api){
       !own.battle.some(x=>effective(x,s).shako))return replaceToMana.a;
   }
   const defense=defenseChoice(s,rows,p);if(defense)return defense;
+  const removal=removalChoice(s,rows,p);if(removal)return removal;
   const deployment=characterDeployment(s,rows,p,task);if(deployment)return deployment;
   if(['g10_Fight','darkFight','g3_Fight','g35_Fight','g11_Fight'].includes(task?.op))return fightChoice(s,rows,p,task);
   if(task?.op==='g9FireModes')return fireModes(s,rows,p,task);
@@ -139,7 +186,7 @@ export function createStrategicAI(api){
     return rows.find(r=>!s.decision.choices[r.a.choice]?.value)?.a||rows[0]?.a;
   }
   if(!['discard','discardSelect'].includes(task?.op))return rows[0]?.a;
-  const own=observe(s,rows[0].a.player).players[rows[0].a.player];
+  const own=observe(s,rows[0].a.player).players[rows[0].a.player],combo=comboPlan(s,p).keep;
   return rows.map(r=>{
    const choice=s.decision.choices[r.a.choice],x=own.hand.find(x=>x.uid===choice?.value);if(!x)return r;
    const c=card(x),copies=own.hand.filter(y=>y.cardId===x.cardId).length;
@@ -149,7 +196,7 @@ export function createStrategicAI(api){
    const jokers=own.battle.filter(y=>/ジョーカーズ/.test(effective(y,s).race)).length;
    const copy=bigOne?(c.effect==='travelHelt'&&s.players[p].deck.length>jokers?jokers*16:
     c.prisonZero&&own.shields===0?35:c.g35Role==='parly'&&own.grave.length?18:0):0;
-   return {...r,value:r.value-(isEngine(c)&&copies===1?40:0)-keepValue(s,r.a.player,x)+(copies>1?6:0)+(c.abyssRush||c.graveCast?8:0)+copy};
+   return {...r,value:r.value-(isEngine(c)&&copies===1?40:0)-keepValue(s,r.a.player,x,null,combo)+(copies>1?6:0)+(c.abyssRush||c.graveCast?8:0)+copy};
   }).sort((a,b)=>b.value-a.value||a.a.id-b.a.id)[0].a;
  }
  function characterDeployment(s,rows,p,t){
@@ -244,7 +291,7 @@ export function createStrategicAI(api){
    (c.blocker?5:0)+(c.speedAttacker?4:0)+(c.unblockable?4:0)+(c.effect?3:0)+
    (c.spellLockMaxCost||c.g473OpponentSpellLock||c.entrySilence||c.ignoreSmall?10:0)+(c.exLife||c.starEvolution||c.gNeo?5:0);
  }
- function board(s,p){return s.players[p].battle.reduce((n,x)=>n+creatureValue(s,x),0);}
+ function board(s,p){return s.players[p].battle.reduce((n,x)=>n+creatureValue(s,x)+engineThreat(s,p,x)*.8,0);}
  function pressure(s,p){
   const own=s.players[p],opp=s.players[1-p],ready=own.battle.filter(x=>canHit(s,p,x)),blocks=opp.battle.filter(x=>!x.tapped&&effective(x,s).blocker).length;
   const hits=ready.map(x=>damage(effective(x,s))).sort((a,b)=>a-b).slice(blocks);
@@ -274,10 +321,10 @@ export function createStrategicAI(api){
  }
  function value(s,p){
   if(gameOutcome(s))return gameOutcome(s)==='win'?(s.winner===p?100000:-100000):gameOutcome(s)==='mutual-loss'?-100000:0;
-  const own=s.players[p],opp=s.players[1-p],mana=own.mana.length;
+  const own=s.players[p],opp=s.players[1-p],mana=own.mana.length,combo=comboPlan(s,p);
   const counts=new Map();for(const x of own.hand)counts.set(x.cardId,(counts.get(x.cardId)||0)+1);
   const hand=own.hand.reduce((n,x)=>{const c=card(x),engine=isEngine(c);
-   return n+6+(body(c)?3:0)+(api.summonCost(s,p,c)<=mana+1?2:0)+(engine?12/counts.get(x.cardId):0)+keepValue(s,p,x)*.15;},0);
+   return n+6+(body(c)?3:0)+(api.summonCost(s,p,c)<=mana+1?2:0)+(engine?12/counts.get(x.cardId):0)+keepValue(s,p,x,null,combo.keep)*.15;},0);
   const gravePlan=(own.hand.some(x=>card(x).graveSpellReduction)?own.grave.filter(x=>faces(card(x)).some(c=>c.type==='spell')).length*4:0)+
    (own.hand.some(x=>card(x).graveCreatureReduction||card(x).graveEvolution)?own.grave.filter(x=>body(card(x))).length*2:0);
   const colors=new Set(own.mana.flatMap(x=>api.colors(card(x)))).size;
@@ -286,7 +333,7 @@ export function createStrategicAI(api){
   const heroPlan=hero(s,p)?own.battle.reduce((n,x)=>n+(characterRole(hero(s,p),x)==='engine'?35:0),0)+
    (own.battle.some(x=>effective(x,s).abyssLordGrave)?Math.min(5,own.grave.filter(x=>/アビス/.test(card(x).race)).length)*8:0):0;
   const championPlan=own.battle.some(x=>card(x).g40Acashic&&effective(x,s).g40Acashic)?80:own.mana.some(x=>card(x).g40Acashic)&&own.hand.some(x=>card(x).g40Fiona)?50:0;
-  return board(s,p)-board(s,1-p)*1.08+hand+gravePlan+heroPlan+championPlan-opp.hand.length*5+
+  return board(s,p)-board(s,1-p)*1.08+hand+gravePlan+heroPlan+championPlan+combo.equity-opp.hand.length*5+
    Math.min(mana,7)*(hero(s,p)?18:11)+Math.max(0,Math.min(mana-7,5))*3+colors*2+safety+
    pressure(s,p)+entryBattleTempo(s,p)-(own.shields.length<danger?18:0)-(own.deck.length<=3?(4-own.deck.length)*16:0);
  }
@@ -320,6 +367,9 @@ export function createStrategicAI(api){
   const routes=visibleFinishRoutes(unique.map(a=>{const x=find(p,a.uid),c=effective(x,ctx);return {uid:a.uid,damage:c.noShieldBreak?0:damage(c),blockers:api.blockersFor(ctx,1-p,x)};}),blockers.map(x=>x.uid),them.shields.length,{protectedPlayer:api.directAttackProtected(s,1-p)});
   const protectedPlayer=api.directAttackProtected(s,1-p);
   const lethal=routes.winning.size>0;
+  // A ready New World can cast the known extra-turn spell at this turn's end.
+  // Do not give away shield cards before that line; a visible win still comes first.
+  if(!hero(s,p)&&!lethal&&worldPayoff(s,p)){const end=rows.find(r=>r.a.kind==='endTurn');if(end)return end.a;}
   const defensiveHero=['hakuoh','kira'].includes(hero(s,p))||['gate','gods'].includes(legendProfile(hero(s,p))?.style);
   const reserve=new Set();let counterView=null,counterGuards=[];
   if(!lethal&&me.shields.length<=2){
@@ -359,6 +409,7 @@ export function createStrategicAI(api){
     // The effect policy recognises destruction protection and mandatory attacks.
     // Keep those exclusions so an invulnerable target cannot cause a repeat loop.
     if(r.value>0&&api.matchupPower(x,y,true,ctx)>api.matchupPower(y,x,false,ctx)&&!d.slayer)score=30+creatureValue(ctx,y)*.25+(d.blocker?18:0);
+    if(r.value>0&&!d.slayer&&!d.exLife&&!y.under?.length&&api.matchupPower(x,y,true,ctx)>api.matchupPower(y,x,false,ctx)&&!api.battleSafe(ctx,y,x,api.matchupPower(x,y,true,ctx)))score+=engineThreat(ctx,1-p,y)*.7;
     if(reserve.has(a.uid)){
      // Spending a vital guard on a trade is safe only when that battle also
      // removes the visible counterattack. Protected stacks remain uncertain.
