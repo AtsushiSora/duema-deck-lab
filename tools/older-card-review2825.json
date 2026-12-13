@@ -1,0 +1,276 @@
+{
+  "kind": "older-card-interaction-review",
+  "status": "verified-local-no-new-functional-defect-in-scope",
+  "checkedAt": "2026-12-13T15:04:52.332189+09:00",
+  "baselineCommit": "e561a89d3d54262e684b014589e4ca5ca6668b04",
+  "supportedNames": 11926,
+  "uniqueIds": 11926,
+  "newCards": 0,
+  "productionCodeChanged": false,
+  "manifest": "tools/card-review-cases2825.json",
+  "testFile": "tests/older-card-review2825.test.mjs",
+  "sourceSha256": "6b050675e7ecacef82b75b36f79156d694c42e1b9c5a079247128d42bbb4ac9f",
+  "logicalCasesPassed": 196,
+  "scope": {
+    "otherEntryCards": 72,
+    "previous39Excluded": true,
+    "entryFaceAndSeatCases": 162,
+    "entryEffectChoices": 212,
+    "archivedDecks": 12,
+    "newPairings": 6,
+    "fullGames": 12,
+    "logicalGameActions": 1334,
+    "distinctCardsSeenInGameActions": 115,
+    "nativePolicy": "Native chooseAI first12 actions, heuristic continuation afterwards; original archived legal40-card lists and fixed new seeds.",
+    "encryptedAuthoritativeServiceCases": 4,
+    "encryptedServiceSubjects": [
+      "Umakin paid buzzRenda extra2 with opposing Rokka Magnum",
+      "Arking three-zone evolution bases, manual payment and extra EXLife shields"
+    ],
+    "namedRulingRegressions": 18,
+    "namedRulingAreas": [
+      "Escape and S-Back declaration order QA42523",
+      "Ultra Saver self-bounce and simultaneous departure",
+      "Evolution GV Omega and Arking inherited EXLife / grave bases",
+      "Justice shield-source snapshot and granted Shield Triggers",
+      "Magibomber reserves viewed top card during EXLife QA41150"
+    ]
+  },
+  "validation": [
+    {
+      "name": "audit2825-ruling-regressions",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=QA42523|Evolution GV Omega|Arking revives|Arking uses|Sasageiru needs|UltraSaver protects|UltraSaver may use|QA33599|QA33600|one stacked shield|simultaneous non-break|shield mute|pending simultaneous",
+        "tests/standard989-effects.test.mjs",
+        "tests/standard1037-effects.test.mjs",
+        "tests/standard1336-effects.test.mjs",
+        "tests/standard1761-effects.test.mjs",
+        "tests/mecha-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 6.871,
+      "log": "tmp/duema-rest24/audit2825-ruling-regressions.log",
+      "sha256": "bae90b53b3ab355d55052dcfba655dd4be63d809fb7bf8d531f7230580c310bf",
+      "evidence": "tools/older-card-evidence2825/audit2825-ruling-regressions.log.gz"
+    },
+    {
+      "name": "audit2825-matches012",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=older full pair[012] ",
+        "tests/older-card-review2825.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 141.941,
+      "log": "tmp/duema-rest24/audit2825-matches012.log",
+      "sha256": "a1f7c1279b72cb7ab00a58a4f51722027d3e46f258b1776331cb7c20b6b4261a",
+      "evidence": "tools/older-card-evidence2825/audit2825-matches012.log.gz"
+    },
+    {
+      "name": "audit2825-entryB",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=older entry groupB",
+        "tests/older-card-review2825.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 205.794,
+      "log": "tmp/duema-rest24/audit2825-entryB.log",
+      "sha256": "f7d96fcab1abe27dfecf3cdef947b985f9654c721d7ec0f0ca1bcc6eb36f5755",
+      "evidence": "tools/older-card-evidence2825/audit2825-entryB.log.gz"
+    },
+    {
+      "name": "audit2825-entryA",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=older entry groupA",
+        "tests/older-card-review2825.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 247.009,
+      "log": "tmp/duema-rest24/audit2825-entryA.log",
+      "sha256": "a2663bf08d261a99f3171bd023d6f7e203edcf54d57a068d418d3d38b337ef86",
+      "evidence": "tools/older-card-evidence2825/audit2825-entryA.log.gz"
+    },
+    {
+      "name": "audit2825-encrypted-older",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=older encrypted",
+        "tests/older-card-review2825.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.063,
+      "log": "tmp/duema-rest24/audit2825-encrypted-older.log",
+      "sha256": "5dda0eb0d926fc99261617e413da87dc5861556c222af683e31332c0f16b5606",
+      "evidence": "tools/older-card-evidence2825/audit2825-encrypted-older.log.gz"
+    },
+    {
+      "name": "audit2825-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 26.614,
+      "log": "tmp/duema-rest24/audit2825-check.log",
+      "sha256": "b31da93b6001bbbfa45c8bffbd4921d3fcfc61801ff33451ef96d1f15ac5148a",
+      "evidence": "tools/older-card-evidence2825/audit2825-check.log.gz"
+    },
+    {
+      "name": "audit2825-position-profile",
+      "command": [
+        "node",
+        "tmp/duema-older-cards2825/profile-position.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.876,
+      "log": "tmp/duema-rest24/audit2825-position-profile.log",
+      "sha256": "bd647828601d678b20978da729b798e266f9b7a3df7ad0cfd0b7e58099ecf2dc",
+      "evidence": "tools/older-card-evidence2825/audit2825-position-profile.log.gz"
+    },
+    {
+      "name": "audit2825-data",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.838,
+      "log": "tmp/duema-rest24/audit2825-data.log",
+      "sha256": "042b748305d00f3c9a9038990d34a7f69e55e1ec35bb0ff47d696b9fa0d8af51",
+      "evidence": "tools/older-card-evidence2825/audit2825-data.log.gz"
+    },
+    {
+      "name": "audit2825-magibomber",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=QA41150",
+        "tests/standard322-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.866,
+      "log": "tmp/duema-rest24/audit2825-magibomber.log",
+      "sha256": "dac9350a26124fb7bcc34b086e5959836af569f0fc9d17cc1162a3c5cfae0c59",
+      "evidence": "tools/older-card-evidence2825/audit2825-magibomber.log.gz"
+    },
+    {
+      "name": "audit2825-matches345",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=older full pair[345] ",
+        "tests/older-card-review2825.test.mjs"
+      ],
+      "code": 1,
+      "timedout": true,
+      "seconds": 570.024,
+      "log": "tmp/duema-rest24/audit2825-matches345.log",
+      "sha256": "e63139a03df82fbcd702bf2172aaef5b6948bc5468ad1182938ca1859e078b57",
+      "evidence": "tools/older-card-evidence2825/audit2825-matches345.log.gz"
+    },
+    {
+      "name": "audit2825-matches5",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=older full pair5 ",
+        "tests/older-card-review2825.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 48.665,
+      "log": "tmp/duema-rest24/audit2825-matches5.log",
+      "sha256": "f4dedb522895a0b2ead4010b87837cd51a1ac3fb3e847217956e25c6d5a31262",
+      "evidence": "tools/older-card-evidence2825/audit2825-matches5.log.gz"
+    },
+    {
+      "name": "audit2825-resume41",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=older full pair4 first1",
+        "tests/older-card-review2825.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 115.422,
+      "log": "tmp/duema-rest24/audit2825-resume41.log",
+      "sha256": "c75c39cb86559fff954600146fb258ee7ff8f2b48956c98e5abcd465b7ee5b1e",
+      "evidence": "tools/older-card-evidence2825/audit2825-resume41.log.gz"
+    }
+  ],
+  "interruptedExecution": {
+    "name": "audit2825-matches345",
+    "status": "interrupted-not-claimed-passed",
+    "seconds": 570.024,
+    "casesCompletedBeforeInterruption": [
+      "game-3-0",
+      "game-3-1",
+      "game-4-0"
+    ],
+    "caseEvidence": "tools/older-card-evidence2825/scenarios.json",
+    "resumeCase": "game-4-1",
+    "resumeSeed": 282901,
+    "resumeFirst": 1,
+    "resumeFromAction": 210,
+    "resumedFinalActions": 277,
+    "resumeInput": "tools/older-card-evidence2825/resume-game-4-1.json.gz",
+    "resumeSha256": "342dd023171dae4fb79a1d2b2653c59eb67f319be5f655102255690df8ad8987",
+    "originalSourceBeforeResumeSupport": "tools/older-card-evidence2825/test-before-resume.mjs.gz",
+    "resolution": "Preserved the nine already completed matches; resumed only the interrupted match from its original seeded encrypted-compatible checkpoint, checking initial physical IDs, both player names, version, seed and first player. Executed the two untouched pair5 matches separately. No entire long group or historical aggregate was restarted.",
+    "standaloneNodePassedCases": 193,
+    "additionalCompletedCaseArtifacts": 3,
+    "unconfirmedCasesRemaining": 0
+  },
+  "rawScenarios": "tools/older-card-evidence2825/scenarios.json",
+  "positionMeasurement": {
+    "inputAction": 150,
+    "inputTurn": 21,
+    "legalActions": 1,
+    "chosenKind": "noBlock",
+    "results": [
+      {
+        "name": "getLegalActions",
+        "milliseconds": 118.31
+      },
+      {
+        "name": "chooseHeuristicAI",
+        "milliseconds": 123.28
+      },
+      {
+        "name": "step",
+        "milliseconds": 287.82
+      }
+    ]
+  },
+  "check": "passed",
+  "newFunctionalDefects": [],
+  "limitations": [
+    "This tests selected older cards and specific interactions, not every ability and combination of all11926 cards. Entry checks cover ordinary paid faces and preserve prior full-ability evidence rather than certify alternate abilities not exercised here.",
+    "A grouped execution hit its time limit and remains recorded as interrupted. Every planned logical scenario was subsequently confirmed by the preserved completed-case results, the resumed match and the separately executed untouched matches.",
+    "The resumed match kinds/played-card lists contain only the resumed segment; its actions field includes the full original trajectory. Distinct action-card coverage is therefore a lower bound.",
+    "No physical iPhone or live two-account browser match was performed. Four new cases exercised the real local encrypted authority service; full games exercise raw save and encrypted checkpoint continuations.",
+    "Historical full npm test stays 中断・合否未確認. Prior unrelated import-message mismatch, broad/manual unknowns, post-release card/reprint reconciliation and four unpublished Dimension cards stay recorded."
+  ],
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}
