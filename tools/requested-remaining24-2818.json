@@ -1,0 +1,212 @@
+{
+  "phase": 2818,
+  "kind": "requested-remaining24-previews",
+  "status": "verified-local",
+  "checkedAt": "2026-12-13T00:10:25.628Z",
+  "baseline": "c6a6cda4c42a10b50db0847464f40b02c6529d87",
+  "before": 11918,
+  "supported": 11921,
+  "rows": 11921,
+  "nameKeyUnique": 11921,
+  "duplicates": 0,
+  "target": 11930,
+  "remaining": 9,
+  "added": [
+    {
+      "id": "dm26rp4-S008",
+      "name": "深淵歌姫 ウタゴエ=クライネ"
+    },
+    {
+      "id": "dm26rp4-014",
+      "name": "ハネ=バーシー"
+    },
+    {
+      "id": "dm26rp4-015",
+      "name": "ワキュー=ワーキュ"
+    }
+  ],
+  "manifest": "tools/support-phase-2818.json",
+  "invariants": {
+    "dist/cards.json": {
+      "oldRowsUnchanged": 11918,
+      "newRows": 3,
+      "sha256": "a5a6cf6867f91d24b08eb8a357c6d78f8d88713c3674aa5f1a3ae99fd0c64b6a"
+    },
+    "dist/details.json": {
+      "oldRowsUnchanged": 11941,
+      "newRows": 3,
+      "sha256": "18f939de5376a64b8cf21b612362c9e8d09f7eb87186c3aea60358143d0e91f9"
+    },
+    "dist/catalogue.json": {
+      "oldRowsUnchanged": 11941,
+      "newRows": 3,
+      "sha256": "d168e091a695247a88683b198f7f21d4e04dffd89b8a8cabf04efc5ac2128c65"
+    }
+  },
+  "engineChanged": true,
+  "savedDeckHistoryAndNetworkSchemaChanged": false,
+  "tests": 67,
+  "validation": [
+    {
+      "name": "official2818",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2818.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.374,
+      "log": "tmp/duema-rest24/official2818.log",
+      "sha256": "ea51a4b21f31e2883393a136e355b03d796204a45456168d45685fd61a0f8f66",
+      "evidence": "tools/official-evidence-2818/validation-official2818.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "focused2818-secondary",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2818-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.334,
+      "log": "tmp/duema-rest24/focused2818-secondary.log",
+      "sha256": "d49b9719dda81ea96c0758efa938cbfede64cab8e6fd06498bc4d1f9d8a88a35",
+      "evidence": "tools/official-evidence-2818/validation-focused2818-secondary.log.gz",
+      "tests": 29,
+      "failed": 0
+    },
+    {
+      "name": "regression2818",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=GRUL|Night Rush|sacrifice|Sasage|Inrow",
+        "tests/standard2049-effects.test.mjs",
+        "tests/standard2725-effects.test.mjs",
+        "tests/standard2731-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.506,
+      "log": "tmp/duema-rest24/regression2818.log",
+      "sha256": "5ccbf5c215f1d2d02ce19d322d7fa496a05d5354aebb9620ef53269c95200bd2",
+      "evidence": "tools/official-evidence-2818/validation-regression2818.log.gz",
+      "tests": 38,
+      "failed": 0
+    },
+    {
+      "name": "metadata2818",
+      "command": [
+        "node",
+        "tools/check-physical-print-metadata2481.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.15,
+      "log": "tmp/duema-rest24/metadata2818.log",
+      "sha256": "e36e1c0d5fe49c02f24cc9a99dc69dcca87fc215607c708fba8ca4730f3ecebf",
+      "evidence": "tools/official-evidence-2818/validation-metadata2818.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "check2818-secondary",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.909,
+      "log": "tmp/duema-rest24/check2818-secondary.log",
+      "sha256": "e40bd03f3555743162651bc7f9474a717a9b8b5870cf7d4c23164d5b411eaaaa",
+      "evidence": "tools/official-evidence-2818/validation-check2818-secondary.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "audit2818",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.741,
+      "log": "tmp/duema-rest24/audit2818.log",
+      "sha256": "e3a4640f32ebf258f8511809ede0350c508d74e0e62cf1feb81f9595951dba22",
+      "evidence": "tools/official-evidence-2818/validation-audit2818.log.gz",
+      "tests": 0,
+      "failed": 0
+    }
+  ],
+  "correctedAttempts": [
+    {
+      "name": "focused2818",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2818-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.993,
+      "log": "tmp/duema-rest24/focused2818.log",
+      "sha256": "d4da3add7b35ba9e3e0db985ee8ef91af783f9495032e09ff3dcac4ffe8be04f",
+      "evidence": "tools/official-evidence-2818/validation-focused2818.log.gz",
+      "tests": 23,
+      "failed": 4
+    },
+    {
+      "name": "focused2818-corrected",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2818-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 4.931,
+      "log": "tmp/duema-rest24/focused2818-corrected.log",
+      "sha256": "a323bd6b02684bdfe6bcbc0bfa17f154ec2bcfd9ac1855158d697781fc9a3d77",
+      "evidence": "tools/official-evidence-2818/validation-focused2818-corrected.log.gz",
+      "tests": 27,
+      "failed": 2
+    }
+  ],
+  "corrections": [],
+  "postReleaseRechecks": [
+    {
+      "id": "dm26rp4-S008",
+      "name": "深淵歌姫 ウタゴエ=クライネ",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの完全画像・本文・基本情報を照合済み。発売後に詳細ページ・再録一覧を再照合する。元の印刷番号IDを保持する。"
+    },
+    {
+      "id": "dm26rp4-014",
+      "name": "ハネ=バーシー",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの完全画像・本文・基本情報を照合済み。発売後に詳細ページ・再録一覧を再照合する。元の印刷番号IDを保持する。"
+    },
+    {
+      "id": "dm26rp4-015",
+      "name": "ワキュー=ワーキュ",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの完全画像・本文・基本情報を照合済み。発売後に詳細ページ・再録一覧を再照合する。元の印刷番号IDを保持する。"
+    }
+  ],
+  "limitations": [
+    "Physical iPhone and live authenticated two-account browser test not newly executed; encrypted authoritative service and JSON restoration tested.",
+    "Full npm test and prior deferred broad/ruling/reprint validations remain interrupted/unconfirmed.",
+    "Kizuna Charger is excluded permanently by user instruction."
+  ],
+  "next": "Continue remaining9 of requested24; next phase2819. Preserve IDs and saves, no push/publication/Netlify or automation.",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}

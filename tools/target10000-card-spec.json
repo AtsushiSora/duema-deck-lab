@@ -216148,5 +216148,136 @@
         }
       ]
     }
+  },
+  "dm26rp4-S008": {
+    "phase": 2818,
+    "faces": [
+      {
+        "name": "深淵歌姫 ウタゴエ=クライネ",
+        "typeText": "クリーチャー",
+        "civilizationText": "水/闇",
+        "civilizations": [
+          "水",
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "race": "マジック・スプラッシュ・クイーン/アズールアビス",
+        "powerText": "7000",
+        "abilityText": "ナイトラッシュ④（このクリーチャーを④支払って自分の墓地から召喚してもよい。そうしたら、このターン、このクリーチャーはプレイヤーを攻撃でき、このターンの終わりに山札の下に置かれる）\nジャストダイバー（このクリーチャーが出た時、次の自分のターンのはじめまで、このクリーチャーは相手に選ばれず、攻撃されない）\nスレイヤー（このクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時または攻撃する時、カードの名前を1つ選び、自分の山札の上から4枚を表向きにしてもよい。その中から選んだ名前を持つカードすべてを手札に加え、残りを墓地に置く。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "justDiver": true,
+      "slayer": true,
+      "breaker": 2,
+      "g568Alt": {
+        "origin": "grave",
+        "cost": 4,
+        "paymentColors": [],
+        "g2725NightRush": true
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GrulName2049",
+          "n": 4,
+          "g2818OptionalReveal": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "GrulName2049",
+          "n": 4,
+          "g2818OptionalReveal": true
+        }
+      ]
+    }
+  },
+  "dm26rp4-014": {
+    "phase": 2818,
+    "faces": [
+      {
+        "name": "ハネ=バーシー",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 7,
+        "costText": "7",
+        "race": "アビスロイヤル",
+        "powerText": "9000",
+        "abilityText": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時、または自分の手札から捨てられた時、このターン、相手のクリーチャーすべてのパワーを-2000する。\n自分の墓地にあるアビス・クリーチャーすべてに「ナイトラッシュ④」を与える。（「ナイトラッシュ④」を持つクリーチャーを④支払って自分の墓地から召喚してもよい。そうしたら、このターン、そのクリーチャーはプレイヤーを攻撃でき、このターンの終わりに山札の下に置かれる）",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GroupPower",
+          "owner": "opponent",
+          "power": -2000
+        }
+      ],
+      "g2818DiscardDefs": [
+        {
+          "op": "GroupPower",
+          "owner": "opponent",
+          "power": -2000
+        }
+      ],
+      "g2818GraveNight": true
+    }
+  },
+  "dm26rp4-015": {
+    "phase": 2818,
+    "faces": [
+      {
+        "name": "ワキュー=ワーキュ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇",
+        "civilizations": [
+          "闇"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "race": "アビスロイヤル",
+        "powerText": "7000",
+        "abilityText": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\n自分のアビスが出た時、そのアビス以下のコストの相手のクリーチャーを1体選び、破壊してもよい。\n自分のアビスが攻撃する時、自分の山札の上から2枚を墓地に置いてもよい。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "breaker": 2,
+      "g251EntryDraw": {
+        "filter": {
+          "race": "アビス"
+        },
+        "g1198EntryScope": true,
+        "g2818EntrantMax": true,
+        "defs": [
+          {
+            "op": "EntryMaxTarget2818"
+          }
+        ]
+      },
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "race": "アビス"
+        },
+        "defs": [
+          {
+            "op": "Mill",
+            "n": 2,
+            "optional": true
+          }
+        ]
+      }
+    }
   }
 }

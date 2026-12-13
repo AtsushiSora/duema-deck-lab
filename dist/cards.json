@@ -405550,15 +405550,137 @@
       ],
       "supportBatch": "phase-2817",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-S008",
+      "name": "深淵歌姫 ウタゴエ=クライネ",
+      "civ": "水/闇",
+      "civilizations": [
+        "水",
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7000,
+      "race": "マジック・スプラッシュ・クイーン/アズールアビス",
+      "text": "ナイトラッシュ④（このクリーチャーを④支払って自分の墓地から召喚してもよい。そうしたら、このターン、このクリーチャーはプレイヤーを攻撃でき、このターンの終わりに山札の下に置かれる）\nジャストダイバー（このクリーチャーが出た時、次の自分のターンのはじめまで、このクリーチャーは相手に選ばれず、攻撃されない）\nスレイヤー（このクリーチャーがバトルする時、バトルの後、相手クリーチャーを破壊する）\nW・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時または攻撃する時、カードの名前を1つ選び、自分の山札の上から4枚を表向きにしてもよい。その中から選んだ名前を持つカードすべてを手札に加え、残りを墓地に置く。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "justDiver": true,
+      "slayer": true,
+      "breaker": 2,
+      "g568Alt": {
+        "origin": "grave",
+        "cost": 4,
+        "paymentColors": [],
+        "g2725NightRush": true
+      },
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GrulName2049",
+          "n": 4,
+          "g2818OptionalReveal": true
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "GrulName2049",
+          "n": 4,
+          "g2818OptionalReveal": true
+        }
+      ],
+      "supportBatch": "phase-2818",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-014",
+      "name": "ハネ=バーシー",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 7,
+      "power": 9000,
+      "race": "アビスロイヤル",
+      "text": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\nこのクリーチャーが出た時、または自分の手札から捨てられた時、このターン、相手のクリーチャーすべてのパワーを-2000する。\n自分の墓地にあるアビス・クリーチャーすべてに「ナイトラッシュ④」を与える。（「ナイトラッシュ④」を持つクリーチャーを④支払って自分の墓地から召喚してもよい。そうしたら、このターン、そのクリーチャーはプレイヤーを攻撃でき、このターンの終わりに山札の下に置かれる）",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "breaker": 2,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "GroupPower",
+          "owner": "opponent",
+          "power": -2000
+        }
+      ],
+      "g2818DiscardDefs": [
+        {
+          "op": "GroupPower",
+          "owner": "opponent",
+          "power": -2000
+        }
+      ],
+      "g2818GraveNight": true,
+      "supportBatch": "phase-2818",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-015",
+      "name": "ワキュー=ワーキュ",
+      "civ": "闇",
+      "civilizations": [
+        "闇"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 7000,
+      "race": "アビスロイヤル",
+      "text": "W・ブレイカー（このクリーチャーはシールドを２つブレイクする）\n自分のアビスが出た時、そのアビス以下のコストの相手のクリーチャーを1体選び、破壊してもよい。\n自分のアビスが攻撃する時、自分の山札の上から2枚を墓地に置いてもよい。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "breaker": 2,
+      "g251EntryDraw": {
+        "filter": {
+          "race": "アビス"
+        },
+        "g1198EntryScope": true,
+        "g2818EntrantMax": true,
+        "defs": [
+          {
+            "op": "EntryMaxTarget2818"
+          }
+        ]
+      },
+      "g252AttackWatch": {
+        "who": "self",
+        "filter": {
+          "race": "アビス"
+        },
+        "defs": [
+          {
+            "op": "Mill",
+            "n": 2,
+            "optional": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2818",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2817,
-    "checkedAt": "2026-12-13T00:02:44.176Z",
-    "baseCount": 11914,
-    "newEffectCards": 4,
+    "phase": 2818,
+    "checkedAt": "2026-12-13T00:07:34.912Z",
+    "baseCount": 11918,
+    "newEffectCards": 3,
     "newVanillaCards": 0,
-    "totalCount": 11918,
+    "totalCount": 11921,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/qa/42955/",
       "https://dm.takaratomy.co.jp/rule/qa/31759/",
@@ -450306,6 +450428,27 @@
         "newEffectCards": 4,
         "newVanillaCards": 0,
         "totalCount": 11914,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/qa/42955/",
+          "https://dm.takaratomy.co.jp/rule/qa/31759/",
+          "https://dm.takaratomy.co.jp/rule/qa/40034/",
+          "https://dm.takaratomy.co.jp/rule/qa/40182/",
+          "https://dm.takaratomy.co.jp/rule/qa/42055/",
+          "https://dm.takaratomy.co.jp/rule/qa/41984/",
+          "https://dm.takaratomy.co.jp/rule/qa/?qa_w=%E3%83%8A%E3%82%A4%E3%83%88%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5",
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
+        ]
+      },
+      {
+        "phase": 2817,
+        "checkedAt": "2026-12-13T00:02:44.176Z",
+        "baseCount": 11914,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 11918,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/qa/42955/",
           "https://dm.takaratomy.co.jp/rule/qa/31759/",

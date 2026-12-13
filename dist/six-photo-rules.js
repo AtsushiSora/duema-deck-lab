@@ -5495,6 +5495,7 @@ export function createSixPhotoRules(api){
   else release(s,t.p,t.target);
   break;
  }
+ case'g34_EntryMaxTarget2818':{const h=sourceHost474(s,t.g831Subject),n=h?cost(effective(h.x,s)):t.g831LastCost;start(s,t,[{op:'Target',to:'grave',optional:true,filter:{creature:true,...(n==='∞'||n===Infinity?{}:{max:n})}}]);break;}
  case'g34_AsebiMana2576':{
   const host=sourceHost474(s,t.g831Subject),n=host&&api.isCreature(s,host.x)?cost(effective(host.x,s)):t.g831LastCost;
   start(s,t,[{op:'Select',origin:'mana',n:1,deploy:true,optional:true,filter:{creature:true,...(n==='∞'||n===Infinity?{}:{max:n})}}]);break;
@@ -12973,7 +12974,7 @@ export function createSixPhotoRules(api){
  case'g34_PremiumName2694':
   (s.extLimits??=[]).push({kind:'g2694PremiumName',name:String(v).normalize('NFKC').replace(/\s/g,'').replace(/[“”]/g,'"'),source:t.source,...(card(t.source).type==='spell'?{spellCost:cost(card(t.source))}:{}),expires:'start',who:t.p});
   api.refreshPremium2694(s);api.log(s,t.p,'declare',card(t.source).name+'でカード名を宣言：'+v,{cardId:t.source});break;
- case'g34_GrulName2049':api.log(s,t.p,'declare',card(t.source).name+'でカード名を宣言：'+v,{cardId:t.source});start(s,t,[{op:'Look',n:5,public:true,stages:[{n:'all',to:'hand',allMatches:true,filter:{g2049DeclaredName:v}}],rest:'grave'}]);break;
+ case'g34_GrulName2049':{api.log(s,t.p,'declare',card(t.source).name+'でカード名を宣言：'+v,{cardId:t.source});const defs=[{op:'Look',n:t.n??5,public:true,stages:[{n:'all',to:'hand',allMatches:true,filter:{g2049DeclaredName:v}}],rest:'grave'}];start(s,t,t.g2818OptionalReveal?[{op:'Offer',defs}]:defs);break;}
  case'g34_NazoMino2046':if(v&&sourceHost474(s,t))start(s,t,[{op:'SelfMana297',g536Source:true,tapped:true},{op:'NazoDeploy2046'}]);break;
  case'g34_AthenaShield2045':if(v>0&&v<=2)api.shieldTop(s,t.p,card(t.source),null,{count:v});break;
  case'g34_TonginusSelect2593':if(v){const {g2108Chooser,...next}=t;put(s,{...next,refs:[...t.refs,v]});}break;
@@ -16563,6 +16564,7 @@ export function createSixPhotoRules(api){
   }
   if(watch.g2478Fighter){queue(s,p,x,watch.defs.map(d=>({...d,fighter:{uid:y.uid,incarnation:y.incarnation||0}})));return;}
   if(watch.g1997EntrantPower){const n=api.power(y,false,s);queue(s,p,x,watch.defs.map(d=>({...d,g1997Entrant:{uid:y.uid,incarnation:y.incarnation||0},g1997LastPower:n===Infinity?'∞':n})));return;}
+  if(watch.g2818EntrantMax){const n=cost(effective(y,s));queue(s,p,x,watch.defs.map(d=>({...d,g831Subject:{uid:y.uid,incarnation:y.incarnation||0},g831LastCost:n===Infinity?'∞':n})));return;}
   if(watch.g1948EntrantOffset!==undefined){
    const n=cost(effective(y,s))-watch.g1948EntrantOffset;
    if(n>=0)queue(s,p,x,watch.defs.map(d=>({...d,filter:{...d.filter,exactCost:n===Infinity?'∞':n}})));
@@ -17016,6 +17018,7 @@ const grave=s.players[p].grave.flatMap(x=>{
  },
  untapDiscount472:(s,p,c)=>c.type==='creature'&&!c.crossing&&s.g472Untapped?.turn===s.turn?(c.g472UntapReduction||0)*s.g472Untapped.groups.length:0,
  discarded472(s,p,discarded,context){
+  if(discarded&&card(discarded).g2818DiscardDefs&&!api.handAbilityIgnored(s,discarded))queue(s,p,discarded,card(discarded).g2818DiscardDefs);
   if(discarded&&context&&!context.selfDiscard&&(context.causedBy??context.controller??s.active)===1-p&&['spell','creature'].includes(card(context.source)?.type))
    for(const source of creatures(s,p))if(!source.sealed&&!source.faceDown&&effective(source,s).g2191Berlin)
     queue(s,p,source,[{op:'Select',origin:'grave',to:'hand',n:2,optional:true}]);
@@ -19566,8 +19569,8 @@ const grave=s.players[p].grave.flatMap(x=>{
      out.push({kind:'play',alternative:'sixPhoto',role:'tapCast976',uid:x.uid,cardId:x.cardId,origin,manaPermit:permit,cost:0,
       label:c.name+'：'+payment.label+'タップして唱える'});
   }
-  for(const origin of['hand','mana','grave','deck','extra'])for(const x of own[origin]||[]){
-   const c=api.zoneCard(s,p,x,origin),r=c.g568Alt;if(['deck','extra'].includes(origin)&&!r?.condition?.g2693ManaElements)continue;if(x.faceDown||!hasAltPayment568(s,p,origin,r)||!api.canMoveZone(s,p,origin)&&!(r?.g2725NightRush&&c.type==='creature')||!api.canCast(s,p,c,origin)||c.type==='creature'&&!api.canEnter(s,p,c,{origin,execution:true}))continue;
+  for(const origin of['hand','mana','grave','deck','extra'])for(const x of own[origin]||[])for(const r of [api.zoneCard(s,p,x,origin).g568Alt,api.zoneCard(s,p,x,origin).g2818NightAlt].filter(Boolean)){
+   const raw=api.zoneCard(s,p,x,origin),c={...raw,g568Alt:r};if(['deck','extra'].includes(origin)&&!r?.condition?.g2693ManaElements)continue;if(x.faceDown||!hasAltPayment568(s,p,origin,r)||!api.canMoveZone(s,p,origin)&&!(r?.g2725NightRush&&c.type==='creature')||!api.canCast(s,p,c,origin)||c.type==='creature'&&!api.canEnter(s,p,c,{origin,execution:true}))continue;
    if(r.g1269Reduction){
     for(const permit of new Set(api.costAltPermits568(s,p,x,c,origin)))for(const base of api.evolutionBases(s,p,c))
      for(const snowReducers of [undefined,...api.snowVariants(s,p,c)]){
@@ -19582,7 +19585,7 @@ const grave=s.players[p].grave.flatMap(x=>{
    const evolutionChoices2693=c.g31Evolution?.zone==='shields'?(api.evolutionBases(s,p,c).length?[{uid:null,g2693Shield:true}]:[]):[c.neoEvolution?null:undefined,...(c.neoEvolution||c.evolution?api.evolutionBases(s,p,c):[])].filter(base=>!c.evolution||base);
    for(const permit of new Set(api.costAltPermits568(s,p,x,c,origin)))for(const base of evolutionChoices2693)for(const snowReducers of[undefined,...api.snowVariants(s,p,c)]){
     const payment={...c,...(origin==='mana'?{civilizations:api.manaColors(c,s,p)}:{}),cost:r.cost,printedCost:c.cost,g568PaymentColors:r.paymentColors,...(r.spell?{g40PayNormally:true}:{}),g27BaseUid:base?.uid??null,summonOrigin:origin,executionUid:x.uid,...(snowReducers?{snowReducers}:{})};
-    if(api.canPay(s,p,payment))out.push({kind:'play',alternative:'sixPhoto',role:'paidAlt568',uid:x.uid,cardId:x.cardId,origin,manaPermit:permit,baseUid:base?.uid??null,...(snowReducers?{snowReducers}:{}),cost:api.summonCost(s,p,payment),label:c.name+(r.g2725NightRush?'をナイトラッシュで':r.condition||r.handOnly?'を条件付きの別コストで':'を別コストで')+(origin==='hand'?'':origin==='mana'?'マナから':origin==='deck'?'山札から':origin==='extra'?'超次元ゾーンから':'墓地から')+(c.type==='spell'?'唱える':'召喚')+(base?.g2693Shield?'・シールド進化GV':base?'・'+card(base).name+'の上に'+(c.neoEvolution?'NEO':'')+'進化':c.neoEvolution?'・進化させず':'')});
+    if(api.canPay(s,p,payment))out.push({kind:'play',alternative:'sixPhoto',role:'paidAlt568',uid:x.uid,cardId:x.cardId,...(r.g2725NightRush&&r.cost===raw.g2818NightAlt?.cost?{g2818NightAlt:true}:{}),origin,manaPermit:permit,baseUid:base?.uid??null,...(snowReducers?{snowReducers}:{}),cost:api.summonCost(s,p,payment),label:c.name+(r.g2725NightRush?'をナイトラッシュで':r.condition||r.handOnly?'を条件付きの別コストで':'を別コストで')+(origin==='hand'?'':origin==='mana'?'マナから':origin==='deck'?'山札から':origin==='extra'?'超次元ゾーンから':'墓地から')+(c.type==='spell'?'唱える':'召喚')+(base?.g2693Shield?'・シールド進化GV':base?'・'+card(base).name+'の上に'+(c.neoEvolution?'NEO':'')+'進化':c.neoEvolution?'・進化させず':'')});
    }
   }
 
@@ -19660,7 +19663,7 @@ for(const x of own.hand){const c=card(x),r=c.g34Role;if(!api.canCast(s,p,c,'hand
    return;
   }
   if(a.role==='paidAlt568'){
-   const origin=a.origin||'hand',x=s.players[p][origin].find(x=>x.uid===a.uid),c=x&&api.zoneCard(s,p,x,origin),r=c?.g568Alt;
+   const origin=a.origin||'hand',x=s.players[p][origin].find(x=>x.uid===a.uid),raw=x&&api.zoneCard(s,p,x,origin),r=a.g2818NightAlt?raw?.g2818NightAlt:raw?.g568Alt,c=raw&&{...raw,g568Alt:r};
    if(!hasAltPayment568(s,p,origin,r)||!api.costAltPermits568(s,p,x,c,origin).includes(a.manaPermit))
     throw Error('別コストの使用条件を満たしていません');
    const payment={...(r.g1269Reduction?{g1269Reduction:r.g1269Reduction}:{cost:r.cost,g568PaymentColors:r.paymentColors}),

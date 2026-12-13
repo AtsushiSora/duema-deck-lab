@@ -16,7 +16,8 @@ export function createOriginalChampionRules(api){
    return amounts.length?[{x,amounts:amounts.sort((a,b)=>b-a)}]:[];
   });
  }
- function sasageFaces2731(s,p,x,origin){const list=faces(card(x.cardId)).map((c,i)=>[i,c]);const c=list[0][1],r=c.g568Alt;return origin==='grave'&&!x.faceDown&&r?.g2725NightRush&&!api.handAbilityIgnored(s,x)?[...list,[0,{...c,cost:r.cost,printedCost:c.cost,g568PaymentColors:r.paymentColors,g2731Night:true}]]:list;}
+ function sasageFaces2731(s,p,x,origin){const list=faces(api.zoneCard(s,p,x,origin)).map((c,i)=>[i,c]),c=list[0][1];return origin==='grave'&&!x.faceDown&&!api.handAbilityIgnored(s,x)?[...list,...[c.g568Alt,c.g2818NightAlt].filter(r=>r?.g2725NightRush).map(r=>[0,{...c,cost:r.cost,printedCost:c.cost,g568PaymentColors:r.paymentColors,g2731Night:true,g2818NightCost:r.cost}])]:list;}
+
  function sasageOptions(amounts){
   if(amounts.length===1)return [{count:1,reduction:amounts[0],defaultReduction:amounts[0]}];
   const totals=[new Set([0])];
@@ -57,7 +58,7 @@ export function createOriginalChampionRules(api){
  case'g39_PointerReveal':{if(!t.owners.length)break;const owner=t.owners[0],rows=[],player=s.players[owner];if(!api.deckLocked(s,owner))for(const x of policyLook(s,owner,player.deck.length,player.deck,api)){rows.push(x);if(card(x).type==='creature')break;}const found=rows.at(-1),x=found&&card(found).type==='creature'?found:null,ids=rows.map(x=>x.uid);(player.g39Protected??=[]).push(...ids);if(rows.length)api.log(s,t.p,'reveal',card(t.source).name+'：'+rows.map(x=>card(x).name).join('・'),{cardId:t.source});queue(s,t,'PointerShuffle',{owner,ids,owners:t.owners.slice(1)});if(x){release(s,owner,[x.uid]);put(s,task('g34_Put',owner,t.source,{controller:t.p,owner,origin:'deck',target:x.uid,execution:false}));}break;}
  case'g39_PointerShuffle':release(s,t.owner,t.ids);api.shuffleLibrary(s,t.owner,[],t.source);queue(s,t,'PointerReveal');break;
  case'g39_Sasage':{
-  const raw=faces(card(t.targetCard))[t.face||0],c=t.g2731Night?{...raw,cost:raw.g568Alt.cost,printedCost:raw.cost,g568PaymentColors:raw.g568Alt.paymentColors}:raw,payment={...c,summonOrigin:t.origin,g39Reduction:t.reduction,executionUid:t.target,
+  const raw=faces(card(t.targetCard))[t.face||0],c=t.g2731Night?{...raw,cost:t.g2818NightCost??raw.g568Alt.cost,printedCost:raw.cost,g568PaymentColors:[]}:raw,payment={...c,summonOrigin:t.origin,g39Reduction:t.reduction,executionUid:t.target,
    ...(c.neoEvolution?{g27BaseUid:t.base||null}:{}),...(t.g464Reducers===undefined?{}:{g464Reducers:t.g464Reducers}),g2739Costs:t.g2739Costs||[]};
   const tap=t.tapUid&&api.summonTapDonors1293(s,t.p).find(x=>x.uid===t.tapUid);
   if(t.tapUid&&!tap)break;
@@ -92,7 +93,7 @@ export function createOriginalChampionRules(api){
  case'g39_SasageCast':{
   const x=own[t.origin].find(x=>x.uid===t.target);
   if(!x)break;
-  const c=faces(card(x))[t.face||0],payment={cost:t.g2739Prepaid?0:t.amount,fixedPayment:true,...(t.g2739Prepaid?{g2739Prepaid:t.g2739Prepaid}:{}),...(t.g2731Night?{g568PaymentColors:c.g568Alt.paymentColors}:{}),...(t.g1498Grant?{g1498Grant:t.g1498Grant}:{})};
+  const c=faces(card(x))[t.face||0],payment={cost:t.g2739Prepaid?0:t.amount,fixedPayment:true,...(t.g2739Prepaid?{g2739Prepaid:t.g2739Prepaid}:{}),...(t.g2731Night?{g568PaymentColors:[]}:{}),...(t.g1498Grant?{g1498Grant:t.g1498Grant}:{})};
   // QA46503: losing the chosen NEO base keeps the card in hand but still pays the declared cost.
   if(t.base&&!api.evolutionBases(s,t.p,c).some(base=>base.uid===t.base)){
    if(!t.g2739Prepaid)api.pay(s,t.p,{...c,...payment,summonOrigin:t.origin});
@@ -136,7 +137,7 @@ export function createOriginalChampionRules(api){
    const count=a.sasage.filter(uid=>uid===x.uid).length;
    return amounts.slice(0,count).reduce((sum,amount)=>sum+amount,total);
   },0);
-  const payment=task('g39_Sasage',p,a.cardId,{target:a.uid,targetCard:a.cardId,face:a.face||0,origin:a.origin||'hand',permit:a.manaPermit,g2731Night:!!a.g2731Night,sasage:a.sasage,reduction,base:a.baseUid,tapUid:a.tapUid,returnUid:a.returnUid,returnIncarnation:a.returnIncarnation});
+  const payment=task('g39_Sasage',p,a.cardId,{target:a.uid,targetCard:a.cardId,face:a.face||0,origin:a.origin||'hand',permit:a.manaPermit,g2731Night:!!a.g2731Night,...(a.g2818NightCost===undefined?{}:{g2818NightCost:a.g2818NightCost}),sasage:a.sasage,reduction,base:a.baseUid,tapUid:a.tapUid,returnUid:a.returnUid,returnIncarnation:a.returnIncarnation});
   const c=faces(card(a.cardId))[a.face||0];
   if(c.g31Evolution?.zones)api.phoenixBeginSasage(s,p,payment);
   else put(s,payment);
@@ -171,7 +172,7 @@ export function createOriginalChampionRules(api){
     if(!api.canPay(view,p,payment))continue;
     const label=c.name+'を'+reductionName+'（'+names+'）で召喚'+(tap?'（'+card(tap).name+'をタップして2軽減）':'')+(returned?'（'+card(returned).name+'を手札に戻して'+c.g2152ReturnDiscount+'軽減）':'');
     for(const permit of permits)out.push({kind:'play',uid:x.uid,cardId:x.cardId,face,origin,manaPermit:permit,
-     baseUid:base?.uid,alternative:'sasage',sasage:donors,...(c.g2731Night?{g2731Night:true}:{}),...(tap?{tapUid:tap.uid}:{}),
+     baseUid:base?.uid,alternative:'sasage',sasage:donors,...(c.g2731Night?{g2731Night:true,g2818NightCost:c.g2818NightCost}:{}),...(tap?{tapUid:tap.uid}:{}),
      ...(returned?{returnUid:returned.uid,returnIncarnation:returned.incarnation||0}:{}),...(differentReduction||tap||returned?{sasageReduction:total}:{}),cost:api.summonCost(view,p,payment),label});
    }
   }
