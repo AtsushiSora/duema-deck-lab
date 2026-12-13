@@ -1,0 +1,271 @@
+{
+  "kind": "card-interaction-review",
+  "status": "verified-local-no-new-defect-found-in-scope",
+  "checkedAt": "2026-12-13T14:19:24.643900+09:00",
+  "baselineCommit": "6a14ac973dfe42a4fd0c0f25a30649c7fd2ce3ea",
+  "supportedNames": 11926,
+  "newCards": 0,
+  "productionCodeChanged": false,
+  "newTestFile": "tests/card-interactions2824.test.mjs",
+  "sourceSha256": "212af1f539434f31ae4dc12c498c8833e98a06dbf1b45eb65220dcc6132be826",
+  "tests": 127,
+  "scope": {
+    "recentCards": 39,
+    "cardIds": [
+      "dm26rp4-022",
+      "dm26rp4-063",
+      "dm26rp4-056",
+      "dm26rp4-059",
+      "dm26rp4-065",
+      "dm26rp4-057",
+      "dm26rp4-055",
+      "dm26rp4-068",
+      "dm26rp4-031",
+      "dm26rp4-042",
+      "dm26rp4-064",
+      "dm26rp4-072",
+      "dm26rp4-035",
+      "dm26rp4-060",
+      "dm26rp4-066",
+      "dm26rp4-054",
+      "dm26rp4-067",
+      "dm26rp4-070",
+      "dm26rp4-076",
+      "dm26rp4-028",
+      "dm26rp4-032",
+      "dm26rp4-037",
+      "dm26rp4-040",
+      "dm26rp4-034",
+      "dm26rp4-051",
+      "dm26rp4-074",
+      "dm26rp4-016",
+      "dm26rp4-003",
+      "dm26rp4-024",
+      "dm26rp4-025",
+      "dm26rp4-026",
+      "dm26rp4-S008",
+      "dm26rp4-014",
+      "dm26rp4-015",
+      "dm26rp4-004",
+      "dm26rp4-020",
+      "dm26rp4-049",
+      "dm26rp4-S009",
+      "dm26rp4-SPR1"
+    ],
+    "entryAndEncryptedResumeCases": 78,
+    "entryDecisionContinuations": 42,
+    "fullGames": 8,
+    "fullGameActions": 628,
+    "fullGameDistinctNewCardsPlayed": 32,
+    "fullGamePolicy": "native chooseAI for the first24 actions of each game; heuristic continuation after that, seeded original40-card decks",
+    "fullGameOutcomes": [
+      {
+        "seed": 282400,
+        "winner": 0,
+        "actions": 62,
+        "turn": 11
+      },
+      {
+        "seed": 282401,
+        "winner": 0,
+        "actions": 92,
+        "turn": 15
+      },
+      {
+        "seed": 282410,
+        "winner": 1,
+        "actions": 100,
+        "turn": 15
+      },
+      {
+        "seed": 282411,
+        "winner": 0,
+        "actions": 70,
+        "turn": 12
+      },
+      {
+        "seed": 282500,
+        "winner": 1,
+        "actions": 70,
+        "turn": 10
+      },
+      {
+        "seed": 282501,
+        "winner": 1,
+        "actions": 98,
+        "turn": 16
+      },
+      {
+        "seed": 282510,
+        "winner": 1,
+        "actions": 65,
+        "turn": 11
+      },
+      {
+        "seed": 282511,
+        "winner": 1,
+        "actions": 71,
+        "turn": 11
+      }
+    ],
+    "actionKinds": {
+      "charge": 95,
+      "toAttack": 101,
+      "endTurn": 93,
+      "play": 90,
+      "extended": 67,
+      "attack": 78,
+      "noBlock": 62,
+      "skipCharge": 6,
+      "block": 14,
+      "orderEffect": 4,
+      "breakShields": 5,
+      "useTrigger": 8,
+      "tapAbility": 4,
+      "orderEntry": 1
+    },
+    "encryptedServiceCombinationTests": 4,
+    "sharedRegressions": 37,
+    "sharedRegressionAreas": [
+      "Barom Spawn all-seal destruction and ordinary one-seal removal",
+      "mana payment, actual selected cards, cancellation, spell-side civilizations, saved payment",
+      "declared attack continuation versus newly prohibited attack declarations",
+      "Kizuna Charger exclusion with original IDs and old deck removal retained"
+    ],
+    "datasetAudit": "All11926 normalized names; 1 excluded Kizuna Charger and no actionable catalogued pending card. Four unpublished Dimension cards remain separately blocked by official rules.",
+    "inputFreeze": "The final test freezes phase2809–2820 IDs; their exact ordered list equals the original v0.722.57 39-card delta used for the first78 runs."
+  },
+  "validation": [
+    {
+      "name": "audit2824-smoke0",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=opening smoke seat0",
+        "tests/card-interactions2824.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 53.962,
+      "log": "tmp/duema-rest24/audit2824-smoke0.log",
+      "sha256": "a45e0e2e2f9f2b0063205945b04d9c8e9ff95adf56bdb893529bdb6ddd9c19e1",
+      "evidence": "tools/card-interactions-evidence2824/audit2824-smoke0.log.gz"
+    },
+    {
+      "name": "audit2824-smoke1",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=opening smoke seat1",
+        "tests/card-interactions2824.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 54.032,
+      "log": "tmp/duema-rest24/audit2824-smoke1.log",
+      "sha256": "860d49344acbcaeed338d0c9f606d87ed99650808ff9994a55c3b78aea61966e",
+      "evidence": "tools/card-interactions-evidence2824/audit2824-smoke1.log.gz"
+    },
+    {
+      "name": "audit2824-core-regression",
+      "command": [
+        "node",
+        "--test",
+        "tests/mana-payment.test.mjs",
+        "tests/chaos-attack-continuation.test.mjs",
+        "tests/barom-spawn-seals.test.mjs",
+        "tests/card-selection-policy.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.614,
+      "log": "tmp/duema-rest24/audit2824-core-regression.log",
+      "sha256": "62b654741be4727663d8e7eec890de83c0260648a60330339bdb951cadde8d79",
+      "evidence": "tools/card-interactions-evidence2824/audit2824-core-regression.log.gz"
+    },
+    {
+      "name": "audit2824-encrypted-cross",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=encrypted service",
+        "tests/card-interactions2824.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.94,
+      "log": "tmp/duema-rest24/audit2824-encrypted-cross.log",
+      "sha256": "ffdf5d5aa0e22deeeb811e97c24cf5fa8a428128962f7c1caf0a548264fb687a",
+      "evidence": "tools/card-interactions-evidence2824/audit2824-encrypted-cross.log.gz"
+    },
+    {
+      "name": "audit2824-games12",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=full game 1-2",
+        "tests/card-interactions2824.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 88.355,
+      "log": "tmp/duema-rest24/audit2824-games12.log",
+      "sha256": "0f5345cbd5bdc0a66485b85cb1fd43709f116d222d01047fee68ea259d703a4d",
+      "evidence": "tools/card-interactions-evidence2824/audit2824-games12.log.gz"
+    },
+    {
+      "name": "audit2824-games03",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=full game 0-3",
+        "tests/card-interactions2824.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 106.888,
+      "log": "tmp/duema-rest24/audit2824-games03.log",
+      "sha256": "e7b5ec9cb7846a5da6d2b99e7e85f66c9f5bef4e24daa498a191c200fa46ac2f",
+      "evidence": "tools/card-interactions-evidence2824/audit2824-games03.log.gz"
+    },
+    {
+      "name": "audit2824-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.998,
+      "log": "tmp/duema-rest24/audit2824-check.log",
+      "sha256": "b31da93b6001bbbfa45c8bffbd4921d3fcfc61801ff33451ef96d1f15ac5148a",
+      "evidence": "tools/card-interactions-evidence2824/audit2824-check.log.gz"
+    },
+    {
+      "name": "audit2824-data",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.726,
+      "log": "tmp/duema-rest24/audit2824-data.log",
+      "sha256": "042b748305d00f3c9a9038990d34a7f69e55e1ec35bb0ff47d696b9fa0d8af51",
+      "evidence": "tools/card-interactions-evidence2824/audit2824-data.log.gz"
+    }
+  ],
+  "check": "passed",
+  "rawScenarioResults": "tools/card-interactions-evidence2824/scenarios.json",
+  "newDefects": [],
+  "limitations": [
+    "This does not certify every ability and every possible combination of all11926 cards. Recent39-card complete ability tests from registration are retained as prior evidence; this review adds entry, encrypted continuation and mixed full-game coverage.",
+    "No live two-account browser match or physical iPhone test was performed. Four integration cases call the real local encrypted authoritative service. Netlify production remains on its prior version.",
+    "Historical full npm test stays 中断・合否未確認; no full-suite or historical long-game aggregate was restarted. Existing unrelated1〜40/1〜60 import test mismatch remains recorded in tools/card-sorting-2822.json.",
+    "SPR2〜SPR5 and post-release official detail/reprint reconciliation remain pending. Existing scheduled release follow-up is unchanged."
+  ],
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}
