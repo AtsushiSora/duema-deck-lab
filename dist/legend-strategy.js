@@ -23,7 +23,7 @@ function basesFor(to,position){
  return field.some(b=>matches(b,to.evolution));
 }
 function supports(base,to){return to.g31Evolution?(to.g31Evolution.conditions||[]).some(c=>matches(base,c)):matches(base,to.evolution)||revolution(base,to);}
-const ramp=f=>['ramp1','ramp2','dragonRamp2','ramp2Return1','dogiRamp','girlsRupia','untapTwoMana','bambooRamp','dedoAllocate'].includes(f.effect)||f.normalCharger||f.recommendRole==='pixie'||['Tower','LifePlan'].includes(f.g51Effect)||f.effect==='fairyMiracle'||f.g34Tasks?.some(t=>t.op==='Ramp');
+const ramp=f=>['ramp1','ramp2','dragonRamp2','ramp2Return1','dogiRamp','girlsRupia','untapTwoMana','bambooRamp','dedoAllocate'].includes(f.effect)||f.normalCharger||f.g34Role==='darkLife'||f.recommendRole==='pixie'||['Tower','LifePlan'].includes(f.g51Effect)||f.effect==='fairyMiracle'||f.g34Tasks?.some(t=>t.op==='Ramp');
 const gate=f=>['heavensGate','dragonSign','saiphogate'].includes(f.effect);
 function recipient(f,g){return creature(f)&&!f.evolution&&(g.effect==='dragonSign'?cost(f)<=7&&colors(f).includes('光')&&race(f,'ドラゴン'):f.blocker&&colors(f).includes('光'));}
 export function legendOpeningBonus(hand,id){
@@ -78,3 +78,18 @@ export function legendKeepBonus(candidate,position){
  return value/Math.max(1,copies);
 }
 
+// Value actual progress toward a legend's route, not just retaining its ace.
+// Linked parts and under-cards are public counts supplied by the native engine.
+export function legendPlanBonus(position){
+ const plan=legendProfile(position.heroId);if(!plan)return 0;
+ const {hand=[],mana=0}=position,battle=(position.battle||[]).filter(x=>!x.sealed&&!x.faceDown),view={...position,battle};
+ let evolution=0,entry=0;
+ for(const x of hand)for(const f of list(x)){
+  if(f.evolution&&basesFor(f,view)){const stage=f.ultimateEvolutionMax?64:f.ultimateEvolution?48:32;evolution=Math.max(evolution,cost(f)<=mana?stage:cost(f)<=mana+1?stage*.625:stage*.25);}
+  if(gate(f)&&mana>=cost(f)-2&&hand.some(y=>y.uid!==x.uid&&list(y).some(b=>recipient(b,f))))entry=Math.max(entry,mana>=cost(f)-1?24:6);
+ }
+ const field=battle.reduce((n,c)=>n+
+  (c.madoDeSuzaku&&c.underCount>=4?30:0)+
+  (plan.style==='gods'&&c.g31God&&c.godLinkCount?Math.min(2,c.godLinkCount)*24:0),0);
+ return Math.max(evolution,entry)+field;
+}

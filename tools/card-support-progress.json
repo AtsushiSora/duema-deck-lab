@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T17:32:28.272259+09:00",
+  "checkedAt": "2026-12-13T17:52:15.950881+09:00",
   "catalogueNames": 11927,
   "supportedNames": 11926,
   "pendingNames": 1,
@@ -989906,6 +989906,113 @@
       "pushed": false,
       "published": false,
       "netlifyUpdated": false
+    },
+    "latestLegendStrength2830": {
+      "artifact": "tools/legend-strength-review2830.json",
+      "status": "focused-verified-local;long-protagonist-match-group-unverified",
+      "baselineCommit": "67c683662e81313e87aa8ae2a411e59e02468de1",
+      "aiVersion": "2.3.445",
+      "supportedNames": 11926,
+      "changedDecks": [
+        "tenchi",
+        "cap"
+      ],
+      "deckChanges": [
+        {
+          "id": "tenchi",
+          "removed": [
+            {
+              "id": "dm06-110",
+              "name": "フェアリー・ライフ",
+              "count": 4
+            },
+            {
+              "id": "dmsd20-015",
+              "name": "ジャスミンの地版",
+              "count": 4
+            }
+          ],
+          "added": [
+            {
+              "id": "dmd25-008",
+              "name": "ダーク・ライフ",
+              "count": 4
+            },
+            {
+              "id": "dmrp01-055",
+              "name": "桜風妖精ステップル",
+              "count": 4
+            }
+          ],
+          "reason": "Dark mana sources4→8; cost≤3 Nature non-evolution creatures suitable for Shinbo4→8. Retain Kenji and Pegasus signatures; preserve forty cards and all limits."
+        },
+        {
+          "id": "cap",
+          "removed": [
+            {
+              "id": "dmrp17-073",
+              "name": "エナジー・Re:ライト",
+              "count": 4
+            },
+            {
+              "id": "dm05-024",
+              "name": "アクア・サーファー",
+              "count": 4
+            }
+          ],
+          "added": [
+            {
+              "id": "dmbd08-b-004",
+              "name": "堕呪 ギャプドゥ",
+              "count": 4
+            },
+            {
+              "id": "dmrp07-070",
+              "name": "堕呪 カージグリ",
+              "count": 4
+            }
+          ],
+          "reason": "Magic Device spells8→16, adding draw and bounce trigger materials for the existing Giru ace. Retain40 cards, mono-Water theme and signature."
+        }
+      ],
+      "completedCaseConfigurations": 158,
+      "nativeWorkerPositions": 16,
+      "nativeRequests": 32,
+      "nativeFallbacks": 0,
+      "check": "passed",
+      "remainingVerification": [
+        {
+          "target": "tests/strategic-ai.test.mjs: strategic AI completes every supported configuration legally and conserves all cards",
+          "status": "interrupted-no-verdict",
+          "reason": "Negative name filter unexpectedly included the49-configuration long case. Stopped this turn's child after189.5seconds (overall group353.277seconds). No per-configuration checkpoints were emitted, so no configuration completion is inferred.",
+          "followUp": "If broader coverage is required, run separately bounded configurations with explicit positive selection and saved checkpoints. Do not restart this whole file/group."
+        },
+        {
+          "target": "native CPU timing: new-abyss-main and magic-charge",
+          "status": "improved-in2828-but-remains-slow",
+          "reason": "Current same-process median approximately4.73s and3.06s on this Mac; unchanged actions and node budgets. Focused tactical improvement does not resolve these existing latency findings."
+        },
+        {
+          "target": "real-device and remote friend-match validation",
+          "status": "not-run-this-turn",
+          "reason": "Native worker and encrypted room save restoration verified. No physical iPhone / remote Firestore two-account test or Netlify update this turn."
+        },
+        {
+          "target": "tests/hero-challenge.test.mjs: challenge games finish, preserve eighty identities and restore all choices with deterministic draws",
+          "status": "interrupted-no-verdict",
+          "reason": "A broad regression invocation included this12-game plus replay loop. Its bounded runner terminated the invocation at570.017seconds. No per-game completion checkpoints were emitted, so no full-match outcomes are inferred.69 other completed cases are retained;13 challenge unit cases and21 hero/legend strategy cases passed separately.",
+          "followUp": "Do not restart this whole long group. If full-match coverage is needed, split by hero and seed with per-game checkpoints and individual runtime bounds."
+        },
+        {
+          "target": "updated Tenchi native checkpoint latency",
+          "status": "open-performance-finding",
+          "reason": "Production worker returned legal deterministic actions without fallback and kept the event loop alive, but this updated60-move checkpoint takes7350.48ms cold and7021.03ms warm on this Mac. No phone-speed claim."
+        }
+      ],
+      "fullSuiteStatusPreserved": "中断・合否未確認",
+      "pushed": false,
+      "published": false,
+      "netlifyUpdated": false
     }
   },
   "registeredCardVerification": {
@@ -1042463,6 +1042570,113 @@
           "target": "real-device and remote friend-match validation",
           "status": "not-run-this-turn",
           "reason": "Native worker and encrypted room save restoration verified. No physical iPhone / remote Firestore two-account test or Netlify update this turn."
+        }
+      ],
+      "fullSuiteStatusPreserved": "中断・合否未確認",
+      "pushed": false,
+      "published": false,
+      "netlifyUpdated": false
+    },
+    "latestLegendStrength2830": {
+      "artifact": "tools/legend-strength-review2830.json",
+      "status": "focused-verified-local;long-protagonist-match-group-unverified",
+      "baselineCommit": "67c683662e81313e87aa8ae2a411e59e02468de1",
+      "aiVersion": "2.3.445",
+      "supportedNames": 11926,
+      "changedDecks": [
+        "tenchi",
+        "cap"
+      ],
+      "deckChanges": [
+        {
+          "id": "tenchi",
+          "removed": [
+            {
+              "id": "dm06-110",
+              "name": "フェアリー・ライフ",
+              "count": 4
+            },
+            {
+              "id": "dmsd20-015",
+              "name": "ジャスミンの地版",
+              "count": 4
+            }
+          ],
+          "added": [
+            {
+              "id": "dmd25-008",
+              "name": "ダーク・ライフ",
+              "count": 4
+            },
+            {
+              "id": "dmrp01-055",
+              "name": "桜風妖精ステップル",
+              "count": 4
+            }
+          ],
+          "reason": "Dark mana sources4→8; cost≤3 Nature non-evolution creatures suitable for Shinbo4→8. Retain Kenji and Pegasus signatures; preserve forty cards and all limits."
+        },
+        {
+          "id": "cap",
+          "removed": [
+            {
+              "id": "dmrp17-073",
+              "name": "エナジー・Re:ライト",
+              "count": 4
+            },
+            {
+              "id": "dm05-024",
+              "name": "アクア・サーファー",
+              "count": 4
+            }
+          ],
+          "added": [
+            {
+              "id": "dmbd08-b-004",
+              "name": "堕呪 ギャプドゥ",
+              "count": 4
+            },
+            {
+              "id": "dmrp07-070",
+              "name": "堕呪 カージグリ",
+              "count": 4
+            }
+          ],
+          "reason": "Magic Device spells8→16, adding draw and bounce trigger materials for the existing Giru ace. Retain40 cards, mono-Water theme and signature."
+        }
+      ],
+      "completedCaseConfigurations": 158,
+      "nativeWorkerPositions": 16,
+      "nativeRequests": 32,
+      "nativeFallbacks": 0,
+      "check": "passed",
+      "remainingVerification": [
+        {
+          "target": "tests/strategic-ai.test.mjs: strategic AI completes every supported configuration legally and conserves all cards",
+          "status": "interrupted-no-verdict",
+          "reason": "Negative name filter unexpectedly included the49-configuration long case. Stopped this turn's child after189.5seconds (overall group353.277seconds). No per-configuration checkpoints were emitted, so no configuration completion is inferred.",
+          "followUp": "If broader coverage is required, run separately bounded configurations with explicit positive selection and saved checkpoints. Do not restart this whole file/group."
+        },
+        {
+          "target": "native CPU timing: new-abyss-main and magic-charge",
+          "status": "improved-in2828-but-remains-slow",
+          "reason": "Current same-process median approximately4.73s and3.06s on this Mac; unchanged actions and node budgets. Focused tactical improvement does not resolve these existing latency findings."
+        },
+        {
+          "target": "real-device and remote friend-match validation",
+          "status": "not-run-this-turn",
+          "reason": "Native worker and encrypted room save restoration verified. No physical iPhone / remote Firestore two-account test or Netlify update this turn."
+        },
+        {
+          "target": "tests/hero-challenge.test.mjs: challenge games finish, preserve eighty identities and restore all choices with deterministic draws",
+          "status": "interrupted-no-verdict",
+          "reason": "A broad regression invocation included this12-game plus replay loop. Its bounded runner terminated the invocation at570.017seconds. No per-game completion checkpoints were emitted, so no full-match outcomes are inferred.69 other completed cases are retained;13 challenge unit cases and21 hero/legend strategy cases passed separately.",
+          "followUp": "Do not restart this whole long group. If full-match coverage is needed, split by hero and seed with per-game checkpoints and individual runtime bounds."
+        },
+        {
+          "target": "updated Tenchi native checkpoint latency",
+          "status": "open-performance-finding",
+          "reason": "Production worker returned legal deterministic actions without fallback and kept the event loop alive, but this updated60-move checkpoint takes7350.48ms cold and7021.03ms warm on this Mac. No phone-speed claim."
         }
       ],
       "fullSuiteStatusPreserved": "中断・合否未確認",

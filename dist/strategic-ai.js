@@ -1,5 +1,5 @@
 import {gameOutcome} from './game-outcome.js';
-import {legendProfile,legendKeepBonus} from './legend-strategy.js?v=0.722.3';
+import {legendProfile,legendKeepBonus,legendPlanBonus} from './legend-strategy.js?v=0.722.3';
 // Bounded planning over public positions. Unknown cards stay unknown: no actual
 // deck order, shields, opponent hand, game seed or game RNG enters this module.
 import {heroCardRole} from './hero-draw.js?v=0.722.3';
@@ -116,7 +116,7 @@ export function createStrategicAI(api){
   if(id==='kira'&&x.cardId==='dm24ex4-032')return 'setup';
   return heroCardRole(id,x.cardId);
  }
- function legendPosition(s,p){const own=s.players[p];return {heroId:hero(s,p),mana:own.mana.length,hand:own.hand.map(y=>({id:y.cardId,uid:y.uid,faces:faces(card(y))})),battle:own.battle.map(y=>({...effective(y,s),id:y.cardId})),manaCards:own.mana.map(card),grave:own.grave.map(card)};}
+ function legendPosition(s,p){const own=s.players[p];return {heroId:hero(s,p),mana:own.mana.length,hand:own.hand.map(y=>({id:y.cardId,uid:y.uid,faces:faces(card(y))})),battle:own.battle.map(y=>({...effective(y,s),id:y.cardId,sealed:!!y.sealed,faceDown:!!y.faceDown,underCount:y.under?.length||0,godLinkCount:y.godLinks?.length||0})),manaCards:own.mana.map(card),grave:own.grave.map(card)};}
  function keepValue(s,p,x,legendView=null,combo=null){
   const id=hero(s,p),own=s.players[p],c=card(x),retained=(combo||comboPlan(s,p).keep).get(x.uid)||0;if(!id&&!c.g40Fiona&&!c.g40Acashic&&!c.g40Chuchu)return retained;
   const hasField=own.battle.some(y=>card(y).g40Acashic&&effective(y,s).g40Acashic),manaField=own.mana.some(y=>card(y).g40Acashic),fiona=own.hand.some(y=>card(y).g40Fiona);
@@ -321,10 +321,10 @@ export function createStrategicAI(api){
  }
  function value(s,p){
   if(gameOutcome(s))return gameOutcome(s)==='win'?(s.winner===p?100000:-100000):gameOutcome(s)==='mutual-loss'?-100000:0;
-  const own=s.players[p],opp=s.players[1-p],mana=own.mana.length,combo=comboPlan(s,p);
+  const own=s.players[p],opp=s.players[1-p],mana=own.mana.length,combo=comboPlan(s,p),legendView=legendProfile(hero(s,p))?legendPosition(s,p):null;
   const counts=new Map();for(const x of own.hand)counts.set(x.cardId,(counts.get(x.cardId)||0)+1);
   const hand=own.hand.reduce((n,x)=>{const c=card(x),engine=isEngine(c);
-   return n+6+(body(c)?3:0)+(api.summonCost(s,p,c)<=mana+1?2:0)+(engine?12/counts.get(x.cardId):0)+keepValue(s,p,x,null,combo.keep)*.15;},0);
+   return n+6+(body(c)?3:0)+(api.summonCost(s,p,c)<=mana+1?2:0)+(engine?12/counts.get(x.cardId):0)+keepValue(s,p,x,legendView,combo.keep)*.15;},0);
   const gravePlan=(own.hand.some(x=>card(x).graveSpellReduction)?own.grave.filter(x=>faces(card(x)).some(c=>c.type==='spell')).length*4:0)+
    (own.hand.some(x=>card(x).graveCreatureReduction||card(x).graveEvolution)?own.grave.filter(x=>body(card(x))).length*2:0);
   const colors=new Set(own.mana.flatMap(x=>api.colors(card(x)))).size;
@@ -333,7 +333,7 @@ export function createStrategicAI(api){
   const heroPlan=hero(s,p)?own.battle.reduce((n,x)=>n+(characterRole(hero(s,p),x)==='engine'?35:0),0)+
    (own.battle.some(x=>effective(x,s).abyssLordGrave)?Math.min(5,own.grave.filter(x=>/アビス/.test(card(x).race)).length)*8:0):0;
   const championPlan=own.battle.some(x=>card(x).g40Acashic&&effective(x,s).g40Acashic)?80:own.mana.some(x=>card(x).g40Acashic)&&own.hand.some(x=>card(x).g40Fiona)?50:0;
-  return board(s,p)-board(s,1-p)*1.08+hand+gravePlan+heroPlan+championPlan+combo.equity-opp.hand.length*5+
+  return board(s,p)-board(s,1-p)*1.08+hand+gravePlan+heroPlan+championPlan+combo.equity+(legendView?legendPlanBonus(legendView):0)-opp.hand.length*5+
    Math.min(mana,7)*(hero(s,p)?18:11)+Math.max(0,Math.min(mana-7,5))*3+colors*2+safety+
    pressure(s,p)+entryBattleTempo(s,p)-(own.shields.length<danger?18:0)-(own.deck.length<=3?(4-own.deck.length)*16:0);
  }

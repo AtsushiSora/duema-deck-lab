@@ -1,0 +1,520 @@
+{
+  "kind": "legend-native-strategy-and-two-deck-improvements",
+  "checkedAt": "2026-12-13T17:52:15.950881+09:00",
+  "baselineCommit": "67c683662e81313e87aa8ae2a411e59e02468de1",
+  "status": "focused-verified-local;long-protagonist-match-group-unverified",
+  "versions": {
+    "engineUnchanged": "0.605.94",
+    "previousAI": "2.3.444",
+    "currentAI": "2.3.445",
+    "schemaUnchanged": 1
+  },
+  "changes": [
+    {
+      "behavior": "Legend-only evaluation rewards a valid next evolution stage, ready Dragon Sign / gate pair, established four-material De Suzaku lock and actual God-linked parts.",
+      "evidence": "All8 both-seat tactical route positions change from wasting a combo piece or a vanilla summon to retaining/deploying the intended route. Both-seat real evolution, Dragon Sign, G-Link, Mugen Gate and immediate win tests pass."
+    },
+    {
+      "behavior": "Cache each projected legend position once per value evaluation. Use only own/public fields, including public sealed flags and physical under/link counts.",
+      "evidence": "Private-identity/live-RNG and deterministic restored-state assertions; native workers remain responsive."
+    },
+    {
+      "behavior": "After explicit authorization, change only Tenchi and Cap CPU deck compositions and their priorities. Teach existing draw/opening policy that Dark Life and Stepple are accelerators.",
+      "evidence": "All28 stable legend IDs, names, signatures and other deck metadata retained; the other26 compositions remain byte-equivalent as parsed. All28 lists validate; existing saved old-deck checkpoints continue."
+    }
+  ],
+  "deckChanges": [
+    {
+      "id": "tenchi",
+      "removed": [
+        {
+          "id": "dm06-110",
+          "name": "フェアリー・ライフ",
+          "count": 4
+        },
+        {
+          "id": "dmsd20-015",
+          "name": "ジャスミンの地版",
+          "count": 4
+        }
+      ],
+      "added": [
+        {
+          "id": "dmd25-008",
+          "name": "ダーク・ライフ",
+          "count": 4
+        },
+        {
+          "id": "dmrp01-055",
+          "name": "桜風妖精ステップル",
+          "count": 4
+        }
+      ],
+      "reason": "Dark mana sources4→8; cost≤3 Nature non-evolution creatures suitable for Shinbo4→8. Retain Kenji and Pegasus signatures; preserve forty cards and all limits."
+    },
+    {
+      "id": "cap",
+      "removed": [
+        {
+          "id": "dmrp17-073",
+          "name": "エナジー・Re:ライト",
+          "count": 4
+        },
+        {
+          "id": "dm05-024",
+          "name": "アクア・サーファー",
+          "count": 4
+        }
+      ],
+      "added": [
+        {
+          "id": "dmbd08-b-004",
+          "name": "堕呪 ギャプドゥ",
+          "count": 4
+        },
+        {
+          "id": "dmrp07-070",
+          "name": "堕呪 カージグリ",
+          "count": 4
+        }
+      ],
+      "reason": "Magic Device spells8→16, adding draw and bounce trigger materials for the existing Giru ace. Retain40 cards, mono-Water theme and signature."
+    }
+  ],
+  "unchanged": "Card definitions, ability texts, costs, powers, card IDs, all11926 registered names, user decks/history, challenge progress keys, save schema and opening/draw card counts.",
+  "validation": {
+    "completedCaseConfigurations": 158,
+    "uniqueCompletedNamedAssertions": 152,
+    "naturalConfigurations": 6,
+    "breakdown": {
+      "completedGenericDefenseComboFinishCases": 69,
+      "legendRouteCases": 23,
+      "deckHeroLegendCases": 31,
+      "positivelySelectedChallengeCases": 13,
+      "nativeWorkerPositions": 16,
+      "naturalSixtyMoveConfigurations": 6
+    },
+    "nativeRequests": 32,
+    "nativeFallbacks": 0,
+    "nativeManifest": "tools/legend-strength-cases2830.json",
+    "nativeResults": "tools/legend-strength-evidence2830/worker-results.json",
+    "naturalResults": "tools/legend-strength-evidence2830/natural-results.json",
+    "check": "passed",
+    "cardAudit": "passed",
+    "cardCounts": {
+      "rows": 11926,
+      "uniqueIds": 11926,
+      "normalizedUnique": 11926
+    },
+    "maximumRunSeconds": 570.017,
+    "fullNpmTest": "not-run;interrupted/no-verdict retained",
+    "broad49ConfigurationGroup": "not-run;earlier interruption retained",
+    "runs": [
+      {
+        "name": "legend2830-baseline",
+        "command": [
+          "node",
+          "tmp/duema-legend2830/probe.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.434,
+        "log": "tmp/duema-rest24/legend2830-baseline.log",
+        "sha256": "1aa4d06cdf6b6847b59c87923323fbb67c15d31ed2b5bb1cbd0ad4a6aa56c196",
+        "evidenceLog": "tools/legend-strength-evidence2830/logs/legend2830-baseline.log.gz",
+        "classification": "preliminary/superseded development check"
+      },
+      {
+        "name": "legend2830-probe-after",
+        "command": [
+          "node",
+          "tmp/duema-legend2830/probe.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.36,
+        "log": "tmp/duema-rest24/legend2830-probe-after.log",
+        "sha256": "8d5188cb7a8d7e5b02b63eb269739ca964415f70e8ce94391810f2a6f430ac49",
+        "evidenceLog": "tools/legend-strength-evidence2830/logs/legend2830-probe-after.log.gz",
+        "classification": "preliminary/superseded development check"
+      },
+      {
+        "name": "legend2830-routes",
+        "command": [
+          "node",
+          "--test",
+          "tests/legend-routes2830.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 16.764,
+        "log": "tmp/duema-rest24/legend2830-routes.log",
+        "sha256": "0e0db725e7eb003cd66e51bc571b5c9f996659b112e4ba6741dc0ea3004a1535",
+        "evidenceLog": "tools/legend-strength-evidence2830/logs/legend2830-routes.log.gz",
+        "classification": "preliminary/superseded development check"
+      },
+      {
+        "name": "legend2830-evolution",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=Tenchi deploys",
+          "tests/legend-routes2830.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 4.281,
+        "log": "tmp/duema-rest24/legend2830-evolution.log",
+        "sha256": "abf3e897805a01ae045f04e590956cfb02761a2a20e8a04b7e1dda929ce0778b",
+        "evidenceLog": "tools/legend-strength-evidence2830/logs/legend2830-evolution.log.gz",
+        "classification": "preliminary/superseded development check"
+      },
+      {
+        "name": "legend2830-evolution-route",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=Tenchi deploys",
+          "tests/legend-routes2830.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 12.838,
+        "log": "tmp/duema-rest24/legend2830-evolution-route.log",
+        "sha256": "d797234fc4cfb9dd8d8be32574dc400c98bde98138731fcbfb3acd4f02e4128a",
+        "evidenceLog": "tools/legend-strength-evidence2830/logs/legend2830-evolution-route.log.gz",
+        "classification": "preliminary/superseded development check"
+      },
+      {
+        "name": "legend2830-natural-zero",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=legend natural sixty-move zero",
+          "tests/legend-natural2830.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 37.308,
+        "log": "tmp/duema-rest24/legend2830-natural-zero.log",
+        "sha256": "cf0f9da4e75c1a1f9c64b62c3a272a3b07dc124f04a17c5242265ff7df3ee4c8",
+        "evidenceLog": "tools/legend-strength-evidence2830/logs/legend2830-natural-zero.log.gz",
+        "classification": "passed comparison or validation"
+      },
+      {
+        "name": "legend2830-comparison",
+        "command": [
+          "node",
+          "tmp/duema-legend2830/freeze-and-compare.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 9.734,
+        "log": "tmp/duema-rest24/legend2830-comparison.log",
+        "sha256": "e43dadd808b6e864b6dc8b5c41036ba45fae66c81e09b997fb8a2cba3a742a38",
+        "evidenceLog": "tools/legend-strength-evidence2830/logs/legend2830-comparison.log.gz",
+        "classification": "preliminary/superseded development check"
+      },
+      {
+        "name": "legend2830-natural-lucifer",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=legend natural sixty-move lucifer",
+          "tests/legend-natural2830.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 49.93,
+        "log": "tmp/duema-rest24/legend2830-natural-lucifer.log",
+        "sha256": "683659bbc1e1e3e77c78f95d05cd588806420a64751d34f28e566713477aefc4",
+        "evidenceLog": "tools/legend-strength-evidence2830/logs/legend2830-natural-lucifer.log.gz",
+        "classification": "passed comparison or validation"
+      },
+      {
+        "name": "legend2830-natural-tenchi",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=legend natural sixty-move tenchi",
+          "tests/legend-natural2830.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 67.355,
+        "log": "tmp/duema-rest24/legend2830-natural-tenchi.log",
+        "sha256": "5a249a960d7e279e0bb313d00a370cbf8a0873f83a82ae451db4202b33c61a54",
+        "evidenceLog": "tools/legend-strength-evidence2830/logs/legend2830-natural-tenchi.log.gz",
+        "classification": "passed comparison or validation"
+      },
+      {
+        "name": "legend2830-natural-izumo",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=legend natural sixty-move izumo",
+          "tests/legend-natural2830.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 73.14,
+        "log": "tmp/duema-rest24/legend2830-natural-izumo.log",
+        "sha256": "3855554b6f6f69e63535692352ed24d45325d79d06ebe334972f9cc37595c641",
+        "evidenceLog": "tools/legend-strength-evidence2830/logs/legend2830-natural-izumo.log.gz",
+        "classification": "passed comparison or validation"
+      },
+      {
+        "name": "legend2830-routes-final",
+        "command": [
+          "node",
+          "--test",
+          "tests/legend-routes2830.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 39.31,
+        "log": "tmp/duema-rest24/legend2830-routes-final.log",
+        "sha256": "d1252256e9ba05a804e29af382e22bcac36d5916b5dd9dd6373b2b55a1207f90",
+        "evidenceLog": "tools/legend-strength-evidence2830/logs/legend2830-routes-final.log.gz",
+        "classification": "passed comparison or validation"
+      },
+      {
+        "name": "legend2830-deck-regression",
+        "command": [
+          "node",
+          "--test",
+          "tests/legend-decks2830.test.mjs",
+          "tests/legend-strategy.test.mjs",
+          "tests/hero-strategy.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 5.868,
+        "log": "tmp/duema-rest24/legend2830-deck-regression.log",
+        "sha256": "70d789667e8831d30ddbc89f9ae3972292a1f26c4d9149419f0546ac90080e09",
+        "evidenceLog": "tools/legend-strength-evidence2830/logs/legend2830-deck-regression.log.gz",
+        "classification": "final relevant comparison or validation; initial failed assertions superseded as documented"
+      },
+      {
+        "name": "legend2830-final-comparison",
+        "command": [
+          "node",
+          "tmp/duema-legend2830/freeze-and-compare.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 7.88,
+        "log": "tmp/duema-rest24/legend2830-final-comparison.log",
+        "sha256": "80c0c3c732e59401bb40733b77f98522c5c1d7dbf6a6ce86c3a254df6359e2f9",
+        "evidenceLog": "tools/legend-strength-evidence2830/logs/legend2830-final-comparison.log.gz",
+        "classification": "passed comparison or validation"
+      },
+      {
+        "name": "legend2830-updated-cap",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=legend natural sixty-move cap",
+          "tests/legend-natural2830.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 37.144,
+        "log": "tmp/duema-rest24/legend2830-updated-cap.log",
+        "sha256": "b2e4c01a1cfc78fdf31c29cc8d8576a474dbb1c7e61e7145c4e17f06d9b345ef",
+        "evidenceLog": "tools/legend-strength-evidence2830/logs/legend2830-updated-cap.log.gz",
+        "classification": "passed comparison or validation"
+      },
+      {
+        "name": "legend2830-challenge-focused",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=^(all four protagonists|a challenge is|CPU draws|normal CPU draw|hero selection|reserved look|milling and mana|reaching an empty|public draw scoring|progress records|challenge UI|draw policy|a revolution-ready)",
+          "tests/hero-challenge.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.282,
+        "log": "tmp/duema-rest24/legend2830-challenge-focused.log",
+        "sha256": "fef4dd30f1378583ad7e81d62c6a25768c7e95ed885dee4c0129aa1b8741c01a",
+        "evidenceLog": "tools/legend-strength-evidence2830/logs/legend2830-challenge-focused.log.gz",
+        "classification": "passed comparison or validation"
+      },
+      {
+        "name": "legend2830-new-void-route",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=Cap uses new",
+          "tests/legend-decks2830.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 4.155,
+        "log": "tmp/duema-rest24/legend2830-new-void-route.log",
+        "sha256": "5b5b6e0819d556a28fbc7a8ba720a66200aa66dca870cbfe7c6504132889118e",
+        "evidenceLog": "tools/legend-strength-evidence2830/logs/legend2830-new-void-route.log.gz",
+        "classification": "passed comparison or validation"
+      },
+      {
+        "name": "legend2830-check",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 34.103,
+        "log": "tmp/duema-rest24/legend2830-check.log",
+        "sha256": "b31da93b6001bbbfa45c8bffbd4921d3fcfc61801ff33451ef96d1f15ac5148a",
+        "evidenceLog": "tools/legend-strength-evidence2830/logs/legend2830-check.log.gz",
+        "classification": "passed comparison or validation"
+      },
+      {
+        "name": "legend2830-updated-tenchi",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=legend natural sixty-move tenchi",
+          "tests/legend-natural2830.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 60.263,
+        "log": "tmp/duema-rest24/legend2830-updated-tenchi.log",
+        "sha256": "755dd08612b02b183ff3bb3e3ef26cb6b4448da09645d9b251c0f05117b64f01",
+        "evidenceLog": "tools/legend-strength-evidence2830/logs/legend2830-updated-tenchi.log.gz",
+        "classification": "passed comparison or validation"
+      },
+      {
+        "name": "legend2830-card-audit",
+        "command": [
+          "node",
+          "tools/audit-card-support.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.976,
+        "log": "tmp/duema-rest24/legend2830-card-audit.log",
+        "sha256": "042b748305d00f3c9a9038990d34a7f69e55e1ec35bb0ff47d696b9fa0d8af51",
+        "evidenceLog": "tools/legend-strength-evidence2830/logs/legend2830-card-audit.log.gz",
+        "classification": "passed comparison or validation"
+      },
+      {
+        "name": "legend2830-native-worker",
+        "command": [
+          "node",
+          "--test",
+          "tests/cpu-midlate2826.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 33.783,
+        "log": "tmp/duema-rest24/legend2830-native-worker.log",
+        "sha256": "1030959a323c36504a7e38702c745f6dedebed155ffdaad3df713149a1d1bce0",
+        "evidenceLog": "tools/legend-strength-evidence2830/logs/legend2830-native-worker.log.gz",
+        "classification": "final relevant comparison or validation; initial failed assertions superseded as documented"
+      },
+      {
+        "name": "legend2830-native-direct",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=legend-direct",
+          "tests/cpu-midlate2826.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.334,
+        "log": "tmp/duema-rest24/legend2830-native-direct.log",
+        "sha256": "bbb646b7dbc46151923f837c4006e7d433e5c98a242573b9b31a23540db95896",
+        "evidenceLog": "tools/legend-strength-evidence2830/logs/legend2830-native-direct.log.gz",
+        "classification": "passed comparison or validation"
+      },
+      {
+        "name": "legend2830-core-regression",
+        "command": [
+          "node",
+          "--test",
+          "tests/legend-strategy.test.mjs",
+          "tests/hero-strategy.test.mjs",
+          "tests/hero-challenge.test.mjs",
+          "tests/cpu-archetypes2829.test.mjs",
+          "tests/ai-defense-allocation.test.mjs",
+          "tests/cpu-strength2828.test.mjs"
+        ],
+        "code": 1,
+        "timedout": true,
+        "seconds": 570.017,
+        "log": "tmp/duema-rest24/legend2830-core-regression.log",
+        "sha256": "13465ba011bff2d947f4a75df325c311e55b6d949a3b0c5d2893e69da0e5b612",
+        "evidenceLog": "tools/legend-strength-evidence2830/logs/legend2830-core-regression.log.gz",
+        "classification": "completed cases retained;timeout/no group verdict"
+      }
+    ]
+  },
+  "comparison": {
+    "artifact": "tools/legend-strength-evidence2830/comparison.json",
+    "routeChanges": 8,
+    "positions": 10,
+    "method": "Frozen identical tactical positions, full old/new native policies; no measured match win-rate or speed guarantee. Baseline pins engine, strategicAI, legend strategy, hero draw and character plans."
+  },
+  "developmentCorrections": [
+    "A Tenchi test incorrectly required immediate Shinbo on the next turn; it now allows a useful Bronze Arm ramp first and proves actual legal evolution within a bounded continuation.",
+    "A new Cap test initially required Gap before any other spell. The alternate legal Brain→Gap→Giru-from-grave route also works and is now verified rather than rejected.",
+    "Two native fixtures initially requested a forced-only winner assertion after toAttack, but the next step legitimately offers both attack and endTurn. Their native assertion now checks phase advance; actual direct victory is separately verified for all4 legends in both seats."
+  ],
+  "remainingVerification": [
+    {
+      "target": "tests/strategic-ai.test.mjs: strategic AI completes every supported configuration legally and conserves all cards",
+      "status": "interrupted-no-verdict",
+      "reason": "Negative name filter unexpectedly included the49-configuration long case. Stopped this turn's child after189.5seconds (overall group353.277seconds). No per-configuration checkpoints were emitted, so no configuration completion is inferred.",
+      "followUp": "If broader coverage is required, run separately bounded configurations with explicit positive selection and saved checkpoints. Do not restart this whole file/group."
+    },
+    {
+      "target": "native CPU timing: new-abyss-main and magic-charge",
+      "status": "improved-in2828-but-remains-slow",
+      "reason": "Current same-process median approximately4.73s and3.06s on this Mac; unchanged actions and node budgets. Focused tactical improvement does not resolve these existing latency findings."
+    },
+    {
+      "target": "real-device and remote friend-match validation",
+      "status": "not-run-this-turn",
+      "reason": "Native worker and encrypted room save restoration verified. No physical iPhone / remote Firestore two-account test or Netlify update this turn."
+    },
+    {
+      "target": "tests/hero-challenge.test.mjs: challenge games finish, preserve eighty identities and restore all choices with deterministic draws",
+      "status": "interrupted-no-verdict",
+      "reason": "A broad regression invocation included this12-game plus replay loop. Its bounded runner terminated the invocation at570.017seconds. No per-game completion checkpoints were emitted, so no full-match outcomes are inferred.69 other completed cases are retained;13 challenge unit cases and21 hero/legend strategy cases passed separately.",
+      "followUp": "Do not restart this whole long group. If full-match coverage is needed, split by hero and seed with per-game checkpoints and individual runtime bounds."
+    },
+    {
+      "target": "updated Tenchi native checkpoint latency",
+      "status": "open-performance-finding",
+      "reason": "Production worker returned legal deterministic actions without fallback and kept the event loop alive, but this updated60-move checkpoint takes7350.48ms cold and7021.03ms warm on this Mac. No phone-speed claim."
+    }
+  ],
+  "limitations": [
+    "Sixty-move natural prefixes are not comprehensive complete-match tests or a win-rate benchmark. One old-deck Izumo prefix ends in a loss; no universal strength claim is made.",
+    "Natural runs and tactical comparisons overlapped other test processes; wall-clock durations are descriptive only.",
+    "Four unreleased Dimension Cell rules/reprint records and prior registered-card verification remain untouched. Kizuna Charger stays excluded."
+  ],
+  "sourceHashes": {
+    "dist/engine.js": "ecc01a4e501eb1ef4bd28324065299262a0731b7fa84881d194cda670617d68a",
+    "dist/strategic-ai.js": "6663ad56f59997610a7a7c61ac10d60440cd1b039d3d6dd2863aa8bc2aa737b9",
+    "dist/legend-strategy.js": "937f676641d48e3cbd8a87de1ddcb04029536c3cb4dd1ffc3d07587fae3a80ae",
+    "dist/hero-draw.js": "8d3abb1a7f23391d8708f0fa5a5ce82eeaf6c85a0a57e3fe47b2fbe490ed74e0",
+    "dist/character-plans.js": "783e433945f0d984af2f1a2218faad9f03d2f0c3e7694eb93599b96affbe4909",
+    "dist/character-decks.json": "aa7eb68acd8122d3f343417f65156a2128c96d15e23f24d28a5ac1a8fc867abd",
+    "dist/cards.json": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311",
+    "dist/catalogue.js": "78b5ee32597632fcb375445fef5b544df151f32ad8a29eab3ae8ce01052e0b1e",
+    "tests/legend-routes2830.test.mjs": "60d4059b31e68b4bc100082270c72b7336a968c489e8367d84d9b12c6910c106",
+    "tests/legend-decks2830.test.mjs": "e20b583edb718fe9bb1ed10ba92566705972798f24163244aa4e40ac0fecf9cd",
+    "tests/legend-natural2830.test.mjs": "2738aa4a49e08e2b68431883fb4001716fbc636bb2080013eb5473d046c3f8b9",
+    "tests/legend-route-fixture2830.mjs": "9cad02b74b019157abfa9549d9c1859b689d3bd2344cc159b332abe3985cbc94"
+  },
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}

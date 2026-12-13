@@ -19,6 +19,7 @@ const plans={
 };
 export function heroCardRole(heroId,id){const plan=plans[heroId]||CHARACTER_PLANS[heroId];return plan&&['setup','bridge','engine'].find(k=>plan[k]?.includes(id))||'';}
 const ramps=new Set(['ramp1','ramp2','dragonRamp2','ramp2Return1','girlsRupia','dogiRamp','untapTwoMana']);
+const ramp=f=>ramps.has(f.effect)||f.g34Role==='darkLife'||f.g55Stepple;
 const removal=new Set(['destroy','destroySmall','destroyUntapped','destroy6000','destroyWeakerLimitNextTurn','bounce','bounceSmall','tapAll','vtBounce','abyssMurder','abyssMakua','abyssSis','superheroSweep']);
 const cheap=c=>Math.min(30,Number(c.cost)||0);
 const colors=c=>[...new Set(c.faces.flatMap(f=>f.civilizations||[]))];
@@ -36,7 +37,7 @@ export function chooseHeroOpening(candidates,heroId){
    for(const f of early){
     const others=hand.filter(x=>x.uid!==c.uid),required=f.civilizations||[],n=Math.max(1,cheap(f)-(f.bad||0));
     const payable=others.some((a,i)=>others.some((b,j)=>i!==j&&colors(b).length<=1&&required.every(k=>[...colors(a),...colors(b)].includes(k))));
-    starts.push((role==='setup'?48:18)+(ramps.has(f.effect)||f.g35Role==='man'||f.koppi||f.chara?16:0)+(payable?40:0)-n*2);
+    starts.push((role==='setup'?48:18)+(ramp(f)||f.g35Role==='man'||f.koppi||f.chara?16:0)+(payable?40:0)-n*2);
    }
    score-=Math.max(0,(counts.get(c.id)||0)-1)*7;
   }
@@ -61,7 +62,7 @@ export function chooseHeroDraw(candidates,position){
  if(!candidates.length)return null;
  const {heroId,mana,hand,battle,enemyBattle,shields,enemyShields,signature=[],active,colors=[]}=position;
  const seen=new Map();for(const c of hand)seen.set(c.id,(seen.get(c.id)||0)+1);
- const rampInHand=hand.filter(c=>c.faces.some(f=>ramps.has(f.effect))).length;
+ const rampInHand=hand.filter(c=>c.faces.some(f=>ramp(f))).length;
  const affordable=hand.some(c=>c.faces.some(f=>f.usable&&f.type==='creature'));
  const attackers=enemyBattle.filter(x=>!x.noPlayerAttack&&!x.attackLocked&&!x.sealed);
  const danger=attackers.length>0&&(shields<=2||attackers.reduce((n,x)=>n+(x.breaker===0?0:Number(x.breaker)||1),0)>=shields+1);
@@ -74,7 +75,7 @@ export function chooseHeroDraw(candidates,position){
   const role=heroCardRole(heroId,c.id);
   let v=usable?40:near?12:-Math.max(0,n-mana)*5;
   if(body)v+=Math.min(n,10)*2+(usable&&!affordable?18:0);
-  if(ramps.has(f.effect))v+=(mana<5?65:mana<8?30:3)-rampInHand*28+(body&&mana<6?18:0);
+  if(ramp(f))v+=(mana<5?65:mana<8?30:3)-rampInHand*28+(body&&mana<6?18:0);
   if(f.discountRace||f.armoredCoppi||f.chara||f.koppi)v+=mana<5?38:8;
   if(role==='setup'&&mana<=3)v+=hasRole('setup')?0:24;
   if(role==='bridge'&&usable)v+=battle.length?26:14;

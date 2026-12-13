@@ -49,8 +49,8 @@ export const CHARACTER_PLANS=Object.freeze({
       "dm14-040",
       "dmsd20-016",
       "dmrp17-025",
-      "dmsd20-015",
-      "dm06-110",
+      "dmrp01-055",
+      "dmd25-008",
       "dmsd17-014"
     ],
     "bridge": [
@@ -333,12 +333,12 @@ export const CHARACTER_PLANS=Object.freeze({
       "dmrp07-068",
       "dmrp08-072",
       "dmrp07-071",
-      "dmrp17-073",
+      "dmbd08-b-004",
       "dmr09-021"
     ],
     "bridge": [
       "dmrp17-067",
-      "dm05-024"
+      "dmrp07-070"
     ],
     "engine": [
       "dmbd08-b-001"
