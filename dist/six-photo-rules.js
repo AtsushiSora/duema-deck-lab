@@ -1248,6 +1248,7 @@ export function createSixPhotoRules(api){
   if(f.g985NoUntappedOpponent)return !creatures(s,1-p).some(x=>!x.sealed&&!x.tapped);
   if(f.g2214ShieldsMin!==undefined)return (typeof s.players[p].shields==='number'?s.players[p].shields:s.players[p].shields.length)>=f.g2214ShieldsMin;
   if(f.g2210CreatureCosts!==undefined)return creatureCosts2210(s,p).size>=f.g2210CreatureCosts;
+  if(f.g2821DestroyedElements!==undefined)return s.g2563DestroyedElements?.turn===s.turn&&s.g2563DestroyedElements.cards.flat().length>=f.g2821DestroyedElements;
   if(f.g2162DestroyedAtLeast!==undefined)return s.g393DDestroyed?.turn===s.turn&&(s.g393DDestroyed.n||0)>=f.g2162DestroyedAtLeast;
   if(f.g1050OpponentDestroyed!==undefined)return s.g393DDestroyed?.turn===s.turn&&
    (s.g393DDestroyed.byPlayer?.[1-p]||0)>=f.g1050OpponentDestroyed;
