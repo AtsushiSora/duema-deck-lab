@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "checkedAt": "2026-12-14T03:38:27.609553+09:00",
+  "baselineCommit": "a475a1b882700d733a96396d40449f5ee1826484",
+  "status": "tutorial-name-placement-and-blink-verified-local",
+  "changes": [
+    "Rename current feature entry, page/header/coach labels and new practice logs to チュートリアル. Keep internal route/lesson IDs and progress key. Historical release notes and saved logs retained.",
+    "Move tutorial card to the end of battle-mode grid and span the full row, retaining its existing action.",
+    "Blink only yellow outline/halo on a1.4second cycle. Animate CSS custom properties so existing important theme outlines resolve both visible and transparent phases. Card opacity remains1.",
+    "Respect existing prefers-reduced-motion behavior: motion animation applied only for no-preference; static border otherwise."
+  ],
+  "verification": {
+    "relatedTestsPassed": 13,
+    "check": "passed (26.670 seconds)",
+    "runs": [
+      {
+        "name": "tutorial2834-focused",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=^(home opens|fresh entry|header menu|guidance fits|all six lessons|hint stages|manual payment retains|fixed block|shield break guidance|free practice explains|opponent hidden identities|all hint text|release2797)",
+          "tests/home-navigation.test.mjs",
+          "tests/beginner-practice.test.mjs",
+          "tests/beginner-guidance.test.mjs",
+          "tests/app-updates.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.535,
+        "log": "tmp/duema-rest24/tutorial2834-focused.log",
+        "sha256": "655612ae6fba5f4729970df8eebbf0c359fc948dc605ac94b730787a17e9d7c3",
+        "evidence": "tools/tutorial-ui-evidence2834/tutorial2834-focused.log.gz"
+      },
+      {
+        "name": "tutorial2834-card-audit",
+        "command": [
+          "node",
+          "tools/audit-card-support.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.218,
+        "log": "tmp/duema-rest24/tutorial2834-card-audit.log",
+        "sha256": "042b748305d00f3c9a9038990d34a7f69e55e1ec35bb0ff47d696b9fa0d8af51",
+        "evidence": "tools/tutorial-ui-evidence2834/tutorial2834-card-audit.log.gz"
+      },
+      {
+        "name": "tutorial2834-check",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 26.67,
+        "log": "tmp/duema-rest24/tutorial2834-check.log",
+        "sha256": "a68ded5a8728e8fc635d8b980c62b418e63538e4239f87f5e5c92879cb4e4a32",
+        "evidence": "tools/tutorial-ui-evidence2834/tutorial2834-check.log.gz"
+      }
+    ],
+    "browser": [
+      "Desktop grid width984px: tutorial is last and spans984px.",
+      "390×780 viewport: tutorial is last and spans358px, matching the grid width; screenshot visually confirms a horizontal full-width card.",
+      "Tutorial page, coach accessible name and log use チュートリアル; persisted five completion badges remain available.",
+      "Actual computed animation: beginner-blink,1.4s,infinite; card opacity1. First sample outline rgb(255,220,109); subsequent sample rgba(0,0,0,0), with transparent halo. Both blink phases observed.",
+      "No captured page console errors. Temporary viewport reset; own local server stopped."
+    ],
+    "limitations": [
+      "Physical iPhone not tested; responsive viewport tested.",
+      "Reduced-motion preservation checked from scoped CSS; no user system setting changed."
+    ],
+    "fullSuiteStatusPreserved": "中断・合否未確認"
+  },
+  "cards": {
+    "beforeNameKeyUnique": 11926,
+    "afterNameKeyUnique": 11926,
+    "added": 0,
+    "actionablePending": 0,
+    "excluded": [
+      "キズナ・チャージャー"
+    ]
+  },
+  "unchangedFileSha256": {
+    "dist/cards.json": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311",
+    "dist/details.json": "c90e8eaa1d301142fe9c12e9688dd6af66f334ecfaa4c01ab4072197de623b39",
+    "dist/catalogue.json": "a4186e3d804efc5fc96ec80a7c278ff5d3c92e2ec4f64467ec7d9caecf3c66f6",
+    "dist/catalogue.js": "78b5ee32597632fcb375445fef5b544df151f32ad8a29eab3ae8ce01052e0b1e",
+    "dist/engine.js": "671b14770a266aa72f8e86a94ded6e955b4d666ade7d657ba75ae214cbd1a244",
+    "dist/app-updates.js": "f98b6879c42442b397cfdb60bc630a06f7f0b2aa5c2edb9c28b86850f3e5cd18",
+    "dist/deck-history.js": "e7cb2fe74096402304ae5a2f506705d10719222d4e031d19e4e2c2b6d0f6b4ef",
+    "dist/history-backup.js": "3c762a1d24ce25f552c63b54a96dc2a93030e979682bef02e6120d1df7d165d2"
+  },
+  "remainingVerification": [
+    {
+      "target": "Previously recorded full-suite, long-match, physical-device and official reprint/release checks",
+      "status": "preserved",
+      "reason": "UI-only change; no full npm test or previously interrupted long group rerun. Keep previous progress limitations."
+    }
+  ],
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false,
+  "resumeSteps": [
+    "Local app → 対戦する → bottom full-width チュートリアル → ヒント → 目印を表示.",
+    "Publish only after explicit user request; keep Netlify unchanged unless separately requested."
+  ]
+}
