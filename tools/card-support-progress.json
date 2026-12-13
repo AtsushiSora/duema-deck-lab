@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T09:40:18.081369+09:00",
+  "checkedAt": "2026-12-13T09:49:41.777373+09:00",
   "catalogueNames": 11927,
   "supportedNames": 11926,
   "pendingNames": 1,
@@ -989665,6 +989665,26 @@
       "netlifyBaselineDeploy": "6b0339a3c70a75ba4e6a5808",
       "fullSuiteStatusPreserved": "中断・合否未確認",
       "check": "passed"
+    },
+    "latestCardSorting2822": {
+      "artifact": "tools/card-sorting-2822.json",
+      "status": "verified-local-with-preexisting-unrelated-test-failure",
+      "supportedNames": 11926,
+      "addedNames": 0,
+      "targetedTests": 4,
+      "regressionPassed": 73,
+      "preexistingRegressionFailure": {
+        "test": "tests/catalogue-draw.test.mjs:14",
+        "name": "list imports require exact full names, support both count positions and reprints",
+        "expected": "1〜40",
+        "actual": "枚数は1〜60で指定してください",
+        "unchangedSourceAndTest": true,
+        "reason": "The unchanged parser accepts up to 60 for existing 60-card decks, while this historical error-message expectation remains 1〜40. The baseline HEAD source and unchanged test reproduce the mismatch. No change to import behavior in this task."
+      },
+      "check": "passed",
+      "mobileWidth": 390,
+      "pushed": false,
+      "netlifyUpdated": false
     }
   },
   "registeredCardVerification": {

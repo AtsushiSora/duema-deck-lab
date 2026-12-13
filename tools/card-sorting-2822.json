@@ -1,0 +1,92 @@
+{
+  "kind": "card-list-sorting",
+  "status": "verified-local-with-preexisting-unrelated-test-failure",
+  "checkedAt": "2026-12-13T09:49:41.777373+09:00",
+  "baselineCommit": "8e98d2305eece6ee6cd4f60b53484f81f730d08f",
+  "changes": [
+    "カードを追加：名前の昇順・降順、登録版の収録番号の昇順・降順",
+    "デッキ内容：同じ4種類の並び替えを追加し、既存のコスト順・枚数順を保持",
+    "全候補を並び替えてからページ分割。変更時は先頭ページへ戻す。検索・フィルター・デッキ・画像指定を保持",
+    "収録番号は登録版の既存IDを使用し、数字部分は2→10の自然な順序で比較",
+    "カード一覧とデッキ内容に、並び替えで使う登録版の収録番号を表示"
+  ],
+  "validation": [
+    {
+      "name": "sorting2822-targeted",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=card sorting|name and number orders|card numbers use|names handle",
+        "tests/card-sorting.test.mjs",
+        "tests/home-navigation.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.049,
+      "log": "tmp/duema-rest24/sorting2822-targeted.log",
+      "sha256": "79e3637cb40ce85e962791acd322353c01aa399b4f90049eb4c6caa04cd7ab12",
+      "evidence": "tools/card-sorting-evidence2822/sorting2822-targeted.log.gz"
+    },
+    {
+      "name": "sorting2822-regression",
+      "command": [
+        "node",
+        "--test",
+        "tests/card-info.test.mjs",
+        "tests/catalogue-draw.test.mjs",
+        "tests/home-navigation.test.mjs",
+        "tests/app-updates.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 11.441,
+      "log": "tmp/duema-rest24/sorting2822-regression.log",
+      "sha256": "839648fe370dd5f0f370c1ef97b2a40ffac5e5002d4cca09630e5bf2dfcb1631",
+      "evidence": "tools/card-sorting-evidence2822/sorting2822-regression.log.gz"
+    },
+    {
+      "name": "sorting2822-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.0,
+      "log": "tmp/duema-rest24/sorting2822-check.log",
+      "sha256": "02538b28e01ce15adfcb9e3f9f8b233079f536b85f20bcbee6a3e995e7313d0d",
+      "evidence": "tools/card-sorting-evidence2822/sorting2822-check.log.gz"
+    }
+  ],
+  "targeted": "4 passed",
+  "regression": "73 passed; 1 preexisting unrelated import-limit expectation failure",
+  "preexistingFailure": {
+    "test": "tests/catalogue-draw.test.mjs:14",
+    "name": "list imports require exact full names, support both count positions and reprints",
+    "expected": "1〜40",
+    "actual": "枚数は1〜60で指定してください",
+    "unchangedSourceAndTest": true,
+    "reason": "The unchanged parser accepts up to 60 for existing 60-card decks, while this historical error-message expectation remains 1〜40. The baseline HEAD source and unchanged test reproduce the mismatch. No change to import behavior in this task."
+  },
+  "browser": {
+    "origin": "http://127.0.0.1:4319/",
+    "desktop": "editor options and registered numbers visible",
+    "mobileViewport": {
+      "width": 390,
+      "height": 844
+    },
+    "mobile": "catalogue number-asc begins DM01-001, DM01-002, DM01-003; deck number-desc begins DM01-110, DM01-108, DM01-106",
+    "pageWidth": 390,
+    "viewportWidth": 390,
+    "viewportReset": true,
+    "testServerStopped": true
+  },
+  "supportedNames": 11926,
+  "addedNames": 0,
+  "savedFormatChanged": false,
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}

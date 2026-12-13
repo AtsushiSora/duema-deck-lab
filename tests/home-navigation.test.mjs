@@ -163,3 +163,26 @@ for(const n of[1,4])test('Plan2672 actual editor renders '+(40+5*n)+'-card requi
  await h.click('quantity',{id:'dmr16s-040',delta:'1'});assert.equal(h.read('edit.cards[0].count'),required);assert.match(h.root.innerHTML,/登録OK/);
  await h.click('save-deck');assert.equal(h.read('saved.decks[0].id'),'own');assert.equal(h.read('saved.decks[0].cards[0].count'),required);assert.equal(h.read('saved.decks[0].extraCards[0].id'),'dmex18-019');assert.equal(h.read('saved.decks[0].extraCards[0].count'),n);assert.equal(h.writes.at(-1).decks[0].cards[0].count,required);
 });
+
+test('card sorting orders the complete catalogue before paging and preserves filters and the draft',async()=>{
+ const h=harness();await h.click('nav',{view:'decks'});await h.click('new-deck');
+ h.read("cards=fixtureData.cards.slice(0,23).map((c,i)=>({...c,name:'ア'+(23-i),supported:true,faces:[{name:'ア'+(23-i),typeText:'クリーチャー',civilizations:['自然'],cost:2,costText:'2'}]}));query='ア';civ='自然';costFilter='2';typeFilter='creature';render();const draftBeforeSort=JSON.stringify(edit);const savedBeforeSort=JSON.stringify(saved)");
+ const shown=()=>[...h.root.innerHTML.matchAll(/class="card-art-button" data-action="card-detail" data-id="([^"]+)"/g)].map(m=>m[1]);
+ for(const label of ['名前：昇順','名前：降順','ナンバー：昇順','ナンバー：降順'])assert.ok(h.root.innerHTML.includes(label));
+ await h.change('catalogue-sort','name-asc');
+ const expected=h.read('cards.map(c=>c.id).reverse()');assert.deepEqual(shown(),Array.from(expected).slice(0,18));
+ await h.click('page',{delta:'1'});assert.deepEqual(shown(),Array.from(expected).slice(18));
+ await h.change('catalogue-sort','name-desc');assert.equal(h.read('page'),0);assert.deepEqual(shown(),Array.from(expected).reverse().slice(0,18));
+ assert.equal(h.read("query==='ア'&&civ==='自然'&&costFilter==='2'&&typeFilter==='creature'"),true);assert.equal(h.read('JSON.stringify(edit)===draftBeforeSort&&JSON.stringify(saved)===savedBeforeSort'),true);
+ await h.change('catalogue-sort','invalid');assert.equal(h.read('catalogueSort'),'name-desc');
+});
+
+test('name and number orders are available in deck contents without rewriting card rows or their artwork',async()=>{
+ const h=harness();await h.click('nav',{view:'decks'});await h.click('new-deck');h.read("edit=structuredClone(saved.decks[0]);edit.cardArt={[edit.cards[0].id]:[edit.cards[0].id]};editTab='deck';render();const deckBeforeSort=JSON.stringify(edit)");
+ const shown=()=>[...h.root.innerHTML.matchAll(/class="deck-content-card" data-card-id="([^"]+)"/g)].map(m=>m[1]);
+ await h.change('deck-sort','number-asc');const ascending=shown();assert.equal(h.read('deckSort'),'number-asc');
+ await h.change('deck-sort','number-desc');assert.deepEqual(shown(),ascending.toReversed());
+ await h.change('deck-sort','name-asc');const names=shown();await h.change('deck-sort','name-desc');assert.deepEqual(shown(),names.toReversed());
+ assert.equal(h.read('JSON.stringify(edit)===deckBeforeSort'),true);assert.match(h.root.innerHTML,/登録版の収録番号/);
+ await h.change('deck-sort','cost');assert.equal(h.read('deckSort'),'cost');await h.change('deck-sort','count');assert.equal(h.read('deckSort'),'count');
+});

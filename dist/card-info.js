@@ -17,6 +17,15 @@ export function matchesCard(c,{query='',civ='',cost='',type=''}={}){
 }
 export const primaryCost=c=>cardFaces(c)[0]?.cost??null;
 
+export const CARD_SORT_OPTIONS=[['name-asc','名前：昇順'],['name-desc','名前：降順'],['number-asc','ナンバー：昇順'],['number-desc','ナンバー：降順']];
+const cardOrderCollator=new Intl.Collator('ja',{numeric:true,sensitivity:'base'});
+export function compareCards(a,b,order='name-asc'){
+ const text=value=>String(value??'').normalize('NFKC'),name=()=>cardOrderCollator.compare(text(a?.name),text(b?.name)),number=()=>cardOrderCollator.compare(text(a?.id),text(b?.id));
+ const left=String(a?.id??''),right=String(b?.id??''),tie=left<right?-1:left>right?1:0;
+ const result=(order.startsWith('number-')?number()||name():name()||number())||tie;
+ return order.endsWith('-desc')?-result:result;
+}
+
 // Count every physical card below the top, including earlier evolution layers.
 export const sourceCardCount=c=>(c?.under||[]).reduce((n,x)=>n+1+sourceCardCount(x),0);
 export const sourceCardLabel=(c,evolved=false)=>evolved||sourceCardCount(c)?`${evolved?'進化元':'下に'} ${sourceCardCount(c)}枚`:'';
