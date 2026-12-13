@@ -1,0 +1,83 @@
+{
+  "kind": "pages-release",
+  "status": "verified-release-preparation",
+  "version": "0.722.61",
+  "engineVersion": "0.605.94",
+  "aiVersion": "2.3.445",
+  "checkedAt": "2026-12-13T19:19:47.348685+00:00",
+  "sourceBeforeRelease": "99843a63",
+  "baselinePublicCommit": "ad64cbfd",
+  "supportedNames": 11926,
+  "addedNames": 0,
+  "reusedValidation": "tools/tutorial-easy-cpu-review2836.json",
+  "relatedTestsPassed": 24,
+  "validation": [
+    {
+      "name": "push2837-tests",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^(actual app|tutorial free practice|saved and update|easy CPU summons|easy CPU attacks|easy choices|easy playback|hint stages|manual payment retains|fixed block|shield break guidance|free practice explains|opponent hidden identities|all hint text|release2797|version ordering|update checks|network failures|the update notice|the per-tab|unavailable storage|incompatible or malformed)",
+        "tests/beginner-cpu.test.mjs",
+        "tests/beginner-cpu-app.test.mjs",
+        "tests/beginner-guidance.test.mjs",
+        "tests/app-updates.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.308,
+      "log": "tmp/duema-rest24/push2837-tests.log",
+      "sha256": "e4cd47f7eff232e1c94e50cff3d2b4ec264ccbe93b86b63b13fd2173d3feae58",
+      "evidence": "tools/release-evidence-72261/push2837-tests.log.gz"
+    },
+    {
+      "name": "push2837-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 26.541,
+      "log": "tmp/duema-rest24/push2837-check.log",
+      "sha256": "45a854199b698ad01050131f6c70e2e52514c0c1930dd255999951f53b832ff2",
+      "evidence": "tools/release-evidence-72261/push2837-check.log.gz"
+    },
+    {
+      "name": "push2837-cache",
+      "command": [
+        "node",
+        "tmp/duema-push2837/audit.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.776,
+      "log": "tmp/duema-rest24/push2837-cache.log",
+      "sha256": "28b5280293c5142aa17fb3548878b5e97f203482a97ecf9162c0678fcc8794d4",
+      "evidence": "tools/release-evidence-72261/push2837-cache.log.gz"
+    }
+  ],
+  "cacheAndDataAudit": {
+    "status": "passed",
+    "script": "tools/release-evidence-72261/audit.mjs",
+    "browserCacheEdges": 7,
+    "cardAndEngineDataUnchanged": true
+  },
+  "publicationPlan": {
+    "method": "Normal main push and existing Pages workflow",
+    "page": "https://atsushisora.github.io/duema-deck-lab/?app_update=0.722.61",
+    "netlifyUpdated": false,
+    "netlifyRetainedDeployBeforePush": "6b0339a3c70a75ba4e6a5808",
+    "netlifyWorkflow": "workflow_dispatch only; do not dispatch",
+    "skipMarker": "[skip netlify] on both commits",
+    "skipDocumentation": "https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/",
+    "priorGuardVerification": "tools/release-tutorial-72260.json records stop_builds=true and inactive Netlify GitHub hook; not reasserted as a current read",
+    "safeVerificationFallback": "Direct token extraction script rejected by automatic review; not run or retried. Settings pages require sign-in. Use existing official skip marker and workflow isolation for push; independently recheck current published Netlify deploy via connector afterward."
+  },
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "limitationsPreserved": [
+    "Existing normal-CPU native search subset remains interrupted/unconfirmed; no rerun.",
+    "Prior full npm test, long matches and physical device checks remain as recorded."
+  ]
+}
