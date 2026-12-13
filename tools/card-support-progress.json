@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T16:38:21.559591+09:00",
+  "checkedAt": "2026-12-13T16:58:22.632990+09:00",
   "catalogueNames": 11927,
   "supportedNames": 11926,
   "pendingNames": 1,
@@ -989803,6 +989803,54 @@
       "serverStopped": true,
       "pushed": false,
       "netlifyUpdated": false
+    },
+    "latestCpuStrength2828": {
+      "artifact": "tools/cpu-strength-review2828.json",
+      "status": "focused-verified-local;unintended-broad-test-interrupted",
+      "baselineCommit": "f889ae1926c3d4f074fb088bfbc676b5c94cec0c",
+      "aiVersion": "2.3.443",
+      "supportedNames": 11926,
+      "distinctCompletedCases": 140,
+      "nativeWorkerPositions": 19,
+      "nativeRequests": 38,
+      "nativeFallbacks": 0,
+      "check": "passed",
+      "timingComparison": [
+        {
+          "id": "new-abyss-main",
+          "baselineMedianMs": 5430.86,
+          "currentMedianMs": 4646.99,
+          "reductionPercent": 14.43,
+          "sameAction": true,
+          "sameNodes": true,
+          "remainingStatus": "improved-but-still-above2000ms"
+        },
+        {
+          "id": "magic-charge",
+          "baselineMedianMs": 4040.18,
+          "currentMedianMs": 2909.64,
+          "reductionPercent": 27.98,
+          "sameAction": true,
+          "sameNodes": true,
+          "remainingStatus": "improved-but-still-above2000ms"
+        }
+      ],
+      "remainingVerification": [
+        {
+          "target": "tests/strategic-ai.test.mjs: strategic AI completes every supported configuration legally and conserves all cards",
+          "status": "interrupted-no-verdict",
+          "reason": "Negative name filter unexpectedly included the49-configuration long case. Stopped this turn's child after189.5seconds (overall group353.277seconds). No per-configuration checkpoints were emitted, so no configuration completion is inferred.",
+          "followUp": "If broader coverage is required, run separately bounded configurations with explicit positive selection and saved checkpoints. Do not restart this whole file/group."
+        },
+        {
+          "target": "native CPU timing: new-abyss-main and magic-charge",
+          "status": "improved-but-remains-slow",
+          "reason": "Same actions and node budgets,14.43% and27.98% lower median execution in alternating comparison, but still approximately4.65s and2.91s on this Mac."
+        }
+      ],
+      "fullSuiteStatusPreserved": "中断・合否未確認",
+      "pushed": false,
+      "netlifyUpdated": false
     }
   },
   "registeredCardVerification": {
@@ -1042261,6 +1042309,54 @@
         "Previously interrupted whole npm test and four unreleased Dimension-cell post-release ruling/reprint checks retain their original status."
       ],
       "serverStopped": true,
+      "pushed": false,
+      "netlifyUpdated": false
+    },
+    "latestCpuStrength2828": {
+      "artifact": "tools/cpu-strength-review2828.json",
+      "status": "focused-verified-local;unintended-broad-test-interrupted",
+      "baselineCommit": "f889ae1926c3d4f074fb088bfbc676b5c94cec0c",
+      "aiVersion": "2.3.443",
+      "supportedNames": 11926,
+      "distinctCompletedCases": 140,
+      "nativeWorkerPositions": 19,
+      "nativeRequests": 38,
+      "nativeFallbacks": 0,
+      "check": "passed",
+      "timingComparison": [
+        {
+          "id": "new-abyss-main",
+          "baselineMedianMs": 5430.86,
+          "currentMedianMs": 4646.99,
+          "reductionPercent": 14.43,
+          "sameAction": true,
+          "sameNodes": true,
+          "remainingStatus": "improved-but-still-above2000ms"
+        },
+        {
+          "id": "magic-charge",
+          "baselineMedianMs": 4040.18,
+          "currentMedianMs": 2909.64,
+          "reductionPercent": 27.98,
+          "sameAction": true,
+          "sameNodes": true,
+          "remainingStatus": "improved-but-still-above2000ms"
+        }
+      ],
+      "remainingVerification": [
+        {
+          "target": "tests/strategic-ai.test.mjs: strategic AI completes every supported configuration legally and conserves all cards",
+          "status": "interrupted-no-verdict",
+          "reason": "Negative name filter unexpectedly included the49-configuration long case. Stopped this turn's child after189.5seconds (overall group353.277seconds). No per-configuration checkpoints were emitted, so no configuration completion is inferred.",
+          "followUp": "If broader coverage is required, run separately bounded configurations with explicit positive selection and saved checkpoints. Do not restart this whole file/group."
+        },
+        {
+          "target": "native CPU timing: new-abyss-main and magic-charge",
+          "status": "improved-but-remains-slow",
+          "reason": "Same actions and node budgets,14.43% and27.98% lower median execution in alternating comparison, but still approximately4.65s and2.91s on this Mac."
+        }
+      ],
+      "fullSuiteStatusPreserved": "中断・合否未確認",
       "pushed": false,
       "netlifyUpdated": false
     }

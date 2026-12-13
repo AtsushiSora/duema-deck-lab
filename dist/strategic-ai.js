@@ -371,12 +371,29 @@ export function createStrategicAI(api){
    return {...r,value:score};
   }).sort((a,b)=>b.value-a.value||a.a.id-b.a.id)[0].a;
  }
+ function immediateDirectAttack(s,rows,p){
+  const advanceRow=rows.find(r=>r.a.kind==='toAttack');
+  if(s.decision||s.phase!=='main'||!advanceRow||s.players[1-p].shields.length||!s.players[p].battle.length)return null;
+  if(s.players[p].hand.length>12||s.players.some(x=>x.battle.length>12))return null;
+  // Resolve the phase transition on public information before claiming a hit.
+  // Fresh/tapped bodies, attack locks, loss protection and legal blockers still
+  // matter. A costly new summon must not postpone an already available finish.
+  const next=projection(s,p),advanceAction=legal(next).find(a=>a.kind==='toAttack');
+  if(!advanceAction)return null;
+  try{step(next,advanceAction);}catch{return null;}
+  if(gameOutcome(next))return gameOutcome(next)==='win'&&next.winner===p?advanceRow.a:null;
+  if(next.decision||next.active!==p||next.phase!=='attack'||next.players[1-p].shields.length||api.directAttackProtected(next,1-p))return null;
+  const direct=rank(next).some(r=>r.a.kind==='attack'&&r.a.target==='player'&&r.value>-1000&&
+   !api.blockersFor(next,1-p,next.players[p].battle.find(x=>x.uid===r.a.uid)).length);
+  return direct?advanceRow.a:null;
+ }
  function analyze(s){
   const rows=rank(s);if(!rows.length)return {action:null,nodes:0,fallbacks:0};
   const p=rows[0].a.player,baseline=rows[0].a;
   if(!s.decision&&s.phase==='attack')return {action:attackChoice(s,rows,p),nodes:0,fallbacks:0};
   if(s.decision)return {action:decisionChoice(s,rows),nodes:0,fallbacks:0};
   if(!['charge','main'].includes(s.phase)||rows.length===1)return {action:baseline,nodes:0,fallbacks:0};
+  const finish=immediateDirectAttack(s,rows,p);if(finish)return {action:finish,nodes:1,fallbacks:0};
   // Large payment/target combinations already require substantial rules work.
   // Bound planning by position size as well as node count, without wall-clock
   // cutoffs that would make seeded replays depend on the device's speed.
@@ -389,8 +406,10 @@ export function createStrategicAI(api){
    const next=clone(state);
    try{
     // Every root candidate starts from the same unmodified projection.
-    const options=state===root?(rootActions??=legal(next)):legal(next);
-    const actionKey=key(row.a),a=options.find(a=>key(a)===actionKey);
+    // Child rows were ranked on this exact, unchanged projected state. Reuse
+    // that action; step still validates it against the cloned position. Only
+    // root rows need remapping from the live state to the public projection.
+    const a=state===root?(rootActions??=legal(next)).find(a=>key(a)===key(row.a)):row.a;
     if(!a||!advance(next,a)){fallbacks++;return null;}
     return {state:next,action:origin||row.a,score:value(next,p)+prior,prior};
    }catch{fallbacks++;return null;}

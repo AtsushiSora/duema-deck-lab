@@ -1,0 +1,576 @@
+{
+  "kind": "strongest-cpu-strength-and-planning-efficiency",
+  "checkedAt": "2026-12-13T16:58:22.632990+09:00",
+  "baselineCommit": "f889ae1926c3d4f074fb088bfbc676b5c94cec0c",
+  "status": "focused-verified-local;unintended-broad-test-interrupted",
+  "versions": {
+    "engineUnchanged": "0.605.94",
+    "previousAI": "2.3.442",
+    "currentAI": "2.3.443",
+    "strongestBuildVersionUnchanged": 4
+  },
+  "changes": [
+    {
+      "file": "dist/strategic-ai.js",
+      "behavior": "When opponent shields are0, use a public projected phase transition to detect an already legal, unblocked direct attack and prioritize toAttack over another large summon. Respect attack restrictions, summoning sickness, blockers and loss protection. Skip the extra preflight above12 hand cards or12 creatures on either board.",
+      "evidence": "Four before/after positions (both seats and8/12 mana) changed from summoning Seamine to advancing for a direct finish. New end-to-end tactical tests finish with the original hand card unused and all physical UIDs retained."
+    },
+    {
+      "file": "dist/strategic-ai.js",
+      "behavior": "Reuse already ranked actions for unchanged projected child positions. Root actions still remap to the public projection, and native step still validates each move. Search depth and node budgets are retained.",
+      "evidence": "Two frozen heavy positions choose identical full actions with identical9/8 nodes and0 planner fallbacks in alternating baseline/current comparison."
+    },
+    {
+      "file": "dist/engine.js",
+      "behavior": "Only AI_VERSION metadata changed; rules, engine version, card definitions and server authority are unchanged."
+    }
+  ],
+  "scope": "Strongest mode uses the shared native move chooser. This improves its tactical execution and also applies to other CPU modes. Deck construction, opening arrangement and saved learning are retained.",
+  "timingComparison": {
+    "artifact": "tools/cpu-strength-evidence2828/comparison.json",
+    "summary": [
+      {
+        "id": "new-abyss-main",
+        "baselineMedianMs": 5430.86,
+        "currentMedianMs": 4646.99,
+        "reductionPercent": 14.43,
+        "sameAction": true,
+        "sameNodes": true,
+        "remainingStatus": "improved-but-still-above2000ms"
+      },
+      {
+        "id": "magic-charge",
+        "baselineMedianMs": 4040.18,
+        "currentMedianMs": 2909.64,
+        "reductionPercent": 27.98,
+        "sameAction": true,
+        "sameNodes": true,
+        "remainingStatus": "improved-but-still-above2000ms"
+      }
+    ],
+    "method": "Old full policy from baseline commit and new policy alternate on identical frozen positions, two samples each, same11926-card data and Node process. Measured before the final conservative size guard; neither heavy position invokes that guard or the direct-finish branch. Final production-worker measurements also confirm the improved timings.",
+    "limits": "Two local samples per position are not a general smartphone speed or win-rate guarantee. No policy search cutoff based on elapsed time."
+  },
+  "tacticalComparison": "tools/cpu-strength-evidence2828/direct-comparison.json",
+  "validation": {
+    "distinctCompletedCases": 140,
+    "caseBreakdown": {
+      "newStrengthTests": 16,
+      "nativeWorkerPositions": 19,
+      "completedTacticalRegressionCasesRetained": 70,
+      "positivelySelectedStrategicRegressionCases": 13,
+      "strongestBuildAndOpeningCases": 22
+    },
+    "nativeRequests": 38,
+    "nativeFallbacks": 0,
+    "nativeManifest": "tools/cpu-strength-cases2828.json",
+    "nativeResults": "tools/cpu-strength-evidence2828/worker-results.json",
+    "workerTiming": {
+      "medianMs": 251.3,
+      "p95NearestRankMs": 4540.03,
+      "maxMs": 5008.13
+    },
+    "wholeMatch": "One production-worker game and deterministic replay test passed (99.09s); recorded native invasion-line regression passed (30.79s). Both retain80 unique physical cards.",
+    "check": "passed",
+    "cardCounts": {
+      "rows": 11926,
+      "normalizedUnique": 11926,
+      "uniqueIds": 11926
+    },
+    "completedProductAssertionFailures": 0,
+    "interruptedExecutions": 1,
+    "interruption": {
+      "target": "tests/strategic-ai.test.mjs: strategic AI completes every supported configuration legally and conserves all cards",
+      "status": "interrupted-no-verdict",
+      "reason": "Negative name filter unexpectedly included the49-configuration long case. Stopped this turn's child after189.5seconds (overall group353.277seconds). No per-configuration checkpoints were emitted, so no configuration completion is inferred.",
+      "followUp": "If broader coverage is required, run separately bounded configurations with explicit positive selection and saved checkpoints. Do not restart this whole file/group."
+    },
+    "runs": [
+      {
+        "name": "cpu2828-baseline-profile",
+        "command": [
+          "node",
+          "--cpu-prof",
+          "--cpu-prof-dir=tmp/duema-cpu2828",
+          "--cpu-prof-name=baseline.cpuprofile",
+          "tmp/duema-cpu2828/profile.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 10.536,
+        "log": "tmp/duema-rest24/cpu2828-baseline-profile.log",
+        "sha256": "f8f3f0f6da95de895bd3a6187eb1ee6f6ffc99d146563fd957deeda0e622b2eb",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-baseline-profile.log.gz",
+        "classification": "preliminary or before final conservative size guard"
+      },
+      {
+        "name": "cpu2828-reuse-profile",
+        "command": [
+          "node",
+          "tmp/duema-cpu2828/profile.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 8.115,
+        "log": "tmp/duema-rest24/cpu2828-reuse-profile.log",
+        "sha256": "812fade18758f5b2ac66c8b08faa8f886622b99d53036f018da436619a7f056a",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-reuse-profile.log.gz",
+        "classification": "preliminary or before final conservative size guard"
+      },
+      {
+        "name": "cpu2828-strength",
+        "command": [
+          "node",
+          "--test",
+          "tests/cpu-strength2828.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 2.632,
+        "log": "tmp/duema-rest24/cpu2828-strength.log",
+        "sha256": "6026820869a3957cb308c29686281746df43de1fadfddfae263c507e640b3857",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-strength.log.gz",
+        "classification": "preliminary or before final conservative size guard"
+      },
+      {
+        "name": "cpu2828-comparison",
+        "command": [
+          "node",
+          "tmp/duema-cpu2828/compare.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 34.528,
+        "log": "tmp/duema-rest24/cpu2828-comparison.log",
+        "sha256": "b08c7a4f8b6f1aec566f785c81a458141ffc39d5e619ff119dd7fd1e49b6d38c",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-comparison.log.gz",
+        "classification": "final relevant validation or comparison"
+      },
+      {
+        "name": "cpu2828-native0",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=native CPU group0 ",
+          "tests/cpu-midlate2826.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 16.095,
+        "log": "tmp/duema-rest24/cpu2828-native0.log",
+        "sha256": "dc13b7174d36109776a4bdcc73f83de42a72b3557dc15d8639ffe43f08702a23",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-native0.log.gz",
+        "environment": {
+          "CPU_REVIEW_MANIFEST": "tools/cpu-strength-cases2828.json",
+          "CPU_REVIEW_OUTPUT": "tmp/duema-cpu2828/workers"
+        },
+        "classification": "preliminary or before final conservative size guard"
+      },
+      {
+        "name": "cpu2828-native1",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=native CPU group1 ",
+          "tests/cpu-midlate2826.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 9.568,
+        "log": "tmp/duema-rest24/cpu2828-native1.log",
+        "sha256": "2fd52641775d0bd9dd075a5f140197e19c6f24474fe1d4fc8a5af3361ec7fc82",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-native1.log.gz",
+        "environment": {
+          "CPU_REVIEW_MANIFEST": "tools/cpu-strength-cases2828.json",
+          "CPU_REVIEW_OUTPUT": "tmp/duema-cpu2828/workers"
+        },
+        "classification": "preliminary or before final conservative size guard"
+      },
+      {
+        "name": "cpu2828-native2",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=native CPU group2 ",
+          "tests/cpu-midlate2826.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 4.763,
+        "log": "tmp/duema-rest24/cpu2828-native2.log",
+        "sha256": "35087757a22439f585e058b7ec6762c435f9fa69b8fca7e3070001ce43f5b1dc",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-native2.log.gz",
+        "environment": {
+          "CPU_REVIEW_MANIFEST": "tools/cpu-strength-cases2828.json",
+          "CPU_REVIEW_OUTPUT": "tmp/duema-cpu2828/workers"
+        },
+        "classification": "preliminary or before final conservative size guard"
+      },
+      {
+        "name": "cpu2828-native3",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=native CPU group3 ",
+          "tests/cpu-midlate2826.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 2.384,
+        "log": "tmp/duema-rest24/cpu2828-native3.log",
+        "sha256": "ae398ae4e1de7f7b80fdefcc95f6a452acdae3666469e408e0d3d9604b56b75b",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-native3.log.gz",
+        "environment": {
+          "CPU_REVIEW_MANIFEST": "tools/cpu-strength-cases2828.json",
+          "CPU_REVIEW_OUTPUT": "tmp/duema-cpu2828/workers"
+        },
+        "classification": "preliminary or before final conservative size guard"
+      },
+      {
+        "name": "cpu2828-native4",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=native CPU group4 ",
+          "tests/cpu-midlate2826.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.78,
+        "log": "tmp/duema-rest24/cpu2828-native4.log",
+        "sha256": "f1d1229aff554b9a0669bcc2404871d45b016fe5725f20ea8ea89cacbb66ff05",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-native4.log.gz",
+        "environment": {
+          "CPU_REVIEW_MANIFEST": "tools/cpu-strength-cases2828.json",
+          "CPU_REVIEW_OUTPUT": "tmp/duema-cpu2828/workers"
+        },
+        "classification": "preliminary or before final conservative size guard"
+      },
+      {
+        "name": "cpu2828-native5",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=native CPU group5 ",
+          "tests/cpu-midlate2826.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.233,
+        "log": "tmp/duema-rest24/cpu2828-native5.log",
+        "sha256": "6b70074dc629c96be0be6f7ef1a7228352296d45b3a097ac569e86e2ba02af82",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-native5.log.gz",
+        "environment": {
+          "CPU_REVIEW_MANIFEST": "tools/cpu-strength-cases2828.json",
+          "CPU_REVIEW_OUTPUT": "tmp/duema-cpu2828/workers"
+        },
+        "classification": "preliminary or before final conservative size guard"
+      },
+      {
+        "name": "cpu2828-strongest-regression",
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=1",
+          "tests/strongest-cpu-modern.test.mjs",
+          "tests/strongest-cpu-opening.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 9.709,
+        "log": "tmp/duema-rest24/cpu2828-strongest-regression.log",
+        "sha256": "e40ceff2f7f7fd7780aa5aae9245a7c6df90b649d37ef7c18a988fec0ee81217",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-strongest-regression.log.gz",
+        "classification": "final relevant validation or comparison"
+      },
+      {
+        "name": "cpu2828-direct-comparison",
+        "command": [
+          "node",
+          "tmp/duema-cpu2828/direct-comparison.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.266,
+        "log": "tmp/duema-rest24/cpu2828-direct-comparison.log",
+        "sha256": "5be77b4233d429f551fe159643bdd4a23f97284697e4c30cf6151f8d45379afb",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-direct-comparison.log.gz",
+        "classification": "final relevant validation or comparison"
+      },
+      {
+        "name": "cpu2828-check",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 27.014,
+        "log": "tmp/duema-rest24/cpu2828-check.log",
+        "sha256": "b31da93b6001bbbfa45c8bffbd4921d3fcfc61801ff33451ef96d1f15ac5148a",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-check.log.gz",
+        "classification": "preliminary or before final conservative size guard"
+      },
+      {
+        "name": "cpu2828-data",
+        "command": [
+          "node",
+          "tools/audit-card-support.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.885,
+        "log": "tmp/duema-rest24/cpu2828-data.log",
+        "sha256": "042b748305d00f3c9a9038990d34a7f69e55e1ec35bb0ff47d696b9fa0d8af51",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-data.log.gz",
+        "classification": "preliminary or before final conservative size guard"
+      },
+      {
+        "name": "cpu2828-tactical-regression",
+        "command": [
+          "node",
+          "--test",
+          "--test-concurrency=1",
+          "--test-name-pattern=^(?!strategic AI completes|the corrected recorded line)",
+          "tests/strategic-ai.test.mjs",
+          "tests/ai-tactics.test.mjs",
+          "tests/ai-endgame.test.mjs",
+          "tests/ai-battle-choices.test.mjs",
+          "tests/ai-defense-allocation.test.mjs",
+          "tests/ai-matchup.test.mjs",
+          "tests/ai-decision.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 353.277,
+        "log": "tmp/duema-rest24/cpu2828-tactical-regression.log",
+        "sha256": "2a08f50803376c6edb53dd9eb17a361bf9d097fed2a9b12b88c98f8a28163101",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-tactical-regression.log.gz",
+        "classification": "interrupted-selection-error;70 completed tests retained; strategic child intentionally stopped"
+      },
+      {
+        "name": "cpu2828-strategic-focused",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=strategic mana|strategic policy|strategic own-list|strategic looting|strategic planning|known deck information|strategic attacks|strategic planner|strategic search|strategic seal removal",
+          "tests/strategic-ai.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 2.102,
+        "log": "tmp/duema-rest24/cpu2828-strategic-focused.log",
+        "sha256": "21fab7db85149bc6f67f905b976ee2c19d2f6b8f50cc166b182a148bd8ef4382",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-strategic-focused.log.gz",
+        "classification": "final relevant validation or comparison"
+      },
+      {
+        "name": "cpu2828-strength-final",
+        "command": [
+          "node",
+          "--test",
+          "tests/cpu-strength2828.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 4.288,
+        "log": "tmp/duema-rest24/cpu2828-strength-final.log",
+        "sha256": "f8c9d13e3eca9a4cad458bd146569f92d95f9d930eeb68d05f40f1b3d6add88b",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-strength-final.log.gz",
+        "classification": "final relevant validation or comparison"
+      },
+      {
+        "name": "cpu2828-native-final0",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=native CPU group0 ",
+          "tests/cpu-midlate2826.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 16.188,
+        "log": "tmp/duema-rest24/cpu2828-native-final0.log",
+        "sha256": "0ebd5e6eede3414849f224019085f9a86a46dc2d50fb72e5db3ad44aeab04e5c",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-native-final0.log.gz",
+        "environment": {
+          "CPU_REVIEW_MANIFEST": "tools/cpu-strength-cases2828.json",
+          "CPU_REVIEW_OUTPUT": "tmp/duema-cpu2828/workers"
+        },
+        "classification": "final relevant validation or comparison"
+      },
+      {
+        "name": "cpu2828-native-final1",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=native CPU group1 ",
+          "tests/cpu-midlate2826.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 9.534,
+        "log": "tmp/duema-rest24/cpu2828-native-final1.log",
+        "sha256": "569a5c5a11b943b2ef0172af775330c38846f8ba46d7d5c202eb55f21230ce3d",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-native-final1.log.gz",
+        "environment": {
+          "CPU_REVIEW_MANIFEST": "tools/cpu-strength-cases2828.json",
+          "CPU_REVIEW_OUTPUT": "tmp/duema-cpu2828/workers"
+        },
+        "classification": "final relevant validation or comparison"
+      },
+      {
+        "name": "cpu2828-native-final2",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=native CPU group2 ",
+          "tests/cpu-midlate2826.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 4.85,
+        "log": "tmp/duema-rest24/cpu2828-native-final2.log",
+        "sha256": "e1c1b4db2f3ea45fcc40659c6c0f1e7f2f6d433963c7ddb432a58d4152876295",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-native-final2.log.gz",
+        "environment": {
+          "CPU_REVIEW_MANIFEST": "tools/cpu-strength-cases2828.json",
+          "CPU_REVIEW_OUTPUT": "tmp/duema-cpu2828/workers"
+        },
+        "classification": "final relevant validation or comparison"
+      },
+      {
+        "name": "cpu2828-native-final3",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=native CPU group3 ",
+          "tests/cpu-midlate2826.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 2.402,
+        "log": "tmp/duema-rest24/cpu2828-native-final3.log",
+        "sha256": "b225e55a5c98de48c5eb4c211fe6e4d4a1b991a962ef07a28a4f2ac777f19d77",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-native-final3.log.gz",
+        "environment": {
+          "CPU_REVIEW_MANIFEST": "tools/cpu-strength-cases2828.json",
+          "CPU_REVIEW_OUTPUT": "tmp/duema-cpu2828/workers"
+        },
+        "classification": "final relevant validation or comparison"
+      },
+      {
+        "name": "cpu2828-native-final4",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=native CPU group4 ",
+          "tests/cpu-midlate2826.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.816,
+        "log": "tmp/duema-rest24/cpu2828-native-final4.log",
+        "sha256": "b1e8073d5ee56ca0cb3d7d9c39eabdaae02d5f9a5bf895419bf8dc3f6daf26f9",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-native-final4.log.gz",
+        "environment": {
+          "CPU_REVIEW_MANIFEST": "tools/cpu-strength-cases2828.json",
+          "CPU_REVIEW_OUTPUT": "tmp/duema-cpu2828/workers"
+        },
+        "classification": "final relevant validation or comparison"
+      },
+      {
+        "name": "cpu2828-native-final5",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=native CPU group5 ",
+          "tests/cpu-midlate2826.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.236,
+        "log": "tmp/duema-rest24/cpu2828-native-final5.log",
+        "sha256": "82ad8b8655a11a340623a3aa416f0265ef20382311a6a8103b07ed8b1c4735bf",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-native-final5.log.gz",
+        "environment": {
+          "CPU_REVIEW_MANIFEST": "tools/cpu-strength-cases2828.json",
+          "CPU_REVIEW_OUTPUT": "tmp/duema-cpu2828/workers"
+        },
+        "classification": "final relevant validation or comparison"
+      },
+      {
+        "name": "cpu2828-data-final",
+        "command": [
+          "node",
+          "tools/audit-card-support.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.898,
+        "log": "tmp/duema-rest24/cpu2828-data-final.log",
+        "sha256": "042b748305d00f3c9a9038990d34a7f69e55e1ec35bb0ff47d696b9fa0d8af51",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-data-final.log.gz",
+        "classification": "final relevant validation or comparison"
+      },
+      {
+        "name": "cpu2828-check-final",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 25.261,
+        "log": "tmp/duema-rest24/cpu2828-check-final.log",
+        "sha256": "b31da93b6001bbbfa45c8bffbd4921d3fcfc61801ff33451ef96d1f15ac5148a",
+        "evidenceLog": "tools/cpu-strength-evidence2828/logs/cpu2828-check-final.log.gz",
+        "classification": "final relevant validation or comparison"
+      }
+    ],
+    "wholeNpmTestRun": false,
+    "historicalFullSuiteStatus": "中断・合否未確認"
+  },
+  "compatibility": {
+    "cardIdsAndNamesUnchanged": true,
+    "deckAndHistorySaveFormatsUnchanged": true,
+    "strongestSavedBuildKeysAndLearningUnchanged": true,
+    "hiddenInformationAndLiveRNG": "New finish priority and existing privacy regressions confirm no private-opponent identities, hidden order or live RNG consumption influences the choices.",
+    "serverAndOnlineFormatsUnchanged": true
+  },
+  "fileHashes": {
+    "dist/engine.js": "579914d52878269e07258b16276a7a53420060618af98e18f59a7d73b402cd07",
+    "dist/strategic-ai.js": "7f2a6959a9cb017d15f159ac4652eca5d4c72ac77d02fbf154cb6d616938ded1",
+    "dist/strongest-cpu.js": "0f0e377f5ee156da06141f4dd467331ee7335dda02830cd51040a3ea0a172027",
+    "dist/ai-decision-worker.js": "254fd184c2d0eccd572c5e1b839c00547ad8100a31489393f1c37b29cc057b61",
+    "dist/ai-decision.js": "2cb7999bd8c47f86f6986d6435ba11410d1ab9ef52ece6c9d919c669011e33ba",
+    "dist/cards.json": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311",
+    "dist/catalogue.js": "78b5ee32597632fcb375445fef5b544df151f32ad8a29eab3ae8ce01052e0b1e",
+    "dist/online-compatibility.js": "c590ae99269c373afbf8c2533dcfcc103f91eb6e31d250db01d956ca1725dcfd"
+  },
+  "remainingVerification": [
+    {
+      "target": "tests/strategic-ai.test.mjs: strategic AI completes every supported configuration legally and conserves all cards",
+      "status": "interrupted-no-verdict",
+      "reason": "Negative name filter unexpectedly included the49-configuration long case. Stopped this turn's child after189.5seconds (overall group353.277seconds). No per-configuration checkpoints were emitted, so no configuration completion is inferred.",
+      "followUp": "If broader coverage is required, run separately bounded configurations with explicit positive selection and saved checkpoints. Do not restart this whole file/group."
+    },
+    {
+      "target": "native CPU timing: new-abyss-main and magic-charge",
+      "status": "improved-but-remains-slow",
+      "reason": "Same actions and node budgets,14.43% and27.98% lower median execution in alternating comparison, but still approximately4.65s and2.91s on this Mac."
+    }
+  ],
+  "limitations": [
+    "No broad win-rate improvement claim; controlled finishes and selected matchup regressions establish the concrete change.",
+    "Physical smartphone timing and previously pending real remote friend-battle/device checks were not performed.",
+    "Existing four unreleased Dimension-cell official ruling/reprint checks and permanent Kizuna exclusion remain unchanged."
+  ],
+  "publication": {
+    "pushed": false,
+    "published": false,
+    "netlifyUpdated": false
+  }
+}

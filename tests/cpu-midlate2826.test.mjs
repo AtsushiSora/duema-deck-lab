@@ -1,7 +1,7 @@
 // Exercise the production browser CPU worker, not the heuristic test policy.
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import zlib from 'node:zlib';import crypto from 'node:crypto';import {Worker} from 'node:worker_threads';
 import * as e from '../dist/engine.js';import {decodeBattleData,encodeBattleData} from '../dist/battle-insights.js';import {sealRoom,openRoom} from '../server/duel-core.mjs';import {createAIDecision} from '../dist/ai-decision.js';
-const data=JSON.parse(fs.readFileSync('dist/cards.json')),manifest=JSON.parse(fs.readFileSync('tools/cpu-midlate-cases2826.json'));e.setCards(data.cards);e.setRandomSource(null);const output='tmp/duema-cpu2826';fs.mkdirSync(output,{recursive:true});
+const data=JSON.parse(fs.readFileSync('dist/cards.json')),manifest=JSON.parse(fs.readFileSync(process.env.CPU_REVIEW_MANIFEST||'tools/cpu-midlate-cases2826.json'));e.setCards(data.cards);e.setRandomSource(null);const output=process.env.CPU_REVIEW_OUTPUT||'tmp/duema-cpu2826';fs.mkdirSync(output,{recursive:true});
 function productionWorker(){
  const url=new URL('../dist/ai-decision-worker.js',import.meta.url).href;
  const thread=new Worker(`const{parentPort}=require('node:worker_threads');globalThis.self=globalThis;globalThis.postMessage=m=>parentPort.postMessage(m);import(${JSON.stringify(url)}).then(()=>parentPort.on('message',data=>self.onmessage({data})));`,{eval:true});
