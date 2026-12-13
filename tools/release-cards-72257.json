@@ -1,0 +1,185 @@
+{
+  "kind": "pages-release",
+  "status": "verified-release-preparation",
+  "checkedAt": "2026-12-13T09:40:18.081369+09:00",
+  "request": "Push all verified local card work; do not update Netlify",
+  "version": "0.722.57",
+  "engineVersion": "0.605.94",
+  "baselinePublicCommit": "38d08acdcaf48021eabfb06c8715cc94942fb4e7",
+  "sourceBeforeRelease": "5b9852ea",
+  "supportedNames": 11926,
+  "previousNames": 11887,
+  "addedNamesSincePreviousPublicRelease": 39,
+  "cardPhasePreserved": 2820,
+  "cacheAffectedModules": [
+    "account-ui.js",
+    "action-explanation.js",
+    "ai-decision-worker.js",
+    "ai-decision.js",
+    "ai-playback.js",
+    "app-updates.js",
+    "app.js",
+    "battle-insights.js",
+    "battle-visuals.js",
+    "card-art.js",
+    "card-images.js",
+    "card-selection-policy.js",
+    "card-use-status.js",
+    "catalogue.js",
+    "champion-original-rules.js",
+    "choice-summary.js",
+    "deck-import.js",
+    "draw.js",
+    "engine.js",
+    "environment.js",
+    "extended-rules.js",
+    "hand-ui.js",
+    "history-backup.js",
+    "log-card-links.js",
+    "manual-ui.js",
+    "online-compatibility.js",
+    "online-ui.js",
+    "online.js",
+    "physical-artist2626.js",
+    "physical-print-metadata2481.js",
+    "practice-scenarios.js",
+    "printed-facts2769.js",
+    "release-notes.js",
+    "reviewed-preview-images.js",
+    "screenshot-report.js",
+    "selection-progress.js",
+    "six-photo-rules.js",
+    "starter25.js",
+    "strongest-card-roles.js",
+    "strongest-cpu-worker.js",
+    "strongest-cpu.js",
+    "tournament-simulation.js",
+    "tournament-worker.js",
+    "worker.js"
+  ],
+  "cacheAuditCommand": [
+    "node",
+    "tools/audit-release-cache2821.mjs"
+  ],
+  "validation": [
+    {
+      "name": "push2821-updates",
+      "command": [
+        "node",
+        "--test",
+        "tests/app-updates.test.mjs",
+        "tests/home-navigation.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.648,
+      "log": "tmp/duema-rest24/push2821-updates.log",
+      "sha256": "592d3a3c97d9087b7bac9bff0cd5681eda337a849f0381d5d33869c46c7568d5",
+      "evidence": "tools/release-evidence-72257/push2821-updates.log.gz"
+    },
+    {
+      "name": "push2821-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.625,
+      "log": "tmp/duema-rest24/push2821-check.log",
+      "sha256": "02538b28e01ce15adfcb9e3f9f8b233079f536b85f20bcbee6a3e995e7313d0d",
+      "evidence": "tools/release-evidence-72257/push2821-check.log.gz"
+    },
+    {
+      "name": "push2821-cache-audit",
+      "command": [
+        "node",
+        "tmp/duema-push-2821/audit.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.57,
+      "log": "tmp/duema-rest24/push2821-cache-audit.log",
+      "sha256": "f54ae5cd8cb0637981c402bd7a267f5258b05b4278f9ffef7b6df1cfde701d2f",
+      "evidence": "tools/release-evidence-72257/push2821-cache-audit.log.gz"
+    },
+    {
+      "name": "push2821-cache-audit-fixed",
+      "command": [
+        "node",
+        "tmp/duema-push-2821/audit.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.51,
+      "log": "tmp/duema-rest24/push2821-cache-audit-fixed.log",
+      "sha256": "ad9903fbdbfd57361a7766bd2c31b9e005690a008d1a373c3ff7756b489b254e",
+      "evidence": "tools/release-evidence-72257/push2821-cache-audit-fixed.log.gz"
+    },
+    {
+      "name": "push2821-updates-fixed",
+      "command": [
+        "node",
+        "--test",
+        "tests/app-updates.test.mjs",
+        "tests/home-navigation.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 10.554,
+      "log": "tmp/duema-rest24/push2821-updates-fixed.log",
+      "sha256": "a363ed4d65383d436eacf7368831e33c8a83b41bba2f4f28e6044b83e61732cb",
+      "evidence": "tools/release-evidence-72257/push2821-updates-fixed.log.gz"
+    },
+    {
+      "name": "push2821-check-final",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 24.278,
+      "log": "tmp/duema-rest24/push2821-check-final.log",
+      "sha256": "02538b28e01ce15adfcb9e3f9f8b233079f536b85f20bcbee6a3e995e7313d0d",
+      "evidence": "tools/release-evidence-72257/push2821-check-final.log.gz"
+    }
+  ],
+  "reusedValidation": [
+    "tools/requested-remaining24-completion-2820.json",
+    "tools/requested-remaining24-2820.json",
+    "tools/requested-remaining24-2819.json",
+    "tools/requested-remaining24-2818.json",
+    "tools/requested-remaining24-2817.json",
+    "tools/requested-remaining24-2816.json",
+    "tools/requested-remaining24-2815.json",
+    "tools/requested-eleven-completion-2814.json",
+    "tools/card-selection-policy-2812.json",
+    "tools/requested-night-rush-trio-2811.json"
+  ],
+  "preparationFailureResolution": "The broad source import-URL rewrite caused duplicate engine module instances in native tests. Reverted source import changes, retained browser import-map aliases and versioned worker entrypoints; the complete updates/home tests then passed 41/41. Both logs retained.",
+  "publicationPlan": {
+    "method": "Normal fast-forward main push and existing GitHub Pages workflow",
+    "page": "https://atsushisora.github.io/duema-deck-lab/?app_update=0.722.57",
+    "netlifyUpdated": false,
+    "netlifyGithubHookId": 701628730,
+    "netlifyGithubHookActive": false,
+    "netlifyStopBuilds": true,
+    "netlifyWorkflow": "workflow_dispatch only; do not dispatch",
+    "netlifyBaselineDeploy": "6b0339a3c70a75ba4e6a5808",
+    "commitMarker": "[skip netlify]"
+  },
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "limitations": [
+    "SPR2〜SPR5の4種類は公式ルール待ち・未実装。12月19日から確認する既存の予約を維持。",
+    "公式プレビューで確認した追加カードは発売後の公式詳細・再録再照合を残す。",
+    "実機iPhoneと実アカウント2つのブラウザ対戦は今回未実施。登録時の暗号化サーバー・JSON保存復元テストを再利用。",
+    "以前からの裁定・長時間・手動UIの未確認記録を保持。",
+    "Netlifyと友だち対戦の本番サイトは以前の版を保持。",
+    "Worker dependencies retain their existing canonical source URLs; only worker entrypoints and browser import-map aliases are versioned in this release."
+  ],
+  "check": "passed",
+  "finalCheckSeconds": 24.278
+}
