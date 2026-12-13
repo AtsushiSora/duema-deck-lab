@@ -1,0 +1,253 @@
+{
+  "phase": 2817,
+  "kind": "requested-remaining24-previews",
+  "status": "verified-local",
+  "checkedAt": "2026-12-13T00:06:10.420Z",
+  "baseline": "447df1186b68556d090bc3769f68f69ebf625d1f",
+  "before": 11914,
+  "supported": 11918,
+  "rows": 11918,
+  "nameKeyUnique": 11918,
+  "duplicates": 0,
+  "target": 11930,
+  "remaining": 12,
+  "added": [
+    {
+      "id": "dm26rp4-003",
+      "name": "邪楽 ツワモノ=モンド / ♪マタカナラズ アエルハズガ ユメノアトカ"
+    },
+    {
+      "id": "dm26rp4-024",
+      "name": "邪竜 バラ=ボルシャック"
+    },
+    {
+      "id": "dm26rp4-025",
+      "name": "邪竜 フレイム=グレイス"
+    },
+    {
+      "id": "dm26rp4-026",
+      "name": "邪打 スクナ=クラブ"
+    }
+  ],
+  "manifest": "tools/support-phase-2817.json",
+  "invariants": {
+    "dist/cards.json": {
+      "oldRowsUnchanged": 11914,
+      "newRows": 4,
+      "sha256": "d11e0f749bdebfc5ec2218b324fda15ddd49cf064097c33f1d41bfc2ddb6f6bb"
+    },
+    "dist/details.json": {
+      "oldRowsUnchanged": 11937,
+      "newRows": 4,
+      "sha256": "b9835798bbad5daf913b340d5f8d3906f14aeb1db3cc59e2de85ae28c479e1a7"
+    },
+    "dist/catalogue.json": {
+      "oldRowsUnchanged": 11937,
+      "newRows": 4,
+      "sha256": "78b07ef5d407c8f82c12c0586edde5954749b6cc76c08303fc8c12e95dd638f3"
+    }
+  },
+  "engineChanged": true,
+  "savedDeckHistoryAndNetworkSchemaChanged": false,
+  "tests": 77,
+  "validation": [
+    {
+      "name": "official2817",
+      "command": [
+        "node",
+        "tools/verify-support-manifest.mjs",
+        "tools/support-phase-2817.json"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.302,
+      "log": "tmp/duema-rest24/official2817.log",
+      "sha256": "ee551894cd0f3c62314dacf54ee3ff874bcb6fd22bb7f75b307cedad91304a68",
+      "evidence": "tools/official-evidence-2817/validation-official2817.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "focused2817-sweep",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2817-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.944,
+      "log": "tmp/duema-rest24/focused2817-sweep.log",
+      "sha256": "13ac52098888be326af1dfa8f3391e1b614bfee6ac78f7cbeb3b604c7dc0645c",
+      "evidence": "tools/official-evidence-2817/validation-focused2817-sweep.log.gz",
+      "tests": 33,
+      "failed": 0
+    },
+    {
+      "name": "regression2817",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=OwariPON|effect battle|first single break|own-turn break|one stacked shield|two actual single attacks",
+        "tests/standard1963-effects.test.mjs",
+        "tests/standard586-effects.test.mjs",
+        "tests/standard451-effects.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.17,
+      "log": "tmp/duema-rest24/regression2817.log",
+      "sha256": "f42e6fe9348b19218049303c84905db85e396fb276ffc064dcb5e16d4a67cf45",
+      "evidence": "tools/official-evidence-2817/validation-regression2817.log.gz",
+      "tests": 44,
+      "failed": 0
+    },
+    {
+      "name": "metadata2817-ready",
+      "command": [
+        "node",
+        "tools/check-physical-print-metadata2481.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.146,
+      "log": "tmp/duema-rest24/metadata2817-ready.log",
+      "sha256": "aec4417ff3dbaeab2793530f96cdaffb65c645b9d480d8013f475e81983a48b7",
+      "evidence": "tools/official-evidence-2817/validation-metadata2817-ready.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "check2817-metadata",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 23.914,
+      "log": "tmp/duema-rest24/check2817-metadata.log",
+      "sha256": "d2ddcb600a105a1c71e0d5d78082fe5851bacedf45397e9e1330998a5ecd929e",
+      "evidence": "tools/official-evidence-2817/validation-check2817-metadata.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "audit2817",
+      "command": [
+        "node",
+        "tools/audit-card-support.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.804,
+      "log": "tmp/duema-rest24/audit2817.log",
+      "sha256": "ac4c4e79c0e8770d7298de3ed324b77d31f23a63a35556c08b32afce8da079ab",
+      "evidence": "tools/official-evidence-2817/validation-audit2817.log.gz",
+      "tests": 0,
+      "failed": 0
+    }
+  ],
+  "correctedAttempts": [
+    {
+      "name": "focused2817",
+      "command": [
+        "node",
+        "--test",
+        "tests/standard2817-effects.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 4.579,
+      "log": "tmp/duema-rest24/focused2817.log",
+      "sha256": "c7269da9194e9476033d83ab652a385fb769443367f3a340165c1928898e0820",
+      "evidence": "tools/official-evidence-2817/validation-focused2817.log.gz",
+      "tests": 27,
+      "failed": 6
+    },
+    {
+      "name": "check2817",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 24.627,
+      "log": "tmp/duema-rest24/check2817.log",
+      "sha256": "e8fb4859184c006edad128857030cb789d90f09cddd917a7ac44ca7a2cd2ca43",
+      "evidence": "tools/official-evidence-2817/validation-check2817.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "metadata2817",
+      "command": [
+        "node",
+        "tools/check-physical-print-metadata2481.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 0.15,
+      "log": "tmp/duema-rest24/metadata2817.log",
+      "sha256": "a300bcb556251141f3074de2fb598573f142a979498e17194f5b3694fb40e67a",
+      "evidence": "tools/official-evidence-2817/validation-metadata2817.log.gz",
+      "tests": 0,
+      "failed": 0
+    },
+    {
+      "name": "check2817-final",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 23.919,
+      "log": "tmp/duema-rest24/check2817-final.log",
+      "sha256": "e8fb4859184c006edad128857030cb789d90f09cddd917a7ac44ca7a2cd2ca43",
+      "evidence": "tools/official-evidence-2817/validation-check2817-final.log.gz",
+      "tests": 0,
+      "failed": 0
+    }
+  ],
+  "corrections": [],
+  "postReleaseRechecks": [
+    {
+      "id": "dm26rp4-003",
+      "name": "邪楽 ツワモノ=モンド / ♪マタカナラズ アエルハズガ ユメノアトカ",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの完全画像・本文・基本情報を照合済み。発売後に詳細ページ・再録一覧を再照合する。元の印刷番号IDを保持する。"
+    },
+    {
+      "id": "dm26rp4-024",
+      "name": "邪竜 バラ=ボルシャック",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの完全画像・本文・基本情報を照合済み。発売後に詳細ページ・再録一覧を再照合する。元の印刷番号IDを保持する。"
+    },
+    {
+      "id": "dm26rp4-025",
+      "name": "邪竜 フレイム=グレイス",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの完全画像・本文・基本情報を照合済み。発売後に詳細ページ・再録一覧を再照合する。元の印刷番号IDを保持する。"
+    },
+    {
+      "id": "dm26rp4-026",
+      "name": "邪打 スクナ=クラブ",
+      "after": "2026-12-19",
+      "reason": "公式商品ページの完全画像・本文・基本情報を照合済み。発売後に詳細ページ・再録一覧を再照合する。元の印刷番号IDを保持する。"
+    }
+  ],
+  "limitations": [
+    "Physical iPhone and live authenticated two-account browser test not newly executed; encrypted authoritative service and JSON restoration tested.",
+    "Full npm test and prior deferred broad/ruling/reprint validations remain interrupted/unconfirmed.",
+    "Kizuna Charger is excluded permanently by user instruction."
+  ],
+  "next": "Continue remaining12 of requested24; next phase2818. Preserve IDs and saves, no push/publication/Netlify or automation.",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}

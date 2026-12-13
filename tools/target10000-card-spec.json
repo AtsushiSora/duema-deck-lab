@@ -215929,5 +215929,224 @@
         }
       ]
     }
+  },
+  "dm26rp4-003": {
+    "phase": 2817,
+    "faces": [
+      {
+        "name": "邪楽 ツワモノ=モンド",
+        "typeText": "クリーチャー",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "race": "マジック・コマンド/アズールアビス",
+        "powerText": "5000",
+        "abilityText": "ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nジャストダイバー（このクリーチャーが出た時、次の自分のターンのはじめまで、このクリーチャーは相手に選ばれず、攻撃されない）\nこのクリーチャーが出た時、相手のエレメントを1つ選ぶ。相手はそれを山札の上か下に置く。",
+        "missingFields": []
+      },
+      {
+        "name": "♪マタカナラズ アエルハズガ ユメノアトカ",
+        "typeText": "呪文",
+        "civilizationText": "水",
+        "civilizations": [
+          "水"
+        ],
+        "cost": 6,
+        "costText": "6",
+        "race": "マジック・アビス・ソング",
+        "powerText": "",
+        "abilityText": "S・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\n相手のコスト3以下のクリーチャーをすべて持ち主の手札に戻す。\nこのカードを出す。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "justDiver": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "element": true,
+          "g467Destinations": [
+            "deckTop",
+            "deck"
+          ],
+          "g472OwnerDestination": true
+        }
+      ],
+      "spellFace": {
+        "name": "♪マタカナラズ アエルハズガ ユメノアトカ",
+        "type": "spell",
+        "cost": 6,
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "race": "マジック・アビス・ソング",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Sweep",
+            "to": "hand",
+            "filter": {
+              "creature": true,
+              "max": 3
+            },
+            "spell": true
+          },
+          {
+            "op": "SelfSpellPut1529",
+            "spell": true
+          }
+        ]
+      }
+    }
+  },
+  "dm26rp4-024": {
+    "phase": 2817,
+    "faces": [
+      {
+        "name": "邪竜 バラ=ボルシャック",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "race": "アーマード・ドラゴン/ルージュアビス",
+        "powerText": "5000",
+        "abilityText": "ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nスピードアタッカー（このクリーチャーは召喚酔いしない）\nこのクリーチャーが出た時、クリーチャーを2体選んでもよい。その2体をバトルさせる。\n自分のターンの終わりに、このターン、エレメントが2つ以上破壊されていれば、アーマード+アビス・メクレイド8してもよい。（自分の山札の上から3枚を見る。その中から、指定の種族で指定のコスト以下のカードを1枚、コストを支払わずに実行してもよい。残りを好きな順序で山札の下に置く）",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "blocker": true,
+      "speedAttacker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "FightPair586",
+          "who": "both",
+          "optional": true
+        }
+      ],
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2162DestroyedAtLeast": 2
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "Raid767",
+                  "race": "アーマード+アビス",
+                  "races": [
+                    "アーマード",
+                    "アビス"
+                  ],
+                  "max": 8
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "dm26rp4-025": {
+    "phase": 2817,
+    "faces": [
+      {
+        "name": "邪竜 フレイム=グレイス",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/火",
+        "civilizations": [
+          "闇",
+          "火"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "race": "アーマード・ドラゴン/ルージュアビス",
+        "powerText": "4000",
+        "abilityText": "{STP} S・トリガー・プラス（このクリーチャーを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい。それが相手のターンで、そのターン中に自分のシールドが2つ以上ブレイクされていれば、このクリーチャーに{x+}能力を与える）\n{x+}このクリーチャーが出た時、このターン、相手のクリーチャーは可能なら攻撃する。このターン、相手のクリーチャーが攻撃する時、相手は自身のアンタップしているクリーチャーを1体選んで破壊する。\nこのクリーチャーが攻撃する時、このターン、自分のクリーチャー1体に「スピードアタッカー」を与え、そのクリーチャーの最初の攻撃の終わりにアンタップする。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "triggerPlus": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [],
+      "g34Plus": [
+        {
+          "op": "FlamePlus2817"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "filter": {
+            "creature": true
+          },
+          "grant": {
+            "speedAttacker": true
+          },
+          "g1543FirstEnd": true
+        }
+      ]
+    }
+  },
+  "dm26rp4-026": {
+    "phase": 2817,
+    "faces": [
+      {
+        "name": "邪打 スクナ=クラブ",
+        "typeText": "クリーチャー",
+        "civilizationText": "闇/自然",
+        "civilizations": [
+          "闇",
+          "自然"
+        ],
+        "cost": 5,
+        "costText": "5",
+        "race": "ジャイアント・ポセイディア・ドラゴン/ヴェールアビス",
+        "powerText": "5000",
+        "abilityText": "{STP} S・トリガー・プラス（このクリーチャーを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい。それが相手のターンで、そのターン中に自分のシールドが2つ以上ブレイクされていれば、このクリーチャーに{x+}能力を与える）\n相手のクリーチャーの「ブレイカー」能力を無視する。\n{x+}このクリーチャーが出た時、相手のクリーチャーを3体まで選ぶ。このターン、それらのクリーチャーは自分を攻撃できない。",
+        "missingFields": []
+      }
+    ],
+    "spec": {
+      "trigger": true,
+      "triggerPlus": true,
+      "g2817EnemyBreakers": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [],
+      "g34Plus": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "owner": "opponent",
+          "n": 3,
+          "optional": true,
+          "g173Targets": true,
+          "g193Select": true,
+          "filter": {
+            "creature": true
+          },
+          "g567PlayerStop": "end",
+          "spell": false
+        }
+      ]
+    }
   }
 }

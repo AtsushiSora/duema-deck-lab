@@ -405357,15 +405357,208 @@
       ],
       "supportBatch": "phase-2816",
       "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-003",
+      "name": "邪楽 ツワモノ=モンド / ♪マタカナラズ アエルハズガ ユメノアトカ",
+      "civ": "水",
+      "civilizations": [
+        "水"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "マジック・コマンド/アズールアビス",
+      "text": "ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nジャストダイバー（このクリーチャーが出た時、次の自分のターンのはじめまで、このクリーチャーは相手に選ばれず、攻撃されない）\nこのクリーチャーが出た時、相手のエレメントを1つ選ぶ。相手はそれを山札の上か下に置く。\n【呪文面】\nS・トリガー（このカードを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ実行してもよい）\n相手のコスト3以下のクリーチャーをすべて持ち主の手札に戻す。\nこのカードを出す。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "blocker": true,
+      "justDiver": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "Target",
+          "element": true,
+          "g467Destinations": [
+            "deckTop",
+            "deck"
+          ],
+          "g472OwnerDestination": true
+        }
+      ],
+      "spellFace": {
+        "name": "♪マタカナラズ アエルハズガ ユメノアトカ",
+        "type": "spell",
+        "cost": 6,
+        "civ": "水",
+        "civilizations": [
+          "水"
+        ],
+        "race": "マジック・アビス・ソング",
+        "trigger": true,
+        "effect": "sixPhoto",
+        "g34Tasks": [
+          {
+            "op": "Sweep",
+            "to": "hand",
+            "filter": {
+              "creature": true,
+              "max": 3
+            },
+            "spell": true
+          },
+          {
+            "op": "SelfSpellPut1529",
+            "spell": true
+          }
+        ]
+      },
+      "supportBatch": "phase-2817",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-024",
+      "name": "邪竜 バラ=ボルシャック",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "アーマード・ドラゴン/ルージュアビス",
+      "text": "ブロッカー（このクリーチャーをタップして、相手クリーチャーの攻撃先をこのクリーチャーに変更してもよい）\nスピードアタッカー（このクリーチャーは召喚酔いしない）\nこのクリーチャーが出た時、クリーチャーを2体選んでもよい。その2体をバトルさせる。\n自分のターンの終わりに、このターン、エレメントが2つ以上破壊されていれば、アーマード+アビス・メクレイド8してもよい。（自分の山札の上から3枚を見る。その中から、指定の種族で指定のコスト以下のカードを1枚、コストを支払わずに実行してもよい。残りを好きな順序で山札の下に置く）",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "blocker": true,
+      "speedAttacker": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [
+        {
+          "op": "FightPair586",
+          "who": "both",
+          "optional": true
+        }
+      ],
+      "g174End": [
+        {
+          "op": "IfOwn",
+          "filter": {
+            "g2162DestroyedAtLeast": 2
+          },
+          "defs": [
+            {
+              "op": "Offer",
+              "defs": [
+                {
+                  "op": "Raid767",
+                  "race": "アーマード+アビス",
+                  "races": [
+                    "アーマード",
+                    "アビス"
+                  ],
+                  "max": 8
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "supportBatch": "phase-2817",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-025",
+      "name": "邪竜 フレイム=グレイス",
+      "civ": "闇/火",
+      "civilizations": [
+        "闇",
+        "火"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 4000,
+      "race": "アーマード・ドラゴン/ルージュアビス",
+      "text": "{STP} S・トリガー・プラス（このクリーチャーを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい。それが相手のターンで、そのターン中に自分のシールドが2つ以上ブレイクされていれば、このクリーチャーに{x+}能力を与える）\n{x+}このクリーチャーが出た時、このターン、相手のクリーチャーは可能なら攻撃する。このターン、相手のクリーチャーが攻撃する時、相手は自身のアンタップしているクリーチャーを1体選んで破壊する。\nこのクリーチャーが攻撃する時、このターン、自分のクリーチャー1体に「スピードアタッカー」を与え、そのクリーチャーの最初の攻撃の終わりにアンタップする。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "trigger": true,
+      "triggerPlus": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [],
+      "g34Plus": [
+        {
+          "op": "FlamePlus2817"
+        }
+      ],
+      "g34Attack": [
+        {
+          "op": "Target",
+          "owner": "self",
+          "filter": {
+            "creature": true
+          },
+          "grant": {
+            "speedAttacker": true
+          },
+          "g1543FirstEnd": true
+        }
+      ],
+      "supportBatch": "phase-2817",
+      "supportKind": "effect"
+    },
+    {
+      "id": "dm26rp4-026",
+      "name": "邪打 スクナ=クラブ",
+      "civ": "闇/自然",
+      "civilizations": [
+        "闇",
+        "自然"
+      ],
+      "manaValue": 1,
+      "type": "creature",
+      "cost": 5,
+      "power": 5000,
+      "race": "ジャイアント・ポセイディア・ドラゴン/ヴェールアビス",
+      "text": "{STP} S・トリガー・プラス（このクリーチャーを自分のシールドゾーンから手札に加える時、コストを支払わずにすぐ召喚してもよい。それが相手のターンで、そのターン中に自分のシールドが2つ以上ブレイクされていれば、このクリーチャーに{x+}能力を与える）\n相手のクリーチャーの「ブレイカー」能力を無視する。\n{x+}このクリーチャーが出た時、相手のクリーチャーを3体まで選ぶ。このターン、それらのクリーチャーは自分を攻撃できない。",
+      "source": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "limit": 4,
+      "trigger": true,
+      "triggerPlus": true,
+      "g2817EnemyBreakers": true,
+      "effect": "sixPhoto",
+      "g34Tasks": [],
+      "g34Plus": [
+        {
+          "op": "Select",
+          "origin": "battle",
+          "owner": "opponent",
+          "n": 3,
+          "optional": true,
+          "g173Targets": true,
+          "g193Select": true,
+          "filter": {
+            "creature": true
+          },
+          "g567PlayerStop": "end",
+          "spell": false
+        }
+      ],
+      "supportBatch": "phase-2817",
+      "supportKind": "effect"
     }
   ],
   "supportExpansion": {
-    "phase": 2816,
-    "checkedAt": "2026-12-12T23:58:05.730Z",
-    "baseCount": 11910,
+    "phase": 2817,
+    "checkedAt": "2026-12-13T00:02:44.176Z",
+    "baseCount": 11914,
     "newEffectCards": 4,
     "newVanillaCards": 0,
-    "totalCount": 11914,
+    "totalCount": 11918,
     "ruleSource": [
       "https://dm.takaratomy.co.jp/rule/qa/42955/",
       "https://dm.takaratomy.co.jp/rule/qa/31759/",
@@ -450092,6 +450285,27 @@
         "newEffectCards": 4,
         "newVanillaCards": 0,
         "totalCount": 11910,
+        "ruleSource": [
+          "https://dm.takaratomy.co.jp/rule/qa/42955/",
+          "https://dm.takaratomy.co.jp/rule/qa/31759/",
+          "https://dm.takaratomy.co.jp/rule/qa/40034/",
+          "https://dm.takaratomy.co.jp/rule/qa/40182/",
+          "https://dm.takaratomy.co.jp/rule/qa/42055/",
+          "https://dm.takaratomy.co.jp/rule/qa/41984/",
+          "https://dm.takaratomy.co.jp/rule/qa/?qa_w=%E3%83%8A%E3%82%A4%E3%83%88%E3%83%A9%E3%83%83%E3%82%B7%E3%83%A5",
+          "https://dm.takaratomy.co.jp/rule/regulation/"
+        ],
+        "next": [
+          "未対応能力を共通化し、公式照合と効果検証を済ませたカードをまとめて追加する"
+        ]
+      },
+      {
+        "phase": 2816,
+        "checkedAt": "2026-12-12T23:58:05.730Z",
+        "baseCount": 11910,
+        "newEffectCards": 4,
+        "newVanillaCards": 0,
+        "totalCount": 11914,
         "ruleSource": [
           "https://dm.takaratomy.co.jp/rule/qa/42955/",
           "https://dm.takaratomy.co.jp/rule/qa/31759/",
