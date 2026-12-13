@@ -1,0 +1,381 @@
+{
+  "timing": {
+    "metric": "production worker round trip, including startup and message transfer on first request; second request reuses worker",
+    "environment": {
+      "system": "Darwin",
+      "release": "27.2.0",
+      "machine": "arm64"
+    },
+    "requests": 34,
+    "medianMs": 247.55,
+    "p95NearestRankMs": 5184.96,
+    "maxMs": 5669.42,
+    "warmMedianMs": 42.93,
+    "warmMaxMs": 5184.96,
+    "slowPositionThresholdMs": 2000,
+    "slowPositions": [
+      {
+        "id": "new-abyss-main",
+        "label": "新カード・墓地利用を選ぶ中盤",
+        "workerRoundTripMs": [
+          5669.42,
+          5184.96
+        ],
+        "kind": "play",
+        "status": "open-performance-improvement"
+      },
+      {
+        "id": "magic-charge",
+        "label": "マルル対マジック・終盤マナ選択",
+        "workerRoundTripMs": [
+          4354.11,
+          3883.25
+        ],
+        "kind": "charge",
+        "status": "open-performance-improvement"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "new-grave-pressure",
+      "label": "新カード・シールド0の中盤",
+      "status": "passed",
+      "actor": 0,
+      "turn": 9,
+      "phase": "main",
+      "decision": null,
+      "kind": "toAttack",
+      "target": null,
+      "workerCreated": 1,
+      "fallbacks": 0,
+      "workerRoundTripMs": [
+        600.51,
+        290.92
+      ],
+      "eventLoopBeats": 141,
+      "maxEventLoopBeatGapMs": 19.56,
+      "physicalCards": 80
+    },
+    {
+      "id": "new-abyss-main",
+      "label": "新カード・墓地利用を選ぶ中盤",
+      "status": "passed",
+      "actor": 0,
+      "turn": 12,
+      "phase": "main",
+      "decision": null,
+      "kind": "play",
+      "target": null,
+      "workerCreated": 1,
+      "fallbacks": 0,
+      "workerRoundTripMs": [
+        5669.42,
+        5184.96
+      ],
+      "eventLoopBeats": 1743,
+      "maxEventLoopBeatGapMs": 18.25,
+      "physicalCards": 80
+    },
+    {
+      "id": "new-mid-hand",
+      "label": "新カード・手札と墓地の選択肢が多い中盤",
+      "status": "passed",
+      "actor": 1,
+      "turn": 11,
+      "phase": "main",
+      "decision": null,
+      "kind": "toAttack",
+      "target": null,
+      "workerCreated": 1,
+      "fallbacks": 0,
+      "workerRoundTripMs": [
+        620.26,
+        344.57
+      ],
+      "eventLoopBeats": 152,
+      "maxEventLoopBeatGapMs": 17.63,
+      "physicalCards": 80
+    },
+    {
+      "id": "new-end-attack",
+      "label": "新カード・相手シールド0の攻撃",
+      "status": "passed",
+      "actor": 0,
+      "turn": 11,
+      "phase": "attack",
+      "decision": null,
+      "kind": "attack",
+      "target": "player",
+      "workerCreated": 1,
+      "fallbacks": 0,
+      "workerRoundTripMs": [
+        322.1,
+        75.49
+      ],
+      "eventLoopBeats": 62,
+      "maxEventLoopBeatGapMs": 17.27,
+      "physicalCards": 80
+    },
+    {
+      "id": "evolution-choice",
+      "label": "ケンジ対天門・効果選択",
+      "status": "passed",
+      "actor": 0,
+      "turn": 13,
+      "phase": "main",
+      "decision": "extended",
+      "kind": "extended",
+      "target": null,
+      "workerCreated": 1,
+      "fallbacks": 0,
+      "workerRoundTripMs": [
+        248.87,
+        12.55
+      ],
+      "eventLoopBeats": 40,
+      "maxEventLoopBeatGapMs": 19.13,
+      "physicalCards": 80
+    },
+    {
+      "id": "evolution-lethal",
+      "label": "ケンジ対天門・終盤攻撃",
+      "status": "passed",
+      "actor": 0,
+      "turn": 14,
+      "phase": "attack",
+      "decision": null,
+      "kind": "attack",
+      "target": "player",
+      "workerCreated": 1,
+      "fallbacks": 0,
+      "workerRoundTripMs": [
+        291.85,
+        42.93
+      ],
+      "eventLoopBeats": 51,
+      "maxEventLoopBeatGapMs": 18.42,
+      "physicalCards": 80
+    },
+    {
+      "id": "grave-spell-main",
+      "label": "ゴスペル対バロム・自分シールド0",
+      "status": "passed",
+      "actor": 0,
+      "turn": 13,
+      "phase": "main",
+      "decision": null,
+      "kind": "play",
+      "target": null,
+      "workerCreated": 1,
+      "fallbacks": 0,
+      "workerRoundTripMs": [
+        1271.87,
+        837.03
+      ],
+      "eventLoopBeats": 338,
+      "maxEventLoopBeatGapMs": 17.81,
+      "physicalCards": 80
+    },
+    {
+      "id": "magic-charge",
+      "label": "マルル対マジック・終盤マナ選択",
+      "status": "passed",
+      "actor": 1,
+      "turn": 13,
+      "phase": "charge",
+      "decision": null,
+      "kind": "charge",
+      "target": null,
+      "workerCreated": 1,
+      "fallbacks": 0,
+      "workerRoundTripMs": [
+        4354.11,
+        3883.25
+      ],
+      "eventLoopBeats": 1321,
+      "maxEventLoopBeatGapMs": 17.37,
+      "physicalCards": 80
+    },
+    {
+      "id": "heavy-guard",
+      "label": "ウィリデ対ライオネル・多数のクリーチャーとブロック",
+      "status": "passed",
+      "actor": 1,
+      "turn": 21,
+      "phase": "attack",
+      "decision": "block",
+      "kind": "noBlock",
+      "target": null,
+      "workerCreated": 1,
+      "fallbacks": 0,
+      "workerRoundTripMs": [
+        390.92,
+        117.79
+      ],
+      "eventLoopBeats": 80,
+      "maxEventLoopBeatGapMs": 20.84,
+      "physicalCards": 80
+    },
+    {
+      "id": "heavy-end-choice",
+      "label": "ウィリデ対ライオネル・31ターン目の効果選択",
+      "status": "passed",
+      "actor": 1,
+      "turn": 31,
+      "phase": "main",
+      "decision": "extended",
+      "kind": "extended",
+      "target": null,
+      "workerCreated": 1,
+      "fallbacks": 0,
+      "workerRoundTripMs": [
+        238,
+        6.61
+      ],
+      "eventLoopBeats": 37,
+      "maxEventLoopBeatGapMs": 18.6,
+      "physicalCards": 80
+    },
+    {
+      "id": "abyss-grimoire",
+      "label": "アビス対バイケン・効果選択",
+      "status": "passed",
+      "actor": 0,
+      "turn": 14,
+      "phase": "main",
+      "decision": "extended",
+      "kind": "extended",
+      "target": null,
+      "workerCreated": 1,
+      "fallbacks": 0,
+      "workerRoundTripMs": [
+        268.3,
+        30.42
+      ],
+      "eventLoopBeats": 46,
+      "maxEventLoopBeatGapMs": 17.71,
+      "physicalCards": 80
+    },
+    {
+      "id": "mado-complex-block",
+      "label": "魔導具対COMPLEX・ブロック判断",
+      "status": "passed",
+      "actor": 0,
+      "turn": 14,
+      "phase": "attack",
+      "decision": "block",
+      "kind": "noBlock",
+      "target": null,
+      "workerCreated": 1,
+      "fallbacks": 0,
+      "workerRoundTripMs": [
+        267.49,
+        26.89
+      ],
+      "eventLoopBeats": 46,
+      "maxEventLoopBeatGapMs": 17.85,
+      "physicalCards": 80
+    },
+    {
+      "id": "complex-attack",
+      "label": "魔導具対COMPLEX・多数のクリーチャーの攻撃",
+      "status": "passed",
+      "actor": 1,
+      "turn": 15,
+      "phase": "attack",
+      "decision": null,
+      "kind": "attack",
+      "target": "player",
+      "workerCreated": 1,
+      "fallbacks": 0,
+      "workerRoundTripMs": [
+        355.76,
+        101.5
+      ],
+      "eventLoopBeats": 71,
+      "maxEventLoopBeatGapMs": 18.86,
+      "physicalCards": 80
+    },
+    {
+      "id": "direct-win-0",
+      "label": "勝てる直接攻撃と負けるクリーチャー攻撃の選択・座席0",
+      "status": "passed",
+      "actor": 0,
+      "turn": 5,
+      "phase": "attack",
+      "decision": null,
+      "kind": "attack",
+      "target": "player",
+      "workerCreated": 1,
+      "fallbacks": 0,
+      "workerRoundTripMs": [
+        243.89,
+        8.18
+      ],
+      "eventLoopBeats": 38,
+      "maxEventLoopBeatGapMs": 17.49,
+      "physicalCards": 77
+    },
+    {
+      "id": "direct-win-1",
+      "label": "勝てる直接攻撃と負けるクリーチャー攻撃の選択・座席1",
+      "status": "passed",
+      "actor": 1,
+      "turn": 5,
+      "phase": "attack",
+      "decision": null,
+      "kind": "attack",
+      "target": "player",
+      "workerCreated": 1,
+      "fallbacks": 0,
+      "workerRoundTripMs": [
+        245.27,
+        6.21
+      ],
+      "eventLoopBeats": 38,
+      "maxEventLoopBeatGapMs": 17.04,
+      "physicalCards": 77
+    },
+    {
+      "id": "must-block-0",
+      "label": "直接攻撃をブロックして敗北を防ぐ・座席0",
+      "status": "passed",
+      "actor": 0,
+      "turn": 5,
+      "phase": "attack",
+      "decision": "block",
+      "kind": "block",
+      "target": null,
+      "workerCreated": 1,
+      "fallbacks": 0,
+      "workerRoundTripMs": [
+        233.63,
+        7.32
+      ],
+      "eventLoopBeats": 36,
+      "maxEventLoopBeatGapMs": 17.33,
+      "physicalCards": 77
+    },
+    {
+      "id": "must-block-1",
+      "label": "直接攻撃をブロックして敗北を防ぐ・座席1",
+      "status": "passed",
+      "actor": 1,
+      "turn": 5,
+      "phase": "attack",
+      "decision": "block",
+      "kind": "block",
+      "target": null,
+      "workerCreated": 1,
+      "fallbacks": 0,
+      "workerRoundTripMs": [
+        246.22,
+        4.73
+      ],
+      "eventLoopBeats": 38,
+      "maxEventLoopBeatGapMs": 18.91,
+      "physicalCards": 77
+    }
+  ]
+}

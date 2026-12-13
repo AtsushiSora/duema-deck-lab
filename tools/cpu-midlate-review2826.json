@@ -1,0 +1,251 @@
+{
+  "kind": "native-cpu-midlate-and-import-count-review",
+  "checkedAt": "2026-12-13T16:07:46.485736+09:00",
+  "baselineCommit": "e34d73a498851be4af13eb80bc0cd9d52c1d48c0",
+  "versions": {
+    "app": "0.722.58",
+    "engine": "0.605.94",
+    "ai": "2.3.442"
+  },
+  "status": "verified-local-with-two-open-performance-findings",
+  "counts": {
+    "rows": 11926,
+    "normalizedUnique": 11926,
+    "uniqueIds": 11926
+  },
+  "productionCodeChanged": false,
+  "idAndSaveFormatsChanged": false,
+  "importCountResolution": {
+    "file": "tests/catalogue-draw.test.mjs",
+    "cause": "Test retained1–40 error expectation after importer had already adopted1–60.",
+    "change": "Align error assertion with existing1–60 behavior; add1/40/60 valid,0/61 invalid, duplicate total60/61 boundaries.",
+    "testsPassed": 17,
+    "relatedLargerDeckRegressionsPassed": 9,
+    "applicationBehaviorChanged": false
+  },
+  "nativeCpu": {
+    "positions": 17,
+    "nativeRequests": 34,
+    "sourceGamePositions": 13,
+    "controlledTacticalPositions": 4,
+    "worker": "dist/ai-decision-worker.js through actual createAIDecision with worker_threads browser-message adapter",
+    "fallbacks": 0,
+    "execution": "Five sequential groups; no concurrent measurement jobs. Each position uses one cold request and one encrypted-restored warm request on the same worker.",
+    "verified": [
+      "legal action",
+      "unchanged live state",
+      "identical raw and encrypted-restored choice",
+      "identical continuation",
+      "physical card UID conservation",
+      "event-loop heartbeat during worker execution",
+      "direct lethal and mandatory block for both seats"
+    ],
+    "oracleLimits": "Four controlled tactics have expected moves/outcomes. Other positions establish legality, save consistency and responsiveness, not globally optimal play.",
+    "manifest": "tools/cpu-midlate-cases2826.json",
+    "results": "tools/cpu-midlate-evidence2826/results.json",
+    "timing": {
+      "metric": "production worker round trip, including startup and message transfer on first request; second request reuses worker",
+      "environment": {
+        "system": "Darwin",
+        "release": "27.2.0",
+        "machine": "arm64"
+      },
+      "requests": 34,
+      "medianMs": 247.55,
+      "p95NearestRankMs": 5184.96,
+      "maxMs": 5669.42,
+      "warmMedianMs": 42.93,
+      "warmMaxMs": 5184.96,
+      "slowPositionThresholdMs": 2000,
+      "slowPositions": [
+        {
+          "id": "new-abyss-main",
+          "label": "新カード・墓地利用を選ぶ中盤",
+          "workerRoundTripMs": [
+            5669.42,
+            5184.96
+          ],
+          "kind": "play",
+          "status": "open-performance-improvement"
+        },
+        {
+          "id": "magic-charge",
+          "label": "マルル対マジック・終盤マナ選択",
+          "workerRoundTripMs": [
+            4354.11,
+            3883.25
+          ],
+          "kind": "charge",
+          "status": "open-performance-improvement"
+        }
+      ]
+    }
+  },
+  "validation": {
+    "testsPassed": 43,
+    "failed": 0,
+    "interrupted": 0,
+    "check": "passed",
+    "cardAudit": {
+      "supported": 11926,
+      "pending": 1,
+      "actionablePending": 0,
+      "excluded": 1,
+      "ready": 0,
+      "dependencyBlocked": 0
+    },
+    "runs": [
+      {
+        "name": "cpu2826-import-tests",
+        "command": [
+          "node",
+          "--test",
+          "tests/catalogue-draw.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.63,
+        "log": "tmp/duema-rest24/cpu2826-import-tests.log",
+        "sha256": "8fdc4c232042a21595c2c92a7f630f4f3b0d5c2ab6a62c201e6647d67f8979a3",
+        "evidenceLog": "tools/cpu-midlate-evidence2826/logs/cpu2826-import-tests.log.gz"
+      },
+      {
+        "name": "cpu2826-large-deck-regression",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=Exact text imports allow60|Native create/join accepts two60|larger list|Main40/45|45-card|60-card",
+          "tests/standard2672-effects.test.mjs",
+          "tests/home-navigation.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.245,
+        "log": "tmp/duema-rest24/cpu2826-large-deck-regression.log",
+        "sha256": "09f08426343b8956d047ed791251c6cadc4c46c978294cbe93cac91d2d6079a9",
+        "evidenceLog": "tools/cpu-midlate-evidence2826/logs/cpu2826-large-deck-regression.log.gz"
+      },
+      {
+        "name": "cpu2826-native0",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=native CPU group0 ",
+          "tests/cpu-midlate2826.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 17.492,
+        "log": "tmp/duema-rest24/cpu2826-native0.log",
+        "sha256": "8a2e6a40805b3d55364a0aed6caceb19817868ef6c8fa3a5bfa198305a850058",
+        "evidenceLog": "tools/cpu-midlate-evidence2826/logs/cpu2826-native0.log.gz"
+      },
+      {
+        "name": "cpu2826-native1",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=native CPU group1 ",
+          "tests/cpu-midlate2826.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 12.08,
+        "log": "tmp/duema-rest24/cpu2826-native1.log",
+        "sha256": "aabe2b93162e8c530fa000831a2cfc267459df181d9c24dce96181ae69dbe9fd",
+        "evidenceLog": "tools/cpu-midlate-evidence2826/logs/cpu2826-native1.log.gz"
+      },
+      {
+        "name": "cpu2826-native2",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=native CPU group2 ",
+          "tests/cpu-midlate2826.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 4.921,
+        "log": "tmp/duema-rest24/cpu2826-native2.log",
+        "sha256": "2d4ba2ec8d030ac274718c85944e658c6cbe995d7727bfd8957439be3384912a",
+        "evidenceLog": "tools/cpu-midlate-evidence2826/logs/cpu2826-native2.log.gz"
+      },
+      {
+        "name": "cpu2826-native3",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=native CPU group3 ",
+          "tests/cpu-midlate2826.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 2.353,
+        "log": "tmp/duema-rest24/cpu2826-native3.log",
+        "sha256": "44cf2a9867ce0ee0c8dc31340e5f2abb1cb171a5ba4241e3f22a4036a0cbd62b",
+        "evidenceLog": "tools/cpu-midlate-evidence2826/logs/cpu2826-native3.log.gz"
+      },
+      {
+        "name": "cpu2826-native4",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=native CPU group4 ",
+          "tests/cpu-midlate2826.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.832,
+        "log": "tmp/duema-rest24/cpu2826-native4.log",
+        "sha256": "c98e4317f9cb43e99fc62f6d815f5cc9aada3553e414963dfc07f4317a14b173",
+        "evidenceLog": "tools/cpu-midlate-evidence2826/logs/cpu2826-native4.log.gz"
+      },
+      {
+        "name": "cpu2826-check",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 24.777,
+        "log": "tmp/duema-rest24/cpu2826-check.log",
+        "sha256": "b31da93b6001bbbfa45c8bffbd4921d3fcfc61801ff33451ef96d1f15ac5148a",
+        "evidenceLog": "tools/cpu-midlate-evidence2826/logs/cpu2826-check.log.gz"
+      },
+      {
+        "name": "cpu2826-data",
+        "command": [
+          "node",
+          "tools/audit-card-support.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.01,
+        "log": "tmp/duema-rest24/cpu2826-data.log",
+        "sha256": "042b748305d00f3c9a9038990d34a7f69e55e1ec35bb0ff47d696b9fa0d8af51",
+        "evidenceLog": "tools/cpu-midlate-evidence2826/logs/cpu2826-data.log.gz"
+      }
+    ],
+    "fullSuiteStatusPreserved": "中断・合否未確認",
+    "wholeNpmTestRun": false
+  },
+  "limitations": [
+    "CPU timing measured on this Mac using the production worker policy; physical smartphone/browser UI timing is unmeasured.",
+    "Two positions took approximately3.9–5.7seconds, retained as open performance improvements; no production CPU optimization made.",
+    "Real two-account remote friend battle and physical-device verification were not performed this turn.",
+    "Four unreleased Dimension cells retain their existing official ruling/release/reprint rechecks.",
+    "Kizuna Charger remains permanently excluded; existing saved formats are preserved."
+  ],
+  "publication": {
+    "pushed": false,
+    "published": false,
+    "netlifyUpdated": false
+  },
+  "resume": [
+    "For performance work, reproduce new-abyss-main and magic-charge from the frozen fixtures and compare actual worker timings and legal choices before changing policy.",
+    "Use a nonproduction environment for the separately planned real two-account and smartphone checks.",
+    "Keep the existing post-release source/ruling/reprint automation unchanged."
+  ]
+}

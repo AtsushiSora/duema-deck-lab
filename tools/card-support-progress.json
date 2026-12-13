@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-13T15:04:52.332189+09:00",
+  "checkedAt": "2026-12-13T16:07:46.485736+09:00",
   "catalogueNames": 11927,
   "supportedNames": 11926,
   "pendingNames": 1,
@@ -989684,7 +989684,12 @@
       "check": "passed",
       "mobileWidth": 390,
       "pushed": false,
-      "netlifyUpdated": false
+      "netlifyUpdated": false,
+      "preexistingRegressionFailureResolution": {
+        "status": "resolved",
+        "artifact": "tools/cpu-midlate-review2826.json",
+        "detail": "Historical failure retained as originally observed; current count-boundary and larger-deck tests pass."
+      }
     },
     "latestPagesRelease2823": {
       "artifact": "tools/release-sorting-72258.json",
@@ -989732,6 +989737,46 @@
       "interruptedGroup": "retained as interrupted; nine matches preserved, one match resumed, two untouched matches split; all12 confirmed",
       "remainingPlannedCases": 0,
       "newFunctionalDefects": 0,
+      "check": "passed",
+      "fullSuiteStatusPreserved": "中断・合否未確認",
+      "pushed": false,
+      "netlifyUpdated": false
+    },
+    "latestNativeCpuReview2826": {
+      "artifact": "tools/cpu-midlate-review2826.json",
+      "status": "verified-local-with-two-open-performance-findings",
+      "baselineCommit": "e34d73a498851be4af13eb80bc0cd9d52c1d48c0",
+      "supportedNames": 11926,
+      "importCountRegression": "resolved by correcting stale test expectation; production importer unchanged",
+      "importTestsPassed": 17,
+      "largerDeckRegressionsPassed": 9,
+      "nativeCpuPositions": 17,
+      "nativeCpuRequests": 34,
+      "nativeCpuFallbacks": 0,
+      "testsPassed": 43,
+      "newFunctionalDefectsInScope": 0,
+      "openPerformanceFindings": [
+        {
+          "id": "new-abyss-main",
+          "label": "新カード・墓地利用を選ぶ中盤",
+          "workerRoundTripMs": [
+            5669.42,
+            5184.96
+          ],
+          "kind": "play",
+          "status": "open-performance-improvement"
+        },
+        {
+          "id": "magic-charge",
+          "label": "マルル対マジック・終盤マナ選択",
+          "workerRoundTripMs": [
+            4354.11,
+            3883.25
+          ],
+          "kind": "charge",
+          "status": "open-performance-improvement"
+        }
+      ],
       "check": "passed",
       "fullSuiteStatusPreserved": "中断・合否未確認",
       "pushed": false,
@@ -1042130,6 +1042175,46 @@
       "interruptedGroup": "retained as interrupted; nine matches preserved, one match resumed, two untouched matches split; all12 confirmed",
       "remainingPlannedCases": 0,
       "newFunctionalDefects": 0,
+      "check": "passed",
+      "fullSuiteStatusPreserved": "中断・合否未確認",
+      "pushed": false,
+      "netlifyUpdated": false
+    },
+    "latestNativeCpuReview2826": {
+      "artifact": "tools/cpu-midlate-review2826.json",
+      "status": "verified-local-with-two-open-performance-findings",
+      "baselineCommit": "e34d73a498851be4af13eb80bc0cd9d52c1d48c0",
+      "supportedNames": 11926,
+      "importCountRegression": "resolved by correcting stale test expectation; production importer unchanged",
+      "importTestsPassed": 17,
+      "largerDeckRegressionsPassed": 9,
+      "nativeCpuPositions": 17,
+      "nativeCpuRequests": 34,
+      "nativeCpuFallbacks": 0,
+      "testsPassed": 43,
+      "newFunctionalDefectsInScope": 0,
+      "openPerformanceFindings": [
+        {
+          "id": "new-abyss-main",
+          "label": "新カード・墓地利用を選ぶ中盤",
+          "workerRoundTripMs": [
+            5669.42,
+            5184.96
+          ],
+          "kind": "play",
+          "status": "open-performance-improvement"
+        },
+        {
+          "id": "magic-charge",
+          "label": "マルル対マジック・終盤マナ選択",
+          "workerRoundTripMs": [
+            4354.11,
+            3883.25
+          ],
+          "kind": "charge",
+          "status": "open-performance-improvement"
+        }
+      ],
       "check": "passed",
       "fullSuiteStatusPreserved": "中断・合否未確認",
       "pushed": false,
