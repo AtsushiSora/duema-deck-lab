@@ -1,0 +1,137 @@
+{
+  "source": "Observed through cua_repl native AX, DOM snapshots and screenshots; descriptions are human-readable observations, not saved full DOM dumps.",
+  "checks": [
+    {
+      "id": "real-google-identities",
+      "status": "passed",
+      "observed": "Chrome and in-app browser restored two different existing Google identities. Local Firebase Admin verifyIdToken accepted both; encrypted commits have two distinct actor aliases."
+    },
+    {
+      "id": "create-and-join",
+      "status": "passed",
+      "observed": "Host created a room; guest joined using its16-character code and existing40-card deck. Both displayed the same turn and public board. A second independent room was also created and joined."
+    },
+    {
+      "id": "reload-room",
+      "status": "passed",
+      "observed": "Guest reload restored Google identity and the same room. Host reload after effect resolution preserved the resolved board."
+    },
+    {
+      "id": "natural-charge-and-turn",
+      "status": "passed",
+      "observed": "Before fixture injection, host selected Silver Fist from hand, placed it in mana, advanced to attack and ended the turn. Guest saw host hand5→4, mana0→1, then guest hand5→6 and own charge step."
+    },
+    {
+      "id": "manual-mana-and-reload",
+      "status": "passed",
+      "observed": "Bugmaru payment began with0/2 selected. Host explicitly chose Demon Hand plus the second Borg, leaving the first Borg unselected. Reload retained2/2 and both required civilizations; confirmation consumed just those two mana."
+    },
+    {
+      "id": "payment-private",
+      "status": "passed",
+      "observed": "During host payment, guest displayed only opponent-hand count and waiting state, with no payment selection controls or hidden hand card names."
+    },
+    {
+      "id": "entry-battle-and-death-draw",
+      "status": "passed",
+      "observed": "Host chose Mane of Flames for Bugmaru entry battle. Both2000-power creatures moved to their owners' graveyards; Bugmaru owner drew1 and both clients displayed the changed public board."
+    },
+    {
+      "id": "grave-summon",
+      "status": "passed",
+      "observed": "With Tong Gong permission in an injected local position, host selected Aqua Vehicle in grave, chose its grave summon action, manually paid water+nature, then saw grave1→0 and battle1→2; guest also displayed Aqua Vehicle."
+    },
+    {
+      "id": "open-field-update",
+      "status": "passed",
+      "observed": "Host left guest's field list open while guest confirmed a shield attack. Existing dialog updated Mane of Flames to tapped without closing/reopening."
+    },
+    {
+      "id": "defense-and-break",
+      "status": "passed",
+      "observed": "Host saw defense guidance, chose no block, and shield5→4 / hand0→1 were reflected on both clients."
+    },
+    {
+      "id": "open-log-update",
+      "status": "passed",
+      "observed": "Guest left log dialog open while host chose no block. New break event appeared at top with older entries retained."
+    },
+    {
+      "id": "disconnect-recovery",
+      "status": "passed",
+      "observed": "Only localhost duel API was switched to503. Open log showed disconnected/stale-content notice; underlying moves were disabled. After API restoration the notice cleared automatically and tapped state/log stayed intact. No encrypted commits occurred while disconnected."
+    },
+    {
+      "id": "facedown-mana-private",
+      "status": "passed",
+      "observed": "Owner mana list displayed face-down original identity World Y Chakra Del Fin; opponent list displayed a disabled face-down-only entry without that identity."
+    },
+    {
+      "id": "three-mobile-layouts",
+      "status": "passed",
+      "observed": "At390×844 Chrome viewport, normal, expanded and all layouts each had document scrollWidth390 and scrollHeight844. This is desktop responsive rendering, not physical iPhone testing."
+    },
+    {
+      "id": "agreed-draw",
+      "status": "passed",
+      "observed": "Host proposed draw; guest accepted. Both displayed draw by mutual agreement and the result returned to lobby history."
+    },
+    {
+      "id": "mobile-menu-and-resume",
+      "status": "passed",
+      "observed": "Before fix at390px, menu exit button lay atx=-131..1 outside dialog; a click closed the modal without executing exit. After scoped CSS wrapping, every menu button lay within screen, exit atx223..355; actual click left board, and reload resumed same active room."
+    },
+    {
+      "id": "resignation",
+      "status": "passed",
+      "observed": "In second room host opened resignation confirmation then confirmed. Host displayed opponent win and guest displayed own win with same resignation reason."
+    }
+  ],
+  "layoutMeasurements": [
+    {
+      "mode": "拡大",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "documentScrollWidth": 390,
+      "documentScrollHeight": 844
+    },
+    {
+      "mode": "全部",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "documentScrollWidth": 390,
+      "documentScrollHeight": 844
+    },
+    {
+      "mode": "通常",
+      "viewportWidth": 390,
+      "viewportHeight": 844,
+      "documentScrollWidth": 390,
+      "documentScrollHeight": 844
+    }
+  ],
+  "menuGeometry": {
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "before": {
+      "dialogLeft": 16,
+      "dialogRight": 374,
+      "exitLeft": -131,
+      "exitRight": 1,
+      "firstActionLeft": -792.640625
+    },
+    "after": {
+      "exitLeft": 223,
+      "exitRight": 355,
+      "firstActionLeft": 57.359375,
+      "minActionLeft": 57.359375,
+      "maxActionRight": 355,
+      "actionTop": 378.71875,
+      "actionBottom": 633.71875,
+      "all9MenuActionsInsideViewport": true
+    }
+  },
+  "screenshots": "Viewed within the computer-use tool for pre-fix menu and corrected menu; no screenshot files were exported."
+}

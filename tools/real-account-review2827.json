@@ -1,0 +1,148 @@
+{
+  "kind": "real-google-two-account-local-browser-review",
+  "checkedAt": "2026-12-13T16:38:21.559591+09:00",
+  "baselineCommit": "ce686b5caf19c40724d927f99b6d196ad3b4d498",
+  "status": "verified-local-browser-with-mobile-menu-defect-fixed",
+  "testedUrl": "http://localhost:4175/?view=online",
+  "setup": {
+    "sameMac": true,
+    "browsers": [
+      "Chrome",
+      "ChatGPT in-app browser"
+    ],
+    "realGoogleAccounts": 2,
+    "fakeAuthentication": false,
+    "tokenVerification": "firebase-admin getAuth(...).verifyIdToken(token)",
+    "passwordsAndTokensRecorded": false,
+    "storage": "Local in-memory encrypted rooms only; random AES key generated for process lifetime. No production Firestore room writes.",
+    "scenarios": "Normal room create/join/opening moves plus four local injected positions. This is not a complete naturally played match from the original deck. Scenario overwrites do not claim physical-card conservation.",
+    "accountSideEffects": "Existing app performed normal signed-in cloud reads; normal play-time synchronization may occur. No cloud-deck save/import or account permission changes were invoked. Two disposable localhost outcomes were added by normal app behavior to local online history.",
+    "localServerSource": "tools/real-account-review-evidence2827/local-server.mjs.gz",
+    "localServerSha256": "179c3d8023d4e610feae89600c42d54d606cc13a099c310e0ca5e1335047f6ab",
+    "reproduction": "Restore compressed server source to tmp/duema-live2827/server.mjs, run with Node, open localhost:4175/?view=online in two separately signed-in browsers. Use existing Google identities through ordinary UI. Scenario command file lives beside that script. Never substitute production store or key.",
+    "serverStopped": true,
+    "serverExitCode": 143,
+    "temporaryTabsClosed": true,
+    "viewportOverridesReset": true
+  },
+  "checksPassed": 17,
+  "checksArtifact": "tools/real-account-review-evidence2827/browser-observations.json",
+  "defects": [
+    {
+      "id": "mobile-online-menu-overflow",
+      "status": "fixed",
+      "cause": "Nine nonwrapping footer actions extended left of modal viewport. Native pointer clicks on clipped targets hit outside-dialog dismissal. Desktop exit handler was correct.",
+      "file": "dist/online.css",
+      "change": "Wrap action rows only within online match dialogs. No event handler or persisted format change.",
+      "before": {
+        "dialogLeft": 16,
+        "dialogRight": 374,
+        "exitLeft": -131,
+        "exitRight": 1,
+        "firstActionLeft": -792.640625
+      },
+      "after": {
+        "exitLeft": 223,
+        "exitRight": 355,
+        "firstActionLeft": 57.359375,
+        "minActionLeft": 57.359375,
+        "maxActionRight": 355,
+        "actionTop": 378.71875,
+        "actionBottom": 633.71875,
+        "all9MenuActionsInsideViewport": true
+      },
+      "verified": "Screenshot plus bounds and real-account menu exit/resume at390×844 after reload."
+    }
+  ],
+  "serverEvidence": {
+    "events": 28,
+    "encryptedCommits": 22,
+    "distinctVerifiedActors": 2,
+    "mutationsDuringDisconnect": 0,
+    "artifact": "tools/real-account-review-evidence2827/events.json",
+    "sha256": "fc661e0c2734e09b76bc212f69aed1721c47c5ec17a60fa4e8f0338f6dfc6444"
+  },
+  "validation": {
+    "relatedTestsPassed": 5,
+    "check": "passed",
+    "runs": [
+      {
+        "name": "live2827-related",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=actual app receives the second player|actual app requires resignation|account duel pays only chosen mana|layout2776 three layouts|live app sync leaves",
+          "tests/online-app.test.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 1.535,
+        "log": "tmp/duema-rest24/live2827-related.log",
+        "sha256": "0f3388bc49675bbbb4b9790afe6c6d8cfe3b94addb4e9342e0378974207582f2",
+        "evidenceLog": "tools/real-account-review-evidence2827/live2827-related.log.gz"
+      },
+      {
+        "name": "live2827-check",
+        "command": [
+          "npm",
+          "run",
+          "check"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 25.364,
+        "log": "tmp/duema-rest24/live2827-check.log",
+        "sha256": "b31da93b6001bbbfa45c8bffbd4921d3fcfc61801ff33451ef96d1f15ac5148a",
+        "evidenceLog": "tools/real-account-review-evidence2827/live2827-check.log.gz"
+      },
+      {
+        "name": "live2827-data",
+        "command": [
+          "node",
+          "tools/audit-card-support.mjs"
+        ],
+        "code": 0,
+        "timedout": false,
+        "seconds": 0.873,
+        "log": "tmp/duema-rest24/live2827-data.log",
+        "sha256": "042b748305d00f3c9a9038990d34a7f69e55e1ec35bb0ff47d696b9fa0d8af51",
+        "evidenceLog": "tools/real-account-review-evidence2827/live2827-data.log.gz"
+      }
+    ],
+    "cardCounts": {
+      "rows": 11926,
+      "normalizedUnique": 11926,
+      "uniqueIds": 11926
+    },
+    "fullSuiteStatusPreserved": "中断・合否未確認",
+    "wholeNpmTestRun": false
+  },
+  "fileHashes": {
+    "dist/app.js": "7d90a918abe6f2ff3f1fc71ff4e2d973927a012e99056ee5cf14425ef04febd6",
+    "dist/online.css": "d4f9185a1a252f56b4482deb759f8a25f7b3440fc837bdc919ad0cfb35d0edcd",
+    "dist/online.js": "30bce5a9bd0eef5bc25706ac6dec6582f1cf3083cd2d18d3ec66f26a5f73410a",
+    "dist/online-ui.js": "5e3b4bf1ec00627b99933b0a24f32eeeac0191bc286fbaf80a2485a8bd1a2dc3",
+    "dist/account.js": "363a22b7ee5309a1a1426acb2cfe52236459a82cba126906cb1170b5b639d578",
+    "dist/online-compatibility.js": "c590ae99269c373afbf8c2533dcfcc103f91eb6e31d250db01d956ca1725dcfd",
+    "dist/engine.js": "b559dc9197daf93433be6f02aeba7392faaf38af3563ea761121496fbe59e413",
+    "dist/cards.json": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311",
+    "server/duel-core.mjs": "64438750893760820bd8e2aaf01b9d43541bf700fc5151a216c74ac7dd75d26b",
+    "server/duel-handler.mjs": "c62a27934449e056783a857dd39ac2341c1042d57d99789230bfab4ffe05b8ae"
+  },
+  "compatibility": {
+    "cardIdsUnchanged": true,
+    "deckDataAndSaveFormatsUnchanged": true,
+    "productionEngineAndHandlersUnchanged": true
+  },
+  "remainingVerification": [
+    "Physical iPhone/Safari and two separate devices/mobile networks remain untested.390×844 is a desktop viewport override.",
+    "Local in-memory rooms do not produce production Firestore revision notifications; real production notification delivery/remote latency are untested. Peer updates here were observed through the normal client including its polling fallback.",
+    "Two open native-CPU timing findings from review2826 remain unchanged.",
+    "Previously interrupted whole npm test and four unreleased Dimension-cell post-release ruling/reprint checks retain their original status."
+  ],
+  "publication": {
+    "pushed": false,
+    "published": false,
+    "netlifyUpdated": false
+  }
+}
