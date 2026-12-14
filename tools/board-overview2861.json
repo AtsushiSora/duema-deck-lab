@@ -1,0 +1,155 @@
+{
+  "status": "verified-local-not-published",
+  "baselineCommit": "c116ba97840e3295c30412a2ee0033c7478751d6",
+  "checkedAt": "2026-12-15T08:00:32.554125+09:00",
+  "versionPrepared": "0.722.75",
+  "request": "When commentary or operation guidance is centered, provide a whole-board view button.",
+  "changes": [
+    "Exactly one 盤面全体を見る control is attached to visible central guidance, or to commentary when it is the only central overlay. Compact guidance also supports the control.",
+    "Clicking temporarily removes both central overlays. The upper-right operation slot becomes 中央表示に戻す; clicking it restores current central content without changing either device ON/OFF preference.",
+    "Temporary owner/token state stays scoped to the current battle/account/room. Old tokens cannot change another scope. Leaving the battle screen, new battle/account or room resets preview; layout changes retain it.",
+    "No game move, phase skip, room write or playback step is performed. Native mandatory decisions, payment/card choice drawers and selected game data remain usable; their content is not hidden by the overview flag.",
+    "Overview state is excluded from update backup UI fields and has no storage key. No saved deck/history/account/server format changes.",
+    "Entry controls remain normal clickable controls when a guide is draggable; commentary entry explicitly accepts pointer events. Header return does not occupy the field.",
+    "Prepared v0.722.75 release/cache metadata and new module import aliases locally."
+  ],
+  "validation": [
+    {
+      "name": "overview2861-unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-board-overview.test.mjs",
+        "tests/battle-commentary.test.mjs",
+        "tests/battle-next-action.test.mjs",
+        "tests/battle-next-action-drag.test.mjs",
+        "tests/battle-usability2851.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.677,
+      "log": "tmp/duema-rest24/overview2861-unit.log",
+      "evidence": "tools/board-overview-evidence2861/overview2861-unit.log.gz",
+      "sha256": "db9368e23a71e95a4e197479da808deacb5abff626c0ba026ca58e0026946327",
+      "casesPassed": 28
+    },
+    {
+      "name": "overview2861-controller",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=overview2861|collapse2860|next2848|toggle2856|flow2845|commentary2857",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.461,
+      "log": "tmp/duema-rest24/overview2861-controller.log",
+      "evidence": "tools/board-overview-evidence2861/overview2861-controller.log.gz",
+      "sha256": "e3331a2ec6f24e14c6b91896ebd6c7f69ff8c8d77690eb45ad8b6aed173477f2",
+      "casesPassed": 20
+    },
+    {
+      "name": "overview2861-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 26.132,
+      "log": "tmp/duema-rest24/overview2861-check.log",
+      "evidence": "tools/board-overview-evidence2861/overview2861-check.log.gz",
+      "sha256": "56d34ec5c1e5a50a0549cb13ee38ad94fa8a483a1d5afe2640c407a02cba0eaf",
+      "casesPassed": null
+    }
+  ],
+  "casesPassed": 48,
+  "initialTestCorrection": "Initial run passed4/5; the online fixture attempted selecting a layout before opening its actual menu/picker. Added the native route; final unit/controller/check passed. Initial log retained.",
+  "browser": {
+    "origin": "http://127.0.0.1:4200/?app_update=0.722.75",
+    "method": "Native UI clicks; no injected match state",
+    "viewports": [
+      "390x780",
+      "320x640"
+    ],
+    "observed": [
+      "Operation-only central guide showed 盤面全体を見る. Enabled central narration too: still exactly one entry in the guide.",
+      "Clicked entry: central guide count0 and commentary count0; right header showed 中央表示に戻す; TURN1, hand5 and mana0/0 unchanged, guidance/commentary settings remained on.",
+      "Clicked restore: both central panels returned, with their prior full-guide state.",
+      "Switched guidance off explicitly: narration alone gained its own clickable 盤面全体を見る control; clicking it hid narration with the preference retained.",
+      "At320px return button rect x242..315, y4.5..38.5, within viewport.",
+      "Console errors empty. Viewport reset and verification tab closed."
+    ]
+  },
+  "nameKeyAudit": {
+    "before": 11926,
+    "after": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1
+  },
+  "sourceSha256": {
+    "dist/app-updates.js": "a6089c01bd1f3ca6a59aaf66b979b68b71433cacc470c9e7549703b7469401d2",
+    "dist/app.js": "980ff89fd45d6aeddbb62ed35e94e7bada7d6c430d91cf5801792d69abafbd68",
+    "dist/battle-commentary.js": "e65f88b760ef1eef1d9fa863453611336288c5c86151eddc910a0762606cda1c",
+    "dist/battle-next-action.js": "abb93cb523cf70a4b8b35fa47ac6f2db9bde4f53885a4548fb4ba8eeb7eeb86f",
+    "dist/index.html": "ac4508f35ac0d470561c87ffc85055e37bbdc4f94305e459614d5f63b7a21e65",
+    "dist/mana-payment-confirmation.css": "05044988f58b7d15809e2bbf07d1801a134fbe945e6f5c280f0a19f2c8ebb72f",
+    "dist/manual-ui.js": "a62bea8972b8439fac8e1eb12117d930bacb07eefdebb6fe5028a4194802be14",
+    "dist/online-ui.js": "a373c930eb986955a930e1cf286c8020b8123e078fb454b0e026a867930fca4d",
+    "dist/release-notes.js": "97af8d508ab1d73c7066f5c175f6f82888c9c78b661a075ba4795c252cd48b54",
+    "dist/release.json": "cd2e72770a710fb786c5d3b7cd77fcc2ec3445057218df0181fb6e1a0d320840",
+    "package-lock.json": "9f5fe51e3d9c5eecc5d6e452ae55d5fb96b67f6529b392f7bd40c2da6f55ce43",
+    "package.json": "3bb984b7386f275cd513568be2f25e49a6d7aee255531605ee8e2b34b920ee61",
+    "tests/app-features-fixture.mjs": "8f320bf84664c3ea9de0dc3e470169b60078f902ecc5830603428403ecd57c78",
+    "tests/battle-usability2851.test.mjs": "81c7074b13b27477c5fc8119a87e53e2c6584c9744f9f01563a2477b1bba1398",
+    "tests/manual-app.test.mjs": "267984c01b9a6053349294f72a62b765efdfbb8bf664e61fd259f8c7b32114a7",
+    "tests/online-app.test.mjs": "51d7254f21a9d8ea480d31ea0fcdd6774c9872c7dd846f52978e78e65d06bb27",
+    "dist/battle-board-overview.js": "1e45041c905b8afd287de12daaf86c363c46a5df0941652aa261855677ca8ace",
+    "tests/battle-board-overview.test.mjs": "9b2fa1212a6769e262e24109e7dd63d37285b2ffec33237cdc40b8c620f6af39"
+  },
+  "unchanged": [
+    {
+      "file": "dist/cards.json",
+      "sha256": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311"
+    },
+    {
+      "file": "dist/catalogue.js",
+      "sha256": "78b5ee32597632fcb375445fef5b544df151f32ad8a29eab3ae8ce01052e0b1e"
+    },
+    {
+      "file": "dist/engine.js",
+      "sha256": "671b14770a266aa72f8e86a94ded6e955b4d666ade7d657ba75ae214cbd1a244"
+    },
+    {
+      "file": "dist/online.js",
+      "sha256": "87586c21d46d3f1940c8cf065409c5dc15ab8ac70c9b7e72950be3e705b334d0"
+    },
+    {
+      "file": "dist/decks.js",
+      "sha256": "3ce78005ab2c4b1c5198a75f8e1b70fd395bbedc0f19d25e225fb4c4d8e9620a"
+    },
+    {
+      "file": "server/duel-core.mjs",
+      "sha256": "82a00bc2fcf7361329168bd846312a5218cf5d1c475dc3e583a21d4ed7c39ea0"
+    },
+    {
+      "file": "server/duel-handler.mjs",
+      "sha256": "c62a27934449e056783a857dd39ac2341c1042d57d99789230bfab4ffe05b8ae"
+    }
+  ],
+  "remainingVerification": [
+    {
+      "target": "Physical iPhone, deployed real two-account and earlier full/long/reprint verification",
+      "status": "preserved",
+      "reason": "Native responsive UI and local encrypted friend controller checks used. No deployment, full npm test or previous long group rerun. Existing progress records retained."
+    }
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}

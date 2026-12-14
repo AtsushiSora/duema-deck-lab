@@ -37,3 +37,5 @@ export * from '../dist/card-finder.js';
 export * from '../dist/battle-result-cues.js';
 
 export * from '../dist/battle-commentary.js';
+
+export * from '../dist/battle-board-overview.js';
