@@ -1,0 +1,83 @@
+{
+  "status": "verified-release-preparation",
+  "version": "0.722.67",
+  "baselineCommit": "ffa1f11639c9f7da49fc92afea9a5b76c65a5608",
+  "implementationCommits": [
+    "c7d280ff",
+    "e2d52560"
+  ],
+  "checkedAt": "2026-12-14T17:23:28.234865+09:00",
+  "supportedNames": 11926,
+  "addedNames": 0,
+  "tests": [
+    {
+      "name": "push2849-cache",
+      "command": [
+        "node",
+        "tools/release-evidence-72267/audit.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.598,
+      "log": "tmp/duema-rest24/push2849-cache.log",
+      "sha256": "8f0895d28e1bf2cced82ac19367238f7619e6dc0088bb4d5027cce3ede47364a",
+      "evidence": "tools/release-evidence-72267/push2849-cache.log.gz"
+    },
+    {
+      "name": "push2849-release",
+      "command": [
+        "node",
+        "--test",
+        "tests/app-updates.test.mjs",
+        "tests/release-notes.test.mjs",
+        "tests/battle-next-action.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.818,
+      "log": "tmp/duema-rest24/push2849-release.log",
+      "sha256": "624a47d671c0df59fd3704d0a8533952decc6546f2b719b736144703d72cf824",
+      "evidence": "tools/release-evidence-72267/push2849-release.log.gz"
+    },
+    {
+      "name": "push2849-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.719,
+      "log": "tmp/duema-rest24/push2849-check.log",
+      "sha256": "8b9f56ad7ac773acd7373610899a7aabb55e01d8c20497e8c524557a11b0725d",
+      "evidence": "tools/release-evidence-72267/push2849-check.log.gz"
+    }
+  ],
+  "releaseCasesPassed": 12,
+  "check": "passed",
+  "cacheAudit": {
+    "status": "passed",
+    "browserCacheEdges": 10,
+    "audit": "tools/release-evidence-72267/audit.mjs",
+    "newModule": "battle-next-action.js",
+    "cardAndEngineDataUnchanged": true
+  },
+  "implementationEvidence": [
+    "tools/next-action-prompt2848.json",
+    "tools/card-support-progress.json:resume.latestHandReportRemoval2847"
+  ],
+  "publicationPlan": {
+    "method": "Normal main push; existing GitHub Pages workflow",
+    "page": "https://atsushisora.github.io/duema-deck-lab/?app_update=0.722.67",
+    "netlifyUpdated": false,
+    "netlifyRetainedDeployBeforePush": "6b0339a3c70a75ba4e6a5808",
+    "netlifyBeforePushRead": "Read-only Netlify project connector confirms unchanged current deploy.",
+    "netlifyWorkflow": "workflow_dispatch only; do not dispatch",
+    "skipMarker": "[skip netlify] in every new commit including newest release commit",
+    "skipDocumentation": "https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/#skip-a-deploy",
+    "verificationAfterPush": "Exact commit workflow success, public version/UI and unchanged Netlify current deploy."
+  },
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "remainingVerification": "Previous full-suite, long-match, physical-device and real remote two-account checks retained. No full npm test or interrupted long group rerun."
+}
