@@ -1,0 +1,161 @@
+{
+  "status": "verified-local-not-published",
+  "baselineCommit": "ad1dd8350bfe176d2a4280c534ea81bdb3bcb8db",
+  "checkedAt": "2026-12-15T07:18:08.266389+09:00",
+  "versionPrepared": "0.722.71",
+  "request": "Easy on/off control for central next-action guidance and suggestions for battle-screen operations.",
+  "changes": [
+    "Added a header 案内 ON/OFF button in manual and friend battles across all three layouts. It uses aria-pressed and word/state differences, not color alone.",
+    "Only the central prompt is hidden. Native hand/mana selection, current card review/payment and mandatory effects remain usable; no game move or online revision is sent by toggling.",
+    "Preference uses independent device-only duema-next-action-visible-v1. Default is on, denied/quota storage falls back to the current session with a save warning. It is excluded from battle/update backup UI fields.",
+    "Toggle rotates detached prompt tokens without changing its full/compact state. Re-enabling restores the existing prompt; native operation selections stay intact.",
+    "Prepared v0.722.71 release and cache metadata locally."
+  ],
+  "validation": [
+    {
+      "name": "toggle2856-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-next-action-drag.test.mjs",
+        "tests/battle-next-action.test.mjs",
+        "tests/battle-usability2851.test.mjs",
+        "tests/app-updates.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.788,
+      "log": "tmp/duema-rest24/toggle2856-final.log",
+      "evidence": "tools/next-action-toggle-evidence2856/toggle2856-final.log.gz",
+      "sha256": "85e6ab4cfc1f8d41f2333da30a32e8bfec437ccbe4ad452a3bcb8d95a36aa460",
+      "casesPassed": 28
+    },
+    {
+      "name": "toggle2856-controller",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=toggle2856|next2848|flow2845",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.281,
+      "log": "tmp/duema-rest24/toggle2856-controller.log",
+      "evidence": "tools/next-action-toggle-evidence2856/toggle2856-controller.log.gz",
+      "sha256": "5a3a6d4ceed7dfd7cfc9e40664c009e72ffc14a39f81a7beadb56f4b56bc6345",
+      "casesPassed": 12
+    },
+    {
+      "name": "toggle2856-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 26.244,
+      "log": "tmp/duema-rest24/toggle2856-check.log",
+      "evidence": "tools/next-action-toggle-evidence2856/toggle2856-check.log.gz",
+      "sha256": "dfcf933c8eb2328696b21265ac21f6339ac8e73b00b9e929a10d44ebb3b90779",
+      "casesPassed": null
+    }
+  ],
+  "casesPassed": 40,
+  "initialTestCorrections": [
+    "Initial run: 15 passed, 2 fixture assertions failed; one expected an uninitialized false field rather than falsy, another clicked a drawer already closed by revision update. Corrected assertions, then all 4 focused cases and the final 40-case regression passed. Initial/focused logs retained."
+  ],
+  "browser": {
+    "origin": "http://127.0.0.1:4200/?app_update=0.722.71",
+    "method": "Native browser UI and pointer clicks, no injected state",
+    "viewportCases": [
+      "390x780",
+      "320x640"
+    ],
+    "observed": [
+      "Central full prompt folded via 盤面に戻る, then disappeared on one header toggle; button showed OFF and aria-pressed=false.",
+      "Off persisted across expanded -> all -> normal layout changes.",
+      "At width390 header scrollWidth390, width320 header scrollWidth320; controls stayed within viewport (rightmost315 at width320).",
+      "Toggling back on restored compact 次の操作を開く.",
+      "Selected a real hand card; toggling off preserved the selected card and its マナに置く panel, with no card placed.",
+      "Console errors empty. Viewport reset and verification tab closed."
+    ],
+    "startupObservation": "First preview stayed in prepare state without console errors; a normal reload booted successfully. Cold-start performance not measured or claimed."
+  },
+  "nameKeyAudit": {
+    "before": 11926,
+    "after": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1,
+    "excludedCard": "キズナ・チャージャー"
+  },
+  "sourceSha256": {
+    "dist/app.js": "6e990775b6f44b5c81428a2b29c2dd3c110bd0c910d0dba77df2100ae0532b72",
+    "dist/battle-next-action.js": "551fa91607207d50d2c9eda3c3dd0b5a12a1e816c862ed28a9e4c63159a1b85f",
+    "dist/manual-ui.js": "d627efefa5f1e7182462c625056de88e19356387ce5b4ffb4147ddd6c96a0528",
+    "dist/online-ui.js": "f3672e23e879f744eb5ca7f437508876f49996c8717f95f27196b762796b777c",
+    "dist/mana-payment-confirmation.css": "37c83e9fb12639cf8f9b314eca8c82f1a393d59a7bdfbcf225b414cd1028e7ee",
+    "dist/index.html": "bf16d203688838e4ee27021638ddfd90642ecc41c3f6df11181f8eeee0d49581",
+    "dist/app-updates.js": "45ed42dd4f7ed7b36ec8cf2715f8e26cba18552bbb5107b8a848ea15bedee2e4",
+    "dist/release-notes.js": "a1044b9e87eae6aa045ef3314d37241247e3e9362173d3ce710ed409048eeafa",
+    "dist/release.json": "43e76b48c9b186e358fe5953ff9b56e9ac32e9164aebf9898c878d54aac9ba31",
+    "package.json": "15f057588374f3a4bf749b08bc11f6e7b00ab3cfba3157fb40d84aa458aceab8",
+    "package-lock.json": "c283482083c1d8089a51ec4d8460f31992c1770ed767b4496b5a181efc88efdd",
+    "tests/battle-next-action.test.mjs": "d8a9f10dc1eabeb22c2360d2e9ba1f1512a53288db0be71446a7bb8ae619f521",
+    "tests/manual-app.test.mjs": "39c41065694574c52e33fec5c0f70e3f910bfb14a7fc4c6c138e568683d80957",
+    "tests/online-app.test.mjs": "e17d5e44eb1b8b882b9cf3341a7c5382e59b4520f7b53d4e8e1b6cd20bf2d66e"
+  },
+  "unchanged": [
+    {
+      "file": "dist/cards.json",
+      "sha256": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311"
+    },
+    {
+      "file": "dist/catalogue.js",
+      "sha256": "78b5ee32597632fcb375445fef5b544df151f32ad8a29eab3ae8ce01052e0b1e"
+    },
+    {
+      "file": "dist/engine.js",
+      "sha256": "671b14770a266aa72f8e86a94ded6e955b4d666ade7d657ba75ae214cbd1a244"
+    },
+    {
+      "file": "dist/online.js",
+      "sha256": "87586c21d46d3f1940c8cf065409c5dc15ab8ac70c9b7e72950be3e705b334d0"
+    },
+    {
+      "file": "dist/decks.js",
+      "sha256": "3ce78005ab2c4b1c5198a75f8e1b70fd395bbedc0f19d25e225fb4c4d8e9620a"
+    },
+    {
+      "file": "server/duel-core.mjs",
+      "sha256": "82a00bc2fcf7361329168bd846312a5218cf5d1c475dc3e583a21d4ed7c39ea0"
+    },
+    {
+      "file": "server/duel-handler.mjs",
+      "sha256": "c62a27934449e056783a857dd39ac2341c1042d57d99789230bfab4ffe05b8ae"
+    }
+  ],
+  "remainingVerification": [
+    {
+      "target": "Physical iPhone and deployed real two-account behavior",
+      "status": "not-run-this-turn",
+      "reason": "Native responsive checks and encrypted local friend controller regression passed; no deployment authorized."
+    },
+    {
+      "target": "Prior full-suite, long complete-game/reprint checks and cold-start performance",
+      "status": "preserved",
+      "reason": "No full npm test or earlier interrupted broad group repeated; all historical progress records retained."
+    }
+  ],
+  "recommendationsNotImplemented": [
+    "Replace long truncated hand-card captions such as 通常の使用… with short action markers while retaining details in the selection panel.",
+    "Let the current-operation header expand its full text on tap, including the human player status, so narrower headers remain readable."
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}

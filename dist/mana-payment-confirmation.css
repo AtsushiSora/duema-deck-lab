@@ -94,3 +94,9 @@ body.tabletop-playing .battle-operation-badge{font-size:clamp(6px,1.9vw,10px);pa
 .next-turn-card>span:last-child{display:flex;flex-direction:column;gap:6px;min-width:0;overflow-wrap:anywhere}
 .next-turn-card strong{font-size:14px}.next-turn-card small{font-size:12px}
 @media(max-height:500px){.battle-next-action{padding:8px}.battle-next-action>p{margin-bottom:6px;font-size:11px}.battle-next-buttons>.btn{min-height:44px;font-size:12px}}
+
+/* One tap hides only the central prompt; native cards and mandatory decisions stay usable. */
+.battle-next-toggle{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-width:32px;line-height:1.1;padding:3px 5px}
+.battle-next-toggle>small{font-size:9px;line-height:11px;letter-spacing:.03em;font-weight:800}
+.battle-next-toggle[aria-pressed="false"]{background:var(--battle-raised,#fff);color:var(--battle-ink,#234c3a);border-style:dashed}
+.battle-next-toggle[aria-pressed="true"]{box-shadow:inset 0 -3px 0 var(--battle-accent,#087e5e)}

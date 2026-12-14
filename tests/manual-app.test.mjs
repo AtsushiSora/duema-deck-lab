@@ -669,3 +669,20 @@ test('finder2852 real editor shortcuts preserve deck rows, restore filters, reje
  await h.click('quantity',{id:'dm01-108',delta:'1'});assert.equal(h.read('edit.cards[0].count'),1);assert.equal(h.read('cardFinder.snapshot().recent[0]'),'dm01-108');await h.click('finder-scope',{scope:'recent'});assert.ok(h.root.innerHTML.includes('data-id="dm01-108"'));const count=h.read('cardFinder.snapshot().recent.length');await h.click('quantity',{id:'dm23bd4-010',delta:'1'});assert.equal(h.read('cardFinder.snapshot().recent.length'),count);assert.equal(h.read('edit.cards.length'),1);
  await h.click('finder-remove',{key});assert.equal(h.read('cardFinder.snapshot().filters.length'),0);h.read("view='manual'");await h.click('finder-favorite',{id:'dm01-108'});assert.equal(h.read("cardFinder.snapshot().favorites.includes('dm01-108')"),true);
 });
+
+test('toggle2856 header hides and restores only central guidance in every layout, keeps selections and invalidates detached prompt taps',async()=>{
+ const s=e.createGame([target,target],{seed:2020}),h=harness(s,{mobile:true,autoPay:false}),before=JSON.stringify(s),decks=h.read('JSON.stringify(saved.decks)');
+ h.read('let guideWrites=[];localStorage.setItem=(key,value)=>guideWrites.push({key,value})');
+ for(const mode of['guide','normal','tabletop']){
+  await h.click('battle-layout-select',{mode});const token=h.read('manualNextActionPrompt.token');await h.click('battle-next-toggle');
+  assert.equal(h.read('nextPromptEnabled'),false);assert.doesNotMatch(h.root.innerHTML,/class="battle-next-action[" ]/);assert.match(h.root.innerHTML,/aria-pressed="false"[^>]*><span>案内/);
+  await h.click('manual-next-open',{token});assert.equal(!!h.read('manualUI.nextActionMenu'),false);assert.equal(JSON.stringify(s),before);
+  await h.click('hand-card',{uid:s.players[0].hand[0].uid});const hand=h.read('selectedHand');assert.ok(hand);await h.click('battle-next-toggle');assert.equal(h.read('selectedHand'),hand);assert.equal(h.read('manualUI.mobilePanel'),'card');await h.click('manual-clear-hand');await h.click('manual-next-board',{token:h.read('manualNextActionPrompt.token')});assert.match(h.root.innerHTML,/次の操作を開く/);
+ }
+ assert.equal(JSON.stringify(s),before);assert.equal(h.read('JSON.stringify(saved.decks)'),decks);assert.equal(h.read('guideWrites.every(x=>x.key===NEXT_ACTION_VISIBILITY_KEY||x.key.includes("layout")||x.key.includes("tabletop"))'),true);
+ h.read('aiPlayback?.dispose()');
+});
+test('toggle2856 disabling guidance persists across a native charge, preserves required picks and stays out of update backups',async()=>{
+ const s=e.createGame([target,target],{seed:2020}),h=harness(s,{mobile:true,autoPay:false});await h.click('battle-next-toggle');const uid=s.players[0].hand[0].uid;await h.click('hand-card',{uid});await h.click('battle-step',{index:String(e.getLegalActions(s).find(a=>a.kind==='charge'&&a.uid===uid).id)});assert.equal(s.phase,'main');assert.equal(h.read('nextPromptEnabled'),false);await h.click('manual-panel-toggle');assert.doesNotMatch(h.root.innerHTML,/class="battle-next-action[" ]/);
+ const r=setup(),source=data.cards.find(c=>c.hyperTap===2);give(r,0,'battle',[source.id,'dm01-097','dm01-108']);e.step(r,e.getLegalActions(r).find(a=>a.kind==='hyper'));const q=harness(r,{mobile:true,autoPay:false}),pending=JSON.stringify(r);await q.click('battle-next-toggle');assert.equal(JSON.stringify(r),pending);assert.match(q.root.innerHTML,/manual-console/);assert.equal(q.read('manualUI.mobilePanel'),'actions');updateHarness(q);await q.click('apply-update');const backup=appUpdates.readUpdateResume(q.context.sessionStorage);assert.equal(Object.hasOwn(backup.manualUI,'nextPromptEnabled'),false);assert.equal(Object.hasOwn(backup.manualUI,'nextActionPrompt'),false);h.read('aiPlayback?.dispose()');q.read('aiPlayback?.dispose()');
+});

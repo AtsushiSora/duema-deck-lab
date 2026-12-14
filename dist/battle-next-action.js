@@ -15,6 +15,11 @@ export function observeNextActionPrompt(previous,{owner,checkpoint,group,model})
 }
 export const matchesNextActionPrompt=(prompt,{owner,checkpoint,token})=>!!prompt?.model&&prompt.owner===owner&&prompt.checkpoint===checkpoint&&prompt.token===token;
 export function consumeNextActionPrompt(prompt){return {...prompt,open:false,token:globalThis.crypto.randomUUID()};}
+// Independent device-only preference: never enters decks, match snapshots or account data.
+export const NEXT_ACTION_VISIBILITY_KEY='duema-next-action-visible-v1';
+export function readNextActionVisibility(storage){try{return (storage??globalThis.localStorage)?.getItem(NEXT_ACTION_VISIBILITY_KEY)!=='off';}catch{return true;}}
+export function saveNextActionVisibility(enabled,storage){try{const target=storage??globalThis.localStorage;if(!target)return false;target.setItem(NEXT_ACTION_VISIBILITY_KEY,enabled?'on':'off');return true;}catch{return false;}}
+export function nextActionToggleHTML(enabled=true){return `<button type="button" class="btn battle-next-toggle" data-action="battle-next-toggle" aria-label="次の操作の案内を表示" aria-pressed="${enabled!==false}" title="中央の案内をオン・オフ"><span>案内</span><small>${enabled!==false?'ON':'OFF'}</small></button>`;}
 export function nextActionPromptHTML(prompt,{prefix,context='',revision,disabled=false,hidden=false}={}){
  if(!prompt?.model||hidden)return '';
  const attrs=`data-token="${esc(prompt.token)}" data-context="${esc(context)}"${revision===undefined?'':` data-revision="${esc(revision)}"`}`;
