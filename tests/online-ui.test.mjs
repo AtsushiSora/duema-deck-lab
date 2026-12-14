@@ -134,7 +134,7 @@ for(const kind of ['ordinary','confirm','number','mana','lobby','waiting'])test(
  if(kind==='ordinary')expected=['online-primary','online-move'];
  if(kind==='confirm'){g.actions=[{id:9,kind:'attack',label:'攻撃する',uid:'bhost',target:'player'}];pending={revision:7,action:g.actions[0]};expected=['online-primary','online-confirm-move'];}
  if(kind==='number'){g.numberChoice=true;g.actions=[{id:11,kind:'choose',number:3,label:'3を宣言'}];expected=['online-primary','online-move','online-number-submit'];}
- if(kind==='mana'){g.manaPayment={amount:0,cost:1,colors:[],cards:[{uid:'mana1',name:'mana',colors:[],value:1,selected:false}]};g.actions=[{id:12,kind:'selectMana',uid:'mana1'},{id:13,kind:'confirmMana'},{id:14,kind:'cancelMana'}];expected=['online-primary','online-pay-mana'];}
+ if(kind==='mana'){g.manaPayment={amount:0,cost:1,colors:[],cards:[{uid:'mana1',name:'mana',colors:[],value:1,selected:false}]};g.actions=[{id:12,kind:'selectMana',uid:'mana1'},{id:13,kind:'confirmMana'},{id:14,kind:'cancelMana'}];expected=['online-pay-mana'];}
  if(kind==='lobby'){state.room=null;expected=['online-create','online-join'];}
  if(kind==='waiting'){state.room.phase='waiting';delete state.room.game;expected=['online-cancel'];}
  const html=onlineScreenHTML(state,{user:{uid:'current'},actionContext:'scope-123',decks:[{id:'d',name:'deck'}],actionsOpen:true,pending});

@@ -47,7 +47,7 @@ export function beginnerModel(battle){
  let instruction=lesson.goal;
  if(complete)instruction=lesson.free?(s.winner===0?'勝利！ 覚えた操作で対戦できました。':'最後まで対戦できました。ヒントを見ながら何度でも再挑戦できます。'):lesson.id==='beginner-summon'?'召喚できました！ このクリーチャーは召喚酔いで、出たターンには攻撃できません。':lesson.id==='beginner-block'?'ブロック成功！ 攻撃を止め、バトルで相手のクリーチャーを破壊しました。':'できました！ 次のレッスンへ進みましょう。';
  else if(!human)instruction=lesson.free?'相手の操作を見てみましょう。マナや墓地は押すとカードを確認できます。':s.active===0?'相手のブロックの判断を待ちましょう。':'相手の攻撃を待ちましょう。攻撃の後、あなたが選ぶ画面になります。';
- else if(s.decision?.type==='manaPayment')instruction=`使うマナを${s.decision.cost}マナ分選び、「このマナで使う」を押しましょう。`;
+ else if(s.decision?.type==='manaPayment')instruction=`使うマナを${s.decision.cost}マナ分選び、画面下の確定ボタンを押しましょう。`;
  else if(lesson.id==='beginner-trigger'&&s.decision?.type==='block')instruction='まず攻撃を受ける操作を選びましょう。シールドが割れるとS・トリガーを使えます。';
  else if(lesson.free&&s.decision)instruction=s.decision.type==='block'?'攻撃を受けるか、ブロッカーで守るか選びましょう。':s.decision.type==='trigger'?'S・トリガーを使うか選びましょう。マナの支払いは不要です。':s.decision.title||'カードの効果で必要な操作を選びましょう。';
  else if(lesson.id==='beginner-attack'&&!opponent.shields.length)instruction='相手のシールドは0枚です。まだ攻撃していないもう1体で、相手プレイヤーへ攻撃しましょう。';
@@ -61,12 +61,12 @@ function beginnerGuidance(s,lesson,complete,human,actions){
  const own=s.players[0],opponent=s.players[1],type=s.decision?.type;
  if(complete)return {reason:lesson.free?'勝っても負けても、操作を振り返りながら繰り返し練習できます。':'同じ盤面を「もう一度」で試すと、操作を覚えられます。',steps:[]};
  if(!human)return {reason:s.active===0?'攻撃を宣言した後にも、相手がブロックや能力を選ぶ時間があります。':'相手の行動が終わるか、自分が選ぶ場面になるまで待ちます。',steps:['相手の操作を待つ。','自分の操作になったら、上の案内を確認する。']};
- if(type==='manaPayment')return {reason:'カードのコスト分のマナを選んで支払います。使ったマナは墓地に行かず、タップした使用済みの状態になります。',steps:['支払いに使うマナをタップして選ぶ。',`${s.decision.cost}マナ分を選ぶ。選び直す時は、選択済みのマナをもう一度タップする。`,'「このマナで使う」で支払いを確定する。']};
+ if(type==='manaPayment')return {reason:'カードのコスト分のマナを選んで支払います。使ったマナは墓地に行かず、タップした使用済みの状態になります。',steps:['支払いに使うマナをタップして選ぶ。',`${s.decision.cost}マナ分を選ぶ。選び直す時は、選択済みのマナをもう一度タップする。`,'画面下の確定ボタンで支払いを確定する。']};
  if(type==='block')return {reason:lesson.id==='beginner-block'?'今はシールドが0枚です。攻撃が通ると負けるので、パワー5000のディア・ノークでパワー2000のボーグをブロックして守れます。':lesson.id==='beginner-trigger'?'この盤面にはブロッカーがいません。攻撃を受けてシールドが割れると、S・トリガーを使う選択ができます。':'ブロックすると攻撃先をブロッカーへ変え、クリーチャー同士でバトルします。パワーと残りのシールドを確認して選びましょう。',steps:lesson.id==='beginner-block'?['「月光の守護者ディア・ノークでブロック」を選ぶ。','バトルの結果を確認する。']:lesson.id==='beginner-trigger'?['「ブロックしない」を選ぶ。','シールドが割れた後のS・トリガー選択を確認する。']:['相手の攻撃先と、自分のシールドを確認する。','ブロッカーで守るか「ブロックしない」を選ぶ。']};
  if(type==='trigger')return {reason:lesson.id==='beginner-trigger'?'ホーリー・スパークは相手のクリーチャーをすべてタップします。残りのボーグが攻撃を始める前に止められます。すでに宣言された攻撃は、タップするだけでは止まりません。':'S・トリガーはシールドから手札に加わる時に、マナを支払わず使えます。使わずに手札へ加えた後から、この無料使用を選ぶことはできません。',steps:lesson.id==='beginner-trigger'?['「ホーリー・スパークを使う」を選ぶ。','相手の残りのクリーチャーがタップしたことを確認する。']:['使えるS・トリガーの能力を確認する。','使うカードを選ぶか、使わず手札に加える。']};
  if(s.decision)return {reason:'カードの効果で必要な選択です。対象や枚数など、表示された条件に合う候補を選びます。',steps:['解決中のカードの能力と、画面の選択条件を確認する。','候補を選び、確定ボタンがある場合は確定する。']};
  if(lesson.id==='beginner-mana'||lesson.free&&s.phase==='charge')return {reason:'マナに置いたカードは支払いに使えますが、手札からは使えなくなります。召喚や呪文に使いたいカードを手札に残して選びましょう。',steps:own.hand.length?['マナに置く手札をタップする。','「マナに置く」を選ぶ。','手札が1枚減り、マナが1枚増えたことを確認する。']:['手札がないので「マナを置かずに進む」を選ぶ。']};
- if(lesson.id==='beginner-summon')return {reason:'不死身男爵ボーグのコストは2です。今ある2枚のマナで召喚できます。出したターンは召喚酔いで攻撃できませんが、次の自分のターンの攻撃に備えられます。',steps:['手札の「不死身男爵ボーグ」をタップする。','「召喚する」を選ぶ。','支払い画面でマナ2枚を選び、「このマナで使う」を押す。']};
+ if(lesson.id==='beginner-summon')return {reason:'不死身男爵ボーグのコストは2です。今ある2枚のマナで召喚できます。出したターンは召喚酔いで攻撃できませんが、次の自分のターンの攻撃に備えられます。',steps:['手札の「不死身男爵ボーグ」をタップする。','「召喚する」を選ぶ。','支払い画面でマナ2枚を選び、画面下の確定ボタンを押す。']};
  if(lesson.id==='beginner-attack')return {reason:opponent.shields.length?'シールドをすべて割るだけでは勝利になりません。シールドが0枚になった後に、別の攻撃を通す必要があります。':'相手のシールドは0枚です。まだ攻撃していないボーグで、ダイレクトアタックを通すと勝利です。',steps:['まだ攻撃していない、縦向きのボーグをタップする。',opponent.shields.length?'相手プレイヤーへのシールド攻撃を選ぶ。':'相手へのダイレクトアタックを選ぶ。','攻撃先を確認し、「攻撃を確定」を押す。']};
  if(lesson.free&&s.phase==='main'){const playable=actions.some(a=>!['toAttack','endTurn'].includes(a.kind));return playable?{reason:'カードのコストと文明、使えるマナを確認して選びます。どのカードを使い、どれを残すかを練習しましょう。',steps:['使いたい手札をタップして、能力と必要なマナを確認する。','「召喚する」や「呪文を使う」を選ぶ。','支払い画面でマナを選び、確定する。']}:{reason:'今は使えるカードがありません。攻撃へ進み、攻撃できるクリーチャーがいるか確認しましょう。',steps:['「攻撃へ進む」を選ぶ。','攻撃できるカードがなければ、ターンを終える。']};}
  const canAttack=actions.some(a=>a.kind==='attack');return {reason:canAttack?'攻撃するとクリーチャーはタップします。そのままではブロックできないので、攻撃するカードと守りに残すカードを考えましょう。':'今は攻撃できるクリーチャーがいません。召喚酔いやタップ状態を確認し、次のターンに備えます。',steps:canAttack?['攻撃できるクリーチャーをタップする。','相手プレイヤーか、攻撃できる相手クリーチャーを選ぶ。','攻撃先を確認し、「攻撃を確定」を押す。']:['「ターンを終える」を選ぶ。']};

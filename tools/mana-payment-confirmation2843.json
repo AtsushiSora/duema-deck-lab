@@ -1,0 +1,203 @@
+{
+  "kind": "mana-payment-confirmation-ui",
+  "status": "verified-for-requested-release",
+  "version": "0.722.65",
+  "baselineCommit": "91f46d73",
+  "supportedNames": 11926,
+  "addedNames": 0,
+  "checkedAt": "2026-12-14T00:09:26.333350+00:00",
+  "request": "Implement approved mana selection sheet mockup and push; do not update Netlify.",
+  "changes": [
+    "Fixed payment footer outside scrollable cards; 60px primary button and physical selected-card count.",
+    "Confirmation labels distinguish summon, spell face, cross, generate, galaxy shield and Pandora; actual legal confirm action remains authoritative.",
+    "Disabled confirmation until enough mana/civilizations; cancellation retained; duplicate top submit hidden while payment panel open.",
+    "Online projected optional confirmLabel is actor-only presentation data; old servers fall back to generic wording. No stored room, engine, card ID or deck schema change.",
+    "Tutorial wording points to the footer; pointer logic unchanged."
+  ],
+  "validation": [
+    {
+      "name": "payment2843-online",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=mana|payment|scope|revision|stale",
+        "tests/online-app.test.mjs",
+        "tests/online-server.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.917,
+      "log": "tmp/duema-rest24/payment2843-online.log",
+      "sha256": "c171b69827cc9fd79bd6f553ad1c99dae775824d9a5653e77964c569b7ec4216",
+      "evidence": "tools/release-evidence-72265/payment2843-online.log.gz"
+    },
+    {
+      "name": "payment2843-specific",
+      "command": [
+        "node",
+        "--test",
+        "tests/mana-payment-confirmation.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 1.0,
+      "log": "tmp/duema-rest24/payment2843-specific.log",
+      "sha256": "3fcf6bcbaf8811e4b576056fd0cb2d8a3d03d0afbd717f41adcba19525f1ff12",
+      "evidence": "tools/release-evidence-72265/payment2843-specific.log.gz"
+    },
+    {
+      "name": "payment2843-specific-fixed",
+      "command": [
+        "node",
+        "--test",
+        "tests/mana-payment-confirmation.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.891,
+      "log": "tmp/duema-rest24/payment2843-specific-fixed.log",
+      "sha256": "004031d9f3431b4e2fa603cc6507f9dcd9e394f72880346e38da8f92c55e1521",
+      "evidence": "tools/release-evidence-72265/payment2843-specific-fixed.log.gz"
+    },
+    {
+      "name": "payment2843-ui",
+      "command": [
+        "node",
+        "--test",
+        "tests/mana-payment-confirmation.test.mjs",
+        "tests/mana-payment.test.mjs",
+        "tests/manual-ui.test.mjs",
+        "tests/online-ui.test.mjs",
+        "tests/battle-interaction-ui.test.mjs",
+        "tests/beginner-guidance.test.mjs",
+        "tests/beginner-arrows.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 285.163,
+      "log": "tmp/duema-rest24/payment2843-ui.log",
+      "sha256": "68829573b26547c4ffbf0a9b36c0f78d455fe1c0859a3860eafaacde000fd334",
+      "evidence": "tools/release-evidence-72265/payment2843-ui.log.gz"
+    },
+    {
+      "name": "payment2843-projection",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=account duel pays only chosen mana",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.212,
+      "log": "tmp/duema-rest24/payment2843-projection.log",
+      "sha256": "def8d44afe011df1167555afce91bfe72ff47afcfdc37c8a69b5d3d7064817b2",
+      "evidence": "tools/release-evidence-72265/payment2843-projection.log.gz"
+    },
+    {
+      "name": "payment2843-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.77,
+      "log": "tmp/duema-rest24/payment2843-check.log",
+      "sha256": "6f15dc29a97d7771926894978e2afc0f359e3c1d7ed9b465f062522c750a7053",
+      "evidence": "tools/release-evidence-72265/payment2843-check.log.gz"
+    },
+    {
+      "name": "payment2843-cache",
+      "command": [
+        "node",
+        "tools/release-evidence-72265/audit.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.505,
+      "log": "tmp/duema-rest24/payment2843-cache.log",
+      "sha256": "5bb3d55fb5fe682fcb0a956ef55d193d0fa374999e9af5f1095ec2f6a83d83fa",
+      "evidence": "tools/release-evidence-72265/payment2843-cache.log.gz"
+    }
+  ],
+  "aggregate": {
+    "passingCasesInInitialGroup": 92,
+    "newSpecificCasesPassed": 5,
+    "onlineCasesPassed": 32,
+    "onlineProjectionCaseRechecked": 1,
+    "uniquePassedCases": 129,
+    "npmCheck": "passed",
+    "cacheImportEdges": 19,
+    "normalizedUnique": 11926,
+    "cardEngineDataUnchanged": true
+  },
+  "resolvedTestFailures": [
+    "New test initially used an incorrect beginner fixture export/wrapper; corrected and all 5 new cases passed."
+  ],
+  "incompleteVerification": [
+    {
+      "target": "tests/manual-ui.test.mjs full file",
+      "status": "中断・合否未確認",
+      "reason": "Only this file remained active with no completed cases in the initial group; its own child process was stopped after ~285 seconds. No unchanged long group was restarted.",
+      "coverage": "Changed payment markup/native legal IDs covered by focused cases and real browser summon flow; existing full manual UI group result not claimed."
+    },
+    {
+      "target": "real two-account Netlify session",
+      "status": "not run",
+      "reason": "User explicitly forbids updating Netlify. Encrypted local service/client, projection/privacy/stale scope covered by 32 cases; UI fallback retained."
+    },
+    {
+      "target": "physical iPhone",
+      "status": "not run",
+      "reason": "Browser viewport verification used; no physical-device success claimed."
+    }
+  ],
+  "browserValidation": {
+    "origin": "local native app, not a mocked game state",
+    "viewports": [
+      "390x780",
+      "390x600",
+      "844x390",
+      "1280x800"
+    ],
+    "result": "Footer stays inside viewport while only card body scrolls. 0/2 and 1/2 disabled; 2/2 enabled. Native footer click summoned exactly one Borg and marked the two selected mana as used. Console error list empty.",
+    "normalPhoneButtonBounds": {
+      "top": 693,
+      "bottom": 753,
+      "height": 60,
+      "viewportHeight": 780
+    },
+    "shortPhoneButtonBounds": {
+      "top": 513,
+      "bottom": 573,
+      "height": 60,
+      "viewportHeight": 600
+    },
+    "landscapeButtonBounds": {
+      "top": 302.5,
+      "bottom": 346.5,
+      "height": 44,
+      "viewportHeight": 390
+    },
+    "layoutsVisited": [
+      "normal",
+      "expanded",
+      "all"
+    ],
+    "finalFooterBoundsVerifiedLayouts": [
+      "normal",
+      "expanded"
+    ]
+  },
+  "publicationPlan": {
+    "method": "Normal main push and existing Pages workflow",
+    "page": "https://atsushisora.github.io/duema-deck-lab/?app_update=0.722.65",
+    "netlifyUpdated": false,
+    "netlifyRetainedDeploy": "6b0339a3c70a75ba4e6a5808",
+    "netlifyWorkflow": "workflow_dispatch only; not dispatched",
+    "skipMarker": "[skip netlify]"
+  },
+  "fullSuiteStatusPreserved": "中断・合否未確認"
+}

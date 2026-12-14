@@ -102,6 +102,7 @@ test('account duel pays only chosen mana after confirmation and keeps pending se
  const hostView=await h.service.get(h.read('onlineState.room.code'),{uid:'u1'},'u1');
  const guestView=await h.service.get(hostView.code,{uid:'u2'},'u2');
  assert.equal(hostView.game.manaPayment.cards.find(c=>c.uid==='water-chosen').selected,true);
+ assert.equal(hostView.game.manaPayment.confirmLabel,'このマナで唱える');
  assert.equal(guestView.game.manaPayment,undefined);
  assert.deepEqual(guestView.game.actions,[]);
  assert.deepEqual(guestView.game.players[0].hand,[]);

@@ -1,0 +1,17 @@
+/* Keep confirmation outside the scrolling cards, including on phone drawers. */
+.manual-console:has(.mana-payment) .manual-console-content{display:flex!important;flex-direction:column;flex:1;min-height:0;overflow:hidden!important}
+.manual-console:has(.mana-payment) .manual-action-body{display:flex!important;flex-direction:column;flex:1;min-height:0;overflow:hidden;padding-bottom:0}
+.mana-payment,.online-mana-payment{display:flex;flex-direction:column;flex:1;min-height:0;max-height:100%;width:100%}
+.mana-payment-scroll{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;padding:2px 4px 6px}
+:is(.manual-playing,.online-playing) .mana-payment-footer{display:flex;flex-direction:column;flex:none;gap:6px;z-index:4;border-top:1px solid var(--battle-line,#bed7cb);padding:8px 4px max(10px,env(safe-area-inset-bottom));background:var(--battle-surface,#f5fcf7);color:var(--battle-ink,#234c3a)}
+.mana-payment-total{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px}
+.mana-payment-total>span{padding:6px 10px;border-radius:8px;background:#dff3e9;color:#215a45}
+.mana-payment-total strong{font-size:19px;margin-left:6px}
+.mana-payment-total>.btn{min-height:44px;padding:6px 10px;background:transparent;color:inherit;font-size:12px}
+.mana-payment-footer .mana-payment-help{margin:0;line-height:1.5;font-size:12px;color:inherit}
+.mana-payment-footer>.mana-payment-confirm{flex:none;width:100%;min-height:60px;margin:0;border:1px solid #087e5e;border-radius:12px;background:#087e5e;color:#fff;font-size:18px;line-height:1.4;font-weight:750;white-space:normal;padding:12px}
+.mana-payment-footer>.mana-payment-confirm:disabled{opacity:1;background:#e2ebe6;color:#65796d;border-color:#ccdcd1}
+.online-controls:has(.online-mana-payment) .online-action-drawer{display:flex;flex-direction:column;flex:1;min-height:0;overflow:hidden}
+@media(max-height:500px){.mana-payment-footer{gap:3px;padding-top:4px}.mana-payment-total>span{padding:2px 6px}.mana-payment-total strong{font-size:15px}.mana-payment-footer>.mana-payment-confirm{min-height:44px;font-size:15px;padding:6px}}
+
+body.manual-playing .mana-payment-open .manual-console{z-index:30}

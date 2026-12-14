@@ -1,6 +1,6 @@
 import {guideFieldHTML,guideUtilityHTML} from './battle-layout-modes.js';
 import {selectionProgressModel,selectionProgressHTML,selectionFinishHTML} from './selection-progress.js';
-import {availabilityBadge,battleActionLabels} from './battle-interaction-ui.js';
+import {availabilityBadge,battleActionLabels,manaConfirmationLabel} from './battle-interaction-ui.js';
 import {creatureStatusModel} from './battle-insights.js';
 import {actionExplanationHTML} from './action-explanation.js';
 import {gameOutcome,outcomeLabel} from './game-outcome.js';
@@ -199,7 +199,7 @@ function boardChoiceModel(s,ui,player,zone,uid,m){
 }
 export function confirmEndTurn(s,a){return a?.kind==='endTurn'&&getLegalActions(s).some(x=>x.kind==='attack'&&x.player===a.player);}
 export function manualPrimaryAction(s,ui,m=manualModel(s,ui)){
- if(m.human&&s.decision?.type==='manaPayment'){const move=m.actions.find(a=>a.kind==='confirmMana');return {label:move||ui.mobilePanel==='actions'?battleActionLabels.pay:'支払うマナを選ぶ',command:move?'move':'choices',move,disabled:!move&&ui.mobilePanel==='actions'};}
+ if(m.human&&s.decision?.type==='manaPayment'){const move=m.actions.find(a=>a.kind==='confirmMana');return {label:move||ui.mobilePanel==='actions'?manaConfirmationLabel(s.decision.use?.type,s.decision.action?.kind):'支払うマナを選ぶ',command:move?'move':'choices',move,disabled:!move&&ui.mobilePanel==='actions'};}
  const hand=m.hand&&handCardModel(s,m.hand.uid,ui.handFace,m.actions);
  return battlePrimaryAction({actions:m.actions,human:m.human,finished:gameFinished(s),decision:!!s.decision,phase:s.phase,
   selected:!!m.hand,selectedMoves:hand?.faceActions||[],selectedType:hand?.face.type,attacker:!!m.attacker,attackChoice:m.attackChoice,
@@ -255,6 +255,7 @@ export function rinneActionHTML(a,context,{compact=false}={}){
  return `<button class="${compact?'dock-secondary':'btn primary'}" data-action="manual-zone-choice" data-context="${esc(context)}" data-index="${a.id}" data-focus-key="${compact?'dock-rinne':'rinne'}-${esc(a.uid)}"${compact?` aria-label="${esc(label)}"`:''}>${esc(compact?'輪廻∞ · '+a.cost+'マナ':label)}</button>`;
 }
 function mobileDockHTML(s,ui,m){
+ if(s.decision?.type==='manaPayment'&&ui.mobilePanel==='actions')return '';
  if(ui.spectator&&!s.decision?.externalFact2742&&!gameFinished(s))return '';
  const primary=manualPrimaryAction(s,ui,m),secondary=s.decision?.type==='manaPayment'&&m.actions.some(a=>a.kind==='cancelMana')?['manual-cancel-payment','キャンセル']:m.attackChoice?['manual-cancel-attack','選び直す']:m.attacker?['manual-clear-attacker','選択を解除']:m.hand?['manual-clear-hand','選択を解除']:null;
  const grave=!s.decision&&!gameFinished(s)&&s.active===0&&s.phase==='main'?graveSummonModel(s,0,m.actions):null;
@@ -468,5 +469,6 @@ export function manaZoneHTML(rows,{art,actions=[],selected=[],owner=0,selecting=
 }
 export function manaPaymentHTML(s,actions,h,ui={}){
  const d=s.decision,status=manaSelectionStatus(d),context=manualModel(s).context,confirm=actions.find(a=>a.kind==='confirmMana'),cancel=actions.find(a=>a.kind==='cancelMana');
- return '<section class="mana-payment'+(ui.mobile?' is-mobile-payment':'')+'" aria-label="マナの支払い">'+paymentReviewHTML(s)+'<div class="mana-payment-summary" role="status"><strong>選択 '+status.amount+' / 必要 '+status.cost+'マナ</strong><span>'+d.selected.length+'枚選択</span></div>'+(d.source?'<p class="mana-payment-source">'+esc(card(d.source).name)+'</p>':'')+selectionProgressHTML(selectionProgressModel(s,0,actions),{context})+'<div class="mana-color-status" aria-label="必要な文明">'+status.colors.map(c=>'<span class="'+(c.paid?'is-paid':'')+'">'+(c.paid?'✓ ':'○ ')+esc(c.name)+'</span>').join('')+'</div>'+manaZoneHTML(d.pool,{art:h.art,actions,selected:d.selected,selecting:true,context})+actions.filter(a=>a.kind==='manaValue2020').map(a=>'<button class="btn" data-action="manual-mana" data-context="'+esc(context)+'" data-index="'+a.id+'">'+esc(a.label)+'</button>').join('')+'<p class="mana-payment-help">'+(status.valid?'この組み合わせで支払えます。':d.pool.some(x=>x.paymentExact423)&&status.amount>status.cost?'必要なマナ数と同じになるように選び直してください。':status.amount<status.cost?'必要なマナ数と文明を満たすように選んでください。':'必要な文明ごとに別のカードを選んでください。')+'</p><div class="mana-payment-footer battle-action-bar"><button class="btn primary" data-action="manual-mana" data-context="'+esc(context)+'" data-index="'+(confirm?.id??'')+'" '+(!confirm?'disabled':'')+'>'+battleActionLabels.pay+'</button>'+(cancel?'<button class="btn" data-action="manual-mana" data-context="'+esc(context)+'" data-index="'+cancel.id+'">キャンセル</button>':'')+'</div></section>';
+ const help=confirm?'✓ この組み合わせで支払えます。':d.pool.some(x=>x.paymentExact423)&&status.amount>status.cost?'必要なマナ数と同じになるように選び直してください。':status.amount<status.cost?'あと'+(status.cost-status.amount)+'マナ分を選んでください。':status.colors.some(c=>!c.paid)?'必要な文明ごとに別のカードを選んでください。':'支払い条件を満たすように選び直してください。';
+ return '<section class="mana-payment'+(ui.mobile?' is-mobile-payment':'')+'" aria-label="マナの支払い"><div class="mana-payment-scroll">'+paymentReviewHTML(s)+'<div class="mana-payment-summary" role="status"><strong>選択 '+status.amount+' / 必要 '+status.cost+'マナ</strong></div>'+(d.source?'<p class="mana-payment-source">'+esc(card(d.source).name)+'</p>':'')+selectionProgressHTML(selectionProgressModel(s,0,actions),{context})+'<div class="mana-color-status" aria-label="必要な文明">'+status.colors.map(c=>'<span class="'+(c.paid?'is-paid':'')+'">'+(c.paid?'✓ ':'○ ')+esc(c.name)+'</span>').join('')+'</div>'+manaZoneHTML(d.pool,{art:h.art,actions,selected:d.selected,selecting:true,context})+actions.filter(a=>a.kind==='manaValue2020').map(a=>'<button class="btn" data-action="manual-mana" data-context="'+esc(context)+'" data-index="'+a.id+'">'+esc(a.label)+'</button>').join('')+'</div><div class="mana-payment-footer"><div class="mana-payment-total"><span>選択したマナ <strong>'+d.selected.length+'枚</strong></span>'+(cancel?'<button class="btn ghost" data-action="manual-mana" data-context="'+esc(context)+'" data-index="'+cancel.id+'">キャンセル</button>':'')+'</div><p class="mana-payment-help" role="status">'+help+'</p><button class="btn primary mana-payment-confirm" data-action="manual-mana" data-context="'+esc(context)+'" data-index="'+(confirm?.id??'')+'" '+(!confirm?'disabled':'')+'>'+esc(manaConfirmationLabel(d.use?.type,d.action?.kind))+'</button></div></section>';
 }

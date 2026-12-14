@@ -1,3 +1,4 @@
+import {manaConfirmationLabel} from '../dist/battle-interaction-ui.js';
 import {selectionProgressModel} from '../dist/selection-progress.js';
 import {captureActionExplanation,finishActionExplanation,actionExplanationText} from '../dist/action-explanation.js';
 import {externalConditionStatus2750} from '../dist/engine.js';
@@ -34,6 +35,7 @@ function manaPaymentView(d){
  const {amount,cost,colors}=manaSelectionStatus(d);
  return {
   amount,cost,colors,
+  confirmLabel:manaConfirmationLabel(d.use?.type,d.action?.kind),
   source:d.use?.name||null,
   cards:d.pool.filter(x=>!x.tapped).map(x=>{
    const definition=card(x);
