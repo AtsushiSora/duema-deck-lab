@@ -56,3 +56,21 @@ body.manual-playing .mana-payment-open .manual-console{z-index:30}
 .end-turn-review .battle-flow-scroll>strong{font-size:15px;line-height:1.6}
 .hand-use-flow .evolution-use-choice{justify-content:center}
 @media(max-height:500px){.turn-action-guide{padding:4px 0 8px}.turn-action-guide li{padding:3px 2px}.turn-action-guide p{font-size:11px}}
+
+/* A small centre prompt gives thumbs access without hiding the whole mat. */
+.manual-board-frame{position:relative}
+.battle-next-action{position:absolute;z-index:18;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 24px));padding:12px;border:1px solid var(--battle-line,#b5d5c7);border-radius:14px;background:var(--battle-surface,#f5fcf7);color:var(--battle-ink,#234c3a);box-shadow:0 5px 22px #0004}
+.battle-next-action>p{font-size:12px;line-height:1.5;margin:0 0 10px;overflow-wrap:anywhere}
+.battle-next-buttons{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}
+.battle-next-buttons>.btn{min-height:56px;font-size:14px;line-height:1.5;white-space:normal;margin:0;padding:8px;color:var(--battle-ink,#234c3a);background:var(--battle-raised,#fff);border:1px solid var(--battle-line,#b5d5c7)}
+.battle-next-buttons>.primary{background:var(--battle-accent,#087e5e);color:var(--battle-on-accent,#fff);font-weight:750}
+.battle-next-action.is-collapsed{width:auto;max-width:calc(100% - 24px);border:0;box-shadow:none;padding:0;background:transparent}
+.battle-next-action.is-collapsed>.btn{min-height:44px;padding:8px 14px;font-size:12px;color:var(--battle-ink,#234c3a);background:var(--battle-surface,#f5fcf7);border:1px solid var(--battle-line,#b5d5c7);box-shadow:0 2px 8px #0003;white-space:normal}
+.online-stage>.battle-next-action{top:42%}
+.next-turn-cards{display:flex;flex-direction:column;gap:8px}
+.next-turn-cards>.next-turn-card{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:84px;padding:8px;text-align:left;white-space:normal}
+.next-turn-card>span:first-child{flex:0 0 48px;width:48px}
+.next-turn-card .art-card{width:48px;height:68px}
+.next-turn-card>span:last-child{display:flex;flex-direction:column;gap:6px;min-width:0;overflow-wrap:anywhere}
+.next-turn-card strong{font-size:14px}.next-turn-card small{font-size:12px}
+@media(max-height:500px){.battle-next-action{padding:8px}.battle-next-action>p{margin-bottom:6px;font-size:11px}.battle-next-buttons>.btn{min-height:44px;font-size:12px}}

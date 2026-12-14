@@ -1,0 +1,18 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {nextActionPromptModel,observeNextActionPrompt,matchesNextActionPrompt,consumeNextActionPrompt,nextActionPromptHTML} from '../dist/battle-next-action.js';
+const model=(phase='main',extra={})=>nextActionPromptModel({human:true,phase,...extra});
+const observe=(prev,extra={})=>observeNextActionPrompt(prev,{owner:'battle-a',checkpoint:'1',group:'main',model:model(),...extra});
+test('next2848 prompts name the next choice and never invent a game action',()=>{
+ for(const phase of ['charge','main','attack']){const m=model(phase),p=observe(null,{model:m});assert.ok(m.label);const html=nextActionPromptHTML(p,{prefix:'manual',context:'current'});assert.match(html,/盤面に戻る/);assert.match(html,/data-action="manual-next-open"/);assert.doesNotMatch(html,/battle-step|manual-primary|data-index/);}
+ for(const flags of [{human:false},{finished:true},{spectator:true},{payment:true},{complete:true}])assert.equal(model('main',flags),null);
+});
+test('next2848 dismiss and reopen invalidate old taps without changing the observed game checkpoint',()=>{
+ const a=observe(null),b=consumeNextActionPrompt(a);assert.equal(b.checkpoint,a.checkpoint);assert.equal(b.open,false);assert.notEqual(b.token,a.token);assert.equal(matchesNextActionPrompt(b,{owner:'battle-a',checkpoint:'1',token:a.token}),false);assert.match(nextActionPromptHTML(b,{prefix:'manual'}),/次の操作を開く/);assert.equal(observe(b).token,b.token);assert.equal(observe(b).open,false);
+ const next=observe(b,{checkpoint:'2'});assert.equal(next.open,true);assert.equal(matchesNextActionPrompt(next,{owner:'battle-a',checkpoint:'1',token:b.token}),false);
+});
+test('next2848 consecutive picks inside one required decision do not show another full prompt, but a new decision does',()=>{
+ const m=model('main',{decision:true,decisionTitle:'対象を2枚選ぶ'}),first=observe(null,{model:m,group:'select'});assert.equal(first.open,true);const second=observe(first,{model:m,group:'select',checkpoint:'2'});assert.equal(second.open,false);const required=observe(second,{model:m,group:'discard',checkpoint:'3'});assert.equal(required.open,true);const waiting=observe(required,{model:null,checkpoint:'4'});assert.equal(waiting.model,null);assert.equal(observe(waiting,{model:model(),checkpoint:'5'}).open,true);
+});
+test('next2848 ownership, opaque tokens and escaped captions prevent stale account or room prompts',()=>{
+ const p=observe(null,{model:model('attack',{decision:true,decisionTitle:'<img src=x>'})});assert.equal(matchesNextActionPrompt(p,{owner:'other',checkpoint:'1',token:p.token}),false);const html=nextActionPromptHTML(p,{prefix:'online',context:'x" unsafe',revision:7,disabled:true});assert.match(html,/&lt;img src=x&gt;/);assert.match(html,/data-revision="7"/);assert.match(html,/data-action="online-next-open"[^>]* disabled/);assert.doesNotMatch(html,/owner|battle-a|<img/);assert.equal(nextActionPromptHTML(p,{prefix:'manual',hidden:true}),'');
+});

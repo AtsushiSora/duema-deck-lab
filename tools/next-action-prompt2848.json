@@ -1,0 +1,446 @@
+{
+  "status": "verified-local-not-published",
+  "artifact": "tools/next-action-prompt2848.json",
+  "baselineCommit": "c7d280ff9ed0d2252a9ad57e96babef06429e1bb",
+  "supportedNames": 11926,
+  "added": 0,
+  "uniquePassedTestNames": 133,
+  "check": "passed",
+  "remainingVerification": [
+    {
+      "target": "Physical iPhone and deployed two-account friend match",
+      "status": "not-run-this-turn",
+      "reason": "Responsive local native browser and encrypted local service/controller coverage used. No Netlify update or physical-device claim."
+    },
+    {
+      "target": "Previously interrupted full npm test and long/full-game/reprint verification groups",
+      "status": "preserved",
+      "reason": "No full npm test or previously interrupted long group rerun; previous progress records remain authoritative."
+    }
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false,
+  "resumeSteps": [
+    "After a completed operation, use the centre left button to choose the next native action; right button only dismisses the prompt. Compact reopen remains.",
+    "Payment and required selection drawers retain existing immediate behaviour. A dismissed required selection can be reopened without skipping or committing it.",
+    "Future explicit publish request: bump cache/version for new battle-next-action.js and changed app.js, manual-ui.js, online-ui.js, beginner-practice.js and mana-payment-confirmation.css, plus unpublished hand-ui.js removal. Do not update Netlify without explicit instruction."
+  ],
+  "kind": "central-next-action-prompt",
+  "checkedAt": "2026-12-14T17:01:47.463518+09:00",
+  "request": "Implement the approved central left next-choice / right return-to-board UI, with contextual captions, reopen control and no automatic execution.",
+  "changes": [
+    "Small centre two-column prompt, larger left choice button and right board button; no full-screen backdrop, no extra permanent header.",
+    "New prompt on returning control or completed normal action; stable rerenders preserve dismissal. Consecutive picks inside one required group do not repeatedly open the full prompt. No prompt during mana payment, opponent control, spectating or completed tutorial/game.",
+    "Left opens a native choice menu; own hand artwork and current use reasons, attacker selection, explicit phase/end operation, grave/mana and all-other-actions access retained.",
+    "Right only hides the panel. A compact central reopen control remains; required effects and targets remain unresolved.",
+    "Opaque consumed tokens, live owner/checkpoint and current room/account/revision guard central taps. New phase and attacker menu controls have separate guarded routes; no game move is fabricated or automatically submitted.",
+    "Existing effects/payment/attack confirmations, board status and display toggles remain available; tutorial arrows also recognise the new menu routes.",
+    "Update-resume backup explicitly excludes prompt owner/checkpoint/token/menu fields; existing pending payment, draft and original format restore remain valid. Restored games create fresh prompt tokens."
+  ],
+  "validation": [
+    {
+      "name": "next2848-specific",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=next2848",
+        "tests/battle-next-action.test.mjs",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.382,
+      "log": "tmp/duema-rest24/next2848-specific.log",
+      "sha256": "2f0dac4c86a22ffad97743f81655ea38cb6cb0d1dab012122d02fe470ad0262c",
+      "evidence": "tools/next-action-prompt-evidence2848/next2848-specific.log.gz"
+    },
+    {
+      "name": "next2848-ui",
+      "command": [
+        "node",
+        "--test",
+        "tests/turn-action-flow.test.mjs",
+        "tests/battle-choice-flow.test.mjs",
+        "tests/battle-controls.test.mjs",
+        "tests/hand-ui.test.mjs",
+        "tests/online-ui.test.mjs",
+        "tests/beginner-guidance.test.mjs",
+        "tests/beginner-arrows.test.mjs",
+        "tests/beginner-playback.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.528,
+      "log": "tmp/duema-rest24/next2848-ui.log",
+      "sha256": "2512b7be6640b399e80bf1c3370dcae0c47c9158267deb9b3dbeacd026e3c050",
+      "evidence": "tools/next-action-prompt-evidence2848/next2848-ui.log.gz"
+    },
+    {
+      "name": "next2848-native",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=flow2844|flow2845|ui2775|contextual|real app end-turn|stale grave inspector",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.165,
+      "log": "tmp/duema-rest24/next2848-native.log",
+      "sha256": "15130a398b5af8cb75349d624efd0dc1a55cf6a5ae6892d3ee6ca29e32bf9416",
+      "evidence": "tools/next-action-prompt-evidence2848/next2848-native.log.gz"
+    },
+    {
+      "name": "next2848-summon",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=next2848 completed",
+        "tests/manual-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.751,
+      "log": "tmp/duema-rest24/next2848-summon.log",
+      "sha256": "1bd797dd1cc02fb2ec2f9495e89c7f7bd7ec4bbf94ffeb72bde82b42db70878c",
+      "evidence": "tools/next-action-prompt-evidence2848/next2848-summon.log.gz"
+    },
+    {
+      "name": "next2848-guidance-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/beginner-guidance.test.mjs",
+        "tests/beginner-arrows.test.mjs",
+        "tests/beginner-playback.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.127,
+      "log": "tmp/duema-rest24/next2848-guidance-final.log",
+      "sha256": "7be4ec93543c0f3ffdae54f5676315dbc46841a65c565e4e5fb3f93fbd318be6",
+      "evidence": "tools/next-action-prompt-evidence2848/next2848-guidance-final.log.gz"
+    },
+    {
+      "name": "next2848-final-focused",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=next2848",
+        "tests/battle-next-action.test.mjs",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.463,
+      "log": "tmp/duema-rest24/next2848-final-focused.log",
+      "sha256": "ec4b75354f6a66d5c7920282f8ff2a1be5b39cf6928e3f394b3578a54a892582",
+      "evidence": "tools/next-action-prompt-evidence2848/next2848-final-focused.log.gz"
+    },
+    {
+      "name": "next2848-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.653,
+      "log": "tmp/duema-rest24/next2848-check.log",
+      "sha256": "6fc71851100d84513e9db985835216f5eff3ce267a3fabe3ea5aa57f0dde1c79",
+      "evidence": "tools/next-action-prompt-evidence2848/next2848-check.log.gz"
+    },
+    {
+      "name": "next2848-menu-guards",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=next2848",
+        "tests/manual-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.123,
+      "log": "tmp/duema-rest24/next2848-menu-guards.log",
+      "sha256": "4efc084295a951364dc64bc22e8aff041d89c7e05e216ec77f0ea0bae494ae96",
+      "evidence": "tools/next-action-prompt-evidence2848/next2848-menu-guards.log.gz"
+    },
+    {
+      "name": "next2848-tutorial-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/beginner-guidance.test.mjs",
+        "tests/beginner-arrows.test.mjs",
+        "tests/beginner-playback.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.891,
+      "log": "tmp/duema-rest24/next2848-tutorial-final.log",
+      "sha256": "20ed51605ed4406a69ea396c93cd11aff362b5b30004ecc6a924dcabce304823",
+      "evidence": "tools/next-action-prompt-evidence2848/next2848-tutorial-final.log.gz"
+    },
+    {
+      "name": "next2848-final-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.268,
+      "log": "tmp/duema-rest24/next2848-final-check.log",
+      "sha256": "6fc71851100d84513e9db985835216f5eff3ce267a3fabe3ea5aa57f0dde1c79",
+      "evidence": "tools/next-action-prompt-evidence2848/next2848-final-check.log.gz"
+    },
+    {
+      "name": "next2848-resume",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=next2848 update|update preserves an in-progress payment|update aborts",
+        "tests/manual-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.191,
+      "log": "tmp/duema-rest24/next2848-resume.log",
+      "sha256": "38d8ca190fa621be429abac6cb3e9a56c7d6164c0153a6f47b4c1114c2b6daaa",
+      "evidence": "tools/next-action-prompt-evidence2848/next2848-resume.log.gz"
+    },
+    {
+      "name": "next2848-resume-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.565,
+      "log": "tmp/duema-rest24/next2848-resume-check.log",
+      "sha256": "6fc71851100d84513e9db985835216f5eff3ce267a3fabe3ea5aa57f0dde1c79",
+      "evidence": "tools/next-action-prompt-evidence2848/next2848-resume-check.log.gz"
+    }
+  ],
+  "passedTestNames": [
+    "NEO summon choices identify the actual base and separate no-base from a later base selection on phone and PC",
+    "a card behind the inspector or another overlay is never marked as an available tap target",
+    "a permanent connection error explains that automatic retries are paused while manual reconnect stays available",
+    "a selected field creature keeps contextual controls at seat 0",
+    "a selected field creature keeps contextual controls at seat 1",
+    "a selected field field keeps contextual controls at seat 0",
+    "a selected field field keeps contextual controls at seat 1",
+    "a selected field gear keeps contextual controls at seat 0",
+    "a selected field gear keeps contextual controls at seat 1",
+    "a selected field seed keeps contextual controls at seat 0",
+    "a selected field seed keeps contextual controls at seat 1",
+    "a selected playable abyss card at seat 0 uses its server move instead of advancing the phase",
+    "a selected playable abyss card at seat 1 uses its server move instead of advancing the phase",
+    "a selected playable extra card at seat 0 uses its server move instead of advancing the phase",
+    "a selected playable extra card at seat 1 uses its server move instead of advancing the phase",
+    "a selected playable grave card at seat 0 uses its server move instead of advancing the phase",
+    "a selected playable grave card at seat 1 uses its server move instead of advancing the phase",
+    "a selected playable mana card at seat 0 uses its server move instead of advancing the phase",
+    "a selected playable mana card at seat 1 uses its server move instead of advancing the phase",
+    "a twinpact starts on its playable face, switches without playing, and uses that face cost, name and text",
+    "all hint text is escaped and completed free practice has a working review action",
+    "an attached aura identifies its visible host on the online field",
+    "an equipped weapon identifies its host and a released Dragheart requests the reverse art",
+    "an invitation preserves the escaped code and places joining before room creation",
+    "arrows remain absent for hidden choices and after leaving a tutorial hint",
+    "arrows track scrolled cards without intercepting input, altering target controls or accumulating listeners",
+    "attack selection can be cleared, confirms its target and never invents a mandatory end turn",
+    "automatic captions change from hand selection to mana selection and payment confirmation without opening hints",
+    "both seats see their own field below the opponent and every hand card in a single shelf",
+    "closing the initial lesson dialog reveals pointers without a hint click or resizing the screen",
+    "completed block lesson prevents queued CPU actions and next/start controls from continuing the battle",
+    "contextual attack and end turn controls keep optional attacks optional and execute a confirmed move once",
+    "contextual phone button advances phases directly and rejects a stale displayed context",
+    "creature placement and Mugen Crime are highlighted only when the actual legal action is available",
+    "desktop hand pointers pass through display contents wrappers but respect real clipping boxes",
+    "empty mana and missing image callbacks remain readable",
+    "explanations remain in the viewport and avoid the target and instruction panel when room is available",
+    "fixed block and trigger reasoning explains the actual win condition and tap timing",
+    "flow2844 a grave card stays in its method dialog until its explicit legal summon method is chosen",
+    "flow2844 attack preview opens its fixed confirmation sheet and only the footer starts the attack",
+    "flow2844 detached confirmation buttons do nothing after leaving the battle",
+    "flow2844 encrypted online final target is local until confirmed and replayed stale confirmation cannot repeat it",
+    "flow2844 fixed two-card choice defers only the final target, keeps the native state untouched and rejects a changed decision",
+    "flow2844 grave card method chooser uses only that physical card legal face actions and protects opponent hidden cards",
+    "flow2844 native last selection can be reviewed, cancelled and confirmed once without advancing RNG or paying early",
+    "flow2844 online final choice review and method dialog preserve current revision, privacy and disabled submission while disconnected",
+    "flow2844 online grave card keeps its scoped method dialog open until a method starts payment",
+    "flow2844 optional choices still allow a legal zero-card confirmation and fixed choices show the remaining count",
+    "flow2844 tutorial marks the local target confirmation and disables it after the lesson completes",
+    "flow2844 twinpact use choices show execution type and actual legal mana cost without changing the hand or action IDs",
+    "flow2845 attack footer counts physical attackers and end review is scoped, while mandatory attacks cannot end",
+    "flow2845 charge chooser keeps a disabled bottom confirmation until a real hand card is selected",
+    "flow2845 encrypted friend turn keeps charge and summon in their panel and end warning needs explicit current confirmation",
+    "flow2845 end-turn footer warns about remaining attackers and rejects stale or detached confirms",
+    "flow2845 four-step instructions identify the current stage and escape names without creating controls",
+    "flow2845 hand charge and summon have one native action in a footer outside the scrolling ability text",
+    "flow2845 no-creature main action says turn end but retains the native phase move and all later effects",
+    "flow2845 online charge, summon and end use the same fixed native footer and remain disabled offline",
+    "flow2845 selected hand charge and summon use the visible footer once, preserve cancel and wait for native payment",
+    "free practice explains unavailable actions instead of promising a summon or attack",
+    "grave alternate summons show their methods and never create a move absent from the server",
+    "hand cards remain inspectable during opponent turns and required decisions without offering normal plays",
+    "hand selection is pure and exposes only the selected card current legal actions and matching destination",
+    "hint stages add detail while automatic arrows stay visible without changing native state or legality",
+    "inspection remains available while disconnected but submitting a move is disabled, and private faces stay hidden",
+    "lobby blocks creation and joining when no playable deck exists or a request is pending",
+    "lobby chooses one shared deck before create or join and removes the AI shortcut",
+    "mana list illustrations preserve actions and tapped state while hidden mana never requests a face 0",
+    "mana list illustrations preserve actions and tapped state while hidden mana never requests a face 1",
+    "mana payment illustrations use visible cards and preserve selection IDs, confirmation and hidden originals 0",
+    "mana payment illustrations use visible cards and preserve selection IDs, confirmation and hidden originals 1",
+    "manual context tokens never embed the source identity of an opponent pending hand ability",
+    "manual payment retains revealed hints as mana is selected and resets them at completion or lesson change",
+    "nearby explanations use literal text, follow the arrow and disappear with their target",
+    "next2848 central next action and board controls only navigate; charge, main and end still require their explicit native choices",
+    "next2848 completed summon offers the next choice and required effect can be viewed on board without being skipped",
+    "next2848 consecutive picks inside one required decision do not show another full prompt, but a new decision does",
+    "next2848 dismiss and reopen invalidate old taps without changing the observed game checkpoint",
+    "next2848 encrypted online central prompt opens choices without sending and rejects consumed and previous-revision taps",
+    "next2848 local prompt cannot act on another battle, during payment or after exiting; returning to board keeps required selection unresolved",
+    "next2848 ownership, opaque tokens and escaped captions prevent stale account or room prompts",
+    "next2848 prompts name the next choice and never invent a game action",
+    "next2848 stale menu phase and attacker buttons cannot submit reused indices or turn a read-only attacker pick into an effect choice",
+    "next2848 update backup excludes transient prompt owner and tokens while restoring the unchanged game and rejecting the old prompt",
+    "numeric entry is separate from legal candidates, shows its server minimum and escapes drafts",
+    "online action context confirm renders the same opaque scope on every mutating control",
+    "online action context is escaped without exposing an account identifier in the markup",
+    "online action context lobby renders the same opaque scope on every mutating control",
+    "online action context mana renders the same opaque scope on every mutating control",
+    "online action context number renders the same opaque scope on every mutating control",
+    "online action context ordinary renders the same opaque scope on every mutating control",
+    "online action context waiting renders the same opaque scope on every mutating control",
+    "online attack context names and highlights the attacker and creature target at seat 0",
+    "online attack context names and highlights the attacker and creature target at seat 1",
+    "online attack selection previews its target before the contextual attack button submits it",
+    "online badges and the selected-card drawer count all nested sources, while hidden cards expose none",
+    "online board mana previews use the same public faces for both players and retain the existing zone button",
+    "online board shows stacked shield card counts with no hidden card identities",
+    "online contextual phase button submits one current move and stale revisions are ignored",
+    "online controls share phase labels and respect server play-face metadata",
+    "online dialog renderer rejects invalid scopes, protects hidden faces and labels stale data",
+    "online fields show NewWorld bases and its one-use state instead of creature power",
+    "online pending confirmations expire when revision, actor or action changes",
+    "online shield targets and direct attacks are distinguished without revealing hidden identities",
+    "onlineHand2798 both seats retain only their own hand and a compact accessible deck-top action in normal layout",
+    "opponent hidden identities and live RNG do not affect learner guidance",
+    "opponent turns disable the primary action while own cards stay inspectable",
+    "ordinary online moves carry their room revision and retain multi-card effect targets when a creature is selected",
+    "phone has one hand shelf, one contextual primary action and a header-only menu",
+    "phone single hand exposes later cards and its contextual button charges the selected card",
+    "physical artwork is passed for visible online hand, mana, grave and field cards but never hidden mana",
+    "primary controls move only through currently legal charge, main and attack actions",
+    "printed2769 actual edition remains attached to the private inspection detail control",
+    "publicly revealed cards stay inspectable by both accounts while private inspection remains actor-only 0",
+    "publicly revealed cards stay inspectable by both accounts while private inspection remains actor-only 1",
+    "real app end-turn guard can be cancelled and confirmation advances exactly once",
+    "required choices, number declarations, result and malicious labels remain usable and escaped in the overlay",
+    "required effects supersede all normal phase actions, including during the opponent turn",
+    "selected card actions retain server ids, never fall back to unrelated moves and always allow a return to all choices",
+    "selected twinpact uses its selected legal face, while alternative methods remain explicit",
+    "selecting either same-name evolution base still pays mana and evolves only that physical creature",
+    "shield break guidance changes to a direct attack without carrying over stale hints",
+    "stale grave inspector action cannot execute a different move",
+    "the header payment confirmation remains a pointer target above the tutorial coach",
+    "the scrollable shelf contains every own card in order with full accessible names and no opposing secrets",
+    "tutorial arrows point at the target edge and stay inside the visible viewport",
+    "ui2775 board target selection previews without sending, then confirms once and rejects stale selection",
+    "ui2775 online selected-card summary removes only a pending choice, preserves private cards and confirms zero cards",
+    "ui2775 payment dock cancellation preserves hand and mana while selection chips can be removed",
+    "unavailable spells show their restriction, stale hand ids fail closed, and metadata text is escaped",
+    "update aborts on a failed backup and defers incompatible rules until the battle is finished",
+    "update backup retains the beginner menu and native lesson wrapper without changing its schema",
+    "update preserves an in-progress payment and a draft, and the restored payment remains legal"
+  ],
+  "browserValidation": {
+    "source": "Native local app at http://127.0.0.1:4200/, tutorial free fire practice, no injected browser game state.",
+    "observed": [
+      "Initial mana prompt → right board → compact reopen → native hand chooser.",
+      "Chosen Craggsaurus stayed in hand until native マナに置く; after placement a new main-phase centre prompt appeared.",
+      "Left main prompt opened hand choices and ターン終了へ, with player still at TURN1 and no automatic phase move.",
+      "Previous hand-inspector bug-report button remained absent."
+    ],
+    "viewports": [
+      {
+        "width": 390,
+        "height": 780,
+        "leftButton": {
+          "x": 25,
+          "y": 395.546875,
+          "height": 56
+        },
+        "rightButton": {
+          "x": 237.3046875,
+          "y": 395.546875,
+          "height": 56
+        }
+      },
+      {
+        "width": 390,
+        "height": 600,
+        "panel": {
+          "x": 12,
+          "y": 261.546875,
+          "width": 366,
+          "height": 110,
+          "bottom": 371.546875
+        }
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "centrePromptVisible": true
+      }
+    ],
+    "consoleErrors": [],
+    "cleanup": "Preview tab closed; viewport reset; own local server stopped.",
+    "scope": "Final native phase/attacker token guards and tutorial caption refinements verified in controller tests after this browser pass."
+  },
+  "compatibility": {
+    "unchangedFileSHA256": {
+      "dist/cards.json": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311",
+      "dist/details.json": "c90e8eaa1d301142fe9c12e9688dd6af66f334ecfaa4c01ab4072197de623b39",
+      "dist/catalogue.json": "a4186e3d804efc5fc96ec80a7c278ff5d3c92e2ec4f64467ec7d9caecf3c66f6",
+      "dist/engine.js": "671b14770a266aa72f8e86a94ded6e955b4d666ade7d657ba75ae214cbd1a244",
+      "dist/decks.js": "3ce78005ab2c4b1c5198a75f8e1b70fd395bbedc0f19d25e225fb4c4d8e9620a",
+      "dist/online.js": "30bce5a9bd0eef5bc25706ac6dec6582f1cf3083cd2d18d3ec66f26a5f73410a",
+      "server/duel-core.mjs": "82a00bc2fcf7361329168bd846312a5218cf5d1c475dc3e583a21d4ed7c39ea0"
+    },
+    "sourceSHA256": {
+      "dist/app.js": "fa2aebcbe63bdfd922be0ab507f50d7b25523fe4055611e90290578e455464b7",
+      "dist/beginner-practice.js": "c9068f2d6df93407134f4020029dd3ec886ed075c1355e36ba1795c33ca062e7",
+      "dist/mana-payment-confirmation.css": "3d2e39b599be78c3458837d6f3f437f551f9dee458e833d50912476239d152ff",
+      "dist/manual-ui.js": "158db31e838932be9bb8a8574d8ded6b29550862a26b64334bf568aa4e954f35",
+      "dist/online-ui.js": "dcf5f9d8f8acd535fe399a2d02ec2f98dda74a2a904f5fa18339d4010465f51d",
+      "tests/app-features-fixture.mjs": "6937f084735e38b022228863e0d74858851dfd92ae6f9f447c884b9c9cb24ede",
+      "tests/manual-app.test.mjs": "33426a89200bd5dc36927bf2166ce3cbc0177c3328044e9dab623a8dd625c2f6",
+      "tests/online-app.test.mjs": "5f87cc5e5ca9920eddd807ff77a50cb380371a1dd73900b013bf0186b82e0e14",
+      "dist/battle-next-action.js": "82b2eaefcede431cd8d3c1abaa97f2dcb4994e3d8a9da378960c229e081e8260",
+      "tests/battle-next-action.test.mjs": "8b7121f4f2625f7190f8aaebe5e65de7983fea00e486fb24e89ebf8005a8a751"
+    },
+    "saveFormats": "No card IDs, deck, game, room, result/history schemas or engine/server change. Prompt state is transient and never saved or sent."
+  },
+  "nameKeyAudit": {
+    "before": 11926,
+    "after": 11926,
+    "command": "node tools/audit-card-support.mjs using actual dist/cards.json and dist/catalogue.js nameKey",
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1,
+    "excludedCard": "キズナ・チャージャー"
+  }
+}
