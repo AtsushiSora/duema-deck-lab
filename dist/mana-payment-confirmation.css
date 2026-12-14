@@ -64,15 +64,16 @@ body.manual-playing .mana-payment-open .manual-console{z-index:30}
 .battle-next-buttons{display:grid;grid-template-columns:1.6fr 1fr;gap:8px}
 .battle-next-buttons>.btn{min-height:56px;font-size:14px;line-height:1.5;white-space:normal;margin:0;padding:8px;color:var(--battle-ink,#234c3a);background:var(--battle-raised,#fff);border:1px solid var(--battle-line,#b5d5c7)}
 .battle-next-buttons>.primary{background:var(--battle-accent,#087e5e);color:var(--battle-on-accent,#fff);font-weight:750}
-.battle-next-action.is-collapsed{width:auto;max-width:calc(100% - 24px);border:0;box-shadow:none;padding:0;background:transparent}
-.battle-next-action.is-collapsed>.btn{min-height:44px;padding:8px 14px;font-size:12px;color:var(--battle-ink,#234c3a);background:var(--battle-surface,#f5fcf7);border:1px solid var(--battle-line,#b5d5c7);box-shadow:0 2px 8px #0003;white-space:normal}
-.online-stage>.battle-next-action{top:42%}
-.battle-next-drag-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:-6px -4px 4px}
-.battle-next-drag-tools>button{min-height:36px;padding:6px 8px;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:11px;line-height:1.2}
-.battle-next-drag-tools>.battle-next-drag-handle{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-.battle-next-drag-tools>button:focus-visible{outline:3px solid var(--battle-ink,#234c3a);outline-offset:1px}
+.battle-next-action{touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+.battle-next-action button{cursor:pointer}
+.battle-next-action:focus-visible{outline:3px solid var(--battle-accent,#087e5e);outline-offset:2px}
+.battle-next-action.is-collapsed{width:max-content;max-width:calc(100% - 24px);padding:5px;border-radius:12px}
+.battle-next-action.is-collapsed>.btn{min-height:44px;padding:6px 10px;font-size:12px;color:var(--battle-ink,#234c3a);background:transparent;border:0;box-shadow:none;white-space:nowrap;touch-action:none;cursor:grab}
+.battle-next-tools{display:flex;justify-content:flex-end;min-height:30px;margin:-4px -3px 3px}
+.battle-next-tools>button{min-height:30px;padding:4px 7px;border:0;border-radius:7px;background:transparent;color:inherit;font:inherit;font-size:11px;line-height:1.2}
+.battle-next-tools>button:focus-visible{outline:3px solid var(--battle-ink,#234c3a);outline-offset:1px}
 .battle-next-action>[data-next-description-text][hidden]{display:none}
-.battle-next-action .battle-next-drag-tools{margin-bottom:2px}
+.battle-next-action.is-dragging,.battle-next-action.is-dragging button{cursor:grabbing}
 .battle-operation-badge{position:absolute;z-index:5;top:2px;left:2px;max-width:calc(100% - 4px);padding:1px 4px;border:1px dashed currentColor;border-radius:4px;background:#073f36;color:#fff;font-size:9px;font-weight:800;line-height:1.4;white-space:nowrap;pointer-events:none;box-sizing:border-box}
 .battle-operation-badge.is-selected{background:#fbebad;color:#332700;border:2px solid #806300}
 .hand-shelf-card>.battle-operation-badge{top:auto;bottom:2px;left:2px}
@@ -86,8 +87,6 @@ body.tabletop-playing .battle-operation-badge{font-size:clamp(6px,1.9vw,10px);pa
 .battle-result-cue{position:absolute;max-width:150px;padding:2px 6px;border:1px solid #8a650a;border-radius:6px;background:#fff0b5;color:#342600;box-shadow:0 2px 6px #0004;font-size:11px;font-weight:800;line-height:1.4;white-space:nowrap;pointer-events:none;animation:battle-result-fade 5s linear both;animation-delay:var(--result-age,0ms)}
 @keyframes battle-result-fade{0%,75%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.battle-result-cue{animation-timing-function:steps(1,end)}}
-.battle-next-action.is-dragging .battle-next-drag-handle{cursor:grabbing}
-.battle-next-action.is-collapsed .battle-next-drag-tools{margin:0;background:var(--battle-surface,#f5fcf7);border-radius:8px;color:var(--battle-ink,#234c3a);box-shadow:0 2px 8px #0003}
 .next-turn-cards{display:flex;flex-direction:column;gap:8px}
 .next-turn-cards>.next-turn-card{display:flex;align-items:center;justify-content:flex-start;gap:12px;min-height:84px;padding:8px;text-align:left;white-space:normal}
 .next-turn-card>span:first-child{flex:0 0 48px;width:48px}

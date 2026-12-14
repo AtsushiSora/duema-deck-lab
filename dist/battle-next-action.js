@@ -15,26 +15,26 @@ export function observeNextActionPrompt(previous,{owner,checkpoint,group,model})
 }
 export const matchesNextActionPrompt=(prompt,{owner,checkpoint,token})=>!!prompt?.model&&prompt.owner===owner&&prompt.checkpoint===checkpoint&&prompt.token===token;
 export function consumeNextActionPrompt(prompt){return {...prompt,open:false,token:globalThis.crypto.randomUUID()};}
-const dragTools=(expanded=false)=>`<div class="battle-next-drag-tools"><button type="button" class="battle-next-drag-handle" data-next-drag aria-label="案内を移動（矢印キーで移動、Homeで中央へ）" title="ドラッグで移動・矢印キーでも移動できます">⠿ 移動</button>${expanded?'<button type="button" data-next-description aria-expanded="false">説明</button>':''}<button type="button" data-next-center aria-label="案内を中央に戻す">中央へ</button></div>`;
 export function nextActionPromptHTML(prompt,{prefix,context='',revision,disabled=false,hidden=false}={}){
  if(!prompt?.model||hidden)return '';
  const attrs=`data-token="${esc(prompt.token)}" data-context="${esc(context)}"${revision===undefined?'':` data-revision="${esc(revision)}"`}`;
- if(!prompt.open)return `<div class="battle-next-action is-collapsed">${dragTools()}<button class="btn" data-action="${prefix}-next-open" ${attrs}${disabled?' disabled':''}>${prompt.model.required?'必要な処理に戻る':'次の操作を開く'} ›</button></div>`;
- return `<section class="battle-next-action" aria-label="次の操作の案内">${dragTools(true)}<p data-next-description-text hidden>${esc(prompt.model.description)}</p><div class="battle-next-buttons"><button class="btn primary" data-action="${prefix}-next-open" ${attrs}${disabled?' disabled':''}>${esc(prompt.model.label)} ›</button><button class="btn" data-action="${prefix}-next-board" ${attrs}>盤面に戻る</button></div></section>`;
+ const description='白い余白をドラッグして移動できます。枠にフォーカスすると矢印キーでも移動できます。';
+ if(!prompt.open)return `<div class="battle-next-action is-collapsed" data-next-state="compact" tabindex="0" role="group" aria-label="次の操作の案内" aria-description="${description}${prompt.model.required?'必要な効果の選択が残っています。':''}"><button class="btn" data-next-compact-button data-action="${prefix}-next-open" ${attrs}${disabled?' disabled':''}>次の操作を開く</button></div>`;
+ return `<section class="battle-next-action" data-next-state="full" tabindex="0" aria-label="次の操作の案内" aria-description="${description}"><div class="battle-next-tools"><button type="button" data-next-description aria-expanded="false">説明</button></div><p data-next-description-text hidden>${esc(prompt.model.description)}</p><div class="battle-next-buttons"><button class="btn primary" data-action="${prefix}-next-open" ${attrs}${disabled?' disabled':''}>${esc(prompt.model.label)} ›</button><button class="btn" data-action="${prefix}-next-board" ${attrs}>盤面に戻る</button></div></section>`;
 }
 
 // Presentation only: never persisted in a deck, battle, room or update backup.
-// A dedicated handle keeps taps on either action button out of the drag path.
+// Full panels drag by blank space; the compact button distinguishes a tap from a drag.
 export function createNextActionDrag(root,view=globalThis){
- let owner=null,position=null,panel=null,drag=null,observer=null,descriptionOpen=false;
+ let owner=null,position=null,panel=null,drag=null,observer=null,descriptionOpen=false,mode=null,blockedClick=null;
  const clamp=(n,min,max)=>Math.max(min,Math.min(n,Math.max(min,max)));
  function geometry(){
   const parent=panel?.parentElement;if(!parent)return null;
-  const p=parent.getBoundingClientRect(),r=panel.getBoundingClientRect(),v=view.visualViewport;
-  const left=Math.max(p.left,v?.offsetLeft||0)+6,top=Math.max(p.top,v?.offsetTop||0)+6;
-  const right=Math.min(p.right,(v?.offsetLeft||0)+(v?.width||view.innerWidth)),bottom=Math.min(p.bottom,(v?.offsetTop||0)+(v?.height||view.innerHeight));
+  const p=parent.getBoundingClientRect(),area=(parent.querySelector?.('.online-board')||parent.querySelector?.('.manual-board-area')||parent).getBoundingClientRect(),r=panel.getBoundingClientRect(),v=view.visualViewport;
+  const left=Math.max(area.left,v?.offsetLeft||0)+6,top=Math.max(area.top,v?.offsetTop||0)+6;
+  const right=Math.min(area.right,(v?.offsetLeft||0)+(v?.width||view.innerWidth)),bottom=Math.min(area.bottom,(v?.offsetTop||0)+(v?.height||view.innerHeight));
   if(!p.width||!p.height||!r.width||!r.height||right<=left||bottom<=top)return null;
-  return {p,r,left,top,right:right-6,bottom:bottom-6,sx:p.width/(parent.offsetWidth||p.width),sy:p.height/(parent.offsetHeight||p.height)};
+  return {p,area,r,left,top,right:right-6,bottom:bottom-6,sx:p.width/(parent.offsetWidth||p.width),sy:p.height/(parent.offsetHeight||p.height)};
  }
  function place(x,y,g){
   x=clamp(x,g.left,g.right-g.r.width);y=clamp(y,g.top,g.bottom-g.r.height);
@@ -49,29 +49,34 @@ export function createNextActionDrag(root,view=globalThis){
   if(!panel)return;
   if(!position){panel.style.removeProperty('left');panel.style.removeProperty('top');panel.style.removeProperty('transform');}
   const g=geometry();if(!g)return;
-  place(position?g.p.left+position.x*g.p.width-g.r.width/2:g.r.left,position?g.p.top+position.y*g.p.height-g.r.height/2:g.r.top,g);
+  place(position?g.p.left+position.x*g.p.width-g.r.width/2:(g.area.left+g.area.right-g.r.width)/2,position?g.p.top+position.y*g.p.height-g.r.height/2:(g.area.top+g.area.bottom-g.r.height)/2,g);
  }
  function stop(cancel=false){
   if(!drag)return;const old=drag;drag=null;
+  if(old.moved&&!cancel)blockedClick=panel;
   position=cancel?old.before:old.current;
   // A rerender or pointer cancellation may already have released capture.
   try{if(!old.handle.hasPointerCapture||old.handle.hasPointerCapture(old.id))old.handle.releasePointerCapture?.(old.id);}catch{}
   panel?.classList.remove('is-dragging');layout();
  }
  function down(e){
-  const handle=e.target.closest?.('[data-next-drag]');if(!handle||!panel?.contains(handle)||drag||e.isPrimary===false||e.button!==0)return;
-  const g=geometry();if(!g)return;e.preventDefault();
-  drag={id:e.pointerId,handle,x:e.clientX,y:e.clientY,left:g.r.left,top:g.r.top,before:position,current:position};
-  handle.setPointerCapture?.(e.pointerId);panel.classList.add('is-dragging');
+  blockedClick=null;
+  if(!panel?.contains(e.target)||drag||e.isPrimary===false||e.button!==0)return;
+  const control=e.target.closest?.('button,a,input,select,textarea,summary,[role="button"]'),compact=panel.dataset.nextState==='compact'&&control?.hasAttribute?.('data-next-compact-button');
+  if(control&&!compact)return;
+  const g=geometry();if(!g)return;if(!control)e.preventDefault();
+  drag={id:e.pointerId,handle:panel,x:e.clientX,y:e.clientY,left:g.r.left,top:g.r.top,before:position,current:position,moved:false};
  }
  function move(e){
-  if(!drag||drag.id!==e.pointerId)return;const g=geometry();if(!g)return;e.preventDefault();
-  drag.current=place(drag.left+e.clientX-drag.x,drag.top+e.clientY-drag.y,g);
+  if(!drag||drag.id!==e.pointerId)return;const g=geometry();if(!g)return;
+  if(!drag.moved){if(Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return;drag.moved=true;panel.setPointerCapture?.(drag.id);panel.classList.add('is-dragging');}
+  e.preventDefault();drag.current=place(drag.left+e.clientX-drag.x,drag.top+e.clientY-drag.y,g);
  }
  const up=e=>{if(drag?.id===e.pointerId)stop();},cancel=e=>{if(drag?.id===e.pointerId)stop(true);};
- function click(e){if(!panel?.contains(e.target))return;if(e.target.closest?.('[data-next-description]')){e.preventDefault();stop(true);descriptionOpen=!descriptionOpen;description();layout();return;}if(e.target.closest?.('[data-next-center]')){e.preventDefault();stop(true);position=null;layout();}}
+ function captureClick(e){if(blockedClick===panel&&panel?.contains(e.target)&&e.detail!==0){blockedClick=null;e.preventDefault();e.stopImmediatePropagation?.();e.stopPropagation?.();}}
+ function click(e){if(!panel?.contains(e.target))return;if(e.target.closest?.('[data-next-description]')){e.preventDefault();stop(true);descriptionOpen=!descriptionOpen;description();layout();}}
  function key(e){
-  if(!panel?.contains(e.target)||!e.target.closest?.('[data-next-drag]'))return;
+  if(e.target!==panel)return;
   if(e.key==='Escape'){e.preventDefault();stop(true);return;}
   const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
   if(e.key!=='Home'&&!directions[e.key])return;e.preventDefault();stop(true);
@@ -80,15 +85,17 @@ export function createNextActionDrag(root,view=globalThis){
  }
  const resize=()=>{stop();layout();};
  const events={pointerdown:down,pointermove:move,pointerup:up,pointercancel:cancel,lostpointercapture:cancel,click,keydown:key};
+ root.addEventListener?.('click',captureClick,true);
  for(const [type,fn] of Object.entries(events))root.addEventListener?.(type,fn);
  view.addEventListener?.('resize',resize);view.visualViewport?.addEventListener?.('resize',resize);view.visualViewport?.addEventListener?.('scroll',resize);
  return {
   sync(nextOwner){
    stop(true);observer?.disconnect();observer=null;
-   if(owner!==nextOwner){owner=nextOwner;position=null;descriptionOpen=false;}
-   panel=root.querySelector?.('.battle-next-action')||null;if(!panel)return;description();layout();
-   if(view.ResizeObserver){observer=new view.ResizeObserver(resize);observer.observe(panel);observer.observe(panel.parentElement);}
+   if(owner!==nextOwner){owner=nextOwner;position=null;descriptionOpen=false;mode=null;blockedClick=null;}
+   panel=root.querySelector?.('.battle-next-action')||null;if(!panel)return;
+   const nextMode=panel.dataset.nextState;if(nextMode==='compact'&&mode!=='compact')position=null;mode=nextMode;description();layout();
+   if(view.ResizeObserver){observer=new view.ResizeObserver(resize);observer.observe(panel);observer.observe(panel.parentElement);const area=panel.parentElement.querySelector?.('.online-board')||panel.parentElement.querySelector?.('.manual-board-area');if(area)observer.observe(area);}
   },
-  dispose(){stop(true);observer?.disconnect();for(const [type,fn] of Object.entries(events))root.removeEventListener?.(type,fn);view.removeEventListener?.('resize',resize);view.visualViewport?.removeEventListener?.('resize',resize);view.visualViewport?.removeEventListener?.('scroll',resize);panel=null;position=null;owner=null;}
+  dispose(){stop(true);observer?.disconnect();root.removeEventListener?.('click',captureClick,true);for(const [type,fn] of Object.entries(events))root.removeEventListener?.(type,fn);view.removeEventListener?.('resize',resize);view.visualViewport?.removeEventListener?.('resize',resize);view.visualViewport?.removeEventListener?.('scroll',resize);panel=null;position=null;owner=null;mode=null;blockedClick=null;}
  };
 }

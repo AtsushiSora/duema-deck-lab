@@ -1,0 +1,146 @@
+{
+  "status": "verified-local-not-published",
+  "baselineCommit": "487ac14661f84f45d5fa0f93a588ce81e4978e21",
+  "checkedAt": "2026-12-14T21:22:56.038444+09:00",
+  "versionPrepared": "0.722.70",
+  "request": "Remove Center/Move controls; drag the prompt by whitespace. Return to board folds it to a small draggable Next action button in the field center.",
+  "changes": [
+    "Removed visible center/reset and move handles; full prompt moves from whitespace without intercepting native action buttons.",
+    "Return to board recenters a compact one-button prompt labelled 次の操作を開く; subsequent compact drags persist during the current battle.",
+    "Compact button distinguishes a tap from a drag with a 6px threshold and prevents a generated click from opening choices after moving.",
+    "Panel stays inside the visible field, excludes the online hand area when centering and resets on room/battle/account change; keyboard arrows/Home on the panel remain available."
+  ],
+  "validation": [
+    {
+      "name": "prompt2854-final-unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-next-action-drag.test.mjs",
+        "tests/battle-next-action.test.mjs",
+        "tests/battle-usability2851.test.mjs",
+        "tests/app-updates.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.876,
+      "log": "tmp/duema-rest24/prompt2854-final-unit.log",
+      "evidence": "tools/whitespace-prompt-evidence2854/prompt2854-final-unit.log.gz",
+      "sha256": "47996c754a9e70b5bbecf5cafc969080d2a3d0ca3e0131f8c54ee5343cb50064",
+      "casesPassed": 27
+    },
+    {
+      "name": "prompt2854-controller",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=next2848|flow2845",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.646,
+      "log": "tmp/duema-rest24/prompt2854-controller.log",
+      "evidence": "tools/whitespace-prompt-evidence2854/prompt2854-controller.log.gz",
+      "sha256": "b3dc58d3d13efe1f48e774ae0a9a2d727bc5c7a0abe4f29430b7420ccf9ec998",
+      "casesPassed": 9
+    },
+    {
+      "name": "prompt2854-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.562,
+      "log": "tmp/duema-rest24/prompt2854-check.log",
+      "evidence": "tools/whitespace-prompt-evidence2854/prompt2854-check.log.gz",
+      "sha256": "90ccc6c37d4003f0d2d13420714da3b88550b1d15ef01abfa4ad55322a9d8566",
+      "casesPassed": null
+    }
+  ],
+  "casesPassed": 36,
+  "browser": {
+    "origin": "http://127.0.0.1:4200/?app_update=0.722.70",
+    "method": "Native in-app browser pointers and UI controls; no injected game state",
+    "viewportCases": [
+      "390x780",
+      "390x600"
+    ],
+    "observed": [
+      "Visible full controls: 説明, マナに置くカードを選ぶ, 盤面に戻る. No move/reset control.",
+      "Dragging white top-left area moved full prompt from y345.77 to y245.82.",
+      "Return to board produced exactly one 次の操作を開く button in a 116x56 panel; center y401.28 matched field center y401.15 (rounding).",
+      "Dragging compact button moved panel x137/y373.28 to x187/y453.45; choices did not open and TURN1, hand5, mana0/0 stayed unchanged.",
+      "A subsequent ordinary tap opened the native mana-card chooser and did not place a card.",
+      "At 390x600 compact panel remained fully in field (x187..303, y334.32..390.32; field y128.30..488)."
+    ],
+    "consoleErrors": []
+  },
+  "nameKeyAudit": {
+    "before": 11926,
+    "after": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1,
+    "excludedCard": "キズナ・チャージャー"
+  },
+  "sourceSha256": {
+    "dist/battle-next-action.js": "49485959c8d179ad2016747672003a7961aad75369d7807c4288f625cb23fcbc",
+    "dist/mana-payment-confirmation.css": "1d81a2433b1dd57c55bf49d450c3bbaafc109dd69b95ef1fc8df75f3cb6bd772",
+    "dist/index.html": "cd3811b8a0b79f86effac8aa54124daaac45ee5f0760fe6812437cf4118c10a3",
+    "dist/app-updates.js": "d106724394c2a6d553e3c22632f216b57fc60aa57b33bb6ea57de93eef2a4031",
+    "dist/release-notes.js": "f23aa5faa7b9490734e96bf702725257a2676215823a333985805acee399850a",
+    "dist/release.json": "9ed16a7fb041ed038e793a20b93a35bdc41e67f15cde575844b4023ccbe3f04b",
+    "package.json": "362c6f110a3f04dc09d9cd24dc451dc04bec11b00a5f9d32f211cca9c227fe70",
+    "package-lock.json": "0c36d6e0f996e64fba2ca99de346f2f4ba2570f02e92050d54a6902e120f1496",
+    "tests/battle-next-action-drag.test.mjs": "b0ad6c73708cb10efe202e3ac6bd03f728868dce3c4f095d3d5bba563309eb01",
+    "tests/manual-app.test.mjs": "307a5e2d4a55a2a38d59b952bbe225de68b0a5abc806429c158c3ced09448cbe"
+  },
+  "unchanged": [
+    {
+      "file": "dist/cards.json",
+      "sha256": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311",
+      "unchangedFrom": "487ac14661f84f45d5fa0f93a588ce81e4978e21"
+    },
+    {
+      "file": "dist/catalogue.js",
+      "sha256": "78b5ee32597632fcb375445fef5b544df151f32ad8a29eab3ae8ce01052e0b1e",
+      "unchangedFrom": "487ac14661f84f45d5fa0f93a588ce81e4978e21"
+    },
+    {
+      "file": "dist/engine.js",
+      "sha256": "671b14770a266aa72f8e86a94ded6e955b4d666ade7d657ba75ae214cbd1a244",
+      "unchangedFrom": "487ac14661f84f45d5fa0f93a588ce81e4978e21"
+    },
+    {
+      "file": "dist/online.js",
+      "sha256": "87586c21d46d3f1940c8cf065409c5dc15ab8ac70c9b7e72950be3e705b334d0",
+      "unchangedFrom": "487ac14661f84f45d5fa0f93a588ce81e4978e21"
+    },
+    {
+      "file": "dist/app.js",
+      "sha256": "a8f1720976aecd06e2730df265c13c097d478dcd8ce4d699b88d72bf6f3394a8",
+      "unchangedFrom": "487ac14661f84f45d5fa0f93a588ce81e4978e21"
+    }
+  ],
+  "remainingVerification": [
+    {
+      "target": "Physical iPhone touch and deployed real two-account behavior",
+      "status": "not-run-this-turn",
+      "reason": "Native responsive pointer checks and both local/encrypted online controller regression passed; no deployment authorized."
+    },
+    {
+      "target": "Earlier full suite, long complete-game/reprint verification and prior unrelated limits",
+      "status": "preserved",
+      "reason": "No full npm test or previously interrupted broad group repeated. Prior progress records retained; focused tests do not resolve those limits."
+    }
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}
