@@ -990429,6 +990429,52 @@
         "postPush": "Verify exact commit Pages workflow success, public release/version/UI and Netlify published deploy id remains unchanged."
       },
       "fullSuiteStatusPreserved": "中断・合否未確認"
+    },
+    "latestHandReportRemoval2847": {
+      "status": "verified-local",
+      "checkedAt": "2026-12-14T16:28:31.513890+09:00",
+      "baselineCommit": "ffa1f11639c9f7da49fc92afea9a5b76c65a5608",
+      "change": "Removed this-card bug-report button from hand selection/charge/summon inspector; existing legal use, selection reset, ability and payment controls retained.",
+      "supportedNamesBefore": 11926,
+      "supportedNamesAfter": 11926,
+      "added": 0,
+      "tests": [
+        {
+          "name": "ui2847-hand",
+          "command": [
+            "node",
+            "--test",
+            "tests/hand-ui.test.mjs",
+            "tests/turn-action-flow.test.mjs"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 2.728,
+          "log": "tmp/duema-rest24/ui2847-hand.log",
+          "sha256": "91384806a97a58c297c2e2ad433d7e914b95db7eb3c6100727b278ff9bbd79db"
+        },
+        {
+          "name": "ui2847-check",
+          "command": [
+            "npm",
+            "run",
+            "check"
+          ],
+          "code": 0,
+          "timedout": false,
+          "seconds": 25.453,
+          "log": "tmp/duema-rest24/ui2847-check.log",
+          "sha256": "6fc71851100d84513e9db985835216f5eff3ce267a3fabe3ea5aa57f0dde1c79"
+        }
+      ],
+      "relatedCasesPassed": 14,
+      "check": "passed",
+      "fullSuiteStatusPreserved": "中断・合否未確認",
+      "remainingVerification": "Previously recorded long/full-suite and physical-device checks preserved; no full npm test or interrupted long group rerun.",
+      "pushed": false,
+      "published": false,
+      "netlifyUpdated": false,
+      "nextRelease": "Bump hand-ui.js import/cache edges on a future explicit publication request."
     }
   },
   "registeredCardVerification": {
