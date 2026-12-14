@@ -1,0 +1,171 @@
+{
+  "status": "verified-local-not-published",
+  "baselineCommit": "3552a26fbb1cfce9a791102999270ea6aec54a24",
+  "checkedAt": "2026-12-14T18:17:19.571057+09:00",
+  "request": "Make the central next-action prompt movable by dragging.",
+  "changes": [
+    "Dedicated drag handle for touch/mouse and keyboard arrow keys; Home or 中央へ restores the default centre. Action buttons never initiate a drag.",
+    "Clamp inside the board and visible viewport; account for scaled containers and re-clamp after resize.",
+    "Retain relative position during current battle updates, compact prompts and temporarily hidden choices. Reset for another battle/account/room or leaving the view.",
+    "Cancel unfinished drags when rendered DOM is replaced; pointer identity/cancellation and listener/observer cleanup preserved.",
+    "Presentation state stays in the controller closure; no saved-format, engine, card ID or network change.",
+    "Already released or expired pointer capture is tolerated on cancellation or DOM replacement."
+  ],
+  "tests": [
+    {
+      "name": "drag2850-final-specific",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=drag2850|next2848",
+        "tests/battle-next-action-drag.test.mjs",
+        "tests/battle-next-action.test.mjs",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.412,
+      "log": "tmp/duema-rest24/drag2850-final-specific.log",
+      "sha256": "250bff8be77a05937892e272cffbf68ff627296f5504ad5f6839348975e4a2cd",
+      "evidence": "tools/next-action-drag-evidence2850/drag2850-final-specific.log.gz"
+    },
+    {
+      "name": "drag2850-final-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.436,
+      "log": "tmp/duema-rest24/drag2850-final-check.log",
+      "sha256": "8b9f56ad7ac773acd7373610899a7aabb55e01d8c20497e8c524557a11b0725d",
+      "evidence": "tools/next-action-drag-evidence2850/drag2850-final-check.log.gz"
+    }
+  ],
+  "passedCases": 16,
+  "check": "passed",
+  "nameKeyAudit": {
+    "before": 11926,
+    "after": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1,
+    "excludedCard": "キズナ・チャージャー"
+  },
+  "browserValidation": {
+    "source": "Native local tutorial fire free practice on http://127.0.0.1:4200/; no injected game state.",
+    "viewport390x780": {
+      "before": {
+        "x": 12,
+        "y": 329.25,
+        "width": 366,
+        "height": 144
+      },
+      "afterNativeDrag": {
+        "x": 12,
+        "y": 217.2890625,
+        "width": 366,
+        "height": 144
+      },
+      "collapsedAfterBoard": {
+        "x": 114.65625,
+        "y": 249.3125,
+        "width": 160.6796875,
+        "height": 80
+      }
+    },
+    "viewport390x600": {
+      "fullPanelAfterNativeCharge": {
+        "x": 12,
+        "y": 244.5703125,
+        "width": 366,
+        "height": 144
+      },
+      "board": {
+        "top": 145.09375,
+        "bottom": 488
+      }
+    },
+    "observed": [
+      "Native drag moves the panel without progressing TURN 1 or placing mana.",
+      "Right board button remains functional; compact prompt retains centre and keyboard moves it.",
+      "中央へ resets position; small viewport contains panel.",
+      "Next choice opens the original hand chooser; Craggsaurus enters mana only after explicit マナに置く. New main-phase prompt remains visible."
+    ],
+    "consoleErrors": [],
+    "cleanup": "Preview tab closed, temporary viewport reset, own local server stopped.",
+    "scope": "Native drag/UI pass preceded the final expired-capture cleanup guard; final controller and manual/online regression tests cover that guard."
+  },
+  "unchangedSHA256": {
+    "dist/cards.json": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311",
+    "dist/details.json": "c90e8eaa1d301142fe9c12e9688dd6af66f334ecfaa4c01ab4072197de623b39",
+    "dist/catalogue.json": "a4186e3d804efc5fc96ec80a7c278ff5d3c92e2ec4f64467ec7d9caecf3c66f6",
+    "dist/engine.js": "671b14770a266aa72f8e86a94ded6e955b4d666ade7d657ba75ae214cbd1a244",
+    "dist/decks.js": "3ce78005ab2c4b1c5198a75f8e1b70fd395bbedc0f19d25e225fb4c4d8e9620a",
+    "dist/online.js": "30bce5a9bd0eef5bc25706ac6dec6582f1cf3083cd2d18d3ec66f26a5f73410a",
+    "server/duel-core.mjs": "82a00bc2fcf7361329168bd846312a5218cf5d1c475dc3e583a21d4ed7c39ea0"
+  },
+  "sourceSHA256": {
+    "dist/app.js": "4e1e0b6dc866bad550691e8f4c423c1b9400b8d0351b60a4d14c88acbcbdaa02",
+    "dist/battle-next-action.js": "3df87c066e8c028ec387f1c1ea8fc64b3736aa7488831e0cf0c6c520c247f06e",
+    "dist/mana-payment-confirmation.css": "a5d9b11e08e297a53b4c4b00ba82c680c0d5b6b30a69022ca41074aa3d9fbf67",
+    "tests/battle-next-action-drag.test.mjs": "0951a4da5ea3a3a76d8214fa1e8d1076182adcdb1956d946720b9b8c39cfdbfb"
+  },
+  "remainingVerification": [
+    {
+      "target": "Physical iPhone and deployed two-account friend match",
+      "status": "not-run-this-turn",
+      "reason": "Native responsive browser, shared drag-controller and local/online prompt regression coverage used. Netlify not updated."
+    },
+    {
+      "target": "Previous full npm test and long/reprint verification groups",
+      "status": "preserved",
+      "reason": "No full npm test or interrupted long group repeated."
+    }
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false,
+  "resumeSteps": [
+    "Use ⠿ ドラッグで移動 above the prompt; 中央へ resets it. Position is retained only within the active battle.",
+    "On a later explicit push request, bump app/version/cache URLs for app.js, battle-next-action.js and mana-payment-confirmation.css; do not update Netlify without explicit request."
+  ],
+  "initialValidation": [
+    {
+      "name": "drag2850-specific",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=drag2850|next2848",
+        "tests/battle-next-action-drag.test.mjs",
+        "tests/battle-next-action.test.mjs",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.44,
+      "log": "tmp/duema-rest24/drag2850-specific.log",
+      "sha256": "75a0c78ff256339ac84293f55163c42af477cbc2ca8d950fe1b82bc0c979b8da",
+      "evidence": "tools/next-action-drag-evidence2850/drag2850-specific.log.gz"
+    },
+    {
+      "name": "drag2850-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.302,
+      "log": "tmp/duema-rest24/drag2850-check.log",
+      "sha256": "8b9f56ad7ac773acd7373610899a7aabb55e01d8c20497e8c524557a11b0725d",
+      "evidence": "tools/next-action-drag-evidence2850/drag2850-check.log.gz"
+    }
+  ]
+}
