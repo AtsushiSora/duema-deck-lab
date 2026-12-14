@@ -15,18 +15,18 @@ export function observeNextActionPrompt(previous,{owner,checkpoint,group,model})
 }
 export const matchesNextActionPrompt=(prompt,{owner,checkpoint,token})=>!!prompt?.model&&prompt.owner===owner&&prompt.checkpoint===checkpoint&&prompt.token===token;
 export function consumeNextActionPrompt(prompt){return {...prompt,open:false,token:globalThis.crypto.randomUUID()};}
-const dragTools=()=>`<div class="battle-next-drag-tools"><button type="button" class="battle-next-drag-handle" data-next-drag aria-label="案内を移動（矢印キーで移動、Homeで中央へ）" title="ドラッグで移動・矢印キーでも移動できます">⠿ ドラッグで移動</button><button type="button" data-next-center aria-label="案内を中央に戻す">中央へ</button></div>`;
+const dragTools=(expanded=false)=>`<div class="battle-next-drag-tools"><button type="button" class="battle-next-drag-handle" data-next-drag aria-label="案内を移動（矢印キーで移動、Homeで中央へ）" title="ドラッグで移動・矢印キーでも移動できます">⠿ 移動</button>${expanded?'<button type="button" data-next-description aria-expanded="false">説明</button>':''}<button type="button" data-next-center aria-label="案内を中央に戻す">中央へ</button></div>`;
 export function nextActionPromptHTML(prompt,{prefix,context='',revision,disabled=false,hidden=false}={}){
  if(!prompt?.model||hidden)return '';
  const attrs=`data-token="${esc(prompt.token)}" data-context="${esc(context)}"${revision===undefined?'':` data-revision="${esc(revision)}"`}`;
  if(!prompt.open)return `<div class="battle-next-action is-collapsed">${dragTools()}<button class="btn" data-action="${prefix}-next-open" ${attrs}${disabled?' disabled':''}>${prompt.model.required?'必要な処理に戻る':'次の操作を開く'} ›</button></div>`;
- return `<section class="battle-next-action" aria-label="次の操作の案内">${dragTools()}<p role="status">${esc(prompt.model.description)}</p><div class="battle-next-buttons"><button class="btn primary" data-action="${prefix}-next-open" ${attrs}${disabled?' disabled':''}>${esc(prompt.model.label)} ›</button><button class="btn" data-action="${prefix}-next-board" ${attrs}>盤面に戻る</button></div></section>`;
+ return `<section class="battle-next-action" aria-label="次の操作の案内">${dragTools(true)}<p data-next-description-text hidden>${esc(prompt.model.description)}</p><div class="battle-next-buttons"><button class="btn primary" data-action="${prefix}-next-open" ${attrs}${disabled?' disabled':''}>${esc(prompt.model.label)} ›</button><button class="btn" data-action="${prefix}-next-board" ${attrs}>盤面に戻る</button></div></section>`;
 }
 
 // Presentation only: never persisted in a deck, battle, room or update backup.
 // A dedicated handle keeps taps on either action button out of the drag path.
 export function createNextActionDrag(root,view=globalThis){
- let owner=null,position=null,panel=null,drag=null,observer=null;
+ let owner=null,position=null,panel=null,drag=null,observer=null,descriptionOpen=false;
  const clamp=(n,min,max)=>Math.max(min,Math.min(n,Math.max(min,max)));
  function geometry(){
   const parent=panel?.parentElement;if(!parent)return null;
@@ -40,6 +40,10 @@ export function createNextActionDrag(root,view=globalThis){
   x=clamp(x,g.left,g.right-g.r.width);y=clamp(y,g.top,g.bottom-g.r.height);
   panel.style.left=((x-g.p.left)/g.sx)+'px';panel.style.top=((y-g.p.top)/g.sy)+'px';panel.style.transform='none';
   return {x:(x+g.r.width/2-g.p.left)/g.p.width,y:(y+g.r.height/2-g.p.top)/g.p.height};
+ }
+ function description(){
+  const text=panel?.querySelector?.('[data-next-description-text]'),button=panel?.querySelector?.('[data-next-description]');
+  if(text)text.hidden=!descriptionOpen;if(button){button.setAttribute('aria-expanded',String(descriptionOpen));button.textContent=descriptionOpen?'説明を閉じる':'説明';}
  }
  function layout(){
   if(!panel)return;
@@ -65,7 +69,7 @@ export function createNextActionDrag(root,view=globalThis){
   drag.current=place(drag.left+e.clientX-drag.x,drag.top+e.clientY-drag.y,g);
  }
  const up=e=>{if(drag?.id===e.pointerId)stop();},cancel=e=>{if(drag?.id===e.pointerId)stop(true);};
- function click(e){if(!panel?.contains(e.target))return;if(e.target.closest?.('[data-next-center]')){e.preventDefault();stop(true);position=null;layout();}}
+ function click(e){if(!panel?.contains(e.target))return;if(e.target.closest?.('[data-next-description]')){e.preventDefault();stop(true);descriptionOpen=!descriptionOpen;description();layout();return;}if(e.target.closest?.('[data-next-center]')){e.preventDefault();stop(true);position=null;layout();}}
  function key(e){
   if(!panel?.contains(e.target)||!e.target.closest?.('[data-next-drag]'))return;
   if(e.key==='Escape'){e.preventDefault();stop(true);return;}
@@ -81,8 +85,8 @@ export function createNextActionDrag(root,view=globalThis){
  return {
   sync(nextOwner){
    stop(true);observer?.disconnect();observer=null;
-   if(owner!==nextOwner){owner=nextOwner;position=null;}
-   panel=root.querySelector?.('.battle-next-action')||null;if(!panel)return;layout();
+   if(owner!==nextOwner){owner=nextOwner;position=null;descriptionOpen=false;}
+   panel=root.querySelector?.('.battle-next-action')||null;if(!panel)return;description();layout();
    if(view.ResizeObserver){observer=new view.ResizeObserver(resize);observer.observe(panel);observer.observe(panel.parentElement);}
   },
   dispose(){stop(true);observer?.disconnect();for(const [type,fn] of Object.entries(events))root.removeEventListener?.(type,fn);view.removeEventListener?.('resize',resize);view.visualViewport?.removeEventListener?.('resize',resize);view.visualViewport?.removeEventListener?.('scroll',resize);panel=null;position=null;owner=null;}

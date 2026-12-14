@@ -15,6 +15,8 @@ function fixture(){
   p.getBoundingClientRect=()=>rect(values.left?parent.box.left+parseFloat(values.left):parent.box.left+(parent.box.width-p.width)/2,values.top?parent.box.top+parseFloat(values.top):parent.box.top+(parent.box.height-p.height)/2,p.width,p.height);
   p.handle={panel:p,closest:s=>s==='[data-next-drag]'?p.handle:null,setPointerCapture:id=>p.captured=id,releasePointerCapture:()=>p.captured=null};
   p.reset={panel:p,closest:s=>s==='[data-next-center]'?p.reset:null};
+  p.description={hidden:false};p.explain={panel:p,attrs:{},setAttribute(k,v){this.attrs[k]=v;},closest:s=>s==='[data-next-description]'?p.explain:null};
+  p.querySelector=s=>s==='[data-next-description-text]'?p.description:s==='[data-next-description]'?p.explain:null;
   current=p;return p;
  }
  const controller=createNextActionDrag(root,view),p=panel();controller.sync('battle-a');
@@ -50,4 +52,10 @@ test('drag2850 detached panels cannot move the replacement and background rerend
 test('drag2850 browser-released pointer capture does not interrupt cancellation or future navigation',()=>{
  const h=fixture();h.event('pointerdown');h.event('pointermove',{clientY:400});h.p.handle.releasePointerCapture=()=>{throw new Error('pointer already expired');};assert.doesNotThrow(()=>h.event('pointercancel'));assert.equal(h.p.getBoundingClientRect().top,265);
  h.event('pointerdown');h.p.handle.hasPointerCapture=()=>false;assert.doesNotThrow(()=>h.controller.sync('battle-b'));h.event('click',{target:h.p.reset});assert.equal(h.p.getBoundingClientRect().top,265);
+});
+test('usability2851 explanation starts folded, expands locally and stays open through current-battle updates',()=>{
+ const h=fixture();assert.equal(h.p.description.hidden,true);assert.equal(h.p.explain.attrs['aria-expanded'],'false');
+ h.event('click',{target:h.p.explain});assert.equal(h.p.description.hidden,false);assert.equal(h.p.explain.attrs['aria-expanded'],'true');
+ const next=h.panel();h.controller.sync('battle-a');assert.equal(next.description.hidden,false);h.controller.sync('battle-b');assert.equal(next.description.hidden,true);
+ const prompt=observeNextActionPrompt(null,{owner:'a',checkpoint:1,group:'main',model:nextActionPromptModel({human:true,phase:'main'})});const html=nextActionPromptHTML(prompt,{prefix:'manual'});assert.match(html,/data-next-description-text hidden/);assert.match(html,/data-next-description aria-expanded="false"/);assert.match(html,/data-action="manual-next-open"/);assert.match(html,/盤面に戻る/);
 });

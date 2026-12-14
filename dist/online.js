@@ -3,9 +3,9 @@ import {ONLINE_COMPATIBILITY} from './online-compatibility.js?v=0.722.42';
 const needsUserAction=e=>['room/version','room/schema','room/integrity'].includes(e.code)
  ||[400,401,403,404,405,410,413,415].includes(e.status)
  ||/^auth\//.test(String(e.code||''))&&!['auth/network-request-failed','auth/internal-error'].includes(e.code);
-export function createOnlineClient({getToken,fetcher=fetch,onChange=()=>{},interval=3000,liveInterval=15000,watchRoom=null,timeout=15000,timer=setTimeout,cancel=clearTimeout}={}){
+export function createOnlineClient({getToken,fetcher=fetch,onChange=()=>{},interval=3000,liveInterval=15000,watchRoom=null,timeout=15000,timer=setTimeout,cancel=clearTimeout,now=()=>Date.now()}={}){
  let identity=null,epoch=0,handle=null,controller=null,active=false,reading=false,verifiedRules=false,failures=0,live=null;
- const state={room:null,busy:false,connected:false,error:null,loaded:false,feedback:null,retry:null};
+ const state={room:null,busy:false,connected:false,error:null,loaded:false,feedback:null,retry:null,transport:null};
  const emit=()=>onChange(structuredClone(state));
  const later=()=>{cancel(handle);handle=null;if(active&&identity&&state.retry?.automatic!==false)handle=timer(()=>{void refresh({automatic:true});},state.retry?.delay??(live?.ready?Math.max(interval,liveInterval):interval));};
  function stopWatching(){const previous=live;live=null;previous?.stop?.();}
@@ -13,7 +13,7 @@ export function createOnlineClient({getToken,fetcher=fetch,onChange=()=>{},inter
   const scope=live;
   if(!scope?.pending||!active||reading||state.busy||state.retry)return;
   scope.pending=false;
-  if(scope.revision>=(state.room?.revision??0)+1)void refresh({automatic:true});
+  if(scope.revision>=(state.room?.revision??0)+1)void refresh({automatic:true,notified:true});
  }
  function syncWatch(){
   const room=state.room;
@@ -47,14 +47,16 @@ export function createOnlineClient({getToken,fetcher=fetch,onChange=()=>{},inter
    return data.room;
   }finally{cancel(limit);if(controller===ownController)controller=null;}
  }
- async function run(body,code){
+ async function run(body,code,{notified=false}={}){
   if(!identity||state.busy)return null;
   if(reading){if(!body)return null;epoch++;controller?.abort();reading=false;cancel(handle);}
-  const generation=epoch,foreground=!!body||!state.loaded;let changed=false;reading=true;
-  if(foreground){state.busy=true;state.error=null;emit();}
+  const generation=epoch,foreground=!!body||!state.loaded,started=now();let changed=false;reading=true;
+  if(foreground){state.busy=true;state.error=null;state.transport={phase:body?'sending':'connecting'};emit();}
+  else if(notified){state.transport={phase:'receiving'};emit();}
   try{
    const room=await request(body,code);if(generation!==epoch)return null;
    verifiedRules=true;failures=0;changed=JSON.stringify(room)!==JSON.stringify(state.room)||!state.connected||!!state.error;
+   if(body||changed||notified){state.transport={phase:body?'sent':'received',revision:room?.revision??null,durationMs:Math.max(0,now()-started)};}if(notified)changed=true;
    state.feedback=updateOnlineFeedback(state.room,room,state.feedback);state.room=room;state.connected=true;state.loaded=true;state.error=null;state.retry=null;return room;
   }catch(e){
    if(generation===epoch){
@@ -62,14 +64,14 @@ export function createOnlineClient({getToken,fetcher=fetch,onChange=()=>{},inter
     const error=e.name==='AbortError'?'通信の完了を確認できません。「再接続」で盤面を確認してください。':e.message||'通信が切れました。再接続してください。';
     const retry={automatic:!needsUserAction(e),delay:Math.min(interval*2**failures,Math.max(interval,60000))};
     changed=state.connected||state.error!==error||JSON.stringify(state.retry)!==JSON.stringify(retry);
-    state.error=error;state.retry=retry;state.connected=false;verifiedRules=false;
+    state.transport={phase:retry.automatic?'reconnecting':'blocked'};state.error=error;state.retry=retry;state.connected=false;verifiedRules=false;
    }
    return null;
   }finally{if(generation===epoch){reading=false;state.busy=false;if(foreground||changed)emit();syncWatch();later();flushLive();}}
  }
  // Automatic retries only reconcile with GET. Uncertain game moves are never replayed.
- async function refresh({automatic=false}={}){if(!automatic&&live?.failed)stopWatching();if(automatic&&state.retry?.automatic===false)return null;return run(null,state.room?.code);}
- function reset(){failures=0;Object.assign(state,{room:null,busy:false,connected:false,error:null,loaded:false,feedback:null,retry:null});}
+ async function refresh({automatic=false,notified=false}={}){if(!automatic&&live?.failed)stopWatching();if(automatic&&state.retry?.automatic===false)return null;return run(null,state.room?.code,{notified});}
+ function reset(){failures=0;Object.assign(state,{room:null,busy:false,connected:false,error:null,loaded:false,feedback:null,retry:null,transport:null});}
  function setIdentity(uid){if(uid===identity)return;stopWatching();epoch++;identity=uid||null;verifiedRules=false;controller?.abort();cancel(handle);reading=false;reset();emit();if(identity&&active)void refresh({automatic:true});}
  function setActive(value){if(active===value)return;active=value;if(!active)stopWatching();else syncWatch();cancel(handle);if(active&&identity&&!state.busy)void refresh({automatic:true});}
  const mutation=async(op,body={})=>{const generation=epoch,who=identity;if(!who)return null;if(!verifiedRules){await refresh();if(generation!==epoch||who!==identity||!state.connected)return null;}return run({op,requestId:crypto.randomUUID(),...body});};

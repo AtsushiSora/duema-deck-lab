@@ -3,6 +3,13 @@ export const escapeBattleText=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp
 export function availabilityHTML(reason,{available=false}={}){return reason?`<p class="battle-availability ${available?'is-available':'is-unavailable'}" role="status"><strong>${available?'選べる操作':'使用条件'}</strong><span>${escapeBattleText(reason)}</span></p>`:'';}
 export function availabilityBadge(reason){return reason?`<span class="battle-availability-badge" title="${escapeBattleText(reason)}">${escapeBattleText(reason)}</span>`:'';}
 
+// The caller supplies current engine/server legality, never guessed card abilities.
+export function operationBadge({selected=false,available=false,kind='use'}={}){
+ if(!selected&&!available)return '';
+ const label=selected?'✓ 選択中':kind==='target'?'◇ 選択可':kind==='attack'?'↑ 攻撃可':kind==='charge'?'＋ マナ':kind==='summon'?'＋ 召喚可':'▶ 使用可';
+ return `<span class="battle-operation-badge ${selected?'is-selected':'is-available'}" aria-hidden="true">${label}</span>`;
+}
+
 export const battleActionLabels=Object.freeze({confirmAttack:'攻撃を確定',cancelAttack:'選び直す',pay:'このマナで使う',cancel:'キャンセル',clear:'選択を解除',returnBoard:'盤面に戻る'});
 
 export function manaConfirmationLabel(type,kind){
