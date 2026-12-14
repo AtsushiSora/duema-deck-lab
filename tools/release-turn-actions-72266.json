@@ -1,0 +1,84 @@
+{
+  "status": "verified-release-preparation",
+  "version": "0.722.66",
+  "baselineCommit": "cf88fa866090a72cd95ca9846f5b6974b15e6df2",
+  "implementationCommits": [
+    "f60ae9b7",
+    "6d90d374"
+  ],
+  "checkedAt": "2026-12-14T15:52:09.472470+09:00",
+  "supportedNames": 11926,
+  "addedNames": 0,
+  "tests": [
+    {
+      "name": "push2846-cache",
+      "command": [
+        "node",
+        "tools/release-evidence-72266/audit.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.895,
+      "log": "tmp/duema-rest24/push2846-cache.log",
+      "sha256": "ccfada1a053a9bf9787762f3d072d0302534ac9e72dde39ae7a37ebd202fe541",
+      "evidence": "tools/release-evidence-72266/push2846-cache.log.gz"
+    },
+    {
+      "name": "push2846-updates",
+      "command": [
+        "node",
+        "--test",
+        "tests/app-updates.test.mjs",
+        "tests/release-notes.test.mjs",
+        "tests/turn-action-flow.test.mjs",
+        "tests/battle-choice-flow.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.368,
+      "log": "tmp/duema-rest24/push2846-updates.log",
+      "sha256": "f76eeeff5dd72ba97dfb579f2446173f34884cd9e312e61e466d96c0815824b0",
+      "evidence": "tools/release-evidence-72266/push2846-updates.log.gz"
+    },
+    {
+      "name": "push2846-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.796,
+      "log": "tmp/duema-rest24/push2846-check.log",
+      "sha256": "6fc71851100d84513e9db985835216f5eff3ce267a3fabe3ea5aa57f0dde1c79",
+      "evidence": "tools/release-evidence-72266/push2846-check.log.gz"
+    }
+  ],
+  "releaseCasesPassed": 19,
+  "check": "passed",
+  "browserCacheAudit": {
+    "status": "passed",
+    "affectedImports": 16,
+    "audit": "tools/release-evidence-72266/audit.mjs",
+    "description": "Every static import/new URL edge to changed modules resolves to current version; entry, confirmation CSS and release/package versions aligned. Cards/details/catalogue/engine unchanged."
+  },
+  "focusedImplementationEvidence": [
+    "tools/battle-choice-flow2844.json",
+    "tools/turn-action-flow2845.json"
+  ],
+  "remainingVerification": "Prior interrupted full npm test / long-match / physical-device and deployed two-account checks retained; scoped UI release does not claim those complete. No unchanged long group rerun.",
+  "publicationPlan": {
+    "method": "Normal main push; existing GitHub Pages workflow",
+    "page": "https://atsushisora.github.io/duema-deck-lab/?app_update=0.722.66",
+    "netlifyUpdated": false,
+    "netlifyRetainedDeployBeforePush": "6b0339a3c70a75ba4e6a5808",
+    "netlifyBeforePushRead": "Read-only Netlify project connector, currently published deploy id unchanged.",
+    "netlifyWorkflow": "workflow_dispatch only; do not dispatch",
+    "skipMarker": "[skip netlify] on every new commit, including release commit",
+    "skipDocumentation": "https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/#skip-a-deploy",
+    "skipPolicyVerified": "Official page says marker on newest commit skips branch/production deploy for entire multi-commit push.",
+    "postPush": "Verify exact commit Pages workflow success, public release/version/UI and Netlify published deploy id remains unchanged."
+  },
+  "fullSuiteStatusPreserved": "中断・合否未確認"
+}
