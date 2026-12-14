@@ -42,3 +42,17 @@ body.manual-playing .mana-payment-open .manual-console{z-index:30}
 .zone-execution-choices>.btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:64px;padding:12px;white-space:normal;font-size:16px;line-height:1.5}
 .zone-execution-choices small{font-size:12px}
 @media(max-height:500px){.battle-flow-footer>.primary{min-height:44px;font-size:15px}.battle-flow-footer{padding-top:4px!important;gap:3px!important}}
+
+/* Guide the turn inside the existing operation panel, leaving the mat clear. */
+.turn-action-guide{padding:8px 0 12px;color:var(--battle-ink,#234c3a);font-size:12px;line-height:1.6}
+.turn-action-guide ol{display:grid;grid-template-columns:.8fr 1.4fr .8fr 1.4fr;gap:5px;list-style:none;padding:0;margin:0 0 8px}
+.turn-action-guide li{display:flex;align-items:center;justify-content:center;gap:4px;padding:6px 2px;border:1px solid var(--battle-line,#bed7cb);border-radius:8px;color:var(--battle-muted,#65796d);font-size:11px;line-height:1.4}
+.turn-action-guide li b{font-size:12px}
+.turn-action-guide [aria-current=step]{background:var(--battle-accent,#087e5e);color:var(--battle-on-accent,#fff);border-color:var(--battle-accent,#087e5e);font-weight:750}
+.turn-action-guide p{margin:0;overflow-wrap:anywhere}
+.manual-console:has(.hand-use-flow) .manual-console-content{padding:0}
+.hand-use-flow>.battle-flow-scroll{padding:12px}
+:is(.manual-playing,.online-playing) .end-turn-review{padding:0;border:0;background:transparent;color:var(--battle-ink,#234c3a)}
+.end-turn-review .battle-flow-scroll>strong{font-size:15px;line-height:1.6}
+.hand-use-flow .evolution-use-choice{justify-content:center}
+@media(max-height:500px){.turn-action-guide{padding:4px 0 8px}.turn-action-guide li{padding:3px 2px}.turn-action-guide p{font-size:11px}}

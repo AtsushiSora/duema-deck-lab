@@ -8,7 +8,7 @@ const ui=()=>({...newManualUI(),mobile:true}),html=(s,v=ui())=>manualScreenHTML(
 test('primary controls move only through currently legal charge, main and attack actions',()=>{
  const s=setup();s.phase='charge';give(s,0,'hand',['dm01-108']);const v=ui(),skip=manualPrimaryAction(s,v);assert.equal(skip.label,'マナを置かずに進む');assert.equal(skip.move.kind,'skipCharge');
  v.hand=s.players[0].hand[0].uid;assert.equal(manualPrimaryAction(s,v).label,'マナに置く');assert.equal(manualPrimaryAction(s,v).move.uid,v.hand);
- e.step(s,skip.move);v.hand=null;assert.equal(manualPrimaryAction(s,v).label,'攻撃へ進む');e.step(s,manualPrimaryAction(s,v).move);assert.equal(manualPrimaryAction(s,v).label,'ターン終了');
+ e.step(s,skip.move);v.hand=null;assert.equal(manualPrimaryAction(s,v).label,'ターン終了へ');e.step(s,manualPrimaryAction(s,v).move);assert.equal(manualPrimaryAction(s,v).label,'ターン終了');
 });
 test('selected twinpact uses its selected legal face, while alternative methods remain explicit',()=>{
  const s=setup();give(s,0,'hand',[RS]);give(s,0,'mana',Array(3).fill('dm01-097'));const v={...ui(),hand:s.players[0].hand[0].uid,handFace:1};

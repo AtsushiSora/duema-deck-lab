@@ -1,7 +1,8 @@
 import {battleActionLabels} from './battle-interaction-ui.js';
 // Shared presentation policy. Only supplied legal moves can become direct actions.
+export const nextBattlePhaseLabel=hasCreatures=>hasCreatures===false?'ターン終了へ':'攻撃へ進む';
 export function battlePrimaryAction({actions=[],human=false,finished=false,decision=false,phase,
- selected=false,selectedMoves=[],selectedType,attacker=false,attackChoice=null,endReview=false}={}){
+ selected=false,selectedMoves=[],selectedType,attacker=false,attackChoice=null,endReview=false,hasCreatures=true}={}){
  const open=(label,command,disabled=false)=>({label,command,disabled,move:null});
  const move=(a,label)=>a?{label,command:'move',move:a,disabled:false}:null;
  if(finished)return open('対戦結果','result');
@@ -20,7 +21,7 @@ export function battlePrimaryAction({actions=[],human=false,finished=false,decis
    }
    return open(selectedMoves.length?'使う方法を選ぶ':'使用条件を確認','card');
   }
-  return move(actions.find(a=>a.kind==='toAttack'),'攻撃へ進む')||open('使い方を選ぶ','choices');
+  return move(actions.find(a=>a.kind==='toAttack'),nextBattlePhaseLabel(hasCreatures))||open('使い方を選ぶ','choices');
  }
  if(phase==='attack')return attacker?open('攻撃先を選ぶ','targets'):move(actions.find(a=>a.kind==='endTurn'),'ターン終了')||open('攻撃するクリーチャーを選ぶ','choices');
  return open('効果を選ぶ','choices');

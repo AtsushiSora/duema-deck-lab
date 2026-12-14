@@ -1313,7 +1313,7 @@ document.addEventListener('click',async event=>{
  else if(action==='manual-cancel-attack'){manualUI.attackChoice=null;manualUI.mobilePanel='closed';render();}
  else if(action==='manual-confirm-attack'){if(!battle||view!=='manual')return;const attack=previewAttackAction(battle.state,manualUI);if(attack&&attack.id===a)await humanAction(attack.id,true);else{manualUI.attackChoice=null;render();}}
  else if(action==='manual-cancel-end'){manualUI.confirm=null;manualUI.mobilePanel='closed';render();}
- else if(action==='manual-confirm-end'){if(manualUI.confirm===a&&getLegalActions(battle.state).some(x=>x.id===a&&x.kind==='endTurn'))await humanAction(a,true);}
+ else if(action==='manual-confirm-end'){if(!battle||view!=='manual'||el.dataset.context!==manualModel(battle.state,manualUI).context)return;if(manualUI.confirm===a&&getLegalActions(battle.state).some(x=>x.id===a&&x.kind==='endTurn'))await humanAction(a,true);}
  else if(action==='manual-hand-toggle'){manualUI.handOpen=!manualUI.handOpen;manualUI.panelMinimized=false;render();}
  else if(action==='manual-panel-toggle'){manualUI.panelMinimized=!manualUI.panelMinimized;manualUI.mobilePanel='closed';render();}
  else if(action==='manual-primary'){
