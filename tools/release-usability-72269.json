@@ -1,0 +1,457 @@
+{
+  "status": "verified-release-preparation",
+  "version": "0.722.69",
+  "checkedAt": "2026-12-14T20:41:12.934765+09:00",
+  "userRequest": "プッシュして。Netlifyはまだ更新しないで",
+  "baselinePublishedCommit": "3552a26fbb1cfce9a791102999270ea6aec54a24",
+  "implementationCommits": [
+    "3fff34a3",
+    "30cde0fa",
+    "27f1808f"
+  ],
+  "checkedImplementationCommit": "27f1808f62d1fc352312e064a00514e9f31106d7",
+  "supportedNames": 11926,
+  "addedNames": 0,
+  "validation": [
+    {
+      "name": "push2853-release",
+      "command": [
+        "node",
+        "--test",
+        "tests/app-updates.test.mjs",
+        "tests/battle-next-action.test.mjs",
+        "tests/battle-next-action-drag.test.mjs",
+        "tests/battle-result-cues.test.mjs",
+        "tests/card-finder.test.mjs",
+        "tests/battle-usability2851.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.84,
+      "log": "tmp/duema-rest24/push2853-release.log",
+      "evidence": "tools/release-evidence-72269/push2853-release.log.gz",
+      "sha256": "7efcacdd0ccc94b0d3f053fbdf83b2863bc5afaf707d0653207e975121141da4"
+    },
+    {
+      "name": "push2853-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.728,
+      "log": "tmp/duema-rest24/push2853-check.log",
+      "evidence": "tools/release-evidence-72269/push2853-check.log.gz",
+      "sha256": "bb9daed1a00999a809b134af466740a9b013b3f5fecc6eea61c3d748f3679bc2"
+    }
+  ],
+  "additionalManualDisplayValidation": [
+    {
+      "name": "both public mana strips show every card and its tap state without changing the game",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=manual UI complete game",
+        "--test-name-pattern=both\\ public\\ mana\\ strips\\ show\\ every\\ card\\ and\\ its\\ tap\\ state\\ without\\ changing\\ the\\ game",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "matched": true,
+      "seconds": 0.627,
+      "log": "tmp/duema-rest24/push2853-manual-case-01.log",
+      "evidence": "tools/release-evidence-72269/manual-cases.json.gz",
+      "evidenceIndex": 0,
+      "outputSHA256": "9edc1fd261a478df43b0b591afd330f973b5fb33828b90e850e5f7f96a839a9b"
+    },
+    {
+      "name": "phone restores the classic mana counters, placement highlight and AI anchors without changing the game",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=manual UI complete game",
+        "--test-name-pattern=phone\\ restores\\ the\\ classic\\ mana\\ counters,\\ placement\\ highlight\\ and\\ AI\\ anchors\\ without\\ changing\\ the\\ game",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "matched": true,
+      "seconds": 0.619,
+      "log": "tmp/duema-rest24/push2853-manual-case-02.log",
+      "evidence": "tools/release-evidence-72269/manual-cases.json.gz",
+      "evidenceIndex": 1,
+      "outputSHA256": "881c3a87cbd15fba14328bbd79117dd9b483adcceb97861984bc7eee94c99ac2"
+    },
+    {
+      "name": "the board conceals opposing face-down mana identities while its owner can inspect them",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=manual UI complete game",
+        "--test-name-pattern=the\\ board\\ conceals\\ opposing\\ face\\-down\\ mana\\ identities\\ while\\ its\\ owner\\ can\\ inspect\\ them",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "matched": true,
+      "seconds": 0.623,
+      "log": "tmp/duema-rest24/push2853-manual-case-03.log",
+      "evidence": "tools/release-evidence-72269/manual-cases.json.gz",
+      "evidenceIndex": 2,
+      "outputSHA256": "72c2a8d5183cea703e072ba74942e09b72111ef5b3251bdd95d9b6ceb8844bd8"
+    },
+    {
+      "name": "Galaxyshield adds one face-up tile and reveals only public shield cards",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=manual UI complete game",
+        "--test-name-pattern=Galaxyshield\\ adds\\ one\\ face\\-up\\ tile\\ and\\ reveals\\ only\\ public\\ shield\\ cards",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "matched": true,
+      "seconds": 0.677,
+      "log": "tmp/duema-rest24/push2853-manual-case-04.log",
+      "evidence": "tools/release-evidence-72269/manual-cases.json.gz",
+      "evidenceIndex": 3,
+      "outputSHA256": "b68b8864d753e737fac0d9f3f704d35800435a7d265ba11a8b7c78f4de6bc51e"
+    },
+    {
+      "name": "manual screen renders the three phase steps, current guidance, readable cards and only valid engine action buttons",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=manual UI complete game",
+        "--test-name-pattern=manual\\ screen\\ renders\\ the\\ three\\ phase\\ steps,\\ current\\ guidance,\\ readable\\ cards\\ and\\ only\\ valid\\ engine\\ action\\ buttons",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "matched": true,
+      "seconds": 0.569,
+      "log": "tmp/duema-rest24/push2853-manual-case-05.log",
+      "evidence": "tools/release-evidence-72269/manual-cases.json.gz",
+      "evidenceIndex": 4,
+      "outputSHA256": "da34ba75f6c569288770d99cc558f09a00eed361ee21b5b825790622e3c89c6f"
+    },
+    {
+      "name": "selecting an attacker highlights legal creature and shield targets without executing the attack or reading shield contents",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=manual UI complete game",
+        "--test-name-pattern=selecting\\ an\\ attacker\\ highlights\\ legal\\ creature\\ and\\ shield\\ targets\\ without\\ executing\\ the\\ attack\\ or\\ reading\\ shield\\ contents",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "matched": true,
+      "seconds": 0.678,
+      "log": "tmp/duema-rest24/push2853-manual-case-06.log",
+      "evidence": "tools/release-evidence-72269/manual-cases.json.gz",
+      "evidenceIndex": 5,
+      "outputSHA256": "fc00d35d74f940dfa0319f7747efa88bb91cebe5e0f5d0566b19d797a555a9e0"
+    },
+    {
+      "name": "quadruple and infinity breakers expose a player attack and preserve their subsequent shield-selection decisions",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=manual UI complete game",
+        "--test-name-pattern=quadruple\\ and\\ infinity\\ breakers\\ expose\\ a\\ player\\ attack\\ and\\ preserve\\ their\\ subsequent\\ shield\\-selection\\ decisions",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "matched": true,
+      "seconds": 0.678,
+      "log": "tmp/duema-rest24/push2853-manual-case-07.log",
+      "evidence": "tools/release-evidence-72269/manual-cases.json.gz",
+      "evidenceIndex": 6,
+      "outputSHA256": "ce5eecf004dff50317f1c85f2b8927da4519523d1fd70a706bcca518b2823cc5"
+    },
+    {
+      "name": "single effect targets, blockers and evolution bases can be selected from the board, while ambiguous multi-target choices cannot",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=manual UI complete game",
+        "--test-name-pattern=single\\ effect\\ targets,\\ blockers\\ and\\ evolution\\ bases\\ can\\ be\\ selected\\ from\\ the\\ board,\\ while\\ ambiguous\\ multi\\-target\\ choices\\ cannot",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "matched": true,
+      "seconds": 0.831,
+      "log": "tmp/duema-rest24/push2853-manual-case-08.log",
+      "evidence": "tools/release-evidence-72269/manual-cases.json.gz",
+      "evidenceIndex": 7,
+      "outputSHA256": "29f3b09cab3938770007cf5e86baa51f2cde133138dfb0334ceb978f9f057be7"
+    },
+    {
+      "name": "Mugen Crime and mana-return selections show the selected count and retain unambiguous board selection",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=manual UI complete game",
+        "--test-name-pattern=Mugen\\ Crime\\ and\\ mana\\-return\\ selections\\ show\\ the\\ selected\\ count\\ and\\ retain\\ unambiguous\\ board\\ selection",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "matched": true,
+      "seconds": 1.107,
+      "log": "tmp/duema-rest24/push2853-manual-case-09.log",
+      "evidence": "tools/release-evidence-72269/manual-cases.json.gz",
+      "evidenceIndex": 8,
+      "outputSHA256": "a96e0f4927ec7f0a118d2398f757b28a22ba02ee3434303e86b01cc393bdcf7b"
+    },
+    {
+      "name": "many choices can be filtered without changing action ids, losing decline choices or mutating the engine",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=manual UI complete game",
+        "--test-name-pattern=many\\ choices\\ can\\ be\\ filtered\\ without\\ changing\\ action\\ ids,\\ losing\\ decline\\ choices\\ or\\ mutating\\ the\\ engine",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "matched": true,
+      "seconds": 0.678,
+      "log": "tmp/duema-rest24/push2853-manual-case-10.log",
+      "evidence": "tools/release-evidence-72269/manual-cases.json.gz",
+      "evidenceIndex": 9,
+      "outputSHA256": "d898b6021968b68846b92944b2a6f293d4da47969887e1ce69a0e027be6eda9a"
+    },
+    {
+      "name": "the screen never exposes opponent private hand or shield card ids, including while AI is declaring a hand ability",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=manual UI complete game",
+        "--test-name-pattern=the\\ screen\\ never\\ exposes\\ opponent\\ private\\ hand\\ or\\ shield\\ card\\ ids,\\ including\\ while\\ AI\\ is\\ declaring\\ a\\ hand\\ ability",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "matched": true,
+      "seconds": 0.623,
+      "log": "tmp/duema-rest24/push2853-manual-case-11.log",
+      "evidence": "tools/release-evidence-72269/manual-cases.json.gz",
+      "evidenceIndex": 10,
+      "outputSHA256": "33f35b2abd2690a80f85c2801e39389789f68999dc177b6109b882925958cf31"
+    },
+    {
+      "name": "end-turn review appears only for an available attack and cannot replace or bypass engine permission",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=manual UI complete game",
+        "--test-name-pattern=end\\-turn\\ review\\ appears\\ only\\ for\\ an\\ available\\ attack\\ and\\ cannot\\ replace\\ or\\ bypass\\ engine\\ permission",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "matched": true,
+      "seconds": 0.622,
+      "log": "tmp/duema-rest24/push2853-manual-case-12.log",
+      "evidence": "tools/release-evidence-72269/manual-cases.json.gz",
+      "evidenceIndex": 11,
+      "outputSHA256": "03e376ce3ac7f78d46b1e2bbe9b5f5d8615c910faee016d8dd0869eadee55243"
+    },
+    {
+      "name": "normal and twinpact hand actions expose legal faces, disabled reasons and an ability-details button",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=manual UI complete game",
+        "--test-name-pattern=normal\\ and\\ twinpact\\ hand\\ actions\\ expose\\ legal\\ faces,\\ disabled\\ reasons\\ and\\ an\\ ability\\-details\\ button",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "matched": true,
+      "seconds": 0.733,
+      "log": "tmp/duema-rest24/push2853-manual-case-13.log",
+      "evidence": "tools/release-evidence-72269/manual-cases.json.gz",
+      "evidenceIndex": 12,
+      "outputSHA256": "f55366af50960ae3009e60ac46c7e3fda309005011ecdfc2825d8c9e6adb10e0"
+    },
+    {
+      "name": "mana summons remain accessible and the desktop hand stays visible during attacks even after panel minimization",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=manual UI complete game",
+        "--test-name-pattern=mana\\ summons\\ remain\\ accessible\\ and\\ the\\ desktop\\ hand\\ stays\\ visible\\ during\\ attacks\\ even\\ after\\ panel\\ minimization",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "matched": true,
+      "seconds": 0.673,
+      "log": "tmp/duema-rest24/push2853-manual-case-14.log",
+      "evidence": "tools/release-evidence-72269/manual-cases.json.gz",
+      "evidenceIndex": 13,
+      "outputSHA256": "04210660b0b321f2794a1ff17be7eb0b94122872ba8387a1b3aa07b1d951544e"
+    },
+    {
+      "name": "desktop hand stays visible with every card during mana payment without changing the pending decision",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=manual UI complete game",
+        "--test-name-pattern=desktop\\ hand\\ stays\\ visible\\ with\\ every\\ card\\ during\\ mana\\ payment\\ without\\ changing\\ the\\ pending\\ decision",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "matched": true,
+      "seconds": 0.623,
+      "log": "tmp/duema-rest24/push2853-manual-case-15.log",
+      "evidence": "tools/release-evidence-72269/manual-cases.json.gz",
+      "evidenceIndex": 14,
+      "outputSHA256": "fd2dc2ac3c2c90421df25dd9fd91f586aba3c27995de6f1694a06555f0084294"
+    },
+    {
+      "name": "card names and log content are escaped, while current public power and game restrictions remain readable",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=manual UI complete game",
+        "--test-name-pattern=card\\ names\\ and\\ log\\ content\\ are\\ escaped,\\ while\\ current\\ public\\ power\\ and\\ game\\ restrictions\\ remain\\ readable",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "matched": true,
+      "seconds": 0.731,
+      "log": "tmp/duema-rest24/push2853-manual-case-16.log",
+      "evidence": "tools/release-evidence-72269/manual-cases.json.gz",
+      "evidenceIndex": 15,
+      "outputSHA256": "54ceea11df788aa2ddc25714bc48d1ad12acaed20228a0cc2a3c0476fc2112c3"
+    },
+    {
+      "name": "NewWorld fields show stored cards and use state and Mugen choices show progress and board targets",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=manual UI complete game",
+        "--test-name-pattern=NewWorld\\ fields\\ show\\ stored\\ cards\\ and\\ use\\ state\\ and\\ Mugen\\ choices\\ show\\ progress\\ and\\ board\\ targets",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "matched": true,
+      "seconds": 0.841,
+      "log": "tmp/duema-rest24/push2853-manual-case-17.log",
+      "evidence": "tools/release-evidence-72269/manual-cases.json.gz",
+      "evidenceIndex": 16,
+      "outputSHA256": "15c1f54530949d3c5056e7256a470249fff022e4d3ca9f5e2fbc6b49070e455f"
+    },
+    {
+      "name": "Redzone hand and zone controls expose Pandora and extra summons with sealed hosts inert",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=manual UI complete game",
+        "--test-name-pattern=Redzone\\ hand\\ and\\ zone\\ controls\\ expose\\ Pandora\\ and\\ extra\\ summons\\ with\\ sealed\\ hosts\\ inert",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "matched": true,
+      "seconds": 0.68,
+      "log": "tmp/duema-rest24/push2853-manual-case-18.log",
+      "evidence": "tools/release-evidence-72269/manual-cases.json.gz",
+      "evidenceIndex": 17,
+      "outputSHA256": "e65c5747b498fdc7bd9e0036b552e3d15359dbed9f888b46e10690e49111ce13"
+    },
+    {
+      "name": "Murder hand view and sealing targets are usable from the same manual board",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=manual UI complete game",
+        "--test-name-pattern=Murder\\ hand\\ view\\ and\\ sealing\\ targets\\ are\\ usable\\ from\\ the\\ same\\ manual\\ board",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "matched": true,
+      "seconds": 0.672,
+      "log": "tmp/duema-rest24/push2853-manual-case-19.log",
+      "evidence": "tools/release-evidence-72269/manual-cases.json.gz",
+      "evidenceIndex": 18,
+      "outputSHA256": "5548cec86c4dc7976cc81e69ed0385f377b9d1de5bcf03d8b6f6c133a5836eb5"
+    },
+    {
+      "name": "board badges count nested evolution sources on both sides and refresh after source removal",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=manual UI complete game",
+        "--test-name-pattern=board\\ badges\\ count\\ nested\\ evolution\\ sources\\ on\\ both\\ sides\\ and\\ refresh\\ after\\ source\\ removal",
+        "tests/manual-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "matched": true,
+      "seconds": 0.736,
+      "log": "tmp/duema-rest24/push2853-manual-case-20.log",
+      "evidence": "tools/release-evidence-72269/manual-cases.json.gz",
+      "evidenceIndex": 19,
+      "outputSHA256": "b56cf29c2fc902a29b8ca081a60c7927006db129ef05b3ae9165e9b7d0f49263"
+    }
+  ],
+  "manualDisplayCasesPassed": 20,
+  "uniquePassedTestNames": 53,
+  "check": "passed",
+  "sourceHashAudit": "All 19 implementation source hashes and 9 immutable engine/card/server/client hashes match the 2852 manifest. Code unchanged in this release-preparation commit.",
+  "interruptedAttempt": {
+    "name": "push2853-manual-ui",
+    "command": [
+      "node",
+      "--test",
+      "--test-name-pattern=^(?!manual UI complete game)",
+      "tests/manual-ui.test.mjs"
+    ],
+    "code": 1,
+    "timedout": true,
+    "seconds": 120.017,
+    "log": "tmp/duema-rest24/push2853-manual-ui.log",
+    "evidence": "tools/release-evidence-72269/push2853-manual-ui.log.gz",
+    "sha256": "f6d47292c3e36012518f412d63ea2ee36acab607fa68f54321d883904e508195",
+    "status": "interrupted-not-a-pass",
+    "reason": "Negative test-name exclusion was insufficient to constrain the run; it hit the 120-second bound. It was not repeated. Twenty positive, individually matched cases then passed, with complete-game names explicitly skipped."
+  },
+  "resolvedPreviousVerification": "All 20 non-complete-game manual UI display cases passed individually. This resolves the display cases listed in 2851; the 30 complete-game seeds and other historical long/full/reprint checks remain unconfirmed.",
+  "preservedLimits": [
+    "Whole npm test and prior long/full/reprint verification remain 中断・合否未確認; no pass is inferred.",
+    "Physical iPhone and deployed two-account overlay/transport checks were not run. Netlify remains on its current deploy.",
+    "Cold-start performance has no speed claim; public startup/UI is checked after Pages publication."
+  ],
+  "publicationPlan": {
+    "method": "Normal main push; existing GitHub Pages push workflow.",
+    "url": "https://atsushisora.github.io/duema-deck-lab/?app_update=0.722.69",
+    "netlifyUpdated": false,
+    "netlifyBefore": "6b0339a3c70a75ba4e6a5808",
+    "netlifyWorkflow": "workflow_dispatch only; never dispatched here.",
+    "skipMarker": "Every unpublished commit and this release commit carry [skip netlify].",
+    "skipDocumentation": "https://docs.netlify.com/deploy/manage-deploys/manage-deploys-overview/#skip-a-deploy",
+    "docVerified": "Official Skip a deploy section confirms newest commit marker covers all commits in a direct multi-commit push.",
+    "remoteMainBefore": "3552a26fbb1cfce9a791102999270ea6aec54a24",
+    "afterPushChecks": "Exact SHA Actions success, public version/release UI, unchanged Netlify published deploy."
+  },
+  "implementationEvidence": [
+    "tools/next-action-drag2850.json",
+    "tools/battle-usability2851.json",
+    "tools/usability-continuation2852.json"
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認"
+}
