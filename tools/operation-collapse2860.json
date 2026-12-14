@@ -1,0 +1,143 @@
+{
+  "status": "verified-local-not-published",
+  "baselineCommit": "6365d775de5f6ecf439899f48b63018146ae870a",
+  "checkedAt": "2026-12-15T07:53:56.588444+09:00",
+  "versionPrepared": "0.722.74",
+  "request": "Treat the circled central next-action guide and upper-right phase button like commentary: upper-right collapses central controls.",
+  "changes": [
+    "When next-action guidance is enabled and visible, the upper-right primary slot navigates instead of executing a phase move: 操作縮小 for full guidance and 操作を開く for compact guidance. Manual and friend battles share escaped token/context/revision markup.",
+    "Collapsing retains the existing small draggable 次の操作を開く button. Reopening opens native hand/action choices; skipping mana remains an explicit choice inside that screen.",
+    "When guidance is off, hidden by an actual selection/payment, unavailable on the opponent turn, or finished, existing native operation controls remain. A disconnected/busy client cannot reopen through the header; folding is presentation only.",
+    "Header uses the existing single-use next-board/open handlers and focuses the compact button after folding. No game action, room revision or required effect is consumed by folding.",
+    "Prepared v0.722.74 cache/release metadata locally."
+  ],
+  "validation": [
+    {
+      "name": "operation2860-unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-next-action.test.mjs",
+        "tests/battle-next-action-drag.test.mjs",
+        "tests/battle-usability2851.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.712,
+      "log": "tmp/duema-rest24/operation2860-unit.log",
+      "evidence": "tools/operation-collapse-evidence2860/operation2860-unit.log.gz",
+      "sha256": "6aad50c80fcbd3654430dfe1b6782276d50efd48e2a1ca153644714c7910f157",
+      "casesPassed": 21
+    },
+    {
+      "name": "operation2860-controller",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=collapse2860|next2848|toggle2856|flow2845|commentary2857",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.895,
+      "log": "tmp/duema-rest24/operation2860-controller.log",
+      "evidence": "tools/operation-collapse-evidence2860/operation2860-controller.log.gz",
+      "sha256": "c900e2905d0dbe0f0501026bc0c903617ab7148ddad3a9dfdfda7d7cd86cc91c",
+      "casesPassed": 17
+    },
+    {
+      "name": "operation2860-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 26.5,
+      "log": "tmp/duema-rest24/operation2860-check.log",
+      "evidence": "tools/operation-collapse-evidence2860/operation2860-check.log.gz",
+      "sha256": "ca4081973b3b47382f0ff31fc900deb6e11b1918de69283c1a890b222ed04d81",
+      "casesPassed": null
+    }
+  ],
+  "casesPassed": 38,
+  "browser": {
+    "origin": "http://127.0.0.1:4200/?app_update=0.722.74",
+    "method": "Native UI clicks, no injected match state",
+    "viewports": [
+      "390x780",
+      "320x640"
+    ],
+    "observed": [
+      "Header showed 操作縮小 while central full prompt was visible. Clicking it replaced the header with 操作を開く and folded the center to one draggable reopen button.",
+      "Clicking header 操作を開く opened the actual mana-card chooser containing the five hand cards and explicit マナを置かずに進む option. TURN1, hand5 and mana0/0 unchanged.",
+      "Returning to board retained compact guidance and header reopen button. At320px the button was x260..315 and34px high, fully inside viewport.",
+      "Console errors empty. Viewport reset and tab closed."
+    ]
+  },
+  "nameKeyAudit": {
+    "before": 11926,
+    "after": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1
+  },
+  "sourceSha256": {
+    "dist/app-updates.js": "1913f81aeadc7eb057be157212a084864539366cf6b296e8df150665683882e5",
+    "dist/app.js": "da906d75f1c034f4bc06d4dbbafe49841d020c3928a20c685579f687328d9ad2",
+    "dist/battle-next-action.js": "5a164337c1cfd82601afd8749328d89b769b8861550c313db5c43089b075b5df",
+    "dist/index.html": "d0ce10c5328640834618b22b5e0018fc8b941ddc0795d6a429df341ee2e80a29",
+    "dist/manual-ui.js": "fb30b88ca637ee123e904e83a133366e65be606ddf5d51d34ecaf8a3b33c41ca",
+    "dist/online-ui.js": "3f1007351131033d0f7ca8e808ecea6fbbc2c8be77debea76f13805e263a2f2d",
+    "dist/release-notes.js": "157d0cf493474251ce7edd2e7f499d5944a32671eee0186d63077c6659f5081c",
+    "dist/release.json": "bc31c6c56d04bce546cb0265ed7662dc13016382b91368c8700f347c37efe151",
+    "package-lock.json": "53937ca5fb0637d4a6a1047f0eed0fa6e642763f7b165a68ded976f1c5a66639",
+    "package.json": "fc4fe682275f79fe6ecb55fb7dbb5b7bd91801d82ef68fafe8122bade3d722f7",
+    "tests/battle-next-action.test.mjs": "076e901ef1789337e0ac5bb13dfdf5fce54513ac8f28ee5dd43c61a087115be0",
+    "tests/manual-app.test.mjs": "fc0f8938706bafc12d1cbf5e14274e8b5f811ea4d40ea026ae3a4c72d5e8ace5",
+    "tests/online-app.test.mjs": "6b2dc88d9fd1b9d84e7faee1e4f6f0b701c924bc88a36f5ccbe5c406ec881b75"
+  },
+  "unchanged": [
+    {
+      "file": "dist/cards.json",
+      "sha256": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311"
+    },
+    {
+      "file": "dist/catalogue.js",
+      "sha256": "78b5ee32597632fcb375445fef5b544df151f32ad8a29eab3ae8ce01052e0b1e"
+    },
+    {
+      "file": "dist/engine.js",
+      "sha256": "671b14770a266aa72f8e86a94ded6e955b4d666ade7d657ba75ae214cbd1a244"
+    },
+    {
+      "file": "dist/online.js",
+      "sha256": "87586c21d46d3f1940c8cf065409c5dc15ab8ac70c9b7e72950be3e705b334d0"
+    },
+    {
+      "file": "dist/decks.js",
+      "sha256": "3ce78005ab2c4b1c5198a75f8e1b70fd395bbedc0f19d25e225fb4c4d8e9620a"
+    },
+    {
+      "file": "server/duel-core.mjs",
+      "sha256": "82a00bc2fcf7361329168bd846312a5218cf5d1c475dc3e583a21d4ed7c39ea0"
+    },
+    {
+      "file": "server/duel-handler.mjs",
+      "sha256": "c62a27934449e056783a857dd39ac2341c1042d57d99789230bfab4ffe05b8ae"
+    }
+  ],
+  "remainingVerification": [
+    {
+      "target": "Physical iPhone, deployed real two-account and historical full/long/reprint checks",
+      "status": "preserved",
+      "reason": "Native responsive UI and local encrypted controller checks used; no deployment or full npm test. Existing progress records retained."
+    }
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}

@@ -20,6 +20,11 @@ export const NEXT_ACTION_VISIBILITY_KEY='duema-next-action-visible-v1';
 export function readNextActionVisibility(storage){try{return (storage??globalThis.localStorage)?.getItem(NEXT_ACTION_VISIBILITY_KEY)!=='off';}catch{return true;}}
 export function saveNextActionVisibility(enabled,storage){try{const target=storage??globalThis.localStorage;if(!target)return false;target.setItem(NEXT_ACTION_VISIBILITY_KEY,enabled?'on':'off');return true;}catch{return false;}}
 export function nextActionToggleHTML(enabled=true){return `<button type="button" class="btn battle-next-toggle" data-action="battle-next-toggle" aria-label="次の操作の案内を表示" aria-pressed="${enabled!==false}" title="中央の案内をオン・オフ"><span>案内</span><small>${enabled!==false?'ON':'OFF'}</small></button>`;}
+export function nextActionCollapseHTML(prompt,{prefix,context='',revision,hidden=false,disabled=false}={}){
+ if(!prompt?.model||hidden)return '';
+ const label=prompt.open?'操作縮小':'操作を開く';
+ return `<button type="button" class="dock-primary battle-operation-collapse" data-action="${prefix}-next-${prompt.open?'board':'open'}" data-next-header data-token="${esc(prompt.token)}" data-context="${esc(context)}"${revision===undefined?'':` data-revision="${esc(revision)}"`} aria-label="${label}"${!prompt.open&&disabled?' disabled':''}>${label}</button>`;
+}
 export function nextActionPromptHTML(prompt,{prefix,context='',revision,disabled=false,hidden=false}={}){
  if(!prompt?.model||hidden)return '';
  const attrs=`data-token="${esc(prompt.token)}" data-context="${esc(context)}"${revision===undefined?'':` data-revision="${esc(revision)}"`}`;

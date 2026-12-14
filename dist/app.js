@@ -1163,11 +1163,11 @@ document.addEventListener('click',async event=>{
   if(!nextPromptEnabled||!manualNextPromptMatches(el))return;
   manualNextActionPrompt=consumeNextActionPrompt(manualNextActionPrompt);
   manualUI.panelMinimized=false;manualUI.mobilePanel=action==='manual-next-open'?'actions':'closed';manualUI.nextActionMenu=action==='manual-next-open'&&!battle.state.decision;
-  render();
+  render();if(el.hasAttribute?.('data-next-header'))document.querySelector('.battle-next-action [data-next-compact-button]')?.focus({preventScroll:true});
  }
  else if(action==='online-next-open'||action==='online-next-board'){
   if(!nextPromptEnabled||!onlineNextPromptMatches(el)||!onlineActionContextMatches(el)||action==='online-next-open'&&(onlineState.busy||!onlineState.connected))return;
-  onlineNextActionPrompt=consumeNextActionPrompt(onlineNextActionPrompt);onlineActionsOpen=action==='online-next-open';onlineSelected=null;onlinePending=null;onlinePage=0;render();
+  onlineNextActionPrompt=consumeNextActionPrompt(onlineNextActionPrompt);onlineActionsOpen=action==='online-next-open';onlineSelected=null;onlinePending=null;onlinePage=0;render();if(el.hasAttribute?.('data-next-header'))document.querySelector('.battle-next-action [data-next-compact-button]')?.focus({preventScroll:true});
  }
  else if(action==='online-card'){const r=onlineState.room,target=onlineBoardAttack(r,onlineSelected,el.dataset.uid);if(target){await onlineMove(target.id);}else{onlinePending=null;onlineSelected=onlineSelected===el.dataset.uid?null:el.dataset.uid;const g=r?.game,attacker=r?.phase==='playing'&&g?.actor===r.seat&&!g.waitingForChoice&&!g.decision&&g.phase==='attack'&&g.players[r.seat].battle.some(x=>x.uid===onlineSelected)&&g.actions.some(a=>a.kind==='attack'&&a.uid===onlineSelected);onlineActionsOpen=!attacker;onlinePage=0;render();}}
  else if(action==='online-actions-close'){onlineActionsOpen=false;render();}
