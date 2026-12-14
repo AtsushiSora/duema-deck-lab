@@ -92,3 +92,7 @@ test('exit2793 both fullscreen layouts expose exactly one exit action in the vis
   assert.equal((bar.match(/data-action="leave-battle"/g)||[]).length,1);assert.match(bar,/class="battle-exit-button"/);assert.match(bar,new RegExp('aria-label="'+(spectator?'観戦':'対戦')+'を終了">終了</button>'));
  }
 });
+
+test('layout2852 each layout choice has a labelled visual preview without changing match or layout storage',()=>{
+ const html=battleLayoutPickerHTML('guide');assert.equal((html.match(/role="img"/g)||[]).length,3);for(const name of ['通常','拡大','全部'])assert.match(html,new RegExp('aria-label="'+name+'の配置見本'));assert.match(html,/端末や枚数で変わります/);assert.match(html,/data-mode="guide" aria-pressed="true"/);assert.doesNotMatch(html,/<img|http|battle-step|online-move/);
+});

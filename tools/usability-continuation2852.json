@@ -1,0 +1,316 @@
+{
+  "status": "verified-local-not-published",
+  "baselineCommit": "30cde0faea4aadec9b872af57cfd6c5e9af5d703",
+  "checkedAt": "2026-12-14T20:33:56.833058+09:00",
+  "request": "Complete the remaining recommendations: local result cues, faster card finding in the deck editor and visual layout previews.",
+  "versionPrepared": "0.722.69",
+  "supportedNames": 11926,
+  "addedNames": 0,
+  "changes": [
+    "Deck editor has All / Recently added / Favorites scopes, a star on each normal selectable card, up to 30 recent additions and eight stable-ID saved filters. Full query/civilization/cost/type/sort/scope restoration, clear and delete controls; excluded Kizuna Charger stays unselectable.",
+    "Favorites and filters use a separate bounded device-only duema-card-finder-v1 key. Successful additions alone enter recents. Quota failures stay usable for the current screen and show an honest persistence warning. Existing saved deck/account/backup formats are unchanged.",
+    "Transient public-count/result tracker adds five-second pointer-transparent cues near hand/mana/grave/shields/field and visible arriving cards, plus tap changes. It never reads hidden card names/IDs/RNG or infers a draw from increased hand count. Room/battle change and undo clear prior cues; stable renders do not restart them.",
+    "Result overlays respect viewport and scroll clipping, cap stacked messages, and clean up observers/listeners on render. Own-hand cues use the actual hand shelf in normal/expanded/all layouts.",
+    "Three layout choices now include labelled diagrams of card/zone placement with the existing selection action and device-only preference. Diagrams are illustrative; actual card size varies.",
+    "Prepared v0.722.69 release/cache metadata, including content hash for the final result-cue module; no publication performed."
+  ],
+  "validation": [
+    {
+      "name": "continuation2852-editor",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=finder2852|next2848|flow2845",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.099,
+      "log": "tmp/duema-rest24/continuation2852-editor.log",
+      "evidence": "tools/usability-continuation-evidence2852/continuation2852-editor.log.gz",
+      "sha256": "d36fe092d59d8d75789b08fe099cf200e03a2c3e4354f9bdd6c1e974fd46a608",
+      "casesPassed": 10
+    },
+    {
+      "name": "continuation2852-layout",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-layout-modes.test.mjs",
+        "tests/search-input.test.mjs",
+        "tests/battle-usability2851.test.mjs",
+        "tests/app-updates.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.983,
+      "log": "tmp/duema-rest24/continuation2852-layout.log",
+      "evidence": "tools/usability-continuation-evidence2852/continuation2852-layout.log.gz",
+      "sha256": "9f935b0baea7927f242035259ba102ceddb517e1c22202684e0563be9285583c",
+      "casesPassed": 48
+    },
+    {
+      "name": "continuation2852-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.645,
+      "log": "tmp/duema-rest24/continuation2852-check.log",
+      "evidence": "tools/usability-continuation-evidence2852/continuation2852-check.log.gz",
+      "sha256": "bb9daed1a00999a809b134af466740a9b013b3f5fecc6eea61c3d748f3679bc2",
+      "casesPassed": 0
+    },
+    {
+      "name": "continuation2852-final-unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/card-finder.test.mjs",
+        "tests/battle-result-cues.test.mjs",
+        "tests/battle-usability2851.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.022,
+      "log": "tmp/duema-rest24/continuation2852-final-unit.log",
+      "evidence": "tools/usability-continuation-evidence2852/continuation2852-final-unit.log.gz",
+      "sha256": "7f853292f594eed5755261b20efa92cde891399c474bc8b03d1bb442d22ee558",
+      "casesPassed": 14
+    },
+    {
+      "name": "continuation2852-final-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 26.464,
+      "log": "tmp/duema-rest24/continuation2852-final-check.log",
+      "evidence": "tools/usability-continuation-evidence2852/continuation2852-final-check.log.gz",
+      "sha256": "bb9daed1a00999a809b134af466740a9b013b3f5fecc6eea61c3d748f3679bc2",
+      "casesPassed": 0
+    },
+    {
+      "name": "continuation2852-cache-final",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=changed module import edges",
+        "tests/battle-usability2851.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.851,
+      "log": "tmp/duema-rest24/continuation2852-cache-final.log",
+      "evidence": "tools/usability-continuation-evidence2852/continuation2852-cache-final.log.gz",
+      "sha256": "c22b5f6d67c7728b7bb1ca19250501238dd8c850a02371c02de1c0fa126662fd",
+      "casesPassed": 1
+    },
+    {
+      "name": "continuation2852-commit-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.469,
+      "log": "tmp/duema-rest24/continuation2852-commit-check.log",
+      "evidence": "tools/usability-continuation-evidence2852/continuation2852-commit-check.log.gz",
+      "sha256": "bb9daed1a00999a809b134af466740a9b013b3f5fecc6eea61c3d748f3679bc2",
+      "casesPassed": 0
+    }
+  ],
+  "uniquePassedTestNames": 66,
+  "passedTestNames": [
+    "a final composing input before compositionend commits without needing another input event",
+    "a final input after compositionend commits once and ignores the detached old input",
+    "a pending IME commit cannot redraw a screen after its field was removed",
+    "cancelling conversion leaves an empty query and later Japanese input still works",
+    "card-search: Japanese conversion stays intact until commit, including missing isComposing flags",
+    "deck-card-search: Japanese conversion stays intact until commit, including missing isComposing flags",
+    "exit2793 both fullscreen layouts expose exactly one exit action in the visible toolbar",
+    "finder2852 bounded shortcuts, malformed storage and storage failure never corrupt existing decks or silently promise persistence",
+    "finder2852 favorites and recent additions survive reload independently of saved decks and ignore missing catalogue IDs",
+    "finder2852 named saved conditions restore full filters and scope, deduplicate and use stable IDs for deletion",
+    "finder2852 real editor shortcuts preserve deck rows, restore filters, reject stale controls and record only successful additions",
+    "finder2852 shortcut controls escape saved search text and distinguish local preferences from cloud deck content",
+    "first-time guide can be dismissed and restored independently of decks and matches",
+    "flow2845 encrypted friend turn keeps charge and summon in their panel and end warning needs explicit current confirmation",
+    "flow2845 end-turn footer warns about remaining attackers and rejects stale or detached confirms",
+    "flow2845 selected hand charge and summon use the visible footer once, preserve cancel and wait for native payment",
+    "guide fit uses independent battle mana and hand sizes, and cleanup removes device-only sizing",
+    "guide observes lane resizing after viewport and help changes and does not rewrite unchanged sizes",
+    "headless2791 battle regions retain accessible counts and native actions without a visible heading row",
+    "home-deck-search: Japanese conversion stays intact until commit, including missing isComposing flags",
+    "incompatible or malformed restore data is rejected while the backup remains recoverable",
+    "info2800 expanded friend header and side information retain privacy and server action IDs 0",
+    "info2800 expanded friend header and side information retain privacy and server action IDs 1",
+    "info2800 expanded manual and spectator share the compact status header and preserve native sidebar actions false",
+    "info2800 expanded manual and spectator share the compact status header and preserve native sidebar actions true",
+    "layout2786 cycles normal expanded all in order and keeps existing storage IDs",
+    "layout2786 normal layout keeps battle cards larger than mana and hand in constrained lanes",
+    "layout2852 each layout choice has a labelled visual preview without changing match or layout storage",
+    "manual guide retains native cards, legal moves and both fields without changing the game",
+    "manual normal retains native cards, legal moves and both fields without changing the game",
+    "manual tabletop retains native cards, legal moves and both fields without changing the game",
+    "manual-choice-search: Japanese conversion stays intact until commit, including missing isComposing flags",
+    "network failures, HTTP errors and invalid manifests remain distinguishable from current-version success",
+    "next2848 central next action and board controls only navigate; charge, main and end still require their explicit native choices",
+    "next2848 completed summon offers the next choice and required effect can be viewed on board without being skipped",
+    "next2848 encrypted online central prompt opens choices without sending and rejects consumed and previous-revision taps",
+    "next2848 local prompt cannot act on another battle, during payment or after exiting; returning to board keeps required selection unresolved",
+    "next2848 stale menu phase and attacker buttons cannot submit reused indices or turn a read-only attacker pick into an effect choice",
+    "next2848 update backup excludes transient prompt owner and tokens while restoring the unchanged game and rejecting the old prompt",
+    "normal board omits deck names while retaining hand counts and native special-zone controls",
+    "normal layout puts counts and native grave and shield controls in the right sidebar",
+    "normal mode shows both public mana lanes while masking the opponent facedown mana",
+    "ocr-card-search: Japanese conversion stays intact until commit, including missing isComposing flags",
+    "online guide uses current native zone actions and never reveals opposing private hand 0",
+    "online guide uses current native zone actions and never reveals opposing private hand 1",
+    "opponent-search: Japanese conversion stays intact until commit, including missing isComposing flags",
+    "release2797 app version notes and changed battle views bypass stale legacy URLs through the current import map",
+    "result2852 cues use observed counts and public tap state without inspecting private names, card IDs or draw causes",
+    "result2852 overlays stay in the viewport, ignore hidden anchors and release observers/listeners without changing controls",
+    "result2852 stable rerenders do not restart expired cues and another room, battle or undo clears prior results",
+    "result2852 visible arrivals have their own card cue and do not duplicate a net positive field count",
+    "starter25-search: Japanese conversion stays intact until commit, including missing isComposing flags",
+    "the per-tab update backup preserves pending payment, draft edits and infinity without changing the original",
+    "the update notice escapes supplied versions and never forces navigation",
+    "three local-only layouts preserve legacy preferences and tolerate blocked storage",
+    "tournament-deck-search: Japanese conversion stays intact until commit, including missing isComposing flags",
+    "typing, replacing a selection, pasting and clearing still update search results",
+    "unavailable storage and a failed write abort preparation rather than pretending the update is saved",
+    "update checks are no-store, deduplicated and throttled until the interval or explicit request",
+    "usability2851 a live revision hint indicates receipt in progress until its GET completes, with no idle-poll repaint",
+    "usability2851 actual attack actions alone get ready marks, and choosing an attacker is distinct from an available target",
+    "usability2851 both online seats show server-derived attack marks and communication state without revealing hidden hands",
+    "usability2851 changed module import edges use one current cache version and release metadata agrees",
+    "usability2851 client distinguishes a pending POST, server confirmation and failed uncertain writes without retrying a move",
+    "usability2851 selected and available marks use different symbols and literal labels, without creating moves",
+    "version ordering handles patch and minor changes, ignores rollback and rejects malformed versions"
+  ],
+  "check": "passed",
+  "browserValidation": {
+    "source": "Native localhost app without injected game state; phone width 390x780.",
+    "deckEditor": [
+      "Created a disposable local empty draft, searched 不死身男爵ボーグ, starred it, saved the search, added one card and opened 最近追加 1.",
+      "The recent grid showed that card with the actual 1枚 count. Clearing then loading the saved search restored 不死身男爵ボーグ.",
+      "Removed the temporary card and discarded only the created draft; existing saved deck remained unchanged. Local preview shortcuts remain device-only."
+    ],
+    "layoutPicker": [
+      "Native battle menu showed all three illustrated choices and current 通常 selection.",
+      "Screenshot confirmed diagrams and captions fit the 390px modal."
+    ],
+    "finalResultCuePlacement": {
+      "url": "http://127.0.0.1:4200/?app_update=0.722.69&preview=2852",
+      "moduleBuild": "dd6edcf08b",
+      "handShelf": {
+        "x": 0,
+        "y": 668,
+        "width": 390,
+        "height": 112
+      },
+      "handMinusOne": {
+        "x": 4,
+        "y": 672,
+        "width": 50.1328125,
+        "height": 21.3984375
+      },
+      "manaPlusOne": {
+        "x": 10,
+        "y": 570.6171875,
+        "width": 52.2890625,
+        "height": 21.3984375
+      },
+      "pointerEvents": "none",
+      "observed": "Native mana charge removed exactly the chosen card; hand/mana labels were next to the proper zones. Later view change at 390x600 left no expired cue nodes.",
+      "consoleErrors": []
+    },
+    "corrections": "Initial native pass exposed a hand cue anchored near the field in normal layout. Own hand now explicitly anchors to the real shelf; final native positions above and unit regression confirm it.",
+    "freshOriginAttempt": {
+      "origin": "http://127.0.0.1:4201/",
+      "status": "cold-start-performance-not-verified",
+      "observed": "Initially remained at 準備しています with no console error. Reload was requested; no completed cold-start UI snapshot was captured before closing. Final functional verification used the working original origin and a content-hash module URL.",
+      "limitation": "No cold-start speed or fresh-device startup guarantee is claimed."
+    },
+    "cleanup": "All preview tabs closed, viewport reset and both owned local HTTP servers stopped."
+  },
+  "compatibility": {
+    "unchangedSHA256": {
+      "dist/cards.json": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311",
+      "dist/details.json": "c90e8eaa1d301142fe9c12e9688dd6af66f334ecfaa4c01ab4072197de623b39",
+      "dist/catalogue.json": "a4186e3d804efc5fc96ec80a7c278ff5d3c92e2ec4f64467ec7d9caecf3c66f6",
+      "dist/engine.js": "671b14770a266aa72f8e86a94ded6e955b4d666ade7d657ba75ae214cbd1a244",
+      "dist/decks.js": "3ce78005ab2c4b1c5198a75f8e1b70fd395bbedc0f19d25e225fb4c4d8e9620a",
+      "server/duel-core.mjs": "82a00bc2fcf7361329168bd846312a5218cf5d1c475dc3e583a21d4ed7c39ea0",
+      "server/duel-handler.mjs": "c62a27934449e056783a857dd39ac2341c1042d57d99789230bfab4ffe05b8ae",
+      "dist/online.js": "87586c21d46d3f1940c8cf065409c5dc15ab8ac70c9b7e72950be3e705b334d0",
+      "dist/online-compatibility.js": "c590ae99269c373afbf8c2533dcfcc103f91eb6e31d250db01d956ca1725dcfd"
+    },
+    "sourceSHA256": {
+      "dist/app-updates.js": "26ea6c69e94bc5c1c2029d32f66b8366acefa44ec7d2b8f4e39e4e0e74996402",
+      "dist/app.js": "a8f1720976aecd06e2730df265c13c097d478dcd8ce4d699b88d72bf6f3394a8",
+      "dist/battle-layout-modes.js": "651af7424b69f1d966069abc6cf14bcfd62015fa4a1bbf6bf601a01d8e8c9784",
+      "dist/guide-layout.css": "4ef5185e074954f070bdd3e0c8e623b21a1d94387c363d0237c14ca7477b0c7b",
+      "dist/index.html": "a9d3981989b2d6fd606020908b31358689b5a800c26e25f35a8596c3ef331f83",
+      "dist/mana-payment-confirmation.css": "7195fb4dace2c6d2c3ace3081b90ffe72b9aa5c2bd9593b1772627b6e683041e",
+      "dist/release-notes.js": "8f6f1abf977c3a82e755fb37a668a4ea2beff4ac05d1202a7fdefef626cb4532",
+      "dist/release.json": "25c2377aca8ef8c468f9605f006aa8e9ce733b506d33f5f710dd908d7e5584b7",
+      "package-lock.json": "49623f9c24bcb31fcff1e607cd48df16fce43205f85d4a0c73a67e0a517651d1",
+      "package.json": "1ea1613f0bf0c819187234bbc815d11514a637980e98b96900e82bae690a6f5a",
+      "tests/app-features-fixture.mjs": "e00e0a939e3fb49c46d582ac88df17f38ed8fb0e1baadcd8a2fdd6f46413fb45",
+      "tests/battle-layout-modes.test.mjs": "5d95b3278532463ba37d564d0ba1dff57b297476c4ee259ddde634c6192b7f8a",
+      "tests/battle-usability2851.test.mjs": "da1de96d29b96bedfdf342c2ad3a4dfa6a7d60411162322d0e0872e651619da3",
+      "tests/manual-app.test.mjs": "80b5865928aa89318e89f6e4a8b02d00339c1b89c61e207c0ebe35b9dabf9ba5",
+      "dist/battle-result-cues.js": "dd6edcf08b187ad4ba4e552dbd4feda80ed4a90ae611a6f02237425a6a02951f",
+      "dist/card-finder.css": "f3b7e64679ee743ce2359e7cea39a6f62666e4429dcabfe6fba9ab1338358915",
+      "dist/card-finder.js": "d9032780e6dacb35f0b85c6c491c6ce925a2785cc26666f2efd4742d82e562d8",
+      "tests/battle-result-cues.test.mjs": "4788c4612ff3fdaa3b0da44e8b7376ed90d34ea3c83b546256f51edde6f4962c",
+      "tests/card-finder.test.mjs": "6a95b33b8c61d37266412a9296a26e089073341de180058315635041e9829a86"
+    },
+    "saveFormats": "No original card/deck/game/history/room/update-resume format changed. New card-finder device preferences are a separate optional key; result cues stay in closures and DOM only."
+  },
+  "nameKeyAudit": {
+    "before": 11926,
+    "after": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1,
+    "excludedCard": "キズナ・チャージャー"
+  },
+  "remainingVerification": [
+    {
+      "target": "Cold first load on a fresh origin/device",
+      "status": "not-measured",
+      "reason": "Fresh local origin showed pending startup during the attempt; final functional native checks passed on the working local origin. Measure separately before claiming startup performance."
+    },
+    {
+      "target": "Physical iPhone and deployed real two-account result overlays",
+      "status": "not-run-this-turn",
+      "reason": "Responsive native UI, public projection/privacy and existing local encrypted controller tests were used; Netlify not deployed."
+    },
+    {
+      "target": "Prior broad manual-ui 17 cases and earlier long/full-suite/reprint checks",
+      "status": "preserved",
+      "reason": "Previous progress/2851 artifacts retained. No interrupted broad group or full npm test repeated."
+    }
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false,
+  "nextSteps": [
+    "A separate explicit publish request is required. Prepared release is v0.722.69; keep all unpublished commits marked skip netlify.",
+    "No normal card registration was performed. Actual nameKey count remains 11926; Kizuna Charger remains excluded.",
+    "The six recommended usability improvements are implemented across this and the previous batch. Follow-up verification limits above remain recorded."
+  ]
+}

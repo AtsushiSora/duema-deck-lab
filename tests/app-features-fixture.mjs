@@ -32,3 +32,6 @@ export {createPlaymatController,createPlaymatStore} from "../dist/playmat.js";
 export * from '../dist/virtual-rule-info2761.js';
 
 export * from '../dist/battle-next-action.js';
+
+export * from '../dist/card-finder.js';
+export * from '../dist/battle-result-cues.js';

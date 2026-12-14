@@ -1,4 +1,17 @@
 /* Normal layout keeps primary card lanes large and compact shields at the edge. */
+.battle-layout-options .battle-layout-option{grid-template-columns:minmax(120px,38%) minmax(0,1fr);align-items:center;gap:14px}
+.layout-option-copy{display:grid;gap:6px}.layout-option-copy strong{font-size:16px}
+.battle-layout-option .battle-layout-preview{display:grid;gap:3px;padding:5px;border:1px solid #789f90;border-radius:7px;background:#e6f4ec;color:#234d3a;min-width:0;font-size:8px;line-height:1.3}
+.battle-layout-preview .preview-player{display:grid;grid-template-columns:minmax(0,1fr) 28px;grid-template-rows:18px 39px;gap:2px;border-bottom:1px solid #759786;padding-bottom:3px}
+.battle-layout-preview .preview-mana{grid-column:1;display:flex;align-items:center;gap:2px;font-size:7px;background:#c2dfd1;padding:1px 3px}
+.battle-layout-preview .preview-field{grid-column:1;display:flex;align-items:center;gap:3px;font-size:7px;background:#7ea996;color:#fff;padding:2px 3px}
+.battle-layout-preview .preview-side{grid-column:2;grid-row:1/3;background:#c6d5d0;font-size:6px;padding:2px;text-align:center}
+.battle-layout-preview i{display:inline-block;width:10px;height:14px;flex-shrink:0;border:1px solid #315b4b;border-radius:2px;background:#fff3c9}
+.battle-layout-preview .preview-field i{width:17px;height:24px}.battle-layout-preview .preview-hand{display:flex;align-items:center;justify-content:center;gap:3px;font-size:7px;background:#cadee3}
+.preview-guide .preview-player.is-own{grid-template-rows:39px 18px}.preview-guide .is-own .preview-field{grid-row:1}.preview-guide .is-own .preview-mana{grid-row:2}
+.battle-layout-option .preview-normal .preview-player{grid-template-rows:55px}.preview-normal .preview-mana{display:none}.preview-normal .preview-field{grid-row:1}.preview-normal .preview-side{grid-row:1}.preview-normal .preview-field i{width:23px;height:32px}
+.battle-layout-option .preview-tabletop .preview-player{grid-template-rows:18px 23px 18px}.preview-tabletop .preview-field{grid-row:2}.preview-tabletop .preview-side{grid-column:1/3;grid-row:3;line-height:12px}.preview-tabletop .preview-side br{display:none}.preview-tabletop .preview-field i{width:11px;height:16px}
+@media(max-width:370px){.battle-layout-options .battle-layout-option{grid-template-columns:110px minmax(0,1fr);gap:9px;padding:10px}.layout-option-copy>span{font-size:11px}}
 .battle-layout-options{display:grid;gap:10px}.battle-layout-option{display:grid;gap:6px;text-align:left;padding:14px;border:1px solid var(--battle-line,#759d8c);border-radius:12px;background:var(--battle-surface,#fff);color:var(--battle-ink,#17392f);font:inherit;cursor:pointer;min-height:72px}.battle-layout-option span{font-size:13px;line-height:1.5}.battle-layout-option[aria-pressed=true]{border:3px solid var(--battle-accent,#16826a)}
 body.guide-playing{--table-hand-size:112px;--table-hand-column-width:150px;background:var(--battle-bg,#eff8f4)}
 body.guide-playing :is(.tabletop-status,.hand-shelf){color:var(--battle-ink,#163e32);border-color:var(--battle-line,#83ac99)}
