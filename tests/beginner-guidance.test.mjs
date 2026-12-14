@@ -52,3 +52,7 @@ test('automatic captions change from hand selection to mana selection and paymen
  const primary=el({action:'manual-primary'}),before=structuredClone(b);highlightBeginnerTargets({querySelectorAll:()=>[primary]},beginnerModel(b));assert.match(primary.dataset.beginnerCaption,/支払いを確定/);assert.deepEqual(b,before);
  e.step(b.state,e.getLegalActions(b.state).find(a=>a.kind==='confirmMana'));const done=el({action:'manual-primary'});highlightBeginnerTargets({querySelectorAll:()=>[done]},beginnerModel(b));assert.equal(done.classList.marked,undefined);assert.equal(done.disabled,true);
 });
+
+test('flow2844 tutorial marks the local target confirmation and disables it after the lesson completes',()=>{
+ const b=prepare('beginner-block');e.step(b.state,e.chooseAI(b.state));const m=beginnerModel(b),a=e.getLegalActions(b.state).find(a=>a.kind==='block');assert.ok(a);const el={dataset:{action:'manual-confirm-choice',index:String(a.id)},classList:{add(){this.marked=true}}};highlightBeginnerTargets({querySelectorAll:()=>[el]},m);assert.equal(el.classList.marked,true);assert.equal(el.dataset.beginnerCaption,'ここで選択を確定する');highlightBeginnerTargets({querySelectorAll:()=>[el]},{...m,complete:true});assert.equal(el.disabled,true);
+});

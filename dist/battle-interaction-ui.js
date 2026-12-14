@@ -11,3 +11,12 @@ export function manaConfirmationLabel(type,kind){
  if(kind==='pandora')return 'このマナでシフトする';
  return type==='creature'?'このマナで召喚する':type==='spell'?'このマナで唱える':type==='gear'?'このマナでジェネレートする':battleActionLabels.pay;
 }
+
+export function targetChoiceNeedsReview(action,progress,{decision=false,target=false,removing=false,quiet=false}={}){
+ if(!decision||!target||removing||quiet||['selectMana','confirmMana','cancelMana'].includes(action?.kind))return false;
+ if(progress?.optional)return false;
+ if(progress?.autoCommit&&Number.isFinite(progress.max))return progress.remaining===1;
+ return true;
+}
+
+export function executionTypeLabel(type){return type==='spell'?'呪文として唱える':type==='creature'?'クリーチャーとして召喚':type==='gear'?'クロスギアを使う':type==='seed'?'タマシードを使う':'カードを使う';}

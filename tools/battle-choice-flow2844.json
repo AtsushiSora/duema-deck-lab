@@ -1,0 +1,320 @@
+{
+  "kind": "battle-choice-flow",
+  "status": "verified-local-not-published",
+  "checkedAt": "2026-12-14T15:12:42.088115+09:00",
+  "baselineCommit": "cf88fa866090a72cd95ca9846f5b6974b15e6df2",
+  "request": "Implement all four approved interaction improvements; no push/publication/Netlify update requested this turn.",
+  "supportedNamesBefore": 11926,
+  "supportedNamesAfter": 11926,
+  "addedNames": 0,
+  "changes": [
+    "Attack preview and explicit bottom confirmation in same action panel; no attack before confirmation.",
+    "Effect targets: native finish controls with remaining count; last automatically completing target staged locally until confirmation. Optional legal zero-target finish preserved.",
+    "Own grave/mana card inspection opens legal use methods inside same dialog; no new permission or native action IDs.",
+    "Twinpact/multiple use methods show execution type and actual legal mana requirements.",
+    "Stale selection scopes, replaced local confirmation tokens, native room revision/context, disconnected state and detached buttons guarded."
+  ],
+  "validation": [
+    {
+      "name": "flow2844-specific",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=flow2844",
+        "tests/battle-choice-flow.test.mjs",
+        "tests/manual-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.441,
+      "log": "tmp/duema-rest24/flow2844-specific.log",
+      "sha256": "c9f6c3c2041b337b2309394e2a2c9b550ff2c92503fc51b545e04cedf87e5970",
+      "evidence": "tools/battle-choice-flow-evidence2844/flow2844-specific.log.gz"
+    },
+    {
+      "name": "flow2844-ui",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-choice-flow.test.mjs",
+        "tests/selection-progress.test.mjs",
+        "tests/hand-ui.test.mjs",
+        "tests/online-ui.test.mjs",
+        "tests/battle-controls.test.mjs",
+        "tests/battle-interaction-ui.test.mjs",
+        "tests/mana-payment-confirmation.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 3.425,
+      "log": "tmp/duema-rest24/flow2844-ui.log",
+      "sha256": "2f142460f19f136c209f264e6ce29b29ee0acac32cae8af1b1d5b836c8c13730",
+      "evidence": "tools/battle-choice-flow-evidence2844/flow2844-ui.log.gz"
+    },
+    {
+      "name": "flow2844-online",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=flow2844|mana|payment|scope|revision|stale|attack",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 4.631,
+      "log": "tmp/duema-rest24/flow2844-online.log",
+      "sha256": "4c2d1859364e489cd25377f0734ea0ebdb22f8c21e9086ca1d6d758b048eeab2",
+      "evidence": "tools/battle-choice-flow-evidence2844/flow2844-online.log.gz"
+    },
+    {
+      "name": "flow2844-ui-fixes",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=online action context confirm|mana list illustrations",
+        "tests/online-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.2,
+      "log": "tmp/duema-rest24/flow2844-ui-fixes.log",
+      "sha256": "4e918e15779b290a491fb707b34da5dc10eda4126eac794228c786cdac0356ed",
+      "evidence": "tools/battle-choice-flow-evidence2844/flow2844-ui-fixes.log.gz"
+    },
+    {
+      "name": "flow2844-online-fixes",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=flow2844 online grave|online attack selection|legal face-down opponent mana target",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.179,
+      "log": "tmp/duema-rest24/flow2844-online-fixes.log",
+      "sha256": "6bada0dcde9cc3ef7d8e8b8b21f91de63d59c235d44613cc030ec2af7496c0f9",
+      "evidence": "tools/battle-choice-flow-evidence2844/flow2844-online-fixes.log.gz"
+    },
+    {
+      "name": "flow2844-manual-regression",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=flow2844|contextual attack|ui2775|stale grave|normal and twinpact|mobile twinpact",
+        "tests/manual-app.test.mjs",
+        "tests/beginner-guidance.test.mjs",
+        "tests/beginner-arrows.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.049,
+      "log": "tmp/duema-rest24/flow2844-manual-regression.log",
+      "sha256": "c60e11ee8f1db2f54daf3ca63268016a81ff71fac70be88feb8f460940dcddb0",
+      "evidence": "tools/battle-choice-flow-evidence2844/flow2844-manual-regression.log.gz"
+    },
+    {
+      "name": "flow2844-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.553,
+      "log": "tmp/duema-rest24/flow2844-check.log",
+      "sha256": "6f15dc29a97d7771926894978e2afc0f359e3c1d7ed9b465f062522c750a7053",
+      "evidence": "tools/battle-choice-flow-evidence2844/flow2844-check.log.gz"
+    },
+    {
+      "name": "flow2844-guidance",
+      "command": [
+        "node",
+        "--test",
+        "tests/beginner-guidance.test.mjs",
+        "tests/beginner-arrows.test.mjs",
+        "tests/beginner-playback.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.947,
+      "log": "tmp/duema-rest24/flow2844-guidance.log",
+      "sha256": "d4d2ed39c437e1e4a3b2b9fcc3214eae5afaa47a2faf27dd1660b41575c50fe6",
+      "evidence": "tools/battle-choice-flow-evidence2844/flow2844-guidance.log.gz"
+    },
+    {
+      "name": "flow2844-zone-scope",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=flow2844 a grave",
+        "tests/manual-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.844,
+      "log": "tmp/duema-rest24/flow2844-zone-scope.log",
+      "sha256": "231ea5c653bfc06c38b47e464284415d53402db1169a20ad0be9fc960f45c55e",
+      "evidence": "tools/battle-choice-flow-evidence2844/flow2844-zone-scope.log.gz"
+    },
+    {
+      "name": "flow2844-final-review",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=flow2844",
+        "tests/battle-choice-flow.test.mjs",
+        "tests/manual-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.464,
+      "log": "tmp/duema-rest24/flow2844-final-review.log",
+      "sha256": "1e3f660d7e1f427e55453036759294ed5d496af9b970d7d2884e975c5aa57171",
+      "evidence": "tools/battle-choice-flow-evidence2844/flow2844-final-review.log.gz"
+    },
+    {
+      "name": "flow2844-final-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.446,
+      "log": "tmp/duema-rest24/flow2844-final-check.log",
+      "sha256": "6f15dc29a97d7771926894978e2afc0f359e3c1d7ed9b465f062522c750a7053",
+      "evidence": "tools/battle-choice-flow-evidence2844/flow2844-final-check.log.gz"
+    },
+    {
+      "name": "flow2844-detached",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=flow2844 detached",
+        "tests/manual-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.728,
+      "log": "tmp/duema-rest24/flow2844-detached.log",
+      "sha256": "3a60e7f364abe73a9a0c57200a71bd96b033bade184814a902990390b7ab329b",
+      "evidence": "tools/battle-choice-flow-evidence2844/flow2844-detached.log.gz"
+    },
+    {
+      "name": "flow2844-release-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.34,
+      "log": "tmp/duema-rest24/flow2844-release-check.log",
+      "sha256": "6f15dc29a97d7771926894978e2afc0f359e3c1d7ed9b465f062522c750a7053",
+      "evidence": "tools/battle-choice-flow-evidence2844/flow2844-release-check.log.gz"
+    }
+  ],
+  "initialFailureResolution": [
+    {
+      "run": "flow2844-ui",
+      "failedCases": 3,
+      "reason": "Assertions expected redundant header submit and adjacent attributes; intentional new footer/zone markup required expectation updates.",
+      "resolvedBy": "flow2844-ui-fixes (3 pass)"
+    },
+    {
+      "run": "flow2844-online",
+      "failedCases": 3,
+      "reason": "Existing tests expected header submit/immediate hidden-target execution; new zone test needed opening the zone dialog first. Updated intended confirmation and fixture steps, retaining hidden-identity assertions.",
+      "resolvedBy": "flow2844-online-fixes (3 pass)"
+    }
+  ],
+  "countingNote": "Runs overlap. Two unmatched-file containers in flow2844-manual-regression are not actual test cases; do not sum reporter totals. Only scoped native/unit/controller coverage is claimed.",
+  "browserValidation": {
+    "source": "Native local app at http://127.0.0.1:4200/; tutorial attack lesson, no injected game state",
+    "viewports": [
+      {
+        "width": 390,
+        "height": 780,
+        "confirmBottom": 617,
+        "buttonHeight": 60
+      },
+      {
+        "width": 390,
+        "height": 600,
+        "confirmBottom": 375.906,
+        "buttonHeight": 60
+      },
+      {
+        "width": 1280,
+        "height": 800,
+        "confirmBottom": 620.711,
+        "buttonHeight": 60
+      }
+    ],
+    "observed": "Selected own Borg and opponent shield; attacker stayed untapped and shield count unchanged before confirmation; same-panel footer started native attack and next blocking decision.",
+    "consoleErrors": [],
+    "cleanup": "Preview tab closed, viewport reset, own local server stopped."
+  },
+  "compatibility": {
+    "unchangedFileSHA256": {
+      "dist/cards.json": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311",
+      "dist/details.json": "c90e8eaa1d301142fe9c12e9688dd6af66f334ecfaa4c01ab4072197de623b39",
+      "dist/catalogue.json": "a4186e3d804efc5fc96ec80a7c278ff5d3c92e2ec4f64467ec7d9caecf3c66f6",
+      "dist/engine.js": "671b14770a266aa72f8e86a94ded6e955b4d666ade7d657ba75ae214cbd1a244",
+      "dist/decks.js": "3ce78005ab2c4b1c5198a75f8e1b70fd395bbedc0f19d25e225fb4c4d8e9620a",
+      "dist/online.js": "30bce5a9bd0eef5bc25706ac6dec6582f1cf3083cd2d18d3ec66f26a5f73410a"
+    },
+    "saveFormats": "No card IDs, deck/room/history schema or engine changes. choiceReview is transient UI state; projected play cost is actor-only optional presentation metadata.",
+    "sourceSHA256": {
+      "dist/app.js": "ab59bce4499748f5918d860e375f1f68c06e092482c07c0ccc80558c5551f4d6",
+      "dist/battle-interaction-ui.js": "4db44664a158b00f8956273a7e05cdfc57833c41f76cc457649ef5849b975a3a",
+      "dist/beginner-practice.js": "2ff7820ca76b6992dbfcbad364d50b25bf5f4888e990f5bb2005cda9860fbcea",
+      "dist/hand-ui.js": "055157d923595dc2c52e49373254c1d252f1db1e151b1bf1279d1673799021db",
+      "dist/mana-payment-confirmation.css": "2518d157bdfa2f85aea1c2005cbe6a08bd184e459d850a364e4c3e7fe7d65d2c",
+      "dist/manual-ui.js": "d6e226498bd09bc69c7a35e8f99c1167293259a2d9c41c8a62f975dc64e55176",
+      "dist/online-ui.js": "2f6c30d6cb39589d559d40a287e8723f5fe97b76a195b1089d503b3316d93763",
+      "dist/selection-progress.js": "e4ef67ea307ca514a3fd635d9daedfd178bac614d1a1bc5012edaeade5da2d3f",
+      "server/duel-core.mjs": "82a00bc2fcf7361329168bd846312a5218cf5d1c475dc3e583a21d4ed7c39ea0",
+      "tests/app-features-fixture.mjs": "3746e5bc97509434c30b184677478a795fc163aa78a8b34d3094fcfaf53e3803",
+      "tests/beginner-guidance.test.mjs": "a15be160fcdf8207545f66325a9942334ecab17c01d28759b240ee5cae73d138",
+      "tests/manual-app.test.mjs": "cc229d8fa4d4fbc07f9b242ccb122a863d394d0f0326ba779ff15bb67f6a5855",
+      "tests/online-app.test.mjs": "51886a863a7e78dc1fc78dd9f97f9c324ce4c454a8ffc5cc65a894f5ca058cba",
+      "tests/online-ui.test.mjs": "c68354d9d12803ccec67f708eb906911f8ebba0a9d1486efc8ece7ae1a66a4ce",
+      "tests/battle-choice-flow.test.mjs": "d265f081e14bf91c3a1f9935c05b5f085d2a836fb4611dc655e2e56f249aa7bc"
+    }
+  },
+  "audit": {
+    "rows": 11926,
+    "normalizedUnique": 11926,
+    "supported": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1,
+    "excludedCard": "キズナ・チャージャー",
+    "command": "node tools/audit-card-support.mjs and actual dist/cards.json names normalized with dist/catalogue.js nameKey"
+  },
+  "check": "passed; final flow2844-release-check 25.34s exit0",
+  "remainingVerification": [
+    {
+      "target": "Previously open full npm test, manual-ui full file and native CPU/full-match groups",
+      "status": "preserved-interrupted-no-verdict",
+      "reason": "No full npm test or previously interrupted long group rerun; prior records including latestManaPaymentConfirmation2843 and latestLegendStrength2830 remain in progress."
+    },
+    {
+      "target": "Physical iPhone and remote two-account Netlify session",
+      "status": "not-run-this-turn",
+      "reason": "Native local app browser viewports and encrypted local online controller tests used; no physical-device or deployed two-account verdict claimed."
+    }
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "publication": {
+    "pushed": false,
+    "published": false,
+    "netlifyUpdated": false,
+    "nextRelease": "On a future explicit publish request, bump version and cache edges for app.js, manual-ui.js, online-ui.js, hand-ui.js, selection-progress.js, battle-interaction-ui.js, beginner-practice.js and mana-payment-confirmation.css; run release cache validation. Current public v0.722.65 remains unchanged."
+  }
+}

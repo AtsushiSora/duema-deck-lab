@@ -44,7 +44,7 @@ import {resolveChampions,championsHTML,isOriginalChampion} from './champions.js?
 import {shieldCards} from './shield-state.js';
 import {createAIPlayback,aiSpeedLabel,applyAIHighlights,AI_SPEEDS,aiPublicSnapshot,aiResultCues} from './ai-playback.js?v=0.722.42';
 import {createOnlineClient} from './online.js';
-import {onlineScreenHTML,onlinePrimaryAction,onlinePendingMove,onlineBoardAttack,onlineDialogContent} from './online-ui.js?v=0.722.42';
+import {onlineScreenHTML,onlinePrimaryAction,onlinePendingMove,onlineChoiceNeedsReview,onlineBoardAttack,onlineDialogContent} from './online-ui.js?v=0.722.42';
 import {createAccountClient} from './account.js';
 import {accountScreenHTML} from './account-ui.js';
 import {mergeAccountSnapshot} from './account-data.js';
@@ -54,7 +54,7 @@ import {attackRoute,previewAttackAction,updateBoardFeedback,bindAttackArrow} fro
 import {externalConditionStatus2750,setCards,card as battleCard,validateDeck,createGame,gameFinished,getLegalActions,attackLocked,chooseAI,step,runGame,runSummary,aggregate,power,manaValue,manaValueAt,playFaces,canCastSpell,effectiveCard,canUntap,shieldGuardSources,exLifeShields,exLifeShieldInfo,evolutionBases,isEvolution,selfTriggersStopped,abilitiesIgnored,genmuActive,peekDeckTop,visibleOpponentHand,RULE_VERSION,ENGINE_VERSION,AI_VERSION} from './engine.js?v=0.722.59';
 import {ORIGINAL,ADVANCE,deckFormat,formatLabel,sameDeckFormat,copyExtraDeck,extraDeckKeys,extraDeckZone,extraDeckCopyLimit,EXTRA_DECK_ZONES,requiredMainDeckSize} from './deck-format.js';
 import {PRESETS} from './decks.js';
-import {newManualUI,hyperModeModel,manualModel,manualScreenHTML,manualLogHTML,MANUAL_LOG_FILTERS,boardChoice,confirmEndTurn,manualPrimaryAction,manualShieldModel,manaZoneHTML,manaSummonHTML,graveZoneHTML,graveSummonStatusHTML,choiceSelectionModel,choiceDetailCard,rinneActionHTML} from './manual-ui.js?v=0.722.59';
+import {prepareManualChoiceReview,manualChoiceReviewAction,manualChoiceNeedsReview,manualSelectionScope,manualZoneCardView,newManualUI,hyperModeModel,manualModel,manualScreenHTML,manualLogHTML,MANUAL_LOG_FILTERS,boardChoice,confirmEndTurn,manualPrimaryAction,manualShieldModel,manaZoneHTML,manaSummonHTML,graveZoneHTML,graveSummonStatusHTML,choiceSelectionModel,choiceDetailCard,rinneActionHTML} from './manual-ui.js?v=0.722.59';
 import {resolveEnvironmentDecks,environmentSupport,groupEnvironmentDecks,ENVIRONMENT_TARGET} from './environment.js';
 import {resolveStarter25Decks,starter25Matches} from './starter25.js';
 import {prepareDeckCopy} from './deck-copy.js';
@@ -807,7 +807,8 @@ async function humanAction(i,confirmed=false,number=undefined,officialQrReading=
    showDialog('公式QRの能力を確認',`<div class="stack"><p>公式ページを開き、表示された能力を選んでください。</p><a class="btn" href="${QR_ABILITY_SOURCE}" target="_blank" rel="noopener noreferrer">公式の能力ページを開く ↗</a>${Object.entries(QR_ABILITIES2713).map(([key,row])=>`<button class="btn" data-action="manual-qr-choose" data-qr-key="${key}">${esc(row.text)}</button>`).join('')}<p class="small">能力を確認できない場合は、読み取らずに召喚できます。</p></div>`,`<button class="btn" data-action="close-dialog">対戦に戻る</button>`);return;
   }
  }
- if(!confirmed&&a.kind==='attack'){manualUI.attackChoice=clone(a);manualUI.attacker=a.uid;manualUI.confirm=null;manualUI.mobilePanel='closed';selectedHand=null;closeDialog();render();return;}
+ if(!confirmed&&a.kind==='attack'){manualUI.attackChoice=clone(a);manualUI.attacker=a.uid;manualUI.confirm=null;manualUI.mobilePanel='actions';selectedHand=null;closeDialog();render();return;}
+ if(!confirmed&&manualChoiceNeedsReview(s,a)){manualUI.choiceReview=prepareManualChoiceReview(s,a);closeDialog();render();return;}
  if(!confirmed&&confirmEndTurn(s,a)){manualUI.confirm=a.id;manualUI.mobilePanel='actions';render();return;}
  if(battle.practice&&s.decision?.type!=='manaPayment'){battleUndo.push(clone(s));battleUndo=battleUndo.slice(-20);}
  const playback=ensureAIPlayback(),before=playback.capture();playback.reset();recordBattleAction(battle,a,{manualMana:true,...(officialQrReading?{officialQrReading}:{})},step);playback.recordHuman(before);selectedHand=null;manualUI={...newBattleUI(),zoom:manualUI.zoom,zoomOpen:manualUI.zoomOpen,zoomScroll:manualUI.zoomScroll,aiSpeed:manualUI.aiSpeed,fast:manualUI.fast,logOpen:manualUI.logOpen,logFilter:manualUI.logFilter,logLimit:manualUI.logLimit,choiceOrigin:manualUI.choiceOrigin,choiceContext:manualUI.choiceContext};closeDialog();render();scheduleAI();
@@ -945,7 +946,7 @@ function selectDeckDialog(){const savedOnly=view==='strongest';showDialog(savedO
 function onlineEntryHTML(){return '<section class="panel online-lobby"><div class="row spread"><div><strong>友達とオンライン対戦</strong><p class="small">ルームコードで参加して、アカウント同士で対戦。</p></div><button class="btn primary" data-action="nav" data-view="online">友達と対戦する</button></div></section>';}
 function onlineDeck(){return saved.decks.find(d=>d.id===onlineDeckId&&!validateDeck(d).length)||saved.decks.find(d=>!validateDeck(d).length);}
 function showOnlineDialog(kind,options={}){
- const room=onlineState.room,content=onlineDialogContent(room,{kind,...options},{connected:onlineState.connected,art});
+ const room=onlineState.room,content=onlineDialogContent(room,{kind,...options},{connected:onlineState.connected,art,busy:onlineState.busy,actionContext:onlineActionScope?.token||''});
  if(!accountState.user||!content)return false;
  showDialog(content.title,content.html);
  onlineDialog={uid:accountState.user.uid,code:room.code,kind,...options,title:content.title,html:content.html};return true;
@@ -953,12 +954,12 @@ function showOnlineDialog(kind,options={}){
 function syncOnlineDialog(){
  const scope=onlineDialog;if(!scope)return;
  if(!dialog.open||view!=='online'||scope.uid!==accountState.user?.uid||scope.code!==onlineState.room?.code){closeDialog();return;}
- const content=onlineDialogContent(onlineState.room,scope,{connected:onlineState.connected,art});
+ const content=onlineDialogContent(onlineState.room,scope,{connected:onlineState.connected,art,busy:onlineState.busy,actionContext:onlineActionScope?.token||''});
  if(!content){closeDialog();return;}
  if(scope.title===content.title&&scope.html===content.html)return;
  const scroll=$('#dialog .dialog-content')?.scrollTop||0,focused=dialog.contains?.(document.activeElement)?document.activeElement:null;
  const focusKey=focused?{uid:focused.dataset?.uid,action:focused.dataset?.action,id:focused.dataset?.id,mode:focused.dataset?.mode}:null;
- showOnlineDialog(scope.kind,{player:scope.player,zone:scope.zone,displayMode:scope.displayMode});
+ showOnlineDialog(scope.kind,{player:scope.player,zone:scope.zone,displayMode:scope.displayMode,cardUid:scope.cardUid});
  if(focusKey){const buttons=Array.from(dialog.querySelectorAll?.('[data-action]')||[]),target=buttons.find(el=>el.dataset.action===focusKey.action&&el.dataset.uid===focusKey.uid&&el.dataset.id===focusKey.id&&el.dataset.mode===focusKey.mode)||buttons.find(el=>el.dataset.action==='close-dialog');target?.focus?.({preventScroll:true});}
  const area=$('#dialog .dialog-content');if(area)area.scrollTop=scroll;
 }
@@ -991,7 +992,7 @@ async function initOnline(){await initAccount();if(location.origin==='https://at
 async function onlineMove(index,confirmed=false,number){
  const room=onlineState.room,g=room?.game,a=g?.actions?.find(a=>a.id===Number(index));
  if(view!=='online'||!a||room.phase!=='playing'||g.actor!==room.seat||onlineState.busy||!onlineState.connected)return;
- if(!confirmed&&(a.kind==='attack'||a.kind==='endTurn'&&g.actions.some(a=>a.kind==='attack'))){onlinePending={revision:room.revision,action:clone(a)};onlineActionsOpen=true;render();return;}
+ if(!confirmed&&(a.kind==='attack'||a.kind==='endTurn'&&g.actions.some(a=>a.kind==='attack')||onlineChoiceNeedsReview(room,a))){onlinePending={revision:room.revision,action:clone(a)};onlineActionsOpen=true;render();return;}
  await onlineClient?.move(a.id,number);
 }
 function onlineMenu(){const r=onlineState.room;if(!r?.game)return;const conditions=r.game.externalConditions2750?.length&&r.phase==='playing'?'<button class="btn" data-action="online-conditions">場外の状況を更新</button>':'';showDialog('オンライン対戦メニュー','<p class="small">ページを閉じても対戦は保存されます。同じアカウントで「進行中の対戦を再開」から戻れます。手札・山札・シールドの中身は相手に送信しません。</p>',`${conditions}${r.game.actor===r.seat&&r.phase==='playing'?'<button class="btn" data-action="online-all-actions">使える操作を見る</button>':''}<button class="btn" data-action="battle-layout-picker">対戦画面のレイアウト</button><button class="btn" data-action="display-settings">画面の色・表示設定</button><button class="btn" data-action="online-log">対戦ログ</button><button class="btn" data-action="online-account">アカウント</button><button class="btn" data-action="online-leave">対戦画面を離れる</button>${r.phase==='playing'&&!r.drawOffer?'<button class="btn" data-action="online-draw-offer" data-code="'+esc(r.code)+'">引き分けを提案する</button>':''}${r.phase==='playing'?'<button class="btn" data-action="online-confirm-resign">投了する</button>':''}<button class="btn primary" data-action="close-dialog">盤面へ戻る</button>`);}
@@ -1130,12 +1131,13 @@ document.addEventListener('click',async event=>{
  else if(action==='online-copy-code'||action==='online-copy-link'){const code=onlineState.room?.code;if(code){const text=action==='online-copy-code'?code:location.origin+location.pathname+'?view=online&room='+code;try{await navigator.clipboard.writeText(text);toast('コピーしました');}catch{showDialog('招待コード',`<div class="link-box">${esc(text)}</div><p class="small">長押ししてコピーしてください。</p>`);}}}
  else if(action==='online-card'){const r=onlineState.room,target=onlineBoardAttack(r,onlineSelected,el.dataset.uid);if(target){await onlineMove(target.id);}else{onlinePending=null;onlineSelected=onlineSelected===el.dataset.uid?null:el.dataset.uid;const g=r?.game,attacker=r?.phase==='playing'&&g?.actor===r.seat&&!g.waitingForChoice&&!g.decision&&g.phase==='attack'&&g.players[r.seat].battle.some(x=>x.uid===onlineSelected)&&g.actions.some(a=>a.kind==='attack'&&a.uid===onlineSelected);onlineActionsOpen=!attacker;onlinePage=0;render();}}
  else if(action==='online-actions-close'){onlineActionsOpen=false;render();}
+ else if(action==='online-pick-card'&&['mana','grave','extra','abyss'].includes(el.dataset.zone)&&!onlineState.room?.game?.waitingForChoice){if(showOnlineDialog('use',{player:Number(el.dataset.player),zone:el.dataset.zone,cardUid:el.dataset.uid}))return;}
  else if(action==='online-pick-card'){closeDialog();onlinePending=null;onlineSelected=el.dataset.uid;onlineActionsOpen=true;onlinePage=0;render();}
  else if(action==='online-field')showOnlineDialog('field',{player:Number(el.dataset.player)});
  else if(action==='online-actions-toggle'){onlineActionsOpen=!onlineActionsOpen;render();}
  else if(action==='online-all-actions'){closeDialog();onlinePending=null;onlineActionsOpen=true;onlineSelected=null;onlinePage=0;render();}
  else if(action==='online-page'){onlinePage=Math.max(0,Number(el.dataset.page)||0);render();}
- else if(action==='online-move'){const room=onlineState.room;if(room&&String(room.revision)===el.dataset.revision)await onlineMove(a);}
+ else if(action==='online-move'){const room=onlineState.room;if(room&&String(room.revision)===el.dataset.revision){closeDialog();await onlineMove(a);}}
  else if(action==='online-number-submit'){
   const room=onlineState.room,g=room?.game;
   if(!g?.numberChoice||String(room.revision)!==el.dataset.revision||g.actor!==room.seat||onlineState.busy||!onlineState.connected)return;
@@ -1153,11 +1155,11 @@ document.addEventListener('click',async event=>{
   const room=onlineState.room;if(!room||String(room.revision)!==el.dataset.revision)return;
   const primary=onlinePrimaryAction(room,onlineSelected,onlinePending);if(primary.disabled||primary.command!=='result'&&(onlineState.busy||!onlineState.connected))return;
   if(primary.command==='move')await onlineMove(primary.move.id);
-  else if(primary.command==='confirmAttack'){const pending=onlinePendingMove(room,onlinePending);if(pending)await onlineMove(pending.id,true);}
+  else if(['confirmAttack','confirmMove'].includes(primary.command)){const pending=onlinePendingMove(room,onlinePending);if(pending)await onlineMove(pending.id,true);}
   else{onlineActionsOpen=true;render();}
  }
  else if(action==='online-clear-selection'){onlinePending=null;onlineSelected=null;onlineActionsOpen=false;render();}
- else if(action==='online-cancel-move'){onlinePending=null;onlineActionsOpen=false;render();}
+ else if(action==='online-cancel-move'){onlinePending=null;onlineActionsOpen=true;render();}
  else if(action==='online-confirm-move'){const room=onlineState.room,pending=onlinePendingMove(room,onlinePending);if(pending&&String(room.revision)===el.dataset.revision&&pending.id===a)await onlineMove(a,true);}
  else if(action==='online-feedback-prev'||action==='online-feedback-next')onlineClient?.reviewFeedback(action==='online-feedback-prev'?-1:1);
  else if(action==='online-menu')onlineMenu();
@@ -1304,10 +1306,12 @@ document.addEventListener('click',async event=>{
   else{const c=s.players[who].battle.find(x=>x.uid===uid);if(c)showManualStatus(who,uid);}
  }
  else if(action==='manual-clear-attacker'){manualUI.attacker=null;manualUI.attackChoice=null;manualUI.mobilePanel='closed';render();}
- else if(action==='manual-selection-remove'){if(battle?.state.decision&&el.dataset.context===manualModel(battle.state,manualUI).context)await humanAction(a);}
+ else if(action==='manual-selection-remove'){if(!battle||view!=='manual')return;if(el.dataset.selectionScope&&el.dataset.selectionScope!==manualSelectionScope(battle.state))return;if(battle?.state.decision&&el.dataset.context===manualModel(battle.state,manualUI).context)await humanAction(a);}
  else if(action==='manual-cancel-payment'){const m=battle&&manualModel(battle.state,manualUI),cancel=m?.actions.find(a=>a.kind==='cancelMana');if(cancel)await humanAction(cancel.id);}
+ else if(action==='manual-cancel-choice'){manualUI.choiceReview=null;manualUI.mobilePanel='actions';render();}
+ else if(action==='manual-confirm-choice'){const move=battle&&manualChoiceReviewAction(battle.state,manualUI);if(view==='manual'&&move&&move.id===a&&el.dataset.review===manualUI.choiceReview?.token)await humanAction(move.id,true);}
  else if(action==='manual-cancel-attack'){manualUI.attackChoice=null;manualUI.mobilePanel='closed';render();}
- else if(action==='manual-confirm-attack'){const attack=previewAttackAction(battle.state,manualUI);if(attack&&attack.id===a)await humanAction(attack.id,true);else{manualUI.attackChoice=null;render();}}
+ else if(action==='manual-confirm-attack'){if(!battle||view!=='manual')return;const attack=previewAttackAction(battle.state,manualUI);if(attack&&attack.id===a)await humanAction(attack.id,true);else{manualUI.attackChoice=null;render();}}
  else if(action==='manual-cancel-end'){manualUI.confirm=null;manualUI.mobilePanel='closed';render();}
  else if(action==='manual-confirm-end'){if(manualUI.confirm===a&&getLegalActions(battle.state).some(x=>x.id===a&&x.kind==='endTurn'))await humanAction(a,true);}
  else if(action==='manual-hand-toggle'){manualUI.handOpen=!manualUI.handOpen;manualUI.panelMinimized=false;render();}
@@ -1402,7 +1406,8 @@ document.addEventListener('click',async event=>{
  else if(action==='undo-battle'){clearTimeout(battleTimer);if(battleUndo.length){aiPlayback?.reset();battle.state=battleUndo.pop();delete battle.actionExplanation;battle.visual=null;selectedHand=null;manualUI={...newBattleUI(),zoom:manualUI.zoom,zoomOpen:manualUI.zoomOpen,zoomScroll:manualUI.zoomScroll,aiSpeed:manualUI.aiSpeed,fast:manualUI.fast,logOpen:manualUI.logOpen,logFilter:manualUI.logFilter,logLimit:manualUI.logLimit};closeDialog();render();scheduleAI();}}
  else if(action==='evolution-stack'){const c=battle.state.players[Number(el.dataset.player)].battle.find(x=>x.uid===el.dataset.uid);if(c)showDialog(c.godLinks?.length?'リンクしているゴッド':'重ねているカード',`<p class="small mb16">${c.godLinks?.length?'リンクして1体になっているゴッドを表示しています。':'下にあるカードを上から順に表示しています。'}</p>${[c,...evolutionLayers(c)].map((x,i)=>`<div class="deck-detail-row">${x.faceDown?'<span class="shield-card">？</span>':art(x.cardId,{artId:x.artId})}<div><strong>${esc(x.faceDown?'裏向きのカード':card(x).name)}</strong><p class="small">${c.godLinks?.length?'ゴッド '+(i+1):i?(isEvolution(c)?'進化元 ':'下のカード ')+i:'一番上のカード'}</p></div></div>`).join('')}`);}
  else if(action==='manual-faceup-shields'){const owner=Number(el.dataset.player),p=battle?.state.players[owner];if(p)showDialog('表向きのシールドカード',p.shields.flatMap((root,i)=>shieldCards(root).filter(x=>x.faceUp).map(x=>`<div class="deck-detail-row">${art(x.cardId,{artId:x.artId})}<div class="grow"><strong>${esc(card(x).name)}</strong><p class="small">シールド${i+1} · ${shieldCards(root).length}枚の束</p></div><button class="btn sm" data-action="card-detail" data-id="${esc(x.cardId)}">能力</button></div>`)).join('')||'<p>表向きのカードはありません。</p>');}
- else if(action==='manual-zone-choice'){if(el.dataset.context&&el.dataset.context!==manualModel(battle.state,manualUI).context)return;const a=getLegalActions(battle.state).find(a=>a.id===Number(el.dataset.index));if(a&&a.player===0){closeDialog();await humanAction(a.id);}}
+ else if(action==='manual-zone-card'){if(!battle||view!=='manual')return;const owner=Number(el.dataset.player),zone=el.dataset.zone,content=manualZoneCardView(battle.state,owner,zone,el.dataset.uid,{art});if(content)showDialog(content.title,content.html,content.actions);}
+ else if(action==='manual-zone-choice'){if(!battle||view!=='manual')return;if(el.dataset.context&&el.dataset.context!==manualModel(battle.state,manualUI).context)return;const a=getLegalActions(battle.state).find(a=>a.id===Number(el.dataset.index));if(a&&a.player===0&&(!el.dataset.sourceUid||a.uid===el.dataset.sourceUid&&a.origin===el.dataset.sourceZone)){closeDialog();await humanAction(a.id);}}
  else if(action==='zone-detail'){if(battle?.spectator){showSpectatorZone(Number(el.dataset.player),el.dataset.zone);return;}const owner=Number(el.dataset.player),p=battle.state.players[owner],zone=el.dataset.zone,d=battle.state.decision;const inspectHand=d?.player===0&&['g13_Murder','g37DarkMasters'].includes(d.task?.op);const shownHand=zone==='hand'&&owner===1?(inspectHand?p.hand:visibleOpponentHand(battle.state,0)):[];if(!['mana','grave','extra','seals','abyss'].includes(zone)&&!shownHand.length)return;const labels={hand:'確認中の相手の手札',mana:'マナゾーン',grave:'墓地',extra:'超次元ゾーン',seals:'封印',abyss:'深淵ゾーン'};if(zone==='grave'&&!battle.state.decision){showDialog((owner?'相手':'自分')+'の墓地',graveZoneHTML(battle.state,owner,{art}));return;}if(zone==='mana'&&!p.mana.some(c=>boardChoice(battle.state,manualUI,owner,zone,c.uid))){const rows=p.mana,ready=rows.filter(x=>!x.tapped).reduce((n,x)=>n+manaValueAt(battle.state,owner,x),0),total=rows.reduce((n,x)=>n+manaValue(battleCard(x)),0);showDialog((owner?'相手':'自分')+'のマナゾーン',`<p class="mana-zone-summary">使用可能 <strong>${ready}</strong> / 合計 ${total}マナ · ${rows.length}枚</p><p class="small">未使用は縦向き、使用済みは横向きで表示します。</p>${manaSummonHTML(battle.state,owner,{art})}${rows.length?manaZoneHTML(rows,{art,owner,state:battle.state}):'<p>カードはありません。</p>'}`);return;}const rows=zone==='hand'?shownHand:p[zone]||[];showDialog(labels[zone],rows.map(c=>{const a=boardChoice(battle.state,manualUI,owner,zone,c.uid),hidden=zone==='seals'||c.faceDown&&owner===1;return `<div class="deck-detail-row">${hidden?'':art(c.cardId,{artId:c.artId})}<div class="grow"><strong>${esc(hidden?(zone==='seals'?'裏向きの封印':'裏向きのマナ'):c.faceDown?'裏向き：'+battleCard(c.cardId).name:card(c).name)}</strong><div class="small">${hidden?'中身は非公開です':card(c).civ}${zone==='mana'?' / '+(c.tapped?'使用済み':'使用可能'):''}</div></div>${a?`<button class="btn primary sm" data-action="manual-zone-choice" data-index="${a.id}">選ぶ</button>`:''}</div>`;}).join('')||'<p class="small">カードはありません。</p>');}
  else if(action==='leave-battle')showDialog(battle?.spectator?'観戦を終了しますか？':'対戦を終了しますか？',battle?.tournamentId?'<p class="small">途中経過を保存してトーナメント表へ戻ります。</p>':'<p class="small">現在の対戦は保存されません。</p>',`<button class="btn" data-action="close-dialog">${battle?.spectator?'観戦を続ける':'対戦を続ける'}</button><button class="btn primary" data-action="end-battle">終了する</button>`);
  else if(action==='end-battle'){const returnView=battle?.strongestCPU?'strongest':battle?.tournamentId?'tournament':battle?.challengeId?'challenge':'battle';clearTimeout(battleTimer);aiPlayback?.dispose();aiPlayback=null;aiPlaybackBattle=null;battle=null;closeDialog();view=returnView;render();}

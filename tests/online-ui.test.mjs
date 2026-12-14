@@ -132,7 +132,7 @@ test('online dialog renderer rejects invalid scopes, protects hidden faces and l
 for(const kind of ['ordinary','confirm','number','mana','lobby','waiting'])test('online action context '+kind+' renders the same opaque scope on every mutating control',()=>{
  const state=fixture();state.room.revision=7;state.room.code='1122334455667788';const g=state.room.game;let pending=null,expected;
  if(kind==='ordinary')expected=['online-primary','online-move'];
- if(kind==='confirm'){g.actions=[{id:9,kind:'attack',label:'攻撃する',uid:'bhost',target:'player'}];pending={revision:7,action:g.actions[0]};expected=['online-primary','online-confirm-move'];}
+ if(kind==='confirm'){g.actions=[{id:9,kind:'attack',label:'攻撃する',uid:'bhost',target:'player'}];pending={revision:7,action:g.actions[0]};expected=['online-confirm-move'];}
  if(kind==='number'){g.numberChoice=true;g.actions=[{id:11,kind:'choose',number:3,label:'3を宣言'}];expected=['online-primary','online-move','online-number-submit'];}
  if(kind==='mana'){g.manaPayment={amount:0,cost:1,colors:[],cards:[{uid:'mana1',name:'mana',colors:[],value:1,selected:false}]};g.actions=[{id:12,kind:'selectMana',uid:'mana1'},{id:13,kind:'confirmMana'},{id:14,kind:'cancelMana'}];expected=['online-pay-mana'];}
  if(kind==='lobby'){state.room=null;expected=['online-create','online-join'];}
@@ -147,7 +147,7 @@ test('online action context is escaped without exposing an account identifier in
 for(const player of[0,1])test('mana list illustrations preserve actions and tapped state while hidden mana never requests a face '+player,async()=>{
  const{onlineDialogContent}=await import('../dist/online-ui.js'),s=fixture(),cards=[{...c('open-mana','公開マナ'),tapped:true},{...c('crystal-mana','裏向きのマナ'),privateFace:{id:'private-original',name:'持ち主だけの情報'}},{uid:'hidden-mana',id:'do-not-load',name:'do-not-render',hidden:true}],calls=[];
  s.room.game.players[player].mana=cards;const before=structuredClone(s),html=onlineDialogContent(s.room,{kind:'zone',player,zone:'mana'},{connected:false,art:id=>{calls.push(id);return `<span data-art="${id}"></span>`;}}).html;
- assert.deepEqual(calls,['open-mana']);assert.match(html,/data-art="open-mana"/);assert.match(html,/online-mana-grid/);assert.match(html,/online-mana-card is-tapped/);assert.match(html,/タップ中/);assert.match(html,/最後に確認した内容/);assert.match(html,/data-action="online-pick-card" data-uid="open-mana"/);assert.doesNotMatch(html,/do-not-load|do-not-render/);assert.equal((html.match(/online-mana-back/g)||[]).length,2);assert.deepEqual(s,before);
+ assert.deepEqual(calls,['open-mana']);assert.match(html,/data-art="open-mana"/);assert.match(html,/online-mana-grid/);assert.match(html,/online-mana-card is-tapped/);assert.match(html,/タップ中/);assert.match(html,/最後に確認した内容/);assert.match(html,/data-action="online-pick-card"[^>]*data-uid="open-mana"/);assert.doesNotMatch(html,/do-not-load|do-not-render/);assert.equal((html.match(/online-mana-back/g)||[]).length,2);assert.deepEqual(s,before);
 });
 test('online board mana previews use the same public faces for both players and retain the existing zone button',()=>{
  const s=fixture();for(const p of s.room.game.players)p.mana=[c('visible-'+p.name),{uid:'hidden-'+p.name,hidden:true,id:'private-'+p.name}];const seen=[],html=onlineScreenHTML(s,{user:{},art:id=>{seen.push(id);return `<span data-art="${id}"></span>`;}});
