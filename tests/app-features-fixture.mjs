@@ -35,3 +35,5 @@ export * from '../dist/battle-next-action.js';
 
 export * from '../dist/card-finder.js';
 export * from '../dist/battle-result-cues.js';
+
+export * from '../dist/battle-commentary.js';

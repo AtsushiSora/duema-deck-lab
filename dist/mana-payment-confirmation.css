@@ -100,3 +100,10 @@ body.tabletop-playing .battle-operation-badge{font-size:clamp(6px,1.9vw,10px);pa
 .battle-next-toggle>small{font-size:9px;line-height:11px;letter-spacing:.03em;font-weight:800}
 .battle-next-toggle[aria-pressed="false"]{background:var(--battle-raised,#fff);color:var(--battle-ink,#234c3a);border-style:dashed}
 .battle-next-toggle[aria-pressed="true"]{box-shadow:inset 0 -3px 0 var(--battle-accent,#087e5e)}
+
+.battle-commentary{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:18;box-sizing:border-box;width:calc(100% - 32px);max-width:300px;padding:8px 12px;border:1px solid var(--battle-line,#82ae9b);border-radius:12px;background:var(--battle-surface,#f5fcf7);color:var(--battle-ink,#163e32);box-shadow:0 3px 12px #0003;pointer-events:none;text-align:left}
+.battle-commentary>small{display:block;font-size:10px;line-height:1.3;margin-bottom:3px}
+.battle-commentary>strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+
+.tabletop-status-copy[data-action="battle-commentary-toggle"]{cursor:pointer}
+.tabletop-status-copy[data-action="battle-commentary-toggle"]:focus-visible{outline:2px solid currentColor;outline-offset:-2px}

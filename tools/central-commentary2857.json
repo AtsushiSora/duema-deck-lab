@@ -1,0 +1,187 @@
+{
+  "status": "verified-local-not-published",
+  "baselineCommit": "4869a6d03b0d4eb976b94e9a77da31a1ec47985c",
+  "checkedAt": "2026-12-15T07:28:54.385343+09:00",
+  "versionPrepared": "0.722.72",
+  "request": "Both the upper-left commentary and the … match menu toggle commentary between central and compact header display.",
+  "changes": [
+    "Upper-left narration is a native aria-pressed button. Clicking switches to central public commentary, clicking again restores the header text. It replaces the old AI-detail click at that location; logs and playback controls remain.",
+    "The manual, observation and friend match menus expose the same 中央実況 ON/OFF setting. No extra toolbar button crowds narrow screens.",
+    "Independent device-only duema-central-commentary-v1, default header mode, storage failure fallback warning. Excluded from update/manual UI snapshots; existing save formats unchanged.",
+    "Central text comes from the existing sanitized local AI/result cue or the online server-projected feedback/events. No hidden card identity or raw private log lookup is added.",
+    "Central panel passes pointer events through, temporarily disappears during card/payment/target selection, and fits within the visible field independently of hand area. It avoids the movable next-action panel, responds to its drag and cleans up all observers/listeners.",
+    "The separate next-action guidance ON/OFF remains independent. Toggling commentary never performs a game action, changes a room revision, resets selected cards or advances paused CPU playback.",
+    "Prepared v0.722.72 and new module/cache import aliases locally."
+  ],
+  "validation": [
+    {
+      "name": "commentary2857-final-unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-commentary.test.mjs",
+        "tests/battle-next-action-drag.test.mjs",
+        "tests/battle-next-action.test.mjs",
+        "tests/battle-usability2851.test.mjs",
+        "tests/app-updates.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.839,
+      "log": "tmp/duema-rest24/commentary2857-final-unit.log",
+      "evidence": "tools/central-commentary-evidence2857/commentary2857-final-unit.log.gz",
+      "sha256": "ccdfaa1f454d860fe78cbd6749f57226454ea6ad0cfecdd91d7b9df1333a0f81",
+      "casesPassed": 33
+    },
+    {
+      "name": "commentary2857-toolbar",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=^tabletop merges CPU status|^compact playback|^layout2786",
+        "tests/tabletop-view.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.622,
+      "log": "tmp/duema-rest24/commentary2857-toolbar.log",
+      "evidence": "tools/central-commentary-evidence2857/commentary2857-toolbar.log.gz",
+      "sha256": "000355f81ef77c8732acf576cbc4bcbd485e7dbc8c930bdbef6a3155db1cea57",
+      "casesPassed": 3
+    },
+    {
+      "name": "commentary2857-controller",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=commentary2857|toggle2856|next2848|flow2845",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.498,
+      "log": "tmp/duema-rest24/commentary2857-controller.log",
+      "evidence": "tools/central-commentary-evidence2857/commentary2857-controller.log.gz",
+      "sha256": "aaeda1775de44251d07cc7925529bd8ec958bce4f838f16c6d72f7e51cf5ed6b",
+      "casesPassed": 15
+    },
+    {
+      "name": "commentary2857-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.844,
+      "log": "tmp/duema-rest24/commentary2857-check.log",
+      "evidence": "tools/central-commentary-evidence2857/commentary2857-check.log.gz",
+      "sha256": "43ee49218f97deaf3f76392d8ec1ba55d5bc7ee57404a87350cb6d9073c06380",
+      "casesPassed": null
+    }
+  ],
+  "casesPassed": 51,
+  "earlierRuns": [
+    {
+      "log": "tools/central-commentary-evidence2857/commentary2857-initial.log.gz",
+      "result": "Initial new unit fixture had a missing closing brace; corrected. Three controller cases passed in that run."
+    },
+    {
+      "log": "tools/central-commentary-evidence2857/commentary2857-unit.log.gz",
+      "seconds": 59.857,
+      "result": "48 passed / one stale toolbar assertion failed. Verified baseline 4869a6d0 already renders the unified header in expanded mode, updated the stale assertion and new click action. The failed toolbar case and related controls then passed in a focused 3-case run. The slow 24-card rendering cases were not repeated."
+    }
+  ],
+  "browser": {
+    "origin": "http://127.0.0.1:4200/?app_update=0.722.72",
+    "method": "Native UI clicks and drag; no injected match state",
+    "viewports": [
+      "390x780",
+      "320x640"
+    ],
+    "observed": [
+      "Clicked upper-left 実況を中央に表示; center showed the real startup narration in a 300x55 panel at x45/y373.78 and header showed restore control. TURN1, hand5 and mana0/0 unchanged.",
+      "Opened … menu; 中央実況 ON reflected header state. Clicking it closed the menu and restored upper-left narration; central panel count became zero.",
+      "Re-enabled commentary and next-action guidance independently. Narration bottom337.84 and action prompt top345.77 were separated.",
+      "Dragged next-action panel to top205.80..316.80; narration repositioned to373.78..428.78.",
+      "At320px narration stayed visible at x16..304, y309.09..364.09.",
+      "Console errors empty. Viewport reset and verification tab closed."
+    ]
+  },
+  "nameKeyAudit": {
+    "before": 11926,
+    "after": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1,
+    "excludedCard": "キズナ・チャージャー"
+  },
+  "sourceSha256": {
+    "dist/app-updates.js": "ef14265075c5839090b35f022b3ca34e669e09168cf15f1ede686fb48ac890ec",
+    "dist/app.js": "b9c14069ad2884f98b1a5ea61905f206e7a832e99f3391c95a675dfd15cc9f82",
+    "dist/index.html": "10911467b4cd95c0ec1cbf74c58b70b4004ce00d2d6a85752e08fbae8a0318ce",
+    "dist/mana-payment-confirmation.css": "1e48922e63a60103b6a9f3e07171c643ba352dded5eaa2be6f145a0aa7a1c883",
+    "dist/manual-ui.js": "d533c8c665614fc1b6e79f788fb5d544a3d1223d43aaca1d2c01b70709ec86e7",
+    "dist/online-ui.js": "5d2ab2959f83fc4657dda88b7083dde44fe4190f35bc5b9213cdb4f5361c8c83",
+    "dist/release-notes.js": "a80b4fbc0b66d2f648c265cf4ca5037b5ab0582bbb9f2c8758ed14acba1e7436",
+    "dist/release.json": "d2c3c542f4c919acac93d62c422d69c6475968e4951614337ab8b654aed33f60",
+    "dist/tabletop-view.js": "60c002d107732a708604b99fcc6987d8641df8830b8ca595885819f45015b8c6",
+    "package-lock.json": "27c2f67b0f56924ca41c87a7ee69b073614bc7a75ad78b6136686266ea6b1f90",
+    "package.json": "a14628f8dbc592644aca0ee2887b1a9df5836e20bd50fb4e7ff7140eb50b519e",
+    "tests/app-features-fixture.mjs": "68ac6840f3abf21e0ff3e938741e26f9a78308ef4f04fd6c06990c1c21a04fe7",
+    "tests/battle-usability2851.test.mjs": "f8a47c132385f48d7f5243bb25b7a7ef035a0f4dc983c073c36ecd17cf8a19d3",
+    "tests/manual-app.test.mjs": "7da299454581e13366c5cefc8799b66e2831d05590dcaab63b22c14f024a06a1",
+    "tests/online-app.test.mjs": "afb67a889ae961fb9d7e88e88b69475f91ba6c7000fad8acadff5015efa08fa5",
+    "tests/tabletop-view.test.mjs": "b69197d1c543795d800482b942d059e0ef3eead95599f481d11f5865ae1242b2",
+    "dist/battle-commentary.js": "a190a779dd21e8cfaabcd7cf6c9b1a572ff769b7151ece00f9bc76e141377174",
+    "tests/battle-commentary.test.mjs": "0761aa4df916d7f0bb1f717453e0951753882c76b8bd6c1ce2e6556ef77a0294"
+  },
+  "unchanged": [
+    {
+      "file": "dist/cards.json",
+      "sha256": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311"
+    },
+    {
+      "file": "dist/catalogue.js",
+      "sha256": "78b5ee32597632fcb375445fef5b544df151f32ad8a29eab3ae8ce01052e0b1e"
+    },
+    {
+      "file": "dist/engine.js",
+      "sha256": "671b14770a266aa72f8e86a94ded6e955b4d666ade7d657ba75ae214cbd1a244"
+    },
+    {
+      "file": "dist/online.js",
+      "sha256": "87586c21d46d3f1940c8cf065409c5dc15ab8ac70c9b7e72950be3e705b334d0"
+    },
+    {
+      "file": "dist/decks.js",
+      "sha256": "3ce78005ab2c4b1c5198a75f8e1b70fd395bbedc0f19d25e225fb4c4d8e9620a"
+    },
+    {
+      "file": "server/duel-core.mjs",
+      "sha256": "82a00bc2fcf7361329168bd846312a5218cf5d1c475dc3e583a21d4ed7c39ea0"
+    },
+    {
+      "file": "server/duel-handler.mjs",
+      "sha256": "c62a27934449e056783a857dd39ac2341c1042d57d99789230bfab4ffe05b8ae"
+    }
+  ],
+  "remainingVerification": [
+    {
+      "target": "Physical iPhone and deployed real two-account behavior",
+      "status": "not-run-this-turn",
+      "reason": "Native responsive UI and local encrypted friend controller checks used. No deployment authorized."
+    },
+    {
+      "target": "Earlier full/long suites, reprint audits and cold startup performance",
+      "status": "preserved",
+      "reason": "No full npm test or prior interrupted long group repeated. Historical progress remains unchanged; no global all-tests claim."
+    }
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}
