@@ -25,12 +25,13 @@ export function nextActionCollapseHTML(prompt,{prefix,context='',revision,hidden
  const label=prompt.open?'操作縮小':'操作を開く';
  return `<button type="button" class="dock-primary battle-operation-collapse" data-action="${prefix}-next-${prompt.open?'board':'open'}" data-next-header data-token="${esc(prompt.token)}" data-context="${esc(context)}"${revision===undefined?'':` data-revision="${esc(revision)}"`} aria-label="${label}"${!prompt.open&&disabled?' disabled':''}>${label}</button>`;
 }
+const nextMovementHTML=()=>`<div class="battle-next-movement" role="group" aria-label="操作案内の位置を移動">${[['left','左','←'],['up','上','↑'],['down','下','↓'],['right','右','→']].map(([direction,label,arrow])=>`<button type="button" data-next-move="${direction}" aria-label="操作案内を${label}へ移動" title="${label}へ移動">${arrow}</button>`).join('')}</div>`;
 export function nextActionPromptHTML(prompt,{prefix,context='',revision,disabled=false,hidden=false,overviewControl=''}={}){
  if(!prompt?.model||hidden)return '';
  const attrs=`data-token="${esc(prompt.token)}" data-context="${esc(context)}"${revision===undefined?'':` data-revision="${esc(revision)}"`}`;
- const description='白い余白をドラッグして移動できます。枠にフォーカスすると矢印キーでも移動できます。';
- if(!prompt.open)return `<div class="battle-next-action is-collapsed" data-next-state="compact" tabindex="0" role="group" aria-label="次の操作の案内" aria-description="${description}${prompt.model.required?'必要な効果の選択が残っています。':''}"><button class="btn" data-next-compact-button data-action="${prefix}-next-open" ${attrs}${disabled?' disabled':''}>次の操作を開く</button>${overviewControl}</div>`;
- return `<section class="battle-next-action" data-next-state="full" tabindex="0" aria-label="次の操作の案内" aria-description="${description}"><div class="battle-next-tools">${overviewControl}<button type="button" data-next-description aria-expanded="false">説明</button></div><p data-next-description-text hidden>${esc(prompt.model.description)}</p><div class="battle-next-buttons"><button class="btn primary" data-action="${prefix}-next-open" ${attrs}${disabled?' disabled':''}>${esc(prompt.model.label)} ›</button><button class="btn" data-action="${prefix}-next-board" ${attrs}>盤面に戻る</button></div></section>`;
+ const description='矢印ボタンや余白のドラッグで移動できます。枠にフォーカスすると矢印キーでも移動できます。';
+ if(!prompt.open)return `<div class="battle-next-action is-collapsed" data-next-state="compact" tabindex="0" role="group" aria-label="次の操作の案内" aria-description="${description}${prompt.model.required?'必要な効果の選択が残っています。':''}"><button class="btn" data-next-compact-button data-action="${prefix}-next-open" ${attrs}${disabled?' disabled':''}>次の操作を開く</button>${overviewControl}${nextMovementHTML()}</div>`;
+ return `<section class="battle-next-action" data-next-state="full" tabindex="0" aria-label="次の操作の案内" aria-description="${description}"><div class="battle-next-tools">${overviewControl}<button type="button" data-next-description aria-expanded="false">説明</button></div><p data-next-description-text hidden>${esc(prompt.model.description)}</p><div class="battle-next-buttons"><button class="btn primary" data-action="${prefix}-next-open" ${attrs}${disabled?' disabled':''}>${esc(prompt.model.label)} ›</button><button class="btn" data-action="${prefix}-next-board" ${attrs}>盤面に戻る</button></div>${nextMovementHTML()}</section>`;
 }
 
 // Presentation only: never persisted in a deck, battle, room or update backup.
@@ -84,7 +85,12 @@ export function createNextActionDrag(root,view=globalThis){
  }
  const up=e=>{if(drag?.id===e.pointerId)stop();},cancel=e=>{if(drag?.id===e.pointerId)stop(true);};
  function captureClick(e){if(blockedClick===panel&&panel?.contains(e.target)&&e.detail!==0){blockedClick=null;e.preventDefault();e.stopImmediatePropagation?.();e.stopPropagation?.();}}
- function click(e){if(!panel?.contains(e.target))return;if(e.target.closest?.('[data-next-description]')){e.preventDefault();stop(true);descriptionOpen=!descriptionOpen;description();layout();}}
+ function click(e){
+  if(!panel?.contains(e.target))return;
+  const move=e.target.closest?.('[data-next-move]'),directions={left:[-1,0],up:[0,-1],down:[0,1],right:[1,0]},direction=move&&directions[move.dataset?.nextMove];
+  if(Array.isArray(direction)){e.preventDefault();e.stopPropagation?.();stop(true);const g=geometry();if(g)position=place(g.r.left+direction[0]*32,g.r.top+direction[1]*32,g);return;}
+  if(e.target.closest?.('[data-next-description]')){e.preventDefault();stop(true);descriptionOpen=!descriptionOpen;description();layout();}
+ }
  function key(e){
   if(e.target!==panel)return;
   if(e.key==='Escape'){e.preventDefault();stop(true);return;}

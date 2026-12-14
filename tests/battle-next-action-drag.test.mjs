@@ -59,13 +59,33 @@ test('usability2851 explanation starts folded, expands locally and stays open th
  const next=h.panel();h.controller.sync('battle-a');assert.equal(next.description.hidden,false);h.controller.sync('battle-b');assert.equal(next.description.hidden,true);
  const prompt=observeNextActionPrompt(null,{owner:'a',checkpoint:1,group:'main',model:nextActionPromptModel({human:true,phase:'main'})});const html=nextActionPromptHTML(prompt,{prefix:'manual'});assert.match(html,/data-next-description-text hidden/);assert.match(html,/data-next-description aria-expanded="false"/);assert.match(html,/data-action="manual-next-open"/);assert.match(html,/盤面に戻る/);
 });
-test('drag2854 compact prompt has only its one reopen button and dragging that button cannot open or submit an action',()=>{
+test('drag2863 compact prompt keeps one reopen action plus four movement buttons and dragging cannot open or submit an action',()=>{
  const prompt=observeNextActionPrompt(null,{owner:'a',checkpoint:1,group:'main',model:nextActionPromptModel({human:true,phase:'main'})});prompt.open=false;
- const html=nextActionPromptHTML(prompt,{prefix:'manual'});assert.equal((html.match(/<button/g)||[]).length,1);assert.match(html,/>次の操作を開く<\/button>/);assert.doesNotMatch(html,/中央へ|data-next-description|data-next-drag/);
+ const html=nextActionPromptHTML(prompt,{prefix:'manual'});assert.equal((html.match(/data-action=/g)||[]).length,1);assert.equal((html.match(/data-next-move=/g)||[]).length,4);assert.match(html,/>次の操作を開く<\/button>/);assert.doesNotMatch(html,/中央へ|data-next-description|data-next-drag/);
  const h=fixture(),p=h.panel(150,54,'compact');h.controller.sync('battle-a');const start=p.getBoundingClientRect();assert.equal(h.event('pointerdown',{target:p.compact}),false);h.event('pointermove',{target:p.compact,clientY:302});h.event('pointerup',{target:p.compact});assert.deepEqual(p.getBoundingClientRect(),start);assert.equal(h.event('click',{target:p.compact}),false);
  h.event('pointerdown',{target:p.compact});h.event('pointermove',{target:p.compact,clientY:400});h.event('pointerup',{target:p.compact});assert.notDeepEqual(p.getBoundingClientRect(),start);assert.equal(h.event('click',{target:p.compact}),true);
  h.event('pointerdown',{target:p.compact});h.event('pointerup',{target:p.compact});assert.equal(h.event('click',{target:p.compact}),false);
 });
 test('drag2854 online prompts centre within the field rather than the field plus hand, and keyboard button presses are not dragged',()=>{
  const h=fixture();h.parent.querySelector=s=>s==='.online-board'?{getBoundingClientRect:()=>h.rect(0,70,390,400)}:null;const p=h.panel(150,54,'compact');h.controller.sync('online-a');assert.equal(p.getBoundingClientRect().top,243);h.event('keydown',{target:p.compact,key:'ArrowDown'});assert.equal(p.getBoundingClientRect().top,243);h.event('keydown',{key:'ArrowDown'});assert.equal(p.getBoundingClientRect().top,259);
+});
+function movementButton(panel,direction){const button={panel,dataset:{nextMove:direction},hasAttribute:()=>false};button.closest=s=>s==='[data-next-move]'||s.includes('button')?button:null;return button;}
+for(const mode of ['full','compact'])test('move2863 arrow clicks nudge the actual prompt in all four directions without starting a drag or opening choices '+mode,()=>{
+ const h=fixture(),p=h.panel(210,110,mode);h.controller.sync('battle-a');const start=p.getBoundingClientRect();
+ const right=movementButton(p,'right');assert.equal(h.event('pointerdown',{target:right}),false);h.event('pointerup',{target:right});assert.equal(h.event('click',{target:right}),true);assert.equal(p.getBoundingClientRect().left,start.left+32);
+ h.event('click',{target:movementButton(p,'down')});assert.equal(p.getBoundingClientRect().top,start.top+32);
+ h.event('click',{target:movementButton(p,'left')});h.event('click',{target:movementButton(p,'up')});assert.deepEqual(p.getBoundingClientRect(),start);
+ assert.equal(p.captured,undefined);assert.equal(p.dataset.nextState,mode);assert.equal(h.event('click',{target:p.compact}),false);
+ const prompt=observeNextActionPrompt(null,{owner:'a',checkpoint:1,group:'main',model:nextActionPromptModel({human:true,phase:'main'})});prompt.open=mode==='full';
+ const snapshot=structuredClone(prompt);for(const prefix of ['manual','online']){const html=nextActionPromptHTML(prompt,{prefix});assert.equal((html.match(/data-next-move=/g)||[]).length,4);assert.match(html,/aria-label="操作案内を上へ移動"/);}assert.deepEqual(prompt,snapshot);
+});
+test('move2863 buttons stay within field bounds, survive same-owner redraws, and stale detached controls cannot move a replacement',()=>{
+ const h=fixture(),p=h.panel(210,110,'compact');h.controller.sync('battle-a');
+ for(let n=0;n<30;n++){h.event('click',{target:movementButton(p,'left')});h.event('click',{target:movementButton(p,'down')});}
+ const moved=p.getBoundingClientRect();assert.equal(moved.left,6);assert.equal(moved.bottom,604);
+ const next=h.panel(210,110,'compact');h.controller.sync('battle-a');assert.deepEqual(next.getBoundingClientRect(),moved);
+ assert.equal(h.event('click',{target:movementButton(p,'up')}),false);assert.deepEqual(next.getBoundingClientRect(),moved);
+ for(const direction of ['unknown','constructor'])assert.equal(h.event('click',{target:movementButton(next,direction)}),false);
+ h.view.visualViewport.height=420;h.viewportEvents.resize();assert.ok(next.getBoundingClientRect().bottom<=414);
+ h.controller.sync('battle-b');assert.equal(next.getBoundingClientRect().left,90);h.controller.dispose();assert.equal(Object.keys(h.listeners).length,0);
 });

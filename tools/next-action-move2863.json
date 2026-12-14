@@ -1,0 +1,167 @@
+{
+  "status": "verified-local-not-published",
+  "baselineCommit": "09f7fcdee54a8e5f1b002f5e2cb259105498eeff",
+  "checkedAt": "2026-12-15T08:25:11.693761+09:00",
+  "versionPrepared": "0.722.77",
+  "request": "画像で示された中央の「次の操作を開く」を、ドラッグに加えてボタンでも位置移動できるようにする。",
+  "changes": [
+    "Added four accessible direction buttons to both compact and full central operation prompts, shared by manual/friend battle. Each click moves the prompt32CSS pixels and uses existing field/viewport clamping.",
+    "Normal taps still open next choices; whitespace/compact-button drag and keyboard movement remain. Movement does not have a game data-action, mutate selection, send room writes or advance a turn.",
+    "Position retains existing transient per-battle ownership and same-owner redraw behavior; stale detached controls and unknown directions ignored. No save/ID/format changes.",
+    "Fixed compact whole-board button foreground/background contrast exposed during native review.",
+    "Initial selection-list scrolling draft was removed after user clarified the pictured central control. None of that draft is included."
+  ],
+  "validation": [
+    {
+      "name": "move2863-unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-next-action-drag.test.mjs",
+        "tests/battle-next-action.test.mjs",
+        "tests/battle-board-overview.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.258,
+      "log": "tmp/duema-rest24/move2863-unit.log",
+      "evidence": "tools/next-action-move-evidence2863/move2863-unit.log.gz",
+      "sha256": "0c5a3f57bcee50c017df245b62462b4893871ae0bb6c795726d439af6f927d22",
+      "casesPassed": 20
+    },
+    {
+      "name": "move2863-controller",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=next2848|overview2861|collapse2860|flow2845",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.164,
+      "log": "tmp/duema-rest24/move2863-controller.log",
+      "evidence": "tools/next-action-move-evidence2863/move2863-controller.log.gz",
+      "sha256": "fca96dde57593f1753a5063773558752968397b0a97f169179c121ae7b69b87c",
+      "casesPassed": 14
+    },
+    {
+      "name": "move2863-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 26.808,
+      "log": "tmp/duema-rest24/move2863-check.log",
+      "evidence": "tools/next-action-move-evidence2863/move2863-check.log.gz",
+      "sha256": "49701bf4dbb428867f82056e3a2650c20ec701e1db0c6b59f5bd8dfd6bdd3f10",
+      "casesPassed": null
+    },
+    {
+      "name": "move2863-final-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 26.078,
+      "log": "tmp/duema-rest24/move2863-final-check.log",
+      "evidence": "tools/next-action-move-evidence2863/move2863-final-check.log.gz",
+      "sha256": "49701bf4dbb428867f82056e3a2650c20ec701e1db0c6b59f5bd8dfd6bdd3f10",
+      "casesPassed": null
+    }
+  ],
+  "casesPassed": 34,
+  "browser": {
+    "origin": "http://127.0.0.1:4200/?app_update=0.722.77&preview=move-final",
+    "method": "Native tutorial UI; no injected battle state",
+    "viewports": [
+      "390x780",
+      "320x640"
+    ],
+    "observed": [
+      "Both full and compact central prompts render four44px touch controls with direction labels.",
+      "Compact prompt before left95/top332.18, after down+left left63/top364.43; same TURN2/hand1/mana2of2 and no selection action.",
+      "Repeated down clicks clamped prompt bottom662.21 inside field bottom668. After320x640 resize movement bar left39.74/right227.74 remained visible.",
+      "Full prompt also responded to up. Clicking compact next-operation after moving right opened native hand-use choice panel with TURN2, hand1 and mana2of2 retained.",
+      "Final compact whole-board button computed rgba(0,0,0,0.18) and rgb(247,250,252), resolving a pale unreadable native default.",
+      "Console errors empty. Viewport reset, verification tabs closed and own preview server stopped."
+    ]
+  },
+  "nameKeyAudit": {
+    "command": "node tools/audit-card-support.mjs",
+    "before": 11926,
+    "after": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1,
+    "ready": 0,
+    "dependencyBlocked": 0
+  },
+  "sourceSha256": {
+    "dist/battle-next-action.js": "acb8aa70898735cd4c1735bad38cd80f27f55236a0d66aef3748ffc44ec1d9d6",
+    "dist/mana-payment-confirmation.css": "6559d9a8b7557a7c88f5da8239e3b733028fc779c3e8aedb2010b949f72bb087",
+    "dist/index.html": "533d56968ba6627a4b2fba3e1389b37c7ae633a90d250b48ad00a184c6991a12",
+    "dist/app-updates.js": "c9256f5e3ed4ca8fab550f62fa8d702a492b9e8718e48477e524864e5e1d9780",
+    "dist/release-notes.js": "10f9e2585ccb14a0c52c174aac4e459fad60fab72b02e98d116b328ca0a7f046",
+    "dist/release.json": "1a8e2ca4482c0ae5ca7bf8e65f428d984147b604aea3306f8d4c96794efbb662",
+    "package.json": "fb712b465d4d06b026647b31bb1af4e6b219819ce15793a10f7215445ea8d6b4",
+    "package-lock.json": "908132cb769df8d6009595f451cf5f6370919567e65b1c0a3e626882ab563979",
+    "tests/battle-next-action-drag.test.mjs": "ed18df312855a4d298714aef960066bf1c52af6f1f5b13a13f8379af73e365e7"
+  },
+  "unchangedBaselineFiles": [
+    {
+      "file": "dist/cards.json",
+      "sha256": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311"
+    },
+    {
+      "file": "dist/catalogue.js",
+      "sha256": "78b5ee32597632fcb375445fef5b544df151f32ad8a29eab3ae8ce01052e0b1e"
+    },
+    {
+      "file": "dist/app.js",
+      "sha256": "980ff89fd45d6aeddbb62ed35e94e7bada7d6c430d91cf5801792d69abafbd68"
+    },
+    {
+      "file": "dist/battle-track-ui.js",
+      "sha256": "888d265090b4790dad2ab52b0a262b748211507359a39528302cb1444b36d96b"
+    },
+    {
+      "file": "dist/engine.js",
+      "sha256": "671b14770a266aa72f8e86a94ded6e955b4d666ade7d657ba75ae214cbd1a244"
+    },
+    {
+      "file": "dist/online.js",
+      "sha256": "87586c21d46d3f1940c8cf065409c5dc15ab8ac70c9b7e72950be3e705b334d0"
+    },
+    {
+      "file": "dist/decks.js",
+      "sha256": "3ce78005ab2c4b1c5198a75f8e1b70fd395bbedc0f19d25e225fb4c4d8e9620a"
+    },
+    {
+      "file": "server/duel-core.mjs",
+      "sha256": "82a00bc2fcf7361329168bd846312a5218cf5d1c475dc3e583a21d4ed7c39ea0"
+    },
+    {
+      "file": "server/duel-handler.mjs",
+      "sha256": "c62a27934449e056783a857dd39ac2341c1042d57d99789230bfab4ffe05b8ae"
+    }
+  ],
+  "remainingVerification": [
+    {
+      "target": "Physical iPhone, deployed real two-account and earlier full/long/reprint verification",
+      "status": "preserved",
+      "reason": "Local native responsive UI, shared prompt-controller tests and encrypted friend-controller regressions used. No deployment or physical iPhone test. Previous pending records remain; full npm test and prior long groups were not rerun."
+    }
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}
