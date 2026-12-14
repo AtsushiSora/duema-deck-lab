@@ -1,0 +1,98 @@
+{
+  "status": "verified-local-not-published",
+  "baselineCommit": "be93ab8ab07bc0b484126cb45e0a1514a0d63d2f",
+  "checkedAt": "2026-12-15T07:35:25.267072+09:00",
+  "versionPrepared": "0.722.73",
+  "request": "When commentary is centered, replace the upper-left narration with a clear 実況縮小 button.",
+  "changes": [
+    "Central mode renders only a dedicated bordered 実況縮小 button in the upper-left slot, with the same label for assistive technology. The turn and current event remain in central narration.",
+    "Clicking it restores the original upper-left title/current event and removes the central overlay. The … menu still controls the same device-only preference.",
+    "Shared renderer has an optional compact action label; manual, CPU observation and friend battle use it only for central commentary. No state/storage/server changes.",
+    "Prepared v0.722.73 module and style cache metadata."
+  ],
+  "validation": [
+    {
+      "name": "collapse2858-focused",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=commentary2857|^tabletop merges CPU status|^compact playback|^layout2786|changed module import edges",
+        "tests/battle-commentary.test.mjs",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs",
+        "tests/tabletop-view.test.mjs",
+        "tests/battle-usability2851.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.634,
+      "log": "tmp/duema-rest24/collapse2858-focused.log",
+      "evidence": "tools/commentary-collapse-evidence2858/collapse2858-focused.log.gz",
+      "sha256": "e35a3287eb64268736a5eac9dd0fcd11e8202c6d1eafca0910db59a984984d29",
+      "casesPassed": 15
+    },
+    {
+      "name": "collapse2858-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.878,
+      "log": "tmp/duema-rest24/collapse2858-check.log",
+      "evidence": "tools/commentary-collapse-evidence2858/collapse2858-check.log.gz",
+      "sha256": "d20c898455632384230f54125535b54cd814216e7c9dba61a5643aafb00d3430",
+      "casesPassed": null
+    }
+  ],
+  "casesPassed": 15,
+  "browser": {
+    "origin": "http://127.0.0.1:4200/?app_update=0.722.73",
+    "method": "Native browser UI controls; no injected match state",
+    "viewports": [
+      "390x780",
+      "320x640"
+    ],
+    "observed": [
+      "At390px, persisted central mode showed a bordered 実況縮小 button instead of the previous header turn/event text, and the current narration stayed in the center.",
+      "At320px button rectangle x5..55.80, height34; its 実況縮小 label x6.41..54.41 remained inside the button.",
+      "Clicking the upper-left collapse button removed central narration and restored あなたの操作 · TURN1 and the initial draw-skip message; hand5 and mana0/0 unchanged.",
+      "Console errors empty. Viewport reset; verification tab closed."
+    ]
+  },
+  "nameKeyAudit": {
+    "before": 11926,
+    "after": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1
+  },
+  "sourceSha256": {
+    "dist/app-updates.js": "806429657af14ad2c0cb53138984f3d2fa6b693eb98519ab065bd8c911504fb4",
+    "dist/index.html": "c60a8a56c86223eb623551600f1503f091a818f0fa617c98dd5a86a702485814",
+    "dist/mana-payment-confirmation.css": "8d6786a4ff5cfeb256a3dbfa1e5091ed19ed5d78eee4d88b7a4e5b9b942d87f4",
+    "dist/manual-ui.js": "17123fdc91eb20763f8f9087819c7a999f785db48e6a204ef3b448c7d8079e12",
+    "dist/online-ui.js": "adbf1ce2b76de2225ccc440be43379d92a3237cc9e09092e6d92e07932498b79",
+    "dist/release-notes.js": "bbbb348e646ea0351fe8e53a1bc6077f7bcfdda591b16118d0e096373348eb98",
+    "dist/release.json": "5fdf2b29f8db36d4ae010a176534a7a191bfb6de84d89b39568e765829acd19f",
+    "dist/tabletop-view.js": "eb48aa7e97bbebdcea110f60c7b87aa439b4cfb18d506838b130b5e43fd19690",
+    "package-lock.json": "c5f73028057b5e6b02b2355a42ef5114664cc961f65028dc3e6cc87889b43c1b",
+    "package.json": "67bcaf908521a1129166aa0345a4bdae0f7c72876ef5bcae9956289e473c9bd7",
+    "tests/battle-commentary.test.mjs": "238cb1a47bf64a636feb5a3b9d0a9d02e273ac914553dbddda0f29e2309bc36e",
+    "tests/manual-app.test.mjs": "4676b2794ce531485cc574d4e426bbd89fad8d60f2e1558aa8fbe28cf082aa7c",
+    "tests/online-app.test.mjs": "365380e4421eb98af6a31423b8f8feffd1a12bfd15c30d1f6db8bfc7f479a654"
+  },
+  "remainingVerification": [
+    {
+      "target": "Physical iPhone, deployed two-account and historical full/long/reprint validation",
+      "status": "preserved",
+      "reason": "Responsive native UI and focused local/encrypted controller checks passed; no deployment or broad test rerun performed. Existing progress details retained."
+    }
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}
