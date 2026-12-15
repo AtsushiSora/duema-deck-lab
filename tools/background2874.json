@@ -1,0 +1,44 @@
+{
+  "status": "verified-local-not-published",
+  "baselineCommit": "d8d5fed9ba35eb2c32fd71c3c341f4e2c932c957",
+  "checkedAt": "2026-12-15T15:26:17.826025+09:00",
+  "versionPrepared": "0.722.87",
+  "request": "背景の濃さだけ元に戻す。",
+  "changes": [
+    "Removed only the alpha0.76 reading-panel override. battle-glass.css exactly matches pre-darkening commit174911d9 (black alpha0.56).",
+    "Operation open/close labels and selection clear/retain behavior remain byte-identical to the verified previous commit."
+  ],
+  "validation": [
+    {
+      "name": "background2874-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.54,
+      "log": "tmp/duema-rest24/background2874-check.log",
+      "evidence": "tools/background-evidence2874/background2874-check.log.gz",
+      "sha256": "a0ed487178698f0dae80f9a0eb19c5e9630d09e79e84495663576e6dee92e8ed"
+    }
+  ],
+  "cssSha256": "fe7cdd981b296cd72863513da3a5ebd05a788250f26299556a599d596582cbb7",
+  "testScope": "Exact CSS restoration and source identity verified; npm run check passed. No new tests or prior unchanged groups rerun.",
+  "nameKeyAudit": {
+    "command": "node tools/audit-card-support.mjs",
+    "before": 11926,
+    "after": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1,
+    "ready": 0,
+    "dependencyBlocked": 0
+  },
+  "remainingVerification": "Earlier physical iPhone/deployed two-account/full/long/reprint pending records preserved.",
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}
