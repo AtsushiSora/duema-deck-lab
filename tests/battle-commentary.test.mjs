@@ -24,3 +24,14 @@ test('commentary2857 local layout binds, responds to prompt movement and removes
  const view={innerWidth:390,innerHeight:780,visualViewport:{addEventListener:(k,f)=>vp[k]=f,removeEventListener:k=>delete vp[k]},addEventListener:(k,f)=>listeners[k]=f,removeEventListener:k=>delete listeners[k],ResizeObserver:class{constructor(f){this.f=f;observers.push(this);}observe(){}disconnect(){this.stopped=true;}},MutationObserver:class{constructor(f){this.f=f;mutations.push(this);}observe(){}disconnect(){this.stopped=true;}}};
  const stop=bindCentralCommentary({querySelector:()=>panel},view);assert.equal(style.top,'162px');prompt.box={left:0,right:390,top:100,bottom:200};mutations[0].f();assert.equal(style.top,'265px');stop();assert.deepEqual(Object.keys(listeners),[]);assert.deepEqual(Object.keys(vp),[]);assert.ok([...observers,...mutations].every(o=>o.stopped));assert.doesNotThrow(()=>bindCentralCommentary({},view)());
 });
+test('placement2864 commentary can use free space beside a tall prompt without overlap',()=>{
+ const field={left:0,right:900,top:0,bottom:250},panel={width:200,height:70},prompt={left:350,right:550,top:8,bottom:242},viewport=field;
+ const result=centralCommentaryPosition({field,panel,prompt,viewport});assert.ok(result.x+200<=prompt.left-8||result.x>=prompt.right+8);assert.ok(result.y>=8&&result.y+70<=242);
+});
+test('placement2864 short viewports retain compact commentary and restore full text when space returns',()=>{
+ const classes=new Set(),box={left:0,top:50,right:390,bottom:250,width:390,height:200},field={getBoundingClientRect:()=>box},prompt={getBoundingClientRect:()=>({left:12,right:378,top:100,bottom:200})},parent={offsetWidth:390,offsetHeight:200,getBoundingClientRect:()=>box,querySelector:s=>s.includes('board')?field:prompt};
+ const panel={parentElement:parent,style:{},classList:{add:k=>classes.add(k),remove:k=>classes.delete(k)},getBoundingClientRect:()=>({width:300,height:classes.has('is-compact')?30:70})},observers=[];
+ const view={innerWidth:390,innerHeight:780,ResizeObserver:class{constructor(f){this.f=f;observers.push(this);}observe(){}disconnect(){}}};
+ const stop=bindCentralCommentary({querySelector:()=>panel},view);assert.equal(classes.has('is-compact'),true);assert.equal(panel.style.visibility,'');assert.equal(panel.style.top,'12px');
+ box.bottom=650;box.height=600;parent.offsetHeight=600;observers[0].f();assert.equal(classes.has('is-compact'),false);assert.equal(panel.style.visibility,'');stop();
+});

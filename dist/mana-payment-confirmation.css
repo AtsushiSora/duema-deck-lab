@@ -119,5 +119,13 @@ body.tabletop-playing .battle-operation-badge{font-size:clamp(6px,1.9vw,10px);pa
 .battle-next-movement>button{flex:none;min-width:44px;min-height:44px;padding:4px;border:1px solid var(--battle-line,#b5d5c7);border-radius:8px;background:rgba(0,0,0,.18);color:inherit;font-size:20px;font-weight:700;line-height:1;touch-action:manipulation}
 .battle-next-movement>button:focus-visible{outline:3px solid var(--battle-ink,#234c3a);outline-offset:1px}
 .battle-next-action.is-collapsed>.battle-next-movement{margin-top:0}
+.battle-next-movement[hidden]{display:none!important}
+.battle-next-compact-tools{display:flex;align-items:stretch;justify-content:center;gap:4px}
+.battle-next-compact-tools>button{flex:1;min-height:44px;padding:4px 7px;border:1px solid var(--battle-line,#83ac99);border-radius:8px;background:var(--battle-raised,#fff);color:inherit;font-size:11px;line-height:1.3;white-space:nowrap}
+.battle-next-tools>button[data-next-movement-toggle]{min-height:44px}
+.battle-next-movement>button{-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.battle-commentary.is-compact{padding:6px 10px}
+.battle-commentary.is-compact>small{display:none}
+.battle-commentary.is-compact>strong{-webkit-line-clamp:1;font-size:12px;line-height:1.5}
 .battle-commentary-tools{display:flex;justify-content:flex-end;margin-top:6px}
 .battle-commentary-tools>.battle-board-view-button{pointer-events:auto;min-height:32px;font-size:11px;padding:4px 8px;border:1px solid var(--battle-line,#83ac99);border-radius:8px;background:var(--battle-raised,#fff);color:inherit;cursor:pointer}

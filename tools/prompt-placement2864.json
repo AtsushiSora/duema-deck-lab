@@ -1,0 +1,175 @@
+{
+  "status": "verified-local-not-published",
+  "baselineCommit": "7587d35b53f760ea41680906161c1fd23034afb3",
+  "checkedAt": "2026-12-15T09:42:56.270094+09:00",
+  "versionPrepared": "0.722.78",
+  "request": "中央案内の重なり防止、端末内の位置保存、矢印の長押し連続移動と折りたたみを実装。",
+  "changes": [
+    "Commentary prefers free space above/below the operation prompt, then available side space. If full commentary cannot fit, it uses a one-line32px compact announcement and restores full text when space returns. Existing no-space visibility safeguard remains.",
+    "Normalized positions are saved only on this device under duema-prompt-placement-v1, separately for three layouts, portrait/landscape and full/compact prompts. Stored values are validated; denied/quota/corrupt storage does not interrupt interaction. Deck/history/room/account formats remain unchanged.",
+    "位置調整 toggles arrows and 矢印を隠す folds them. The device remembers this choice; default is folded. Native drag, keyboard positioning and explicit next-operation opening remain.",
+    "A short arrow tap nudges32px. Holding400ms starts16px steps every100ms. Release/cancel/lost capture/blur/visibility/Escape/redraw/dispose stop the timer, and a held release cannot cause an extra click. Position is persisted on completed movement, not on every hold tick.",
+    "All positioning remains local presentation; no card IDs, game choices, moves, revisions or network writes are stored in the placement preference."
+  ],
+  "validation": [
+    {
+      "name": "placement2864-final-unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-prompt-placement.test.mjs",
+        "tests/battle-next-action-drag.test.mjs",
+        "tests/battle-next-action.test.mjs",
+        "tests/battle-commentary.test.mjs",
+        "tests/battle-board-overview.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.205,
+      "log": "tmp/duema-rest24/placement2864-final-unit.log",
+      "evidence": "tools/prompt-placement-evidence2864/placement2864-final-unit.log.gz",
+      "sha256": "0849f008518938e0e0018a1fd7efac511d70df44e8a5c56b990e6c7b478da927",
+      "casesPassed": 39
+    },
+    {
+      "name": "placement2864-controller",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=next2848|overview2861|collapse2860|commentary2857|flow2845",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.278,
+      "log": "tmp/duema-rest24/placement2864-controller.log",
+      "evidence": "tools/prompt-placement-evidence2864/placement2864-controller.log.gz",
+      "sha256": "a54dc98eeb3b636f4a2e966ed64e5b8678dcd3b57592af22b6df3e99c41212dd",
+      "casesPassed": 17
+    },
+    {
+      "name": "placement2864-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 26.556,
+      "log": "tmp/duema-rest24/placement2864-check.log",
+      "evidence": "tools/prompt-placement-evidence2864/placement2864-check.log.gz",
+      "sha256": "40c1342e1199844bec156eb75fd5974645f42e4aeb3d889733e24a8512ebe325",
+      "casesPassed": null
+    }
+  ],
+  "casesPassed": 56,
+  "initialTestCorrection": {
+    "name": "placement2864-unit",
+    "command": [
+      "node",
+      "--test",
+      "tests/battle-prompt-placement.test.mjs",
+      "tests/battle-next-action-drag.test.mjs",
+      "tests/battle-next-action.test.mjs",
+      "tests/battle-commentary.test.mjs",
+      "tests/battle-board-overview.test.mjs"
+    ],
+    "code": 1,
+    "timedout": false,
+    "seconds": 0.261,
+    "log": "tmp/duema-rest24/placement2864-unit.log",
+    "evidence": "tools/prompt-placement-evidence2864/placement2864-initial-unit.log.gz",
+    "sha256": "2f63792adb85ca3345639ac6945936cf2a2bd6d7849735121974ae221e3d8307",
+    "reason": "37 passed/1 failed: persisted fractional coordinates differed by floating-point rounding (122.00000000000003 vs122). Fixed the new restoration test to compare geometry within1e-6; no implementation behavior was changed for this assertion."
+  },
+  "browser": {
+    "origin": "http://127.0.0.1:4200/?app_update=0.722.78",
+    "method": "Native tutorial navigation and actual pointer long-press; no injected game state or storage mutation",
+    "viewports": [
+      "390x780",
+      "320x640",
+      "780x390"
+    ],
+    "observed": [
+      "Default arrows folded; 位置調整 reveals four direction controls, 矢印を隠す folds them. Compact panel height152px expanded vs104px folded.",
+      "Native950ms down-arrow press moved compact panel top325.25→422.05 (~96.8px), consistent with repeated steps. Release stopped, no game action or panel opening.",
+      "After folding, compact position x110.5/y446.0703125 was retained exactly in a newly started battle, with arrows folded.",
+      "Opened a separate fresh document and entered a new battle: the same x110.5/y446.0703125 position and folded setting were restored, verifying actual local persistence.",
+      "At320x640, compact panel top354.01 and commentary bottom346.03 stayed separate. Both remained visible.",
+      "At780x390 with full prompt/arrows expanded, commentary became is-compact height32 at y132.5..164.5; full prompt y172.5..327.5. Both visible, gap8px.",
+      "Turn2, hand1 and mana2/2 remained during positioning. Both tabs had no console errors. Viewport reset, test tabs closed and own server stopped."
+    ]
+  },
+  "nameKeyAudit": {
+    "command": "node tools/audit-card-support.mjs",
+    "before": 11926,
+    "after": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1,
+    "ready": 0,
+    "dependencyBlocked": 0
+  },
+  "sourceSha256": {
+    "dist/battle-prompt-placement.js": "f1976b4ce95355bcdb81f01879dd842841a488ed64e9d7055e05136afec799e2",
+    "dist/battle-next-action.js": "0e5de490560ab0d2d9a153c406be98e57b20d718842746a01cf1c59f31b55a43",
+    "dist/battle-commentary.js": "0fb507f80ff5d0ffa1e2131b90eb280119c7bc8fee0ef05137eafbecec88289f",
+    "dist/mana-payment-confirmation.css": "4a008383177cef0d0ba531f85cda07707d44b8a89119511f15e8b9b2f746a652",
+    "dist/index.html": "68b451b1a216520a3a4731d43b8ce9050648f2f72b7dd4d716f509d2bd0e455d",
+    "dist/app-updates.js": "3c126732ce63dd690d8424b9b5a0077460fb99eb2aa8199f7c376344487c98f2",
+    "dist/release-notes.js": "f2f2ee854791ab5ffd28e1280760f42a40b8d721a4dd84086e870c8e96e8359b",
+    "dist/release.json": "c79476385ab310982623392180ab38c937eea195aee2d836065bd8eb07fdeb45",
+    "package.json": "d8a32d0c399c2e9a572e8bb3dafbf61f1b68200c3271ec5bb645674873c2b4e3",
+    "package-lock.json": "5865e19f69b76e28356d7ba64c4e60ed78c85f50e8069316bad81bccd95fc136",
+    "tests/battle-prompt-placement.test.mjs": "c7b42b5a772f31cf43f5eb8a6d6995e5f28a0d3fbc270770f9f4050c13b58dcf",
+    "tests/battle-next-action-drag.test.mjs": "14a66e7054ed78c55dfc6e4ba5dcf45e521c62ef0616947e1d354a3c6b649fc2",
+    "tests/battle-commentary.test.mjs": "cfe9a581c37f7c16656b4c8501b40e783b36e8e7700f6ae1366c8ebb2c0e6a5b"
+  },
+  "unchangedBaselineFiles": [
+    {
+      "file": "dist/cards.json",
+      "sha256": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311"
+    },
+    {
+      "file": "dist/catalogue.js",
+      "sha256": "78b5ee32597632fcb375445fef5b544df151f32ad8a29eab3ae8ce01052e0b1e"
+    },
+    {
+      "file": "dist/app.js",
+      "sha256": "980ff89fd45d6aeddbb62ed35e94e7bada7d6c430d91cf5801792d69abafbd68"
+    },
+    {
+      "file": "dist/engine.js",
+      "sha256": "671b14770a266aa72f8e86a94ded6e955b4d666ade7d657ba75ae214cbd1a244"
+    },
+    {
+      "file": "dist/online.js",
+      "sha256": "87586c21d46d3f1940c8cf065409c5dc15ab8ac70c9b7e72950be3e705b334d0"
+    },
+    {
+      "file": "dist/decks.js",
+      "sha256": "3ce78005ab2c4b1c5198a75f8e1b70fd395bbedc0f19d25e225fb4c4d8e9620a"
+    },
+    {
+      "file": "server/duel-core.mjs",
+      "sha256": "82a00bc2fcf7361329168bd846312a5218cf5d1c475dc3e583a21d4ed7c39ea0"
+    },
+    {
+      "file": "server/duel-handler.mjs",
+      "sha256": "c62a27934449e056783a857dd39ac2341c1042d57d99789230bfab4ffe05b8ae"
+    }
+  ],
+  "remainingVerification": [
+    {
+      "target": "Physical iPhone, deployed real two-account and earlier full/long/reprint verification",
+      "status": "preserved",
+      "reason": "Native responsive local UI, shared presentation-controller tests and encrypted friend-controller regressions used. Production two-account/physical iPhone checks were not performed. Earlier pending records retained; full npm test/prior long groups not rerun."
+    }
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}

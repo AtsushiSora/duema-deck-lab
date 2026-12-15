@@ -21,7 +21,11 @@ export function centralCommentaryPosition({field,panel,prompt,viewport}){
  let y=Math.max(top,Math.min((field.top+field.bottom-panel.height)/2,bottom-panel.height));
  if(prompt&&x<prompt.right+8&&x+panel.width>prompt.left-8&&y<prompt.bottom+8&&y+panel.height>prompt.top-8){
   const candidates=[prompt.top-8-panel.height,prompt.bottom+8].filter(v=>v>=top&&v+panel.height<=bottom).sort((a,b)=>Math.abs(a-y)-Math.abs(b-y));
-  if(!candidates.length)return null;y=candidates[0];
+  if(candidates.length)y=candidates[0];
+  else{
+   const sides=[prompt.left-8-panel.width,prompt.right+8].filter(v=>v>=left&&v+panel.width<=right).sort((a,b)=>Math.abs(a-x)-Math.abs(b-x));
+   if(!sides.length)return null;return {x:sides[0],y};
+  }
  }
  return {x,y};
 }
@@ -29,14 +33,17 @@ export function bindCentralCommentary(root,view=globalThis){
  const panel=root?.querySelector?.('.battle-commentary'),parent=panel?.parentElement,field=parent?.querySelector?.('.manual-board-area,.online-board');
  if(!panel||!field)return ()=>{};
  const prompt=parent.querySelector('.battle-next-action');let frame=null,disposed=false;
- const fit=()=>{frame=null;if(disposed)return;const p=parent.getBoundingClientRect(),v=view.visualViewport,r=panel.getBoundingClientRect();
-  const position=centralCommentaryPosition({field:field.getBoundingClientRect(),panel:r,prompt:prompt?.getBoundingClientRect(),viewport:{left:v?.offsetLeft||0,top:v?.offsetTop||0,right:(v?.offsetLeft||0)+(v?.width||view.innerWidth),bottom:(v?.offsetTop||0)+(v?.height||view.innerHeight)}});
+ const fit=()=>{frame=null;if(disposed)return;const p=parent.getBoundingClientRect(),v=view.visualViewport;
+  const place=()=>centralCommentaryPosition({field:field.getBoundingClientRect(),panel:panel.getBoundingClientRect(),prompt:prompt?.getBoundingClientRect(),viewport:{left:v?.offsetLeft||0,top:v?.offsetTop||0,right:(v?.offsetLeft||0)+(v?.width||view.innerWidth),bottom:(v?.offsetTop||0)+(v?.height||view.innerHeight)}});
+  panel.classList?.remove('is-compact');let position=place();
+  // Short viewports still show a one-line announcement when its full text cannot fit.
+  if(!position){panel.classList?.add('is-compact');position=place();}
   panel.style.visibility=position?'':'hidden';if(!position)return;
   panel.style.left=((position.x-p.left)/(p.width/(parent.offsetWidth||p.width)))+'px';panel.style.top=((position.y-p.top)/(p.height/(parent.offsetHeight||p.height)))+'px';panel.style.transform='none';
  };
  const schedule=()=>{if(disposed||frame!==null)return;if(view.requestAnimationFrame)frame=view.requestAnimationFrame(fit);else fit();};
  const observer=view.ResizeObserver?new view.ResizeObserver(schedule):null;for(const node of[panel,parent,field,prompt].filter(Boolean))observer?.observe(node);
- const changes=prompt&&view.MutationObserver?new view.MutationObserver(schedule):null;changes?.observe(prompt,{attributes:true,attributeFilter:['style','class']});
+ const changes=prompt&&view.MutationObserver?new view.MutationObserver(schedule):null;changes?.observe(prompt,{attributes:true,attributeFilter:['style','class','hidden'],subtree:true});
  view.addEventListener?.('resize',schedule);view.visualViewport?.addEventListener?.('resize',schedule);view.visualViewport?.addEventListener?.('scroll',schedule);fit();
  return ()=>{disposed=true;if(frame!==null)view.cancelAnimationFrame?.(frame);observer?.disconnect();changes?.disconnect();view.removeEventListener?.('resize',schedule);view.visualViewport?.removeEventListener?.('resize',schedule);view.visualViewport?.removeEventListener?.('scroll',schedule);};
 }
