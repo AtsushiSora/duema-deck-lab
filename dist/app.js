@@ -1185,7 +1185,11 @@ document.addEventListener('click',async event=>{
   onlineNextActionPrompt=consumeNextActionPrompt(onlineNextActionPrompt);onlineActionsOpen=action==='online-next-open';onlineSelected=null;onlinePending=null;onlinePage=0;render();if(el.hasAttribute?.('data-next-header'))document.querySelector('.battle-next-action [data-next-compact-button]')?.focus({preventScroll:true});
  }
  else if(action==='online-card'){const r=onlineState.room,target=onlineBoardAttack(r,onlineSelected,el.dataset.uid);if(target){await onlineMove(target.id);}else{onlinePending=null;onlineSelected=onlineSelected===el.dataset.uid?null:el.dataset.uid;const g=r?.game,attacker=r?.phase==='playing'&&g?.actor===r.seat&&!g.waitingForChoice&&!g.decision&&g.phase==='attack'&&g.players[r.seat].battle.some(x=>x.uid===onlineSelected)&&g.actions.some(a=>a.kind==='attack'&&a.uid===onlineSelected);onlineActionsOpen=!attacker;onlinePage=0;render();}}
- else if(action==='online-actions-close'){onlineActionsOpen=false;render();}
+ else if(action==='online-actions-close'){
+  const game=onlineState.room?.game;
+  if(onlineActionsOpen&&game&&!game.decision&&!game.waitingForChoice&&!game.manaPayment&&!game.selectionProgress){onlineSelected=null;onlinePending=null;onlinePage=0;}
+  onlineActionsOpen=false;render();
+ }
  else if(action==='online-pick-card'&&['mana','grave','extra','abyss'].includes(el.dataset.zone)&&!onlineState.room?.game?.waitingForChoice){if(showOnlineDialog('use',{player:Number(el.dataset.player),zone:el.dataset.zone,cardUid:el.dataset.uid}))return;}
  else if(action==='online-pick-card'){closeDialog();onlinePending=null;onlineSelected=el.dataset.uid;onlineActionsOpen=true;onlinePage=0;render();}
  else if(action==='online-field')showOnlineDialog('field',{player:Number(el.dataset.player)});
@@ -1377,7 +1381,10 @@ document.addEventListener('click',async event=>{
  else if(action==='manual-cancel-end'){manualUI.confirm=null;manualUI.mobilePanel='closed';render();}
  else if(action==='manual-confirm-end'){if(!battle||view!=='manual'||el.dataset.context!==manualModel(battle.state,manualUI).context)return;if(manualUI.confirm===a&&getLegalActions(battle.state).some(x=>x.id===a&&x.kind==='endTurn'))await humanAction(a,true);}
  else if(action==='manual-hand-toggle'){manualUI.handOpen=!manualUI.handOpen;manualUI.panelMinimized=false;render();}
- else if(action==='manual-panel-toggle'){manualUI.panelMinimized=!manualUI.panelMinimized;manualUI.mobilePanel='closed';render();}
+ else if(action==='manual-panel-toggle'){
+  if(battle&&!battle.state.decision&&selectedHand&&manualUI.mobilePanel!=='closed'&&!manualUI.panelMinimized){selectedHand=null;manualUI.handFace=0;}
+  manualUI.panelMinimized=!manualUI.panelMinimized;manualUI.mobilePanel='closed';render();
+ }
  else if(action==='manual-primary'){
   if(!battle)return;const m=manualModel(battle.state,manualUI);if(el.dataset.context!==m.context)return;const primary=manualPrimaryAction(battle.state,manualUI,m);if(primary.disabled)return;
   if(nextPromptEnabled&&el.dataset.headerPrimary==='true'&&!gameFinished(battle.state)){manualUI.mobilePanel=m.hand?'card':'actions';manualUI.panelMinimized=false;render();}

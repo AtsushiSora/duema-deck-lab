@@ -1,0 +1,172 @@
+{
+  "status": "verified-local-not-published",
+  "baselineCommit": "72b235f23942fdd09283928c519a18899e896147",
+  "checkedAt": "2026-12-15T14:13:50.227853+09:00",
+  "versionPrepared": "0.722.83",
+  "request": "選択を解除ボタンに色をつけ、手札カードの詳細から盤面に戻ったら選択を解除する。",
+  "changes": [
+    "Enabled selection-reset buttons use an opaque blue background and white text; the inner hand-actions white strip is transparent. CSS specificity and forced-colors handling checked.",
+    "Manual card preview return/collapse clears selected hand and face only outside a pending engine decision. Friend panel return clears local card/pending preview only outside payment, required choice or selection progress. Neither action sends a move.",
+    "Payment and effect state is retained, including selected mana. Narration/display-only transitions continue preserving card selection. No cards, rules, IDs or save formats changed."
+  ],
+  "validation": [
+    {
+      "name": "selection2870-controller-final",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=selection2870|guides2869|guides2867|flow2845|commentary2857|collapse2860",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.643,
+      "log": "tmp/duema-rest24/selection2870-controller-final.log",
+      "evidence": "tools/selection-reset-evidence2870/selection2870-controller-final.log.gz",
+      "sha256": "544b0324d22afbbef827719eedbb39b1d93e5c90f4c9365d95a5c5e8fa173253",
+      "casesPassed": 21
+    },
+    {
+      "name": "selection2870-check-verified",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 26.775,
+      "log": "tmp/duema-rest24/selection2870-check-verified.log",
+      "evidence": "tools/selection-reset-evidence2870/selection2870-check-verified.log.gz",
+      "sha256": "0897cf6795e0545789bf471ee70a9d3ecf0828baa50bc3228c4883a280d85a08",
+      "casesPassed": null
+    }
+  ],
+  "casesPassed": 21,
+  "initialCorrections": {
+    "attempts": [
+      {
+        "name": "selection2870-controller",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=selection2870|guides2869|guides2867|flow2845|commentary2857|collapse2860",
+          "tests/manual-app.test.mjs",
+          "tests/online-app.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 3.089,
+        "log": "tmp/duema-rest24/selection2870-controller.log",
+        "evidence": "tools/selection-reset-evidence2870/selection2870-controller.log.gz",
+        "sha256": "0fadffaae932c53194e18c0f007f555e33f1b3b785f63d70f96f83ac2c88929d",
+        "casesPassed": 20
+      },
+      {
+        "name": "selection2870-controller-verified",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=selection2870|guides2869|guides2867|flow2845|commentary2857|collapse2860",
+          "tests/manual-app.test.mjs",
+          "tests/online-app.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 3.005,
+        "log": "tmp/duema-rest24/selection2870-controller-verified.log",
+        "evidence": "tools/selection-reset-evidence2870/selection2870-controller-verified.log.gz",
+        "sha256": "fbfc3b98f4cdb4c955b8ee3dc7a97c816c0e3fa3a4b671db88343d8cc407b78b",
+        "casesPassed": 20
+      }
+    ],
+    "reason": "New friend-payment fixture initially lacked sufficient mana and used a legacy online-primary entry that is replaced by the visible play footer. Corrected to legal mana and the current online-move action. Native style check also exposed an existing generic rule with ID specificity; final reset colour rule now overrides it. Final controller21/21 and final-source check passed."
+  },
+  "browser": {
+    "origin": "http://127.0.0.1:4200/?app_update=0.722.83",
+    "method": "Native beginner free-match, card and charge clicks; read-only DOM styles and counts",
+    "viewport": "390x780",
+    "observed": [
+      "At TURN1 with1 mana, opened an unaffordable creature preview; reset remained enabled and visibly blue with white text.",
+      "Final computed hover background rgb(28,70,108), foreground rgb(255,255,255), parent action-strip background rgba(0,0,0,0).",
+      "Returning to the board cleared all selected hand cards (count0), left hand4/mana1 unchanged and did not advance TURN1.",
+      "No console errors. Viewport reset, temporary tabs closed and own server stopped."
+    ]
+  },
+  "nameKeyAudit": {
+    "command": "node tools/audit-card-support.mjs",
+    "before": 11926,
+    "after": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1,
+    "ready": 0,
+    "dependencyBlocked": 0
+  },
+  "sourceSha256": {
+    "dist/app-updates.js": "0f10b91f976b33c0a6753c7179d42473ebcfe61ddaeefcd1b3f9d3e497e86d37",
+    "dist/app.js": "070f6045ed6b13fb325df2b8cdc473a2feaa7584428ed8f769a627c666e7cc46",
+    "dist/battle-glass.css": "fe7cdd981b296cd72863513da3a5ebd05a788250f26299556a599d596582cbb7",
+    "dist/index.html": "105bffbc19ba74895f46e1eca925b9d81110753c71f30b5a25ef15c7d297fbee",
+    "dist/release-notes.js": "a97e5552826f52475a7d5e6c0b1f1e9912778c380e6cbe19885456cda3c39fcc",
+    "dist/release.json": "d6a5690ea1a3665ccd910ee8b8467cff188c144845efb3e0d3abb8a2f59c17a1",
+    "package-lock.json": "73653c74e143ca291ae7f8435de908ff9ed8a0d444a1dbcdfcd626afad19b5c5",
+    "package.json": "e3b9bfa13c1ce2f3473ffe8e3ba5e90abd3f15783fa85fe429c68c06c92c6b00",
+    "tests/manual-app.test.mjs": "1b512ae5ee190de2c2ec8dba04feded8b2734c7657bc72a3bc6efa44440c01df",
+    "tests/online-app.test.mjs": "3c8d18dabbb91a41d8d0f1bb6e83945b29c71ee5158c7521c6866fd67c41feda"
+  },
+  "unchangedBaselineFiles": [
+    {
+      "file": "dist/cards.json",
+      "sha256": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311"
+    },
+    {
+      "file": "dist/catalogue.js",
+      "sha256": "78b5ee32597632fcb375445fef5b544df151f32ad8a29eab3ae8ce01052e0b1e"
+    },
+    {
+      "file": "dist/engine.js",
+      "sha256": "671b14770a266aa72f8e86a94ded6e955b4d666ade7d657ba75ae214cbd1a244"
+    },
+    {
+      "file": "dist/manual-ui.js",
+      "sha256": "053e4e7489a149634ace5f93def26974180b8f0f47f68c643dedcaa542073155"
+    },
+    {
+      "file": "dist/online-ui.js",
+      "sha256": "671d2cb115468589a4ae364020bcd6484bfa03a49176c2a8196aa6e633c93895"
+    },
+    {
+      "file": "dist/hand-ui.js",
+      "sha256": "3bf1c4d84d2c18b4e687fb061d0b3095e59e1233ff8004060616b1405cd0ec28"
+    },
+    {
+      "file": "dist/online.js",
+      "sha256": "87586c21d46d3f1940c8cf065409c5dc15ab8ac70c9b7e72950be3e705b334d0"
+    },
+    {
+      "file": "dist/decks.js",
+      "sha256": "3ce78005ab2c4b1c5198a75f8e1b70fd395bbedc0f19d25e225fb4c4d8e9620a"
+    },
+    {
+      "file": "server/duel-core.mjs",
+      "sha256": "82a00bc2fcf7361329168bd846312a5218cf5d1c475dc3e583a21d4ed7c39ea0"
+    },
+    {
+      "file": "server/duel-handler.mjs",
+      "sha256": "c62a27934449e056783a857dd39ac2341c1042d57d99789230bfab4ffe05b8ae"
+    }
+  ],
+  "remainingVerification": [
+    {
+      "target": "Physical iPhone/deployed real two-account and previous full/long/reprint checks",
+      "status": "preserved",
+      "reason": "Local responsive UI and encrypted friend-controller tests used. Existing pending records retained; full npm test and previous long groups not repeated."
+    }
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}
