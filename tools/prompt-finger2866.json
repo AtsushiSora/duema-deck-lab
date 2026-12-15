@@ -1,0 +1,153 @@
+{
+  "status": "verified-local-not-published",
+  "baselineCommit": "ed7c9e87ac4994e320d5d571ffe71774bd06dd5b",
+  "checkedAt": "2026-12-15T10:59:29.522997+09:00",
+  "versionPrepared": "0.722.79",
+  "request": "位置調整と矢印を無くし、指での移動だけにする。",
+  "changes": [
+    "Removed the position-adjustment toggle, movement arrows, their styles and pointer-hold timers from both compact/full prompts shared by manual and friend battles.",
+    "Blank-space drag and compact-button drag remain; ordinary taps still open choices and drag-release cannot open or execute a move. Nonvisual keyboard accessibility retained.",
+    "Kept device-only normalized position memory by layout/orientation/mode, and the existing commentary overlap avoidance. Old expanded preference remains readable for compatibility but cannot render controls.",
+    "Updated behavior tests to cover drag position restoration, interrupted gestures, no adjustment UI even with legacy expanded=true, and existing explicit choice/room ownership behavior. No game/data format changes."
+  ],
+  "validation": [
+    {
+      "name": "finger2866-unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-prompt-placement.test.mjs",
+        "tests/battle-next-action-drag.test.mjs",
+        "tests/battle-next-action.test.mjs",
+        "tests/battle-commentary.test.mjs",
+        "tests/battle-board-overview.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.208,
+      "log": "tmp/duema-rest24/finger2866-unit.log",
+      "evidence": "tools/prompt-finger-evidence2866/finger2866-unit.log.gz",
+      "sha256": "a636c579013b667bbd8e202faf81e1c4c8472d0689f1aab1d3f5180f654b62d3",
+      "casesPassed": 33
+    },
+    {
+      "name": "finger2866-controller",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=next2848|overview2861|collapse2860|commentary2857|flow2845",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.26,
+      "log": "tmp/duema-rest24/finger2866-controller.log",
+      "evidence": "tools/prompt-finger-evidence2866/finger2866-controller.log.gz",
+      "sha256": "3d0c48846961ac175883925c9d8eaa0ab3f0036dfdd2fb77fc2fc6af878f3d0a",
+      "casesPassed": 17
+    },
+    {
+      "name": "finger2866-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 26.257,
+      "log": "tmp/duema-rest24/finger2866-check.log",
+      "evidence": "tools/prompt-finger-evidence2866/finger2866-check.log.gz",
+      "sha256": "cf911da765449ab758d3e9a996395c17e80fb4d879c668ed65bdf3f6bbc88fad",
+      "casesPassed": null
+    }
+  ],
+  "casesPassed": 50,
+  "browser": {
+    "origin": "http://127.0.0.1:4200/?app_update=0.722.79",
+    "method": "Native tutorial UI and actual pointer drag; no injected game state/storage",
+    "viewports": [
+      "390x780",
+      "320x640"
+    ],
+    "observed": [
+      "Full prompt showed only existing explanation/whole-board/choice controls, no adjustment or movement arrows.",
+      "Compact prompt width116px/height90.15px. Native drag from191,480 to143,420 moved left137/top453 to left89/top393.14 and did not open choices.",
+      "A new tutorial battle restored the dragged compact position left89/top393.14 exactly.",
+      "At320px, removed-control DOM count0. A normal tap on 次の操作を開く opened the actual hand-use panel; TURN2, hand1 and mana2/2 retained.",
+      "Console errors empty. Viewport reset, verification tab closed and own server stopped."
+    ]
+  },
+  "nameKeyAudit": {
+    "command": "node tools/audit-card-support.mjs",
+    "before": 11926,
+    "after": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1,
+    "ready": 0,
+    "dependencyBlocked": 0
+  },
+  "sourceSha256": {
+    "dist/battle-next-action.js": "7ec43be28b3121a59e0abda7f81495c05995ae5afa41acedfb35184cfd68f2d3",
+    "dist/battle-prompt-placement.js": "b2dc6de8c6c67ad53599c11c0b3ce3a22282bbf7bd061753dd8a76d6d37c50d2",
+    "dist/mana-payment-confirmation.css": "859c8aaf1edfcb8a9ec070e3f1de7bdd4c4a56401d6e6abc48ff9583139d4ce7",
+    "dist/index.html": "17550efe489e2ca5c5084eb45392d29b51dc93a69e861574d555332fdee11f0c",
+    "dist/app-updates.js": "fdf4a835dff5ea5854703ae6405975653fd01f13cae495590bbf0bd20febb534",
+    "dist/release-notes.js": "678ab147bc4aeabb3c568072b0ee1e04123e12d85c08dca00b8abf91284c244e",
+    "dist/release.json": "237c76ce58e12b1707ca93e28a8a7a357c2ac71847e58a50c9f3f419b1212d84",
+    "package.json": "0361db6dafad0bca3e98f3d81320c9a470d51eff08600aca72e702eb57cfb92f",
+    "package-lock.json": "3a47a41da0b088cd3b24466908ae7b0f5b9587e8e7e3a114794165ffb76c5431",
+    "tests/battle-next-action-drag.test.mjs": "0f0fde14b9c4f9fd459919bac286b9e5ed7824339c293411e84f176b8debcd8f"
+  },
+  "unchangedBaselineFiles": [
+    {
+      "file": "dist/cards.json",
+      "sha256": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311"
+    },
+    {
+      "file": "dist/catalogue.js",
+      "sha256": "78b5ee32597632fcb375445fef5b544df151f32ad8a29eab3ae8ce01052e0b1e"
+    },
+    {
+      "file": "dist/app.js",
+      "sha256": "980ff89fd45d6aeddbb62ed35e94e7bada7d6c430d91cf5801792d69abafbd68"
+    },
+    {
+      "file": "dist/battle-commentary.js",
+      "sha256": "0fb507f80ff5d0ffa1e2131b90eb280119c7bc8fee0ef05137eafbecec88289f"
+    },
+    {
+      "file": "dist/engine.js",
+      "sha256": "671b14770a266aa72f8e86a94ded6e955b4d666ade7d657ba75ae214cbd1a244"
+    },
+    {
+      "file": "dist/online.js",
+      "sha256": "87586c21d46d3f1940c8cf065409c5dc15ab8ac70c9b7e72950be3e705b334d0"
+    },
+    {
+      "file": "dist/decks.js",
+      "sha256": "3ce78005ab2c4b1c5198a75f8e1b70fd395bbedc0f19d25e225fb4c4d8e9620a"
+    },
+    {
+      "file": "server/duel-core.mjs",
+      "sha256": "82a00bc2fcf7361329168bd846312a5218cf5d1c475dc3e583a21d4ed7c39ea0"
+    },
+    {
+      "file": "server/duel-handler.mjs",
+      "sha256": "c62a27934449e056783a857dd39ac2341c1042d57d99789230bfab4ffe05b8ae"
+    }
+  ],
+  "remainingVerification": [
+    {
+      "target": "Physical iPhone, deployed real two-account and earlier full/long/reprint verification",
+      "status": "preserved",
+      "reason": "Native local responsive pointer drag and encrypted friend-controller regressions used. Production two-account/physical iPhone checks were not performed. Earlier pending records retained; full npm test and previous long groups not rerun."
+    }
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}

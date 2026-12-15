@@ -4,7 +4,7 @@ const validSlot=k=>/^(guide|expanded|tabletop):(portrait|landscape):(full|compac
 export function readPromptPlacement(storage){
  const result={version:1,positions:{},expanded:false};
  try{const value=JSON.parse(storage?.getItem(PROMPT_PLACEMENT_KEY)||'null');if(value?.version!==1)return result;
-  result.expanded=value.expanded===true;
+  result.expanded=value.expanded===true; // Legacy field; no longer controls any visible UI.
   for(const [key,p] of Object.entries(value.positions||{}))if(validSlot(key)&&Number.isFinite(p?.x)&&Number.isFinite(p?.y)&&p.x>=0&&p.x<=1&&p.y>=0&&p.y<=1)result.positions[key]={x:p.x,y:p.y};
  }catch{}return result;
 }
