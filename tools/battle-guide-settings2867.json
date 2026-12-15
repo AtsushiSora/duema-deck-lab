@@ -1,0 +1,181 @@
+{
+  "status": "verified-local-not-published",
+  "baselineCommit": "54bae6dba19f2d5c7b8770d99ee70eea27e8d59e",
+  "checkedAt": "2026-12-15T11:08:43.283485+09:00",
+  "versionPrepared": "0.722.80",
+  "request": "対戦メニューから情報ガイドと操作ガイドを個別にあり・なしに設定できるようにする。",
+  "changes": [
+    "Shared guide settings section added to manual battle, observation and friend battle menus. Information guide selects central narration vs header; operation guide selects central next-operation guidance vs existing primary/header actions.",
+    "Each guide has explicit あり/なし pressed-state buttons. The menu stays open and retains scroll/focus for consecutive choices. The two existing device preference keys/defaults and header shortcuts remain; no new account/deck/room format.",
+    "No guide setting can execute a move, lose selected cards/mana or skip required decisions. Operation-setting changes invalidate obsolete prompt tokens; temporary whole-board preview is cleared for explicit changed preferences.",
+    "Observation explains operation guidance is unavailable and disables its controls. Invalid setting values or requests outside an open guide menu are ignored.",
+    "No card, game rule, networking or persistence-schema change. Earlier drag-only central controls retained."
+  ],
+  "validation": [
+    {
+      "name": "guides2867-unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-guide-settings.test.mjs",
+        "tests/battle-next-action.test.mjs",
+        "tests/battle-commentary.test.mjs",
+        "tests/battle-board-overview.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.315,
+      "log": "tmp/duema-rest24/guides2867-unit.log",
+      "evidence": "tools/battle-guide-settings-evidence2867/guides2867-unit.log.gz",
+      "sha256": "ed6232e3e82664f4035329b7273af4aed8fc0cb524cadc26b92961c2bd2a3dca",
+      "casesPassed": 16
+    },
+    {
+      "name": "guides2867-final-controller",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=guides2867|commentary2857|toggle2856|overview2861|collapse2860|flow2845",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 3.141,
+      "log": "tmp/duema-rest24/guides2867-final-controller.log",
+      "evidence": "tools/battle-guide-settings-evidence2867/guides2867-final-controller.log.gz",
+      "sha256": "3b5eed628477f4fd96f2882a4d4df88ef245067fd6b3b263326e887bc8f20a28",
+      "casesPassed": 17
+    },
+    {
+      "name": "guides2867-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 26.231,
+      "log": "tmp/duema-rest24/guides2867-check.log",
+      "evidence": "tools/battle-guide-settings-evidence2867/guides2867-check.log.gz",
+      "sha256": "13a8d42bd41dd790e87b46d56bf5360534f0175153f419b7f9f6cd5ecb95cfeb",
+      "casesPassed": null
+    }
+  ],
+  "casesPassed": 33,
+  "initialTestCorrection": {
+    "name": "guides2867-controller",
+    "command": [
+      "node",
+      "--test",
+      "--test-name-pattern=guides2867|commentary2857|toggle2856|overview2861|collapse2860|flow2845",
+      "tests/manual-app.test.mjs",
+      "tests/online-app.test.mjs"
+    ],
+    "code": 1,
+    "timedout": false,
+    "seconds": 3.563,
+    "log": "tmp/duema-rest24/guides2867-controller.log",
+    "evidence": "tools/battle-guide-settings-evidence2867/guides2867-initial-controller.log.gz",
+    "sha256": "234073acb06f2fac27a5bc0b9e464b921deca2028102779ccd365108cd6b03a7",
+    "reason": "Initial run passed16/17. The new payment fixture gave only Fire mana to a Nature creature, so no legal play existed. Corrected the fixture to a same-cost Fire creature; final controller17/17 passed. Production files were unchanged after the successful check."
+  },
+  "browser": {
+    "origin": "http://127.0.0.1:4200/?app_update=0.722.80",
+    "method": "Native tutorial/menu clicks; no injected game state or storage writes",
+    "viewports": [
+      "390x780",
+      "320x640"
+    ],
+    "observed": [
+      "Menu visibly showed separate information/operation labels, explanations and two44px choices each; current choice highlighted.",
+      "Both-on initial, both-off, information-only and operation-only tested. Central overlay counts respectively1/1,0/0,1/0,0/1; left header and right turn/action button remained usable.",
+      "Setting changes left the menu open and updated pressed states. TURN2, hand1, mana2/2 unchanged.",
+      "A fresh document restored information-on and operation-off preferences; at320px both groups remained readable with all four choices visible.",
+      "Both tabs had no console errors. Viewport reset, verification tabs closed and own server stopped."
+    ]
+  },
+  "nameKeyAudit": {
+    "command": "node tools/audit-card-support.mjs",
+    "before": 11926,
+    "after": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1,
+    "ready": 0,
+    "dependencyBlocked": 0
+  },
+  "sourceSha256": {
+    "dist/app.js": "bc8e550e2af1fde4588371ad234bc7a4d4c2b5c9d4c0db97ed6eb4f4aaf676d5",
+    "dist/battle-guide-settings.js": "19604ce736ba404458ec6f18d16357a436b003e1f8e21c037d3783b385a070a0",
+    "dist/battle-guide-settings.css": "cb4a3a40534f2802ec779b0f5fe8ed17ac618d15bda12d61e7d27f49f7d42544",
+    "dist/index.html": "bdd6fc6a8d48ead70587128f8761765e9963c88800d1810a7118955ed824db9e",
+    "dist/app-updates.js": "b6acc999a75d70dbecb500d33614d31c862330b18c51a006e2610cb55addb08a",
+    "dist/release-notes.js": "0f3c93b83dc284a1eb68478f8723c633429c4aa6326e2cd3f0917786192eab0f",
+    "dist/release.json": "9a184e6d7695dad269aab5b96cdeb6be592c18d6b019d9b4b5d8226a6e25e87c",
+    "package.json": "11d348a901df2dbd59ec81fffce865b1079e9c0b06edc4f9e0d3d5582feb9779",
+    "package-lock.json": "43fc52a877edbeb8284825c3b24fc8ddba9f97b554de7c75d01ef6c01c6bc9c1",
+    "tests/app-features-fixture.mjs": "b65ee0df5eb0f2f9b7ddf7f0b8edaf4eaf5a0a0e192a127fc0e3769820d5a813",
+    "tests/battle-guide-settings.test.mjs": "3ea5591b9637432187148e16a8787c38d1611711cccdef7680fcf77df4588166",
+    "tests/manual-app.test.mjs": "c62d6d77d7d904550d75abc2402dc4f890d3dd4eba525d2a7ce72b63a1494142",
+    "tests/online-app.test.mjs": "6d34ad1544c09c143f3bc610ef4943476ce2ded7ef7dd9c19f576355826ac149"
+  },
+  "unchangedBaselineFiles": [
+    {
+      "file": "dist/cards.json",
+      "sha256": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311"
+    },
+    {
+      "file": "dist/catalogue.js",
+      "sha256": "78b5ee32597632fcb375445fef5b544df151f32ad8a29eab3ae8ce01052e0b1e"
+    },
+    {
+      "file": "dist/manual-ui.js",
+      "sha256": "a62bea8972b8439fac8e1eb12117d930bacb07eefdebb6fe5028a4194802be14"
+    },
+    {
+      "file": "dist/online-ui.js",
+      "sha256": "a373c930eb986955a930e1cf286c8020b8123e078fb454b0e026a867930fca4d"
+    },
+    {
+      "file": "dist/battle-next-action.js",
+      "sha256": "7ec43be28b3121a59e0abda7f81495c05995ae5afa41acedfb35184cfd68f2d3"
+    },
+    {
+      "file": "dist/battle-commentary.js",
+      "sha256": "0fb507f80ff5d0ffa1e2131b90eb280119c7bc8fee0ef05137eafbecec88289f"
+    },
+    {
+      "file": "dist/engine.js",
+      "sha256": "671b14770a266aa72f8e86a94ded6e955b4d666ade7d657ba75ae214cbd1a244"
+    },
+    {
+      "file": "dist/online.js",
+      "sha256": "87586c21d46d3f1940c8cf065409c5dc15ab8ac70c9b7e72950be3e705b334d0"
+    },
+    {
+      "file": "dist/decks.js",
+      "sha256": "3ce78005ab2c4b1c5198a75f8e1b70fd395bbedc0f19d25e225fb4c4d8e9620a"
+    },
+    {
+      "file": "server/duel-core.mjs",
+      "sha256": "82a00bc2fcf7361329168bd846312a5218cf5d1c475dc3e583a21d4ed7c39ea0"
+    },
+    {
+      "file": "server/duel-handler.mjs",
+      "sha256": "c62a27934449e056783a857dd39ac2341c1042d57d99789230bfab4ffe05b8ae"
+    }
+  ],
+  "remainingVerification": [
+    {
+      "target": "Physical iPhone, deployed real two-account and earlier full/long/reprint verification",
+      "status": "preserved",
+      "reason": "Native local menus/responsive UI and encrypted friend-controller regressions used. Physical iPhone/deployed two-account verification not performed. Earlier pending records retained; full npm test and prior long groups not rerun."
+    }
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}

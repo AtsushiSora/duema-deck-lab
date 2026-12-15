@@ -692,12 +692,30 @@ test('commentary2857 left narration toggles center and header, menu shares the p
  assert.match(h.root.innerHTML,/class="tabletop-status-copy"[^>]*data-action="battle-commentary-toggle"/);assert.doesNotMatch(h.root.innerHTML,/class="battle-commentary"/);
  await h.click('battle-commentary-toggle');assert.equal(h.read('centralCommentary'),true);assert.match(h.root.innerHTML,/class="battle-commentary"/);assert.match(h.root.innerHTML,/class="tabletop-status-copy is-commentary-collapse"[^>]*aria-label="実況縮小"/);assert.equal(h.read('nextPromptEnabled'),true);
  for(const mode of['guide','normal','tabletop']){await h.click('battle-layout-select',{mode});assert.match(h.root.innerHTML,/class="battle-commentary"/);}
- await h.click('manual-options');assert.match(h.read('dialog.innerHTML'),/中央実況 ON/);await h.click('battle-commentary-toggle');assert.equal(h.read('dialog.open'),false);assert.equal(h.read('centralCommentary'),false);assert.doesNotMatch(h.root.innerHTML,/class="battle-commentary"/);
+ await h.click('manual-options');assert.match(h.read('dialog.innerHTML'),/aria-label="情報ガイドあり" aria-pressed="true"/);await h.click('battle-guide-set',{guide:'information',enabled:'off'});assert.equal(h.read('dialog.open'),true);await h.click('close-dialog');assert.equal(h.read('centralCommentary'),false);assert.doesNotMatch(h.root.innerHTML,/class="battle-commentary"/);
  await h.click('hand-card',{uid:s.players[0].hand[0].uid});const selected=h.read('selectedHand');await h.click('battle-commentary-toggle');assert.equal(h.read('selectedHand'),selected);assert.equal(h.read('manualUI.mobilePanel'),'card');assert.doesNotMatch(h.root.innerHTML,/class="battle-commentary"/);assert.equal(JSON.stringify(s),before);
  updateHarness(h);await h.click('apply-update');assert.equal(Object.hasOwn(appUpdates.readUpdateResume(h.context.sessionStorage).manualUI,'centralCommentary'),false);h.read('aiPlayback?.dispose()');
 });
 test('commentary2857 CPU observation toggles commentary without advancing or restarting the paused playback',async()=>{
- const s=e.createGame([target,target],{seed:42,first:1}),h=harness(s,{mobile:true});h.read('battle.spectator=true;manualUI.spectator=true;scheduleAI()');await h.click('manual-ai-pause');const before=JSON.stringify(s);await h.click('battle-commentary-toggle');assert.equal(h.read('aiPlayback.snapshot().paused'),true);assert.equal(JSON.stringify(s),before);await h.click('manual-options');assert.match(h.read('dialog.innerHTML'),/中央実況 ON/);h.read('aiPlayback.dispose()');
+ const s=e.createGame([target,target],{seed:42,first:1}),h=harness(s,{mobile:true});h.read('battle.spectator=true;manualUI.spectator=true;scheduleAI()');await h.click('manual-ai-pause');const before=JSON.stringify(s);await h.click('battle-commentary-toggle');assert.equal(h.read('aiPlayback.snapshot().paused'),true);assert.equal(JSON.stringify(s),before);await h.click('manual-options');assert.match(h.read('dialog.innerHTML'),/aria-label="情報ガイドあり" aria-pressed="true"/);h.read('aiPlayback.dispose()');
+});
+test('guides2867 manual menu independently selects all four guide combinations without a move or closing the menu',async()=>{
+ const s=e.createGame([target,target],{seed:2020}),h=harness(s,{mobile:true,autoPay:false}),before=JSON.stringify(s),savedBefore=h.read('JSON.stringify(saved)');
+ for(const information of ['on','off'])for(const operation of ['on','off']){
+  await h.click('manual-options');await h.click('battle-guide-set',{guide:'information',enabled:information});await h.click('battle-guide-set',{guide:'operation',enabled:operation});
+  assert.equal(h.read('dialog.open'),true);assert.equal(h.read('centralCommentary'),information==='on');assert.equal(h.read('nextPromptEnabled'),operation==='on');
+  assert.equal(/class="battle-commentary"/.test(h.root.innerHTML),information==='on');assert.equal(/class="battle-next-action[" ]/.test(h.root.innerHTML),operation==='on');
+  assert.equal(JSON.stringify(s),before);assert.equal(h.read('JSON.stringify(saved)'),savedBefore);await h.click('close-dialog');
+ }
+ assert.match(h.root.innerHTML,/マナを置かずに進む/);
+ await h.click('hand-card',{uid:s.players[0].hand[0].uid});const selected=h.read('selectedHand');await h.click('manual-options');await h.click('battle-guide-set',{guide:'information',enabled:'on'});assert.equal(h.read('selectedHand'),selected);assert.equal(h.read('manualUI.mobilePanel'),'card');assert.equal(JSON.stringify(s),before);
+ await h.click('close-dialog');const flag=h.read('centralCommentary');await h.click('battle-guide-set',{guide:'information',enabled:flag?'off':'on'});assert.equal(h.read('centralCommentary'),flag);h.read('aiPlayback?.dispose()');
+});
+test('guides2867 menu choices preserve selected mana and reject spectator operation changes',async()=>{
+ const s=setup();give(s,0,'mana',['dm01-097','dm01-097','dm01-097']);give(s,0,'hand',['dm01-097']);const h=harness(s,{mobile:true,autoPay:false}),play=e.getLegalActions(s).find(a=>a.kind==='play');
+ await h.click('battle-step',{index:String(play.id)});const pick=e.getLegalActions(s).find(a=>a.kind==='selectMana');await h.click('manual-mana',{index:String(pick.id),context:h.read('manualUI.context')});const before=JSON.stringify(s);
+ await h.click('manual-options');await h.click('battle-guide-set',{guide:'operation',enabled:'off'});await h.click('battle-guide-set',{guide:'information',enabled:'on'});assert.equal(JSON.stringify(s),before);assert.equal(s.decision.selected.length,1);await h.click('close-dialog');assert.match(h.root.innerHTML,/支払うマナを選ぼう/);
+ h.read('battle.spectator=true;manualUI.spectator=true');await h.click('manual-options');assert.match(h.read('dialog.innerHTML'),/観戦中は操作ガイドを表示しません/);await h.click('battle-guide-set',{guide:'operation',enabled:'on'});assert.equal(h.read('nextPromptEnabled'),false);assert.equal(JSON.stringify(s),before);h.read('aiPlayback?.dispose()');
 });
 
 

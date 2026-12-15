@@ -1,0 +1,5 @@
+// Independent local presentation choices. Reuses the existing commentary/operation preferences.
+export function battleGuideSettingsHTML({information=false,operation=true,operationAvailable=true}={}){
+ const row=(guide,label,enabled,description,disabled=false)=>`<section class="battle-guide-setting"><strong>${label}</strong><p>${description}</p><div role="group" aria-label="${label}の表示">${[['on','あり'],['off','なし']].map(([value,text])=>`<button type="button" class="btn${enabled===(value==='on')?' primary':''}" data-action="battle-guide-set" data-guide="${guide}" data-enabled="${value}" aria-label="${label}${text}" aria-pressed="${enabled===(value==='on')}"${disabled?' disabled':''}>${text}</button>`).join('')}</div></section>`;
+ return `<section class="battle-guide-settings" aria-label="情報・操作ガイド"><h3>対戦ガイド</h3>${row('information','情報ガイド',!!information,'起きたことを中央に表示します。なしの場合は左上に表示します。')}${row('operation','操作ガイド',!!operation,operationAvailable?'次の操作を中央に案内します。なしの場合は右上の操作ボタンで進めます。':'観戦中は操作ガイドを表示しません。',!operationAvailable)}<p class="small">この端末の表示に適用します。</p></section>`;
+}
