@@ -23,14 +23,14 @@ export function saveNextActionVisibility(enabled,storage){try{const target=stora
 export function nextActionToggleHTML(enabled=true){return `<button type="button" class="btn battle-next-toggle" data-action="battle-next-toggle" aria-label="次の操作の案内を表示" aria-pressed="${enabled!==false}" title="中央の案内をオン・オフ"><span>案内</span><small>${enabled!==false?'ON':'OFF'}</small></button>`;}
 export function nextActionCollapseHTML(prompt,{prefix,context='',revision,hidden=false,disabled=false}={}){
  if(!prompt?.model||hidden)return '';
- const label=prompt.open?'操作縮小':prompt.model.label;
- return `<button type="button" class="dock-primary battle-operation-collapse" data-action="${prefix}-next-${prompt.open?'board':'restore'}" data-next-header data-token="${esc(prompt.token)}" data-context="${esc(context)}"${revision===undefined?'':` data-revision="${esc(revision)}"`} aria-label="${esc(label)}"${!prompt.open&&disabled?' disabled':''}>${esc(label)}</button>`;
+ const label=prompt.open?'操作を閉じる':'操作を開く';
+ return `<button type="button" class="dock-primary battle-operation-collapse" data-action="${prefix}-next-${prompt.open?'board':'restore'}" data-next-header data-token="${esc(prompt.token)}" data-context="${esc(context)}"${revision===undefined?'':` data-revision="${esc(revision)}"`} aria-label="${esc(label)}" aria-description="${esc(prompt.model.label)}" title="${esc(prompt.model.label)}"${!prompt.open&&disabled?' disabled':''}>${esc(label)}</button>`;
 }
 export function nextActionPromptHTML(prompt,{prefix,context='',revision,disabled=false,hidden=false,overviewControl=''}={}){
  if(!prompt?.model||!prompt.open||hidden)return '';
  const attrs=`data-token="${esc(prompt.token)}" data-context="${esc(context)}"${revision===undefined?'':` data-revision="${esc(revision)}"`}`;
  const description='余白を指でドラッグして移動できます。枠にフォーカスすると矢印キーでも移動できます。';
- return `<section class="battle-next-action" data-next-state="full" tabindex="0" aria-label="次の操作の案内" aria-description="${description}"><div class="battle-next-tools">${overviewControl}<button type="button" data-next-description aria-expanded="false">説明</button></div><p data-next-description-text hidden>${esc(prompt.model.description)}</p><div class="battle-next-buttons"><button class="btn primary" data-action="${prefix}-next-open" ${attrs}${disabled?' disabled':''}>${esc(prompt.model.label)} ›</button><button class="btn" data-action="${prefix}-next-board" ${attrs}>盤面に戻る</button></div></section>`;
+ return `<section class="battle-next-action" data-next-state="full" tabindex="0" aria-label="次の操作の案内" aria-description="${description}"><div class="battle-next-tools">${overviewControl}<button type="button" data-next-description aria-expanded="false">説明</button></div><p data-next-description-text hidden>${esc(prompt.model.description)}</p><div class="battle-next-buttons"><button class="btn primary" data-action="${prefix}-next-open" ${attrs}${disabled?' disabled':''}>${esc(prompt.model.label)} ›</button><button class="btn" data-action="${prefix}-next-board" ${attrs}>${prompt.model.required?'選択を保って盤面を見る':'盤面に戻る'}</button></div></section>`;
 }
 
 // Presentation only: never persisted in a deck, battle, room or update backup.

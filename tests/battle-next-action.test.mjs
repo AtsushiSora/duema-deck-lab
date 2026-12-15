@@ -28,7 +28,7 @@ test('toggle2856 independent device preference defaults on, round-trips and surv
 
 test('collapse2860 header collapses or reopens only visible guidance with current tokens instead of a move index',async()=>{
  const {nextActionCollapseHTML:html}=await import('../dist/battle-next-action.js');const p=observe(null),before=structuredClone(p);
- for(const prefix of ['manual','online']){const h=html(p,{prefix,context:'c"x',revision:9});assert.match(h,new RegExp('data-action="'+prefix+'-next-board"'));assert.match(h,/操作縮小/);assert.match(h,/data-revision="9"/);assert.match(h,/data-context="c&amp;quot;x"|data-context="c&quot;x"/);assert.doesNotMatch(h,/data-index|manual-primary|online-primary|battle-step/);}
+ for(const prefix of ['manual','online']){const h=html(p,{prefix,context:'c"x',revision:9});assert.match(h,new RegExp('data-action="'+prefix+'-next-board"'));assert.match(h,/操作を閉じる/);assert.match(h,/data-revision="9"/);assert.match(h,/data-context="c&amp;quot;x"|data-context="c&quot;x"/);assert.doesNotMatch(h,/data-index|manual-primary|online-primary|battle-step/);}
  assert.deepEqual(p,before);assert.equal(html(p,{hidden:true}),'');assert.match(html({...p,open:false},{prefix:'online',disabled:true}),/data-action="online-next-restore"[^>]* disabled/);assert.equal(html(null),'');
 });
 

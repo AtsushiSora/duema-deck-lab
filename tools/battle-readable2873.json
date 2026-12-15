@@ -1,0 +1,167 @@
+{
+  "status": "verified-local-not-published",
+  "baselineCommit": "174911d9f7674f21e57345b056609a94dc6f1137",
+  "checkedAt": "2026-12-15T15:23:35.167332+09:00",
+  "versionPrepared": "0.722.86",
+  "request": "右上操作名の統一、戻る時の解除・保持を明記、カード詳細と操作パネルの背景を濃くする3案を実装する。",
+  "changes": [
+    "Header operation labels fixed to 操作を開く/操作を閉じる. Detailed guide caption remains central and in descriptive/title attributes. Header controls only navigate, including guide-off mode; explicit card/phase confirmation remains in the operation panel.",
+    "Return caption distinguishes 選択を解除して戻る for optional card previews, 選択を保って盤面を見る for pending payment/effects/retained local previews, and 盤面に戻る without a selection. Existing clear/retain behavior unchanged.",
+    "Reading/choice panels use black alpha0.76 instead of0.56; compact status/narration and card/mat artwork remain as before. Existing forced-colors rules retained.",
+    "Applied to local and encrypted friend UI. Existing card IDs, save schema, game rules and settings keys preserved."
+  ],
+  "validation": [
+    {
+      "name": "readable2873-controller-final",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=readable2873|selection2870|guides2869|guides2867|collapse2860|compact2871|flow2845",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.545,
+      "log": "tmp/duema-rest24/readable2873-controller-final.log",
+      "evidence": "tools/battle-readable-evidence2873/readable2873-controller-final.log.gz",
+      "sha256": "4e666a2bc31b1f7e6907cdf0a4d59e5b5de156c405bb21caaf9902dc57198608",
+      "casesPassed": 22
+    },
+    {
+      "name": "readable2873-unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-next-action.test.mjs",
+        "tests/battle-guide-settings.test.mjs",
+        "tests/battle-board-overview.test.mjs",
+        "tests/battle-commentary.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.245,
+      "log": "tmp/duema-rest24/readable2873-unit.log",
+      "evidence": "tools/battle-readable-evidence2873/readable2873-unit.log.gz",
+      "sha256": "14784286efec872022ef322fe359e92e2f26611e4109c0b1fe04ba992361fed0",
+      "casesPassed": 17
+    },
+    {
+      "name": "readable2873-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 26.308,
+      "log": "tmp/duema-rest24/readable2873-check.log",
+      "evidence": "tools/battle-readable-evidence2873/readable2873-check.log.gz",
+      "sha256": "eba6d8733120f79b3ba63ba450971317662a33faa6a1712451eb8d94bdff8ed3",
+      "casesPassed": null
+    }
+  ],
+  "casesPassed": 39,
+  "initialTestCorrection": {
+    "result": {
+      "name": "readable2873-controller",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=readable2873|selection2870|guides2869|guides2867|collapse2860|compact2871|flow2845",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 1,
+      "timedout": false,
+      "seconds": 2.989,
+      "log": "tmp/duema-rest24/readable2873-controller.log",
+      "evidence": "tools/battle-readable-evidence2873/readable2873-controller.log.gz",
+      "sha256": "6233b6ebc55ff783c5abf5f6e315098dcf0aa7a58438cf5fb7e263ce7e9bdb7a",
+      "casesPassed": 20
+    },
+    "reason": "Two old assertions assumed adjacent HTML attributes. Added the new descriptive attributes to the expected allowed attribute layout; no production changes after successful check. Final controller22/22 and unit17/17 passed."
+  },
+  "browser": {
+    "origin": "http://127.0.0.1:4200/?app_update=0.722.86",
+    "method": "Native tutorial/card/payment/header clicks and read-only DOM measurements; no state injection",
+    "viewports": [
+      "390x780",
+      "320x640"
+    ],
+    "observed": [
+      "Right header showed fixed 操作を閉じる; reopening payment used 操作を開く and sent no confirmation.",
+      "Card detail showed 選択を解除して戻る and returned with selected hand count0. Computed operation-panel background rgba(0,0,0,0.76).",
+      "After selecting1 of2 mana, 選択を保って盤面を見る closed the pane. Reopening retained the chosen mana and did not summon.",
+      "At320px the retained-selection back control measured121.41x44px and ended at303px. scrollWidth121 equaled clientWidth121; no console errors. Viewport reset, tab closed and own server stopped."
+    ]
+  },
+  "nameKeyAudit": {
+    "command": "node tools/audit-card-support.mjs",
+    "before": 11926,
+    "after": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1,
+    "ready": 0,
+    "dependencyBlocked": 0
+  },
+  "sourceSha256": {
+    "dist/app-updates.js": "8cdfcb081a21e9be1a91d2111563320dfed92598a3eea9b7e5a15e65d6b024bf",
+    "dist/app.js": "4046cf3c23a7b2d68ddec2a7820a84c33ac2be05bf2271abc68c69be32f6c3a1",
+    "dist/battle-glass.css": "1724854d8a51561e8409050273be16264aa807349c94aa8c37ff2a3576fec2aa",
+    "dist/battle-next-action.js": "2feb0718201490c6033be206cf6c9c10a5c35f8b05874fa8fe06ee63d45d9ab7",
+    "dist/index.html": "bdf9fbd560a4f61bac8974b3fd35d4160e2ab87cf975b26c12f77081512e7262",
+    "dist/manual-ui.js": "b350caaa5fc80ced7a02cbe7b00cc52d85e9ec9a57aae3c88d7d386617fcd7ea",
+    "dist/online-ui.js": "31e9fceb2de7a0b2d862434c0a66031e2b519b8cfb5b28c937c229b7197ffba3",
+    "dist/release-notes.js": "0131b9b3ea746a476a43382888c4cb55034c8c3a34864672e0b2f3aed915196b",
+    "dist/release.json": "c3abe378eb9a21422a89e3d7710f48aa85153e36191490515d48737b83ee7a55",
+    "package-lock.json": "dd26d026e408c62e9be720cb57fa4d90b1f972fb21042b7f050ea26dbcd53ef4",
+    "package.json": "f3f298f22a6e5b4dca63d2c8495547ee77fc46914381c696017dbfc4540579d6",
+    "tests/battle-next-action.test.mjs": "7a697c4662cbc36ce21d05c81cf0f14776b812f1d96e808110a2a6b36a7ff923",
+    "tests/manual-app.test.mjs": "4e73596801e3888f79a78b77c4791b06e25be8d8dbcaa83aeb9fd5d9b69463f7",
+    "tests/online-app.test.mjs": "3a00b9496b46274c79a66668541fca82eadfacf98c2ec3af0b5285fdaee9cdb4"
+  },
+  "unchangedBaselineFiles": [
+    {
+      "file": "dist/cards.json",
+      "sha256": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311"
+    },
+    {
+      "file": "dist/catalogue.js",
+      "sha256": "78b5ee32597632fcb375445fef5b544df151f32ad8a29eab3ae8ce01052e0b1e"
+    },
+    {
+      "file": "dist/engine.js",
+      "sha256": "671b14770a266aa72f8e86a94ded6e955b4d666ade7d657ba75ae214cbd1a244"
+    },
+    {
+      "file": "dist/online.js",
+      "sha256": "87586c21d46d3f1940c8cf065409c5dc15ab8ac70c9b7e72950be3e705b334d0"
+    },
+    {
+      "file": "dist/decks.js",
+      "sha256": "3ce78005ab2c4b1c5198a75f8e1b70fd395bbedc0f19d25e225fb4c4d8e9620a"
+    },
+    {
+      "file": "server/duel-core.mjs",
+      "sha256": "82a00bc2fcf7361329168bd846312a5218cf5d1c475dc3e583a21d4ed7c39ea0"
+    },
+    {
+      "file": "server/duel-handler.mjs",
+      "sha256": "c62a27934449e056783a857dd39ac2341c1042d57d99789230bfab4ffe05b8ae"
+    }
+  ],
+  "remainingVerification": [
+    {
+      "target": "Physical iPhone/deployed two-account and earlier full/long/reprint checks",
+      "status": "preserved",
+      "reason": "Local responsive UI and encrypted friend controller regressions used. No full npm test or previous long group rerun."
+    }
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}

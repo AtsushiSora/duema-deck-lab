@@ -1213,7 +1213,7 @@ document.addEventListener('click',async event=>{
  else if(action==='online-primary'){
   const room=onlineState.room;if(!room||String(room.revision)!==el.dataset.revision)return;
   const primary=onlinePrimaryAction(room,onlineSelected,onlinePending);if(primary.disabled||primary.command!=='result'&&(onlineState.busy||!onlineState.connected))return;
-  if(nextPromptEnabled&&el.dataset.headerPrimary==='true'&&primary.command!=='result'){onlineActionsOpen=true;render();}
+  if(el.dataset.headerPrimary==='true'&&primary.command!=='result'){onlineActionsOpen=true;render();}
   else if(primary.command==='move')await onlineMove(primary.move.id);
   else if(['confirmAttack','confirmMove'].includes(primary.command)){const pending=onlinePendingMove(room,onlinePending);if(pending)await onlineMove(pending.id,true);}
   else{onlineActionsOpen=true;render();}
@@ -1387,7 +1387,7 @@ document.addEventListener('click',async event=>{
  }
  else if(action==='manual-primary'){
   if(!battle)return;const m=manualModel(battle.state,manualUI);if(el.dataset.context!==m.context)return;const primary=manualPrimaryAction(battle.state,manualUI,m);if(primary.disabled)return;
-  if(nextPromptEnabled&&el.dataset.headerPrimary==='true'&&!gameFinished(battle.state)){manualUI.mobilePanel=m.hand?'card':'actions';manualUI.panelMinimized=false;render();}
+  if(el.dataset.headerPrimary==='true'&&!gameFinished(battle.state)){manualUI.mobilePanel=m.hand?'card':'actions';manualUI.panelMinimized=false;render();}
   else if(primary.command==='move')await humanAction(primary.move.id);
   else if(primary.command==='confirmAttack'){const attack=previewAttackAction(battle.state,manualUI);if(attack)await humanAction(attack.id,true);}
   else if(primary.command==='targets')showManualMethods('attack');
