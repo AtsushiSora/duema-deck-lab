@@ -1162,6 +1162,18 @@ document.addEventListener('click',async event=>{
   else if(actions.some(a=>a.kind==='attack'&&a.player===0&&a.uid===el.dataset.uid)){manualUI.attacker=el.dataset.uid;manualUI.nextActionMenu=false;manualUI.attackChoice=null;manualUI.confirm=null;manualUI.panelMinimized=false;manualUI.mobilePanel='closed';selectedHand=null;render();}
  }
  else if(action==='manual-next-all'){if(!battle||view!=='manual'||el.dataset.context!==manualModel(battle.state,manualUI).context)return;manualUI.nextActionMenu=false;manualUI.mobilePanel='actions';manualUI.panelMinimized=false;render();}
+ else if(action==='manual-next-restore'){
+  if(!nextPromptEnabled||!manualNextPromptMatches(el))return;
+  manualNextActionPrompt={...manualNextActionPrompt,open:true,token:uid()};
+  if(boardOverviewState?.active)boardOverviewState={...boardOverviewState,active:false,token:uid()};
+  render();document.querySelector('.battle-next-action .primary')?.focus({preventScroll:true});
+ }
+ else if(action==='online-next-restore'){
+  if(!nextPromptEnabled||!onlineNextPromptMatches(el)||!onlineActionContextMatches(el)||onlineState.busy||!onlineState.connected)return;
+  onlineNextActionPrompt={...onlineNextActionPrompt,open:true,token:uid()};
+  if(boardOverviewState?.active)boardOverviewState={...boardOverviewState,active:false,token:uid()};
+  render();document.querySelector('.battle-next-action .primary')?.focus({preventScroll:true});
+ }
  else if(action==='manual-next-open'||action==='manual-next-board'){
   if(!nextPromptEnabled||!manualNextPromptMatches(el))return;
   manualNextActionPrompt=consumeNextActionPrompt(manualNextActionPrompt);
@@ -1197,7 +1209,8 @@ document.addEventListener('click',async event=>{
  else if(action==='online-primary'){
   const room=onlineState.room;if(!room||String(room.revision)!==el.dataset.revision)return;
   const primary=onlinePrimaryAction(room,onlineSelected,onlinePending);if(primary.disabled||primary.command!=='result'&&(onlineState.busy||!onlineState.connected))return;
-  if(primary.command==='move')await onlineMove(primary.move.id);
+  if(nextPromptEnabled&&el.dataset.headerPrimary==='true'&&primary.command!=='result'){onlineActionsOpen=true;render();}
+  else if(primary.command==='move')await onlineMove(primary.move.id);
   else if(['confirmAttack','confirmMove'].includes(primary.command)){const pending=onlinePendingMove(room,onlinePending);if(pending)await onlineMove(pending.id,true);}
   else{onlineActionsOpen=true;render();}
  }
@@ -1367,7 +1380,8 @@ document.addEventListener('click',async event=>{
  else if(action==='manual-panel-toggle'){manualUI.panelMinimized=!manualUI.panelMinimized;manualUI.mobilePanel='closed';render();}
  else if(action==='manual-primary'){
   if(!battle)return;const m=manualModel(battle.state,manualUI);if(el.dataset.context!==m.context)return;const primary=manualPrimaryAction(battle.state,manualUI,m);if(primary.disabled)return;
-  if(primary.command==='move')await humanAction(primary.move.id);
+  if(nextPromptEnabled&&el.dataset.headerPrimary==='true'&&!gameFinished(battle.state)){manualUI.mobilePanel=m.hand?'card':'actions';manualUI.panelMinimized=false;render();}
+  else if(primary.command==='move')await humanAction(primary.move.id);
   else if(primary.command==='confirmAttack'){const attack=previewAttackAction(battle.state,manualUI);if(attack)await humanAction(attack.id,true);}
   else if(primary.command==='targets')showManualMethods('attack');
   else{manualUI.mobilePanel=primary.command==='card'?'card':'actions';manualUI.panelMinimized=false;render();}
@@ -1409,7 +1423,13 @@ document.addEventListener('click',async event=>{
  }
  else if(action==='battle-commentary-toggle'){
   if(!(view==='manual'&&battle||view==='online'&&onlineState.room?.game))return;
-  centralCommentary=!centralCommentary;
+  const covered=boardOverviewState?.active||(view==='manual'?manualUI.logOpen||manualUI.zoomOpen||manualUI.mobilePanel!=='closed'&&!manualUI.panelMinimized:onlineActionsOpen);
+  centralCommentary=covered||!centralCommentary;
+  if(centralCommentary){
+   if(boardOverviewState?.active)boardOverviewState={...boardOverviewState,active:false,token:uid()};
+   if(view==='manual'){manualUI.logOpen=false;manualUI.zoomOpen=false;manualUI.mobilePanel='closed';manualUI.panelMinimized=true;}
+   else onlineActionsOpen=false;
+  }
   const stored=saveCentralCommentary(centralCommentary,appLocalStorage());closeDialog();render();
   document.querySelector('.tabletop-status-copy[data-action="battle-commentary-toggle"]')?.focus({preventScroll:true});
   if(!stored)toast('中央実況を切り替えました。この端末には設定を保存できませんでした。');

@@ -29,5 +29,9 @@ test('toggle2856 independent device preference defaults on, round-trips and surv
 test('collapse2860 header collapses or reopens only visible guidance with current tokens instead of a move index',async()=>{
  const {nextActionCollapseHTML:html}=await import('../dist/battle-next-action.js');const p=observe(null),before=structuredClone(p);
  for(const prefix of ['manual','online']){const h=html(p,{prefix,context:'c"x',revision:9});assert.match(h,new RegExp('data-action="'+prefix+'-next-board"'));assert.match(h,/操作縮小/);assert.match(h,/data-revision="9"/);assert.match(h,/data-context="c&amp;quot;x"|data-context="c&quot;x"/);assert.doesNotMatch(h,/data-index|manual-primary|online-primary|battle-step/);}
- assert.deepEqual(p,before);assert.equal(html(p,{hidden:true}),'');assert.match(html({...p,open:false},{prefix:'online',disabled:true}),/data-action="online-next-open"[^>]* disabled/);assert.equal(html(null),'');
+ assert.deepEqual(p,before);assert.equal(html(p,{hidden:true}),'');assert.match(html({...p,open:false},{prefix:'online',disabled:true}),/data-action="online-next-restore"[^>]* disabled/);assert.equal(html(null),'');
+});
+
+test('guides2869 restored header uses the same escaped operation caption and has no move index',async()=>{
+ const {nextActionCollapseHTML}=await import('../dist/battle-next-action.js'),p=observe(null,{model:{label:'<img onerror="bad()">'}}),html=nextActionCollapseHTML({...p,open:false},{prefix:'manual'});assert.match(html,/manual-next-restore/);assert.match(html,/&lt;img/);assert.doesNotMatch(html,/<img|data-index/);
 });

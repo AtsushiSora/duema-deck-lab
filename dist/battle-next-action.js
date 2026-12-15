@@ -23,14 +23,14 @@ export function saveNextActionVisibility(enabled,storage){try{const target=stora
 export function nextActionToggleHTML(enabled=true){return `<button type="button" class="btn battle-next-toggle" data-action="battle-next-toggle" aria-label="次の操作の案内を表示" aria-pressed="${enabled!==false}" title="中央の案内をオン・オフ"><span>案内</span><small>${enabled!==false?'ON':'OFF'}</small></button>`;}
 export function nextActionCollapseHTML(prompt,{prefix,context='',revision,hidden=false,disabled=false}={}){
  if(!prompt?.model||hidden)return '';
- const label=prompt.open?'操作縮小':'操作を開く';
- return `<button type="button" class="dock-primary battle-operation-collapse" data-action="${prefix}-next-${prompt.open?'board':'open'}" data-next-header data-token="${esc(prompt.token)}" data-context="${esc(context)}"${revision===undefined?'':` data-revision="${esc(revision)}"`} aria-label="${label}"${!prompt.open&&disabled?' disabled':''}>${label}</button>`;
+ const label=prompt.open?'操作縮小':prompt.model.label;
+ return `<button type="button" class="dock-primary battle-operation-collapse" data-action="${prefix}-next-${prompt.open?'board':'restore'}" data-next-header data-token="${esc(prompt.token)}" data-context="${esc(context)}"${revision===undefined?'':` data-revision="${esc(revision)}"`} aria-label="${esc(label)}"${!prompt.open&&disabled?' disabled':''}>${esc(label)}</button>`;
 }
 export function nextActionPromptHTML(prompt,{prefix,context='',revision,disabled=false,hidden=false,overviewControl=''}={}){
  if(!prompt?.model||hidden)return '';
  const attrs=`data-token="${esc(prompt.token)}" data-context="${esc(context)}"${revision===undefined?'':` data-revision="${esc(revision)}"`}`;
  const description='余白を指でドラッグして移動できます。枠にフォーカスすると矢印キーでも移動できます。';
- if(!prompt.open)return `<div class="battle-next-action is-collapsed" data-next-state="compact" tabindex="0" role="group" aria-label="次の操作の案内" aria-description="${description}${prompt.model.required?'必要な効果の選択が残っています。':''}"><button class="btn" data-next-compact-button data-action="${prefix}-next-open" ${attrs}${disabled?' disabled':''}>次の操作を開く</button>${overviewControl}</div>`;
+ if(!prompt.open)return `<div class="battle-next-action is-collapsed" data-next-state="compact" tabindex="0" role="group" aria-label="次の操作の案内" aria-description="${description}${prompt.model.required?'必要な効果の選択が残っています。':''}"><button class="btn" data-next-compact-button data-action="${prefix}-next-restore" ${attrs}${disabled?' disabled':''}>次の操作を開く</button>${overviewControl}</div>`;
  return `<section class="battle-next-action" data-next-state="full" tabindex="0" aria-label="次の操作の案内" aria-description="${description}"><div class="battle-next-tools">${overviewControl}<button type="button" data-next-description aria-expanded="false">説明</button></div><p data-next-description-text hidden>${esc(prompt.model.description)}</p><div class="battle-next-buttons"><button class="btn primary" data-action="${prefix}-next-open" ${attrs}${disabled?' disabled':''}>${esc(prompt.model.label)} ›</button><button class="btn" data-action="${prefix}-next-board" ${attrs}>盤面に戻る</button></div></section>`;
 }
 
