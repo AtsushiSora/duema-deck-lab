@@ -7,7 +7,7 @@ for(const spectator of [false,true])test('info2800 expanded manual and spectator
  const s=setup();give(s,0,'hand',['dm01-108']);give(s,1,'hand',['dm01-097']);const before=structuredClone(s);
  const html=manualScreenHTML(s,{...newManualUI(),mobile:true,tabletop:false,spectator},{art,icon});
  assert.match(html,/class="tabletop-status is-unified"/);assert.match(html,/表示：拡大。全部に切り替える/);
- assert.match(html,/battle-exit-button[^>]*data-action="leave-battle"/);assert.equal((html.match(/class="expanded-side"/g)||[]).length,2);
+ assert.doesNotMatch(html,/battle-exit-button/);assert.equal((html.match(/class="expanded-side"/g)||[]).length,2);
  for(const player of [0,1])for(const zone of ['mana','grave'])assert.match(html,new RegExp('data-action="zone-detail" data-player="'+player+'" data-zone="'+zone+'"'));
  assert.deepEqual(s,before);
 });
@@ -84,12 +84,12 @@ test('headless2791 battle regions retain accessible counts and native actions wi
  }
 });
 
-test('exit2793 both fullscreen layouts expose exactly one exit action in the visible toolbar',()=>{
+test('header2868 fullscreen layouts keep exit and step actions out of the visible toolbar',()=>{
  const s=setup();s.phase='charge';for(const p of [0,1])give(s,p,'mana',[]);
  for(const spectator of [false,true])for(const guide of [false,true]){
   const html=manualScreenHTML(s,{...newManualUI(),mobile:true,tabletop:true,guide,spectator},{art,icon});
   const bar=html.slice(html.indexOf('<section class="tabletop-status'),html.indexOf('<div class="manual-layout"'));
-  assert.equal((bar.match(/data-action="leave-battle"/g)||[]).length,1);assert.match(bar,/class="battle-exit-button"/);assert.match(bar,new RegExp('aria-label="'+(spectator?'観戦':'対戦')+'を終了">終了</button>'));
+  assert.doesNotMatch(bar,/data-action="leave-battle"|battle-exit-button|data-action="manual-ai-next"/);assert.match(bar,/data-action="manual-options"/);
  }
 });
 

@@ -35,7 +35,7 @@ function clock(){const s=e.createGame([PRESETS[0],PRESETS[0]],{first:1}),tasks=n
 }
 test('asynchronous thinking keeps pause available, announces first and waits before executing one validated move',async()=>{
  const h=clock(),before=structuredClone(h.s);h.p.start();h.p.start();assert.equal(h.requests.length,1);assert.equal(h.p.snapshot().thinking,true);assert.deepEqual(h.s,before);assert.equal(h.tasks.size,0);
- const html=aiPlaybackHTML(h.p.snapshot());assert.match(html,/考えています/);assert.match(html,/manual-ai-pause/);assert.match(html,/manual-ai-next" disabled/);
+ const html=aiPlaybackHTML(h.p.snapshot());assert.match(html,/考えています/);assert.match(html,/manual-ai-pause/);assert.doesNotMatch(html,/manual-ai-next/);
  h.requests[0].resolve(e.chooseAI(h.s));await tick();assert.equal(h.p.snapshot().cue.stage,'before');assert.equal(h.s.actions,0);assert.equal(h.tasks.size,1);h.fire();assert.equal(h.s.actions,1);assert.equal(h.p.snapshot().cue.stage,'result');h.p.dispose();
 });
 test('pause, next, reset and disposal reject late choices without executing another move',async()=>{

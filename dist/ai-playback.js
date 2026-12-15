@@ -104,7 +104,7 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 export function aiPlaybackControlsHTML(playback,{compact=false,includeLog=true}={}){
  if(!playback)return '';
  const {paused,hasNext,speed}=playback;
- return `<div class="ai-playback-buttons${compact?' is-compact':''}"><button data-action="manual-speed" aria-label="AIの速さを変更">${compact?'':'<span class="ai-speed-prefix">速さ：</span>'}${aiSpeedLabel(speed)}</button><button data-action="manual-ai-pause"${compact?` aria-label="${paused?'AIの対戦を再開':'AIの対戦を一時停止'}"`:''} aria-pressed="${paused}" ${!hasNext&&!paused?'disabled':''}>${compact?(paused?'▶':'Ⅱ'):(paused?'▶ 再開':'Ⅱ 一時停止')}</button><button data-action="manual-ai-next"${compact?' aria-label="次の行動へ"':''} ${hasNext&&!playback.thinking?'':'disabled'}>${compact?'›':'次へ ›'}</button>${includeLog?'<button type="button" data-action="manual-log" aria-label="対戦ログを開く">ログ</button>':''}</div>`;
+ return `<div class="ai-playback-buttons${compact?' is-compact':''}"><button data-action="manual-speed" aria-label="AIの速さを変更">${compact?'':'<span class="ai-speed-prefix">速さ：</span>'}${aiSpeedLabel(speed)}</button><button data-action="manual-ai-pause"${compact?` aria-label="${paused?'AIの対戦を再開':'AIの対戦を一時停止'}"`:''} aria-pressed="${paused}" ${!hasNext&&!paused?'disabled':''}>${compact?(paused?'▶':'Ⅱ'):(paused?'▶ 再開':'Ⅱ 一時停止')}</button>${includeLog?'<button type="button" data-action="manual-log" aria-label="対戦ログを開く">ログ</button>':''}</div>`;
 }
 export function aiPlaybackHTML(playback){
  if(!playback)return '';

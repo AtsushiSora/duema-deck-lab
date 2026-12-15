@@ -87,7 +87,7 @@ test('phone keeps a single scrollable hand and opens a card only on request',asy
 
 test('initial human log toolbar opens and closes without executing a game action',async()=>{
  for(const mobile of[false,true]){const s=e.createGame([target,target],{seed:2020,first:0}),h=harness(s,{mobile}),before=structuredClone(s);
-  const controls=h.root.innerHTML.match(/<div class="ai-playback-buttons">([\s\S]*?)<\/div>/)?.[1];assert.ok(controls);assert.match(controls,/data-action="manual-ai-next" disabled/);assert.match(controls,/data-action="manual-log"/);
+  const controls=h.root.innerHTML.match(/<div class="ai-playback-buttons">([\s\S]*?)<\/div>/)?.[1];assert.ok(controls);assert.doesNotMatch(controls,/data-action="manual-ai-next"/);assert.match(controls,/data-action="manual-log"/);
   await h.click('manual-log');if(mobile){assert.ok(h.read('dialog.open'));assert.match(h.read('dialog.innerHTML'),/対戦ログ/);await h.click('close-dialog');}else{assert.ok(h.read('manualUI.logOpen'));await h.click('manual-log');}
   assert.deepEqual(s,before);assert.ok(h.root.innerHTML.includes('ai-playback-buttons'));
  }
@@ -583,10 +583,12 @@ for(const mobile of [false,true])test('layout2786 one-tap cycle preserves pendin
  assert.equal(s.decision.type,'manaPayment');
 });
 
-for(const layout of ['normal','tabletop','guide'])for(const spectator of [false,true])test('exit2793 exit can be cancelled and confirmed from the toolbar and match menu '+layout+' '+spectator,async()=>{
+for(const layout of ['normal','tabletop','guide'])for(const spectator of [false,true])test('header2868 exit stays in the match menu and can be cancelled/confirmed '+layout+' '+spectator,async()=>{
  const s=setup();s.phase='charge';const h=harness(s,{mobile:true});
  h.read(`battle.spectator=${spectator};battleLayoutMode='${layout}';tabletopView=${layout!=='normal'};guideView=${layout==='guide'};render();scheduleAI();`);
  const before=JSON.stringify(s),history=h.read('JSON.stringify(saved.history)'),decks=h.read('JSON.stringify(saved.decks)');
+ const bar=h.root.innerHTML.slice(h.root.innerHTML.indexOf('<section class="tabletop-status'),h.root.innerHTML.indexOf('<div class="manual-layout"'));assert.doesNotMatch(bar,/data-action="leave-battle"|data-action="manual-ai-next"/);
+ await h.click('manual-options');assert.match(h.read('dialog.innerHTML'),/data-action="leave-battle"/);assert.match(h.read('dialog.innerHTML'),/data-action="manual-ai-next"/);
  await h.click('leave-battle');assert.match(h.read('dialog.innerHTML'),spectator?/観戦を終了しますか？/:/対戦を終了しますか？/);assert.equal(JSON.stringify(s),before);
  await h.click('close-dialog');assert.equal(h.read('view'),'manual');assert.equal(h.read('battle.state'),s);assert.equal(JSON.stringify(s),before);
  await h.click('manual-options');assert.match(h.read('dialog.innerHTML'),/data-action="leave-battle"/);
@@ -716,6 +718,13 @@ test('guides2867 menu choices preserve selected mana and reject spectator operat
  await h.click('battle-step',{index:String(play.id)});const pick=e.getLegalActions(s).find(a=>a.kind==='selectMana');await h.click('manual-mana',{index:String(pick.id),context:h.read('manualUI.context')});const before=JSON.stringify(s);
  await h.click('manual-options');await h.click('battle-guide-set',{guide:'operation',enabled:'off'});await h.click('battle-guide-set',{guide:'information',enabled:'on'});assert.equal(JSON.stringify(s),before);assert.equal(s.decision.selected.length,1);await h.click('close-dialog');assert.match(h.root.innerHTML,/支払うマナを選ぼう/);
  h.read('battle.spectator=true;manualUI.spectator=true');await h.click('manual-options');assert.match(h.read('dialog.innerHTML'),/観戦中は操作ガイドを表示しません/);await h.click('battle-guide-set',{guide:'operation',enabled:'on'});assert.equal(h.read('nextPromptEnabled'),false);assert.equal(JSON.stringify(s),before);h.read('aiPlayback?.dispose()');
+});
+for(const spectator of [false,true])test('header2868 paused CPU keeps playback in the header and a single step remains available in the menu '+spectator,async()=>{
+ const s=e.createGame([target,target],{seed:42,first:1}),h=harness(s,{mobile:true,autoPay:false});h.read(`battle.spectator=${spectator};manualUI.spectator=${spectator};scheduleAI()`);await h.click('manual-ai-pause');
+ const before=structuredClone(s),bar=h.root.innerHTML.slice(h.root.innerHTML.indexOf('<section class="tabletop-status'),h.root.innerHTML.indexOf('<div class="manual-layout"'));
+ assert.match(bar,/data-action="manual-ai-pause"/);assert.doesNotMatch(bar,/data-action="manual-ai-next"|data-action="leave-battle"/);
+ await h.click('manual-options');assert.match(h.read('dialog.innerHTML'),/data-action="manual-ai-next"/);assert.match(h.read('dialog.innerHTML'),/data-action="leave-battle"/);assert.deepEqual(s,before);
+ await h.click('manual-ai-next');assert.equal(s.actions,before.actions+1);assert.equal(h.read('aiPlayback.snapshot().paused'),true);assert.equal(h.timers.size,0);h.read('aiPlayback.dispose()');
 });
 
 

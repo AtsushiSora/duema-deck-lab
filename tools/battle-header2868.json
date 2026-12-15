@@ -1,0 +1,206 @@
+{
+  "status": "verified-local-not-published",
+  "baselineCommit": "b43bcbe31d5e727fd240052c007271581658998e",
+  "checkedAt": "2026-12-15T11:19:05.701364+09:00",
+  "versionPrepared": "0.722.81",
+  "request": "対戦画面の上部が混み合うため、終了をメニュー内に移し、再生横の次へボタンを外す。",
+  "changes": [
+    "Removed exit from both manual top toolbars; existing battle/observation menu exit confirmation retained.",
+    "Removed next-step from compact and regular playback toolbars; play/pause, speed and log retained. Step remains in battle menu and was added to observation menu.",
+    "Reduced playback control width after removing one button. Updated cache aliases and release metadata. No rule, ID, card data or save-format changes."
+  ],
+  "validation": [
+    {
+      "name": "header2868-controller",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=header2868|initial human log toolbar|guides2867|flow2845|real app retains hint|tabletop merges",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.451,
+      "log": "tmp/duema-rest24/header2868-controller.log",
+      "evidence": "tools/battle-header-evidence2868/header2868-controller.log.gz",
+      "sha256": "1545c7fffd9564472d1b263b2407df04fe7d54ea2056aace128bc45b45e9f5fd",
+      "casesPassed": 16
+    },
+    {
+      "name": "header2868-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 33.937,
+      "log": "tmp/duema-rest24/header2868-check.log",
+      "evidence": "tools/battle-header-evidence2868/header2868-check.log.gz",
+      "sha256": "765f67a38230f7ae177bc49b31998bd295dcf262989f692f13e9faa0e9d243f5",
+      "casesPassed": null
+    },
+    {
+      "name": "header2868-layout",
+      "command": [
+        "node",
+        "--test",
+        "tests/tabletop-view.test.mjs",
+        "tests/battle-layout-modes.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 58.999,
+      "log": "tmp/duema-rest24/header2868-layout.log",
+      "evidence": "tools/battle-header-evidence2868/header2868-layout.log.gz",
+      "sha256": "e5fac9a0d216bd35849d2dacd1a4b7fa77ab17b0f627eb93baf9fbe6813e29ed",
+      "casesPassed": 37
+    },
+    {
+      "name": "header2868-playback-focused",
+      "command": [
+        "node",
+        "--test",
+        "--test-skip-pattern=presentation timing preserves",
+        "tests/ai-playback.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.509,
+      "log": "tmp/duema-rest24/header2868-playback-focused.log",
+      "evidence": "tools/battle-header-evidence2868/header2868-playback-focused.log.gz",
+      "sha256": "e9c00ec3ef2c93d376a2e6f680062732d4535446b03ca77dae3544449ff7210a",
+      "casesPassed": 10
+    },
+    {
+      "name": "header2868-worker-focused",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=asynchronous thinking|pause, next, reset|changed positions|worker failure pauses",
+        "tests/ai-decision.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.503,
+      "log": "tmp/duema-rest24/header2868-worker-focused.log",
+      "evidence": "tools/battle-header-evidence2868/header2868-worker-focused.log.gz",
+      "sha256": "636824d1729a7fbe607be0a57fe0d23574ea9738793cf188db6366402ca9fa9e",
+      "casesPassed": 4
+    }
+  ],
+  "casesPassed": 67,
+  "initialInterruptedValidation": {
+    "name": "header2868-unit",
+    "command": [
+      "node",
+      "--test",
+      "tests/ai-playback.test.mjs",
+      "tests/ai-decision.test.mjs",
+      "tests/tabletop-view.test.mjs",
+      "tests/battle-layout-modes.test.mjs"
+    ],
+    "code": 1,
+    "timedout": true,
+    "seconds": 120.024,
+    "log": "tmp/duema-rest24/header2868-unit.log",
+    "evidence": "tools/battle-header-evidence2868/header2868-unit.log.gz",
+    "sha256": "f93e729dec745a8ef30d0215c80dcc2a9bcc57c7232adf6ced9c71b21e47b313",
+    "casesPassed": null
+  },
+  "initialInterruptionReason": "Initial broad unit group hit its 120-second cap while full-game presentation/worker tests consumed the budget. No assertion failure was reported; full-game presentation test remains incomplete for this invocation. Split layout and focused playback/worker groups subsequently passed; same full-game group not rerun.",
+  "browser": {
+    "origin": "http://127.0.0.1:4200/?app_update=0.722.81",
+    "method": "Native tutorial/menu clicks and read-only DOM geometry; no injected state",
+    "viewports": [
+      "390x780",
+      "320x640"
+    ],
+    "observed": [
+      "Paused opponent TURN2: header has play/pause, speed, log and menu with no exit or next-step. Normal/expanded/all layout controls remained usable.",
+      "At390px header information area measured106.07px wide. At320px tools ended at315px within the viewport; no horizontal control overflow.",
+      "Menu retained Next and Exit. Exit opened confirmation; choosing Continue returned to the same paused match.",
+      "No browser console errors. Temporary viewport reset and tab closed; own preview server stopped."
+    ]
+  },
+  "nameKeyAudit": {
+    "command": "node tools/audit-card-support.mjs",
+    "before": 11926,
+    "after": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1,
+    "ready": 0,
+    "dependencyBlocked": 0
+  },
+  "sourceSha256": {
+    "dist/ai-playback.css": "4dedf0c413d88fc256ad697fb7fee2649726a33d3b0e5213b7e77dc55af57bee",
+    "dist/ai-playback.js": "93718de588268fd77a4ea2b6539df92448ab888fbe9652ee95fba6f121e9d0c8",
+    "dist/app-updates.js": "b7aca85b936365042a5a36cf1417f5204a56e25dcfc2db1cf1b7643812128ea7",
+    "dist/app.js": "1293564ca8713d8e5598e5238a4ba22c87ab7f7417b74f9f3d6da6142f7c717c",
+    "dist/index.html": "43f8b890332c9c577eb73cb45ff815c00b184c02eee6a88edf82366f158074f3",
+    "dist/manual-ui.js": "c1aa3813efd3cc1b913b5ceaea49edf0813969a469420cd7c6aafb95354c992e",
+    "dist/release-notes.js": "a2f8a8d9f0d83842220ca8328bf229663c293ac78a4162ded4cfdcb32b202946",
+    "dist/release.json": "0e6bb29d6c93ee8dcaaa8bd8bc927116d61178173fb407e333cf0f7d9963c5ce",
+    "dist/tabletop-view.css": "4dff60c9a4fb7f7a145deb7d229dc21cfc020c34e40519b796a802a9ab5947a4",
+    "package-lock.json": "c5130e00af97a42c3f85a9e0cb774ac19265ec3fbb41afcfe0369329ef893636",
+    "package.json": "2c2b4b1e2146bbaa4269f7491796596f4d21944c26049315b99735e504885734",
+    "tests/ai-decision.test.mjs": "28a5f57a38f390c0da57163e1355ec1edc40fd878baefd8be47c0bf6755bc3c8",
+    "tests/ai-playback.test.mjs": "de42464558c5b40b4b26ecb812c2b08de99720cef38338635c8f63bba28c9d32",
+    "tests/battle-layout-modes.test.mjs": "e1090500b081a0f8a74765d6974e54a3822232bbdf99769440379c6ea982825f",
+    "tests/manual-app.test.mjs": "a64eee7e11ea864087f1626237af804c20241e3cba5d2968d8f5add2499132d4",
+    "tests/tabletop-view.test.mjs": "dfb1772a0527be3d4c3ec56c2ae8698ad5072980b2891a4a9c771e5242450d1b"
+  },
+  "unchangedBaselineFiles": [
+    {
+      "file": "dist/cards.json",
+      "sha256": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311"
+    },
+    {
+      "file": "dist/catalogue.js",
+      "sha256": "78b5ee32597632fcb375445fef5b544df151f32ad8a29eab3ae8ce01052e0b1e"
+    },
+    {
+      "file": "dist/engine.js",
+      "sha256": "671b14770a266aa72f8e86a94ded6e955b4d666ade7d657ba75ae214cbd1a244"
+    },
+    {
+      "file": "dist/online-ui.js",
+      "sha256": "a373c930eb986955a930e1cf286c8020b8123e078fb454b0e026a867930fca4d"
+    },
+    {
+      "file": "dist/online.js",
+      "sha256": "87586c21d46d3f1940c8cf065409c5dc15ab8ac70c9b7e72950be3e705b334d0"
+    },
+    {
+      "file": "dist/decks.js",
+      "sha256": "3ce78005ab2c4b1c5198a75f8e1b70fd395bbedc0f19d25e225fb4c4d8e9620a"
+    },
+    {
+      "file": "server/duel-core.mjs",
+      "sha256": "82a00bc2fcf7361329168bd846312a5218cf5d1c475dc3e583a21d4ed7c39ea0"
+    },
+    {
+      "file": "server/duel-handler.mjs",
+      "sha256": "c62a27934449e056783a857dd39ac2341c1042d57d99789230bfab4ffe05b8ae"
+    }
+  ],
+  "remainingVerification": [
+    {
+      "target": "Initial full-game presentation test and previous full/long/reprint verification",
+      "status": "preserved",
+      "reason": "Initial broad run interrupted at120 seconds. Focused UI/controller tests cover this change; no same long group repeated. Existing pending records retained."
+    },
+    {
+      "target": "Physical iPhone and deployed two-account battle",
+      "status": "not-performed",
+      "reason": "Native responsive localhost and encrypted friend-controller tests used. No deployment performed."
+    }
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}
