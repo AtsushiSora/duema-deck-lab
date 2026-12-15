@@ -27,10 +27,9 @@ export function nextActionCollapseHTML(prompt,{prefix,context='',revision,hidden
  return `<button type="button" class="dock-primary battle-operation-collapse" data-action="${prefix}-next-${prompt.open?'board':'restore'}" data-next-header data-token="${esc(prompt.token)}" data-context="${esc(context)}"${revision===undefined?'':` data-revision="${esc(revision)}"`} aria-label="${esc(label)}"${!prompt.open&&disabled?' disabled':''}>${esc(label)}</button>`;
 }
 export function nextActionPromptHTML(prompt,{prefix,context='',revision,disabled=false,hidden=false,overviewControl=''}={}){
- if(!prompt?.model||hidden)return '';
+ if(!prompt?.model||!prompt.open||hidden)return '';
  const attrs=`data-token="${esc(prompt.token)}" data-context="${esc(context)}"${revision===undefined?'':` data-revision="${esc(revision)}"`}`;
  const description='余白を指でドラッグして移動できます。枠にフォーカスすると矢印キーでも移動できます。';
- if(!prompt.open)return `<div class="battle-next-action is-collapsed" data-next-state="compact" tabindex="0" role="group" aria-label="次の操作の案内" aria-description="${description}${prompt.model.required?'必要な効果の選択が残っています。':''}"><button class="btn" data-next-compact-button data-action="${prefix}-next-restore" ${attrs}${disabled?' disabled':''}>次の操作を開く</button>${overviewControl}</div>`;
  return `<section class="battle-next-action" data-next-state="full" tabindex="0" aria-label="次の操作の案内" aria-description="${description}"><div class="battle-next-tools">${overviewControl}<button type="button" data-next-description aria-expanded="false">説明</button></div><p data-next-description-text hidden>${esc(prompt.model.description)}</p><div class="battle-next-buttons"><button class="btn primary" data-action="${prefix}-next-open" ${attrs}${disabled?' disabled':''}>${esc(prompt.model.label)} ›</button><button class="btn" data-action="${prefix}-next-board" ${attrs}>盤面に戻る</button></div></section>`;
 }
 

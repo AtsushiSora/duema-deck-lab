@@ -1,0 +1,186 @@
+{
+  "status": "verified-local-not-published",
+  "baselineCommit": "d6e908341f207dce7e56c10b07664256bc2a3b41",
+  "checkedAt": "2026-12-15T15:02:25.903071+09:00",
+  "versionPrepared": "0.722.84",
+  "request": "中央の「次の操作を開く」「盤面全体を見る」の縮小パネルをなくす。",
+  "changes": [
+    "Closed operation prompts render no central markup. Full operation guide and right-header restore remain.",
+    "Whole-board entry belongs to narration when no full operation panel is visible, preventing loss of narration-only controls.",
+    "Retained current tokens, selections, local guide preferences and full-panel drag behavior. No game rules, cards, networking or save-schema changes."
+  ],
+  "validation": [
+    {
+      "name": "compact2871-controller-final",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=compact2871|guides2869|collapse2860|next2848|toggle2856|overview2861|selection2870",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 4.556,
+      "log": "tmp/duema-rest24/compact2871-controller-final.log",
+      "evidence": "tools/compact-prompt-evidence2871/compact2871-controller-final.log.gz",
+      "sha256": "a33965fd50d8289d1daf911b9433b6ccfd3646b6ac36f4c42aa7f44fb6cc7a48",
+      "casesPassed": 26
+    },
+    {
+      "name": "compact2871-unit-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-next-action.test.mjs",
+        "tests/battle-board-overview.test.mjs",
+        "tests/battle-next-action-drag.test.mjs",
+        "tests/battle-commentary.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.145,
+      "log": "tmp/duema-rest24/compact2871-unit-final.log",
+      "evidence": "tools/compact-prompt-evidence2871/compact2871-unit-final.log.gz",
+      "sha256": "2a2017efde588507a91034aac53dab328860e4a931ba918e79266c48d0bf9243",
+      "casesPassed": 32
+    },
+    {
+      "name": "compact2871-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 26.302,
+      "log": "tmp/duema-rest24/compact2871-check.log",
+      "evidence": "tools/compact-prompt-evidence2871/compact2871-check.log.gz",
+      "sha256": "3c7f96ed33c979d930edf72bee6f67868fd94b5ba5f4c8bd1813fb16bcad81b9",
+      "casesPassed": null
+    }
+  ],
+  "casesPassed": 58,
+  "initialTestCorrections": {
+    "results": [
+      {
+        "name": "compact2871-controller",
+        "command": [
+          "node",
+          "--test",
+          "--test-name-pattern=compact2871|guides2869|collapse2860|next2848|toggle2856|overview2861|selection2870",
+          "tests/manual-app.test.mjs",
+          "tests/online-app.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 5.022,
+        "log": "tmp/duema-rest24/compact2871-controller.log",
+        "evidence": "tools/compact-prompt-evidence2871/compact2871-controller.log.gz",
+        "sha256": "508b8e6e45c5a6af9832736404043343c43c1e0ef301d74a402d67bb91bc1715",
+        "casesPassed": 25
+      },
+      {
+        "name": "compact2871-unit",
+        "command": [
+          "node",
+          "--test",
+          "tests/battle-next-action.test.mjs",
+          "tests/battle-board-overview.test.mjs",
+          "tests/battle-next-action-drag.test.mjs",
+          "tests/battle-commentary.test.mjs"
+        ],
+        "code": 1,
+        "timedout": false,
+        "seconds": 0.149,
+        "log": "tmp/duema-rest24/compact2871-unit.log",
+        "evidence": "tools/compact-prompt-evidence2871/compact2871-unit.log.gz",
+        "sha256": "e4d3b83dc8f0f4c888f523a1cfaa8428c3c34171cf2a19bd6634df751dbefaec",
+        "casesPassed": 30
+      }
+    ],
+    "reason": "Legacy rendering assertions still expected compact markup and a direct central reopen. Updated absence assertions and right-header restore-then-open path. No production changes after successful check."
+  },
+  "browser": {
+    "origin": "http://127.0.0.1:4200/?app_update=0.722.84",
+    "viewport": "390x780",
+    "method": "Native tutorial and header clicks; no injected game state",
+    "observed": [
+      "Closing central operation left operation-panel count0; right header retained マナに置くカードを選ぶ.",
+      "Clicking right header restored panel count1 with the same operation. TURN2, hand2 and mana0 unchanged.",
+      "Narration remained visible and carried its own whole-board button when enabled. No console errors. Temporary viewport reset, tab closed and own server stopped."
+    ]
+  },
+  "nameKeyAudit": {
+    "command": "node tools/audit-card-support.mjs",
+    "before": 11926,
+    "after": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1,
+    "ready": 0,
+    "dependencyBlocked": 0
+  },
+  "sourceSha256": {
+    "dist/app-updates.js": "6b5234a84991011fb70c814d3f33e5e3e3f2937defc66ba6ce8bbf648203724c",
+    "dist/battle-next-action.js": "ca797fa28212a33ef8060d83a053be6b015f3937757454be6c45d01f76cbea3e",
+    "dist/index.html": "4eb646049916a42cb97bee42aad4bb821127cedcf5efc744532f41bf25e7801b",
+    "dist/manual-ui.js": "0bf83476de21c8b0d4f0804b673dc84467465e9fe503aa9f26cf81c515bc8544",
+    "dist/online-ui.js": "cf35d606d400965a847aba850d687262013943bae2f4b6237a3d49f55e3388e8",
+    "dist/release-notes.js": "7dd7f88ccc38317fe79ea2e2ffce7fc0e740fdddf3e3fcf8858d7840437e15ce",
+    "dist/release.json": "7406ece1a072fb3e677e18aec21ca18245be82c2ef623787ecc124f849ee0cc3",
+    "package-lock.json": "dc7250c6feb237a58a0ad18ff6f0438301982e367ee4305b262a9a3265d413a5",
+    "package.json": "28d6187ae05cff2d0f49aaad92ab5039c065232a26ae37e55bfaeb0a49fd3f39",
+    "tests/battle-board-overview.test.mjs": "b4f77aaef36c562b7740ddb25dfeeaa05bc9b8d94563ad5f6b2e9ed46e0bc8d0",
+    "tests/battle-next-action-drag.test.mjs": "11e8c2b3c228fb09094b963a5c671c40b903635ad7e2706b2fb6ef38ea1f041b",
+    "tests/battle-next-action.test.mjs": "c0669530ddb468bec2c62c3ac37a481f50da15f3151e17c3f20959f53abd0c90",
+    "tests/manual-app.test.mjs": "77be85db52dacd36c812de8cc683d606cd8fcea78eb996b3949cf500f431c518",
+    "tests/online-app.test.mjs": "5ccded79535771f6b9bacc0e2b029f658a2caf2d0841f168f8d7ec8d3c2ef1ef"
+  },
+  "unchangedBaselineFiles": [
+    {
+      "file": "dist/cards.json",
+      "sha256": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311"
+    },
+    {
+      "file": "dist/catalogue.js",
+      "sha256": "78b5ee32597632fcb375445fef5b544df151f32ad8a29eab3ae8ce01052e0b1e"
+    },
+    {
+      "file": "dist/app.js",
+      "sha256": "070f6045ed6b13fb325df2b8cdc473a2feaa7584428ed8f769a627c666e7cc46"
+    },
+    {
+      "file": "dist/engine.js",
+      "sha256": "671b14770a266aa72f8e86a94ded6e955b4d666ade7d657ba75ae214cbd1a244"
+    },
+    {
+      "file": "dist/online.js",
+      "sha256": "87586c21d46d3f1940c8cf065409c5dc15ab8ac70c9b7e72950be3e705b334d0"
+    },
+    {
+      "file": "dist/decks.js",
+      "sha256": "3ce78005ab2c4b1c5198a75f8e1b70fd395bbedc0f19d25e225fb4c4d8e9620a"
+    },
+    {
+      "file": "server/duel-core.mjs",
+      "sha256": "82a00bc2fcf7361329168bd846312a5218cf5d1c475dc3e583a21d4ed7c39ea0"
+    },
+    {
+      "file": "server/duel-handler.mjs",
+      "sha256": "c62a27934449e056783a857dd39ac2341c1042d57d99789230bfab4ffe05b8ae"
+    }
+  ],
+  "remainingVerification": [
+    {
+      "target": "Physical iPhone/deployed two-account and previous full/long/reprint checks",
+      "status": "preserved",
+      "reason": "Responsive local UI and encrypted friend-controller regressions used. No prior long group or full npm test rerun."
+    }
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}

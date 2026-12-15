@@ -61,9 +61,9 @@ test('usability2851 explanation starts folded, expands locally and stays open th
  const next=h.panel();h.controller.sync('battle-a');assert.equal(next.description.hidden,false);h.controller.sync('battle-b');assert.equal(next.description.hidden,true);
  const prompt=observeNextActionPrompt(null,{owner:'a',checkpoint:1,group:'main',model:nextActionPromptModel({human:true,phase:'main'})});const html=nextActionPromptHTML(prompt,{prefix:'manual'});assert.match(html,/data-next-description-text hidden/);assert.match(html,/data-next-description aria-expanded="false"/);assert.match(html,/data-action="manual-next-open"/);assert.match(html,/盤面に戻る/);
 });
-test('drag2866 compact prompt has a single reopen button and dragging cannot open or submit an action',()=>{
+test('compact2871 compact prompt is absent while legacy gesture handling stays inert until a real drag',()=>{
  const prompt=observeNextActionPrompt(null,{owner:'a',checkpoint:1,group:'main',model:nextActionPromptModel({human:true,phase:'main'})});prompt.open=false;
- const html=nextActionPromptHTML(prompt,{prefix:'manual'});assert.equal((html.match(/data-action=/g)||[]).length,1);assert.doesNotMatch(html,/data-next-move|位置調整/);assert.match(html,/>次の操作を開く<\/button>/);assert.doesNotMatch(html,/中央へ|data-next-description|data-next-drag/);
+ const html=nextActionPromptHTML(prompt,{prefix:'manual'});assert.equal(html,'');
  const h=fixture(),p=h.panel(150,54,'compact');h.controller.sync('battle-a');const start=p.getBoundingClientRect();assert.equal(h.event('pointerdown',{target:p.compact}),false);h.event('pointermove',{target:p.compact,clientY:302});h.event('pointerup',{target:p.compact});assert.deepEqual(p.getBoundingClientRect(),start);assert.equal(h.event('click',{target:p.compact}),false);
  h.event('pointerdown',{target:p.compact});h.event('pointermove',{target:p.compact,clientY:400});h.event('pointerup',{target:p.compact});assert.notDeepEqual(p.getBoundingClientRect(),start);assert.equal(h.event('click',{target:p.compact}),true);
  h.event('pointerdown',{target:p.compact});h.event('pointerup',{target:p.compact});assert.equal(h.event('click',{target:p.compact}),false);
@@ -91,7 +91,7 @@ test('drag2866 both manual and friend prompts omit adjustment/arrows even when l
  for(const prefix of ['manual','online'])for(const open of [true,false]){
   const prompt=observeNextActionPrompt(null,{owner:'a',checkpoint:1,group:'main',model:nextActionPromptModel({human:true,phase:'main'})});prompt.open=open;
   const before=structuredClone(prompt),html=nextActionPromptHTML(prompt,{prefix});
-  assert.doesNotMatch(html,/位置調整|矢印を隠す|data-next-move|長押し|battle-next-movement|battle-next-compact-tools/);assert.match(html,/余白を指でドラッグ/);assert.deepEqual(prompt,before);
+  assert.doesNotMatch(html,/位置調整|矢印を隠す|data-next-move|長押し|battle-next-movement|battle-next-compact-tools/);if(open)assert.match(html,/余白を指でドラッグ/);else assert.equal(html,'');assert.deepEqual(prompt,before);
  }
  const before=h.p.getBoundingClientRect();h.drag(0,80);assert.equal(h.p.getBoundingClientRect().top,before.top+80);h.controller.dispose();
 });

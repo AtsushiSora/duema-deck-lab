@@ -7,7 +7,7 @@ test('next2848 prompts name the next choice and never invent a game action',()=>
  for(const flags of [{human:false},{finished:true},{spectator:true},{payment:true},{complete:true}])assert.equal(model('main',flags),null);
 });
 test('next2848 dismiss and reopen invalidate old taps without changing the observed game checkpoint',()=>{
- const a=observe(null),b=consumeNextActionPrompt(a);assert.equal(b.checkpoint,a.checkpoint);assert.equal(b.open,false);assert.notEqual(b.token,a.token);assert.equal(matchesNextActionPrompt(b,{owner:'battle-a',checkpoint:'1',token:a.token}),false);assert.match(nextActionPromptHTML(b,{prefix:'manual'}),/次の操作を開く/);assert.equal(observe(b).token,b.token);assert.equal(observe(b).open,false);
+ const a=observe(null),b=consumeNextActionPrompt(a);assert.equal(b.checkpoint,a.checkpoint);assert.equal(b.open,false);assert.notEqual(b.token,a.token);assert.equal(matchesNextActionPrompt(b,{owner:'battle-a',checkpoint:'1',token:a.token}),false);assert.equal(nextActionPromptHTML(b,{prefix:'manual'}),'');assert.equal(observe(b).token,b.token);assert.equal(observe(b).open,false);
  const next=observe(b,{checkpoint:'2'});assert.equal(next.open,true);assert.equal(matchesNextActionPrompt(next,{owner:'battle-a',checkpoint:'1',token:b.token}),false);
 });
 test('next2848 consecutive picks inside one required decision do not show another full prompt, but a new decision does',()=>{
