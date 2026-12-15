@@ -1,0 +1,71 @@
+{
+  "status": "verified-local-not-published",
+  "baselineCommit": "aee574b2beb910338104d44c4ab17b169911f8ae",
+  "checkedAt": "2026-12-15T15:05:48.297687+09:00",
+  "versionPrepared": "0.722.85",
+  "request": "右上の操作ボタンの文字がはみ出ないようにする。",
+  "changes": [
+    "Shared toolbar action buttons use an80px box, normal wrapping and anywhere line breaks within the existing34px header button height.",
+    "Applied to tabletop/normal and expanded layouts for manual and friend UI. No label, action, state or storage changes."
+  ],
+  "validation": [
+    {
+      "name": "header-wrap2872-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 26.281,
+      "log": "tmp/duema-rest24/header-wrap2872-check.log",
+      "evidence": "tools/header-wrap-evidence2872/header-wrap2872-check.log.gz",
+      "sha256": "9f7defc3ce2b5a7338ab2507b8b238f03b554596b97aefb102c276e966be4ad2"
+    }
+  ],
+  "browser": {
+    "origin": "http://127.0.0.1:4200/?app_update=0.722.85",
+    "method": "Native tutorial/header clicks and read-only DOM text range measurements",
+    "viewports": [
+      "390x780",
+      "320x640"
+    ],
+    "observed": [
+      "At390px マナに置くカードを選ぶ used2 text lines inside an80x34px button; scrollWidth78 equaled clientWidth78.",
+      "At320px normal, expanded and all layouts each had textFits=true for every text rectangle,2 lines, button right315px.",
+      "Right-header restore still opened the central panel; no console errors. Viewport reset, temporary tab closed and own preview server stopped."
+    ]
+  },
+  "testScope": "CSS-only layout adjustment. Used native responsive measurements and npm run check; did not repeat unchanged game/controller tests.",
+  "nameKeyAudit": {
+    "command": "node tools/audit-card-support.mjs",
+    "before": 11926,
+    "after": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1,
+    "ready": 0,
+    "dependencyBlocked": 0
+  },
+  "sourceSha256": {
+    "dist/app-updates.js": "236f33f053be1f60c922f7e19abaca16e3623ae4babd659bf0e5146391e9dd68",
+    "dist/expanded-info.css": "c7c201b8d8eb68d8f06938e60912488b24f744fc050ec2435413f839dd967946",
+    "dist/index.html": "8caf77a4997b5f2e0647b8beae45cdafd5428aa9bd51e42c8fef789fee840b82",
+    "dist/release-notes.js": "0881cd65aa354c51ea1016c2a6b9c9b7bd501ab9ddac875fb9acc414727f309d",
+    "dist/release.json": "245f416548fcc3529842074be0b8868373603a6264b0887f632561dd7761ca3a",
+    "package-lock.json": "06efc7d3349b464ec10e022939d54205bd281b0c718d78f978768dd97282462d",
+    "package.json": "3e012eb7d570833fb1bc472bf34d457348809f1a38d383f557e6bc18469dcaf8"
+  },
+  "remainingVerification": [
+    {
+      "target": "Physical iPhone/deployed two-account and previous full/long/reprint checks",
+      "status": "preserved",
+      "reason": "Native local responsive UI used. Earlier pending records retained; no full npm test or previous long group rerun."
+    }
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}

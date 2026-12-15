@@ -88,3 +88,6 @@ body.expanded-playing .play-creatures .creature-current-power{background:transpa
  body.expanded-playing .spectator-hands .spectator-hand-tabs{display:flex;flex-direction:column;flex:none;gap:4px;width:100%}
  body.expanded-playing .spectator-hands .spectator-hand-tabs button{flex:0 0 40px;width:44px;min-width:44px;height:40px;min-height:40px;padding:2px;font-size:10px}
 }
+
+/* Long operation labels stay within their shared header button in every layout. */
+body:is(.tabletop-playing,.expanded-playing) .is-unified .tabletop-tools button:is(.dock-primary,.primary,.battle-operation-collapse,.battle-board-view-button,[data-action="online-actions-close"]){box-sizing:border-box;inline-size:80px;max-inline-size:80px;min-inline-size:0;white-space:normal;overflow-wrap:anywhere;overflow:hidden;text-align:center;line-height:12px;flex-shrink:0}
