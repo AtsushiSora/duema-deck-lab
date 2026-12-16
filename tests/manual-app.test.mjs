@@ -775,3 +775,16 @@ test('compact2871 folded central prompt disappears while right header restores i
 test('readable2873 guide-off header opens and closes the operation pane without skipping charge',async()=>{
  const s=e.createGame([target,target],{seed:2020}),h=harness(s,{mobile:true,autoPay:false});await h.click('battle-next-toggle');const before=JSON.stringify(s);assert.match(h.root.innerHTML,/data-header-primary="true"[^>]*>操作を開く/);await h.click('manual-primary',{headerPrimary:'true',context:h.read('manualUI.context')});assert.equal(h.read('manualUI.mobilePanel'),'actions');assert.match(h.root.innerHTML,/data-action="manual-panel-toggle"[^>]*>操作を閉じる/);assert.equal(JSON.stringify(s),before);await h.click('manual-panel-toggle');assert.equal(JSON.stringify(s),before);h.read('aiPlayback?.dispose()');
 });
+
+test('mana2877 manual and spectator menu changes only the device display and preserves selected payment across layouts',async()=>{
+ const s=setup();give(s,0,'hand',['dm01-097']);give(s,0,'mana',['dm01-097','dm01-097','dm01-097']);const h=harness(s,{mobile:true,autoPay:false});
+ await h.click('battle-step',{index:String(e.getLegalActions(s).find(a=>a.kind==='play').id)});await h.click('manual-mana',{index:String(e.getLegalActions(s).find(a=>a.kind==='selectMana').id),context:h.read('manualUI.context')});
+ const before=JSON.stringify(s);h.read('const manaWrites2877=[];localStorage.setItem=(key,value)=>manaWrites2877.push([key,value])');
+ for(const layout of ['guide','normal','tabletop']){
+  h.read(`battleLayoutMode='${layout}';tabletopView=battleLayoutMode!=='normal';guideView=battleLayoutMode==='guide';render()`);assert.equal(h.read('manualUI.guide'),layout==='guide');await h.click('manual-options');
+  for(const orientation of ['inverted','upright']){await h.click('battle-mana-orientation',{orientation});assert.equal(h.read('manaOrientation'),orientation);assert.match(h.read('dialog.innerHTML'),new RegExp('data-orientation="'+orientation+'" aria-pressed="true"'));assert.equal(JSON.stringify(s),before);assert.equal(s.decision.selected.length,1);}
+  await h.click('close-dialog');
+ }
+ h.read('battle.spectator=true;manualUI.spectator=true');await h.click('manual-options');await h.click('battle-mana-orientation',{orientation:'inverted'});assert.equal(h.read('manaOrientation'),'inverted');assert.equal(JSON.stringify(s),before);
+ assert.equal(h.read('manaWrites2877.every(([key])=>key===MANA_ORIENTATION_KEY)'),true);await h.click('close-dialog');await h.click('battle-mana-orientation',{orientation:'upright'});assert.equal(h.read('manaOrientation'),'inverted');h.read('aiPlayback?.dispose()');
+});

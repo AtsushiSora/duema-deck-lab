@@ -1,0 +1,7 @@
+/* Rotate only the inner artwork. Existing tap rotation/positioning and labels stay intact. */
+html[data-mana-orientation="inverted"] body:is(.manual-playing,.online-playing) .play-board .board-mana-art > :is(.art-card,.online-mana-art){transform:rotate(180deg)!important;transform-origin:center}
+.battle-mana-orientation{width:100%;padding:12px 0;border-block:1px solid var(--battle-line,#d3e0dc)}
+.battle-mana-orientation h3{margin:0 0 10px;font-size:15px}
+.battle-mana-orientation>[role="group"]{display:flex;flex-wrap:wrap;gap:8px}
+.battle-mana-orientation>[role="group"]>.btn{flex:1;min-width:110px;min-height:44px}
+.battle-mana-orientation p{margin:10px 0 0;line-height:1.6}

@@ -1,0 +1,161 @@
+{
+  "status": "verified-local-not-published",
+  "baselineCommit": "bbf4156dfa1d76650ee2d3b6105874b3cdd8e251",
+  "checkedAt": "2026-12-16T19:49:03.397259+09:00",
+  "versionPrepared": "0.722.90",
+  "request": "マナゾーンの向きを対戦メニューで正面・上下逆さから選べるようにする。",
+  "changes": [
+    "Added mana orientation controls to manual, spectator and friend menus. Existing upright display remains the default.",
+    "Preference is stored independently as duema-mana-orientation-v1 on this device. Invalid/blocked storage is handled; no deck/game/room schema changes.",
+    "Only the inner board artwork rotates180 degrees. Existing tapped-card rotation/position, status labels and selection hit targets remain unchanged.",
+    "Card lists, details and payment choices retain their readable orientation. Changing orientation does not rerender the game, submit a move, change a room revision or clear a pending selection."
+  ],
+  "validation": [
+    {
+      "name": "mana2877-unit",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-mana-orientation.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 0.182,
+      "log": "tmp/duema-rest24/mana2877-unit.log",
+      "sha256": "f2c7e00269c4279527d76cf276b1d8d27b7dd7cbf2df47048a818567c89b7cff",
+      "evidence": "tools/mana-orientation-evidence2877/mana2877-unit.log.gz"
+    },
+    {
+      "name": "mana2877-controller-final",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=mana2877|guides2867|selection2870",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 1.568,
+      "log": "tmp/duema-rest24/mana2877-controller-final.log",
+      "sha256": "ba0a471d78e8e61429c7ad67fd14d12c7ceb8c14f59c5992bc7266b2e53d727c",
+      "evidence": "tools/mana-orientation-evidence2877/mana2877-controller-final.log.gz"
+    },
+    {
+      "name": "mana2877-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 26.272,
+      "log": "tmp/duema-rest24/mana2877-check.log",
+      "sha256": "3760828c7990398e272e38a5781c6f6cc7f6023918f8564c218908911ebe6a7a",
+      "evidence": "tools/mana-orientation-evidence2877/mana2877-check.log.gz"
+    }
+  ],
+  "casesPassed": 12,
+  "nativeVerification": [
+    {
+      "viewport": [
+        390,
+        760
+      ],
+      "scenario": "Real tutorial and menu",
+      "result": "Menu buttons selected state follows upright/inverted, actual board inner art is matrix(-1,0,0,-1,0,0) in inverted mode; used-card parent retains its90-degree rotation and labels stay upright.",
+      "paymentCardTransforms": [
+        "none",
+        "none"
+      ],
+      "persistence": "A fresh same-origin app tab restores data-mana-orientation=inverted. Test preference returned to upright afterward.",
+      "consoleErrors": []
+    },
+    {
+      "viewport": [
+        390,
+        760
+      ],
+      "scenario": "Production friend renderer with both seats, upright/inverted, own/opponent, ready/spent",
+      "method": "Four temporary static previews using onlineScreenHTML and actual production styles. Preview files removed afterward. No live room created.",
+      "cases": 16,
+      "result": "Both seats: inner art is none in upright mode and180 degrees in inverted mode. Parent transforms remain0/90 degrees for own ready/spent and180/270 degrees for opponent ready/spent. All artwork remains visible."
+    }
+  ],
+  "testScope": "Storage/menu tests3; actual manual/spectator/encrypted friend controller and related guide/selection regression tests9; native responsive and rotation checks; npm run check. No full npm test or old long group rerun.",
+  "sourceSha256": {
+    "dist/app-updates.js": "1e9ea31e606f7001fd355c25124c953aadab1064913d5118a772c5db69b21712",
+    "dist/app.js": "c10fc11c928ba0881b9cfb8c63de8a567c69819eb1937a9dc3ae750f046e3835",
+    "dist/index.html": "a701351081f3974caeede9b7c28cc413511372b9846c431f0dfcfef64f98a5f5",
+    "dist/release-notes.js": "fe4daf2de8ca07ad93fc462763bf8ff52c6824855c835674b1d84b7350fa175d",
+    "dist/release.json": "a74931d06927219e3ef5ba0e1b807048f2034dba1c091b7e713f0b060ffc606f",
+    "package-lock.json": "26c145384cf66e9a968c4986caf38efafc66c6d9b9c0884e77cbf75805ed5fd8",
+    "package.json": "edd2c987fb0f7772596a69bbb2b4012c123f122beb5fcd0d2d7c11017b6e2d1f",
+    "tests/app-features-fixture.mjs": "3ec58dfe9b488f11669d7605c5934bd7330fb4c825a5f420492f6f709c6e0f2c",
+    "tests/manual-app.test.mjs": "da319859a11d498adea63a03a31baac61dbbd0e7c3ab1e879900155be47cf3d7",
+    "tests/online-app.test.mjs": "515afc120da3bee6b2738adde58f346399f45c19b5b89dba047b2400e84b80e9",
+    "dist/battle-mana-orientation.js": "757cbe1b210860a763ff27dcdf8524a4fe5749f5d194b1bdf799c5f7c904f15c",
+    "dist/battle-mana-orientation.css": "9675118325c06a664a09e364b04f54dcca76d4827d1516064188f0189f2f7ab0",
+    "tests/battle-mana-orientation.test.mjs": "13247f05390d406376037fc70ef3c9f3c44b04ad2bc88f97be8fac423f9f4887"
+  },
+  "unchangedBaselineFiles": [
+    {
+      "file": "dist/cards.json",
+      "sha256": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311"
+    },
+    {
+      "file": "dist/catalogue.js",
+      "sha256": "78b5ee32597632fcb375445fef5b544df151f32ad8a29eab3ae8ce01052e0b1e"
+    },
+    {
+      "file": "dist/engine.js",
+      "sha256": "671b14770a266aa72f8e86a94ded6e955b4d666ade7d657ba75ae214cbd1a244"
+    },
+    {
+      "file": "dist/decks.js",
+      "sha256": "3ce78005ab2c4b1c5198a75f8e1b70fd395bbedc0f19d25e225fb4c4d8e9620a"
+    },
+    {
+      "file": "dist/online.js",
+      "sha256": "87586c21d46d3f1940c8cf065409c5dc15ab8ac70c9b7e72950be3e705b334d0"
+    },
+    {
+      "file": "server/duel-core.mjs",
+      "sha256": "82a00bc2fcf7361329168bd846312a5218cf5d1c475dc3e583a21d4ed7c39ea0"
+    },
+    {
+      "file": "server/duel-handler.mjs",
+      "sha256": "c62a27934449e056783a857dd39ac2341c1042d57d99789230bfab4ffe05b8ae"
+    },
+    {
+      "file": "dist/battle-glass.css",
+      "sha256": "fe7cdd981b296cd72863513da3a5ebd05a788250f26299556a599d596582cbb7"
+    },
+    {
+      "file": "dist/boot.css",
+      "sha256": "8a9dc48025caecb02950a8979a026bbf1d8bf56dfc6d31c480f241ecaaddf084"
+    }
+  ],
+  "nameKeyAudit": {
+    "command": "node tools/audit-card-support.mjs",
+    "before": 11926,
+    "after": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1,
+    "ready": 0,
+    "dependencyBlocked": 0
+  },
+  "remainingVerification": [
+    {
+      "target": "Physical iPhone/deployed two-account and earlier full/long/reprint checks",
+      "status": "preserved",
+      "reason": "Native local responsive UI and encrypted friend controller regressions used. No Netlify update."
+    }
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}
