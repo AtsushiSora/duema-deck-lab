@@ -91,3 +91,6 @@ body.expanded-playing .play-creatures .creature-current-power{background:transpa
 
 /* Long operation labels stay within their shared header button in every layout. */
 body:is(.tabletop-playing,.expanded-playing) .is-unified .tabletop-tools button:is(.dock-primary,.primary,.battle-operation-collapse,.battle-board-view-button,[data-action="online-actions-close"]){box-sizing:border-box;inline-size:80px;max-inline-size:80px;min-inline-size:0;white-space:normal;overflow-wrap:anywhere;overflow:hidden;text-align:center;line-height:12px;flex-shrink:0}
+/* The named menu needs room for four characters instead of an ellipsis icon. */
+body:is(.manual-playing,.online-playing) :is(.manual-top-tools,.online-match-head) button:is([data-action="manual-options"],[data-action="online-menu"]){min-width:60px;width:auto;padding-inline:8px;font-size:11px;font-weight:650;line-height:1.3;white-space:nowrap}
+body:is(.tabletop-playing,.expanded-playing) .is-unified .tabletop-tools button:is([data-action="manual-options"],[data-action="online-menu"]){min-width:48px;max-width:60px;font-size:10px;white-space:nowrap;flex-shrink:0}
