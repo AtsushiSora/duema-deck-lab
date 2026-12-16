@@ -20,9 +20,11 @@
 .boot-content { position: relative; z-index: 1; width: min(100%, 520px); }
 .boot-art {
   display: block;
-  width: clamp(190px, 57vw, 290px);
+  width: min(clamp(140px, 42vw, 210px), 100%, 37.5svh);
   height: auto;
-  margin: 0 auto 26px;
+  aspect-ratio: 5 / 4;
+  object-fit: contain;
+  margin: 0 auto 20px;
 }
 .boot-title { font-size: clamp(19px, 5.3vw, 30px); font-weight: 800; letter-spacing: .015em; line-height: 1.55; }
 .boot-title span { display: block; }
@@ -42,7 +44,7 @@
 @keyframes boot-dot { 0%, 65%, 100% { opacity: .25; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
 @media (max-height: 520px) {
   .boot { padding-top: 20px; padding-bottom: 20px; }
-  .boot-art { width: 140px; margin-bottom: 12px; }
+  .boot-art { width: min(140px, 100%, 37.5svh); margin-bottom: 12px; }
   .boot-title { font-size: 19px; }
   .boot-loading { margin-top: 18px; margin-bottom: 10px; }
 }

@@ -1,0 +1,182 @@
+{
+  "status": "verified-local-not-published",
+  "baselineCommit": "ef96963c2ae6aea6db5278b9e629618ecaad31f4",
+  "checkedAt": "2026-12-16T19:36:44.611506+09:00",
+  "versionPrepared": "0.722.89",
+  "request": "起動画面のカード画像のサイズを修正。",
+  "changes": [
+    "Card stack width uses42vw with a210px cap instead of57vw/290px. Width is also bounded by container and viewport height.",
+    "Image retains its original5:4 ratio, object-fit:contain and auto height; compact landscape sizing is height-bounded as well.",
+    "Startup CSS and release metadata have fresh cache URLs. Source artwork, game and storage data remain unchanged."
+  ],
+  "validation": [
+    {
+      "name": "boot2876-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.937,
+      "log": "tmp/duema-rest24/boot2876-check.log",
+      "sha256": "9ba6bf310098e7f72cee35ddc107323ec638fcfc72e399a1fbd2193644606a5b",
+      "evidence": "tools/boot-size-evidence2876/boot2876-check.log.gz"
+    }
+  ],
+  "nativeVerification": [
+    {
+      "viewport": [
+        390,
+        760
+      ],
+      "imageSize": [
+        163.796875,
+        131.03125
+      ],
+      "previousImageSize": [
+        222.3,
+        177.84
+      ],
+      "loaded": true,
+      "naturalSize": [
+        720,
+        576
+      ],
+      "scroll": [
+        390,
+        760
+      ],
+      "fits": true,
+      "method": "Static preview of exact production startup markup, existing styles.css and changed boot.css. No application script or test mode shipped."
+    },
+    {
+      "viewport": [
+        320,
+        600
+      ],
+      "imageSize": [
+        140,
+        112
+      ],
+      "statusBottom": 436.84375,
+      "scroll": [
+        320,
+        600
+      ],
+      "fits": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "imageSize": [
+        140,
+        112
+      ],
+      "statusBottom": 315.84375,
+      "scroll": [
+        844,
+        390
+      ],
+      "fits": true
+    },
+    {
+      "viewport": [
+        320,
+        320
+      ],
+      "imageSize": [
+        120,
+        96
+      ],
+      "statusBottom": 272.84375,
+      "scroll": [
+        320,
+        320
+      ],
+      "fits": true
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "imageSize": [
+        210,
+        168
+      ],
+      "statusBottom": 581.125,
+      "scroll": [
+        1280,
+        800
+      ],
+      "fits": true
+    }
+  ],
+  "testScope": "CSS-only reversible sizing change: responsive native measurements, screenshot inspection and npm run check. No redundant unit tests, full npm test or old long group rerun.",
+  "sourceSha256": {
+    "dist/app-updates.js": "fa541c11d769c04a7ee2298653f2d123d8082cd1bdd243ef72b59893e2d61e75",
+    "dist/boot.css": "8a9dc48025caecb02950a8979a026bbf1d8bf56dfc6d31c480f241ecaaddf084",
+    "dist/index.html": "283f4808543decf4f7422871c5689eb6859277a6c942d32312a4439047af5d90",
+    "dist/release-notes.js": "95b060fc2bc9587ed05bbc16ca342d9894f84e5ac0e597bb28053e19dba507e0",
+    "dist/release.json": "113277b945546cde4b8a3f1b0dc0bd22a69fb05ba6cdb5b6d709bdcb834d5cb3",
+    "package-lock.json": "2091a80839e8869a6260b92243c0a780230c1ae4ffaef51846c71ac33a2ab083",
+    "package.json": "227090a32af676ecebbfd77dedf8d70eaac1e2ff58f6a3a8a51af9132335428e"
+  },
+  "unchangedBaselineFiles": [
+    {
+      "file": "dist/assets/boot-card-stack.webp",
+      "sha256": "adf203cc59aa75c7930beed917bd50fe9e2ec29e91f53773e668f240342a0a84"
+    },
+    {
+      "file": "dist/cards.json",
+      "sha256": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311"
+    },
+    {
+      "file": "dist/catalogue.js",
+      "sha256": "78b5ee32597632fcb375445fef5b544df151f32ad8a29eab3ae8ce01052e0b1e"
+    },
+    {
+      "file": "dist/engine.js",
+      "sha256": "671b14770a266aa72f8e86a94ded6e955b4d666ade7d657ba75ae214cbd1a244"
+    },
+    {
+      "file": "dist/decks.js",
+      "sha256": "3ce78005ab2c4b1c5198a75f8e1b70fd395bbedc0f19d25e225fb4c4d8e9620a"
+    },
+    {
+      "file": "dist/online.js",
+      "sha256": "87586c21d46d3f1940c8cf065409c5dc15ab8ac70c9b7e72950be3e705b334d0"
+    },
+    {
+      "file": "server/duel-core.mjs",
+      "sha256": "82a00bc2fcf7361329168bd846312a5218cf5d1c475dc3e583a21d4ed7c39ea0"
+    },
+    {
+      "file": "server/duel-handler.mjs",
+      "sha256": "c62a27934449e056783a857dd39ac2341c1042d57d99789230bfab4ffe05b8ae"
+    },
+    {
+      "file": "dist/battle-glass.css",
+      "sha256": "fe7cdd981b296cd72863513da3a5ebd05a788250f26299556a599d596582cbb7"
+    }
+  ],
+  "nameKeyAudit": {
+    "command": "node tools/audit-card-support.mjs",
+    "before": 11926,
+    "after": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1,
+    "ready": 0,
+    "dependencyBlocked": 0
+  },
+  "remainingVerification": "Physical iPhone and prior full/long/reprint/deployed two-account pending records preserved.",
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}
