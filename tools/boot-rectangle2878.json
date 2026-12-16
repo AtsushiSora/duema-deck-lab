@@ -1,0 +1,191 @@
+{
+  "status": "verified-local-not-published",
+  "baselineCommit": "247ad2ff7244024de108e4fb6488660684952dbc",
+  "checkedAt": "2026-12-16T19:52:38.171357+09:00",
+  "versionPrepared": "0.722.91",
+  "request": "起動画面は元のサイズに戻し、カード1枚ずつを正しい長方形にする。",
+  "changes": [
+    "Restored original stack width clamp(190px,57vw,290px),26px bottom margin, and original140px compact-height layout.",
+    "Replaced the warped precomposed stack with three copies of the existing rectangular500x687 card-back image. Each keeps its natural proportions and only receives a2D rotation.",
+    "Existing image files remain unchanged; preload now reuses home-card-back.jpg. Startup CSS has a fresh URL.",
+    "Unpublished mana orientation feature from0.722.90 remains unchanged and is listed in the0.722.91 release notes."
+  ],
+  "validation": [
+    {
+      "name": "boot2878-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 28.647,
+      "log": "tmp/duema-rest24/boot2878-check.log",
+      "sha256": "79e269506422ab5300472ef9fbe82e26c6329adc1512699e515715384742037d",
+      "evidence": "tools/boot-rectangle-evidence2878/boot2878-check.log.gz"
+    }
+  ],
+  "nativeVerification": [
+    {
+      "viewport": [
+        390,
+        760
+      ],
+      "stackSize": [
+        222.296875,
+        177.8359375
+      ],
+      "naturalCardImage": [
+        500,
+        687
+      ],
+      "cardsLoaded": 3,
+      "angles": [
+        -27,
+        -16,
+        -7
+      ],
+      "result": "Screenshot visually confirms three straight-edged rectangular cards, restored original stack footprint and unchanged page background/text. No horizontal overflow."
+    },
+    {
+      "viewport": [
+        320,
+        600
+      ],
+      "stackSize": [
+        190,
+        152
+      ],
+      "scroll": [
+        320,
+        600
+      ],
+      "statusBottom": 459.84375,
+      "fits": true
+    },
+    {
+      "viewport": [
+        844,
+        390
+      ],
+      "stackSize": [
+        140,
+        112
+      ],
+      "scroll": [
+        844,
+        390
+      ],
+      "statusBottom": 315.84375,
+      "fits": true
+    },
+    {
+      "viewport": [
+        320,
+        320
+      ],
+      "stackSize": [
+        140,
+        112
+      ],
+      "scroll": [
+        320,
+        320
+      ],
+      "statusBottom": 280.84375,
+      "fits": true
+    },
+    {
+      "viewport": [
+        1280,
+        800
+      ],
+      "stackSize": [
+        290,
+        232
+      ],
+      "scroll": [
+        1280,
+        800
+      ],
+      "statusBottom": 616.125,
+      "fits": true
+    }
+  ],
+  "testScope": "Reversible startup markup/CSS change: actual production startup markup/style preview, native measurements at5 viewport sizes, screenshot inspection and npm run check. No implementation-mirroring unit tests or previous full/long groups rerun.",
+  "sourceSha256": {
+    "dist/app-updates.js": "96a5a28fccc9dbc8e77290bdac30fcfc0e986eabe41c0d82c47bc99e2b290e8b",
+    "dist/boot.css": "1e61dc1e9e54f9d889060d99d1208a469b90a5fa026e877f27423caa20a7bd8e",
+    "dist/index.html": "17db9be8390153cff6bb5faa306d231572a6248a8f206b73f2696809c5883b3b",
+    "dist/release-notes.js": "98c5ae0e0343716cc250ce308e505823550c5034f2bef4b7f54d9287f941a285",
+    "dist/release.json": "d7733e115afe1ecf2b5dbb5c048298ef133ed825a51d3f1237ebc02f167eed53",
+    "package-lock.json": "218e683bde406fe386f9b699fc9ab80aa4be370b7b9955fe1e9b3958af3353ed",
+    "package.json": "2d6b8d7efd70a15108fb8311572633899aa2bb628b5873bec048a0cdd4be0643"
+  },
+  "unchangedBaselineFiles": [
+    {
+      "file": "dist/assets/home-card-back.jpg",
+      "sha256": "e91113e6e132a7e04a0ca4220f5cddd832e6d8a6ee22d38a311522391f0312f2"
+    },
+    {
+      "file": "dist/assets/boot-card-stack.webp",
+      "sha256": "adf203cc59aa75c7930beed917bd50fe9e2ec29e91f53773e668f240342a0a84"
+    },
+    {
+      "file": "dist/app.js",
+      "sha256": "c10fc11c928ba0881b9cfb8c63de8a567c69819eb1937a9dc3ae750f046e3835"
+    },
+    {
+      "file": "dist/battle-mana-orientation.js",
+      "sha256": "757cbe1b210860a763ff27dcdf8524a4fe5749f5d194b1bdf799c5f7c904f15c"
+    },
+    {
+      "file": "dist/battle-mana-orientation.css",
+      "sha256": "9675118325c06a664a09e364b04f54dcca76d4827d1516064188f0189f2f7ab0"
+    },
+    {
+      "file": "dist/cards.json",
+      "sha256": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311"
+    },
+    {
+      "file": "dist/catalogue.js",
+      "sha256": "78b5ee32597632fcb375445fef5b544df151f32ad8a29eab3ae8ce01052e0b1e"
+    },
+    {
+      "file": "dist/engine.js",
+      "sha256": "671b14770a266aa72f8e86a94ded6e955b4d666ade7d657ba75ae214cbd1a244"
+    },
+    {
+      "file": "dist/decks.js",
+      "sha256": "3ce78005ab2c4b1c5198a75f8e1b70fd395bbedc0f19d25e225fb4c4d8e9620a"
+    },
+    {
+      "file": "dist/online.js",
+      "sha256": "87586c21d46d3f1940c8cf065409c5dc15ab8ac70c9b7e72950be3e705b334d0"
+    },
+    {
+      "file": "server/duel-core.mjs",
+      "sha256": "82a00bc2fcf7361329168bd846312a5218cf5d1c475dc3e583a21d4ed7c39ea0"
+    },
+    {
+      "file": "server/duel-handler.mjs",
+      "sha256": "c62a27934449e056783a857dd39ac2341c1042d57d99789230bfab4ffe05b8ae"
+    }
+  ],
+  "nameKeyAudit": {
+    "command": "node tools/audit-card-support.mjs",
+    "before": 11926,
+    "after": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1,
+    "ready": 0,
+    "dependencyBlocked": 0
+  },
+  "remainingVerification": "Physical iPhone and earlier full/long/reprint/deployed two-account pending records preserved.",
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}

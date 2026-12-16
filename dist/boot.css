@@ -19,13 +19,17 @@
 }
 .boot-content { position: relative; z-index: 1; width: min(100%, 520px); }
 .boot-art {
+  position: relative;
   display: block;
-  width: min(clamp(140px, 42vw, 210px), 100%, 37.5svh);
+  width: clamp(190px, 57vw, 290px);
   height: auto;
   aspect-ratio: 5 / 4;
-  object-fit: contain;
-  margin: 0 auto 20px;
+  margin: 0 auto 26px;
 }
+.boot-card { position: absolute; display: block; width: 43%; height: auto; aspect-ratio: 500 / 687; border-radius: 5px; box-shadow: 0 3px 8px #092f3040, 0 5px 12px #11bf9433; }
+.boot-card:nth-child(1) { width: 40%; left: 15%; top: 22%; transform: rotate(-27deg); }
+.boot-card:nth-child(2) { left: 30%; top: 8%; transform: rotate(-16deg); }
+.boot-card:nth-child(3) { left: 42%; top: 19%; transform: rotate(-7deg); }
 .boot-title { font-size: clamp(19px, 5.3vw, 30px); font-weight: 800; letter-spacing: .015em; line-height: 1.55; }
 .boot-title span { display: block; }
 .boot-title span + span { margin-top: 3px; font-size: .91em; font-weight: 650; letter-spacing: .055em; color: #718e90; }
@@ -44,7 +48,7 @@
 @keyframes boot-dot { 0%, 65%, 100% { opacity: .25; transform: translateY(0); } 30% { opacity: 1; transform: translateY(-3px); } }
 @media (max-height: 520px) {
   .boot { padding-top: 20px; padding-bottom: 20px; }
-  .boot-art { width: min(140px, 100%, 37.5svh); margin-bottom: 12px; }
+  .boot-art { width: 140px; margin-bottom: 12px; }
   .boot-title { font-size: 19px; }
   .boot-loading { margin-top: 18px; margin-bottom: 10px; }
 }
