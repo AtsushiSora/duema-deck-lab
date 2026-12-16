@@ -672,21 +672,21 @@ test('finder2852 real editor shortcuts preserve deck rows, restore filters, reje
  await h.click('finder-remove',{key});assert.equal(h.read('cardFinder.snapshot().filters.length'),0);h.read("view='manual'");await h.click('finder-favorite',{id:'dm01-108'});assert.equal(h.read("cardFinder.snapshot().favorites.includes('dm01-108')"),true);
 });
 
-test('toggle2856 header hides and restores only central guidance in every layout, keeps selections and invalidates detached prompt taps',async()=>{
+test('toggle2856 menu hides and restores only central guidance in every layout, keeps selections and invalidates detached prompt taps',async()=>{
  const s=e.createGame([target,target],{seed:2020}),h=harness(s,{mobile:true,autoPay:false}),before=JSON.stringify(s),decks=h.read('JSON.stringify(saved.decks)');
  h.read('let guideWrites=[];localStorage.setItem=(key,value)=>guideWrites.push({key,value})');
  for(const mode of['guide','normal','tabletop']){
-  await h.click('battle-layout-select',{mode});const token=h.read('manualNextActionPrompt.token');await h.click('battle-next-toggle');
-  assert.equal(h.read('nextPromptEnabled'),false);assert.doesNotMatch(h.root.innerHTML,/class="battle-next-action[" ]/);assert.match(h.root.innerHTML,/aria-pressed="false"[^>]*><span>案内/);
+  await h.click('battle-layout-select',{mode});const token=h.read('manualNextActionPrompt.token');await toggleOperationGuide2879(h);
+  assert.equal(h.read('nextPromptEnabled'),false);assert.doesNotMatch(h.root.innerHTML,/class="battle-next-action[" ]/);assert.doesNotMatch(h.root.innerHTML,/data-action="battle-next-toggle"/);
   await h.click('manual-next-open',{token});assert.equal(!!h.read('manualUI.nextActionMenu'),false);assert.equal(JSON.stringify(s),before);
-  await h.click('hand-card',{uid:s.players[0].hand[0].uid});const hand=h.read('selectedHand');assert.ok(hand);await h.click('battle-next-toggle');assert.equal(h.read('selectedHand'),hand);assert.equal(h.read('manualUI.mobilePanel'),'card');await h.click('manual-clear-hand');await h.click('manual-next-board',{token:h.read('manualNextActionPrompt.token')});assert.doesNotMatch(h.root.innerHTML,/class="battle-next-action/);
+  await h.click('hand-card',{uid:s.players[0].hand[0].uid});const hand=h.read('selectedHand');assert.ok(hand);await toggleOperationGuide2879(h);assert.equal(h.read('selectedHand'),hand);assert.equal(h.read('manualUI.mobilePanel'),'card');await h.click('manual-clear-hand');await h.click('manual-next-board',{token:h.read('manualNextActionPrompt.token')});assert.doesNotMatch(h.root.innerHTML,/class="battle-next-action/);
  }
  assert.equal(JSON.stringify(s),before);assert.equal(h.read('JSON.stringify(saved.decks)'),decks);assert.equal(h.read('guideWrites.every(x=>x.key===NEXT_ACTION_VISIBILITY_KEY||x.key.includes("layout")||x.key.includes("tabletop"))'),true);
  h.read('aiPlayback?.dispose()');
 });
 test('toggle2856 disabling guidance persists across a native charge, preserves required picks and stays out of update backups',async()=>{
- const s=e.createGame([target,target],{seed:2020}),h=harness(s,{mobile:true,autoPay:false});await h.click('battle-next-toggle');const uid=s.players[0].hand[0].uid;await h.click('hand-card',{uid});await h.click('battle-step',{index:String(e.getLegalActions(s).find(a=>a.kind==='charge'&&a.uid===uid).id)});assert.equal(s.phase,'main');assert.equal(h.read('nextPromptEnabled'),false);await h.click('manual-panel-toggle');assert.doesNotMatch(h.root.innerHTML,/class="battle-next-action[" ]/);
- const r=setup(),source=data.cards.find(c=>c.hyperTap===2);give(r,0,'battle',[source.id,'dm01-097','dm01-108']);e.step(r,e.getLegalActions(r).find(a=>a.kind==='hyper'));const q=harness(r,{mobile:true,autoPay:false}),pending=JSON.stringify(r);await q.click('battle-next-toggle');assert.equal(JSON.stringify(r),pending);assert.match(q.root.innerHTML,/manual-console/);assert.equal(q.read('manualUI.mobilePanel'),'actions');updateHarness(q);await q.click('apply-update');const backup=appUpdates.readUpdateResume(q.context.sessionStorage);assert.equal(Object.hasOwn(backup.manualUI,'nextPromptEnabled'),false);assert.equal(Object.hasOwn(backup.manualUI,'nextActionPrompt'),false);h.read('aiPlayback?.dispose()');q.read('aiPlayback?.dispose()');
+ const s=e.createGame([target,target],{seed:2020}),h=harness(s,{mobile:true,autoPay:false});await toggleOperationGuide2879(h);const uid=s.players[0].hand[0].uid;await h.click('hand-card',{uid});await h.click('battle-step',{index:String(e.getLegalActions(s).find(a=>a.kind==='charge'&&a.uid===uid).id)});assert.equal(s.phase,'main');assert.equal(h.read('nextPromptEnabled'),false);await h.click('manual-panel-toggle');assert.doesNotMatch(h.root.innerHTML,/class="battle-next-action[" ]/);
+ const r=setup(),source=data.cards.find(c=>c.hyperTap===2);give(r,0,'battle',[source.id,'dm01-097','dm01-108']);e.step(r,e.getLegalActions(r).find(a=>a.kind==='hyper'));const q=harness(r,{mobile:true,autoPay:false}),pending=JSON.stringify(r);await toggleOperationGuide2879(q);assert.equal(JSON.stringify(r),pending);assert.match(q.root.innerHTML,/manual-console/);assert.equal(q.read('manualUI.mobilePanel'),'actions');updateHarness(q);await q.click('apply-update');const backup=appUpdates.readUpdateResume(q.context.sessionStorage);assert.equal(Object.hasOwn(backup.manualUI,'nextPromptEnabled'),false);assert.equal(Object.hasOwn(backup.manualUI,'nextActionPrompt'),false);h.read('aiPlayback?.dispose()');q.read('aiPlayback?.dispose()');
 });
 
 test('commentary2857 left narration toggles center and header, menu shares the preference, and all layouts retain selection without moves',async()=>{
@@ -741,7 +741,7 @@ test('overview2861 show whole board temporarily hides both central overlays with
  await h.click('battle-board-view',{token:h.read('boardOverviewState.token')});const stale=h.read('boardOverviewState.token');updateHarness(h);await h.click('apply-update');assert.equal(Object.hasOwn(appUpdates.readUpdateResume(h.context.sessionStorage).manualUI,'boardOverview'),false);h.read('battle={...battle};render()');assert.equal(h.read('boardOverviewState.active'),false);await h.click('battle-board-view',{token:stale});assert.equal(h.read('boardOverviewState.active'),false);h.read('aiPlayback?.dispose()');
 });
 test('overview2861 narration-only entry and a pending mandatory effect stay available without modifying the decision',async()=>{
- const h=harness(setup(),{mobile:true,autoPay:false});await h.click('battle-next-toggle');await h.click('battle-commentary-toggle');assert.match(h.root.innerHTML,/battle-commentary-tools/);await h.click('battle-board-view',{token:h.read('boardOverviewState.token')});assert.equal(h.read('nextPromptEnabled'),false);assert.equal(h.read('centralCommentary'),true);assert.doesNotMatch(h.root.innerHTML,/class="battle-commentary"/);await h.click('battle-board-view',{token:h.read('boardOverviewState.token')});assert.match(h.root.innerHTML,/class="battle-commentary"/);h.read('aiPlayback?.dispose()');
+ const h=harness(setup(),{mobile:true,autoPay:false});await toggleOperationGuide2879(h);await h.click('battle-commentary-toggle');assert.match(h.root.innerHTML,/battle-commentary-tools/);await h.click('battle-board-view',{token:h.read('boardOverviewState.token')});assert.equal(h.read('nextPromptEnabled'),false);assert.equal(h.read('centralCommentary'),true);assert.doesNotMatch(h.root.innerHTML,/class="battle-commentary"/);await h.click('battle-board-view',{token:h.read('boardOverviewState.token')});assert.match(h.root.innerHTML,/class="battle-commentary"/);h.read('aiPlayback?.dispose()');
  const r=setup(),source=data.cards.find(c=>c.hyperTap===2);give(r,0,'battle',[source.id,'dm01-097','dm01-108']);e.step(r,e.getLegalActions(r).find(a=>a.kind==='hyper'));const q=harness(r,{mobile:true,autoPay:false});await q.click('manual-panel-toggle');const pending=JSON.stringify(r);await q.click('battle-board-view',{token:q.read('boardOverviewState.token')});assert.equal(JSON.stringify(r),pending);q.read("manualUI.mobilePanel='actions';manualUI.panelMinimized=false;render()");assert.equal(q.read('manualUI.mobilePanel'),'actions');assert.match(q.root.innerHTML,/manual-console/);assert.equal(JSON.stringify(r),pending);q.read('aiPlayback?.dispose()');
 });
 
@@ -773,7 +773,7 @@ test('compact2871 folded central prompt disappears while right header restores i
 });
 
 test('readable2873 guide-off header opens and closes the operation pane without skipping charge',async()=>{
- const s=e.createGame([target,target],{seed:2020}),h=harness(s,{mobile:true,autoPay:false});await h.click('battle-next-toggle');const before=JSON.stringify(s);assert.match(h.root.innerHTML,/data-header-primary="true"[^>]*>操作を開く/);await h.click('manual-primary',{headerPrimary:'true',context:h.read('manualUI.context')});assert.equal(h.read('manualUI.mobilePanel'),'actions');assert.match(h.root.innerHTML,/data-action="manual-panel-toggle"[^>]*>操作を閉じる/);assert.equal(JSON.stringify(s),before);await h.click('manual-panel-toggle');assert.equal(JSON.stringify(s),before);h.read('aiPlayback?.dispose()');
+ const s=e.createGame([target,target],{seed:2020}),h=harness(s,{mobile:true,autoPay:false});await toggleOperationGuide2879(h);const before=JSON.stringify(s);assert.match(h.root.innerHTML,/data-header-primary="true"[^>]*>操作を開く/);await h.click('manual-primary',{headerPrimary:'true',context:h.read('manualUI.context')});assert.equal(h.read('manualUI.mobilePanel'),'actions');assert.match(h.root.innerHTML,/data-action="manual-panel-toggle"[^>]*>操作を閉じる/);assert.equal(JSON.stringify(s),before);await h.click('manual-panel-toggle');assert.equal(JSON.stringify(s),before);h.read('aiPlayback?.dispose()');
 });
 
 test('mana2877 manual and spectator menu changes only the device display and preserves selected payment across layouts',async()=>{
@@ -788,3 +788,10 @@ test('mana2877 manual and spectator menu changes only the device display and pre
  h.read('battle.spectator=true;manualUI.spectator=true');await h.click('manual-options');await h.click('battle-mana-orientation',{orientation:'inverted'});assert.equal(h.read('manaOrientation'),'inverted');assert.equal(JSON.stringify(s),before);
  assert.equal(h.read('manaWrites2877.every(([key])=>key===MANA_ORIENTATION_KEY)'),true);await h.click('close-dialog');await h.click('battle-mana-orientation',{orientation:'upright'});assert.equal(h.read('manaOrientation'),'inverted');h.read('aiPlayback?.dispose()');
 });
+
+async function toggleOperationGuide2879(h){
+ assert.doesNotMatch(h.root.innerHTML,/data-action="battle-next-toggle"/);
+ const enabled=h.read('nextPromptEnabled')?'off':'on';
+ await h.click('manual-options');await h.click('battle-guide-set',{guide:'operation',enabled});await h.click('close-dialog');
+ assert.doesNotMatch(h.root.innerHTML,/data-action="battle-next-toggle"/);
+}

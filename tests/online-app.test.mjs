@@ -514,9 +514,9 @@ test('next2848 encrypted online central prompt opens choices without sending and
 
 test('toggle2856 encrypted friend guidance toggle sends no move, preserves selected cards and remains off after revision updates',async()=>{
  const h=harness();await h.login();await h.click('online-create');await h.friend();h.read('let guideWrites=[];const originalGuideStore=localStorage.setItem;localStorage.setItem=(key,value)=>key===NEXT_ACTION_VISIBILITY_KEY?guideWrites.push({key,value}):originalGuideStore(key,value)');const before=JSON.stringify(h.game()),decks=h.read('JSON.stringify(saved.decks)'),revision=String(h.read('onlineState.room.revision')),token=h.read('onlineNextActionPrompt.token');
- await h.click('battle-next-toggle');assert.equal(h.read('nextPromptEnabled'),false);assert.doesNotMatch(h.root.innerHTML,/class="battle-next-action[" ]/);assert.equal(JSON.stringify(h.game()),before);assert.equal(String(h.read('onlineState.room.revision')),revision);
+ await toggleOperationGuide2879(h);assert.equal(h.read('nextPromptEnabled'),false);assert.doesNotMatch(h.root.innerHTML,/class="battle-next-action[" ]/);assert.equal(JSON.stringify(h.game()),before);assert.equal(String(h.read('onlineState.room.revision')),revision);
  await h.dispatch('online-next-open',{token,revision,context:h.read('onlineActionScope.token')});assert.equal(h.read('onlineActionsOpen'),false);
- const uid=h.read('onlineState.room.game.players[0].hand[0].uid');await h.click('online-card',{uid});await h.click('battle-next-toggle');assert.equal(h.read('onlineSelected'),uid);assert.equal(h.read('onlineActionsOpen'),true);assert.equal(JSON.stringify(h.game()),before);await h.click('battle-next-toggle');
+ const uid=h.read('onlineState.room.game.players[0].hand[0].uid');await h.click('online-card',{uid});await toggleOperationGuide2879(h);assert.equal(h.read('onlineSelected'),uid);assert.equal(h.read('onlineActionsOpen'),true);assert.equal(JSON.stringify(h.game()),before);await toggleOperationGuide2879(h);
  const index=String(h.read('onlineState.room.game.actions.find(a=>a.kind==="charge").id'));await h.click('online-move',{index,revision});assert.equal(h.game().phase,'main');assert.equal(h.read('onlineActionsOpen'),false);assert.equal(h.read('nextPromptEnabled'),false);assert.doesNotMatch(h.root.innerHTML,/class="battle-next-action[" ]/);assert.equal(h.read('JSON.stringify(saved.decks)'),decks);
  assert.ok(h.read('guideWrites.some(x=>x.key===NEXT_ACTION_VISIBILITY_KEY&&x.value==="off")'));h.read('onlineClient.dispose()');
 });
@@ -572,7 +572,7 @@ test('compact2871 encrypted friend prompt disappears on fold and can restore fro
 });
 
 test('readable2873 friend guide-off header remains navigation-only with fixed open-close labels',async()=>{
- const h=harness();await h.login();await h.click('online-create');await h.friend();await h.click('battle-next-toggle');const before=JSON.stringify(h.game()),revision=String(h.read('onlineState.room.revision'));assert.match(h.root.innerHTML,/data-action="online-primary"[^>]*>操作を開く/);await h.dispatch('online-primary',{headerPrimary:'true',revision,context:h.read('onlineActionScope.token')});assert.equal(h.read('onlineActionsOpen'),true);assert.match(h.root.innerHTML,/data-action="online-actions-close"[^>]*>操作を閉じる/);await h.click('online-actions-close');assert.equal(JSON.stringify(h.game()),before);assert.equal(String(h.read('onlineState.room.revision')),revision);h.read('onlineClient.dispose()');
+ const h=harness();await h.login();await h.click('online-create');await h.friend();await toggleOperationGuide2879(h);const before=JSON.stringify(h.game()),revision=String(h.read('onlineState.room.revision'));assert.match(h.root.innerHTML,/data-action="online-primary"[^>]*>操作を開く/);await h.dispatch('online-primary',{headerPrimary:'true',revision,context:h.read('onlineActionScope.token')});assert.equal(h.read('onlineActionsOpen'),true);assert.match(h.root.innerHTML,/data-action="online-actions-close"[^>]*>操作を閉じる/);await h.click('online-actions-close');assert.equal(JSON.stringify(h.game()),before);assert.equal(String(h.read('onlineState.room.revision')),revision);h.read('onlineClient.dispose()');
 });
 
 test('mana2877 encrypted friend menu keeps orientation local without room writes, changed revision or lost selection',async()=>{
@@ -581,3 +581,10 @@ test('mana2877 encrypted friend menu keeps orientation local without room writes
  for(const orientation of ['inverted','upright']){await h.click('online-menu');await h.click('battle-mana-orientation',{orientation});assert.equal(h.read('manaOrientation'),orientation);assert.match(h.dialog.innerHTML,new RegExp('data-orientation="'+orientation+'" aria-pressed="true"'));assert.equal(h.read('onlineSelected'),uid);assert.equal(h.read('onlineActionsOpen'),true);assert.equal(h.read('onlineState.room.revision'),revision);assert.equal(JSON.stringify(h.game()),before);await h.click('close-dialog');}
  const writes=h.writes.slice(localBefore);assert.ok(writes.length>=2);assert.ok(writes.every(x=>x.key==='duema-mana-orientation-v1'));await h.dispatch('battle-mana-orientation',{orientation:'inverted'});assert.equal(h.read('manaOrientation'),'upright');assert.equal(h.read('onlineState.room.revision'),revision);h.read('onlineClient.dispose()');
 });
+
+async function toggleOperationGuide2879(h){
+ assert.doesNotMatch(h.root.innerHTML,/data-action="battle-next-toggle"/);
+ const enabled=h.read('nextPromptEnabled')?'off':'on';
+ await h.click('online-menu');await h.click('battle-guide-set',{guide:'operation',enabled});await h.click('close-dialog');
+ assert.doesNotMatch(h.root.innerHTML,/data-action="battle-next-toggle"/);
+}

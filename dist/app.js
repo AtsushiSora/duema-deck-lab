@@ -51,7 +51,7 @@ import {resolveChampions,championsHTML,isOriginalChampion} from './champions.js?
 import {shieldCards} from './shield-state.js';
 import {createAIPlayback,aiSpeedLabel,applyAIHighlights,AI_SPEEDS,aiPublicSnapshot,aiResultCues} from './ai-playback.js?v=0.722.42';
 import {createOnlineClient} from './online.js';
-import {onlineScreenHTML,onlinePrimaryAction,onlinePendingMove,onlineChoiceNeedsReview,onlineBoardAttack,onlineDialogContent} from './online-ui.js?v=0.722.88';
+import {onlineScreenHTML,onlinePrimaryAction,onlinePendingMove,onlineChoiceNeedsReview,onlineBoardAttack,onlineDialogContent} from './online-ui.js?v=0.722.92';
 import {createAccountClient} from './account.js';
 import {accountScreenHTML} from './account-ui.js';
 import {mergeAccountSnapshot} from './account-data.js';
@@ -61,7 +61,7 @@ import {attackRoute,previewAttackAction,updateBoardFeedback,bindAttackArrow} fro
 import {externalConditionStatus2750,setCards,card as battleCard,validateDeck,createGame,gameFinished,getLegalActions,attackLocked,chooseAI,step,runGame,runSummary,aggregate,power,manaValue,manaValueAt,playFaces,canCastSpell,effectiveCard,canUntap,shieldGuardSources,exLifeShields,exLifeShieldInfo,evolutionBases,isEvolution,selfTriggersStopped,abilitiesIgnored,genmuActive,peekDeckTop,visibleOpponentHand,RULE_VERSION,ENGINE_VERSION,AI_VERSION} from './engine.js?v=0.722.59';
 import {ORIGINAL,ADVANCE,deckFormat,formatLabel,sameDeckFormat,copyExtraDeck,extraDeckKeys,extraDeckZone,extraDeckCopyLimit,EXTRA_DECK_ZONES,requiredMainDeckSize} from './deck-format.js';
 import {PRESETS} from './decks.js';
-import {prepareManualChoiceReview,manualChoiceReviewAction,manualChoiceNeedsReview,manualSelectionScope,manualZoneCardView,newManualUI,hyperModeModel,manualModel,manualScreenHTML,manualLogHTML,MANUAL_LOG_FILTERS,boardChoice,confirmEndTurn,manualPrimaryAction,manualShieldModel,manaZoneHTML,manaSummonHTML,graveZoneHTML,graveSummonStatusHTML,choiceSelectionModel,choiceDetailCard,rinneActionHTML} from './manual-ui.js?v=0.722.88';
+import {prepareManualChoiceReview,manualChoiceReviewAction,manualChoiceNeedsReview,manualSelectionScope,manualZoneCardView,newManualUI,hyperModeModel,manualModel,manualScreenHTML,manualLogHTML,MANUAL_LOG_FILTERS,boardChoice,confirmEndTurn,manualPrimaryAction,manualShieldModel,manaZoneHTML,manaSummonHTML,graveZoneHTML,graveSummonStatusHTML,choiceSelectionModel,choiceDetailCard,rinneActionHTML} from './manual-ui.js?v=0.722.92';
 import {resolveEnvironmentDecks,environmentSupport,groupEnvironmentDecks,ENVIRONMENT_TARGET} from './environment.js';
 import {resolveStarter25Decks,starter25Matches} from './starter25.js';
 import {prepareDeckCopy} from './deck-copy.js';
@@ -1452,15 +1452,6 @@ document.addEventListener('click',async event=>{
   const stored=saveCentralCommentary(centralCommentary,appLocalStorage());closeDialog();render();
   document.querySelector('.tabletop-status-copy[data-action="battle-commentary-toggle"]')?.focus({preventScroll:true});
   if(!stored)toast('中央実況を切り替えました。この端末には設定を保存できませんでした。');
- }
- else if(action==='battle-next-toggle'){
-  if(!(view==='manual'&&battle&&!battle.spectator&&!gameFinished(battle.state)||view==='online'&&onlineState.room?.game&&!['finished','expired'].includes(onlineState.room.phase)))return;
-  nextPromptEnabled=!nextPromptEnabled;
-  if(manualNextActionPrompt)manualNextActionPrompt={...manualNextActionPrompt,token:uid()};
-  if(onlineNextActionPrompt)onlineNextActionPrompt={...onlineNextActionPrompt,token:uid()};
-  const stored=saveNextActionVisibility(nextPromptEnabled,appLocalStorage());render();
-  document.querySelector('.tabletop-status .battle-next-toggle,.manual-top-tools .battle-next-toggle,.online-match-head .battle-next-toggle')?.focus({preventScroll:true});
-  if(!stored)toast('案内を切り替えました。この端末には設定を保存できませんでした。');
  }
  else if(action==='battle-layout-picker'){showDialog('対戦画面のレイアウト',battleLayoutPickerHTML(battleLayoutMode));}
  else if(action==='battle-view-toggle'||action==='battle-layout-select'){const mode=action==='battle-view-toggle'?nextBattleLayoutMode(battleLayoutMode):el.dataset.mode;if(!['normal','tabletop','guide'].includes(mode))return;battleLayoutMode=saveBattleLayoutMode(mode);tabletopView=battleLayoutMode!=='normal';guideView=battleLayoutMode==='guide';closeDialog();render();document.querySelector('.tabletop-status .battle-view-toggle,.manual-top-tools .battle-view-toggle,.online-match-head .battle-view-toggle')?.focus({preventScroll:true});}

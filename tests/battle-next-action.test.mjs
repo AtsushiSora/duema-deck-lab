@@ -18,11 +18,10 @@ test('next2848 ownership, opaque tokens and escaped captions prevent stale accou
 });
 
 test('toggle2856 independent device preference defaults on, round-trips and survives denied storage',async()=>{
- const {NEXT_ACTION_VISIBILITY_KEY:key,readNextActionVisibility:read,saveNextActionVisibility:save,nextActionToggleHTML:html}=await import('../dist/battle-next-action.js');
+ const {NEXT_ACTION_VISIBILITY_KEY:key,readNextActionVisibility:read,saveNextActionVisibility:save}=await import('../dist/battle-next-action.js');
  const values=new Map(),storage={getItem:k=>values.get(k),setItem:(k,v)=>values.set(k,v)};
  assert.equal(read(storage),true);assert.equal(save(false,storage),true);assert.equal(read(storage),false);assert.deepEqual([...values],[[key,'off']]);assert.equal(save(true,storage),true);assert.equal(read(storage),true);
  const denied={getItem(){throw Error('denied');},setItem(){throw Error('quota');}};assert.equal(read(denied),true);assert.equal(save(false,denied),false);
- for(const enabled of[true,false]){const text=html(enabled);assert.match(text,new RegExp('aria-pressed="'+enabled+'"'));assert.match(text,enabled?/>ON</:/>OFF</);assert.match(text,/次の操作の案内を表示/);assert.doesNotMatch(text,/battle-step|data-index|data-revision/);}
 });
 
 
