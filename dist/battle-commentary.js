@@ -1,13 +1,14 @@
+import {battleStateBadgeHTML} from './battle-choice-summary.js?v=0.722.88';
 import {escapeBattleText as esc} from './battle-interaction-ui.js';
 // Local presentation only; never stored in a deck, room, battle or account snapshot.
 export const CENTRAL_COMMENTARY_KEY='duema-central-commentary-v1';
 export function readCentralCommentary(storage){try{return (storage??globalThis.localStorage)?.getItem(CENTRAL_COMMENTARY_KEY)==='on';}catch{return false;}}
 export function saveCentralCommentary(enabled,storage){try{const target=storage??globalThis.localStorage;if(!target)return false;target.setItem(CENTRAL_COMMENTARY_KEY,enabled?'on':'off');return true;}catch{return false;}}
 export function centralCommentaryToggleHTML(enabled=false){return `<button type="button" class="btn" data-action="battle-commentary-toggle" aria-pressed="${!!enabled}">中央実況 ${enabled?'ON':'OFF'}</button>`;}
-export function centralCommentaryHTML({enabled=false,hidden=false,title='',message='',overviewControl=''}={}){
+export function centralCommentaryHTML({enabled=false,hidden=false,title='',message='',overviewControl='',kind='result'}={}){
  if(!enabled||hidden||!message)return '';
  // The header becomes a restore hint; announce the public event from its central location.
- return `<aside class="battle-commentary" role="status" aria-live="polite" aria-atomic="true" aria-label="中央の実況"><small>${esc(title)}</small><strong>${esc(message)}</strong>${overviewControl?`<div class="battle-commentary-tools">${overviewControl}</div>`:''}</aside>`;
+ return `<aside class="battle-commentary" role="status" aria-live="polite" aria-atomic="true" aria-label="中央の実況"><small>${battleStateBadgeHTML(kind)} ${esc(title)}</small><strong>${esc(message)}</strong>${overviewControl?`<div class="battle-commentary-tools">${overviewControl}</div>`:''}</aside>`;
 }
 export function onlineCommentaryMessage(state,fallback=''){
  const items=state.feedback?.items||[],index=Math.max(0,Math.min(Number(state.feedback?.index)||0,items.length-1));

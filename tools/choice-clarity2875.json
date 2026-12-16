@@ -1,0 +1,180 @@
+{
+  "status": "verified-local-not-published",
+  "baselineCommit": "3ed48b2db6f11382fa089d3f2c30d6e42e55bb90",
+  "checkedAt": "2026-12-16T14:33:38.233454+09:00",
+  "versionPrepared": "0.722.88",
+  "request": "実況と次の操作の区別、確定前の内容表示、長い説明の折りたたみを実装。背景の濃さは維持。",
+  "changes": [
+    "Central public narration has a result badge, pending operations a waiting badge, and footer summaries a before-confirmation badge. Online fallback is not mislabeled as a result.",
+    "Manual and friend payment footers show current card/face, payment method and selected mana count with an expandable list of selected names. Existing method/base/target details remain accessible.",
+    "Attack/effect and hand charge/use confirmations show their chosen source/destination near the existing commit control. No new game actions or extra confirmation steps.",
+    "Long hand ability text (over100 characters) folds behind an accessible native details summary. Full text remains available.",
+    "Changed app modules have fresh import URLs; previous import-map aliases remain supported."
+  ],
+  "validation": [
+    {
+      "name": "choice2875-final",
+      "command": [
+        "node",
+        "--test",
+        "tests/battle-choice-summary.test.mjs",
+        "tests/online-ui.test.mjs",
+        "tests/battle-commentary.test.mjs",
+        "tests/battle-next-action.test.mjs",
+        "tests/hand-ui.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.961,
+      "log": "tmp/duema-rest24/choice2875-final.log",
+      "sha256": "d93b5992b20f03682436e09613c48a2460d490c41c75fe58b5c2093c633cd3b4",
+      "evidence": "tools/choice-clarity-evidence2875/choice2875-final.log.gz"
+    },
+    {
+      "name": "choice2875-controller-final",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=flow2844|flow2845|selection2870|readable2873",
+        "tests/manual-app.test.mjs",
+        "tests/online-app.test.mjs"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 2.536,
+      "log": "tmp/duema-rest24/choice2875-controller-final.log",
+      "sha256": "d2f1f90155cd4c7eb22f6b5bc95038338350482cf92d3c570b0620a9de5009a9",
+      "evidence": "tools/choice-clarity-evidence2875/choice2875-controller-final.log.gz"
+    },
+    {
+      "name": "choice2875-release-check",
+      "command": [
+        "npm",
+        "run",
+        "check"
+      ],
+      "code": 0,
+      "timedout": false,
+      "seconds": 25.939,
+      "log": "tmp/duema-rest24/choice2875-release-check.log",
+      "sha256": "b156259db8e323225418ec9cbdeb10cf9b579ca48b5e6037131820d0663a161c",
+      "evidence": "tools/choice-clarity-evidence2875/choice2875-release-check.log.gz"
+    }
+  ],
+  "casesPassed": 95,
+  "nativeVerification": [
+    {
+      "viewport": [
+        320,
+        600
+      ],
+      "scenario": "Tutorial summon, final source loaded in a fresh tab",
+      "result": "Selection0/2→1/2→2/2; selected name list contains ノッピィ・ルピア and ピコラのスパナ. Fixed confirm enabled only after valid selection. Heading shows 選択待ち.",
+      "expandedModeConfirmRect": {
+        "x": 19,
+        "y": 367,
+        "width": 282,
+        "height": 60,
+        "bottom": 427
+      },
+      "normalAndAllModeConfirmRect": {
+        "x": 21,
+        "y": 513,
+        "width": 278,
+        "height": 60,
+        "bottom": 573
+      },
+      "horizontalOverflow": false,
+      "background": "rgba(0, 0, 0, 0.56)"
+    },
+    {
+      "viewport": [
+        390,
+        760
+      ],
+      "scenario": "Post-confirmation central commentary",
+      "text": "結果 あなた · TURN 2 / 不死身男爵ボーグを召喚",
+      "rect": {
+        "x": 45,
+        "y": 349.078125,
+        "width": 300,
+        "height": 101
+      },
+      "result": "After explicit confirmation, one creature arrived and both chosen mana cards tapped. Commentary toggle restored to off.",
+      "consoleErrors": []
+    }
+  ],
+  "sourceSha256": {
+    "dist/app-updates.js": "b1c07afd6d1f973f4e8210485f898626893c0902c0bc03e77113a9aa7efc1088",
+    "dist/app.js": "0f364e59ad38935d0432d2275d2cd3b212a899518de271350f1e5db3c5af664d",
+    "dist/battle-commentary.js": "5064f932d552522794df1d990c1a9f929c3b3e9758ece2fb1a449f0abce08e2e",
+    "dist/battle-next-action.js": "5f27354a1def67e9d524f56959a7ddc886a6ad53ab4191cc3fb55442f6eea9ce",
+    "dist/hand-ui.js": "e95d7df9c5917c0f36f1eab2178c547165106dd3e7bfbf728be42adee8fd8f45",
+    "dist/index.html": "6f82096e9bced966dc735c8d5b209b3966f7e8ace37877ac7e688f9373c96d89",
+    "dist/mana-payment-confirmation.css": "1522fd35e5aebfb0555bc24864108f3f71a17faba19a0395355a5ef03c107547",
+    "dist/manual-ui.js": "4f4145b097be7239a02aed90574471060e6557d982ca16227679753578e3de05",
+    "dist/online-ui.js": "86503bd5470f21783de1cd5815765fcc876d9f6dc76af04b4e3a6872150b0a5f",
+    "dist/release-notes.js": "60b864cbc0d6daf9741456421f7ea2832cb745ebbddce15b12ee38c9450ace61",
+    "dist/release.json": "96716cd4059e2db6a29caf66f245e4adb31453fbb376ec4d8621fd27d0c5ca1f",
+    "package-lock.json": "6dff059663c67b33a272821000cb0e4d87821c0cdcf9abc5c6758f3c42b0395b",
+    "package.json": "8772785bf6b1a2c4c4c3bbd7d26e69b6fa24f4a808542fdec815fd5624be1de3",
+    "dist/battle-choice-summary.js": "63927c9063c83074ba3a5f0a5a1066b589532363ae4c4fc99652d0d83099e6cd",
+    "tests/battle-choice-summary.test.mjs": "47157a68649f85c07ad458d3c5fcae0a56553e1841fb6617d37b035a5d165473"
+  },
+  "unchangedBaselineFiles": [
+    {
+      "file": "dist/cards.json",
+      "sha256": "bd6523ab74887ab6b4911343b39d317e5fc801d04d9df098202f725f75fa2311"
+    },
+    {
+      "file": "dist/catalogue.js",
+      "sha256": "78b5ee32597632fcb375445fef5b544df151f32ad8a29eab3ae8ce01052e0b1e"
+    },
+    {
+      "file": "dist/engine.js",
+      "sha256": "671b14770a266aa72f8e86a94ded6e955b4d666ade7d657ba75ae214cbd1a244"
+    },
+    {
+      "file": "dist/decks.js",
+      "sha256": "3ce78005ab2c4b1c5198a75f8e1b70fd395bbedc0f19d25e225fb4c4d8e9620a"
+    },
+    {
+      "file": "dist/online.js",
+      "sha256": "87586c21d46d3f1940c8cf065409c5dc15ab8ac70c9b7e72950be3e705b334d0"
+    },
+    {
+      "file": "server/duel-core.mjs",
+      "sha256": "82a00bc2fcf7361329168bd846312a5218cf5d1c475dc3e583a21d4ed7c39ea0"
+    },
+    {
+      "file": "server/duel-handler.mjs",
+      "sha256": "c62a27934449e056783a857dd39ac2341c1042d57d99789230bfab4ffe05b8ae"
+    },
+    {
+      "file": "dist/battle-glass.css",
+      "sha256": "fe7cdd981b296cd72863513da3a5ebd05a788250f26299556a599d596582cbb7"
+    }
+  ],
+  "nameKeyAudit": {
+    "command": "node tools/audit-card-support.mjs",
+    "before": 11926,
+    "after": 11926,
+    "pending": 1,
+    "actionablePending": 0,
+    "excluded": 1,
+    "ready": 0,
+    "dependencyBlocked": 0
+  },
+  "testDevelopment": "The initial new attack-render test supplied an ID instead of the existing UI attack object. Corrected its fixture; final unit tests80/80 and controller tests15/15 pass.",
+  "remainingVerification": [
+    {
+      "target": "Physical iPhone/deployed two-account and earlier full/long/reprint checks",
+      "status": "preserved",
+      "reason": "Native responsive browser and encrypted friend controller tests used. No full npm test or prior long group rerun."
+    }
+  ],
+  "fullSuiteStatusPreserved": "中断・合否未確認",
+  "pushed": false,
+  "published": false,
+  "netlifyUpdated": false
+}

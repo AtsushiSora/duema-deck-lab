@@ -1,3 +1,4 @@
+import {battleStateBadgeHTML} from './battle-choice-summary.js?v=0.722.88';
 import {escapeBattleText as esc} from './battle-interaction-ui.js';
 import {readPromptPlacement,savePromptPlacement,promptPlacementSlot} from './battle-prompt-placement.js';
 // Transient presentation state only. Opening or dismissing a prompt never supplies a game move.
@@ -30,7 +31,7 @@ export function nextActionPromptHTML(prompt,{prefix,context='',revision,disabled
  if(!prompt?.model||!prompt.open||hidden)return '';
  const attrs=`data-token="${esc(prompt.token)}" data-context="${esc(context)}"${revision===undefined?'':` data-revision="${esc(revision)}"`}`;
  const description='余白を指でドラッグして移動できます。枠にフォーカスすると矢印キーでも移動できます。';
- return `<section class="battle-next-action" data-next-state="full" tabindex="0" aria-label="次の操作の案内" aria-description="${description}"><div class="battle-next-tools">${overviewControl}<button type="button" data-next-description aria-expanded="false">説明</button></div><p data-next-description-text hidden>${esc(prompt.model.description)}</p><div class="battle-next-buttons"><button class="btn primary" data-action="${prefix}-next-open" ${attrs}${disabled?' disabled':''}>${esc(prompt.model.label)} ›</button><button class="btn" data-action="${prefix}-next-board" ${attrs}>${prompt.model.required?'選択を保って盤面を見る':'盤面に戻る'}</button></div></section>`;
+ return `<section class="battle-next-action" data-next-state="full" tabindex="0" aria-label="次の操作の案内" aria-description="${description}"><div class="battle-next-tools">${battleStateBadgeHTML()}${overviewControl}<button type="button" data-next-description aria-expanded="false">説明</button></div><p data-next-description-text hidden>${esc(prompt.model.description)}</p><div class="battle-next-buttons"><button class="btn primary" data-action="${prefix}-next-open" ${attrs}${disabled?' disabled':''}>${esc(prompt.model.label)} ›</button><button class="btn" data-action="${prefix}-next-board" ${attrs}>${prompt.model.required?'選択を保って盤面を見る':'盤面に戻る'}</button></div></section>`;
 }
 
 // Presentation only: never persisted in a deck, battle, room or update backup.
