@@ -118,9 +118,16 @@ try{
         requests.push(route.request().url());
         return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="171" height="240"/>'});
       });
-      await page.goto(preview+'/cards/'+prints[0]+'/');
+      await page.goto(preview+'/cards/'+prints[0]+'/?print=dm26rp3-SEC999');
+      await page.getByText('指定された版が見つかりません。',{exact:false}).waitFor();
+      assert.equal(await page.inputValue('#edition'),'');
+      for(const selector of ['#product','#copy-number','#official','#edition-ad img'])
+        assert.equal(await page.isVisible(selector),false);
+      assert.equal(requests.length,0);
+      await fits();
       for(const [i,print] of prints.entries()){
-        if(i)await page.selectOption('#edition',print);
+        await page.selectOption('#edition',print);
+        assert.equal(new URL(page.url()).searchParams.get('print'),print);
         await page.waitForFunction(()=>document.querySelector('#product').hidden);
         const ad=page.locator('#edition-ad a');
         assert.equal(await ad.count(),1);
@@ -130,6 +137,10 @@ try{
         await fits();
       }
       assert.notEqual(requests[0],requests[1]);
+      await page.goto(preview+'/cards/'+prints[0]+'/?print='+prints[1].toUpperCase());
+      await page.locator('#edition-ad img').waitFor();
+      assert.equal(await page.inputValue('#edition'),prints[1]);
+      assert.deepEqual(requests,[requests[0],requests[1],requests[1]]);
       await page.unroute(picture);
     }
     const id=rowsWithAds.find(row=>!/^S[0-9]+$/.test(row.id)&&row.source.includes('<img ')&&!paused.has(row.id))?.id;

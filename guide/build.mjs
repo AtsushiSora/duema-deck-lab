@@ -224,7 +224,7 @@ function detail(c){
     <script type="application/json" id="products">${JSON.stringify(matched).replaceAll('<','\\u003c')}</script>
     <a id="official" href="${e(links.official)}">${reference?'このカードの出典を確認':'公式で絵柄・能力を確認'} ↗</a>
 
-    ${promos?promos+'<div id="edition-ad" aria-live="polite"></div>':''}<small role="status" id="fallback" hidden>商品画像を表示できません。収録番号を指定して検索できます。</small><a class="btn" id="product" href="${e(links.product)}">${matched[id]?'楽天市場でこの版の商品を見る':'楽天市場でこの版を検索'} ↗</a>
+    ${promos?promos+'<div id="edition-ad" aria-live="polite"></div>':''}<small role="status" id="fallback" hidden>商品画像を表示できません。収録番号を指定して検索できます。</small><noscript>指定した版の購入先を見るにはJavaScriptを有効にしてください。</noscript><a class="btn" id="product" hidden href="${e(links.product)}">${matched[id]?'楽天市場でこの版の商品を見る':'楽天市場でこの版を検索'} ↗</a>
     <a id="all" href="${links.all}">楽天で同名カードを探す（別の絵柄を含む）↗</a>
     <small>同じ絵の再録や加工違いを含みます。別の版も検索結果に含まれるため、注文前に商品写真と番号（<b id="number">${e((c.number||id).toUpperCase())}</b>）、枚数、状態、送料込みの合計をご確認ください。在庫や価格は販売店で変わります。</small></section></div>
 

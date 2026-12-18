@@ -3,7 +3,7 @@ import {fetchCards,createSearch,pageSize} from './assets/catalog.js';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
 import {paths,origin} from './layout.mjs';
-import {normalize, tile, matchedPrinting, editionLinks,cardPath,escapeHTML} from './assets/shared.js';
+import {normalize, tile, matchedPrinting, resolvePrinting, editionLinks,cardPath,escapeHTML} from './assets/shared.js';
 import {guideURL} from '../dist/guide-link.js';
 import {cardPrintings} from '../dist/card-printings.js';
 
@@ -61,6 +61,21 @@ test('hiragana, card numbers and selected editions survive the search to shoppin
   assert(!decodeURIComponent(sold.all).includes('DM23BD4-018'));
   assert(sold.product.startsWith('https://search.rakuten.co.jp/'));
   assert(!tile({...c,name:'<div>'}).includes('<div>'));
+});
+test('direct purchase links resolve displayed numbers and reject ambiguous or unknown editions',()=>{
+  for(const card of cards){
+    const versions=[{id:card.id,number:card.number},...card.prints.map(id=>({id}))];
+    assert.equal(resolvePrinting(versions,[]),card.id);
+    for(const {id,number} of versions){
+      assert.equal(resolvePrinting(versions,[id]),id);
+      assert.equal(resolvePrinting(versions,[(number||id).toUpperCase()]),id);
+    }
+  }
+  const editions=[{id:'dm26rp3-004'},{id:'dm26rp3-SEC013'}];
+  assert.equal(resolvePrinting(editions,['ＤＭ２６ＲＰ３－ＳＥＣ０１３']),'dm26rp3-SEC013');
+  for(const params of [[''],['dm26rp3-SEC'],['dm26rp3-SEC999'],['dm26rp3-004','dm26rp3-SEC013']])
+    assert.equal(resolvePrinting(editions,params),'');
+  assert.equal(resolvePrinting([...editions,{id:'dm26rp3-sec013'}],['dm26rp3-SEC013']),'');
 });
 test('no link on battle pages or hosted app before publication',()=>{
   for(const view of ['online','battle','manual','replay','beginner','home','practice','tournament'])

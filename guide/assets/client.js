@@ -1,4 +1,4 @@
-import {tile, editionLinks, matchedPrinting} from './shared.js';
+import {tile, editionLinks, matchedPrinting, resolvePrinting} from './shared.js';
 const get=id=>document.getElementById(id);
 function watchImage(ad,regularLink,onFailure){
   const image=ad.querySelector('img');
@@ -31,7 +31,21 @@ if(picker){
   const products=JSON.parse(get('products').textContent);
   const number=()=>picker.selectedOptions[0].dataset.number||picker.value;
   const copy=get('copy-number');
-  copy.hidden=false;
+  const versions=[...picker.options].map(o=>({id:o.value,number:o.dataset.number}));
+  const initial=resolvePrinting(versions,new URL(location.href).searchParams.getAll('print'));
+  if(!initial){
+    const placeholder=new Option('収録番号を選んでください','');
+    placeholder.disabled=true;
+    picker.prepend(placeholder);
+    picker.disabled=false;
+    picker.setAttribute('aria-describedby','chosen');
+    get('current-print').textContent='収録版を確認';
+    get('chosen').textContent='指定された版が見つかりません。収録番号を選び直してください。';
+    get('official').hidden=true;
+    get('number').parentElement.hidden=true;
+    get('product').removeAttribute('href');
+  }
+  picker.value=initial;
   copy.onclick=async()=>{
     const id=picker.value;
     try{
@@ -40,6 +54,14 @@ if(picker){
     }catch{get('chosen').textContent='長押しでコピー　'+number().toUpperCase()}
   };
   function change(){
+    if(!picker.value)return;
+    copy.hidden=false;
+    get('official').hidden=false;
+    get('number').parentElement.hidden=false;
+    get('product').hidden=false;
+    picker.disabled=versions.length===1;
+    picker.removeAttribute('aria-describedby');
+    picker.querySelector('option[value=""]')?.remove();
     const id=picker.value, product=products[id];
     const source=picker.selectedOptions[0].dataset.reference;
     const links=editionLinks(get('card-name').textContent,number(),product,source);
@@ -55,7 +77,6 @@ if(picker){
     if(slot){
       slot.replaceChildren();
       const selected=[...document.querySelectorAll('template[data-image]')].find(t=>t.dataset.image===id);
-      get('product').hidden=false;
       if(selected){
         slot.append(selected.content.cloneNode(true));
         watchImage(slot.querySelector('.ad'),get('product'),()=>{
@@ -66,9 +87,7 @@ if(picker){
       }
     }
   }
-  const initial=new URL(location.href).searchParams.get('print');
-  if([...picker.options].some(o=>o.value===initial))picker.value=initial;
-  change();
+  if(initial)change();
   picker.onchange=()=>{
     const url=new URL(location.href);
     url.searchParams.set('print',picker.value);

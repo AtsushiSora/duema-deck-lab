@@ -3,6 +3,14 @@ export const cardPath = id => '/cards/'+encodeURIComponent(id)+'/';
 export function normalize(value) {
   return value.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\s・＝=\-「」]/g,'');
 }
+// A purchase URL needs one exact edition. Prefix matches are for search only.
+export function resolvePrinting(versions,requested){
+  if(!requested.length)return versions[0].id;
+  if(requested.length!==1||!requested[0])return '';
+  const number=requested[0].normalize('NFKC').trim().toLowerCase();
+  const matches=versions.filter(v=>[v.id,v.number].some(n=>n&&n.toLowerCase()===number));
+  return matches.length===1?matches[0].id:'';
+}
 export function matchedPrinting(card,key){
   const keys=Array.isArray(key)?key:[key];
   const ids=[card.id,...card.prints];
