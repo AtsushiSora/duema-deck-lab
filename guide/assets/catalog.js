@@ -24,7 +24,8 @@ export async function fetchCards(request=fetch,unzip=globalThis.DecompressionStr
 export function createSearch(cards){
   const index=cards.map(c=>normalize([c.name,c.faces?.map(f=>f.faceName).join(' '),c.race,...c.tags,c.id,c.number,...c.prints].join(' ')));
   return ({q='',type,civ,cost,order,guide}={})=>{
-    const keys=q.split(/\s+/).map(normalize).filter(Boolean);
+    // Accept the former DM26-RP3 28/77 spelling from saved searches.
+    const keys=q.replaceAll("鉄初逆夢","銃初逆夢").split(/\s+/).map(normalize).filter(Boolean);
     const hits=[];
     function matches(face,amount){
       return (!type||face.type.includes(type))&&(!civ||face.civ.split('/').includes(civ))&&

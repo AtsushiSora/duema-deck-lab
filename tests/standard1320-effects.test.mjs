@@ -1,3 +1,4 @@
+import {GOD_CREATURE_NAMES2466} from '../dist/god-creature-names2466.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -217,4 +218,19 @@ for(const mode of ['return','replace','decline'])test('Suido J Tornado resolves 
  assert.ok(has(s,0,'grave',draws[1]));
  if(mode==='replace')assert.ok(has(s,0,'battle',joker)&&has(s,0,'grave',shield));
  else assert.ok(has(s,0,'hand',joker));
+});
+
+test('DM26-RP3 28/77 keeps legacy deck and saved creature names on the same ID',()=>{
+ const oldFace='鉄初逆夢 ザ・ウィニー',face='銃初逆夢 ザ・ウィニー',suffix=' / ジョリー・ザ・スパーク';
+ const registry=createCatalogue(snapshot,data.cards,details);
+ assert.equal(e.card(WINNY).name,face+suffix);
+ for(const name of [oldFace+suffix,face+suffix]){
+  assert.deepEqual(registry.resolveRows([{name,count:2}]),[{id:WINNY,count:2}]);
+ }
+ const x=add(field(),0,'battle','dmx15-002',{g2466ChosenName:oldFace});
+ assert.deepEqual(e.card(x).additionalNames,[face]);
+ assert.equal(x.g2466ChosenName,oldFace);
+ assert.ok(GOD_CREATURE_NAMES2466.includes(face));
+ assert.ok(!GOD_CREATURE_NAMES2466.includes(oldFace));
+ assert.match(e.card('dm26rp3-010').name,/^鉄禍逆夢/);
 });

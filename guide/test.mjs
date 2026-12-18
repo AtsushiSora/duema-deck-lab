@@ -167,6 +167,11 @@ test('first page, guided cards and same-face filters including linked cards',()=
   const first=cards.slice(0,pageSize).map(c=>tile(c)).join('');
   assert(html.includes('id="results" class="tiles">'+first+'</div>'));
   assert(html.includes('1 / '+Math.ceil(cards.length/pageSize)));
+  for(const q of ['鉄初逆夢','銃初逆夢 ザ・ウィニー']){
+    const {hits}=search({q});
+    assert.deepEqual(hits.map(c=>c.id),['dm26rp3-028']);
+    assert.match(hits[0].name,/^銃初逆夢/);
+  }
   const guided=search({guide:'1'}).hits;
   assert.equal(guided.length,504);
   assert.equal(new Set(guided.map(c=>c.name)).size,504);
