@@ -6,7 +6,8 @@ import {cardPath} from './assets/shared.js';
 export const assets=['card-fan.svg','catalog.js','client.js','mark.svg','share.jpg','shared.js','shopping.js','style.css'];
 export function checkFiles(directory,cards){
   const pages=[...Object.values(paths),'/cards/','/cards/events/','/decks/','/decks/pairs/','/decks/list/','/guides/',...cards.map(c=>cardPath(c.id))];
-  const missing=new Set([...assets,'cards.json','cards.json.gz','robots.txt','sitemap.xml',...pages.map(p=>decodeURIComponent(p.slice(1))+'index.html')]);
+  const files=[...assets,'cards.json','cards.json.gz','robots.txt','sitemap.xml',...pages.map(p=>decodeURIComponent(p.slice(1))+'index.html')];
+  const missing=new Set(files);
   function walk(prefix){
     for(const entry of readdirSync(join(directory,prefix),{withFileTypes:true})){
       const file=prefix+entry.name;
@@ -16,5 +17,10 @@ export function checkFiles(directory,cards){
   }
   walk('');
   if(missing.size)throw Error('不足ファイル '+[...missing].slice(0,3).join('、'));
-  return pages;
+  return {pages,files};
+}
+
+export function checkPublicContent(file,data){
+  if(/\.afl\.rakuten\.co\.jp|googletagmanager\.com|google-analytics\.com|\/Users\/|\.private\.json|127\.0\.0\.1:|localhost:|data-image=/i.test(data.toString('latin1')))
+    throw Error('通常版に含めない文字列を検出 '+file);
 }

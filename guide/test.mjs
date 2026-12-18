@@ -288,11 +288,11 @@ test('DM26-RP4 guide maps every printing and all four pieces to the correct face
 
 import {planReviews} from './queue.mjs';
 import {report} from './metrics.mjs';
-import {checkFiles} from './output.mjs';
+import {checkFiles,checkPublicContent} from './output.mjs';
 import {fileURLToPath} from 'node:url';
 import {nameKey} from '../dist/catalogue.js';
 test('delivery contains only approved static files, without private input, old artwork or analytics tags',()=>{
-  const pages=checkFiles(fileURLToPath(new URL(output,import.meta.url)),cards);
+  const {pages}=checkFiles(fileURLToPath(new URL(output,import.meta.url)),cards);
   assert.equal(new Set(pages).size,pages.length);
   assert.equal(new Set(cards.map(c=>nameKey(c.name))).size,cards.length);
   assert.equal(get('/').includes('google-site-verification'),!!process.env.GUIDE_SEARCH_VERIFICATION&&!preview);
@@ -354,4 +354,12 @@ test('sold-out listings and private candidate inventory do not enter either site
   for(const f of ['sold-out.json','candidates.private.json','images.private.json']){
     assert(!existsSync(new URL(output+'/'+f,import.meta.url)));
   }
+});
+
+test('the ordinary ZIP rejects affiliate, tracking and local references even outside the home page',()=>{
+  const file='cards/sample/index.html';
+  for(const text of ['https://hbb.afl.rakuten.co.jp/x','//www.google-analytics.com/','https://www.googletagmanager.com/', 'images.private.json','http://localhost:4174/','/Users/sample/']){
+    assert.throws(()=>checkPublicContent(file,Buffer.from(text)),/通常版/);
+  }
+  checkPublicContent(file,Buffer.from('https://item.rakuten.co.jp/example/item/'));
 });
