@@ -1,0 +1,159 @@
+// Exercise the local app and encrypted duel service in two isolated mobile contexts.
+// Only the account adapter, document storage and revision notifications are synthetic.
+import assert from 'node:assert/strict';
+import {randomBytes} from 'node:crypto';
+import {spawn} from 'node:child_process';
+import {once} from 'node:events';
+import {createDuelService,DuelError} from '../server/duel-core.mjs';
+import {setRandomSource} from '../dist/engine.js';
+import {createDuelHandler} from '../server/duel-handler.mjs';
+
+const {chromium,webkit}=await import(process.env.PLAYWRIGHT_PATH||'playwright');
+const useWebKit=process.argv.includes('--webkit');
+const browser=useWebKit?await webkit.launch():await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome'});
+console.log(browser.browserType().name(),browser.version());
+const site=spawn(process.execPath,['tools/server.mjs'],{env:{...process.env,PORT:'0'},stdio:['ignore','pipe','inherit']});
+const rooms=new Map(),sessions=new Map(),clients=[],errors=[],ops=[];
+let version=0;
+// In this test process only, fix the opening hand for a first-turn summon.
+setRandomSource(null);
+const service=createDuelService({
+  key:randomBytes(32).toString('base64'),seed:()=>10,code:()=>'1122334455667788',
+  store:{
+    getRoom:async code=>structuredClone(rooms.get(code)||null),
+    getSession:async uid=>structuredClone(sessions.get(uid)||null),
+    commit:async({doc,previous,session})=>{
+      if((rooms.get(doc.code)?.version??null)!==previous||
+        (session&&(sessions.get(session.uid)?.version??null)!==session.previous))throw new DuelError('room/conflict','競合',409);
+      rooms.set(doc.code,{doc:structuredClone(doc),version:String(++version)});
+      if(session)sessions.set(session.uid,{code:session.code,version:String(version)});
+      for(const {page} of clients){
+        await page.evaluate(detail=>window.dispatchEvent(new CustomEvent('test-revision',{detail})),{code:doc.code,revision:doc.revision});
+      }
+    }
+  }
+});
+function adapter(uid){
+  return `import {createAccountClient as realClient} from './account.js?local-original';
+    export * from './account.js?local-original';
+    export const createAccountClient=options=>realClient({...options,
+      fetchConfig:async()=>({schemaVersion:1,firebase:{projectId:'duema-example',authDomain:'duema-example.firebaseapp.com',apiKey:'AIza'+'x'.repeat(35),appId:'1:123:web:abc123'}}),
+      createAdapter:async()=>({
+        watch(cb){queueMicrotask(()=>cb({uid:'${uid}',name:'${uid}'}));return ()=>{}},
+        getIdToken:async()=>'${uid}',read:async()=>null,
+        watchRoom(code,next){
+          const notify=({detail})=>{if(detail.code===code)next({revision:detail.revision,fromCache:false})};
+          window.addEventListener('test-revision',notify);
+          return ()=>window.removeEventListener('test-revision',notify);
+        }
+      })
+    });`;
+}
+try{
+  const [line]=await Promise.race([once(site.stdout,'data'),once(site,'exit').then(()=>{throw Error('No local server')})]);
+  const origin=line.toString().trim().split(' ').at(-1);
+  assert.match(origin,/^http:\/\/127\.0\.0\.1:\d+$/);
+  const handler=createDuelHandler({service,origin,verifyToken:async uid=>{
+    assert(['host','guest'].includes(uid));
+    return {uid,name:uid,firebase:{sign_in_provider:'google.com'}};
+  }});
+  for(const [uid,width,height] of [['host',375,667],['guest',390,844]]){
+    const page=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+    const client={uid,page,room:null};
+    clients.push(client);
+    page.setDefaultTimeout(15000);
+    page.on('pageerror',err=>errors.push(err.message));
+    await page.route('**/*',async route=>{
+      const request=route.request(),url=new URL(request.url());
+      if(url.origin!==origin){
+        if(url.hostname.includes('rakuten.co.jp'))errors.push('Unexpected shopping request');
+        return route.abort();
+      }
+      if(url.pathname==='/account.js'&&url.search!=='?local-original')return route.fulfill({contentType:'text/javascript',body:adapter(uid)});
+      if(url.pathname!=='/api/duel')return route.continue();
+      const response=await handler(new Request(url,{method:request.method(),headers:request.headers(),body:request.postData()}));
+      const body=await response.text();
+      if(!response.ok)errors.push(uid+' '+response.status+' '+JSON.parse(body).error);
+      else{
+        client.room=JSON.parse(body).room;
+        if(request.method()==='POST')ops.push(request.postDataJSON().op);
+      }
+      return route.fulfill({body,status:response.status,headers:Object.fromEntries(response.headers)});
+    });
+  }
+  const [host,guest]=clients;
+  await Promise.all(clients.map(c=>c.page.goto(origin+'/?view=online')));
+  const button=(c,action)=>c.page.locator('[data-action="online-'+action+'"]:visible').first();
+  await button(host,'create').tap();
+  const code=await host.page.locator('.online-room-code').innerText();
+  assert.equal(code.replace(/\s/g,''),host.room.code);
+  await guest.page.locator('#online-code').fill(code);
+  await button(guest,'join').tap();
+  for(const c of clients)await c.page.locator('.online-match').waitFor();
+  const mana=(c,player)=>c.page.locator('[data-action="online-zone"][data-zone="mana"][data-player="'+player+'"]:visible').first();
+  const checkViews=async()=>{
+    assert.equal(host.room.revision,guest.room.revision);
+    for(const [i,c] of clients.entries()){
+      const {seat,game}=c.room;
+      assert.equal(seat,i);
+      assert.equal(game.players[i].hand.length,game.players[i].handCount);
+      assert.deepEqual(game.players[1-i].hand,[]);
+      assert.equal(game.players[1-i].handCount,clients[1-i].room.game.players[1-i].hand.length);
+      for(const player of game.players){
+        assert.equal(player.deck,undefined);
+        assert.equal(player.shields,undefined);
+        assert.deepEqual(player.faceUpShields,[]);
+      }
+      assert.equal(await c.page.locator('.hand-shelf-card:visible').count(),game.players[i].handCount);
+      assert(await c.page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    }
+  };
+  await checkViews();
+  const first=host.room.game.players[0].hand[0],before=host.room.revision;
+  await button(host,'card').tap();
+  await button(host,'move').tap();
+  for(const c of clients)await mana(c,0).getByText(/1\s*\/\s*1/).waitFor();
+  await checkViews();
+  assert.equal(guest.room.revision,before+1);
+  assert.equal(guest.room.game.players[0].mana[0].id,first.id);
+  await mana(guest,0).tap();
+  await guest.page.locator('dialog[open]').getByText(first.name,{exact:false}).first().waitFor();
+  await guest.page.reload();
+  await guest.page.locator('.online-match').waitFor();
+  await checkViews();
+  assert.equal(guest.room.revision,before+1);
+  assert.equal(guest.room.game.players[0].mana[0].id,first.id);
+  assert.deepEqual(ops,['create','join','move']);
+  await host.page.locator('.hand-shelf-card').filter({hasText:'凶戦士ブレイズ・クロー'}).tap();
+  await button(host,'move').tap();
+  await host.page.locator('.online-payment-track [data-action="online-pay-mana"]').tap();
+  await host.page.locator('.mana-payment-confirm').tap();
+  for(const c of clients)await c.page.locator('[data-tabletop-scroll="battle:0"] .play-creature').waitFor();
+  await checkViews();
+  for(const c of clients){
+    const p=c.room.game.players[0];
+    assert.equal(p.battle.length,1);
+    assert.equal(p.battle[0].id,'dm01-100');
+    assert.equal(p.mana[0].tapped,true);
+  }
+  await button(host,'menu').tap();
+  await button(host,'draw-offer').tap();
+  await button(guest,'draw-accept').tap();
+  for(const c of clients)await c.page.waitForFunction(()=>document.body.innerText.includes('引き分け')&&!document.querySelector('.online-draw-offer'));
+  assert.deepEqual(ops,['create','join','move','move','move','move','offerDraw','acceptDraw']);
+  assert.equal(version,ops.length);
+  for(const c of clients){
+    assert.equal(c.room.revision,before+6);
+    assert.equal(c.room.phase,'finished');
+    assert.equal(c.room.game.draw,true);
+  }
+  assert.deepEqual(errors,[]);
+  console.log('Passed 375×667 and 390×844: join, hidden zones, charge, inspect, reload, payment, summon, draw. Writes:',version);
+}catch(error){
+  for(const c of clients)console.log(c.uid,(await c.page.locator('body').innerText()).slice(0,275));
+  console.log(errors.slice(0,4),ops);
+  throw error;
+}finally{
+  site.kill();
+  await browser.close();
+}

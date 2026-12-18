@@ -52,7 +52,7 @@ Macで `npm run guide:package` を実行すると、広告なしの通常版を�
 
 - [公開前と公開後の確認表](RELEASE.md)に、公開先選定後の手順と、配信対象を記載しています。
 - `npm run guide:prepare` で通常版と手元の素材を使う広告プレビューを別々に生成・検査します。素材がない環境では通常版の生成と検査だけを実行できます。配信先へのアップロードやDNS変更は行いません。
-- `npm run guide:mobile` は生成後にローカルで実行します。Playwright と Google Chrome を使います。Playwright が別の場所にある場合は `PLAYWRIGHT_PATH` に index.mjs の絶対パスを指定できます。外部リクエストはブラウザで遮断し、画像が取得できない場合の検索リンクを確認します。
+- `npm run guide:mobile` は生成後にローカルで実行します。既定は Playwright と Google Chrome を使います。Playwright 用の WebKit がインストール済みなら `npm run guide:mobile -- --webkit` でも検査できます。Playwright が別の場所にある場合は `PLAYWRIGHT_PATH` に index.mjs の絶対パスを指定できます。外部リクエストはブラウザで遮断し、画像が取得できない場合の検索リンクを確認します。
 - `npm run --silent guide:review` は、停止中の版を除いて画像素材のある種類数を集計し、300種類・500種類に向けた候補を出します。発行済みの別版がある同名カードは、追加候補に含めません。
 - 記事の閲覧数、Search Consoleのページ別の検索表示回数・クリック数、楽天のサイト別月間集計を手元で合わせる場合は、下記の形式で `guide/metrics.private.json` を作成し、`npm run --silent guide:metrics` を実行します。数値は入力例です。集計対象月と検索条件を合わせてください。閲覧数は配信先等で集計した値を使います。閲覧者の情報、注文情報、検索語、デッキ内容は不要です。解析タグやCookieをこの機能から配布することはありません。
 
@@ -67,6 +67,8 @@ Macで `npm run guide:package` を実行すると、広告なしの通常版を�
 ```
 
 ## 対戦の再検証
+
+`npm run test:online-mobile` は Chrome、`npm run test:online-mobile -- --webkit` は WebKit で、独立した2つのスマホ画面を操作します。Playwright の指定方法は紹介サイトと同じです。ブラウザの外部リクエストを遮断し、テスト用の認証・メモリ保存・更新通知を使い、ローカルの対戦サーバー処理を呼び出します。固定シードの初手で招待、参加、マナの確認、再読み込み、支払い、召喚、引き分け合意まで進めます。実アカウントのログイン、実回線での反映時間、iPhone 実機の操作は別途確認します。
 
 `npm run test:online-games -- --list` で対象番号を調べます。0は通信・保存等のサーバーテスト、1〜18は個別の対戦です。実行例は `npm run test:online-games -- --only=0,2` です。1回の上限は9分です。結果と処理時間を tmp/online-games/ に残し、未完の番号を表示します。長い試合は原因を調べ、確認済みの大きなグループを繰り返さないでください。
 

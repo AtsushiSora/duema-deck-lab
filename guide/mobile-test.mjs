@@ -5,8 +5,10 @@ import {once} from 'node:events';
 import {readFileSync} from 'node:fs';
 import {editionLinks} from './assets/shared.js';
 import {paths} from './layout.mjs';
-const {chromium}=await import(process.env.PLAYWRIGHT_PATH||'playwright');
-const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome'});
+const {chromium,webkit}=await import(process.env.PLAYWRIGHT_PATH||'playwright');
+const useWebKit=process.argv.includes('--webkit');
+const browser=useWebKit?await webkit.launch():await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome'});
+console.log(browser.browserType().name(),browser.version());
 const servers=[];
 const errors=[];
 try{
@@ -24,7 +26,7 @@ try{
     page.on('pageerror',e=>errors.push(e.message));
     await page.route('**/*',route=>[origin,preview].includes(new URL(route.request().url()).origin)?route.continue():route.abort());
     const capture=async name=>{
-      if(width===390&&process.argv.includes('--screenshots'))await page.screenshot({path:'tmp/launch/'+name+'.png'});
+      if(width===390&&process.argv.includes('--screenshots'))await page.screenshot({path:'tmp/launch/'+name+(useWebKit?'-webkit':'')+'.png'});
     };
     const fits=async()=>{
       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
