@@ -7,6 +7,9 @@ import {createCardArt} from '../dist/card-art.js';
 import {createCatalogue} from '../dist/catalogue.js';
 import {snapshot,data} from './target-fixture.mjs';
 import {handInspectorHTML,preferredHandFace} from '../dist/hand-ui.js';
+import {room} from './duelist-family-fixture.mjs';
+import {projectRoom} from '../server/duel-core.mjs';
+import {onlineScreenHTML} from '../dist/online-ui.js';
 import {graveSummonModel} from '../dist/manual-ui.js';
 
 const m=verifyBatch(2821),ids=m.cards.map(r=>r.id),king=a=>a.alternative==='combatKing';
@@ -51,8 +54,44 @@ test('2821 rule 823 unnamed cell, two mana colors, usable spell in hand even bef
   assert.ok(s.players[0].mana.find(y=>y.uid===x.uid)?.tapped);
  }
 });
+const onlineArt=createCardArt();
+function onlineView(s,viewer,selected,layout={}){
+ const projected=projectRoom(room(s),{uid:viewer?'g':'h'});
+ const art=(id,options)=>onlineArt.html({...e.card(id),artId:options.artId},options);
+ return onlineScreenHTML({room:projected,connected:true},{user:{},art,selected,actionsOpen:true,...layout});
+}
 for(const p of [0,1]){
  const q=1-p;
+ test('2821 online hand and selected card show spell costs even without mana '+p,()=>{
+  const s=ready(p),hand=give(s,p,'hand',ids);
+  give(s,p,'mana',[]);
+  for(const [i,x] of hand.entries()){
+   const html=onlineView(s,p,x.uid);
+   const costs=Array.from(html.matchAll(/hand-shelf-cost">([^<]*)</g),m=>m[1]);
+   assert.deepEqual(costs,['5','2','4','3']);
+   assert.ok(html.includes('<p>コスト '+costs[i]+'</p>'));
+   assert.equal(e.card(x).cost,null);
+  }
+  assert.ok(!onlineView(s,q).includes(e.card(ids[0]).name));
+ });
+ for(const secret of [false,true])test('2821 online Geld art on board and selection '+p+' secret '+secret,()=>{
+  let s=ready(p);
+  const parts=give(s,p,'grave',ids);
+  if(secret)parts[0].artId='dm26rp4-SEC001a';
+  give(s,p,'mana',[D]);
+  act(s,'play',king);
+  s=restore(s);
+  const b=s.players[p].battle[0],print=secret?'SEC001':'SPR002';
+  for(const viewer of [p,q])for(const layout of [{},{tabletop:true},{tabletop:true,guide:true}]){
+   const html=onlineView(s,viewer,b.uid,layout);
+   assert.equal(html.split('src="https://dm.takaratomy.co.jp/wp-content/card/cardimage/dm26rp4-'+print+'c.jpg"').length-1,2);
+   assert.ok(!html.includes(print+'a.jpg'));
+  }
+  task(s,q,[{op:'Target',element:true,to:'hand'}]);pick(s,b.uid);finish(s);
+  const returned=onlineView(s,p,b.uid);
+  assert.ok(returned.includes(print+'a.jpg'));
+  assert.ok(!returned.includes(print+'c.jpg'));
+ });
  for(const [i,id] of ids.entries()){
   for(const trigger of [false,true])test('2821 '+id+' '+(trigger?'trigger':'cast')+' seat '+p,()=>{
    let s=ready(p);
