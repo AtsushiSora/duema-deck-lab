@@ -1,0 +1,24 @@
+export const escapeHTML = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export const cardPath = id => '/cards/'+encodeURIComponent(id)+'/';
+export function normalize(value) {
+  return value.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\s・＝=\-「」]/g,'');
+}
+export function matchedPrinting(card,key){
+  const keys=Array.isArray(key)?key:[key];
+  const ids=[card.id,...card.prints];
+  const exact=ids.find(p=>keys.includes(normalize(p)));
+  if(exact)return exact;
+  const prefixes=keys.filter(k=>/^dm[a-z0-9]{2,}/.test(k));
+  const matches=ids.filter(id=>prefixes.some(k=>normalize(id).startsWith(k)));
+  return matches.length===1?matches[0]:'';
+}
+export function tile({id,name,civ,type,cost,faceName},printing='') {
+  const e=escapeHTML;
+  const selected=typeof printing==='string'&&printing&&printing!==id?printing:'';
+  return `<a class="tile" href="${cardPath(id)}${selected?'?print='+encodeURIComponent(selected):''}"><span class="gem" data-color="${e(civ.split('/')[0])}">${e(cost)}</span><span><b>${e(name)}</b><small>${faceName?e(faceName)+'　':''}${e(civ)}　${e(type)}${selected?'　'+e(selected.toUpperCase()):''}</small></span><i>›</i></a>`;
+}
+export function editionLinks(name,print,url,reference) {
+  const search=q=>'https://search.rakuten.co.jp/search/mall/'+encodeURIComponent('デュエマ '+q)+'/';
+  return {official:reference||'https://dm.takaratomy.co.jp/card/detail/?id='+encodeURIComponent(print),
+    product:url||search(name+' '+print.toUpperCase()), all:search(name)};
+}

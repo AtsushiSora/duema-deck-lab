@@ -16,6 +16,32 @@ function harness({origin='https://duema-deck-lab.netlify.app',roomCode=()=> '112
  const service=createDuelService({key,code:roomCode,seed:()=>42,store:{getRoom:async c=>structuredClone(rooms.get(c)||null),getSession:async uid=>structuredClone(sessions.get(uid)||null),commit:async({doc,previous,session})=>{const old=rooms.get(doc.code);if(old?old.version!==previous:previous!==null)throw new DuelError('room/conflict','競合',409);if(session){const prior=sessions.get(session.uid);if(prior?prior.version!==session.previous:session.previous!==null)throw new DuelError('room/conflict','セッション更新競合',409);}rooms.set(doc.code,{doc:structuredClone(doc),version:String(++version)});if(session)sessions.set(session.uid,{code:session.code,version:String(version)});if(live)for(const w of [...liveWatches])if(w.code===doc.code)queueMicrotask(()=>w.next({revision:doc.revision,fromCache:false}));}}}),handler=createDuelHandler({service,verifyToken:async t=>({uid:t,name:t==='u1'?'自分':'友達',firebase:{sign_in_provider:'google.com'}})}),onlineFactory=options=>createOnlineClient({...options,timer:()=>1,cancel(){},fetcher:(url,opts)=>handler(new Request('https://duema-deck-lab.netlify.app'+url,opts))}),accountFactory=options=>createAccountClient({...options,fetchConfig:async()=>({schemaVersion:1,firebase:{projectId:'duema-example',authDomain:'duema-example.firebaseapp.com',apiKey:'AIza'+'x'.repeat(35),appId:'1:123:web:abc123'}}),createAdapter:async()=>({watch(cb){watch=cb;queueMicrotask(()=>cb(null));return()=>{};},signIn:()=>watch({uid:'u1',name:'自分',email:'u@example.com'}),signOut:()=>watch(null),getIdToken:async()=>activeIdentity,read:async()=>null,watchRoom:live?(code,next,error)=>{const w={code,next,error};liveWatches.add(w);queueMicrotask(()=>next({revision:rooms.get(code).doc.revision,fromCache:false}));return()=>liveWatches.delete(w);}:undefined})});
  const ctx=vm.createContext({...appFeatures,...playmat,...characterRoster,...extraCharacters,PHOTO_OCTOBER_DECKS,PHOTO_OCTOBER_28_DECKS,PHOTO_RECENT_DECKS,...championLibrary,...opponentProgress,...updates,createCardArt,...e,...info,...manual,...environment,...starter,bindFittedBoard,createAccountClient:accountFactory,createOnlineClient:onlineFactory,onlineScreenHTML,onlinePrimaryAction,onlinePendingMove,accountScreenHTML,mergeAccountSnapshot,battleCard:e.card,createCatalogue,prepareDeckCopy,PRESETS,fixtureRegistry:registry,fixtureData:data,fixtureSaved:local,console:{error:e=>errors.push(e)},structuredClone,btoa,atob,crypto:globalThis.crypto,TextDecoder,TextEncoder,URL,URLSearchParams,Intl,Date,fetch:async url=>({ok:true,json:async()=>structuredClone(url.startsWith('cards.json')?data:url.startsWith('catalogue.json')?snapshot:details)}),navigator:{clipboard:{writeText:async s=>copied.push(s)}},localStorage:{getItem:()=>null,setItem:(key,v)=>writes.push({key,value:JSON.parse(v)})},setTimeout:()=>1,clearTimeout(){},setInterval:()=>1,clearInterval(){},document:{documentElement:{setAttribute(){},style:{setProperty(){}}},querySelector:q=>q==='#app'?root:q==='#dialog'?dialog:q==='#toast'?{textContent:'',classList:{add(){},remove(){}}}:nodes[q]||null,querySelectorAll:()=>[],body:{classList:{toggle(c,value){value?classes.add(c):classes.delete(c);}}},addEventListener:(k,f)=>listeners[k]=f},window:{addEventListener(){},scrollTo(){}},location:{hash:'',pathname:'/',origin,reload(){}},history:{replaceState(){}}});vm.runInContext(source,ctx);vm.runInContext('registry=fixtureRegistry;cards=registry.cards;battleCards=fixtureData.cards;metadata=fixtureData;environmentDecks=resolveEnvironmentDecks(registry);starterDecks=resolveStarter25Decks(registry);saved=fixtureSaved;view="battle";render();',ctx);const read=c=>vm.runInContext(c,ctx),click=async(action,extra={})=>{if(!('context' in extra)){const html=dialog.open?dialog.innerHTML:root.innerHTML,button=[...html.matchAll(/<button\b([^>]*)>/g)].find(m=>m[1].includes(`data-action="${action}"`)&&Object.entries(extra).every(([k,v])=>m[1].includes(`data-${k}="${v}"`))),context=button?.[1].match(/data-context="([^"]+)"/);if(context)extra={...extra,context:context[1]};}if(action==='online-resign'&&!('confirmation' in extra)){const token=dialog.innerHTML.match(/data-action="online-resign" data-confirmation="([^"]+)"/);if(token)extra={...extra,confirmation:token[1]};}if(await routeToAction({action,extra,getHTML:()=>dialog.open?dialog.innerHTML:root.innerHTML,fire:(action,extra)=>listeners.click({target:{closest:()=>({dataset:{action,...extra},closest:()=>null})}})}))return;const html=dialog.open?dialog.innerHTML:root.innerHTML;assert.ok([...html.matchAll(/<button\b([^>]*)>/g)].some(m=>m[1].includes(`data-action="${action}"`)&&!/\bdisabled\b/.test(m[1])&&Object.entries(extra).every(([k,v])=>m[1].includes(`data-${k}="${v}"`))),'visible '+action);await listeners.click({target:{closest:()=>({dataset:{action,...extra},closest:()=>null})}});for(let n=0;n<4;n++)await tick();assert.deepEqual(errors,[]);};return{setUser:async user=>{activeIdentity=user?.uid||'u1';await watch(user);for(let n=0;n<4;n++)await tick();},root,dialog,read,click,nativeClose:()=>{dialog.open=false;dialogEvents.close?.();},input:(id,value)=>{nodes['#'+id].value=value;listeners.input({target:{id,value}});},change:async(id,value)=>{await listeners.change({target:{id,value,matches:()=>false}});assert.deepEqual(errors,[]);},dispatch:async(action,extra={})=>{await listeners.click({target:{closest:()=>({dataset:{action,...extra},closest:()=>null})}});await tick();assert.deepEqual(errors,[]);},writes,copied,nodes,classes,service,game:()=>openRoom(rooms.get(read('onlineState.room.code')).doc,key).game,async editGame(fn){const row=rooms.get(read('onlineState.room.code')),state=openRoom(row.doc,key);fn(state.game);state.revision++;row.doc=sealRoom(state,key);row.version=String(++version);await read('onlineClient.refresh()');},async login(){await click('nav',{view:'online'});await click('nav',{view:'account'});await click('account-login');await click('nav',{view:'online'});},async friend(){const code=read('onlineState.room.code');await service.join({code,deck:PRESETS[1],requestId:'friend-join-123456789'}, {uid:'u2',name:'友達'},'u2');await click('online-refresh');}};
 }
+
+function moveIndex(h,kind){
+ const room=h.read('onlineState.room'),uid=h.read('onlineSelected');
+ const actions=room.game.actions.filter(a=>a.kind===kind&&(!uid||a.uid===uid));
+ assert.equal(actions.length,1,kind);
+ return String(actions[0].id);
+}
+async function reviewTarget(h,index){
+ const revision=String(h.read('onlineState.room.revision'));
+ await h.click('online-move',{index,revision});
+ assert.equal(String(h.read('onlineState.room.revision')),revision);
+ assert.equal(String(h.read('onlinePending.action.id')),index);
+ await h.click('online-confirm-move',{index,revision});
+}
+test('switching hand cards invalidates the primary action captured before selection',async()=>{
+ const h=await actionContextFixture(),old=captureOnlineAction(h,'online-primary');
+ const revision=h.read('onlineState.room.revision'),[one,two]=h.game().players[0].hand;
+ await h.click('online-card',{uid:one.uid});await h.click('online-card',{uid:two.uid});
+ assert.notEqual(h.read('onlineActionScope.token'),old.context);
+ await h.dispatch('online-primary',old);
+ assert.equal(h.read('onlineState.room.revision'),revision);
+ assert.equal(h.read('onlineSelected'),two.uid);
+ await h.click('online-move',{index:moveIndex(h,'charge'),revision:String(revision)});
+ assert.ok(h.game().players[0].mana.some(c=>c.uid===two.uid));
+ h.read('onlineClient.dispose()');
+});
 test('actual app offers online entry, Google login, deck-backed room creation and an invitation with no token',async()=>{const h=harness();await h.login();assert.match(h.root.innerHTML,/data-action="online-create"/);await h.click('online-create');assert.match(h.root.innerHTML,/友達を待っています/);assert.equal(h.read('onlineState.room.phase'),'waiting');await h.click('online-copy-link');assert.equal(h.copied[0],'https://duema-deck-lab.netlify.app/?view=online&room=1122334455667788');assert.equal(h.read('saved.history[0].id'),'existing-result');h.read('onlineClient.dispose()');});
 test('actual app receives the second player, renders a fixed board, sends legal moves and keeps the persisted room after navigation',async()=>{const h=harness();await h.login();await h.click('online-create');await h.friend();assert.equal(h.classes.has('online-playing'),true);assert.match(h.root.innerHTML,/online-hand-track/);assert.ok(!h.root.innerHTML.includes('id="online-controls"'));await h.click('online-card',{uid:h.read('onlineState.room.game.players[0].hand[0].uid')});const index=String(h.read('onlineState.room.game.actions[0].id')),revision=h.read('onlineState.room.revision');await h.click('online-move',{index,revision:String(revision)});assert.equal(h.read('onlineState.room.revision'),revision+1);await h.click('online-menu');await h.click('online-leave');assert.equal(h.read('view'),'battle');assert.equal(h.classes.has('online-playing'),false);await h.click('nav',{view:'online'});assert.equal(h.read('onlineState.room.phase'),'playing');h.read('onlineClient.dispose()');});
 test('actual app requires resignation confirmation, records the online result separately and preserves AI history',async()=>{const h=harness();await h.login();await h.click('online-create');await h.friend();await h.click('online-menu');await h.click('online-confirm-resign');assert.match(h.dialog.innerHTML,/投了しますか/);assert.equal(h.read('onlineState.room.phase'),'playing');await h.click('online-resign');assert.equal(h.read('onlineState.room.phase'),'finished');assert.equal(h.read('saved.onlineHistory[0].result'),'負け');assert.equal(h.read('saved.history[0].id'),'existing-result');assert.equal(h.writes.at(-1).key,'duema-deck-lab-v1');h.read('onlineClient.dispose()');});
@@ -27,7 +53,7 @@ test('online contextual phase button submits one current move and stale revision
 test('online end turn reviews remaining attacks, cancels safely and rejects a duplicate confirmation',async()=>{
  const h=harness();await h.login();await h.click('online-create');await h.friend();await h.editGame(s=>{s.phase='attack';s.active=0;s.decision=null;s.players[0].battle=[{cardId:'dm01-108',uid:'ready',entered:0,tapped:false}];s.players[1].battle=[];});
  const revision=String(h.read('onlineState.room.revision')),before=h.game().actions;await h.click('online-primary',{revision});assert.equal(h.game().actions,before);assert.match(h.root.innerHTML,/攻撃せずにターンを終了しますか/);await h.click('online-cancel-move');assert.equal(h.game().actions,before);
- await h.click('online-primary',{revision});const index=String(h.read('onlinePending.action.id'));await h.click('online-confirm-move',{index,revision});assert.equal(h.game().actions,before+1);assert.equal(h.game().active,1);await h.dispatch('online-confirm-move',{context:h.read('onlineActionScope?.token'),index,revision});assert.equal(h.game().actions,before+1);h.read('onlineClient.dispose()');
+ await h.click('online-move',{index:moveIndex(h,'endTurn'),revision});const index=String(h.read('onlinePending.action.id'));await h.click('online-confirm-move',{index,revision});assert.equal(h.game().actions,before+1);assert.equal(h.game().active,1);await h.dispatch('online-confirm-move',{context:h.read('onlineActionScope?.token'),index,revision});assert.equal(h.game().actions,before+1);h.read('onlineClient.dispose()');
 });
 test('online attack selection previews its target before the contextual attack button submits it',async()=>{
  const h=harness();await h.login();await h.click('online-create');await h.friend();await h.editGame(s=>{s.phase='attack';s.active=0;s.decision=null;s.players[0].battle=[{cardId:'dm01-108',uid:'ready',entered:0,tapped:false}];s.players[1].battle=[];});
@@ -76,7 +102,7 @@ test('account duel pays only chosen mana after confirmation and keeps pending se
  };
  const cast=async()=>{
   await h.click('online-card',{uid:'spell'});
-  await h.click('online-primary',{revision:revision()});
+  await h.click('online-move',{index:moveIndex(h,'play'),revision:revision()});
   assert.match(h.root.innerHTML,/選択 0 \/ 必要 3マナ/);
   assert.ok(h.game().players[0].mana.every(c=>!c.tapped));
   assert.deepEqual(h.game().players[0].hand.map(c=>c.uid),['spell']);
@@ -121,7 +147,7 @@ for(const method of['self','granted','abyss'])test('account duel can select a gr
  const code=h.read('onlineState.room.code'),revision=()=>String(h.read('onlineState.room.revision'));
  await h.click('online-zone',{player:'0',zone:'grave'});assert.match(h.dialog.innerHTML,/data-action="online-pick-card"[^>]*data-uid="grave-summon"/);
  await h.click('online-pick-card',{uid:'grave-summon'});assert.equal(h.dialog.open,false);assert.match(h.root.innerHTML,/data-action="online-move"/);
- await h.click('online-primary',{revision:revision()});assert.equal(h.game().decision.type,'manaPayment');assert.ok(h.game().players[0].grave.some(x=>x.uid==='grave-summon'));
+ await h.click('online-move',{index:moveIndex(h,'play'),revision:revision()});assert.equal(h.game().decision.type,'manaPayment');assert.ok(h.game().players[0].grave.some(x=>x.uid==='grave-summon'));
  const choose=async(kind,uid)=>{const index=String(h.read(`onlineState.room.game.actions.find(a=>a.kind===${JSON.stringify(kind)}${uid?`&&a.uid===${JSON.stringify(uid)}`:''}).id`));await h.click('online-pay-mana',{index,revision:revision()});};
  await choose('selectMana',granted?'water':'dark');await choose('selectMana','nature');await h.click('online-refresh');
  const guest=await h.service.get(code,{uid:'u2'},'u2');assert.equal(guest.game.manaPayment,undefined);assert.deepEqual(guest.game.actions,[]);
@@ -150,7 +176,7 @@ for(const [id,face]of[['dm01-027',0],['dmrp07-044',1]])test('an effect target ca
  await h.editGame(s=>{s.phase='main';s.active=0;s.decision=null;const card=(cardId,uid)=>({cardId,uid,tapped:false,entered:0});s.players[0].battle=[];s.players[1].battle=[card('dm01-004','effect-target'),card('dm01-076','other-target')];s.players[0].hand=[card(id,'effect-source')];s.players[0].mana=['dm01-090','dm01-090','dm01-090','dm01-090','dm01-090','dm01-090','dm01-097','dm01-097'].map((id,i)=>card(id,'pay-'+i));e.step(s,e.getLegalActions(s).find(a=>a.kind==='play'&&a.uid==='effect-source'&&(a.face||0)===face));});
  const index=String(h.read('onlineState.room.game.actions.find(a=>(a.targetUids||[]).includes("effect-target")||a.uid==="effect-target")?.id'));
  await h.click('online-card',{uid:'effect-target'});assert.match(h.root.innerHTML,/data-action="online-move"/);assert.notEqual(index,'undefined');
- await h.click('online-move',{index,revision:String(h.read('onlineState.room.revision'))});assert.ok(h.game().players[1].grave.some(x=>x.uid==='effect-target'));assert.ok(h.game().players[1].battle.some(x=>x.uid==='other-target'));h.read('onlineClient.dispose()');
+ await reviewTarget(h,index);assert.ok(h.game().players[1].grave.some(x=>x.uid==='effect-target'));assert.ok(h.game().players[1].battle.some(x=>x.uid==='other-target'));h.read('onlineClient.dispose()');
 });
 
 test('a legal face-down opponent mana target remains selectable without revealing its identity',async()=>{
@@ -169,7 +195,7 @@ test('own face-down mana opens its original details while the opponent receives 
 test('actual friend board reviews visible changes and opens the log without changing the game or saved decks',async()=>{
  const h=harness();await h.login();await h.click('online-create');await h.friend();
  const uid=h.read('onlineState.room.game.players[0].hand[0].uid');
- await h.click('online-card',{uid});await h.click('online-primary',{revision:String(h.read('onlineState.room.revision'))});
+ await h.click('online-card',{uid});await h.click('online-move',{index:moveIndex(h,'charge'),revision:String(h.read('onlineState.room.revision'))});
  assert.match(h.root.innerHTML,/マナが1枚増えた/);
  assert.match(h.root.innerHTML,/あなたの場の変化 · 3\/3/);
  const revision=h.read('onlineState.room.revision'),actions=h.game().actions,saved=h.read('JSON.stringify(saved)');
@@ -185,7 +211,7 @@ test('actual friend board reviews visible changes and opens the log without chan
 async function declarationHarness(min=0){
  const h=harness();await h.login();await h.click('online-create');await h.friend();
  await h.click('online-card',{uid:h.read('onlineState.room.game.players[0].hand[0].uid')});
- await h.click('online-primary',{revision:String(h.read('onlineState.room.revision'))});
+ await h.click('online-move',{index:moveIndex(h,'charge'),revision:String(h.read('onlineState.room.revision'))});
  await h.editGame(s=>{s.phase='main';s.active=0;s.decision=null;s.extTasks=[{op:'g9Number',p:0,source:'dm24rp4-002',family:'ignore',minNumber:min}];e.step(s,e.getLegalActions(s).find(a=>a.kind==='toAttack'));});
  return h;
 }
@@ -254,7 +280,7 @@ test('selected field Hyper ability opens its choices instead of advancing and re
  let a=h.read('onlineState.room.game.actions.find(a=>a.kind==="hyper"&&a.uid==="field-hyper")');
  await h.click('online-move',{index:String(a.id),revision});
  a=h.read('onlineState.room.game.actions.find(a=>a.targetUids?.includes("donor"))');assert.ok(a);
- await h.click('online-move',{index:String(a.id),revision:String(h.read('onlineState.room.revision'))});
+ await reviewTarget(h,String(a.id));
  assert.equal(h.game().phase,'main');assert.equal(h.game().players[0].battle.find(c=>c.uid==='field-hyper').hyperActive,true);assert.equal(h.game().players[0].battle.find(c=>c.uid==='donor').tapped,true);
  h.read('onlineClient.dispose()');
 });
@@ -263,7 +289,7 @@ test('recovery safety: a response lost after a committed charge reconciles witho
  const h=harness();await h.login();await h.click('online-create');await h.friend();
  const original=h.service.move,uid=h.read('onlineState.room.game.players[0].hand[0].uid'),before=h.game().actions,revision=h.read('onlineState.room.revision');let calls=0;
  h.service.move=async(...args)=>{calls++;await original(...args);throw Error('synthetic response lost after commit');};
- await h.click('online-card',{uid});await h.click('online-primary',{revision:String(revision)});
+ await h.click('online-card',{uid});await h.click('online-move',{index:moveIndex(h,'charge'),revision:String(revision)});
  assert.equal(h.read('onlineState.connected'),false);assert.equal(h.game().actions,before+1);
  h.service.move=original;await h.click('online-refresh');
  assert.equal(h.read('onlineState.connected'),true);assert.equal(h.read('onlineState.room.revision'),revision+1);assert.equal(h.game().actions,before+1);assert.equal(calls,1);
@@ -341,7 +367,7 @@ test('online dialog card-target selection offers and resolves a legal fight dire
  });
  const a=h.read('onlineState.room.game.actions.find(a=>a.kind==="fight")');assert.ok(a.targetUids.includes('dialog-fighter'));assert.ok(a.targetUids.includes('dialog-fight-target'));
  const before=h.game().actions;await h.click('online-card',{uid:'dialog-fight-target'});assert.ok(!h.root.innerHTML.includes('このカードで選べる操作はありません'));assert.equal(h.game().actions,before);
- await h.click('online-move',{index:String(a.id),revision:String(h.read('onlineState.room.revision'))});assert.ok(!h.game().players[1].battle.some(c=>c.uid==='dialog-fight-target'));h.read('onlineClient.dispose()');
+ await reviewTarget(h,String(a.id));assert.ok(!h.game().players[1].battle.some(c=>c.uid==='dialog-fight-target'));h.read('onlineClient.dispose()');
 });
 
 async function resignationFixture(){const h=harness();await h.login();await h.click('online-create');await h.friend();return h;}
@@ -391,7 +417,7 @@ async function actionContextFixture(kind='move'){
   await h.click('online-menu');await h.click('online-all-actions');const a=h.read('onlineState.room.game.actions.find(a=>a.kind==="attack")');await h.click('online-move',{index:String(a.id),revision:String(h.read('onlineState.room.revision'))});
  }else if(kind==='mana'){
   await h.editGame(g=>{g.phase='main';g.active=0;g.decision=null;g.players[0].battle=[];g.players[0].hand=[{cardId:'dm06-085',uid:'scope-spell',tapped:false,entered:0}];g.players[0].mana=Array.from({length:5},(_,i)=>({cardId:i===0?'dm01-083':'dm01-108',uid:'scope-mana-'+i,tapped:false,entered:0}));});
-  await h.click('online-card',{uid:'scope-spell'});await h.click('online-primary',{revision:String(h.read('onlineState.room.revision'))});assert.ok(h.read('onlineState.room.game.manaPayment'));
+  await h.click('online-card',{uid:'scope-spell'});await h.click('online-move',{index:moveIndex(h,'play'),revision:String(h.read('onlineState.room.revision'))});assert.ok(h.read('onlineState.room.game.manaPayment'));
  }else if(kind==='move'){await h.click('online-menu');await h.click('online-all-actions');}
  return h;
 }
@@ -425,7 +451,8 @@ for(const action of ['online-create','online-cancel'])test('online action contex
 test('online action context join requires current consent from the lobby before attaching a deck',async()=>{
  const h=harness();await h.service.create({deck:PRESETS[0],requestId:'friend-lobby-context-123456'},{uid:'u2',name:'友達'},'u2');await h.login();h.input('online-code','1122334455667788');const old=captureOnlineAction(h,'online-join');await h.click('nav',{view:'account'});await h.dispatch('online-join',old);assert.equal(h.read('onlineState.room'),null);await h.click('nav',{view:'online'});await h.dispatch('online-join',old);assert.equal(h.read('onlineState.room'),null);await h.click('online-join');assert.equal(h.read('onlineState.room.phase'),'playing');assert.equal(h.read('onlineState.room.seat'),1);h.read('onlineClient.dispose()');
 });
-for(const action of ['online-primary','online-move'])test('online action context '+action+' cannot reuse a prior selection at the same room revision',async()=>{
+test('online move cannot reuse a prior selection at the same room revision',async()=>{
+ const action='online-move';
  const h=await actionContextFixture(),old=captureOnlineAction(h,action),room=h.read('onlineState.room'),different=room.game.players[0].hand.find(c=>c.uid!==room.game.actions.find(a=>String(a.id)===old.index)?.uid);assert.ok(different);await h.click('online-card',{uid:different.uid});const fresh=captureOnlineAction(h,action);assert.equal(h.read('onlineState.room.revision'),room.revision);assert.notEqual(fresh.context,old.context);await h.dispatch(action,old);assert.equal(h.read('onlineState.room.revision'),room.revision);await h.click(action,fresh);assert.equal(h.read('onlineState.room.revision'),room.revision+1);assert.ok(h.game().players[0].mana.some(c=>c.uid===different.uid));h.read('onlineClient.dispose()');
 });
 test('live app sync receives a friend joining and resigning through revision notifications without manual refresh',async()=>{
@@ -434,7 +461,7 @@ test('live app sync receives a friend joining and resigning through revision not
  await h.service.resign({code,revision:h.read('onlineState.room.revision'),requestId:'live-friend-resign-1234567'},{uid:'u2',name:'友達'},'u2');for(let n=0;n<4;n++)await tick();assert.equal(h.read('onlineState.room.phase'),'finished');assert.match(h.root.innerHTML,/あなたの勝利/);assert.equal(h.read('saved.onlineHistory[0].result'),'勝ち');h.read('onlineClient.dispose()');
 });
 test('live app sync leaves the current selection and operation token intact for an unchanged notification',async()=>{
- const h=harness({live:true});await h.login();await h.click('online-create');await h.friend();await h.click('online-card',{uid:h.read('onlineState.room.game.players[0].hand[0].uid')});const selected=h.read('onlineSelected'),context=h.read('onlineActionScope.token');await h.read('onlineClient.refresh()');assert.equal(h.read('onlineSelected'),selected);assert.equal(h.read('onlineActionScope.token'),context);await h.click('online-primary',{revision:String(h.read('onlineState.room.revision'))});assert.equal(h.game().actions,1);h.read('onlineClient.dispose()');
+ const h=harness({live:true});await h.login();await h.click('online-create');await h.friend();await h.click('online-card',{uid:h.read('onlineState.room.game.players[0].hand[0].uid')});const selected=h.read('onlineSelected'),context=h.read('onlineActionScope.token');await h.read('onlineClient.refresh()');assert.equal(h.read('onlineSelected'),selected);assert.equal(h.read('onlineActionScope.token'),context);await h.click('online-move',{index:moveIndex(h,'charge'),revision:String(h.read('onlineState.room.revision'))});assert.equal(h.game().actions,1);h.read('onlineClient.dispose()');
 });
 
 test('phone hand folding and zone display switching stay local and survive fresh room snapshots',async()=>{

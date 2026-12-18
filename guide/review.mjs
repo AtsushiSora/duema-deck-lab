@@ -1,0 +1,54 @@
+// Private inventory for editorial checks. Output contains no tracking codes.
+import {readFileSync} from 'node:fs';
+import {destinations,validateAd} from './ads.mjs';
+import {planReviews} from './queue.mjs';
+import {editionLinks} from './assets/shared.js';
+
+const read=path=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
+const cards=read('public/cards.json');
+const originals=JSON.parse(readFileSync(process.env.GUIDE_RAKUTEN||new URL('images.private.json',import.meta.url),'utf8'));
+const paused=new Set(read('paused.json'));
+const ready=new Set(originals.filter(row=>!paused.has(row.id)&&validateAd(row)==='image').map(row=>row.id));
+const versions=c=>[c.id,...c.prints];
+const done=cards.filter(c=>versions(c).some(p=>ready.has(p)));
+const number=done.reduce((n,c)=>n+versions(c).filter(p=>ready.has(p)).length,0);
+const plan=planReviews(cards,read('../dist/champion-decks.json').records,ready,paused,read('product-candidates.json'),destinations);
+const queue=cards.filter(c=>!done.includes(c)&&versions(c).some(p=>destinations.has(p)&&!paused.has(p)));
+const label=s=>s.replace(/[|\[\]]/g,' ');
+console.log('# 楽天画像の確認表\n');
+console.log('発行原文あり　カード '+plan.count+'種類・'+number+'版、用品 '+(ready.size-number)+'件。300種類まで残り'+Math.max(0,300-plan.count)+'種類、500種類まで残り'+Math.max(0,500-plan.count)+'種類。\n');
+if(queue.length){
+console.log('## 次に確認するカード\n');
+console.log('同じカードの再録は重複して数えない。以下は通常の商品ページを確認し、画像広告の原文が未取得のカード。購入欄を確認した時点で一部の状態ランクのみ在庫がある商品を含む。公開前に番号と在庫を再確認する。\n');
+console.log('|カード|版の確認先|楽天で探す|\n|---|---|---|');
+for(const c of queue){
+  const p=versions(c).find(id=>destinations.has(id)&&!paused.has(id));
+  const links=editionLinks(c.name,p);
+  console.log('|'+label(c.name)+'|['+p+']('+links.official+')|'+'[販売ページ]('+destinations.get(p)+') ／ '+'[検索]('+links.product+')|');
+}
+}
+console.log('\n## 原文を保存した商品\n');
+console.log('公開直前に商品名・版・写真・在庫・送料・個数を確認。商品変更時は対象版を停止し、再ビルドする。\n');
+console.log('|版・管理番号|商品名|通常の商品ページ|\n|---|---|---|');
+for(const row of originals)console.log('|'+row.id+'|'+label(row.name)+(paused.has(row.id)?'（停止中）':'')+'|[商品を確認]('+destinations.get(row.id)+')|');
+
+console.log('\n## 追加調査した候補（掲載保留）\n');
+console.log('楽天の公開検索結果の商品名と収録版または商品番号を照合した候補。上の確認済み商品には含めていません。販売ページで写真・在庫・状態・送料・数量と収録番号を確認し、完全に一致した商品だけを通常リンクの一覧に移してください。ヘブンズ・ゲートは秘1ではなく通常版の6/11です。\n');
+console.log('|カード|版の確認先|販売候補|\n|---|---|---|');
+for(const [id,url] of Object.entries(read('product-candidates.json'))){
+  const c=cards.find(c=>versions(c).includes(id));
+  if(!c||destinations.has(id))throw Error('候補の版を確認 '+id);
+  console.log('|'+label(c.name)+'|['+id+']('+editionLinks(c.name,id).official+')|[商品を確認]('+url+')|');
+}
+
+for(const target of [300,500]){
+  const rows=plan.queue.filter(r=>r.target===target);
+  if(!rows.length)continue;
+  console.log('\n## '+target+'種類へ向けた確認候補　'+rows.length+'種類\n');
+  console.log('未掲載。商品候補、新弾、大会掲載実績、使い方記事の順で確認します。採用数は収録した大会資料内のデッキ数です。検索結果だけで採用しません。\n');
+  console.log('|順番|カード|版|選定理由|確認先|\n|---|---|---|---|---|');
+  for(const {rank,card,id,number,url,tier,decks,year,links} of rows){
+    const reason=['商品候補あり','新弾',year+'年度までに'+decks+'件','解説あり','その他'][tier];
+    console.log('|'+rank+'|'+label(card.name)+'|['+number+'](http://127.0.0.1:4174/cards/'+card.id+'/?print='+id+')|'+reason+'|'+(url?'[候補]('+url+') ／ ':'')+'[楽天検索]('+links.product+')|');
+  }
+}

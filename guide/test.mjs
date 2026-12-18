@@ -1,0 +1,324 @@
+import test from 'node:test';
+import {fetchCards,createSearch,pageSize} from './assets/catalog.js';
+import assert from 'node:assert/strict';
+import {readFileSync, existsSync} from 'node:fs';
+import {paths,origin} from './layout.mjs';
+import {normalize, tile, matchedPrinting, editionLinks,cardPath,escapeHTML} from './assets/shared.js';
+import {guideURL} from '../dist/guide-link.js';
+import {cardPrintings} from '../dist/card-printings.js';
+
+import {validateAd,destinations,readAds} from './ads.mjs';
+const preview=process.argv.includes('--ads');
+const output=preview?'./preview':'./public';
+const read=p=>readFileSync(new URL(output+p,import.meta.url),'utf8');
+const file=path=>path.endsWith('/')?path+'index.html':path;
+const get=path=>read(file(path));
+const cards=JSON.parse(read('/cards.json'));
+const appCards=JSON.parse(readFileSync(new URL('../dist/cards.json',import.meta.url),'utf8')).cards;
+const products=JSON.parse(readFileSync(new URL('./products.json',import.meta.url),'utf8'));
+const paused=new Set(JSON.parse(readFileSync(new URL('./paused.json',import.meta.url),'utf8')));
+for(const id of paused)delete products[id];
+test('all app cards and selectable art have a matching page',()=>{
+  assert.deepEqual(new Set(cards.map(c=>c.id)),new Set(appCards.filter(c=>!c.deckSelectionError).map(c=>c.id)));
+  assert.equal(cards.length,new Set(cards.map(c=>c.id)).size);
+  assert(!cards.some(c=>c.id==='dm23bd4-010'));
+  const found=new Set();
+  const filters=get('/cards/');
+  const labels=new Set(cards.flatMap(c=>c.civ.split('/')));
+  for(const label of labels)assert(filters.includes('value="'+label+'"'),label);
+  for(const c of cards){
+    const html=get(cardPath(c.id));
+    assert(html.includes('<h1 id="card-name">'+escapeHTML(c.name)+'</h1>'),c.id);
+    for(const p of cardPrintings(c.id)){
+      assert(c.id===p.id||c.prints.includes(p.id));
+      assert(html.includes('option value="'+p.id+'"'),p.id);
+      if(products[p.id]){
+        assert(html.includes(products[p.id]));
+        found.add(p.id);
+      }
+    }
+  }
+  assert.equal(found.size,Object.keys(products).length);
+});
+test('hiragana, card numbers and selected editions survive the search to shopping flow',()=>{
+  assert.equal(normalize('へぶんずげーと'),normalize('ヘブンズ・ゲート'));
+  const c=cards.find(c=>c.id==='dmrp21-007');
+  const p=matchedPrinting(c,normalize('ＤＭ２３ＲＰ１－ＴＲ９'));
+  assert.equal(p,'dm23rp1-TR9');
+  assert.equal(matchedPrinting(c,['いんふぇる','dm23rp1tr9']),p);
+  assert.equal(matchedPrinting(c,['dm23rp1']),p);
+  assert.equal(matchedPrinting(c,['dm23']),'');
+  assert(tile(c,p).includes('/cards/dmrp21-007/?print=dm23rp1-TR9'));
+  const links=editionLinks(c.name,p,products[p]);
+  if(!paused.has(p))assert.equal(links.product,products[p]);
+  const sold=editionLinks(c.name,'dm23bd4-018');
+  assert(decodeURIComponent(sold.product).includes('DM23BD4-018'));
+  assert(!decodeURIComponent(sold.all).includes('DM23BD4-018'));
+  assert(sold.product.startsWith('https://search.rakuten.co.jp/'));
+  assert(!tile({...c,name:'<div>'}).includes('<div>'));
+});
+test('no link on battle pages or hosted app before publication',()=>{
+  for(const view of ['online','battle','manual','replay','beginner','home','practice','tournament'])
+    assert.equal(guideURL(view,'dm16-007',null,'localhost'),'');
+  for(const view of ['deck','editor']){
+    assert.equal(guideURL(view,'dm16-007',null,'example.org'),'');
+    assert.equal(guideURL(view,'dmrp21-007','dmart23-005','localhost'),'http://127.0.0.1:4174/cards/dmrp21-007/?print=dmart23-005');
+  }
+});
+test('internal links, ads, canonical URLs and sitemap',()=>{
+  const map=new Set([...read('/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
+  const targets=new Set(),graph=new Map();
+  for(const path of [...Object.values(paths),'/cards/','/cards/events/','/decks/','/decks/pairs/','/decks/list/','/guides/',...cards.map(c=>cardPath(c.id))]){
+    const html=get(path);
+    graph.set(path,[...html.matchAll(/<a [^>]*href="(\/[^"]*)"/g)].map(m=>m[1].split(/[?#]/)[0]));
+    const schema=JSON.parse(html.split('<script type="application/ld+json">')[1].split('</script>')[0]);
+    if(path==='/')assert.equal(schema['@type'],'WebSite');
+    else {
+      assert.equal(schema['@type'],'BreadcrumbList');
+      assert.equal(schema.itemListElement.at(-1).item,origin+path);
+    }
+    assert(html.includes('property="og:image" content="'+origin+'/share.jpg"'));
+    assert.equal(map.has(origin+path),!html.includes('noindex,follow'),path);
+    assert(html.includes('rel="canonical" href="'+origin+path+'"'));
+    assert(!/\.md"|\*\*|href="undefined"|内部用|公開前の検討用|\/Users\//.test(html),path);
+    if(html.includes('hb.afl.rakuten.co.jp'))assert(preview&&html.includes('広告</b>')&&html.includes('報酬'),path);
+    if(!preview)assert(!html.includes('hbb.afl.rakuten.co.jp'),path);
+    for(const [,href] of html.matchAll(/(?:href|src)="(\/[^"]+)"/g))targets.add(href.split(/[?#]/)[0]);
+  }
+  const reachable=new Set(['/']);
+  for(const page of reachable)for(const to of graph.get(page)||[])reachable.add(to);
+  for(const url of map)assert(reachable.has(url.slice(origin.length))&&graph.has(url.slice(origin.length)),url);
+  for(const target of targets)assert(existsSync(new URL(output+file(target),import.meta.url)),target);
+  assert(get('/cards/dmrp21-007/').includes('G・ストライク'));
+  assert(get('/contact/').includes('mailto:duema.decklab@gmail.com'));
+  assert(get('/decks/dm24-sd2/').includes('/cards/dm16-007/'));
+});
+
+if(preview)test('Rakuten originals appear once per eligible product, never on a different edition',()=>{
+  const rows=JSON.parse(readFileSync(process.env.GUIDE_RAKUTEN||new URL('./images.private.json',import.meta.url),'utf8'));
+  const imageIDs=new Set();
+  const editions=new Set(cards.flatMap(c=>[c.id,...c.prints]));
+  const ads=readAds(process.env.GUIDE_RAKUTEN||new URL('./images.private.json',import.meta.url),editions,new Set(rows.map(row=>row.id)));
+  assert.equal(ads.size,0);
+  const loc={S01:paths[2],S02:paths[3],S03:paths[4]};
+  for(const row of rows.filter(r=>destinations.has(r.id))){
+    const kind=validateAd(row);
+    const {id,source}=row;
+    const c=cards.find(c=>c.id===id||c.prints.includes(id));
+    const html=get(loc[id]||cardPath(c.id));
+    if(paused.has(id)){assert(!html.includes(source));continue}
+    assert.equal(html.split(source).length,2,id);
+    if(!loc[id]){
+      const template=html.split('<template data-image="'+id+'">')[1]?.split('</template>')[0];
+      assert(template?.includes(source),id);
+    }
+    if(kind==='image'){
+      const src=source.match(/src="([^"]+)"/)[1];
+      const pc=new URL(src).searchParams.get('pc');
+      assert(!imageIDs.has(pc),id);
+      imageIDs.add(pc);
+      assert.throws(()=>validateAd({...row,source:source.replace('s=240x240','s=400x400')}));
+      assert.throws(()=>validateAd({...row,source:source.replace('border="0"','onload="x"')}));
+    }
+    assert.throws(()=>validateAd({...row,productUrl:row.productUrl+'other'}));
+  }
+  assert(!get('/').includes('hb.afl.rakuten.co.jp'));
+  assert(get('/privacy/').includes('Cookie'));
+  assert(read('/robots.txt').includes('Disallow: /'));
+});
+
+test('the event archive links every card and counts decks once',()=>{
+  const records=JSON.parse(readFileSync(new URL('../dist/champion-decks.json',import.meta.url),'utf8')).records;
+  const index=get('/cards/events/');
+  const notes=JSON.parse(readFileSync(new URL('play-notes.json',import.meta.url),'utf8'));
+  for(const [id,note] of Object.entries(notes))assert(get(cardPath(id)).includes(escapeHTML(note)));
+  const ids=new Set(records.flatMap(d=>d.cards.map(row=>row.id)));
+  const groups=cards.filter(c=>[c.id,...c.prints].some(id=>ids.has(id)));
+  assert(index.includes('全'+groups.length+'種類'));
+  assert(get('/cards/dmex16-078/').includes('3枚入りが1件、4枚入りが1件'));
+  for(const {id,prints} of groups){
+    const matches=records.filter(d=>d.cards.some(row=>row.id===id||prints.includes(row.id)));
+    assert.equal(index.split('href="'+cardPath(id)+'"').length,2,id);
+    const page=get(cardPath(id));
+    assert(page.includes(records.length+'件のうち'+matches.length+'件で採用。'),id);
+    const years=[...page.matchAll(/>(\d{4})年度　/g)].map(m=>Number(m[1]));
+    assert.deepEqual(years,matches.map(d=>d.year).sort((a,b)=>b-a));
+  }
+});
+test('product destinations are unique, and held editions use search only',()=>{
+  const urls=Object.values(products);
+  assert.equal(new Set(urls).size,urls.length);
+  for(const u of urls)assert.match(u,/^https:\/\/item\.rakuten\.co\.jp\/[\w-]+\/[\w.-]+\/$/);
+  for(const c of cards.filter(c=>[c.id,...c.prints].some(id=>destinations.has(id)))){
+    const block=JSON.parse(get(cardPath(c.id)).split('id="products">')[1].split('</script>')[0]);
+    for(const id of [c.id,...c.prints])assert.equal(block[id],products[id],id);
+  }
+  assert(existsSync(new URL(output+'/share.jpg',import.meta.url)));
+});
+
+test('first page, guided cards and same-face filters including linked cards',()=>{
+  const search=createSearch(cards);
+  const html=get('/cards/');
+  const first=cards.slice(0,pageSize).map(c=>tile(c)).join('');
+  assert(html.includes('id="results" class="tiles">'+first+'</div>'));
+  assert(html.includes('1 / '+Math.ceil(cards.length/pageSize)));
+  const guided=search({guide:'1'}).hits;
+  assert.equal(guided.length,504);
+  assert.equal(new Set(guided.map(c=>c.name)).size,504);
+  assert(cards.slice(0,37).every(c=>c.guide));
+  for(const c of guided)assert(get(cardPath(c.id)).includes('<h2>使い方</h2>'));
+  assert.equal(search().hits.length,cards.length);
+  const spell={q:'ステゴロ・カイザー',type:'呪文',cost:'3'};
+  const c=search(spell).hits.find(x=>x.id==='dmbd09-010');
+  assert.equal(c.cost,'3');
+  assert(!search({...spell,type:'クリーチャー'}).hits.some(x=>x.id===c.id));
+  const blueprint={q:'dmex17-105',type:'呪文',cost:'2',civ:'自然'};
+  assert.equal(search(blueprint).hits[0].civ,'自然');
+  assert.equal(search({...blueprint,civ:'光'}).hits.length,0);
+  assert.equal(search({q:'コピット大冒険',type:'呪文',cost:'4'}).hits[0].id,'dmex04-021');
+  assert.equal(search({q:'激竜王ガイアール・オウドラゴンP',cost:'10+'}).hits.filter(c=>c.id.startsWith('dmpcd03-a')).length,3);
+  const sorted=search({type:'呪文',order:'cost'}).hits;
+  assert(sorted.every((c,i)=>!i||(c.costs[0]??Infinity)>=(sorted[i-1].costs[0]??Infinity)));
+  assert(cards.every(c=>!c.faces||c.faces.every(f=>f.type&&f.civ)));
+  assert.equal(search({q:'dmrp05-011',type:'呪文'}).hits[0].cost,'5');
+  assert.equal(search({q:'dmrp05-011',type:'クリーチャー'}).hits[0].cost,'2');
+});
+
+test('compressed catalog matches plain JSON, with fallback for older browsers and bad downloads',async()=>{
+  const gzip=readFileSync(new URL(output+'/cards.json.gz',import.meta.url));
+  assert(gzip.length<Buffer.byteLength(read('/cards.json'))/3);
+  const calls=[];
+  const serve=async path=>{
+    calls.push(path);
+    return new Response(path.endsWith('.gz')?gzip:read('/cards.json'));
+  };
+  assert.deepEqual(await fetchCards(serve),cards);
+  assert.deepEqual(calls,['/cards.json.gz']);
+  calls.length=0;
+  assert.equal((await fetchCards(serve,null)).length,cards.length);
+  assert.deepEqual(calls,['/cards.json']);
+  assert.deepEqual(await fetchCards(p=>p.endsWith('.gz')?new Response('broken'):serve(p)),cards);
+  await assert.rejects(fetchCards(async()=>new Response('',{status:404})));
+});
+
+import {purchaseListURL} from '../dist/guide-link.js';
+import {listRows,shortages} from './assets/shopping.js';
+import {combos,swaps} from './pairs.mjs';
+
+test('purchase list keeps editions and extra zones separate, without transmitting deck metadata',()=>{
+  const id='dmrp21-007',alt='dm23rp1-TR9';
+  const deck={name:'private-name',cards:[{id,count:2}],cardArt:{[id]:[null,alt]},extraCards:[{id:'dm16-007',count:1}]};
+  const url=new URL(purchaseListURL('editor',deck,'localhost'));
+  assert.equal(url.pathname,'/decks/list/');
+  assert(!url.search&&!url.href.includes(deck.name));
+  assert.deepEqual(listRows(cards,url.hash).map(r=>r.id),[id,alt,'dm16-007']);
+  const rows=listRows(cards,url.hash+','+id+':2');
+  assert.deepEqual(shortages(rows,{[id]:1,[alt]:5}).map(r=>r.missing),[2,0,1]);
+  assert.equal(purchaseListURL('deck',deck,'127.0.0.1'),url.href);
+  for(const view of ['manual','online','battle','replay','home'])assert.equal(purchaseListURL(view,deck,'localhost'),'');
+  assert.equal(purchaseListURL('editor',deck,'example.org'),'');
+  assert.equal(purchaseListURL('deck',{cards:[{id:'dm23bd4-010',count:1}]},'localhost'),'');
+  for(const bad of ['#unknown:1','#dm16-007:0','#dm16-007:-1','#dm16-007:3:2','#dm16-007:300,dm16-007:1','#%ZZ:1'])
+    assert.throws(()=>listRows(cards,bad));
+});
+test('forty-card exercise needs only one additional copy',()=>{
+  const html=get('/decks/list/');
+  const preset=attr=>listRows(cards,html.split('data-'+attr+'="')[1].split('"')[0]);
+  const before=preset('before'),after=preset('after');
+  for(const rows of [before,after])assert.equal(rows.reduce((n,r)=>n+r.need,0),40);
+  const missing=shortages(after,Object.fromEntries(before.map(r=>[r.id,r.need]))).filter(r=>r.missing);
+  assert.deepEqual(missing.map(r=>[r.id,r.missing]),[['dm24sd2-002',1]]);
+  assert(get(paths[15]).includes('/decks/list/#'));
+  assert(get(paths[18]).includes('id="budget"')&&!get(paths[18]).includes('{{budget}}'));
+});
+test('each recommendation appears on both card pages and in the comparison',()=>{
+  assert.equal(combos.length,12);assert.equal(swaps.length,10);
+  for(const [a,b,,why] of [...combos,...swaps]){
+    for(const path of [cardPath(a),cardPath(b),'/decks/pairs/'])assert(get(path).includes(escapeHTML(why)),path);
+  }
+});
+test('unverified shops stay out of both builds',()=>{
+  const candidates=JSON.parse(readFileSync(new URL('./product-candidates.json',import.meta.url)));
+  assert.equal(new Set(Object.values(candidates)).size,Object.keys(candidates).length);
+  for(const [id,url] of Object.entries(candidates)){
+    const c=cards.find(c=>c.id===id||c.prints.includes(id));
+    assert(c&&!destinations.has(id)&&!paused.has(id));
+    assert.equal(new URL(url).origin,'https://item.rakuten.co.jp');
+    assert(!get(cardPath(c.id)).includes(url));
+  }
+  assert(!existsSync(new URL(output+'/product-candidates.json',import.meta.url)));
+});
+
+test('DM26-RP4 guide maps every printing and all four pieces to the correct face',()=>{
+ const all=JSON.parse(readFileSync(new URL('../tools/dm26rp4-editions-2821.json',import.meta.url)));
+ assert.equal(all.length,161);
+ assert.equal(all.filter(x=>x.alternate).length,66);
+ const byId=new Map(cards.map(c=>[c.id,c])),search=createSearch(cards);
+ for(const {canonicalId,id,alternate,source} of all){
+  const card=byId.get(canonicalId),html=get(cardPath(canonicalId));
+  if(alternate){
+   assert(card.prints.includes(id));
+   assert.equal(editionLinks(card.name,id).official,source);
+  }else{
+   assert.equal(card.number||card.id,id);
+   assert(html.includes('id="official" href="'+source+'"'),id);
+  }
+  assert(search({q:id}).hits.some(c=>c.id===canonicalId),id);
+ }
+ for(const [n,civ,cost] of [[2,'光',5],[3,'水',2],[4,'火',4],[5,'自然',3]]){
+  const c=byId.get('dm26rp4-SPR'+n);
+  const html=get(cardPath(c.id));
+  assert(!html.includes('<h2>ディメンジョン・セル</h2>'));
+  assert(html.includes('href="#printing"')&&html.includes('id="printing"'));
+  assert(html.includes('civ='+encodeURIComponent(civ)+'&amp;cost='+cost+'"'));
+  assert.equal(c.cost,String(cost));assert.equal(c.civ,civ);
+  assert(get(cardPath(c.id)).includes('墓地からゲルド'));
+  assert(search({q:'ゲルド',type:'呪文',cost:String(cost),civ}).hits.some(x=>x.id===c.id));
+ }
+});
+
+import {planReviews} from './queue.mjs';
+import {report} from './metrics.mjs';
+import {checkFiles} from './output.mjs';
+import {fileURLToPath} from 'node:url';
+import {nameKey} from '../dist/catalogue.js';
+test('delivery contains only approved static files, without private input, old artwork or analytics tags',()=>{
+  const pages=checkFiles(fileURLToPath(new URL(output,import.meta.url)),cards);
+  assert.equal(new Set(pages).size,pages.length);
+  assert.equal(new Set(cards.map(c=>nameKey(c.name))).size,cards.length);
+  assert.equal(get('/').includes('google-site-verification'),!!process.env.GUIDE_SEARCH_VERIFICATION&&!preview);
+  for(const path of ['/','/contact/','/privacy/','/about/','/terms/'])assert(!/googletagmanager|google-analytics/.test(get(path)));
+  assert(!get('/decks/list/').includes('google-site-verification'));
+});
+test('deck lessons, examples and purchase lists remain accessible',()=>{
+  for(const id of [16,17]){
+    const html=get(paths[id]);
+    assert.match(html,/class="practice".*?<details><summary>/s);
+    assert(html.includes('/decks/list/#'));
+  }
+  const html=get(paths[18]);
+  assert.deepEqual([...html.matchAll(/data-example="(\d+)"/g)].map(m=>Number(m[1])),[1650,1762,1905]);
+});
+test('review queue excludes confirmed names and paused editions and never promotes candidates',()=>{
+  const ready=new Set(Object.keys(products)),pausedIDs=new Set(['dm26rp4-SEC001a']);
+  const records=JSON.parse(readFileSync(new URL('../dist/champion-decks.json',import.meta.url))).records;
+  const candidates=JSON.parse(readFileSync(new URL('product-candidates.json',import.meta.url)));
+  const {queue,count}=planReviews(cards,records,ready,pausedIDs,candidates,destinations);
+  assert.equal(queue.length,Math.max(0,500-count));
+  assert.equal(queue.filter(row=>row.target===300).length,Math.max(0,300-count));
+  assert.equal(new Set(queue.map(r=>nameKey(r.card.name))).size,queue.length);
+  for(const {card,id,links} of queue){
+    assert(![card.id,...card.prints].some(p=>ready.has(p)));
+    assert(!pausedIDs.has(id));
+    assert(links.product.startsWith('https://search.rakuten.co.jp/'));
+  }
+});
+test('offline monthly report ranks pages without exposing visitor details or attributing orders',()=>{
+  const known=new Set(['/','/decks/']);
+  const input={month:'2026-12',pages:[{path:'/',views:5,impressions:0,clicks:0},{path:'/decks/',views:9,impressions:80,clicks:1}],rakuten:{clicks:2,orders:1,confirmedYen:3}};
+  const result=report(input,known);
+  assert(result.indexOf('|/decks/|')<result.indexOf('|/|'));
+  assert(result.includes('1.25%')&&result.includes('|—|'));
+  input.pages[0].path='/?q=private';
+  assert.throws(()=>report(input,known));
+});

@@ -1,0 +1,71 @@
+import {escapeHTML as e,cardPath} from './assets/shared.js';
+export const paths={1:'/',2:'/guides/sleeves/',3:'/guides/deck-cases/',4:'/guides/storage/',5:'/about/',8:'/guides/measure/',9:'/privacy/',10:'/contact/',13:'/cards/guide/',14:'/decks/starter/',15:'/decks/dm24-sd2/',16:'/decks/meta/',17:'/decks/beginner/',18:'/decks/budget/',19:'/guides/playmats/',20:'/terms/'};
+export const origin='https://duema-deck-lab.com';
+const nav={'/':'ホーム','/cards/':'カード一覧','/decks/':'デッキ紹介','/guides/':'カード用品'};
+const brand='カード用品の選び方';
+const logo=`<a class="brand" href="/"><img width="37" height="40" alt="" src="/mark.svg">${brand}</a>`;
+export function page(path,title,desc,main,index=true){
+  const current=Object.keys(nav).find(k=>k!=='/'&&path.startsWith(k));
+  const name=e(path==='/'?title:title+'｜'+brand);
+  const trail=[['/','ホーム']];
+  if(current&&current!==path)trail.push([current,nav[current]]);
+  if(path!=='/')trail.push([path,title.split('｜')[0]]);
+  const schema=path==='/'?{'@type':'WebSite',name:brand,url:origin+'/'}:{
+    '@type':'BreadcrumbList',
+    itemListElement:trail.map(([url,name],i)=>({'@type':'ListItem',position:i+1,name,item:origin+url}))
+  };
+  const json=JSON.stringify({'@context':'https://schema.org',...schema}).replaceAll('<','\\u003c');
+  return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${name}</title><meta name="description" content="${e(desc)}">${index?'':'<meta name="robots" content="noindex,follow">'}
+<link rel="canonical" href="${origin+path}"><meta property="og:title" content="${name}"><meta property="og:description" content="${e(desc)}"><meta property="og:image" content="${origin}/share.jpg"><meta property="og:image:alt" content="カード用品の選び方　紺色のデッキラボのカード"><meta property="og:site_name" content="${brand}"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${json}</script><meta property="og:url" content="${origin+path}"><meta property="og:type" content="${path==='/'?'website':'article'}">
+<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script type="module" src="/client.js"></script></head>
+<body><header><div class="wrap">${logo}<nav>${Object.entries(nav).map(([k,v])=>`<a href="${k}" ${[path,current].includes(k)?'aria-current="page"':''}>${v}</a>`).join('')}</nav></div></header>
+<main class="wrap">${path==='/'?'':`<div class="crumb">${trail.map(([url,label])=>url===path?e(label):`<a href="${url}">${e(label)}</a>`).join(" / ")}</div>`}${main}</main>
+<footer><div class="wrap">${logo}<nav><a href="/about/">このサイトについて</a><a href="/terms/">利用規約</a><a href="/privacy/">プライバシー</a><a href="/contact/">お問い合わせ</a></nav><small>個人運営の非公式ガイドです。商品の価格・在庫・送料は販売店でご確認ください。</small></div></footer></body></html>`;
+}
+const icons={
+  17:'M16 29V17Q3 17 3 5Q16 5 16 17Q16 3 29 3Q29 17 16 17M8 29H24',
+  18:'M4 9H26V28H4ZM4 9L22 3V9M28 15H19V22H28ZM22 18V19',
+  16:'M7 4H25V10Q25 21 16 21Q7 21 7 10ZM7 7H2Q2 16 9 16M25 7H30Q30 16 23 16M16 21V28M9 28H23',
+  14:'M3 10L16 3L29 10L16 17ZM3 16L16 23L29 16M3 22L16 29L29 22',
+  15:'M6 4H26V28H6ZM11 11H21M11 16H21M11 21H17',
+  13:'M9 4H26V26H9ZM5 9H3V29H21M17 9V20M12 15H22',
+  2:'M6 3H26V29H6ZM10 7H22V25H10Z',3:'M3 7H29V27H3ZM3 15H29M13 15V18H19V15',
+  4:'M2 8H30V13H2ZM4 13V27H28V13M12 18H20',19:'M6 7H29V25H6Q2 25 2 21V11Q2 7 6 7V25M10 11H17V20H10Z',
+  8:'M3 10H29V22H3ZM9 10V17M14 10V14M19 10V17M24 10V14'
+};
+const items={17:['初心者向け','最初の2ターンを練習'],18:['低予算デッキ','2,000円で選ぶ'],16:['環境デッキ','大会の入賞例を読む'],14:['構築済みデッキ','攻め・守り・技を比較'],15:['40枚の構築例','守りの王道を1枚変更'],13:['6枚の使い方','相性のよい組み合わせ'],2:['スリーブ','サイズと必要枚数'],3:['デッキケース','束の厚みを測る'],4:['収納ボックス','収納枚数を比べる'],19:['プレイマット','机に合う大きさ'],8:['採寸メモ','買い物前にコピー']};
+export function grid(ids){
+  return '<div class="grid">'+ids.map(id=>`<a href="${paths[id]}" class="item"><span class="icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="${icons[id]}"/></svg></span><span><b>${items[id][0]}</b><small>${items[id][1]}</small></span><i>›</i></a>`).join('')+'</div>';
+}
+export const search=`<div class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input type="search" name="q" aria-label="カード名・種族・能力名・収録番号" placeholder="カード名・種族・能力名・番号"><button>検索</button></div>`;
+export const headline=(en,ja,link='',label='すべて見る')=>`<div class="heading"><div><small>${en}</small><h2>${ja}</h2></div>${link?`<a href="${link}">${label}　→</a>`:''}</div>`;
+export const home=`<section class="hero"><img src="/card-fan.svg" alt="" width="400" height="340"><small>DUEL MASTERS　 /　 非公式ガイド</small><h1>カードを探す。<br><span>デッキを組む。</span></h1><p>最初のデッキ選びから、カードを守る用品まで。</p><form action="/cards/">${search}</form><div class="topics">注目のカード　<a href="/cards/dm16-007/">ヘブンズ・ゲート</a><a href="/cards/dm01-100/">ブレイズ・クロー</a></div></section>
+${headline('DECKS','目的からデッキを探す','/decks/')}${grid([17,18,16,14])}`;
+function inline(text){
+  return e(text).replace(/\[([^\]]+)\]\(([^)]+)\)/g,(_,label,target)=>{
+    const url=paths[Number(target.slice(0,2))]||target;
+    if(!/^(https:\/\/|\/|mailto:)/.test(url))throw Error(target);
+    return `<a href="${url}">${label}${url.startsWith('https:')?' ↗':''}</a>`;
+  }).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(?:  |\\)\n/g,'<br>');
+}
+// Only the Markdown subset used by the site's own editorial files.
+export function markdown(source,byName,ad=''){
+  const link=name=>byName.has(name)?`<a href="${cardPath(byName.get(name).id)}">${e(name)}</a>`:inline(name);
+  return source.trim().split(/\n\s*\n/).map(block=>{
+    if(block==='---')return '<hr>';
+    const lines=block.split('\n');
+    if(block.startsWith('### '))return '<h3>'+link(block.slice(4))+'</h3>';
+    if(block.startsWith('## '))return '<h2>'+inline(block.slice(3))+'</h2>';
+    if(block.startsWith('|')){
+      const rows=lines.map(line=>line.trim().slice(1,-1).split('|').map(x=>x.trim()));
+      return '<div class="scroll"><table>'+rows.filter((_,i)=>i!==1).map((row,i)=>'<tr>'+row.map((v,j)=>i?`<td>${j?inline(v):link(v)}</td>`:`<th>${inline(v)}</th>`).join('')+'</tr>').join('')+'</table></div>';
+    }
+    if(block.startsWith('> '))return '<aside><pre>'+e(lines.map(l=>l.slice(2).trimEnd()).join('\n'))+'</pre><button class="copy">コピーする</button></aside>';
+    if(/^(- |\d+\. )/.test(block)){
+      const tag=block.startsWith('-')?'ul':'ol';
+      return `<${tag}>`+lines.map(l=>'<li>'+inline(l.replace(/^(- |\d+\. )/,''))+'</li>').join('')+`</${tag}>`;
+    }
+    return '<p>'+inline(block)+'</p>'+(block.startsWith('[メーカー')?ad:'');
+  }).join('\n');
+}

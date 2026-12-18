@@ -1,0 +1,20 @@
+import {readdirSync} from 'node:fs';
+import {join} from 'node:path';
+import {paths} from './layout.mjs';
+import {cardPath} from './assets/shared.js';
+
+export const assets=['card-fan.svg','catalog.js','client.js','mark.svg','share.jpg','shared.js','shopping.js','style.css'];
+export function checkFiles(directory,cards){
+  const pages=[...Object.values(paths),'/cards/','/cards/events/','/decks/','/decks/pairs/','/decks/list/','/guides/',...cards.map(c=>cardPath(c.id))];
+  const missing=new Set([...assets,'cards.json','cards.json.gz','robots.txt','sitemap.xml',...pages.map(p=>decodeURIComponent(p.slice(1))+'index.html')]);
+  function walk(prefix){
+    for(const entry of readdirSync(join(directory,prefix),{withFileTypes:true})){
+      const file=prefix+entry.name;
+      if(entry.isDirectory())walk(file+'/');
+      else if(!entry.isFile()||!missing.delete(file))throw Error('配信対象外のファイル '+file);
+    }
+  }
+  walk('');
+  if(missing.size)throw Error('不足ファイル '+[...missing].slice(0,3).join('、'));
+  return pages;
+}
