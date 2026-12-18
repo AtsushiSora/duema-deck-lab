@@ -327,6 +327,19 @@ test('review queue excludes confirmed names and paused editions and never promot
     assert(links.product.startsWith('https://search.rakuten.co.jp/'));
   }
 });
+test('a second printing does not advance either Rakuten review milestone',()=>{
+  const withPrint=cards.find(c=>c.prints.length);
+  const others=cards.filter(c=>c!==withPrint).slice(0,499);
+  for(const n of [299,300,499,500]){
+    const ready=new Set([withPrint.id,withPrint.prints[0],...others.slice(0,n-1).map(c=>c.id)]);
+    const {count,queue}=planReviews(cards,[],ready,new Set(),{},new Map());
+    assert.equal(count,n);
+    assert.equal(queue.length,500-n);
+    assert.equal(queue.filter(x=>x.target===300).length,Math.max(0,300-n));
+    assert(!queue.some(x=>x.card.id===withPrint.id));
+    if(queue.length)assert.equal(queue[0].rank,n+1);
+  }
+});
 test('offline monthly report ranks pages without exposing visitor details or attributing orders',()=>{
   const known=new Set(['/','/decks/']);
   const input={month:'2026-12',pages:[{path:'/',views:5,impressions:0,clicks:0},{path:'/decks/',views:9,impressions:80,clicks:1}],rakuten:{clicks:2,orders:1,confirmedYen:3}};
