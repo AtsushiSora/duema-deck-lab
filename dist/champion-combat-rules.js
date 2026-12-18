@@ -24,11 +24,57 @@ export function createCombatChampionRules(api){
  function chooseDeploy(s,t,filter,title){const rows=candidateRows(s,t,filter);choice(s,t,title,[...rows.map(({x,origin})=>opt((t.zones?.length>1?({hand:'手札：',mana:'マナ：',grave:'墓地：'}[origin]||''):'')+card(x).name,{uid:x.uid,origin},30+cost(card(x)),x.cardId)),...(t.optional===false?[]:[skip()])]);}
  function beginMeteor(s,t){const x=live(s,t),ids=x?api.layers(x).slice(1).map(x=>x.uid):[];if(ids.length>=3)choice(s,{...t,selected:[]},'メテオバーン：進化元を3枚墓地に置いて、相手のシールドをすべてブレイクする？',[opt('進化元を3枚選ぶ',true,100),skip()]);}
  function finishSacrifice(s,t){const moved=s.players[t.p].grave.some(x=>x.uid===t.target&&(x.zoneSerial||0)>t.serial);if(t.feather){if(!moved){const x=live(s,t);if(x)move(s,[{player:sourcePlayer(t),uid:x.uid,to:'grave',destroy:false}]);}}else if(moved)api.draw(s,t.p,2);}
+ // Rule 823.2. Keep the physical spell cards as components of a single
+ // battle object. Only its execution quote costs one, the creature costs 666.
+ function dimensionActions(s,p){
+  const grave=s.players[p].grave;
+  if(grave.length<4)return [];
+  const roots=grave.filter(x=>card(x).dimensionParts);
+  if(!roots.length)return [];
+  const first=card(roots[0]),king={...first.g50KingFace,id:first.id,summonOrigin:'grave'};
+  const quote={...king,printedCost:king.cost,cost:1};
+  if(!api.canCast(s,p,king,'grave')||!api.canEnter(s,p,king,{origin:'grave',execution:true})||!api.canPay(s,p,quote))return [];
+  let sets=[[]];
+  for(const id of first.dimensionParts){
+   const parts=grave.filter(x=>!x.faceDown&&x.cardId===id);
+   if(!parts.length)return [];
+   sets=sets.flatMap(set=>parts.map(x=>[...set,{uid:x.uid,origin:'grave'}]));
+  }
+  return sets.map(parts=>({kind:'play',uid:parts[0].uid,cardId:first.id,origin:'grave',cost:api.summonCost(s,p,quote),
+   alternative:'combatKing',parts,kingSource:first.id,label:king.name+'を墓地の4枚から合体召喚'+(sets.length>1?'（墓地の'+parts.map(r=>grave.findIndex(x=>x.uid===r.uid)+1).join('・')+'枚目）':'')}));
+ }
+ function dimensionBottom(s,t){
+  const p=1-t.p,own=s.players[p],refs=t.refs||[];
+  for(const origin of ['battle','hand','mana']){
+   if(refs.some(r=>r.origin===origin))continue;
+   if(origin!=='battle'&&!allowedZone(s,p,origin))continue;
+   const xs=own[origin].filter(x=>origin!=='battle'||!x.sealed&&!x.faceDown&&api.targetable(s,p,p,x));
+   if(!xs.length)continue;
+   const label={battle:'エレメント',hand:'手札',mana:'マナ'}[origin];
+   choice(s,{...t,origin,refs},'山札の下に置く自分の'+label+'を選ぶ',
+    xs.map(x=>opt(x.faceDown?'裏向きのマナ':card(x).name,x.uid,-cost(card(x)),x.faceDown?null:x.cardId)),p);
+   return;
+  }
+  if(!refs.length)return;
+  const rows=origin=>refs.filter(r=>r.origin===origin);
+  const battle=rows('battle').map(r=>({player:p,uid:r.uid,to:'deck',destroy:false,controller:t.p,toOwnerDeck:true}));
+  // Resolve replacements before ordering. Include the entire element, even
+  // when it is an evolution stack. Hand returns are not discards.
+  move(s,battle,{handBottom2330:rows('hand'),manaDeck2530:rows('mana'),
+   g2593BottomOrder:{p:t.p,source:t.source,refs:refs.flatMap(r=>{
+    const top=r.origin==='battle'&&own.battle.find(x=>x.uid===r.uid);
+    return top?api.layers(top).map(x=>({uid:x.uid})):[r];
+   })}});
+ }
  function castKing(s,t){
   const {p}=t,own=s.players[p],source=card(t.source),c={...source.g50KingFace,id:source.id};
   const rows=t.parts.map(r=>({...r,x:own[r.origin].find(x=>x.uid===r.uid)}));
-  c.summonOrigin=rows.some(r=>r.origin==='hand')?'hand':'mana';
-  if(rows.some(r=>!r.x||c.type!=='spell'&&!allowedZone(s,p,r.origin)))return;
+  c.summonOrigin=source.dimensionParts?'grave':rows.some(r=>r.origin==='hand')?'hand':'mana';
+  if(source.dimensionParts){
+   if(rows.length!==4||rows.some((r,i)=>r.origin!=='grave'||r.x?.cardId!==source.dimensionParts[i]))return;
+   c.printedCost=c.cost;c.cost=1;
+  }
+  if(rows.some(r=>!r.x||!source.dimensionParts&&c.type!=='spell'&&!allowedZone(s,p,r.origin)))return;
   if(t.g464Reducers!==undefined)c.g464Reducers=t.g464Reducers;
   c.g2739Costs=t.g2739Costs||[];
   if(!t.g2739Prepaid){
@@ -39,7 +85,11 @@ export function createCombatChampionRules(api){
   if(!t.g2739Prepaid&&t.g464Reducers)api.consumeExecution464(s,p,c);
   if(!t.g2739Prepaid&&c.g2739Costs.length){api.payGamma2739(s,p,c,{...t,op:'g50_KingCast',g2739Prepaid:{amount,paidMana}});return;}
   const origins=c.type==='spell'?rows.map(r=>({uid:r.uid,origin:r.origin,tapped:r.x.tapped,serial:r.x.zoneSerial,retain:r.origin==='mana'&&!allowedZone(s,p,'mana')})):null;
-  for(const r of rows)remove(own[r.origin],r.uid);
+  // A movement lock still permits the summon. Use a temporary combined
+  // object for summon events without altering any of the four grave visits.
+  const held=!!source.dimensionParts&&!allowedZone(s,p,'grave');
+  if(held){for(const r of rows)r.x=structuredClone(r.x);}
+  else for(const r of rows)remove(own[r.origin],r.uid);
   const top=rows.find(r=>r.x.cardId===t.source)||rows[0],inst=top.x;
   for(const r of rows)clear(r.x,'battle');
   inst.g50KingFace=true;
@@ -47,11 +97,13 @@ export function createCombatChampionRules(api){
   inst.g2473KingComponents=rows.map(r=>r.x.uid);
   if(origins)inst.g1743KingOrigins=origins;
   inst.under=rows.filter(r=>r!==top).map(r=>r.x);
-  api.completeExecution(s,p,inst,c,{ruleOrigin:top.origin,origin:top.origin,entryOrigin:rows.some(r=>r.origin==='mana')?'mana':'hand',free:false,
-   freeReason:'キング・セル合体',alternativeCost:null,paidMana,cost:amount,
+  if(source.dimensionParts){c.cost=c.printedCost;delete c.printedCost;}
+  api.completeExecution(s,p,inst,c,{originBlocked402:held,originAlreadyRetained1850:held,ruleOrigin:top.origin,origin:top.origin,entryOrigin:source.dimensionParts?'grave':rows.some(r=>r.origin==='mana')?'mana':'hand',free:false,
+   freeReason:source.dimensionParts?'ディメンジョン合体':'キング・セル合体',alternativeCost:null,paidMana,cost:amount,
    ownGraveCast:false,grantedSuper:false,baseUid:null,face:0});
  }
  function run(s,t){if(!t.op.startsWith('g50_'))return false;const own=s.players[t.p],opp=s.players[1-t.p],x=live(s,t);switch(t.op){
+ case'g50_DimensionBottom':dimensionBottom(s,t);break;
  case'g50_Done':break;
  case'g50_KingCast':castKing(s,t);break;
  case'g50_SeedBattle':if(x&&x.under?.some(y=>card(y).type==='seed'))queue(s,t,'Battle');break;
@@ -119,6 +171,11 @@ export function createCombatChampionRules(api){
  default:throw Error('未実装の歴代進化効果：'+t.op);
  }return true;}
  function chosen(s,t,v){if(!t.op.startsWith('g50_'))return false;const own=s.players[t.p],x=live(s,t);switch(t.op){
+ case'g50_DimensionBottom':{
+  const p=1-t.p,y=s.players[p][t.origin].find(y=>y.uid===v);
+  if(y)dimensionBottom(s,{...t,refs:[...t.refs,{origin:t.origin,uid:v,player:p,owner:y.cardOwner??p,serial:y.zoneSerial||0}]});
+  break;
+ }
  case'g50_Battle':if(v&&x&&api.isCreature(s,x)){const y=s.players[1-t.p].battle.find(y=>y.uid===v);if(y)api.battle(s,t.p,x,1-t.p,y);}break;
  case'g50_Egg':{const y=v&&remove(own.deck,v);if(y){api.log(s,t.p,'reveal','エボリューション・エッグ：'+card(y).name,{cardId:y.cardId});clear(y,'hand');api.addZone(s,t.p,'hand',y);}api.shuffleLibrary(s,t.p,[],t.source);api.deckCheck(s,t.p);break;}
  case'g50_Storie':{const y=remove(own.hand,v);if(y){clear(y,'deck');api.addZone(s,t.p,'deck',y);}api.draw(s,t.p,1);break;}
@@ -171,7 +228,7 @@ export function createCombatChampionRules(api){
  decorate(s,p,x,c){if(p<0)return c;const own=s.players[p],graveFire=own.grave.filter(y=>fire(card(y))).length;if(c.g50Duel)c={...c,power:Number(c.power)+graveFire*1000};if(c.g50Nex)c={...c,attackBonus:(c.attackBonus||0)+graveFire*2000};if(c.g50Kingdom&&api.layers(x).length<c.g50Kingdom)c={...c,noAttack:true,untargetable:true};if(c.g50Volzeos&&x.entered===s.turn)c={...c,unblockable:true};if(x.g50OrderGrant&&s.players[x.g50OrderGrant.p].turns===x.g50OrderGrant.turns)c={...c,speedAttacker:true,blocker:true};return c;},
  allowedCast(s,p,c){if(c.type==='cell')return false;return c.type!=='creature'||cost(c)>4||!s.players.some(own=>own.battle.some(x=>card(x).g50Cross&&!api.ignored(s,x)));},
  allowedEntry(s,p,c,options={}){return !options.execution||!c||c.type!=='creature'||this.allowedCast(s,p,c);},
- attack(s,p,x){const c=effective(x,s);if(api.selfStopped(s,p))return;if(c.g50Jo)on(s,p,x,'JoEvolve');if(c.g50Nex)on(s,p,x,'Nex');if(c.g50Dogi)on(s,p,x,'Battle');if(c.g50Secret)on(s,p,x,'Secret');if(c.g50Varga)on(s,p,x,'VargaAttack');if(c.g50Volzeos)api.enqueue(s,p,{uid:x.uid,source:x.cardId,effect:'extended',task:task('discard',1-p,x.cardId,{causedBy:p,n:s.players[1-p].hand.length,all:true})});},
+ attack(s,p,x){const c=effective(x,s);if(api.selfStopped(s,p))return;if(c.dimensionGeld)on(s,p,x,'DimensionBottom');if(c.g50Jo)on(s,p,x,'JoEvolve');if(c.g50Nex)on(s,p,x,'Nex');if(c.g50Dogi)on(s,p,x,'Battle');if(c.g50Secret)on(s,p,x,'Secret');if(c.g50Varga)on(s,p,x,'VargaAttack');if(c.g50Volzeos)api.enqueue(s,p,{uid:x.uid,source:x.cardId,effect:'extended',task:task('discard',1-p,x.cardId,{causedBy:p,n:s.players[1-p].hand.length,all:true})});},
  attackStart(s,p,x){const c=effective(x,s);if(dragon(c)&&cost(c)>=7&&colors(c).some(c=>['火','自然'].includes(c)))for(const y of s.players[p].hand)if(card(y).g50Secret)on(s,p,y,'Chance',{serial:y.zoneSerial||0});if(s.attack?.target==='player')for(const y of s.players[1-p].hand){const c=card(y);if(c.g50Dogi||c.g50RevolutionColor)on(s,1-p,y,'Rev0Offer',{serial:y.zoneSerial||0});if(c.g2093RevZeroSpell)on(s,1-p,y,'Rev0Spell2093',{serial:y.zoneSerial||0});if(c.g2282Fever&&jogi2282(s,1-p))on(s,1-p,y,'Fever2282',{serial:y.zoneSerial||0});}},
  evolutionBase(s,p,x){if(api.ignored(s,x))return;for(const[k,flag]of[['g50Jo','g50Jo'],['g50Rx','g50Rx']])if(effective(x,s)[flag])x[k]={turn:s.turn,n:(x[k]?.turn===s.turn?x[k].n:0)+1};},
  inherit(s,a,b){for(const k of['g50Jo','g50Rx','g50OrderGrant','g50PolecoBroke'])if(a[k]!==undefined)b[k]=structuredClone(a[k]);},
@@ -183,7 +240,7 @@ export function createCombatChampionRules(api){
  leaving(s,p,x,snapshot,to,destroy){const row=snapshot?.find(r=>r.uid===x.uid&&r.p===p);if(row?.snow&&to==='grave'&&destroy)api.enqueue(s,p,{uid:x.uid,source:x.cardId,effect:'extended',task:task('g34_Ramp',p,x.cardId,{n:1})});if(row?.canbero)on(s,p,x,'CanberoUntap',{ids:row.ids});},
  selected(s,p,a,d){const v=a.kind==='extended'?d?.choices?.[a.choice]?.value:null,ids=new Set([...(a.targets||[]).map(x=>x.uid),...(['effect','fight','dragonTap'].includes(a.kind)?[a.target||a.uid]:[]),...(typeof v==='string'?[v]:v?.uid?[v.uid]:[])]);for(const x of s.players[1-p].battle)if(ids.has(x.uid)&&effective(x,s).g50Apollo)on(s,1-p,x,'ApolloMana',{selected:[]});},
  guardStrike(s,p){for(const x of creatures(s,p)){const c=effective(x,s);if(c.g50Volzeos)on(s,p,x,'Guard');if(c.g2473PromoVolzeos)on(s,p,x,'PromoGuard2473');}},
- mainActions(s,p){const out=[],own=s.players[p];if(creatures(s,p).filter(x=>fire(effective(x,s))&&dragon(effective(x,s))).length>=4)for(const x of own.hand)if(card(x).g50Varga&&api.canCast(s,p,card(x),'hand')&&api.canEnter(s,p,card(x),{origin:'hand',execution:true}))out.push({kind:'play',uid:x.uid,cardId:x.cardId,cost:0,alternative:'combatZero',label:card(x).name+'をG・ゼロで召喚'});
+ mainActions(s,p){const out=dimensionActions(s,p),own=s.players[p];if(creatures(s,p).filter(x=>fire(effective(x,s))&&dragon(effective(x,s))).length>=4)for(const x of own.hand)if(card(x).g50Varga&&api.canCast(s,p,card(x),'hand')&&api.canEnter(s,p,card(x),{origin:'hand',execution:true}))out.push({kind:'play',uid:x.uid,cardId:x.cardId,cost:0,alternative:'combatZero',label:card(x).name+'をG・ゼロで召喚'});
   const seen=new Set();for(const row of kingRows(s,p,true)){const c=card(row.x);if(!c.g50KingParts||seen.has(c.g50KingFace.name))continue;seen.add(c.g50KingFace.name);
    for(const rows of kingSets(s,p,c)){const king={...c.g50KingFace,id:c.id,summonOrigin:rows.some(r=>r.origin==='hand')?'hand':'mana'};
     if(!api.canCast(s,p,king)||king.type==='creature'&&!api.canEnter(s,p,king,{origin:row.origin,execution:true})||!api.canPay(s,p,king))continue;

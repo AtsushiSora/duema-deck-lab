@@ -16732,12 +16732,14 @@ export function createSixPhotoRules(api){
   const own=s.players[t.p],selected=t.selected||[],host=own.battle.find(x=>x.uid===t.uid&&(x.incarnation||0)===t.incarnation);
   if(!s.lossEvent||s.lossEvent.loser!==t.p||!host||host.sealed||host.faceDown||!effective(host,s).g2435GraveLoss||!api.canMoveZone(s,t.p,'grave'))return;
   if(new Set(selected).size!==selected.length||!selected.every(uid=>own.grave.some(x=>x.uid===uid)))throw Error('Grave replacement cards changed');
-  if(selected.length===5){
-   const rows=selected.map(uid=>policyRemove(s,t.p,'grave',uid,api));
+  const shuffled=effective(host,s).dimensionGeld,n=shuffled?4:5;
+  if(selected.length===n){
+   const payment=selected.map(uid=>policyRemove(s,t.p,'grave',uid,api));
+   const rows=shuffled?api.shuffled(payment,Math.floor(api.random(s)*4294967296)):payment;
    for(const x of rows)clear(x,'deck');api.addZone(s,t.p,'deck',...rows);
-   api.completeLossReplacement(s,card(t.source).name+'\u3067\u5893\u5730\u306e5\u679a\u3092\u597d\u304d\u306a\u9806\u5e8f\u3067\u5c71\u672d\u306e\u4e0b\u306b\u7f6e\u304d\u3001\u6557\u5317\u3092\u7f6e\u63db');return;
+   api.completeLossReplacement(s,card(host).name+'で墓地の'+n+'枚を'+(shuffled?'シャッフルして':'好きな順序で')+'山札の下に置き、敗北を置換');return;
   }
-  choice(s,{...t,op:'g34_Custom',name:'graveLoss2435'},'\u6557\u5317\u306e\u304b\u308f\u308a\u306b\u5c71\u672d\u306e\u4e0b\u3078\u7f6e\u304f\u5893\u5730\u306e\u30ab\u30fc\u30c9\u3092\u9806\u306b\u9078\u3076 ('+selected.length+'/5)',own.grave.filter(x=>!selected.includes(x.uid)).map(x=>opt(card(x).name,x.uid,30-Math.min(30,cost(card(x))),x.cardId)));
+  choice(s,{...t,op:'g34_Custom',name:'graveLoss2435'},'敗北のかわりに'+(shuffled?'シャッフルして':'')+'山札の下へ置く墓地のカードを選ぶ ('+selected.length+'/'+n+')',own.grave.filter(x=>!selected.includes(x.uid)).map(x=>opt(card(x).name,x.uid,30-Math.min(30,cost(card(x))),x.cardId)));
  }
  function manaLoss2735(s,t){
   const own=s.players[t.p],selected=t.selected||[],host=own.battle.find(x=>x.uid===t.uid&&(x.incarnation||0)===t.incarnation);
@@ -17425,7 +17427,11 @@ const grave=s.players[p].grave.flatMap(x=>{
   for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2633CryMax)for(const shield of api.cryShieldOptions2633(s,p))out.push(opt(card(x).name+'：シールド'+(s.players[p].shields.findIndex(y=>api.shieldGroup(y)===shield)+1)+'を墓地に置いて敗北を置換',{kind:'cryShield2633',uid:x.uid,shield},70,x.cardId));
   if(s.players[p].mana.filter(x=>x.faceDown).length>=3)for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2632CrystalKappa)out.push(opt(card(x).name+'：裏向きのマナ3枚を表向きにして敗北を置換',{kind:'crystalLoss2632',uid:x.uid},70,x.cardId));
   if(!api.noEffectLoss2538(s,p)&&api.topCard2461(s,p))for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2538GrandDice)out.push(opt(card(x).name+'：山札の一番上を公開し敗北を置換',{kind:'diceLoss2538',uid:x.uid},65,x.cardId));
-  if(s.players[p].grave.length>=5&&api.canMoveZone(s,p,'grave'))for(const x of creatures(s,p))if(!x.sealed&&!x.faceDown&&effective(x,s).g2435GraveLoss)out.push(opt(card(x).name+'\uff1a\u5893\u57305\u679a\u3092\u9806\u306b\u5c71\u672d\u306e\u4e0b\u3078\u7f6e\u304d\u6557\u5317\u3092\u7f6e\u63db',{kind:'graveLoss2435',uid:x.uid},70,x.cardId));
+  if(s.players[p].grave.length>=4&&api.canMoveZone(s,p,'grave'))for(const x of creatures(s,p)){
+   if(x.sealed||x.faceDown)continue;
+   const c=effective(x,s),n=c.dimensionGeld?4:5;
+   if(c.g2435GraveLoss&&s.players[p].grave.length>=n)out.push(opt(card(x).name+'：墓地'+n+'枚を'+(c.dimensionGeld?'シャッフルして':'順に')+'山札の下へ置き敗北を置換',{kind:'graveLoss2435',uid:x.uid},70,x.cardId));
+  }
   if(!context?.g2069AbilityWin)for(const l of s.extLimits||[])if(l.kind==='g2175OneLoss'&&l.player===p&&!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.source}))out.push(opt(card(l.source).name+'：1回だけ敗北を置換',{kind:'badFlare2175',token:l.token},80,l.source));
   if(context?.g2069AbilityWin)for(const x of s.players[p].hand){const c=card(x);if(c.g2069Defense&&!api.handAbilityIgnored(s,x)&&!api.spellIgnored(s,c)&&api.canMoveZone(s,p,'hand'))out.push(opt(c.name+'を捨て、攻撃以外の勝利を置換',{kind:'defense2069',uid:x.uid},70,x.cardId));}
   if((context?.attackWin||context?.condition==='directAttack')&&s.players[p].deck.length>=10)

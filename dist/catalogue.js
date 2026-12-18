@@ -6,6 +6,8 @@ import {cardSelectionError} from './card-selection-policy.js';
 export const nameKey=canonicalCardName;
 export function createCatalogue(snapshot,supported,details={cards:[]}){
  const byId=new Map(),byName=new Map(),aliases=new Map(Object.entries(snapshot.aliases||{}));
+ // Official numbers for existing standard artwork resolve without creating duplicate picker entries.
+ for(const [id,target] of Object.entries(snapshot.standardPrintIds||{}))aliases.set(id,target);
  const detailMap=new Map(details.cards.map(c=>[c.id,c]));
  const pieces=new Map(supported.flatMap(c=>(c.startCard?.parts||[]).map(part=>[part.id,part])));
  const implemented=new Map(supported.map(c=>[nameKey(c.name),c]));

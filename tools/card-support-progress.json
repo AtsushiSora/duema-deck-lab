@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-16",
-  "catalogueNames": 11927,
-  "supportedNames": 11926,
+  "checkedAt": "2026-12-18",
+  "catalogueNames": 11931,
+  "supportedNames": 11930,
   "pendingNames": 1,
   "actionablePendingNames": 0,
   "excludedNames": 1,
@@ -12,8 +12,8 @@
       "reason": "キズナ・チャージャーはデッキに採用できません（追加候補から除外）。"
     }
   ],
-  "phase": 2820,
-  "added": 1,
+  "phase": 2821,
+  "added": 4,
   "readyForOfficialVerification": [],
   "dependencyBlocked": [],
   "nextAbilityGroups": [
@@ -944387,6 +944387,114 @@
       "published": false,
       "netlifyUpdated": false,
       "verifiedCommit": "9e282edf70637420d0bb7e8fa419b7f4ee8a0242"
+    },
+    {
+      "phase": 2821,
+      "kind": "dm26rp4-dimension-and-box",
+      "status": "verified-local",
+      "checkedAt": "2026-12-18T11:25:27.849Z",
+      "baseline": "efad0c83993c429e6a32b1e97a071e993e619e6e",
+      "releaseDate": "2026-12-19",
+      "before": 11926,
+      "currentNames": 11930,
+      "supportedNames": 11930,
+      "target": 11930,
+      "added": [
+        {
+          "id": "dm26rp4-SPR2",
+          "name": "久遠の本質の光芒"
+        },
+        {
+          "id": "dm26rp4-SPR3",
+          "name": "久遠の本質の湧水"
+        },
+        {
+          "id": "dm26rp4-SPR4",
+          "name": "久遠の本質の燎火"
+        },
+        {
+          "id": "dm26rp4-SPR5",
+          "name": "久遠の本質の霊脈"
+        }
+      ],
+      "addedTypes": 4,
+      "remainingNames": 0,
+      "pendingNames": 1,
+      "actionableRemaining": 0,
+      "excludedNames": 1,
+      "excluded": [
+        {
+          "id": "dm23bd4-010",
+          "name": "キズナ・チャージャー",
+          "reason": "キズナ・チャージャーはデッキに採用できません（追加候補から除外）。"
+        }
+      ],
+      "manifest": "tools/support-phase-2821.json",
+      "editions": "tools/dm26rp4-editions-2821.json",
+      "standard": 95,
+      "standardIdAliases": 24,
+      "additionalPrints": 66,
+      "officialProduct": "https://dm.takaratomy.co.jp/product/dm26rp4/",
+      "rules": [
+        "https://dm.takaratomy.co.jp/img/dm_rule_20261214.pdf#page=92",
+        "https://dm.takaratomy.co.jp/rule/qa/",
+        "https://dm.takaratomy.co.jp/rule/regulation/",
+        "https://dm.takaratomy.co.jp/rule/qa/42944/",
+        "https://dm.takaratomy.co.jp/rule/qa/43072/"
+      ],
+      "rulesPdfSha256": "a7215ee19a2456dfcc3b3b3953fdfdb2d04dec9096514b88e28eddc6d6a8fc20",
+      "ruleReview": "総合ルール第823項を確認。合体後は闇単色の1体として扱う。ゾーン移動禁止下の召喚は一般裁定を適用し、支払い後も4枚を墓地に維持。個別Q&Aは未確認。",
+      "verification": "HEADのカード定義11926件は順序と内容の完全一致を確認。実データのnameKeyは11930。合体後と再録は新規に加算せず、既存の保存形式を維持。通常版と特典の公式番号161件をカタログで照合。追加66版は絵柄の保存・復元を確認。",
+      "tests": {
+        "specific": 37,
+        "check": "passed",
+        "audit": "passed",
+        "physicalMetadata": "passed",
+        "encryptedLocalRoom": "both seats passed",
+        "groups": [
+          {
+            "files": "standard2821, standard1743, standard2732, standard2738, champion-combat",
+            "passed": 222,
+            "sha256": "b6f69224a447f6d1e6055e7d7f04bf9598309b7bb6f11b261e64a663dcb4e7c2"
+          },
+          {
+            "files": "hand-ui, standard2821",
+            "passed": 45,
+            "sha256": "59aac8647b52df2e8bfba1baad0ffc6df63623ff8987022a9a8f06d3c24bac5a"
+          },
+          {
+            "files": "catalogue-draw, standard2821 before additional cell hand case",
+            "passed": 53,
+            "sha256": "07f668027f2a9bd8fab7696114f4e455587f51b089ff764d213dd6d81f71c245"
+          },
+          {
+            "files": "manual-ui, twinpact-judge excluding complete-game loops",
+            "passed": 45,
+            "sha256": "28d9482d1f960c477c3ccee5385ac284bf8111b3ae4d132a12f4e69f2bcb2c4b"
+          },
+          {
+            "files": "standard2820, standard2435, standard1689, standard1743, standard2739, card-printings, champion-combat, card-art",
+            "passedBeforeCorrection": 310,
+            "resolved": "QA42944に合わせて旧Shellfo判定2件を修正し、standard1743全件を含む222件で通過。manual-uiの30試合は約298秒で中断。",
+            "sha256": "08ef15c717c91299f31b57018e14d6e3da2c273050852dad145f0bc4009477c8"
+          },
+          {
+            "files": "standard1202, standard2473",
+            "passed": 73,
+            "sha256": "d1379e9c31883808b3072c46c78ac76c9bdc1fdc20f5989d7d1831b9f94d2c4a",
+            "interrupted": "twinpact-judge 100試合は約79秒で中断。"
+          }
+        ]
+      },
+      "unverified": [
+        "長時間の手動UI 30試合とツインパクト100試合は中断、合否未確認。再実行せず対象の決定的テストを分離。",
+        "実機iPhoneと実アカウント2つのリモート対戦は未実施。",
+        "既存のプレビュー版91種類の全能力再検証は対象外。"
+      ],
+      "fullSuiteStatusPreserved": "中断・合否未確認",
+      "pushed": false,
+      "published": false,
+      "netlifyUpdated": false
     }
   ],
   "resume": {
@@ -991141,6 +991249,15 @@
         "verificationAfterPush": "Exact commit workflow success, public version/UI and unchanged Netlify current deploy."
       },
       "fullSuiteStatusPreserved": "中断・合否未確認"
+    },
+    "latestDm26rp4": {
+      "phase": 2821,
+      "checkedAt": "2026-12-18T11:25:27.849Z",
+      "status": "verified-local",
+      "currentNames": 11930,
+      "remainingNames": 0,
+      "manifest": "tools/support-phase-2821.json",
+      "next": "新弾4種類のローカル検証完了。公開は別途指示を待つ。"
     }
   },
   "registeredCardVerification": {
@@ -1044112,96 +1044229,122 @@
     }
   },
   "registrationStop": {
-    "phase": 2820,
+    "phase": 2821,
+    "checkedAt": "2026-12-18T11:25:27.849Z",
     "threshold": 11930,
-    "supportedNames": 11926,
-    "pendingNames": 1,
-    "checkedAt": "2026-12-13T00:23:10.194Z",
+    "thresholdReached": true,
+    "status": "target-reached-local",
     "registrationStopped": true,
-    "status": "waiting-official-dimension-rules",
     "automationId": "duema-deck-lab",
     "automationStatus": "PAUSED",
     "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
-    "mode": "manual-explicit-remaining24-request",
-    "userInstruction": "500種類追加して",
-    "checkpoint": "tools/target10000-registration-checkpoint-2741.json",
-    "resume": "公式ルール/FAQ/公式商品ページを再照合し、残るSPR2〜SPR5の各ゾーンでの特性と4枚合体の定義を確定する。総合ルールVer.1.54（2026-11-06）はディメンジョンの項目を未掲載。",
+    "currentNames": 11930,
+    "supportedNames": 11930,
+    "pendingNames": 1,
+    "excludedNames": 1,
+    "actionablePendingNames": 0,
+    "latestExplicitAddition": {
+      "phase": 2821,
+      "ids": [
+        "dm26rp4-SPR2",
+        "dm26rp4-SPR3",
+        "dm26rp4-SPR4",
+        "dm26rp4-SPR5"
+      ]
+    },
     "previousStop": {
-      "phase": 1917,
-      "threshold": 10000,
-      "supportedNames": 10000,
-      "pendingNames": 1849,
-      "checkedAt": "2026-11-28T07:41:21.150Z",
+      "phase": 2820,
+      "threshold": 11930,
+      "supportedNames": 11926,
+      "pendingNames": 1,
+      "checkedAt": "2026-12-13T00:23:10.194Z",
       "registrationStopped": true,
-      "status": "target-reached",
+      "status": "waiting-official-dimension-rules",
       "automationId": "duema-deck-lab",
       "automationStatus": "PAUSED",
       "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
-      "mode": "manual-target10000-complete",
-      "userInstruction": "昨日の一気に追加で目標10000種類までお願い",
-      "checkpoint": "tools/target10000-registration-checkpoint-1917.json",
-      "resume": "新規登録は目標到達で停止。追加・push・公開・Netlify更新は次のユーザー指示を待つ。過去の保留・未確認事項は維持。",
+      "mode": "manual-explicit-remaining24-request",
+      "userInstruction": "500種類追加して",
+      "checkpoint": "tools/target10000-registration-checkpoint-2741.json",
+      "resume": "公式ルール/FAQ/公式商品ページを再照合し、残るSPR2〜SPR5の各ゾーンでの特性と4枚合体の定義を確定する。総合ルールVer.1.54（2026-11-06）はディメンジョンの項目を未掲載。",
       "previousStop": {
-        "phase": 1660,
-        "threshold": 9500,
-        "supportedNames": 9219,
-        "pendingNames": 2606,
-        "checkedAt": "2026-11-22T11:26:42.593Z",
-        "registrationStopped": false,
+        "phase": 1917,
+        "threshold": 10000,
+        "supportedNames": 10000,
+        "pendingNames": 1849,
+        "checkedAt": "2026-11-28T07:41:21.150Z",
+        "registrationStopped": true,
+        "status": "target-reached",
         "automationId": "duema-deck-lab",
         "automationStatus": "PAUSED",
-        "mode": "manual-current-session",
-        "userInstruction": "9500種類までカードを増やして",
+        "automationStatusVerifiedAt": "2026-11-24T01:04:53.876291+00:00",
+        "mode": "manual-target10000-complete",
+        "userInstruction": "昨日の一気に追加で目標10000種類までお願い",
+        "checkpoint": "tools/target10000-registration-checkpoint-1917.json",
+        "resume": "新規登録は目標到達で停止。追加・push・公開・Netlify更新は次のユーザー指示を待つ。過去の保留・未確認事項は維持。",
         "previousStop": {
-          "phase": 1324,
-          "threshold": 8001,
-          "supportedNames": 8001,
-          "pendingNames": 3826,
-          "checkedAt": "2026-11-15",
-          "registrationStopped": true,
+          "phase": 1660,
+          "threshold": 9500,
+          "supportedNames": 9219,
+          "pendingNames": 2606,
+          "checkedAt": "2026-11-22T11:26:42.593Z",
+          "registrationStopped": false,
           "automationId": "duema-deck-lab",
-          "registrationCommit": "321f79fe0a07f6115583906f8392aaf2085fb8ea",
           "automationStatus": "PAUSED",
-          "automationStatusVerifiedAt": "2026-11-15"
-        }
+          "mode": "manual-current-session",
+          "userInstruction": "9500種類までカードを増やして",
+          "previousStop": {
+            "phase": 1324,
+            "threshold": 8001,
+            "supportedNames": 8001,
+            "pendingNames": 3826,
+            "checkedAt": "2026-11-15",
+            "registrationStopped": true,
+            "automationId": "duema-deck-lab",
+            "registrationCommit": "321f79fe0a07f6115583906f8392aaf2085fb8ea",
+            "automationStatus": "PAUSED",
+            "automationStatusVerifiedAt": "2026-11-15"
+          }
+        },
+        "resumedOn": "2026-11-27T07:25:07.421Z",
+        "resumeInstruction": "昨日の一気に追加で目標10000種類までお願い",
+        "previousRegistrationCommit": "f570428c6a39c70e954861dc8f26c2297433c111",
+        "registrationCommit": "4e150b62c26a8a08f90074eca4e940ff95970d45",
+        "reachedCommit": "4e150b62c26a8a08f90074eca4e940ff95970d45",
+        "latestExplicitAddition": {
+          "phase": 1918,
+          "ids": [
+            "dm36-s02"
+          ],
+          "currentNames": 10001,
+          "normalRegistrationStillStopped": true,
+          "pushRequested": true
+        },
+        "currentNames": 10001
       },
       "resumedOn": "2026-11-27T07:25:07.421Z",
       "resumeInstruction": "昨日の一気に追加で目標10000種類までお願い",
       "previousRegistrationCommit": "f570428c6a39c70e954861dc8f26c2297433c111",
-      "registrationCommit": "4e150b62c26a8a08f90074eca4e940ff95970d45",
-      "reachedCommit": "4e150b62c26a8a08f90074eca4e940ff95970d45",
+      "registrationCommit": "643a3c54f78d2f139ca67b7a938fa12414b747b1",
+      "reachedCommit": "836b7af2765656549a2312a0bb227ca888587b37",
       "latestExplicitAddition": {
-        "phase": 1918,
-        "ids": [
-          "dm36-s02"
-        ],
-        "currentNames": 10001,
-        "normalRegistrationStillStopped": true,
-        "pushRequested": true
+        "phase": 2806,
+        "supportedNames": 11887,
+        "artifact": "tools/requested-azuki-stay-burst-2806.json",
+        "scope": "Only user-requested Azuki and Stay Burst repair; no recurring or bulk registration resumed."
       },
-      "currentNames": 10001
+      "currentNames": 11355,
+      "latestVerifiedCodeCommit": "643a3c54f78d2f139ca67b7a938fa12414b747b1",
+      "reachedAt": "2026-12-02T05:24:04.353Z",
+      "supplement": "Historical pending verification and interrupted full npm test remain preserved. Current registration batch is fully verified; no publication requested.",
+      "completionReceipt": "tools/target11355-completion-2409.json",
+      "localCommit": "836b7af2765656549a2312a0bb227ca888587b37",
+      "reason": "いまの追加が終わったら一旦止めて プッシュして公開して",
+      "excludedNames": 1,
+      "actionablePendingNames": 0,
+      "dependencyBlocked": 4,
+      "thresholdReached": false
     },
-    "resumedOn": "2026-11-27T07:25:07.421Z",
-    "resumeInstruction": "昨日の一気に追加で目標10000種類までお願い",
-    "previousRegistrationCommit": "f570428c6a39c70e954861dc8f26c2297433c111",
-    "registrationCommit": "643a3c54f78d2f139ca67b7a938fa12414b747b1",
-    "reachedCommit": "836b7af2765656549a2312a0bb227ca888587b37",
-    "latestExplicitAddition": {
-      "phase": 2806,
-      "supportedNames": 11887,
-      "artifact": "tools/requested-azuki-stay-burst-2806.json",
-      "scope": "Only user-requested Azuki and Stay Burst repair; no recurring or bulk registration resumed."
-    },
-    "currentNames": 11355,
-    "latestVerifiedCodeCommit": "643a3c54f78d2f139ca67b7a938fa12414b747b1",
-    "reachedAt": "2026-12-02T05:24:04.353Z",
-    "supplement": "Historical pending verification and interrupted full npm test remain preserved. Current registration batch is fully verified; no publication requested.",
-    "completionReceipt": "tools/target11355-completion-2409.json",
-    "localCommit": "836b7af2765656549a2312a0bb227ca888587b37",
-    "reason": "いまの追加が終わったら一旦止めて プッシュして公開して",
-    "excludedNames": 1,
-    "actionablePendingNames": 0,
-    "dependencyBlocked": 4,
-    "thresholdReached": false
+    "resume": "新弾4種類のローカル検証完了。公開は別途指示を待つ。"
   }
 }
