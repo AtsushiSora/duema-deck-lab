@@ -19837,8 +19837,11 @@ playerStop567(s,p,x){
  try{
   const locks=(s.extLimits||[]).filter(l=>l.kind==='g567PlayerStop'&&(!l.g2454GoldenTurn||l.g2454GoldenTurn===s.turn)&&(l.ref?api.allLayers(x).some(y=>key(y)===key(l.ref)):l.player===p)&&(l.spellCost===undefined||!api.spellIgnored(s,{type:'spell',cost:l.spellCost,spellSource:l.spellSource})));
   // The restriction is continuous and covers creatures entering on either turn.
+  // Only Piodoro's own definition supplies this lock. card() includes copies
+  // and linked faces. Check suppression on actual sources, not every creature.
   if((x.originalEntryTurn??x.entered)===s.turn)for(const owner of[0,1])
-   for(const source of creatures(s,owner))if(!source.sealed&&!source.faceDown&&effective(source,s).g2096FreshPlayerStop)
+   for(const source of s.players[owner].battle)if(!source.sealed&&!source.faceDown&&card(source).g2096FreshPlayerStop&&
+     api.isCreature(s,source)&&effective(source,s).g2096FreshPlayerStop)
     locks.push({controller:owner,player:p});
   return locks.some(l=>(l.g1843MaxPower===undefined||currentPower506(s,x)<=l.g1843MaxPower)&&(!l.g1660Color||colors(effective(x,s)).includes(l.g1660Color))&&(l.controller===p||!api.ignoresOpponentAttack2701?.(s,p,x,l.controller)&&!creatures(s,p).some(y=>effective(y,s).ignoreAttackLocks)));
  }finally{playerStopReading567.delete(s);}

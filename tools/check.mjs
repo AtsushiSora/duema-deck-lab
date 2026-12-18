@@ -515,6 +515,11 @@ for(const[id,signature,printId]of imageIndex.entries){if(!canonicalIds.has(id)||
 console.log(`Image matching covers ${imageIds.size} names; other names use OCR and review.`);
 if(snapshot.previewOnly||snapshot.processedRecordCount!==snapshot.officialResultCount||snapshot.namedRecordCount+snapshot.unnamedRecords.length!==snapshot.officialResultCount)throw Error('公式一覧の取り込みが完了していません');
 const details=JSON.parse(await readFile(new URL('../dist/details.json',import.meta.url),'utf8')),detailStats=validateDetails(details,snapshot),registry=createCatalogue(snapshot,supported,details);if(registry.cards.length!==snapshot.registeredNameCount||registry.cards.length<10000)throw Error('カード名件数が一致しません');if(new Set(registry.cards.map(c=>nameKey(c.name))).size!==registry.cards.length)throw Error('同名カードが重複しています');for(const c of supported)if(registry.get(c.id)?.name!==c.name||!registry.get(c.id)?.supported)throw Error('既存の対戦用カードIDが変わっています：'+c.id);for(const c of registry.cards){if(!/^https:\/\/dm\.takaratomy\.co\.jp\/card\/detail\/\?id=/.test(c.source)&&!reviewedPreviewCard(c))throw Error('カードの出典がありません：'+c.name);if(!registry.get(c.id))throw Error('カードIDが不正です');}for(const id of Object.keys(snapshot.aliases))if(!registry.get(id))throw Error('再録カードIDの移行先がありません');console.log(`Checked ${registry.cards.length} canonical names, ${detailStats.faces} faces with card information, ${detailStats.partial} records with official blank fields, ${supported.length} implemented cards.`);
+const {GOD_CREATURE_NAMES2466}=await import('../dist/god-creature-names2466.js');
+const godChoices=new Set(GOD_CREATURE_NAMES2466);
+const missingGodNames=details.cards.flatMap(c=>(c.faces||[]).filter(f=>f.typeText?.includes('クリーチャー')&&!godChoices.has(f.name)).map(f=>f.name));
+if(missingGodNames.length)throw Error('中央G・リンク360の候補が不足しています。node tools/build-god-creature-names2466.mjs で更新してください。'+missingGodNames.slice(0,5).join('、'));
+
 for(const id of imageIds)if(registry.get(id)?.id!==id)throw Error('画像照合の正規カードIDが一致しません：'+id);
 const starters=resolveStarter25Decks(registry);console.log(`Checked ${starters.length} official starter decks; ${starters.filter(d=>!registry.coverage(d).unsupported).length} with complete effect coverage.`);
 

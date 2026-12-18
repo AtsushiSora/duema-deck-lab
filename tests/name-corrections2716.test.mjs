@@ -45,7 +45,12 @@ test('phase2716 recorded naming repair is preserved by later naming-choice updat
   for(const name of removed)assert.ok(Object.hasOwn(LEGACY_GOD_NAMES2716,name),name);
   const added=historical.filter(n=>!normalized.includes(n));
   assert.equal(added.length,7);
-  for(const name of added)assert.ok(data.cards.some(c=>c.type==='creature'&&c.name===name),name);
+  const recordedCards=JSON.parse(recorded('dist/cards.json')).cards;
+  for(const name of added){
+    const original=recordedCards.find(c=>c.type==='creature'&&c.name===name);
+    assert.ok(original,name);
+    assert.equal(e.card(original.id).name,correctedPrintedName2716(name));
+  }
   for(const [combined,front] of Object.entries(LEGACY_GOD_NAMES2716)){
     const c=data.cards.find(c=>c.name===combined);assert.ok(c?.spellFace,combined);
     assert.equal(front,c.name.slice(0,-c.spellFace.name.length).replace(/[\s/／]+$/,''));

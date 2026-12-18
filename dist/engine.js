@@ -62,8 +62,8 @@ function withoutCivilizations1363(c){
 }
 export function card(id){
  const printed=printedCard1363(id),raw=overdriveEntry1439(printed,typeof id==='string'?0:id?.g1439PaidMask||0),s=civilizationContext1363;
- const chosenNames=typeof id==='object'&&id?[id,...(id.godLinks||[])].flatMap(x=>x.g2466ChosenName?[correctedGodName2716(x.g2466ChosenName)]:[]):[];
- const named=chosenNames.length?{...raw,additionalNames:[...new Set([...(raw.additionalNames||[]),...chosenNames])]}:raw;
+ const chosenNames=(id?.g2466ChosenName||id?.godLinks?.length)?[id,...(id.godLinks||[])].flatMap(x=>x.g2466ChosenName?[correctedGodName2716(x.g2466ChosenName)]:[]):null;
+ const named=chosenNames?.length?{...raw,additionalNames:[...new Set([...(raw.additionalNames||[]),...chosenNames])]}:raw;
  const c=s?.g1363JoePlayed&&joeOrder1363(s)!==null?withoutCivilizations1363(named):named;
  // Zone consumers must see the physical grave card's current spell colors, while
  // definition-by-ID reads and cards outside this game retain their printed data.
@@ -489,7 +489,9 @@ export function abilitiesIgnored(s,c){
 const battleNameReading1485=new WeakSet();
 export function zoneCard(s,p,inst,zone=null,definition=card(inst)){
  let c=definition;if(!c||!s?.players?.[p]||typeof inst==='string'||inst.faceDown||inst.sealed)return c;
- const own=s.players[p],joe=joeOrder1363(s),zoneShields=Array.isArray(own.shields)?own.shields.flatMap(shieldCards):own.publicShields||[];
+ const own=s.players[p],joe=joeOrder1363(s);
+ // Explicit zones never need to search for this physical card inside the shields.
+ const zoneShields=zone?null:Array.isArray(own.shields)?own.shields.flatMap(shieldCards):own.publicShields||[];
  if(c.g2515DeckSevLight&&(zone==='deck'||!zone&&(own.deck?.includes(inst)||manaOrigins1653(s,[inst])[0]?.zone==='deck'))&&extra.six.ownCondition(s,p,{g2515OwnSev:true})){const cs=[...new Set([...civilizations(c),'光'])];c={...c,civilizations:cs,civ:cs.join('/')};}
  if(joe!==null)c=withoutCivilizations1363(c);
  if((zone==='deck'||!zone&&(own.deck?.includes(inst)||manaOrigins1653(s,[inst])[0]?.zone==='deck'))&&own.battle.some(source=>!source.sealed&&!source.faceDown&&printedCard1363(source).g2294AllDeckColors&&colorEffectAfter1363(joe,source)&&!abilitiesIgnoredBeforeCivilization920(s,source)))c={...c,manaValue:manaValue(definition),civilizations:[...fullManaColors],civ:fullManaColors.join('/')};
@@ -570,7 +572,24 @@ const conditional260Reading=new WeakSet();
 // Printed cuteness bonuses are abilities, not power or additional shield breaks.
 // Reading the effective definition preserves ability suppression and native copies.
 export const cutenessBonus=(inst,context)=>{const c=effectiveCard(inst,context);return (c.g2624CutenessBonuses||[]).reduce((n,bonus)=>n+bonus,0)+(c.g2768Cute?(inst.under||[]).flatMap(layers).length:0);};
+// Main-phase legality checks read the same battlefield for every face, payment
+// and evolution base. Share completed reads only within that synchronous query.
+// Recursive rule checks (including suppressed auras) use their own guards.
+let mainReads;
 export function effectiveCard(inst,context,forPower=false){
+ const frame=mainReads;
+ if(!frame||context!==frame.state)return resolveEffectiveCard(inst,context,forPower);
+ const eligible=!forPower&&frame.cards.has(inst);
+ const resolved=eligible&&frame.cards.get(inst);
+ if(resolved)return resolved;
+ mainReads=null;
+ try{
+  const result=resolveEffectiveCard(inst,context,forPower);
+  if(eligible)frame.cards.set(inst,result);
+  return result;
+ }finally{mainReads=frame;}
+}
+function resolveEffectiveCard(inst,context,forPower){
  let c=effectiveCardNative2750(inst,context,forPower);
  if(context&&c?.g2757Age&&!abilitiesIgnored(context,inst)){const p=context.players.findIndex(v=>v.battle.some(x=>x.uid===inst.uid)),n=context.externalConditions2750?.[p]?.age2757;if(Number.isInteger(n)&&n>=0&&n<=9)c={...c,breaker:n};}
  if(context&&(c?.g2750Sunglasses||c?.g2752Wind||c?.g2752Children||c?.g2752DjShow)&&!abilitiesIgnored(context,inst)){
@@ -9221,6 +9240,13 @@ function wargenActions2422(s,out){
  return out.filter(a=>{const uid=a.kind==='infinityShield'?a.shield:d.choices?.[a.choice]?.value;return !uid||missing.includes(shieldGroup(findShield(s.players[defender],uid)));});
 }
 export function getLegalActions(s){
+ const previous=mainReads;
+ mainReads=previous===undefined&&!s.decision&&s.phase==='main'&&!s.attack&&!gameFinished(s)?
+  {state:s,cards:new Map(s.players.flatMap(p=>p.battle.map(x=>[x,null])))}:null;
+ try{return readLegalActions(s);}
+ finally{mainReads=previous;}
+}
+function readLegalActions(s){
  const actions=s.g1363JoePlayed?withCivilizationContext1363(s,()=>legalActionsCore1363(s)):legalActionsCore1363(s);return filterCuteActions2768(s,actions,{card,effective:effectiveCard,isCreature,cuteness:cutenessBonus,chooser:battleChooser1369,implicit:implicitChoice1369});
 }
 function legalActionsCore1363(s,executionPlayer2628=null){

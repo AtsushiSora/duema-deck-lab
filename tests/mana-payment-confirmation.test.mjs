@@ -13,9 +13,9 @@ test('confirmation names follow the actual execution, including twin spell sides
 });
 test('the payment sheet retains a single footer confirmation with live selection and legal action identity',()=>{
  const s=setup();give(s,0,'mana',['dm14-108','dm14-108']);begin(s,'dm14-108');const ui={...newManualUI(),mobile:true,mobilePanel:'actions',tabletop:true,guide:true};
- let before=structuredClone(s),html=manualScreenHTML(s,ui,h);assert.deepEqual(s,before);assert.match(html,/mana-payment-scroll/);assert.match(html,/選択したマナ <strong>0枚/);assert.match(html,/あと1マナ分/);assert.match(confirmButton(html),/disabled/);assert.doesNotMatch(html,/data-action="manual-primary"/);
+ let before=structuredClone(s),html=manualScreenHTML(s,ui,h);assert.deepEqual(s,before);assert.match(html,/mana-payment-scroll/);assert.match(html,/選択 0 \/ 必要 1マナ/);assert.match(html,/aria-label="選択済みのカード"><p role="status"><strong>0枚選択/);assert.match(html,/あと1マナ分/);assert.match(confirmButton(html),/disabled/);assert.doesNotMatch(html,/data-action="manual-primary"/);
  const uid=s.decision.pool[1].uid;e.step(s,e.getLegalActions(s).find(a=>a.kind==='selectMana'&&a.uid===uid));const action=e.getLegalActions(s).find(a=>a.kind==='confirmMana');
- before=structuredClone(s);html=manualScreenHTML(s,ui,h);assert.deepEqual(s,before);assert.match(html,/選択したマナ <strong>1枚/);assert.match(html,/✓ この組み合わせで支払えます/);assert.equal((html.match(/mana-payment-confirm/g)||[]).length,1);assert.match(confirmButton(html),new RegExp(`data-index="${action.id}"`));assert.doesNotMatch(confirmButton(html),/disabled/);assert.equal(manualPrimaryAction(s,ui).label,'このマナで召喚する');
+ before=structuredClone(s);html=manualScreenHTML(s,ui,h);assert.deepEqual(s,before);assert.match(html,/選択 1 \/ 必要 1マナ/);assert.match(html,/aria-label="選択済みのカード"><p role="status"><strong>1枚選択/);assert.match(html,/✓ この組み合わせで支払えます/);assert.equal((html.match(/mana-payment-confirm/g)||[]).length,1);assert.match(confirmButton(html),new RegExp(`data-index="${action.id}"`));assert.doesNotMatch(confirmButton(html),/disabled/);assert.equal(manualPrimaryAction(s,ui).label,'このマナで召喚する');
  e.step(s,action);assert.equal(s.actions,1);assert.equal(s.players[0].battle.length,1);assert.deepEqual(s.players[0].mana.filter(x=>x.tapped).map(x=>x.uid),[uid]);
 });
 test('the tutorial points learners to the payment sheet confirmation',()=>{

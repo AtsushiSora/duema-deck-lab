@@ -8,8 +8,10 @@ const names=[...readFileSync(file,'utf8').matchAll(/^test\('([^']+)'/gm)]
   .map(m=>m[1]).filter(name=>/^(a complete two-account game|(?:new )?No\d+ (?:is accepted|accepts)|Viride accepts|Golgy accounts complete)/.test(name));
 if(!names.length)throw Error('No full matches found');
 const escape=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
-const arg=process.argv[2];
-const seeded=process.argv.includes('--seeded');
+const args=process.argv.slice(2);
+const seeded=args.includes('--seeded');
+const [arg,...unexpected]=args.filter(value=>value!=='--seeded');
+if(unexpected.length)throw Error('Expected one case selector');
 const ids=arg?.startsWith('--only=')?arg.slice(7).split(',').map(Number):null;
 if(ids&&ids.some(i=>!Number.isInteger(i)||i<0||i>names.length))throw Error('Unknown case');
 const filter=arg&&!ids&&arg!=='--list'?new RegExp(arg):null;

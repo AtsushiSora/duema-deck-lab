@@ -13,11 +13,14 @@ import {e,board,add,act,legal,restore,physical,online} from './duelist-family-fi
 import {data,details,snapshot} from './target-fixture.mjs';
 const m=JSON.parse(fs.readFileSync('tools/target10000-name-corrections-2718.json')),cat=createCatalogue(snapshot,data.cards,details),G='dmx15-002',N='dm01-108';
 const old=p=>execFileSync('git',['show',m.baseline+':'+p],{maxBuffer:64*1024*1024}),sha=b=>createHash('sha256').update(b).digest('hex');
+const recorded=p=>execFileSync('git',['show',m.localCommit+':'+p],{maxBuffer:64*1024*1024});
 function done(s){for(let n=0;s.decision&&s.winner===null;n++){assert.ok(n<100);e.step(s,e.chooseAI(s));}}
 test('only the verified printed name changes and all IDs, abilities, printing data and save-related files remain intact',()=>{
- const before=JSON.parse(old('dist/cards.json'));assert.deepEqual(data,{...before,cards:before.cards.map(c=>c.id===m.id?{...c,name:m.newName}:c)});assert.equal(data.cards.length,11787);assert.equal(new Set(data.cards.map(c=>nameKey(c.name))).size,11787);assert.equal(data.supportExpansion.phase,2716);assert.equal(m.namesAdded,0);
- for(const path of['dist/details.json','dist/catalogue.json']){const expected=JSON.parse(old(path));const r=expected.cards.find(c=>c.id===m.id);r.name=m.newName;if(r.faces)r.faces[0].name=m.newName;assert.deepEqual(JSON.parse(fs.readFileSync(path)),expected);}
- for(const path of['dist/card-printings-data.js','dist/card-printings.js','dist/card-images.js','tools/image-reference-prints.json','dist/decks.js','server/duel-core.mjs'])assert.equal(sha(fs.readFileSync(path)),sha(old(path)),path);
+ const after=JSON.parse(recorded('dist/cards.json'));
+ assert.equal(e.card(m.id).name,m.newName);
+ const before=JSON.parse(old('dist/cards.json'));assert.deepEqual(after,{...before,cards:before.cards.map(c=>c.id===m.id?{...c,name:m.newName}:c)});assert.equal(after.cards.length,11787);assert.equal(new Set(after.cards.map(c=>nameKey(c.name))).size,11787);assert.equal(after.supportExpansion.phase,2716);assert.equal(m.namesAdded,0);
+ for(const path of['dist/details.json','dist/catalogue.json']){const expected=JSON.parse(old(path));const r=expected.cards.find(c=>c.id===m.id);r.name=m.newName;if(r.faces)r.faces[0].name=m.newName;assert.deepEqual(JSON.parse(recorded(path)),expected);}
+ for(const path of['dist/card-printings-data.js','dist/card-printings.js','dist/card-images.js','tools/image-reference-prints.json','dist/decks.js','server/duel-core.mjs'])assert.equal(sha(recorded(path)),sha(old(path)),path);
 });
 test('complete official header, image, face and compiler retain the existing five-ability implementation',()=>{
  const html=fs.readFileSync(m.detailFile,'utf8');assert.equal(sha(Buffer.from(html)),m.htmlSha256);assert.equal(sha(fs.readFileSync(m.imageFile)),m.imageSha256);assert.equal(m.fullOfficialImageReviewed,true);assert.equal(extractName(html),m.newName);assert.deepEqual(parseDetail(html,{id:m.id,name:m.newName,source:m.source}).faces,m.officialFaces);assert.deepEqual(details.cards.find(r=>r.id===m.id).faces,m.officialFaces);
