@@ -1,0 +1,109 @@
+// Test only local files in an isolated browser profile. No user data or real image requests.
+import assert from 'node:assert/strict';
+import {existsSync} from 'node:fs';
+import {resolve,sep} from 'node:path';
+import {PRESETS} from '../dist/decks.js';
+const {chromium,webkit}=await import(process.env.PLAYWRIGHT_PATH||'playwright');
+const browser=process.argv.includes('--webkit')?await webkit.launch():await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome'});
+const app='http://127.0.0.1:4173',guide='http://127.0.0.1:4174';
+const errors=[];
+const id='dm28-002',prints=['dmbd18-se06','dmc66-026',id,id];
+const deck={...structuredClone(PRESETS[0]),id:'local-editor',name:'非公開テスト',category:'自分',cardArt:{[id]:[prints[0]]}};
+deck.cards[0]={id,count:4};
+const context=await browser.newContext({viewport:{width:375,height:667},isMobile:true,hasTouch:true,serviceWorkers:'block'});
+context.on('page',p=>p.on('pageerror',e=>errors.push(e.message)));
+context.setDefaultTimeout(15000);
+await context.route('**/*',route=>{
+  const url=new URL(route.request().url());
+  const base=url.origin===app?'dist':url.origin===guide?'guide/public':'';
+  if(!base){
+    // Only enable the desired new printing. The first alternate has no working image.
+    if(url.hostname==='dm.takaratomy.co.jp'&&url.pathname.endsWith('/dmc66-026.jpg'))
+      return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="250" height="350"/>'});
+    if(url.hostname.includes('rakuten.co.jp'))errors.push('Unexpected shopping request');
+    return route.abort();
+  }
+  const dir=resolve(base),file=resolve(dir,'.'+decodeURIComponent(url.pathname)+(url.pathname.endsWith('/')?'index.html':''));
+  if(!file.startsWith(dir+sep)||!existsSync(file))return route.fulfill({status:404,body:'Missing'});
+  return route.fulfill({path:file});
+});
+await context.addInitScript(({app,deck})=>{
+  const key='duema-deck-lab-v1';
+  if(location.origin===app&&!sessionStorage.getItem('initialized')){
+    sessionStorage.setItem('initialized','yes');
+    localStorage.setItem(key,JSON.stringify({decks:[deck],history:[],selected:deck.id,friends:[]}));
+  }
+},{app,deck});
+const page=await context.newPage();
+const tap=action=>page.locator('[data-action="'+action+'"]:visible').first().tap();
+async function openGuide(link){
+  const href=await link.getAttribute('href');
+  assert.equal(new URL(href).origin,guide);
+  assert(!decodeURIComponent(href).includes(deck.name));
+  assert.equal(await link.getAttribute('rel'),'noopener noreferrer');
+  const [tab]=await Promise.all([context.waitForEvent('page'),link.tap()]);
+  await tab.waitForURL(href);
+  return tab;
+}
+async function verify(mode){
+  const row=page.locator('[data-card-id="'+id+'"]');
+  await row.waitFor();
+  await page.locator('#deck-card-search').fill('パーフェクト・ギャラクシー');
+  assert.equal(await page.locator('.deck-content-card').count(),1);
+  const copies=row.locator('.deck-art-copies button');
+  await copies.first().waitFor();
+  assert.equal(await copies.count(),4);
+  for(const i of [1,2,0]){
+    console.log(mode,'copy',i+1);
+    const button=copies.nth(i);
+    assert.equal(await button.getAttribute('data-art-id'),prints[i]);
+    await button.tap();
+    const dialog=page.locator('dialog[open]');
+    const link=dialog.getByRole('link',{name:/詳細・購入ページ/});
+    await link.waitFor();
+    const print=prints[i]===id?null:prints[i];
+    assert.equal(await dialog.locator('.card-info-head [data-card-art]').getAttribute('data-card-print'),print);
+    assert.equal(new URL(await link.getAttribute('href')).searchParams.get('print'),print);
+    if(i===0)await dialog.locator('.card-info-head .image-unavailable').waitFor();
+    if(i===1)await dialog.locator('.card-info-head .image-loaded').waitFor();
+    const tab=await openGuide(link);
+    await tab.locator('#copy-number').waitFor();
+    assert.equal(await tab.inputValue('#edition'),prints[i]);
+    assert.equal(await tab.innerText('#current-print'),prints[i].toUpperCase());
+    await tab.close();
+    await tap('close-dialog');
+  }
+  const basket=await openGuide(page.getByRole('link',{name:/不足カード・購入リスト/}));
+  assert.match(await basket.innerText('.basket h2'),/全40枚中、不足 10種類・40枚/);
+  assert.equal(await basket.locator('.buy-row').count(),12);
+  for(const [p,n] of [[prints[0],1],[prints[1],1],[id,2]]){
+    const select=basket.locator('select[aria-label*=" '+p+' "]');
+    await select.waitFor();
+    assert.equal(await select.locator('option').count(),n+1);
+    await select.selectOption(String(n));
+  }
+  assert.match(await basket.innerText('.basket h2'),/9種類・36枚/);
+  await basket.close();
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  console.log(browser.browserType().name(),mode,'40 cards, 10 types, 12 printings OK');
+}
+try{
+  await page.goto(app+'/?view=decks');
+  await tap('edit');
+  await page.locator('[data-action="editor-tab"][data-tab="deck"]').tap();
+  await page.locator('[data-action="edit-card-art"][data-id="'+id+'"]').tap();
+  await page.locator('[data-action="art-copy"][data-index="1"]').tap();
+  await page.locator('[data-action="choose-art"][data-print="'+prints[1]+'"]').tap();
+  await tap('close-dialog');
+  await verify('editor');
+  await tap('save-deck');
+  await page.locator('.deck-view-entry').first().waitFor();
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('duema-deck-lab-v1')).decks[0].cardArt),{[id]:prints.slice(0,2)});
+  await page.reload();
+  await tap('view-deck');
+  await verify('saved deck');
+  assert.deepEqual(errors,[]);
+}catch(error){
+  console.log((await page.locator('body').innerText()).slice(0,360),errors.slice(0,5));
+  throw error;
+}finally{await browser.close()}
