@@ -7,6 +7,9 @@ const staging=process.argv.includes('--candidates');
 const port=staging?4189:4175;
 const inventory=staging?'candidates':'images';
 const allowed=staging?new Map(Object.entries(JSON.parse(readFileSync(new URL('product-candidates.json',import.meta.url))))):destinations;
+const names=new Map();
+if(staging)for(const card of JSON.parse(readFileSync(new URL('public/cards.json',import.meta.url))))
+  for(const id of [card.id,...card.prints])names.set(id,card.name);
 const path=new URL(inventory+'.private.json',import.meta.url);
 const temp=new URL(inventory+'.tmp.private.json',import.meta.url);
 const host='127.0.0.1:'+port;
@@ -28,7 +31,7 @@ const server=http.createServer(async(req,res)=>{
     const rows=existsSync(path)?JSON.parse(readFileSync(path,'utf8')):[];
     for(const {productUrl,name,source} of entries){
       const id=[...allowed].find(([,url])=>url===productUrl)?.[0];
-      if(!id||validateAd({id,source,productUrl},allowed)!=='image'||typeof name!=='string'||!name.trim()||rows.some(r=>r.id===id))throw Error('確認が必要 '+id);
+      if(!id||(staging&&names.get(id)!==name)||validateAd({id,source,productUrl},allowed)!=='image'||typeof name!=='string'||!name.trim()||rows.some(r=>r.id===id))throw Error('確認が必要 '+id);
       rows.push({id,productUrl,source,name});
     }
     if(entries.length){
@@ -36,7 +39,7 @@ const server=http.createServer(async(req,res)=>{
       renameSync(temp,path);
     }
     const next=[...allowed].filter(([id])=>!rows.some(r=>r.id===id));
-    res.end(`<!doctype html><html lang="ja"><meta charset="utf-8"><title>楽天画像の準備</title><h1>${staging?'候補（未掲載）':'確認済み'} 保存済み ${rows.length} 件</h1><form method="post"><label>発行原文 JSON<textarea name="items" rows="3" cols="70"></textarea></label><button>原文を保存</button></form><h2>未取得</h2><ol>${next.map(([id,url])=>'<li>'+e(id)+' '+e(url)+'</li>').join('')}</ol></html>`);
+    res.end(`<!doctype html><html lang="ja"><meta charset="utf-8"><title>楽天画像の準備</title><h1>${staging?'候補（未掲載）':'確認済み'} 保存済み ${rows.length} 件</h1><form method="post"><label>発行原文 JSON<textarea name="items" rows="3" cols="70"></textarea></label><button>原文を保存</button></form><h2>未取得</h2><ol>${next.map(([id,url])=>'<li>'+e(id)+' '+e(url)+(staging?' '+e(names.get(id)||'未登録'):'')+'</li>').join('')}</ol></html>`);
   }catch{res.writeHead(400).end('保存できませんでした。入力形式、収録版、重複、保存先を確認してください。')}
 });
 server.listen(port,'127.0.0.1',()=>console.log('http://'+host));

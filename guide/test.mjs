@@ -363,3 +363,17 @@ test('the ordinary ZIP rejects affiliate, tracking and local references even out
   }
   checkPublicContent(file,Buffer.from('https://item.rakuten.co.jp/example/item/'));
 });
+
+test('DM24-SD1 lists all forty cards by normal print, separately from the defensive deck',()=>{
+  const link=get('/decks/list/').match(/href="(\/decks\/list\/#dm24sd1-[^"]+)"/)[1];
+  for(const page of [14,17,18])assert(get(paths[page]).includes(link));
+  const rows=listRows(cards,link.split('#')[1]);
+  assert.equal(rows.reduce((n,r)=>n+r.need,0),40);
+  assert.deepEqual(rows.map(r=>r.need),[4,1,2,4,4,2,4,4,4,3,4,4]);
+  const names=['我我我ガイアール・ブランド','“轟轟轟”ブランド','“罰怒“ブランド','烈火大聖 ソンクン','こたつむり','ダチッコ・チュリス','クミタテ・チュリス','赤い稲妻 テスタ・ロッサ','一番隊 チュチュリス','斬斬人形コダマンマ GS','ブンブン・チュリス','凶戦士ブレイズ・クロー'];
+  rows.forEach(({id,card},i)=>{
+    assert.equal(id,'dm24sd1-'+String(i+1).padStart(3,'0'));
+    assert.equal(card.name,names[i]);
+    assert(get(cardPath(card.id)).includes('攻めの王道　'+(i+1)+'/12'));
+  });
+});

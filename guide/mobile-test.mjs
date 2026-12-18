@@ -80,6 +80,17 @@ try{
       assert.notEqual(await page.getAttribute('#product','href'),products[edition]);
       await fits();
     }
+    await page.goto(origin+paths[14]);
+    await page.getByRole('link',{name:'「攻めの王道」の40枚を確認する →'}).click();
+    await page.locator('#shopping .buy-row').first().waitFor();
+    assert.equal(await rows.count(),12);
+    assert.match(await summary.innerText(),/12種類・40枚/);
+    await fits();
+    await page.locator('#shopping a[href*="dm24sd1-003"]').click();
+    await page.locator('#copy-number').waitFor();
+    assert.equal(await page.inputValue('#edition'),'dm24sd1-003');
+    assert.match(await page.locator('#edition option:checked').textContent(),/攻めの王道　3\/12/);
+    await fits();
     await page.goto(origin+'/decks/list/');
     await page.getByRole('link',{name:'「守りの王道」の構築例で不足分を調べる →'}).click();
     await page.locator('[data-fill]').click();
@@ -96,6 +107,29 @@ try{
     assert.match(await page.locator('#edition option:checked').textContent(),/守りの王道　2\/11/);
     await fits();
     const rowsWithAds=JSON.parse(readFileSync(process.env.GUIDE_RAKUTEN||new URL('images.private.json',import.meta.url)));
+    // Simulate a successful image response locally. No hits or clicks go to Rakuten.
+    const prints=['dm26rp3-004','dm26rp3-SEC013'];
+    if(prints.every(id=>rowsWithAds.some(r=>r.id===id)&&!paused.has(id))){
+      const picture='https://hbb.afl.rakuten.co.jp/**';
+      const requests=[];
+      await page.route(picture,route=>{
+        requests.push(route.request().url());
+        return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="171" height="240"/>'});
+      });
+      await page.goto(preview+'/cards/'+prints[0]+'/');
+      for(const [i,print] of prints.entries()){
+        if(i)await page.selectOption('#edition',print);
+        await page.waitForFunction(()=>document.querySelector('#product').hidden);
+        const ad=page.locator('#edition-ad a');
+        assert.equal(await ad.count(),1);
+        assert.equal(new URL(await ad.getAttribute('href')).searchParams.get('pc'),products[print]);
+        assert.equal(requests.length,i+1);
+        assert.equal(requests[i],await ad.locator('img').getAttribute('src'));
+        await fits();
+      }
+      assert.notEqual(requests[0],requests[1]);
+      await page.unroute(picture);
+    }
     const id=rowsWithAds.find(row=>!/^S[0-9]+$/.test(row.id)&&row.source.includes('<img ')&&!paused.has(row.id))?.id;
     if(!id){await page.close();console.log('Completed '+width+'px, no eligible ad image');continue}
     const card=JSON.parse(readFileSync(new URL('public/cards.json',import.meta.url))).find(c=>[c.id,...c.prints].includes(id));

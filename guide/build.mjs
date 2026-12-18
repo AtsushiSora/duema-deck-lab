@@ -55,6 +55,11 @@ function tagsFor(face){
 const starter=new Map(['dmrp09-s03','dmex16-021','dmrp05-002','dmbd09-009','dmr18-012',
   'dm16-007','dmex16-072','dm22ex1-062','dm23rp2-045','dm23rp1-070','dmr05-110']
   .map((id,i)=>[id,'dm24sd2-'+String(i+1).padStart(3,'0')]));
+// https://dm.takaratomy.co.jp/product/dm24sd1/ lists the 12 regular printings in order.
+const attackStarter=new Map(['dmrp18-km2','dmrp06-m01','dmrp02-m02','dm22rp1-006','dmrp07-008','dmrp01-024',
+  'dm22rp2-043','dmrp18-083','dmrp01-084','dmrp19-084','dmrp18-085','dm01-100']
+  .map((id,i)=>[id,'dm24sd1-'+String(i+1).padStart(3,'0')]));
+const attackCounts=[4,1,2,4,4,2,4,4,4,3,4,4];
 const setPrints=read('../tools/dm26rp4-editions-2821.json');
 const standardNumbers=new Map(setPrints.filter(p=>!p.alternate).map(p=>[p.canonicalId,p.id]));
 const cards=read('../dist/cards.json').cards.filter(c=>!c.deckSelectionError&&c.id!=='dm23bd4-010').map(c=>{
@@ -63,7 +68,7 @@ const cards=read('../dist/cards.json').cards.filter(c=>!c.deckSelectionError&&c.
   const prints=cardPrintings(c.id).map(p=>p.id);
   const tip=tips.get(c.name);
   if(tip&&!prints.includes(tip.print))prints.push(tip.print);
-  const starterPrint=starter.get(c.id);
+  const starterPrint=starter.get(c.id)||attackStarter.get(c.id);
   if(starterPrint&&!prints.includes(starterPrint))prints.push(starterPrint);
   const number=standardNumbers.get(c.id);
   const main=c.type==='cell'&&c.spellFace?faces[1]:faces[0];
@@ -173,6 +178,7 @@ render('/cards/','カード一覧','デュエル・マスターズのカード�
   </details></div><div id="results" class="tiles">${cards.slice(0,pageSize).map(c=>tile(c)).join('')}</div>
   <noscript>検索にはJavaScriptが必要です。</noscript><div class="pager"><button id="prev" disabled>前へ</button><span id="page">1 / ${Math.ceil(cards.length/pageSize)}</span><button id="next">次へ</button></div>`);
 const descriptions={
+  ...Object.fromEntries([...attackStarter.values()].map((print,i)=>[print,'攻めの王道　'+(i+1)+'/12'])),
   ...Object.fromEntries([...starter.values()].map((print,i)=>[print,'守りの王道　'+(i+1)+'/11'])),
   'dmrp21-007':'7/76　緑の竜とピンクの背景',
   'dm23bd4-018':'18/60　DMRP21と同じ絵柄',
@@ -237,6 +243,8 @@ const recipe=content[15].body.split('\n').filter(l=>l.startsWith('|')).slice(2,-
 });
 const preset=n=>recipe.map(row=>encodeURIComponent(row[0])+':'+row[n]).join(',');
 const listPath='/decks/list/';
+const attackPreset=[...attackStarter.values()].map((print,i)=>print+':'+attackCounts[i]).join(',');
+const attackExample='<p><a class="more" href="'+listPath+'#'+attackPreset+'">「攻めの王道」の40枚を確認する →</a></p>';
 const example='<a class="btn" href="'+listPath+'#'+preset(2)+'">「守りの王道」の構築例で不足分を調べる →</a>';
 const listLink='<a class="more" href="'+listPath+'">不足カード・購入リスト →</a>';
 render(listPath,'不足カード・購入リスト','必要な枚数と手持ちを比べて、足りないカードだけを一覧にします。',
@@ -244,7 +252,7 @@ render(listPath,'不足カード・購入リスト','必要な枚数と手持ち
   <div id="shopping" data-before="${preset(1)}" data-after="${preset(2)}"><p>リストにはJavaScriptが必要です。</p></div>
   <h2>構築例で試す</h2><p><a href="/decks/dm24-sd2/">「守りの王道」を1枚変える例</a>で、手元のデッキと比べられます。購入リストには「守りの王道」の通常版を使います。お持ちのカードがスペシャルカード版の場合は、同名のカードとして枚数を調整してください。</p>
   ${example}<p><a href="#${preset(1)}">変更前の40枚で開く</a></p>
-  <p>絵柄違いは版ごとに集計します。別の版で代用する場合は、同じ1枚を二重に数えないようにしてください。URLにはデッキのカード番号と必要枚数が含まれます。共有時はご注意ください。</p>`,false);
+  ${attackExample}<p>絵柄違いは版ごとに集計します。別の版で代用する場合は、同じ1枚を二重に数えないようにしてください。URLにはデッキのカード番号と必要枚数が含まれます。共有時はご注意ください。</p>`,false);
 render('/decks/','デッキ紹介','初心者向け・低予算・環境デッキ、構築済みデッキの比較と40枚の構築例。',
   '<h1>デッキ紹介</h1>'+listLink+grid([17,18,16,14,15,13])+pairLink+archive);
 render('/guides/','カード用品','スリーブ、デッキケース、収納ボックス、プレイマットをサイズと使い方で選ぶ。',
@@ -274,6 +282,7 @@ for(const [key,{title,body}] of Object.entries(content)){
   const id=Number(key);
   if(id===1)continue;
   let extra=id===15?example:[16,17,18].includes(id)?practice(id)+example+pairLink+listLink:'';
+  if([14,17,18].includes(id))extra=attackExample+extra;
   if(ads.size&&id===5)extra='<h2>広告について</h2><p>当サイトは楽天アフィリエイトに参加しています。広告リンクを経由した購入で、運営者が報酬を受け取ることがあります。記事は無料でお読みいただけます。</p>';
   if(ads.size&&id===9)extra='<h2>楽天市場の広告リンク</h2><p>商品画像を表示すると、楽天の配信先にIPアドレスやブラウザの情報などが送信されます。楽天グループ株式会社がクリックや購入に伴う成果を計測するため、Cookieなどを利用する場合があります。<a href="https://privacy.rakuten.co.jp/">楽天グループの個人情報保護方針 ↗</a></p>';
   render(paths[id],meta[id]?.[0]||title,meta[id]?.[1]||body.split('\n')[0],
