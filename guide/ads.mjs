@@ -10,9 +10,9 @@ const supplies={
 export const destinations=new Map(Object.entries({...supplies,...JSON.parse(readFileSync(new URL('products.json',import.meta.url),'utf8'))}));
 const article=new Map([['S01',2],['S02',3],['S03',4]]);
 // Only accept known Rakuten output. Keep every original attribute, URL and size.
-export function validateAd({id,productUrl,source}){
+export function validateAd({id,productUrl,source},allowed=destinations){
   const fail=()=>{throw Error('広告素材を確認してください '+id)};
-  if(!destinations.has(id)||destinations.get(id)!==productUrl||typeof source!=='string')fail();
+  if(!allowed.has(id)||allowed.get(id)!==productUrl||typeof source!=='string')fail();
   const a=source.match(/^<a href="(https:\/\/hb\.afl\.rakuten\.co\.jp\/ichiba\/[^\s"<>]+)" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;">(.+)<\/a>$/);
   if(!a)fail();
   const params=new URL(a[1].replaceAll('&amp;','&')).searchParams;
@@ -22,8 +22,13 @@ export function validateAd({id,productUrl,source}){
   if(!image||params.get('link_type')!=='pict')fail();
   const img=new URL(image[1].replaceAll('&amp;','&')).searchParams;
   const shop=new URL(productUrl).pathname.split('/')[1];
-  if(img.getAll('pc').length!==1||!img.get('pc').startsWith('https://thumbnail.image.rakuten.co.jp/@0_mall/'+shop+'/')||
-    img.get('s')!=='240x240'||img.get('t')!=='pict'||new URL(img.get('pc')).searchParams.get('_ex')!=='240x240')fail();
+  // The default thumbnail and a shop's alternate photo use different Rakuten origins.
+  if(img.getAll('pc').length!==1||img.get('s')!=='240x240'||img.get('t')!=='pict')fail();
+  const photo=new URL(img.get('pc'));
+  const prefix=photo.origin==='https://thumbnail.image.rakuten.co.jp'?'/@0_mall/':
+    photo.origin==='https://image.rakuten.co.jp'?'/':null;
+  if(!prefix||photo.username||photo.password||!photo.pathname.startsWith(prefix+shop+'/cabinet/')||
+    photo.searchParams.getAll('_ex').length!==1||photo.searchParams.get('_ex')!=='240x240')fail();
   return 'image';
 }
 export function readAds(path,editions,paused=new Set()){

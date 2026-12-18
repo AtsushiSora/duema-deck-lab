@@ -29,14 +29,19 @@ test('all app cards and selectable art have a matching page',()=>{
   for(const c of cards){
     const html=get(cardPath(c.id));
     assert(html.includes('<h1 id="card-name">'+escapeHTML(c.name)+'</h1>'),c.id);
-    for(const p of cardPrintings(c.id)){
-      assert(c.id===p.id||c.prints.includes(p.id));
-      assert(html.includes('option value="'+p.id+'"'),p.id);
-      if(products[p.id]){
-        assert(html.includes(products[p.id]));
-        found.add(p.id);
+    // The guide includes article printings in addition to the game's selectable art.
+    const versions=new Set([c.id,...c.prints]);
+    for(const p of cardPrintings(c.id))assert(versions.has(p.id),p.id);
+    const matched=JSON.parse(html.match(/<script type="application\/json" id="products">([^<]*)<\/script>/)[1]);
+    const expected={};
+    for(const id of versions){
+      assert(html.includes('option value="'+id+'"'),id);
+      if(products[id]){
+        expected[id]=products[id];
+        found.add(id);
       }
     }
+    assert.deepEqual(matched,expected,c.id);
   }
   assert.equal(found.size,Object.keys(products).length);
 });
@@ -225,7 +230,11 @@ test('forty-card exercise needs only one additional copy',()=>{
   const html=get('/decks/list/');
   const preset=attr=>listRows(cards,html.split('data-'+attr+'="')[1].split('"')[0]);
   const before=preset('before'),after=preset('after');
-  for(const rows of [before,after])assert.equal(rows.reduce((n,r)=>n+r.need,0),40);
+  for(const rows of [before,after]){
+    assert.equal(rows.reduce((n,r)=>n+r.need,0),40);
+    assert.deepEqual(rows.map(r=>r.id).sort(),Array.from({length:11},(_,i)=>'dm24sd2-'+String(i+1).padStart(3,'0')));
+  }
+  assert.deepEqual(before.slice().sort((a,b)=>a.id.localeCompare(b.id)).map(row=>row.need),[4,2,4,2,4,4,4,4,4,4,4]);
   const missing=shortages(after,Object.fromEntries(before.map(r=>[r.id,r.need]))).filter(r=>r.missing);
   assert.deepEqual(missing.map(r=>[r.id,r.missing]),[['dm24sd2-002',1]]);
   assert(get(paths[15]).includes('/decks/list/#'));
@@ -321,4 +330,28 @@ test('offline monthly report ranks pages without exposing visitor details or att
   assert(result.includes('1.25%')&&result.includes('|—|'));
   input.pages[0].path='/?q=private';
   assert.throws(()=>report(input,known));
+});
+test('Rakuten alternate shop photos are limited to the same shop and size',()=>{
+  const id='test',productUrl='https://item.rakuten.co.jp/shop/item/';
+  const allowed=new Map([[id,productUrl]]);
+  const row=photo=>({id,productUrl,source:'<a href="https://hb.afl.rakuten.co.jp/ichiba/example?pc='+encodeURIComponent(productUrl)+'&link_type=pict" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;"><img src="https://hbb.afl.rakuten.co.jp/hgb/example?pc='+encodeURIComponent(photo)+'&s=240x240&t=pict" border="0" style="margin:2px" alt="" title=""></a>'});
+  const photo='https://image.rakuten.co.jp/shop/cabinet/card.jpg?_ex=240x240';
+  assert.equal(validateAd(row(photo),allowed),'image');
+  assert.equal(validateAd(row(photo.replace('image.rakuten.co.jp/','thumbnail.image.rakuten.co.jp/@0_mall/')),allowed),'image');
+  assert.throws(()=>validateAd(row(photo)));
+  for(const bad of [photo.replace('/shop/','/other/'),photo.replace('/cabinet/','/cabinet/../../other/'),
+    photo.replace('image.','foreign.'),photo.replace('240x240','128x128'),photo+'&_ex=1x1']){
+    assert.throws(()=>validateAd(row(bad),allowed));
+  }
+});
+test('sold-out listings and private candidate inventory do not enter either site',()=>{
+  const sold=JSON.parse(readFileSync(new URL('sold-out.json',import.meta.url)));
+  for(const [id,{productUrl}] of Object.entries(sold)){
+    const card=cards.find(c=>c.id===id||c.prints.includes(id));
+    assert(card&&destinations.get(id)!==productUrl);
+    assert(!get(cardPath(card.id)).includes(productUrl));
+  }
+  for(const f of ['sold-out.json','candidates.private.json','images.private.json']){
+    assert(!existsSync(new URL(output+'/'+f,import.meta.url)));
+  }
 });

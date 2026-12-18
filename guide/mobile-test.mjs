@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
 import {readFileSync} from 'node:fs';
+import {editionLinks} from './assets/shared.js';
 import {paths} from './layout.mjs';
 const {chromium}=await import(process.env.PLAYWRIGHT_PATH||'playwright');
 const browser=await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome'});
@@ -69,6 +70,31 @@ try{
     assert.match(await summary.innerText(),/1種類・3枚/);
     await fits();
     const paused=new Set(JSON.parse(readFileSync(new URL('paused.json',import.meta.url))));
+    // These guide-only reprints must not send readers to the base card's store page.
+    const products=JSON.parse(readFileSync(new URL('products.json',import.meta.url)));
+    for(const [base,edition] of [['dm01-100','dm24sd1-012'],['dm22rp1-1B','dm25sd1-002']]){
+      await page.goto(origin+'/cards/'+base+'/?print='+edition);
+      assert.equal(await page.inputValue('#edition'),edition);
+      assert.equal(await page.getAttribute('#product','href'),paused.has(edition)?editionLinks(await page.innerText('#card-name'),edition).product:products[edition]);
+      await page.selectOption('#edition',base);
+      assert.notEqual(await page.getAttribute('#product','href'),products[edition]);
+      await fits();
+    }
+    await page.goto(origin+'/decks/list/');
+    await page.getByRole('link',{name:'「守りの王道」の構築例で不足分を調べる →'}).click();
+    await page.locator('[data-fill]').click();
+    assert.match(await summary.innerText(),/1種類・1枚/);
+    await page.getByLabel('不足のみ表示').check();
+    const one=page.locator('#shopping .buy-row:visible');
+    assert.equal(await one.count(),1);
+    assert.equal(await one.locator('a').getAttribute('href'),'/cards/dmex16-021/?print=dm24sd2-002');
+    await one.locator('a').click();
+    assert.equal(new URL(page.url()).searchParams.get('print'),'dm24sd2-002');
+    await page.locator('#copy-number').waitFor();
+    assert.equal(await page.inputValue('#edition'),'dm24sd2-002');
+    if(!paused.has('dm24sd2-002'))assert.equal(await page.getAttribute('#product','href'),products['dm24sd2-002']);
+    assert.match(await page.locator('#edition option:checked').textContent(),/守りの王道　2\/11/);
+    await fits();
     const rowsWithAds=JSON.parse(readFileSync(process.env.GUIDE_RAKUTEN||new URL('images.private.json',import.meta.url)));
     const id=rowsWithAds.find(row=>!/^S[0-9]+$/.test(row.id)&&row.source.includes('<img ')&&!paused.has(row.id))?.id;
     if(!id){await page.close();console.log('Completed '+width+'px, no eligible ad image');continue}

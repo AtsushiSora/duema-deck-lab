@@ -3,9 +3,13 @@ import http from 'node:http';
 import {existsSync,readFileSync,writeFileSync,renameSync} from 'node:fs';
 import {destinations,validateAd} from './ads.mjs';
 import {escapeHTML as e} from './assets/shared.js';
-const path=new URL('images.private.json',import.meta.url);
-const temp=new URL('images.tmp.private.json',import.meta.url);
-const host='127.0.0.1:4175';
+const staging=process.argv.includes('--candidates');
+const port=staging?4189:4175;
+const inventory=staging?'candidates':'images';
+const allowed=staging?new Map(Object.entries(JSON.parse(readFileSync(new URL('product-candidates.json',import.meta.url))))):destinations;
+const path=new URL(inventory+'.private.json',import.meta.url);
+const temp=new URL(inventory+'.tmp.private.json',import.meta.url);
+const host='127.0.0.1:'+port;
 const server=http.createServer(async(req,res)=>{
   res.setHeader('Content-Type','text/html; charset=utf-8');
   res.setHeader('Cache-Control','no-store');
@@ -19,19 +23,20 @@ const server=http.createServer(async(req,res)=>{
       req.setEncoding('utf8');
       for await(const part of req){body+=part;if(body.length>190000)throw Error('入力が長すぎます')}
       entries=JSON.parse(new URLSearchParams(body).get('items'));
+      if(!Array.isArray(entries)||!entries.length)throw Error('入力なし');
     }
     const rows=existsSync(path)?JSON.parse(readFileSync(path,'utf8')):[];
     for(const {productUrl,name,source} of entries){
-      const id=[...destinations].find(([,url])=>url===productUrl)?.[0];
-      if(!id||validateAd({id,source,productUrl})!=='image'||!name||rows.some(r=>r.id===id))throw Error('確認が必要 '+id);
+      const id=[...allowed].find(([,url])=>url===productUrl)?.[0];
+      if(!id||validateAd({id,source,productUrl},allowed)!=='image'||typeof name!=='string'||!name.trim()||rows.some(r=>r.id===id))throw Error('確認が必要 '+id);
       rows.push({id,productUrl,source,name});
     }
     if(entries.length){
-      writeFileSync(temp,JSON.stringify(rows,null,2)+'\n',{mode:0o600});
+      writeFileSync(temp,JSON.stringify(rows,null,2)+'\n',{mode:0o600,flag:'wx'});
       renameSync(temp,path);
     }
-    const next=[...destinations].filter(([id])=>!rows.some(r=>r.id===id));
-    res.end(`<!doctype html><html lang="ja"><meta charset="utf-8"><title>楽天画像の準備</title><h1>保存済み ${rows.length} 件</h1><form method="post"><label>発行原文 JSON<textarea name="items" rows="3" cols="70"></textarea></label><button>原文を保存</button></form><h2>未取得</h2><ol>${next.map(([id,url])=>'<li>'+e(id)+' '+e(url)+'</li>').join('')}</ol></html>`);
-  }catch(err){res.writeHead(400).end('入力を確認してください '+e(err.message.slice(0,90)))}
+    const next=[...allowed].filter(([id])=>!rows.some(r=>r.id===id));
+    res.end(`<!doctype html><html lang="ja"><meta charset="utf-8"><title>楽天画像の準備</title><h1>${staging?'候補（未掲載）':'確認済み'} 保存済み ${rows.length} 件</h1><form method="post"><label>発行原文 JSON<textarea name="items" rows="3" cols="70"></textarea></label><button>原文を保存</button></form><h2>未取得</h2><ol>${next.map(([id,url])=>'<li>'+e(id)+' '+e(url)+'</li>').join('')}</ol></html>`);
+  }catch{res.writeHead(400).end('保存できませんでした。入力形式、収録版、重複、保存先を確認してください。')}
 });
-server.listen(4175,'127.0.0.1',()=>console.log('http://'+host));
+server.listen(port,'127.0.0.1',()=>console.log('http://'+host));

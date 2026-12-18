@@ -50,6 +50,11 @@ function tagsFor(face){
     return text===k||text===k+' '+k||text===k+k;
   }));
 }
+// Normal printings in https://dm.takaratomy.co.jp/product/dm24sd2/ (in set order).
+// The guide's edition picker is independent of saved game artwork IDs.
+const starter=new Map(['dmrp09-s03','dmex16-021','dmrp05-002','dmbd09-009','dmr18-012',
+  'dm16-007','dmex16-072','dm22ex1-062','dm23rp2-045','dm23rp1-070','dmr05-110']
+  .map((id,i)=>[id,'dm24sd2-'+String(i+1).padStart(3,'0')]));
 const setPrints=read('../tools/dm26rp4-editions-2821.json');
 const standardNumbers=new Map(setPrints.filter(p=>!p.alternate).map(p=>[p.canonicalId,p.id]));
 const cards=read('../dist/cards.json').cards.filter(c=>!c.deckSelectionError&&c.id!=='dm23bd4-010').map(c=>{
@@ -58,6 +63,8 @@ const cards=read('../dist/cards.json').cards.filter(c=>!c.deckSelectionError&&c.
   const prints=cardPrintings(c.id).map(p=>p.id);
   const tip=tips.get(c.name);
   if(tip&&!prints.includes(tip.print))prints.push(tip.print);
+  const starterPrint=starter.get(c.id);
+  if(starterPrint&&!prints.includes(starterPrint))prints.push(starterPrint);
   const number=standardNumbers.get(c.id);
   const main=c.type==='cell'&&c.spellFace?faces[1]:faces[0];
   return {id:c.id,...(number&&number!==c.id?{number}:{}),name:c.name,civ:(main!==faces[0]?main.civilizationText:c.civ)||'文明表記なし',cost:main.costText||'—',
@@ -166,6 +173,7 @@ render('/cards/','カード一覧','デュエル・マスターズのカード�
   </details></div><div id="results" class="tiles">${cards.slice(0,pageSize).map(c=>tile(c)).join('')}</div>
   <noscript>検索にはJavaScriptが必要です。</noscript><div class="pager"><button id="prev" disabled>前へ</button><span id="page">1 / ${Math.ceil(cards.length/pageSize)}</span><button id="next">次へ</button></div>`);
 const descriptions={
+  ...Object.fromEntries([...starter.values()].map((print,i)=>[print,'守りの王道　'+(i+1)+'/11'])),
   'dmrp21-007':'7/76　緑の竜とピンクの背景',
   'dm23bd4-018':'18/60　DMRP21と同じ絵柄',
   'dm23ex2-ChoG010':'超G10/超G12　金色の背景',
@@ -224,7 +232,8 @@ for(const c of cards)detail(c);
 const recipe=content[15].body.split('\n').filter(l=>l.startsWith('|')).slice(2,-1).map(line=>{
   const [,name,before,after]=line.replaceAll('**','').split('|');
   const c=byName.get(name);
-  return [[c.id,...c.prints].find(p=>p.startsWith('dm24sd2-'))||c.id,+before,+after];
+  if(!starter.has(c.id))throw Error('守りの王道の収録版を確認 '+name);
+  return [starter.get(c.id),+before,+after];
 });
 const preset=n=>recipe.map(row=>encodeURIComponent(row[0])+':'+row[n]).join(',');
 const listPath='/decks/list/';
@@ -233,7 +242,7 @@ const listLink='<a class="more" href="'+listPath+'">不足カード・購入リ�
 render(listPath,'不足カード・購入リスト','必要な枚数と手持ちを比べて、足りないカードだけを一覧にします。',
   `<h1>不足カード・購入リスト</h1><p>手持ちの枚数を選びます。カード名を押すと紹介ページで収録版や購入先を確認できます。</p>
   <div id="shopping" data-before="${preset(1)}" data-after="${preset(2)}"><p>リストにはJavaScriptが必要です。</p></div>
-  <h2>構築例で試す</h2><p><a href="/decks/dm24-sd2/">「守りの王道」を1枚変える例</a>で、手元のデッキと比べられます。検索用に代表的な収録版を含みます。元の商品の絵柄と異なる場合があります。</p>
+  <h2>構築例で試す</h2><p><a href="/decks/dm24-sd2/">「守りの王道」を1枚変える例</a>で、手元のデッキと比べられます。購入リストには「守りの王道」の通常版を使います。お持ちのカードがスペシャルカード版の場合は、同名のカードとして枚数を調整してください。</p>
   ${example}<p><a href="#${preset(1)}">変更前の40枚で開く</a></p>
   <p>絵柄違いは版ごとに集計します。別の版で代用する場合は、同じ1枚を二重に数えないようにしてください。URLにはデッキのカード番号と必要枚数が含まれます。共有時はご注意ください。</p>`,false);
 render('/decks/','デッキ紹介','初心者向け・低予算・環境デッキ、構築済みデッキの比較と40枚の構築例。',

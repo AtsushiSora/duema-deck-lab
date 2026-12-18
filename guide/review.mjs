@@ -12,7 +12,8 @@ const ready=new Set(originals.filter(row=>!paused.has(row.id)&&validateAd(row)==
 const versions=c=>[c.id,...c.prints];
 const done=cards.filter(c=>versions(c).some(p=>ready.has(p)));
 const number=done.reduce((n,c)=>n+versions(c).filter(p=>ready.has(p)).length,0);
-const plan=planReviews(cards,read('../dist/champion-decks.json').records,ready,paused,read('product-candidates.json'),destinations);
+const candidates=read('product-candidates.json');
+const plan=planReviews(cards,read('../dist/champion-decks.json').records,ready,paused,candidates,destinations);
 const queue=cards.filter(c=>!done.includes(c)&&versions(c).some(p=>destinations.has(p)&&!paused.has(p)));
 const label=s=>s.replace(/[|\[\]]/g,' ');
 console.log('# 楽天画像の確認表\n');
@@ -32,13 +33,25 @@ console.log('公開直前に商品名・版・写真・在庫・送料・個数�
 console.log('|版・管理番号|商品名|通常の商品ページ|\n|---|---|---|');
 for(const row of originals)console.log('|'+row.id+'|'+label(row.name)+(paused.has(row.id)?'（停止中）':'')+'|[商品を確認]('+destinations.get(row.id)+')|');
 
-console.log('\n## 追加調査した候補（掲載保留）\n');
-console.log('楽天の公開検索結果の商品名と収録版または商品番号を照合した候補。上の確認済み商品には含めていません。販売ページで写真・在庫・状態・送料・数量と収録番号を確認し、完全に一致した商品だけを通常リンクの一覧に移してください。ヘブンズ・ゲートは秘1ではなく通常版の6/11です。\n');
-console.log('|カード|版の確認先|販売候補|\n|---|---|---|');
-for(const [id,url] of Object.entries(read('product-candidates.json'))){
-  const c=cards.find(c=>versions(c).includes(id));
-  if(!c||destinations.has(id))throw Error('候補の版を確認 '+id);
-  console.log('|'+label(c.name)+'|['+id+']('+editionLinks(c.name,id).official+')|[商品を確認]('+url+')|');
+const sold=read('sold-out.json');
+if(Object.keys(sold).length){
+  console.log('\n## 確認時に売り切れていた商品（未掲載）\n');
+  console.log('|確認日|カード|収録版|販売店|\n|---|---|---|---|');
+  for(const [id,{productUrl,checked}] of Object.entries(sold)){
+    const c=cards.find(c=>versions(c).includes(id));
+    if(!c||destinations.get(id)===productUrl)throw Error('売り切れ記録を確認 '+id);
+    console.log('|'+checked+'|'+label(c.name)+'|'+id+'|[再確認]('+productUrl+')|');
+  }
+}
+if(Object.keys(candidates).length){
+  console.log('\n## 追加調査した候補（掲載保留）\n');
+  console.log('楽天の公開検索結果の商品名と収録版または商品番号を照合した候補。上の確認済み商品には含めていません。販売ページで写真・在庫・状態・送料・数量と収録番号を確認し、完全に一致した商品だけを通常リンクの一覧に移してください。\n');
+  console.log('|カード|版の確認先|販売候補|\n|---|---|---|');
+  for(const [id,url] of Object.entries(candidates)){
+    const c=cards.find(c=>versions(c).includes(id));
+    if(!c||destinations.has(id))throw Error('候補の版を確認 '+id);
+    console.log('|'+label(c.name)+'|['+id+']('+editionLinks(c.name,id).official+')|[商品を確認]('+url+')|');
+  }
 }
 
 for(const target of [300,500]){
