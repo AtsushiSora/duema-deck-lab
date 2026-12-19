@@ -136,6 +136,8 @@ Macで `npm run guide:package` を実行すると、広告なしの通常版を�
 
 ## 独自ドメインへの公開手順
 
+友達対戦は同じドメインの `/api/duel`、QR能力は `/api/qr-ability` から既存のNetlify Functionsに接続します。招待URLは `/?view=online&room=ルームコード` です。Workerと静的ファイルを一緒に配信してください。対戦ルールを変更した場合は、Netlify側のルールとの一致も公開前に確認します。ランキングを有効にする場合も、同じ中継処理を含む `ranking-worker.mjs` と両APIのルートを維持します。
+
 1. 対戦アプリと紹介サイトの両方の変更範囲を確認し、掲載承認済みの広告だけを使います。通常はリポジトリ直下で `npm run domain:build` を実行します。紹介サイトの公開版を固定する場合は、検証済みの紹介サイト単体の public ディレクトリを `node guide/domain.mjs <ディレクトリ>` に指定します。
 2. 出力された新しいフォルダの public を `DOMAIN_PUBLIC` に指定し、`npm run guide:deck-flow` と `npm run guide:deck-flow -- --webkit` で確認します。対戦データは /game-cards.json、紹介用の検索データは既存の /cards.json を使います。カード詳細、記事、購入リストのURLは維持します。
 3. 公開許可を得てから、同じ出力フォルダの wrangler.json を指定して Cloudflare に配信します。ビルドだけでは公開されません。ランキングの定期実行を導入した後は、静的版のみの配信で設定を上書きしないようにしてください。GitHub Pages と Netlify の公開は別作業です。

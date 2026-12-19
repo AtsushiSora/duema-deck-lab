@@ -62,8 +62,24 @@ test('online attack selection previews its target before the contextual attack b
 
 test('online result button can reopen the local result panel after connection loss without sending a move',async()=>{const h=harness();await h.login();await h.click('online-create');await h.friend();const before=h.game().actions;h.read("onlineState.room.phase='finished';onlineState.connected=false;onlineActionsOpen=false;render()");await h.click('online-primary',{revision:String(h.read('onlineState.room.revision'))});assert.match(h.root.innerHTML,/online-controls/);assert.equal(h.game().actions,before);h.read('onlineClient.dispose()');});
 
-for(const origin of ['https://atsushisora.github.io','https://duema-deck-lab.com'])
-test(origin+' forwards invitations to the room server and keeps CPU play in home navigation',async()=>{
+test('custom domain uses the local deck, same-domain invitation and the existing room service',async()=>{
+ const origin='https://duema-deck-lab.com',h=harness({origin});
+ await h.click('nav',{view:'duel'});
+ await h.click('nav',{view:'online'});
+ assert.doesNotMatch(h.root.innerHTML,/対戦用ページを開く|netlify[.]app/);
+ assert.match(h.root.innerHTML,/Google/);
+ await h.login();
+ assert.match(h.root.innerHTML,/自分の40枚/);
+ await h.click('online-create');
+ await h.click('online-copy-link');
+ assert.deepEqual(h.copied,[origin+'/?view=online&room=1122334455667788']);
+ await h.friend();
+ assert.equal(h.read('onlineState.room.phase'),'playing');
+ assert.equal(h.read('saved.history[0].id'),'existing-result');
+ h.read('onlineClient.dispose()');
+});
+test('GitHub Pages forwards invitations to the room server and keeps CPU play in home navigation',async()=>{
+ const origin='https://atsushisora.github.io';
  const h=harness({origin});h.read("onlineCode='1122334455667788';const savedBefore=JSON.stringify(saved)");await h.click('nav',{view:'online'});
  assert.match(h.root.innerHTML,/対戦用ページを開く/);assert.match(h.root.innerHTML,/href="https:\/\/duema-deck-lab.netlify.app\/\?view=online&amp;room=1122334455667788"/);assert.match(h.root.innerHTML,/版が異なる場合/);
  assert.doesNotMatch(h.root.innerHTML,/アカウント・デッキ保存|コンピュータと対戦する|data-view="(?:account|battle)"/);assert.equal(h.read('onlineClient'),null);assert.equal(h.read('JSON.stringify(saved)===savedBefore'),true);

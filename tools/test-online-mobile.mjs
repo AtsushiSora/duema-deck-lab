@@ -1,6 +1,8 @@
 // Exercise the local app and encrypted duel service in two isolated mobile contexts.
 // Only the account adapter, document storage and revision notifications are synthetic.
 import assert from 'node:assert/strict';
+import {resolve,sep} from 'node:path';
+import {withBattleApi} from '../guide/battle-api.mjs';
 import {randomBytes} from 'node:crypto';
 import {spawn} from 'node:child_process';
 import {once} from 'node:events';
@@ -12,6 +14,7 @@ const {chromium,webkit}=await import(process.env.PLAYWRIGHT_PATH||'playwright');
 const useWebKit=process.argv.includes('--webkit');
 const browser=useWebKit?await webkit.launch():await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome'});
 console.log(browser.browserType().name(),browser.version());
+const domainPublic=process.env.DOMAIN_PUBLIC;
 const site=spawn(process.execPath,['tools/server.mjs'],{env:{...process.env,PORT:'0'},stdio:['ignore','pipe','inherit']});
 const rooms=new Map(),sessions=new Map(),clients=[],errors=[],ops=[];
 let version=0;
@@ -51,12 +54,17 @@ function adapter(uid){
 }
 try{
   const [line]=await Promise.race([once(site.stdout,'data'),once(site,'exit').then(()=>{throw Error('No local server')})]);
-  const origin=line.toString().trim().split(' ').at(-1);
-  assert.match(origin,/^http:\/\/127\.0\.0\.1:\d+$/);
-  const handler=createDuelHandler({service,origin,verifyToken:async uid=>{
+  const local=line.toString().trim().split(' ').at(-1);
+  const origin=domainPublic?'https://duema-deck-lab.com':local;
+  assert.match(local,/^http:\/\/127\.0\.0\.1:\d+$/);
+  const handler=createDuelHandler({service,origin:domainPublic?undefined:origin,verifyToken:async uid=>{
     assert(['host','guest'].includes(uid));
     return {uid,name:uid,firebase:{sign_in_provider:'google.com'}};
   }});
+  const worker=withBattleApi({},request=>{
+    assert.equal(new URL(request.url).origin,'https://duema-deck-lab.netlify.app');
+    return handler(request);
+  });
   for(const [uid,width,height] of [['host',375,667],['guest',390,844]]){
     const page=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true,serviceWorkers:'block'});
     const client={uid,page,room:null};
@@ -70,8 +78,14 @@ try{
         return route.abort();
       }
       if(url.pathname==='/account.js'&&url.search!=='?local-original')return route.fulfill({contentType:'text/javascript',body:adapter(uid)});
-      if(url.pathname!=='/api/duel')return route.continue();
-      const response=await handler(new Request(url,{method:request.method(),headers:request.headers(),body:request.postData()}));
+      if(url.pathname!=='/api/duel'){
+        if(!domainPublic)return route.continue();
+        const file=resolve(domainPublic,'.'+(url.pathname==='/'?'/index.html':decodeURIComponent(url.pathname)));
+        assert(file.startsWith(resolve(domainPublic)+sep));
+        return route.fulfill({path:file}).catch(()=>route.abort());
+      }
+      const incoming=new Request(url,{method:request.method(),headers:request.headers(),body:request.postData()});
+      const response=await (domainPublic?worker.fetch(incoming):handler(incoming));
       const body=await response.text();
       if(!response.ok)errors.push(uid+' '+response.status+' '+JSON.parse(body).error);
       else{
@@ -87,7 +101,11 @@ try{
   await button(host,'create').tap();
   const code=await host.page.locator('.online-room-code').innerText();
   assert.equal(code.replace(/\s/g,''),host.room.code);
-  await guest.page.locator('#online-code').fill(code);
+  if(domainPublic){
+    await guest.page.goto(origin+'/?view=online&room='+host.room.code);
+    await guest.page.locator('#online-code').waitFor();
+    assert.equal((await guest.page.locator('#online-code').inputValue()).replace(/\s/g,''),host.room.code);
+  }else await guest.page.locator('#online-code').fill(code);
   await button(guest,'join').tap();
   for(const c of clients)await c.page.locator('.online-match').waitFor();
   const mana=(c,player)=>c.page.locator('[data-action="online-zone"][data-zone="mana"][data-player="'+player+'"]:visible').first();
@@ -144,6 +162,7 @@ try{
   assert.equal(version,ops.length);
   for(const c of clients){
     assert.equal(c.room.revision,before+6);
+    assert.equal(new URL(c.page.url()).origin,origin);
     assert.equal(c.room.phase,'finished');
     assert.equal(c.room.game.draw,true);
   }

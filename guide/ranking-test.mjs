@@ -24,7 +24,7 @@ function setup(){
 test('the template keeps daily ranking and opt-in price checks separate',()=>{
   const config=JSON.parse(readFileSync(new URL('wrangler.ranking.example.json',import.meta.url)));
   assert.deepEqual(config.triggers.crons,['0 3 * * *',priceCron]);
-  assert.deepEqual(config.assets.run_worker_first,['/guide/','/guide-prices.json']);
+  assert.deepEqual(config.assets.run_worker_first,['/guide/','/guide-prices.json','/api/duel','/api/qr-ability']);
   assert.equal(config.vars.PRICE_SYNC,'0');
   assert.equal(config.kv_namespaces[0].binding,'RANKING');
   assert(!JSON.stringify(config).includes('RAKUTEN_ACCESS_KEY'));

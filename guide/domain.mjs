@@ -1,4 +1,4 @@
-// Assemble a static Cloudflare release. Never deploy or copy the private ad files.
+// Assemble the app, guide and same-origin battle API for Cloudflare. Never deploy or copy the private ad files.
 import {copyFileSync,existsSync,lstatSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
 import {dirname,join,resolve} from 'node:path';
 import {execFileSync} from 'node:child_process';
@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {checkFiles} from './output.mjs';
 import {origin} from './layout.mjs';
+import {battlePaths} from './battle-api.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
 const guide=resolve(root,process.argv[2]||'tmp/launch/guide-affiliate/public');
@@ -57,8 +58,10 @@ for(const file of appFiles){
 }
 assert(text(join(directory,'public/app.js')).includes("'game-cards.json'"));
 assert(JSON.parse(text(join(directory,'public/game-cards.json'))).cards.length>=cards.length);
-const config={name:'duema-deck-lab-guide',compatibility_date:'2026-05-15',workers_dev:false,preview_urls:false,
-  assets:{directory:'./public',html_handling:'auto-trailing-slash',not_found_handling:'none'},
+copyFileSync(join(root,'guide/battle-api.mjs'),join(directory,'battle-api.mjs'));
+writeFileSync(join(directory,'worker.mjs'),"export {default} from './battle-api.mjs';\n");
+const config={name:'duema-deck-lab-guide',main:'./worker.mjs',compatibility_date:'2026-05-15',workers_dev:false,preview_urls:false,
+  assets:{directory:'./public',binding:'ASSETS',run_worker_first:battlePaths,html_handling:'auto-trailing-slash',not_found_handling:'none'},
   routes:[{pattern:new URL(origin).hostname,custom_domain:true}]};
 writeFileSync(join(directory,'wrangler.json'),JSON.stringify(config,null,2)+'\n');
 console.log(directory);
