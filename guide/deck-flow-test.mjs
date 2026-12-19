@@ -103,7 +103,12 @@ try{
     for(const width of [320,390,1280,375]){
       await page.setViewportSize({width,height:667});
       const rect=await link.boundingBox();
-      assert(rect&&rect.height>=44&&rect.x>=0&&rect.x+rect.width<=width&&rect.y+rect.height<=667);
+      const grid=await page.locator('.dashboard-grid').boundingBox();
+      const foot=await page.locator('.dashboard-foot').boundingBox();
+      assert(rect&&rect.height>=44&&rect.x>=0&&rect.x+rect.width<=width);
+      assert(grid.y+grid.height<=rect.y&&rect.y+rect.height<=foot.y);
+      await link.scrollIntoViewIfNeeded();
+      await link.tap({trial:true});
       assert.equal(await page.locator('.dashboard-grid .home-card').count(),4);
     }
     const [tab]=await Promise.all([context.waitForEvent('page'),link.tap()]);
