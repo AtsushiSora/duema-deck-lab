@@ -64,6 +64,8 @@ const setPrints=read('../tools/dm26rp4-editions-2821.json');
 const standardNumbers=new Map(setPrints.filter(p=>!p.alternate).map(p=>[p.canonicalId,p.id]));
 const cards=read('../dist/cards.json').cards.filter(c=>!c.deckSelectionError&&c.id!=='dm23bd4-010').map(c=>{
   if(!/^[a-z0-9+$-]+$/i.test(c.id))throw Error(c.id);
+  // 61/77 uses ヒョウサン on the printed card. Keep the existing game ID.
+  if(c.id==='dm26rp4-061')c={...c,name:setPrints.find(p=>p.id===c.id).name};
   const {faces}=details.get(c.id);
   const prints=cardPrintings(c.id).map(p=>p.id);
   const tip=tips.get(c.name);

@@ -289,6 +289,8 @@ test('DM26-RP4 guide maps every printing and all four pieces to the correct face
  assert.equal(all.length,161);
  assert.equal(all.filter(x=>x.alternate).length,66);
  const byId=new Map(cards.map(c=>[c.id,c])),search=createSearch(cards);
+ assert.equal(byId.get('dm26rp4-061').name,'ヒョウタン＝ヒョウサン');
+ assert(search({q:'ヒョウサン'}).hits.some(c=>c.id==='dm26rp4-061'));
  for(const {canonicalId,id,alternate,source} of all){
   const card=byId.get(canonicalId),html=get(cardPath(canonicalId));
   if(alternate){
