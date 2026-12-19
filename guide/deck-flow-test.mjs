@@ -97,8 +97,15 @@ try{
     await page.locator('.dashboard-grid').waitFor();
     assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),app+'/');
     assert.equal(await page.locator('[href*="afl.rakuten.co.jp"]').count(),0);
-    await tap('app-menu');
-    const link=page.locator('a[href="/guide/"]');
+    const link=page.locator('.home-supplies-link');
+    assert.equal(await link.getAttribute('href'),'/guide/');
+    assert.equal(await link.getAttribute('rel'),'noopener noreferrer');
+    for(const width of [320,390,1280,375]){
+      await page.setViewportSize({width,height:667});
+      const rect=await link.boundingBox();
+      assert(rect&&rect.height>=44&&rect.x>=0&&rect.x+rect.width<=width&&rect.y+rect.height<=667);
+      assert.equal(await page.locator('.dashboard-grid .home-card').count(),4);
+    }
     const [tab]=await Promise.all([context.waitForEvent('page'),link.tap()]);
     await tab.waitForURL(guide+'/guide/');
     assert.equal(await tab.locator('link[rel=canonical]').getAttribute('href'),guide+'/guide/');
@@ -106,6 +113,8 @@ try{
     await tab.locator("#menu summary").tap();
     assert.equal(await tab.locator('a[href="/"]').first().innerText(),'対戦アプリを開く');
     await tab.close();
+    await tap('app-menu');
+    assert.equal(await page.locator('.app-menu-tools a').getAttribute('href'),'/guide/');
   }
   await page.goto(app+'/?view=decks');
   await tap('edit');

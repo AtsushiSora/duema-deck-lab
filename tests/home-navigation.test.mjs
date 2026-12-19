@@ -22,6 +22,11 @@ import * as accountUI from '../dist/account-ui.js';
 import {createCatalogue} from '../dist/catalogue.js';
 import {createCardArt} from '../dist/card-art.js';
 import {prepareDeckCopy} from '../dist/deck-copy.js';
+// Node treats the CPU builder's versioned engine as a separate module from target-fixture's engine.
+const appHTML=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
+const engineURL=JSON.parse(appHTML.match(/<script type="importmap">(.*?)<\/script>/s)[1]).imports['./engine.js'];
+const cpuEngine=await import(new URL(engineURL,new URL('../dist/',import.meta.url)));
+if(cpuEngine!==e)cpuEngine.setCards(data.cards);
 const championData=JSON.parse(await readFile(new URL('../dist/champion-decks.json',import.meta.url),'utf8'));
 const app=(await readFile(new URL('../dist/app.js',import.meta.url),'utf8')).replace(/^import .*;\n/gm,'').replace(/\bboot\(\);\s*$/,'').replaceAll('import.meta.url',JSON.stringify(new URL('../dist/app.js',import.meta.url).href));
 function harness({empty=false}={}){
@@ -31,6 +36,18 @@ function harness({empty=false}={}){
  return {read,root,dialog,fields,writes,errors,async change(id,value){await listeners.change({target:{id,value,checked:!!value,matches:()=>false}});assert.deepEqual(errors,[]);},async click(action,extra={}){const html=dialog.open?dialog.innerHTML:root.innerHTML;assert.ok([...html.matchAll(/<button\b([^>]*)>/g)].some(([,a])=>a.includes(`data-action="${action}"`)&&Object.entries(extra).every(([k,v])=>a.includes(`data-${k}="${v}"`))&&!/\bdisabled\b/.test(a)),`available ${action} ${JSON.stringify(extra)}`);await listeners.click({target:{closest:()=>({dataset:{action,...extra},closest:()=>null})}});assert.deepEqual(errors,[]);}};
 }
 test('fresh entry is the four-action home with no persistent bottom navigation or sidebar and no saved-data changes',()=>{const h=harness();assert.equal(h.read('view'),'home');for(const target of ['duel','decks','records','account'])assert.match(h.root.innerHTML,new RegExp('data-view="'+target+'"'));assert.ok(!h.root.innerHTML.includes('class="bottom-nav"'));assert.ok(!h.root.innerHTML.includes('class="sidebar"'));assert.equal(h.writes.length,0);assert.match(h.root.innerHTML,/メニューを開く/);});
+test('the home guide opens separately on the public app hosts and stays out of play',async()=>{
+ const h=harness();
+ assert.match(h.root.innerHTML,/class="home-supplies-link" href="https:\/\/duema-deck-lab\.com\/guide\/"/);
+ h.read("location.origin='https://duema-deck-lab.com';renderHome()");
+ assert.match(h.root.innerHTML,/class="home-supplies-link" href="\/guide\/" target="_blank" rel="noopener noreferrer"/);
+ await h.click('nav',{view:'duel'});
+ assert.doesNotMatch(h.root.innerHTML,/home-supplies-link/);
+ for(const host of ['duema-deck-lab.netlify.app','duema-deck-lab.com.example.org']){
+   h.read("location.origin='https://"+host+"';renderHome()");
+   assert.doesNotMatch(h.root.innerHTML,/home-supplies-link/);
+ }
+});
 test('home opens the battle modes and choosing manual or simulation retains deck choices while removing repeated mode controls',async()=>{const h=harness();await h.click('nav',{view:'duel'});assert.match(h.root.innerHTML,/CPUと手動で対戦/);const modes=[...h.root.innerHTML.matchAll(/<button[^>]*class="route-card ([^"]*)"[^>]*data-(?:view|mode)="([^"]*)"/g)];assert.equal(modes.at(-1)[2],'beginner');assert.match(modes.at(-1)[1],/route-primary/);assert.match(h.root.innerHTML,/チュートリアル/);assert.ok(!h.root.innerHTML.includes('初心者練習'));assert.match(h.root.innerHTML,/tournament-open/);assert.match(h.root.innerHTML,/data-view="challenge"/);assert.match(h.root.innerHTML,/data-view="online"/);const before=h.read('JSON.stringify(saved)');await h.click('prepare-match',{mode:'manual'});assert.equal(h.read('view'),'battle');assert.equal(h.read('mode'),'manual');assert.ok(!h.root.innerHTML.includes('match-mode-switch'));assert.ok(!h.root.innerHTML.includes('tournament-entry'));assert.ok(!h.root.innerHTML.includes('online-lobby'));assert.match(h.root.innerHTML,/<details[^>]*match-options/);assert.ok(!/<details[^>]*match-options[^>]*\bopen/.test(h.root.innerHTML));await h.click('nav',{view:'duel'});await h.click('prepare-match',{mode:'auto'});assert.equal(h.read('mode'),'auto');assert.match(h.root.innerHTML,/id="match-count"/);assert.equal(h.read('JSON.stringify(saved)'),before);});
 test('header menu reaches each major destination, closes on navigation and gives each child a meaningful parent',async()=>{const h=harness();for(const view of ['decks','duel','records','account','home']){await h.click('app-menu');assert.ok(h.dialog.open);await h.click('nav',{view});assert.equal(h.read('view'),view);assert.equal(h.dialog.open,false);assert.ok(!h.root.innerHTML.includes('bottom-nav'));}h.read("view='battle';render()");assert.equal(h.read('navigationParent()'),'duel');h.read("view='history';render()");assert.equal(h.read('navigationParent()'),'records');h.read("view='editor';editorReturnView='deck'");assert.equal(h.read('navigationParent()'),'deck');});
 test('empty users can choose a deck source and still reach all-CPU tournaments through the battle hub',async()=>{const h=harness({empty:true});await h.click('nav',{view:'duel'});assert.match(h.root.innerHTML,/tournament-open/);await h.click('prepare-match',{mode:'manual'});assert.match(h.root.innerHTML,/使うデッキを選ぶ/);assert.ok(/data-action="start-match"[^>]*disabled/.test(h.root.innerHTML));await h.click('select-my-deck');assert.match(h.dialog.innerHTML,/choose-environment/);assert.match(h.dialog.innerHTML,/choose-starter25/);});
