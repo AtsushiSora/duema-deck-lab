@@ -214,10 +214,20 @@ function detail(c){
   const browseCost=family?faces[1].cost:c.costs[0];
   const assembly=family?'<section><h2>墓地からゲルドを召喚するには</h2><p>下の４種類を１枚ずつ墓地にそろえ、闇の１コストを支払って合体召喚します。同じ種類を２枚持っていても、別の種類の代わりにはなりません。</p><div class="tiles">'+geld.map(x=>x.id===id?'<p aria-current="page">'+e(x.name)+'（このカード）</p>':tile(x)).join('')+'</div></section>':'';
   const topics=[intro?'使い方':'',rows?'採用例':'','収録版'].filter(Boolean).join('・');
-  render(cardPath(id),name+'（'+(c.number||id).toUpperCase()+'）｜'+topics,
+  render(cardPath(id),name+(prints.length?'':'（'+(c.number||id).toUpperCase()+'）')+'｜'+topics,
     name+'（'+civ+'・'+c.type+'）の'+topics+'を紹介。'+summary+'掲載している'+(1+c.prints.length)+'版の収録番号と購入先の探し方を確認できます。',
     `<div class="name-row"><h1 id="card-name">${e(name)}</h1>${bookmark(id,name)}</div>
-    <a class="jump-edition" href="#printing"><span id="current-print">${e((c.number||id).toUpperCase())}</span>絵柄・購入先を見る ↓</a>
+    <a class="jump-edition" href="#printing"><span id="current-print">${e((c.number||id).toUpperCase())}</span>購入先を確認 ↓</a>
+    ${promos?`<section class="gallery" id="gallery" aria-label="収録番号ごとの商品画像" hidden>
+      ${promos}
+      <div class="photo-stage" hidden>
+        <div id="edition-ad" aria-live="polite"></div>
+        <button type="button" id="photo-prev" aria-label="前の絵柄">‹</button>
+        <button type="button" id="photo-next" aria-label="次の絵柄">›</button>
+      </div>
+      <div class="photo-status"><small id="photo-position" role="status"></small><button type="button" id="photo-show" hidden>画像のある収録番号を見る ›</button></div>
+    </section>`:''}
+    ${prints.length?'<div id="print-options" role="group" aria-label="収録番号を選ぶ" hidden></div>':''}
     <div class="detail">
     <div class="box stats" data-color="${e(civ.split('/')[0])}">${specs}<a class="browse" href="/cards/?civ=${encodeURIComponent(civ.split('/')[0])}&amp;cost=${browseCost>=10?'10%2B':browseCost??''}">近い条件のカードを一覧で見る →</a>${intro?'<div class="tips"><h2>使い方</h2>'+intro+'</div>':''}</div>
     <section id="printing" class="box purchase" tabindex="-1"><h2>絵柄と収録番号を確認</h2>
@@ -227,7 +237,7 @@ function detail(c){
     <script type="application/json" id="products">${JSON.stringify(matched).replaceAll('<','\\u003c')}</script>
     <a id="official" href="${e(links.official)}">${reference?'このカードの出典を確認':'公式で絵柄・能力を確認'} ↗</a>
 
-    ${promos?promos+'<div id="edition-ad" aria-live="polite"></div>':''}<small role="status" id="fallback" hidden>商品画像を表示できません。収録番号を指定して検索できます。</small><noscript>選んだカードの購入先を見るにはJavaScriptを有効にしてください。</noscript><a class="btn" id="product" hidden href="${e(links.product)}">${productLabel(matched[id])}</a>
+    <small role="status" id="fallback" hidden>商品画像を表示できません。収録番号を指定して検索できます。</small><noscript>選んだカードの購入先を見るにはJavaScriptを有効にしてください。</noscript><a class="btn" id="product" hidden href="${e(links.product)}">${productLabel(matched[id])}</a>
     <a id="all" href="${links.all}">楽天で同名カードを探す（別の絵柄を含む）↗</a>
     <small>検索結果には、絵柄や加工が異なるカードも含まれます。注文前に商品写真と収録番号（<b id="number">${e((c.number||id).toUpperCase())}</b>）、枚数、状態、送料を含めた合計金額をご確認ください。在庫や価格は販売店によって異なります。</small></section></div>
 

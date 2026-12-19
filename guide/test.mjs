@@ -137,7 +137,11 @@ if(adsPath)test('Rakuten originals appear once per eligible product, never on a 
     assert(!html.includes('class="notice"'),id);
     const section=loc[id]?html:html.split('<template data-image="'+id+'">')[1]?.split('</template>')[0];
     assert(section?.includes(source),id);
-    if(!loc[id])assert(html.indexOf('id="printing"')<html.indexOf('class="ad-note"'),id);
+    if(!loc[id]){
+      const gallery=html.indexOf('id="gallery"');
+      assert(gallery>html.indexOf('id="card-name"')&&gallery<html.indexOf('class="detail"'),id);
+      assert(html.indexOf(source)>gallery&&html.indexOf(source)<html.indexOf('class="detail"'),id);
+    }
     const ad=section.split('<aside class="ad">')[1]?.split('</aside>')[0];
     assert(ad?.startsWith('<b>広告</b>')&&ad.includes(source),id);
     assert(ad.indexOf('class="ad-note"')>ad.indexOf(source)&&ad.includes('報酬'),id);

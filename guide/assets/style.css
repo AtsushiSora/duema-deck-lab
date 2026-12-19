@@ -87,6 +87,7 @@ dt{color:var(--muted)}
 dd{margin:0;font-weight:700}
 .purchase{display:grid;gap:16px}
 .purchase h2{margin:0;font-size:21px}
+#edition{max-width:100%;overflow:hidden;text-overflow:ellipsis}
 .purchase a:not(.btn){font-size:14px}
 .ad{overflow:auto;text-align:center;padding-inline:5px}
 .ad a{display:block;width:fit-content;margin:10px auto 0}
@@ -347,4 +348,39 @@ header{border-bottom:1px solid var(--line);background:white}
  .dock a{display:flex;flex:1;align-items:center;justify-content:center;flex-direction:column;gap:4px;min-height:64px;color:var(--ink);font-size:12px;font-weight:750;line-height:1.25}
  .dock svg{width:25px;height:25px}
  .spotlight>small{text-wrap:pretty}
+}
+
+/* Card photos use the original shop link. Only shopping actions are red. */
+#product,.btn.store-link{background:#bf0000;color:white}
+#product:hover,.btn.store-link:hover{background:#980000}
+.gallery{max-width:590px;margin:0 auto 12px;border:1px solid var(--line);border-radius:16px;background:linear-gradient(#f3f8ff,#fff 75%);overflow:hidden}
+.photo-stage{position:relative}
+#edition-ad,#print-options{display:flex;position:relative;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+#edition-ad::-webkit-scrollbar,#print-options::-webkit-scrollbar{display:none}
+#edition-ad{scroll-snap-type:x mandatory}
+.photo-slide{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always}
+.photo-slide:empty,.photo-slide[data-failed]{display:grid;place-items:center;color:var(--muted);font-weight:700}
+.photo-slide:empty::before,.photo-slide[data-failed]::before{content:attr(data-number)}
+.photo-slide[data-failed]{min-height:86px}
+#edition-ad .ad{padding:10px 8px 12px;font-size:13px;line-height:1.45}
+#edition-ad .ad b{font-size:12px;color:var(--muted)}
+#edition-ad .ad a{max-width:100%;margin-top:6px}
+#edition-ad .ad a:has(img){display:grid;place-items:center;min-height:244px}
+#edition-ad .ad img{max-width:calc(100% - 4px);height:auto}
+#edition-ad .ad small{margin-top:5px}
+.photo-stage button{position:absolute;top:calc(50% - 22px);width:44px;height:44px;padding:0;border-radius:50%;background:white;color:var(--blue);border:1px solid var(--line);box-shadow:0 2px 6px #07295a14;font:26px/1 sans-serif}
+#photo-prev{left:8px}
+#photo-next{right:8px}
+.photo-status{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;text-align:center;gap:4px 14px}
+#photo-position:not(:empty){padding:8px 6px}
+#photo-show{font-size:13px;background:none;color:var(--blue);padding:4px 8px}
+#photo-position:empty{display:none}
+#print-options{gap:7px;margin:0 0 15px;padding:3px;scroll-snap-type:x proximity}
+#print-options button{flex:none;scroll-snap-align:center;gap:6px;white-space:nowrap;padding:7px 12px;background:white;color:var(--ink);border:1px solid #c2d1e5;border-radius:10px;font-size:13px;font-variant-numeric:tabular-nums}
+#print-options button:hover{background:#f3f8ff;border-color:var(--blue)}
+#print-options button span{font-size:11px;font-weight:600;color:var(--blue)}
+#print-options button[aria-pressed=true]{color:var(--blue);background:#ecf4ff;border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+@media(max-width:380px){
+  .photo-stage:has(button:not([hidden])){padding-bottom:46px}
+  .photo-stage button{top:auto;bottom:2px}
 }

@@ -260,12 +260,29 @@ try{
       await checkDisclosure();
       await fits();
     }
-    await page.unroute(supplyImage);
+    const red=async selector=>assert.equal(await page.locator(selector).first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(191, 0, 0)');
+    await page.goto(preview+paths[14]);
+    await red('.store-link');
+    await page.goto(preview+paths[2]);
+    await red('.store-link');
     await page.goto(preview+'/cards/dm01-100/');
     await page.locator('#current-print').waitFor();
     assert.equal(await page.locator('.name-row + .jump-edition').count(),1);
     assert.equal(await page.locator('.notice').count(),0);
     await capture('guide-blaze');
+    await red('#product');
+    if(!paused.has('dm24sd1-012')&&rowsWithAds.some(r=>r.id==='dm24sd1-012')){
+      assert.equal(await page.locator('#edition-ad img').count(),0);
+      await page.locator('#photo-show').click();
+      await checkDisclosure();
+      assert.equal(await page.inputValue('#edition'),'dm24sd1-012');
+      assert.equal(await page.getAttribute('#product','href'),products['dm24sd1-012']);
+      await page.locator('#print-options button').first().click();
+      assert.equal(await page.inputValue('#edition'),'dm01-100');
+      assert.equal(await page.locator('#edition-ad img').count(),0);
+      assert.equal(await page.locator('#print-options [aria-pressed=true]').innerText(),'DM01-100');
+    }
+    await page.unroute(supplyImage);
     // Simulate a successful image response locally. No hits or clicks go to Rakuten.
     const prints=['dm26rp3-004','dm26rp3-SEC013'];
     if(prints.every(id=>rowsWithAds.some(r=>r.id===id)&&!paused.has(id))){
@@ -273,7 +290,7 @@ try{
       const requests=[];
       await page.route(picture,route=>{
         requests.push(route.request().url());
-        return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="171" height="240"/>'});
+        return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="171" height="240"><rect width="171" height="240" rx="8" fill="#dae6fc"/><text x="85" y="125" text-anchor="middle" font-size="14" fill="#354e85">テスト用画像</text></svg>'});
       });
       await page.goto(preview+'/cards/'+prints[0]+'/?print=dm26rp3-SEC999');
       await page.getByText('指定された収録番号が見つかりません。',{exact:false}).waitFor();
@@ -285,7 +302,10 @@ try{
       for(const [i,print] of prints.entries()){
         await page.selectOption('#edition',print);
         assert.equal(new URL(page.url()).searchParams.get('print'),print);
-        await page.waitForFunction(()=>document.querySelector('#product').hidden);
+        await page.locator('#edition-ad img').waitFor();
+        assert(await page.isVisible('#product'));
+        assert.equal(await page.getAttribute('#product','href'),products[print]);
+        await red('#product');
         const ad=page.locator('#edition-ad a');
         assert.equal(await ad.count(),1);
         await checkDisclosure();
@@ -299,6 +319,38 @@ try{
       await page.locator('#edition-ad img').waitFor();
       assert.equal(await page.inputValue('#edition'),prints[1]);
       assert.deepEqual(requests,[requests[0],requests[1],requests[1]]);
+      assert(!(await page.innerText('.crumb')).includes(prints[0].toUpperCase()));
+      await capture('guide-photo');
+      const track=page.locator('#edition-ad');
+      assert(await track.evaluate(el=>el.scrollLeft>=el.clientWidth-1));
+      await track.evaluate(el=>el.scrollLeft=0);
+      await page.waitForFunction(id=>document.querySelector('#edition').value===id,prints[0]);
+      assert.equal(await page.innerText('#current-print'),prints[0].toUpperCase());
+      assert.equal(await page.getAttribute('#product','href'),products[prints[0]]);
+      assert.equal(new URL(await page.getAttribute('#official','href')).searchParams.get('id'),prints[0]);
+      assert.equal(new URL(page.url()).searchParams.get('print'),prints[0]);
+      assert.equal(await page.locator('#edition-ad img').count(),1);
+      await page.locator('#photo-next').click();
+      assert.equal(await page.inputValue('#edition'),prints[1]);
+      assert.equal(await page.getAttribute('#product','href'),products[prints[1]]);
+      await page.locator('#photo-prev').click();
+      await page.locator('#print-options button').last().click();
+      assert.equal(await page.innerText('#number'),prints[1].toUpperCase());
+      assert.equal(await page.locator('#print-options [aria-pressed=true]').count(),1);
+      const last='dmart23-005';
+      if(!paused.has(last)&&rowsWithAds.some(r=>r.id===last)){
+        await page.goto(preview+'/cards/dmrp21-007/?print='+last);
+        await page.locator('#edition-ad img').waitFor();
+        assert.equal(await page.getAttribute('#product','href'),products[last]);
+        assert(await track.evaluate(el=>Math.abs(el.scrollLeft+el.clientWidth-el.scrollWidth)<2));
+        const current=page.locator('#print-options [aria-pressed=true]');
+        assert((await current.innerText()).includes(last.toUpperCase()));
+        assert(await current.evaluate(b=>b.getBoundingClientRect().right<=innerWidth));
+        await page.selectOption('#edition','dm23bd4-018');
+        assert.equal(await page.locator('#edition-ad img').count(),0);
+        assert.match(decodeURIComponent(await page.getAttribute('#product','href')),/DM23BD4-018/);
+        await fits();
+      }
       await page.unroute(picture);
     }
     const id=rowsWithAds.find(row=>!/^S[0-9]+$/.test(row.id)&&row.source.includes('<img ')&&!paused.has(row.id))?.id;
@@ -306,6 +358,7 @@ try{
     const card=JSON.parse(readFileSync(new URL('public/cards.json',import.meta.url))).find(c=>[c.id,...c.prints].includes(id));
     await page.goto(preview+'/cards/'+card.id+'/?print='+id);
     await page.locator('#fallback').waitFor();
+    await red('#product');
     assert.equal(await page.isVisible('#edition-ad .ad-note'),false);
     assert.equal(await page.innerText('#product'),'楽天市場でこのカードを検索 ↗');
     assert.match(await page.getAttribute('#product','href'),/^https:\/\/search\.rakuten\.co\.jp\//);

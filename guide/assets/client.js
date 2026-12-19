@@ -23,25 +23,21 @@ if(spotlight){
 }
 initNavigation();
 const get=id=>document.getElementById(id);
-function watchImage(ad,regularLink,onFailure){
+function watchImage(ad,onFailure){
   const image=ad.querySelector('img');
-  if(!image){if(regularLink)regularLink.hidden=true;return}
+  if(!image)return;
   const update=()=>{
     if(!ad.isConnected)return;
     const ok=image.naturalWidth>1&&image.naturalHeight>1;
     ad.hidden=!ok;
-    if(regularLink){
-      regularLink.hidden=ok;
-      if(!ok)onFailure();
-    }
-    if(!ok&&!regularLink){
+    if(!ok&&onFailure)onFailure();
+    else if(!ok){
       const notice=document.createElement('p');
       notice.className='muted';
       notice.textContent='商品画像を表示できません。上のメーカー情報から仕様をご確認ください。';
       ad.after(notice);
     }
   };
-  if(regularLink)regularLink.hidden=true;
   if(image.complete)update();
   else{
     image.addEventListener('load',update,{once:true});
@@ -72,6 +68,89 @@ function watchSpot(spot,reserve){
     image.addEventListener('error',check,{once:true});
   }
 }
+// A single active slide keeps Rakuten's original link and image together.
+// Inactive slides contain only the number, so passing over them makes no requests.
+function printingGallery(versions,choose){
+  const gallery=get('gallery'), track=get('edition-ad'), options=get('print-options');
+  const stage=gallery?.querySelector('.photo-stage');
+  const prev=get('photo-prev'),next=get('photo-next'),show=get('photo-show');
+  const templates=new Map([...document.querySelectorAll('template[data-image]')].map(t=>[t.dataset.image,t]));
+  const photos=versions.filter(v=>templates.has(v.id));
+  const label=v=>(v.number||v.id).toUpperCase();
+  const buttons=new Map();
+  if(options){
+    for(const version of versions){
+      const b=document.createElement('button');
+      b.type='button';
+      b.textContent=label(version);
+      if(templates.has(version.id)){
+        const badge=document.createElement('span');
+        badge.textContent='画像あり';
+        b.append(badge);
+      }
+      b.onclick=()=>choose(version.id);
+      buttons.set(version.id,b);
+      options.append(b);
+    }
+  }
+  let active=-1,timer;
+  const slides=photos.map(v=>{
+    const slide=document.createElement('div');
+    slide.className='photo-slide';
+    slide.dataset.number=label(v);
+    track.append(slide);
+    return slide;
+  });
+  if(photos.length){
+    show.onclick=()=>choose(photos[0].id);
+    prev.onclick=()=>choose(photos[active-1].id);
+    next.onclick=()=>choose(photos[active+1].id);
+    prev.hidden=next.hidden=photos.length<2;
+    track.onscroll=()=>{
+      clearTimeout(timer);
+      timer=setTimeout(()=>{
+        if(!track.clientWidth)return;
+        const i=Math.round(track.scrollLeft/track.clientWidth);
+        if(i!==active&&photos[i])choose(photos[i].id);
+      },120);
+    };
+  }
+  return (id,onFailure)=>{
+    if(options){
+      options.hidden=false;
+      for(const [key,b] of buttons)b.setAttribute('aria-pressed',String(key===id));
+      const button=buttons.get(id);
+      options.scrollLeft=button.offsetLeft+(button.offsetWidth-options.clientWidth)/2;
+    }
+    if(!gallery)return;
+    clearTimeout(timer);
+    if(active>=0)slides[active].replaceChildren();
+    active=photos.findIndex(v=>v.id===id);
+    gallery.hidden=false;
+    stage.hidden=active<0;
+    show.hidden=active>=0;
+    const status=get('photo-position');
+    if(active<0){
+      status.textContent='この収録番号の商品画像はありません。';
+      return;
+    }
+    status.textContent=photos.length>1?'画像 '+(active+1)+' / '+photos.length+'　左右にスライドして絵柄を変更':'';
+    prev.disabled=active===0;
+    next.disabled=active===photos.length-1;
+    const slide=slides[active];
+    delete slide.dataset.failed;
+    const badge=buttons.get(id)?.querySelector('span');
+    if(badge)badge.textContent='画像あり';
+    slide.append(templates.get(id).content.cloneNode(true));
+    track.scrollLeft=slide.offsetLeft;
+    watchImage(slide.querySelector('.ad'),()=>{
+      slide.dataset.failed='true';
+      if(badge)badge.textContent='画像を読み込めません';
+      status.textContent='画像を表示できないため、収録番号で検索できます。';
+      onFailure();
+    });
+  };
+}
 const picker=get('edition');
 if(picker){
   const products=JSON.parse(get('products').textContent);
@@ -79,6 +158,11 @@ if(picker){
   const copy=get('copy-number');
   const versions=[...picker.options].map(o=>({id:o.value,number:o.dataset.number}));
   const initial=resolvePrinting(versions,new URL(location.href).searchParams.getAll('print'));
+  const showPrinting=printingGallery(versions,id=>{
+    if(id===picker.value)return;
+    picker.value=id;
+    picker.dispatchEvent(new Event('change'));
+  });
   if(!initial){
     const placeholder=new Option('収録番号を選んでください','');
     placeholder.disabled=true;
@@ -118,20 +202,11 @@ if(picker){
     get('current-print').textContent=number().toUpperCase();
     get('chosen').textContent=number().toUpperCase();
     get('fallback').hidden=true;
-    // A template keeps other editions from requesting tracking images.
-    const slot=get('edition-ad');
-    if(slot){
-      slot.replaceChildren();
-      const selected=[...document.querySelectorAll('template[data-image]')].find(t=>t.dataset.image===id);
-      if(selected){
-        slot.append(selected.content.cloneNode(true));
-        watchImage(slot.querySelector('.ad'),get('product'),()=>{
-          get('product').href=editionLinks(get('card-name').textContent,number()).product;
-          get('product').textContent=productLabel();
-          get('fallback').hidden=false;
-        });
-      }
-    }
+    showPrinting(id,()=>{
+      get('product').href=editionLinks(get('card-name').textContent,number()).product;
+      get('product').textContent=productLabel();
+      get('fallback').hidden=false;
+    });
   }
   if(initial)change();
   picker.onchange=()=>{
