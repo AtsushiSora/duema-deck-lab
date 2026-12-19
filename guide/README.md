@@ -47,7 +47,7 @@ Macで `npm run guide:package` を実行すると、広告なしの通常版を�
 
 候補の段階で原文を確保する場合は、通常商品URLを `product-candidates.json` に登録し、`node guide/intake.mjs --candidates` を使います。name は紹介サイトのカード名に合わせてください。保存先の `candidates.private.json` はビルドから除外します。販売ページで単品・版・写真・状態・在庫・送料を確認したらサーバーを止め、確認した版だけを `node guide/approve.mjs 収録番号 …` で取り込みます。売り切れ商品は `sold-out.json` に確認日と通常URLを残し、在庫を再確認するまで同じ商品を登録しません。別店舗の商品は同じ版でも個別に確認します。最後に `npm run guide:prepare` と `npm run --silent guide:review` で出力を照合します。
 
-公開前に登録サイト名・ドメインの利用可否、商品・版の一致、広告の表示、問い合わせ先を確認します。本番アプリのリンクは `dist/guide-link.js` の published で無効にしています。紹介サイト公開と到達確認を済ませてから有効にします。
+公開前に登録サイト名・ドメインの利用可否、商品・版の一致、広告の表示、問い合わせ先を確認します。本番の購入リンクは `dist/guide-link.js` で GitHub Pages のデッキ編集とデッキ詳細のみに限定しています。対戦中やNetlifyには表示しません。ローカルで `npm run guide:deck-flow -- --hosted` を使うとホスト名を含めて通信なしで確認できます。
 
 ## 楽天広告付きの本番ビルド
 

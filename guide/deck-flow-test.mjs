@@ -5,7 +5,9 @@ import {resolve,sep} from 'node:path';
 import {PRESETS} from '../dist/decks.js';
 const {chromium,webkit}=await import(process.env.PLAYWRIGHT_PATH||'playwright');
 const browser=process.argv.includes('--webkit')?await webkit.launch():await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome'});
-const app='http://127.0.0.1:4173',guide='http://127.0.0.1:4174';
+// Requests for both origins are fulfilled locally by context.route below.
+const hosted=process.argv.includes('--hosted');
+const app=hosted?'https://atsushisora.github.io':'http://127.0.0.1:4173',guide=hosted?'https://duema-deck-lab.com':'http://127.0.0.1:4174';
 const errors=[];
 const id='dm28-002',prints=['dmbd18-se06','dmc66-026',id,id];
 const deck={...structuredClone(PRESETS[0]),id:'local-editor',name:'非公開テスト',category:'自分',cardArt:{[id]:[prints[0]]}};
@@ -90,6 +92,14 @@ async function verify(mode){
 try{
   await page.goto(app+'/?view=decks');
   await tap('edit');
+  await page.locator('[data-action="editor-tab"][data-tab="cards"]').first().tap();
+  await page.locator('#card-search').fill('パーフェクト・ギャラクシー');
+  const entry=page.locator('.catalog-card').filter({has:page.locator('[data-id="'+id+'"]')}).locator('.catalog-guide');
+  await entry.waitFor();
+  const detail=await openGuide(entry);
+  await detail.locator('#copy-number').waitFor();
+  assert.equal(await detail.inputValue('#edition'),prints[0]);
+  await detail.close();
   await page.locator('[data-action="editor-tab"][data-tab="deck"]').tap();
   await page.locator('[data-action="edit-card-art"][data-id="'+id+'"]').tap();
   await page.locator('[data-action="art-copy"][data-index="1"]').tap();
