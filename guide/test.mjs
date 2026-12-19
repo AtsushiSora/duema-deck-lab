@@ -355,7 +355,7 @@ test('DM26-RP4 guide maps every printing and all four pieces to the correct face
  }
 });
 
-import {planReviews} from './queue.mjs';
+import {milestones,planReviews} from './queue.mjs';
 import {report,guidePaths} from './metrics.mjs';
 import {checkFiles,checkPublicContent} from './output.mjs';
 import {fileURLToPath} from 'node:url';
@@ -383,7 +383,7 @@ test('review queue excludes confirmed names and paused editions and never promot
   const records=JSON.parse(readFileSync(new URL('../dist/champion-decks.json',import.meta.url))).records;
   const candidates=JSON.parse(readFileSync(new URL('product-candidates.json',import.meta.url)));
   const {queue,count}=planReviews(cards,records,ready,pausedIDs,candidates,destinations);
-  assert.equal(queue.length,Math.max(0,1000-count));
+  assert.equal(queue.length,Math.max(0,milestones.at(-1)-count));
   assert.equal(queue.filter(row=>row.target===300).length,Math.max(0,300-count));
   assert.equal(new Set(queue.map(r=>nameKey(r.card.name))).size,queue.length);
   for(const {card,id,links} of queue){
@@ -392,16 +392,28 @@ test('review queue excludes confirmed names and paused editions and never promot
     assert(links.product.startsWith('https://search.rakuten.co.jp/'));
   }
 });
+test('review priority includes extra zones and counts each deck once',()=>{
+  const [main,extra]=cards.slice(0,2);
+  const entry={id:extra.id};
+  const records=[
+    {year:2025,cards:[{id:main.id}],extraZones:[{cards:[entry,entry]}]},
+    {year:2026,cards:[],extraZones:[{cards:[entry]}]}
+  ];
+  const {queue}=planReviews([main,extra],records,new Set(),new Set(),{},new Map());
+  assert.deepEqual(queue.map(r=>[r.id,r.decks,r.year]),[[extra.id,2,2026],[main.id,1,2025]]);
+});
 test('a second printing does not advance any Rakuten review milestone',()=>{
   const withPrint=cards.find(c=>c.prints.length);
-  const others=cards.filter(c=>c!==withPrint).slice(0,999);
-  for(const n of [299,300,499,500,999,1000]){
+  const others=cards.filter(c=>c!==withPrint).slice(0,milestones.at(-1)-1);
+  for(const n of milestones.flatMap(target=>[target-1,target])){
     const ready=new Set([withPrint.id,withPrint.prints[0],...others.slice(0,n-1).map(c=>c.id)]);
     const {count,queue}=planReviews(cards,[],ready,new Set(),{},new Map());
     assert.equal(count,n);
-    assert.equal(queue.length,1000-n);
-    assert.equal(queue.filter(x=>x.target===1000).length,1000-Math.max(500,n));
-    assert.equal(queue.filter(x=>x.target===300).length,Math.max(0,300-n));
+    assert.equal(queue.length,milestones.at(-1)-n);
+    for(const [i,target] of milestones.entries()){
+      const start=Math.max(milestones[i-1]||0,n);
+      assert.equal(queue.filter(x=>x.target===target).length,Math.max(0,target-start));
+    }
     assert(!queue.some(x=>x.card.id===withPrint.id));
     if(queue.length)assert.equal(queue[0].rank,n+1);
   }

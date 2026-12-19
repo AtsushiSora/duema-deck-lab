@@ -1,7 +1,7 @@
 import {nameKey} from '../dist/catalogue.js';
 import {editionLinks} from './assets/shared.js';
 
-export const milestones=[300,500,1000];
+export const milestones=[300,500,1000,1150];
 
 // Prefer already identified listings, the current set, then tournament and editorial coverage.
 export function planReviews(cards,records,ready,paused,candidates,products){
@@ -10,7 +10,8 @@ export function planReviews(cards,records,ready,paused,candidates,products){
     for(const id of [card.id,...card.prints])ids.set(id,card);
   }
   for(const record of records){
-    const seen=new Set(record.cards.map(r=>ids.get(r.id)).filter(Boolean));
+    const entries=[...record.cards,...(record.extraZones||[]).flatMap(zone=>zone.cards)];
+    const seen=new Set(entries.map(r=>ids.get(r.id)).filter(Boolean));
     for(const card of seen){
       const stat=stats.get(card)||{decks:0,year:0};
       stat.decks++;
