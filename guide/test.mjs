@@ -676,3 +676,43 @@ test('bulk shopping tops up by printing, accounts for owned copies and refuses o
   assert.equal(mergeMissing(listRows(cards,'dm01-100:299'),{},request),null);
   for(const row of deck)assert.equal(shopCode(row),products[row.id]?.split('/')[3]||'');
 });
+
+import {estimate,checkedQuote} from './assets/market.js';
+test('new set, rankings, supplies, comparison and budget recipes',()=>{
+  const prints=JSON.parse(readFileSync(new URL('../tools/dm26rp4-editions-2821.json',import.meta.url)));
+  const set=get('/cards/dm26rp4/');
+  for(const p of prints)assert(set.includes('data-set-print="'+p.id+'" href="'+cardPath(p.canonicalId)+'?print='+encodeURIComponent(p.alternate?p.id:p.canonicalId)+'"'),p.id);
+  const latest=JSON.parse(readFileSync(new URL('../dist/champion-decks.json',import.meta.url))).records;
+  const year=Math.max(...latest.map(r=>r.year));
+  const decks=latest.filter(d=>Number(d.year)===year);
+  const ranking=get('/cards/ranking/');
+  let last=Infinity;
+  const rows=[...ranking.matchAll(/<li><b>\d+位<\/b><a href="\/cards\/([^/]+)\/".*?\n\s*<span>(\d+) \/ (\d+)件<small>計(\d+)枚/g)];
+  assert(rows.length>0);
+  for(const [,id,n,total,copies] of rows){
+    const c=cards.find(c=>c.id===decodeURIComponent(id));
+    const lists=decks.map(d=>d.cards.filter(r=>[c.id,...c.prints].includes(r.id))).filter(a=>a.length);
+    assert.equal(+total,decks.length);
+    assert.equal(+n,lists.length);
+    assert.equal(+copies,lists.flat().reduce((sum,r)=>sum+r.count,0));
+    assert(+n<=last);last=+n;
+  }
+  assert(get('/cards/compare/').includes('id="compare"'));
+  assert(get('/decks/').includes('サプライを選ぶ'));
+  const tiers=get(paths[18]).split('class="tiers"')[1].split('</section>')[0];
+  const counts=[...tiers.matchAll(/href="\/decks\/list\/#([^"]+)"/g)].map(m=>listRows(cards,m[1]).reduce((n,r)=>n+r.need,0));
+  assert.deepEqual(counts,[40,40,80]);
+  assert.deepEqual(JSON.parse(read('/guide-prices.json')),{});
+});
+test('unknown and sold-out prices are excluded, not treated as free copies',()=>{
+  const url='https://item.rakuten.co.jp/example/item/';
+  const quote=checkedQuote({price:180,previous:220,url,soldOut:false,time:10},url,20);
+  assert.equal(quote.drop,40);
+  assert.equal(checkedQuote(quote,url+'other',20),null);
+  const rows=shortages(listRows(cards,'dm01-100:3,dm24sd1-012:2'),{'dm01-100':1});
+  const getPrice=id=>id==='dm01-100'?{soldOut:true}:quote;
+  const partial=estimate(rows,{},getPrice);
+  assert.equal(partial.unknown,2);
+  assert.equal(partial.total,360);
+  assert.equal(estimate(rows,{'dm01-100':50},getPrice).total,460);
+});

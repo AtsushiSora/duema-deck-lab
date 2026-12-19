@@ -1,5 +1,5 @@
 import {escapeHTML as e,cardPath,bookmark} from './assets/shared.js';
-export const paths={1:'/',2:'/guides/sleeves/',3:'/guides/deck-cases/',4:'/guides/storage/',5:'/about/',8:'/guides/measure/',9:'/privacy/',10:'/contact/',13:'/cards/guide/',14:'/decks/starter/',15:'/decks/dm24-sd2/',16:'/decks/meta/',17:'/decks/beginner/',18:'/decks/budget/',19:'/guides/playmats/',20:'/terms/'};
+export const paths={1:'/',2:'/guides/sleeves/',3:'/guides/deck-cases/',4:'/guides/storage/',5:'/about/',8:'/guides/measure/',9:'/privacy/',10:'/contact/',13:'/cards/guide/',14:'/decks/starter/',15:'/decks/dm24-sd2/',16:'/decks/meta/',17:'/decks/beginner/',18:'/decks/budget/',19:'/guides/playmats/',20:'/terms/',21:'/cards/dm26rp4/',22:'/cards/ranking/',23:'/cards/compare/'};
 export const origin='https://duema-deck-lab.com';
 const nav={'/':'おすすめ','/cards/':'カード','/decks/':'デッキ','/guides/':'サプライ'};
 const brandName='デッキラボ',tagline='カード・デッキ・サプライ';

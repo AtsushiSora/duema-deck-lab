@@ -1,3 +1,4 @@
+import {priceCron,refreshPrices,servePrices} from './prices.mjs';
 import {normalize} from './assets/shared.js';
 import {spotTemplate,origin} from './layout.mjs';
 
@@ -88,6 +89,10 @@ export function rankedTemplate(snapshot,catalog,now=Date.now()){
 export function rankingWorker(catalog){
   return {
     async scheduled(event,env){
+      if(event.cron===priceCron){
+        try{await refreshPrices(env,catalog)}catch{throw Error('価格・在庫の更新に失敗しました')}
+        return;
+      }
       try{
         const status=await refreshRanking(env,catalog);
         console.log('daily ranking:',status);
@@ -97,6 +102,7 @@ export function rankingWorker(catalog){
       }
     },
     async fetch(request,env){
+      if(request.method==='GET'&&new URL(request.url).pathname==='/guide-prices.json')return servePrices(env,catalog);
       if(request.method!=='GET'||new URL(request.url).pathname!=='/guide/'||!env.RANKING)
         return env.ASSETS.fetch(request);
       const now=Date.now();

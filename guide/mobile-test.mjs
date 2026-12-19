@@ -252,6 +252,81 @@ try{
       assert.match(await page.innerText('.basket h2'),/全4枚/);
       await page.close();
     }
+    async function checkFeatures(){
+      const {page,capture,fits}=await openPage();
+      const products=JSON.parse(readFileSync(new URL('products.json',import.meta.url)));
+      const id='dmrp21-007',alt='dm23rp1-TR9';
+      let restocked=false;
+      await page.route(origin+'/guide-prices.json',route=>route.fulfill({json:{
+        [id]:{url:products[id],price:180,previous:240,soldOut:false,time:Date.now()-5000},
+        [alt]:{url:products[alt],soldOut:!restocked,price:120,time:Date.now()-5000}
+      }}));
+      await page.goto(origin+'/cards/dm26rp4/');
+      await fits();
+      await capture('guide-new-set');
+      await page.click('[data-set-print="dm26rp4-SPR002a"]');
+      await page.locator('#compare-add').waitFor();
+      assert.equal(await page.inputValue('#edition'),'dm26rp4-SPR2');
+      await page.goto(origin+'/cards/ranking/');
+      await fits();
+      await capture('guide-rank');
+      await page.clock.install();
+      await page.goto(origin+'/cards/'+id+'/');
+      await page.locator('.quote b').filter({hasText:'60円 値下がり'}).waitFor();
+      await page.click('.name-row .bookmark');
+      await page.click('#compare-add');
+      await page.selectOption('#edition',alt);
+      await page.locator('.quote b').filter({hasText:'売り切れ'}).waitFor();
+      assert.match(await page.getAttribute('#product','href'),/search.rakuten/);
+      restocked=true;
+      await page.clock.fastForward(601000);
+      await page.locator('.quote b').filter({hasText:'120円'}).waitFor();
+      assert.equal(await page.getAttribute('#product','href'),products[alt]);
+      restocked=false;
+      await page.click('#compare-add');
+      await page.click('.compare-tools a');
+      await page.locator('#comparison table').waitFor();
+      await page.fill('#compare input','dm01-100');
+      await page.click('[data-add="dm01-100"]');
+      assert.equal(await page.locator('#comparison select').count(),3);
+      await page.locator('#comparison .quote').first().waitFor();
+      await fits();
+      await capture('guide-comparison');
+      await page.reload();
+      await page.locator('#comparison table').waitFor();
+      assert.equal(await page.locator('#comparison select').count(),3);
+      await page.click('.compare-bar button');
+      assert.equal(await page.locator('#comparison select').count(),0);
+      await page.goto(origin+'/cards/?saved=1');
+      await page.locator('.favorite-price b').filter({hasText:'値下がり'}).waitFor();
+      await page.click('#favorite-drops summary');
+      assert.equal(await page.locator('#favorite-drops .quote').count(),1);
+      await page.selectOption('.favorite-item select',alt);
+      assert(await page.locator('#favorite-drops').isHidden());
+      await page.goto(origin+'/decks/list/#'+id+':2,'+alt+':1');
+      await page.locator('[data-estimate]').filter({hasText:'小計 360円'}).waitFor();
+      const last=page.locator('.buy-row').last();
+      assert.match(await last.locator('.store-link').getAttribute('href'),/search.rakuten/);
+      await last.locator('[data-price]').fill('50');
+      assert.match(await page.innerText('[data-estimate]'),/合計 410円/);
+      await page.locator('.buy-row select').first().selectOption('1');
+      assert.match(await page.innerText('[data-estimate]'),/合計 230円/);
+      await page.check('[data-group]');
+      assert.match(await page.innerText('[data-estimate]'),/合計 230円/);
+      await fits();
+      await capture('guide-price');
+      await page.goto(origin+'/cards/compare/');
+      await page.fill('#compare input',alt);
+      await page.click('[data-add="'+alt+'"]');
+      await page.locator('#comparison td').filter({hasText:'入力単価 50円'}).waitFor();
+      await page.goto(origin+paths[18]);
+      await page.click('[data-cap="10000"]');
+      assert.match(await page.innerText('#budget output'),/3,555円.*6,445円/);
+      await fits();
+      await page.close();
+    }
+    if(!process.argv.includes('--photos-only')&&!process.argv.includes('--discovery-only'))await checkFeatures();
+    if(process.argv.includes('--features-only')){console.log('Features '+width+'px');continue}
     if(!process.argv.includes('--photos-only'))await checkDiscovery();
     if(process.argv.includes('--discovery-only')){console.log('Checked discovery '+width+'px');continue}
     await checkPhotoList();

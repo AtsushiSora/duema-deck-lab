@@ -1,3 +1,5 @@
+import {addComparison,initComparison} from './compare.js';
+import {watchQuotes,quoteNote,quoteFor} from './market.js';
 import {initSuggestions,initResults} from './discover.js';
 import {dailySpots, resultTile, productLabel, editionLinks, resultPrinting, resolvePrinting} from './shared.js';
 import {initNavigation,favoritePrints,showPhotos,paintBookmarks,savedIds,highlightSaved,initRecent,rememberPrinting,recentPrints} from './navigation.js';
@@ -154,9 +156,26 @@ function printingGallery(versions,choose){
     });
   };
 }
+if(get('compare'))initComparison(get('compare'));
 const picker=get('edition');
 if(picker){
   const products=JSON.parse(get('products').textContent);
+  const compare=get('compare-add');
+  compare.onclick=()=>addComparison(picker.value);
+  const price=document.createElement('div');
+  get('product').before(price);
+  const refreshPrice=()=>{
+    const q=quoteFor(picker.value,products[picker.value]);
+    price.innerHTML=quoteNote(q);
+    if(q?.soldOut){
+      get('product').href=editionLinks(get('card-name').textContent,picker.selectedOptions[0].dataset.number||picker.value).product;
+      get('product').textContent=productLabel();
+    }else if(products[picker.value]&&get('fallback').hidden){
+      get('product').href=products[picker.value];
+      get('product').textContent=productLabel(products[picker.value]);
+    }
+  };
+  if(Object.keys(products).length)watchQuotes(refreshPrice);
   const number=()=>picker.selectedOptions[0].dataset.number||picker.value;
   const copy=get('copy-number');
   const versions=[...picker.options].map(o=>({id:o.value,number:o.dataset.number}));
@@ -196,6 +215,7 @@ if(picker){
     picker.removeAttribute('aria-describedby');
     picker.querySelector('option[value=""]')?.remove();
     const id=picker.value, product=products[id];
+    compare.hidden=false;
     rememberPrinting(versions[0].id,id);
     const source=picker.selectedOptions[0].dataset.reference;
     const links=editionLinks(get('card-name').textContent,number(),product,source);
@@ -206,6 +226,7 @@ if(picker){
     get('current-print').textContent=number().toUpperCase();
     get('chosen').textContent=number().toUpperCase();
     get('fallback').hidden=true;
+    refreshPrice();
     showPrinting(id,()=>{
       get('product').href=editionLinks(get('card-name').textContent,number()).product;
       get('product').textContent=productLabel();
@@ -285,7 +306,7 @@ if(form){
       (saved&&!favorites.size?'<p>お気に入りはまだありません。<a href="/cards/">カード一覧</a>でカードの右のしおりを押すと、ここに保存できます。</p>':'<p>一致するカードがありません。名前の一部だけで試すか、<a href="/cards/">条件をすべて解除</a>してください。</p>');
     paintBookmarks();
     showPhotos(get('results'));
-    if(saved)paintList();
+    paintList();
     get('page').textContent=page+' / '+pages;
     get('page').parentElement.hidden=pages<=1;
     get('prev').disabled=page===1;get('next').disabled=page===pages;
@@ -326,6 +347,12 @@ if(budget){
       calculate();
     };
   }
+  for(const button of document.querySelectorAll('[data-cap]'))button.onclick=()=>{
+    const fields=budget.querySelectorAll('input');
+    [button.dataset.cap,button.dataset.total,0,0].forEach((amount,i)=>fields[i].value=amount);
+    calculate();
+    budget.scrollIntoView({block:'center'});
+  };
   budget.oninput=calculate;
   budget.onreset=()=>setTimeout(calculate);
   budget.onsubmit=e=>e.preventDefault();

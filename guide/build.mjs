@@ -6,6 +6,7 @@ import {fileURLToPath} from 'node:url';
 import {cardPrintings} from '../dist/card-printings.js';
 import {escapeHTML as e,cardPath,tile,bookmark,resultTile,productLabel,editionLinks} from './assets/shared.js';
 import {paths,origin,page,grid,search,headline,home,markdown,storeLink} from './layout.mjs';
+import {renderFeatures,featureLinks,tierGuide,suppliesByDeck} from './features.mjs';
 import {rankingCatalog} from './sales.mjs';
 import {readAds,destinations,supplyArticles} from './ads.mjs';
 
@@ -78,6 +79,7 @@ const cards=read('../dist/cards.json').cards.filter(c=>!c.deckSelectionError&&c.
     costs:faces.map(f=>f.cost).filter(n=>n!=null),type:faces.map(f=>f.typeText).join(' / '),
     ...(faces.length>1?{faces:faces.map(f=>({...(f.name&&!c.name.includes(f.name)?{faceName:f.name}:{}),type:f.typeText,civ:f.civilizationText||c.civ||'文明表記なし',cost:f.costText||'—',amount:f.cost??null}))}:{}),
     ...(tip||notes[c.id]?{guide:true}:{}),
+    power:faces.map(f=>f.powerText||'—').join(' / '),
     tags:[...new Set(faces.flatMap(tagsFor))],
     race:faces.map(f=>f.race).join(' '),prints:prints.slice(1)};
 });
@@ -150,7 +152,7 @@ for(let i=0;i<featured.length;i+=40){
 }
 render('/cards/events/','大会デッキの採用カード一覧',
   `大会デッキ${records.length}件に入った${featured.length}種類を採用件数順に紹介。各カードから採用枚数や組み合わせを確認できます。`,
-  `<h1>大会デッキの採用カード一覧</h1><p>2015〜2026年度の大会記録から、当サイトに収録した${records.length}件のメインデッキを集計しました。全${featured.length}種類を採用デッキ数が多い順に、同数なら合計枚数順に掲載しています。</p><p>同じ大会の複数のデッキを含みます。時期やルールが異なるため、現在の流行や勝率はこの数値だけでは判断できません。</p><a href="/decks/meta/">大会での組み合わせの読み方 →</a>${groups.join('')}`);
+  `<h1>大会デッキの採用カード一覧</h1><a href="/cards/ranking/">最新年度の採用ランキング →</a><p>2015〜2026年度の大会記録から、当サイトに収録した${records.length}件のメインデッキを集計しました。全${featured.length}種類を採用デッキ数が多い順に、同数なら合計枚数順に掲載しています。</p><p>同じ大会の複数のデッキを含みます。時期やルールが異なるため、現在の流行や勝率はこの数値だけでは判断できません。</p><a href="/decks/meta/">大会での組み合わせの読み方 →</a>${groups.join('')}`);
 // Keep ad markup out of the search index and the shopping list.
 for(const card of cards){
   const ids=[card.id,...card.prints];
@@ -159,14 +161,16 @@ for(const card of cards){
   const links=ids.filter(id=>products[id]);
   if(links.length)card.products=Object.fromEntries(links.map(id=>[id,products[id]]));
 }
+write('/guide-prices.json','{}');
 write('/photo-links.json',JSON.stringify(Object.fromEntries(cardImages)));
 const catalog=JSON.stringify(cards);
 write('/cards.json',catalog);
 write('/cards.json.gz',gzipSync(catalog,{level:9}));
 const guideGrid=grid([2,3,4,19]);
 const geld=[2,3,4,5].map(n=>byID.get('dm26rp4-SPR'+n));
+renderFeatures(render,byID,setPrints,records,evidence,geld);
 const picks=[...tips.keys()].map(k=>tile(byName.get(k))).join('');
-render('/',...meta[1],home(cards,cardImages,evidence,records.length)+headline('DM26-RP4','ゲルドを合体させる４枚','/cards/?q=DM26RP4','収録カードを見る')+
+render('/',...meta[1],home(cards,cardImages,evidence,records.length)+featureLinks+headline('DM26-RP4','ゲルドを合体させる４枚','/cards/?q=DM26RP4','収録カードを見る')+
   '<div class="tiles">'+geld.map(c=>tile(c)).join('')+'</div>'+headline('CARDS','組み合わせで覚える6枚','/cards/','一覧で探す')+
   '<div class="tiles">'+picks+'</div><a class="more" href="/cards/guide/">6枚の使い方を読む →</a>'+
   headline('SUPPLIES','サプライを選ぶ','/guides/')+guideGrid+
@@ -177,6 +181,7 @@ function select(label,key,items){
 }
 render('/cards/','デュエマのカード一覧・収録番号検索','デュエル・マスターズのカードを文明・種族・コスト・能力名・収録番号から探せます。',
   `<div class="catalog-title"><h1>カード一覧</h1><a class="more" href="/cards/events/">大会採用カード →</a><a id="my-list" href="/decks/list/" aria-live="polite" hidden>購入リスト</a></div>
+  ${featureLinks}
   <button id="toggle-filters" class="sub" type="button" aria-controls="filters" aria-expanded="false" hidden>検索条件を開く</button>
   <form id="filters" class="box"><div>${search}</div><div class="filters">
   ${select('文明','civ',['すべて','光','水','闇','火','自然','ゼロ','無色','文明表記なし'])}
@@ -187,6 +192,7 @@ render('/cards/','デュエマのカード一覧・収録番号検索','デュ�
   ${cardImages.size?'<label class="guided"><input type="checkbox" name="photos" value="1">商品画像あり</label>':''}
   <button type="reset" class="sub">条件をクリア</button><button type="button" class="sub" id="save-filter">条件を保存</button></div></div>
   <details id="saved-filters" hidden></details></form>
+  <details id="favorite-drops" hidden><summary></summary><div></div></details>
   <div class="catalog-status"><div class="result-tools"><p id="count" role="status">${count} 件</p>
   <div role="group" aria-label="表示形式"><button type="button" data-view="list" aria-pressed="true">リスト</button><button type="button" data-view="grid" aria-pressed="false">グリッド</button></div></div>
   <details><summary>検索のヒント</summary>
@@ -256,6 +262,7 @@ function detail(c){
     <a id="all" href="${links.all}">楽天で同名カードを探す（別の絵柄を含む）↗</a>
     <small>検索結果には、絵柄や加工が異なるカードも含まれます。注文前に商品写真と収録番号（<b id="number">${e((c.number||id).toUpperCase())}</b>）、枚数、状態、送料を含めた合計金額をご確認ください。在庫や価格は販売店によって異なります。</small></section></div>
 
+    <div class="compare-tools"><button id="compare-add" class="sub" hidden>比較に追加</button><a href="/cards/compare/">カード比較を見る →</a></div>
     ${assembly}
     ${pairBlocks.has(id)?headline('TIPS','一緒に使う・入れ替える')+'<div class="pair-grid">'+pairBlocks.get(id).join('')+'</div>':''}
     ${rows?`<article><h2>大会デッキでの採用例</h2><p>${summary}</p><ul>${rows}</ul><small>大会当時の構築です。<a href="https://dm.takaratomy.co.jp/rule/regulation/">現在の殿堂レギュレーション ↗</a></small>${archive}</article>`:''}
@@ -282,7 +289,7 @@ render(listPath,'不足カード・購入リスト','必要な枚数と手持ち
   ${example}<p><a href="#${preset(1)}">変更前の40枚で開く</a></p>
   ${attackExample}<p>絵柄違いは版ごとに集計します。別の版で代用する場合は、同じ1枚を二重に数えないようにしてください。デッキから開いたときは、URLにカード番号と必要枚数が含まれます。共有時はご注意ください。</p>`,false);
 render('/decks/','デッキ紹介','初心者向け・低予算・環境デッキ、構築済みデッキの比較と40枚の構築例。',
-  '<h1>デッキ紹介</h1>'+listLink+grid([17,18,16,14,15,13])+pairLink+archive);
+  '<h1>デッキ紹介</h1>'+listLink+grid([17,18,16,14,15,13])+pairLink+archive+suppliesByDeck);
 render('/guides/','サプライ','スリーブ、デッキケース、収納ボックス、プレイマットをサイズと使い方で選ぶ。',
   '<h1>サプライ</h1>'+guideGrid+headline('CHECKLIST','買い物の前に')+grid([8]));
 const lessons={
@@ -317,6 +324,8 @@ for(const [key,{title,body}] of Object.entries(content)){
   const id=Number(key);
   if(id===1)continue;
   let extra=id===15?example:[16,17,18].includes(id)?practice(id)+example+pairLink+listLink:'';
+  if([14,15,17].includes(id))extra+=suppliesByDeck;
+  if(id===18)extra=tierGuide(attackPreset,preset(1))+extra;
   if(id===19)extra=storeLink('楽天市場でプレイマットを検索','プレイマット');
   if([14,17,18].includes(id))extra=attackExample+extra;
   if(ads.size&&id===5)extra='<h2>広告について</h2><p>当サイトは楽天アフィリエイトに参加しています。広告リンクを経由した購入で、運営者が報酬を受け取ることがあります。記事は無料でお読みいただけます。</p>';

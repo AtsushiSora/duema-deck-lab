@@ -1,0 +1,72 @@
+import {origin} from './layout.mjs';
+import {normalize} from './assets/shared.js';
+import {validPrice,checkedQuote,lifetime} from './assets/market.js';
+
+const endpoint='https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260701';
+const kvKey='prices:v1';
+export const priceCron='5,15,25,35,45,55 * * * *';
+const enabled=env=>env.PRICE_SYNC==='1'&&env.RANKING&&env.RAKUTEN_APPLICATION_ID&&env.RAKUTEN_ACCESS_KEY;
+
+// Search only inside the reviewed shop. The listing slug is not necessarily
+// the numeric item ID used by the API. Never substitute another listing.
+export function matchQuote(items,url,name,time,old){
+  if(!Array.isArray(items))return null;
+  const matches=items.filter(row=>{
+    if(typeof row?.itemUrl!=='string'||typeof row.itemName!=='string')return false;
+    const parts=row.itemUrl.match(/^https?:\/\/item\.rakuten\.co\.jp\/([\w-]+\/[\w.-]+)\/?(?:[?#].*)?$/);
+    return parts&&'https://item.rakuten.co.jp/'+parts[1]+'/'===url&&normalize(row.itemName).includes(normalize(name));
+  });
+  if(matches.length!==1)return null;
+  const [row]=matches;
+  if([0,'0'].includes(row.availability))return {url,time,soldOut:true};
+  if(![1,'1'].includes(row.availability)||!validPrice(row.itemPrice))return null;
+  const last=checkedQuote(old,url,time);
+  return {url,time,soldOut:false,price:row.itemPrice,...(last?.price?{previous:last.price}:{})};
+}
+
+export function publicQuotes(catalog,state,now){
+  const result={};
+  for(const [url,{edition}] of Object.entries(catalog)){
+    const q=state?.values?.[edition];
+    const clean=checkedQuote(q,url,now);
+    if(!clean)continue;
+    if(clean.drop)clean.previous=clean.price+clean.drop;
+    delete clean.drop;
+    result[edition]=clean;
+  }
+  return result;
+}
+export async function refreshPrices(env,catalog,now=Date.now(),request=fetch,wait=ms=>new Promise(r=>setTimeout(r,ms))){
+  if(!enabled(env))return 'disabled';
+  const entries=Object.entries(catalog);
+  if(!entries.length)return 'empty';
+  const state=await env.RANKING.get(kvKey,'json');
+  const values=publicQuotes(catalog,state,now);
+  let cursor=Number.isSafeInteger(state?.cursor)&&state.cursor>=0?state.cursor%entries.length:0;
+  const batch=Math.min(12,entries.length);
+  for(let i=0;i<batch;i++){
+    if(i)await wait(1100);
+    const [url,{edition,card}]=entries[cursor];
+    const query=new URLSearchParams({applicationId:env.RAKUTEN_APPLICATION_ID,format:'json',formatVersion:'2',
+      keyword:card.name.split(' / ')[0],shopCode:new URL(url).pathname.split('/')[1],availability:'0',
+      elements:'itemName,itemUrl,itemPrice,availability'});
+    const response=await request(endpoint+'?'+query,{headers:{accessKey:env.RAKUTEN_ACCESS_KEY,Origin:origin,Referer:origin+'/'},
+      redirect:'error',signal:AbortSignal.timeout(8000)});
+    if(!response.ok&&response.status!==400)throw Error('楽天の商品情報を取得できません');
+    const data=response.ok?await response.json():null;
+    const quote=matchQuote(data?.Items??data?.items,url,card.name,now,values[edition]);
+    if(quote)values[edition]=quote;
+    else delete values[edition];
+    cursor=(cursor+1)%entries.length;
+  }
+  await env.RANKING.put(kvKey,JSON.stringify({cursor,values}),{expirationTtl:lifetime/1000});
+  return 'updated';
+}
+
+export async function servePrices(env,catalog,now=Date.now()){
+  let values={};
+  if(enabled(env))try{
+    values=publicQuotes(catalog,await env.RANKING.get(kvKey,'json'),now);
+  }catch{}
+  return Response.json(values,{headers:{'cache-control':'no-store'}});
+}

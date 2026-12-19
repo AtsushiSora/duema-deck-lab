@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {rankingCatalog,refreshRanking,rankedTemplate,rankingWorker} from './sales.mjs';
+import {priceCron,matchQuote,refreshPrices,servePrices} from './prices.mjs';
 import {home,origin} from './layout.mjs';
 
 const day='2026-12-19';
@@ -20,10 +21,11 @@ function setup(){
   }};
   return {writes,env};
 }
-test('the template schedules one daily refresh at noon JST, only the homepage needs the Worker',()=>{
+test('the template keeps daily ranking and opt-in price checks separate',()=>{
   const config=JSON.parse(readFileSync(new URL('wrangler.ranking.example.json',import.meta.url)));
-  assert.deepEqual(config.triggers.crons,['0 3 * * *']);
-  assert.deepEqual(config.assets.run_worker_first,['/guide/']);
+  assert.deepEqual(config.triggers.crons,['0 3 * * *',priceCron]);
+  assert.deepEqual(config.assets.run_worker_first,['/guide/','/guide-prices.json']);
+  assert.equal(config.vars.PRICE_SYNC,'0');
   assert.equal(config.kv_namespaces[0].binding,'RANKING');
   assert(!JSON.stringify(config).includes('RAKUTEN_ACCESS_KEY'));
 });
@@ -104,4 +106,35 @@ test('a visitor can only read today’s approved pick, failures and other paths 
     assert.equal(await (await worker.fetch(request,{ASSETS,RANKING})).text(),html);
   }
   for(const path of ['/','/cards/'])assert.equal(await (await worker.fetch(new Request(origin+path),env)).text(),html);
+});
+
+test('scheduled shop check matches the reviewed item only and never sends a key to the browser',async()=>{
+  const {env,writes}=setup();
+  const now=Date.now();
+  let count=0;
+  env.RANKING.get=async()=>writes.at(-1)?.data;
+  const request=async(uri,options)=>{
+    count++;
+    const q=new URL(uri);
+    assert.equal(q.searchParams.get('availability'),'0');
+    assert.equal(q.searchParams.get('shopCode'),'example');
+    assert.equal(options.headers.accessKey,'fake-access');
+    return Response.json({Items:[{...item,itemPrice:count===1?250:100}]});
+  };
+  assert.equal(await refreshPrices(env,catalog,now,request),'disabled');
+  assert.equal(count,0);
+  env.PRICE_SYNC='1';
+  assert.equal(await refreshPrices(env,catalog,now-1000,request),'updated');
+  assert.equal(await refreshPrices(env,catalog,now,request),'updated');
+  const snap=await (await servePrices(env,catalog,now)).json();
+  assert.deepEqual(snap.second,{url,time:now,price:100,soldOut:false,previous:250});
+  assert(!JSON.stringify(writes).includes('fake-'));
+  assert.deepEqual(await (await servePrices(env,{},now)).json(),{});
+  assert.deepEqual(await (await servePrices(env,catalog,now+43200000)).json(),{});
+  assert.equal(count,2);
+  assert.equal(matchQuote([{...item,availability:0}],url,card.name,now).soldOut,true);
+  for(const change of [{itemName:'別商品'},{itemUrl:url+'other'},{availability:null},{itemPrice:-1}]){
+    assert.equal(matchQuote([{...item,itemPrice:100,...change}],url,card.name,now),null);
+  }
+  assert.equal(matchQuote([],url,card.name,now),null);
 });

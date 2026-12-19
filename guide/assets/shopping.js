@@ -1,6 +1,7 @@
+import {watchQuotes,quoteNote,quoteFor,estimate,yen,validPrice,priceKey,readPrices} from './market.js';
 import {fetchCards} from './catalog.js';
-import {tile,resultTile,editionLinks,productLabel,escapeHTML as e} from './shared.js';
-import {notify,showPhotos,paintBookmarks,savePrinting} from './navigation.js';
+import {cardPath,resultPrinting,tile,resultTile,editionLinks,productLabel,escapeHTML as e} from './shared.js';
+import {notify,showPhotos,paintBookmarks,savePrinting,savedIds,favoritePrints,recentPrints} from './navigation.js';
 
 const numberFor=(card,id)=>(id===card.id&&card.number||id).toUpperCase();
 const indexes=new WeakMap();
@@ -100,6 +101,7 @@ export function favoriteTile(card,printing,photosOnly=false){
   const id=prints.includes(printing)?printing:prints[0];
   const select=prints.map(p=>`<option value="${e(p)}" ${p===id?'selected':''}>${e(numberFor(card,p))}</option>`).join('');
   return `<div class="favorite-item" data-id="${e(card.id)}">${resultTile(card,id)}
+    <div class="favorite-price"></div>
     <div class="favorite-tools">
       <label>収録番号（自動保存）<select aria-label="${e(card.name)}の収録番号" ${prints.length===1?'disabled':''}>${select}</select></label>
       <div class="favorite-action"><a href="/decks/list/">購入リスト →</a><div class="quantity"></div></div>
@@ -108,7 +110,21 @@ export function favoriteTile(card,printing,photosOnly=false){
 export function initFavoriteList(cards,root){
   const byId=new Map(cards.map(c=>[c.id,c]));
   function paint(){
+    const drops=document.getElementById('favorite-drops');
+    drops.hidden=true;
     if(document.getElementById('my-list').hidden)return;
+    const pins=favoritePrints(),recent=recentPrints(),links=[];
+    for(const key of savedIds()){
+      const card=byId.get(key);
+      if(!card)continue;
+      const id=resultPrinting(card,[],pins.get(key)||recent.get(key));
+      const quote=quoteFor(id,card.products?.[id]);
+      if(!quote?.drop)continue;
+      links.push(`<a href="${cardPath(key)}?print=${encodeURIComponent(id)}">${e(card.name)}（${e(numberFor(card,id))}）</a>${quoteNote(quote)}`);
+    }
+    drops.hidden=!links.length;
+    drops.querySelector('summary').textContent='お気に入り全体の値下がり（'+links.length+'件）';
+    drops.querySelector('div').innerHTML=links.join('');
     let rows;
     try{rows=personalRows(cards)}catch{rows=[];notify('購入リストを読み込めませんでした。')}
     const counts=new Map(rows.map(r=>[r.id,r.need]));
@@ -116,6 +132,7 @@ export function initFavoriteList(cards,root){
     for(const item of root.querySelectorAll('.favorite-item')){
       const id=item.querySelector('select').value;
       const card=byId.get(item.dataset.id);
+      item.querySelector('.favorite-price').innerHTML=quoteNote(quoteFor(id,card.products?.[id]));
       const need=counts.get(id)||0;
       item.querySelector('.favorite-action a').hidden=!need;
       item.querySelector('.quantity').innerHTML=controls(need,card.name+' '+numberFor(card,id));
@@ -141,6 +158,7 @@ export function initFavoriteList(cards,root){
     focus.focus({preventScroll:true});
   });
   addEventListener('storage',event=>{if(!event.key||event.key===personalKey)paint()});
+  watchQuotes(paint);
   return paint;
 }
 
@@ -151,8 +169,10 @@ export function storeLink(card,id){
 }
 
 export async function startList(root){
-  let cards,byShop=false;
+  let cards,byShop=false,refreshPrices=()=>{};
+  const manual=readPrices();
   function draw(onlyMissing=false){
+    refreshPrices=()=>{};
     const personal=!location.hash;
     let rows;
     try{rows=personal?personalRows(cards):listRows(cards,location.hash)}
@@ -180,6 +200,7 @@ export async function startList(root){
       <div class="basket-actions"><button class="sub" data-copy>不足分をコピー</button>
       ${personal?'':'<button data-bulk>不足分を購入リストに追加</button>'}</div>
       <div class="basket-tools"><label><input type="checkbox" data-group> 楽天ショップ別に表示</label></div>
+      <div class="estimate"><b data-estimate aria-live="polite"></b><small>不足枚数で計算します。送料別。入力した単価はこのタブ内で優先します。</small></div>
       <small role="status"></small><textarea hidden readonly aria-label="不足分の一覧"></textarea>
       <small data-save></small>
     </section>`+rows.map(({card,id,need},i)=>{
@@ -192,6 +213,8 @@ export async function startList(root){
       <div class="basket-tools"><label>手持ち <select aria-label="${e(card.name+' '+id+' の手持ち枚数')}">
       ${Array.from({length:need+1},(_,i)=>'<option value="'+i+'">'+i+'枚</option>').join('')}</select></label>
       <label><input type="checkbox" aria-label="${e(card.name+' '+id+' を全枚数所持')}"> 全枚数あり</label><b data-missing></b></div>
+      <div class="line-quote"></div>
+      <div class="unit-row"><label>単価（円）<input data-price inputmode="numeric" type="text" maxlength="8" value="${manual[id]??''}" placeholder="未入力" aria-label="${e(card.name+' '+id+' の単価')}"></label><b data-subtotal></b></div>
       ${storeLink(card,id)}
     </section>`}).join('');
     const find=s=>root.querySelector(s);
@@ -203,6 +226,22 @@ export async function startList(root){
     group.onchange=()=>{byShop=group.checked;draw(filter.checked);root.querySelector('[data-group]').focus({preventScroll:true})};
     const headings=root.querySelectorAll('.shop-title');
     let text='';
+    refreshPrices=()=>{
+      const {total,unknown,amounts}=estimate(shortages(rows,owned),manual);
+      find('[data-estimate]').textContent=unknown?'小計 '+yen(total)+'（単価未確認 '+unknown+'枚）':'不足分の合計 '+yen(total);
+      amounts.forEach(({quote,amount},i)=>{
+        const box=boxes[i],{card,id}=rows[i];
+        box.querySelector('.line-quote').innerHTML=quoteNote(quote);
+        const field=box.querySelector('[data-price]');
+        field.placeholder=quote?.price?String(quote.price):'未入力';
+        box.querySelector('[data-subtotal]').textContent=amount==null?'—':yen(amount);
+        const url=quote?.soldOut?null:card.products?.[id];
+        const link=box.querySelector('.store-link');
+        link.href=editionLinks(card.name,numberFor(card,id),url).product;
+        link.textContent=productLabel(url);
+        link.setAttribute('aria-label',card.name+' '+numberFor(card,id)+' '+productLabel(url));
+      });
+    };
     function update(save=true){
       const current=shortages(rows,owned);
       const todo=current.filter(r=>r.missing);
@@ -236,6 +275,7 @@ export async function startList(root){
         row.querySelector('[data-missing]').textContent=missing?'あと'+missing+'枚':'そろった';
         row.hidden=filter.checked&&!missing;
       });
+      refreshPrices();
       if(save)try{
         if(Object.keys(owned).length)sessionStorage.setItem(key,JSON.stringify(owned));
         else sessionStorage.removeItem(key);
@@ -243,6 +283,17 @@ export async function startList(root){
     }
     boxes.forEach((box,i)=>{
       const {id,need}=rows[i];
+      const price=box.querySelector('[data-price]');
+      price.oninput=()=>{
+        const value=price.value.normalize('NFKC').trim();
+        const valid=/^\d+$/.test(value)&&validPrice(+value);
+        price.setAttribute('aria-invalid',String(Boolean(value&&!valid)));
+        if(valid)manual[id]=+value;
+        else delete manual[id];
+        try{sessionStorage.setItem(priceKey,JSON.stringify(manual))}
+        catch{find('[data-save]').textContent='この環境では入力を保存できません。'}
+        refreshPrices();
+      };
       if(personal)for(const button of box.querySelectorAll('[data-step]')){
         button.onclick=()=>{
           if(!adjust(cards,id,Number(button.dataset.step)))return;
@@ -284,4 +335,5 @@ export async function startList(root){
   window.addEventListener('pageshow',event=>{if(event.persisted&&!location.hash)draw()});
   window.addEventListener('hashchange',()=>{draw();root.scrollIntoView({block:'start'})});
   draw();
+  watchQuotes(()=>refreshPrices());
 }
