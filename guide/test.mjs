@@ -356,7 +356,7 @@ test('DM26-RP4 guide maps every printing and all four pieces to the correct face
 });
 
 import {planReviews} from './queue.mjs';
-import {report} from './metrics.mjs';
+import {report,guidePaths} from './metrics.mjs';
 import {checkFiles,checkPublicContent} from './output.mjs';
 import {fileURLToPath} from 'node:url';
 import {nameKey} from '../dist/catalogue.js';
@@ -407,13 +407,30 @@ test('a second printing does not advance any Rakuten review milestone',()=>{
   }
 });
 test('offline monthly report ranks pages without exposing visitor details or attributing orders',()=>{
-  const known=new Set(['/','/decks/']);
-  const input={month:'2026-12',pages:[{path:'/',views:5,impressions:0,clicks:0},{path:'/decks/',views:9,impressions:80,clicks:1}],rakuten:{clicks:2,orders:1,confirmedYen:3}};
+  const known=guidePaths(read('/sitemap.xml'));
+  assert(known.has('/guide/')&&!known.has('/'));
+  const input={month:'2026-12',pages:[{path:'/guide/',views:5,impressions:0,clicks:0},{path:'/decks/',views:9,impressions:80,clicks:1}],rakuten:{clicks:2,orders:1,confirmedYen:3}};
   const result=report(input,known);
-  assert(result.indexOf('|/decks/|')<result.indexOf('|/|'));
+  assert(result.indexOf('|/decks/|')<result.indexOf('|/guide/|'));
   assert(result.includes('1.25%')&&result.includes('|—|'));
   input.pages[0].path='/?q=private';
   assert.throws(()=>report(input,known));
+});
+test('offline monthly report distinguishes pending counts from zero',()=>{
+  const known=guidePaths(read('/sitemap.xml'));
+  const input={month:'2026-12',pages:[
+    {path:'/guide/',views:null,impressions:500,clicks:null},
+    {path:'/decks/',views:0,impressions:10,clicks:0}
+  ],rakuten:{clicks:0,orders:0,confirmedYen:null}};
+  const result=report(input,known);
+  assert(result.includes('閲覧 未集計、検索表示 510件、検索クリック 未集計、検索CTR 未集計'));
+  assert(result.includes('クリック 0件、注文 0件、確定報酬 未集計'));
+  assert(result.includes('/decks/ の見出し')&&result.includes('|/guide/|未集計|500|未集計|未集計|'));
+  assert(result.indexOf('|/decks/|')<result.indexOf('|/guide/|'));
+  for(const value of [undefined,'',-1,501]){
+    input.pages[0].clicks=value;
+    assert.throws(()=>report(input,known));
+  }
 });
 test('Rakuten alternate shop photos are limited to the same shop and size',()=>{
   const id='test',productUrl='https://item.rakuten.co.jp/shop/item/';
