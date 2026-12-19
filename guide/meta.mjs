@@ -39,24 +39,31 @@ export function renderMeta(week,decks,byID){
         <div class="meta-key">${photo?'<div class="list-photo" data-photo="'+e(photo)+'"><span>楽天広告 ↗</span></div>':''}
         <div><b>キーカード</b>${keyLinks}</div></div>
         <dl><dt>強みと回し方</dt><dd>${e(d.plan)}</dd><dt>弱点</dt><dd>${e(d.weak)}</dd><dt>対策</dt><dd>${e(d.counter)}</dd></dl>
-        <h3>構築例<span>40枚</span></h3>
-        <a class="meta-source" href="${e(d.url)}">${e(d.source)} ↗</a>
-        <ul class="meta-list">${recipe}</ul>
-        <div class="meta-cost" hidden><label>予算の目安 <input inputmode="numeric" maxlength="8" placeholder="未確認分の平均単価" aria-label="${e(d.name)}の価格未確認カードの平均単価（円）"> 円／枚</label>
-        <output aria-live="polite"></output></div>
-        <a class="btn" href="/decks/list/#${list}">不足分と購入金額を調べる</a>
         <a class="btn try-deck" href="${origin}/#try=${game}">対戦アプリで試す ↗</a>
-        <small>自分のデッキとして編集画面で開きます。保存すると対戦で選べます。</small>
+        <a class="btn" href="/decks/list/#${list}">不足分と購入金額を調べる</a>
+        <small>アプリで編集・保存すると対戦で使えます。</small>
+        <details class="meta-cost" hidden>
+          <summary>40枚の予算を試算する</summary>
+          <label>価格が未確認のカードの平均単価（円／枚）
+            <input inputmode="numeric" maxlength="8" placeholder="例　200" aria-label="${e(d.name)}の価格未確認カードの平均単価（円）">
+          </label>
+          <output aria-live="polite"></output>
+        </details>
+        <h3>構築例<span>40枚</span></h3>
+        <ul class="meta-list">${recipe}</ul>
       </div>
     </details>`;
   });
   return `<section id="meta-week">
-    <div class="meta-week"><b>オリジナルCS　入賞件数順</b><small>${date(week.from)} 〜 ${date(week.to)}</small>
-    <p>入賞${week.total}件のうち、上位${weekly.length}系統で${placed}件（約${Math.round(placed/week.total*100)}％）。使用率や勝率とは異なります。</p>
-    <a href="${e(week.source)}">田園補完計画の週間集計 ↗</a></div>
-    <p>デッキ名をタップして、回し方や40枚の内訳を確認できます。</p>
+    <div class="meta-week"><b>オリジナルCS　入賞件数順</b><small>${date(week.from)} 〜 ${date(week.to)}</small></div>
     ${parts.join('')}
-    <small>集計は同系統の別構築を含みます。各40枚は出典に記載の構築例で、集計週以外の大会や公式解説も含みます。購入リストの絵柄は大会使用版と異なる場合があります。</small>
+    <details class="meta-sources">
+      <summary>集計方法とレシピの出典</summary>
+      <p><a href="${e(week.source)}">田園補完計画の週間集計 ↗</a>をもとに、同じ系統のデッキをまとめて入賞件数順に掲載しています。同数は同順位です。</p>
+      <p>入賞${week.total}件のうち、上位${weekly.length}系統で${placed}件（約${Math.round(placed/week.total*100)}％）。使用率や勝率とは異なります。</p>
+      <p>40枚の構築例には、集計週以外の大会や公式解説のレシピも含みます。購入リストの絵柄は大会使用版と異なる場合があります。</p>
+      <ul>${weekly.map(({deck:d})=>`<li><b>${e(d.name)}</b><a href="${e(d.url)}">${e(d.source)} ↗</a></li>`).join('')}</ul>
+    </details>
     ${parts.some(p=>p.includes('data-photo='))?'<small>広告　商品画像は楽天市場へのリンクです。購入により当サイトが報酬を受け取る場合があります。</small>':''}
   </section>`;
 }

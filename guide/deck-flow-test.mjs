@@ -149,7 +149,7 @@ try{
   if(combined){
     await page.goto(guide+'/decks/meta/');
     const row=page.locator('.meta-deck').first();
-    await row.locator('summary').tap();
+    await row.locator(':scope > summary').tap();
     const target=await row.locator('.try-deck').getAttribute('href');
     const recipe=JSON.parse(decodeURIComponent(new URL(target).hash.slice(5)));
     await row.locator('.try-deck').tap();

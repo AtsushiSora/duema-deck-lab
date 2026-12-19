@@ -293,22 +293,14 @@ render('/decks/','デッキ紹介','初心者向け・低予算・環境デッ�
   '<h1>デッキ紹介</h1>'+listLink+grid([17,18,16,14,15,13])+pairLink+archive+suppliesByDeck);
 render('/guides/','サプライ','スリーブ、デッキケース、収納ボックス、プレイマットをサイズと使い方で選ぶ。',
   '<h1>サプライ</h1>'+guideGrid+headline('CHECKLIST','買い物の前に')+grid([8]));
-const lessons={
-  16:[
-   ['赤零ジョーカーズ','攻撃前に手札を何枚残せるか数えます。１体目でシールドを割った後、手札から次に何を出せるかを確認しましょう。',['dm26rp3-S005','dmex12-s03']],
-   ['創世竜系','自分の場に２体しか出せないとしたら、どの２体を残しますか。登場時に仲間を呼ぶカードは、呼んだ仲間の分も数えます。',['dm25rp4-012']],
-   ['リースバイク','攻撃を急ぐ場合と、先に相手の展開を抑える場合を比べましょう。自分の手札と相手のマナを見て決めます。',['dm25rp3-DM1','dm22rp1-049']]
-  ],
-  17:[
+function beginnerPractice(){
+ const lessons=[
    ['自分から攻めたい','「攻めの王道」で練習。最初に出した１体が次のターンに攻撃できるか、タップと召喚酔いを確認しましょう。',['dm01-100']],
    ['相手の攻撃を受け止めたい','「守りの王道」で練習。シールドから呪文を唱えられたとき、手札に出せるブロッカーが残っているか確かめましょう。',['dm16-007','dmrp09-s03']],
    ['墓地から仲間を呼びたい','「技の王道」で練習。墓地に置かれたカードを並べて、手札や場からどのカードを使えば出せるか探します。',['dm22rp1-017','dm22rp1-1B']]
-  ]
-};
-function practice(id){
- if(!lessons[id])return '';
- return '<section class="practice"><h2>'+(id===16?'対戦前の確認メモ':'好きな遊び方から選ぶ')+'</h2>'+
- lessons[id].map(([title,tip,ids])=>'<details><summary>'+e(title)+'</summary><p>'+e(tip)+'</p><div class="tiles">'+ids.map(id=>tile(byID.get(id))).join('')+'</div></details>').join('')+'</section>';
+ ];
+ return '<section class="practice"><h2>好きな遊び方から選ぶ</h2>'+
+ lessons.map(([title,tip,ids])=>'<details><summary>'+e(title)+'</summary><p>'+e(tip)+'</p><div class="tiles">'+ids.map(id=>tile(byID.get(id))).join('')+'</div></details>').join('')+'</section>';
 }
 const budget=`<form class="budget" id="budget"><h3>送料込みの予算チェック</h3>
 <div class="examples"><span>掲載例で試す</span>${['攻め','力','守り'].map((name,i)=>'<button type="button" class="sub" data-example="'+[1650,1762,1905][i]+'">'+name+'の王道</button>').join('')}</div>
@@ -324,7 +316,8 @@ function supplyLinks(id){
 for(const [key,{title,body}] of Object.entries(content)){
   const id=Number(key);
   if(id===1)continue;
-  let extra=id===15?example:[16,17,18].includes(id)?practice(id)+example+pairLink+listLink:'';
+  let extra=id===15?example:'';
+  if(id===17||id===18)extra=(id===17?beginnerPractice():'')+example+pairLink+listLink;
   if([14,15,17].includes(id))extra+=suppliesByDeck;
   if(id===18)extra=tierGuide(attackPreset,preset(1))+extra;
   if(id===19)extra=storeLink('楽天市場でプレイマットを検索','プレイマット');

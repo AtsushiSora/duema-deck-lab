@@ -332,21 +332,35 @@ try{
       await capture('guide-meta');
       const items=page.locator('.meta-deck');
       assert(await items.count()>=10);
+      const sources=page.locator('.meta-sources');
+      assert(!await sources.locator('ul').isVisible());
+      await sources.locator('summary').click();
+      assert.equal(await sources.locator('li a:visible').count(),await items.count());
+      await fits();
+      await sources.locator('summary').click();
       for(const item of await items.all()){
-        await item.locator('summary').click();
+        await item.locator(':scope > summary').click();
         await fits();
-        await item.locator('summary').click();
+        await item.locator(':scope > summary').click();
       }
       const one=items.first();
-      await one.locator('summary').click();
-      await one.locator('summary').evaluate(e=>e.scrollIntoView({block:'start'}));
+      await one.locator(':scope > summary').click();
+      await one.locator(':scope > summary').evaluate(e=>e.scrollIntoView({block:'start'}));
       await capture('guide-meta-detail');
+      const cost=one.locator('.meta-cost');
+      await cost.locator('summary').waitFor();
+      assert(!await cost.locator('input').isVisible());
+      await cost.locator('summary').click();
+      await fits();
       await one.locator('.meta-cost input').fill('２００');
       assert.match(await one.locator('output').innerText(),/8,000円/);
       const {print,count}=await one.locator('.meta-list li').first().evaluate(li=>({...li.dataset}));
       await page.evaluate(id=>sessionStorage.setItem('guide.unitPrices.v1',JSON.stringify({[id]:100})),print);
       await one.locator('.meta-cost input').fill('300');
       assert((await one.locator('output').innerText()).includes((12000-200*count).toLocaleString('ja-JP')+'円'));
+      await cost.locator('summary').click();
+      assert(!await cost.locator('input').isVisible());
+      assert(await one.locator('.try-deck').isVisible());
       await one.locator('.btn:not(.try-deck)').click();
       await page.locator('.basket h2').filter({hasText:'全40枚'}).waitFor();
       await fits();
@@ -490,7 +504,7 @@ try{
         assert.equal(await page.locator('#results .tile').getAttribute('href'),'/cards/dm16-007/');
         await fits();
       }
-      if([paths[16],paths[17]].includes(url))await page.locator('.practice summary').first().click();
+      if(url===paths[17])await page.locator('.practice summary').first().click();
       await fits();
     }
     await page.locator('#budget input').last().fill('400');

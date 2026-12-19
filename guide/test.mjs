@@ -369,11 +369,12 @@ test('delivery contains only approved static files, without private input, old a
   assert(!get('/decks/list/').includes('google-site-verification'));
 });
 test('deck lessons, examples and purchase lists remain accessible',()=>{
-  for(const id of [16,17]){
-    const html=get(paths[id]);
-    assert.match(html,/class="practice".*?<details><summary>/s);
-    assert(html.includes('/decks/list/#'));
-  }
+  const beginner=get(paths[17]);
+  assert.match(beginner,/class="practice".*?<details><summary>/s);
+  assert(beginner.includes('/decks/list/#'));
+  const meta=get(paths[16]);
+  assert.doesNotMatch(meta,/class="practice"|「守りの王道」|対戦前の確認メモ|同じ初手|トップに戻る|2026年12月の対戦例/);
+  assert(meta.includes('/decks/list/#')&&meta.includes('/rule/regulation/'));
   const html=get(paths[18]);
   assert.deepEqual([...html.matchAll(/data-example="(\d+)"/g)].map(m=>Number(m[1])),[1650,1762,1905]);
 });
@@ -727,10 +728,16 @@ test('weekly decks keep tied ranks and carry all 40 supported cards to shopping 
   const sorted=weeklyRows(week,decks);
   const html=get(paths[16]);
   assert.equal(html.match(/class="meta-deck"/g).length,sorted.length);
-  assert(html.includes(week.source));
+  const [ranking,sources]=html.split('<details class="meta-sources">');
+  assert(sources.includes(week.source)&&!ranking.includes(week.source));
+  assert.equal((ranking.match(/href="\/decks\/list\/#/g)||[]).length,sorted.length);
+  assert(!sources.includes('class="meta-deck"'));
   for(const {slug,deck:d,rank,count} of sorted){
-    const part=html.split('id="meta-'+slug+'">')[1].split('</details>')[0];
-    assert(part.includes(rank+'位</b>')&&part.includes(count+'件</strong>')&&part.includes(d.url));
+    const part=ranking.split('id="meta-'+slug+'">')[1].split('<details class="meta-deck"')[0];
+    assert(part.includes(rank+'位</b>')&&part.includes(count+'件</strong>'));
+    assert(sources.includes('<b>'+d.name+'</b><a href="'+d.url+'">')&&!part.includes(d.url));
+    assert(part.includes('<details class="meta-cost" hidden>'));
+    assert(part.indexOf('class="btn try-deck"')<part.indexOf('class="meta-list"'));
     const hash=new URL(part.match(/class="btn try-deck" href="([^"]+)"/)[1]).hash;
     const parsed=guideRecipe(hash,registry);
     assert.equal(parsed.name,d.name);
