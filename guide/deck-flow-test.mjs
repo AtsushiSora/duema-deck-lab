@@ -104,9 +104,8 @@ try{
       await page.setViewportSize({width,height:667});
       const rect=await link.boundingBox();
       const grid=await page.locator('.dashboard-grid').boundingBox();
-      const foot=await page.locator('.dashboard-foot').boundingBox();
       assert(rect&&rect.height>=44&&rect.x>=0&&rect.x+rect.width<=width);
-      assert(grid.y+grid.height<=rect.y&&rect.y+rect.height<=foot.y);
+      assert(rect.y+rect.height<=grid.y,'The guide should appear above the four home actions');
       await link.scrollIntoViewIfNeeded();
       await link.tap({trial:true});
       assert.equal(await page.locator('.dashboard-grid .home-card').count(),4);
