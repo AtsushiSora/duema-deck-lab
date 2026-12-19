@@ -1,11 +1,14 @@
 import {fetchCards} from './catalog.js';
-import {tile,escapeHTML as e} from './shared.js';
+import {tile,resultTile,escapeHTML as e} from './shared.js';
+import {notify} from './navigation.js';
 
 const numberFor=(card,id)=>(id===card.id&&card.number||id).toUpperCase();
+const indexes=new WeakMap();
 export function listRows(cards,hash){
   if(!hash||hash==='#')return [];
   if(hash.length>16000)throw Error('size');
-  const catalog=new Map(cards.flatMap(c=>[c.id,...c.prints].map(p=>[p,c])));
+  if(!indexes.has(cards))indexes.set(cards,new Map(cards.flatMap(c=>[c.id,...c.prints].map(p=>[p,c]))));
+  const catalog=indexes.get(cards);
   const rows=new Map();
   let total=0;
   for(const token of hash.replace(/^#/,'').split(',')){
@@ -24,25 +27,123 @@ export function shortages(rows,owned){
   });
 }
 
+const personalKey='guide.purchaseList.v1';
+const ownedKey='shopping:personal';
+const totalNeeded=rows=>rows.reduce((n,row)=>n+row.need,0);
+function personalRows(cards){
+  let value;
+  try{value=localStorage.getItem(personalKey)}catch{return []}
+  return listRows(cards,value);
+}
+export function changeQuantity(rows,id,step){
+  const counts=new Map(rows.map(r=>[r.id,r.need]));
+  const need=(counts.get(id)||0)+step;
+  if(need<0||!Number.isInteger(need)||totalNeeded(rows)+step>300)return null;
+  if(need)counts.set(id,need);
+  else counts.delete(id);
+  return [...counts].map(([print,count])=>encodeURIComponent(print)+':'+count).join(',');
+}
+function adjust(cards,id,step){
+  try{
+    const rows=personalRows(cards);
+    const value=changeQuantity(rows,id,step);
+    if(value===null){
+      notify('購入リストは合計300枚までです。');
+      return false;
+    }
+    if(value)localStorage.setItem(personalKey,value);
+    else localStorage.removeItem(personalKey);
+    if(step<0){
+      try{
+        const owned=JSON.parse(sessionStorage.getItem(ownedKey));
+        if(owned?.[id]){
+          const remaining=rows.find(r=>r.id===id).need+step;
+          if(remaining)owned[id]=Math.min(remaining,owned[id]);
+          else delete owned[id];
+          sessionStorage.setItem(ownedKey,JSON.stringify(owned));
+        }
+      }catch{}
+    }
+    return true;
+  }catch{
+    notify('購入リストを保存できませんでした。ブラウザの保存設定をご確認ください。');
+    return false;
+  }
+}
+function controls(need,name){
+  if(!need)return '<button type="button" data-step="1">＋ 購入リストに追加</button>';
+  return `<button type="button" data-step="-1" aria-label="${e(name)}を${need===1?'購入リストから削除':'1枚減らす'}">${need===1?'削除':'−'}</button>
+    <strong aria-live="polite">${need}枚</strong>
+    <button type="button" data-step="1" aria-label="${e(name)}を1枚増やす">＋</button>`;
+}
+export function favoriteTile(card,printing){
+  const prints=[card.id,...card.prints];
+  const id=prints.includes(printing)?printing:card.id;
+  const select=prints.map(p=>`<option value="${e(p)}" ${p===id?'selected':''}>${e(numberFor(card,p))}</option>`).join('');
+  return `<div class="favorite-item" data-id="${e(card.id)}">${resultTile(card,id)}
+    <div class="favorite-tools">
+      <label>収録番号<select aria-label="${e(card.name)}の収録番号" ${prints.length===1?'disabled':''}>${select}</select></label>
+      <div class="favorite-action"><a href="/decks/list/">購入リスト →</a><div class="quantity"></div></div>
+    </div></div>`;
+}
+export function initFavoriteList(cards,root){
+  const byId=new Map(cards.map(c=>[c.id,c]));
+  function paint(){
+    if(document.getElementById('my-list').hidden)return;
+    let rows;
+    try{rows=personalRows(cards)}catch{rows=[];notify('購入リストを読み込めませんでした。')}
+    const counts=new Map(rows.map(r=>[r.id,r.need]));
+    document.getElementById('my-list').textContent='購入リスト（'+totalNeeded(rows)+'枚） ›';
+    for(const item of root.querySelectorAll('.favorite-item')){
+      const id=item.querySelector('select').value;
+      const card=byId.get(item.dataset.id);
+      const need=counts.get(id)||0;
+      item.querySelector('.favorite-action a').hidden=!need;
+      item.querySelector('.quantity').innerHTML=controls(need,card.name+' '+numberFor(card,id));
+    }
+  }
+  root.addEventListener('change',event=>{
+    const item=event.target.closest('.favorite-item');
+    if(!item)return;
+    item.querySelector('.tile').outerHTML=tile(byId.get(item.dataset.id),event.target.value);
+    paint();
+  });
+  root.addEventListener('click',event=>{
+    const button=event.target.closest('button[data-step]');
+    if(!button)return;
+    const item=button.closest('.favorite-item');
+    const id=item.querySelector('select').value;
+    if(!adjust(cards,id,Number(button.dataset.step)))return;
+    paint();
+    const focus=item.querySelector('[data-step="'+button.dataset.step+'"]')||item.querySelector('[data-step]');
+    focus.focus({preventScroll:true});
+  });
+  addEventListener('storage',event=>{if(!event.key||event.key===personalKey)paint()});
+  return paint;
+}
+
 export async function startList(root){
   let cards;
-  function draw(){
-    if(!location.hash){
-      root.textContent='デッキのリストを開くか、下の構築例をお試しください。';
-      return;
-    }
+  function draw(onlyMissing=false){
+    const personal=!location.hash;
     let rows;
-    try{rows=listRows(cards,location.hash)}
+    try{rows=personal?personalRows(cards):listRows(cards,location.hash)}
     catch{
-      root.textContent='リストに不明なカードや枚数があります。元のデッキからもう一度開いてください。';
+      root.textContent=personal?'保存された購入リストを読み込めませんでした。':'リストに不明なカードや枚数があります。元のデッキからもう一度開いてください。';
       return;
     }
-    const key='shopping:'+location.hash;
+    const origin=personal?'<div class="list-origin"><b>自分の購入リスト</b><a href="/cards/?saved=1">お気に入りから追加 ›</a></div>':
+      '<div class="list-origin"><b>デッキの必要枚数</b><a href="/decks/list/">自分の購入リストへ ›</a></div>';
+    if(!rows.length){
+      root.innerHTML=origin+'<p>まだカードはありません。お気に入りで収録番号を選び、購入リストに追加してください。</p>';
+      return;
+    }
+    const key=personal?ownedKey:'shopping:'+location.hash;
     let owned={};
     try{owned=JSON.parse(sessionStorage.getItem(key))||{}}catch{}
     const sample=location.hash==='#'+root.dataset.after;
-    const total=rows.reduce((n,r)=>n+r.need,0);
-    root.innerHTML=`<section class="basket">
+    const total=totalNeeded(rows);
+    root.innerHTML=origin+`<section class="basket">
       <h2 aria-live="polite"></h2>
       <div class="basket-tools"><label><input type="checkbox"> 不足のみ表示</label>
       <button class="sub" data-reset>入力をクリア</button></div>
@@ -52,7 +153,8 @@ export async function startList(root){
       <small data-save></small>
     </section>`+rows.map(({card,id,need})=>`<section class="buy-row">
       ${tile(card,id)}
-      <small>${id===card.id?e(numberFor(card,id))+'　':''}必要 ${need}枚</small>
+      ${personal?`<div class="list-edit"><span>${id===card.id?e(numberFor(card,id))+'　':''}必要枚数</span><div class="quantity">${controls(need,card.name+' '+id)}</div></div>`:
+      `<small>${id===card.id?e(numberFor(card,id))+'　':''}必要 ${need}枚</small>`}
       <div class="basket-tools"><label>手持ち <select aria-label="${e(card.name+' '+id+' の手持ち枚数')}">
       ${Array.from({length:need+1},(_,i)=>'<option value="'+i+'">'+i+'枚</option>').join('')}</select></label>
       <label><input type="checkbox" aria-label="${e(card.name+' '+id+' を全枚数所持')}"> 全枚数あり</label><b data-missing></b></div>
@@ -60,6 +162,7 @@ export async function startList(root){
     const find=s=>root.querySelector(s);
     const boxes=root.querySelectorAll('.buy-row');
     const filter=find('.basket input'),copy=find('[data-copy]'),notice=find('[role=status]'),area=find('textarea');
+    filter.checked=onlyMissing;
     let text='';
     function update(save=true){
       const current=shortages(rows,owned);
@@ -86,6 +189,15 @@ export async function startList(root){
     }
     boxes.forEach((box,i)=>{
       const {id,need}=rows[i];
+      if(personal)for(const button of box.querySelectorAll('[data-step]')){
+        button.onclick=()=>{
+          if(!adjust(cards,id,Number(button.dataset.step)))return;
+          draw(filter.checked);
+          const updated=root.querySelectorAll('.buy-row')[i];
+          if(need>1||button.dataset.step==='1')updated?.querySelector('[data-step="'+button.dataset.step+'"]')?.focus({preventScroll:true});
+          else notify('購入リストから削除しました');
+        };
+      }
       box.querySelector('select').onchange=event=>{owned[id]=Number(event.target.value);update()};
       box.querySelector('input').onchange=event=>{owned[id]=event.target.checked?need:0;update()};
     });
@@ -103,6 +215,8 @@ export async function startList(root){
   }
   root.textContent='カードを確認しています…';
   cards=await fetchCards();
+  window.addEventListener('storage',event=>{if(!location.hash&&(!event.key||event.key===personalKey))draw()});
+  window.addEventListener('pageshow',event=>{if(event.persisted&&!location.hash)draw()});
   window.addEventListener('hashchange',()=>{draw();root.scrollIntoView({block:'start'})});
   draw();
 }

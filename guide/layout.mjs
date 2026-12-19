@@ -110,6 +110,10 @@ export function home(rankedCards,cardImages,evidence=new Map(),deckCount=0){
     ${spots.length?`<section class="spotlight" hidden><div class="pick-heading"><h2>注目のカード<b>広告</b></h2><a href="/cards/">一覧へ <i>›</i></a></div>
     <div class="spots"></div><!-- daily-ranking -->${spots.join('')}
     <small>画像から購入すると、当サイトに報酬が入る場合があります。</small></section>`:''}
+    <section id="recent" aria-labelledby="recent-title" hidden>
+      <div class="heading"><h2 id="recent-title">最近見たカード</h2><button type="button" class="clear-recent">履歴を消す</button></div>
+      <div class="recent-strip"></div>
+    </section>
     ${headline('DECKS','目的からデッキを探す','/decks/')}${grid([17,18,16,14])}`;
 }
 function inline(text){

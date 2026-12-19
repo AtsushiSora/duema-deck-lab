@@ -22,17 +22,97 @@ try{
   }
   const [origin,preview]=urls;
   for(const width of [320,375,390,1280]){
-    const page=await browser.newPage({viewport:{width,height:width===320?568:800},isMobile:width<600,hasTouch:width<600});
-    page.setDefaultTimeout(12000);
-    page.on('pageerror',e=>errors.push(width+' '+new URL(page.url()).pathname+' '+e.message));
-    await page.route('**/*',route=>[origin,preview].includes(new URL(route.request().url()).origin)?route.continue():route.abort());
-    const capture=async name=>{
-      if((width===390||name==='guide-home')&&process.argv.includes('--screenshots'))await page.screenshot({path:'tmp/launch/'+name+(width===390?'':'-'+width)+(useWebKit?'-webkit':'')+'.png'});
-    };
-    const fits=async()=>{
-      const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
-      if(overflow>1)errors.push(width+' '+new URL(page.url()).pathname+' overflow '+overflow);
-    };
+    async function openPage(){
+      const page=await browser.newPage({viewport:{width,height:width===320?568:800},isMobile:width<600,hasTouch:width<600});
+      page.setDefaultTimeout(30000);
+      page.on('pageerror',e=>errors.push(width+' '+new URL(page.url()).pathname+' '+e.message));
+      await page.route('**/*',route=>[origin,preview].includes(new URL(route.request().url()).origin)?route.continue():route.abort());
+      const capture=async name=>{
+        if((width===390||name==='guide-home')&&process.argv.includes('--screenshots'))await page.screenshot({path:'tmp/launch/'+name+(width===390?'':'-'+width)+(useWebKit?'-webkit':'')+'.png'});
+      };
+      const fits=async()=>{
+        const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+        if(overflow>1)errors.push(width+' '+new URL(page.url()).pathname+' overflow '+overflow);
+      };
+      return {page,capture,fits};
+    }
+    async function checkPersonalList(){
+      const {page,capture,fits}=await openPage();
+      const rows=page.locator('#shopping .buy-row'),summary=page.locator('.basket h2');
+      // Revisit two printings of one card, then buy them separately.
+      const base='dmrp21-007',alt='dm23rp1-TR9';
+      await page.goto(origin+'/cards/'+base+'/');
+      await page.locator('.name-row .bookmark').click();
+      await page.selectOption('#edition',alt);
+      await page.goto(origin+'/');
+      const history=page.locator('#recent');
+      const latest=history.locator('.tile').first();
+      await latest.waitFor();
+      assert.equal(await latest.getAttribute('href'),'/cards/'+base+'/?print='+alt);
+      assert.equal(await history.locator('[data-card="'+base+'"]').count(),1);
+      assert(await history.locator('.tile').count()<=10);
+      await history.scrollIntoViewIfNeeded();
+      await capture('guide-recent');
+      await fits();
+      await latest.click();
+      await page.locator('#copy-number').waitFor();
+      assert.equal(await page.inputValue('#edition'),alt);
+      await page.goto(origin+'/cards/?saved=1');
+      const favorite=page.locator('.favorite-item[data-id="'+base+'"]');
+      await favorite.waitFor();
+      assert.equal(await favorite.locator('select').inputValue(),alt);
+      const add=favorite.locator('[data-step="1"]');
+      await add.click();
+      await add.click();
+      assert.equal(await favorite.locator('strong').innerText(),'2枚');
+      await favorite.locator('select').selectOption(base);
+      assert.equal(await favorite.locator('.tile').getAttribute('href'),'/cards/'+base+'/');
+      await add.click();
+      assert.match(await page.locator('#my-list').innerText(),/3枚/);
+      assert.equal(await page.isVisible('#feedback'),false);
+      await fits();
+      await capture('guide-favorites');
+      await page.locator('#my-list').click();
+      assert.equal(new URL(page.url()).hash,'');
+      await summary.waitFor();
+      assert.equal(await rows.count(),2);
+      assert.match(await summary.innerText(),/全3枚中、不足 1種類・3枚/);
+      assert.equal(await rows.first().locator('.tile').getAttribute('href'),'/cards/'+base+'/?print='+alt);
+      await rows.first().locator('select').selectOption('1');
+      await rows.first().locator('[data-step="1"]').click();
+      await page.reload();
+      await summary.waitFor();
+      assert.match(await summary.innerText(),/全4枚中、不足 1種類・3枚/);
+      await fits();
+      await capture('guide-personal-list');
+      await page.goto(origin+'/decks/list/#dm16-007:2');
+      await summary.waitFor();
+      assert.equal(await rows.count(),1);
+      assert.equal(await rows.locator('[data-step]').count(),0);
+      await page.locator('.list-origin a').click();
+      await summary.waitFor();
+      assert.equal(await rows.count(),2);
+      await rows.last().locator('[data-step="-1"]').click();
+      assert.match(await summary.innerText(),/全3枚中、不足 1種類・2枚/);
+      await page.goto(origin+'/');
+      page.once('dialog',dialog=>dialog.accept());
+      await history.locator('button.clear-recent').click();
+      await history.waitFor({state:'hidden'});
+      await page.reload();
+      assert.equal(await history.isVisible(),false);
+      await page.goto(origin+'/cards/?saved=1');
+      await favorite.waitFor();
+      assert.match(await page.locator('#my-list').innerText(),/3枚/);
+      await favorite.locator('.bookmark').click();
+      await page.locator('#my-list').click();
+      await summary.waitFor();
+      assert.equal(await rows.count(),1);
+      for(let i=0;i<3;i++)await rows.first().locator('[data-step="-1"]').click();
+      await page.getByText('まだカードはありません。',{exact:false}).waitFor();
+      await page.close();
+    }
+    await checkPersonalList();
+    const {page,capture,fits}=await openPage();
     for(const url of ['/','/contact/','/privacy/','/about/','/decks/','/guides/',paths[2],paths[3],paths[4],paths[19],paths[14],paths[16],paths[17],paths[18]]){
       const res=await page.goto(origin+url);
       assert.equal(res.status(),200);

@@ -167,7 +167,7 @@ function select(label,key,items){
   return `<label>${label}<select name="${key}">${items.map((s,i)=>`<option value="${i?s:''}">${s}</option>`).join('')}</select></label>`;
 }
 render('/cards/','デュエマのカード一覧・収録番号検索','デュエル・マスターズのカードを文明・種族・コスト・能力名・収録番号から探せます。',
-  `<div class="catalog-title"><h1>カード一覧</h1><a class="more" href="/cards/events/">大会採用カード →</a></div><form id="filters" class="box">${search}<div class="filters">
+  `<div class="catalog-title"><h1>カード一覧</h1><a class="more" href="/cards/events/">大会採用カード →</a><a id="my-list" href="/decks/list/" aria-live="polite" hidden>購入リスト</a></div><form id="filters" class="box">${search}<div class="filters">
   ${select('文明','civ',['すべて','光','水','闇','火','自然','ゼロ','無色','文明表記なし'])}
   ${select('コスト','cost',['すべて',0,1,2,3,4,5,6,7,8,9,'10+'])}
   ${select('種類','type',['すべて','クリーチャー','呪文','フィールド','タマシード','クロスギア','城'])}
@@ -261,11 +261,11 @@ const attackExample='<p><a class="more" href="'+listPath+'#'+attackPreset+'">「
 const example='<a class="btn" href="'+listPath+'#'+preset(2)+'">「守りの王道」の構築例で不足分を調べる →</a>';
 const listLink='<a class="more" href="'+listPath+'">不足カード・購入リスト →</a>';
 render(listPath,'不足カード・購入リスト','必要な枚数と手持ちを比べて、足りないカードだけを一覧にします。',
-  `<h1>不足カード・購入リスト</h1><p>手持ちの枚数を選びます。カード名を押すと紹介ページで収録版や購入先を確認できます。</p>
+  `<h1>不足カード・購入リスト</h1><p>手持ちの枚数を選ぶと、不足分がわかります。カード名を押すと絵柄や購入先を確認できます。</p>
   <div id="shopping" data-before="${preset(1)}" data-after="${preset(2)}"><p>リストにはJavaScriptが必要です。</p></div>
   <h2>構築例で試す</h2><p><a href="/decks/dm24-sd2/">「守りの王道」を1枚変える例</a>で、手元のデッキと比べられます。購入リストには「守りの王道」の通常版を使います。お持ちのカードがスペシャルカード版の場合は、同名のカードとして枚数を調整してください。</p>
   ${example}<p><a href="#${preset(1)}">変更前の40枚で開く</a></p>
-  ${attackExample}<p>絵柄違いは版ごとに集計します。別の版で代用する場合は、同じ1枚を二重に数えないようにしてください。URLにはデッキのカード番号と必要枚数が含まれます。共有時はご注意ください。</p>`,false);
+  ${attackExample}<p>絵柄違いは版ごとに集計します。別の版で代用する場合は、同じ1枚を二重に数えないようにしてください。デッキから開いたときは、URLにカード番号と必要枚数が含まれます。共有時はご注意ください。</p>`,false);
 render('/decks/','デッキ紹介','初心者向け・低予算・環境デッキ、構築済みデッキの比較と40枚の構築例。',
   '<h1>デッキ紹介</h1>'+listLink+grid([17,18,16,14,15,13])+pairLink+archive);
 render('/guides/','サプライ','スリーブ、デッキケース、収納ボックス、プレイマットをサイズと使い方で選ぶ。',

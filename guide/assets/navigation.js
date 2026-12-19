@@ -1,4 +1,6 @@
-// Store canonical card IDs only. Editions and purchase links stay independent.
+import {resultTile} from './shared.js';
+
+// Favorites are per card. Only the recent history also remembers the chosen printing.
 const key='guide.favoriteCards.v1';
 function read(){
   try{
@@ -21,6 +23,15 @@ export function highlightSaved(active){
     else link.removeAttribute('aria-current');
   }
   document.querySelector('.catalog-title h1').textContent=active?'お気に入り':'カード一覧';
+  document.querySelector('.catalog-title .more').hidden=active;
+  document.getElementById('my-list').hidden=!active;
+}
+let timeout;
+export function notify(message){
+  clearTimeout(timeout);
+  const feedback=document.querySelector('#feedback');
+  feedback.textContent=message;
+  timeout=setTimeout(()=>feedback.textContent='',2200);
 }
 export function initNavigation(){
   const menu=document.querySelector('#menu');
@@ -30,13 +41,6 @@ export function initNavigation(){
       menu.querySelector('summary').focus();
     }
   });
-  let timeout;
-  const feedback=document.querySelector('#feedback');
-  function notify(message){
-    clearTimeout(timeout);
-    feedback.textContent=message;
-    timeout=setTimeout(()=>feedback.textContent='',2200);
-  }
   function refresh(){
     ids=read();
     paintBookmarks();
@@ -72,4 +76,53 @@ export function initNavigation(){
   dots.forEach((dot,i)=>dot.onclick=()=>strip.scrollTo({left:i*strip.clientWidth}));
   strip.addEventListener('scroll',update,{passive:true});
   update();
+}
+
+const recentKey='guide.recentCards.v1';
+export function recentPrints(){
+  try{
+    const rows=JSON.parse(localStorage.getItem(recentKey));
+    if(Array.isArray(rows))return new Map(rows.slice(0,10).filter(row=>
+      Array.isArray(row)&&row.length===2&&row.every(s=>typeof s==='string')));
+  }catch{}
+  return new Map();
+}
+export function rememberPrinting(id,printing){
+  const rows=recentPrints();
+  rows.delete(id);
+  try{localStorage.setItem(recentKey,JSON.stringify([[id,printing],...rows].slice(0,10)))}catch{}
+}
+export function initRecent(root){
+  let catalog,revision=0;
+  const strip=root.querySelector('.recent-strip');
+  async function render(){
+    const current=++revision;
+    const rows=recentPrints();
+    if(!rows.size){strip.replaceChildren();root.hidden=true;return}
+    try{
+      catalog??=import('./catalog.js').then(m=>m.fetchCards()).then(cards=>new Map(cards.map(c=>[c.id,c])));
+      const cards=await catalog;
+      if(current!==revision)return;
+      strip.innerHTML=[...rows].map(([id,printing])=>{
+        const card=cards.get(id);
+        return card&&(id===printing||card.prints.includes(printing))?resultTile(card,printing):'';
+      }).join('');
+      root.hidden=false;
+      strip.scrollLeft=0;
+      paintBookmarks();
+    }catch{
+      catalog=null;
+      if(current===revision)root.hidden=false;
+    }
+    if(!strip.childElementCount)strip.textContent='履歴を表示できませんでした。';
+  }
+  root.querySelector('.clear-recent').onclick=()=>{
+    if(!confirm('最近見たカードの履歴を消しますか？ お気に入りと購入リストは残ります。'))return;
+    try{localStorage.removeItem(recentKey)}catch{notify('履歴を削除できませんでした。');return}
+    render();
+    notify('閲覧履歴を削除しました');
+  };
+  addEventListener('storage',event=>{if(!event.key||event.key===recentKey)render()});
+  addEventListener('pageshow',event=>{if(event.persisted)render()});
+  render();
 }

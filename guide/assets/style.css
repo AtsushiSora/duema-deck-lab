@@ -384,3 +384,35 @@ header{border-bottom:1px solid var(--line);background:white}
   .photo-stage:has(button:not([hidden])){padding-bottom:46px}
   .photo-stage button{top:auto;bottom:2px}
 }
+
+/* Recent cards and the personal purchase list */
+#recent .heading{align-items:center;margin-bottom:8px}
+.clear-recent{padding:0 6px;font-size:13px;color:var(--muted);background:transparent}
+.clear-recent:hover{color:var(--blue);background:#eef5ff}
+.recent-strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;overscroll-behavior-x:contain;padding:4px 3px 10px}
+.recent-strip .result-row{flex:0 0 min(82%,325px);scroll-snap-align:start}
+.recent-strip .tile{padding-block:14px;gap:10px;font-size:14px}
+.recent-strip .gem{width:36px;height:36px;font-size:16px}
+.recent-strip i,.favorite-item i{display:none}
+#my-list,.list-origin a,.favorite-action a{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:14px;text-decoration:none}
+#my-list{padding:0 10px;border-radius:10px;background:#eaf3ff}
+.favorite-item{display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line);border-radius:16px;min-width:0}
+.favorite-item .tile{box-shadow:none;border:none;padding-block:13px}
+.favorite-item .tile:hover{color:var(--blue)}
+.favorite-tools{margin:0 14px 14px;border-top:1px solid var(--line);padding-top:9px}
+.favorite-tools label,.favorite-action,.list-origin,.list-edit,.quantity{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+.favorite-tools label,.list-edit{font-size:13px;color:var(--muted)}
+.favorite-tools select{width:auto;flex:1;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;margin:0;padding:5px 7px}
+.favorite-action{margin-top:10px}
+.quantity{gap:4px}
+.quantity strong{min-width:42px;text-align:center;font-size:15px;color:var(--ink)}
+.quantity button{font-size:15px;min-width:44px;padding:5px 9px}
+.quantity [data-step="-1"]{background:#edf3ff;color:var(--blue);font-size:14px}
+.favorite-action a[hidden]+.quantity,.favorite-action a[hidden]+.quantity button{width:100%}
+.list-origin{max-width:680px;margin:16px auto 10px;background:#eef6ff;padding:6px 14px;border-radius:12px}
+.list-edit{padding-bottom:10px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+@media(max-width:360px){
+  #my-list,.favorite-action a{font-size:12px}
+  .favorite-tools{margin-inline:9px}
+  .quantity button{padding-inline:5px}
+}

@@ -1,5 +1,5 @@
 import {dailySpots, resultTile, productLabel, editionLinks, matchedPrinting, resolvePrinting} from './shared.js';
-import {initNavigation,paintBookmarks,savedIds,highlightSaved} from './navigation.js';
+import {initNavigation,paintBookmarks,savedIds,highlightSaved,initRecent,rememberPrinting,recentPrints} from './navigation.js';
 // Inert templates prevent loading ad images for unselected cards.
 const spotlight=document.querySelector('.spotlight');
 if(spotlight){
@@ -22,6 +22,8 @@ if(spotlight){
   spotlight.hidden=!slots.childElementCount;
 }
 initNavigation();
+const recent=document.getElementById('recent');
+if(recent)initRecent(recent);
 const get=id=>document.getElementById(id);
 function watchImage(ad,onFailure){
   const image=ad.querySelector('img');
@@ -193,6 +195,7 @@ if(picker){
     picker.removeAttribute('aria-describedby');
     picker.querySelector('option[value=""]')?.remove();
     const id=picker.value, product=products[id];
+    rememberPrinting(versions[0].id,id);
     const source=picker.selectedOptions[0].dataset.reference;
     const links=editionLinks(get('card-name').textContent,number(),product,source);
     get('official').textContent=source?'このカードの出典を確認 ↗':'公式で絵柄・能力を確認 ↗';
@@ -230,7 +233,8 @@ if(form){
     else field.value=params.get(field.name);
   }
   let page=Number.parseInt(params.get('page'),10)||1;
-  let search,pending;
+  const {favoriteTile,initFavoriteList}=await import('./shopping.js');
+  let search,pending,paintList;
   async function display(){
     if(!search){
       if(pending)return;
@@ -239,7 +243,9 @@ if(form){
       get('page').parentElement.hidden=true;
       try{
         pending=fetchCards();
-        search=createSearch(await pending);
+        const cards=await pending;
+        search=createSearch(cards);
+        paintList=initFavoriteList(cards,get('results'));
       }catch{
         get('count').textContent='一覧を読み込めませんでした。もう一度「検索」を押してください。';
         return;
@@ -253,9 +259,14 @@ if(form){
     const pages=Math.max(1,Math.ceil(hits.length/size));
     page=Math.max(1,Math.min(pages,page));
     get('count').textContent=hits.length.toLocaleString('ja-JP')+' 件';
-    get('results').innerHTML=hits.slice((page-1)*size,page*size).map(card=>resultTile(card,matchedPrinting(card,keys))).join('')||
+    const recent=saved?recentPrints():null;
+    get('results').innerHTML=hits.slice((page-1)*size,page*size).map(card=>{
+      const print=matchedPrinting(card,keys);
+      return saved?favoriteTile(card,print||recent.get(card.id)):resultTile(card,print);
+    }).join('')||
       (saved&&!favorites.size?'<p>お気に入りはまだありません。<a href="/cards/">カード一覧</a>でカードの右のしおりを押すと、ここに保存できます。</p>':'<p>一致するカードがありません。名前の一部だけで試すか、<a href="/cards/">条件をすべて解除</a>してください。</p>');
     paintBookmarks();
+    if(saved)paintList();
     get('page').textContent=page+' / '+pages;
     get('page').parentElement.hidden=pages<=1;
     get('prev').disabled=page===1;get('next').disabled=page===pages;

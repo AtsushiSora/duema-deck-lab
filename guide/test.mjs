@@ -241,7 +241,7 @@ test('compressed catalog matches plain JSON, with fallback for older browsers an
 });
 
 import {purchaseListURL} from '../dist/guide-link.js';
-import {listRows,shortages} from './assets/shopping.js';
+import {listRows,shortages,changeQuantity,favoriteTile} from './assets/shopping.js';
 import {combos,swaps} from './pairs.mjs';
 
 test('purchase list keeps editions and extra zones separate, without transmitting deck metadata',()=>{
@@ -598,4 +598,27 @@ test('deck shopping links use the retail deck and product number',()=>{
     assert.deepEqual(links.map(([,href])=>decodeURIComponent(href)),names.map(n=>'https://search.rakuten.co.jp/search/mall/デュエマ '+n+'/'));
     for(const [,,label] of links)assert.equal(label,id===15?'楽天市場で元のデッキを検索':'楽天市場でこのデッキを検索');
   }
+});
+
+test('personal lists keep separate printings, support removal and cap total at 300',()=>{
+  const base='dmrp21-007',alt='dm23rp1-TR9';
+  const update=(rows,id,delta)=>listRows(cards,changeQuantity(rows,id,delta));
+  let rows=update([],base,1);
+  rows=update(rows,alt,1);
+  rows=update(rows,alt,1);
+  assert.deepEqual(rows.map(r=>[r.id,r.need]),[[base,1],[alt,2]]);
+  assert.deepEqual(shortages(rows,{[alt]:1}).map(r=>r.missing),[1,1]);
+  rows=update(rows,base,-1);
+  assert.deepEqual(rows.map(r=>[r.id,r.need]),[[alt,2]]);
+  assert.equal(changeQuantity(rows,base,-1),null);
+  assert.equal(changeQuantity(listRows(cards,base+':299,'+alt+':1'),alt,1),null);
+  assert.equal(changeQuantity(listRows(cards,base+':1'),base,-1),'');
+  const plus=cards.find(c=>c.id.includes('+')).id;
+  assert.equal(update([],plus,1)[0].id,plus);
+  const card=rows[0].card;
+  assert(favoriteTile(card,alt).includes('?print='+alt+'"'));
+  assert(!favoriteTile(card,'dm01-100').includes('dm01-100'));
+  assert(get('/').includes('id="recent"'));
+  assert(get('/cards/').includes('id="my-list" href="/decks/list/"'));
+  assert(get('/privacy/').includes('最近見たカード'));
 });
