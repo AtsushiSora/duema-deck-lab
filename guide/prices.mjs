@@ -51,7 +51,8 @@ export async function refreshPrices(env,catalog,now=Date.now(),request=fetch,wai
       keyword:card.name.split(' / ')[0],shopCode:new URL(url).pathname.split('/')[1],availability:'0',
       elements:'itemName,itemUrl,itemPrice,availability'});
     const response=await request(endpoint+'?'+query,{headers:{accessKey:env.RAKUTEN_ACCESS_KEY,Origin:origin,Referer:origin+'/'},
-      redirect:'error',signal:AbortSignal.timeout(8000)});
+      // Workers supports manual redirects. Reject 3xx below without forwarding credentials.
+      redirect:'manual',signal:AbortSignal.timeout(8000)});
     if(!response.ok&&response.status!==400)throw Error('楽天の商品情報を取得できません');
     const data=response.ok?await response.json():null;
     const quote=matchQuote(data?.Items??data?.items,url,card.name,now,values[edition]);

@@ -55,7 +55,8 @@ export async function refreshRanking(env,catalog,now=Date.now(),request=fetch,
     if(page>1)await wait(1100);
     url.searchParams.set('page',page);
     const res=await request(url.href,{headers:{accessKey:key,Origin:origin,Referer:origin+'/'},
-      redirect:'error',signal:AbortSignal.timeout(8000)});
+      // Workers supports manual redirects. Reject 3xx below without forwarding credentials.
+      redirect:'manual',signal:AbortSignal.timeout(8000)});
     if(!res.ok)throw Error('ランキング取得失敗');
     const data=await res.json();
     const rows=data?.Items??data?.items;
@@ -66,6 +67,11 @@ export async function refreshRanking(env,catalog,now=Date.now(),request=fetch,
     const local=/^\d{4}[-/]\d{2}[-/]\d{2}[ T]\d{2}:\d{2}(:\d{2})?$/.test(stamp);
     const updated=Date.parse(local?stamp.replaceAll('/','-').replace(' ','T')+'+09:00':stamp);
     if(!Number.isFinite(updated)||jstDay(updated)!==day||updated>now)throw Error('ランキング更新日を確認できません');
+    // A changed API schema must not be reported as an empty ranking.
+    if(!rows.some(row=>row&&[0,1,'0','1'].includes(row.availability)&&
+      typeof row.itemName==='string'&&row.itemName.trim()&&typeof row.itemUrl==='string'&&row.itemUrl.trim()&&
+      ['string','number'].includes(typeof row.rank)&&validRank(Number(row.rank))))
+      throw Error('ランキング項目を確認できません');
     pick=findMatch(rows,catalog);
     if(pick)break;
   }

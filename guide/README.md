@@ -32,6 +32,11 @@
 - 公開時には紹介サイトのWorkerに専用のKVを `RANKING` として割り当て、`RAKUTEN_APPLICATION_ID` と `RAKUTEN_ACCESS_KEY` はCloudflareのシークレットに設定します。生成先のKV識別子と既存のドメインとルートを確認します。実際のAPI接続を確かめてから公開と定期実行を有効にします。対戦アプリやNetlifyに設定する項目はありません。
 - 毎日正午（日本時間、UTC 03:00）に一度、最大34ページを1.1秒以上の間隔で照合し、合致したページで終了します。取得日・商品URL・収録版ID・順位を当日用のキーで最大24時間保存し、日付が変わったら新しい取得まで通常候補に戻します。訪問者のアクセスで楽天APIを呼ぶことはありません。停止時は定期実行とトップのWorker経由を解除し、検証済みの静的版へ戻せます。
 
+### 接続と定期実行を別々に確認する
+
+- **楽天の実データ**　受付再開後にこのサイトのアプリIDとアクセスキーを環境変数 `RAKUTEN_APPLICATION_ID` と `RAKUTEN_ACCESS_KEY` に安全に設定します。広告付きビルドを生成して `npm run guide:ranking-check` を実行すると、楽天APIを呼び出し、当日分の順位と掲載可能な版を照合します。結果はローカルだけに表示します。Cloudflareへの書き込みや広告のクリックはありません。該当なしは通信成功と表示確認を分けて記録します。キー未設定、アクセス拒否、利用制限、形式不正は失敗として終了します。
+- **Cloudflareの模擬試験**　Wranglerと同じ環境のMiniflareを利用します。専用のローカル出力先を `DIR` に指定し、`wrangler deploy --dry-run --config "$DIR/wrangler.json" --outdir "$DIR/output"` でバンドルを作成します。続いて `node guide/worker-test.mjs "$DIR"` を実行します。Miniflareがリポジトリ外にある場合は、WranglerとMiniflareを含む `node_modules` のパスを `NODE_PATH` に指定します。外部リクエストはすべて模擬応答に差し替え、売れ筋の表示、該当なしへの切り替え、価格照合をテストします。実際の価格取得設定や公開中のWorkerは変更しません。
+
 ## ローカルで公開用ZIPを作る
 
 Macで `npm run guide:package` を実行すると、広告なしの通常版を生成・テストし、`tmp/launch/guide-*/duema-deck-lab-guide.zip` にまとめます。毎回新しいフォルダに保存し、最後に出力先とSHA-256を表示します。サイトへの送信は行いません。Mac標準の zip と unzip を使います。

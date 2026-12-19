@@ -45,7 +45,7 @@ test('daily API uses exact item and availability, keeps the original rank and ne
     assert.equal(api.searchParams.get('applicationId'),'fake-app');
     assert(!href.includes('fake-access'));
     assert.equal(options.headers.accessKey,'fake-access');
-    assert.equal(options.redirect,'error');
+    assert.equal(options.redirect,'manual');
     assert.equal(api.searchParams.get('genreId'),'207659');
     assert.equal(api.searchParams.get('formatVersion'),'2');
     assert(!api.searchParams.has('period')&&!api.searchParams.has('affiliateId'));
@@ -177,5 +177,48 @@ test('assembled ranking Worker serves static pages without keys and keeps battle
     assert.deepEqual(JSON.parse(readFileSync(join(dir,'ranking-catalog.json'))),catalog);
   }finally{
     rmSync(dir,{recursive:true,force:true});
+  }
+});
+
+import {checkRanking} from './ranking-check.mjs';
+test('local connection test never writes remote KV or prints errors containing keys',async()=>{
+  const {env,writes}=setup();
+  let calls=0;
+  const send=()=>{calls++;return page([item])};
+  assert.deepEqual(await checkRanking({},catalog,send,noon),{status:'disabled',pages:0});
+  assert.equal(calls,0);
+  assert.deepEqual(await checkRanking(env,catalog,send,noon),
+    {status:'matched',pages:1,edition:'second',rank:37,day});
+  assert.equal(calls,1);
+  assert.deepEqual(await checkRanking(env,catalog,()=>page([]),noon),{status:'empty',pages:1});
+  for(const [http,status] of [[401,'denied'],[403,'denied'],[429,'limited'],[503,'failed']]){
+    const result=await checkRanking(env,catalog,()=>new Response('fake-access',{status:http}),noon);
+    assert.deepEqual(result,{status,pages:0});
+  }
+  const network=await checkRanking(env,catalog,url=>{throw Error(url+' fake-access')},noon);
+  assert.deepEqual(network,{status:'failed',pages:0});
+  assert.deepEqual(writes,[]);
+});
+test('a missing ranking field cannot masquerade as a successful empty search',async()=>{
+  const {env,writes}=setup();
+  for(const field of ['itemName','rank','itemUrl','availability']){
+    const response=()=>page([{...item,[field]:undefined}]);
+    await assert.rejects(refreshRanking(env,catalog,noon,response,()=>{}),/項目/);
+    assert.deepEqual(await checkRanking(env,catalog,response,noon,()=>{}),{status:'failed',pages:1});
+  }
+  assert.deepEqual(writes,[]);
+});
+test('Worker API requests reject redirects without sending credentials to another origin',async()=>{
+  for(const refresh of [refreshRanking,refreshPrices]){
+    const {env,writes}=setup();
+    env.PRICE_SYNC='1';
+    env.RANKING.get=async()=>null;
+    const calls=[];
+    await assert.rejects(refresh(env,catalog,noon,(url,options)=>{
+      calls.push([new URL(url).origin,options.redirect]);
+      return Response.redirect('https://example.com/next',302);
+    }),/取得/);
+    assert.deepEqual(calls,[['https://openapi.rakuten.co.jp','manual']]);
+    assert.deepEqual(writes,[]);
   }
 });
