@@ -4,7 +4,7 @@ import {centralCommentaryHTML,onlineCommentaryMessage} from './battle-commentary
 import {nextActionPromptHTML,nextActionCollapseHTML} from './battle-next-action.js';
 import {guideFieldHTML,guideUtilityHTML} from './battle-layout-modes.js';
 import {selectionProgressHTML,selectionFinishHTML} from './selection-progress.js';
-import {operationBadge,availabilityHTML,availabilityBadge,battleActionLabels,targetChoiceNeedsReview,executionTypeLabel,turnActionGuideHTML,legalAttackerCount} from './battle-interaction-ui.js';
+import {operationBadge,availabilityHTML,availabilityBadge,battleActionLabels,targetChoiceNeedsReview,executionTypeLabel,turnActionGuideHTML,legalAttackerCount,attackPhaseGuide} from './battle-interaction-ui.js';
 import {outcomeLabel} from './game-outcome.js';
 import {battleViewToggleHTML,tabletopStatusHTML,tabletopUtilityHTML,tabletopFieldHTML} from './tabletop-view.js';
 import {onlineFeedbackHTML} from './online-feedback.js';
@@ -151,7 +151,8 @@ export function onlineScreenHTML(state,{user,actionContext='',decks=[],selectedD
  const payment=mine?game.manaPayment:null;
  const attack=finished?null:attackContext(game,seat);
  const status=finished?room.phase==='expired'?'ルームの有効期限が切れました':outcomeLabel(game)||(game.winner===seat?'あなたの勝利！':[0,1].includes(game.winner)?'相手の勝利':'中断・未決着'):onlineWaitStatus(state);
- const title=finished?'対戦終了':game.decision||(hasDefenseChoice(all)?'防御方法を選ぼう':({charge:'マナに置くカードを選ぼう',main:'召喚・呪文を使おう',attack:'攻撃するクリーチャーを選ぼう'})[game.phase])||'操作を選ぶ';
+ const attackGuide=mine&&game.phase==='attack'&&!game.decision&&!game.waitingForChoice&&!hasDefenseChoice(all)?attackPhaseGuide(all):null;
+ const title=finished?'対戦終了':game.decision||(hasDefenseChoice(all)?'防御方法を選ぼう':({charge:'マナに置くカードを選ぼう',main:'召喚・呪文を使おう',attack:attackGuide?.title})[game.phase])||'操作を選ぶ';
  const primary=onlinePrimaryAction(room,selected,pending),review=onlinePendingMove(room,pending);
  const inspected=mine&&!game.publicInspection?game.inspectedCards||[]:[];
  const publicInspection=game.publicInspection&&game.inspectedCards?.length?`<details class="online-public-inspection"><summary>公開されたカード ${game.inspectedCards.length}枚を見る</summary><div>${game.inspectedCards.map(c=>`<button class="btn" data-action="card-detail" data-id="${esc(c.id)}">${art?art(c.id,{artId:c.artId}):''}<strong>${esc(c.name)}</strong></button>`).join('')}</div></details>`:'';
@@ -160,8 +161,8 @@ export function onlineScreenHTML(state,{user,actionContext='',decks=[],selectedD
  const normalPhase=mine&&!game.waitingForChoice&&!game.decision&&!payment&&!review;
  const phaseAction=normalPhase?(game.phase==='attack'?all.find(a=>a.kind==='endTurn'):card&&actions.length===1&&['charge','play'].includes(actions[0].kind)?actions[0]:null):null;
  const phaseActionLabel=phaseAction?.kind==='charge'?'このカードをマナに置く':phaseAction?.kind==='endTurn'?'ターンを終了する':phaseAction?executionTypeLabel(phaseAction.playType)+(phaseAction.cost!==undefined?' · '+phaseAction.cost+'マナ':''):'';
- const phaseFooter=phaseAction?`<div class="battle-flow-footer">${card?confirmationSummaryHTML({name:card.hidden?'裏向きのカード':inspectionName(card),detail:phaseActionLabel}):''}<p>${phaseAction.kind==='endTurn'?(legalAttackerCount(all)?'攻撃できるクリーチャー：'+legalAttackerCount(all)+'体':'このターンに攻撃できるクリーチャーはいません。'):phaseAction.kind==='charge'?'置いたカードは手札からなくなります。':'使い方を選ぶと、必要な支払い・対象の選択へ進みます。'}</p>${button('online-move',esc(phaseActionLabel),disabled,`data-index="${phaseAction.id}" data-revision="${room.revision}" ${context}`,true)}${card?button('online-clear-selection','選び直す'):''}</div>`:'';
- const turnGuide=normalPhase?turnActionGuideHTML(game.phase,{name:card&&!card.hidden&&own.hand.some(x=>x.uid===selected)?inspectionName(card):'',hasCreatures:onlineHasCreatures(own)}):'';
+ const phaseFooter=phaseAction?`<div class="battle-flow-footer">${card?confirmationSummaryHTML({name:card.hidden?'裏向きのカード':inspectionName(card),detail:phaseActionLabel}):''}<p>${phaseAction.kind==='endTurn'?attackGuide?.summary:phaseAction.kind==='charge'?'置いたカードは手札からなくなります。':'使い方を選ぶと、必要な支払い・対象の選択へ進みます。'}</p>${button('online-move',esc(phaseActionLabel),disabled,`data-index="${phaseAction.id}" data-revision="${room.revision}" ${context}`,true)}${card?button('online-clear-selection','選び直す'):''}</div>`:'';
+ const turnGuide=normalPhase?turnActionGuideHTML(game.phase==='attack'?attackGuide?.stage:game.phase,{name:card&&!card.hidden&&own.hand.some(x=>x.uid===selected)?inspectionName(card):'',hasCreatures:onlineHasCreatures(own)}):'';
  const primaryButton=(payment||review||phaseFooter)&&actionsOpen?'':button('online-primary',esc(primary.label),(disabled&&!finished)||primary.disabled,`data-revision="${room.revision}" ${context} aria-controls="online-controls"`,true);
  const commentaryVisible=centralCommentary&&!boardOverview?.active&&!actionsOpen;
  const overviewControl=boardOverviewButtonHTML(boardOverview),nextOverlayVisible=nextPromptEnabled&&!!nextActionPrompt?.model&&!!nextActionPrompt.open&&!nextPromptHidden;

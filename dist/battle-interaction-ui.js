@@ -36,3 +36,11 @@ export function turnActionGuideHTML(stage,{name='',attackCount=0,hasCreatures=tr
  return '<section class="turn-action-guide" aria-label="ターンの進め方"><ol>'+steps.map(([id,label],i)=>'<li'+(id===stage?' aria-current="step"':'')+'><b>'+(i+1)+'</b>'+label+'</li>').join('')+'</ol><p>'+escapeBattleText(text)+'</p></section>';
 }
 export const legalAttackerCount=actions=>new Set(actions.filter(a=>a.kind==='attack').map(a=>a.uid)).size;
+
+// Keep the engine's attack step for effects, but describe only legal actions.
+export function attackPhaseGuide(actions){
+ const count=legalAttackerCount(actions);
+ const canEnd=actions.some(a=>a.kind==='endTurn');
+ if(count)return {stage:'attack',title:'攻撃するクリーチャーを選ぼう',help:'「攻撃可」のカードをタップ。対象を選んでから攻撃します。',summary:'攻撃できるクリーチャー：'+count+'体'};
+ return {stage:canEnd?'end':null,title:canEnd?'ターンを終了しよう':'操作を選ぼう',help:canEnd?'「ターンを終了する」を押すと、相手のターンに移ります。':'必要な操作を選んでください。',summary:'今、攻撃できるクリーチャーはいません。'};
+}

@@ -6,7 +6,7 @@ import {handInspectorHTML} from '../dist/hand-ui.js';
 import {onlineScreenHTML} from '../dist/online-ui.js';
 import {projectRoom} from '../server/duel-core.mjs';
 const helpers={art:id=>`<span class="art-card" data-art="${id}"></span>`,icon:()=>'',displayCard:e.card};
-const room=s=>projectRoom({hostUid:'h',guestUid:'g',engineVersion:e.ENGINE_VERSION,code:'AAAAAAAAAAAAAAAA',phase:'playing',revision:8,expiresAt:Date.now()+10000,updatedAt:Date.now(),profiles:[{name:'h'},{name:'g'}],decks:[],game:s,events:[]},{uid:'h'});
+const room=(s,uid='h')=>projectRoom({hostUid:'h',guestUid:'g',engineVersion:e.ENGINE_VERSION,code:'AAAAAAAAAAAAAAAA',phase:'playing',revision:8,expiresAt:Date.now()+10000,updatedAt:Date.now(),profiles:[{name:'h'},{name:'g'}],decks:[],game:s,events:[]},{uid});
 const render=(s,extra={})=>manualScreenHTML(s,{...newManualUI(),mobile:true,mobilePanel:'actions',...extra},helpers);
 const footer=html=>html.split('class="battle-flow-footer"').at(-1);
 test('flow2845 four-step instructions identify the current stage and escape names without creating controls',()=>{
@@ -32,4 +32,48 @@ test('flow2845 no-creature main action says turn end but retains the native phas
  for(const seat of [0,1]){const r=room(s);r.seat=seat;r.game.actor=seat;r.game.players[seat].battle=[];const p=onlinePrimaryAction(r);assert.equal(p.label,'ターン終了へ');assert.equal(p.move.kind,'toAttack');const html=onlineScreenHTML({room:r,connected:true},{user:{},actionsOpen:true});assert.doesNotMatch(html,/>攻撃へ進む/);assert.match(html,/場にクリーチャーはいません/);}
  give(s,0,'battle',['dm01-108']);assert.equal(manualPrimaryAction(s,newManualUI()).label,'攻撃へ進む');s.players[0].battle[0].sealed=true;assert.equal(manualPrimaryAction(s,newManualUI()).label,'ターン終了へ');give(s,0,'battle',['dmsd20-008']);assert.equal(manualPrimaryAction(s,newManualUI()).label,'ターン終了へ');
  e.step(s,primary.move);assert.equal(s.phase,'attack');assert.equal(s.active,0);assert.ok(e.getLegalActions(s).some(a=>a.kind==='endTurn'));
+});
+
+test('attack step guides both players to end when the field is empty, tapped or summoning sick',()=>{
+ for(const field of ['empty','tapped','new']){
+  const s=setup();
+  if(field!=='empty'){
+   give(s,0,'battle',['dm01-108']);
+   const creature=s.players[0].battle[0];
+   if(field==='tapped')creature.tapped=true;
+   else creature.entered=s.turn;
+  }
+  e.step(s,e.getLegalActions(s).find(a=>a.kind==='toAttack'));
+  const r=room(s),before=JSON.stringify(s);
+  assert.equal(s.phase,'attack');
+  assert.equal(legalAttackerCount(r.game.actions),0,field);
+  assert.ok(r.game.actions.some(a=>a.kind==='endTurn'));
+  const online=onlineScreenHTML({room:r,connected:true},{user:{},actionsOpen:true});
+  const manual=render(s),menu=render(s,{nextActionMenu:true});
+  for(const html of [online,manual,menu]){
+   assert.equal(/攻撃するクリーチャーを選ぼう|攻撃できるカード →|「攻撃可」のカードをタップ|攻撃するカードを選んでください/.test(html),false,field);
+   assert.ok(html.includes('ターンを終了しよう'));
+   assert.ok(html.includes('ターンを終了する'));
+  }
+  for(const html of [online,manual])assert.ok(html.includes('aria-current="step"><b>4</b>ターン終了'));
+  assert.equal(JSON.stringify(s),before);
+ }
+});
+
+test('guest turn end guide uses the guest actions even with an opposing creature',()=>{
+ const s=setup();s.active=1;s.phase='attack';give(s,0,'battle',['dm01-108']);
+ const r=room(s,'g');assert.equal(r.seat,1);
+ const html=onlineScreenHTML({room:r,connected:true},{user:{},actionsOpen:true});
+ assert.ok(html.includes('ターンを終了しよう'));
+ assert.ok(html.includes('aria-current="step"><b>4</b>ターン終了'));
+ assert.ok(!html.includes('攻撃するクリーチャーを選ぼう'));
+});
+
+test('an available attacker keeps the attack instructions even when ending is optional',()=>{
+ const s=setup();give(s,0,'battle',['dm01-108']);s.phase='attack';
+ for(const html of [render(s),onlineScreenHTML({room:room(s),connected:true},{user:{},actionsOpen:true})]){
+  assert.ok(html.includes('攻撃するクリーチャーを選ぼう'));
+  assert.ok(html.includes('aria-current="step"><b>3</b>攻撃'));
+  assert.ok(html.includes('攻撃できるカード →'));
+ }
 });
