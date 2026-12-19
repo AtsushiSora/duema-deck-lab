@@ -273,7 +273,8 @@ test('compressed catalog matches plain JSON, with fallback for older browsers an
 });
 
 import {purchaseListURL} from '../dist/guide-link.js';
-import {listRows,shortages,changeQuantity,favoriteTile,storeLink} from './assets/shopping.js';
+import {suggestions} from './assets/discover.js';
+import {mergeMissing,shopCode,listRows,shortages,changeQuantity,favoriteTile,storeLink} from './assets/shopping.js';
 import {combos,swaps} from './pairs.mjs';
 
 test('purchase list keeps editions and extra zones separate, without transmitting deck metadata',()=>{
@@ -655,4 +656,23 @@ test('personal lists keep separate printings, support removal and cap total at 3
   assert(get('/').includes('id="recent"'));
   assert(get('/cards/').includes('id="my-list" href="/decks/list/"'));
   assert(get('/privacy/').includes('最近見たカード'));
+});
+
+test('suggestions normalize names and preserve alternate numbers',()=>{
+  assert.equal(suggestions(cards,'へぶんずげーと')[0].name,'ヘブンズ・ゲート');
+  assert.equal(suggestions(cards,'インフェル ＤＭ２３ＲＰ１－ＴＲ９')[0].number,'DM23RP1-TR9');
+  assert.equal(suggestions(cards,'  ').length,0);
+  assert.equal(suggestions(cards,'ドラゴン').length,5);
+});
+test('bulk shopping tops up by printing, accounts for owned copies and refuses overflow',()=>{
+  const base='dmrp21-007',alt='dm23rp1-TR9';
+  const deck=listRows(cards,base+':4,'+alt+':2,dm01-100:1');
+  const request=shortages(deck,{[base]:1,'dm01-100':1});
+  const existing=listRows(cards,base+':2,'+alt+':3');
+  const owned={[base]:1};
+  const result=mergeMissing(existing,owned,request);
+  assert.deepEqual(result,{value:base+':4,'+alt+':3',added:2});
+  assert.equal(mergeMissing(listRows(cards,result.value),owned,request).added,0);
+  assert.equal(mergeMissing(listRows(cards,'dm01-100:299'),{},request),null);
+  for(const row of deck)assert.equal(shopCode(row),products[row.id]?.split('/')[3]||'');
 });

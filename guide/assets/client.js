@@ -1,5 +1,6 @@
+import {initSuggestions,initResults} from './discover.js';
 import {dailySpots, resultTile, productLabel, editionLinks, resultPrinting, resolvePrinting} from './shared.js';
-import {initNavigation,showPhotos,paintBookmarks,savedIds,highlightSaved,initRecent,rememberPrinting,recentPrints} from './navigation.js';
+import {initNavigation,favoritePrints,showPhotos,paintBookmarks,savedIds,highlightSaved,initRecent,rememberPrinting,recentPrints} from './navigation.js';
 // Inert templates prevent loading ad images for unselected cards.
 const spotlight=document.querySelector('.spotlight');
 if(spotlight){
@@ -224,8 +225,10 @@ for(const button of document.querySelectorAll('.copy'))button.onclick=async()=>{
   catch{const r=document.createRange();r.selectNodeContents(block);const s=getSelection();s.removeAllRanges();s.addRange(r);button.textContent='選択した文章をコピーしてください'}
 };
 const form=get('filters');
+const searchForm=form||document.querySelector('form[role=search]');
+if(searchForm)initSuggestions(searchForm);
 if(form){
-  const {pageSize:size,fetchCards,createSearch}=await import('./catalog.js');
+  const {pageSize:size,catalogData,createSearch}=await import('./catalog.js');
   const params=new URLSearchParams(location.search);
   for(const field of form.elements){
     if(!field.name||!params.has(field.name))continue;
@@ -245,6 +248,7 @@ if(form){
   filters(false);
   let page=Number.parseInt(params.get('page'),10)||1;
   const {favoriteTile,initFavoriteList}=await import('./shopping.js');
+  const restore=initResults(form,get('results'));
   let search,pending,paintList;
   async function display(){
     if(!search){
@@ -253,7 +257,7 @@ if(form){
       get('results').innerHTML='';
       get('page').parentElement.hidden=true;
       try{
-        pending=fetchCards();
+        pending=catalogData();
         const cards=await pending;
         search=createSearch(cards);
         paintList=initFavoriteList(cards,get('results'));
@@ -273,8 +277,9 @@ if(form){
     page=Math.max(1,Math.min(pages,page));
     get('count').textContent=hits.length.toLocaleString('ja-JP')+' 件';
     const recent=saved?recentPrints():null;
+    const pins=saved?favoritePrints():null;
     get('results').innerHTML=hits.slice((page-1)*size,page*size).map(card=>{
-      const print=resultPrinting(card,keys,recent?.get(card.id),criteria.photos);
+      const print=resultPrinting(card,keys,pins?.get(card.id)||recent?.get(card.id),criteria.photos);
       return saved?favoriteTile(card,print,criteria.photos):resultTile(card,print);
     }).join('')||
       (saved&&!favorites.size?'<p>お気に入りはまだありません。<a href="/cards/">カード一覧</a>でカードの右のしおりを押すと、ここに保存できます。</p>':'<p>一致するカードがありません。名前の一部だけで試すか、<a href="/cards/">条件をすべて解除</a>してください。</p>');
@@ -287,20 +292,21 @@ if(form){
     const url=new URL(location.href);url.search='';
     for(const [k,v] of new FormData(form))if(v)url.searchParams.set(k,v);
     if(page>1)url.searchParams.set('page',page);
-    history.replaceState(null,'',url);
+    history.replaceState(history.state,'',url);
+    restore();
   }
   let timer;
-  function update(){clearTimeout(timer);page=1;display()}
+  function update(){clearTimeout(timer);history.replaceState(null,'');page=1;display()}
   form.onsubmit=e=>{e.preventDefault();update()};
   form.oninput=event=>{clearTimeout(timer);if(!event.isComposing)timer=setTimeout(update,180)};
   form.addEventListener('compositionend',update);
   form.onreset=()=>setTimeout(update);
   for(const [id,delta] of [['prev',-1],['next',1]])get(id).onclick=()=>{
-    page+=delta;display();get('count').scrollIntoView({block:'start'});
+    history.replaceState(null,'');page+=delta;display();get('count').scrollIntoView({block:'start'});
   };
   document.addEventListener('favoriteschange',()=>{if(form.elements.saved.checked)display()});
   if(page!==1||[...new FormData(form).values()].some(Boolean))display();
-  else showPhotos(get('results'));
+  else {showPhotos(get('results'));restore()}
 }
 const budget=get('budget');
 if(budget){

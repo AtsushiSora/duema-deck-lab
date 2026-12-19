@@ -178,15 +178,17 @@ function select(label,key,items){
 render('/cards/','デュエマのカード一覧・収録番号検索','デュエル・マスターズのカードを文明・種族・コスト・能力名・収録番号から探せます。',
   `<div class="catalog-title"><h1>カード一覧</h1><a class="more" href="/cards/events/">大会採用カード →</a><a id="my-list" href="/decks/list/" aria-live="polite" hidden>購入リスト</a></div>
   <button id="toggle-filters" class="sub" type="button" aria-controls="filters" aria-expanded="false" hidden>検索条件を開く</button>
-  <form id="filters" class="box">${search}<div class="filters">
+  <form id="filters" class="box"><div>${search}</div><div class="filters">
   ${select('文明','civ',['すべて','光','水','闇','火','自然','ゼロ','無色','文明表記なし'])}
   ${select('コスト','cost',['すべて',0,1,2,3,4,5,6,7,8,9,'10+'])}
   ${select('種類','type',['すべて','クリーチャー','呪文','フィールド','タマシード','クロスギア','城'])}
   <label>並べ替え<select name="order"><option value="">大会採用順</option><option value="name">名前順</option><option value="cost">コスト順</option></select></label>
   <div class="filter-actions"><label class="guided"><input type="checkbox" name="saved" value="1">お気に入り</label><label class="guided"><input type="checkbox" name="guide" value="1">解説あり（${cards.filter(c=>c.guide).length}種類）</label>
   ${cardImages.size?'<label class="guided"><input type="checkbox" name="photos" value="1">商品画像あり</label>':''}
-  <button type="reset" class="sub">条件をクリア</button></div></div></form>
-  <div class="catalog-status"><p id="count" role="status">${count} 件</p>
+  <button type="reset" class="sub">条件をクリア</button><button type="button" class="sub" id="save-filter">条件を保存</button></div></div>
+  <details id="saved-filters" hidden></details></form>
+  <div class="catalog-status"><div class="result-tools"><p id="count" role="status">${count} 件</p>
+  <div role="group" aria-label="表示形式"><button type="button" data-view="list" aria-pressed="true">リスト</button><button type="button" data-view="grid" aria-pressed="false">グリッド</button></div></div>
   <details><summary>検索のヒント</summary>
   <p class="muted">例　<a href="/cards/?q=インフェル%20DM23RP1-TR9">インフェル DM23RP1-TR9</a> のように、名前と番号を空白で区切って探せます。</p>
   <p class="muted">ツインパクトの文明・コスト・種類は同じ面で絞り込みます。能力名は個別ページの「主な能力」が対象です。大会での採用数は、2015〜2026年の収録デッキ${records.length}件のメインデッキが対象です。</p>

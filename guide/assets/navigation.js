@@ -45,6 +45,22 @@ function read(){
   }catch{}
   return new Set();
 }
+// Keep the original array of favorite card IDs readable by older clients.
+const printKey='guide.favoritePrints.v1';
+export function favoritePrints(){
+  try{
+    const rows=JSON.parse(localStorage.getItem(printKey));
+    if(Array.isArray(rows))return new Map(rows.filter(r=>Array.isArray(r)&&r.length===2&&r.every(v=>typeof v==='string')));
+  }catch{}
+  return new Map();
+}
+export function savePrinting(id,printing){
+  const map=favoritePrints();
+  if(printing)map.set(id,printing);
+  else map.delete(id);
+  try{localStorage.setItem(printKey,JSON.stringify([...map]));return true}
+  catch{notify('絵柄を保存できませんでした。');return false}
+}
 let ids=read();
 export const savedIds=()=>ids;
 export function paintBookmarks(){
@@ -77,12 +93,32 @@ export function initNavigation(){
       menu.querySelector('summary').focus();
     }
   });
+  const detail=document.querySelector('.name-row .bookmark');
+  const picker=document.getElementById('edition');
+  if(detail&&picker&&picker.options.length>1){
+    const save=document.createElement('button');
+    save.className='sub';
+    save.id='save-print';
+    save.type='button';
+    picker.closest('label').after(save);
+    const sync=()=>{save.hidden=!ids.has(detail.dataset.card)||!picker.value;
+      save.disabled=favoritePrints().get(detail.dataset.card)===picker.value;
+      save.textContent=save.disabled?'お気に入りに保存した絵柄':'この絵柄でお気に入りを更新';
+    };
+    save.onclick=()=>{
+      if(savePrinting(detail.dataset.card,picker.value))notify('お気に入りの絵柄を更新しました');
+      sync();
+    };
+    document.addEventListener('favoriteschange',sync);
+    picker.addEventListener('change',sync);
+    queueMicrotask(sync);
+  }
   function refresh(){
     ids=read();
     paintBookmarks();
     document.dispatchEvent(new Event('favoriteschange'));
   }
-  addEventListener('storage',event=>{if(!event.key||event.key===key)refresh()});
+  addEventListener('storage',event=>{if(!event.key||event.key===key||event.key===printKey)refresh()});
   addEventListener('pageshow',event=>{if(event.persisted)refresh()});
   document.addEventListener('click',event=>{
     if(!menu.contains(event.target))menu.open=false;
@@ -96,8 +132,11 @@ export function initNavigation(){
       notify('このブラウザでは保存できません。');
       return;
     }
+    const link=button.parentElement.querySelector('.tile,.spot-detail');
+    const printing=button===detail?picker?.value:link&&new URL(link.href).searchParams.get('print')||id;
+    const ok=savePrinting(id,next.has(id)?printing:null);
     refresh();
-    notify(next.has(id)?'お気に入りに追加しました':'お気に入りから外しました');
+    if(ok)notify(next.has(id)?'お気に入りに追加しました':'お気に入りから外しました');
   });
   paintBookmarks();
   const strip=document.querySelector('.slides');
@@ -136,7 +175,7 @@ export function initRecent(root){
     const rows=recentPrints();
     if(!rows.size){strip.replaceChildren();showPhotos(strip);root.hidden=true;return}
     try{
-      catalog??=import('./catalog.js').then(m=>m.fetchCards()).then(cards=>new Map(cards.map(c=>[c.id,c])));
+      catalog??=import('./catalog.js').then(m=>m.catalogData()).then(cards=>new Map(cards.map(c=>[c.id,c])));
       const cards=await catalog;
       if(current!==revision)return;
       strip.innerHTML=[...rows].map(([id,printing])=>{

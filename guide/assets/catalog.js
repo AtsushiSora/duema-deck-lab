@@ -21,6 +21,10 @@ export async function fetchCards(request=fetch,unzip=globalThis.DecompressionStr
   return cards;
 }
 
+let data;
+export function catalogData(){
+  return data??=fetchCards().catch(error=>{data=null;throw error});
+}
 export function createSearch(cards){
   const index=cards.map(c=>normalize([c.name,c.faces?.map(f=>f.faceName).join(' '),c.race,...c.tags,c.id,c.number,...c.prints].join(' ')));
   return ({q='',type,civ,cost,order,guide,photos}={})=>{

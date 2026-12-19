@@ -62,6 +62,10 @@ try{
       await favorite.waitFor();
       assert(await page.locator('#filters').isHidden());
       assert.equal(await page.locator('#toggle-filters').getAttribute('aria-expanded'),'false');
+      // Looking at another printing keeps the originally bookmarked one.
+      assert.equal(await favorite.locator('select').inputValue(),base);
+      await favorite.locator('select').selectOption(alt);
+      await page.reload();
       assert.equal(await favorite.locator('select').inputValue(),alt);
       const add=favorite.locator('[data-step="1"]');
       await add.click();
@@ -178,6 +182,78 @@ try{
       assert.equal(await row.locator('.tile').getAttribute('href'),'/cards/'+base+'/?print='+alt);
       await page.close();
     }
+    async function checkDiscovery(){
+      const {page,capture,fits}=await openPage();
+      const field=page.locator('#filters input[type=search]');
+      await page.goto(origin+'/cards/');
+      await field.fill('へぶんずげーと');
+      await page.locator('[data-query="ヘブンズ・ゲート"]').click();
+      await page.getByText('1 件',{exact:true}).waitFor();
+      await page.click('#save-filter');
+      await page.locator('#saved-filters summary').click();
+      await field.fill('');
+      await page.locator('[data-query="ヘブンズ・ゲート"]').waitFor();
+      await page.click('[data-clear]');
+      await page.locator('#saved-filters a').click();
+      await page.getByText('1 件',{exact:true}).waitFor();
+      assert.equal(await field.inputValue(),'ヘブンズ・ゲート');
+      await page.locator('#saved-filters summary').click();
+      await page.click('[data-remove]');
+      assert(await page.locator('#saved-filters').isHidden());
+      await page.route('https://hbb.afl.rakuten.co.jp/**',route=>route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="171" height="240"><rect width="171" height="240" fill="#3364a5"/></svg>'}));
+      await page.goto(preview+'/cards/?photos=1&page=2');
+      await page.locator('#page').filter({hasText:'2 /'}).waitFor();
+      await page.click('[data-view=grid]');
+      await page.locator('#results').evaluate(el=>el.scrollIntoView());
+      await page.waitForFunction(()=>{
+        const rows=[...document.querySelectorAll('#results .result-row')].filter(row=>row.getBoundingClientRect().top<innerHeight-80);
+        return rows.length>1&&rows.every(row=>row.querySelector('img')?.naturalWidth>1);
+      });
+      const first=page.locator('#results .result-row').first();
+      const image=await first.locator('img').boundingBox();
+      assert(image.width>=60&&image.x+image.width<=(await first.locator('.bookmark').boundingBox()).x);
+      await fits();
+      await capture('guide-grid');
+      const tile=page.locator('#results .tile').nth(20);
+      await tile.evaluate(el=>el.scrollIntoView({block:'center'}));
+      const y=(await tile.boundingBox()).y;
+      await tile.click();
+      await page.locator('#copy-number').waitFor();
+      await page.goBack();
+      await page.locator('#page').filter({hasText:'2 /'}).waitFor();
+      await page.waitForFunction(y=>Math.abs(document.querySelectorAll('#results .tile')[20]?.getBoundingClientRect().top-y)<12,y);
+      assert.equal(await page.getAttribute('[data-view=grid]','aria-pressed'),'true');
+      await page.goto(preview+'/cards/dmrp21-007/');
+      await page.locator('.name-row .bookmark').click();
+      await page.selectOption('#edition','dm23rp1-TR9');
+      await page.click('#save-print');
+      await page.goto(preview+'/cards/?saved=1');
+      const favorite=page.locator('.favorite-item select');
+      assert.equal(await favorite.inputValue(),'dm23rp1-TR9');
+      await page.locator('.favorite-item [data-step="1"]').click();
+      await fits();
+      await capture('guide-grid-favorites');
+      await page.click('[data-view=list]');
+      await page.goto(origin+'/decks/list/#dmrp21-007:2,dm23rp1-TR9:1,dm24sd1-012:1,dm01-100:1');
+      await page.locator('.buy-row select').first().selectOption('1');
+      await page.check('[data-group]');
+      const labels=page.locator('.shop-title');
+      assert.equal(await labels.count(),3);
+      assert.match(await labels.first().innerText(),/card-museum/);
+      assert.match(await labels.last().innerText(),/未指定/);
+      await page.click('[data-bulk]');
+      assert.match(await page.innerText('.basket [role=status]'),/4枚を追加/);
+      await page.click('[data-bulk]');
+      assert.match(await page.innerText('.basket [role=status]'),/すでに/);
+      await fits();
+      await capture('guide-by-shop');
+      await page.click('.basket [role=status] a');
+      await page.locator('.basket h2').waitFor();
+      assert.match(await page.innerText('.basket h2'),/全4枚/);
+      await page.close();
+    }
+    if(!process.argv.includes('--photos-only'))await checkDiscovery();
+    if(process.argv.includes('--discovery-only')){console.log('Checked discovery '+width+'px');continue}
     await checkPhotoList();
     if(process.argv.includes('--photos-only')){console.log('Checked photo list '+width+'px');continue}
     await checkPersonalList();
@@ -299,13 +375,13 @@ try{
         await page.getByText('お気に入りはまだありません。',{exact:false}).waitFor();
         assert(await page.locator('#filters').isHidden());
         await page.locator('#toggle-filters').click();
-        await page.locator('.filter-actions button').click();
+        await page.locator('.filter-actions button[type=reset]').click();
         await page.locator('#results .bookmark').first().click();
         assert.equal(await page.locator('#results .bookmark[aria-pressed="true"]').count(),1);
         await page.locator('#results .bookmark[aria-pressed="true"]').click();
         await page.goto(origin+'/');
         await page.locator('header input[type=search]').fill('へぶんずげーと');
-        await page.locator('header button').click();
+        await page.locator('header .search button').click();
         await page.getByText('1 件',{exact:true}).waitFor();
         assert.equal(await page.locator('#results .tile').count(),1);
         assert.equal(await page.locator('#results .tile').getAttribute('href'),'/cards/dm16-007/');

@@ -1,6 +1,6 @@
 import {fetchCards} from './catalog.js';
 import {tile,resultTile,editionLinks,productLabel,escapeHTML as e} from './shared.js';
-import {notify,showPhotos,paintBookmarks} from './navigation.js';
+import {notify,showPhotos,paintBookmarks,savePrinting} from './navigation.js';
 
 const numberFor=(card,id)=>(id===card.id&&card.number||id).toUpperCase();
 const indexes=new WeakMap();
@@ -43,6 +43,25 @@ export function changeQuantity(rows,id,step){
   else counts.delete(id);
   return [...counts].map(([print,count])=>encodeURIComponent(print)+':'+count).join(',');
 }
+// Merge by printing. Repeating the operation only tops up what's still missing.
+export function mergeMissing(existing,owned,requested){
+  const current=shortages(existing,owned);
+  const counts=new Map(current.map(r=>[r.id,r.need]));
+  const planned=new Map(current.map(r=>[r.id,r.missing]));
+  let added=0;
+  for(const {id,missing} of requested){
+    const extra=missing-(planned.get(id)||0);
+    if(extra<=0)continue;
+    added+=extra;
+    counts.set(id,(counts.get(id)||0)+extra);
+  }
+  if(totalNeeded(existing)+added>300)return null;
+  return {added,value:[...counts].map(([id,n])=>encodeURIComponent(id)+':'+n).join(',')};
+}
+export function shopCode({card,id}){
+  const url=card.products?.[id];
+  return url?new URL(url).pathname.split('/')[1]:'';
+}
 function adjust(cards,id,step){
   try{
     const rows=personalRows(cards);
@@ -82,7 +101,7 @@ export function favoriteTile(card,printing,photosOnly=false){
   const select=prints.map(p=>`<option value="${e(p)}" ${p===id?'selected':''}>${e(numberFor(card,p))}</option>`).join('');
   return `<div class="favorite-item" data-id="${e(card.id)}">${resultTile(card,id)}
     <div class="favorite-tools">
-      <label>収録番号<select aria-label="${e(card.name)}の収録番号" ${prints.length===1?'disabled':''}>${select}</select></label>
+      <label>収録番号（自動保存）<select aria-label="${e(card.name)}の収録番号" ${prints.length===1?'disabled':''}>${select}</select></label>
       <div class="favorite-action"><a href="/decks/list/">購入リスト →</a><div class="quantity"></div></div>
     </div></div>`;
 }
@@ -105,6 +124,7 @@ export function initFavoriteList(cards,root){
   root.addEventListener('change',event=>{
     const item=event.target.closest('.favorite-item');
     if(!item)return;
+    savePrinting(item.dataset.id,event.target.value);
     item.querySelector('.result-row').outerHTML=resultTile(byId.get(item.dataset.id),event.target.value);
     paintBookmarks();
     showPhotos(root);
@@ -131,7 +151,7 @@ export function storeLink(card,id){
 }
 
 export async function startList(root){
-  let cards;
+  let cards,byShop=false;
   function draw(onlyMissing=false){
     const personal=!location.hash;
     let rows;
@@ -146,6 +166,7 @@ export async function startList(root){
       root.innerHTML=origin+'<p>まだカードはありません。お気に入りで収録番号を選び、購入リストに追加してください。</p>';
       return;
     }
+    if(byShop)rows.sort((a,b)=>Number(!shopCode(a))-Number(!shopCode(b))||shopCode(a).localeCompare(shopCode(b),'en'));
     const key=personal?ownedKey:'shopping:'+location.hash;
     let owned={};
     try{owned=JSON.parse(sessionStorage.getItem(key))||{}}catch{}
@@ -156,10 +177,15 @@ export async function startList(root){
       <div class="basket-tools"><label><input type="checkbox"> 不足のみ表示</label>
       <button class="sub" data-reset>入力をクリア</button></div>
       ${sample?'<button class="sub" data-fill>変更前の40枚を手持ちに入力</button>':''}
-      <button data-copy>不足分をコピー</button>
+      <div class="basket-actions"><button class="sub" data-copy>不足分をコピー</button>
+      ${personal?'':'<button data-bulk>不足分を購入リストに追加</button>'}</div>
+      <div class="basket-tools"><label><input type="checkbox" data-group> 楽天ショップ別に表示</label></div>
       <small role="status"></small><textarea hidden readonly aria-label="不足分の一覧"></textarea>
       <small data-save></small>
-    </section>`+rows.map(({card,id,need})=>`<section class="buy-row">
+    </section>`+rows.map(({card,id,need},i)=>{
+      const shop=shopCode(rows[i]);
+      const start=byShop&&(!i||shopCode(rows[i-1])!==shop);
+      return `${start?'<h3 class="shop-title">'+(shop?'楽天市場 ／ '+e(shop):'ショップ未指定・検索')+'<small></small></h3>':''}<section class="buy-row" data-id="${e(id)}">
       ${tile(card,id)}
       ${personal?`<div class="list-edit"><span>${id===card.id?e(numberFor(card,id))+'　':''}必要枚数</span><div class="quantity">${controls(need,card.name+' '+id)}</div></div>`:
       `<small>${id===card.id?e(numberFor(card,id))+'　':''}必要 ${need}枚</small>`}
@@ -167,11 +193,15 @@ export async function startList(root){
       ${Array.from({length:need+1},(_,i)=>'<option value="'+i+'">'+i+'枚</option>').join('')}</select></label>
       <label><input type="checkbox" aria-label="${e(card.name+' '+id+' を全枚数所持')}"> 全枚数あり</label><b data-missing></b></div>
       ${storeLink(card,id)}
-    </section>`).join('');
+    </section>`}).join('');
     const find=s=>root.querySelector(s);
     const boxes=root.querySelectorAll('.buy-row');
     const filter=find('.basket input'),copy=find('[data-copy]'),notice=find('[role=status]'),area=find('textarea');
     filter.checked=onlyMissing;
+    const group=find('[data-group]'),bulk=find('[data-bulk]');
+    group.checked=byShop;
+    group.onchange=()=>{byShop=group.checked;draw(filter.checked);root.querySelector('[data-group]').focus({preventScroll:true})};
+    const headings=root.querySelectorAll('.shop-title');
     let text='';
     function update(save=true){
       const current=shortages(rows,owned);
@@ -180,6 +210,21 @@ export async function startList(root){
       const types=new Set(todo.map(r=>r.card.id)).size;
       find('h2').textContent=left?'全'+total+'枚中、不足 '+types+'種類・'+left+'枚':'全'+total+'枚がそろいました';
       copy.disabled=!left;
+      if(bulk)bulk.disabled=!left;
+      if(byShop){
+        const summaries=new Map();
+        for(const row of current){
+          const shop=shopCode(row);
+          if(!summaries.has(shop))summaries.set(shop,0);
+          summaries.set(shop,summaries.get(shop)+row.missing);
+        }
+        let i=0;
+        for(const n of summaries.values()){
+          const heading=headings[i++];
+          heading.hidden=filter.checked&&!n;
+          heading.querySelector('small').textContent=n?'不足 '+n+'枚':'そろいました';
+        }
+      }
       text=todo.map(r=>r.card.name+'（'+numberFor(r.card,r.id)+'） '+r.missing+'枚').join('\n');
       notice.textContent='';area.hidden=true;area.value=text;
       owned={};
@@ -202,7 +247,7 @@ export async function startList(root){
         button.onclick=()=>{
           if(!adjust(cards,id,Number(button.dataset.step)))return;
           draw(filter.checked);
-          const updated=root.querySelectorAll('.buy-row')[i];
+          const updated=[...root.querySelectorAll('.buy-row')].find(row=>row.dataset.id===id);
           if(need>1||button.dataset.step==='1')updated?.querySelector('[data-step="'+button.dataset.step+'"]')?.focus({preventScroll:true});
           else notify('購入リストから削除しました');
         };
@@ -215,6 +260,17 @@ export async function startList(root){
     if(sample)find('[data-fill]').onclick=()=>{
       owned=Object.fromEntries(listRows(cards,root.dataset.before).map(r=>[r.id,r.need]));
       update();
+    };
+    if(bulk)bulk.onclick=()=>{
+      try{
+        const existing=personalRows(cards);
+        const alreadyOwned=JSON.parse(sessionStorage.getItem(ownedKey))||{};
+        const merge=mergeMissing(existing,alreadyOwned,shortages(rows,owned));
+        if(!merge){notice.textContent='合計300枚を超えるため追加できません。購入リストの枚数を減らしてください。';return}
+        if(merge.added)localStorage.setItem(personalKey,merge.value);
+        notice.innerHTML=(merge.added?merge.added+'枚を追加しました。':'不足分はすでに購入リストに入っています。')+
+          ' <a href="/decks/list/">購入リストを見る ›</a>';
+      }catch{notice.textContent='購入リストに追加できませんでした。ブラウザの保存設定をご確認ください。'}
     };
     copy.onclick=async()=>{
       try{await navigator.clipboard.writeText(text);notice.textContent='不足分をコピーしました。'}
