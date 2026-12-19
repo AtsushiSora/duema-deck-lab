@@ -1,3 +1,4 @@
+import {fileURLToPath} from 'node:url';
 import{officialPreviewDefinition}from'./official-product-preview-evidence.mjs';
 import {STANDARD588_DECK} from './fixtures/standard588.mjs';
 import {STANDARD587_DECK} from './fixtures/standard587.mjs';
@@ -504,7 +505,7 @@ import{validateDetails}from'./detail-validation.mjs';
 import{decodeFingerprint}from'../dist/card-fingerprint.js';
 import{resolveStarter25Decks}from'../dist/starter25.js';
 import{readdir,readFile}from'node:fs/promises';import{spawnSync}from'node:child_process';import{createCatalogue,nameKey}from'../dist/catalogue.js';
-for(const folder of ['dist','tools','server','netlify/functions'])for(const file of(await readdir(new URL('../'+folder+'/',import.meta.url))).filter(x=>/\.m?js$/.test(x))){const r=spawnSync(process.execPath,['--check',new URL('../'+folder+'/'+file,import.meta.url).pathname],{stdio:'inherit'});if(r.status)process.exit(r.status);}
+for(const folder of ['dist','tools','server','netlify/functions'])for(const file of(await readdir(new URL('../'+folder+'/',import.meta.url))).filter(x=>/\.m?js$/.test(x))){const r=spawnSync(process.execPath,['--check',fileURLToPath(new URL('../'+folder+'/'+encodeURIComponent(file),import.meta.url))],{stdio:'inherit'});if(r.status)process.exit(r.status);}
 const release=JSON.parse(await readFile(new URL('../dist/release.json',import.meta.url),'utf8')),pkg=JSON.parse(await readFile(new URL('../package.json',import.meta.url),'utf8'));if(release.version!==APP_VERSION||pkg.version!==APP_VERSION||release.engineVersion!==ENGINE_VERSION)throw Error('公開版のバージョンが一致しません');console.log('Checked release manifest v'+APP_VERSION);
 const snapshot=JSON.parse(await readFile(new URL('../dist/catalogue.json',import.meta.url),'utf8')),supported=JSON.parse(await readFile(new URL('../dist/cards.json',import.meta.url),'utf8')).cards;
 const previewDefinitions=JSON.parse(await readFile(new URL('./official-product-preview-definitions.json',import.meta.url),'utf8'));
