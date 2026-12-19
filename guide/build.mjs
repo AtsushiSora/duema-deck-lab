@@ -4,7 +4,7 @@ import {gzipSync} from 'node:zlib';
 import {pageSize} from './assets/catalog.js';
 import {fileURLToPath} from 'node:url';
 import {cardPrintings} from '../dist/card-printings.js';
-import {escapeHTML as e,cardPath,tile,bookmark,resultTile,editionLinks} from './assets/shared.js';
+import {escapeHTML as e,cardPath,tile,bookmark,resultTile,productLabel,editionLinks} from './assets/shared.js';
 import {paths,origin,page,grid,search,headline,home,markdown} from './layout.mjs';
 import {rankingCatalog} from './sales.mjs';
 import {readAds,disclosure,destinations} from './ads.mjs';
@@ -220,16 +220,16 @@ function detail(c){
     <a class="jump-edition" href="#printing"><span id="current-print">${e((c.number||id).toUpperCase())}</span>絵柄・購入先を見る ↓</a>
     <div class="detail">
     <div class="box stats" data-color="${e(civ.split('/')[0])}">${specs}<a class="browse" href="/cards/?civ=${encodeURIComponent(civ.split('/')[0])}&amp;cost=${browseCost>=10?'10%2B':browseCost??''}">近い条件のカードを一覧で見る →</a>${intro?'<div class="tips"><h2>使い方</h2>'+intro+'</div>':''}</div>
-    <section id="printing" class="box purchase" tabindex="-1"><h2>絵柄・収録版を選ぶ</h2>
-    ${prints.length?'<small>全'+versions.length+'版から選べます。公式の絵柄と商品の収録番号を見比べてください。</small>':''}
+    <section id="printing" class="box purchase" tabindex="-1"><h2>絵柄と収録番号を確認</h2>
+    ${prints.length?'<small>収録番号は'+versions.length+'種類あります。番号を選ぶと、絵柄や購入先を確認できます。</small>':''}
     <label>収録番号<select id="edition" ${prints.length?'':'disabled'}>${versions.map(p=>`<option value="${e(p)}" ${c.number&&p===id?'data-number="'+e(c.number)+'"':''} ${reference&&p===id?'data-reference="'+e(reference)+'"':''}>${e((p===id&&c.number||p).toUpperCase())}${descriptions[p]?'　'+descriptions[p]:''}</option>`).join('')}</select></label>
     <div class="edition-tools"><span id="chosen" role="status"></span><button class="sub" type="button" id="copy-number" hidden>番号をコピー</button></div>
     <script type="application/json" id="products">${JSON.stringify(matched).replaceAll('<','\\u003c')}</script>
     <a id="official" href="${e(links.official)}">${reference?'このカードの出典を確認':'公式で絵柄・能力を確認'} ↗</a>
 
-    ${promos?promos+'<div id="edition-ad" aria-live="polite"></div>':''}<small role="status" id="fallback" hidden>商品画像を表示できません。収録番号を指定して検索できます。</small><noscript>指定した版の購入先を見るにはJavaScriptを有効にしてください。</noscript><a class="btn" id="product" hidden href="${e(links.product)}">${matched[id]?'楽天市場でこの版の商品を見る':'楽天市場でこの版を検索'} ↗</a>
+    ${promos?promos+'<div id="edition-ad" aria-live="polite"></div>':''}<small role="status" id="fallback" hidden>商品画像を表示できません。収録番号を指定して検索できます。</small><noscript>選んだカードの購入先を見るにはJavaScriptを有効にしてください。</noscript><a class="btn" id="product" hidden href="${e(links.product)}">${productLabel(matched[id])}</a>
     <a id="all" href="${links.all}">楽天で同名カードを探す（別の絵柄を含む）↗</a>
-    <small>同じ絵の再録や加工違いを含みます。別の版も検索結果に含まれるため、注文前に商品写真と番号（<b id="number">${e((c.number||id).toUpperCase())}</b>）、枚数、状態、送料込みの合計をご確認ください。在庫や価格は販売店で変わります。</small></section></div>
+    <small>検索結果には、絵柄や加工が異なるカードも含まれます。注文前に商品写真と収録番号（<b id="number">${e((c.number||id).toUpperCase())}</b>）、枚数、状態、送料を含めた合計金額をご確認ください。在庫や価格は販売店によって異なります。</small></section></div>
 
     ${assembly}
     ${pairBlocks.has(id)?headline('TIPS','一緒に使う・入れ替える')+'<div class="pair-grid">'+pairBlocks.get(id).join('')+'</div>':''}

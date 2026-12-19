@@ -1,4 +1,4 @@
-import {dailySpots, resultTile, editionLinks, matchedPrinting, resolvePrinting} from './shared.js';
+import {dailySpots, resultTile, productLabel, editionLinks, matchedPrinting, resolvePrinting} from './shared.js';
 import {initNavigation,paintBookmarks,savedIds,highlightSaved} from './navigation.js';
 // Inert templates prevent loading ad images for unselected cards.
 const spotlight=document.querySelector('.spotlight');
@@ -85,8 +85,8 @@ if(picker){
     picker.prepend(placeholder);
     picker.disabled=false;
     picker.setAttribute('aria-describedby','chosen');
-    get('current-print').textContent='収録版を確認';
-    get('chosen').textContent='指定された版が見つかりません。収録番号を選び直してください。';
+    get('current-print').textContent='収録番号を確認';
+    get('chosen').textContent='指定された収録番号が見つかりません。番号を選び直してください。';
     get('official').hidden=true;
     get('number').parentElement.hidden=true;
     get('product').removeAttribute('href');
@@ -113,7 +113,7 @@ if(picker){
     const links=editionLinks(get('card-name').textContent,number(),product,source);
     get('official').textContent=source?'このカードの出典を確認 ↗':'公式で絵柄・能力を確認 ↗';
     for(const key of Object.keys(links))get(key).href=links[key];
-    get('product').textContent=product?'楽天市場でこの版の商品を見る ↗':'楽天市場でこの版を検索 ↗';
+    get('product').textContent=productLabel(product);
     get('number').textContent=number().toUpperCase();
     get('current-print').textContent=number().toUpperCase();
     get('chosen').textContent=number().toUpperCase();
@@ -127,7 +127,7 @@ if(picker){
         slot.append(selected.content.cloneNode(true));
         watchImage(slot.querySelector('.ad'),get('product'),()=>{
           get('product').href=editionLinks(get('card-name').textContent,number()).product;
-          get('product').textContent='楽天市場でこの版を検索 ↗';
+          get('product').textContent=productLabel();
           get('fallback').hidden=false;
         });
       }

@@ -195,7 +195,13 @@ try{
       await page.goto(origin+'/cards/'+base+'/?print='+edition);
       assert.equal(await page.inputValue('#edition'),edition);
       assert.equal(await page.getAttribute('#product','href'),paused.has(edition)?editionLinks(await page.innerText('#card-name'),edition).product:products[edition]);
+      assert.equal(await page.innerText('#product'),paused.has(edition)?'楽天市場でこのカードを検索 ↗':'楽天市場でこのカードを見る ↗');
       await page.selectOption('#edition',base);
+      if(base==='dm01-100'){
+        assert.equal(await page.innerText('#product'),'楽天市場でこのカードを検索 ↗');
+        assert.match(decodeURIComponent(await page.getAttribute('#product','href')),/DM01-100/);
+        assert.ok(!decodeURIComponent(await page.getAttribute('#all','href')).includes('DM01-100'));
+      }
       assert.notEqual(await page.getAttribute('#product','href'),products[edition]);
       await fits();
     }
@@ -236,7 +242,7 @@ try{
         return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="171" height="240"/>'});
       });
       await page.goto(preview+'/cards/'+prints[0]+'/?print=dm26rp3-SEC999');
-      await page.getByText('指定された版が見つかりません。',{exact:false}).waitFor();
+      await page.getByText('指定された収録番号が見つかりません。',{exact:false}).waitFor();
       assert.equal(await page.inputValue('#edition'),'');
       for(const selector of ['#product','#copy-number','#official','#edition-ad img'])
         assert.equal(await page.isVisible(selector),false);
@@ -265,6 +271,7 @@ try{
     const card=JSON.parse(readFileSync(new URL('public/cards.json',import.meta.url))).find(c=>[c.id,...c.prints].includes(id));
     await page.goto(preview+'/cards/'+card.id+'/?print='+id);
     await page.locator('#fallback').waitFor();
+    assert.equal(await page.innerText('#product'),'楽天市場でこのカードを検索 ↗');
     assert.match(await page.getAttribute('#product','href'),/^https:\/\/search\.rakuten\.co\.jp\//);
     await fits();
     await page.close();

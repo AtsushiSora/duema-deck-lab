@@ -25,6 +25,9 @@ export function tile({id,name,civ,type,cost,faceName},printing='') {
   const selected=typeof printing==='string'&&printing&&printing!==id?printing:'';
   return `<a class="tile" href="${cardPath(id)}${selected?'?print='+encodeURIComponent(selected):''}"><span class="gem" data-color="${e(civ.split('/')[0])}">${e(cost)}</span><span><b>${e(name)}</b><small>${faceName?e(faceName)+'　':''}${e(civ)}　${e(type)}${selected?'　'+e(selected.toUpperCase()):''}</small></span><i>›</i></a>`;
 }
+export function productLabel(url) {
+  return url?'楽天市場でこのカードを見る ↗':'楽天市場でこのカードを検索 ↗';
+}
 export function editionLinks(name,print,url,reference) {
   const search=q=>'https://search.rakuten.co.jp/search/mall/'+encodeURIComponent('デュエマ '+q)+'/';
   return {official:reference||'https://dm.takaratomy.co.jp/card/detail/?id='+encodeURIComponent(print),
