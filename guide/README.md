@@ -1,6 +1,6 @@
-# カード用品の選び方
+# デッキラボ｜カード・デッキ・サプライ
 
-独自ドメインは対戦アプリと共用し、紹介サイトのホームは [カード用品の選び方](https://duema-deck-lab.com/guide/) です。リポジトリ直下で `npm run guide:build`、`npm run guide:test`、`npm run guide:dev` の順に実行すると、http://127.0.0.1:4174/ で確認できます。別の端末で `npm run dev` を実行するとアプリ内のリンクも試せます。どちらも同じMac内のローカルサーバーです。
+独自ドメインは対戦アプリと共用し、紹介サイトのホームは [デッキラボ｜カード・デッキ・サプライ](https://duema-deck-lab.com/guide/) です。リポジトリ直下で `npm run guide:build`、`npm run guide:test`、`npm run guide:dev` の順に実行すると、http://127.0.0.1:4174/ で確認できます。別の端末で `npm run dev` を実行するとアプリ内のリンクも試せます。どちらも同じMac内のローカルサーバーです。
 
 ## トップとお気に入り
 
@@ -19,7 +19,7 @@
 
 - `npm run guide:prepare` で通常版・プレビューと模擬APIのテストを実行します。画像の通信を遮断する画面検証は `npm run guide:mobile` を使います。`npm run guide:affiliate` は広告付き公開候補の生成時に、承認済み画像がある版の対応表 `tmp/launch/guide-affiliate/ranking-catalog.json` も生成します。このファイルは配信フォルダの外に置いたまま、Workerに組み込みます。
 - `wrangler deploy --dry-run --config guide/wrangler.ranking.example.json` の前に、設定例の配信先を統合版のフォルダに合わせてください。設定例のKV識別子は仮の値です。既存の公開設定と定期実行は変わりません。
-- 楽天の管理画面再開後に「カード用品の選び方」用アプリを登録し、[楽天市場商品ランキングAPI](https://webservice.rakuten.co.jp/documentation/ichiba-item-ranking)のアクセス条件、許可する接続元、実データの項目・時刻・順位、[クレジット表記](https://webservice.rakuten.co.jp/guide/credit)を確認します。承認済みの商品画像・広告リンクは発行原文を保持します。アプリIDとアクセスキーはチャット、ソース、配信ファイルやログに書きません。
+- 楽天の管理画面再開後に「デッキラボ｜カード・デッキ・サプライ」用アプリを登録し、[楽天市場商品ランキングAPI](https://webservice.rakuten.co.jp/documentation/ichiba-item-ranking)のアクセス条件、許可する接続元、実データの項目・時刻・順位、[クレジット表記](https://webservice.rakuten.co.jp/guide/credit)を確認します。承認済みの商品画像・広告リンクは発行原文を保持します。アプリIDとアクセスキーはチャット、ソース、配信ファイルやログに書きません。
 - 公開時には紹介サイトのWorkerに専用のKVを `RANKING` として割り当て、`RAKUTEN_APPLICATION_ID` と `RAKUTEN_ACCESS_KEY` はCloudflareのシークレットに設定します。設定例のKV識別子を専用のものに置き換え、既存のドメインとルートを確認します。実際のAPI接続を確かめてから公開と定期実行を有効にします。対戦アプリやNetlifyに設定する項目はありません。
 - 毎日正午（日本時間、UTC 03:00）に一度、最大34ページを1.1秒以上の間隔で照合し、合致したページで終了します。取得日・商品URL・収録版ID・順位を当日用のキーで最大24時間保存し、日付が変わったら新しい取得まで通常候補に戻します。訪問者のアクセスで楽天APIを呼ぶことはありません。停止時は定期実行とトップのWorker経由を解除し、検証済みの静的版へ戻せます。
 
@@ -38,6 +38,10 @@ Macで `npm run guide:package` を実行すると、広告なしの通常版を�
 - 説明が薄いページは noindex とし、サイトマップから除外します。サイト名・ドメインを変える場合は `layout.mjs` と `dist/guide-link.js` を確認してください。
 
 ## 広告と公開前の確認
+
+サイト名を変更して公開する際は、楽天アフィリエイトの登録名と掲載先URLも確認してください。リポジトリの変更は楽天の登録情報に反映されません。
+
+構築済みデッキの検索ボタンは商品名と品番で検索します。サプライの記事では個別商品がある場合に「見る」、個別商品がない場合に「検索」と表示します。これらのボタンは通常リンクです。楽天が発行した広告は別に表示し、発行元のリンクや画像を変更しません。
 
 標準ビルドは広告なしです。広告プレビューは `npm run guide:ads` で生成・検査し、`npm run guide:preview` で http://127.0.0.1:4176/ から開きます。広告付きの出力は `guide/preview/` に分けています。通常版の出力や対戦アプリには広告を追加しません。
 

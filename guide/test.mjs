@@ -572,3 +572,22 @@ if(affiliate)test('the Worker index covers only active card ads and preserves ex
     assert(template.includes('楽天デイリー 39位'));
   }
 });
+
+test('Deck Lab identifies each supply and links directly only to an active product',()=>{
+  assert(get('/').includes('<title>デッキラボ｜カード・デッキ・サプライ</title>'));
+  assert(get('/guides/').includes('<h1>サプライ</h1>'));
+  const buttons=id=>[...get(paths[id]).matchAll(/class="btn store-link" href="([^"]+)"[^>]*>([^<]+) ↗<\/a>/g)].map(([,href,label])=>[href,label]);
+  for(const [id,key,label] of [[2,'S01','スリーブ'],[3,'S02','デッキケース'],[4,'S03','ストレージ'],[19,null,'プレイマット']]){
+    const expected=key&&!paused.has(key)?[destinations.get(key),'楽天市場でこの'+label+'を見る']:
+      ['https://search.rakuten.co.jp/search/mall/'+encodeURIComponent('デュエマ '+label)+'/','楽天市場で'+label+'を検索'];
+    assert.deepEqual(buttons(id),[expected]);
+  }
+});
+test('deck shopping links use the retail deck and product number',()=>{
+  const starters=['攻めの王道 DM24-SD1','守りの王道 DM24-SD2','技の王道 DM25-SD1'];
+  for(const [id,names] of [[14,starters],[15,[starters[1]]],[16,[]],[17,starters],[18,[starters[0],'力の王道 DM25-SD2',starters[1]]]]){
+    const links=[...get(paths[id]).matchAll(/class="btn store-link" href="([^"]+)"[^>]*>([^<]+) ↗<\/a>/g)];
+    assert.deepEqual(links.map(([,href])=>decodeURIComponent(href)),names.map(n=>'https://search.rakuten.co.jp/search/mall/デュエマ '+n+'/'));
+    for(const [,,label] of links)assert.equal(label,id===15?'楽天市場で元のデッキを検索':'楽天市場でこのデッキを検索');
+  }
+});

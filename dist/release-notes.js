@@ -1,1 +1,1 @@
-export const RELEASE_NOTES={"version":"0.722.95","title":"ホームからカード用品を探せます","addedCardIds":[],"items":["ホームの「カード用品の選び方」から、スリーブやケースなどの紹介サイトを新しいタブで開けます。"]};
+export const RELEASE_NOTES={"version":"0.722.96","title":"カード・デッキ・サプライを探す","addedCardIds":[],"items":["ホームからデッキラボの紹介サイトを開けます。カードや構築済みデッキのほか、スリーブ、デッキケース、ストレージ、プレイマットの選び方も紹介しています。"]};

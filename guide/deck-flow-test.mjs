@@ -98,12 +98,16 @@ try{
     assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),app+'/');
     assert.equal(await page.locator('[href*="afl.rakuten.co.jp"]').count(),0);
     const link=page.locator('.home-supplies-link');
+    assert.equal(await link.locator('span').innerText(),'カード・デッキ・サプライを探す');
     assert.equal(await link.getAttribute('href'),'/guide/');
     assert.equal(await link.getAttribute('rel'),'noopener noreferrer');
     for(const width of [320,390,1280,375]){
       await page.setViewportSize({width,height:667});
       const rect=await link.boundingBox();
       const grid=await page.locator('.dashboard-grid').boundingBox();
+      if(width===390&&process.argv.includes('--screenshots')){
+        await page.screenshot({path:'tmp/launch/supplies-'+browser.browserType().name()+'.png',fullPage:true});
+      }
       assert(rect&&rect.height>=44&&rect.x>=0&&rect.x+rect.width<=width);
       assert(rect.y+rect.height<=grid.y,'The guide should appear above the four home actions');
       await link.scrollIntoViewIfNeeded();

@@ -8,7 +8,12 @@ const supplies={
   S03:'https://item.rakuten.co.jp/answer-store1/skmt00039-rt/'
 };
 export const destinations=new Map(Object.entries({...supplies,...JSON.parse(readFileSync(new URL('products.json',import.meta.url),'utf8'))}));
-const article=new Map([['S01',2],['S02',3],['S03',4]]);
+export const supplyArticles=new Map([
+  [2,{key:'S01',label:'スリーブ',name:'KMC ハイパーマット ブラック 66×91mm'}],
+  [3,{key:'S02',label:'デッキケース',name:'アンサー ANS-TC036'}],
+  [4,{key:'S03',label:'ストレージ',name:'アンサー HG400 ANS-TC016'}]
+]);
+const article=new Map(Array.from(supplyArticles,([id,{key}])=>[key,id]));
 // Only accept known Rakuten output. Keep every original attribute, URL and size.
 export function validateAd({id,productUrl,source},allowed=destinations){
   const fail=()=>{throw Error('広告素材を確認してください '+id)};

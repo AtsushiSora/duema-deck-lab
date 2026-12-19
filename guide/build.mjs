@@ -5,9 +5,9 @@ import {pageSize} from './assets/catalog.js';
 import {fileURLToPath} from 'node:url';
 import {cardPrintings} from '../dist/card-printings.js';
 import {escapeHTML as e,cardPath,tile,bookmark,resultTile,productLabel,editionLinks} from './assets/shared.js';
-import {paths,origin,page,grid,search,headline,home,markdown} from './layout.mjs';
+import {paths,origin,page,grid,search,headline,home,markdown,storeLink} from './layout.mjs';
 import {rankingCatalog} from './sales.mjs';
-import {readAds,disclosure,destinations} from './ads.mjs';
+import {readAds,disclosure,destinations,supplyArticles} from './ads.mjs';
 
 import {preview,affiliate,adsPath,outputDir} from './edition-mode.mjs';
 const verification=preview?'':process.env.GUIDE_SEARCH_VERIFICATION||'';
@@ -160,7 +160,7 @@ const picks=[...tips.keys()].map(k=>tile(byName.get(k))).join('');
 render('/',...meta[1],home(cards,cardImages,evidence,records.length)+headline('DM26-RP4','ゲルドを合体させる４枚','/cards/?q=DM26RP4','収録カードを見る')+
   '<div class="tiles">'+geld.map(c=>tile(c)).join('')+'</div>'+headline('CARDS','組み合わせで覚える6枚','/cards/','一覧で探す')+
   '<div class="tiles">'+picks+'</div><a class="more" href="/cards/guide/">6枚の使い方を読む →</a>'+
-  headline('SUPPLIES','カード用品を選ぶ','/guides/')+guideGrid+
+  headline('SUPPLIES','サプライを選ぶ','/guides/')+guideGrid+
   '<article>'+markdown(content[1].body.slice(content[1].body.indexOf('**お店に行く前に**')),byName)+'</article>'+
   (ads.size?'<p>一部の記事には楽天アフィリエイトの広告が含まれます。広告のある記事には、冒頭にその旨を表示しています。</p>':''));
 function select(label,key,items){
@@ -258,8 +258,8 @@ render(listPath,'不足カード・購入リスト','必要な枚数と手持ち
   ${attackExample}<p>絵柄違いは版ごとに集計します。別の版で代用する場合は、同じ1枚を二重に数えないようにしてください。URLにはデッキのカード番号と必要枚数が含まれます。共有時はご注意ください。</p>`,false);
 render('/decks/','デッキ紹介','初心者向け・低予算・環境デッキ、構築済みデッキの比較と40枚の構築例。',
   '<h1>デッキ紹介</h1>'+listLink+grid([17,18,16,14,15,13])+pairLink+archive);
-render('/guides/','カード用品','スリーブ、デッキケース、収納ボックス、プレイマットをサイズと使い方で選ぶ。',
-  '<h1>カード用品</h1>'+guideGrid+headline('CHECKLIST','買い物の前に')+grid([8]));
+render('/guides/','サプライ','スリーブ、デッキケース、収納ボックス、プレイマットをサイズと使い方で選ぶ。',
+  '<h1>サプライ</h1>'+guideGrid+headline('CHECKLIST','買い物の前に')+grid([8]));
 const lessons={
   16:[
    ['赤零ジョーカーズ','攻撃前に手札を何枚残せるか数えます。１体目でシールドを割った後、手札から次に何を出せるかを確認しましょう。',['dm26rp3-S005','dmex12-s03']],
@@ -281,15 +281,23 @@ const budget=`<form class="budget" id="budget"><h3>送料込みの予算チェ�
 <div class="examples"><span>掲載例で試す</span>${['攻め','力','守り'].map((name,i)=>'<button type="button" class="sub" data-example="'+[1650,1762,1905][i]+'">'+name+'の王道</button>').join('')}</div>
 <div class="budget-fields">${['予算','商品代の合計','送料の合計','用品代'].map((label,i)=>`<label>${label}（円）<input type="number" min="0" max="99999999" step="1" inputmode="numeric" required value="${[2000,1650,0,300][i]}"></label>`).join('')}</div>
 <output aria-live="polite">合計 1,950円　残り 50円</output><button class="sub" type="reset">例に戻す</button><small>入力した金額で計算します。楽天市場の価格や在庫とは連動しません。</small></form>`;
+function supplyLinks(id){
+  const supply=supplyArticles.get(id);
+  if(!supply)return '';
+  const {key,label,name}=supply;
+  if(paused.has(key))return storeLink('楽天市場で'+label+'を検索',label);
+  return (ads.get(id)||'')+storeLink('楽天市場でこの'+label+'を見る',name,destinations.get(key));
+}
 for(const [key,{title,body}] of Object.entries(content)){
   const id=Number(key);
   if(id===1)continue;
   let extra=id===15?example:[16,17,18].includes(id)?practice(id)+example+pairLink+listLink:'';
+  if(id===19)extra=storeLink('楽天市場でプレイマットを検索','プレイマット');
   if([14,17,18].includes(id))extra=attackExample+extra;
   if(ads.size&&id===5)extra='<h2>広告について</h2><p>当サイトは楽天アフィリエイトに参加しています。広告リンクを経由した購入で、運営者が報酬を受け取ることがあります。記事は無料でお読みいただけます。</p>';
   if(ads.size&&id===9)extra='<h2>楽天市場の広告リンク</h2><p>商品画像を表示すると、楽天の配信先にIPアドレスやブラウザの情報などが送信されます。楽天グループ株式会社がクリックや購入に伴う成果を計測するため、Cookieなどを利用する場合があります。<a href="https://privacy.rakuten.co.jp/">楽天グループの個人情報保護方針 ↗</a></p>';
   render(paths[id],meta[id]?.[0]||title,meta[id]?.[1]||body.split('\n')[0],
-    `<article class="article"><h1>${e(title)}</h1>${ads.has(id)?disclosure:''}${markdown(body,byName,ads.get(id)).replace('<p>{{budget}}</p>',budget)}${extra}</article>`);
+    `<article class="article"><h1>${e(title)}</h1>${ads.has(id)?disclosure:''}${markdown(body,byName,supplyLinks(id)).replace('<p>{{budget}}</p>',budget)}${extra}</article>`);
 }
 write('/robots.txt',preview?'User-agent: *\nDisallow: /\n':'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
 write('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join('\n')+'</urlset>');

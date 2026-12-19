@@ -33,10 +33,17 @@ try{
       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
       if(overflow>1)errors.push(width+' '+new URL(page.url()).pathname+' overflow '+overflow);
     };
-    for(const url of ['/','/contact/','/privacy/','/about/','/decks/',paths[16],paths[17],paths[18]]){
+    for(const url of ['/','/contact/','/privacy/','/about/','/decks/','/guides/',paths[2],paths[3],paths[4],paths[19],paths[14],paths[16],paths[17],paths[18]]){
       const res=await page.goto(origin+url);
       assert.equal(res.status(),200);
       if(url==='/'){
+        assert.deepEqual(await page.locator('.tabs a').allTextContents(),['おすすめ','カード','デッキ','サプライ']);
+        assert.deepEqual(await page.locator('.supplies a').allTextContents(),['スリーブ','デッキケース','ストレージ','プレイマット']);
+        assert(await page.locator('.supplies a').evaluateAll(links=>links.every(a=>{
+          const range=document.createRange();
+          range.selectNodeContents(a.lastChild);
+          return range.getClientRects().length===1;
+        })),width+'px supply labels should fit on one line');
         await capture('guide-home');
         const dots=page.locator('.indicators button');
         await dots.last().click();

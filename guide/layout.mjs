@@ -1,9 +1,10 @@
 import {escapeHTML as e,cardPath,bookmark} from './assets/shared.js';
 export const paths={1:'/',2:'/guides/sleeves/',3:'/guides/deck-cases/',4:'/guides/storage/',5:'/about/',8:'/guides/measure/',9:'/privacy/',10:'/contact/',13:'/cards/guide/',14:'/decks/starter/',15:'/decks/dm24-sd2/',16:'/decks/meta/',17:'/decks/beginner/',18:'/decks/budget/',19:'/guides/playmats/',20:'/terms/'};
 export const origin='https://duema-deck-lab.com';
-const nav={'/':'おすすめ','/cards/':'カード','/decks/':'デッキ','/guides/':'用品'};
-const brand='カード用品の選び方';
-const logo=`<a class="brand" href="/"><img width="56" height="46" alt="" src="/mark.svg">${brand}</a>`;
+const nav={'/':'おすすめ','/cards/':'カード','/decks/':'デッキ','/guides/':'サプライ'};
+const brandName='デッキラボ',tagline='カード・デッキ・サプライ';
+const brand=brandName+'｜'+tagline;
+const logo=`<a class="brand" href="/" aria-label="${brand}"><img width="56" height="46" alt="" src="/mark.svg"><span>${brandName}<small>${tagline}</small></span></a>`;
 const savedURL='/cards/?saved=1';
 const navigation=[
   ['/','ホーム','M3 10 12 2l9 8v11h-6v-7H9v7H3Z'],
@@ -36,7 +37,7 @@ export function page(path,title,desc,main,index=true){
   const json=JSON.stringify({'@context':'https://schema.org',...schema}).replaceAll('<','\\u003c');
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${name}</title><meta name="description" content="${e(desc)}">${index?'':'<meta name="robots" content="noindex,follow">'}
-<link rel="canonical" href="${origin+path}"><meta property="og:title" content="${name}"><meta property="og:description" content="${e(desc)}"><meta property="og:image" content="${origin}/share.jpg"><meta property="og:image:alt" content="カード用品の選び方　次の一枚が、勝負を変える。"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="${brand}"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${json}</script><meta property="og:url" content="${origin+path}"><meta property="og:type" content="${path==='/'?'website':'article'}">
+<link rel="canonical" href="${origin+path}"><meta property="og:title" content="${name}"><meta property="og:description" content="${e(desc)}"><meta property="og:image" content="${origin}/share.jpg"><meta property="og:image:alt" content="${brand}　次の一枚が、勝負を変える。"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="${brand}"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${json}</script><meta property="og:url" content="${origin+path}"><meta property="og:type" content="${path==='/'?'website':'article'}">
 <link rel="icon" href="/mark.svg">${path==='/'?'<link rel="preload" as="image" href="/sky.jpg">':''}<link rel="stylesheet" href="/style.css"><script type="module" src="/client.js"></script></head>
 <body>${siteHeader(path,current)}
 <main class="wrap">${path==='/'?'':`<div class="crumb">${trail.map(([url,label])=>url===path?e(label):`<a href="${url}">${e(label)}</a>`).join(" / ")}</div>`}${main}</main>
@@ -53,7 +54,7 @@ const icons={
   4:'M2 8H30V13H2ZM4 13V27H28V13M12 18H20',19:'M6 7H29V25H6Q2 25 2 21V11Q2 7 6 7V25M10 11H17V20H10Z',
   8:'M3 10H29V22H3ZM9 10V17M14 10V14M19 10V17M24 10V14'
 };
-const items={17:['初心者向け','最初の2ターンを練習'],18:['低予算デッキ','2,000円で選ぶ'],16:['環境デッキ','大会の入賞例を読む'],14:['構築済みデッキ','攻め・守り・技を比較'],15:['40枚の構築例','守りの王道を1枚変更'],13:['6枚の使い方','相性のよい組み合わせ'],2:['スリーブ','サイズと必要枚数'],3:['デッキケース','束の厚みを測る'],4:['収納ボックス','収納枚数を比べる'],19:['プレイマット','机に合う大きさ'],8:['採寸メモ','買い物前にコピー']};
+const items={17:['初心者向け','最初の2ターンを練習'],18:['低予算デッキ','2,000円で選ぶ'],16:['環境デッキ','大会の入賞例を読む'],14:['構築済みデッキ','攻め・守り・技を比較'],15:['40枚の構築例','守りの王道を1枚変更'],13:['6枚の使い方','相性のよい組み合わせ'],2:['スリーブ','サイズと必要枚数'],3:['デッキケース','束の厚みを測る'],4:['ストレージ','収納ボックスの容量を比べる'],19:['プレイマット','机に合う大きさ'],8:['採寸メモ','買い物前にコピー']};
 export function grid(ids){
   return '<div class="grid">'+ids.map(id=>`<a href="${paths[id]}" class="item"><span class="icon"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="${icons[id]}"/></svg></span><span><b>${items[id][0]}</b><small>${items[id][1]}</small></span><i>›</i></a>`).join('')+'</div>';
 }
@@ -64,7 +65,7 @@ const features=[
   [17,'はじめての','デッキ選び'],
   [18,'予算2,000円で','デッキを選ぼう']
 ];
-const supplies=[[2,'スリーブ'],[3,'ケース'],[4,'収納'],[19,'マット']];
+const supplies=[2,3,4,19].map(id=>[id,items[id][0]]);
 // Approved image links are appended in publication order. This is not the card release date.
 export function spotlightCandidates(rankedCards,cardImages,evidence,deckCount){
   if(!cardImages.size)return [];
@@ -103,9 +104,9 @@ export function home(rankedCards,cardImages,evidence=new Map(),deckCount=0){
   const cats=supplies.map(([id,label],i)=>`<a href="${paths[id]}"><span class="product-art art${i}"></span>${label}</a>`).join('');
   const spots=spotlightCandidates(rankedCards,cardImages,evidence,deckCount)
     .map(pick=>spotTemplate(pick,cardImages.get(pick.edition)));
-  return `<h1 class="sr-only">カード用品の選び方</h1>
+  return `<h1 class="sr-only">${brand}</h1>
     <div class="cover"><section class="carousel" aria-label="特集"><div class="slides">${slides}</div><div class="indicators" hidden>${dots}</div></section>
-    <nav class="supplies" aria-label="カード用品を選ぶ">${cats}</nav></div>
+    <nav class="supplies" aria-label="サプライを選ぶ">${cats}</nav></div>
     ${spots.length?`<section class="spotlight" hidden><div class="pick-heading"><h2>注目のカード<b>広告</b></h2><a href="/cards/">一覧へ <i>›</i></a></div>
     <div class="spots"></div><!-- daily-ranking -->${spots.join('')}
     <small>画像から購入すると、当サイトに報酬が入る場合があります。</small></section>`:''}
@@ -117,6 +118,11 @@ function inline(text){
     if(!/^(https:\/\/|\/|mailto:)/.test(url))throw Error(target);
     return `<a href="${url}">${label}${url.startsWith('https:')?' ↗':''}</a>`;
   }).replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(?:  |\\)\n/g,'<br>');
+}
+const starterDecks={dm24sd1:'攻めの王道',dm24sd2:'守りの王道',dm25sd1:'技の王道',dm25sd2:'力の王道'};
+export function storeLink(label,query,productURL){
+  const url=productURL||'https://search.rakuten.co.jp/search/mall/'+encodeURIComponent('デュエマ '+query)+'/';
+  return `<a class="btn store-link" href="${e(url)}" aria-label="${e(label)}（${e(query)}）">${e(label)} ↗</a>`;
 }
 // Only the Markdown subset used by the site's own editorial files.
 export function markdown(source,byName,ad=''){
@@ -135,6 +141,10 @@ export function markdown(source,byName,ad=''){
       const tag=block.startsWith('-')?'ul':'ol';
       return `<${tag}>`+lines.map(l=>'<li>'+inline(l.replace(/^(- |\d+\. )/,''))+'</li>').join('')+`</${tag}>`;
     }
-    return '<p>'+inline(block)+'</p>'+(block.startsWith('[メーカー')?ad:'');
+    const product=block.match(/\(https:\/\/dm\.takaratomy\.co\.jp\/product\/(dm\d+sd\d+)\/\)/)?.[1];
+    const deck=starterDecks[product];
+    const label=block.startsWith('元の構成は')?'楽天市場で元のデッキを検索':'楽天市場でこのデッキを検索';
+    const searchDeck=deck?storeLink(label,deck+' '+product.toUpperCase().replace('SD','-SD')):'';
+    return '<p>'+inline(block)+'</p>'+(block.startsWith('[メーカー')?ad:searchDeck);
   }).join('\n');
 }
