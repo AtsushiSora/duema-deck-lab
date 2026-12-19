@@ -124,7 +124,7 @@ test('only the deck editor and saved decks on approved hosts expose guide links'
 test('internal links, ads, canonical URLs and sitemap',()=>{
   const map=new Set([...read('/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
   const targets=new Set(),graph=new Map();
-  for(const path of [...Object.values(paths),'/cards/','/cards/events/','/decks/','/decks/pairs/','/decks/list/','/guides/',...cards.map(c=>cardPath(c.id))]){
+  for(const path of [...Object.values(paths),...metaPages,'/cards/','/cards/events/','/decks/','/decks/pairs/','/decks/list/','/guides/',...cards.map(c=>cardPath(c.id))]){
     const html=get(path);
     graph.set(path,[...html.matchAll(/<a [^>]*href="(\/[^"]*)"/g)].map(m=>m[1].split(/[?#]/)[0]));
     const schema=JSON.parse(html.split('<script type="application/ld+json">')[1].split('</script>')[0]);
@@ -618,7 +618,7 @@ if(affiliate)test('the Worker index covers only active card ads and preserves ex
 });
 
 test('Deck Lab identifies each supply and links directly only to an active product',()=>{
-  assert(get('/').includes('<title>デッキラボ｜カード・デッキ・サプライ</title>'));
+  assert(get('/').includes('<title>デュエマデッキラボ｜カード・デッキ・サプライ</title>'));
   assert(get('/guides/').includes('<h1>サプライ</h1>'));
   const buttons=id=>[...get(paths[id]).matchAll(/class="btn store-link" href="([^"]+)"[^>]*>([^<]+) ↗<\/a>/g)].map(([,href,label])=>[href,label]);
   for(const [id,key,label] of [[2,'S01','スリーブ'],[3,'S02','デッキケース'],[4,'S03','ストレージ'],[19,null,'プレイマット']]){
@@ -718,7 +718,7 @@ test('unknown and sold-out prices are excluded, not treated as free copies',()=>
   assert.equal(estimate(rows,{'dm01-100':50},getPrice).total,460);
 });
 
-import {weeklyRows} from './meta.mjs';
+import {weeklyRows,metaPages,metaPath} from './meta.mjs';
 import {guideRecipe} from '../dist/guide-link.js';
 import {createCatalogue} from '../dist/catalogue.js';
 const recipeData=path=>JSON.parse(readFileSync(new URL(path,import.meta.url)));
@@ -738,7 +738,18 @@ test('weekly decks keep tied ranks and carry all 40 supported cards to shopping 
     assert(sources.includes('<b>'+d.name+'</b><a href="'+d.url+'">')&&!part.includes(d.url));
     assert(part.includes('<details class="meta-cost" hidden>'));
     assert(part.indexOf('class="btn try-deck"')<part.indexOf('class="meta-list"'));
+    const page=get(metaPath(slug));
+    assert(part.includes('href="'+metaPath(slug)+'"'));
+    assert(page.includes('<title>'+d.name+'のデッキレシピ・回し方・対策｜デュエマデッキラボ</title>'));
+    assert(page.includes('全'+Object.keys(d.cards).length+'種類。'));
+    assert(page.includes(d.url)&&page.includes(d.plan)&&page.includes(d.counter));
+    assert(!page.includes('noindex')&&page.includes('href="/decks/meta/"'));
+    for(const id of Object.keys(d.cards)){
+      const card=get(cardPath(id));
+      assert(!card.includes('noindex')&&card.includes('href="'+metaPath(slug)+'"'),id);
+    }
     const hash=new URL(part.match(/class="btn try-deck" href="([^"]+)"/)[1]).hash;
+    assert(page.includes(hash));
     const parsed=guideRecipe(hash,registry);
     assert.equal(parsed.name,d.name);
     assert.equal(registry.coverage(parsed).supported,40);

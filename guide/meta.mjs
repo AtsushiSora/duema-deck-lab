@@ -1,5 +1,13 @@
 import {escapeHTML as e,cardPath} from './assets/shared.js';
-import {origin} from './layout.mjs';
+import {origin,paths} from './layout.mjs';
+import decks from './meta-decks.json' with {type:'json'};
+
+export const metaDecks=decks;
+export function metaPath(slug){
+  if(!/^[a-z0-9-]+$/.test(slug))throw Error('デッキのURLを確認 '+slug);
+  return paths[16]+slug+'/';
+}
+export const metaPages=Object.keys(decks).map(metaPath);
 
 export function weeklyRows(week,decks){
   const {from,to,total,source,counts}=week;
@@ -16,11 +24,13 @@ export function weeklyRows(week,decks){
   });
 }
 
-export function renderMeta(week,decks,byID){
+export function renderMeta(week,decks,byID,render){
   const weekly=weeklyRows(week,decks);
   const placed=weekly.reduce((sum,d)=>sum+d.count,0);
   const date=s=>s.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1年$2月$3日');
-  const parts=weekly.map(({slug,rank,count,deck:d})=>{
+  // Recipes retain their URLs even when the weekly standings change.
+  const recipes=new Map();
+  for(const [slug,d] of Object.entries(decks)){
     const rows=Object.entries(d.cards).map(([id,n])=>{
       const card=byID.get(id);
       if(!card||!Number.isInteger(n)||n<1)throw Error('環境デッキ収録内容を確認 '+slug+' '+id);
@@ -33,9 +43,7 @@ export function renderMeta(week,decks,byID){
     const photo=byID.get(d.photo).photos?.[0];
     const keyLinks=d.focus.map(id=>'<a href="'+cardPath(id)+'">'+e(byID.get(id).name)+'</a>').join('');
     const recipe=rows.map(({id,card,print,count:n})=>`<li data-print="${e(print)}" data-count="${n}" data-product="${e(card.products?.[print]||'')}"><a href="${cardPath(id)}?print=${encodeURIComponent(print)}">${e(id==='dmrp19-s05'?'キャンベロ ＜レッゾ.Star＞':card.name)}</a><b>${n}枚</b></li>`).join('');
-    return `<details class="meta-deck" id="meta-${slug}">
-      <summary><b>${rank}位</b><span>${e(d.name)}<small>${e(d.style)}</small></span><strong>${count}件</strong></summary>
-      <div class="meta-body">
+    const body=`<div class="meta-body">
         <div class="meta-key">${photo?'<div class="list-photo" data-photo="'+e(photo)+'"><span>楽天広告 ↗</span></div>':''}
         <div><b>キーカード</b>${keyLinks}</div></div>
         <dl><dt>強みと回し方</dt><dd>${e(d.plan)}</dd><dt>弱点</dt><dd>${e(d.weak)}</dd><dt>対策</dt><dd>${e(d.counter)}</dd></dl>
@@ -51,9 +59,34 @@ export function renderMeta(week,decks,byID){
         </details>
         <h3>構築例<span>40枚</span></h3>
         <ul class="meta-list">${recipe}</ul>
-      </div>
-    </details>`;
-  });
+      </div>`;
+    recipes.set(slug,body);
+    const path=metaPath(slug);
+    const copies=new Map();
+    for(const {count} of rows)copies.set(count,(copies.get(count)||0)+1);
+    const breakdown=[...copies].sort(([a],[b])=>b-a).map(([n,k])=>n+'枚採用が'+k+'種類').join('、');
+    const related=Object.entries(decks).filter(([id])=>id!==slug)
+      .map(([id,other])=>({id,name:other.name,shared:rows.filter(row=>Object.hasOwn(other.cards,row.id))}))
+      .filter(r=>r.shared.length>=2).sort((a,b)=>b.shared.length-a.shared.length)[0];
+    const compare=related?`<h2>共通カードのあるデッキ</h2><p><a href="${metaPath(related.id)}">${e(related.name)}</a>の構築例にも、${related.shared.map(r=>'《'+e(r.card.name)+'》').join('、')}の${related.shared.length}種類が入っています。</p>`:'';
+    const title=d.name+'のデッキレシピ・回し方・対策';
+    render(path,title,d.name+'の40枚の構築例とキーカード、弱点を解説。'+d.plan,
+      `<article class="article" id="meta-week"><h1>${e(title)}</h1>
+       <p><b>${e(d.style)}</b></p>
+       <h2>40枚の内訳</h2><p>全${rows.length}種類。${breakdown}です。</p>
+       <small>出典　<a href="${e(d.url)}">${e(d.source)} ↗</a></small>
+       <section class="meta-deck" aria-label="デッキ解説と40枚の構築例">${body}</section>
+       ${compare}
+       <a class="more" href="${paths[16]}">環境デッキの入賞数と構築例を比較する →</a>
+       ${photo?'<small>広告　商品画像は楽天市場へのリンクです。購入により当サイトが報酬を受け取る場合があります。</small>':''}
+       </article>`);
+  }
+  const parts=weekly.map(({slug,rank,count,deck:d})=>
+    `<details class="meta-deck" id="meta-${slug}">
+      <summary><b>${rank}位</b><span>${e(d.name)}<small>${e(d.style)}</small></span><strong>${count}件</strong></summary>
+      <a class="more" href="${metaPath(slug)}">${e(d.name)}の個別レシピを見る →</a>
+      ${recipes.get(slug)}
+    </details>`);
   return `<section id="meta-week">
     <div class="meta-week"><b>オリジナルCS　入賞件数順</b><small>${date(week.from)} 〜 ${date(week.to)}</small></div>
     ${parts.join('')}

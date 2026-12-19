@@ -7,7 +7,7 @@ import {cardPrintings} from '../dist/card-printings.js';
 import {escapeHTML as e,cardPath,tile,bookmark,resultTile,productLabel,editionLinks} from './assets/shared.js';
 import {paths,origin,page,grid,search,headline,home,markdown,storeLink} from './layout.mjs';
 import {renderFeatures,featureLinks,tierGuide,suppliesByDeck} from './features.mjs';
-import {renderMeta} from './meta.mjs';
+import {renderMeta,metaDecks,metaPath} from './meta.mjs';
 import {rankingCatalog} from './sales.mjs';
 import {readAds,destinations,supplyArticles} from './ads.mjs';
 
@@ -213,6 +213,13 @@ const descriptions={
   'dmart23-005':'5/5　ドラムを演奏する人物'
 };
 const findTag=name=>'<a class="tag" href="/cards/?q='+encodeURIComponent(name)+'">'+e(name)+'</a>';
+const recipesByCard=new Map();
+for(const [slug,deck] of Object.entries(metaDecks)){
+  for(const [id,count] of Object.entries(deck.cards)){
+    if(!recipesByCard.has(id))recipesByCard.set(id,[]);
+    recipesByCard.get(id).push({slug,deck,count});
+  }
+}
 function detail(c){
   const {id,name,civ,prints}=c;
   const tip=tips.get(name),versions=[id,...prints],matched=c.products||{};
@@ -235,9 +242,12 @@ function detail(c){
   const family=geld.includes(c);
   const browseCost=family?faces[1].cost:c.costs[0];
   const assembly=family?'<section><h2>墓地からゲルドを召喚するには</h2><p>下の４種類を１枚ずつ墓地にそろえ、闇の１コストを支払って合体召喚します。同じ種類を２枚持っていても、別の種類の代わりにはなりません。</p><div class="tiles">'+geld.map(x=>x.id===id?'<p aria-current="page">'+e(x.name)+'（このカード）</p>':tile(x)).join('')+'</div></section>':'';
-  const topics=[intro?'使い方':'',rows?'採用例':'','収録版'].filter(Boolean).join('・');
+  const recipes=recipesByCard.get(id)||[];
+  const first=recipes[0];
+  const example=first?first.deck.name+'の構築例では'+first.count+'枚採用。':'';
+  const topics=[intro?'使い方':'',first?'採用デッキ':rows?'大会採用例':'','収録番号'].filter(Boolean).join('・');
   render(cardPath(id),name+(prints.length?'':'（'+(c.number||id).toUpperCase()+'）')+'｜'+topics,
-    name+'（'+civ+'・'+c.type+'）の'+topics+'を紹介。'+summary+'掲載している'+(1+c.prints.length)+'版の収録番号と購入先の探し方を確認できます。',
+    name+'（'+civ+'・'+c.type+'）の'+topics+'を紹介。'+example+summary+'掲載している'+(1+c.prints.length)+'版の収録番号と購入先の探し方を確認できます。',
     `<div class="name-row"><h1 id="card-name">${e(name)}</h1>${bookmark(id,name)}</div>
     <a class="jump-edition" href="#printing"><span id="current-print">${e((c.number||id).toUpperCase())}</span>購入先を確認 ↓</a>
     ${promos?`<section class="gallery" id="gallery" aria-label="収録番号ごとの商品画像" hidden>
@@ -265,10 +275,13 @@ function detail(c){
 
     <div class="compare-tools"><button id="compare-add" class="sub" hidden>比較に追加</button><a href="/cards/compare/">カード比較を見る →</a></div>
     ${assembly}
+    ${first?`<article><h2>このカードを使う環境デッキ</h2><ul>${recipes.map(({slug,deck,count})=>
+      `<li><a href="${metaPath(slug)}">${e(deck.name)}</a>　${count}枚<small>${e(deck.style)}</small></li>`).join('')}</ul>
+      <p>デッキ名を選ぶと40枚の構築例と回し方を確認できます。</p></article>`:''}
     ${pairBlocks.has(id)?headline('TIPS','一緒に使う・入れ替える')+'<div class="pair-grid">'+pairBlocks.get(id).join('')+'</div>':''}
     ${rows?`<article><h2>大会デッキでの採用例</h2><p>${summary}</p><ul>${rows}</ul><small>大会当時の構築です。<a href="https://dm.takaratomy.co.jp/rule/regulation/">現在の殿堂レギュレーション ↗</a></small>${archive}</article>`:''}
     ${others?headline('RELATED','同じデッキに入ったカード')+'<div class="tiles">'+others+'</div>':''}
-    ${pairLink}<a class="more" href="/cards/">カード一覧へ →</a>`,Boolean(intro||rows));
+    ${pairLink}<a class="more" href="/cards/">カード一覧へ →</a>`,Boolean(intro||rows||first||family));
 }
 for(const c of cards)detail(c);
 const recipe=content[15].body.split('\n').filter(l=>l.startsWith('|')).slice(2,-1).map(line=>{
@@ -324,7 +337,7 @@ for(const [key,{title,body}] of Object.entries(content)){
   if([14,17,18].includes(id))extra=attackExample+extra;
   if(ads.size&&id===5)extra='<h2>広告について</h2><p>当サイトは楽天アフィリエイトに参加しています。広告リンクを経由した購入で、運営者が報酬を受け取ることがあります。記事は無料でお読みいただけます。</p>';
   if(ads.size&&id===9)extra='<h2>楽天市場の広告リンク</h2><p>商品画像を表示すると、楽天の配信先にIPアドレスやブラウザの情報などが送信されます。楽天グループ株式会社がクリックや購入に伴う成果を計測するため、Cookieなどを利用する場合があります。<a href="https://privacy.rakuten.co.jp/">楽天グループの個人情報保護方針 ↗</a></p>';
-  const feature=id===16?renderMeta(read('meta-week.json'),read('meta-decks.json'),byID):'';
+  const feature=id===16?renderMeta(read('meta-week.json'),metaDecks,byID,render):'';
   render(paths[id],meta[id]?.[0]||title,meta[id]?.[1]||body.split('\n')[0],
     `<article class="article"><h1>${e(title)}</h1>${feature}${markdown(body,byName,supplyLinks(id)).replace('<p>{{budget}}</p>',budget)}${extra}</article>`);
 }

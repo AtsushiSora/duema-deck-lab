@@ -5,7 +5,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {checkFiles} from './output.mjs';
-import {origin} from './layout.mjs';
+import {origin,brandName,paths} from './layout.mjs';
 import {battlePaths} from './battle-api.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -32,6 +32,7 @@ for(const file of files){
     // Change only exact homepage links, including canonical, Open Graph and JSON-LD.
     const html=text(src).replaceAll('href="/"','href="/guide/"')
       .replaceAll('"'+origin+'/"','"'+home+'"')
+      .replace('"@type":"WebSite"','"@type":"CollectionPage"')
       .replace('<nav aria-label="メニュー">','<nav aria-label="メニュー"><a href="/">対戦アプリを開く</a>');
     assert(html.includes('class="brand" href="/guide/"')&&html.includes('href="/">対戦アプリを開く'),file);
     assert(html.includes('rel="canonical" href="'+(file==='index.html'?home:origin+pagePath.get(file))+'"'),file);
@@ -51,7 +52,19 @@ for(const file of appFiles){
   assert(lstatSync(src).isFile()&&!file.includes('.private.'),file);
   const dest=target(file==='dist/cards.json'?'game-cards.json':file.slice(5));
   if(file==='dist/index.html'){
-    const html=text(src).replace('</head>','<link rel="canonical" href="'+origin+'/">'+verify+'</head>');
+    const app=text(src);
+    const title=app.match(/<title>([^<]+)<\/title>/)[1];
+    const description=app.match(/<meta name="description" content="([^"]+)">/)[1];
+    const schema={'@context':'https://schema.org','@type':'WebSite',name:brandName,alternateName:'デュエマ・デッキラボ',url:origin+'/',inLanguage:'ja'};
+    const tags=`<link rel="canonical" href="${origin}/">${verify}
+<meta property="og:site_name" content="${brandName}"><meta property="og:type" content="website">
+<meta property="og:title" content="${title}"><meta property="og:description" content="${description}">
+<meta property="og:url" content="${origin}/"><meta property="og:locale" content="ja_JP">
+<meta property="og:image" content="${origin}/share.jpg"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">${JSON.stringify(schema)}</script>`;
+    const links=`<nav aria-label="カードとデッキを探す"><a href="/cards/">カード検索</a><a href="${paths[16]}">環境デッキ</a><a href="${paths[17]}">初心者向けデッキ</a><a href="/guide/">カード・デッキ・サプライ</a></nav>`;
+    const html=app.replace('</head>',tags+'</head>').replace('</section><noscript>',links+'</section><noscript>');
+    assert(title.startsWith(brandName)&&description.includes(brandName)&&html.includes(links));
     assert(html.includes('src="app.js?')&&!html.includes('afl.rakuten.co.jp'));
     writeFileSync(dest,html);
   }else copyFileSync(src,dest);

@@ -2,7 +2,8 @@ import {escapeHTML as e,cardPath,bookmark} from './assets/shared.js';
 export const paths={1:'/',2:'/guides/sleeves/',3:'/guides/deck-cases/',4:'/guides/storage/',5:'/about/',8:'/guides/measure/',9:'/privacy/',10:'/contact/',13:'/cards/guide/',14:'/decks/starter/',15:'/decks/dm24-sd2/',16:'/decks/meta/',17:'/decks/beginner/',18:'/decks/budget/',19:'/guides/playmats/',20:'/terms/',21:'/cards/dm26rp4/',22:'/cards/ranking/',23:'/cards/compare/'};
 export const origin='https://duema-deck-lab.com';
 const nav={'/':'おすすめ','/cards/':'カード','/decks/':'デッキ','/guides/':'サプライ'};
-const brandName='デッキラボ',tagline='カード・デッキ・サプライ';
+export const brandName='デュエマデッキラボ';
+const tagline='カード・デッキ・サプライ';
 const brand=brandName+'｜'+tagline;
 const logo=`<a class="brand" href="/" aria-label="${brand}"><img width="56" height="46" alt="" src="/mark.svg"><span>${brandName}<small>${tagline}</small></span></a>`;
 const savedURL='/cards/?saved=1';
@@ -26,9 +27,10 @@ function shortcuts(current){
 }
 export function page(path,title,desc,main,index=true){
   const current=Object.keys(nav).find(k=>k!=='/'&&path.startsWith(k));
-  const name=e(path==='/'?title:title+'｜'+brand);
+  const name=e(path==='/'?title:title+'｜'+brandName);
   const trail=[['/','ホーム']];
   if(current&&current!==path)trail.push([current,nav[current]]);
+  if(path.startsWith(paths[16])&&path!==paths[16])trail.push([paths[16],'環境デッキ']);
   if(path!=='/')trail.push([path,title.split('｜')[0]]);
   const schema=path==='/'?{'@type':'WebSite',name:brand,url:origin+'/'}:{
     '@type':'BreadcrumbList',
@@ -37,7 +39,7 @@ export function page(path,title,desc,main,index=true){
   const json=JSON.stringify({'@context':'https://schema.org',...schema}).replaceAll('<','\\u003c');
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${name}</title><meta name="description" content="${e(desc)}">${index?'':'<meta name="robots" content="noindex,follow">'}
-<link rel="canonical" href="${origin+path}"><meta property="og:title" content="${name}"><meta property="og:description" content="${e(desc)}"><meta property="og:image" content="${origin}/share.jpg"><meta property="og:image:alt" content="${brand}　次の一枚が、勝負を変える。"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="${brand}"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${json}</script><meta property="og:url" content="${origin+path}"><meta property="og:type" content="${path==='/'?'website':'article'}">
+<link rel="canonical" href="${origin+path}"><meta property="og:title" content="${name}"><meta property="og:description" content="${e(desc)}"><meta property="og:image" content="${origin}/share.jpg"><meta property="og:image:alt" content="${brand}　次の一枚が、勝負を変える。"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="${brandName}"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${json}</script><meta property="og:url" content="${origin+path}"><meta property="og:type" content="${path==='/'?'website':'article'}">
 <link rel="icon" href="/mark.svg">${path==='/'?'<link rel="preload" as="image" href="/sky.jpg">':''}<link rel="stylesheet" href="/style.css"><script type="module" src="/client.js"></script></head>
 <body>${siteHeader(path,current)}
 <main class="wrap">${path==='/'?'':`<div class="crumb">${trail.map(([url,label])=>url===path?e(label):`<a href="${url}">${e(label)}</a>`).join(" / ")}</div>`}${main}</main>

@@ -50,8 +50,10 @@ if(week){
       box.hidden=false;
     }
     field.oninput=update;
-    deck.addEventListener('toggle',()=>{if(deck.open)update()});
-    refresh.push(()=>{if(deck.open)update()});
+    const refreshDeck=()=>{if(!deck.matches('details')||deck.open)update()};
+    deck.addEventListener('toggle',refreshDeck);
+    refresh.push(refreshDeck);
+    refreshDeck();
   }
   const repaint=()=>refresh.forEach(f=>f());
   watchQuotes(repaint);
