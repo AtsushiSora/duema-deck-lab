@@ -7,7 +7,7 @@ import {cardPrintings} from '../dist/card-printings.js';
 import {escapeHTML as e,cardPath,tile,bookmark,resultTile,productLabel,editionLinks} from './assets/shared.js';
 import {paths,origin,page,grid,search,headline,home,markdown,storeLink} from './layout.mjs';
 import {rankingCatalog} from './sales.mjs';
-import {readAds,disclosure,destinations,supplyArticles} from './ads.mjs';
+import {readAds,destinations,supplyArticles} from './ads.mjs';
 
 import {preview,affiliate,adsPath,outputDir} from './edition-mode.mjs';
 const verification=preview?'':process.env.GUIDE_SEARCH_VERIFICATION||'';
@@ -162,7 +162,7 @@ render('/',...meta[1],home(cards,cardImages,evidence,records.length)+headline('D
   '<div class="tiles">'+picks+'</div><a class="more" href="/cards/guide/">6枚の使い方を読む →</a>'+
   headline('SUPPLIES','サプライを選ぶ','/guides/')+guideGrid+
   '<article>'+markdown(content[1].body.slice(content[1].body.indexOf('**お店に行く前に**')),byName)+'</article>'+
-  (ads.size?'<p>一部の記事には楽天アフィリエイトの広告が含まれます。広告のある記事には、冒頭にその旨を表示しています。</p>':''));
+  (ads.size?'<small>当サイトは楽天アフィリエイトに参加しています。</small>':''));
 function select(label,key,items){
   return `<label>${label}<select name="${key}">${items.map((s,i)=>`<option value="${i?s:''}">${s}</option>`).join('')}</select></label>`;
 }
@@ -216,7 +216,7 @@ function detail(c){
   const topics=[intro?'使い方':'',rows?'採用例':'','収録版'].filter(Boolean).join('・');
   render(cardPath(id),name+'（'+(c.number||id).toUpperCase()+'）｜'+topics,
     name+'（'+civ+'・'+c.type+'）の'+topics+'を紹介。'+summary+'掲載している'+(1+c.prints.length)+'版の収録番号と購入先の探し方を確認できます。',
-    `<div class="name-row"><h1 id="card-name">${e(name)}</h1>${bookmark(id,name)}</div>${promos?disclosure:''}
+    `<div class="name-row"><h1 id="card-name">${e(name)}</h1>${bookmark(id,name)}</div>
     <a class="jump-edition" href="#printing"><span id="current-print">${e((c.number||id).toUpperCase())}</span>絵柄・購入先を見る ↓</a>
     <div class="detail">
     <div class="box stats" data-color="${e(civ.split('/')[0])}">${specs}<a class="browse" href="/cards/?civ=${encodeURIComponent(civ.split('/')[0])}&amp;cost=${browseCost>=10?'10%2B':browseCost??''}">近い条件のカードを一覧で見る →</a>${intro?'<div class="tips"><h2>使い方</h2>'+intro+'</div>':''}</div>
@@ -297,7 +297,7 @@ for(const [key,{title,body}] of Object.entries(content)){
   if(ads.size&&id===5)extra='<h2>広告について</h2><p>当サイトは楽天アフィリエイトに参加しています。広告リンクを経由した購入で、運営者が報酬を受け取ることがあります。記事は無料でお読みいただけます。</p>';
   if(ads.size&&id===9)extra='<h2>楽天市場の広告リンク</h2><p>商品画像を表示すると、楽天の配信先にIPアドレスやブラウザの情報などが送信されます。楽天グループ株式会社がクリックや購入に伴う成果を計測するため、Cookieなどを利用する場合があります。<a href="https://privacy.rakuten.co.jp/">楽天グループの個人情報保護方針 ↗</a></p>';
   render(paths[id],meta[id]?.[0]||title,meta[id]?.[1]||body.split('\n')[0],
-    `<article class="article"><h1>${e(title)}</h1>${ads.has(id)?disclosure:''}${markdown(body,byName,supplyLinks(id)).replace('<p>{{budget}}</p>',budget)}${extra}</article>`);
+    `<article class="article"><h1>${e(title)}</h1>${markdown(body,byName,supplyLinks(id)).replace('<p>{{budget}}</p>',budget)}${extra}</article>`);
 }
 write('/robots.txt',preview?'User-agent: *\nDisallow: /\n':'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
 write('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join('\n')+'</urlset>');

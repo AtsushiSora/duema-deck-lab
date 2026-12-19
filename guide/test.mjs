@@ -134,10 +134,13 @@ if(adsPath)test('Rakuten originals appear once per eligible product, never on a 
     const html=get(loc[id]||cardPath(c.id));
     if(paused.has(id)){assert(!html.includes(source));continue}
     assert.equal(html.split(source).length,2,id);
-    if(!loc[id]){
-      const template=html.split('<template data-image="'+id+'">')[1]?.split('</template>')[0];
-      assert(template?.includes(source),id);
-    }
+    assert(!html.includes('class="notice"'),id);
+    const section=loc[id]?html:html.split('<template data-image="'+id+'">')[1]?.split('</template>')[0];
+    assert(section?.includes(source),id);
+    if(!loc[id])assert(html.indexOf('id="printing"')<html.indexOf('class="ad-note"'),id);
+    const ad=section.split('<aside class="ad">')[1]?.split('</aside>')[0];
+    assert(ad?.startsWith('<b>広告</b>')&&ad.includes(source),id);
+    assert(ad.indexOf('class="ad-note"')>ad.indexOf(source)&&ad.includes('報酬'),id);
     if(kind==='image'){
       const src=source.match(/src="([^"]+)"/)[1];
       const pc=new URL(src).searchParams.get('pc');
@@ -475,7 +478,8 @@ if(affiliate)test('live release contains exactly the reviewed snippets on the in
     if(!expected.has(path)){checkPublicContent(path,raw);continue}
     let html=raw.toString();
     const block=path==='index.html'?'<div class="spot-product">':'<aside class="ad">';
-    assert(html.indexOf('広告</b>')>0&&html.indexOf('広告</b>')<html.indexOf(block),path);
+    const firstLink=html.indexOf('https://hb.afl.rakuten.co.jp/');
+    assert(html.indexOf('<b>広告</b>')>0&&html.indexOf('<b>広告</b>')<firstLink,path);
     assert.equal(html.split(block).length-1,expected.get(path).length,path);
     for(const snippet of expected.get(path)){
       assert(html.includes(snippet),path);

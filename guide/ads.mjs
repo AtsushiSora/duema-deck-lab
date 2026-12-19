@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import {escapeHTML as e} from './assets/shared.js';
 
-export const disclosure='<p class="notice"><b>広告</b>　この記事には楽天アフィリエイトのリンクが含まれます。リンクを通じて商品が購入されると、運営者が報酬を受け取ることがあります。</p>';
+const disclosure='<small class="ad-note">このリンクから購入すると、当サイトが報酬を受け取る場合があります。</small>';
 const supplies={
   S01:'https://item.rakuten.co.jp/ksmileonline/b0fhhd8y1f-4595059399145/',
   S02:'https://item.rakuten.co.jp/answer-store1/skmt00011-rt/',
@@ -53,7 +53,7 @@ export function readAds(path,editions,paused=new Set()){
     if(paused.has(id))continue;
     if(kind==='image'&&!article.has(id))cardImages.set(id,source);
     const label=kind==='image'?'商品画像から楽天市場へ':'楽天市場で商品を確認する';
-    const block=`<aside class="ad"><b>広告｜${label}</b>${source}<small>${e(row.name||id)}</small></aside>`;
+    const block=`<aside class="ad"><b>広告</b>　${label}${source}<small>${e(row.name||id)}</small>${disclosure}</aside>`;
     ads.set(key,article.has(id)?block:`<template data-image="${e(id)}">${block}</template>`);
   }
   return {ads,cardImages};

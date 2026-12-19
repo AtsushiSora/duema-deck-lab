@@ -239,6 +239,33 @@ try{
     assert.match(await page.locator('#edition option:checked').textContent(),/守りの王道　2\/11/);
     await fits();
     const rowsWithAds=JSON.parse(readFileSync(process.env.GUIDE_RAKUTEN||new URL('images.private.json',import.meta.url)));
+    const checkDisclosure=async()=>{
+      assert.equal(await page.locator('.notice').count(),0);
+      const note=page.locator('.ad .ad-note');
+      assert.equal(await note.count(),1);
+      assert(await note.isVisible());
+      assert((await note.innerText()).includes('報酬'));
+      assert(await page.locator('.ad').evaluate(el=>{
+        const label=el.querySelector('b'),link=el.querySelector('a'),note=el.querySelector('.ad-note');
+        return getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)'&&
+          label.textContent==='広告'&&label.getBoundingClientRect().bottom<=link.getBoundingClientRect().top&&
+          link.getBoundingClientRect().bottom<=note.getBoundingClientRect().top;
+      }));
+    };
+    const supplyImage='https://hbb.afl.rakuten.co.jp/**';
+    await page.route(supplyImage,r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"/>'}));
+    for(const [key,article] of [['S01',2],['S02',3],['S03',4]]){
+      if(paused.has(key)||!rowsWithAds.some(r=>r.id===key))continue;
+      await page.goto(preview+paths[article]);
+      await checkDisclosure();
+      await fits();
+    }
+    await page.unroute(supplyImage);
+    await page.goto(preview+'/cards/dm01-100/');
+    await page.locator('#current-print').waitFor();
+    assert.equal(await page.locator('.name-row + .jump-edition').count(),1);
+    assert.equal(await page.locator('.notice').count(),0);
+    await capture('guide-blaze');
     // Simulate a successful image response locally. No hits or clicks go to Rakuten.
     const prints=['dm26rp3-004','dm26rp3-SEC013'];
     if(prints.every(id=>rowsWithAds.some(r=>r.id===id)&&!paused.has(id))){
@@ -261,6 +288,7 @@ try{
         await page.waitForFunction(()=>document.querySelector('#product').hidden);
         const ad=page.locator('#edition-ad a');
         assert.equal(await ad.count(),1);
+        await checkDisclosure();
         assert.equal(new URL(await ad.getAttribute('href')).searchParams.get('pc'),products[print]);
         assert.equal(requests.length,i+1);
         assert.equal(requests[i],await ad.locator('img').getAttribute('src'));
@@ -278,6 +306,7 @@ try{
     const card=JSON.parse(readFileSync(new URL('public/cards.json',import.meta.url))).find(c=>[c.id,...c.prints].includes(id));
     await page.goto(preview+'/cards/'+card.id+'/?print='+id);
     await page.locator('#fallback').waitFor();
+    assert.equal(await page.isVisible('#edition-ad .ad-note'),false);
     assert.equal(await page.innerText('#product'),'楽天市場でこのカードを検索 ↗');
     assert.match(await page.getAttribute('#product','href'),/^https:\/\/search\.rakuten\.co\.jp\//);
     await fits();
