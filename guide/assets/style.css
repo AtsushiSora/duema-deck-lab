@@ -543,3 +543,43 @@ header{border-bottom:1px solid var(--line);background:white}
 #favorite-drops{margin:12px 0;background:#fff4eb;padding:12px;border-radius:12px}
 #favorite-drops summary{font-weight:700;color:#942e12;cursor:pointer}
 #favorite-drops>div{max-height:50vh;overflow:auto;padding-top:10px}
+
+/* Weekly tournament decks */
+.meta-week{padding:16px 18px;background:#edf5ff;border-radius:16px;border:1px solid #d0e2ff}
+.meta-week b{color:#0646ae}
+.meta-week p{margin:8px 0;font-size:14px}
+.meta-week a,.meta-source{font-size:13px}
+.meta-deck{margin:10px 0;border:1px solid var(--line);border-radius:14px;overflow:hidden;scroll-margin-top:90px}
+.meta-deck summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto 12px;gap:10px;align-items:center;font-weight:750;line-height:1.45;cursor:pointer;padding:15px 14px}
+.meta-deck summary::-webkit-details-marker{display:none}
+.meta-deck summary:after{content:"";width:7px;height:7px;border-right:2px solid var(--blue);border-bottom:2px solid var(--blue);transform:rotate(45deg);margin-bottom:3px}
+.meta-deck[open] summary:after{transform:rotate(225deg);margin-bottom:-3px}
+.meta-deck summary b{display:grid;place-items:center;background:#eaf2ff;color:#0649b6;min-width:36px;height:36px;border-radius:10px;font-size:14px}
+.meta-deck:first-of-type summary b{background:#fff0bd;color:#815000}
+.meta-deck summary strong{font-size:14px;white-space:nowrap;color:var(--blue)}
+.meta-deck summary small{font-size:12px;font-weight:500;margin-top:3px}
+.meta-deck[open]{border-color:#8eb7ff}
+.meta-deck[open] summary{background:#f3f8ff}
+.meta-body{padding:16px;font-size:15px;line-height:1.75}
+.meta-key{display:flex;gap:12px;align-items:center}
+.meta-key .list-photo{margin:0}
+.meta-key>div:last-child>a{display:block;padding:4px 0}
+.meta-body dl{margin:14px 0 0}
+.meta-body dt{font-weight:750;color:#0649b6}
+.meta-body dd{margin:2px 0 12px}
+.meta-body h3{margin:16px 0 2px;display:flex;justify-content:space-between}
+.meta-body .meta-list{list-style:none;margin:12px 0;padding:0}
+.meta-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-top:1px solid var(--line);gap:14px;margin:0}
+.meta-list li a{display:flex;align-items:center;min-height:44px;padding:7px 0;text-decoration:none}
+.meta-list li a:hover{text-decoration:underline}
+.meta-body .btn{width:100%;padding-inline:8px;margin-bottom:9px}
+.meta-body .try-deck{background:white;border:1px solid var(--blue);color:var(--blue)}
+.meta-cost{padding:13px;margin:12px 0;background:#f1f6fc;border-radius:10px;font-size:14px}
+.meta-cost input{width:100%;display:block;background:white;border:1px solid #9eb4d0;border-radius:8px;padding:9px;margin-top:5px}
+.meta-cost output{display:block;font-weight:650}
+#meta-week>small{margin:14px 0}
+@media(max-width:430px){
+  .meta-deck summary{gap:7px;padding:13px 9px;font-size:15px}
+  .meta-deck summary b{font-size:12px;min-width:30px;height:30px}
+  .meta-body{padding:12px}
+}

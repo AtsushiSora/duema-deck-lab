@@ -325,6 +325,34 @@ try{
       await fits();
       await page.close();
     }
+    if(process.argv.includes('--meta-only')||!process.argv.some(s=>s.endsWith('-only'))){
+      const {page,capture,fits}=await openPage();
+      await page.goto(origin+paths[16]);
+      await fits();
+      await capture('guide-meta');
+      const items=page.locator('.meta-deck');
+      assert(await items.count()>=10);
+      for(const item of await items.all()){
+        await item.locator('summary').click();
+        await fits();
+        await item.locator('summary').click();
+      }
+      const one=items.first();
+      await one.locator('summary').click();
+      await one.locator('summary').evaluate(e=>e.scrollIntoView({block:'start'}));
+      await capture('guide-meta-detail');
+      await one.locator('.meta-cost input').fill('２００');
+      assert.match(await one.locator('output').innerText(),/8,000円/);
+      const {print,count}=await one.locator('.meta-list li').first().evaluate(li=>({...li.dataset}));
+      await page.evaluate(id=>sessionStorage.setItem('guide.unitPrices.v1',JSON.stringify({[id]:100})),print);
+      await one.locator('.meta-cost input').fill('300');
+      assert((await one.locator('output').innerText()).includes((12000-200*count).toLocaleString('ja-JP')+'円'));
+      await one.locator('.btn:not(.try-deck)').click();
+      await page.locator('.basket h2').filter({hasText:'全40枚'}).waitFor();
+      await fits();
+      await page.close();
+      if(process.argv.includes('--meta-only')){console.log('Meta '+width+'px');continue}
+    }
     if(!process.argv.includes('--photos-only')&&!process.argv.includes('--discovery-only'))await checkFeatures();
     if(process.argv.includes('--features-only')){console.log('Features '+width+'px');continue}
     if(!process.argv.includes('--photos-only'))await checkDiscovery();

@@ -7,6 +7,7 @@ import {cardPrintings} from '../dist/card-printings.js';
 import {escapeHTML as e,cardPath,tile,bookmark,resultTile,productLabel,editionLinks} from './assets/shared.js';
 import {paths,origin,page,grid,search,headline,home,markdown,storeLink} from './layout.mjs';
 import {renderFeatures,featureLinks,tierGuide,suppliesByDeck} from './features.mjs';
+import {renderMeta} from './meta.mjs';
 import {rankingCatalog} from './sales.mjs';
 import {readAds,destinations,supplyArticles} from './ads.mjs';
 
@@ -330,8 +331,9 @@ for(const [key,{title,body}] of Object.entries(content)){
   if([14,17,18].includes(id))extra=attackExample+extra;
   if(ads.size&&id===5)extra='<h2>広告について</h2><p>当サイトは楽天アフィリエイトに参加しています。広告リンクを経由した購入で、運営者が報酬を受け取ることがあります。記事は無料でお読みいただけます。</p>';
   if(ads.size&&id===9)extra='<h2>楽天市場の広告リンク</h2><p>商品画像を表示すると、楽天の配信先にIPアドレスやブラウザの情報などが送信されます。楽天グループ株式会社がクリックや購入に伴う成果を計測するため、Cookieなどを利用する場合があります。<a href="https://privacy.rakuten.co.jp/">楽天グループの個人情報保護方針 ↗</a></p>';
+  const feature=id===16?renderMeta(read('meta-week.json'),read('meta-decks.json'),byID):'';
   render(paths[id],meta[id]?.[0]||title,meta[id]?.[1]||body.split('\n')[0],
-    `<article class="article"><h1>${e(title)}</h1>${markdown(body,byName,supplyLinks(id)).replace('<p>{{budget}}</p>',budget)}${extra}</article>`);
+    `<article class="article"><h1>${e(title)}</h1>${feature}${markdown(body,byName,supplyLinks(id)).replace('<p>{{budget}}</p>',budget)}${extra}</article>`);
 }
 write('/robots.txt',preview?'User-agent: *\nDisallow: /\n':'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
 write('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join('\n')+'</urlset>');

@@ -16,7 +16,7 @@ import {virtualRuleChip2761,virtualRuleNote2761,virtualDeckNote2761} from './vir
 import {externalConditionSettings2750} from './external-condition-settings2750.js';
 import {gameOutcome,outcomeLabel} from './game-outcome.js';
 import {QR_ABILITIES2713,QR_ABILITY_SOURCE,qrAbilityReading2713,validQrAbilityReading2713} from './qr-ability2713.js';
-import {guideURL,purchaseListURL} from './guide-link.js';
+import {guideURL,purchaseListURL,guideRecipe} from './guide-link.js?v=0.722.97';
 import {cardPrintings,deckCardArt,deckArtFields,pruneDeckArt,setDeckArt} from './card-printings.js';
 import {printingPickerHTML,bindPrintingImages} from './card-printing-ui.js';
 import {readTabletopView,saveTabletopView,captureTabletopScroll,restoreTabletopScroll,bindTabletopScreen} from './tabletop-view.js?v=0.722.36-zone-size-20261130';
@@ -24,7 +24,7 @@ import {createPlaymatController,createPlaymatStore} from './playmat.js?v=0.722.2
 import {STRONGEST_BUILD_VERSION,strongestDeckKey,buildStrongestCPU,validStrongestBuild,arrangeStrongestCPU,normalizeStrongestLearning,learnStrongestDefeat} from './strongest-cpu.js?v=0.722.59';
 import {normalizeDeckTags,deckHasTag} from './deck-tags.js?v=0.722.3';
 import {lastMatchSetup,resolveLastMatch} from './recent-match.js?v=0.722.39';
-import {RELEASE_NOTES} from './release-notes.js?v=0.722.59';
+import {RELEASE_NOTES} from './release-notes.js?v=0.722.97';
 import {logCardReferences} from './log-card-links.js?v=0.722.42';
 import {captureScreenshotReport,screenshotReportFields,screenshotReportFormHTML,screenshotReportPreviewHTML} from './screenshot-report.js?v=0.722.42';
 import {createCardDetailsLoader} from './card-details-loader.js?v=0.722.3';
@@ -42,7 +42,7 @@ import {PHOTO_OCTOBER_DECKS,PHOTO_OCTOBER_28_DECKS,PHOTO_RECENT_DECKS} from './p
 import {createPlayTimeTracker,formatPlayTime,playTimeStorageNote} from './play-time.js?v=0.722.3';
 import {historicalProfile,historicalMetadata} from './historical-regulations.js';
 import {creatureStatusModel,creatureStatusHTML,recordBattleAction,createBattleReport,encodeBattleData,decodeBattleData} from './battle-insights.js?v=0.722.42';
-import {APP_VERSION,UPDATE_RESUME_KEY,createUpdateController,updateNoticeHTML,saveUpdateResume,readUpdateResume,validateBattleResume} from './app-updates.js?v=0.722.59';
+import {APP_VERSION,UPDATE_RESUME_KEY,createUpdateController,updateNoticeHTML,saveUpdateResume,readUpdateResume,validateBattleResume} from './app-updates.js?v=0.722.97';
 import {createCardArt} from './card-art.js?v=0.722.39';
 import {CHARACTER_ERAS,CHARACTER_NAMES,characterEra,characterUnlockState,recordCharacterUnlocks} from './character-roster.js';
 import {resolveCharacterDecks,characterChallengeHTML} from './character-challenge.js';
@@ -1617,6 +1617,15 @@ dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoun
 window.addEventListener('pagehide',()=>flushEditorDraft());
 window.addEventListener('beforeunload',e=>{flushEditorDraft();if(edit&&!draftOK||running||(battle&&!gameFinished(battle.state))){e.preventDefault();e.returnValue='';}});
 async function boot(){try{const responses=await Promise.all([fetch((location.origin==='https://duema-deck-lab.com'?'game-cards.json':'cards.json')+'?v='+APP_VERSION,{cache:'no-cache'}),fetch('catalogue.json?v='+APP_VERSION,{cache:'no-cache'})]);if(responses.some(r=>!r.ok))throw Error('カード情報を読み込めません');[metadata,nameMetadata]=await Promise.all(responses.map(r=>r.json()));battleCards=metadata.cards;registry=createCatalogue(nameMetadata,battleCards,detailsMetadata);cards=registry.cards;if(cards.length!==nameMetadata.registeredNameCount)throw Error('カード名データの件数が一致しません');cardTypes=[...new Set(cards.flatMap(c=>cardFaces(c).map(f=>f.typeText)).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'ja'));cardCosts=[...new Set(cards.flatMap(c=>cardFaces(c).map(f=>f.cost)).filter(Number.isSafeInteger))].sort((a,b)=>a-b);detailsLoader=createCardDetailsLoader({expectedCount:nameMetadata.cards.length,onLoad:data=>{registry.hydrate(data);detailsMetadata=data;cards.forEach(invalidateCardSearch);refreshCardFilters();}});setCards(battleCards);environmentDecks=resolveEnvironmentDecks(registry);starterDecks=resolveStarter25Decks(registry);for(const d of [...saved.decks,...saved.friends]){try{d.cards=registry.resolveRows(d.cards);}catch{}}const params=new URLSearchParams(location.search);if(['home','decks','duel','records','battle','analysis','history','account','challenge','strongest'].includes(params.get('view')))view=params.get('view');if(params.get('view')==='online'||params.get('room')){view='online';onlineCode=params.get('room')||'';}const resumed=restoreUpdatedSession();initPlaytime();if(view==='challenge'||battle?.challengeId)await loadChallengeDecks();render();if(resumed){sessionStorage.removeItem(UPDATE_RESUME_KEY);if(battle&&view==='manual'&&!ensureAIPlayback().snapshot().paused)ensureAIPlayback().togglePause();toast(battle?'更新しました。対戦は一時停止した状態で再開できます':edit?'更新しました。編集中の内容を復元しました':'更新しました。保存済みのデッキはそのまま使えます');}if(updateResumeRecovery)showUpdateRecovery();initAppUpdates();if(view==='online')void initOnline();else void initAccount();
+ if(location.hash.startsWith('#try=')){
+  const hash=location.hash;
+  history.replaceState(null,'',location.pathname+location.search);
+  if(resumed||battle||edit||updateResumeRecovery||view==='online'){toast('再開中のデータを優先しました。終了後に構築例を開いてください');return;}
+  try{
+   const deck=guideRecipe(hash,registry);
+   startEdit(parseDeckText(JSON.stringify(deck)),{tab:'deck'});
+  }catch{toast('この構築例を読み込めませんでした。カードの対応状況や枚数を確認してください');}
+ }
  if(location.hash.startsWith('#deck=')){try{if(location.hash.length>32768)throw Error('共有データが大きすぎます');const b=atob(decodeURIComponent(location.hash.slice(6)));const data=JSON.parse(new TextDecoder().decode(Uint8Array.from(b,c=>c.charCodeAt(0))));const d=parseDeckText(JSON.stringify(data));d.category='友達';d.description='共有リンクから読み込んだデッキです。';saved.friends.push(d);persist();history.replaceState(null,'',location.pathname);view='battle';selectedOpp=d.id;selectedFormat=deckFormat(d);render();toast('共有されたデッキを相手一覧に追加しました');}catch{toast('共有リンクの形式が正しくないか、未対応のカードが含まれています');}}
  }catch(e){root.innerHTML=`<div class="boot"><h2>読み込みできませんでした</h2><p>${esc(e.message)}</p><button class="btn primary" onclick="location.reload()">再読み込み</button></div>`;}}
 const manualBreakpoint=window.matchMedia?.('(max-width: 850px)');

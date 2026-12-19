@@ -1,5 +1,5 @@
 import {addComparison,initComparison} from './compare.js';
-import {watchQuotes,quoteNote,quoteFor} from './market.js';
+import {watchQuotes,quoteNote,quoteFor,readPrices,yen,validPrice} from './market.js';
 import {initSuggestions,initResults} from './discover.js';
 import {dailySpots, resultTile, productLabel, editionLinks, resultPrinting, resolvePrinting} from './shared.js';
 import {initNavigation,favoritePrints,showPhotos,paintBookmarks,savedIds,highlightSaved,initRecent,rememberPrinting,recentPrints} from './navigation.js';
@@ -25,6 +25,38 @@ if(spotlight){
   spotlight.hidden=!slots.childElementCount;
 }
 initNavigation();
+const week=document.getElementById('meta-week');
+if(week){
+  showPhotos(week);
+  const refresh=[];
+  for(const deck of week.querySelectorAll('.meta-deck')){
+    const box=deck.querySelector('.meta-cost'),field=box.querySelector('input');
+    const rows=[...deck.querySelectorAll('.meta-list li')].map(li=>li.dataset);
+    function update(){
+      const manual=readPrices();
+      let known=0,unknown=0;
+      for(const {print,count,product} of rows){
+        const unit=manual[print]??quoteFor(print,product)?.price;
+        if(unit)known+=unit*count;
+        else unknown+=Number(count);
+      }
+      const value=field.value.trim().normalize('NFKC');
+      const ok=/^\d+$/.test(value)&&validPrice(Number(value));
+      field.setAttribute('aria-invalid',String(Boolean(value&&!ok)));
+      field.parentElement.hidden=!unknown;
+      const result=!unknown?'40枚の合計 '+yen(known):ok?'概算 '+yen(known+unknown*Number(value))+'（うち '+unknown+'枚を平均単価で計算）':
+        value?'単価は1円以上の整数で入力してください。':(known?'小計 '+yen(known)+' ／ ':'')+'価格が未確認の'+unknown+'枚は平均単価で試算できます。';
+      box.querySelector('output').textContent=result+' 送料別';
+      box.hidden=false;
+    }
+    field.oninput=update;
+    deck.addEventListener('toggle',()=>{if(deck.open)update()});
+    refresh.push(()=>{if(deck.open)update()});
+  }
+  const repaint=()=>refresh.forEach(f=>f());
+  watchQuotes(repaint);
+  addEventListener('pageshow',repaint);
+}
 const recent=document.getElementById('recent');
 if(recent)initRecent(recent);
 const get=id=>document.getElementById(id);

@@ -146,6 +146,35 @@ try{
   await page.reload();
   await tap('view-deck');
   await verify('saved deck');
+  if(combined){
+    await page.goto(guide+'/decks/meta/');
+    const row=page.locator('.meta-deck').first();
+    await row.locator('summary').tap();
+    const target=await row.locator('.try-deck').getAttribute('href');
+    const recipe=JSON.parse(decodeURIComponent(new URL(target).hash.slice(5)));
+    await row.locator('.try-deck').tap();
+    await page.locator('#deck-name').waitFor();
+    assert.equal(await page.inputValue('#deck-name'),recipe.name);
+    assert.equal(new URL(page.url()).hash,'');
+    const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('duema-deck-lab-v1')));
+    assert.equal((await saved()).decks.length,1);
+    assert.equal((await saved()).friends.length,0);
+    await tap('save-deck');
+    await page.locator('.deck-view-entry').first().waitFor();
+    const after=await saved();
+    assert.equal(after.decks.length,2);
+    assert.deepEqual(after.decks.find(d=>d.id===deck.id).cardArt,{[id]:prints.slice(0,2)});
+    const counts=d=>Object.fromEntries(d.cards.map(r=>[r.id,r.count]));
+    assert.deepEqual(counts(after.decks.find(d=>d.name===recipe.name)),counts(recipe));
+    await page.goto(guide+'/decks/meta/');
+    await page.evaluate(deck=>localStorage.setItem('duema.editorDraft.v1',JSON.stringify({
+      version:1,deck,role:'mine',returnView:'decks',tab:'deck',savedAt:new Date().toISOString()
+    })),deck);
+    await page.goto(target);
+    await page.locator('[data-action="resume-editor-draft"]').first().waitFor();
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('duema.editorDraft.v1')).deck.id),deck.id);
+    console.log('Recipe editor, save and draft protection OK');
+  }
   assert.deepEqual(errors,[]);
 }catch(error){
   console.log((await page.locator('body').innerText()).slice(0,360),errors.slice(0,5));

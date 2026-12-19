@@ -31,3 +31,21 @@ export function purchaseListURL(view,deck,hostname,allowed=()=>true){
   url.hash=[...counts].map(([id,n])=>encodeURIComponent(id)+':'+n).join(',');
   return url.href;
 }
+
+// Import only the public recipe's name and 40 main-deck cards. Never import
+// saved identifiers, formats, user metadata or historical rule exemptions.
+export function guideRecipe(hash,registry){
+  if(!hash.startsWith('#try=')||hash.length>8192)throw Error('構築例の形式を確認してください');
+  const data=JSON.parse(decodeURIComponent(hash.slice(5)));
+  if(typeof data?.name!=='string'||!data.name.trim()||data.name.length>50||
+     !Array.isArray(data.cards)||data.cards.length>40)throw Error('構築例の名前か枚数が不正です');
+  const cards=data.cards.map(({id,count})=>{
+    const card=typeof id==='string'&&registry.get(id);
+    if(!card?.supported||card.id!==id||!Number.isInteger(count)||count<1||count>40)
+      throw Error('カード名か枚数が不正です');
+    return {id,count};
+  });
+  const deck={name:data.name,cards,format:'original'};
+  if(cards.reduce((n,c)=>n+c.count,0)!==40||registry.validate(deck).length)throw Error('使用できない構築例です');
+  return deck;
+}

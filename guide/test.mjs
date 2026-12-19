@@ -716,3 +716,39 @@ test('unknown and sold-out prices are excluded, not treated as free copies',()=>
   assert.equal(partial.total,360);
   assert.equal(estimate(rows,{'dm01-100':50},getPrice).total,460);
 });
+
+import {weeklyRows} from './meta.mjs';
+import {guideRecipe} from '../dist/guide-link.js';
+import {createCatalogue} from '../dist/catalogue.js';
+const recipeData=path=>JSON.parse(readFileSync(new URL(path,import.meta.url)));
+test('weekly decks keep tied ranks and carry all 40 supported cards to shopping and practice',()=>{
+  const registry=createCatalogue(recipeData('../dist/catalogue.json'),recipeData('../dist/cards.json').cards);
+  const week=recipeData('meta-week.json'),decks=recipeData('meta-decks.json');
+  const sorted=weeklyRows(week,decks);
+  const html=get(paths[16]);
+  assert.equal(html.match(/class="meta-deck"/g).length,sorted.length);
+  assert(html.includes(week.source));
+  for(const {slug,deck:d,rank,count} of sorted){
+    const part=html.split('id="meta-'+slug+'">')[1].split('</details>')[0];
+    assert(part.includes(rank+'位</b>')&&part.includes(count+'件</strong>')&&part.includes(d.url));
+    const hash=new URL(part.match(/class="btn try-deck" href="([^"]+)"/)[1]).hash;
+    const parsed=guideRecipe(hash,registry);
+    assert.equal(parsed.name,d.name);
+    assert.equal(registry.coverage(parsed).supported,40);
+    assert.deepEqual(Object.fromEntries(parsed.cards.map(c=>[c.id,c.count])),d.cards);
+    const buy=listRows(cards,part.match(/href="\/decks\/list\/(#[^"]+)"/)[1]);
+    assert.deepEqual(Object.fromEntries(buy.map(c=>[c.card.id,c.need])),d.cards);
+    const photo=cards.find(c=>c.id===d.photo).photos?.[0];
+    assert.equal(part.match(/data-photo="([^"]+)"/)?.[1],photo);
+    assert.equal((part.match(/<li data-print=/g)||[]).length,Object.keys(d.cards).length);
+    assert.throws(()=>guideRecipe(hash.slice(0,-5),registry));
+    const bad=cards=>'#try='+encodeURIComponent(JSON.stringify({name:d.name,cards}));
+    assert.throws(()=>guideRecipe(bad(parsed.cards.slice(1)),registry));
+    assert.throws(()=>guideRecipe(bad([{id:'dm23bd4-010',count:40}]),registry));
+  }
+  const counts=Object.fromEntries(Object.keys(week.counts).map((k,i)=>[k,i<2?3:1]));
+  assert.deepEqual(weeklyRows({...week,counts},decks).slice(0,3).map(d=>d.rank),[1,1,3]);
+  assert.throws(()=>weeklyRows({...week,total:1},decks));
+  assert.throws(()=>weeklyRows({...week,counts:{...counts,unknown:1}},decks));
+  assert.throws(()=>weeklyRows({...week,to:week.from},decks));
+});
