@@ -80,11 +80,12 @@ test('direct purchase links resolve displayed numbers and reject ambiguous or un
 });
 test('only the deck editor and saved decks on approved hosts expose guide links',()=>{
   for(const view of ['online','battle','manual','replay','beginner','home','practice','tournament'])
-    for(const host of ['localhost','atsushisora.github.io'])assert.equal(guideURL(view,'dm16-007',null,host),'');
+    for(const host of ['localhost','atsushisora.github.io','duema-deck-lab.com'])assert.equal(guideURL(view,'dm16-007',null,host),'');
   for(const view of ['deck','editor']){
-    for(const host of ['example.org','duema-deck-lab.netlify.app','atsushisora.github.io.example.org'])assert.equal(guideURL(view,'dm16-007',null,host),'');
+    for(const host of ['example.org','duema-deck-lab.netlify.app','atsushisora.github.io.example.org','duema-deck-lab.com.example.org'])assert.equal(guideURL(view,'dm16-007',null,host),'');
     assert.equal(guideURL(view,'dm23bd4-010',null,'atsushisora.github.io'),'');
-    assert.equal(guideURL(view,'dmrp21-007','dmart23-005','atsushisora.github.io'),origin+'/cards/dmrp21-007/?print=dmart23-005');
+    for(const host of ['duema-deck-lab.com','atsushisora.github.io'])
+      assert.equal(guideURL(view,'dmrp21-007','dmart23-005',host),origin+'/cards/dmrp21-007/?print=dmart23-005');
     assert.equal(guideURL(view,'dmrp21-007','dmart23-005','localhost'),'http://127.0.0.1:4174/cards/dmrp21-007/?print=dmart23-005');
   }
 });

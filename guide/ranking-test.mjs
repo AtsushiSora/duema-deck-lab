@@ -23,7 +23,7 @@ function setup(){
 test('the template schedules one daily refresh at noon JST, only the homepage needs the Worker',()=>{
   const config=JSON.parse(readFileSync(new URL('wrangler.ranking.example.json',import.meta.url)));
   assert.deepEqual(config.triggers.crons,['0 3 * * *']);
-  assert.deepEqual(config.assets.run_worker_first,['/']);
+  assert.deepEqual(config.assets.run_worker_first,['/guide/']);
   assert.equal(config.kv_namespaces[0].binding,'RANKING');
   assert(!JSON.stringify(config).includes('RAKUTEN_ACCESS_KEY'));
 });
@@ -92,7 +92,7 @@ test('a ranking expires at midnight JST, and cannot survive a withdrawal or chan
 });
 test('a visitor can only read today’s approved pick, failures and other paths serve static assets',async()=>{
   const worker=rankingWorker(catalog);
-  const request=new Request(origin+'/?query=test');
+  const request=new Request(origin+'/guide/?query=test');
   const html=home([card],photos);
   const ASSETS={fetch:()=>new Response(html,{headers:{'content-type':'text/html',etag:'old'}})};
   const env={ASSETS,RANKING:{get:async key=>({day:key.slice(6),pick})}};
@@ -103,5 +103,5 @@ test('a visitor can only read today’s approved pick, failures and other paths 
   for(const RANKING of [null,{get:async()=>null},{get:async()=>{throw Error('offline')}}]){
     assert.equal(await (await worker.fetch(request,{ASSETS,RANKING})).text(),html);
   }
-  assert.equal(await (await worker.fetch(new Request(origin+'/cards/'),env)).text(),html);
+  for(const path of ['/','/cards/'])assert.equal(await (await worker.fetch(new Request(origin+path),env)).text(),html);
 });

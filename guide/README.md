@@ -1,6 +1,6 @@
 # カード用品の選び方
 
-対戦アプリから独立した静的サイトです。リポジトリ直下で `npm run guide:build`、`npm run guide:test`、`npm run guide:dev` の順に実行すると、http://127.0.0.1:4174/ で確認できます。別の端末で `npm run dev` を実行するとアプリ内のリンクも試せます。どちらも同じMac内のローカルサーバーです。
+独自ドメインは対戦アプリと共用し、紹介サイトのホームは [カード用品の選び方](https://duema-deck-lab.com/guide/) です。リポジトリ直下で `npm run guide:build`、`npm run guide:test`、`npm run guide:dev` の順に実行すると、http://127.0.0.1:4174/ で確認できます。別の端末で `npm run dev` を実行するとアプリ内のリンクも試せます。どちらも同じMac内のローカルサーバーです。
 
 ## トップとお気に入り
 
@@ -18,7 +18,7 @@
 ## 楽天ランキングの接続準備（未稼働）
 
 - `npm run guide:prepare` で通常版・プレビューと模擬APIのテストを実行します。画像の通信を遮断する画面検証は `npm run guide:mobile` を使います。`npm run guide:affiliate` は広告付き公開候補の生成時に、承認済み画像がある版の対応表 `tmp/launch/guide-affiliate/ranking-catalog.json` も生成します。このファイルは配信フォルダの外に置いたまま、Workerに組み込みます。
-- `wrangler deploy --dry-run --config guide/wrangler.ranking.example.json` で構成を検査できます。設定例のKV識別子は仮の値です。既存の公開設定と定期実行は変わりません。
+- `wrangler deploy --dry-run --config guide/wrangler.ranking.example.json` の前に、設定例の配信先を統合版のフォルダに合わせてください。設定例のKV識別子は仮の値です。既存の公開設定と定期実行は変わりません。
 - 楽天の管理画面再開後に「カード用品の選び方」用アプリを登録し、[楽天市場商品ランキングAPI](https://webservice.rakuten.co.jp/documentation/ichiba-item-ranking)のアクセス条件、許可する接続元、実データの項目・時刻・順位、[クレジット表記](https://webservice.rakuten.co.jp/guide/credit)を確認します。承認済みの商品画像・広告リンクは発行原文を保持します。アプリIDとアクセスキーはチャット、ソース、配信ファイルやログに書きません。
 - 公開時には紹介サイトのWorkerに専用のKVを `RANKING` として割り当て、`RAKUTEN_APPLICATION_ID` と `RAKUTEN_ACCESS_KEY` はCloudflareのシークレットに設定します。設定例のKV識別子を専用のものに置き換え、既存のドメインとルートを確認します。実際のAPI接続を確かめてから公開と定期実行を有効にします。対戦アプリやNetlifyに設定する項目はありません。
 - 毎日正午（日本時間、UTC 03:00）に一度、最大34ページを1.1秒以上の間隔で照合し、合致したページで終了します。取得日・商品URL・収録版ID・順位を当日用のキーで最大24時間保存し、日付が変わったら新しい取得まで通常候補に戻します。訪問者のアクセスで楽天APIを呼ぶことはありません。停止時は定期実行とトップのWorker経由を解除し、検証済みの静的版へ戻せます。
@@ -51,7 +51,7 @@ Macで `npm run guide:package` を実行すると、広告なしの通常版を�
 
 ## 楽天広告付きの本番ビルド
 
-`npm run guide:affiliate` は、確認済みの楽天発行素材を使い、公開候補を `tmp/launch/guide-affiliate/public/` に生成して検査します。このコマンドでは公開しません。配信するのは検査に通った同フォルダの中身だけです。Cloudflare の配信先は `duema-deck-lab-guide` です。`guide/preview/` は引き続きローカル専用です。
+`npm run guide:affiliate` は、確認済みの楽天発行素材を使い、公開候補を `tmp/launch/guide-affiliate/public/` に生成して検査します。このコマンドでは公開しません。このフォルダだけを配信すると対戦アプリが消えるので、独自ドメインでは必ず下記の統合版を使ってください。Cloudflare の配信先は `duema-deck-lab-guide` です。`guide/preview/` は引き続きローカル専用です。
 
 公開前に登録名・URL、通常の商品ページの在庫・版・画像を再確認し、売り切れや版を特定できない商品は `paused.json` に入れます。広告はトップの「注目のカード」、該当のカード詳細と用品記事に掲載します。画像表示やクリックの計測を水増ししないよう、全件の検証では生成済みのHTMLと配信ファイルを照合します。自分の広告リンクで購入テストを行いません。
 
@@ -106,3 +106,10 @@ Macで `npm run guide:package` を実行すると、広告なしの通常版を�
 ## 在庫点検
 
 週次と公開前に、各掲載版の確認結果を非公開の JSON Lines で用意して `npm run guide:stock -- 確認結果のパス` で照合します。各行には id、HTTP の status、avail（InStock または OutOfStock の配列）、nameMatch、photoMatch を記録します。最終更新が24時間を超えるファイルは使いません。未確認・売り切れ・再入荷・取り違えを区別し、要確認があれば終了コード1を返します。広告のクリックや停止リストの自動変更は行いません。
+
+
+## 独自ドメインへの公開手順
+
+1. 対戦アプリと紹介サイトの両方の変更範囲を確認し、掲載承認済みの広告だけを使います。通常はリポジトリ直下で `npm run domain:build` を実行します。紹介サイトの公開版を固定する場合は、検証済みの紹介サイト単体の public ディレクトリを `node guide/domain.mjs <ディレクトリ>` に指定します。
+2. 出力された新しいフォルダの public を `DOMAIN_PUBLIC` に指定し、`npm run guide:deck-flow` と `npm run guide:deck-flow -- --webkit` で確認します。対戦データは /game-cards.json、紹介用の検索データは既存の /cards.json を使います。カード詳細、記事、購入リストのURLは維持します。
+3. 公開許可を得てから、同じ出力フォルダの wrangler.json を指定して Cloudflare に配信します。ビルドだけでは公開されません。ランキングの定期実行を導入した後は、静的版のみの配信で設定を上書きしないようにしてください。GitHub Pages と Netlify の公開は別作業です。

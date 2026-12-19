@@ -1,0 +1,64 @@
+// Assemble a static Cloudflare release. Never deploy or copy the private ad files.
+import {copyFileSync,existsSync,lstatSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
+import {dirname,join,resolve} from 'node:path';
+import {execFileSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import assert from 'node:assert/strict';
+import {checkFiles} from './output.mjs';
+import {origin} from './layout.mjs';
+
+const root=fileURLToPath(new URL('../',import.meta.url));
+const guide=resolve(root,process.argv[2]||'tmp/launch/guide-affiliate/public');
+const text=file=>readFileSync(file,'utf8');
+const cards=JSON.parse(text(join(guide,'cards.json')));
+const {pages,files}=checkFiles(guide,cards);
+const pagePath=new Map(pages.map(p=>[decodeURIComponent(p.slice(1))+'index.html',p]));
+const launch=join(root,'tmp/launch');
+const directory=mkdtempSync(join(launch,'domain-release-'));
+const target=file=>{
+  const dest=join(directory,'public',file);
+  assert(!existsSync(dest),'Conflicting public asset '+file);
+  mkdirSync(dirname(dest),{recursive:true});
+  return dest;
+};
+const home=origin+'/guide/';
+const guideIndex=text(join(guide,'index.html'));
+const verify=guideIndex.match(/<meta name="google-site-verification" content="[\w-]+">/)?.[0]||'';
+for(const file of files){
+  const src=join(guide,file);
+  const dest=target(file==='index.html'?'guide/index.html':file);
+  if(file.endsWith('.html')){
+    // Change only exact homepage links, including canonical, Open Graph and JSON-LD.
+    const html=text(src).replaceAll('href="/"','href="/guide/"')
+      .replaceAll('"'+origin+'/"','"'+home+'"')
+      .replace('<nav aria-label="メニュー">','<nav aria-label="メニュー"><a href="/">対戦アプリを開く</a>');
+    assert(html.includes('class="brand" href="/guide/"')&&html.includes('href="/">対戦アプリを開く'),file);
+    assert(html.includes('rel="canonical" href="'+(file==='index.html'?home:origin+pagePath.get(file))+'"'),file);
+    writeFileSync(dest,html);
+  }else if(file==='sitemap.xml'){
+    const map=text(src);
+    const entry='<url><loc>'+origin+'/</loc></url>';
+    assert(map.includes(entry));
+    writeFileSync(dest,map.replace(entry,entry+'\n<url><loc>'+home+'</loc></url>'));
+  }else copyFileSync(src,dest);
+}
+// Keep /cards.json for existing guide clients. Only the game uses /game-cards.json.
+const appFiles=execFileSync('git',['ls-files','-z','--','dist'],{cwd:root,encoding:'utf8'}).split('\0').filter(Boolean);
+for(const file of appFiles){
+  if(file==='dist/firestore.rules')continue;
+  const src=join(root,file);
+  assert(lstatSync(src).isFile()&&!file.includes('.private.'),file);
+  const dest=target(file==='dist/cards.json'?'game-cards.json':file.slice(5));
+  if(file==='dist/index.html'){
+    const html=text(src).replace('</head>','<link rel="canonical" href="'+origin+'/">'+verify+'</head>');
+    assert(html.includes('src="app.js?')&&!html.includes('afl.rakuten.co.jp'));
+    writeFileSync(dest,html);
+  }else copyFileSync(src,dest);
+}
+assert(text(join(directory,'public/app.js')).includes("'game-cards.json'"));
+assert(JSON.parse(text(join(directory,'public/game-cards.json'))).cards.length>=cards.length);
+const config={name:'duema-deck-lab-guide',compatibility_date:'2026-05-15',workers_dev:false,preview_urls:false,
+  assets:{directory:'./public',html_handling:'auto-trailing-slash',not_found_handling:'none'},
+  routes:[{pattern:new URL(origin).hostname,custom_domain:true}]};
+writeFileSync(join(directory,'wrangler.json'),JSON.stringify(config,null,2)+'\n');
+console.log(directory);

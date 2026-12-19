@@ -7,7 +7,8 @@ const {chromium,webkit}=await import(process.env.PLAYWRIGHT_PATH||'playwright');
 const browser=process.argv.includes('--webkit')?await webkit.launch():await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome'});
 // Requests for both origins are fulfilled locally by context.route below.
 const hosted=process.argv.includes('--hosted');
-const app=hosted?'https://atsushisora.github.io':'http://127.0.0.1:4173',guide=hosted?'https://duema-deck-lab.com':'http://127.0.0.1:4174';
+const combined=process.env.DOMAIN_PUBLIC;
+const app=combined?'https://duema-deck-lab.com':hosted?'https://atsushisora.github.io':'http://127.0.0.1:4173',guide=combined||hosted?'https://duema-deck-lab.com':'http://127.0.0.1:4174';
 const errors=[];
 const id='dm28-002',prints=['dmbd18-se06','dmc66-026',id,id];
 const deck={...structuredClone(PRESETS[0]),id:'local-editor',name:'非公開テスト',category:'自分',cardArt:{[id]:[prints[0]]}};
@@ -17,11 +18,12 @@ context.on('page',p=>p.on('pageerror',e=>errors.push(e.message)));
 context.setDefaultTimeout(15000);
 await context.route('**/*',route=>{
   const url=new URL(route.request().url());
-  const base=url.origin===app?'dist':url.origin===guide?'guide/public':'';
+  const base=url.origin===app?(combined||'dist'):url.origin===guide?'guide/public':'';
   if(!base){
     // Only enable the desired new printing. The first alternate has no working image.
     if(url.hostname==='dm.takaratomy.co.jp'&&url.pathname.endsWith('/dmc66-026.jpg'))
       return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="250" height="350"/>'});
+    if(combined&&url.hostname==='hbb.afl.rakuten.co.jp'&&route.request().resourceType()==='image'&&route.request().frame().url().startsWith(guide+'/')&&new URL(route.request().frame().url()).pathname!=='/')return route.abort();
     if(url.hostname.includes('rakuten.co.jp'))errors.push('Unexpected shopping request');
     return route.abort();
   }
@@ -31,7 +33,7 @@ await context.route('**/*',route=>{
 });
 await context.addInitScript(({app,deck})=>{
   const key='duema-deck-lab-v1';
-  if(location.origin===app&&!sessionStorage.getItem('initialized')){
+  if(location.origin===app&&location.pathname==='/'&&!sessionStorage.getItem('initialized')){
     sessionStorage.setItem('initialized','yes');
     localStorage.setItem(key,JSON.stringify({decks:[deck],history:[],selected:deck.id,friends:[]}));
   }
@@ -90,6 +92,21 @@ async function verify(mode){
   console.log(browser.browserType().name(),mode,'40 cards, 10 types, 12 printings OK');
 }
 try{
+  if(combined){
+    await page.goto(app+'/');
+    await page.locator('.dashboard-grid').waitFor();
+    assert.equal(await page.locator('link[rel=canonical]').getAttribute('href'),app+'/');
+    assert.equal(await page.locator('[href*="afl.rakuten.co.jp"]').count(),0);
+    await tap('app-menu');
+    const link=page.locator('a[href="/guide/"]');
+    const [tab]=await Promise.all([context.waitForEvent('page'),link.tap()]);
+    await tab.waitForURL(guide+'/guide/');
+    assert.equal(await tab.locator('link[rel=canonical]').getAttribute('href'),guide+'/guide/');
+    assert.equal(await tab.locator('header .brand').getAttribute('href'),'/guide/');
+    await tab.locator("#menu summary").tap();
+    assert.equal(await tab.locator('a[href="/"]').first().innerText(),'対戦アプリを開く');
+    await tab.close();
+  }
   await page.goto(app+'/?view=decks');
   await tap('edit');
   await page.locator('[data-action="editor-tab"][data-tab="cards"]').first().tap();

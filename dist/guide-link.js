@@ -1,11 +1,11 @@
 import {deckCardArt} from './card-printings.js';
 import {extraDeckKeys} from './deck-format.js';
 
-// Only expose the public guide on the deck app’s GitHub Pages host.
+// Only expose the public guide on the two public app hosts and local previews.
 export function guideURL(view,id,artId,hostname) {
   if(!['editor','deck'].includes(view)||!id||id==='dm23bd4-010')return '';
   const local=hostname==='localhost'||hostname==='127.0.0.1';
-  if(!local&&hostname!=='atsushisora.github.io')return '';
+  if(!local&&hostname!=='atsushisora.github.io'&&hostname!=='duema-deck-lab.com')return '';
   const url=new URL('/cards/'+encodeURIComponent(id)+'/',local?'http://127.0.0.1:4174':'https://duema-deck-lab.com');
   if(artId&&artId!==id)url.searchParams.set('print',artId);
   return url.href;

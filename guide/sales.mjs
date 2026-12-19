@@ -97,7 +97,7 @@ export function rankingWorker(catalog){
       }
     },
     async fetch(request,env){
-      if(request.method!=='GET'||new URL(request.url).pathname!=='/'||!env.RANKING)
+      if(request.method!=='GET'||new URL(request.url).pathname!=='/guide/'||!env.RANKING)
         return env.ASSETS.fetch(request);
       const now=Date.now();
       let template;
@@ -105,7 +105,7 @@ export function rankingWorker(catalog){
         template=rankedTemplate(await env.RANKING.get('daily:'+jstDay(now),'json'),catalog,now);
       }catch{ /* A KV outage must not interrupt the guide. */ }
       if(!template)return env.ASSETS.fetch(request);
-      const asset=await env.ASSETS.fetch(new URL('/',request.url).href);
+      const asset=await env.ASSETS.fetch(new URL('/guide/',request.url).href);
       if(asset.status!==200||!asset.headers.get('content-type')?.includes('text/html'))return asset;
       const headers=new Headers(asset.headers);
       for(const name of ['etag','last-modified','content-length','content-encoding'])headers.delete(name);
