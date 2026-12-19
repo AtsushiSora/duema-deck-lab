@@ -24,7 +24,7 @@ function harness({empty=false}={}){
  const context=vm.createContext({...appFeatures,...characterRoster,...extraCharacters,PHOTO_OCTOBER_DECKS,PHOTO_OCTOBER_28_DECKS,PHOTO_RECENT_DECKS,...championLibrary,...opponentProgress,APP_VERSION,createCardArt,...e,...manual,...cardInfo,...environment,battleCard:e.card,PRESETS,createCatalogue,prepareDeckCopy,fixtureRegistry:registry,fixtureSaved:{decks:empty?[]:[{...structuredClone(PRESETS[0]),id:'original',name:'元のデッキ',category:'自分'}],friends:[],history:[],selected:'original'},fixtureData:data,
   console:{error:e=>errors.push(e)},structuredClone,btoa,atob,crypto:globalThis.crypto,TextDecoder,TextEncoder,URL,Intl,Date,
   localStorage:{getItem:()=>null,setItem:(key,value)=>writes.push(JSON.parse(value))},setTimeout:()=>1,clearTimeout(){},clearInterval(){},setInterval:()=>1,
-  document:{querySelector:s=>s==='#app'?root:s==='#dialog'?dialog:s==='#toast'?toast:null,querySelectorAll:()=>[],body:{classList:{toggle(){}}},addEventListener:(name,f)=>listeners[name]=f},window:{addEventListener(){},scrollTo(){}},location:{hash:'',pathname:'/',origin:'https://example.test'},history:{replaceState(){}}});
+  document:{documentElement:{setAttribute(){},style:{setProperty(){}}},querySelector:s=>s==='#app'?root:s==='#dialog'?dialog:s==='#toast'?toast:null,querySelectorAll:()=>[],body:{classList:{toggle(){}}},addEventListener:(name,f)=>listeners[name]=f},window:{addEventListener(){},scrollTo(){}},location:{hash:'',pathname:'/',origin:'https://example.test'},history:{replaceState(){}}});
  vm.runInContext(app,context);
  vm.runInContext("registry=fixtureRegistry;cards=registry.cards;battleCards=fixtureData.cards;metadata=fixtureData;environmentDecks=resolveEnvironmentDecks(registry);saved=fixtureSaved;view='battle';render();",context);
  const read=code=>vm.runInContext(code,context);
@@ -42,7 +42,7 @@ test('match preparation opens both deck-source pickers; each leads to playable d
  assert.match(h.root.innerHTML, /aria-label="相手デッキを変更"/);
  await h.click('select-my-deck');await h.click('choose-environment',{role:'mine'});
  assert.ok(h.dialog.open);const html=h.dialog.innerHTML;
- assert.match(html,/バイケン（Grimoire）/);
+ assert.match(html,/<h2>バイケン<\/h2><small class="deck-origin">DMGP2026-1st · 優勝<\/small><small class="deck-player">使用者：Grimoire/);
  assert.ok(html.indexOf('data-action="pick-environment"')<html.indexOf('40枚の構成・対応状況を見る'));
  assert.match(html,/対戦可能/);assert.ok(!html.includes('対戦は準備中'));
  assert.ok(!/<details[^>]*\bopen/.test(html));
@@ -80,7 +80,7 @@ test('environment navigation is available with no saved deck and all four lists 
 });
 
 test('dotto tournament list is selectable for either side and enables battle with the existing supported list',async()=>{
- const h=harness();await h.click('choose-environment',{role:'mine'});assert.match(h.dialog.innerHTML,/ドギラゴン王道（dotto）/);await h.click('pick-environment',{id:'env-nationals2025-dotto',role:'mine'});assert.equal(h.read('myDeck().templateId'),'env-nationals2025-dotto');assert.equal(h.read('sum(myDeck())'),40);
+ const h=harness();await h.click('choose-environment',{role:'mine'});assert.match(h.dialog.innerHTML,/<h2>ドギラゴン王道<\/h2><small class="deck-origin">全国大会2025 · 出場<\/small><small class="deck-player">使用者：dotto/);await h.click('pick-environment',{id:'env-nationals2025-dotto',role:'mine'});assert.equal(h.read('myDeck().templateId'),'env-nationals2025-dotto');assert.equal(h.read('sum(myDeck())'),40);
  await h.click('choose-environment',{role:'opponent'});await h.click('pick-environment',{id:target.id,role:'opponent'});assert.equal(h.read('matchBlockReason(myDeck(),simulationOpponents(null))'),'');assert.ok(!/<button[^>]*data-action="start-match"[^>]*disabled/.test(h.root.innerHTML));
  await h.click('choose-environment',{role:'opponent'});await h.click('pick-environment',{id:'env-nationals2025-dotto',role:'opponent'});assert.equal(h.read('opponentDecks().find(x=>x.id===selectedOpp).templateId'),'env-nationals2025-dotto');assert.equal(h.read('sum(opponentDecks().find(x=>x.id===selectedOpp))'),40);
 });

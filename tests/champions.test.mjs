@@ -14,7 +14,7 @@ function harness({empty=false,unsupported=false}={}){
  const context=vm.createContext({...appFeatures,...characterRoster,...extraCharacters,PHOTO_OCTOBER_DECKS,PHOTO_OCTOBER_28_DECKS,PHOTO_RECENT_DECKS,...championLibrary,...opponentProgress,APP_VERSION,createCardArt,...e,...manual,...cardInfo,...environment,battleCard:e.card,PRESETS,createCatalogue,prepareDeckCopy,fixtureRegistry:registry,fixtureSaved:{decks:empty?[]:[{...structuredClone(PRESETS[0]),id:'original',name:'元のデッキ',category:'自分'}],friends:[],history:[],selected:'original'},fixtureData:data,fetch:async url=>{assert.match(url,/champion-decks\.json/);return {ok:true,json:async()=>structuredClone(championData)};},
   console:{error:e=>errors.push(e)},structuredClone,btoa,atob,crypto:globalThis.crypto,TextDecoder,TextEncoder,URL,Intl,Date,
   localStorage:{getItem:()=>null,setItem:(key,value)=>writes.push(JSON.parse(value))},setTimeout:()=>1,clearTimeout(){},clearInterval(){},setInterval:()=>1,
-  document:{querySelector:s=>s==='#app'?root:s==='#dialog'?dialog:s==='#toast'?toast:null,querySelectorAll:()=>[],body:{classList:{toggle(){}}},addEventListener:(name,f)=>listeners[name]=f},window:{addEventListener(){},scrollTo(){}},location:{hash:'',pathname:'/',origin:'https://example.test'},history:{replaceState(){}}});
+  document:{documentElement:{setAttribute(){},style:{setProperty(){}}},querySelector:s=>s==='#app'?root:s==='#dialog'?dialog:s==='#toast'?toast:null,querySelectorAll:()=>[],body:{classList:{toggle(){}}},addEventListener:(name,f)=>listeners[name]=f},window:{addEventListener(){},scrollTo(){}},location:{hash:'',pathname:'/',origin:'https://example.test'},history:{replaceState(){}}});
  vm.runInContext(app,context);
  vm.runInContext("registry=fixtureRegistry;cards=registry.cards;battleCards=fixtureData.cards;metadata=fixtureData;environmentDecks=resolveEnvironmentDecks(registry);saved=fixtureSaved;view='battle';render();",context);
  const read=code=>vm.runInContext(code,context);
@@ -37,22 +37,22 @@ test('a team champion includes losing individual seats and never substitutes a f
  assert.deepEqual(resolved.records.filter(r=>r.slug==='dmgp2024b').map(r=>r.player).sort(),['Rikky','極限バンバン辿異','紅蓮'].sort());assert.ok(!resolved.records.some(r=>r.slug==='dmgp2024b'&&r.player==='えむつー'));assert.deepEqual(resolved.records.filter(r=>r.slug==='dmscs09a').map(r=>r.player).sort(),['たぐ','英進んにょお！？勢','まつぴ'].sort());
 });
 test('fixed official forties permit only their observed original limits, and remain valid across copying and account storage',()=>{
- const entries=resolved.records.filter(r=>r.deck);assert.equal(entries.length,40);assert.equal(resolved.records.filter(r=>r.playable).length,38);
+ const entries=resolved.records.filter(r=>r.deck);assert.equal(entries.length,40);assert.equal(resolved.records.filter(r=>r.playable&&championLibrary.isOriginalChampion(r)).length,38);
  for(const r of entries){const d=r.deck;assert.ok(historicalProfile(d));assert.deepEqual(registry.validate(d),[]);const copy=prepareDeckCopy([],d,registry,{id:'copy-'+r.id,category:'相手'}).deck;assert.deepEqual(copy.cards,d.cards);assert.ok(historicalProfile(copy));const restored=decodeAccountSnapshot(encodeAccountSnapshot(makeAccountSnapshot({decks:[],friends:[copy]},registry)),registry).friends[0];assert.ok(historicalProfile(restored));if(r.playable){assert.deepEqual(e.validateDeck(d),[]);const game=e.createGame([PRESETS[0],d],{seed:9701,first:0});assert.equal(e.physicalCards(game).length,80);assert.ok(e.getLegalActions(game).length);}}
  const d=structuredClone(entries[0].deck);d.cards[0].count--;d.cards[1].count++;assert.equal(historicalProfile(d),null);
 });
 test('missing official names are kept outside the complete library and coverage never claims every tournament is available',()=>{
- assert.equal(championData.gaps.length,2);assert.ok(championData.gaps.some(r=>r.slug==='dmscs01'));assert.ok(championData.gaps.some(r=>r.slug==='dmjp2023'));const html=championLibrary.championsHTML(resolved);assert.match(html,/オリジナルの公式優勝デッキ 38件/);assert.ok(!html.includes('優勝：垣根'));assert.ok(!html.includes('2015年'));assert.ok(!html.includes('全構成を確認できていない'));assert.equal(resolved.records.length,70);
+ assert.equal(championData.gaps.length,2);assert.ok(championData.gaps.some(r=>r.slug==='dmscs01'));assert.ok(championData.gaps.some(r=>r.slug==='dmjp2023'));const html=championLibrary.championsHTML(resolved);assert.match(html,/オリジナルの公式優勝デッキ 38件/);assert.ok(!html.includes('使用者：垣根'));assert.ok(!html.includes('2015年'));assert.ok(!html.includes('全構成を確認できていない'));assert.equal(resolved.records.length,70);
 });
 test('year and series filters expose the actual championship season and retain every card name and source',()=>{
- const html=championLibrary.championsHTML(resolved,{year:'2024',series:'全国大会'});assert.match(html,/優勝：リノグレ/);assert.ok(!html.includes('メイン60枚'));assert.ok(!html.includes('優勝：希亜'));for(const r of resolved.records.filter(r=>r.year===2024&&r.series==='全国大会'&&championLibrary.isOriginalChampion(r)))for(const c of r.cards)assert.ok(html.includes(c.name.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')));
+ const html=championLibrary.championsHTML(resolved,{year:'2024',series:'全国大会'});assert.match(html,/使用者：リノグレ/);assert.ok(!html.includes('メイン60枚'));assert.ok(!html.includes('使用者：希亜'));for(const r of resolved.records.filter(r=>r.year===2024&&r.series==='全国大会'&&championLibrary.isOriginalChampion(r)))for(const c of r.cards)assert.ok(html.includes(c.name.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')));
 });
 test('real app entry, filters and ready selection use a verified unchanged champion without replacing existing decks',async()=>{
- const h=harness();await h.click('choose-champions',{role:'opponent'});assert.match(h.dialog.innerHTML,/オリジナルの公式優勝デッキ 38件/);await h.click('champion-year',{year:'2026'});await h.click('champion-series',{series:'GP'});assert.match(h.dialog.innerHTML,/Grimoire/);assert.ok(!h.dialog.innerHTML.includes('優勝：希亜'));
+ const h=harness();await h.click('choose-champions',{role:'opponent'});assert.match(h.dialog.innerHTML,/オリジナルの公式優勝デッキ 38件/);await h.click('champion-year',{year:'2026'});await h.click('champion-series',{series:'GP'});assert.match(h.dialog.innerHTML,/Grimoire/);assert.ok(!h.dialog.innerHTML.includes('使用者：希亜'));
  await h.click('pick-champion',{id:'champion-dmgp2026b-0-original',role:'opponent'});assert.equal(h.read('saved.friends.length'),1);assert.equal(h.read('myDeck().name'),'元のデッキ');assert.equal(h.read('selectedOpponent().historicalId'),'champion-dmgp2026b-0-original');assert.equal(h.read('matchBlockReason(myDeck(),[selectedOpponent()])'),'');
 });
 test('unsupported main-deck cards can be registered as the complete official forty while extra-zone lists cannot be selected as a stripped deck',async()=>{
- const h=harness({unsupported:true});await h.click('choose-champions',{role:'mine'});await h.click('pick-champion',{id:'champion-dmgp2025-2ndb-0-original',role:'mine'});assert.equal(h.read('sum(myDeck())'),40);assert.equal(h.read('coverage(myDeck()).unsupported')>0,true);await h.click('choose-champions',{role:'opponent'});h.read("championYear='2024';championSeries='全国大会'");await h.click('champion-year',{year:'2024'});assert.ok(!h.dialog.innerHTML.includes('メイン60枚'));assert.ok(!h.dialog.innerHTML.includes('champion-dmnt24-0-advance'));assert.match(h.dialog.innerHTML,/優勝：リノグレ/);
+ const h=harness({unsupported:true});await h.click('choose-champions',{role:'mine'});await h.click('pick-champion',{id:'champion-dmgp2025-2ndb-0-original',role:'mine'});assert.equal(h.read('sum(myDeck())'),40);assert.equal(h.read('coverage(myDeck()).unsupported')>0,true);await h.click('choose-champions',{role:'opponent'});h.read("championYear='2024';championSeries='全国大会'");await h.click('champion-year',{year:'2024'});assert.ok(!h.dialog.innerHTML.includes('メイン60枚'));assert.ok(!h.dialog.innerHTML.includes('champion-dmnt24-0-advance'));assert.match(h.dialog.innerHTML,/使用者：リノグレ/);
 });
 test('winning a selected champion shows the same persistent defeat badge in the champion picker',async()=>{
  const h=harness();await h.click('choose-champions',{role:'opponent'});await h.click('pick-champion',{id:'champion-dmgp2026b-0-original',role:'opponent'});h.read('battle={state:{winner:0},decks:[myDeck(),selectedOpponent()]};recordManualOutcome();battle=null');await h.click('choose-champions',{role:'opponent'});assert.match(h.dialog.innerHTML,/✓ 撃破済み/);
@@ -85,4 +85,46 @@ test('the history table parser retains both columns, metadata, unresolved slots 
  const html=`<table class="deckList"><tr><td>4</td><td><a href='/card/detail/?id=dmrp05-011'>《奇石 ミクセル/ジャミング・チャフ》</a></td><td>1</td><td><a href='/card/detail/?id='>《》</a></td></tr><tr><td colspan="4" class="zone">超次元ゾーン</td></tr><tr><td>2</td><td><a href='/card/detail/?id=dmrp05-011'>《奇石 ミクセル/ジャミング・チャフ》</a></td></tr></table><table class="deckName"><tr><td colspan="3">デッキ名</td></tr><tr><td>2016年9月19日</td><td>DMGP3rd 優勝</td><td>W</td></tr></table>`;
  const [r]=parseOfficialHistory(html,registry);assert.deepEqual(r.header,['W','DMGP3rd 優勝','2016年9月19日','デッキ名']);assert.equal(r.mainCount,5);assert.equal(r.extraCount,2);assert.equal(r.cards[0].id,'dmrp05-011');assert.equal(r.cards[1].id,null);assert.equal(r.cards[1].printedName,'');
 });
-test('battle-ready filter exposes thirty-eight selectable exact recipes and combines with years and series',async()=>{const h=harness();await h.click('choose-champions',{role:'opponent'});await h.click('champion-availability',{availability:'ready'});assert.match(h.dialog.innerHTML,/38件を表示/);assert.ok(!h.dialog.innerHTML.includes('効果対応待ち'));assert.ok(!h.dialog.innerHTML.includes('追加ゾーンの対戦対応待ち'));await h.click('champion-year',{year:'2023'});await h.click('champion-series',{series:'全国大会'});assert.match(h.dialog.innerHTML,/1件を表示/);assert.match(h.dialog.innerHTML,/優勝：キナリ/);await h.click('pick-champion',{id:'champion-dmnt23-0-original',role:'opponent'});assert.equal(h.read('matchBlockReason(myDeck(),[selectedOpponent()])'),'');assert.equal(h.read('selectedOpponent().historicalId'),'champion-dmnt23-0-original');});
+test('battle-ready filter exposes thirty-eight selectable exact recipes and combines with years and series',async()=>{const h=harness();await h.click('choose-champions',{role:'opponent'});await h.click('champion-availability',{availability:'ready'});assert.match(h.dialog.innerHTML,/38件を表示/);assert.ok(!h.dialog.innerHTML.includes('効果対応待ち'));assert.ok(!h.dialog.innerHTML.includes('追加ゾーンの対戦対応待ち'));await h.click('champion-year',{year:'2023'});await h.click('champion-series',{series:'全国大会'});assert.match(h.dialog.innerHTML,/1件を表示/);assert.match(h.dialog.innerHTML,/使用者：キナリ/);await h.click('pick-champion',{id:'champion-dmnt23-0-original',role:'opponent'});assert.equal(h.read('matchBlockReason(myDeck(),[selectedOpponent()])'),'');assert.equal(h.read('selectedOpponent().historicalId'),'champion-dmnt23-0-original');});
+
+test('all tournament titles identify the archetype separately from result, player and event',()=>{
+ const html=championLibrary.championsHTML(resolved);
+ const originals=resolved.records.filter(championLibrary.isOriginalChampion);
+ assert.equal(originals.length,38);
+ for(const r of originals){
+  const name=r.deck.name;
+  assert(name&&!name.includes(r.player)&&!name.includes(r.event),r.id);
+  assert(html.includes('<h3>'+name+'</h3>'),r.id);
+  assert(html.includes(r.source)&&html.includes(r.resultSource));
+  assert.equal(r.deck.tournament.player,r.player);
+ }
+ const env=environment.resolveEnvironmentDecks(registry);
+ assert.equal(env.length,24);
+ for(const d of env)assert.equal(d.name,environment.ENVIRONMENT_LISTS.find(x=>x.id===d.id).name);
+});
+
+test('previous default titles render concisely in lists, battle and history without renaming stored copies',async()=>{
+ const h=harness();
+ await h.click('choose-champions',{role:'mine'});
+ await h.click('pick-champion',{id:'champion-dmgp2026b-0-original',role:'mine'});
+ assert.equal(h.read('myDeck().name'),'バイケン');
+ assert.match(h.read('tournamentHTML(myDeck())'),/Grimoire/);
+ assert.match(h.read('tournamentHTML(myDeck())'),/優勝結果の出典/);
+ h.read(`const mine=myDeck(),oldTitle=mine.tournament.player+' · '+mine.tournament.event;
+ mine.name=oldTitle;
+ const other=structuredClone(environmentDecks.find(d=>d.id==='env-nationals2025-dotto'));
+ other.templateId=other.id;other.id='old-copy';other.name+='（dotto）';
+ saved.history=[{id:'run',deck:mine,results:[{opponent:other}],created:new Date().toISOString(),stats:{rate:1,total:1}}];
+ const original=JSON.stringify(saved);renderHistory()`);
+ assert.match(h.root.innerHTML,/<h3>バイケン<\/h3><p>ドギラゴン王道<\/p>/);
+ assert.equal(h.read('displayDeck(mine).name'),'バイケン');
+ assert.equal(h.read('deckTitle({...mine,tournament:undefined})'),'バイケン');
+ assert.match(h.read('tournamentByline({...mine,tournament:undefined})'),/DMGP2026-1st · 優勝/);
+ assert.equal(h.read('deckTitle({...mine,tournament:undefined,cards:[]})===oldTitle'),true);
+ assert.equal(h.read('displayDeck(other).name'),'ドギラゴン王道');
+ assert.match(h.read('deckCard(mine)'),/DMGP2026-1st · 優勝<\/small><small class="deck-player">使用者：Grimoire/);
+ assert.equal(h.read('JSON.stringify(saved)===original'),true);
+ assert.equal(h.read("deckTitle({...mine,name:'自分のバイケン'})"),'自分のバイケン');
+ assert.equal(h.read("deckTitle({...other,name:'改良版（dotto）'})"),'改良版（dotto）');
+ assert.equal(h.read('deckTitle({name:oldTitle})===oldTitle'),true);
+});

@@ -71,7 +71,7 @@ export function resolveEnvironmentDecks(registry,lists=ENVIRONMENT_LISTS){
    if(seen.has(c.id)||!Number.isSafeInteger(row.count)||row.count<1||row.count>4)throw Error('大会リストの枚数が正しくありません：'+row.name);
    seen.add(c.id);return {id:c.id,count:row.count};
   });
-  const deck={id:list.id,name:list.name+'（'+list.player+'）',cards,format:'original',category:'環境',description:(list.event||event)+' / '+list.result+' / '+list.player+(list.practice?'。使用制限を反映した練習用の40枚です。':'。大会当時の40枚です。'),tournament:{event:list.event||event,player:list.player,result:list.result,source:list.source,checkedAt:list.checkedAt||checkedAt,...(list.practice?{practice:true,adjustments:list.adjustments,regulation:list.regulation}:{})}};
+  const deck={id:list.id,name:list.name,cards,format:'original',category:'環境',description:(list.event||event)+' / '+list.result+' / '+list.player+(list.practice?'。使用制限を反映した練習用の40枚です。':'。大会当時の40枚です。'),tournament:{event:list.event||event,player:list.player,result:list.result,source:list.source,checkedAt:list.checkedAt||checkedAt,...(list.practice?{practice:true,adjustments:list.adjustments,regulation:list.regulation}:{})}};
   if(list.historicalId)deck.historicalId=list.historicalId;
   const errors=registry.validate(deck);if(errors.length)throw Error(errors.join(' / '));
   if(!/^https:\/\/dm\.takaratomy\.co\.jp\/coverage\//.test(list.source))throw Error('大会リストの出典が正しくありません');

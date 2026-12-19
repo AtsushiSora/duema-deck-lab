@@ -227,6 +227,11 @@ test('draw app automated tournament records pending result and pauses without an
  const h=harness();h.read("saved.localTournament=createLocalTournament({id:'cpu-cup',mode:'cpu',participants:environmentDecks.slice(0,4),size:4,seed:9});view='tournament';advanceLocalTournament();");const worker=h.workers[0],id=worker.job.jobs[0].id;worker.emit({type:'result',matchId:id,winner:null,reason:'両者敗北',outcome:{kind:'mutual-loss'}});worker.emit({type:'paused',message:'再戦待ち'});
  assert.equal(h.read('saved.localTournament.champion'),null);assert.equal(h.read('tournamentWorker'),null);assert.equal(h.workers.length,1);assert.equal(h.read('saved.localTournament.rounds[0][0].winner'),null);assert.ok(h.read('saved.localTournament.rounds[0].some(m=>m.replays?.length===1)'));
 });
-test('draw app strongest CPU counts winnerless outcomes once without awarding victory or learning',()=>{
+test('draw app strongest CPU counts winnerless outcomes once without awarding victory or learning',async()=>{
+ // In Node the CPU's versioned engine has its own card registry.
+ const html=await readFile(new URL('../dist/index.html',import.meta.url),'utf8');
+ const engine=JSON.parse(html.match(/<script type="importmap">(.*?)<\/script>/s)[1]).imports['./engine.js'];
+ const cpu=await import(new URL(engine,new URL('../dist/',import.meta.url)));
+ if(cpu!==e)cpu.setCards(data.cards);
  for(const kind of ['draw','mutual-loss','unresolved']){const h=harness();h.read(`beginManualBattle(saved.decks[0],environmentDecks[0],{strongestCPU:{key:'test-outcome'}});endWithoutWinner(battle.state,'${kind}','理由');recordManualOutcome();recordManualOutcome();`);assert.equal(h.read("saved.strongestCPUResults['test-outcome'].wins"),0);assert.equal(h.read("saved.strongestCPUResults['test-outcome'].losses"),kind==='mutual-loss'?1:0);assert.equal(h.read("saved.strongestCPUResults['test-outcome'].draws"),kind==='draw'?1:0);assert.equal(h.read('battle.strongestRecorded'),true);}
 });

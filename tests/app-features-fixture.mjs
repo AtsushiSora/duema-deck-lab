@@ -44,3 +44,5 @@ export * from '../dist/battle-guide-settings.js';
 
 export * from '../dist/battle-mana-orientation.js';
 export * from '../dist/guide-link.js';
+
+export * from '../dist/tournament-deck-names.js';
