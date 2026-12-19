@@ -30,3 +30,24 @@ export function editionLinks(name,print,url,reference) {
   return {official:reference||'https://dm.takaratomy.co.jp/card/detail/?id='+encodeURIComponent(print),
     product:url||search(name+' '+print.toUpperCase()), all:search(name)};
 }
+
+export function bookmark(id,name){
+  return `<button class="bookmark" hidden type="button" data-card="${escapeHTML(id)}" aria-pressed="false" aria-label="${escapeHTML(name)}のお気に入り"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4q0-1 1-1h12q1 0 1 1v17l-7-5z"/></svg></button>`;
+}
+export function resultTile(card,printing){
+  return '<div class="result-row">'+tile(card,printing)+bookmark(card.id,card.name)+'</div>';
+}
+
+// Use one entry per category on the Japanese calendar day. When a category
+// is empty, fill its space from the remaining pools without relabelling cards.
+export function dailySpots(groups,now=Date.now()){
+  const day=Math.floor((now+9*3600000)/86400000);
+  const result=[];
+  for(let offset=0;offset<4;offset++){
+    for(const pool of groups){
+      if(offset<pool.length)result.push(pool[(day+offset)%pool.length]);
+      if(result.length===4)return result;
+    }
+  }
+  return result;
+}

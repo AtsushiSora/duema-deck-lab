@@ -1,0 +1,107 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {rankingCatalog,refreshRanking,rankedTemplate,rankingWorker} from './sales.mjs';
+import {home,origin} from './layout.mjs';
+
+const day='2026-12-19';
+const noon=Date.parse(day+'T12:00:00+09:00');
+const url='https://item.rakuten.co.jp/example/print2/';
+const card={id:'first',name:'テスト・カード',civ:'水',type:'呪文',prints:['second','paused']};
+const photos=new Map([['second','approved']]);
+const catalog=rankingCatalog([card],photos,{second:url,paused:'https://item.rakuten.co.jp/example/pause/'});
+const item={itemName:'【中古】テストカード',itemUrl:url,rank:37,availability:1};
+const pick={url,rank:37,edition:'second'};
+const page=(Items,lastBuildDate='Sat, 19 Dec 2026 10:30:00 +0900')=>Response.json({lastBuildDate,Items});
+function setup(){
+  const writes=[];
+  const env={RAKUTEN_APPLICATION_ID:'fake-app',RAKUTEN_ACCESS_KEY:'fake-access',RANKING:{
+    put:(name,body,options)=>writes.push({name,data:JSON.parse(body),options})
+  }};
+  return {writes,env};
+}
+test('the template schedules one daily refresh at noon JST, only the homepage needs the Worker',()=>{
+  const config=JSON.parse(readFileSync(new URL('wrangler.ranking.example.json',import.meta.url)));
+  assert.deepEqual(config.triggers.crons,['0 3 * * *']);
+  assert.deepEqual(config.assets.run_worker_first,['/']);
+  assert.equal(config.kv_namespaces[0].binding,'RANKING');
+  assert(!JSON.stringify(config).includes('RAKUTEN_ACCESS_KEY'));
+});
+test('no secrets or storage means no external calls',async()=>{
+  const {env,writes}=setup();
+  for(const key of Object.keys(env)){
+    assert.equal(await refreshRanking({...env,[key]:undefined},catalog,noon,()=>assert.fail()),'disabled');
+  }
+  assert.deepEqual(writes,[]);
+});
+test('daily API uses exact item and availability, keeps the original rank and never saves credentials',async()=>{
+  const {env,writes}=setup();
+  const calls=[];
+  const request=async(href,options)=>{
+    const api=new URL(href);
+    assert.equal(api.origin,'https://openapi.rakuten.co.jp');
+    assert.equal(api.searchParams.get('applicationId'),'fake-app');
+    assert(!href.includes('fake-access'));
+    assert.equal(options.headers.accessKey,'fake-access');
+    assert.equal(options.redirect,'error');
+    assert.equal(api.searchParams.get('genreId'),'207659');
+    assert.equal(api.searchParams.get('formatVersion'),'2');
+    assert(!api.searchParams.has('period')&&!api.searchParams.has('affiliateId'));
+    calls.push(api.searchParams.get('page'));
+    if(calls.length===1)return page([
+      {...item,rank:1,availability:0},{...item,rank:2,itemUrl:url.replace('example','another')},
+      {...item,rank:3,itemUrl:url.replace('print2','pause')},{...item,rank:4,itemName:'別の商品'},
+      {...item,rank:5,itemUrl:url.replace('print2','print20')},{...item,rank:6,itemUrl:url.replace('.jp/','.jp.invalid/')},
+      {...item,rank:7,availability:undefined},{...item,rank:0},{...item,rank:true}
+    ]);
+    return page([{...item,rank:40},{...item,rank:'37',itemUrl:url+'?tracking=ignored',availability:'1'}],'2026-12-19 11:35:00');
+  };
+  assert.equal(await refreshRanking(env,catalog,noon,request,ms=>calls.push(ms)),'matched');
+  assert.deepEqual(calls,['1',1100,'2']);
+  assert.deepEqual(writes,[{name:'daily:'+day,data:{day,pick},options:{expirationTtl:86400}}]);
+});
+test('no matches stop at empty result or page 34 and remove the sales slot',async()=>{
+  for(const limit of [1,34]){
+    const {env,writes}=setup();
+    let calls=0;
+    const result=await refreshRanking(env,catalog,noon,()=>page(++calls===1&&limit===1?[]:[{...item,availability:0}]),()=>{});
+    assert.equal(calls,limit);
+    assert.equal(result,'empty');
+    assert.equal(writes[0].data.pick,null);
+  }
+});
+test('API failure, invalid format, outdated and future data cannot publish a rank',async()=>{
+  const {env,writes}=setup();
+  for(const res of [new Response(null,{status:429}),new Response(null,{status:503}),new Response('not json'),
+    Response.json({error:'bad input'}),page([item],'unknown'),page([item],'2026-12-18T14:00Z'),page([item],'2026-12-19T05:00Z')]){
+    await assert.rejects(refreshRanking(env,catalog,noon,()=>res));
+  }
+  assert.deepEqual(writes,[]);
+});
+test('a ranking expires at midnight JST, and cannot survive a withdrawal or change of printing',()=>{
+  const snap={day,pick};
+  const html=rankedTemplate(snap,catalog,noon+43200000-1);
+  assert.match(html,/print=second/);
+  assert.match(html,/楽天デイリー 37位/);
+  assert.match(html,/Supported by Rakuten Developers/);
+  assert.equal(rankedTemplate(snap,catalog,noon+43200000),'');
+  assert.equal(rankedTemplate(snap,{},noon),'');
+  for(const v of [{edition:'other'},{rank:1001},{rank:'<script>'},{rank:1.5},{url:'__proto__'}]){
+    assert.equal(rankedTemplate({day,pick:{...pick,...v}},catalog,noon),'');
+  }
+});
+test('a visitor can only read today’s approved pick, failures and other paths serve static assets',async()=>{
+  const worker=rankingWorker(catalog);
+  const request=new Request(origin+'/?query=test');
+  const html=home([card],photos);
+  const ASSETS={fetch:()=>new Response(html,{headers:{'content-type':'text/html',etag:'old'}})};
+  const env={ASSETS,RANKING:{get:async key=>({day:key.slice(6),pick})}};
+  const response=await worker.fetch(request,env);
+  assert.equal(response.headers.get('cache-control'),'no-store');
+  assert(!response.headers.has('etag'));
+  assert.match(await response.text(),/data-spot="sales"/);
+  for(const RANKING of [null,{get:async()=>null},{get:async()=>{throw Error('offline')}}]){
+    assert.equal(await (await worker.fetch(request,{ASSETS,RANKING})).text(),html);
+  }
+  assert.equal(await (await worker.fetch(new Request(origin+'/cards/'),env)).text(),html);
+});

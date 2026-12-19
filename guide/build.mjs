@@ -4,14 +4,14 @@ import {gzipSync} from 'node:zlib';
 import {pageSize} from './assets/catalog.js';
 import {fileURLToPath} from 'node:url';
 import {cardPrintings} from '../dist/card-printings.js';
-import {escapeHTML as e,cardPath,tile,editionLinks} from './assets/shared.js';
+import {escapeHTML as e,cardPath,tile,bookmark,resultTile,editionLinks} from './assets/shared.js';
 import {paths,origin,page,grid,search,headline,home,markdown} from './layout.mjs';
+import {rankingCatalog} from './sales.mjs';
 import {readAds,disclosure,destinations} from './ads.mjs';
 
-const preview=process.argv.includes('--ads');
+import {preview,affiliate,adsPath,outputDir} from './edition-mode.mjs';
 const verification=preview?'':process.env.GUIDE_SEARCH_VERIFICATION||'';
 if(verification&&!/^[a-zA-Z0-9_-]{10,200}$/.test(verification))throw Error('Search Console の確認用文字列を確認してください');
-const adsPath=preview?(process.env.GUIDE_RAKUTEN||new URL('images.private.json',import.meta.url)):null;
 const root=fileURLToPath(new URL('./',import.meta.url));
 const read=name=>JSON.parse(readFileSync(root+name,'utf8'));
 const content={};
@@ -88,8 +88,9 @@ for(const id of paused){
   if(!destinations.has(id))throw Error('停止対象が不明 '+id);
   delete products[id];
 }
-const ads=readAds(adsPath,editions,paused);
-const output=root+(preview?'preview':'public');
+const {ads,cardImages}=readAds(adsPath,editions,paused);
+if(affiliate&&!ads.size)throw Error('本番用の楽天広告がありません');
+const output=root+outputDir;
 mkdirSync(output,{recursive:true});
 for(const file of assets)copyFileSync(root+'assets/'+file,output+'/'+file);
 const write=(file,text)=>writeFileSync(output+file,text);
@@ -154,7 +155,7 @@ write('/cards.json.gz',gzipSync(catalog,{level:9}));
 const guideGrid=grid([2,3,4,19]);
 const geld=[2,3,4,5].map(n=>byID.get('dm26rp4-SPR'+n));
 const picks=[...tips.keys()].map(k=>tile(byName.get(k))).join('');
-render('/',...meta[1],home+headline('DM26-RP4','ゲルドを合体させる４枚','/cards/?q=DM26RP4','収録カードを見る')+
+render('/',...meta[1],home(cards,cardImages,evidence,records.length)+headline('DM26-RP4','ゲルドを合体させる４枚','/cards/?q=DM26RP4','収録カードを見る')+
   '<div class="tiles">'+geld.map(c=>tile(c)).join('')+'</div>'+headline('CARDS','組み合わせで覚える6枚','/cards/','一覧で探す')+
   '<div class="tiles">'+picks+'</div><a class="more" href="/cards/guide/">6枚の使い方を読む →</a>'+
   headline('SUPPLIES','カード用品を選ぶ','/guides/')+guideGrid+
@@ -163,19 +164,19 @@ render('/',...meta[1],home+headline('DM26-RP4','ゲルドを合体させる４�
 function select(label,key,items){
   return `<label>${label}<select name="${key}">${items.map((s,i)=>`<option value="${i?s:''}">${s}</option>`).join('')}</select></label>`;
 }
-render('/cards/','カード一覧','デュエル・マスターズのカードを文明・種族・コスト・能力名・収録番号から探せます。',
+render('/cards/','デュエマのカード一覧・収録番号検索','デュエル・マスターズのカードを文明・種族・コスト・能力名・収録番号から探せます。',
   `<div class="catalog-title"><h1>カード一覧</h1><a class="more" href="/cards/events/">大会採用カード →</a></div><form id="filters" class="box">${search}<div class="filters">
   ${select('文明','civ',['すべて','光','水','闇','火','自然','ゼロ','無色','文明表記なし'])}
   ${select('コスト','cost',['すべて',0,1,2,3,4,5,6,7,8,9,'10+'])}
   ${select('種類','type',['すべて','クリーチャー','呪文','フィールド','タマシード','クロスギア','城'])}
   <label>並べ替え<select name="order"><option value="">大会採用順</option><option value="name">名前順</option><option value="cost">コスト順</option></select></label>
-  <div class="filter-actions"><label class="guided"><input type="checkbox" name="guide" value="1">解説あり（${cards.filter(c=>c.guide).length}種類）</label>
+  <div class="filter-actions"><label class="guided"><input type="checkbox" name="saved" value="1">お気に入り</label><label class="guided"><input type="checkbox" name="guide" value="1">解説あり（${cards.filter(c=>c.guide).length}種類）</label>
   <button type="reset" class="sub">条件をクリア</button></div></div></form>
   <div class="catalog-status"><p id="count" role="status">${count} 件</p>
   <details><summary>検索のヒント</summary>
   <p class="muted">例　<a href="/cards/?q=インフェル%20DM23RP1-TR9">インフェル DM23RP1-TR9</a> のように、名前と番号を空白で区切って探せます。</p>
   <p class="muted">ツインパクトの文明・コスト・種類は同じ面で絞り込みます。能力名は個別ページの「主な能力」が対象です。大会での採用数は、2015〜2026年の収録デッキ${records.length}件のメインデッキが対象です。</p>
-  </details></div><div id="results" class="tiles">${cards.slice(0,pageSize).map(c=>tile(c)).join('')}</div>
+  </details></div><div id="results" class="tiles">${cards.slice(0,pageSize).map(c=>resultTile(c)).join('')}</div>
   <noscript>検索にはJavaScriptが必要です。</noscript><div class="pager"><button id="prev" disabled>前へ</button><span id="page">1 / ${Math.ceil(cards.length/pageSize)}</span><button id="next">次へ</button></div>`);
 const descriptions={
   ...Object.fromEntries([...attackStarter.values()].map((print,i)=>[print,'攻めの王道　'+(i+1)+'/12'])),
@@ -211,9 +212,9 @@ function detail(c){
   const browseCost=family?faces[1].cost:c.costs[0];
   const assembly=family?'<section><h2>墓地からゲルドを召喚するには</h2><p>下の４種類を１枚ずつ墓地にそろえ、闇の１コストを支払って合体召喚します。同じ種類を２枚持っていても、別の種類の代わりにはなりません。</p><div class="tiles">'+geld.map(x=>x.id===id?'<p aria-current="page">'+e(x.name)+'（このカード）</p>':tile(x)).join('')+'</div></section>':'';
   const topics=[intro?'使い方':'',rows?'採用例':'','収録版'].filter(Boolean).join('・');
-  render(cardPath(id),name+'｜'+topics,
-    name+'（'+civ+'・'+c.type+'）の'+topics+'を紹介。'+summary+'収録番号と絵柄を確認できます。',
-    `<h1 id="card-name">${e(name)}</h1>${promos?disclosure:''}
+  render(cardPath(id),name+'（'+(c.number||id).toUpperCase()+'）｜'+topics,
+    name+'（'+civ+'・'+c.type+'）の'+topics+'を紹介。'+summary+'掲載している'+(1+c.prints.length)+'版の収録番号と購入先の探し方を確認できます。',
+    `<div class="name-row"><h1 id="card-name">${e(name)}</h1>${bookmark(id,name)}</div>${promos?disclosure:''}
     <a class="jump-edition" href="#printing"><span id="current-print">${e((c.number||id).toUpperCase())}</span>絵柄・購入先を見る ↓</a>
     <div class="detail">
     <div class="box stats" data-color="${e(civ.split('/')[0])}">${specs}<a class="browse" href="/cards/?civ=${encodeURIComponent(civ.split('/')[0])}&amp;cost=${browseCost>=10?'10%2B':browseCost??''}">近い条件のカードを一覧で見る →</a>${intro?'<div class="tips"><h2>使い方</h2>'+intro+'</div>':''}</div>
@@ -291,4 +292,6 @@ for(const [key,{title,body}] of Object.entries(content)){
 write('/robots.txt',preview?'User-agent: *\nDisallow: /\n':'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
 write('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join('\n')+'</urlset>');
 checkFiles(output,cards);
+// Only the Worker uses this index. Never serve it as a static asset.
+if(affiliate)write('/../ranking-catalog.json',JSON.stringify(rankingCatalog(cards,cardImages,products)));
 console.log(`${count} cards / ${editions.size} editions / ${urls.length} indexed candidates / ${ads.size} affiliate links`);

@@ -16,8 +16,12 @@ export function report({month,pages,rakuten},known){
   const {clicks,orders,confirmedYen}=rakuten;
   if(![clicks,orders,confirmedYen].every(integer))throw Error('楽天の集計値を確認してください');
   const popular=pages.toSorted((a,b)=>b.views-a.views||b.clicks-a.clicks);
+  const total=field=>pages.reduce((s,p)=>s+p[field],0);
+  const search=pages.toSorted((a,b)=>b.impressions-a.impressions).find(p=>p.impressions&&!p.clicks);
   return [
     '# '+month+'　紹介サイトの集計','',
+    '対象ページ合計　閲覧 '+total('views')+'件、検索表示 '+total('impressions')+'件、検索クリック '+total('clicks')+'件、検索CTR '+ratio(total('clicks'),total('impressions'),'%')+'。',
+    ...(search?['検索で表示されてもクリックがなかったページのうち、表示回数が最も多い '+search.path+' の見出しと説明文を確認しましょう。']:[]),
     '楽天のサイト全体の集計　クリック '+clicks+'件、注文 '+orders+'件、確定報酬 '+confirmedYen+'円。',
     '同月のサイト全体の数値です。個別記事の成果や特定のクリックとの対応は示しません。','',
     '|閲覧数順|閲覧数|検索表示回数|検索クリック|検索CTR|','|---|---:|---:|---:|---:|',

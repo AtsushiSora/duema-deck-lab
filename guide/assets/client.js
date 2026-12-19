@@ -1,4 +1,27 @@
-import {tile, editionLinks, matchedPrinting, resolvePrinting} from './shared.js';
+import {dailySpots, resultTile, editionLinks, matchedPrinting, resolvePrinting} from './shared.js';
+import {initNavigation,paintBookmarks,savedIds,highlightSaved} from './navigation.js';
+// Inert templates prevent loading ad images for unselected cards.
+const spotlight=document.querySelector('.spotlight');
+if(spotlight){
+  const group=name=>spotlight.querySelectorAll('template[data-spot="'+name+'"]');
+  const slots=spotlight.querySelector('.spots');
+  // Reserve the ranked printing even when another edition is in a regular pool.
+  const sales=group('sales');
+  const cardId=t=>t.content.querySelector('.bookmark').dataset.card;
+  const rankedId=sales.length?cardId(sales[0]):null;
+  const pools=['winner','frequent','recent'].map(name=>[...group(name)].filter(t=>cardId(t)!==rankedId));
+  const now=Date.now();
+  const picks=dailySpots([...pools,sales],now);
+  const reserve=sales.length&&dailySpots(pools,now).find(t=>!picks.includes(t));
+  for(const template of picks){
+    const spot=template.content.firstElementChild;
+    spot.dataset.group=template.dataset.spot;
+    slots.append(spot);
+    watchSpot(spot,template.dataset.spot==='sales'&&reserve);
+  }
+  spotlight.hidden=!slots.childElementCount;
+}
+initNavigation();
 const get=id=>document.getElementById(id);
 function watchImage(ad,regularLink,onFailure){
   const image=ad.querySelector('img');
@@ -26,6 +49,29 @@ function watchImage(ad,regularLink,onFailure){
   }
 }
 for(const ad of document.querySelectorAll('article .ad'))watchImage(ad);
+function watchSpot(spot,reserve){
+  const image=spot.querySelector('img');
+  const section=spot.closest('.spotlight');
+  const check=()=>{
+    if(image&&image.naturalWidth>1&&image.naturalHeight>1)return;
+    // Try one regular candidate only when the ranked image itself is unavailable.
+    if(reserve){
+      const replacement=reserve.content.firstElementChild;
+      replacement.dataset.group=reserve.dataset.spot;
+      spot.replaceWith(replacement);
+      paintBookmarks();
+      watchSpot(replacement);
+      return;
+    }
+    spot.remove();
+    if(!section.querySelector('.spot'))section.hidden=true;
+  };
+  if(!image||image.complete)check();
+  else{
+    image.addEventListener('load',check,{once:true});
+    image.addEventListener('error',check,{once:true});
+  }
+}
 const picker=get('edition');
 if(picker){
   const products=JSON.parse(get('products').textContent);
@@ -124,11 +170,17 @@ if(form){
         return;
       }finally{pending=null}
     }
-    const {hits,keys}=search(Object.fromEntries(new FormData(form)));
+    const {hits:all,keys}=search(Object.fromEntries(new FormData(form)));
+    const saved=form.elements.saved.checked;
+    const favorites=savedIds();
+    const hits=saved?all.filter(card=>favorites.has(card.id)):all;
+    highlightSaved(saved);
     const pages=Math.max(1,Math.ceil(hits.length/size));
     page=Math.max(1,Math.min(pages,page));
     get('count').textContent=hits.length.toLocaleString('ja-JP')+' 件';
-    get('results').innerHTML=hits.slice((page-1)*size,page*size).map(card=>tile(card,matchedPrinting(card,keys))).join('')||'<p>一致するカードがありません。名前の一部だけで試すか、<a href="/cards/">条件をすべて解除</a>してください。</p>';
+    get('results').innerHTML=hits.slice((page-1)*size,page*size).map(card=>resultTile(card,matchedPrinting(card,keys))).join('')||
+      (saved&&!favorites.size?'<p>お気に入りはまだありません。<a href="/cards/">カード一覧</a>でカードの右のしおりを押すと、ここに保存できます。</p>':'<p>一致するカードがありません。名前の一部だけで試すか、<a href="/cards/">条件をすべて解除</a>してください。</p>');
+    paintBookmarks();
     get('page').textContent=page+' / '+pages;
     get('page').parentElement.hidden=pages<=1;
     get('prev').disabled=page===1;get('next').disabled=page===pages;
@@ -146,6 +198,7 @@ if(form){
   for(const [id,delta] of [['prev',-1],['next',1]])get(id).onclick=()=>{
     page+=delta;display();get('count').scrollIntoView({block:'start'});
   };
+  document.addEventListener('favoriteschange',()=>{if(form.elements.saved.checked)display()});
   if(page!==1||[...new FormData(form).values()].some(Boolean))display();
 }
 const budget=get('budget');

@@ -5,6 +5,7 @@ import {once} from 'node:events';
 import {readFileSync} from 'node:fs';
 import {editionLinks} from './assets/shared.js';
 import {paths} from './layout.mjs';
+import {rankedTemplate} from './sales.mjs';
 const {chromium,webkit}=await import(process.env.PLAYWRIGHT_PATH||'playwright');
 const useWebKit=process.argv.includes('--webkit');
 const browser=useWebKit?await webkit.launch():await chromium.launch({channel:process.env.CHROME_CHANNEL||'chrome'});
@@ -23,10 +24,10 @@ try{
   for(const width of [320,375,390,1280]){
     const page=await browser.newPage({viewport:{width,height:width===320?568:800},isMobile:width<600,hasTouch:width<600});
     page.setDefaultTimeout(12000);
-    page.on('pageerror',e=>errors.push(e.message));
+    page.on('pageerror',e=>errors.push(width+' '+new URL(page.url()).pathname+' '+e.message));
     await page.route('**/*',route=>[origin,preview].includes(new URL(route.request().url()).origin)?route.continue():route.abort());
     const capture=async name=>{
-      if(width===390&&process.argv.includes('--screenshots'))await page.screenshot({path:'tmp/launch/'+name+(useWebKit?'-webkit':'')+'.png'});
+      if((width===390||name==='guide-home')&&process.argv.includes('--screenshots'))await page.screenshot({path:'tmp/launch/'+name+(width===390?'':'-'+width)+(useWebKit?'-webkit':'')+'.png'});
     };
     const fits=async()=>{
       const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
@@ -35,7 +36,123 @@ try{
     for(const url of ['/','/contact/','/privacy/','/about/','/decks/',paths[16],paths[17],paths[18]]){
       const res=await page.goto(origin+url);
       assert.equal(res.status(),200);
-      if(url==='/')await capture('guide-home');
+      if(url==='/'){
+        await capture('guide-home');
+        const dots=page.locator('.indicators button');
+        await dots.last().click();
+        await page.locator('.indicators button:last-child[aria-current="true"]').waitFor();
+        await page.locator('#menu summary').click();
+        assert(await page.isVisible('#menu nav'));
+        await page.keyboard.press('Escape');
+        assert(!await page.isVisible('#menu nav'));
+        assert.equal(await page.locator('.spotlight').count(),0);
+        const picture='https://hbb.afl.rakuten.co.jp/**';
+        const markup=readFileSync(new URL('preview/index.html',import.meta.url),'utf8');
+        const total=Math.min(4,markup.split('class="spot"').length-1);
+        await page.goto(preview+'/');
+        assert.equal(await page.locator('.spotlight:visible').count(),0);
+        assert.equal(await page.locator('.spot').count(),0);
+        const mock=route=>route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"/>'});
+        if(total>=2){
+          await page.route(picture,mock,{times:1});
+          await page.reload();
+          assert.equal(await page.locator('.spot').count(),1);
+        }
+        let requested=0;
+        await page.route(picture,route=>{requested++;return mock(route)});
+        if(total){
+          await page.reload();
+          assert.equal(await page.locator('.spot').count(),total);
+          assert.equal(requested,total);
+          const picks=()=>page.locator('.spot .bookmark').evaluateAll(buttons=>buttons.map(b=>b.dataset.card));
+          const today=await picks();
+          assert.equal(new Set(today).size,total);
+          if(['winner','frequent','recent'].every(group=>markup.split('data-spot="'+group+'"').length>2)){
+            assert.deepEqual(await page.locator('.spot').evaluateAll(rows=>rows.map(r=>r.dataset.group)),['winner','frequent','recent','winner']);
+            assert.equal(await page.locator('.spot-source time').count(),0);
+            const note=await page.locator('.spotlight > small').boundingBox();
+            const last=await page.locator('.spot').last().boundingBox();
+            assert(note.y>=last.y+last.height);
+            await page.clock.setFixedTime(new Date('2026-12-19T23:59:59+09:00'));
+            await page.reload();
+            const before=await picks();
+            await page.clock.setFixedTime(new Date('2026-12-20T00:00:00+09:00'));
+            await page.reload();
+            const after=await picks();
+            assert.equal(after.length,4);
+            assert(before.every((id,i)=>id!==after[i]));
+            assert.equal(requested,3*total);
+            // Inject a mock ranking for a card that already occupies the winner slot.
+            const row=page.locator('.spot').first();
+            const edition=new URL(await row.locator('.spot-detail').getAttribute('href'),preview).searchParams.get('print');
+            const image=await row.locator('.spot-product a').evaluate(a=>a.outerHTML);
+            const card={id:after[0],name:await row.locator('.spot-detail b').innerText(),civ:'水',type:'クリーチャー'};
+            const ranked=rankedTemplate({day:'2026-12-20',pick:{url:'mock',edition,rank:35}},
+              {mock:{card,edition,image}},Date.parse('2026-12-20T00:00:00+09:00'));
+            await page.route(preview+'/',route=>route.fulfill({contentType:'text/html; charset=utf-8',
+              body:markup.replace('<!-- daily-ranking -->',()=>ranked)}),{times:2});
+            await page.reload();
+            const ids=await picks();
+            assert.equal(new Set(ids).size,4);
+            assert.equal(ids[3],card.id);
+            assert.equal(requested,4*total);
+            assert.equal(await page.locator('.spot[data-group=sales] time').getAttribute('datetime'),'2026-12-20');
+            assert.equal(await page.locator('.spot[data-group=sales] .spot-reason').innerText(),'売れ筋・楽天デイリー 35位');
+            assert.equal(await page.locator('.spot[data-group=sales] .spot-source').getAttribute('href'),'https://ranking.rakuten.co.jp/daily/207659/');
+            await fits();
+            const failed=await page.locator('.spot[data-group=sales] img').getAttribute('src');
+            const failImage=route=>route.abort();
+            await page.route(failed,failImage,{times:1});
+            await page.reload();
+            await page.locator('.spot[data-group=sales]').waitFor({state:'detached'});
+            const backup=await picks();
+            assert.equal(new Set(backup).size,4);
+            assert(!backup.includes(card.id));
+            assert.equal(await page.locator('.spot-source').count(),0);
+            assert.equal(await page.locator('.spot .bookmark:visible').count(),4);
+          }
+          await fits();
+          const detail=page.locator('.spot-detail').first();
+          const print=new URL(await detail.getAttribute('href'),preview).searchParams.get('print');
+          await detail.click();
+          await page.locator('#edition-ad img').waitFor();
+          assert.equal(await page.inputValue('#edition'),print);
+          await page.goto(preview+'/');
+        }else await page.goto(preview+'/cards/');
+        const scope=total?'.spot':'#results';
+        const btn=page.locator(scope+' .bookmark').first();
+        await btn.click();
+        assert.equal(await btn.getAttribute('aria-pressed'),'true');
+        await page.reload();
+        await page.locator(scope+' .bookmark[aria-pressed="true"]').waitFor();
+        await page.unroute(picture);
+        if(width<720)await page.locator('.dock a').last().click();
+        else {
+          await page.locator('#menu summary').click();
+          await page.locator('#menu a').first().click();
+        }
+        await page.getByRole('heading',{name:'お気に入り',exact:true}).waitFor();
+        assert.equal(await page.locator('#results .tile').count(),1);
+        await fits();
+        await page.locator('#results .tile').click();
+        const selected=page.locator('.name-row .bookmark');
+        await selected.waitFor();
+        assert.equal(await selected.getAttribute('aria-pressed'),'true');
+        await selected.click();
+        await page.goto(preview+'/cards/?saved=1');
+        await page.getByText('お気に入りはまだありません。',{exact:false}).waitFor();
+        await page.locator('.filter-actions button').click();
+        await page.locator('#results .bookmark').first().click();
+        assert.equal(await page.locator('#results .bookmark[aria-pressed="true"]').count(),1);
+        await page.locator('#results .bookmark[aria-pressed="true"]').click();
+        await page.goto(origin+'/');
+        await page.locator('header input[type=search]').fill('へぶんずげーと');
+        await page.locator('header button').click();
+        await page.getByText('1 件',{exact:true}).waitFor();
+        assert.equal(await page.locator('#results .tile').count(),1);
+        assert.equal(await page.locator('#results .tile').getAttribute('href'),'/cards/dm16-007/');
+        await fits();
+      }
       if([paths[16],paths[17]].includes(url))await page.locator('.practice summary').first().click();
       await fits();
     }

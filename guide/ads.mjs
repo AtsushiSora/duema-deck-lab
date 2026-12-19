@@ -15,12 +15,17 @@ export function validateAd({id,productUrl,source},allowed=destinations){
   if(!allowed.has(id)||allowed.get(id)!==productUrl||typeof source!=='string')fail();
   const a=source.match(/^<a href="(https:\/\/hb\.afl\.rakuten\.co\.jp\/ichiba\/[^\s"<>]+)" target="_blank" rel="nofollow sponsored noopener" style="word-wrap:break-word;">(.+)<\/a>$/);
   if(!a)fail();
-  const params=new URL(a[1].replaceAll('&amp;','&')).searchParams;
+  const linkURL=new URL(a[1].replaceAll('&amp;','&'));
+  const params=linkURL.searchParams;
   if(params.getAll('pc').length!==1||params.get('pc')!==productUrl)fail();
   if(params.get('link_type')==='text'&&/^[^<>]+$/.test(a[2]))return 'text';
   const image=a[2].match(/^<img src="(https:\/\/hbb\.afl\.rakuten\.co\.jp\/hgb\/[^\s"<>]+)" border="0" style="margin:2px" alt="" title="">$/);
   if(!image||params.get('link_type')!=='pict')fail();
-  const img=new URL(image[1].replaceAll('&amp;','&')).searchParams;
+  const imageURL=new URL(image[1].replaceAll('&amp;','&'));
+  // The image and the click must be the pair issued by Rakuten.
+  if(!/^\/ichiba\/[\w.-]+\/?$/.test(linkURL.pathname)||
+    imageURL.pathname!==linkURL.pathname.replace('/ichiba/','/hgb/'))fail();
+  const img=imageURL.searchParams;
   const shop=new URL(productUrl).pathname.split('/')[1];
   // The default thumbnail and a shop's alternate photo use different Rakuten origins.
   if(img.getAll('pc').length!==1||img.get('s')!=='240x240'||img.get('t')!=='pict')fail();
@@ -32,8 +37,8 @@ export function validateAd({id,productUrl,source},allowed=destinations){
   return 'image';
 }
 export function readAds(path,editions,paused=new Set()){
-  const ads=new Map();
-  if(!path)return ads;
+  const ads=new Map(),cardImages=new Map();
+  if(!path)return {ads,cardImages};
   for(const row of JSON.parse(readFileSync(path,'utf8'))){
     const {id,source}=row;
     if(['S04','S05','S06'].includes(id))continue;
@@ -41,9 +46,10 @@ export function readAds(path,editions,paused=new Set()){
     if(ads.has(key)||(!article.has(id)&&!editions.has(id)))throw Error('広告IDが重複または未登録 '+id);
     const kind=validateAd(row);
     if(paused.has(id))continue;
+    if(kind==='image'&&!article.has(id))cardImages.set(id,source);
     const label=kind==='image'?'商品画像から楽天市場へ':'楽天市場で商品を確認する';
     const block=`<aside class="ad"><b>広告｜${label}</b>${source}<small>${e(row.name||id)}</small></aside>`;
     ads.set(key,article.has(id)?block:`<template data-image="${e(id)}">${block}</template>`);
   }
-  return ads;
+  return {ads,cardImages};
 }

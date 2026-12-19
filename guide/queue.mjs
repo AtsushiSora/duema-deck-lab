@@ -1,6 +1,8 @@
 import {nameKey} from '../dist/catalogue.js';
 import {editionLinks} from './assets/shared.js';
 
+export const milestones=[300,500,1000];
+
 // Prefer already identified listings, the current set, then tournament and editorial coverage.
 export function planReviews(cards,records,ready,paused,candidates,products){
   const ids=new Map(),stats=new Map();
@@ -38,11 +40,11 @@ export function planReviews(cards,records,ready,paused,candidates,products){
   rows.sort((a,b)=>a.tier-b.tier||b.year-a.year||b.decks-a.decks||Number(!!b.card.guide)-Number(!!a.card.guide)||a.id.localeCompare(b.id,'en'));
   const queue=[];
   for(const row of rows){
-    if(used.size>=500)break;
+    if(used.size>=milestones.at(-1))break;
     const key=nameKey(row.card.name);
     if(used.has(key))continue;
     used.add(key);
-    queue.push({...row,rank:used.size,target:used.size<=300?300:500});
+    queue.push({...row,rank:used.size,target:milestones.find(n=>n>=used.size)});
   }
   return {count,queue};
 }

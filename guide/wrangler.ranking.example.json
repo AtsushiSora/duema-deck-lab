@@ -1,0 +1,17 @@
+{
+  "name": "duema-deck-lab-guide",
+  "main": "./ranking-worker.mjs",
+  "compatibility_date": "2026-05-15",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [{"pattern": "duema-deck-lab.com", "custom_domain": true}],
+  "assets": {
+    "directory": "../tmp/launch/guide-affiliate/public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/"],
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "none"
+  },
+  "kv_namespaces": [{"binding": "RANKING", "id": "REPLACE_WITH_RANKING_KV_ID"}],
+  "triggers": {"crons": ["0 3 * * *"]}
+}
