@@ -214,13 +214,17 @@ test('actual friend board reviews visible changes and opens the log without chan
  const uid=h.read('onlineState.room.game.players[0].hand[0].uid');
  await h.click('online-card',{uid});await h.click('online-move',{index:moveIndex(h,'charge'),revision:String(h.read('onlineState.room.revision'))});
  assert.match(h.root.innerHTML,/マナが1枚増えた/);
- assert.match(h.root.innerHTML,/あなたの場の変化 · 3\/3/);
+ assert.equal(h.root.innerHTML.split('マナが1枚増えた').length-1,1);
+ await h.click('online-log');
+ assert.match(h.dialog.innerHTML,/通信状況：/);
+ assert.doesNotMatch(h.dialog.innerHTML,/data-action="online-log"/);
+ assert.match(h.dialog.innerHTML,/あなたの場の変化 · 3\/3/);
  const revision=h.read('onlineState.room.revision'),actions=h.game().actions,saved=h.read('JSON.stringify(saved)');
- await h.click('online-feedback-prev');assert.match(h.root.innerHTML,/手札が1枚減った/);
- await h.click('online-feedback-prev');assert.match(h.root.innerHTML,/カードをマナに置きました。/);
- await h.click('online-refresh');assert.match(h.root.innerHTML,/あなたの場の変化 · 1\/3/);
- await h.click('online-feedback-next');assert.match(h.root.innerHTML,/あなたの場の変化 · 2\/3/);
- await h.click('online-log');assert.match(h.dialog.innerHTML,/カードをマナに置きました。/);
+ await h.click('online-feedback-prev');assert.match(h.dialog.innerHTML,/手札が1枚減った/);
+ await h.click('online-feedback-prev');assert.match(h.dialog.innerHTML,/カードをマナに置きました。/);
+ await h.click('close-dialog');await h.click('online-refresh');await h.click('online-log');assert.match(h.dialog.innerHTML,/あなたの場の変化 · 1\/3/);
+ await h.click('online-feedback-next');assert.match(h.dialog.innerHTML,/あなたの場の変化 · 2\/3/);
+ assert.match(h.dialog.innerHTML,/カードをマナに置きました。/);
  assert.equal(h.read('onlineState.room.revision'),revision);assert.equal(h.game().actions,actions);assert.equal(h.read('JSON.stringify(saved)'),saved);
  h.read('onlineClient.dispose()');
 });
@@ -260,7 +264,7 @@ test('invalid and stale numeric submissions never send a move, and the server re
 });
 test('number drafts survive feedback review, reconnect, pagination and closing the panel, but never cross revisions or identity changes',async()=>{
  const h=await declarationHarness();h.input('online-number','37');
- await h.click('online-feedback-prev');assert.equal(h.nodes['#online-number'].value,'37');
+ await h.click('online-log');await h.click('online-feedback-prev');await h.click('close-dialog');assert.equal(h.nodes['#online-number'].value,'37');
  await h.click('online-refresh');assert.equal(h.nodes['#online-number'].value,'37');
  await h.click('online-page',{page:'1'});assert.equal(h.nodes['#online-number'].value,'37');
  await h.click('online-actions-close');assert.equal(h.nodes['#online-number'],undefined);

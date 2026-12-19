@@ -107,11 +107,14 @@
 @media(max-width:850px){.online-start .online-lobby-grid{grid-template-columns:1fr}.online-room-option.online-lobby{padding:16px}.online-deck-setup.online-lobby{padding:16px}.theme-online .online-lobby-head{gap:9px}.online-lobby-tools>.btn{width:100%}}
 
 /* Persistent result cue: reviewing it never pauses or advances the duel. */
-.online-feedback{display:flex;align-items:center;flex:0 0 auto;gap:6px;min-width:0;padding:6px 8px;background:#eaf5ef;border:1px solid #c9dfd2;border-top:0;color:#274e3c}
-.online-feedback-message{flex:1;min-width:0;max-height:66px;overflow:auto;overflow-wrap:anywhere;line-height:1.45}
-.online-feedback-message small{display:block;font-size:10px;color:#608173}.online-feedback-message strong{display:block;font-size:12px}
-.online-feedback-buttons{display:flex;align-items:center;flex-shrink:0;gap:2px}.online-feedback-buttons button{display:grid;place-items:center;min-width:36px;min-height:44px;padding:3px;border:1px solid #c9dfd2;border-radius:6px;background:transparent;color:#275a43;font-size:12px}.online-feedback-buttons button:disabled{opacity:.35}.online-feedback-buttons button:focus-visible{outline:2px solid #087453;outline-offset:1px}
-@media(max-height:500px) and (orientation:landscape){.online-feedback{padding-block:1px}.online-feedback-message{max-height:44px}.online-feedback-message small{font-size:9px}.online-feedback-message strong{font-size:10px}}
+.online-feedback{display:flex;align-items:center;gap:8px;padding:8px 0 12px;border-bottom:1px solid var(--battle-line,#c9dfd2)}
+.online-feedback-message{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.45}
+.online-feedback-message small{display:flex;flex-wrap:wrap;font-size:11px;color:inherit}
+.online-feedback-message strong{display:block;margin-top:4px;font-size:14px}
+.online-feedback-buttons{display:flex;gap:4px}
+.online-feedback-buttons button{min-width:40px;min-height:44px;border:1px solid currentColor;border-radius:8px;background:transparent;color:inherit;font-size:20px}
+.online-feedback-buttons button:disabled{opacity:.4}
+.online-feedback-buttons button:focus-visible{outline:2px solid currentColor;outline-offset:1px}
 
 .online-number-choice{display:grid;gap:8px;margin:8px 0 14px}.online-number-choice>.btn{min-height:44px;white-space:normal}.online-number-choice input{font-size:16px}
 .online-attack-status{display:flex;align-items:center;gap:8px;flex:0 0 auto;min-width:0;max-height:64px;overflow:auto;padding:6px 9px;background:#fff2d3;color:#62461b;border:1px solid #d3b16a;border-top:0;font-size:11px;line-height:1.45;overflow-wrap:anywhere}.online-attack-status>strong{flex-shrink:0}.online-attack-status>span{min-width:0}

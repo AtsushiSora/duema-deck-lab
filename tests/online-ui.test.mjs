@@ -167,3 +167,18 @@ test('physical artwork is passed for visible online hand, mana, grave and field 
  onlineScreenHTML(state,{user:{},art,tabletop:true});for(const artId of ['hand-print','battle-print','mana-print','grave-print'])assert.ok(calls.some(x=>x.artId===artId),artId);assert.ok(!calls.some(x=>x.artId==='hidden-print'));
 });
 test('printed2769 actual edition remains attached to the private inspection detail control',()=>{const s=fixture();s.room.game.actor=0;s.room.game.inspectedCards=[{id:'dm22rp2-007',artId:'dm22rp2-10A',name:'あるまじきモンジロー',label:'実際の版を確認'}];const html=onlineScreenHTML(s,{user:{},actionsOpen:true,art:(id,{artId}={})=>`<span data-test-art="${artId||id}"></span>`});assert.match(html,/data-test-art="dm22rp2-10A"/);assert.match(html,/data-art-id="dm22rp2-10A"/);});
+
+test('friend battle shows each update once in the header or center in all three layouts',()=>{
+ for(const seat of [0,1])for(const layout of [{tabletop:true,guide:true},{tabletop:false},{tabletop:true}])for(const centralCommentary of [false,true]){
+  const state=fixture(seat),text='ターンを終了しました。相手の手札が1枚増えた';
+  state.room.game.actor=1-seat;
+  state.room.game.actions=[];
+  state.feedback={index:0,items:[{turn:1,player:seat,text},{turn:1,player:1-seat,text:'手札が1枚増えた'}]};
+  const html=onlineScreenHTML(state,{user:{},...layout,centralCommentary});
+  assert.equal(html.split(text).length-1,1);
+  assert.equal(html.includes('class="online-feedback"'),false);
+  assert.equal(html.includes('aria-label="中央の実況"'),centralCommentary);
+  assert.equal(html.split('data-action="online-log"').length-1,1);
+  assert.ok(html.includes('盤面受信済み'));
+ }
+});
