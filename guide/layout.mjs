@@ -113,6 +113,7 @@ export function home(rankedCards,cardImages,evidence=new Map(),deckCount=0){
     <section id="recent" aria-labelledby="recent-title" hidden>
       <div class="heading"><h2 id="recent-title">最近見たカード</h2><button type="button" class="clear-recent">履歴を消す</button></div>
       <div class="recent-strip"></div>
+      ${cardImages.size?'<small class="photo-note">商品画像から楽天市場で購入すると、当サイトに報酬が入る場合があります。</small>':''}
     </section>
     ${headline('DECKS','目的からデッキを探す','/decks/')}${grid([17,18,16,14])}`;
 }

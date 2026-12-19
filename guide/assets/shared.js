@@ -11,14 +11,27 @@ export function resolvePrinting(versions,requested){
   const matches=versions.filter(v=>[v.id,v.number].some(n=>n&&n.toLowerCase()===number));
   return matches.length===1?matches[0].id:'';
 }
-export function matchedPrinting(card,key){
-  const keys=Array.isArray(key)?key:[key];
+function printMatches(card,keys){
   const ids=[card.id,...card.prints];
   const exact=ids.find(p=>keys.includes(normalize(p)));
-  if(exact)return exact;
+  if(exact)return [exact];
+  if(card.number&&keys.includes(normalize(card.number)))return [card.id];
   const prefixes=keys.filter(k=>/^dm[a-z0-9]{2,}/.test(k));
-  const matches=ids.filter(id=>prefixes.some(k=>normalize(id).startsWith(k)));
+  if(!prefixes.length)return ids;
+  return ids.filter(id=>prefixes.some(k=>normalize(id).startsWith(k)||
+    (id===card.id&&card.number&&normalize(card.number).startsWith(k))));
+}
+export function matchedPrinting(card,key){
+  const keys=Array.isArray(key)?key:[key];
+  const matches=printMatches(card,keys);
   return matches.length===1?matches[0]:'';
+}
+export function resultPrinting(card,keys=[],preferred='',photosOnly=false){
+  if(photosOnly&&!card.photos?.length)return '';
+  const matches=printMatches(card,keys);
+  const valid=photosOnly?matches.filter(id=>card.photos.includes(id)):matches;
+  if(valid.includes(preferred))return preferred;
+  return valid.find(id=>card.photos?.includes(id))||valid[0]||(photosOnly?'':card.id);
 }
 export function tile({id,name,civ,type,cost,faceName},printing='') {
   const e=escapeHTML;
@@ -37,8 +50,10 @@ export function editionLinks(name,print,url,reference) {
 export function bookmark(id,name){
   return `<button class="bookmark" hidden type="button" data-card="${escapeHTML(id)}" aria-pressed="false" aria-label="${escapeHTML(name)}のお気に入り"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4q0-1 1-1h12q1 0 1 1v17l-7-5z"/></svg></button>`;
 }
-export function resultTile(card,printing){
-  return '<div class="result-row">'+tile(card,printing)+bookmark(card.id,card.name)+'</div>';
+export function resultTile(card,printing=resultPrinting(card)){
+  const photo=card.photos?.includes(printing)?
+    `<div class="list-photo" data-photo="${escapeHTML(printing)}"><span>楽天広告 ↗</span></div>`:'';
+  return '<div class="result-row">'+photo+tile(card,printing)+bookmark(card.id,card.name)+'</div>';
 }
 
 // Use one entry per category on the Japanese calendar day. When a category

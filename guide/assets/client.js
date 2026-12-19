@@ -1,5 +1,5 @@
-import {dailySpots, resultTile, productLabel, editionLinks, matchedPrinting, resolvePrinting} from './shared.js';
-import {initNavigation,paintBookmarks,savedIds,highlightSaved,initRecent,rememberPrinting,recentPrints} from './navigation.js';
+import {dailySpots, resultTile, productLabel, editionLinks, resultPrinting, resolvePrinting} from './shared.js';
+import {initNavigation,showPhotos,paintBookmarks,savedIds,highlightSaved,initRecent,rememberPrinting,recentPrints} from './navigation.js';
 // Inert templates prevent loading ad images for unselected cards.
 const spotlight=document.querySelector('.spotlight');
 if(spotlight){
@@ -232,6 +232,17 @@ if(form){
     if(field.type==='checkbox')field.checked=params.get(field.name)===field.value;
     else field.value=params.get(field.name);
   }
+  const toggle=get('toggle-filters');
+  function filters(open){
+    const saved=form.elements.saved.checked;
+    toggle.hidden=!saved;
+    form.hidden=saved&&!open;
+    toggle.setAttribute('aria-expanded',String(!form.hidden));
+    const active=[...new FormData(form)].some(([k,v])=>k!=='saved'&&v);
+    toggle.textContent=form.hidden?'検索条件を開く'+(active?'（絞り込み中）':''):'検索条件を閉じる';
+  }
+  toggle.onclick=()=>filters(form.hidden);
+  filters(false);
   let page=Number.parseInt(params.get('page'),10)||1;
   const {favoriteTile,initFavoriteList}=await import('./shopping.js');
   let search,pending,paintList;
@@ -251,21 +262,24 @@ if(form){
         return;
       }finally{pending=null}
     }
-    const {hits:all,keys}=search(Object.fromEntries(new FormData(form)));
+    const criteria=Object.fromEntries(new FormData(form));
+    const {hits:all,keys}=search(criteria);
     const saved=form.elements.saved.checked;
     const favorites=savedIds();
     const hits=saved?all.filter(card=>favorites.has(card.id)):all;
     highlightSaved(saved);
+    filters(!toggle.hidden&&!form.hidden);
     const pages=Math.max(1,Math.ceil(hits.length/size));
     page=Math.max(1,Math.min(pages,page));
     get('count').textContent=hits.length.toLocaleString('ja-JP')+' 件';
     const recent=saved?recentPrints():null;
     get('results').innerHTML=hits.slice((page-1)*size,page*size).map(card=>{
-      const print=matchedPrinting(card,keys);
-      return saved?favoriteTile(card,print||recent.get(card.id)):resultTile(card,print);
+      const print=resultPrinting(card,keys,recent?.get(card.id),criteria.photos);
+      return saved?favoriteTile(card,print,criteria.photos):resultTile(card,print);
     }).join('')||
       (saved&&!favorites.size?'<p>お気に入りはまだありません。<a href="/cards/">カード一覧</a>でカードの右のしおりを押すと、ここに保存できます。</p>':'<p>一致するカードがありません。名前の一部だけで試すか、<a href="/cards/">条件をすべて解除</a>してください。</p>');
     paintBookmarks();
+    showPhotos(get('results'));
     if(saved)paintList();
     get('page').textContent=page+' / '+pages;
     get('page').parentElement.hidden=pages<=1;
@@ -286,6 +300,7 @@ if(form){
   };
   document.addEventListener('favoriteschange',()=>{if(form.elements.saved.checked)display()});
   if(page!==1||[...new FormData(form).values()].some(Boolean))display();
+  else showPhotos(get('results'));
 }
 const budget=get('budget');
 if(budget){

@@ -4,7 +4,7 @@ import {fetchCards,createSearch,pageSize} from './assets/catalog.js';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
 import {paths,origin,home,spotlightCandidates} from './layout.mjs';
-import {dailySpots, normalize, tile, resultTile, matchedPrinting, resolvePrinting, editionLinks,cardPath,escapeHTML} from './assets/shared.js';
+import {dailySpots, normalize, tile, resultTile, resultPrinting, matchedPrinting, resolvePrinting, editionLinks,cardPath,escapeHTML} from './assets/shared.js';
 import {guideURL} from '../dist/guide-link.js';
 import {cardPrintings} from '../dist/card-printings.js';
 
@@ -43,8 +43,40 @@ test('all app cards and selectable art have a matching page',()=>{
       }
     }
     assert.deepEqual(matched,expected,c.id);
+    assert.deepEqual(c.products||{},expected,c.id);
+    for(const id of versions){
+      const link=storeLink(c,id);
+      const number=(id===c.id&&c.number||id).toUpperCase();
+      const target=expected[id]||'https://search.rakuten.co.jp/search/mall/'+encodeURIComponent('デュエマ '+c.name+' '+number)+'/';
+      assert(link.includes('href="'+escapeHTML(target)+'"'),id);
+      assert(link.includes(expected[id]?'このカードを見る':'このカードを検索'),id);
+    }
   }
   assert.equal(found.size,Object.keys(products).length);
+});
+test('photo index only contains active card snippets, and filters by the requested printing',()=>{
+  const sources={};
+  if(adsPath)for(const row of JSON.parse(readFileSync(adsPath,'utf8'))){
+    if(products[row.id]&&validateAd(row)==='image')sources[row.id]=row.source;
+  }
+  assert.deepEqual(JSON.parse(read('/photo-links.json')),sources);
+  assert.equal(get('/cards/').includes('name="photos"'),!!Object.keys(sources).length);
+  for(const c of cards){
+    assert.deepEqual(c.photos||[],[c.id,...c.prints].filter(p=>sources[p]),c.id);
+  }
+  const search=createSearch(cards);
+  assert.deepEqual(search({photos:'1'}).hits.map(c=>c.id),cards.filter(c=>c.photos).map(c=>c.id));
+  const card={...cards.find(c=>c.id==='dm01-100'),photos:['dm24sd1-012']};
+  const single=createSearch([card]);
+  assert.equal(single({photos:'1',q:'ＤＭ０１－１００'}).hits.length,0);
+  assert.equal(single({photos:'1',q:'DM24SD1'}).hits.length,1);
+  assert.equal(resultPrinting(card,[],card.id),card.id);
+  assert.equal(resultPrinting(card,[],card.id,true),card.photos[0]);
+  assert.equal(resultPrinting(card,['dm01100'],card.photos[0]),card.id);
+  assert(!resultTile(card,card.id).includes('data-photo='));
+  assert(resultTile(card).includes('data-photo="dm24sd1-012"'));
+  assert(resultTile(card).includes('/cards/dm01-100/?print=dm24sd1-012'));
+  assert(!favoriteTile(card,card.photos[0],true).includes('value="dm01-100"'));
 });
 test('hiragana, card numbers and selected editions survive the search to shopping flow',()=>{
   assert.equal(normalize('へぶんずげーと'),normalize('ヘブンズ・ゲート'));
@@ -241,7 +273,7 @@ test('compressed catalog matches plain JSON, with fallback for older browsers an
 });
 
 import {purchaseListURL} from '../dist/guide-link.js';
-import {listRows,shortages,changeQuantity,favoriteTile} from './assets/shopping.js';
+import {listRows,shortages,changeQuantity,favoriteTile,storeLink} from './assets/shopping.js';
 import {combos,swaps} from './pairs.mjs';
 
 test('purchase list keeps editions and extra zones separate, without transmitting deck metadata',()=>{
@@ -479,6 +511,8 @@ if(affiliate)test('live release contains exactly the reviewed snippets on the in
   if(sources.length)expected.set('index.html',sources);
   for(const path of files){
     const raw=readFileSync(tree+'/'+path);
+    // Exact ID and source equality for this file is audited in the photo index test.
+    if(path==='photo-links.json')continue;
     if(!expected.has(path)){checkPublicContent(path,raw);continue}
     let html=raw.toString();
     const block=path==='index.html'?'<div class="spot-product">':'<aside class="ad">';

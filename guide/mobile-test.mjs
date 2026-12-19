@@ -60,6 +60,8 @@ try{
       await page.goto(origin+'/cards/?saved=1');
       const favorite=page.locator('.favorite-item[data-id="'+base+'"]');
       await favorite.waitFor();
+      assert(await page.locator('#filters').isHidden());
+      assert.equal(await page.locator('#toggle-filters').getAttribute('aria-expanded'),'false');
       assert.equal(await favorite.locator('select').inputValue(),alt);
       const add=favorite.locator('[data-step="1"]');
       await add.click();
@@ -111,6 +113,73 @@ try{
       await page.getByText('まだカードはありません。',{exact:false}).waitFor();
       await page.close();
     }
+    async function checkPhotoList(){
+      const base='dm01-100',alt='dm24sd1-012';
+      const cards=JSON.parse(readFileSync(new URL('preview/cards.json',import.meta.url)));
+      const card=cards.find(c=>c.id===base);
+      if(!card.photos?.includes(alt))return;
+      const {page,capture,fits}=await openPage();
+      let requests=0;
+      await page.route('https://hbb.afl.rakuten.co.jp/**',route=>{
+        requests++;
+        return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="171" height="240"><rect width="100%" height="100%" fill="#15547d"/></svg>'});
+      });
+      const row=page.locator('#results .result-row').first();
+      await page.goto(preview+'/cards/?q='+base);
+      await page.getByText('1 件',{exact:true}).waitFor();
+      assert.equal(await row.locator('.list-photo').count(),0);
+      await page.check('#filters [name=photos]');
+      await page.getByText('0 件',{exact:true}).waitFor();
+      assert.equal(requests,0);
+      await page.fill('#filters input[type=search]',alt);
+      await row.scrollIntoViewIfNeeded();
+      await row.locator('.list-photo img').waitFor();
+      assert.equal(await row.locator('.tile').getAttribute('href'),'/cards/'+base+'/?print='+alt);
+      const link=await row.locator('.list-photo a').getAttribute('href');
+      assert.equal(new URL(link).searchParams.get('pc'),card.products[alt]);
+      await fits();
+      await row.locator('.bookmark').click();
+      await row.locator('.tile').click();
+      await page.locator('#copy-number').waitFor();
+      await page.goto(preview+'/');
+      const recent=page.locator('#recent .recent-strip .list-photo');
+      await recent.scrollIntoViewIfNeeded();
+      assert.equal(await recent.locator('a').getAttribute('href'),link);
+      await page.goto(preview+'/cards/?saved=1');
+      await row.locator('.list-photo img').waitFor();
+      await fits();
+      assert(await row.locator('.list-photo span').evaluate(label=>label.offsetWidth<=label.parentElement.clientWidth));
+      await capture('guide-photo-favorites');
+      const choice=page.locator('.favorite-item select');
+      await choice.selectOption(base);
+      assert.equal(await row.locator('.list-photo').count(),0);
+      await page.locator('[data-step="1"]').click();
+      await choice.selectOption(alt);
+      assert.equal(await row.locator('.list-photo a').getAttribute('href'),link);
+      await page.locator('[data-step="1"]').click();
+      await page.click('#my-list');
+      const buy=page.locator('.buy-row .store-link');
+      assert.match(decodeURIComponent(await buy.first().getAttribute('href')),/DM01-100/);
+      assert.equal(await buy.last().getAttribute('href'),card.products[alt]);
+      await fits();
+      await page.goto(preview+'/cards/?photos=1');
+      await page.getByText(cards.filter(c=>c.photos).length.toLocaleString('ja-JP')+' 件',{exact:true}).waitFor();
+      await row.scrollIntoViewIfNeeded();
+      await row.locator('img').waitFor();
+      assert.equal(await page.locator('#results .list-photo').count(),36);
+      assert(await page.locator('#results img').count()<36);
+      await fits();
+      // A missing thumbnail must not hide the card or redirect to another printing.
+      await page.route('https://hbb.afl.rakuten.co.jp/**',route=>route.abort());
+      await page.goto(preview+'/cards/?q='+alt);
+      await page.getByText('1 件',{exact:true}).waitFor();
+      await row.scrollIntoViewIfNeeded();
+      await row.locator('.list-photo').waitFor({state:'detached'});
+      assert.equal(await row.locator('.tile').getAttribute('href'),'/cards/'+base+'/?print='+alt);
+      await page.close();
+    }
+    await checkPhotoList();
+    if(process.argv.includes('--photos-only')){console.log('Checked photo list '+width+'px');continue}
     await checkPersonalList();
     const {page,capture,fits}=await openPage();
     for(const url of ['/','/contact/','/privacy/','/about/','/decks/','/guides/',paths[2],paths[3],paths[4],paths[19],paths[14],paths[16],paths[17],paths[18]]){
@@ -228,6 +297,8 @@ try{
         await selected.click();
         await page.goto(preview+'/cards/?saved=1');
         await page.getByText('お気に入りはまだありません。',{exact:false}).waitFor();
+        assert(await page.locator('#filters').isHidden());
+        await page.locator('#toggle-filters').click();
         await page.locator('.filter-actions button').click();
         await page.locator('#results .bookmark').first().click();
         assert.equal(await page.locator('#results .bookmark[aria-pressed="true"]').count(),1);
@@ -298,7 +369,7 @@ try{
     assert.equal(await rows.count(),12);
     assert.match(await summary.innerText(),/12種類・40枚/);
     await fits();
-    await page.locator('#shopping a[href*="dm24sd1-003"]').click();
+    await page.locator('#shopping .tile[href*="dm24sd1-003"]').click();
     await page.locator('#copy-number').waitFor();
     assert.equal(await page.inputValue('#edition'),'dm24sd1-003');
     assert.match(await page.locator('#edition option:checked').textContent(),/攻めの王道　3\/12/);
@@ -310,8 +381,8 @@ try{
     await page.getByLabel('不足のみ表示').check();
     const one=page.locator('#shopping .buy-row:visible');
     assert.equal(await one.count(),1);
-    assert.equal(await one.locator('a').getAttribute('href'),'/cards/dmex16-021/?print=dm24sd2-002');
-    await one.locator('a').click();
+    assert.equal(await one.locator('.tile').getAttribute('href'),'/cards/dmex16-021/?print=dm24sd2-002');
+    await one.locator('.tile').click();
     assert.equal(new URL(page.url()).searchParams.get('print'),'dm24sd2-002');
     await page.locator('#copy-number').waitFor();
     assert.equal(await page.inputValue('#edition'),'dm24sd2-002');

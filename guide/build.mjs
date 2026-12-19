@@ -151,6 +151,15 @@ for(let i=0;i<featured.length;i+=40){
 render('/cards/events/','大会デッキの採用カード一覧',
   `大会デッキ${records.length}件に入った${featured.length}種類を採用件数順に紹介。各カードから採用枚数や組み合わせを確認できます。`,
   `<h1>大会デッキの採用カード一覧</h1><p>2015〜2026年度の大会記録から、当サイトに収録した${records.length}件のメインデッキを集計しました。全${featured.length}種類を採用デッキ数が多い順に、同数なら合計枚数順に掲載しています。</p><p>同じ大会の複数のデッキを含みます。時期やルールが異なるため、現在の流行や勝率はこの数値だけでは判断できません。</p><a href="/decks/meta/">大会での組み合わせの読み方 →</a>${groups.join('')}`);
+// Keep ad markup out of the search index and the shopping list.
+for(const card of cards){
+  const ids=[card.id,...card.prints];
+  const photos=ids.filter(id=>cardImages.has(id));
+  if(photos.length)card.photos=photos;
+  const links=ids.filter(id=>products[id]);
+  if(links.length)card.products=Object.fromEntries(links.map(id=>[id,products[id]]));
+}
+write('/photo-links.json',JSON.stringify(Object.fromEntries(cardImages)));
 const catalog=JSON.stringify(cards);
 write('/cards.json',catalog);
 write('/cards.json.gz',gzipSync(catalog,{level:9}));
@@ -167,18 +176,22 @@ function select(label,key,items){
   return `<label>${label}<select name="${key}">${items.map((s,i)=>`<option value="${i?s:''}">${s}</option>`).join('')}</select></label>`;
 }
 render('/cards/','デュエマのカード一覧・収録番号検索','デュエル・マスターズのカードを文明・種族・コスト・能力名・収録番号から探せます。',
-  `<div class="catalog-title"><h1>カード一覧</h1><a class="more" href="/cards/events/">大会採用カード →</a><a id="my-list" href="/decks/list/" aria-live="polite" hidden>購入リスト</a></div><form id="filters" class="box">${search}<div class="filters">
+  `<div class="catalog-title"><h1>カード一覧</h1><a class="more" href="/cards/events/">大会採用カード →</a><a id="my-list" href="/decks/list/" aria-live="polite" hidden>購入リスト</a></div>
+  <button id="toggle-filters" class="sub" type="button" aria-controls="filters" aria-expanded="false" hidden>検索条件を開く</button>
+  <form id="filters" class="box">${search}<div class="filters">
   ${select('文明','civ',['すべて','光','水','闇','火','自然','ゼロ','無色','文明表記なし'])}
   ${select('コスト','cost',['すべて',0,1,2,3,4,5,6,7,8,9,'10+'])}
   ${select('種類','type',['すべて','クリーチャー','呪文','フィールド','タマシード','クロスギア','城'])}
   <label>並べ替え<select name="order"><option value="">大会採用順</option><option value="name">名前順</option><option value="cost">コスト順</option></select></label>
   <div class="filter-actions"><label class="guided"><input type="checkbox" name="saved" value="1">お気に入り</label><label class="guided"><input type="checkbox" name="guide" value="1">解説あり（${cards.filter(c=>c.guide).length}種類）</label>
+  ${cardImages.size?'<label class="guided"><input type="checkbox" name="photos" value="1">商品画像あり</label>':''}
   <button type="reset" class="sub">条件をクリア</button></div></div></form>
   <div class="catalog-status"><p id="count" role="status">${count} 件</p>
   <details><summary>検索のヒント</summary>
   <p class="muted">例　<a href="/cards/?q=インフェル%20DM23RP1-TR9">インフェル DM23RP1-TR9</a> のように、名前と番号を空白で区切って探せます。</p>
   <p class="muted">ツインパクトの文明・コスト・種類は同じ面で絞り込みます。能力名は個別ページの「主な能力」が対象です。大会での採用数は、2015〜2026年の収録デッキ${records.length}件のメインデッキが対象です。</p>
   </details></div><div id="results" class="tiles">${cards.slice(0,pageSize).map(c=>resultTile(c)).join('')}</div>
+  ${cardImages.size?'<small class="photo-note">商品画像から楽天市場で購入すると、当サイトに報酬が入る場合があります。</small>':''}
   <noscript>検索にはJavaScriptが必要です。</noscript><div class="pager"><button id="prev" disabled>前へ</button><span id="page">1 / ${Math.ceil(cards.length/pageSize)}</span><button id="next">次へ</button></div>`);
 const descriptions={
   ...Object.fromEntries([...attackStarter.values()].map((print,i)=>[print,'攻めの王道　'+(i+1)+'/12'])),
@@ -193,7 +206,7 @@ const descriptions={
 const findTag=name=>'<a class="tag" href="/cards/?q='+encodeURIComponent(name)+'">'+e(name)+'</a>';
 function detail(c){
   const {id,name,civ,prints}=c;
-  const tip=tips.get(name),versions=[id,...prints],matched=Object.fromEntries(versions.filter(p=>products[p]).map(p=>[p,products[p]]));
+  const tip=tips.get(name),versions=[id,...prints],matched=c.products||{};
   const promos=versions.map(p=>ads.get(p)).filter(Boolean).join('');
   const {faces,source}=details.get(id);
   const reference=!standardNumbers.has(id)&&source&&!source.startsWith('https://dm.takaratomy.co.jp/card/detail/')?source:'';
@@ -261,7 +274,7 @@ const attackExample='<p><a class="more" href="'+listPath+'#'+attackPreset+'">「
 const example='<a class="btn" href="'+listPath+'#'+preset(2)+'">「守りの王道」の構築例で不足分を調べる →</a>';
 const listLink='<a class="more" href="'+listPath+'">不足カード・購入リスト →</a>';
 render(listPath,'不足カード・購入リスト','必要な枚数と手持ちを比べて、足りないカードだけを一覧にします。',
-  `<h1>不足カード・購入リスト</h1><p>手持ちの枚数を選ぶと、不足分がわかります。カード名を押すと絵柄や購入先を確認できます。</p>
+  `<h1>不足カード・購入リスト</h1><p>手持ちの枚数を選ぶと、不足分がわかります。カード名で詳細を確認できます。楽天市場のボタンから商品を開くか、カード名と収録番号で検索できます。</p>
   <div id="shopping" data-before="${preset(1)}" data-after="${preset(2)}"><p>リストにはJavaScriptが必要です。</p></div>
   <h2>構築例で試す</h2><p><a href="/decks/dm24-sd2/">「守りの王道」を1枚変える例</a>で、手元のデッキと比べられます。購入リストには「守りの王道」の通常版を使います。お持ちのカードがスペシャルカード版の場合は、同名のカードとして枚数を調整してください。</p>
   ${example}<p><a href="#${preset(1)}">変更前の40枚で開く</a></p>

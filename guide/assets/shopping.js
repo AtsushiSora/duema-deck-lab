@@ -1,6 +1,6 @@
 import {fetchCards} from './catalog.js';
-import {tile,resultTile,escapeHTML as e} from './shared.js';
-import {notify} from './navigation.js';
+import {tile,resultTile,editionLinks,productLabel,escapeHTML as e} from './shared.js';
+import {notify,showPhotos,paintBookmarks} from './navigation.js';
 
 const numberFor=(card,id)=>(id===card.id&&card.number||id).toUpperCase();
 const indexes=new WeakMap();
@@ -76,9 +76,9 @@ function controls(need,name){
     <strong aria-live="polite">${need}枚</strong>
     <button type="button" data-step="1" aria-label="${e(name)}を1枚増やす">＋</button>`;
 }
-export function favoriteTile(card,printing){
-  const prints=[card.id,...card.prints];
-  const id=prints.includes(printing)?printing:card.id;
+export function favoriteTile(card,printing,photosOnly=false){
+  const prints=photosOnly?card.photos:[card.id,...card.prints];
+  const id=prints.includes(printing)?printing:prints[0];
   const select=prints.map(p=>`<option value="${e(p)}" ${p===id?'selected':''}>${e(numberFor(card,p))}</option>`).join('');
   return `<div class="favorite-item" data-id="${e(card.id)}">${resultTile(card,id)}
     <div class="favorite-tools">
@@ -105,7 +105,9 @@ export function initFavoriteList(cards,root){
   root.addEventListener('change',event=>{
     const item=event.target.closest('.favorite-item');
     if(!item)return;
-    item.querySelector('.tile').outerHTML=tile(byId.get(item.dataset.id),event.target.value);
+    item.querySelector('.result-row').outerHTML=resultTile(byId.get(item.dataset.id),event.target.value);
+    paintBookmarks();
+    showPhotos(root);
     paint();
   });
   root.addEventListener('click',event=>{
@@ -120,6 +122,12 @@ export function initFavoriteList(cards,root){
   });
   addEventListener('storage',event=>{if(!event.key||event.key===personalKey)paint()});
   return paint;
+}
+
+export function storeLink(card,id){
+  const url=card.products?.[id];
+  const {product}=editionLinks(card.name,numberFor(card,id),url);
+  return `<a class="btn store-link" href="${e(product)}" target="_blank" rel="noopener noreferrer" aria-label="${e(card.name)}（${e(numberFor(card,id))}）を${url?'楽天市場で見る':'楽天市場で検索'} ↗">${productLabel(url)}</a>`;
 }
 
 export async function startList(root){
@@ -158,6 +166,7 @@ export async function startList(root){
       <div class="basket-tools"><label>手持ち <select aria-label="${e(card.name+' '+id+' の手持ち枚数')}">
       ${Array.from({length:need+1},(_,i)=>'<option value="'+i+'">'+i+'枚</option>').join('')}</select></label>
       <label><input type="checkbox" aria-label="${e(card.name+' '+id+' を全枚数所持')}"> 全枚数あり</label><b data-missing></b></div>
+      ${storeLink(card,id)}
     </section>`).join('');
     const find=s=>root.querySelector(s);
     const boxes=root.querySelectorAll('.buy-row');

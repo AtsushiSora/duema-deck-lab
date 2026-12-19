@@ -416,3 +416,21 @@ header{border-bottom:1px solid var(--line);background:white}
   .favorite-tools{margin-inline:9px}
   .quantity button{padding-inline:5px}
 }
+
+#toggle-filters{width:100%;justify-content:space-between;margin-bottom:6px}
+#toggle-filters::after{content:'＋';font-size:18px}
+#toggle-filters[aria-expanded=true]::after{content:'−'}
+.result-row:has(.list-photo){display:flex;align-items:center;border:1px solid var(--line);border-radius:16px;background:white}
+.favorite-item .result-row{border:none}
+.list-photo{flex:none;width:66px;min-height:98px;margin:10px 0 10px 10px;text-align:center;font-size:11px;line-height:1.4;color:var(--muted)}
+.list-photo a{display:grid;place-items:center;height:82px}
+.list-photo img{width:60px;height:78px;object-fit:contain}
+.list-photo span{white-space:nowrap}
+.list-photo:not(:has(a)) span{visibility:hidden}
+.list-photo+.tile{flex:1;min-width:0;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;padding:10px 46px 10px 9px;border:none;box-shadow:none}
+.list-photo+.tile:hover{color:var(--blue)}
+.list-photo+.tile .gem{width:auto;height:auto;min-width:24px;padding:1px 8px;font-size:12px}
+.list-photo+.tile i{display:none}
+.buy-row .store-link{display:flex;margin-top:12px;font-size:14px;padding-inline:8px;text-align:center}
+.photo-note{display:none;margin:10px 0;font-size:12px}
+:is(.recent-strip,#results):has(.list-photo a)+.photo-note{display:block}

@@ -1,5 +1,41 @@
 import {resultTile} from './shared.js';
 
+// A single validated catalogue of original image links, loaded on first use.
+// Insert only the exact edition when its row becomes visible.
+let photoLinks;
+const observers=new WeakMap();
+export function showPhotos(root){
+  observers.get(root)?.disconnect();
+  const slots=root.querySelectorAll('.list-photo:not(:has(a))');
+  if(!slots.length)return;
+  async function mount(slot){
+    try{
+      photoLinks??=fetch('/photo-links.json').then(response=>{
+        if(!response.ok)throw Error('photo links');
+        return response.json();
+      }).catch(error=>{photoLinks=null;throw error});
+      const source=(await photoLinks)[slot.dataset.photo];
+      if(!slot.isConnected||slot.querySelector('a'))return;
+      if(!source){slot.remove();return}
+      const template=document.createElement('template');
+      template.innerHTML=source;
+      const img=template.content.querySelector('img');
+      img.onerror=()=>slot.remove();
+      img.onload=()=>{if(img.naturalWidth<=1||img.naturalHeight<=1)slot.remove()};
+      slot.prepend(template.content);
+    }catch{slot.remove()}
+  }
+  if(!window.IntersectionObserver){slots.forEach(mount);return}
+  const observer=new IntersectionObserver(entries=>{
+    for(const {target,isIntersecting} of entries)if(isIntersecting){
+      observer.unobserve(target);
+      mount(target);
+    }
+  });
+  observers.set(root,observer);
+  for(const slot of slots)observer.observe(slot);
+}
+
 // Favorites are per card. Only the recent history also remembers the chosen printing.
 const key='guide.favoriteCards.v1';
 function read(){
@@ -98,7 +134,7 @@ export function initRecent(root){
   async function render(){
     const current=++revision;
     const rows=recentPrints();
-    if(!rows.size){strip.replaceChildren();root.hidden=true;return}
+    if(!rows.size){strip.replaceChildren();showPhotos(strip);root.hidden=true;return}
     try{
       catalog??=import('./catalog.js').then(m=>m.fetchCards()).then(cards=>new Map(cards.map(c=>[c.id,c])));
       const cards=await catalog;
@@ -109,6 +145,7 @@ export function initRecent(root){
       }).join('');
       root.hidden=false;
       strip.scrollLeft=0;
+      showPhotos(strip);
       paintBookmarks();
     }catch{
       catalog=null;

@@ -1,4 +1,4 @@
-import {normalize} from './shared.js';
+import {normalize,resultPrinting} from './shared.js';
 
 export const pageSize=36;
 const collator=new Intl.Collator('ja');
@@ -23,7 +23,7 @@ export async function fetchCards(request=fetch,unzip=globalThis.DecompressionStr
 
 export function createSearch(cards){
   const index=cards.map(c=>normalize([c.name,c.faces?.map(f=>f.faceName).join(' '),c.race,...c.tags,c.id,c.number,...c.prints].join(' ')));
-  return ({q='',type,civ,cost,order,guide}={})=>{
+  return ({q='',type,civ,cost,order,guide,photos}={})=>{
     // Accept the former DM26-RP3 28/77 spelling from saved searches.
     const keys=q.replaceAll("鉄初逆夢","銃初逆夢").split(/\s+/).map(normalize).filter(Boolean);
     const hits=[];
@@ -32,7 +32,7 @@ export function createSearch(cards){
         (!cost||(cost==='10+'?amount>=10:String(amount)===cost));
     }
     cards.forEach((card,i)=>{
-      if((guide&&!card.guide)||!keys.every(k=>index[i].includes(k)))return;
+      if((guide&&!card.guide)||(photos&&!resultPrinting(card,keys,'',true))||!keys.every(k=>index[i].includes(k)))return;
       if(card.faces&&(type||civ||cost)){
         const face=card.faces.find(f=>matches(f,f.amount));
         if(face)hits.push({...card,...face,costs:[face.amount]});
