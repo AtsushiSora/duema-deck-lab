@@ -138,3 +138,44 @@ test('scheduled shop check matches the reviewed item only and never sends a key 
   }
   assert.equal(matchQuote([],url,card.name,now),null);
 });
+import {rankingConfig,stageRanking} from './ranking-config.mjs';
+test('daily ranking build preserves game APIs, no secrets and no implicit price polling',()=>{
+  const id='1234567890abcdef'.repeat(2);
+  const base={assets:{directory:'./public',binding:'ASSETS'},routes:[{pattern:'duema-deck-lab.com'}]};
+  for(const invalid of ['','namespace','0'.repeat(32)])assert.throws(()=>rankingConfig(base,invalid));
+  const config=rankingConfig(base,id);
+  assert.deepEqual(config.assets.run_worker_first,['/guide/','/guide-prices.json','/api/duel','/api/qr-ability']);
+  assert.deepEqual(config.triggers.crons,['0 3 * * *']);
+  assert.equal(config.vars.PRICE_SYNC,'0');
+  assert.deepEqual(config.routes,base.routes);
+  assert.deepEqual(rankingConfig(base,id,true).triggers.crons,['0 3 * * *',priceCron]);
+  assert(!JSON.stringify(config).includes('RAKUTEN_'));
+});
+
+import {mkdtempSync,mkdirSync,copyFileSync,writeFileSync,rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {pathToFileURL} from 'node:url';
+test('assembled ranking Worker serves static pages without keys and keeps battle requests isolated',async()=>{
+  const dir=mkdtempSync(join(tmpdir(),'guide-ranking-'));
+  try{
+    mkdirSync(join(dir,'public'));
+    copyFileSync(new URL('battle-api.mjs',import.meta.url),join(dir,'battle-api.mjs'));
+    const links=join(dir,'public/photo-links.json');
+    const stage=()=>stageRanking(dir,{assets:{}},[{...card,products:{second:url}}],'1234567890abcdef'.repeat(2),false);
+    writeFileSync(links,'{}');
+    assert.throws(stage);
+    writeFileSync(links,JSON.stringify({second:'approved',unknown:'unknown'}));
+    assert.throws(stage);
+    writeFileSync(links,JSON.stringify({second:'approved'}));
+    stage();
+    const worker=(await import(pathToFileURL(join(dir,'worker.mjs')).href)).default;
+    assert.equal(typeof worker.scheduled,'function');
+    const env={ASSETS:{fetch:()=>new Response('static')}};
+    assert.equal(await (await worker.fetch(new Request(origin+'/guide/'),env)).text(),'static');
+    assert.equal((await worker.fetch(new Request(origin+'/api/duel',{method:'DELETE'}),env)).status,405);
+    assert.deepEqual(JSON.parse(readFileSync(join(dir,'ranking-catalog.json'))),catalog);
+  }finally{
+    rmSync(dir,{recursive:true,force:true});
+  }
+});

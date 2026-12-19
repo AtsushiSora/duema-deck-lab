@@ -1,11 +1,13 @@
 // Assemble the app, guide and same-origin battle API for Cloudflare. Never deploy or copy the private ad files.
 import {copyFileSync,existsSync,lstatSync,mkdirSync,mkdtempSync,readFileSync,writeFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
 import {dirname,join,resolve} from 'node:path';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {checkFiles} from './output.mjs';
 import {origin,brandName,paths} from './layout.mjs';
+import {stageRanking} from './ranking-config.mjs';
 import {battlePaths} from './battle-api.mjs';
 
 const root=fileURLToPath(new URL('../',import.meta.url));
@@ -14,7 +16,8 @@ const text=file=>readFileSync(file,'utf8');
 const cards=JSON.parse(text(join(guide,'cards.json')));
 const {pages,files}=checkFiles(guide,cards);
 const pagePath=new Map(pages.map(p=>[decodeURIComponent(p.slice(1))+'index.html',p]));
-const launch=join(root,'tmp/launch');
+// Local smoke tests can avoid writing a second copy of 12,000 pages into a synced workspace.
+const launch=process.env.GUIDE_LOCAL_VERIFY==='1'?tmpdir():join(root,'tmp/launch');
 const directory=mkdtempSync(join(launch,'domain-release-'));
 const target=file=>{
   const dest=join(directory,'public',file);
@@ -76,5 +79,7 @@ writeFileSync(join(directory,'worker.mjs'),"export {default} from './battle-api.
 const config={name:'duema-deck-lab-guide',main:'./worker.mjs',compatibility_date:'2026-05-15',workers_dev:false,preview_urls:false,
   assets:{directory:'./public',binding:'ASSETS',run_worker_first:battlePaths,html_handling:'auto-trailing-slash',not_found_handling:'none'},
   routes:[{pattern:new URL(origin).hostname,custom_domain:true}]};
-writeFileSync(join(directory,'wrangler.json'),JSON.stringify(config,null,2)+'\n');
+const namespace=process.env.GUIDE_RANKING_KV_ID;
+const deployConfig=namespace?stageRanking(directory,config,cards,namespace,process.env.GUIDE_PRICE_SYNC==='1'):config;
+writeFileSync(join(directory,'wrangler.json'),JSON.stringify(deployConfig,null,2)+'\n');
 console.log(directory);

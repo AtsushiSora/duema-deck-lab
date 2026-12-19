@@ -70,9 +70,15 @@ export function renderMeta(week,decks,byID,render){
       .filter(r=>r.shared.length>=2).sort((a,b)=>b.shared.length-a.shared.length)[0];
     const compare=related?`<h2>共通カードのあるデッキ</h2><p><a href="${metaPath(related.id)}">${e(related.name)}</a>の構築例にも、${related.shared.map(r=>'《'+e(r.card.name)+'》').join('、')}の${related.shared.length}種類が入っています。</p>`:'';
     const title=d.name+'のデッキレシピ・回し方・対策';
-    render(path,title,d.name+'の40枚の構築例とキーカード、弱点を解説。'+d.plan,
+    const entry=weekly.find(row=>row.slug===slug);
+    const result=entry?date(week.from)+'〜'+date(week.to)+'のオリジナルCSで、同系統の入賞は'+entry.count+'件（'+entry.rank+'位）。':'';
+    const schema={'@context':'https://schema.org','@type':'ItemList',name:d.name+'の構築例',url:origin+path,numberOfItems:rows.length,
+      itemListElement:rows.map(({id,card,count},i)=>({'@type':'ListItem',position:i+1,url:origin+cardPath(id),name:card.name+'　'+count+'枚'}))};
+    render(path,title,d.name+'の40枚の構築例とキーカード、弱点を解説。'+result+d.plan,
       `<article class="article" id="meta-week"><h1>${e(title)}</h1>
        <p><b>${e(d.style)}</b></p>
+       ${entry?`<p>${result}<a href="${e(week.source)}">週間集計 ↗</a></p><small>入賞件数は同じ系統の合計です。下の40枚は構築の一例です。</small>`:''}
+       <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
        <h2>40枚の内訳</h2><p>全${rows.length}種類。${breakdown}です。</p>
        <small>出典　<a href="${e(d.url)}">${e(d.source)} ↗</a></small>
        <section class="meta-deck" aria-label="デッキ解説と40枚の構築例">${body}</section>

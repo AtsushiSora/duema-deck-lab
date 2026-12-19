@@ -327,6 +327,22 @@ try{
     }
     if(process.argv.includes('--meta-only')||!process.argv.some(s=>s.endsWith('-only'))){
       const {page,capture,fits}=await openPage();
+      await page.goto(origin+'/decks/');
+      await page.locator('#champions > details > summary').first().click();
+      await page.locator('#champions details[open] .archive summary').first().click();
+      assert(await page.locator('#champions .meta-list a:visible').count()>0);
+      await fits();
+      for(const id of [17,18]){
+        await page.goto(origin+paths[id]);
+        const recipes=page.locator('.archive:has(.try-deck)');
+        assert(await recipes.count()>=3);
+        for(const recipe of await recipes.all()){
+          await recipe.locator('summary').click();
+          assert(await recipe.locator('.try-deck').isVisible());
+          assert(await recipe.locator('a[href^="/decks/list/#"]').isVisible());
+          await fits();
+        }
+      }
       await page.goto(origin+paths[16]);
       await fits();
       await capture('guide-meta');
@@ -585,20 +601,24 @@ try{
     const rowsWithAds=JSON.parse(readFileSync(process.env.GUIDE_RAKUTEN||new URL('images.private.json',import.meta.url)));
     const checkDisclosure=async()=>{
       assert.equal(await page.locator('.notice').count(),0);
-      const note=page.locator('.ad .ad-note');
-      assert.equal(await note.count(),1);
-      assert(await note.isVisible());
-      assert((await note.innerText()).includes('報酬'));
-      assert(await page.locator('.ad').evaluate(el=>{
+      const ads=page.locator('.ad');
+      assert(await ads.count()>0);
+      for(const ad of await ads.all()){
+        const note=ad.locator('.ad-note');
+        assert.equal(await note.count(),1);
+        assert(await note.isVisible());
+        assert((await note.innerText()).includes('報酬'));
+        assert(await ad.evaluate(el=>{
         const label=el.querySelector('b'),link=el.querySelector('a'),note=el.querySelector('.ad-note');
         return getComputedStyle(el).backgroundColor==='rgba(0, 0, 0, 0)'&&
           label.textContent==='広告'&&label.getBoundingClientRect().bottom<=link.getBoundingClientRect().top&&
           link.getBoundingClientRect().bottom<=note.getBoundingClientRect().top;
-      }));
+        }));
+      }
     };
     const supplyImage='https://hbb.afl.rakuten.co.jp/**';
     await page.route(supplyImage,r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"/>'}));
-    for(const [key,article] of [['S01',2],['S02',3],['S03',4]]){
+    for(const [key,article] of [['S01',2],['S02',3],['S03',4],['S07',19]]){
       if(paused.has(key)||!rowsWithAds.some(r=>r.id===key))continue;
       await page.goto(preview+paths[article]);
       await checkDisclosure();

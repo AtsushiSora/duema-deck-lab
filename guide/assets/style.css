@@ -180,6 +180,11 @@ footer{margin-top:40px}
 .archive{margin:16px 0;background:white;border:1px solid var(--line);border-radius:14px}
 .archive summary{padding:15px;cursor:pointer;color:var(--blue);font-weight:700}
 .archive ol{padding:0 16px 0 52px;columns:2;column-gap:60px}
+#champions>details>summary{padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;font-weight:700}
+.archive[open] summary{border-bottom:1px solid var(--line)}
+.archive:has(.meta-list)>:not(summary){margin-inline:14px}
+.archive:has(.meta-list)>a{display:block;margin-block:12px;overflow-wrap:anywhere}
+.archive .meta-list li{margin:0}
 .archive li{break-inside:avoid;margin:0 0 13px}
 .archive li::marker{color:var(--muted)}
 .archive li a{display:block;font-weight:600}
@@ -571,7 +576,7 @@ header{border-bottom:1px solid var(--line);background:white}
 .meta-body dt{font-weight:750;color:#0649b6}
 .meta-body dd{margin:2px 0 12px}
 .meta-body h3{margin:16px 0 2px;display:flex;justify-content:space-between}
-.meta-body .meta-list{list-style:none;margin:12px 0;padding:0}
+.archive .meta-list,.meta-body .meta-list{list-style:none;margin:12px 0;padding:0}
 .meta-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-top:1px solid var(--line);gap:14px;margin:0}
 .meta-list li a{display:flex;align-items:center;min-height:44px;padding:7px 0;text-decoration:none}
 .meta-list li a:hover{text-decoration:underline}

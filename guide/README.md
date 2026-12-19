@@ -26,9 +26,10 @@
 ## 楽天ランキングの接続準備（未稼働）
 
 - `npm run guide:prepare` で通常版・プレビューと模擬APIのテストを実行します。画像の通信を遮断する画面検証は `npm run guide:mobile` を使います。`npm run guide:affiliate` は広告付き公開候補の生成時に、承認済み画像がある版の対応表 `tmp/launch/guide-affiliate/ranking-catalog.json` も生成します。このファイルは配信フォルダの外に置いたまま、Workerに組み込みます。
-- `wrangler deploy --dry-run --config guide/wrangler.ranking.example.json` の前に、設定例の配信先を統合版のフォルダに合わせてください。設定例のKV識別子は仮の値です。既存の公開設定と定期実行は変わりません。
-- 楽天の管理画面再開後に「デッキラボ｜カード・デッキ・サプライ」用アプリを登録し、[楽天市場商品ランキングAPI](https://webservice.rakuten.co.jp/documentation/ichiba-item-ranking)のアクセス条件、許可する接続元、実データの項目・時刻・順位、[クレジット表記](https://webservice.rakuten.co.jp/guide/credit)を確認します。承認済みの商品画像・広告リンクは発行原文を保持します。アプリIDとアクセスキーはチャット、ソース、配信ファイルやログに書きません。
-- 公開時には紹介サイトのWorkerに専用のKVを `RANKING` として割り当て、`RAKUTEN_APPLICATION_ID` と `RAKUTEN_ACCESS_KEY` はCloudflareのシークレットに設定します。設定例のKV識別子を専用のものに置き換え、既存のドメインとルートを確認します。実際のAPI接続を確かめてから公開と定期実行を有効にします。対戦アプリやNetlifyに設定する項目はありません。
+- 統合版では、専用KVのID（32桁の小文字の16進数）を環境変数 `GUIDE_RANKING_KV_ID` に設定して `npm run domain:build` を実行します。生成先直下の `wrangler.json`、`worker.mjs` と広告の対応表は配信フォルダの外に置きます。出力された設定で友達対戦の2経路、毎日03時UTCの定期実行とKVを確認してください。ローカルの生成だけでは公開されません。同期フォルダに統合版を残さず検証する場合は、環境変数 `GUIDE_LOCAL_VERIFY=1` でシステムの一時フォルダに出力します。
+- KVのIDを省くと従来の静的版と対戦の中継のみになります。価格取得は独立したオプションです。別途確認した場合だけ `GUIDE_PRICE_SYNC=1` を指定します。
+- 楽天の管理画面再開後に「デュエマデッキラボ｜カード・デッキ・サプライ」用アプリを登録し、[楽天市場商品ランキングAPI](https://webservice.rakuten.co.jp/documentation/ichiba-item-ranking)のアクセス条件、許可する接続元、実データの項目・時刻・順位、[クレジット表記](https://webservice.rakuten.co.jp/guide/credit)を確認します。承認済みの商品画像・広告リンクは発行原文を保持します。アプリIDとアクセスキーはチャット、ソース、配信ファイルやログに書きません。
+- 公開時には紹介サイトのWorkerに専用のKVを `RANKING` として割り当て、`RAKUTEN_APPLICATION_ID` と `RAKUTEN_ACCESS_KEY` はCloudflareのシークレットに設定します。生成先のKV識別子と既存のドメインとルートを確認します。実際のAPI接続を確かめてから公開と定期実行を有効にします。対戦アプリやNetlifyに設定する項目はありません。
 - 毎日正午（日本時間、UTC 03:00）に一度、最大34ページを1.1秒以上の間隔で照合し、合致したページで終了します。取得日・商品URL・収録版ID・順位を当日用のキーで最大24時間保存し、日付が変わったら新しい取得まで通常候補に戻します。訪問者のアクセスで楽天APIを呼ぶことはありません。停止時は定期実行とトップのWorker経由を解除し、検証済みの静的版へ戻せます。
 
 ## ローカルで公開用ZIPを作る
@@ -53,7 +54,7 @@ Macで `npm run guide:package` を実行すると、広告なしの通常版を�
 
 標準ビルドは広告なしです。広告プレビューは `npm run guide:ads` で生成・検査し、`npm run guide:preview` で http://127.0.0.1:4176/ から開きます。広告付きの出力は `guide/preview/` に分けています。通常版の出力や対戦アプリには広告を追加しません。
 
-広告プレビューでは標準で `guide/images.private.json` を使います。環境変数 `GUIDE_RAKUTEN` で、審査した楽天発行素材のJSONファイルを指定できます。配列の各要素に id、source、productUrl が必要です。S01〜S03 は各用品記事、カードは照合済みの収録番号をキーとします。画像リンクを含む場合も原文を加工せず、対応外の形式ならビルドを停止します。店舗の画像の転載や無関係な版の代用はしません。素材ファイルは配信先やGitに入れないでください。
+広告プレビューでは標準で `guide/images.private.json` を使います。環境変数 `GUIDE_RAKUTEN` で、審査した楽天発行素材のJSONファイルを指定できます。配列の各要素に id、source、productUrl が必要です。S01〜S03 と S07〜S10 は各用品記事、カードは照合済みの収録番号をキーとします。画像リンクを含む場合も原文を加工せず、対応外の形式ならビルドを停止します。店舗の画像の転載や無関係な版の代用はしません。素材ファイルは配信先やGitに入れないでください。
 
 素材を追加するときは、先に対象の商品URLを登録し、楽天のリンク作成画面で「画像のみ」の240 × 240を選びます。`node guide/intake.mjs` で開くMac内の取り込み画面に、name（商品名）、productUrl（通常の商品URL）、source（楽天発行のHTML原文）を含むJSON配列を入力します。商品URLから版を確定して未登録分を追記します。取り込み後はサーバーを終了します。
 
@@ -112,18 +113,29 @@ Macで `npm run guide:package` を実行すると、広告なしの通常版を�
 - `npm run guide:prepare` で通常版と手元の素材を使う広告プレビューを別々に生成・検査します。素材がない環境では通常版の生成と検査だけを実行できます。配信先へのアップロードやDNS変更は行いません。
 - `npm run guide:mobile` は生成後にローカルで実行します。既定は Playwright と Google Chrome を使います。Playwright 用の WebKit がインストール済みなら `npm run guide:mobile -- --webkit` でも検査できます。Playwright が別の場所にある場合は `PLAYWRIGHT_PATH` に index.mjs の絶対パスを指定できます。外部リクエストはブラウザで遮断し、画像が取得できない場合の検索リンクを確認します。
 - 通常版の生成後、`npm run guide:deck-flow` と `npm run guide:deck-flow -- --webkit` でデッキ編集・保存後の絵柄、購入先、不足枚数を検査できます。テスト用の40枚と隔離したブラウザを使います。ページはローカルのファイルから読み込み、外部へのリクエストは送りません。
-- `npm run --silent guide:review` は、停止中の版を除いて画像素材のある種類数を集計し、300種類・500種類・1,000種類・1,150種類に向けた候補を出します。大会採用数はメインデッキと超次元・GRなどの追加ゾーンを合わせ、同じデッキでは1回だけ数えます。発行済みの別版がある同名カードは、追加候補に含めません。
+- `npm run --silent guide:review` は、停止中の版を除いて画像素材のある種類数を集計し、300種類・500種類・1,000種類・1,150種類・1,500種類に向けた候補を出します。大会採用数はメインデッキと超次元・GRなどの追加ゾーンを合わせ、同じデッキでは1回だけ数えます。発行済みの別版がある同名カードは、追加候補に含めません。
 - 記事の閲覧数、Search Consoleのページ別の検索表示回数・クリック数、楽天のサイト別月間集計を手元で合わせる場合は、下記の形式で `guide/metrics.private.json` を作成し、`npm run --silent guide:metrics` を実行します。紹介サイトのトップには `/guide/` を指定します。対戦アプリの `/` は対象外です。未取得の値は `null`、確認済みのゼロは `0` と入力します。未取得の値を含む列の合計と、その値が必要なクリック率は「未集計」と表示します。数値は入力例です。集計対象月と検索条件を合わせてください。閲覧数は配信先等で集計した値を使います。閲覧者の情報、注文情報、検索語、デッキ内容は不要です。解析タグやCookieをこの機能から配布することはありません。
 
 ```json
 {
   "month": "2026-12",
+  "asOf": "2026-12-20",
+  "searchConsole": {"date": "2026-12-17", "impressions": 40, "clicks": 1, "position": 18.4},
+  "cloudflare": {"visitors24h": null, "requests24h": null},
   "pages": [
-    {"path": "/decks/beginner/", "views": 90, "impressions": 420, "clicks": 14}
+    {"path": "/decks/beginner/", "views": 90, "impressions": 420, "clicks": 14, "position": 12.3}
   ],
-  "rakuten": {"clicks": 12, "orders": 1, "confirmedYen": 40}
+  "rakuten": {"scope": "site", "clicks": 12, "orders": 1, "provisionalYen": 40, "confirmedYen": null}
 }
 ```
+
+上は入力例です。楽天のレポートがアカウント合算なら `scope` は `account` にします。未確定額と確定額を足さず、入金月と注文月を分けます。Search Consoleの平均掲載順位は表示がなければ `null` にします。Cloudflareの訪問者とリクエストはドメイン全体の直近24時間分で、記事の閲覧数と別に扱います。
+
+## 大会と構築例の更新
+
+- `event-cards.json` は公式サイトの coverage の記事名、カードの代表ID、記事内の採用枚数（同じ枚数は1回だけ記録）を対応させます。追加ゾーン・別版・優勝以外のデッキも含むため、歴代の優勝記録と混ぜません。年度別の優勝デッキは `dist/champion-decks.json` の優勝分が対象です。
+- `starter-recipes.json` は [DM25-SD1](https://dm.takaratomy.co.jp/product/dm25sd1/) と [DM25-SD2](https://dm.takaratomy.co.jp/product/dm25sd2/) のメイン40枚です。初心者向け・低予算の各記事で公式構築、対戦、所持カードとの比較を確認します。
+- 追加調査済みの単品URLは `product-candidates.json` に保存します。大会での採用例と販売先がそろった候補から照合します。楽天発行の画像リンクと一致した版だけを `products.json` に移し、広告原文を非公開ファイルに追記します。
 
 ## 対戦の再検証
 

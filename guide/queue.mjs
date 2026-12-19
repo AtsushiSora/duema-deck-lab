@@ -1,9 +1,12 @@
 import {nameKey} from '../dist/catalogue.js';
 import {editionLinks} from './assets/shared.js';
 
-export const milestones=[300,500,1000,1150];
+export const milestones=[300,500,1000,1150,1500];
 
-// Prefer already identified listings, the current set, then tournament and editorial coverage.
+// Count published deck appearances separately from tournament articles.
+import published from './event-cards.json' with {type:'json'};
+const articles=new Map();
+for(const cards of Object.values(published))for(const id of Object.keys(cards))articles.set(id,(articles.get(id)||0)+1);
 export function planReviews(cards,records,ready,paused,candidates,products){
   const ids=new Map(),stats=new Map();
   for(const card of cards){
@@ -26,7 +29,7 @@ export function planReviews(cards,records,ready,paused,candidates,products){
   const count=used.size;
   const rows=[];
   for(const card of cards){
-    if(used.has(nameKey(card.name)))continue;
+    if(card.id==='dm23bd4-010'||used.has(nameKey(card.name)))continue;
     const versions=[card.id,...card.prints].filter(id=>!paused.has(id));
     if(!versions.length)continue;
     const source=versions.find(id=>products.has(id))||versions.find(id=>Object.hasOwn(candidates,id));
@@ -34,11 +37,13 @@ export function planReviews(cards,records,ready,paused,candidates,products){
     const number=(id===card.id&&card.number)||id;
     const url=products.get(id)||candidates[id];
     const {decks=0,year=0}=stats.get(card)||{};
-    const tier=source?0:id.startsWith('dm26rp4-')?1:decks?2:card.guide?3:4;
+    const reports=articles.get(card.id)||0;
+    // Work through verified shop candidates from competitions before searching for new shops.
+    const tier=(decks||reports)?(source?0:1):id.startsWith('dm26rp4-')?2:source?3:card.guide?4:5;
     const links=editionLinks(card.name,number);
-    rows.push({card,id,number,url,tier,decks,year,links});
+    rows.push({card,id,number,url,tier,decks,reports,year,links});
   }
-  rows.sort((a,b)=>a.tier-b.tier||b.year-a.year||b.decks-a.decks||Number(!!b.card.guide)-Number(!!a.card.guide)||a.id.localeCompare(b.id,'en'));
+  rows.sort((a,b)=>a.tier-b.tier||b.year-a.year||b.decks-a.decks||b.reports-a.reports||Number(!!b.card.guide)-Number(!!a.card.guide)||a.id.localeCompare(b.id,'en'));
   const queue=[];
   for(const row of rows){
     if(used.size>=milestones.at(-1))break;

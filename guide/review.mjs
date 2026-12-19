@@ -58,10 +58,10 @@ for(const target of milestones){
   const rows=plan.queue.filter(r=>r.target===target);
   if(!rows.length)continue;
   console.log('\n## '+target+'種類へ向けた確認候補　'+rows.length+'種類\n');
-  console.log('未掲載。商品候補、新弾、大会掲載実績、使い方記事の順で確認します。採用数は収録した大会資料内のデッキ数です。検索結果だけで採用しません。\n');
+  console.log('未掲載。大会デッキ、公式大会リスト、新弾、商品候補、使い方記事の順で確認します。採用数は収録した大会資料内のデッキ数です。検索結果だけで採用しません。\n');
   console.log('|順番|カード|版|選定理由|確認先|\n|---|---|---|---|---|');
-  for(const {rank,card,id,number,url,tier,decks,year,links} of rows){
-    const reason=['商品候補あり','新弾',year+'年度までに'+decks+'件','解説あり','その他'][tier];
+  for(const {rank,card,id,number,url,tier,decks,reports,year,links} of rows){
+    const reason=[year+'年度までに'+decks+'件','公式大会記事'+reports+'件','新弾','商品候補あり','解説あり','その他'][tier];
     console.log('|'+rank+'|'+label(card.name)+'|['+number+'](http://127.0.0.1:4174/cards/'+card.id+'/?print='+id+')|'+reason+'|'+(url?'[候補]('+url+') ／ ':'')+'[楽天検索]('+links.product+')|');
   }
 }

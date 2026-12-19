@@ -3,17 +3,27 @@ import {escapeHTML as e} from './assets/shared.js';
 
 const disclosure='<small class="ad-note">このリンクから購入すると、当サイトが報酬を受け取る場合があります。</small>';
 const supplies={
+  S07:'https://item.rakuten.co.jp/mini2x/omch2106-3/',
+  S08:'https://item.rakuten.co.jp/ksmileonline/b00ce3se04-4580267605997/',
+  S09:'https://item.rakuten.co.jp/mini2x/omch2301-2/',
+  S10:'https://item.rakuten.co.jp/answer-store1/skmt00075-rt/',
   S01:'https://item.rakuten.co.jp/ksmileonline/b0fhhd8y1f-4595059399145/',
   S02:'https://item.rakuten.co.jp/answer-store1/skmt00011-rt/',
   S03:'https://item.rakuten.co.jp/answer-store1/skmt00039-rt/'
 };
 export const destinations=new Map(Object.entries({...supplies,...JSON.parse(readFileSync(new URL('products.json',import.meta.url),'utf8'))}));
 export const supplyArticles=new Map([
+  [19,{key:'S07',label:'プレイマット',name:'mini2x 黒無地 35×60cm 収納袋付き'}],
   [2,{key:'S01',label:'スリーブ',name:'KMC ハイパーマット ブラック 66×91mm'}],
   [3,{key:'S02',label:'デッキケース',name:'アンサー ANS-TC036'}],
   [4,{key:'S03',label:'ストレージ',name:'アンサー HG400 ANS-TC016'}]
 ]);
-const article=new Map(Array.from(supplyArticles,([id,{key}])=>[key,id]));
+export const alternatives=new Map([
+  [2,{key:'S08',name:'アンサー クリアソフト',tip:'透明なスリーブで裏面も見たい人向けです。外寸は66×91mm。黒い背面のタイプと比べ、手持ちのカードの裏面に個体差がないかも確認しましょう。'}],
+  [3,{key:'S09',name:'mini2x マグネット式デッキケース',tip:'ふたを磁石で留めたい人向けです。収納目安は約100枚。二重スリーブを使う場合は40枚を重ねた厚みとケースの内寸を比べてください。'}],
+  [4,{key:'S10',name:'アンサー HG800',tip:'仕切り板が3枚あるので、使用中のカード、交換用、余ったカード、保管用の4つに分けられます。箱を置く棚の奥行きも確認しましょう。'}]
+]);
+export const article=new Map([...supplyArticles,...alternatives].map(([id,{key}])=>[key,id]));
 // Only accept known Rakuten output. Keep every original attribute, URL and size.
 export function validateAd({id,productUrl,source},allowed=destinations){
   const fail=()=>{throw Error('広告素材を確認してください '+id)};
@@ -47,7 +57,7 @@ export function readAds(path,editions,paused=new Set()){
   for(const row of JSON.parse(readFileSync(path,'utf8'))){
     const {id,source}=row;
     if(['S04','S05','S06'].includes(id))continue;
-    const key=article.get(id)||id;
+    const key=id;
     if(ads.has(key)||(!article.has(id)&&!editions.has(id)))throw Error('広告IDが重複または未登録 '+id);
     const kind=validateAd(row);
     if(paused.has(id))continue;

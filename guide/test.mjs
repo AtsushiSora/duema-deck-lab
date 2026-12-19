@@ -158,7 +158,7 @@ if(adsPath)test('Rakuten originals appear once per eligible product, never on a 
   const {ads,cardImages}=readAds(adsPath,editions,new Set(rows.map(row=>row.id)));
   assert.equal(ads.size,0);
   assert.equal(cardImages.size,0);
-  const loc={S01:paths[2],S02:paths[3],S03:paths[4]};
+  const loc={S01:paths[2],S02:paths[3],S03:paths[4],S07:paths[19],S08:paths[2],S09:paths[3],S10:paths[4]};
   for(const row of rows.filter(r=>destinations.has(r.id))){
     const kind=validateAd(row);
     const {id,source}=row;
@@ -174,7 +174,7 @@ if(adsPath)test('Rakuten originals appear once per eligible product, never on a 
       assert(gallery>html.indexOf('id="card-name"')&&gallery<html.indexOf('class="detail"'),id);
       assert(html.indexOf(source)>gallery&&html.indexOf(source)<html.indexOf('class="detail"'),id);
     }
-    const ad=section.split('<aside class="ad">')[1]?.split('</aside>')[0];
+    const ad=section.split('<aside class="ad">').slice(1).map(x=>x.split('</aside>')[0]).find(x=>x.includes(source));
     assert(ad?.startsWith('<b>広告</b>')&&ad.includes(source),id);
     assert(ad.indexOf('class="ad-note"')>ad.indexOf(source)&&ad.includes('報酬'),id);
     if(kind==='image'){
@@ -527,7 +527,7 @@ if(affiliate)test('live release contains exactly the reviewed snippets on the in
   const {files}=checkFiles(tree,cards);
   const expected=new Map();
   const owners=new Map(cards.flatMap(c=>[c.id,...c.prints].map(id=>[id,cardPath(c.id)])));
-  const supplies={S01:paths[2],S02:paths[3],S03:paths[4]};
+  const supplies={S01:paths[2],S02:paths[3],S03:paths[4],S07:paths[19],S08:paths[2],S09:paths[3],S10:paths[4]};
   for(const row of JSON.parse(readFileSync(adsPath,'utf8'))){
     if(paused.has(row.id)||!destinations.has(row.id))continue;
     assert.equal(validateAd(row),'image');
@@ -650,10 +650,13 @@ test('Deck Lab identifies each supply and links directly only to an active produ
   assert(get('/').includes('<title>デュエマデッキラボ｜カード・デッキ・サプライ</title>'));
   assert(get('/guides/').includes('<h1>サプライ</h1>'));
   const buttons=id=>[...get(paths[id]).matchAll(/class="btn store-link" href="([^"]+)"[^>]*>([^<]+) ↗<\/a>/g)].map(([,href,label])=>[href,label]);
-  for(const [id,key,label] of [[2,'S01','スリーブ'],[3,'S02','デッキケース'],[4,'S03','ストレージ'],[19,null,'プレイマット']]){
+  for(const [id,key,label] of [[2,'S01','スリーブ'],[3,'S02','デッキケース'],[4,'S03','ストレージ'],[19,'S07','プレイマット']]){
     const expected=key&&!paused.has(key)?[destinations.get(key),'楽天市場でこの'+label+'を見る']:
       ['https://search.rakuten.co.jp/search/mall/'+encodeURIComponent('デュエマ '+label)+'/','楽天市場で'+label+'を検索'];
-    assert.deepEqual(buttons(id),[expected]);
+    const alt={2:'S08',3:'S09',4:'S10'}[id];
+    assert.deepEqual(buttons(id)[0],expected);
+    if(alt&&!paused.has(alt))assert.equal(buttons(id)[1][0],destinations.get(alt));
+    assert.equal(buttons(id).length,alt&&!paused.has(alt)?2:1);
   }
 });
 test('deck shopping links use the retail deck and product number',()=>{
@@ -798,4 +801,37 @@ test('weekly decks keep tied ranks and carry all 40 supported cards to shopping 
   assert.throws(()=>weeklyRows({...week,total:1},decks));
   assert.throws(()=>weeklyRows({...week,counts:{...counts,unknown:1}},decks));
   assert.throws(()=>weeklyRows({...week,to:week.from},decks));
+});
+test('search position, traffic and provisional rewards keep separate scopes',()=>{
+  const known=new Set(['/cards/']);
+  const page={path:'/cards/',views:null,impressions:21,clicks:2,position:3.5};
+  const input={month:'2026-12',asOf:'2026-12-20',pages:[page],
+    searchConsole:{date:'2026-12-17',impressions:0,clicks:0,position:null},
+    cloudflare:{visitors24h:100,requests24h:1000},
+    rakuten:{scope:'account',clicks:4,orders:1,provisionalYen:10,confirmedYen:null}};
+  const result=report(input,known);
+  for(const value of ['平均掲載順位 未集計','対象ページ合計　閲覧 未集計','アカウント全体','未確定報酬 10円','確定報酬 未集計','25.00%','3.5位'])assert(result.includes(value));
+  for(const position of [0,-1,'3.2',Infinity])assert.throws(()=>report({...input,pages:[{...page,position}]},known));
+  assert.throws(()=>report({...input,searchConsole:{...input.searchConsole,position:1}},known));
+  assert.throws(()=>report({...input,asOf:'2026-11-20'},known));
+});
+test('practice, official coverage, historical winners and meta listings have usable links',()=>{
+  const registry=createCatalogue(recipeData('../dist/catalogue.json'),recipeData('../dist/cards.json').cards);
+  for(const id of [17,18]){
+    const trials=[...get(paths[id]).matchAll(/class="btn try-deck" href="([^"]+)"/g)];
+    assert.equal(trials.length,3);
+    for(const [,link] of trials)assert.equal(guideRecipe(new URL(link).hash,registry).cards.reduce((sum,c)=>sum+c.count,0),40);
+  }
+  assert.equal(get('/decks/').split('大会当時の公式リスト').length-1,recipeData('../dist/champion-decks.json').records.filter(d=>d.result==='優勝').length);
+  const source=recipeData('event-cards.json');
+  for(const id of new Set(Object.values(source).flatMap(Object.keys))){
+    const page=get(cardPath(id));
+    assert(!page.includes('noindex,follow')&&page.includes('dm.takaratomy.co.jp/coverage/'),id);
+  }
+  for(const [slug,d] of Object.entries(recipeData('meta-decks.json'))){
+    const page=get(metaPath(slug));
+    const list=JSON.parse(page.split('<script type="application/ld+json">')[2].split('</script>')[0]);
+    assert.equal(list.numberOfItems,Object.keys(d.cards).length);
+    assert.deepEqual(list.itemListElement.map(i=>i.url),Object.keys(d.cards).map(id=>origin+cardPath(id)));
+  }
 });

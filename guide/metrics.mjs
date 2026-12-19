@@ -17,27 +17,35 @@ export function guidePaths(map){
   return paths;
 }
 const ratio=(n,d,unit)=>n===null||d===null?'未集計':d?(n/d*100).toFixed(2)+unit:'—';
-export function report({month,pages,rakuten},known){
+export function report({month,pages,rakuten,searchConsole,cloudflare,asOf},known){
   if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)||!Array.isArray(pages))throw Error('対象月・ページを確認してください');
+  const date=value=>typeof value==='string'&&value.startsWith(month+'-')&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().startsWith(value);
+  const validPosition=({position,impressions})=>position==null||(impressions>0&&Number.isFinite(position)&&position>=1);
+  if(asOf!==undefined&&!date(asOf))throw Error('集計日を確認してください');
+  if(searchConsole&&(!date(searchConsole.date)||![searchConsole.impressions,searchConsole.clicks].every(count)||
+    !validPosition(searchConsole)||(searchConsole.impressions!==null&&searchConsole.clicks>searchConsole.impressions)))throw Error('検索データを確認してください');
+  if(cloudflare&&![cloudflare.visitors24h,cloudflare.requests24h].every(count))throw Error('ドメインの集計値を確認してください');
   const unique=new Set();
-  for(const {path,views,impressions,clicks} of pages){
-    if(!known.has(path)||unique.has(path)||![views,impressions,clicks].every(count)||(impressions!==null&&clicks>impressions))
+  for(const {path,views,impressions,clicks,position} of pages){
+    if(!validPosition({position,impressions})||!known.has(path)||unique.has(path)||![views,impressions,clicks].every(count)||(impressions!==null&&clicks>impressions))
       throw Error('サイトマップのパスと集計値を確認してください');
     unique.add(path);
   }
-  const {clicks,orders,confirmedYen}=rakuten;
-  if(![clicks,orders,confirmedYen].every(count))throw Error('楽天の集計値を確認してください');
+  const {clicks,orders,confirmedYen,provisionalYen=null,scope='site'}=rakuten;
+  if(!['site','account'].includes(scope)||![clicks,orders,confirmedYen,provisionalYen].every(count))throw Error('楽天の集計値を確認してください');
   const popular=pages.toSorted((a,b)=>descending(a.views,b.views)||descending(a.clicks,b.clicks));
   const total=field=>pages.length&&pages.every(p=>p[field]!==null)?pages.reduce((s,p)=>s+p[field],0):null;
   const search=pages.toSorted((a,b)=>b.impressions-a.impressions).find(p=>p.impressions&&p.clicks===0);
   return [
-    '# '+month+'　紹介サイトの集計','',
+    '# '+month+'　紹介サイトの集計'+(asOf?'（'+asOf+'時点）':''),'',
+    ...(cloudflare?['Cloudflare　ドメイン全体の直近24時間のユニーク訪問者数 '+display(cloudflare.visitors24h)+'、リクエスト 約'+display(cloudflare.requests24h,'件')+'。自動アクセスを含むため、記事の閲覧数には加算しません。']:[]),
+    ...(searchConsole?['Search Console　'+searchConsole.date+'のドメイン全体の検索表示 '+display(searchConsole.impressions,'件')+'、クリック '+display(searchConsole.clicks,'件')+'、平均掲載順位 '+display(searchConsole.position??null,'位')+'。']:[]),
     '対象ページ合計　閲覧 '+display(total('views'),'件')+'、検索表示 '+display(total('impressions'),'件')+'、検索クリック '+display(total('clicks'),'件')+'、検索CTR '+ratio(total('clicks'),total('impressions'),'%')+'。',
     ...(search?['検索で表示されてもクリックがなかったページのうち、表示回数が最も多い '+search.path+' の見出しと説明文を確認しましょう。']:[]),
-    '楽天のサイト全体の集計　クリック '+display(clicks,'件')+'、注文 '+display(orders,'件')+'、確定報酬 '+display(confirmedYen,'円')+'。',
-    '同月のサイト全体の数値です。個別記事の成果や特定のクリックとの対応は示しません。','',
-    '|閲覧数順|閲覧数|検索表示回数|検索クリック|検索CTR|','|---|---:|---:|---:|---:|',
-    ...popular.map(p=>'|'+p.path+'|'+display(p.views)+'|'+display(p.impressions)+'|'+display(p.clicks)+'|'+ratio(p.clicks,p.impressions,'%')+'|')
+    '楽天の'+(scope==='account'?'アカウント全体':'サイト全体')+'の集計　クリック '+display(clicks,'件')+'、注文 '+display(orders,'件')+'、確定報酬 '+display(confirmedYen,'円')+'。',
+    '未確定報酬 '+display(provisionalYen,'円')+'。同月の注文数とクリック数の比率 '+ratio(orders,clicks,'%')+'。個別記事の成果や特定のクリックとの対応は示しません。','',
+    '|閲覧数順|閲覧数|検索表示回数|検索クリック|検索CTR|平均掲載順位|','|---|---:|---:|---:|---:|---:|',
+    ...popular.map(p=>'|'+p.path+'|'+display(p.views)+'|'+display(p.impressions)+'|'+display(p.clicks)+'|'+ratio(p.clicks,p.impressions,'%')+'|'+display(p.position??null,'位')+'|')
   ].join('\n');
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
