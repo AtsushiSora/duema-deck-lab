@@ -269,9 +269,23 @@ render('/cards/','デュエマのカード一覧・収録番号検索',`デュ�
   <details id="favorite-drops" hidden><summary></summary><div></div></details>
   <div class="catalog-status"><div class="result-tools"><p id="count" role="status">${count} 件</p>
   <div role="group" aria-label="表示形式">
-    <button type="button" data-view="grid" aria-controls="results" aria-pressed="true">ショップ</button>
-    <button type="button" data-view="list" aria-controls="results" aria-pressed="false">リスト</button>
-    <button type="button" data-view="album" aria-controls="results" aria-pressed="false">アルバム</button>
+    <button type="button" data-view="grid" aria-controls="results" aria-pressed="true" aria-label="ショップ" title="ショップ">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+        <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+      </svg>
+    </button>
+    <button type="button" data-view="list" aria-controls="results" aria-pressed="false" aria-label="リスト" title="リスト">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <g fill="currentColor" stroke="none"><circle cx="3" cy="5" r="1.5"/><circle cx="3" cy="12" r="1.5"/><circle cx="3" cy="19" r="1.5"/></g>
+        <path d="M8 5h14M8 12h14M8 19h14"/>
+      </svg>
+    </button>
+    <button type="button" data-view="album" aria-controls="results" aria-pressed="false" aria-label="アルバム" title="アルバム">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" stroke="none" d="M2 2h5v5H2zM9.5 2h5v5h-5zM17 2h5v5h-5zM2 9.5h5v5H2zM9.5 9.5h5v5h-5zM17 9.5h5v5h-5zM2 17h5v5H2zM9.5 17h5v5h-5zM17 17h5v5h-5z"/>
+      </svg>
+    </button>
   </div></div>
   <details><summary>検索のヒント</summary>
   <p class="muted">登場順は登録済みの収録・配布情報のうち最も早い時期が基準です。絵柄を変更しても変わりません。配布月が不明なプロモは各年度（4月〜翌年3月）の最後にまとめます。</p>

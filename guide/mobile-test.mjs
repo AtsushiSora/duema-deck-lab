@@ -269,12 +269,20 @@ try{
       await page.locator('#page').filter({hasText:'2 /'}).waitFor();
       assert.equal(await order.inputValue(),'power-desc');
       const activeView=page.locator('[data-view][aria-pressed=true]');
+      const viewTools=page.getByRole('group',{name:'表示形式'});
+      for(const name of ['ショップ','リスト','アルバム']){
+        const button=viewTools.getByRole('button',{name,exact:true});
+        assert(await button.locator('svg[aria-hidden=true]').isVisible());
+        assert.equal((await button.innerText()).trim(),'');
+        const bounds=await button.boundingBox();
+        assert(bounds.width>=44&&bounds.height>=44);
+      }
       const columns=()=>page.locator('#results').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
       const resultLinks=()=>page.locator('#results .tile').evaluateAll(links=>links.map(a=>a.href));
       const before=await resultLinks();
       assert.equal(await activeView.getAttribute('data-view'),'grid');
       assert.equal(await columns(),width<600?2:5);
-      await page.click('[data-view=list]');
+      await viewTools.getByRole('button',{name:'リスト'}).click();
       assert.equal(await activeView.getAttribute('data-view'),'list');
       assert.equal(await columns(),width<600?1:3);
       await fits();
