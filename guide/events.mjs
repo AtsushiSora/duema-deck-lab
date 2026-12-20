@@ -39,6 +39,7 @@ export function history(records,byID,byPrinting){
     const title=championName(d.id)||d.name;
     groups.get(d.year).push('<details class="archive"><summary>'+e(title)+'　'+e(d.event)+'</summary><p>'+e(d.format)+'　メイン'+d.mainCount+'枚'+(d.extraCount?'。追加ゾーンの'+d.extraCount+'枚は公式リストで確認できます。':'')+'</p><ul class="meta-list">'+list+'</ul><a href="'+e(d.source)+'">大会当時の公式リスト ↗</a></details>');
   }
-  return '<section id="champions"><h2>歴代大会の優勝デッキ</h2><p>大会当時のメインデッキです。現在の殿堂レギュレーションと異なる場合があります。</p>'+
+  const count=[...groups.values()].reduce((sum,items)=>sum+items.length,0);
+  return '<section id="champions"><div class="hall-head"><small>CHAMPIONS</small><h2>歴代大会の優勝デッキ</h2><b>'+groups.size+'年度分　／　'+count+'デッキ</b></div><p>大会当時のメインデッキです。現在の殿堂レギュレーションと異なる場合があります。</p>'+
     Array.from(groups,([year,items])=>'<details><summary>'+year+'年度　'+items.length+'件</summary>'+items.join('')+'</details>').join('')+'</section>';
 }

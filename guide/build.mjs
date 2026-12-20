@@ -1,6 +1,6 @@
 import {STARTER25_DATA} from '../dist/starter25-data.js';
 import {coverage,references,history} from './events.mjs';
-import {readFileSync,readdirSync,mkdirSync,writeFileSync,copyFileSync} from 'node:fs';
+import {readFileSync,readdirSync,mkdirSync,writeFileSync,copyFileSync,existsSync,unlinkSync} from 'node:fs';
 import {assets,checkFiles,photoPages} from './output.mjs';
 import {gzipSync} from 'node:zlib';
 import {pageSize} from './assets/catalog.js';
@@ -124,6 +124,11 @@ const {ads,cardImages}=readAds(adsPath,editions,paused);
 if(affiliate&&!ads.size)throw Error('本番用の楽天広告がありません');
 const output=root+outputDir;
 mkdirSync(output,{recursive:true});
+// Only retire unchanged copies from the previous generated site.
+for(const file of ['card-fan.svg','sky.jpg','picks.jpg']){
+  const old=output+'/'+file;
+  if(existsSync(old)&&readFileSync(old).equals(readFileSync(root+'assets/'+file)))unlinkSync(old);
+}
 for(const file of assets)copyFileSync(root+'assets/'+file,output+'/'+file);
 // Avoid rewriting thousands of unchanged card pages in synced workspaces.
 function write(file,text){
@@ -173,9 +178,12 @@ const pairSections=[[combos,'相性のよい組み合わせ'],[swaps,'役割が�
       if(!pairBlocks.has(id))pairBlocks.set(id,[]);
       pairBlocks.get(id).push(`<section><small>${title}　${e(label)}</small>${tile(byID.get(other))}<p>${e(why)}</p></section>`);
     }
-    return `<section class="box"><h3>${e(label)}</h3>${tile(byID.get(a))}${tile(byID.get(b))}<p>${e(why)}</p></section>`;
+    const first=byID.get(a),second=byID.get(b);
+    return `<details class="pair" data-color="${e(first.civ.split('/')[0])}">
+      <summary>${e(label)}<small>${e(first.name)} ${pairs===combos?'+':'／'} ${e(second.name)}</small></summary>
+      <p>${e(why)}</p>${tile(first)}${tile(second)}</details>`;
   });
-  return `<h2>${title}</h2><div class="pair-grid">${sections.join('')}</div>`;
+  return `<details class="pair-section" ${pairs===combos?'open':''}><summary>${title}　${sections.length}組</summary><div class="pair-grid">${sections.join('')}</div></details>`;
 }).join('');
 const pairLink='<a class="more" href="/decks/pairs/">相性のよいカード・代替候補を見る →</a>';
 render('/decks/pairs/','組み合わせと代替カード','一緒に使う順番や、手持ちのカードと入れ替えるときに変わる役割を比べます。',
@@ -229,10 +237,7 @@ render('/cards/','デュエマのカード一覧・収録番号検索',`デュ�
   `<div class="catalog-title"><h1>カード一覧</h1><a class="more" href="/cards/events/">大会採用カード →</a><a id="my-list" href="/decks/list/" aria-live="polite" hidden>購入リスト</a></div>
   ${featureLinks}
   <button id="toggle-filters" class="sub" type="button" aria-controls="filters" aria-expanded="false" hidden>検索条件を開く</button>
-  <form id="filters" class="box"><div>${search}</div><div class="filters">
-  ${select('文明','civ',['すべて','光','水','闇','火','自然','ゼロ','無色','文明表記なし'])}
-  ${select('コスト','cost',['すべて',0,1,2,3,4,5,6,7,8,9,'10+'])}
-  ${select('種類','type',['すべて','クリーチャー','呪文','フィールド','タマシード','クロスギア','城'])}
+  <form id="filters" class="box"><div>${search}</div><div class="order-row">
   <label>並べ替え<select name="order">
     <optgroup label="おすすめ">
       <option value="">大会採用順</option>
@@ -254,6 +259,11 @@ render('/cards/','デュエマのカード一覧・収録番号検索',`デュ�
       <option value="civ">文明順</option><option value="type">種類順</option><option value="prints">収録数 多い順</option>
     </optgroup>
   </select></label>
+  <button class="sub" id="refine" type="button" aria-expanded="true" aria-controls="refinements" hidden>絞り込み</button></div>
+  <div class="filters" id="refinements">
+  ${select('文明','civ',['すべて','光','水','闇','火','自然','ゼロ','無色','文明表記なし'])}
+  ${select('コスト','cost',['すべて',0,1,2,3,4,5,6,7,8,9,'10+'])}
+  ${select('種類','type',['すべて','クリーチャー','呪文','フィールド','タマシード','クロスギア','城'])}
   <div class="filter-actions"><label class="guided"><input type="checkbox" name="saved" value="1">お気に入り</label><label class="guided"><input type="checkbox" name="guide" value="1">詳しい解説あり（${cards.filter(c=>c.guide).length}種類）</label>
   ${cardImages.size?'<label class="guided"><input type="checkbox" name="photos" value="1">商品画像あり</label>':''}
   <button type="reset" class="sub">条件をクリア</button><button type="button" class="sub" id="save-filter">条件を保存</button></div></div>
@@ -345,6 +355,7 @@ function detail(c){
     name+'（'+stats+'）。'+(example?example+'採用。':'')+adoption+printing,
     `<div class="name-row"><h1 id="card-name">${heading}</h1>${bookmark(id,name)}</div>
     <a class="jump-edition" href="#printing"><span id="current-print">${e((c.number||id).toUpperCase())}</span>購入先を確認 ↓</a>
+    <div class="detail"><div class="card-media">
     ${promos?`<section class="gallery" id="gallery" aria-label="収録番号ごとの商品画像" hidden>
       ${promos}
       <div class="photo-stage" hidden>
@@ -355,7 +366,7 @@ function detail(c){
       <div class="photo-status"><small id="photo-position" role="status"></small><button type="button" id="photo-show" hidden>画像のある収録番号を見る ›</button></div>
     </section>`:''}
     ${prints.length?'<div id="print-options" role="group" aria-label="収録番号を選ぶ" hidden></div>':''}
-    <div class="detail">
+    </div>
     <div class="box stats" data-color="${e(civ.split('/')[0])}">${specs}<a class="browse" href="/cards/?civ=${encodeURIComponent(civ.split('/')[0])}&amp;cost=${browseCost>=10?'10%2B':browseCost??''}">近い条件のカードを一覧で見る →</a><div class="tips"><h2>使い方</h2>${usage}</div></div>
     <section id="printing" class="box purchase" tabindex="-1"><h2>絵柄と収録番号を確認</h2>
     ${prints.length?'<small>収録番号は'+versions.length+'種類あります。番号を選ぶと、絵柄や購入先を確認できます。</small>':''}
@@ -393,7 +404,7 @@ const attackExample='<p><a class="more" href="'+listPath+'#'+attackPreset+'">「
 const example='<a class="btn" href="'+listPath+'#'+preset(2)+'">「守りの王道」の構築例で不足分を調べる →</a>';
 const listLink='<a class="more" href="'+listPath+'">不足カード・購入リスト →</a>';
 render(listPath,'不足カード・購入リスト','必要な枚数と手持ちを比べて、足りないカードだけを一覧にします。',
-  `<h1>不足カード・購入リスト</h1><p>手持ちの枚数を選ぶと、不足分がわかります。カード名で詳細を確認できます。楽天市場のボタンから商品を開くか、カード名と収録番号で検索できます。</p>
+  `<h1>不足カード・購入リスト</h1><p>手持ちの枚数を入力すると、不足分と購入金額の目安がわかります。</p>
   <script type="application/json" id="swap-data">${JSON.stringify(swaps).replaceAll('<','\\u003c')}</script>
   <div id="shopping"  data-before="${preset(1)}" data-after="${preset(2)}"><p>リストにはJavaScriptが必要です。</p></div>
   <h2>構築例で試す</h2><p><a href="/decks/dm24-sd2/">「守りの王道」を1枚変える例</a>で、手元のデッキと比べられます。購入リストには「守りの王道」の通常版を使います。お持ちのカードがスペシャルカード版の場合は、同名のカードとして枚数を調整してください。</p>
@@ -421,9 +432,24 @@ const collection=`<details class="box" id="collection"><summary>所持カード�
 <p data-fit-status role="status"></p>
 <script type="application/json">${JSON.stringify(recipeSet).replaceAll('<','\\u003c')}</script><div data-matches></div></details>`;
 render('/decks/','デュエマのデッキレシピ｜環境・初心者向け・歴代優勝デッキ','環境デッキや初心者向け・低予算の40枚を比較。歴代大会の優勝デッキを年度別に探したり、所持カードから不足枚数や予算を調べたりできます。',
-  '<h1>デッキ紹介</h1><div id="deck-recent" hidden></div>'+collection+listLink+'<a class="more" href="#champions">歴代大会の優勝デッキを年度から探す ↓</a>'+grid([17,18,16,14,15,13])+pairLink+archive+suppliesByDeck+history(records,byID,byPrinting));
+  '<h1>デッキ紹介</h1>'+grid([17,18,16,14,15,13])+'<a class="hall-link" href="#champions">歴代大会の優勝デッキを年度から探す ↓</a><div id="deck-recent" hidden></div>'+collection+listLink+pairLink+archive+history(records,byID,byPrinting)+suppliesByDeck);
+const supplyTips=new Map([
+  [2,'40枚と予備を同じ柄でそろえる'],
+  [3,'スリーブを付けた40枚の厚さで選ぶ'],
+  [4,'予備のカードと仕切りの分も確保する'],
+  [19,'机の幅と奥行きを測ってから選ぶ']
+]);
+function supplyShelf(){
+  return '<div class="shelf">'+[...supplyTips].map(([id,tip])=>{
+    const {label,key,name}=supplyArticles.get(id);
+    const product=ads.get(key);
+    return `<section data-topic="${id}"><h2>${e(label)}</h2>${product||''}
+      ${product?'<b>'+e(name)+'</b>':''}<small>${e(tip)}</small>
+      <a href="${paths[id]}">選び方を見る →</a></section>`;
+  }).join('')+'</div>';
+}
 render('/guides/','サプライ','スリーブ、デッキケース、収納ボックス、プレイマットをサイズと使い方で選ぶ。',
-  '<h1>サプライ</h1>'+guideGrid+`<section class="box"><h2>予算に合わせた買い方</h2>
+  '<h1>サプライ</h1>'+supplyShelf()+`<section class="box"><h2>予算に合わせた買い方</h2>
 <p>すでに持っている用品を外し、各商品の送料込みの金額を下の予算と比べましょう。</p>
 <ul><li>1,000円以内なら、まずは<a href="/guides/sleeves/">同じ柄のスリーブ</a>を40枚と予備の分だけ。</li>
 <li>3,000円以内で持ち歩くなら、残りを<a href="/guides/deck-cases/">デッキケース</a>に。二重スリーブの厚さも測ります。</li>
@@ -445,7 +471,7 @@ function beginnerPractice(){
    ['相手の攻撃を受け止めたい','「守りの王道」で練習。シールドから呪文を唱えられたとき、手札に出せるブロッカーが残っているか確かめましょう。',['dm16-007','dmrp09-s03']],
    ['墓地から仲間を呼びたい','「技の王道」で練習。墓地に置かれたカードを並べて、手札や場からどのカードを使えば出せるか探します。',['dm22rp1-017','dm22rp1-1B']]
  ];
- return '<section class="practice"><h2>好きな遊び方から選ぶ</h2>'+
+ return '<section class="practice"><h2>① 好きな遊び方から選ぶ</h2>'+
  lessons.map(([title,tip,ids])=>'<details><summary>'+e(title)+'</summary><p>'+e(tip)+'</p><div class="tiles">'+ids.map(id=>tile(byID.get(id))).join('')+'</div></details>').join('')+'</section>';
 }
 const budget=`<form class="budget" id="budget"><h3>送料込みの予算チェック</h3>
@@ -459,29 +485,41 @@ function supplyLinks(id){
   const main=paused.has(key)?storeLink('楽天市場で'+label+'を検索',label):
     (ads.get(key)||'')+storeLink('楽天市場でこの'+label+'を見る',name,destinations.get(key));
   const alt=alternatives.get(id);
-  if(!alt||paused.has(alt.key))return main;
-  return main+'<h3>'+e(alt.name)+'</h3><p>'+e(alt.tip)+'</p>'+(ads.get(alt.key)||'')+
-    storeLink('楽天市場で'+alt.name+'を見る',alt.name,destinations.get(alt.key));
+  const first=`<div><h3>${e(name)}</h3><p>${e(supplyTips.get(id))}</p>${main}</div>`;
+  if(!alt||paused.has(alt.key))return '<section class="products">'+first+'</section>';
+  return '<section class="products">'+first+'<div><h3>'+e(alt.name)+'</h3><p>'+e(alt.tip)+'</p>'+(ads.get(alt.key)||'')+
+    storeLink('楽天市場で'+alt.name+'を見る',alt.name,destinations.get(alt.key))+'</div></section>';
+}
+function articleText(id,body){
+  const html=markdown(body,byName).replace('<p>{{budget}}</p>',budget);
+  if(![17,18,24].includes(id)&&!supplyArticles.has(id))return html;
+  const [intro,...parts]=html.split('<h2>');
+  if(supplyArticles.has(id))return intro+supplyLinks(id)+parts.map(p=>'<h2>'+p).join('');
+  const steps=id===17?beginnerPractice()+'<h2>② 選んだデッキで遊んでみよう</h2>':'';
+  return intro+steps+parts.map(part=>{
+    const [heading,text]=part.split('</h2>');
+    if(text.includes('id="budget"'))return tierGuide(attackPreset,preset(1))+'<h2>'+heading+'</h2>'+text;
+    return '<details class="lesson"><summary>'+heading+'</summary>'+text+'</details>';
+  }).join('');
 }
 for(const [key,{title,body}] of Object.entries(content)){
   const id=Number(key);
   if(id===1)continue;
   let extra=id===15?example:'';
-  if(id===17||id===18)extra=(id===17?beginnerPractice():'')+example+pairLink+listLink;
+  if(id===17||id===18)extra=example+pairLink+listLink;
   if([14,15,17].includes(id))extra+=suppliesByDeck;
-  if(id===18)extra=tierGuide(attackPreset,preset(1))+extra;
-  if(id===17||id===18)extra+='<h2>買う前に40枚で試す</h2><p>購入リストではカード名ごとの必要枚数を確認できます。同じカードでも、構築済みデッキと収録番号が異なる場合があります。</p>'+
+  if(id===17||id===18)extra+='<h2>'+(id===17?'③ ':'')+'買う前に40枚で試す</h2><p>購入リストではカード名ごとの必要枚数を確認できます。同じカードでも、構築済みデッキと収録番号が異なる場合があります。</p>'+
     practiceDeck(starterRecipes[id],id===17?'「技の王道」で、墓地に置いたカードと手札の使い分けを練習しましょう。':'「力の王道」で、進化元を用意してから侵略する流れを試しましょう。購入するなら単品を集めた合計と構築済みデッキの送料込み価格を比べてください。')+
     '<h3>慣れたら「25の王道」に挑戦</h3><p>こちらは予算別の比較対象外です。アプリで試してから、手持ちでそろう枚数を確認しましょう。</p>'+
     practiceDeck(STARTER25_DATA.decks.find(d=>d.number===7),'火と光で攻める練習です。チャラ・ルピアを出した後で、手札にあるドラゴンを何マナで召喚できるか比べましょう。')+
     practiceDeck(STARTER25_DATA.decks.find(d=>d.number===20),'守りの王道からの組み替えを考える人向けです。ヘブンズ・ゲートなど共通のカードを先に数え、足りない分の合計と送料を確認しましょう。');
-  if(id===19)extra='<h2>幅60cmの机で使う例</h2><p>mini2xの黒無地マットは幅60cm、奥行き35cmです。幅60cmの机では横に余白が残らないので、ケースはマットの外に置く場所を決めておきましょう。収納袋が付いています。</p>'+supplyLinks(id);
+  if(id===19)extra='<h2>幅60cmの机で使う例</h2><p>mini2xの黒無地マットは幅60cm、奥行き35cmです。幅60cmの机では横に余白が残らないので、ケースはマットの外に置く場所を決めておきましょう。収納袋が付いています。</p>';
   if([14,17,18].includes(id))extra=attackExample+extra;
   if(ads.size&&id===5)extra='<h2>広告について</h2><p>当サイトは楽天アフィリエイトに参加しています。広告リンクを経由した購入で、運営者が報酬を受け取ることがあります。記事は無料でお読みいただけます。</p>';
   if(ads.size&&id===9)extra='<h2>楽天市場の広告リンク</h2><p>商品画像を表示すると、楽天の配信先にIPアドレスやブラウザの情報などが送信されます。楽天グループ株式会社がクリックや購入に伴う成果を計測するため、Cookieなどを利用する場合があります。<a href="https://privacy.rakuten.co.jp/">楽天グループの個人情報保護方針 ↗</a></p>';
   const feature=id===16?renderMeta(read('meta-week.json'),metaDecks,byID,render):'';
   render(paths[id],meta[id]?.[0]||title,meta[id]?.[1]||body.split('\n')[0],
-    `<article class="article"><h1>${e(title)}</h1>${feature}${markdown(body,byName,supplyLinks(id)).replace('<p>{{budget}}</p>',budget)}${extra}</article>`);
+    `<article class="article" data-topic="${id}"><h1>${e(title)}</h1>${feature}${articleText(id,body)}${extra}</article>`);
 }
 write('/robots.txt',preview?'User-agent: *\nDisallow: /\n':'User-agent: *\nAllow: /\nSitemap: '+origin+'/sitemap.xml\n');
 write('/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join('\n')+'</urlset>');

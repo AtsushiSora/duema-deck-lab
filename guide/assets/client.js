@@ -25,6 +25,22 @@ if(spotlight){
   spotlight.hidden=!slots.childElementCount;
 }
 initNavigation();deckRecent();
+const moreRanks=document.getElementById('more-ranks');
+if(moreRanks){
+  const rows=[...document.querySelectorAll('.rank-list li')];
+  let shown=0;
+  function nextPage(){
+    const start=shown;
+    shown=Math.min(rows.length,shown+12);
+    while(shown<rows.length&&rows[shown].firstElementChild.textContent===rows[shown-1].firstElementChild.textContent)shown++;
+    rows.forEach((row,i)=>row.hidden=i>=shown);
+    moreRanks.hidden=shown===rows.length;
+    moreRanks.textContent='続きを表示（残り'+(rows.length-shown)+'種類）';
+    if(start)rows[start].querySelector('a').focus();
+  }
+  nextPage();
+  moreRanks.onclick=nextPage;
+}
 const week=document.getElementById('meta-week');
 if(week){
   showPhotos(week);
@@ -64,6 +80,7 @@ if(showcase){
   if(showcase.classList.contains('new-set'))initSet(showcase);
   showPhotos(showcase);
 }
+for(const block of document.querySelectorAll('[data-product-photos]'))showPhotos(block);
 const recent=document.getElementById('recent');
 if(recent)initRecent(recent);
 const get=id=>document.getElementById(id);
@@ -75,12 +92,6 @@ function watchImage(ad,onFailure){
     const ok=image.naturalWidth>1&&image.naturalHeight>1;
     ad.hidden=!ok;
     if(!ok&&onFailure)onFailure();
-    else if(!ok){
-      const notice=document.createElement('p');
-      notice.className='muted';
-      notice.textContent='商品画像を表示できません。上のメーカー情報から仕様をご確認ください。';
-      ad.after(notice);
-    }
   };
   if(image.complete)update();
   else{
@@ -88,7 +99,7 @@ function watchImage(ad,onFailure){
     image.addEventListener('error',update,{once:true});
   }
 }
-for(const ad of document.querySelectorAll('article .ad'))watchImage(ad);
+for(const ad of document.querySelectorAll('article .ad, .shelf .ad'))watchImage(ad);
 function watchSpot(spot,reserve){
   const image=spot.querySelector('img');
   const section=spot.closest('.spotlight');
@@ -312,8 +323,22 @@ if(form){
     else field.value=params.get(field.name);
   }
   const toggle=get('toggle-filters');
+  const refine=get('refine'),panel=get('refinements');
+  const compact=matchMedia('(max-width: 760px)');
+  let expanded=false;
+  function refineView(){
+    const mobile=compact.matches&&!form.elements.saved.checked;
+    refine.hidden=!mobile;
+    panel.hidden=mobile&&!expanded;
+    refine.setAttribute('aria-expanded',String(!panel.hidden));
+    const count=[...new FormData(form)].filter(([k,v])=>!['saved','order','q'].includes(k)&&v).length;
+    refine.textContent=(panel.hidden?'絞り込み':'閉じる')+(count?' ('+count+')':'');
+  }
+  refine.onclick=()=>{expanded=!expanded;refineView()};
+  compact.addEventListener('change',refineView);
   function filters(open){
     const saved=form.elements.saved.checked;
+    refineView();
     toggle.hidden=!saved;
     form.hidden=saved&&!open;
     toggle.setAttribute('aria-expanded',String(!form.hidden));

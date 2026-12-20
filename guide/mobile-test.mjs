@@ -137,6 +137,7 @@ try{
       await page.goto(preview+'/cards/?q='+base);
       await page.getByText('1 件',{exact:true}).waitFor();
       assert.equal(await row.locator('.list-photo').count(),0);
+      if(await page.locator('#refine').isVisible())await page.click('#refine');
       await page.check('#filters [name=photos]');
       await page.getByText('0 件',{exact:true}).waitFor();
       assert.equal(requests,0);
@@ -236,6 +237,7 @@ try{
       await order.selectOption('number-desc');
       await page.waitForURL(/order=number-desc/);
       await fits();
+      if(await page.locator('#refine').isVisible())await page.click('#refine');
       await page.click('#save-filter');
       await page.locator('#saved-filters summary').click();
       assert.match(await page.locator('#saved-filters a').innerText(),/収録番号 降順/);
@@ -398,6 +400,22 @@ try{
       await page.goto(origin+'/cards/ranking/');
       await fits();
       await capture('guide-rank');
+      assert.equal(await page.locator('.leader').count(),3);
+      const ranks=page.locator('.rank-list li');
+      const count=await ranks.count();
+      let shown=await page.locator('.rank-list li:visible').count();
+      while(shown<count){
+        assert.notEqual(await ranks.nth(shown-1).locator('b').textContent(),await ranks.nth(shown).locator('b').textContent());
+        await page.click('#more-ranks');
+        const next=await page.locator('.rank-list li:visible').count();
+        assert(next>shown);
+        shown=next;
+      }
+      assert(!await page.isVisible('#more-ranks'));
+      await page.goto(origin+'/decks/pairs/');
+      await page.locator('.pair summary').first().click();
+      assert.equal(await page.locator('.pair .tile:visible').count(),2);
+      await fits();
       await page.clock.install();
       await page.goto(origin+'/cards/'+id+'/');
       await page.locator('.quote b').filter({hasText:'60円 値下がり'}).waitFor();
@@ -778,6 +796,10 @@ try{
     };
     const supplyImage='https://hbb.afl.rakuten.co.jp/**';
     await page.route(supplyImage,r=>r.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240"/>'}));
+    await page.goto(preview+'/guides/');
+    assert.equal(await page.locator('.shelf section').count(),4);
+    if(await page.locator('.shelf .ad').count())await checkDisclosure();
+    await fits();
     for(const [key,article] of [['S01',2],['S02',3],['S03',4],['S07',19]]){
       if(paused.has(key)||!rowsWithAds.some(r=>r.id===key))continue;
       await page.goto(preview+paths[article]);

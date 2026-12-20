@@ -28,10 +28,17 @@ export async function initComparison(root){
   const search=createSearch(cards);
   const field=root.querySelector('input'),hits=document.getElementById('compare-hits');
   const panel=document.getElementById('comparison'),clear=root.querySelector('.compare-bar button');
+  function scrollHint(){
+    const remains=panel.scrollWidth-panel.clientWidth-panel.scrollLeft>1;
+    panel.classList.toggle('has-more',remains);
+    root.querySelector('.scroll-tip').hidden=panel.scrollWidth<=panel.clientWidth;
+  }
+  panel.addEventListener('scroll',scrollHint,{passive:true});
   function paint(){
     const ids=read().filter(id=>index.has(id));
     clear.disabled=!read().length;
     root.querySelector('[role=status]').textContent='選択中　'+ids.length+' / 3枚';
+    panel.classList.remove('has-more');
     root.querySelector('.scroll-tip').hidden=true;
     if(!ids.length){panel.innerHTML='<p>比較するカードを選んでください。</p>';return}
     const manual=readPrices();
@@ -47,11 +54,9 @@ export async function initComparison(root){
     });
     panel.innerHTML='<table><tbody>'+Object.keys(cells[0]).map(k=>'<tr><th scope="row">'+(k==='見出し'?'カード':k)+'</th>'+cells.map(cell=>'<td>'+cell[k]+'</td>').join('')+'</tr>').join('')+
       '</tbody></table><small>複数面の数値は面の順に表示。主な能力は検索用キーワードの抜粋です。カード名から詳細を開けます。</small>';
-    root.querySelector('.scroll-tip').hidden=panel.scrollWidth<=panel.clientWidth;
+    scrollHint();
   }
-  if(window.ResizeObserver)new ResizeObserver(()=>{
-    root.querySelector('.scroll-tip').hidden=panel.scrollWidth<=panel.clientWidth;
-  }).observe(panel);
+  if(window.ResizeObserver)new ResizeObserver(scrollHint).observe(panel);
   field.oninput=()=>{
     const q=field.value.trim();
     if(!q){hits.replaceChildren();return}

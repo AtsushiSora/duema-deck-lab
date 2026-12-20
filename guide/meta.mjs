@@ -42,7 +42,7 @@ export function renderMeta(week,decks,byID,render){
   const placed=weekly.reduce((sum,d)=>sum+d.count,0);
   const date=s=>s.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1年$2月$3日');
   // Recipes retain their URLs even when the weekly standings change.
-  const recipes=new Map();
+  const recipes=new Map(),badges=new Map();
   for(const [slug,d] of Object.entries(decks)){
     const rows=Object.entries(d.cards).map(([id,n])=>{
       const card=byID.get(id);
@@ -61,9 +61,11 @@ export function renderMeta(week,decks,byID,render){
       const edition=print===id?'':`<a class="recipe-print" href="${path}?print=${encodeURIComponent(print)}">購入リストの絵柄（${e(print.toUpperCase())}）</a>`;
       return `<li data-print="${e(print)}" data-count="${n}" data-product="${e(card.products?.[print]||'')}"><div><a href="${path}">${e(name)}</a>${edition}</div><b>${n}枚</b></li>`;
     }).join('');
+    const colors=[...new Set(d.focus.flatMap(id=>byID.get(id).civ.split('/')))];
+    badges.set(slug,'<span class="civilizations" title="キーカードの文明">'+colors.map(c=>'<span data-color="'+e(c)+'">'+e(c)+'</span>').join('')+'</span>');
+    const keyBlock=`<div class="meta-key" data-color="${e(byID.get(d.photo).civ.split('/')[0])}">${photoSlot(byID.get(d.photo),photo)}
+      <div><b>キーカード</b>${badges.get(slug)}${keyLinks}</div></div>`;
     const body=`<div class="meta-body">
-        <div class="meta-key">${photoSlot(byID.get(d.photo),photo)}
-        <div><b>キーカード</b>${keyLinks}</div></div>
         <dl><dt>強みと回し方</dt><dd>${e(d.plan)}</dd><dt>弱点</dt><dd>${e(d.weak)}</dd><dt>対策</dt><dd>${e(d.counter)}</dd></dl>
         <a class="btn try-deck" href="${origin}/#try=${game}">対戦アプリで試す ↗</a>
         <a class="more" href="${origin}/#cpu=${slug}">このデッキを相手にCPU練習 ↗</a>
@@ -79,7 +81,7 @@ export function renderMeta(week,decks,byID,render){
         <h3>構築例<span>40枚</span></h3>
         <ul class="meta-list">${recipe}</ul>
       </div>`;
-    recipes.set(slug,body);
+    recipes.set(slug,keyBlock+body);
     const path=metaPath(slug);
     const copies=new Map();
     for(const {count} of rows)copies.set(count,(copies.get(count)||0)+1);
@@ -96,7 +98,7 @@ export function renderMeta(week,decks,byID,render){
     const focus=d.focus.map(id=>'《'+byID.get(id).name+'》'+d.cards[id]+'枚').join('、');
     render(path,title,d.name+'の40枚のレシピ。'+focus+'を採用した構築例で、回し方と弱点、対策を解説します。'+result,
       `<article class="article" id="meta-week"><h1>${e(title)}</h1>
-       <p><b>${e(d.style)}</b></p>
+       <p><b>${e(d.style)}</b></p>${keyBlock}
        ${entry?`<p>${result}${e(trend(week,entry))} <a href="${e(week.source)}">週間集計 ↗</a></p>${baseline}<small>入賞件数は同じ系統の合計です。下の40枚は構築の一例です。</small>`:''}
        <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
        <h2>40枚の内訳</h2><p>全${rows.length}種類。${breakdown}です。</p>
@@ -109,7 +111,7 @@ export function renderMeta(week,decks,byID,render){
   }
   const parts=weekly.map(({slug,rank,count,deck:d})=>
     `<details class="meta-deck" id="meta-${slug}">
-      <summary><b>${rank}位</b><span>${e(d.name)}<small>${e(d.style)}</small><small>${e(trend(week,{slug,rank,count}))}</small></span><strong>${count}件</strong></summary>
+      <summary><b>${rank}位</b><span>${e(d.name)}${badges.get(slug)}<small>${e(d.style)}</small><small>${e(trend(week,{slug,rank,count}))}</small></span><strong>${count}件</strong></summary>
       <a class="more" href="${metaPath(slug)}">${e(d.name)}の個別レシピを見る →</a>
       ${recipes.get(slug)}
     </details>`);
@@ -118,7 +120,7 @@ export function renderMeta(week,decks,byID,render){
     <div class="meta-week"><b>オリジナルCS　入賞件数順</b><small>${date(week.from)} 〜 ${date(week.to)}</small></div>
     ${baseline}
     <p>この週の最多入賞は<a href="${metaPath(weekly[0].slug)}">${e(weekly[0].deck.name)}</a>。全${week.total}件のうち${weekly[0].count}件（${(weekly[0].count/week.total*100).toFixed(1)}％）です。練習では次の対策を試しましょう。${e(weekly[0].deck.counter)}</p>
-    ${parts.join('')}
+    <small>色のラベルはキーカードの文明です。</small>\n    ${parts.join('')}
     <details class="meta-sources">
       <summary>集計方法とレシピの出典</summary>
       <p><a href="${e(week.source)}">田園補完計画の週間集計 ↗</a>をもとに、同じ系統のデッキをまとめて入賞件数順に掲載しています。同数は同順位です。</p>

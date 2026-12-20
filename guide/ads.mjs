@@ -62,8 +62,10 @@ export function readAds(path,editions,paused=new Set()){
     const kind=validateAd(row);
     if(paused.has(id))continue;
     if(kind==='image'&&!article.has(id))cardImages.set(id,source);
-    const label=kind==='image'?'商品画像から楽天市場へ':'楽天市場で商品を確認する';
-    const block=`<aside class="ad"><b>広告</b>　${label}${source}<small>${e(row.name||id)}</small>${disclosure}</aside>`;
+    const label=kind==='image'?(article.has(id)?'楽天市場へ ↗':'商品画像から楽天市場へ'):'楽天市場で商品を確認する';
+    // Supply tiles already include the product name next to the original link.
+    const name=article.has(id)?'':`<small>${e(row.name||id)}</small>`;
+    const block=`<aside class="ad"><b>広告</b>　${label}${source}${name}${disclosure}</aside>`;
     ads.set(key,article.has(id)?block:`<template data-image="${e(id)}">${block}</template>`);
   }
   return {ads,cardImages};

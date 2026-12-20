@@ -34,7 +34,7 @@ export function newSet(byID,prints,geld){
     <section class="set-picks">
       <div class="heading"><div><small>PICK UP　｜　4枚で合体</small><h2>境界主クゥオーン・ゲルド</h2></div></div>
       <p>呪文を唱えたり、手札から捨てたりして、下の4種類を1枚ずつ墓地にそろえよう。</p>
-      <div class="assembly-grid">${geld.map(c=>showcaseCard(c,true,{print:c.id,symbols:false})).join('')}</div>
+      <div class="assembly-grid">${geld.map(c=>showcaseCard(c,true,{print:c.id})).join('')}</div>
       <div class="set-result">
         <b>墓地の4枚を合体させ、闇の1マナで召喚</b>
         <p>パワー666,666のワールド・ブレイカー。出たターンに相手プレイヤーを攻撃できます。</p>
