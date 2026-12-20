@@ -40,7 +40,7 @@ export function tile({id,name,civ,type,cost,faceName,number,power,prints,guide},
   let note='';
   if(order==='power'||order==='power-desc')note='パワー '+(power.split(' / ').find(p=>p!=='—')||'—');
   if(order==='prints')note='収録番号 '+(prints.length+1)+'件';
-  if(order==='guide'&&guide)note='解説あり';
+  if(order==='guide'&&guide)note='詳しい解説あり';
   return `<a class="tile" href="${cardPath(id)}${selected?'?print='+encodeURIComponent(selected):''}"><span class="gem" data-color="${e(civ.split('/')[0])}">${e(cost)}</span><span><b>${e(name)}</b><small>${faceName?e(faceName)+'　':''}${e(civ)}　${e(type)}${code?'　'+e(code.toUpperCase()):''}${note?'　'+e(note):''}</small></span><i>›</i></a>`;
 }
 export function productLabel(url) {

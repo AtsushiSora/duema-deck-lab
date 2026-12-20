@@ -8,6 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {cardPrintings} from '../dist/card-printings.js';
 import {escapeHTML as e,cardPath,tile,bookmark,resultTile,productLabel,editionLinks} from './assets/shared.js';
 import {paths,origin,page,grid,search,headline,home,markdown,storeLink} from './layout.mjs';
+import {playAdvice} from './play-guide.mjs';
 import {showcase} from './showcase.mjs';
 import {renderFeatures,featureLinks,tierGuide,suppliesByDeck} from './features.mjs';
 import {renderMeta,metaDecks,metaPath} from './meta.mjs';
@@ -222,7 +223,7 @@ render('/cards/','デュエマのカード一覧・収録番号検索',`デュ�
     <optgroup label="おすすめ">
       <option value="">大会採用順</option>
       ${cardImages.size?'<option value="photos">画像あり優先</option>':''}
-      <option value="guide">解説あり優先</option>
+      <option value="guide">詳しい解説を優先</option>
     </optgroup>
     <optgroup label="名前・収録番号">
       <option value="name">名前 昇順</option><option value="name-desc">名前 降順</option>
@@ -236,7 +237,7 @@ render('/cards/','デュエマのカード一覧・収録番号検索',`デュ�
       <option value="civ">文明順</option><option value="type">種類順</option><option value="prints">収録数 多い順</option>
     </optgroup>
   </select></label>
-  <div class="filter-actions"><label class="guided"><input type="checkbox" name="saved" value="1">お気に入り</label><label class="guided"><input type="checkbox" name="guide" value="1">解説あり（${cards.filter(c=>c.guide).length}種類）</label>
+  <div class="filter-actions"><label class="guided"><input type="checkbox" name="saved" value="1">お気に入り</label><label class="guided"><input type="checkbox" name="guide" value="1">詳しい解説あり（${cards.filter(c=>c.guide).length}種類）</label>
   ${cardImages.size?'<label class="guided"><input type="checkbox" name="photos" value="1">商品画像あり</label>':''}
   <button type="reset" class="sub">条件をクリア</button><button type="button" class="sub" id="save-filter">条件を保存</button></div></div>
   <details id="saved-filters" hidden></details></form>
@@ -244,6 +245,7 @@ render('/cards/','デュエマのカード一覧・収録番号検索',`デュ�
   <div class="catalog-status"><div class="result-tools"><p id="count" role="status">${count} 件</p>
   <div role="group" aria-label="表示形式"><button type="button" data-view="list" aria-pressed="true">リスト</button><button type="button" data-view="grid" aria-pressed="false">グリッド</button></div></div>
   <details><summary>検索のヒント</summary>
+  <p class="muted">全カードの詳細ページに「使い方」があります。「詳しい解説あり」を選ぶと、個別に執筆した解説のあるカードだけを表示します。</p>
   <p class="muted">例　<a href="/cards/?q=インフェル%20DM23RP1-TR9">インフェル DM23RP1-TR9</a> のように、名前と番号を空白で区切って探せます。</p>
   <p class="muted">ツインパクトの文明・コスト・種類は同じ面で絞り込みます。能力名は個別ページの「主な能力」が対象です。大会での採用数は、2015〜2026年の収録デッキ${records.length}件のメインデッキが対象です。</p>
   <p class="muted">収録番号順は一覧に表示中の番号、収録数順は登録された収録番号の数で並べます。パワー順は絞り込んだ面の値を使い、面の指定がなければ最初に記載されたパワーを使います。パワーのないカードは最後に並びます。</p>
@@ -299,6 +301,11 @@ function detail(c){
     </section>`;
   }).join('');
   const intro=tip?markdown(tip.text,byName)+'<a href="/cards/guide/">相性のよい組み合わせを読む →</a>':notes[id]?'<p>'+e(notes[id])+'</p>':'';
+  // Keep editorial notes separate from generated guidance for search and indexing.
+  const usage=intro||faces.map((face,i)=>{
+    const label=faces.length>1?face.name?.split(/\s*\/\s*/)[i]||face.name||face.typeText:'';
+    return '<p class="play-advice">'+(label?'<strong>'+e(label)+'</strong>':'')+e(playAdvice(face,tagsFor(face)))+'</p>';
+  }).join('')+'<small>カードの情報から自動作成した使い方の例です。</small>';
   const family=geld.includes(c);
   const browseCost=family?faces[1].cost:c.costs[0];
   const assembly=family?'<section><h2>墓地からゲルドを召喚するには</h2><p>下の４種類を１枚ずつ墓地にそろえ、闇の１コストを支払って合体召喚します。同じ種類を２枚持っていても、別の種類の代わりにはなりません。</p><div class="tiles">'+geld.map(x=>x.id===id?'<p aria-current="page">'+e(x.name)+'（このカード）</p>':tile(x)).join('')+'</div></section>':'';
@@ -315,7 +322,7 @@ function detail(c){
   const stats=faces.map(f=>[f.civilizationText||civ,f.costText?'コスト'+f.costText:'',f.typeText].filter(Boolean).join('・')).join(' / ');
   const adoption=examples.length?`掲載した大会デッキ${records.length}件のうち${examples.length}件で採用。`:mention;
   const printing=prints.length?`収録番号${versions.length}種類の絵柄と購入先を確認できます。`:'収録番号は'+(c.number||id).toUpperCase()+'です。';
-  const topics=[intro?'使い方':'',first?'採用デッキ':(rows||citations)?'大会採用例':'','収録番号'].filter(Boolean).join('・');
+  const topics=['使い方',first?'採用デッキ':(rows||citations)?'大会採用例':'','収録番号'].filter(Boolean).join('・');
   render(cardPath(id),name+(prints.length?'':'（'+(c.number||id).toUpperCase()+'）')+'｜'+topics,
     name+'（'+stats+'）。'+(example?example+'採用。':'')+adoption+printing,
     `<div class="name-row"><h1 id="card-name">${heading}</h1>${bookmark(id,name)}</div>
@@ -331,7 +338,7 @@ function detail(c){
     </section>`:''}
     ${prints.length?'<div id="print-options" role="group" aria-label="収録番号を選ぶ" hidden></div>':''}
     <div class="detail">
-    <div class="box stats" data-color="${e(civ.split('/')[0])}">${specs}<a class="browse" href="/cards/?civ=${encodeURIComponent(civ.split('/')[0])}&amp;cost=${browseCost>=10?'10%2B':browseCost??''}">近い条件のカードを一覧で見る →</a>${intro?'<div class="tips"><h2>使い方</h2>'+intro+'</div>':''}</div>
+    <div class="box stats" data-color="${e(civ.split('/')[0])}">${specs}<a class="browse" href="/cards/?civ=${encodeURIComponent(civ.split('/')[0])}&amp;cost=${browseCost>=10?'10%2B':browseCost??''}">近い条件のカードを一覧で見る →</a><div class="tips"><h2>使い方</h2>${usage}</div></div>
     <section id="printing" class="box purchase" tabindex="-1"><h2>絵柄と収録番号を確認</h2>
     ${prints.length?'<small>収録番号は'+versions.length+'種類あります。番号を選ぶと、絵柄や購入先を確認できます。</small>':''}
     <label>収録番号<select id="edition" ${prints.length?'':'disabled'}>${versions.map(p=>`<option value="${e(p)}" ${c.number&&p===id?'data-number="'+e(c.number)+'"':''} ${reference&&p===id?'data-reference="'+e(reference)+'"':''}>${e((p===id&&c.number||p).toUpperCase())}${descriptions[p]?'　'+descriptions[p]:''}</option>`).join('')}</select></label>

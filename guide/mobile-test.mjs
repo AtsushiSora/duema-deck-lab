@@ -217,6 +217,16 @@ try{
     }
     async function checkDiscovery(){
       const {page,capture,fits}=await openPage();
+      await page.goto(origin+'/cards/dm26rp4-018/');
+      const tips=page.locator('.tips .play-advice');
+      assert.equal(await tips.count(),2);
+      assert.match(await tips.first().innerText(),/ステイ・バースト/);
+      assert.match(await tips.last().innerText(),/バトルさせ/);
+      await page.locator('.tips').evaluate(el=>el.scrollIntoView({block:'center'}));
+      await fits();
+      await capture('guide-play-advice');
+      await page.locator('.jump-edition').click();
+      await page.waitForURL(/#printing$/);
       const field=page.locator('#filters input[type=search]');
       await page.goto(origin+'/cards/');
       await field.fill('へぶんずげーと');

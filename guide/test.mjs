@@ -31,6 +31,16 @@ test('all app cards and selectable art have a matching page',()=>{
     const html=get(cardPath(c.id));
     const heading=html.match(/<h1 id="card-name">([\s\S]*?)<\/h1>/)?.[1];
     assert.equal(heading?.replaceAll(/<\/?span>/g,''),escapeHTML(c.name),c.id);
+    const usage=html.match(/<div class="tips"><h2>使い方<\/h2>([\s\S]*?)<\/div>/)?.[1];
+    assert(usage?.replace(/<[^>]*>/g,'').trim(),c.id);
+    assert.doesNotMatch(usage,/undefined|NaN|\[object Object\]|null/);
+    const paragraphs=[...usage.matchAll(/<p class="play-advice">(?:<strong>(.*?)<\/strong>)?([^<]+)<\/p>/g)];
+    assert.equal(html.includes('自動作成した使い方'),!c.guide,c.id);
+    assert.equal(paragraphs.length,c.guide?0:c.faces?.length||1,c.id);
+    for(const [,label,body] of paragraphs){
+      if(c.faces)assert(label,c.id);
+      assert(body.trim().length>15&&body.length<=140,c.id);
+    }
     // The guide includes article printings in addition to the game's selectable art.
     const versions=new Set([c.id,...c.prints]);
     for(const p of cardPrintings(c.id))assert(versions.has(p.id),p.id);
@@ -267,6 +277,15 @@ test('product destinations are unique, and held editions use search only',()=>{
   assert(existsSync(new URL(output+'/share.jpg',import.meta.url)));
 });
 
+test('play advice distinguishes timing, thresholds, multiple faces and other editions',()=>{
+  assert.match(get(cardPath('dm01-042')),/パワー4000/);
+  assert.match(get(cardPath('dm01-101')),/パワー2000以下の相手/);
+  assert.match(get(cardPath('dm14-015')),/合わせて6体/);
+  assert.match(get(cardPath('dm24rp3-065')),/パワーを3000下げて/);
+  assert.match(get(cardPath('dmrp08-s08')),/スマッシュ・バースト[^<]+<\/p><p class="play-advice"><strong>絶対無敵シールド<\/strong>敗北/);
+  for(const id of ['dm06-s08','dmex04-001'])assert.match(get(cardPath(id)),/シールドを墓地に送れる/);
+});
+
 test('first page, guided cards and same-face filters including linked cards',()=>{
   const search=createSearch(cards);
   const html=get('/cards/');
@@ -279,6 +298,8 @@ test('first page, guided cards and same-face filters including linked cards',()=
     assert.match(hits[0].name,/^銃初逆夢/);
   }
   const guided=search({guide:'1'}).hits;
+  assert(html.includes('詳しい解説あり（'+guided.length+'種類）'));
+  assert(html.includes('全カードの詳細ページに「使い方」があります'));
   assert.equal(guided.length,504);
   assert.equal(new Set(guided.map(c=>c.name)).size,504);
   assert(cards.slice(0,37).every(c=>c.guide));
