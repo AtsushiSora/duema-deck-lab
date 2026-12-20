@@ -223,13 +223,13 @@ test('Worker API requests reject redirects without sending credentials to anothe
   }
 });
 
-test('a catalog of 1510 prices cycles within the 12-hour expiry and detects reductions on the next pass',async()=>{
+test('the full product catalog cycles within 12 hours and detects reductions on the next pass',async()=>{
   const {env,writes}=setup();
   env.PRICE_SYNC='1';
   env.RANKING.get=async()=>writes.at(-1)?.data;
   const minutes=priceCron.split(' ')[0].split(',').map(Number);
   assert.deepEqual(minutes,[2,7,12,17,22,27,32,37,42,47,52,57]);
-  const size=1510;
+  const size=Object.keys(JSON.parse(readFileSync(new URL('./products.json',import.meta.url)))).length;
   const catalog=Object.fromEntries(Array.from({length:size},(_,i)=>
     ['https://item.rakuten.co.jp/example/p'+i+'/',{edition:'p'+i,card}]));
   const targets=Object.keys(catalog);
@@ -239,17 +239,19 @@ test('a catalog of 1510 prices cycles within the 12-hour expiry and detects redu
     return {ok:true,json:async()=>({Items:[{...item,itemUrl:listing,itemPrice:n<=size?150:100}]})};
   };
   let now=noon;
-  for(let pass=0;pass<126;pass++){
+  for(let pass=0;n<=size;pass++){
     now=noon+pass*300000;
+    assert.ok(now-noon<12*3600000,'price refresh must revisit the first listing before it expires');
+    const before=n;
     await refreshPrices(env,catalog,now,request,()=>{});
+    assert.ok(n>before&&n-before<=16);
     if(writes.length>1)writes.shift();
   }
   const result=await (await servePrices(env,catalog,now)).json();
-  assert.equal(n,1512);
   assert.equal(Object.keys(result).length,size);
   assert.equal(result.p0.previous,150);
   assert.equal(result.p0.price,100);
-  assert.equal(result.p1509.price,150);
+  assert.equal(result['p'+(size-1)].price,150);
 });
 
 test('interrupted price checks checkpoint only verified results and resume at the failed listing',async()=>{

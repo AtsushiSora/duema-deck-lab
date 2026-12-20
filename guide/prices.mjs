@@ -43,7 +43,8 @@ export async function refreshPrices(env,catalog,now=Date.now(),request=fetch,wai
   const state=await env.RANKING.get(kvKey,'json');
   const values=publicQuotes(catalog,state,now);
   let cursor=Number.isSafeInteger(state?.cursor)&&state.cursor>=0?state.cursor%entries.length:0;
-  const batch=Math.min(12,entries.length);
+  // 2,010 listings in 126 runs (10.5 hours), leaving time for retries.
+  const batch=Math.min(entries.length,16);
   // Save a partial pass once. Rate limits and timeouts must not discard
   // the successful lookups, or turn the interrupted listing into a sellout.
   let completed=0;

@@ -1,7 +1,7 @@
 import {nameKey} from '../dist/catalogue.js';
 import {editionLinks} from './assets/shared.js';
 
-export const milestones=[300,500,1000,1150,1500];
+export const milestones=[300,500,1000,1150,1500,2000];
 
 // Count published deck appearances separately from tournament articles.
 import published from './event-cards.json' with {type:'json'};
