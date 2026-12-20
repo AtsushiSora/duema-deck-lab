@@ -50,10 +50,13 @@ export function editionLinks(name,print,url,reference) {
 export function bookmark(id,name){
   return `<button class="bookmark" hidden type="button" data-card="${escapeHTML(id)}" aria-pressed="false" aria-label="${escapeHTML(name)}のお気に入り"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4q0-1 1-1h12q1 0 1 1v17l-7-5z"/></svg></button>`;
 }
+export function photoSlot(card,printing){
+  if(!card.photos?.includes(printing))return '';
+  const page=Number.isInteger(card.photoPage)?' data-photo-page="'+card.photoPage+'"':'';
+  return `<div class="list-photo" data-photo="${escapeHTML(printing)}"${page}><span>楽天広告 ↗</span></div>`;
+}
 export function resultTile(card,printing=resultPrinting(card)){
-  const photo=card.photos?.includes(printing)?
-    `<div class="list-photo" data-photo="${escapeHTML(printing)}"><span>楽天広告 ↗</span></div>`:'';
-  return '<div class="result-row">'+photo+tile(card,printing)+bookmark(card.id,card.name)+'</div>';
+  return '<div class="result-row">'+photoSlot(card,printing)+tile(card,printing)+bookmark(card.id,card.name)+'</div>';
 }
 
 // Use one entry per category on the Japanese calendar day. When a category

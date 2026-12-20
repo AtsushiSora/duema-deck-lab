@@ -1,4 +1,4 @@
-import {escapeHTML as e,cardPath} from './assets/shared.js';
+import {escapeHTML as e,cardPath,photoSlot} from './assets/shared.js';
 import {origin,paths} from './layout.mjs';
 import decks from './meta-decks.json' with {type:'json'};
 
@@ -62,7 +62,7 @@ export function renderMeta(week,decks,byID,render){
       return `<li data-print="${e(print)}" data-count="${n}" data-product="${e(card.products?.[print]||'')}"><div><a href="${path}">${e(name)}</a>${edition}</div><b>${n}枚</b></li>`;
     }).join('');
     const body=`<div class="meta-body">
-        <div class="meta-key">${photo?'<div class="list-photo" data-photo="'+e(photo)+'"><span>楽天広告 ↗</span></div>':''}
+        <div class="meta-key">${photoSlot(byID.get(d.photo),photo)}
         <div><b>キーカード</b>${keyLinks}</div></div>
         <dl><dt>強みと回し方</dt><dd>${e(d.plan)}</dd><dt>弱点</dt><dd>${e(d.weak)}</dd><dt>対策</dt><dd>${e(d.counter)}</dd></dl>
         <a class="btn try-deck" href="${origin}/#try=${game}">対戦アプリで試す ↗</a>

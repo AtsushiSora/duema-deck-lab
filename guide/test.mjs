@@ -61,6 +61,19 @@ test('photo index only contains active card snippets, and filters by the request
     if(products[row.id]&&validateAd(row)==='image')sources[row.id]=row.source;
   }
   assert.deepEqual(JSON.parse(read('/photo-links.json')),sources);
+  const pages=photoPages(cards);
+  assert.equal(pages.length,adsPath&&Object.keys(sources).length?Math.ceil(cards.length/pageSize):0);
+  for(const [i,{file}] of pages.entries()){
+    const expected={};
+    for(const card of cards.slice(i*pageSize,(i+1)*pageSize)){
+      for(const id of card.photos||[]){
+        assert.equal(card.photoPage,i);
+        assert(resultTile(card,id).includes('data-photo-page="'+i+'"'));
+        expected[id]=sources[id];
+      }
+    }
+    assert.deepEqual(JSON.parse(read('/'+file)),expected,file);
+  }
   assert.equal(get('/cards/').includes('name="photos"'),!!Object.keys(sources).length);
   for(const c of cards){
     assert.deepEqual(c.photos||[],[c.id,...c.prints].filter(p=>sources[p]),c.id);
@@ -389,7 +402,7 @@ test('DM26-RP4 guide maps every printing and all four pieces to the correct face
 
 import {milestones,photoKey,planReviews} from './queue.mjs';
 import {report,guidePaths} from './metrics.mjs';
-import {checkFiles,checkPublicContent} from './output.mjs';
+import {checkFiles,checkPublicContent,photoPages} from './output.mjs';
 import {fileURLToPath} from 'node:url';
 import {nameKey} from '../dist/catalogue.js';
 test('delivery contains only approved static files, without private input, old artwork or analytics tags',()=>{
@@ -588,7 +601,7 @@ if(affiliate)test('live release contains exactly the reviewed snippets on the in
   for(const path of files){
     const raw=readFileSync(tree+'/'+path);
     // Exact ID and source equality for this file is audited in the photo index test.
-    if(path==='photo-links.json')continue;
+    if(/^photo-links(-\d+)?\.json$/.test(path))continue;
     if(!expected.has(path)){checkPublicContent(path,raw);continue}
     let html=raw.toString();
     const block=path==='index.html'?'<div class="spot-product">':'<aside class="ad">';

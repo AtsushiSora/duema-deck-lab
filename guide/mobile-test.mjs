@@ -124,6 +124,11 @@ try{
       if(!card.photos?.includes(alt))return;
       const {page,capture,fits}=await openPage();
       let requests=0;
+      const photoRequests=[];
+      page.on('request',req=>{
+        const path=new URL(req.url()).pathname;
+        if(path.startsWith('/photo-links'))photoRequests.push(path);
+      });
       await page.route('https://hbb.afl.rakuten.co.jp/**',route=>{
         requests++;
         return route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="171" height="240"><rect width="100%" height="100%" fill="#15547d"/></svg>'});
@@ -135,10 +140,12 @@ try{
       await page.check('#filters [name=photos]');
       await page.getByText('0 件',{exact:true}).waitFor();
       assert.equal(requests,0);
+      assert.deepEqual(photoRequests,[]);
       await page.fill('#filters input[type=search]',alt);
       await row.scrollIntoViewIfNeeded();
       await row.locator('.list-photo img').waitFor();
       assert.equal(await row.locator('.tile').getAttribute('href'),'/cards/'+base+'/?print='+alt);
+      assert.deepEqual(photoRequests,['/photo-links-'+card.photoPage+'.json']);
       const link=await row.locator('.list-photo a').getAttribute('href');
       assert.equal(new URL(link).searchParams.get('pc'),card.products[alt]);
       await fits();
@@ -172,6 +179,14 @@ try{
       await row.locator('img').waitFor();
       assert.equal(await page.locator('#results .list-photo').count(),36);
       assert(await page.locator('#results img').count()<36);
+      assert(!photoRequests.includes('/photo-links.json'));
+      photoRequests.length=0;
+      await page.goto(preview+'/cards/');
+      await row.scrollIntoViewIfNeeded();
+      await row.locator('img').waitFor();
+      await page.locator('#results .list-photo').last().scrollIntoViewIfNeeded();
+      await page.locator('#results .list-photo').last().locator('img').waitFor();
+      assert.deepEqual(photoRequests,['/photo-links-0.json']);
       await fits();
       // A shop-only reprint must never donate its picture to the base card.
       const reprints=JSON.parse(readFileSync(new URL('product-printings.json',import.meta.url)));
@@ -264,6 +279,14 @@ try{
       await page.click('[data-bulk]');
       assert.match(await page.innerText('.basket [role=status]'),/すでに/);
       await fits();
+      const controls=await page.locator('.basket-inventory > *').evaluateAll(nodes=>nodes.map(node=>{
+        const {top,height}=node.getBoundingClientRect();
+        return {top,height};
+      }));
+      const [filter,apply,reset]=controls;
+      assert(filter.height<=46,'不足のみ表示 must fit on one line at '+width);
+      assert.equal(apply.top,reset.top);
+      if(width<=540)assert(filter.top+filter.height<=apply.top);
       await capture('guide-by-shop');
       await page.click('.basket [role=status] a');
       await page.locator('.basket h2').waitFor();

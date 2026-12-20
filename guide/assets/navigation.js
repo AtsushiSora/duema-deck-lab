@@ -1,8 +1,17 @@
 import {resultTile} from './shared.js';
 
-// A single validated catalogue of original image links, loaded on first use.
-// Insert only the exact edition when its row becomes visible.
-let photoLinks;
+// Share in-flight requests across visible rows. Only older pages lack a group number.
+const photoLinks=new Map();
+function loadPhotos(page){
+  const url=page===undefined?'/photo-links.json':'/photo-links-'+page+'.json';
+  if(!photoLinks.has(url)){
+    photoLinks.set(url,fetch(url).then(response=>{
+      if(!response.ok)throw Error('photo links');
+      return response.json();
+    }).catch(error=>{photoLinks.delete(url);throw error}));
+  }
+  return photoLinks.get(url);
+}
 const observers=new WeakMap();
 export function showPhotos(root){
   observers.get(root)?.disconnect();
@@ -10,11 +19,7 @@ export function showPhotos(root){
   if(!slots.length)return;
   async function mount(slot){
     try{
-      photoLinks??=fetch('/photo-links.json').then(response=>{
-        if(!response.ok)throw Error('photo links');
-        return response.json();
-      }).catch(error=>{photoLinks=null;throw error});
-      const source=(await photoLinks)[slot.dataset.photo];
+      const source=(await loadPhotos(slot.dataset.photoPage))[slot.dataset.photo];
       if(!slot.isConnected||slot.querySelector('a'))return;
       if(!source){slot.remove();return}
       const template=document.createElement('template');

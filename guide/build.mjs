@@ -1,7 +1,7 @@
 import {STARTER25_DATA} from '../dist/starter25-data.js';
 import {coverage,references,history} from './events.mjs';
 import {readFileSync,readdirSync,mkdirSync,writeFileSync,copyFileSync} from 'node:fs';
-import {assets,checkFiles} from './output.mjs';
+import {assets,checkFiles,photoPages} from './output.mjs';
 import {gzipSync} from 'node:zlib';
 import {pageSize} from './assets/catalog.js';
 import {fileURLToPath} from 'node:url';
@@ -180,15 +180,22 @@ render('/cards/events/','大会デッキの採用カード一覧',
   `大会デッキ${records.length}件に入った${featured.length}種類を採用件数順に紹介。各カードから採用枚数や組み合わせを確認できます。`,
   `<h1>大会デッキの採用カード一覧</h1><a href="/cards/ranking/">最新年度の採用ランキング →</a><p>2015〜2026年度の大会記録から、当サイトに収録した${records.length}件のメインデッキを集計しました。全${featured.length}種類を採用デッキ数が多い順に、同数なら合計枚数順に掲載しています。</p><p>同じ大会の複数のデッキを含みます。時期やルールが異なるため、現在の流行や勝率はこの数値だけでは判断できません。</p><a href="/decks/meta/">大会での組み合わせの読み方 →</a>${groups.join('')}${coverageList}`);
 // Keep ad markup out of the search index and the shopping list.
-for(const card of cards){
+for(const [index,card] of cards.entries()){
   const ids=[card.id,...card.prints];
   const photos=ids.filter(id=>cardImages.has(id));
-  if(photos.length)card.photos=photos;
+  if(photos.length){
+    card.photos=photos;
+    card.photoPage=Math.floor(index/pageSize);
+  }
   const links=ids.filter(id=>products[id]);
   if(links.length)card.products=Object.fromEntries(links.map(id=>[id,products[id]]));
 }
 write('/guide-prices.json','{}');
+// Keep the full index for the ranking build and earlier clients.
 write('/photo-links.json',JSON.stringify(Object.fromEntries(cardImages)));
+for(const {file,ids} of photoPages(cards)){
+  write('/'+file,JSON.stringify(Object.fromEntries(ids.map(id=>[id,cardImages.get(id)]))));
+}
 const catalog=JSON.stringify(cards);
 write('/cards.json',catalog);
 write('/cards.json.gz',gzipSync(catalog,{level:9}));

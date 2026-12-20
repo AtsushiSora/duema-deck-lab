@@ -226,6 +226,12 @@ footer{margin-top:40px}
 @media(max-width:360px){.basket-tools{font-size:13px}.basket-tools button.sub{padding-inline:9px}.basket,.buy-row{padding:10px}}
 .basket-tools{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:space-between;font-size:14px}
 .basket-tools label{display:inline-flex;min-height:44px;align-items:center;gap:5px;cursor:pointer}
+.basket-inventory label{flex-basis:auto}
+@media(max-width:540px){
+  .basket-inventory{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:0}
+  .basket-inventory label{grid-column:1/-1}
+  .basket-inventory button.sub{grid-column:auto;padding-inline:6px}
+}
 .basket-tools input:focus-visible{outline:3px solid var(--blue)}
 .basket-tools input{margin:0;min-height:0;flex:none;width:19px;height:19px;accent-color:var(--blue)}
 .basket-tools select{width:auto;background:var(--paper);font-size:16px;padding:5px;border:1px solid var(--line);border-radius:8px;height:44px}

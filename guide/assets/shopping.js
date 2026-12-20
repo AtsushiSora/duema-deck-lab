@@ -209,7 +209,7 @@ export async function startList(root){
     const total=totalNeeded(rows);
     root.innerHTML=origin+`<section class="basket">
       <h2 aria-live="polite"></h2>
-      <div class="basket-tools"><label><input type="checkbox"> 不足のみ表示</label>
+      <div class="basket-tools basket-inventory"><label><input type="checkbox"> 不足のみ表示</label>
       <button class="sub" data-import>所持一覧を反映</button><button class="sub" data-reset>入力をクリア</button></div>
       <div class="basket-tools"><label><input type="checkbox" data-exact> 指定の収録番号だけでそろえる</label></div>
       <small data-stock-note></small>
