@@ -1,7 +1,7 @@
 // Private inventory for editorial checks. Output contains no tracking codes.
 import {readFileSync} from 'node:fs';
 import {destinations,validateAd} from './ads.mjs';
-import {planReviews,milestones} from './queue.mjs';
+import {planReviews} from './queue.mjs';
 import {editionLinks} from './assets/shared.js';
 
 const read=path=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
@@ -17,7 +17,7 @@ const plan=planReviews(cards,read('../dist/champion-decks.json').records,ready,p
 const queue=cards.filter(c=>!done.includes(c)&&versions(c).some(p=>destinations.has(p)&&!paused.has(p)));
 const label=s=>s.replace(/[|\[\]]/g,' ');
 console.log('# 楽天画像の確認表\n');
-console.log('発行原文あり　カード '+plan.count+'種類・'+number+'版、用品 '+(ready.size-number)+'件。'+milestones.map(n=>n+'種類まで残り'+Math.max(0,n-plan.count)+'種類').join('、')+'。\n');
+console.log('発行原文あり　カード '+plan.count+'種類・'+number+'版、用品 '+(ready.size-number)+'件。全'+plan.total+'種類まで残り'+(plan.total-plan.count)+'種類（候補'+plan.queue.length+'種類、全版停止中'+plan.held+'種類）。\n');
 if(queue.length){
 console.log('## 次に確認するカード\n');
 console.log('同じカードの再録は重複して数えない。以下は通常の商品ページを確認し、画像広告の原文が未取得のカード。購入欄を確認した時点で一部の状態ランクのみ在庫がある商品を含む。公開前に番号と在庫を再確認する。\n');
@@ -54,14 +54,14 @@ if(Object.keys(candidates).length){
   }
 }
 
-for(const target of milestones){
+for(const target of plan.targets){
   const rows=plan.queue.filter(r=>r.target===target);
   if(!rows.length)continue;
   console.log('\n## '+target+'種類へ向けた確認候補　'+rows.length+'種類\n');
   console.log('未掲載。大会デッキ、公式大会リスト、新弾、商品候補、使い方記事の順で確認します。採用数は収録した大会資料内のデッキ数です。検索結果だけで採用しません。\n');
   console.log('|順番|カード|版|選定理由|確認先|\n|---|---|---|---|---|');
   for(const {rank,card,id,number,url,tier,decks,reports,year,links} of rows){
-    const reason=[year+'年度までに'+decks+'件','公式大会記事'+reports+'件','新弾','商品候補あり','解説あり','その他'][tier];
+    const reason=decks?year+'年度までに'+decks+'件':reports?'公式大会記事'+reports+'件':['','','新弾','商品候補あり','解説あり','その他'][tier];
     console.log('|'+rank+'|'+label(card.name)+'|['+number+'](http://127.0.0.1:4174/cards/'+card.id+'/?print='+id+')|'+reason+'|'+(url?'[候補]('+url+') ／ ':'')+'[楽天検索]('+links.product+')|');
   }
 }

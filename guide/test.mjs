@@ -368,7 +368,7 @@ test('DM26-RP4 guide maps every printing and all four pieces to the correct face
  }
 });
 
-import {milestones,planReviews} from './queue.mjs';
+import {milestones,photoKey,planReviews} from './queue.mjs';
 import {report,guidePaths} from './metrics.mjs';
 import {checkFiles,checkPublicContent} from './output.mjs';
 import {fileURLToPath} from 'node:url';
@@ -395,15 +395,24 @@ test('review queue excludes confirmed names and paused editions and never promot
   const ready=new Set(Object.keys(products)),pausedIDs=new Set(['dm26rp4-SEC001a']);
   const records=JSON.parse(readFileSync(new URL('../dist/champion-decks.json',import.meta.url))).records;
   const candidates=JSON.parse(readFileSync(new URL('product-candidates.json',import.meta.url)));
-  const {queue,count}=planReviews(cards,records,ready,pausedIDs,candidates,destinations);
-  assert.equal(queue.length,Math.max(0,milestones.at(-1)-count));
+  const {queue,count,total,targets,held}=planReviews(cards,records,ready,pausedIDs,candidates,destinations);
+  assert.equal(total,new Set(cards.map(c=>photoKey(c.name))).size);
+  assert.equal(targets.at(-1),total);
+  assert.equal(queue.length,total-count-held);
   assert.equal(queue.filter(row=>row.target===300).length,Math.max(0,300-count));
-  assert.equal(new Set(queue.map(r=>nameKey(r.card.name))).size,queue.length);
+  assert.equal(new Set(queue.map(r=>photoKey(r.card.name))).size,queue.length);
   for(const {card,id,links} of queue){
     assert(![card.id,...card.prints].some(p=>ready.has(p)));
     assert(!pausedIDs.has(id));
     assert(links.product.startsWith('https://search.rakuten.co.jp/'));
   }
+});
+test('photo coverage combines spacing variants, excludes partner cards and separates paused names',()=>{
+  const sample=['アイドルマスター レオ','アイドルマスターレオ','キズナ・チャージャー','保留','追加分']
+    .map((name,i)=>({id:'dm01-00'+i,name,prints:[]}));
+  const {total,count,held,queue}=planReviews(sample,[],new Set(['dm01-001']),new Set(['dm01-003']),{},new Map());
+  assert.deepEqual([total,count,held],[3,1,1]);
+  assert.deepEqual(queue.map(r=>[r.card.name,r.rank,r.target]),[['追加分',2,3]]);
 });
 test('review priority includes extra zones and counts each deck once',()=>{
   const [main,extra]=cards.slice(0,2);
@@ -417,12 +426,16 @@ test('review priority includes extra zones and counts each deck once',()=>{
 });
 test('a second printing does not advance any Rakuten review milestone',()=>{
   const withPrint=cards.find(c=>c.prints.length);
-  const others=cards.filter(c=>c!==withPrint).slice(0,milestones.at(-1)-1);
+  const unique=new Map(cards.map(c=>[photoKey(c.name),c]));
+  unique.delete(photoKey(withPrint.name));
+  const others=[...unique.values()].slice(0,milestones.at(-1)+3);
+  const sample=[withPrint,...others];
   for(const n of milestones.flatMap(target=>[target-1,target])){
     const ready=new Set([withPrint.id,withPrint.prints[0],...others.slice(0,n-1).map(c=>c.id)]);
-    const {count,queue}=planReviews(cards,[],ready,new Set(),{},new Map());
+    const {count,queue}=planReviews(sample,[],ready,new Set(),{},new Map());
     assert.equal(count,n);
-    assert.equal(queue.length,milestones.at(-1)-n);
+    assert.equal(queue.length,sample.length-n);
+    assert.equal(queue.at(-1).target,sample.length);
     for(const [i,target] of milestones.entries()){
       const start=Math.max(milestones[i-1]||0,n);
       assert.equal(queue.filter(x=>x.target===target).length,Math.max(0,target-start));

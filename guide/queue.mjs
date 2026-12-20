@@ -2,14 +2,19 @@ import {nameKey} from '../dist/catalogue.js';
 import {editionLinks} from './assets/shared.js';
 
 export const milestones=[300,500,1000,1150,1500,2000];
+// Group spelling variants only for photo coverage. Edition IDs and saved decks stay distinct.
+export const photoKey=name=>nameKey(name).replace(/\s/g,'');
+const excluded=photoKey('キズナ・チャージャー');
 
 // Count published deck appearances separately from tournament articles.
 import published from './event-cards.json' with {type:'json'};
 const articles=new Map();
 for(const cards of Object.values(published))for(const id of Object.keys(cards))articles.set(id,(articles.get(id)||0)+1);
 export function planReviews(cards,records,ready,paused,candidates,products){
-  const ids=new Map(),stats=new Map();
+  const ids=new Map(),stats=new Map(),names=new Set();
   for(const card of cards){
+    if(card.id==='dm23bd4-010'||photoKey(card.name)===excluded)continue;
+    names.add(photoKey(card.name));
     for(const id of [card.id,...card.prints])ids.set(id,card);
   }
   for(const record of records){
@@ -24,12 +29,15 @@ export function planReviews(cards,records,ready,paused,candidates,products){
   }
   const used=new Set();
   for(const id of ready){
-    if(ids.has(id)&&!paused.has(id))used.add(nameKey(ids.get(id).name));
+    if(ids.has(id)&&!paused.has(id))used.add(photoKey(ids.get(id).name));
   }
-  const count=used.size;
+  const count=used.size,total=names.size;
+  const targets=milestones.filter(n=>n<total);
+  for(let n=3000;n<total;n+=1000)targets.push(n);
+  if(total)targets.push(total);
   const rows=[];
   for(const card of cards){
-    if(card.id==='dm23bd4-010'||used.has(nameKey(card.name)))continue;
+    if(!ids.has(card.id)||used.has(photoKey(card.name)))continue;
     const versions=[card.id,...card.prints].filter(id=>!paused.has(id));
     if(!versions.length)continue;
     const source=versions.find(id=>products.has(id))||versions.find(id=>Object.hasOwn(candidates,id));
@@ -46,11 +54,10 @@ export function planReviews(cards,records,ready,paused,candidates,products){
   rows.sort((a,b)=>a.tier-b.tier||b.year-a.year||b.decks-a.decks||b.reports-a.reports||Number(!!b.card.guide)-Number(!!a.card.guide)||a.id.localeCompare(b.id,'en'));
   const queue=[];
   for(const row of rows){
-    if(used.size>=milestones.at(-1))break;
-    const key=nameKey(row.card.name);
+    const key=photoKey(row.card.name);
     if(used.has(key))continue;
     used.add(key);
-    queue.push({...row,rank:used.size,target:milestones.find(n=>n>=used.size)});
+    queue.push({...row,rank:used.size,target:targets.find(n=>n>=used.size)});
   }
-  return {count,queue};
+  return {count,total,targets,queue,held:total-used.size};
 }
