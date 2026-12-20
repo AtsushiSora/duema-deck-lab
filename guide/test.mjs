@@ -291,7 +291,8 @@ test('first page, guided cards and same-face filters including linked cards',()=
   const search=createSearch(cards);
   const html=get('/cards/');
   const first=cards.slice(0,pageSize).map(c=>resultTile(c)).join('');
-  assert(html.includes('id="results" class="tiles">'+first+'</div>'));
+  assert(html.includes('id="results" class="tiles image-grid">'+first+'</div>'));
+  assert.deepEqual([...html.matchAll(/data-view="(\w+)" aria-controls="results" aria-pressed="(\w+)"/g)].map(m=>m.slice(1)),[['grid','true'],['list','false'],['album','false']]);
   assert(html.includes('1 / '+Math.ceil(cards.length/pageSize)));
   for(const q of ['鉄初逆夢','銃初逆夢 ザ・ウィニー']){
     const {hits}=search({q});
@@ -370,7 +371,7 @@ test('debut uses the first known release across editions and keeps unknown promo
   assert.equal(cards.find(c=>c.id==='dmx09-002').debut,20020000);
   const reprint=search({q:'dm24sd2-006',order:'debut-desc'}).hits[0];
   assert.equal(reprint.id,'dm16-007');
-  assert.match(resultTile(reprint,'dm24sd2-006','debut-desc'),/DM24SD2-006.*初登場 2005年12月17日/);
+  assert.match(resultTile(reprint,'dm24sd2-006','debut-desc'),/DM24SD2-006.*初登場 2005年12月17日/s);
   const dates=[20220400,20220331,20220000,20230331,20230400,20230400,undefined];
   const rows=dates.map((debut,i)=>({...cards[i],debut}));
   const custom=createSearch(rows);

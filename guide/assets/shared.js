@@ -44,7 +44,7 @@ function debutLabel(date){
   const year=Math.floor(date/10000),month=Math.floor(date/100)%100,day=date%100;
   return year+(month?'年'+month+'月'+(day?day+'日':''):'年度');
 }
-export function tile({id,name,civ,type,cost,faceName,number,power,prints,guide,debut},printing='',order='') {
+export function tile({id,name,civ,type,cost,faceName,number,power,prints,guide,debut},printing='',order='',catalog=false) {
   const e=escapeHTML;
   const selected=typeof printing==='string'&&printing&&printing!==id?printing:'';
   const code=selected||(['number','number-desc'].includes(order)?number||id:'');
@@ -53,7 +53,19 @@ export function tile({id,name,civ,type,cost,faceName,number,power,prints,guide,d
   if(order==='prints')note='収録番号 '+(prints.length+1)+'件';
   if(order==='guide'&&guide)note='詳しい解説あり';
   if((order==='debut'||order==='debut-desc')&&debut)note='初登場 '+debutLabel(debut);
-  return `<a class="tile" href="${cardPath(id)}${selected?'?print='+encodeURIComponent(selected):''}"><span class="gem" data-color="${e(civ.split('/')[0])}">${e(cost)}</span><span><b>${e(name)}</b><small>${faceName?e(faceName)+'　':''}${e(civ)}　${e(type)}${code?'　'+e(code.toUpperCase()):''}${note?'　'+e(note):''}</small></span><i>›</i></a>`;
+  const href=cardPath(id)+(selected?'?print='+encodeURIComponent(selected):'');
+  const gem=`<span class="gem" data-color="${e(civ.split('/')[0])}">${e(cost)}</span>`;
+  const meta=`${e(civ)}　${e(type)}${code?'　'+e(code.toUpperCase()):''}`;
+  if(catalog){
+    const print=(selected||number||id).toUpperCase();
+    return `<a class="tile" href="${href}">${gem}<span class="catalog-copy">
+      <small class="catalog-number">${e(print)}</small><b>${e(name)}</b>
+      ${faceName?'<small>'+e(faceName)+'</small>':''}<small class="catalog-type">${meta}</small>
+      ${note?'<small>'+e(note)+'</small>':''}
+      <span class="catalog-mana">${e(civ)}${cost==='—'?'':' ・ '+e(cost)+'マナ'}</span>
+    </span><i>›</i></a>`;
+  }
+  return `<a class="tile" href="${href}">${gem}<span><b>${e(name)}</b><small>${faceName?e(faceName)+'　':''}${meta}${note?'　'+e(note):''}</small></span><i>›</i></a>`;
 }
 export function productLabel(url) {
   return url?'楽天市場でこのカードを見る ↗':'楽天市場でこのカードを検索 ↗';
@@ -73,7 +85,7 @@ export function photoSlot(card,printing){
   return `<div class="list-photo" data-photo="${escapeHTML(printing)}"${page}><span>楽天広告 ↗</span></div>`;
 }
 export function resultTile(card,printing=resultPrinting(card),order=''){
-  return '<div class="result-row">'+photoSlot(card,printing)+tile(card,printing,order)+bookmark(card.id,card.name)+'</div>';
+  return `<div class="result-row" data-color="${escapeHTML(card.civ.split('/')[0])}">`+photoSlot(card,printing)+tile(card,printing,order,true)+bookmark(card.id,card.name)+'</div>';
 }
 
 // Use one entry per category on the Japanese calendar day. When a category

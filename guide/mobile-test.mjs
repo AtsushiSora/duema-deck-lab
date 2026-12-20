@@ -268,7 +268,26 @@ try{
       await page.click('#next');
       await page.locator('#page').filter({hasText:'2 /'}).waitFor();
       assert.equal(await order.inputValue(),'power-desc');
+      const activeView=page.locator('[data-view][aria-pressed=true]');
+      const columns=()=>page.locator('#results').evaluate(el=>getComputedStyle(el).gridTemplateColumns.split(' ').length);
+      const resultLinks=()=>page.locator('#results .tile').evaluateAll(links=>links.map(a=>a.href));
+      const before=await resultLinks();
+      assert.equal(await activeView.getAttribute('data-view'),'grid');
+      assert.equal(await columns(),width<600?2:5);
+      await page.click('[data-view=list]');
+      assert.equal(await activeView.getAttribute('data-view'),'list');
+      assert.equal(await columns(),width<600?1:3);
+      await fits();
+      await page.click('[data-view=album]');
+      assert.equal(await columns(),width<600?3:8);
+      await fits();
+      await page.reload();
+      await page.locator('#page').filter({hasText:'2 /'}).waitFor();
+      assert.equal(await activeView.getAttribute('data-view'),'album');
+      assert.deepEqual(await resultLinks(),before);
+      assert.equal(await order.inputValue(),'power-desc');
       await page.click('[data-view=grid]');
+      assert.deepEqual(await resultLinks(),before);
       await page.locator('#results').evaluate(el=>el.scrollIntoView());
       await page.waitForFunction(()=>{
         const rows=[...document.querySelectorAll('#results .result-row')].filter(row=>row.getBoundingClientRect().top<innerHeight-80);
@@ -276,7 +295,10 @@ try{
       });
       const first=page.locator('#results .result-row').first();
       const image=await first.locator('img').boundingBox();
-      assert(image.width>=60&&image.x+image.width<=(await first.locator('.bookmark').boundingBox()).x);
+      const ad=await first.locator('.list-photo').boundingBox();
+      assert(image.width>=90&&ad.y+ad.height<=(await first.locator('.bookmark').boundingBox()).y+1);
+      assert(await first.locator('.catalog-number').isVisible());
+      assert(await first.locator('.catalog-mana').isVisible());
       await fits();
       await capture('guide-grid');
       const tile=page.locator('#results .tile').nth(20);
@@ -311,6 +333,9 @@ try{
       await page.locator('.favorite-item [data-step="1"]').click();
       await fits();
       await capture('guide-grid-favorites');
+      await page.click('[data-view=album]');
+      assert.equal(await favorite.inputValue(),'dm23rp1-TR9');
+      await fits();
       await page.click('[data-view=list]');
       await page.goto(origin+'/decks/list/#dmrp21-007:2,dm23rp1-TR9:1,dm24sd1-012:1,dm01-100:1');
       await page.locator('.buy-row select').first().selectOption('1');

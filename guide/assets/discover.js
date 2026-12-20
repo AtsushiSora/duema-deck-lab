@@ -141,7 +141,8 @@ export function initResults(form,root){
   addEventListener('storage',event=>{if(!event.key||event.key===presetsKey)showSaved()});
   const views=document.querySelectorAll('[data-view]');
   function changeView(mode){
-    root.classList.toggle('image-grid',mode==='grid');
+    root.classList.toggle('image-grid',mode!=='list');
+    root.classList.toggle('album-grid',mode==='album');
     for(const button of views)button.setAttribute('aria-pressed',String(button.dataset.view===mode));
   }
   for(const button of views)button.onclick=()=>{
@@ -150,7 +151,7 @@ export function initResults(form,root){
   };
   let mode;
   try{mode=localStorage.getItem(viewKey)}catch{}
-  changeView(mode==='grid'?'grid':'list');
+  changeView(mode==='list'||mode==='album'?mode:'grid');
 
   // Keep the exact card and viewport offset on this history entry, never on a fresh search.
   root.addEventListener('click',event=>{
