@@ -87,6 +87,15 @@ const cards=read('../dist/cards.json').cards.filter(c=>!c.deckSelectionError&&c.
     race:faces.map(f=>f.race).join(' '),prints:prints.slice(1)};
 });
 const byName=new Map(cards.map(c=>[c.name,c])), byID=new Map(cards.map(c=>[c.id,c]));
+// Keep shop-only reprints on the existing page, even when a listing is paused.
+// The battle app's selectable art and saved deck identifiers stay unchanged.
+const reserved=new Set(cards.flatMap(c=>[c.id,...c.prints,c.number].filter(Boolean).map(id=>id.toLowerCase())));
+for(const [id,cardId] of Object.entries(read('product-printings.json'))){
+  const card=byID.get(cardId);
+  if(!card||!/^dm[a-z0-9]+-[a-z0-9]+$/i.test(id)||reserved.has(id.toLowerCase()))throw Error('収録番号の重複または不正 '+id);
+  card.prints.push(id);
+  reserved.add(id.toLowerCase());
+}
 const editions=new Set(cards.flatMap(c=>[c.id,...c.prints]));
 if(byID.size!==cards.length||[...tips.keys()].some(k=>!byName.has(k)))throw Error('Card data changed');
 for(const [id,url] of Object.entries(products))if(!editions.has(id)||!url.startsWith('https://item.rakuten.co.jp/'))throw Error(id);

@@ -173,6 +173,24 @@ try{
       assert.equal(await page.locator('#results .list-photo').count(),36);
       assert(await page.locator('#results img').count()<36);
       await fits();
+      // A shop-only reprint must never donate its picture to the base card.
+      const reprints=JSON.parse(readFileSync(new URL('product-printings.json',import.meta.url)));
+      const example=cards.find(c=>c.photos?.some(p=>reprints[p]===c.id)&&!c.photos.includes(c.id));
+      if(example){
+        const id=example.photos.find(p=>reprints[p]===example.id);
+        await page.goto(preview+'/cards/'+example.id+'/?print='+encodeURIComponent(id));
+        const image=page.locator('#edition-ad img');
+        await image.waitFor();
+        assert.equal(await page.inputValue('#edition'),id);
+        const url=await page.locator('#edition-ad a').getAttribute('href');
+        assert.equal(new URL(url).searchParams.get('pc'),example.products[id]);
+        await page.selectOption('#edition',example.id);
+        assert.equal(await image.count(),0);
+        await page.click('#photo-show');
+        await image.waitFor();
+        assert.equal(await page.inputValue('#edition'),example.photos[0]);
+        await fits();
+      }
       // A missing thumbnail must not hide the card or redirect to another printing.
       await page.route('https://hbb.afl.rakuten.co.jp/**',route=>route.abort());
       await page.goto(preview+'/cards/?q='+alt);

@@ -79,6 +79,25 @@ test('photo index only contains active card snippets, and filters by the request
   assert(resultTile(card).includes('/cards/dm01-100/?print=dm24sd1-012'));
   assert(!favoriteTile(card,card.photos[0],true).includes('value="dm01-100"'));
 });
+test('shop reprints belong to the official card and stay on its existing detail page',()=>{
+  const json=path=>JSON.parse(readFileSync(new URL(path,import.meta.url),'utf8'));
+  const references=json('../tools/image-reference-prints.json').prints;
+  const pools=json('../tools/virtual-product-pools-2761.json').products.flatMap(p=>p.rows);
+  const pairs=new Set([...references,...pools].map(p=>p.id+':'+p.canonicalId));
+  const byId=new Map(cards.map(c=>[c.id,c]));
+  for(const [id,base] of Object.entries(json('./product-printings.json'))){
+    assert(pairs.has(id+':'+base),id);
+    const c=byId.get(base);
+    assert(!byId.has(id)&&c.prints.includes(id),id);
+    assert.equal(matchedPrinting(c,normalize(id)),id);
+    assert(tile(c,id).includes(cardPath(base)+'?print='+encodeURIComponent(id)),id);
+    assert.equal(editionLinks(c.name,id).official,'https://dm.takaratomy.co.jp/card/detail/?id='+id);
+    if(c.photos?.includes(id)){
+      assert.equal(resultPrinting(c,[normalize(id)],base,true),id);
+      if(!c.photos.includes(base))assert.equal(resultPrinting(c,[normalize(base)],id,true),'');
+    }
+  }
+});
 test('hiragana, card numbers and selected editions survive the search to shopping flow',()=>{
   assert.equal(normalize('へぶんずげーと'),normalize('ヘブンズ・ゲート'));
   const c=cards.find(c=>c.id==='dmrp21-007');
