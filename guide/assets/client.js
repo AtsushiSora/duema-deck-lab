@@ -1,6 +1,6 @@
 
 import {watchQuotes,quoteNote,quoteFor,readPrices,yen,validPrice} from './market.js';
-import {initSuggestions,initResults} from './discover.js';
+import {initSuggestions,initResults,initSet} from './discover.js';
 import {dailySpots, resultTile, productLabel, editionLinks, resolvePrinting} from './shared.js';
 import {deckRecent,initNavigation,favoritePrints,showPhotos,paintBookmarks,savedIds,highlightSaved,initRecent,rememberPrinting,recentPrints} from './navigation.js';
 // Inert templates prevent loading ad images for unselected cards.
@@ -60,7 +60,10 @@ if(week){
   addEventListener('pageshow',repaint);
 }
 const showcase=document.querySelector('.showcase');
-if(showcase)showPhotos(showcase);
+if(showcase){
+  if(showcase.classList.contains('new-set'))initSet(showcase);
+  showPhotos(showcase);
+}
 const recent=document.getElementById('recent');
 if(recent)initRecent(recent);
 const get=id=>document.getElementById(id);

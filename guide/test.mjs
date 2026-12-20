@@ -454,7 +454,20 @@ test('DM26-RP4 guide maps every printing and all four pieces to the correct face
  const all=JSON.parse(readFileSync(new URL('../tools/dm26rp4-editions-2821.json',import.meta.url)));
  assert.equal(all.length,161);
  assert.equal(all.filter(x=>x.alternate).length,66);
+ const feature=get('/cards/dm26rp4/').split('<article class="showcase new-set">')[1].split('</article>')[0];
+ assert.doesNotMatch(feature,/<svg|<img|<picture|<canvas|background-image/i);
+ assert.equal(feature.match(/data-group="new"/g).length,95);
+ assert.equal(feature.match(/data-group="reprint"/g).length,41);
+ assert.equal(feature.match(/data-group="variant"/g).length,25);
+ assert(feature.includes('全128種類')&&feature.includes('161件掲載'));
+ const tiles=feature.split('<div class="set-item"').slice(1);
+ assert.equal(tiles.length,all.length);
  const byId=new Map(cards.map(c=>[c.id,c])),search=createSearch(cards);
+ for(const [i,p] of all.entries()){
+   const id=p.alternate?p.id:p.canonicalId;
+   const photo=byId.get(p.canonicalId).photos?.includes(id)?id:undefined;
+   assert.equal(tiles[i].match(/data-photo="([^"]+)"/)?.[1],photo,p.id);
+ }
  assert.equal(byId.get('dm26rp4-061').name,'ヒョウタン＝ヒョウサン');
  assert(search({q:'ヒョウサン'}).hits.some(c=>c.id==='dm26rp4-061'));
  for(const {canonicalId,id,alternate,source} of all){

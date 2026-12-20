@@ -174,3 +174,51 @@ export function initResults(form,root){
   addEventListener('pageshow',event=>{if(event.persisted)restore()});
   return restore;
 }
+
+// All print links remain in the HTML even when scripting is unavailable.
+export function initSet(root){
+  const tools=root.querySelector('#set-tools');
+  const field=tools.querySelector('input'),civ=tools.querySelector('select');
+  const buttons=[...tools.querySelectorAll('[data-kind]')];
+  const more=root.querySelector('.set-more'),clear=tools.querySelector('.set-status button');
+  const rows=[...root.querySelectorAll('.set-item')].map(el=>({
+    el,group:el.dataset.group,colors:el.dataset.civ.split(' '),
+    text:normalize(el.querySelector('b').textContent+' '+el.querySelector('[data-set-print]').dataset.setPrint)
+  }));
+  const batch=12;
+  const saved=history.state?.setFilter;
+  field.value=saved?.query||'';
+  civ.value=saved?.civ||'';
+  let kind=saved?.kind||'',limit=saved?.limit||batch;
+  function update(){
+    const words=field.value.trim().split(/\s+/).map(normalize);
+    const matches=rows.filter(row=>(!kind||kind===row.group)&&(!civ.value||row.colors.includes(civ.value))&&words.every(w=>row.text.includes(w)));
+    const visible=new Set(matches.slice(0,limit));
+    for(const row of rows)row.el.hidden=!visible.has(row);
+    for(const btn of buttons)btn.setAttribute('aria-pressed',String(kind===btn.dataset.kind));
+    clear.hidden=!kind&&!field.value&&!civ.value;
+    tools.querySelector('[role=status]').textContent=matches.length?visible.size+' / '+matches.length+'件を表示':'該当するカードはありません';
+    more.hidden=visible.size===matches.length;
+    more.textContent='次の'+Math.min(batch,matches.length-visible.size)+'件を表示';
+    return matches;
+  }
+  function save(){
+    history.replaceState({...history.state,setFilter:{kind,query:field.value,civ:civ.value,limit}},'');
+  }
+  function filter(){
+    limit=batch;
+    update();
+  }
+  field.oninput=filter;
+  civ.onchange=filter;
+  for(const button of buttons)button.onclick=()=>{kind=button.dataset.kind;filter()};
+  clear.onclick=()=>{field.value=civ.value=kind='';filter();field.focus()};
+  more.onclick=()=>{
+    limit+=batch;
+    const next=update()[limit-batch];
+    next?.el.querySelector('a').focus({preventScroll:true});
+  };
+  root.addEventListener('click',event=>{if(event.target.closest('a'))save()});
+  update();
+  tools.hidden=false;
+}

@@ -24,14 +24,13 @@ const pairs=[
   ['闇','moon','墓地から仲間を呼ぶ','邪侵入','アビスベル=ジャシン帝']
 ];
 
-function showcaseCard(c,part=false){
-  const print=c.photos?.[0]||c.id;
+export function showcaseCard(c,part=false,{print=c.photos?.[0]||c.id,symbols=true}={}){
   const href=cardPath(c.id)+(print===c.id?'':'?print='+encodeURIComponent(print));
   const {civ,cost}=c;
   return `<div class="show-piece" data-color="${e(civ)}">
-    <div class="show-visual">${icon(civ==='闇'?'moon':civ)}${photoSlot(c,print)}</div>
+    <div class="show-visual">${symbols?icon(civ==='闇'?'moon':civ):''}${photoSlot(c,print)}</div>
     <a class="show-detail" href="${href}">
-      <span class="show-cost">${part?icon(civ):''}${e(civ)}<span>${e(cost)}マナ</span></span>
+      <span class="show-cost">${part&&symbols?icon(civ):''}${e(civ)}<span>${e(cost)}マナ</span></span>
       <b>${e(c.name)}</b>${part?'<span class="spell-note">'+spells[civ]+'</span>':'<small>'+e(c.type)+'</small>'}
     </a>
   </div>`;

@@ -28,7 +28,7 @@ try{
       page.on('pageerror',e=>errors.push(width+' '+new URL(page.url()).pathname+' '+e.message));
       await page.route('**/*',route=>[origin,preview].includes(new URL(route.request().url()).origin)?route.continue():route.abort());
       const capture=async name=>{
-        if((width===390||name==='guide-home')&&process.argv.includes('--screenshots'))await page.screenshot({path:'tmp/launch/'+name+(width===390?'':'-'+width)+(useWebKit?'-webkit':'')+'.png'});
+        if((width===390||name==='guide-home'||name.startsWith('guide-new-set'))&&process.argv.includes('--screenshots'))await page.screenshot({path:'tmp/launch/'+name+(width===390?'':'-'+width)+(useWebKit?'-webkit':'')+'.png'});
       };
       const fits=async()=>{
         const overflow=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
@@ -336,6 +336,56 @@ try{
       assert.match(await page.innerText('.basket h2'),/全4枚/);
       await page.close();
     }
+    async function checkNewSet(){
+      const {page,capture,fits}=await openPage();
+      await page.goto(origin+'/cards/dm26rp4/');
+      await page.locator('#set-tools').waitFor();
+      await fits();
+      await capture('guide-new-set');
+      const items=page.locator('.set-item:visible'),field=page.locator('.set-fields input');
+      assert.equal(await items.count(),12);
+      await page.click('.set-counts a');
+      assert((await field.boundingBox()).width>=195);
+      await page.click('.set-more');
+      assert.equal(await items.count(),24);
+      await page.click('[data-kind=reprint]');
+      assert.equal(await items.count(),12);
+      await page.locator('.set-status').filter({hasText:'12 / 41件'}).waitFor();
+      await page.click('[data-kind=variant]');
+      await page.locator('.set-status').filter({hasText:'12 / 25件'}).waitFor();
+      await field.fill('該当なし');
+      assert.equal(await items.count(),0);
+      await page.click('.set-status button');
+      await field.fill('ＤＭ２６ＲＰ４－ＳＰＲ００２ａ');
+      await page.selectOption('.set-fields select','火');
+      assert.equal(await items.count(),0);
+      await page.selectOption('.set-fields select','光');
+      assert.equal(await items.count(),1);
+      await page.click('[data-set-print="dm26rp4-SPR002a"]');
+      await page.locator('#compare-add').waitFor();
+      assert.equal(await page.inputValue('#edition'),'dm26rp4-SPR2');
+      await page.goBack();
+      await page.locator('#set-tools').waitFor();
+      assert.equal(await items.count(),1);
+      await page.route('https://hbb.afl.rakuten.co.jp/**',route=>route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="171" height="240"><rect width="171" height="240" fill="#3364a5"/></svg>'}));
+      await page.goto(preview+'/cards/dm26rp4/');
+      await page.locator('.assembly-grid').evaluate(el=>el.scrollIntoView({block:'center'}));
+      await page.locator('.assembly-grid .list-photo img').first().waitFor();
+      await fits();
+      await capture('guide-new-set-ads');
+      await page.click('.set-counts a');
+      await page.locator('.set-item .list-photo img').first().waitFor();
+      await fits();
+      await capture('guide-new-set-list');
+      await page.unroute('https://hbb.afl.rakuten.co.jp/**');
+      await page.goto(preview+'/cards/dm26rp4/');
+      await page.locator('.assembly-grid').evaluate(el=>el.scrollIntoView({block:'center'}));
+      await page.locator('.assembly-grid .list-photo').first().waitFor({state:'detached'});
+      assert.equal(await page.locator('.new-set svg, .assembly-grid img').count(),0);
+      assert.equal(await page.locator('.assembly-grid .show-detail:visible').count(),4);
+      await fits();
+      await page.close();
+    }
     async function checkFeatures(){
       const {page,capture,fits}=await openPage();
       const products=JSON.parse(readFileSync(new URL('products.json',import.meta.url)));
@@ -345,12 +395,6 @@ try{
         [id]:{url:products[id],price:180,previous:240,soldOut:false,time:Date.now()-5000},
         [alt]:{url:products[alt],soldOut:!restocked,price:120,time:Date.now()-5000}
       }}));
-      await page.goto(origin+'/cards/dm26rp4/');
-      await fits();
-      await capture('guide-new-set');
-      await page.click('[data-set-print="dm26rp4-SPR002a"]');
-      await page.locator('#compare-add').waitFor();
-      assert.equal(await page.inputValue('#edition'),'dm26rp4-SPR2');
       await page.goto(origin+'/cards/ranking/');
       await fits();
       await capture('guide-rank');
@@ -482,6 +526,8 @@ try{
       await page.close();
       if(process.argv.includes('--meta-only')){console.log('Meta '+width+'px');continue}
     }
+    if(!process.argv.includes('--photos-only')&&!process.argv.includes('--discovery-only'))await checkNewSet();
+    if(process.argv.includes('--set-only')){console.log('New set '+width+'px');continue}
     if(!process.argv.includes('--photos-only')&&!process.argv.includes('--discovery-only'))await checkFeatures();
     if(process.argv.includes('--features-only')){console.log('Features '+width+'px');continue}
     if(!process.argv.includes('--photos-only'))await checkDiscovery();
