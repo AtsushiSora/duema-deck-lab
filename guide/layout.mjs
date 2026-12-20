@@ -43,7 +43,7 @@ export function page(path,title,desc,main,index=true){
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${name}</title><meta name="description" content="${e(desc)}">${index?'':'<meta name="robots" content="noindex,follow">'}
 <link rel="canonical" href="${origin+path}"><meta property="og:title" content="${name}"><meta property="og:description" content="${e(desc)}"><meta property="og:image" content="${origin}/${cover}"><meta property="og:image:alt" content="${brandName}　${caption}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="${brandName}"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${json}</script><meta property="og:url" content="${origin+path}"><meta property="og:type" content="${path==='/'?'website':'article'}">
-<link rel="icon" href="/mark.svg"><link rel="stylesheet" href="/style.css"><script type="module" src="/client.js"></script></head>
+<link rel="icon" href="/mark.svg">${path==='/'?'<link rel="preload" as="image" href="/sky.jpg">':''}<link rel="stylesheet" href="/style.css"><script type="module" src="/client.js"></script></head>
 <body>${siteHeader(path,current)}
 <main class="wrap">${path==='/'?'':`<div class="crumb">${trail.map(([url,label])=>url===path?e(label):`<a href="${url}">${e(label)}</a>`).join(" / ")}</div>`}${main}</main>
 <footer><div class="wrap">${logo}<nav><a href="/about/">このサイトについて</a><a href="/terms/">利用規約</a><a href="/privacy/">プライバシー</a><a href="/faq/">よくある質問</a><a href="/contact/">お問い合わせ</a></nav><small>個人運営の非公式ガイドです。商品の価格・在庫・送料は販売店でご確認ください。</small></div></footer>${shortcuts(current||path)}<div id="feedback" role="status"></div></body></html>`;
@@ -55,9 +55,9 @@ export function grid(ids){
 export const search=`<div class="search"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input type="search" name="q" aria-label="カード名・種族・能力名・収録番号" placeholder="カード名・収録番号"><button>検索</button></div>`;
 export const headline=(en,ja,link='',label='すべて見る')=>`<div class="heading"><div><small>${en}</small><h2>${ja}</h2></div>${link?`<a href="${link}">${label}　→</a>`:''}</div>`;
 const features=[
-  [13,'次の一枚が、','勝負を変える。','6','枚','相性のよい組み合わせ'],
-  [17,'はじめての','デッキ選び','3','タイプ','攻め・守り・技'],
-  [18,'予算を決めて、','デッキを選ぼう','2,000','円','送料を含めて比較']
+  [13,'次の一枚が、','勝負を変える。'],
+  [17,'はじめての','デッキ選び'],
+  [18,'予算2,000円で','デッキを選ぼう']
 ];
 const supplies=[2,3,4,19].map(id=>[id,items[id][0]]);
 // Approved image links are appended in publication order. This is not the card release date.
@@ -92,10 +92,10 @@ export function spotTemplate({card:{id,name,civ,type},edition,group,reason},imag
       ${bookmark(id,name)}</div></template>`;
 }
 export function home(rankedCards,cardImages,evidence=new Map(),deckCount=0){
-  const slides=features.map(([id,line1,line2,value,unit,caption])=>`<a class="slide" href="${paths[id]}">
-    <span><strong>${line1}<br>${line2}</strong><span class="feature-link">特集を見る <i>›</i></span></span><span class="slide-count"><b>${value}</b>${unit}<small>${caption}</small></span></a>`).join('');
+  const slides=features.map(([id,line1,line2])=>`<a class="slide" href="${paths[id]}">
+    <span><strong>${line1}<br>${line2}</strong><span class="feature-link">特集を見る <i>›</i></span></span></a>`).join('');
   const dots=features.map(([,a,b],i)=>`<button type="button" aria-label="${a+b}" aria-current="${i===0}"></button>`).join('');
-  const cats=supplies.map(([id,label])=>`<a href="${paths[id]}">${label}</a>`).join('');
+  const cats=supplies.map(([id,label],i)=>`<a href="${paths[id]}"><span class="product-art art${i}"></span>${label}</a>`).join('');
   const spots=spotlightCandidates(rankedCards,cardImages,evidence,deckCount)
     .map(pick=>spotTemplate(pick,cardImages.get(pick.edition)));
   return `<h1 class="sr-only">${brand}</h1>

@@ -722,7 +722,14 @@ test('homepage features, categories, search and bookmarks lead to the right page
   assert(html.includes('次の一枚が、<br>勝負を変える。'));
   assert(html.includes('action="/cards/" role="search"'));
   assert.deepEqual(Array.from(html.matchAll(/class="slide" href="([^"]+)"/g),m=>m[1]),[paths[13],paths[17],paths[18]]);
-  assert.doesNotMatch(html,/sky\.jpg|picks\.jpg|product-art/);
+  assert(html.includes('<link rel="preload" as="image" href="/sky.jpg">'));
+  assert(!get('/cards/').includes('/sky.jpg'));
+  assert.deepEqual([...html.matchAll(/class="product-art art(\d+)"/g)].map(m=>m[1]),['0','1','2','3']);
+  const styles=read('/style.css');
+  for(const image of ['sky.jpg','picks.jpg']){
+    assert(styles.includes('url(/'+image+')'));
+    assert(existsSync(new URL(output+'/'+image,import.meta.url)));
+  }
   assert.deepEqual(Array.from(html.split('<nav class="supplies"')[1].split('</nav>')[0].matchAll(/<a href="([^"]+)">/g),m=>m[1]),[paths[2],paths[3],paths[4],paths[19]]);
   assert.deepEqual(Array.from(get('/cards/').matchAll(/data-card="([^"]+)"/g),m=>m[1]),cards.slice(0,pageSize).map(c=>c.id));
   assert(get(paths[9]).includes('ローカルストレージ'));

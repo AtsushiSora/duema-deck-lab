@@ -124,11 +124,9 @@ const {ads,cardImages}=readAds(adsPath,editions,paused);
 if(affiliate&&!ads.size)throw Error('本番用の楽天広告がありません');
 const output=root+outputDir;
 mkdirSync(output,{recursive:true});
-// Only retire unchanged copies from the previous generated site.
-for(const file of ['card-fan.svg','sky.jpg','picks.jpg']){
-  const old=output+'/'+file;
-  if(existsSync(old)&&readFileSync(old).equals(readFileSync(root+'assets/'+file)))unlinkSync(old);
-}
+// Retire the previous generated icon only when it is an unchanged copy.
+const oldIcon=output+'/card-fan.svg';
+if(existsSync(oldIcon)&&readFileSync(oldIcon).equals(readFileSync(root+'assets/card-fan.svg')))unlinkSync(oldIcon);
 for(const file of assets)copyFileSync(root+'assets/'+file,output+'/'+file);
 // Avoid rewriting thousands of unchanged card pages in synced workspaces.
 function write(file,text){
