@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {join,resolve} from 'node:path';
-import {priceCron} from './prices.mjs';
+import {priceCron,priceBatch} from './prices.mjs';
 import {origin} from './layout.mjs';
 
 if(!process.argv[2])throw Error('ローカル統合版の出力先を指定してください');
@@ -60,7 +60,7 @@ try{
   assert.equal(prices,0);
   await run(priceCron);
   const quotes=await (await mf.dispatchFetch(origin+'/guide-prices.json')).json();
-  assert.equal(prices,Math.min(12,entries.length));
+  assert.equal(prices,priceBatch(entries.length));
   assert.equal(Object.keys(quotes).length,prices);
   for(const [itemUrl,{edition}] of entries.slice(0,prices)){
     assert.equal(quotes[edition].price,300);

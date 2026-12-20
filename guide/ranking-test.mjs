@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {rankingCatalog,refreshRanking,rankedTemplate,rankingWorker} from './sales.mjs';
-import {priceCron,matchQuote,refreshPrices,servePrices} from './prices.mjs';
+import {priceCron,priceBatch,matchQuote,refreshPrices,servePrices} from './prices.mjs';
 import {home,origin} from './layout.mjs';
 
 const day='2026-12-19';
@@ -223,12 +223,17 @@ test('Worker API requests reject redirects without sending credentials to anothe
   }
 });
 
+test('price batches can cover all target names and existing reprints within 12 hours',()=>{
+  assert.equal(priceCron,'1-59/2 * * * *');
+  for(const size of [1,2,2010,3000,6000,11935,12600]){
+    assert(priceBatch(size)<=Math.min(size,40));
+    assert(Math.ceil(size/priceBatch(size))*2<720);
+  }
+});
 test('the full product catalog cycles within 12 hours and detects reductions on the next pass',async()=>{
   const {env,writes}=setup();
   env.PRICE_SYNC='1';
   env.RANKING.get=async()=>writes.at(-1)?.data;
-  const minutes=priceCron.split(' ')[0].split(',').map(Number);
-  assert.deepEqual(minutes,[2,7,12,17,22,27,32,37,42,47,52,57]);
   const size=Object.keys(JSON.parse(readFileSync(new URL('./products.json',import.meta.url)))).length;
   const catalog=Object.fromEntries(Array.from({length:size},(_,i)=>
     ['https://item.rakuten.co.jp/example/p'+i+'/',{edition:'p'+i,card}]));
@@ -240,11 +245,11 @@ test('the full product catalog cycles within 12 hours and detects reductions on 
   };
   let now=noon;
   for(let pass=0;n<=size;pass++){
-    now=noon+pass*300000;
+    now=noon+pass*120000;
     assert.ok(now-noon<12*3600000,'price refresh must revisit the first listing before it expires');
     const before=n;
     await refreshPrices(env,catalog,now,request,()=>{});
-    assert.ok(n>before&&n-before<=16);
+    assert.equal(n-before,priceBatch(size));
     if(writes.length>1)writes.shift();
   }
   const result=await (await servePrices(env,catalog,now)).json();

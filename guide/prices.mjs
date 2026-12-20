@@ -4,7 +4,9 @@ import {validPrice,checkedQuote,lifetime} from './assets/market.js';
 
 const endpoint='https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260701';
 const kvKey='prices:v1';
-export const priceCron='2,7,12,17,22,27,32,37,42,47,52,57 * * * *';
+export const priceCron='1-59/2 * * * *';
+// Size a pass for 315 two-minute windows. Leave room for KV and for retries.
+export const priceBatch=size=>Math.min(size,40,Math.max(2,Math.ceil(size/315)));
 const enabled=env=>env.PRICE_SYNC==='1'&&env.RANKING&&env.RAKUTEN_APPLICATION_ID&&env.RAKUTEN_ACCESS_KEY;
 
 // Search only inside the reviewed shop. The listing slug is not necessarily
@@ -43,13 +45,15 @@ export async function refreshPrices(env,catalog,now=Date.now(),request=fetch,wai
   const state=await env.RANKING.get(kvKey,'json');
   const values=publicQuotes(catalog,state,now);
   let cursor=Number.isSafeInteger(state?.cursor)&&state.cursor>=0?state.cursor%entries.length:0;
-  // 2,010 listings in 126 runs (10.5 hours), leaving time for retries.
-  const batch=Math.min(entries.length,16);
+  const batch=priceBatch(entries.length);
+  const start=Date.now();
   // Save a partial pass once. Rate limits and timeouts must not discard
   // the successful lookups, or turn the interrupted listing into a sellout.
   let completed=0;
   try{
     for(let i=0;i<batch;i++){
+      // Checkpoint a slow run before the next scheduled invocation.
+      if(i&&Date.now()-start>=100000)break;
       if(i)await wait(1100);
       const [url,{edition,card}]=entries[cursor];
       const query=new URLSearchParams({applicationId:env.RAKUTEN_APPLICATION_ID,format:'json',formatVersion:'2',
