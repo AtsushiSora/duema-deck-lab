@@ -70,3 +70,72 @@ test('click report requires distinct supplied IDs, missing measurements remain u
  assert.match(run([{id:'S01',clicks:0},{id:'S02',clicks:null}]),/S01　0件\n- S02　未集計/);
  assert.throws(()=>run([{id:'S01',clicks:2},{id:'S01',clicks:4}]));
 });
+
+import {projectedCost,estimateSettings,budgetNote} from './assets/market.js';
+import {practiceSummary} from '../dist/deck-review.js';
+import {recordManualResult} from '../dist/opponent-progress.js';
+
+test('budget never treats missing prices as zero, and exact printing can be required',()=>{
+ const recipe=[{cards:{a:4}}];
+ assert.equal(matches(recipe,index,{c:3},{},100,()=>null,true)[0].cost,400);
+ assert.equal(matches(recipe,index,{c:3},{},100,()=>null,false)[0].cost,100);
+ assert.equal(projectedCost(100,2,0),null);
+ assert.equal(projectedCost(200,2,150),500);
+ assert.equal(projectedCost(0,0,null),0);
+ assert.equal(budgetNote(0,0),'予算ちょうど');
+ assert.equal(budgetNote(1000,800),'予算を200円超過');
+ assert.equal(budgetNote(null,800),'予算判定には単価が必要です');
+ assert.deepEqual(estimateSettings({unit:-1,budget:0,exact:'false'}),{unit:null,budget:0,exact:false});
+});
+
+test('weekly CPU records follow both 40-card lists, never the displayed names',()=>{
+ const mine={cards:[{id:'alpha',count:40}]},registry={resolveRows:rows=>rows.slice()};
+ const cpu=opponents[0],other=opponents[1];
+ let progress={};
+ for(const game of ['one','two','two']){
+  progress=recordManualResult(progress,{manualGame:game,state:{winner:1},decks:[mine,{...cpu,name:'別名'}]},registry);
+ }
+ const results=practiceSummary(mine,[cpu,other],progress,registry);
+ assert.equal(results[0].score,'0勝 2敗');
+ assert.equal(results[0].behind,true);
+ assert.equal(results[1].score,'未対戦');
+ assert.equal(practiceSummary(other,[cpu],progress,registry)[0].played,0);
+});
+
+test('price display retries after an outage, clears expired data and pauses in a hidden tab',async t=>{
+ const api=await import('./assets/market.js?test=retry');
+ const original={document:globalThis.document,window:globalThis.window};
+ globalThis.document=new EventTarget();
+ globalThis.window=new EventTarget();
+ t.after(()=>{for(const [key,v] of Object.entries(original))if(v===undefined)delete globalThis[key];else globalThis[key]=v});
+ const url=card.products.a;
+ let now=100000000,calls=0,shown;
+ t.mock.method(Date,'now',()=>now);
+ const jobs=new Map();
+ t.mock.method(globalThis,'setTimeout',(fn,ms)=>{jobs.set(fn,ms);return fn});
+ t.mock.method(globalThis,'clearTimeout',fn=>jobs.delete(fn));
+ t.mock.method(globalThis,'fetch',async path=>{
+  assert.equal(path,'/guide-prices.json');
+  if(!calls++)throw Error('offline');
+  return {ok:true,json:async()=>({a:{time:now-api.lifetime+5000,price:120,url,soldOut:false}})};
+ });
+ const flush=()=>new Promise(resolve=>setImmediate(resolve));
+ api.watchQuotes(()=>{shown=api.quoteFor('a',url)});
+ await flush();
+ assert.equal(shown,null);
+ assert.equal(calls,1);
+ window.dispatchEvent(new Event('online'));
+ await flush();
+ assert.equal(shown.price,120);
+ const trigger=ms=>[...jobs].find(([,delay])=>ms===delay)[0]();
+ now+=5000;trigger(5000);
+ assert.equal(shown,null);
+ document.hidden=true;
+ now+=600000;await trigger(600000);
+ assert.equal(calls,2);
+ document.hidden=false;
+ document.dispatchEvent(new Event('visibilitychange'));
+ await flush();
+ assert.equal(calls,3);
+ assert.equal(shown.price,120);
+});

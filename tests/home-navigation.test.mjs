@@ -203,3 +203,13 @@ test('name and number orders are available in deck contents without rewriting ca
  assert.equal(h.read('JSON.stringify(edit)===deckBeforeSort'),true);assert.match(h.root.innerHTML,/登録版の収録番号/);
  await h.change('deck-sort','cost');assert.equal(h.read('deckSort'),'cost');await h.change('deck-sort','count');assert.equal(h.read('deckSort'),'count');
 });
+
+test('manual totals retain draws and unfinished games without double counting character sessions',async()=>{
+ const h=harness();
+ h.read("saved.manualResults={normal:{wins:1,losses:1,draws:2,unresolved:1},'character:shobu':{wins:1,draws:3}};saved.heroProgress={shobu:{wins:2,losses:0}}");
+ await h.click('nav',{view:'records'});
+ assert.match(h.root.innerHTML,/全10戦 · 引き分け 5戦 · 未決着 1戦/);
+ assert.match(h.root.innerHTML,/勝率 75%（勝敗のついた4戦）/);
+ h.read("saved.manualResults={normal:{draws:1}};saved.heroProgress={};renderRecords()");
+ assert.match(h.root.innerHTML,/勝率 —/);
+});

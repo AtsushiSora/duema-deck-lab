@@ -22,14 +22,44 @@ export function watchQuotes(view){
   views.add(view);
   if(active){view();return}
   active=true;
-  async function refresh(){
-    try{
-      const res=await fetch('/guide-prices.json',{cache:'no-store'});
-      quotes=res.ok?(await res.json()||{}):{};
-    }catch{quotes={}}
+  const interval=10*60*1000;
+  let timer,expiry,pending=false,next=0;
+  function paint(){
+    clearTimeout(expiry);
+    const now=Date.now();
+    let remaining=Infinity;
+    for(const q of Object.values(quotes)){
+      if(!Number.isSafeInteger(q?.time))continue;
+      const ms=q.time+lifetime-now;
+      if(ms>0&&ms<=lifetime)remaining=Math.min(ms,remaining);
+    }
+    if(Number.isFinite(remaining))expiry=setTimeout(paint,remaining);
     for(const fn of views)fn();
-    if(Object.keys(quotes).length)setTimeout(refresh,10*60*1000);
   }
+  async function refresh(){
+    if(pending||document.hidden)return;
+    clearTimeout(timer);
+    pending=true;
+    try{
+      const res=await fetch('/guide-prices.json',{cache:'no-store',signal:AbortSignal.timeout(12000)});
+      const data=res.ok?await res.json():null;
+      quotes=data&&typeof data==='object'&&!Array.isArray(data)?data:{};
+    }catch{quotes={}}
+    finally{
+      pending=false;
+      next=Date.now()+interval;
+      timer=setTimeout(refresh,interval);
+    }
+    paint();
+  }
+  function resume(){
+    if(document.hidden)return;
+    paint();
+    if(Date.now()>=next)refresh();
+  }
+  document.addEventListener('visibilitychange',resume);
+  window.addEventListener('pageshow',event=>{if(event.persisted)resume()});
+  window.addEventListener('online',refresh);
   refresh();
 }
 export const quoteFor=(id,url)=>checkedQuote(quotes[id],url);
@@ -50,4 +80,27 @@ export function estimate(rows,manual,lookup=quoteFor){
     return {quote,amount};
   });
   return {total,unknown,amounts};
+}
+
+// Keep estimates in this tab, separate from manual prices and shared deck URLs.
+export function projectedCost(total,unknown,unit){
+  return !unknown?total:validPrice(unit)?total+unknown*unit:null;
+}
+export function estimateSettings(value={}){
+  const {unit,budget,exact}=value||{};
+  return {unit:validPrice(unit)?unit:null,budget:budget===0||validPrice(budget)?budget:null,exact:exact===true};
+}
+const settingsKey='guide.estimate.v1';
+export function readEstimate(){
+  try{return estimateSettings(JSON.parse(sessionStorage.getItem(settingsKey)))}
+  catch{return estimateSettings()}
+}
+export function writeEstimate(settings){
+  try{sessionStorage.setItem(settingsKey,JSON.stringify(estimateSettings(settings)));return true}
+  catch{return false}
+}
+export function budgetNote(cost,budget){
+  if(budget==null)return '';
+  if(cost==null)return '予算判定には単価が必要です';
+  return cost>budget?'予算を'+yen(cost-budget)+'超過':cost===budget?'予算ちょうど':'予算まであと'+yen(budget-cost);
 }

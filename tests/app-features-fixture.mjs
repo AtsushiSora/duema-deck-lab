@@ -46,3 +46,4 @@ export * from '../dist/battle-mana-orientation.js';
 export * from '../dist/guide-link.js';
 
 export * from '../dist/tournament-deck-names.js';
+export * from '../dist/deck-review.js';

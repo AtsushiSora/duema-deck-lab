@@ -1,6 +1,6 @@
 import {compareOptions,shippingPanel,offerPanel} from './options.js';
-import {inventory,allocate} from './collection.js';
-import {watchQuotes,quoteNote,quoteFor,estimate,yen,validPrice,priceKey,readPrices} from './market.js';
+import {inventory,allocate,storageKey} from './collection.js';
+import {readEstimate,writeEstimate,projectedCost,budgetNote,watchQuotes,quoteNote,quoteFor,estimate,yen,validPrice,priceKey,readPrices} from './market.js';
 import {catalogData} from './catalog.js';
 import {cardPath,resultPrinting,tile,resultTile,editionLinks,productLabel,escapeHTML as e} from './shared.js';
 import {notify,showPhotos,paintBookmarks,savePrinting,savedIds,favoritePrints,recentPrints} from './navigation.js';
@@ -171,14 +171,14 @@ export function storeLink(card,id){
 }
 
 export async function startList(root){
-  let cards,byShop=false,refreshPrices=()=>{};
+  let cards,byShop=false,refreshPrices=()=>{},refreshStock=()=>{};
   const manual=readPrices(),fees=new Map();
   const offers=document.createElement('details');
   offers.className='freight box';offerPanel(offers);
   const swaps=JSON.parse(document.getElementById('swap-data')?.textContent||'[]');
   let index;
   function draw(onlyMissing=false){
-    refreshPrices=()=>{};
+    refreshPrices=refreshStock=()=>{};
     const personal=!location.hash;
     let rows;
     try{rows=personal?personalRows(cards):listRows(cards,location.hash)}
@@ -192,26 +192,37 @@ export async function startList(root){
       root.innerHTML=origin+'<p>まだカードはありません。お気に入りで収録番号を選び、購入リストに追加してください。</p>';
       return;
     }
+    // Allocation priority must not change when the user groups the list by seller.
+    const original=rows.slice(),settings=readEstimate();
     if(byShop)rows.sort((a,b)=>Number(!shopCode(a))-Number(!shopCode(b))||shopCode(a).localeCompare(shopCode(b),'en'));
     const auto=!personal&&new URLSearchParams(location.search).get('collection')==='1';
     const key=personal?ownedKey:(auto?'shopping:collection:':'shopping:')+location.hash;
     let owned={};
     try{owned=JSON.parse(sessionStorage.getItem(key))||{}}catch{}
-    const collected=()=>allocate(rows,inventory(),true);
-    if(auto){
-      try{if(!sessionStorage.getItem(key))owned=collected()}catch{}
-    }
+    const collected=()=>allocate(original,inventory(),!settings.exact);
+    let follow=auto,stockError=false;
+    try{
+      if(sessionStorage.getItem(key)!==null)follow=false;
+    }catch{}
+    if(follow)try{owned=collected()}catch{stockError=true}
     const sample=location.hash==='#'+root.dataset.after;
     const total=totalNeeded(rows);
     root.innerHTML=origin+`<section class="basket">
       <h2 aria-live="polite"></h2>
       <div class="basket-tools"><label><input type="checkbox"> 不足のみ表示</label>
       <button class="sub" data-import>所持一覧を反映</button><button class="sub" data-reset>入力をクリア</button></div>
+      <div class="basket-tools"><label><input type="checkbox" data-exact> 指定の収録番号だけでそろえる</label></div>
+      <small data-stock-note></small>
       ${sample?'<button class="sub" data-fill>変更前の40枚を手持ちに入力</button>':''}
       <div class="basket-actions"><button class="sub" data-copy>不足分をコピー</button>
       ${personal?'':'<button data-bulk>不足分を購入リストに追加</button>'}</div>
       <div class="basket-tools"><label><input type="checkbox" data-group> 楽天ショップ別に表示</label></div>
       <div class="estimate"><b data-estimate aria-live="polite"></b><small>不足枚数で計算します。送料別。入力した単価はこのタブ内で優先します。</small></div>
+      <details class="estimate-settings"><summary>予算・仮の単価を設定する</summary>
+      <label>購入予算（円・送料別）<input type="number" data-budget min="0" max="99999999" inputmode="numeric" placeholder="例　3000"></label>
+      <label>単価未確認の1枚あたり（円）<input type="number" data-unit min="1" max="99999999" inputmode="numeric" placeholder="例　100"></label>
+      <small>このタブでのみ使います。実際の価格とは異なる場合があります。</small></details>
+      <output data-plan aria-live="polite"></output>
       <details class="freight"><summary>ショップごとに送料を加える</summary><small>同じお店の分はまとめて入力します。送料無料なら0円、わからない場合は空欄にしてください。ページを離れると入力は消えます。</small><div></div><output></output></details>
       <small role="status"></small><textarea hidden readonly aria-label="不足分の一覧"></textarea>
       <small data-save></small>
@@ -237,14 +248,28 @@ export async function startList(root){
     group.checked=byShop;
     group.onchange=()=>{byShop=group.checked;draw(filter.checked);root.querySelector('[data-group]').focus({preventScroll:true})};
     find('.freight').after(offers);
+    const exact=find('[data-exact]'),unit=find('[data-unit]'),budget=find('[data-budget]');
+    exact.checked=settings.exact;unit.value=settings.unit??'';budget.value=settings.budget??'';
+    function saveSettings(){
+      if(!writeEstimate(settings))find('[data-save]').textContent='このタブでは条件を保存できません。';
+    }
+    unit.oninput=budget.oninput=()=>{
+      settings.budget=budget.validity.valid&&budget.value!==''?budget.valueAsNumber:null;
+      settings.unit=unit.validity.valid&&unit.value!==''?unit.valueAsNumber:null;
+      saveSettings();refreshPrices();
+    };
     const headings=root.querySelectorAll('.shop-title');
     let text='';
     const freight=shippingPanel(find('.freight'),fees);
     refreshPrices=()=>{
       const needed=shortages(rows,owned);
       const {total,unknown,amounts}=estimate(needed,manual);
-      freight(needed,total,unknown);
-      find('[data-estimate]').textContent=unknown?'小計 '+yen(total)+'（単価未確認 '+unknown+'枚）':'不足分の合計 '+yen(total);
+      const cost=projectedCost(total,unknown,settings.unit);
+      const assumed=cost!==null&&unknown>0;
+      freight(needed,total,unknown,assumed?settings.unit:null);
+      find('[data-plan]').textContent=!unit.validity.valid||!budget.validity.valid?'仮の単価は1円以上、予算は0円以上の整数で入力してください。':
+        [assumed?'概算 '+yen(cost)+'（未確認 '+unknown+'枚 × '+yen(settings.unit)+'）':'',budgetNote(cost,settings.budget)].filter(Boolean).join(' ／ ');
+      find('[data-estimate]').textContent=unknown?(total?'小計 '+yen(total)+' ／ ':'')+'単価未確認 '+unknown+'枚':'不足分の合計 '+yen(total);
       amounts.forEach(({quote,amount},i)=>{
         const box=boxes[i],{card,id}=rows[i];
         box.querySelector('.line-quote').innerHTML=quoteNote(quote);
@@ -263,6 +288,9 @@ export async function startList(root){
       });
     };
     function update(save=true){
+      find('[data-stock-note]').textContent=stockError?'所持一覧を読み込めません。保存設定を確認してください。':
+        follow?'所持一覧を反映中。手持ちを変更すると、このリストだけの入力に切り替わります。':
+        '手持ちはこのリストだけの入力です。所持一覧には保存されません。';
       const current=shortages(rows,owned);
       const todo=current.filter(r=>r.missing);
       const left=todo.reduce((n,r)=>n+r.missing,0);
@@ -297,7 +325,8 @@ export async function startList(root){
       });
       refreshPrices();
       if(save)try{
-        if(auto||Object.keys(owned).length)sessionStorage.setItem(key,JSON.stringify(owned));
+        if(follow)sessionStorage.removeItem(key);
+        else if(auto||Object.keys(owned).length)sessionStorage.setItem(key,JSON.stringify(owned));
         else sessionStorage.removeItem(key);
       }catch{find('[data-save]').textContent='この環境では入力を保存できません。'}
     }
@@ -323,17 +352,33 @@ export async function startList(root){
           else notify('購入リストから削除しました');
         };
       }
-      box.querySelector('select').onchange=event=>{owned[id]=Number(event.target.value);update()};
-      box.querySelector('input').onchange=event=>{owned[id]=event.target.checked?need:0;update()};
+      box.querySelector('select').onchange=event=>{follow=false;stockError=false;owned[id]=Number(event.target.value);update()};
+      box.querySelector('input').onchange=event=>{follow=false;stockError=false;owned[id]=event.target.checked?need:0;update()};
     });
     filter.onchange=()=>update(false);
-    find('[data-import]').onclick=()=>{
-      try{owned=collected();filter.checked=false;update();notice.textContent='絵柄違いを含めて反映しました。所持一覧は変わりません。'}
-      catch{notice.textContent='所持一覧を読み込めませんでした。'}
+    function applyInventory(){
+      try{owned=collected();stockError=false;follow=auto;update();return true}
+      catch{notice.textContent='所持一覧を読み込めませんでした。';return false}
+    }
+    refreshStock=()=>{
+      if(follow)applyInventory();
+      else notice.textContent='別の画面で所持枚数が変わりました。「所持一覧を反映」で更新できます。';
     };
-    find('[data-reset]').onclick=()=>{owned={};filter.checked=false;update()};
+    exact.onchange=()=>{
+      if(!follow&&Object.keys(owned).length&&!confirm('手持ちの入力を所持一覧の枚数で置き換えますか？')){
+        exact.checked=settings.exact;return;
+      }
+      settings.exact=exact.checked;
+      if(!applyInventory()){exact.checked=!exact.checked;settings.exact=exact.checked;return}
+      saveSettings();
+    };
+    find('[data-import]').onclick=()=>{
+      filter.checked=false;
+      if(applyInventory())notice.textContent=(settings.exact?'指定の収録番号だけで':'絵柄違いを含めて')+'反映しました。所持一覧は変わりません。';
+    };
+    find('[data-reset]').onclick=()=>{owned={};follow=false;stockError=false;filter.checked=false;update()};
     if(sample)find('[data-fill]').onclick=()=>{
-      owned=Object.fromEntries(listRows(cards,root.dataset.before).map(r=>[r.id,r.need]));
+      follow=false;stockError=false;owned=Object.fromEntries(listRows(cards,root.dataset.before).map(r=>[r.id,r.need]));
       update();
     };
     if(bulk)bulk.onclick=()=>{
@@ -355,8 +400,11 @@ export async function startList(root){
   }
   root.textContent='カードを確認しています…';
   cards=await catalogData();index=new Map(cards.map(c=>[c.id,c]));
-  window.addEventListener('storage',event=>{if(!location.hash&&(!event.key||event.key===personalKey))draw()});
-  window.addEventListener('pageshow',event=>{if(event.persisted&&!location.hash)draw()});
+  window.addEventListener('storage',event=>{
+    if(!location.hash&&(!event.key||event.key===personalKey))draw();
+    if(!event.key||event.key===storageKey)refreshStock();
+  });
+  window.addEventListener('pageshow',event=>{if(event.persisted){Object.keys(manual).forEach(k=>delete manual[k]);Object.assign(manual,readPrices());draw()}});
   window.addEventListener('hashchange',()=>{draw();root.scrollIntoView({block:'start'})});
   draw();
   watchQuotes(()=>refreshPrices());

@@ -1,8 +1,8 @@
 import {escapeHTML as e,normalize,cardPath} from './shared.js';
 import {catalogData} from './catalog.js';
-import {readPrices,watchQuotes,estimate,yen} from './market.js';
+import {readPrices,watchQuotes,estimate,yen,readEstimate,writeEstimate,budgetNote,projectedCost} from './market.js';
 
-const storageKey='guide.collection.v1';
+export const storageKey='guide.collection.v1';
 export function validateInventory(value,index){
   if(!value||Array.isArray(value)||typeof value!=='object')throw Error('format');
   const items=Object.create(null);
@@ -29,16 +29,21 @@ export function initCounter(picker){
   const input=bar.querySelector('input'),note=bar.querySelector('small');
   function refresh(){
     bar.hidden=!picker.value;
-    try{input.value=inventory()[picker.value]||0;note.textContent='この絵柄の枚数をこの端末に保存します。'}
+    try{input.value=inventory()[picker.value]||0;input.defaultValue=input.value;note.textContent='この絵柄の枚数をこの端末に保存します。'}
     catch{note.textContent=message}
   }
   bar.querySelector('button').onclick=()=>{
     if(!picker.value||!input.reportValidity())return;
-    try{save(picker.value,input.valueAsNumber);note.textContent=input.value+'枚で保存しました。'}
+    try{save(picker.value,input.valueAsNumber);input.defaultValue=input.value;note.textContent=input.value+'枚で保存しました。'}
     catch{note.textContent=message}
   };
   picker.addEventListener('change',refresh);
   window.addEventListener('pageshow',refresh);
+  window.addEventListener('storage',event=>{
+    if(event.key!==null&&event.key!==storageKey)return;
+    if(input.value===input.defaultValue)refresh();
+    else note.textContent='別のタブで所持一覧が更新されました。枚数を確認してから保存してください。';
+  });
   refresh();
 }
 export function allocate(rows,items,allowOther){
@@ -119,32 +124,49 @@ export function initCollection(panel){
   panel.ontoggle=load;
   const open=()=>{if(location.hash==='#collection'){panel.open=true;load()}};
   window.addEventListener('hashchange',open);open();
-  window.addEventListener('pageshow',()=>{if(index)sync()});
+  const unit=panel.querySelector('[data-unit]'),budget=panel.querySelector('[data-budget]'),exact=panel.querySelector('[data-exact]');
+  function restore(){
+    const data=readEstimate();
+    unit.value=data.unit??'';budget.value=data.budget??'';exact.checked=data.exact;
+    if(index)sync();
+  }
+  restore();
+  window.addEventListener('pageshow',ev=>{if(ev.persisted)restore()});
   window.addEventListener('storage',ev=>{if(index&&(!ev.key||ev.key===storageKey))sync()});
   panel.querySelector('[data-sort]').onchange=()=>{if(index)sync()};
-  panel.querySelector('[data-unit]').oninput=()=>{if(index)sync()};
+  unit.oninput=budget.oninput=exact.onchange=()=>{
+    if(!writeEstimate({unit:unit.valueAsNumber,budget:budget.valueAsNumber,exact:exact.checked}))note.textContent='このタブでは予算を引き継げません。';
+    if(index)renderMatches(panel,index,items);
+  };
 }
 
-export function matches(recipes,index,items,manual,unit,lookup){
+export function matches(recipes,index,items,manual,unit,lookup,exact=false){
   return recipes.map(({name,url,cards})=>{
     const rows=Object.entries(cards).map(([id,need])=>({card:index.get(id),id,need}));
-    const used=allocate(rows,items,true);
+    const used=allocate(rows,items,!exact);
     const needs=rows.map(r=>({...r,missing:r.need-used[r.id]}));
     const missing=needs.reduce((s,r)=>s+r.missing,0);
     const {total,unknown}=estimate(needs,manual,lookup);
-    const cost=unknown&&!unit?null:total+unknown*unit;
+    const cost=projectedCost(total,unknown,unit);
     const hash=rows.map(r=>encodeURIComponent(r.id)+':'+r.need).join(',');
     return {name,url,missing,total,unknown,cost,hash};
   });
 }
 function renderMatches(panel,index,items){
   const unit=panel.querySelector('[data-unit]');
-  const rows=matches(JSON.parse(panel.querySelector('script').textContent),index,items,readPrices(),unit.validity.valid?Number(unit.value):0);
+  const cap=panel.querySelector('[data-budget]'),exact=panel.querySelector('[data-exact]').checked;
+  const budget=cap.validity.valid&&cap.value!==''?cap.valueAsNumber:null;
+  const rows=matches(JSON.parse(panel.querySelector('script').textContent),index,items,readPrices(),unit.valueAsNumber,undefined,exact);
+  const within=rows.filter(r=>r.cost!==null&&r.cost<=budget).length;
+  const unknown=rows.filter(r=>r.cost===null).length;
+  panel.querySelector('[data-fit-status]').textContent=!unit.validity.valid||!cap.validity.valid?'仮の単価は1円以上、予算は0円以上の整数で入力してください。':
+    budget===null?'':`予算内 ${within}件 ／ 全${rows.length}件`+(unknown?'（単価未確認 '+unknown+'件）':'');
   const price=panel.querySelector('[data-sort]').value==='cost';
   rows.sort((a,b)=>(price?(a.cost??Infinity)-(b.cost??Infinity):0)||a.missing-b.missing||a.name.localeCompare(b.name,'ja'));
   panel.querySelector('[data-matches]').innerHTML=rows.map(r=>`<div class="deck-fit">
     <a href="${e(r.url)}">${e(r.name)}</a>
     <div><b>${r.missing?'あと'+r.missing+'枚':'40枚そろいました'}</b>　${r.cost===null?'単価未確認 '+r.unknown+'枚':(r.unknown?'概算 ':'')+yen(r.cost)}</div>
+    ${budget!==null?`<small class="budget-note">${budgetNote(r.cost,budget)}</small>`:''}
     <progress value="${40-r.missing}" max="40" aria-label="所持 ${40-r.missing}枚"></progress>
     <a href="/decks/list/?collection=1#${e(r.hash)}">不足分と内訳を見る →</a></div>`).join('');
 }

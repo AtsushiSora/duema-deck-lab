@@ -132,3 +132,16 @@ export function shareImage(deck,get){
  ctx.font='28px sans-serif';ctx.fillStyle='#b9d3de';ctx.fillText('duema-deck-lab.com',60,canvas.height-28);
  return canvas.toDataURL('image/png');
 }
+
+export function practiceSummary(mine,opponents,progress,registry){
+ const mineKey=opponentProgressKey(mine,registry);
+ return opponents.map(opponent=>{
+  const key=opponentProgressKey(opponent,registry);
+  const stats=mineKey&&key&&progress?.[key]?.decks?.[mineKey];
+  const count=k=>Number.isSafeInteger(stats?.[k])&&stats[k]>0?stats[k]:0;
+  const wins=count('wins'),losses=count('losses'),draws=count('draws'),pending=count('unresolved');
+  const played=wins+losses+draws+pending;
+  const score=played?[`${wins}勝 ${losses}敗`,draws&&draws+'分',pending&&'未決着'+pending+'戦'].filter(Boolean).join('　'):'未対戦';
+  return {opponent,score,played,behind:losses>wins};
+ });
+}

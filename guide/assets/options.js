@@ -40,12 +40,16 @@ export function shippingGroups(rows,lookup=quoteFor){
 }
 
 export function shippingPanel(container,fees){
-  let groups,subtotal,unknown;
+  let groups,subtotal,unknown,assumed;
   const lines=container.querySelector('div'),out=container.querySelector('output');
   function update(){
     const keys=[...groups.keys()];
     const pending=keys.filter(k=>!fees.has(k));
     const sum=keys.reduce((s,k)=>s+(fees.get(k)||0),0);
+    if(assumed){
+      out.textContent='送料'+(pending.length?'確認分のみ':'込み')+'の概算 '+yen(subtotal+sum+assumed*unknown)+(pending.length?'（送料未確認 '+pending.length+'件）':'');
+      return;
+    }
     out.textContent=unknown||pending.length?'確認分 '+yen(subtotal+sum)+'（未確認　単価 '+unknown+'枚・送料 '+pending.length+'件）':'送料込み '+yen(subtotal+sum);
   }
   lines.oninput=ev=>{
@@ -54,7 +58,8 @@ export function shippingPanel(container,fees){
     else fees.delete(shop);
     update();
   };
-  return (rows,total,unpriced)=>{
+  return (rows,total,unpriced,unit=null)=>{
+    assumed=unit;
     groups=shippingGroups(rows);subtotal=total;unknown=unpriced;
     container.hidden=!groups.size;
     lines.innerHTML=[...groups].map(([shop,n])=>`<label>${e(shop||'検索・売り切れ分の合算')}（${n}枚）<input type="number" min="0" max="9999999" inputmode="numeric" placeholder="送料（円）" value="${fees.get(shop)??''}" data-shop="${e(shop)}"></label>`).join('');

@@ -4,7 +4,7 @@ import {validPrice,checkedQuote,lifetime} from './assets/market.js';
 
 const endpoint='https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260701';
 const kvKey='prices:v1';
-export const priceCron='5,15,25,35,45,55 * * * *';
+export const priceCron='2,7,12,17,22,27,32,37,42,47,52,57 * * * *';
 const enabled=env=>env.PRICE_SYNC==='1'&&env.RANKING&&env.RAKUTEN_APPLICATION_ID&&env.RAKUTEN_ACCESS_KEY;
 
 // Search only inside the reviewed shop. The listing slug is not necessarily
@@ -44,23 +44,32 @@ export async function refreshPrices(env,catalog,now=Date.now(),request=fetch,wai
   const values=publicQuotes(catalog,state,now);
   let cursor=Number.isSafeInteger(state?.cursor)&&state.cursor>=0?state.cursor%entries.length:0;
   const batch=Math.min(12,entries.length);
-  for(let i=0;i<batch;i++){
-    if(i)await wait(1100);
-    const [url,{edition,card}]=entries[cursor];
-    const query=new URLSearchParams({applicationId:env.RAKUTEN_APPLICATION_ID,format:'json',formatVersion:'2',
-      keyword:card.name.split(' / ')[0],shopCode:new URL(url).pathname.split('/')[1],availability:'0',
-      elements:'itemName,itemUrl,itemPrice,availability'});
-    const response=await request(endpoint+'?'+query,{headers:{accessKey:env.RAKUTEN_ACCESS_KEY,Origin:origin,Referer:origin+'/'},
-      // Workers supports manual redirects. Reject 3xx below without forwarding credentials.
-      redirect:'manual',signal:AbortSignal.timeout(8000)});
-    if(!response.ok&&response.status!==400)throw Error('楽天の商品情報を取得できません');
-    const data=response.ok?await response.json():null;
-    const quote=matchQuote(data?.Items??data?.items,url,card.name,now,values[edition]);
-    if(quote)values[edition]=quote;
-    else delete values[edition];
-    cursor=(cursor+1)%entries.length;
+  // Save a partial pass once. Rate limits and timeouts must not discard
+  // the successful lookups, or turn the interrupted listing into a sellout.
+  let completed=0;
+  try{
+    for(let i=0;i<batch;i++){
+      if(i)await wait(1100);
+      const [url,{edition,card}]=entries[cursor];
+      const query=new URLSearchParams({applicationId:env.RAKUTEN_APPLICATION_ID,format:'json',formatVersion:'2',
+        keyword:card.name.split(' / ')[0],shopCode:new URL(url).pathname.split('/')[1],availability:'0',
+        elements:'itemName,itemUrl,itemPrice,availability'});
+      const response=await request(endpoint+'?'+query,{headers:{accessKey:env.RAKUTEN_ACCESS_KEY,Origin:origin,Referer:origin+'/'},
+        // Workers supports manual redirects. Reject 3xx below without forwarding credentials.
+        redirect:'manual',signal:AbortSignal.timeout(8000)});
+      if(!response.ok&&response.status!==400)throw Error('楽天の商品情報を取得できません');
+      const data=response.ok?await response.json():null;
+      const items=data?.Items??data?.items;
+      if(response.ok&&!Array.isArray(items))throw Error('商品情報の応答形式を確認してください');
+      const quote=matchQuote(items,url,card.name,now,values[edition]);
+      if(quote)values[edition]=quote;
+      else delete values[edition];
+      cursor=(cursor+1)%entries.length;
+      completed++;
+    }
+  }finally{
+    if(completed)await env.RANKING.put(kvKey,JSON.stringify({cursor,values}),{expirationTtl:lifetime/1000});
   }
-  await env.RANKING.put(kvKey,JSON.stringify({cursor,values}),{expirationTtl:lifetime/1000});
   return 'updated';
 }
 

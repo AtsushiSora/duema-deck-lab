@@ -340,9 +340,13 @@ const collection=`<details class="box" id="collection"><summary>所持カード�
 <div data-shelf></div><button data-more hidden>続きを表示</button><small role="status"></small>
 <details><summary>所持一覧のバックアップ</summary><button data-export>ファイルに保存</button><label>ファイルから復元<input type="file" accept=".json,application/json"></label></details>
 <h2>手持ちで組みやすいデッキ</h2>
-<small>絵柄違いも含め、各デッキを単独で組む場合です。購入金額は不足分のみ、送料別です。単価が不明なデッキは金額順の最後に表示します。</small>
+<small>各デッキを単独で組む場合です。購入金額は不足分のみ、送料別です。単価が不明なデッキは金額順の最後に表示します。</small>
 <label>並び順<select data-sort><option value="left">不足が少ない順</option><option value="cost">購入金額が安い順</option></select></label>
 <label>未確認の単価を仮定する（円／枚）<input type="number" inputmode="numeric" min="1" max="99999999" data-unit placeholder="例　100"></label>
+<label>購入予算（円・送料別）<input type="number" inputmode="numeric" min="0" max="99999999" data-budget placeholder="例　3000"></label>
+<label><input type="checkbox" data-exact> 指定の収録番号だけでそろえる</label>
+<small>チェックを外すと、同じ名前の別の絵柄も使います。予算・仮の単価・収録番号の条件はこのタブの購入リストに引き継ぎます。</small>
+<p data-fit-status role="status"></p>
 <script type="application/json">${JSON.stringify(recipeSet).replaceAll('<','\\u003c')}</script><div data-matches></div></details>`;
 render('/decks/','デッキ紹介','初心者向け・低予算・環境デッキ、構築済みデッキの比較と40枚の構築例。',
   '<h1>デッキ紹介</h1><div id="deck-recent" hidden></div>'+collection+listLink+'<a class="more" href="#champions">歴代大会の優勝デッキを年度から探す ↓</a>'+grid([17,18,16,14,15,13])+pairLink+archive+suppliesByDeck+history(records,byID,byPrinting));
