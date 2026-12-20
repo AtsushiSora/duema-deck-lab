@@ -252,8 +252,20 @@ function detail(c){
   const related=new Map();
   for(const {main} of examples)for(const key of main.keys())if(key!==id)related.set(key,(related.get(key)||0)+1);
   const others=[...related].sort((a,b)=>b[1]-a[1]).slice(0,3).map(([key,n])=>`<div>${tile(byID.get(key))}<small>一緒に採用　${n} / ${examples.length}件</small></div>`).join('');
-  const specs=faces.map(f=>`<section class="face"><small>${e(f.typeText)}</small>${faces.length>1&&f.name!==f.typeText?`<h2>${e(f.name||name)}</h2>`:''}
-    <dl>${[['文明',f.civilizationText||civ],['コスト',f.costText],['パワー',f.powerText],['種族',f.race]].filter(([,v])=>v).map(([k,v])=>`<div><dt>${k}</dt><dd>${k==='種族'?String(v).split('/').filter(Boolean).map(findTag).join(' '):e(v)}</dd></div>`).join('')}</dl>${tagsFor(f).length?'<div class="abilities">主な能力　'+tagsFor(f).map(findTag).join(' ')+'</div>':''}</section>`).join('');
+  const heading=faces.length>1&&name.includes('/')?
+    name.split('/').map((part,i)=>`<span>${i?'/':''}${e(part)}</span>`).join(''):e(name);
+  const specs=faces.map(f=>{
+    const title=faces.length>1&&f.name!==f.typeText?`<h2>${e(f.name||name)}</h2>`:'';
+    const values=[['文明',f.civilizationText||civ],['コスト',f.costText],['パワー',f.powerText]].filter(([,v])=>v);
+    const traits=[['種族',String(f.race||'').split('/').filter(Boolean)],['主な能力',tagsFor(f)]]
+      .filter(([,tags])=>tags.length)
+      .map(([label,tags])=>`<div><dt>${label}</dt><dd>${tags.map(findTag).join(' ')}</dd></div>`).join('');
+    return `<section class="face">
+      <div class="face-heading"><small>${e(f.typeText)}</small>${title}</div>
+      <dl class="face-values">${values.map(([k,v])=>`<div><dt>${k}</dt><dd>${e(v)}</dd></div>`).join('')}</dl>
+      ${traits?`<dl class="face-traits">${traits}</dl>`:''}
+    </section>`;
+  }).join('');
   const intro=tip?markdown(tip.text,byName)+'<a href="/cards/guide/">相性のよい組み合わせを読む →</a>':notes[id]?'<p>'+e(notes[id])+'</p>':'';
   const family=geld.includes(c);
   const browseCost=family?faces[1].cost:c.costs[0];
@@ -271,7 +283,7 @@ function detail(c){
   const topics=[intro?'使い方':'',first?'採用デッキ':(rows||citations)?'大会採用例':'','収録番号'].filter(Boolean).join('・');
   render(cardPath(id),name+(prints.length?'':'（'+(c.number||id).toUpperCase()+'）')+'｜'+topics,
     name+'（'+civ+'・'+c.type+'）の'+topics+'を紹介。'+example+summary+mention+'掲載している'+(1+c.prints.length)+'版の収録番号と購入先の探し方を確認できます。',
-    `<div class="name-row"><h1 id="card-name">${e(name)}</h1>${bookmark(id,name)}</div>
+    `<div class="name-row"><h1 id="card-name">${heading}</h1>${bookmark(id,name)}</div>
     <a class="jump-edition" href="#printing"><span id="current-print">${e((c.number||id).toUpperCase())}</span>購入先を確認 ↓</a>
     ${promos?`<section class="gallery" id="gallery" aria-label="収録番号ごとの商品画像" hidden>
       ${promos}

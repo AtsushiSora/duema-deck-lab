@@ -29,7 +29,8 @@ test('all app cards and selectable art have a matching page',()=>{
   for(const label of labels)assert(filters.includes('value="'+label+'"'),label);
   for(const c of cards){
     const html=get(cardPath(c.id));
-    assert(html.includes('<h1 id="card-name">'+escapeHTML(c.name)+'</h1>'),c.id);
+    const heading=html.match(/<h1 id="card-name">([\s\S]*?)<\/h1>/)?.[1];
+    assert.equal(heading?.replaceAll(/<\/?span>/g,''),escapeHTML(c.name),c.id);
     // The guide includes article printings in addition to the game's selectable art.
     const versions=new Set([c.id,...c.prints]);
     for(const p of cardPrintings(c.id))assert(versions.has(p.id),p.id);

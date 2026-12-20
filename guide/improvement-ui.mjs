@@ -29,6 +29,21 @@ const checkWidth=async()=>{
 };
 const action=name=>click('[data-action="'+name+'"]:visible');
 try{
+ await go(guide+'/cards/dmrp08-s08/');
+ const faces=page.locator('.stats .face');
+ assert.equal(await faces.count(),2);
+ assert.deepEqual(await faces.first().locator('.face-values dd').allTextContents(),['火','7','9000']);
+ assert.deepEqual(await faces.last().locator('.face-values dd').allTextContents(),['火/自然','6']);
+ assert.deepEqual(await faces.first().locator('.face-traits a[href^="/cards/?q="]').allTextContents(),['ビートジョッキー','W・ブレイカー']);
+ await checkWidth();
+ assert((await page.locator('.stats').boundingBox()).height<400);
+ for(const face of await faces.all()){
+   const lines=await face.locator('.face-values dt').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().top));
+   assert.equal(new Set(lines).size,1);
+ }
+ await go(guide+'/cards/dm26rp4-SPR2/');
+ assert.equal(await faces.count(),3);
+ await checkWidth();
  await go(guide+'/cards/dm01-100/');
  await page.fill('.own-count input','3');
  await click('.own-count button');
