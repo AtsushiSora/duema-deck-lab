@@ -138,8 +138,9 @@ try{
       await page.getByText('1 件',{exact:true}).waitFor();
       assert.equal(await row.locator('.list-photo').count(),0);
       if(await page.locator('#refine').isVisible())await page.click('#refine');
-      await page.check('#filters [name=photos]');
-      await page.getByText('0 件',{exact:true}).waitFor();
+      await capture('guide-filter-layout');
+      assert.equal(await page.locator('#filters [name=photos],#filters [name=guide]').count(),0);
+      await fits();
       assert.equal(requests,0);
       assert.deepEqual(photoRequests,[]);
       await page.fill('#filters input[type=search]',alt);
@@ -175,7 +176,8 @@ try{
       assert.equal(await buy.last().getAttribute('href'),card.products[alt]);
       await fits();
       await page.goto(preview+'/cards/?photos=1');
-      await page.getByText(cards.filter(c=>c.photos).length.toLocaleString('ja-JP')+' 件',{exact:true}).waitFor();
+      await page.waitForURL(/order=photos/);
+      await page.getByText(cards.length.toLocaleString('ja-JP')+' 件',{exact:true}).waitFor();
       await row.scrollIntoViewIfNeeded();
       await row.locator('img').waitFor();
       assert.equal(await page.locator('#results .list-photo').count(),36);
@@ -223,6 +225,9 @@ try{
       assert.equal(await tips.count(),2);
       assert.match(await tips.first().innerText(),/ステイ・バースト/);
       assert.match(await tips.last().innerText(),/バトルさせ/);
+      await page.locator('.tips .strategy summary').click();
+      assert.equal(await page.locator('.tips .strategy-face:visible').count(),2);
+      assert(await page.locator('.tips .strategy-note').isVisible());
       await page.locator('.tips').evaluate(el=>el.scrollIntoView({block:'center'}));
       await fits();
       await capture('guide-play-advice');
@@ -254,7 +259,9 @@ try{
       await page.route('https://hbb.afl.rakuten.co.jp/**',route=>route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="171" height="240"><rect width="171" height="240" fill="#3364a5"/></svg>'}));
       await page.goto(preview+'/cards/?photos=1&page=2');
       await page.locator('#page').filter({hasText:'2 /'}).waitFor();
-      assert.equal(await order.locator('option').count(),16);
+      assert.equal(await order.locator('option').count(),15);
+      assert.equal(await order.inputValue(),'photos');
+      assert(!new URL(page.url()).searchParams.has('photos'));
       await order.selectOption('debut-desc');
       await page.waitForURL(/order=debut-desc/);
       assert.equal(new URL(page.url()).searchParams.has('page'),false);
@@ -265,9 +272,11 @@ try{
       assert.equal(new URL(page.url()).searchParams.has('page'),false);
       assert.match(await page.locator('#results .tile').first().innerText(),/パワー/);
       await fits();
+      await order.selectOption('photos');
+      await page.waitForURL(/order=photos/);
       await page.click('#next');
       await page.locator('#page').filter({hasText:'2 /'}).waitFor();
-      assert.equal(await order.inputValue(),'power-desc');
+      assert.equal(await order.inputValue(),'photos');
       const activeView=page.locator('[data-view][aria-pressed=true]');
       const viewTools=page.getByRole('group',{name:'表示形式'});
       for(const name of ['ショップ','リスト','アルバム']){
@@ -293,7 +302,7 @@ try{
       await page.locator('#page').filter({hasText:'2 /'}).waitFor();
       assert.equal(await activeView.getAttribute('data-view'),'album');
       assert.deepEqual(await resultLinks(),before);
-      assert.equal(await order.inputValue(),'power-desc');
+      assert.equal(await order.inputValue(),'photos');
       await page.click('[data-view=grid]');
       assert.deepEqual(await resultLinks(),before);
       await page.locator('#results').evaluate(el=>el.scrollIntoView());

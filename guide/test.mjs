@@ -24,6 +24,7 @@ test('all app cards and selectable art have a matching page',()=>{
   assert.equal(cards.length,new Set(cards.map(c=>c.id)).size);
   assert(!cards.some(c=>c.id==='dm23bd4-010'));
   const found=new Set();
+  const byPath=new Map(cards.map(c=>[cardPath(c.id),c]));
   const filters=get('/cards/');
   const labels=new Set(cards.flatMap(c=>c.civ.split('/')));
   for(const label of labels)assert(filters.includes('value="'+label+'"'),label);
@@ -34,6 +35,21 @@ test('all app cards and selectable art have a matching page',()=>{
     const usage=html.match(/<div class="tips"><h2>使い方<\/h2>([\s\S]*?)<\/div>/)?.[1];
     assert(usage?.replace(/<[^>]*>/g,'').trim(),c.id);
     assert.doesNotMatch(usage,/undefined|NaN|\[object Object\]|null/);
+    const strategy=usage.match(/<details class="strategy">([\s\S]+?)<\/details>/)?.[1];
+    assert(strategy?.includes('カード情報から自動作成'),c.id);
+    const faces=strategy.split('<section class="strategy-face">').slice(1);
+    assert.equal(faces.length,c.faces?.length||1,c.id);
+    for(const face of faces){
+      assert.match(face,/<h4>構築例　[^<]+<\/h4><p>.+?<\/p><h4>注意点<\/h4><p>[^<]{20,}<\/p>/,c.id);
+      for(const [,path] of face.matchAll(/href="([^"]+)"/g))assert(byPath.has(path),c.id+' / '+path);
+      const alternative=face.match(/同じ文明・コストで比較<\/h4><p><a href="([^"]+)"/);
+      if(alternative){
+        const other=byPath.get(alternative[1]);
+        assert(!c.faces&&!other.faces,c.id);
+        assert.deepEqual([c.civ,c.cost,c.type],[other.civ,other.cost,other.type],c.id);
+      }
+      assert(!face.includes('href="'+cardPath(c.id)+'"'),c.id);
+    }
     const paragraphs=[...usage.matchAll(/<p class="play-advice">(?:<strong>(.*?)<\/strong>)?([^<]+)<\/p>/g)];
     assert.equal(html.includes('自動作成した使い方'),!c.guide,c.id);
     assert.equal(paragraphs.length,c.guide?0:c.faces?.length||1,c.id);
@@ -84,7 +100,7 @@ test('photo index only contains active card snippets, and filters by the request
     }
     assert.deepEqual(JSON.parse(read('/'+file)),expected,file);
   }
-  assert.equal(get('/cards/').includes('name="photos"'),!!Object.keys(sources).length);
+  assert.equal(get('/cards/').includes('value="photos"'),!!Object.keys(sources).length);
   for(const c of cards){
     assert.deepEqual(c.photos||[],[c.id,...c.prints].filter(p=>sources[p]),c.id);
   }
@@ -254,8 +270,15 @@ test('the event archive links every card and counts decks once',()=>{
   const index=get('/cards/events/');
   const notes=JSON.parse(readFileSync(new URL('play-notes.json',import.meta.url),'utf8'));
   for(const [id,note] of Object.entries(notes))assert(get(cardPath(id)).includes(escapeHTML(note)));
+  const strategies=JSON.parse(readFileSync(new URL('strategy-notes.json',import.meta.url),'utf8'));
+  assert.equal(new Set(Object.values(strategies)).size,Object.keys(strategies).length);
+  for(const [id,note] of Object.entries(strategies))assert(get(cardPath(id)).includes(escapeHTML(note)),id);
   const ids=new Set(records.flatMap(d=>d.cards.map(row=>row.id)));
   const groups=cards.filter(c=>[c.id,...c.prints].some(id=>ids.has(id)));
+  const decks=JSON.parse(readFileSync(new URL('meta-decks.json',import.meta.url),'utf8'));
+  const metaIDs=new Set(Object.values(decks).flatMap(deck=>Object.keys(deck.cards)));
+  for(const c of [...groups,...cards.filter(c=>metaIDs.has(c.id)),...cards.filter(c=>[c.id,...c.prints].some(id=>id.startsWith('dm26rp4-')))])
+    assert(c.guide||strategies[c.id],c.id);
   assert(index.includes('全'+groups.length+'種類'));
   assert(get('/cards/dmex16-078/').includes('3枚入りが1件、4枚入りが1件'));
   for(const {id,prints} of groups){
@@ -300,8 +323,8 @@ test('first page, guided cards and same-face filters including linked cards',()=
     assert.match(hits[0].name,/^銃初逆夢/);
   }
   const guided=search({guide:'1'}).hits;
-  assert(html.includes('詳しい解説あり（'+guided.length+'種類）'));
-  assert(html.includes('全カードの詳細ページに「使い方」があります'));
+  assert.doesNotMatch(html,/name="(?:guide|photos)"|詳しい解説あり|value="guide"/);
+  assert(html.includes('全カードの「使い方」から「詳しい解説」'));
   assert.equal(guided.length,504);
   assert.equal(new Set(guided.map(c=>c.name)).size,504);
   assert(cards.slice(0,37).every(c=>c.guide));
@@ -342,7 +365,6 @@ test('catalog orders keep ties stable, missing stats last and the selected editi
   assert.equal(names('civ'),'あういえ');
   assert.equal(names('type'),'いうえあ');
   assert.equal(names('prints'),'ういあえ');
-  assert.equal(names('guide'),'あういえ');
   assert.equal(names('number'),'いあうえ');
   assert.equal(names('number-desc'),'えうあい');
   assert.equal(names('number',new Map([['dm10-01','dm10-01']])),'あうえい');

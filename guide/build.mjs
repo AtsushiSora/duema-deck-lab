@@ -9,6 +9,7 @@ import {cardPrintings} from '../dist/card-printings.js';
 import {escapeHTML as e,cardPath,tile,bookmark,resultTile,productLabel,editionLinks,debutKey} from './assets/shared.js';
 import {paths,origin,page,grid,search,headline,home,markdown,storeLink} from './layout.mjs';
 import {playAdvice} from './play-guide.mjs';
+import {strategyGuide,buildComparisons} from './strategy.mjs';
 import {showcase} from './showcase.mjs';
 import {renderFeatures,featureLinks,tierGuide,suppliesByDeck} from './features.mjs';
 import {renderMeta,metaDecks,metaPath} from './meta.mjs';
@@ -26,7 +27,7 @@ for(const file of readdirSync(root+'content')){
   content[Number(file.slice(0,2))]={title:title.slice(2),body:body.join('\n').trim()};
 }
 const meta=read('metadata.json'), products=read('products.json');
-const notes=read('play-notes.json');
+const notes=read('play-notes.json'),strategyNotes=read('strategy-notes.json');
 const tips=new Map();
 for(const section of content[13].body.split('\n### ').slice(1)){
   const [text,ref]=section.split('[公式のカード詳細を見る]');
@@ -89,6 +90,7 @@ const cards=read('../dist/cards.json').cards.filter(c=>!c.deckSelectionError&&c.
     race:faces.map(f=>f.race).join(' '),prints:prints.slice(1)};
 });
 const byName=new Map(cards.map(c=>[c.name,c])), byID=new Map(cards.map(c=>[c.id,c]));
+const comparisons=buildComparisons(cards,details);
 // Keep shop-only reprints on the existing page, even when a listing is paused.
 // The battle app's selectable art and saved deck identifiers stay unchanged.
 const reserved=new Set(cards.flatMap(c=>[c.id,...c.prints,c.number].filter(Boolean).map(id=>id.toLowerCase())));
@@ -162,7 +164,7 @@ for(const d of records){
     evidence.get(id).push({d,count,main});
   }
 }
-for(const id of Object.keys(notes))if(!byID.has(id))throw Error('解説の対象が不明 '+id);
+for(const id of [...Object.keys(notes),...Object.keys(strategyNotes)])if(!byID.has(id))throw Error('解説の対象が不明 '+id);
 const score=c=>evidence.get(c.id)?.length||0;
 const copies=c=>evidence.get(c.id)?.reduce((n,x)=>n+x.count,0)||0;
 cards.sort((a,b)=>score(b)-score(a)||copies(b)-copies(a));
@@ -240,7 +242,6 @@ render('/cards/','デュエマのカード一覧・収録番号検索',`デュ�
     <optgroup label="おすすめ">
       <option value="">大会採用順</option>
       ${cardImages.size?'<option value="photos">画像あり優先</option>':''}
-      <option value="guide">詳しい解説を優先</option>
     </optgroup>
     <optgroup label="登場順">
       <option value="debut-desc">初登場が新しい順</option><option value="debut">初登場が古い順</option>
@@ -262,9 +263,8 @@ render('/cards/','デュエマのカード一覧・収録番号検索',`デュ�
   ${select('文明','civ',['すべて','光','水','闇','火','自然','ゼロ','無色','文明表記なし'])}
   ${select('コスト','cost',['すべて',0,1,2,3,4,5,6,7,8,9,'10+'])}
   ${select('種類','type',['すべて','クリーチャー','呪文','フィールド','タマシード','クロスギア','城'])}
-  <div class="filter-actions"><label class="guided"><input type="checkbox" name="saved" value="1">お気に入り</label><label class="guided"><input type="checkbox" name="guide" value="1">詳しい解説あり（${cards.filter(c=>c.guide).length}種類）</label>
-  ${cardImages.size?'<label class="guided"><input type="checkbox" name="photos" value="1">商品画像あり</label>':''}
-  <button type="reset" class="sub">条件をクリア</button><button type="button" class="sub" id="save-filter">条件を保存</button></div></div>
+  <label class="guided"><input type="checkbox" name="saved" value="1">お気に入り</label>
+  <div class="filter-actions"><button type="reset" class="sub">条件をクリア</button><button type="button" class="sub" id="save-filter">条件を保存</button></div></div>
   <details id="saved-filters" hidden></details></form>
   <details id="favorite-drops" hidden><summary></summary><div></div></details>
   <div class="catalog-status"><div class="result-tools"><p id="count" role="status">${count} 件</p>
@@ -289,7 +289,7 @@ render('/cards/','デュエマのカード一覧・収録番号検索',`デュ�
   </div></div>
   <details><summary>検索のヒント</summary>
   <p class="muted">登場順は登録済みの収録・配布情報のうち最も早い時期が基準です。絵柄を変更しても変わりません。配布月が不明なプロモは各年度（4月〜翌年3月）の最後にまとめます。</p>
-  <p class="muted">全カードの詳細ページに「使い方」があります。「詳しい解説あり」を選ぶと、個別に執筆した解説のあるカードだけを表示します。</p>
+  <p class="muted">全カードの「使い方」から「詳しい解説」を開くと、組み合わせや注意点を確認できます。</p>
   <p class="muted">例　<a href="/cards/?q=インフェル%20DM23RP1-TR9">インフェル DM23RP1-TR9</a> のように、名前と番号を空白で区切って探せます。</p>
   <p class="muted">ツインパクトの文明・コスト・種類は同じ面で絞り込みます。能力名は個別ページの「主な能力」が対象です。大会での採用数は、2015〜2026年の収録デッキ${records.length}件のメインデッキが対象です。</p>
   <p class="muted">収録番号順は一覧に表示中の番号、収録数順は登録された収録番号の数で並べます。パワー順は絞り込んだ面の値を使い、面の指定がなければ最初に記載されたパワーを使います。パワーのないカードは最後に並びます。</p>
@@ -383,7 +383,7 @@ function detail(c){
     </section>`:''}
     ${prints.length?'<div id="print-options" role="group" aria-label="収録番号を選ぶ" hidden></div>':''}
     </div>
-    <div class="box stats" data-color="${e(civ.split('/')[0])}">${specs}<a class="browse" href="/cards/?civ=${encodeURIComponent(civ.split('/')[0])}&amp;cost=${browseCost>=10?'10%2B':browseCost??''}">近い条件のカードを一覧で見る →</a><div class="tips"><h2>使い方</h2>${usage}</div></div>
+    <div class="box stats" data-color="${e(civ.split('/')[0])}">${specs}<a class="browse" href="/cards/?civ=${encodeURIComponent(civ.split('/')[0])}&amp;cost=${browseCost>=10?'10%2B':browseCost??''}">近い条件のカードを一覧で見る →</a><div class="tips"><h2>使い方</h2>${usage}${strategyGuide(c,faces,byID,tagsFor,strategyNotes[id],comparisons.get(id))}</div></div>
     <section id="printing" class="box purchase" tabindex="-1"><h2>絵柄と収録番号を確認</h2>
     ${prints.length?'<small>収録番号は'+versions.length+'種類あります。番号を選ぶと、絵柄や購入先を確認できます。</small>':''}
     <label>収録番号<select id="edition" ${prints.length?'':'disabled'}>${versions.map(p=>`<option value="${e(p)}" ${c.number&&p===id?'data-number="'+e(c.number)+'"':''} ${reference&&p===id?'data-reference="'+e(reference)+'"':''}>${e((p===id&&c.number||p).toUpperCase())}${descriptions[p]?'　'+descriptions[p]:''}</option>`).join('')}</select></label>

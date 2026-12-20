@@ -1,6 +1,6 @@
 
 import {watchQuotes,quoteNote,quoteFor,readPrices,yen,validPrice} from './market.js';
-import {initSuggestions,initResults,initSet} from './discover.js';
+import {catalogParams,initSuggestions,initResults,initSet} from './discover.js';
 import {dailySpots, resultTile, productLabel, editionLinks, resolvePrinting} from './shared.js';
 import {deckRecent,initNavigation,favoritePrints,showPhotos,paintBookmarks,savedIds,highlightSaved,initRecent,rememberPrinting,recentPrints} from './navigation.js';
 // Inert templates prevent loading ad images for unselected cards.
@@ -316,7 +316,7 @@ const searchForm=form||document.querySelector('form[role=search]');
 if(searchForm)initSuggestions(searchForm);
 if(form){
   const {pageSize:size,catalogData,createSearch}=await import('./catalog.js');
-  const params=new URLSearchParams(location.search);
+  const params=catalogParams(location.search,form);
   for(const field of form.elements){
     if(!field.name||!params.has(field.name))continue;
     if(field.type==='checkbox')field.checked=params.get(field.name)===field.value;

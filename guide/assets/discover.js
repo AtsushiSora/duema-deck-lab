@@ -100,6 +100,16 @@ export function initSuggestions(form){
   if(document.activeElement===input)paint();
 }
 
+// Legacy bookmarks and saved conditions must not apply invisible filters.
+export function catalogParams(query,form){
+  const params=new URLSearchParams(query);
+  if(params.get('order')==='guide')params.delete('order');
+  if(params.get('photos')==='1'&&!params.get('order')&&form.querySelector('option[value="photos"]'))params.set('order','photos');
+  params.delete('photos');
+  params.delete('guide');
+  return params;
+}
+
 function presetLabel(form,query){
   const parts=[];
   for(const [k,v] of new URLSearchParams(query)){
@@ -118,7 +128,8 @@ export function initResults(form,root){
     const presets=read(presetsKey);
     list.hidden=!presets.length;
     list.innerHTML='<summary>保存した条件（'+presets.length+'）</summary>'+presets.map((query,i)=>{
-      const label=e(presetLabel(form,query));
+      query=catalogParams(query,form).toString();
+      const label=e(presetLabel(form,query)||'すべてのカード');
       return '<div><a href="/cards/?'+e(query)+'">'+label+'</a><button type="button" class="sub" data-remove="'+i+'" aria-label="'+label+'を削除">削除</button></div>';
     }).join('');
     list.onclick=event=>{

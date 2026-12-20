@@ -57,17 +57,26 @@ i{font:24px/1 sans-serif;color:var(--blue);margin-left:auto}
 label{display:block;flex:1;font-size:14px;font-weight:700;min-width:145px}
 select{display:block;font-size:16px;background:#fff;border-radius:9px;width:100%;padding:9px;border:1px solid #bdcbe0;margin-top:4px;height:46px}
 select:disabled{opacity:1;color:var(--ink);cursor:default}
-.catalog-title,.filter-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.catalog-title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .catalog-title{margin-bottom:14px}
 .catalog-title h1,.catalog-title a{margin:0}
-.filter-actions{grid-column:1/-1;flex:1 0 auto;max-width:100%}
-.filter-actions button{padding-inline:12px}
+#refinements:not([hidden]){display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto auto;gap:12px;align-items:end}
+#refinements label{min-width:0}
+.filter-actions{display:flex;gap:8px}
+.filter-actions button{padding-inline:14px;min-height:46px;font-size:14px}
+.filter-actions button[type=reset]{background:white;color:var(--muted);border:1px solid var(--line)}
+@media(max-width:960px){
+  #refinements:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .filter-actions{grid-column:1/-1}
+  .filter-actions button{flex:1;padding-inline:4px}
+}
 .catalog-status{margin:10px 0;display:flow-root}
 #count{margin:8px 0;float:left;font-weight:700;max-width:calc(100% - 134px);line-height:28px}
 .catalog-status details{min-height:44px}
 .catalog-status details p{clear:left}
 .catalog-status summary{cursor:pointer;text-align:right;padding:10px 0;font-size:14px;font-weight:700;color:var(--blue)}
-.filters .guided{display:flex;align-items:center;gap:8px;min-height:44px;flex:none;cursor:pointer}
+.filters .guided{display:flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:0 10px;border-radius:9px;cursor:pointer;background:#f5f8fd;white-space:nowrap}
+.filters .guided:has(:checked){color:var(--blue);background:#e5f0ff}
 @media(max-width:370px){.filters .guided{font-size:12px;gap:5px}.filter-actions button{font-size:12px;padding-inline:8px}}
 .guided input{flex:none;min-height:0;width:20px;height:20px;margin:0;accent-color:var(--blue)}
 .guided input:focus-visible{outline:3px solid #d1a543}
@@ -161,6 +170,17 @@ footer{margin-top:40px}
 .stats .tips{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
 .stats .tips p{margin:6px 0}
 .tips{font-size:15px}
+.strategy{margin-top:12px;border-top:1px solid var(--line)}
+.strategy summary{cursor:pointer;color:var(--blue);font-size:15px;font-weight:750;line-height:1.5;padding:12px 0 4px;min-height:44px}
+.strategy summary span{margin-left:10px;color:var(--muted);font-size:12px;font-weight:500}
+.strategy[open] summary{margin-bottom:6px}
+.strategy .strategy-note{padding:10px 12px;border-left:3px solid var(--tone);background:#f4f8ff}
+.strategy-face{margin-top:14px}
+.strategy-face+.strategy-face{border-top:1px solid var(--line);padding-top:14px}
+.strategy-face h3,.strategy-face h4{margin:10px 0 4px;line-height:1.5;font-size:15px}
+.strategy-face h3{font-size:16px;color:var(--tone)}
+.strategy-face a{display:block;width:fit-content;font-weight:700;margin-bottom:4px}
+.strategy small{font-size:12px}
 .play-advice strong{display:block;color:var(--tone);line-height:1.5}
 .stats .play-advice+.play-advice{margin-top:12px}
 .play-advice+small{display:block;font-size:12px;line-height:1.5}
@@ -338,7 +358,6 @@ header{border-bottom:1px solid var(--line);background:white}
 .result-row{position:relative}
 .result-row .tile{height:100%;padding-right:48px}
 .result-row .bookmark{position:absolute;right:3px;top:50%;transform:translateY(-50%)}
-.filter-actions{flex-wrap:wrap}
 #feedback:not(:empty){position:fixed;bottom:calc(86px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:10px 16px;width:max-content;max-width:94%;border-radius:12px;font-size:14px;pointer-events:none;z-index:9}
 @media(max-width:850px){
  .cover{display:block;margin-top:12px}

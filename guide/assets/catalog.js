@@ -24,7 +24,6 @@ function sortHits(hits,order,printing){
     case 'civ':value=c=>c.civ.split('/').filter(Boolean).map(v=>civilizations.indexOf(v)).join('/');break;
     case 'type':value=c=>c.type;break;
     case 'prints':value=c=>-c.prints.length;break;
-    case 'guide':value=c=>c.guide?0:1;break;
     case 'photos':value=c=>c.photos?.includes(printing(c))?0:1;break;
     default:return;
   }

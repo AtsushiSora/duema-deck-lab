@@ -44,14 +44,13 @@ function debutLabel(date){
   const year=Math.floor(date/10000),month=Math.floor(date/100)%100,day=date%100;
   return year+(month?'年'+month+'月'+(day?day+'日':''):'年度');
 }
-export function tile({id,name,civ,type,cost,faceName,number,power,prints,guide,debut},printing='',order='',catalog=false) {
+export function tile({id,name,civ,type,cost,faceName,number,power,prints,debut},printing='',order='',catalog=false) {
   const e=escapeHTML;
   const selected=typeof printing==='string'&&printing&&printing!==id?printing:'';
   const code=selected||(['number','number-desc'].includes(order)?number||id:'');
   let note='';
   if(order==='power'||order==='power-desc')note='パワー '+(power.split(' / ').find(p=>p!=='—')||'—');
   if(order==='prints')note='収録番号 '+(prints.length+1)+'件';
-  if(order==='guide'&&guide)note='詳しい解説あり';
   if((order==='debut'||order==='debut-desc')&&debut)note='初登場 '+debutLabel(debut);
   const href=cardPath(id)+(selected?'?print='+encodeURIComponent(selected):'');
   const gem=`<span class="gem" data-color="${e(civ.split('/')[0])}">${e(cost)}</span>`;
