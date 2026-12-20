@@ -196,7 +196,7 @@ render('/',...meta[1],home(cards,cardImages,evidence,records.length)+featureLink
 function select(label,key,items){
   return `<label>${label}<select name="${key}">${items.map((s,i)=>`<option value="${i?s:''}">${s}</option>`).join('')}</select></label>`;
 }
-render('/cards/','デュエマのカード一覧・収録番号検索','デュエル・マスターズのカードを文明・種族・コスト・能力名・収録番号から探せます。',
+render('/cards/','デュエマのカード一覧・収録番号検索',`デュエル・マスターズのカード${count}種類をカード名や収録番号で検索。文明・種族・コスト・能力で絞り込み、絵柄違いや大会での採用例を確認できます。`,
   `<div class="catalog-title"><h1>カード一覧</h1><a class="more" href="/cards/events/">大会採用カード →</a><a id="my-list" href="/decks/list/" aria-live="polite" hidden>購入リスト</a></div>
   ${featureLinks}
   <button id="toggle-filters" class="sub" type="button" aria-controls="filters" aria-expanded="false" hidden>検索条件を開く</button>
@@ -273,16 +273,19 @@ function detail(c){
   const sources=(tournaments.get(id)||[]).filter(row=>!examples.some(x=>x.d.source===row.url));
   const citations=references(sources);
   const adopted=sources[0];
-  const mention=adopted&&!examples.length?adopted.title+'の掲載例は'+adopted.counts.join('枚・')+'枚。':'';
+  const mention=adopted&&!examples.length?adopted.title+'での採用例は'+adopted.counts.join('枚・')+'枚。':'';
   const recipes=recipesByCard.get(id)||[];
   const partners=recipes.flatMap(({slug,deck})=>deck.focus.filter(other=>other!==id).map(other=>({other,slug,deck})));
   const focusLinks=[...new Map(partners.map(p=>[p.other,p])).values()].slice(0,3);
   const pairings=focusLinks.length?`<h2>一緒に使われるキーカード</h2><ul>${focusLinks.map(({other,slug,deck})=>`<li><a href="${cardPath(other)}">${e(byID.get(other).name)}</a>　<a href="${metaPath(slug)}">${e(deck.name)}</a>の構築例で${deck.cards[other]}枚採用</li>`).join('')}</ul>`:'';
   const first=recipes[0];
-  const example=first?first.deck.name+'の構築例では'+first.count+'枚採用。':'';
+  const example=recipes.slice(0,2).map(({deck,count})=>deck.name+'の構築例で'+count+'枚').join('、');
+  const stats=faces.map(f=>[f.civilizationText||civ,f.costText?'コスト'+f.costText:'',f.typeText].filter(Boolean).join('・')).join(' / ');
+  const adoption=examples.length?`掲載した大会デッキ${records.length}件のうち${examples.length}件で採用。`:mention;
+  const printing=prints.length?`収録番号${versions.length}種類の絵柄と購入先を確認できます。`:'収録番号は'+(c.number||id).toUpperCase()+'です。';
   const topics=[intro?'使い方':'',first?'採用デッキ':(rows||citations)?'大会採用例':'','収録番号'].filter(Boolean).join('・');
   render(cardPath(id),name+(prints.length?'':'（'+(c.number||id).toUpperCase()+'）')+'｜'+topics,
-    name+'（'+civ+'・'+c.type+'）の'+topics+'を紹介。'+example+summary+mention+'掲載している'+(1+c.prints.length)+'版の収録番号と購入先の探し方を確認できます。',
+    name+'（'+stats+'）。'+(example?example+'採用。':'')+adoption+printing,
     `<div class="name-row"><h1 id="card-name">${heading}</h1>${bookmark(id,name)}</div>
     <a class="jump-edition" href="#printing"><span id="current-print">${e((c.number||id).toUpperCase())}</span>購入先を確認 ↓</a>
     ${promos?`<section class="gallery" id="gallery" aria-label="収録番号ごとの商品画像" hidden>
@@ -360,7 +363,7 @@ const collection=`<details class="box" id="collection"><summary>所持カード�
 <small>チェックを外すと、同じ名前の別の絵柄も使います。予算・仮の単価・収録番号の条件はこのタブの購入リストに引き継ぎます。</small>
 <p data-fit-status role="status"></p>
 <script type="application/json">${JSON.stringify(recipeSet).replaceAll('<','\\u003c')}</script><div data-matches></div></details>`;
-render('/decks/','デッキ紹介','初心者向け・低予算・環境デッキ、構築済みデッキの比較と40枚の構築例。',
+render('/decks/','デュエマのデッキレシピ｜環境・初心者向け・歴代優勝デッキ','環境デッキや初心者向け・低予算の40枚を比較。歴代大会の優勝デッキを年度別に探したり、所持カードから不足枚数や予算を調べたりできます。',
   '<h1>デッキ紹介</h1><div id="deck-recent" hidden></div>'+collection+listLink+'<a class="more" href="#champions">歴代大会の優勝デッキを年度から探す ↓</a>'+grid([17,18,16,14,15,13])+pairLink+archive+suppliesByDeck+history(records,byID,byPrinting));
 render('/guides/','サプライ','スリーブ、デッキケース、収納ボックス、プレイマットをサイズと使い方で選ぶ。',
   '<h1>サプライ</h1>'+guideGrid+`<section class="box"><h2>予算に合わせた買い方</h2>

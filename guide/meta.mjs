@@ -55,7 +55,12 @@ export function renderMeta(week,decks,byID,render){
     const game=encodeURIComponent(JSON.stringify({name:d.name,cards:rows.map(({id,count})=>({id,count}))}));
     const photo=byID.get(d.photo).photos?.[0];
     const keyLinks=d.focus.map(id=>'<a href="'+cardPath(id)+'">'+e(byID.get(id).name)+'</a>').join('');
-    const recipe=rows.map(({id,card,print,count:n})=>`<li data-print="${e(print)}" data-count="${n}" data-product="${e(card.products?.[print]||'')}"><a href="${cardPath(id)}?print=${encodeURIComponent(print)}">${e(id==='dmrp19-s05'?'キャンベロ ＜レッゾ.Star＞':card.name)}</a><b>${n}枚</b></li>`).join('');
+    const recipe=rows.map(({id,card,print,count:n})=>{
+      const path=cardPath(id);
+      const name=id==='dmrp19-s05'?'キャンベロ ＜レッゾ.Star＞':card.name;
+      const edition=print===id?'':`<a class="recipe-print" href="${path}?print=${encodeURIComponent(print)}">購入リストの絵柄（${e(print.toUpperCase())}）</a>`;
+      return `<li data-print="${e(print)}" data-count="${n}" data-product="${e(card.products?.[print]||'')}"><div><a href="${path}">${e(name)}</a>${edition}</div><b>${n}枚</b></li>`;
+    }).join('');
     const body=`<div class="meta-body">
         <div class="meta-key">${photo?'<div class="list-photo" data-photo="'+e(photo)+'"><span>楽天広告 ↗</span></div>':''}
         <div><b>キーカード</b>${keyLinks}</div></div>
@@ -88,7 +93,8 @@ export function renderMeta(week,decks,byID,render){
     const result=entry?date(week.from)+'〜'+date(week.to)+'のオリジナルCSで、同系統の入賞は'+entry.count+'件（'+entry.rank+'位）。':'';
     const schema={'@context':'https://schema.org','@type':'ItemList',name:d.name+'の構築例',url:origin+path,numberOfItems:rows.length,
       itemListElement:rows.map(({id,card,count},i)=>({'@type':'ListItem',position:i+1,url:origin+cardPath(id),name:card.name+'　'+count+'枚'}))};
-    render(path,title,d.name+'の40枚の構築例とキーカード、弱点を解説。'+result+d.plan,
+    const focus=d.focus.map(id=>'《'+byID.get(id).name+'》'+d.cards[id]+'枚').join('、');
+    render(path,title,d.name+'の40枚のレシピ。'+focus+'を採用した構築例で、回し方と弱点、対策を解説します。'+result,
       `<article class="article" id="meta-week"><h1>${e(title)}</h1>
        <p><b>${e(d.style)}</b></p>
        ${entry?`<p>${result}${e(trend(week,entry))} <a href="${e(week.source)}">週間集計 ↗</a></p>${baseline}<small>入賞件数は同じ系統の合計です。下の40枚は構築の一例です。</small>`:''}
@@ -107,10 +113,11 @@ export function renderMeta(week,decks,byID,render){
       <a class="more" href="${metaPath(slug)}">${e(d.name)}の個別レシピを見る →</a>
       ${recipes.get(slug)}
     </details>`);
+  const archived=Object.entries(decks).filter(([slug])=>!Object.hasOwn(week.counts,slug));
   return `<section id="meta-week">
     <div class="meta-week"><b>オリジナルCS　入賞件数順</b><small>${date(week.from)} 〜 ${date(week.to)}</small></div>
     ${baseline}
-    <p>今週の最多入賞は<a href="${metaPath(weekly[0].slug)}">${e(weekly[0].deck.name)}</a>。全${week.total}件のうち${weekly[0].count}件（${(weekly[0].count/week.total*100).toFixed(1)}％）です。練習では次の対策を試しましょう。${e(weekly[0].deck.counter)}</p>
+    <p>この週の最多入賞は<a href="${metaPath(weekly[0].slug)}">${e(weekly[0].deck.name)}</a>。全${week.total}件のうち${weekly[0].count}件（${(weekly[0].count/week.total*100).toFixed(1)}％）です。練習では次の対策を試しましょう。${e(weekly[0].deck.counter)}</p>
     ${parts.join('')}
     <details class="meta-sources">
       <summary>集計方法とレシピの出典</summary>
@@ -119,6 +126,7 @@ export function renderMeta(week,decks,byID,render){
       <p>40枚の構築例には、集計週以外の大会や公式解説のレシピも含みます。購入リストの絵柄は大会使用版と異なる場合があります。</p>
       <ul>${weekly.map(({deck:d})=>`<li><b>${e(d.name)}</b><a href="${e(d.url)}">${e(d.source)} ↗</a></li>`).join('')}</ul>
     </details>
+    ${archived.length?'<details><summary>過去に紹介したデッキレシピ</summary><ul>'+archived.map(([slug,d])=>'<li><a href="'+metaPath(slug)+'">'+e(d.name)+'</a></li>').join('')+'</ul></details>':''}
     ${parts.some(p=>p.includes('data-photo='))?'<small>広告　商品画像は楽天市場へのリンクです。購入により当サイトが報酬を受け取る場合があります。</small>':''}
   </section>`;
 }

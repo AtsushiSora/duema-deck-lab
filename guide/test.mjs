@@ -124,10 +124,19 @@ test('only the deck editor and saved decks on approved hosts expose guide links'
 });
 test('internal links, ads, canonical URLs and sitemap',()=>{
   const map=new Set([...read('/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]));
-  const targets=new Set(),graph=new Map();
+  const targets=new Set(),graph=new Map(),titles=new Set(),descriptions=new Set();
   for(const path of [...Object.values(paths),...metaPages,'/cards/','/cards/events/','/decks/','/decks/pairs/','/decks/list/','/guides/',...cards.map(c=>cardPath(c.id))]){
     const html=get(path);
-    graph.set(path,[...html.matchAll(/<a [^>]*href="(\/[^"]*)"/g)].map(m=>m[1].split(/[?#]/)[0]));
+    // An edition-specific ?print link should not substitute for a link to the canonical page.
+    if(map.has(origin+path)){
+      graph.set(path,[...html.matchAll(/<a [^>]*href="(\/[^"?#]*)(?:#[^"]*)?"/g)].map(m=>m[1]));
+      const title=html.match(/<title>([^<]+)<\/title>/)?.[1];
+      const description=html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+      assert(title&&!titles.has(title),'Missing or duplicate title: '+path);
+      assert(description&&!descriptions.has(description),'Missing or duplicate description: '+path);
+      titles.add(title);
+      descriptions.add(description);
+    }
     const schema=JSON.parse(html.split('<script type="application/ld+json">')[1].split('</script>')[0]);
     if(path==='/')assert.equal(schema['@type'],'WebSite');
     else {
@@ -754,10 +763,19 @@ test('unknown and sold-out prices are excluded, not treated as free copies',()=>
   assert.equal(estimate(rows,{'dm01-100':50},getPrice).total,460);
 });
 
-import {weeklyRows,metaPages,metaPath} from './meta.mjs';
+import {weeklyRows,metaPages,metaPath,renderMeta} from './meta.mjs';
 import {guideRecipe} from '../dist/guide-link.js';
 import {createCatalogue} from '../dist/catalogue.js';
 const recipeData=path=>JSON.parse(readFileSync(new URL(path,import.meta.url)));
+test('a deck leaving the weekly list keeps its own linked recipe outside the rankings',()=>{
+  const decks=recipeData('meta-decks.json');
+  const week=recipeData('meta-week.json');
+  const old={...decks[Object.keys(week.counts)[0]],name:'以前の構築'};
+  const html=renderMeta(week,{...decks,old},new Map(cards.map(c=>[c.id,c])),()=>{});
+  const [ranking,archive]=html.split('過去に紹介したデッキレシピ');
+  assert(!ranking.includes('以前の構築'));
+  assert(archive.includes('href="'+metaPath('old')+'">以前の構築</a>'));
+});
 test('weekly decks keep tied ranks and carry all 40 supported cards to shopping and practice',()=>{
   const registry=createCatalogue(recipeData('../dist/catalogue.json'),recipeData('../dist/cards.json').cards);
   const week=recipeData('meta-week.json'),decks=recipeData('meta-decks.json');
@@ -780,9 +798,13 @@ test('weekly decks keep tied ranks and carry all 40 supported cards to shopping 
     assert(page.includes('全'+Object.keys(d.cards).length+'種類。'));
     assert(page.includes(d.url)&&page.includes(d.plan)&&page.includes(d.counter));
     assert(!page.includes('noindex')&&page.includes('href="/decks/meta/"'));
+    const recipe=page.split('class="meta-list">')[1].split('</ul>')[0];
     for(const id of Object.keys(d.cards)){
       const card=get(cardPath(id));
       assert(!card.includes('noindex')&&card.includes('href="'+metaPath(slug)+'"'),id);
+      const print=cards.find(c=>c.id===id).photos?.[0]||id;
+      assert(recipe.includes('href="'+cardPath(id)+'"'),id);
+      assert.equal(recipe.includes('href="'+cardPath(id)+'?print='+encodeURIComponent(print)+'"'),print!==id,id);
     }
     const hash=new URL(part.match(/class="btn try-deck" href="([^"]+)"/)[1]).hash;
     assert(page.includes(hash));

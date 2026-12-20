@@ -380,6 +380,21 @@ try{
       await one.locator('.btn:not(.try-deck)').click();
       await page.locator('.basket h2').filter({hasText:'全40枚'}).waitFor();
       await fits();
+      await page.goto(preview+paths[16]);
+      const altRow=page.locator('.meta-deck .meta-list li:has(.recipe-print)').first();
+      if(await altRow.count()){
+        const panel=page.locator('.meta-deck:has(.recipe-print)').first();
+        await panel.locator(':scope > summary').click();
+        await fits();
+        const primary=await altRow.locator('a').first().getAttribute('href');
+        const printing=await altRow.getAttribute('data-print');
+        assert(!primary.includes('?'));
+        await altRow.locator('.recipe-print').click();
+        await page.locator('#copy-number').waitFor();
+        assert.equal(new URL(page.url()).pathname,primary);
+        assert.equal(await page.inputValue('#edition'),printing);
+        await fits();
+      }
       await page.close();
       if(process.argv.includes('--meta-only')){console.log('Meta '+width+'px');continue}
     }
