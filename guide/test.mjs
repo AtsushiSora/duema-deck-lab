@@ -133,7 +133,10 @@ test('internal links, ads, canonical URLs and sitemap',()=>{
       assert.equal(schema['@type'],'BreadcrumbList');
       assert.equal(schema.itemListElement.at(-1).item,origin+path);
     }
-    assert(html.includes('property="og:image" content="'+origin+'/share.jpg"'));
+    const section=path.match(/^\/(cards|decks|guides)\//)?.[1];
+    const cover=section?'cover-'+section+'.png':'share.jpg';
+    assert(html.includes('property="og:image" content="'+origin+'/'+cover+'"'),path);
+    if(section)assert.equal(readFileSync(new URL(output+'/'+cover,import.meta.url)).readUInt32BE(16),1200);
     assert(html.includes('property="og:image:width" content="1200"')&&html.includes('property="og:image:height" content="630"'));
     assert.equal(map.has(origin+path),!html.includes('noindex,follow'),path);
     assert(html.includes('rel="canonical" href="'+origin+path+'"'));

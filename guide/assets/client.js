@@ -1,8 +1,8 @@
-import {addComparison,initComparison} from './compare.js';
+
 import {watchQuotes,quoteNote,quoteFor,readPrices,yen,validPrice} from './market.js';
 import {initSuggestions,initResults} from './discover.js';
 import {dailySpots, resultTile, productLabel, editionLinks, resultPrinting, resolvePrinting} from './shared.js';
-import {initNavigation,favoritePrints,showPhotos,paintBookmarks,savedIds,highlightSaved,initRecent,rememberPrinting,recentPrints} from './navigation.js';
+import {deckRecent,initNavigation,favoritePrints,showPhotos,paintBookmarks,savedIds,highlightSaved,initRecent,rememberPrinting,recentPrints} from './navigation.js';
 // Inert templates prevent loading ad images for unselected cards.
 const spotlight=document.querySelector('.spotlight');
 if(spotlight){
@@ -24,7 +24,7 @@ if(spotlight){
   }
   spotlight.hidden=!slots.childElementCount;
 }
-initNavigation();
+initNavigation();deckRecent();
 const week=document.getElementById('meta-week');
 if(week){
   showPhotos(week);
@@ -190,12 +190,17 @@ function printingGallery(versions,choose){
     });
   };
 }
-if(get('compare'))initComparison(get('compare'));
+if(get('compare'))import('./compare.js').then(m=>m.initComparison(get('compare')));
 const picker=get('edition');
 if(picker){
   const products=JSON.parse(get('products').textContent);
   const compare=get('compare-add');
-  compare.onclick=()=>addComparison(picker.value);
+  // Never delay selecting the URL's printing while loading comparison tools.
+  compare.disabled=true;
+  import('./compare.js').then(({addComparison})=>{
+    compare.onclick=()=>addComparison(picker.value);
+    compare.disabled=false;
+  });
   const price=document.createElement('div');
   get('product').before(price);
   const refreshPrice=()=>{
@@ -268,6 +273,7 @@ if(picker){
     });
   }
   if(initial)change();
+  import('./collection.js').then(m=>m.initCounter(picker));
   picker.onchange=()=>{
     const url=new URL(location.href);
     url.searchParams.set('print',picker.value);
@@ -401,3 +407,6 @@ if(get('shopping')){
     get('shopping').textContent='リストを読み込めませんでした。通信環境を確認し、再読み込みしてください。';
   }
 }
+
+const collection=document.getElementById('collection');
+if(collection)import('./collection.js').then(m=>m.initCollection(collection));

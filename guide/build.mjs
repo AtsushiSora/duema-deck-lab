@@ -263,6 +263,9 @@ function detail(c){
   const adopted=sources[0];
   const mention=adopted&&!examples.length?adopted.title+'の掲載例は'+adopted.counts.join('枚・')+'枚。':'';
   const recipes=recipesByCard.get(id)||[];
+  const partners=recipes.flatMap(({slug,deck})=>deck.focus.filter(other=>other!==id).map(other=>({other,slug,deck})));
+  const focusLinks=[...new Map(partners.map(p=>[p.other,p])).values()].slice(0,3);
+  const pairings=focusLinks.length?`<h2>一緒に使われるキーカード</h2><ul>${focusLinks.map(({other,slug,deck})=>`<li><a href="${cardPath(other)}">${e(byID.get(other).name)}</a>　<a href="${metaPath(slug)}">${e(deck.name)}</a>の構築例で${deck.cards[other]}枚採用</li>`).join('')}</ul>`:'';
   const first=recipes[0];
   const example=first?first.deck.name+'の構築例では'+first.count+'枚採用。':'';
   const topics=[intro?'使い方':'',first?'採用デッキ':(rows||citations)?'大会採用例':'','収録番号'].filter(Boolean).join('・');
@@ -294,7 +297,7 @@ function detail(c){
     <small>検索結果には、絵柄や加工が異なるカードも含まれます。注文前に商品写真と収録番号（<b id="number">${e((c.number||id).toUpperCase())}</b>）、枚数、状態、送料を含めた合計金額をご確認ください。在庫や価格は販売店によって異なります。</small></section></div>
 
     <div class="compare-tools"><button id="compare-add" class="sub" hidden>比較に追加</button><a href="/cards/compare/">カード比較を見る →</a></div>
-    ${assembly}
+    ${assembly}${pairings}
     ${first?`<article><h2>このカードを使う環境デッキ</h2><ul>${recipes.map(({slug,deck,count})=>
       `<li><a href="${metaPath(slug)}">${e(deck.name)}</a>　${count}枚<small>${e(deck.style)}</small></li>`).join('')}</ul>
       <p>デッキ名を選ぶと40枚の構築例と回し方を確認できます。</p></article>`:''}
@@ -319,15 +322,38 @@ const example='<a class="btn" href="'+listPath+'#'+preset(2)+'">「守りの王�
 const listLink='<a class="more" href="'+listPath+'">不足カード・購入リスト →</a>';
 render(listPath,'不足カード・購入リスト','必要な枚数と手持ちを比べて、足りないカードだけを一覧にします。',
   `<h1>不足カード・購入リスト</h1><p>手持ちの枚数を選ぶと、不足分がわかります。カード名で詳細を確認できます。楽天市場のボタンから商品を開くか、カード名と収録番号で検索できます。</p>
-  <div id="shopping" data-before="${preset(1)}" data-after="${preset(2)}"><p>リストにはJavaScriptが必要です。</p></div>
+  <script type="application/json" id="swap-data">${JSON.stringify(swaps).replaceAll('<','\\u003c')}</script>
+  <div id="shopping"  data-before="${preset(1)}" data-after="${preset(2)}"><p>リストにはJavaScriptが必要です。</p></div>
   <h2>構築例で試す</h2><p><a href="/decks/dm24-sd2/">「守りの王道」を1枚変える例</a>で、手元のデッキと比べられます。購入リストには「守りの王道」の通常版を使います。お持ちのカードがスペシャルカード版の場合は、同名のカードとして枚数を調整してください。</p>
   ${example}<p><a href="#${preset(1)}">変更前の40枚で開く</a></p>
   ${attackExample}<p>絵柄違いは版ごとに集計します。別の版で代用する場合は、同じ1枚を二重に数えないようにしてください。デッキから開いたときは、URLにカード番号と必要枚数が含まれます。共有時はご注意ください。</p>`,false);
-render('/decks/','デッキ紹介','初心者向け・低予算・環境デッキ、構築済みデッキの比較と40枚の構築例。',
-  '<h1>デッキ紹介</h1>'+listLink+'<a class="more" href="#champions">歴代大会の優勝デッキを年度から探す ↓</a>'+grid([17,18,16,14,15,13])+pairLink+archive+suppliesByDeck+history(records,byID,byPrinting));
-render('/guides/','サプライ','スリーブ、デッキケース、収納ボックス、プレイマットをサイズと使い方で選ぶ。',
-  '<h1>サプライ</h1>'+guideGrid+headline('CHECKLIST','買い物の前に')+grid([8]));
 const starterRecipes=read('starter-recipes.json');
+const recipeSet=[
+  ...Object.entries(metaDecks).map(([slug,d])=>({name:d.name,url:metaPath(slug),cards:Object.fromEntries(Object.entries(d.cards).map(([id,n])=>[byID.get(id).photos?.[0]||id,n]))})),
+  ...[...Object.values(starterRecipes),...STARTER25_DATA.decks.filter(d=>[7,20].includes(d.number))].map(d=>({name:d.name,url:'/decks/beginner/',cards:Object.fromEntries(d.cards.map(r=>[r.id,r.count]))})),
+  ...[attackPreset,preset(1)].map((hash,i)=>({name:i?'守りの王道':'攻めの王道',url:'/decks/budget/',cards:Object.fromEntries(hash.split(',').map(x=>{const [id,n]=x.split(':');return [decodeURIComponent(id),+n]}).filter(([,n])=>n))}))
+];
+for(const d of recipeSet)if(Object.values(d.cards).reduce((a,b)=>a+b,0)!==40||Object.keys(d.cards).some(id=>!editions.has(id)))throw Error(d.name);
+const collection=`<details class="box" id="collection"><summary>所持カードからデッキを探す</summary>
+<p>この端末の所持カード　<b data-total></b></p>
+<label>所持一覧を絞り込む<input type="search" placeholder="カード名・収録番号"></label>
+<div data-shelf></div><button data-more hidden>続きを表示</button><small role="status"></small>
+<details><summary>所持一覧のバックアップ</summary><button data-export>ファイルに保存</button><label>ファイルから復元<input type="file" accept=".json,application/json"></label></details>
+<h2>手持ちで組みやすいデッキ</h2>
+<small>絵柄違いも含め、各デッキを単独で組む場合です。購入金額は不足分のみ、送料別です。単価が不明なデッキは金額順の最後に表示します。</small>
+<label>並び順<select data-sort><option value="left">不足が少ない順</option><option value="cost">購入金額が安い順</option></select></label>
+<label>未確認の単価を仮定する（円／枚）<input type="number" inputmode="numeric" min="1" max="99999999" data-unit placeholder="例　100"></label>
+<script type="application/json">${JSON.stringify(recipeSet).replaceAll('<','\\u003c')}</script><div data-matches></div></details>`;
+render('/decks/','デッキ紹介','初心者向け・低予算・環境デッキ、構築済みデッキの比較と40枚の構築例。',
+  '<h1>デッキ紹介</h1><div id="deck-recent" hidden></div>'+collection+listLink+'<a class="more" href="#champions">歴代大会の優勝デッキを年度から探す ↓</a>'+grid([17,18,16,14,15,13])+pairLink+archive+suppliesByDeck+history(records,byID,byPrinting));
+render('/guides/','サプライ','スリーブ、デッキケース、収納ボックス、プレイマットをサイズと使い方で選ぶ。',
+  '<h1>サプライ</h1>'+guideGrid+`<section class="box"><h2>予算に合わせた買い方</h2>
+<p>すでに持っている用品を外し、各商品の送料込みの金額を下の予算と比べましょう。</p>
+<ul><li>1,000円以内なら、まずは<a href="/guides/sleeves/">同じ柄のスリーブ</a>を40枚と予備の分だけ。</li>
+<li>3,000円以内で持ち歩くなら、残りを<a href="/guides/deck-cases/">デッキケース</a>に。二重スリーブの厚さも測ります。</li>
+<li>5,000円以内で自宅用もそろえるなら、余ったカードが多い人は<a href="/guides/storage/">収納</a>、机が滑る人は<a href="/guides/playmats/">マット</a>を優先します。</li></ul>
+<small>金額は予算の目安です。購入前に販売価格をご確認ください。</small></section>`+headline('CHECKLIST','買い物の前に')+grid([8]));
+
 function practiceDeck(deck,tip){
   const cards=deck.cards.map(({id,count})=>({id,count}));
   const list=cards.map(({id,count})=>encodeURIComponent(id)+':'+count).join(',');

@@ -33,6 +33,9 @@ export function report({month,pages,rakuten,searchConsole,cloudflare,asOf},known
   }
   const {clicks,orders,confirmedYen,provisionalYen=null,scope='site'}=rakuten;
   if(!['site','account'].includes(scope)||![clicks,orders,confirmedYen,provisionalYen].every(count))throw Error('楽天の集計値を確認してください');
+  const items=rakuten.products??[];
+  if(!Array.isArray(items)||items.some(r=>!r||!/^[-a-z0-9_]{1,80}$/i.test(r.id)||typeof r.id!=='string'||!count(r.clicks))||
+    new Set(items.map(r=>r.id)).size!==items.length)throw Error('商品番号とクリック数を確認してください');
   const popular=pages.toSorted((a,b)=>descending(a.views,b.views)||descending(a.clicks,b.clicks));
   const total=field=>pages.length&&pages.every(p=>p[field]!==null)?pages.reduce((s,p)=>s+p[field],0):null;
   const search=pages.toSorted((a,b)=>b.impressions-a.impressions).find(p=>p.impressions&&p.clicks===0);
@@ -44,6 +47,8 @@ export function report({month,pages,rakuten,searchConsole,cloudflare,asOf},known
     ...(search?['検索で表示されてもクリックがなかったページのうち、表示回数が最も多い '+search.path+' の見出しと説明文を確認しましょう。']:[]),
     '楽天の'+(scope==='account'?'アカウント全体':'サイト全体')+'の集計　クリック '+display(clicks,'件')+'、注文 '+display(orders,'件')+'、確定報酬 '+display(confirmedYen,'円')+'。',
     '未確定報酬 '+display(provisionalYen,'円')+'。同月の注文数とクリック数の比率 '+ratio(orders,clicks,'%')+'。個別記事の成果や特定のクリックとの対応は示しません。','',
+    '商品別クリック（楽天の集計資料がある商品だけを表示）',
+    ...(items.length?items.toSorted((a,b)=>descending(a.clicks,b.clicks)).map(r=>'- '+r.id+'　'+display(r.clicks,'件')):['未集計']),'',
     '|閲覧数順|閲覧数|検索表示回数|検索クリック|検索CTR|平均掲載順位|','|---|---:|---:|---:|---:|---:|',
     ...popular.map(p=>'|'+p.path+'|'+display(p.views)+'|'+display(p.impressions)+'|'+display(p.clicks)+'|'+ratio(p.clicks,p.impressions,'%')+'|'+display(p.position??null,'位')+'|')
   ].join('\n');

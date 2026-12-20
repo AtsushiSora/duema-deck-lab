@@ -24,8 +24,21 @@ export function weeklyRows(week,decks){
   });
 }
 
+import previous from './meta-previous.json' with {type:'json'};
+export function trend(week,row,before=previous){
+  if(Date.parse(week.from)-Date.parse(before.to)!==86400000)return '';
+  if(before.changed?.includes(row.slug))return '集計区分変更';
+  const last=before.counts[row.slug];
+  if(!last)return '前週は上位圏外';
+  const rank=1+Object.values(before.counts).filter(n=>n>last).length;
+  const shift=rank-row.rank;
+  const delta=row.count-last;
+  return (shift? (shift>0?'↑':'↓')+Math.abs(shift)+'位':'順位維持')+'　前週'+rank+'位（'+(delta>0?'+':'')+delta+'件）';
+}
 export function renderMeta(week,decks,byID,render){
   const weekly=weeklyRows(week,decks);
+  const comparing=Boolean(trend(week,weekly[0]));
+  const baseline=comparing?`<small>前週　<a href="${e(previous.source)}">${e(previous.from)}〜${e(previous.to)}の集計 ↗</a>（全${previous.total}件）。同順位を含む上位10位と比較。</small>`:'';
   const placed=weekly.reduce((sum,d)=>sum+d.count,0);
   const date=s=>s.replace(/^(\d+)-0?(\d+)-0?(\d+)$/,'$1年$2月$3日');
   // Recipes retain their URLs even when the weekly standings change.
@@ -48,6 +61,7 @@ export function renderMeta(week,decks,byID,render){
         <div><b>キーカード</b>${keyLinks}</div></div>
         <dl><dt>強みと回し方</dt><dd>${e(d.plan)}</dd><dt>弱点</dt><dd>${e(d.weak)}</dd><dt>対策</dt><dd>${e(d.counter)}</dd></dl>
         <a class="btn try-deck" href="${origin}/#try=${game}">対戦アプリで試す ↗</a>
+        <a class="more" href="${origin}/#cpu=${slug}">このデッキを相手にCPU練習 ↗</a>
         <a class="btn" href="/decks/list/#${list}">不足分と購入金額を調べる</a>
         <small>アプリで編集・保存すると対戦で使えます。</small>
         <details class="meta-cost" hidden>
@@ -77,7 +91,7 @@ export function renderMeta(week,decks,byID,render){
     render(path,title,d.name+'の40枚の構築例とキーカード、弱点を解説。'+result+d.plan,
       `<article class="article" id="meta-week"><h1>${e(title)}</h1>
        <p><b>${e(d.style)}</b></p>
-       ${entry?`<p>${result}<a href="${e(week.source)}">週間集計 ↗</a></p><small>入賞件数は同じ系統の合計です。下の40枚は構築の一例です。</small>`:''}
+       ${entry?`<p>${result}${e(trend(week,entry))} <a href="${e(week.source)}">週間集計 ↗</a></p>${baseline}<small>入賞件数は同じ系統の合計です。下の40枚は構築の一例です。</small>`:''}
        <script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
        <h2>40枚の内訳</h2><p>全${rows.length}種類。${breakdown}です。</p>
        <small>出典　<a href="${e(d.url)}">${e(d.source)} ↗</a></small>
@@ -89,12 +103,14 @@ export function renderMeta(week,decks,byID,render){
   }
   const parts=weekly.map(({slug,rank,count,deck:d})=>
     `<details class="meta-deck" id="meta-${slug}">
-      <summary><b>${rank}位</b><span>${e(d.name)}<small>${e(d.style)}</small></span><strong>${count}件</strong></summary>
+      <summary><b>${rank}位</b><span>${e(d.name)}<small>${e(d.style)}</small><small>${e(trend(week,{slug,rank,count}))}</small></span><strong>${count}件</strong></summary>
       <a class="more" href="${metaPath(slug)}">${e(d.name)}の個別レシピを見る →</a>
       ${recipes.get(slug)}
     </details>`);
   return `<section id="meta-week">
     <div class="meta-week"><b>オリジナルCS　入賞件数順</b><small>${date(week.from)} 〜 ${date(week.to)}</small></div>
+    ${baseline}
+    <p>今週の最多入賞は<a href="${metaPath(weekly[0].slug)}">${e(weekly[0].deck.name)}</a>。全${week.total}件のうち${weekly[0].count}件（${(weekly[0].count/week.total*100).toFixed(1)}％）です。練習では次の対策を試しましょう。${e(weekly[0].deck.counter)}</p>
     ${parts.join('')}
     <details class="meta-sources">
       <summary>集計方法とレシピの出典</summary>

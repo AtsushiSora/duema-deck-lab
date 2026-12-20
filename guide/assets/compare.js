@@ -61,6 +61,8 @@ export async function initComparison(root){
       return `<button type="button" data-add="${e(id)}">＋ ${e(c.name)}<small>${e(numberFor(c,id))}</small></button>`;
     }).join('')||'<p>一致するカードはありません。</p>';
   };
+  // Apply input entered while the catalogue was loading.
+  if(field.value)field.oninput();
   root.onclick=event=>{
     const b=event.target.closest('button');
     if(!b)return;

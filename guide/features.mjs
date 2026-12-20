@@ -35,12 +35,15 @@ export function renderFeatures(render,byID,prints,records,evidence,geld){
     if(![card.id,...card.prints].includes(id))throw Error('収録番号を確認 '+p.id);
     return `<a data-set-print="${e(p.id)}" href="${cardPath(card.id)}?print=${encodeURIComponent(id)}"><small>${e(p.id.toUpperCase())}</small>${e(p.name)}</a>`;
   });
+  const previous=new Map(prints.filter(p=>!p.canonicalId.startsWith('dm26rp4-')).map(p=>[p.canonicalId,p]));
+  const reprints=[...previous.values()].map(p=>`<li><a href="${cardPath(p.canonicalId)}?print=${encodeURIComponent(p.id)}">${e(p.name)}</a>　${e(p.id.toUpperCase())}</li>`).join('');
   const group=alternate=>links.filter((_,i)=>Boolean(prints[i].alternate)===alternate).join('');
   render('/cards/dm26rp4/','DM26-RP4 新弾特集','新弾の注目カードと収録番号別の一覧。ゲルドの合体に使う４種類を確認できます。',
     `<h1>DM26-RP4 新弾特集</h1><div class="feature-summary"><small>2026年12月19日 発売</small><b>掲載カード ${new Set(prints.map(p=>p.canonicalId)).size}種類（収録番号 ${prints.length}件）</b>
     <p>同名カードの異なる絵柄や加工も収録番号ごとに掲載しています。</p><a href="/cards/?q=DM26RP4">文明・コストで探す →</a></div>
     <h2>注目の４枚でゲルドを合体</h2><p>墓地に下の４種類を１枚ずつそろえます。呪文として使う順番を考えながら、各カードの使い方を確認しましょう。</p>
     <div class="tiles">${geld.map(c=>tile(c)).join('')}</div>
+    <h2>手持ちと比べたい再録カード</h2><p>以前の弾にも収録されたカードを同名でまとめました。カード名を押すと今回の収録番号で開きます。以前の絵柄を持っていれば、所持一覧に保存して不足分を確認できます。</p><details><summary>再録カード ${previous.size}種類</summary><ul>${reprints}</ul></details>
     <h2 class="set-title">収録カード</h2>${[false,true].map(alt=>`<details class="set-group" ${alt?'':'open'}><summary>${alt?'再録・別番号':'基本の収録番号'}（${prints.filter(p=>Boolean(p.alternate)===alt).length}件）</summary><div>${group(alt)}</div></details>`).join('')}`);
   render('/cards/compare/','カード比較','収録番号を選び、最大3枚のコストや能力などを比べます。',
     `<h1>カード比較</h1><p>カード名や収録番号で検索して、最大3枚を並べられます。カード詳細からも追加できます。</p>

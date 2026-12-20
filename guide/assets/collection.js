@@ -1,0 +1,150 @@
+import {escapeHTML as e,normalize,cardPath} from './shared.js';
+import {catalogData} from './catalog.js';
+import {readPrices,watchQuotes,estimate,yen} from './market.js';
+
+const storageKey='guide.collection.v1';
+export function validateInventory(value,index){
+  if(!value||Array.isArray(value)||typeof value!=='object')throw Error('format');
+  const items=Object.create(null);
+  for(const [id,n] of Object.entries(value)){
+    if(!id||['__proto__','prototype','constructor'].includes(id)||!Number.isInteger(n)||n<1||n>999||index&&!index.has(id))throw Error('item');
+    items[id]=n;
+  }
+  return items;
+}
+export function inventory(){
+  return validateInventory(JSON.parse(localStorage.getItem(storageKey)??'{}'));
+}
+function save(id,n){
+  const items=inventory();
+  if(n===0)delete items[id];else items[id]=n;
+  localStorage.setItem(storageKey,JSON.stringify(validateInventory(items)));
+}
+const message='保存できません。ブラウザの保存設定と空き容量を確認してください。';
+export function initCounter(picker){
+  const bar=document.createElement('div');
+  bar.className='own-count';
+  bar.innerHTML='<label>所持枚数 <input type="number" inputmode="numeric" min="0" max="999" required></label><button type="button">保存</button><a href="/decks/#collection">所持一覧</a><small role="status"></small>';
+  picker.after(bar);
+  const input=bar.querySelector('input'),note=bar.querySelector('small');
+  function refresh(){
+    bar.hidden=!picker.value;
+    try{input.value=inventory()[picker.value]||0;note.textContent='この絵柄の枚数をこの端末に保存します。'}
+    catch{note.textContent=message}
+  }
+  bar.querySelector('button').onclick=()=>{
+    if(!picker.value||!input.reportValidity())return;
+    try{save(picker.value,input.valueAsNumber);note.textContent=input.value+'枚で保存しました。'}
+    catch{note.textContent=message}
+  };
+  picker.addEventListener('change',refresh);
+  window.addEventListener('pageshow',refresh);
+  refresh();
+}
+export function allocate(rows,items,allowOther){
+  const left={...items},used=Object.create(null);
+  // Reserve every exact printing before assigning any substitute.
+  for(const {id,need} of rows){
+    used[id]=Math.min(need,left[id]||0);
+    left[id]=(left[id]||0)-used[id];
+  }
+  if(allowOther)for(const {id,need,card} of rows){
+    for(const print of [card.id,...card.prints]){
+      const qty=Math.min(need-used[id],left[print]||0);
+      if(qty){used[id]+=qty;left[print]-=qty}
+      if(used[id]===need)break;
+    }
+  }
+  return used;
+}
+export function initCollection(panel){
+  const output=panel.querySelector('[data-shelf]'),note=panel.querySelector('[role=status]');
+  let items,index,limit=24;
+  const search=panel.querySelector('[type=search]');
+  function redraw(){
+    items=inventory();
+    const entries=Object.entries(items),q=normalize(search.value);
+    const matches=entries.filter(([id])=>normalize((index.get(id)?.name||'')+id).includes(q));
+    panel.querySelector('[data-total]').textContent=new Set(entries.map(([id])=>index.get(id)?.id||id)).size+'種類・'+entries.reduce((s,[,n])=>s+n,0)+'枚';
+    output.innerHTML=matches.slice(0,limit).map(([id,n])=>{
+      const card=index.get(id);
+      return `<div class="own-row"><a href="${card?cardPath(card.id)+'?print='+encodeURIComponent(id):'/cards/'}">${e(card?.name||'未登録')}<small>${e(id.toUpperCase())}</small></a>
+      <button data-edit="${e(id)}" value="-1" aria-label="${e(card?.name)}を1枚減らす">−</button><b>${n}枚</b><button data-edit="${e(id)}" value="1" aria-label="${e(card?.name)}を1枚増やす" ${n>=999?'disabled':''}>＋</button></div>`;
+    }).join('')||'<p>カードの詳細で絵柄を選んで枚数を保存できます。<a href="/cards/">カードを探す →</a></p>';
+    panel.querySelector('[data-more]').hidden=matches.length<=limit;
+    renderMatches(panel,index,items);
+  }
+  search.oninput=()=>{limit=24;if(index)redraw()};
+  output.onclick=ev=>{
+    const btn=ev.target.closest('[data-edit]');
+    if(!btn)return;
+    try{
+      const id=btn.dataset.edit;
+      const count=(inventory()[id]||0)+Number(btn.value);
+      if(!count&&!confirm('この絵柄を所持一覧から外しますか？'))return;
+      save(id,count);redraw();note.textContent=count+'枚で保存しました。';
+    }catch{note.textContent=message}
+  };
+  panel.querySelector('[data-more]').onclick=()=>{limit+=24;redraw()};
+  panel.querySelector('[data-export]').onclick=()=>{
+    try{
+      const link=document.createElement('a');
+      link.href=URL.createObjectURL(new Blob([JSON.stringify({schema:storageKey,items:inventory()})],{type:'application/json'}));
+      link.download='decklab-collection.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+    }catch{note.textContent=message}
+  };
+  panel.querySelector('[type=file]').onchange=async ev=>{
+    try{
+      const file=ev.target.files[0];if(!file)return;
+      if(!index||file.size>4000000)throw Error();
+      const data=JSON.parse(await file.text());
+      if(data.schema!==storageKey)throw Error();
+      const valid=validateInventory(data.items,index);
+      if(!confirm('所持一覧をファイルの'+Object.keys(valid).length+'件で置き換えますか？'))return;
+      localStorage.setItem(storageKey,JSON.stringify(valid));search.value='';redraw();note.textContent='所持一覧を復元しました。';
+    }catch{note.textContent='復元できませんでした。所持一覧のファイルと保存設定をご確認ください。'}
+    finally{ev.target.value=''}
+  };
+  function sync(){try{redraw()}catch{note.textContent=message}}
+  async function load(){
+    if(!panel.open||index||panel.hasAttribute('aria-busy'))return;
+    panel.setAttribute('aria-busy','true');
+    try{
+      const cards=await catalogData();
+      index=new Map(cards.flatMap(c=>[c.id,...c.prints].map(id=>[id,c])));
+      sync();
+      watchQuotes(()=>{if(items)renderMatches(panel,index,items)});
+    }catch{note.textContent='読み込めませんでした。もう一度開いてください。'}finally{panel.removeAttribute('aria-busy')}
+  }
+  panel.ontoggle=load;
+  const open=()=>{if(location.hash==='#collection'){panel.open=true;load()}};
+  window.addEventListener('hashchange',open);open();
+  window.addEventListener('pageshow',()=>{if(index)sync()});
+  window.addEventListener('storage',ev=>{if(index&&(!ev.key||ev.key===storageKey))sync()});
+  panel.querySelector('[data-sort]').onchange=()=>{if(index)sync()};
+  panel.querySelector('[data-unit]').oninput=()=>{if(index)sync()};
+}
+
+export function matches(recipes,index,items,manual,unit,lookup){
+  return recipes.map(({name,url,cards})=>{
+    const rows=Object.entries(cards).map(([id,need])=>({card:index.get(id),id,need}));
+    const used=allocate(rows,items,true);
+    const needs=rows.map(r=>({...r,missing:r.need-used[r.id]}));
+    const missing=needs.reduce((s,r)=>s+r.missing,0);
+    const {total,unknown}=estimate(needs,manual,lookup);
+    const cost=unknown&&!unit?null:total+unknown*unit;
+    const hash=rows.map(r=>encodeURIComponent(r.id)+':'+r.need).join(',');
+    return {name,url,missing,total,unknown,cost,hash};
+  });
+}
+function renderMatches(panel,index,items){
+  const unit=panel.querySelector('[data-unit]');
+  const rows=matches(JSON.parse(panel.querySelector('script').textContent),index,items,readPrices(),unit.validity.valid?Number(unit.value):0);
+  const price=panel.querySelector('[data-sort]').value==='cost';
+  rows.sort((a,b)=>(price?(a.cost??Infinity)-(b.cost??Infinity):0)||a.missing-b.missing||a.name.localeCompare(b.name,'ja'));
+  panel.querySelector('[data-matches]').innerHTML=rows.map(r=>`<div class="deck-fit">
+    <a href="${e(r.url)}">${e(r.name)}</a>
+    <div><b>${r.missing?'あと'+r.missing+'枚':'40枚そろいました'}</b>　${r.cost===null?'単価未確認 '+r.unknown+'枚':(r.unknown?'概算 ':'')+yen(r.cost)}</div>
+    <progress value="${40-r.missing}" max="40" aria-label="所持 ${40-r.missing}枚"></progress>
+    <a href="/decks/list/?collection=1#${e(r.hash)}">不足分と内訳を見る →</a></div>`).join('');
+}

@@ -1,5 +1,7 @@
+import {compareOptions,shippingPanel,offerPanel} from './options.js';
+import {inventory,allocate} from './collection.js';
 import {watchQuotes,quoteNote,quoteFor,estimate,yen,validPrice,priceKey,readPrices} from './market.js';
-import {fetchCards} from './catalog.js';
+import {catalogData} from './catalog.js';
 import {cardPath,resultPrinting,tile,resultTile,editionLinks,productLabel,escapeHTML as e} from './shared.js';
 import {notify,showPhotos,paintBookmarks,savePrinting,savedIds,favoritePrints,recentPrints} from './navigation.js';
 
@@ -170,7 +172,11 @@ export function storeLink(card,id){
 
 export async function startList(root){
   let cards,byShop=false,refreshPrices=()=>{};
-  const manual=readPrices();
+  const manual=readPrices(),fees=new Map();
+  const offers=document.createElement('details');
+  offers.className='freight box';offerPanel(offers);
+  const swaps=JSON.parse(document.getElementById('swap-data')?.textContent||'[]');
+  let index;
   function draw(onlyMissing=false){
     refreshPrices=()=>{};
     const personal=!location.hash;
@@ -187,20 +193,26 @@ export async function startList(root){
       return;
     }
     if(byShop)rows.sort((a,b)=>Number(!shopCode(a))-Number(!shopCode(b))||shopCode(a).localeCompare(shopCode(b),'en'));
-    const key=personal?ownedKey:'shopping:'+location.hash;
+    const auto=!personal&&new URLSearchParams(location.search).get('collection')==='1';
+    const key=personal?ownedKey:(auto?'shopping:collection:':'shopping:')+location.hash;
     let owned={};
     try{owned=JSON.parse(sessionStorage.getItem(key))||{}}catch{}
+    const collected=()=>allocate(rows,inventory(),true);
+    if(auto){
+      try{if(!sessionStorage.getItem(key))owned=collected()}catch{}
+    }
     const sample=location.hash==='#'+root.dataset.after;
     const total=totalNeeded(rows);
     root.innerHTML=origin+`<section class="basket">
       <h2 aria-live="polite"></h2>
       <div class="basket-tools"><label><input type="checkbox"> 不足のみ表示</label>
-      <button class="sub" data-reset>入力をクリア</button></div>
+      <button class="sub" data-import>所持一覧を反映</button><button class="sub" data-reset>入力をクリア</button></div>
       ${sample?'<button class="sub" data-fill>変更前の40枚を手持ちに入力</button>':''}
       <div class="basket-actions"><button class="sub" data-copy>不足分をコピー</button>
       ${personal?'':'<button data-bulk>不足分を購入リストに追加</button>'}</div>
       <div class="basket-tools"><label><input type="checkbox" data-group> 楽天ショップ別に表示</label></div>
       <div class="estimate"><b data-estimate aria-live="polite"></b><small>不足枚数で計算します。送料別。入力した単価はこのタブ内で優先します。</small></div>
+      <details class="freight"><summary>ショップごとに送料を加える</summary><small>同じお店の分はまとめて入力します。送料無料なら0円、わからない場合は空欄にしてください。ページを離れると入力は消えます。</small><div></div><output></output></details>
       <small role="status"></small><textarea hidden readonly aria-label="不足分の一覧"></textarea>
       <small data-save></small>
     </section>`+rows.map(({card,id,need},i)=>{
@@ -215,7 +227,7 @@ export async function startList(root){
       <label><input type="checkbox" aria-label="${e(card.name+' '+id+' を全枚数所持')}"> 全枚数あり</label><b data-missing></b></div>
       <div class="line-quote"></div>
       <div class="unit-row"><label>単価（円）<input data-price inputmode="numeric" type="text" maxlength="8" value="${manual[id]??''}" placeholder="未入力" aria-label="${e(card.name+' '+id+' の単価')}"></label><b data-subtotal></b></div>
-      ${storeLink(card,id)}
+      ${storeLink(card,id)}<div class="options"></div>
     </section>`}).join('');
     const find=s=>root.querySelector(s);
     const boxes=root.querySelectorAll('.buy-row');
@@ -224,14 +236,22 @@ export async function startList(root){
     const group=find('[data-group]'),bulk=find('[data-bulk]');
     group.checked=byShop;
     group.onchange=()=>{byShop=group.checked;draw(filter.checked);root.querySelector('[data-group]').focus({preventScroll:true})};
+    find('.freight').after(offers);
     const headings=root.querySelectorAll('.shop-title');
     let text='';
+    const freight=shippingPanel(find('.freight'),fees);
     refreshPrices=()=>{
-      const {total,unknown,amounts}=estimate(shortages(rows,owned),manual);
+      const needed=shortages(rows,owned);
+      const {total,unknown,amounts}=estimate(needed,manual);
+      freight(needed,total,unknown);
       find('[data-estimate]').textContent=unknown?'小計 '+yen(total)+'（単価未確認 '+unknown+'枚）':'不足分の合計 '+yen(total);
       amounts.forEach(({quote,amount},i)=>{
         const box=boxes[i],{card,id}=rows[i];
         box.querySelector('.line-quote').innerHTML=quoteNote(quote);
+        const options=box.querySelector('.options');
+        const open=options.firstElementChild?.open;
+        options.innerHTML=compareOptions(needed[i],manual,swaps,index);
+        if(open&&options.firstElementChild)options.firstElementChild.open=true;
         const field=box.querySelector('[data-price]');
         field.placeholder=quote?.price?String(quote.price):'未入力';
         box.querySelector('[data-subtotal]').textContent=amount==null?'—':yen(amount);
@@ -277,7 +297,7 @@ export async function startList(root){
       });
       refreshPrices();
       if(save)try{
-        if(Object.keys(owned).length)sessionStorage.setItem(key,JSON.stringify(owned));
+        if(auto||Object.keys(owned).length)sessionStorage.setItem(key,JSON.stringify(owned));
         else sessionStorage.removeItem(key);
       }catch{find('[data-save]').textContent='この環境では入力を保存できません。'}
     }
@@ -307,6 +327,10 @@ export async function startList(root){
       box.querySelector('input').onchange=event=>{owned[id]=event.target.checked?need:0;update()};
     });
     filter.onchange=()=>update(false);
+    find('[data-import]').onclick=()=>{
+      try{owned=collected();filter.checked=false;update();notice.textContent='絵柄違いを含めて反映しました。所持一覧は変わりません。'}
+      catch{notice.textContent='所持一覧を読み込めませんでした。'}
+    };
     find('[data-reset]').onclick=()=>{owned={};filter.checked=false;update()};
     if(sample)find('[data-fill]').onclick=()=>{
       owned=Object.fromEntries(listRows(cards,root.dataset.before).map(r=>[r.id,r.need]));
@@ -330,7 +354,7 @@ export async function startList(root){
     update(false);
   }
   root.textContent='カードを確認しています…';
-  cards=await fetchCards();
+  cards=await catalogData();index=new Map(cards.map(c=>[c.id,c]));
   window.addEventListener('storage',event=>{if(!location.hash&&(!event.key||event.key===personalKey))draw()});
   window.addEventListener('pageshow',event=>{if(event.persisted&&!location.hash)draw()});
   window.addEventListener('hashchange',()=>{draw();root.scrollIntoView({block:'start'})});

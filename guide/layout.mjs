@@ -1,5 +1,5 @@
 import {escapeHTML as e,cardPath,bookmark} from './assets/shared.js';
-export const paths={1:'/',2:'/guides/sleeves/',3:'/guides/deck-cases/',4:'/guides/storage/',5:'/about/',8:'/guides/measure/',9:'/privacy/',10:'/contact/',13:'/cards/guide/',14:'/decks/starter/',15:'/decks/dm24-sd2/',16:'/decks/meta/',17:'/decks/beginner/',18:'/decks/budget/',19:'/guides/playmats/',20:'/terms/',21:'/cards/dm26rp4/',22:'/cards/ranking/',23:'/cards/compare/'};
+export const paths={1:'/',2:'/guides/sleeves/',3:'/guides/deck-cases/',4:'/guides/storage/',5:'/about/',8:'/guides/measure/',9:'/privacy/',10:'/contact/',13:'/cards/guide/',14:'/decks/starter/',15:'/decks/dm24-sd2/',16:'/decks/meta/',17:'/decks/beginner/',18:'/decks/budget/',19:'/guides/playmats/',20:'/terms/',21:'/cards/dm26rp4/',22:'/cards/ranking/',23:'/cards/compare/',24:'/faq/'};
 export const origin='https://duema-deck-lab.com';
 const nav={'/':'おすすめ','/cards/':'カード','/decks/':'デッキ','/guides/':'サプライ'};
 export const brandName='デュエマデッキラボ';
@@ -17,7 +17,7 @@ function siteHeader(path,current){
   const tabs=Object.entries(nav).map(([k,v])=>`<a href="${k}" ${[path,current].includes(k)?'aria-current="page"':''}>${v}</a>`).join('');
   return `<header><div class="wrap masthead">${logo}
     <details id="menu"><summary aria-label="メニュー"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></summary>
-    <nav aria-label="メニュー"><a href="${savedURL}">お気に入り</a><a href="/cards/events/">大会採用カード</a><a href="/decks/list/">購入リスト</a><a href="/guides/measure/">採寸メモ</a><a href="/about/">このサイトについて</a><a href="/contact/">お問い合わせ</a></nav></details>
+    <nav aria-label="メニュー"><a href="${savedURL}">お気に入り</a><a href="/cards/events/">大会採用カード</a><a href="/decks/#collection">所持カード</a><a href="/decks/list/">購入リスト</a><a href="/guides/measure/">採寸メモ</a><a href="/about/">このサイトについて</a><a href="/faq/">よくある質問</a><a href="/contact/">お問い合わせ</a></nav></details>
     ${path==='/'?`<form action="/cards/" role="search">${search}</form>`:''}
     <nav class="tabs" aria-label="カテゴリ">${tabs}</nav></div></header>`;
 }
@@ -27,6 +27,9 @@ function shortcuts(current){
 }
 export function page(path,title,desc,main,index=true){
   const current=Object.keys(nav).find(k=>k!=='/'&&path.startsWith(k));
+  const section=current?.slice(1,-1);
+  const cover=section?'cover-'+section+'.png':'share.jpg';
+  const caption=({cards:'カードを探す',decks:'デッキを組む',guides:'サプライを選ぶ'})[section]||'次の一枚が、勝負を変える。';
   const name=e(path==='/'?title:title+'｜'+brandName);
   const trail=[['/','ホーム']];
   if(current&&current!==path)trail.push([current,nav[current]]);
@@ -39,11 +42,11 @@ export function page(path,title,desc,main,index=true){
   const json=JSON.stringify({'@context':'https://schema.org',...schema}).replaceAll('<','\\u003c');
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${name}</title><meta name="description" content="${e(desc)}">${index?'':'<meta name="robots" content="noindex,follow">'}
-<link rel="canonical" href="${origin+path}"><meta property="og:title" content="${name}"><meta property="og:description" content="${e(desc)}"><meta property="og:image" content="${origin}/share.jpg"><meta property="og:image:alt" content="${brand}　次の一枚が、勝負を変える。"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="${brandName}"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${json}</script><meta property="og:url" content="${origin+path}"><meta property="og:type" content="${path==='/'?'website':'article'}">
+<link rel="canonical" href="${origin+path}"><meta property="og:title" content="${name}"><meta property="og:description" content="${e(desc)}"><meta property="og:image" content="${origin}/${cover}"><meta property="og:image:alt" content="${brandName}　${caption}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:locale" content="ja_JP"><meta property="og:site_name" content="${brandName}"><meta name="twitter:card" content="summary_large_image"><script type="application/ld+json">${json}</script><meta property="og:url" content="${origin+path}"><meta property="og:type" content="${path==='/'?'website':'article'}">
 <link rel="icon" href="/mark.svg">${path==='/'?'<link rel="preload" as="image" href="/sky.jpg">':''}<link rel="stylesheet" href="/style.css"><script type="module" src="/client.js"></script></head>
 <body>${siteHeader(path,current)}
 <main class="wrap">${path==='/'?'':`<div class="crumb">${trail.map(([url,label])=>url===path?e(label):`<a href="${url}">${e(label)}</a>`).join(" / ")}</div>`}${main}</main>
-<footer><div class="wrap">${logo}<nav><a href="/about/">このサイトについて</a><a href="/terms/">利用規約</a><a href="/privacy/">プライバシー</a><a href="/contact/">お問い合わせ</a></nav><small>個人運営の非公式ガイドです。商品の価格・在庫・送料は販売店でご確認ください。</small></div></footer>${shortcuts(current||path)}<div id="feedback" role="status"></div></body></html>`;
+<footer><div class="wrap">${logo}<nav><a href="/about/">このサイトについて</a><a href="/terms/">利用規約</a><a href="/privacy/">プライバシー</a><a href="/faq/">よくある質問</a><a href="/contact/">お問い合わせ</a></nav><small>個人運営の非公式ガイドです。商品の価格・在庫・送料は販売店でご確認ください。</small></div></footer>${shortcuts(current||path)}<div id="feedback" role="status"></div></body></html>`;
 }
 const icons={
   17:'M16 29V17Q3 17 3 5Q16 5 16 17Q16 3 29 3Q29 17 16 17M8 29H24',

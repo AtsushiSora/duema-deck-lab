@@ -4,7 +4,7 @@ import {metaPages} from './meta.mjs';
 import {paths} from './layout.mjs';
 import {cardPath} from './assets/shared.js';
 
-export const assets=['card-fan.svg','sky.jpg','picks.jpg','navigation.js','catalog.js','discover.js','market.js','compare.js','client.js','mark.svg','share.jpg','shared.js','shopping.js','style.css'];
+export const assets=['cover-decks.png','cover-guides.png','cover-cards.png','options.js','collection.js','card-fan.svg','sky.jpg','picks.jpg','navigation.js','catalog.js','discover.js','market.js','compare.js','client.js','mark.svg','share.jpg','shared.js','shopping.js','style.css'];
 export function checkFiles(directory,cards){
   const pages=[...Object.values(paths),...metaPages,'/cards/','/cards/events/','/decks/','/decks/pairs/','/decks/list/','/guides/',...cards.map(c=>cardPath(c.id))];
   const files=[...assets,'cards.json','cards.json.gz','photo-links.json','guide-prices.json','robots.txt','sitemap.xml',...pages.map(p=>decodeURIComponent(p.slice(1))+'index.html')];

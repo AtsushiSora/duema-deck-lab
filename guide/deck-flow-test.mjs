@@ -40,6 +40,9 @@ await context.addInitScript(({app,deck})=>{
 },{app,deck});
 const page=await context.newPage();
 const tap=action=>page.locator('[data-action="'+action+'"]:visible').first().tap();
+// WebKit can stall closing a newly opened tab. Return to the app and
+// let browser.close() release all tabs at the end of the test.
+const returnToApp=tab=>browser.browserType().name()==='webkit'?page.bringToFront():tab.close();
 async function openGuide(link){
   const href=await link.getAttribute('href');
   assert.equal(new URL(href).origin,guide);
@@ -74,7 +77,7 @@ async function verify(mode){
     await tab.locator('#copy-number').waitFor();
     assert.equal(await tab.inputValue('#edition'),prints[i]);
     assert.equal(await tab.innerText('#current-print'),prints[i].toUpperCase());
-    await tab.close();
+    await returnToApp(tab);
     await tap('close-dialog');
   }
   const basket=await openGuide(page.getByRole('link',{name:/不足カード・購入リスト/}));
@@ -87,7 +90,7 @@ async function verify(mode){
     await select.selectOption(String(n));
   }
   assert.match(await basket.innerText('.basket h2'),/9種類・36枚/);
-  await basket.close();
+  await returnToApp(basket);
   assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   console.log(browser.browserType().name(),mode,'40 cards, 10 types, 12 printings OK');
 }
@@ -120,7 +123,7 @@ try{
     assert.equal(await tab.locator('header .brand').getAttribute('href'),'/guide/');
     await tab.locator("#menu summary").tap();
     assert.equal(await tab.locator('a[href="/"]').first().innerText(),'対戦アプリを開く');
-    await tab.close();
+    await returnToApp(tab);
     await tap('app-menu');
     assert.equal(await page.locator('.app-menu-tools a').getAttribute('href'),'/guide/');
   }
@@ -133,7 +136,7 @@ try{
   const detail=await openGuide(entry);
   await detail.locator('#copy-number').waitFor();
   assert.equal(await detail.inputValue('#edition'),prints[0]);
-  await detail.close();
+  await returnToApp(detail);
   await page.locator('[data-action="editor-tab"][data-tab="deck"]').tap();
   await page.locator('[data-action="edit-card-art"][data-id="'+id+'"]').tap();
   await page.locator('[data-action="art-copy"][data-index="1"]').tap();

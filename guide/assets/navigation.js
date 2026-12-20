@@ -202,3 +202,39 @@ export function initRecent(root){
   addEventListener('pageshow',event=>{if(event.persisted)render()});
   render();
 }
+
+export function deckRecent(){
+  const key='guide.recentDecks.v1',path=location.pathname;
+  const panel=document.getElementById('deck-recent');
+  const allowed=p=>typeof p==='string'&&/^\/decks\/(?:meta\/[a-z0-9-]+|beginner|budget|starter|dm24-sd2)\/$/.test(p);
+  const read=()=>{
+    const entries=JSON.parse(localStorage.getItem(key)||'[]');
+    return Array.isArray(entries)?entries.filter(r=>allowed(r?.path)&&typeof r.name==='string').slice(0,10):[];
+  };
+  if(!panel&&!allowed(path))return;
+  function display(){
+    try{
+      const rows=read();
+      if(!panel){
+        const name=document.querySelector('h1')?.textContent;
+        if(name)localStorage.setItem(key,JSON.stringify([{path,name},...rows.filter(r=>r.path!==path)].slice(0,10)));
+        return;
+      }
+      panel.replaceChildren();panel.hidden=!rows.length;
+      const list=document.createElement('details'),label=document.createElement('summary');
+      label.textContent='最近見たデッキ（'+rows.length+'件）';
+      list.append(label);
+      for(const row of rows){
+        const link=document.createElement('a');
+        link.className='more';link.href=row.path;link.textContent=row.name;
+        list.append(link);
+      }
+      const clear=document.createElement('button');
+      clear.className='sub';clear.textContent='デッキの履歴を消す';
+      clear.onclick=()=>{try{localStorage.removeItem(key);display()}catch{notify('履歴を削除できませんでした。')}};
+      list.append(clear);panel.append(list);
+    }catch{if(panel)panel.hidden=true}
+  }
+  display();
+  window.addEventListener('pageshow',event=>{if(event.persisted)display()});
+}
