@@ -1,7 +1,7 @@
 
 import {watchQuotes,quoteNote,quoteFor,readPrices,yen,validPrice} from './market.js';
 import {initSuggestions,initResults} from './discover.js';
-import {dailySpots, resultTile, productLabel, editionLinks, resultPrinting, resolvePrinting} from './shared.js';
+import {dailySpots, resultTile, productLabel, editionLinks, resolvePrinting} from './shared.js';
 import {deckRecent,initNavigation,favoritePrints,showPhotos,paintBookmarks,savedIds,highlightSaved,initRecent,rememberPrinting,recentPrints} from './navigation.js';
 // Inert templates prevent loading ad images for unselected cards.
 const spotlight=document.querySelector('.spotlight');
@@ -333,15 +333,16 @@ if(form){
         pending=catalogData();
         const cards=await pending;
         search=createSearch(cards);
-        paintList=initFavoriteList(cards,get('results'));
+        paintList=initFavoriteList(cards,get('results'),display);
       }catch{
         get('count').textContent='一覧を読み込めませんでした。もう一度「検索」を押してください。';
         return;
       }finally{pending=null}
     }
     const criteria=Object.fromEntries(new FormData(form));
-    const {hits:all,keys}=search(criteria);
     const saved=form.elements.saved.checked;
+    const preferred=saved?new Map([...recentPrints(),...favoritePrints()]):null;
+    const {hits:all,printing}=search(criteria,preferred);
     const favorites=savedIds();
     const hits=saved?all.filter(card=>favorites.has(card.id)):all;
     highlightSaved(saved);
@@ -349,11 +350,10 @@ if(form){
     const pages=Math.max(1,Math.ceil(hits.length/size));
     page=Math.max(1,Math.min(pages,page));
     get('count').textContent=hits.length.toLocaleString('ja-JP')+' 件';
-    const recent=saved?recentPrints():null;
-    const pins=saved?favoritePrints():null;
+    get('results').dataset.order=criteria.order||'';
     get('results').innerHTML=hits.slice((page-1)*size,page*size).map(card=>{
-      const print=resultPrinting(card,keys,pins?.get(card.id)||recent?.get(card.id),criteria.photos);
-      return saved?favoriteTile(card,print,criteria.photos):resultTile(card,print);
+      const print=printing(card);
+      return saved?favoriteTile(card,print,criteria.photos,criteria.order):resultTile(card,print,criteria.order);
     }).join('')||
       (saved&&!favorites.size?'<p>お気に入りはまだありません。<a href="/cards/">カード一覧</a>でカードの右のしおりを押すと、ここに保存できます。</p>':'<p>一致するカードがありません。名前の一部だけで試すか、<a href="/cards/">条件をすべて解除</a>してください。</p>');
     paintBookmarks();

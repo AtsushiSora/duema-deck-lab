@@ -98,18 +98,18 @@ function controls(need,name){
     <strong aria-live="polite">${need}枚</strong>
     <button type="button" data-step="1" aria-label="${e(name)}を1枚増やす">＋</button>`;
 }
-export function favoriteTile(card,printing,photosOnly=false){
+export function favoriteTile(card,printing,photosOnly=false,order=''){
   const prints=photosOnly?card.photos:[card.id,...card.prints];
   const id=prints.includes(printing)?printing:prints[0];
   const select=prints.map(p=>`<option value="${e(p)}" ${p===id?'selected':''}>${e(numberFor(card,p))}</option>`).join('');
-  return `<div class="favorite-item" data-id="${e(card.id)}">${resultTile(card,id)}
+  return `<div class="favorite-item" data-id="${e(card.id)}">${resultTile(card,id,order)}
     <div class="favorite-price"></div>
     <div class="favorite-tools">
       <label>収録番号（自動保存）<select aria-label="${e(card.name)}の収録番号" ${prints.length===1?'disabled':''}>${select}</select></label>
       <div class="favorite-action"><a href="/decks/list/">購入リスト →</a><div class="quantity"></div></div>
     </div></div>`;
 }
-export function initFavoriteList(cards,root){
+export function initFavoriteList(cards,root,refreshResults){
   const byId=new Map(cards.map(c=>[c.id,c]));
   function paint(){
     const drops=document.getElementById('favorite-drops');
@@ -143,8 +143,13 @@ export function initFavoriteList(cards,root){
   root.addEventListener('change',event=>{
     const item=event.target.closest('.favorite-item');
     if(!item)return;
-    savePrinting(item.dataset.id,event.target.value);
-    item.querySelector('.result-row').outerHTML=resultTile(byId.get(item.dataset.id),event.target.value);
+    const order=root.dataset.order;
+    const saved=savePrinting(item.dataset.id,event.target.value);
+    if(saved&&['photos','number','number-desc'].includes(order)){
+      refreshResults();
+      return;
+    }
+    item.querySelector('.result-row').outerHTML=resultTile(byId.get(item.dataset.id),event.target.value,order);
     paintBookmarks();
     showPhotos(root);
     paint();

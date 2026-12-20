@@ -218,7 +218,24 @@ render('/cards/','デュエマのカード一覧・収録番号検索',`デュ�
   ${select('文明','civ',['すべて','光','水','闇','火','自然','ゼロ','無色','文明表記なし'])}
   ${select('コスト','cost',['すべて',0,1,2,3,4,5,6,7,8,9,'10+'])}
   ${select('種類','type',['すべて','クリーチャー','呪文','フィールド','タマシード','クロスギア','城'])}
-  <label>並べ替え<select name="order"><option value="">大会採用順</option><option value="name">名前順</option><option value="cost">コスト順</option></select></label>
+  <label>並べ替え<select name="order">
+    <optgroup label="おすすめ">
+      <option value="">大会採用順</option>
+      ${cardImages.size?'<option value="photos">画像あり優先</option>':''}
+      <option value="guide">解説あり優先</option>
+    </optgroup>
+    <optgroup label="名前・収録番号">
+      <option value="name">名前 昇順</option><option value="name-desc">名前 降順</option>
+      <option value="number">収録番号 昇順</option><option value="number-desc">収録番号 降順</option>
+    </optgroup>
+    <optgroup label="コスト・パワー">
+      <option value="cost">低コスト順</option><option value="cost-desc">高コスト順</option>
+      <option value="power-desc">高パワー順</option><option value="power">低パワー順</option>
+    </optgroup>
+    <optgroup label="分類・収録数">
+      <option value="civ">文明順</option><option value="type">種類順</option><option value="prints">収録数 多い順</option>
+    </optgroup>
+  </select></label>
   <div class="filter-actions"><label class="guided"><input type="checkbox" name="saved" value="1">お気に入り</label><label class="guided"><input type="checkbox" name="guide" value="1">解説あり（${cards.filter(c=>c.guide).length}種類）</label>
   ${cardImages.size?'<label class="guided"><input type="checkbox" name="photos" value="1">商品画像あり</label>':''}
   <button type="reset" class="sub">条件をクリア</button><button type="button" class="sub" id="save-filter">条件を保存</button></div></div>
@@ -229,6 +246,7 @@ render('/cards/','デュエマのカード一覧・収録番号検索',`デュ�
   <details><summary>検索のヒント</summary>
   <p class="muted">例　<a href="/cards/?q=インフェル%20DM23RP1-TR9">インフェル DM23RP1-TR9</a> のように、名前と番号を空白で区切って探せます。</p>
   <p class="muted">ツインパクトの文明・コスト・種類は同じ面で絞り込みます。能力名は個別ページの「主な能力」が対象です。大会での採用数は、2015〜2026年の収録デッキ${records.length}件のメインデッキが対象です。</p>
+  <p class="muted">収録番号順は一覧に表示中の番号、収録数順は登録された収録番号の数で並べます。パワー順は絞り込んだ面の値を使い、面の指定がなければ最初に記載されたパワーを使います。パワーのないカードは最後に並びます。</p>
   </details></div><div id="results" class="tiles">${cards.slice(0,pageSize).map(c=>resultTile(c)).join('')}</div>
   ${cardImages.size?'<small class="photo-note">商品画像から楽天市場で購入すると、当サイトに報酬が入る場合があります。</small>':''}
   <noscript>検索にはJavaScriptが必要です。</noscript><div class="pager"><button id="prev" disabled>前へ</button><span id="page">1 / ${Math.ceil(cards.length/pageSize)}</span><button id="next">次へ</button></div>`);

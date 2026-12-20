@@ -33,10 +33,15 @@ export function resultPrinting(card,keys=[],preferred='',photosOnly=false){
   if(valid.includes(preferred))return preferred;
   return valid.find(id=>card.photos?.includes(id))||valid[0]||(photosOnly?'':card.id);
 }
-export function tile({id,name,civ,type,cost,faceName},printing='') {
+export function tile({id,name,civ,type,cost,faceName,number,power,prints,guide},printing='',order='') {
   const e=escapeHTML;
   const selected=typeof printing==='string'&&printing&&printing!==id?printing:'';
-  return `<a class="tile" href="${cardPath(id)}${selected?'?print='+encodeURIComponent(selected):''}"><span class="gem" data-color="${e(civ.split('/')[0])}">${e(cost)}</span><span><b>${e(name)}</b><small>${faceName?e(faceName)+'　':''}${e(civ)}　${e(type)}${selected?'　'+e(selected.toUpperCase()):''}</small></span><i>›</i></a>`;
+  const code=selected||(['number','number-desc'].includes(order)?number||id:'');
+  let note='';
+  if(order==='power'||order==='power-desc')note='パワー '+(power.split(' / ').find(p=>p!=='—')||'—');
+  if(order==='prints')note='収録番号 '+(prints.length+1)+'件';
+  if(order==='guide'&&guide)note='解説あり';
+  return `<a class="tile" href="${cardPath(id)}${selected?'?print='+encodeURIComponent(selected):''}"><span class="gem" data-color="${e(civ.split('/')[0])}">${e(cost)}</span><span><b>${e(name)}</b><small>${faceName?e(faceName)+'　':''}${e(civ)}　${e(type)}${code?'　'+e(code.toUpperCase()):''}${note?'　'+e(note):''}</small></span><i>›</i></a>`;
 }
 export function productLabel(url) {
   return url?'楽天市場でこのカードを見る ↗':'楽天市場でこのカードを検索 ↗';
@@ -55,8 +60,8 @@ export function photoSlot(card,printing){
   const page=Number.isInteger(card.photoPage)?' data-photo-page="'+card.photoPage+'"':'';
   return `<div class="list-photo" data-photo="${escapeHTML(printing)}"${page}><span>楽天広告 ↗</span></div>`;
 }
-export function resultTile(card,printing=resultPrinting(card)){
-  return '<div class="result-row">'+photoSlot(card,printing)+tile(card,printing)+bookmark(card.id,card.name)+'</div>';
+export function resultTile(card,printing=resultPrinting(card),order=''){
+  return '<div class="result-row">'+photoSlot(card,printing)+tile(card,printing,order)+bookmark(card.id,card.name)+'</div>';
 }
 
 // Use one entry per category on the Japanese calendar day. When a category

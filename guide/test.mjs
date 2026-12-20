@@ -300,6 +300,42 @@ test('first page, guided cards and same-face filters including linked cards',()=
   assert.equal(search({q:'dmrp05-011',type:'クリーチャー'}).hits[0].cost,'2');
 });
 
+test('catalog orders keep ties stable, missing stats last and the selected edition in sync',()=>{
+  const make=(id,name,civ,cost,power,extra={})=>({id,name,civ,type:'クリーチャー',cost:String(cost),costs:[cost],power,tags:[],prints:[],...extra});
+  const rows=[
+    make('dm10-01','い','水',5,'3000+',{prints:['dm01-02'],photos:['dm01-02']}),
+    make('dm02-02','あ','光',2,'—',{type:'呪文',guide:true}),
+    make('dm03-03','う','光/水',5,'-5000',{guide:true,prints:['dm04-01','dm05-01']}),
+    make('dm04-04','え','火','∞','∞',{costs:[]}),
+  ];
+  const search=createSearch(rows);
+  const names=(order,preferred)=>search({order},preferred).hits.map(c=>c.name).join('');
+  assert.equal(names('name'),'あいうえ');
+  assert.equal(names('name-desc'),'えういあ');
+  assert.equal(names('cost'),'あいうえ');
+  assert.equal(names('cost-desc'),'えいうあ');
+  assert.equal(names('power'),'ういえあ');
+  assert.equal(names('power-desc'),'えいうあ');
+  assert.equal(names('civ'),'あういえ');
+  assert.equal(names('type'),'いうえあ');
+  assert.equal(names('prints'),'ういあえ');
+  assert.equal(names('guide'),'あういえ');
+  assert.equal(names('number'),'いあうえ');
+  assert.equal(names('number-desc'),'えうあい');
+  assert.equal(names('number',new Map([['dm10-01','dm10-01']])),'あうえい');
+  assert.equal(names(''),'いあうえ');
+  assert.equal(names('unknown'),'いあうえ');
+  const reversed=createSearch(rows.toReversed());
+  assert.equal(reversed({order:'photos'}).hits[0].id,'dm10-01');
+  assert.equal(reversed({order:'photos'},new Map([['dm10-01','dm10-01']])).hits[0].id,'dm04-04');
+  const actual=createSearch(cards);
+  const spell=actual({q:'ステゴロ・カイザー',type:'呪文',order:'power-desc'}).hits.find(c=>c.id==='dmbd09-010');
+  assert.equal(spell.power,'—');
+  assert.match(resultTile(spell,spell.id,'power-desc'),/パワー —/);
+  assert.match(resultTile(rows[0],'dm01-02','number'),/DM01-02/);
+  assert.match(resultTile(rows[2],rows[2].id,'prints'),/収録番号 3件/);
+});
+
 test('compressed catalog matches plain JSON, with fallback for older browsers and bad downloads',async()=>{
   const gzip=readFileSync(new URL(output+'/cards.json.gz',import.meta.url));
   assert(gzip.length<Buffer.byteLength(read('/cards.json'))/3);
