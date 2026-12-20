@@ -59,6 +59,8 @@ if(week){
   watchQuotes(repaint);
   addEventListener('pageshow',repaint);
 }
+const showcase=document.querySelector('.showcase');
+if(showcase)showPhotos(showcase);
 const recent=document.getElementById('recent');
 if(recent)initRecent(recent);
 const get=id=>document.getElementById(id);
@@ -200,6 +202,12 @@ if(picker){
   import('./compare.js').then(({addComparison})=>{
     compare.onclick=()=>addComparison(picker.value);
     compare.disabled=false;
+    compare.hidden=!picker.value;
+  },()=>{
+    compare.hidden=true;
+    const note=document.createElement('small');
+    note.textContent='比較機能を読み込めませんでした。再読み込みしてください。';
+    compare.after(note);
   });
   const price=document.createElement('div');
   get('product').before(price);
@@ -254,7 +262,7 @@ if(picker){
     picker.removeAttribute('aria-describedby');
     picker.querySelector('option[value=""]')?.remove();
     const id=picker.value, product=products[id];
-    compare.hidden=false;
+    compare.hidden=compare.disabled;
     rememberPrinting(versions[0].id,id);
     const source=picker.selectedOptions[0].dataset.reference;
     const links=editionLinks(get('card-name').textContent,number(),product,source);
@@ -273,7 +281,11 @@ if(picker){
     });
   }
   if(initial)change();
-  import('./collection.js').then(m=>m.initCounter(picker));
+  import('./collection.js').then(m=>m.initCounter(picker),()=>{
+    const note=document.createElement('small');
+    note.textContent='所持枚数を読み込めませんでした。再読み込みしてください。';
+    picker.after(note);
+  });
   picker.onchange=()=>{
     const url=new URL(location.href);
     url.searchParams.set('print',picker.value);

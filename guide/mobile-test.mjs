@@ -533,6 +533,21 @@ try{
             assert.equal(await page.locator('.spot .bookmark:visible').count(),4);
           }
           await fits();
+          const grid=page.locator('.assembly-grid .show-piece');
+          const positions=await grid.evaluateAll(rows=>rows.map(row=>row.getBoundingClientRect().top));
+          assert.equal(positions.length,4);
+          assert.equal(new Set(positions).size,width>800?1:2);
+          assert.equal(await page.locator('.duo-grid .duo').count(),3);
+          const shopLinks=JSON.parse(readFileSync(new URL('products.json',import.meta.url)));
+          for(const slot of await page.locator('.showcase .list-photo').all()){
+            await slot.scrollIntoViewIfNeeded();
+            const edition=await slot.getAttribute('data-photo');
+            const product=new URL(await slot.locator('a').getAttribute('href')).searchParams.get('pc');
+            const target=new URL(await slot.locator('xpath=../..').locator('.show-detail').getAttribute('href'),preview);
+            assert.equal(target.searchParams.get('print')||target.pathname.split('/')[2],edition);
+            assert.equal(product,shopLinks[edition]);
+          }
+          await fits();
           const detail=page.locator('.spot-detail').first();
           const print=new URL(await detail.getAttribute('href'),preview).searchParams.get('print');
           await detail.click();
@@ -701,6 +716,19 @@ try{
       assert.equal(await page.inputValue('#edition'),'dm01-100');
       assert.equal(await page.locator('#edition-ad img').count(),0);
       assert.equal(await page.locator('#print-options [aria-pressed=true]').innerText(),'DM01-100');
+    }
+    if(width===390){
+      // Optional tools may fail independently of the selected product and its photo.
+      for(const file of ['compare.js','collection.js'])
+        await page.route(preview+'/'+file,route=>route.abort(),{times:1});
+      await page.reload();
+      await page.getByText('比較機能を読み込めませんでした。',{exact:false}).waitFor();
+      await page.getByText('所持枚数を読み込めませんでした。',{exact:false}).waitFor();
+      await page.selectOption('#edition','dm24sd1-012');
+      assert(!await page.isVisible('#compare-add'));
+      if(products['dm24sd1-012']&&!paused.has('dm24sd1-012'))
+        assert.equal(await page.getAttribute('#product','href'),products['dm24sd1-012']);
+      await fits();
     }
     await page.unroute(supplyImage);
     // Simulate a successful image response locally. No hits or clicks go to Rakuten.

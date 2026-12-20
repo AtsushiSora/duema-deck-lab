@@ -8,6 +8,7 @@ import {fileURLToPath} from 'node:url';
 import {cardPrintings} from '../dist/card-printings.js';
 import {escapeHTML as e,cardPath,tile,bookmark,resultTile,productLabel,editionLinks} from './assets/shared.js';
 import {paths,origin,page,grid,search,headline,home,markdown,storeLink} from './layout.mjs';
+import {showcase} from './showcase.mjs';
 import {renderFeatures,featureLinks,tierGuide,suppliesByDeck} from './features.mjs';
 import {renderMeta,metaDecks,metaPath} from './meta.mjs';
 import {rankingCatalog} from './sales.mjs';
@@ -202,10 +203,7 @@ write('/cards.json.gz',gzipSync(catalog,{level:9}));
 const guideGrid=grid([2,3,4,19]);
 const geld=[2,3,4,5].map(n=>byID.get('dm26rp4-SPR'+n));
 renderFeatures(render,byID,setPrints,records,evidence,geld);
-const picks=[...tips.keys()].map(k=>tile(byName.get(k))).join('');
-render('/',...meta[1],home(cards,cardImages,evidence,records.length)+featureLinks+headline('DM26-RP4','ゲルドを合体させる４枚','/cards/?q=DM26RP4','収録カードを見る')+
-  '<div class="tiles">'+geld.map(c=>tile(c)).join('')+'</div>'+headline('CARDS','組み合わせで覚える6枚','/cards/','一覧で探す')+
-  '<div class="tiles">'+picks+'</div><a class="more" href="/cards/guide/">6枚の使い方を読む →</a>'+
+render('/',...meta[1],home(cards,cardImages,evidence,records.length)+featureLinks+showcase(geld,byName)+
   headline('SUPPLIES','サプライを選ぶ','/guides/')+guideGrid+
   '<article>'+markdown(content[1].body.slice(content[1].body.indexOf('**お店に行く前に**')),byName)+'</article>'+
   (ads.size?'<small>当サイトは楽天アフィリエイトに参加しています。</small>':''));

@@ -641,6 +641,25 @@ test('homepage features, categories, search and bookmarks lead to the right page
     assert(get(cardPath(card.id)).includes(source));
   }
 });
+test('home shows the four spell faces and three pairs with matching detail and photo printings',()=>{
+  const html=get('/').split('<div class="showcase">')[1];
+  assert.equal(html.split('<section class="duo"').length-1,3);
+  const entries=html.split('<div class="show-piece"').slice(1);
+  const ids=['dm26rp4-SPR2','dm26rp4-SPR3','dm26rp4-SPR4','dm26rp4-SPR5',
+    'dm01-100','dmrp18-km2','dm16-007','dmrp09-s03','dm22rp1-017','dm22rp1-1B'];
+  assert.equal(entries.length,ids.length);
+  for(const [i,id] of ids.entries()){
+    const c=cards.find(c=>c.id===id);
+    const print=c.photos?.[0];
+    const url=cardPath(id)+(print&&print!==id?'?print='+encodeURIComponent(print):'');
+    const row=entries[i].split('</a>')[0];
+    assert(row.includes('class="show-detail" href="'+url+'"'),id);
+    assert(row.includes('<b>'+escapeHTML(c.name)+'</b>'));
+    assert(row.includes('data-color="'+c.civ+'"'));
+    assert.equal(row.match(/data-photo="([^"]+)"/)?.[1],print);
+    if(print)assert(row.includes('data-photo-page="'+c.photoPage+'"'));
+  }
+});
 test('spotlight uses the matched reprint only once and omits cards without images',()=>{
   const items=[{id:'original',prints:['reprint','other']},{id:'missing',prints:[]}];
   const html=home(items,new Map([['other','second-image'],['reprint','first-image']]));
