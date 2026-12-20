@@ -33,7 +33,18 @@ export function resultPrinting(card,keys=[],preferred='',photosOnly=false){
   if(valid.includes(preferred))return preferred;
   return valid.find(id=>card.photos?.includes(id))||valid[0]||(photosOnly?'':card.id);
 }
-export function tile({id,name,civ,type,cost,faceName,number,power,prints,guide},printing='',order='') {
+// YYYY0000 is a promotional year (April–March). Keep these after dated
+// releases in the same year in both directions, without inventing a date.
+export function debutKey(date,desc=false){
+  if(!date||date%10000)return date;
+  // 0331 < 0399 < 0400 (April with unknown day).
+  return date+(desc?399:10399);
+}
+function debutLabel(date){
+  const year=Math.floor(date/10000),month=Math.floor(date/100)%100,day=date%100;
+  return year+(month?'年'+month+'月'+(day?day+'日':''):'年度');
+}
+export function tile({id,name,civ,type,cost,faceName,number,power,prints,guide,debut},printing='',order='') {
   const e=escapeHTML;
   const selected=typeof printing==='string'&&printing&&printing!==id?printing:'';
   const code=selected||(['number','number-desc'].includes(order)?number||id:'');
@@ -41,6 +52,7 @@ export function tile({id,name,civ,type,cost,faceName,number,power,prints,guide},
   if(order==='power'||order==='power-desc')note='パワー '+(power.split(' / ').find(p=>p!=='—')||'—');
   if(order==='prints')note='収録番号 '+(prints.length+1)+'件';
   if(order==='guide'&&guide)note='詳しい解説あり';
+  if((order==='debut'||order==='debut-desc')&&debut)note='初登場 '+debutLabel(debut);
   return `<a class="tile" href="${cardPath(id)}${selected?'?print='+encodeURIComponent(selected):''}"><span class="gem" data-color="${e(civ.split('/')[0])}">${e(cost)}</span><span><b>${e(name)}</b><small>${faceName?e(faceName)+'　':''}${e(civ)}　${e(type)}${code?'　'+e(code.toUpperCase()):''}${note?'　'+e(note):''}</small></span><i>›</i></a>`;
 }
 export function productLabel(url) {

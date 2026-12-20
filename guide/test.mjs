@@ -357,6 +357,29 @@ test('catalog orders keep ties stable, missing stats last and the selected editi
   assert.match(resultTile(rows[2],rows[2].id,'prints'),/収録番号 3件/);
 });
 
+test('debut uses the first known release across editions and keeps unknown promo months last in their fiscal year',()=>{
+  for(const {id,debut} of cards){
+    const year=Math.floor(debut/10000),month=Math.floor(debut/100)%100,day=debut%100;
+    assert(Number.isInteger(debut)&&year>=2002&&month<=12&&(!day||month&&day<=new Date(year,month,0).getDate()),id);
+  }
+  const search=createSearch(cards);
+  assert.equal(search({order:'debut'}).hits[0].id,'dm01-062');
+  const recent=search({order:'debut-desc'}).hits;
+  assert.equal(recent[0].debut,Math.max(...cards.map(c=>c.debut)));
+  assert.equal(cards.find(c=>c.id==='dmx09-002').debut,20020000);
+  const reprint=search({q:'dm24sd2-006',order:'debut-desc'}).hits[0];
+  assert.equal(reprint.id,'dm16-007');
+  assert.match(resultTile(reprint,'dm24sd2-006','debut-desc'),/DM24SD2-006.*初登場 2005年12月17日/);
+  const dates=[20220400,20220331,20220000,20230331,20230400,20230400,undefined];
+  const rows=dates.map((debut,i)=>({...cards[i],debut}));
+  const custom=createSearch(rows);
+  for(const [order,indices] of [['debut',[1,0,3,2,4,5,6]],['debut-desc',[4,5,3,0,2,1,6]]]){
+    assert.deepEqual(custom({order}).hits.map(c=>c.id),indices.map(i=>rows[i].id));
+    assert.match(tile(rows[2],'',order),/初登場 2022年度/);
+    assert.match(tile(rows[0],'',order),/初登場 2022年4月</);
+  }
+});
+
 test('compressed catalog matches plain JSON, with fallback for older browsers and bad downloads',async()=>{
   const gzip=readFileSync(new URL(output+'/cards.json.gz',import.meta.url));
   assert(gzip.length<Buffer.byteLength(read('/cards.json'))/3);

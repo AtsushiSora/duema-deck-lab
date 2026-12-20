@@ -6,7 +6,7 @@ import {gzipSync} from 'node:zlib';
 import {pageSize} from './assets/catalog.js';
 import {fileURLToPath} from 'node:url';
 import {cardPrintings} from '../dist/card-printings.js';
-import {escapeHTML as e,cardPath,tile,bookmark,resultTile,productLabel,editionLinks} from './assets/shared.js';
+import {escapeHTML as e,cardPath,tile,bookmark,resultTile,productLabel,editionLinks,debutKey} from './assets/shared.js';
 import {paths,origin,page,grid,search,headline,home,markdown,storeLink} from './layout.mjs';
 import {playAdvice} from './play-guide.mjs';
 import {showcase} from './showcase.mjs';
@@ -99,6 +99,20 @@ for(const [id,cardId] of Object.entries(read('product-printings.json'))){
   reserved.add(id.toLowerCase());
 }
 const editions=new Set(cards.flatMap(c=>[c.id,...c.prints]));
+const {sets,exceptions,earlierPromos}=read('release-dates.json');
+function releaseDate(print){
+  const id=print.toLowerCase(),set=id.split('-')[0];
+  const date=exceptions[id]??sets[set];
+  if(date)return date;
+  const promo=/^promoy(\d+)$/.exec(set);
+  if(promo)return (2001+Number(promo[1]))*10000;
+  throw Error('発売時期を release-dates.json に追加してください '+print);
+}
+for(const card of cards){
+  const prints=[card.id,...card.prints];
+  if(earlierPromos[card.id])prints.push(earlierPromos[card.id]);
+  card.debut=prints.map(releaseDate).reduce((a,b)=>debutKey(a)<=debutKey(b)?a:b);
+}
 if(byID.size!==cards.length||[...tips.keys()].some(k=>!byName.has(k)))throw Error('Card data changed');
 for(const [id,url] of Object.entries(products))if(!editions.has(id)||!url.startsWith('https://item.rakuten.co.jp/'))throw Error(id);
 const paused=new Set(read('paused.json'));
@@ -225,6 +239,9 @@ render('/cards/','デュエマのカード一覧・収録番号検索',`デュ�
       ${cardImages.size?'<option value="photos">画像あり優先</option>':''}
       <option value="guide">詳しい解説を優先</option>
     </optgroup>
+    <optgroup label="登場順">
+      <option value="debut-desc">初登場が新しい順</option><option value="debut">初登場が古い順</option>
+    </optgroup>
     <optgroup label="名前・収録番号">
       <option value="name">名前 昇順</option><option value="name-desc">名前 降順</option>
       <option value="number">収録番号 昇順</option><option value="number-desc">収録番号 降順</option>
@@ -245,6 +262,7 @@ render('/cards/','デュエマのカード一覧・収録番号検索',`デュ�
   <div class="catalog-status"><div class="result-tools"><p id="count" role="status">${count} 件</p>
   <div role="group" aria-label="表示形式"><button type="button" data-view="list" aria-pressed="true">リスト</button><button type="button" data-view="grid" aria-pressed="false">グリッド</button></div></div>
   <details><summary>検索のヒント</summary>
+  <p class="muted">登場順は登録済みの収録・配布情報のうち最も早い時期が基準です。絵柄を変更しても変わりません。配布月が不明なプロモは各年度（4月〜翌年3月）の最後にまとめます。</p>
   <p class="muted">全カードの詳細ページに「使い方」があります。「詳しい解説あり」を選ぶと、個別に執筆した解説のあるカードだけを表示します。</p>
   <p class="muted">例　<a href="/cards/?q=インフェル%20DM23RP1-TR9">インフェル DM23RP1-TR9</a> のように、名前と番号を空白で区切って探せます。</p>
   <p class="muted">ツインパクトの文明・コスト・種類は同じ面で絞り込みます。能力名は個別ページの「主な能力」が対象です。大会での採用数は、2015〜2026年の収録デッキ${records.length}件のメインデッキが対象です。</p>

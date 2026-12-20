@@ -252,7 +252,12 @@ try{
       await page.route('https://hbb.afl.rakuten.co.jp/**',route=>route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="171" height="240"><rect width="171" height="240" fill="#3364a5"/></svg>'}));
       await page.goto(preview+'/cards/?photos=1&page=2');
       await page.locator('#page').filter({hasText:'2 /'}).waitFor();
-      assert.equal(await order.locator('option').count(),14);
+      assert.equal(await order.locator('option').count(),16);
+      await order.selectOption('debut-desc');
+      await page.waitForURL(/order=debut-desc/);
+      assert.equal(new URL(page.url()).searchParams.has('page'),false);
+      await page.locator('#results .tile').first().filter({hasText:'初登場 2026年12月19日'}).waitFor();
+      await fits();
       await order.selectOption('power-desc');
       await page.waitForURL(/order=power-desc/);
       assert.equal(new URL(page.url()).searchParams.has('page'),false);
@@ -289,6 +294,11 @@ try{
       const favorite=page.locator('.favorite-item select');
       assert.equal(await favorite.inputValue(),'dm23rp1-TR9');
       await page.click('#toggle-filters');
+      await order.selectOption('debut');
+      await page.waitForURL(/order=debut/);
+      await page.locator('.favorite-item .tile').filter({hasText:'初登場 2022年4月23日'}).waitFor();
+      assert.equal(await favorite.inputValue(),'dm23rp1-TR9');
+      await fits();
       await order.selectOption('number');
       await page.waitForURL(/order=number/);
       await favorite.selectOption('dmrp21-007');

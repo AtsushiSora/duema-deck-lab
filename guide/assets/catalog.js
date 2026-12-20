@@ -1,4 +1,4 @@
-import {normalize,resultPrinting} from './shared.js';
+import {normalize,resultPrinting,debutKey} from './shared.js';
 
 export const pageSize=36;
 const collator=new Intl.Collator('ja',{numeric:true});
@@ -11,6 +11,7 @@ function sortHits(hits,order,printing){
   let value;
   switch(key){
     case 'name':value=c=>c.name;break;
+    case 'debut':value=c=>debutKey(c.debut,desc);break;
     case 'number':value=c=>{
       const id=printing(c);
       return id===c.id&&c.number||id;
