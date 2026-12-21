@@ -743,9 +743,14 @@ test('all-paused review groups printings by name and exits when any version beco
     assert(links.product.startsWith('https://search.rakuten.co.jp/'));
   }
   paused.delete('dm01-003');
-  assert.equal(check(new Set()).held,0);
-  assert.equal(check(new Set()).queue.length,1);
-  assert.equal(check(new Set(['dm01-003'])).heldRows.length,0);
+  const pending=check(new Set(paused));
+  assert.deepEqual([pending.count,pending.held,pending.queue.length],[0,0,1]);
+  const [alternate]=pending.queue;
+  assert.equal(alternate.id,'dm01-003');
+  assert.deepEqual(alternate.pausedEditions.map(r=>r.id),['dm01-001','dm01-002']);
+  assert.equal(alternate.pausedEditions[1].url,url);
+  const recovered=check(new Set(['dm01-003']));
+  assert.deepEqual([recovered.count,recovered.heldRows.length,recovered.queue.length],[1,0,0]);
 });
 test('review priority includes extra zones and counts each deck once',()=>{
   const [main,extra]=cards.slice(0,2);

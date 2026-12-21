@@ -20,13 +20,23 @@ const queue=cards.filter(c=>!done.includes(c)&&versions(c).some(p=>destinations.
 const label=s=>s.replace(/[|\[\]]/g,' ');
 console.log('# 楽天画像の確認表\n');
 console.log('発行原文あり　カード '+plan.count+'種類・'+number+'版、用品 '+(ready.size-number)+'件。全'+plan.total+'種類まで残り'+(plan.total-plan.count)+'種類（候補'+plan.queue.length+'種類、全版停止中'+plan.held+'種類）。\n');
+const pausedLinks=editions=>editions.map(({id,url,links})=>'['+id+']('+links.official+')'+(url?' ／ [停止中の商品]('+url+')':'')+' ／ [別店舗を探す]('+links.product+')').join('<br>');
 if(plan.heldRows.length){
   console.log('## 全版停止中のカードを再確認　'+plan.held+'種類\n');
   console.log('現在は掲載対象外です。別店舗で見つけた場合も、写真・番号・在庫を確認し、その商品の画像リンクを取り直してください。\n');
   console.log('|カード|収録版と確認先|\n|---|---|');
   for(const {name,editions} of plan.heldRows){
-    const links=editions.map(({id,url,links})=>'['+id+']('+links.official+')'+(url?' ／ [停止中の商品]('+url+')':'')+' ／ [別店舗を探す]('+links.product+')');
-    console.log('|'+label(name)+'|'+links.join('<br>')+'|');
+    console.log('|'+label(name)+'|'+pausedLinks(editions)+'|');
+  }
+  console.log();
+}
+const alternatives=plan.queue.filter(row=>row.pausedEditions.length);
+if(alternatives.length){
+  console.log('## 別の収録版も画像未掲載のカード　'+alternatives.length+'種類（候補の内数）\n');
+  console.log('停止中の商品と、これから写真を探す収録版を分けて表示します。別の収録版も商品写真・番号・在庫の照合と画像リンクの取得が必要です。\n');
+  console.log('|カード|停止中の版|別の収録版の候補|\n|---|---|---|');
+  for(const {card,pausedEditions,id,links} of alternatives){
+    console.log('|'+label(card.name)+'|'+pausedLinks(pausedEditions)+'|['+id+']('+links.official+') ／ [楽天で探す]('+links.product+')|');
   }
   console.log();
 }

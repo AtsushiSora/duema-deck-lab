@@ -54,14 +54,7 @@ export function planReviews(cards,records,ready,paused,candidates,products){
     rows.push({card,id,number,url,tier,decks,reports,year,links});
   }
   rows.sort((a,b)=>a.tier-b.tier||b.year-a.year||b.decks-a.decks||b.reports-a.reports||Number(!!b.card.guide)-Number(!!a.card.guide)||a.id.localeCompare(b.id,'en'));
-  const queue=[];
-  for(const row of rows){
-    const key=photoKey(row.card.name);
-    if(used.has(key))continue;
-    used.add(key);
-    queue.push({...row,rank:used.size,target:targets.find(n=>n>=used.size)});
-  }
-  // Only names without a single eligible edition need the separate store recheck.
+  // Collect before assigning ranks. A searchable printing is not proof of a usable photo.
   const heldNames=new Map();
   for(const id of paused){
     const card=ids.get(id);
@@ -70,6 +63,15 @@ export function planReviews(cards,records,ready,paused,candidates,products){
     if(used.has(key))continue;
     if(!heldNames.has(key))heldNames.set(key,{name:card.name,editions:[]});
     heldNames.get(key).editions.push({id,url:products.get(id),links:editionLinks(card.name,id)});
+  }
+  const queue=[];
+  for(const row of rows){
+    const key=photoKey(row.card.name);
+    if(used.has(key))continue;
+    used.add(key);
+    const pausedEditions=heldNames.get(key)?.editions||[];
+    heldNames.delete(key);
+    queue.push({...row,pausedEditions,rank:used.size,target:targets.find(n=>n>=used.size)});
   }
   const heldRows=[...heldNames.values()];
   return {count,total,targets,queue,held:heldRows.length,heldRows};
