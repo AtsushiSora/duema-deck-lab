@@ -1,6 +1,6 @@
-import {priceCron,refreshPrices,servePrices} from './prices.mjs';
+import {priceCron,refreshPrices,servePrices,matchesProductName,reviewedItemCode} from './prices.mjs';
 import {priceHeader} from './assets/market.js';
-import {jstDay,normalize} from './assets/shared.js';
+import {jstDay} from './assets/shared.js';
 import {spotTemplate,origin} from './layout.mjs';
 
 const genre='207659'; // 楽天市場 > カードゲーム (all games, not just Duel Masters)
@@ -34,7 +34,10 @@ function findMatch(rows,catalog){
     if(!match)continue;
     const url='https://item.rakuten.co.jp/'+match[1]+'/';
     const entry=catalog[url];
-    if(entry&&normalize(row.itemName).includes(normalize(entry.card.name)))
+    if(!entry)continue;
+    const code=reviewedItemCode(url,entry.image);
+    if(code&&row.itemCode!==code)continue;
+    if(matchesProductName(row.itemName,entry.card.name))
       best={url,edition:entry.edition,rank};
   }
   return best;
@@ -48,7 +51,7 @@ export async function refreshRanking(env,catalog,now=Date.now(),request=fetch,
   const day=jstDay(now);
   const url=new URL(endpoint);
   url.search=new URLSearchParams({applicationId:app,format:'json',formatVersion:'2',genreId:genre,
-    elements:'lastBuildDate,rank,itemUrl,itemName,availability'});
+    elements:'lastBuildDate,rank,itemCode,itemUrl,itemName,availability'});
   // Up to 34 pages, stop on the first page containing a reviewed item.
   let pick=null;
   for(let page=1;page<=34;page++){

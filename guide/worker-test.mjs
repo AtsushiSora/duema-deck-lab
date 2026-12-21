@@ -17,6 +17,13 @@ assert(config.triggers.crons.includes('0 3 * * *'));
 assert(config.assets.run_worker_first.includes('/guide/'));
 const entries=Object.entries(catalog);
 const [url,entry]=entries.find(([,row])=>!html.includes(row.image))||entries[0];
+function sku(itemUrl){
+  const shop=new URL(itemUrl).pathname.split('/')[1];
+  const id=catalog[itemUrl].image.match(/[?&](?:amp;)?item_id=(\d+)(?:&|")/);
+  assert(id,'登録済みの画像に商品番号が必要です');
+  return shop+':'+id[1];
+}
+assert.equal(new Set(entries.map(([itemUrl])=>sku(itemUrl))).size,entries.length);
 let rankings=0,prices=0;
 const mf=new Miniflare({
   modules:true,scriptPath:join(dir,'output/worker.js'),modulesRoot:dir,
@@ -31,13 +38,14 @@ const mf=new Miniflare({
     assert.equal(req.headers.get('accessKey'),'local-key');
     if(api.pathname.includes('/IchibaItem/Ranking/')){
       rankings++;
-      const Items=rankings===1?[{rank:17,itemName:entry.card.name,itemUrl:url,availability:1}]:[];
+      const Items=rankings===1?[{rank:17,itemCode:sku(url),itemName:entry.card.name,itemUrl:url,availability:1}]:[];
       return Response.json({lastBuildDate:new Date(Date.now()-3000).toISOString(),Items});
     }
     assert(api.pathname.includes('/IchibaItem/Search/'));
     const [itemUrl,{card}]=entries[prices++];
-    assert.equal(api.searchParams.get('shopCode'),new URL(itemUrl).pathname.split('/')[1]);
-    return Response.json({Items:[{itemName:card.name,itemUrl,availability:1,itemPrice:300}]});
+    assert.equal(api.searchParams.get('itemCode'),sku(itemUrl));
+    assert(!api.searchParams.has('keyword')&&!api.searchParams.has('shopCode'));
+    return Response.json({Items:[{itemCode:sku(itemUrl),itemName:card.name,itemUrl,availability:1,itemPrice:300}]});
   }
 });
 try{

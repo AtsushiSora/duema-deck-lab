@@ -9,14 +9,64 @@ export const priceCron='1-59/2 * * * *';
 export const priceBatch=size=>Math.min(size,40,Math.max(2,Math.ceil(size/315)));
 const enabled=env=>env.PRICE_SYNC==='1'&&env.RANKING&&env.RAKUTEN_APPLICATION_ID&&env.RAKUTEN_ACCESS_KEY;
 
+// Only compare names after the full reviewed shop URL matches. Some shops
+// encode symbols in titles or separate two faces with a space instead of ／.
+// Preserve symbols such as ×, ∞ and †. Never match on the front face alone.
+const entities={
+  rsquo:'’',lsquo:'‘',ldquo:'“',rdquo:'”',hellip:'…',infin:'∞',times:'×',dagger:'†',
+  uarr:'↑',rarr:'→',forall:'∀',minus:'−',amp:'&',quot:'"',apos:"'",lt:'<',gt:'>'
+};
+const titleKey=text=>normalize(text).replace(/[’‘]/g,"'").replace(/[“”‟"]/g,'')
+  .replace(/〈/g,'<').replace(/〉/g,'>').replace(/〜/g,'~');
+function faces(name){
+  const parts=name.split('/').map(s=>s.trim());
+  return parts.length===2&&parts.every(Boolean)?parts:null;
+}
+export function matchesProductName(title,name){
+  if(typeof title!=='string'||typeof name!=='string')return false;
+  const raw=normalize(name);
+  if(!raw)return false;
+  if(normalize(title).includes(raw))return true;
+  const decoded=title.replaceAll('&amp;amp;','&amp;').replace(/&([a-z]+);/g,(token,key)=>Object.hasOwn(entities,key)?entities[key]:token);
+  const product=titleKey(decoded),key=titleKey(name);
+  if(!key)return false;
+  if(product.includes(key))return true;
+  // Some titles render the half-width dash in “Ｒｰ夢” as a minus sign.
+  if(name.includes('ｰ')&&product.includes(titleKey(name.replaceAll('ｰ','−'))))return true;
+  const pair=faces(name);
+  if(pair){
+    // Require an actual separator between the two titles before removing spaces.
+    const [front,back]=pair.map(titleKey);
+    if(!front||!back)return false;
+    if(!product.includes(front+back))return false;
+    for(const gap of decoded.matchAll(/\s+/g)){
+      if(titleKey(decoded.slice(0,gap.index)).endsWith(front)&&
+         titleKey(decoded.slice(gap.index+gap[0].length)).startsWith(back))return true;
+    }
+    return false;
+  }
+  return key.length>4&&key.startsWith('*/')&&key.endsWith('/*')&&product.includes('*'+key.slice(2,-2)+'*');
+}
+
+// The original, validated image link carries the numeric item ID. A listing
+// slug can differ from it. Never forward the image URL or tracking parameters.
+export function reviewedItemCode(url,image){
+  const src=typeof image==='string'&&image.match(/<img src="(https:\/\/hbb\.afl\.rakuten\.co\.jp\/hgb\/[^"]+)"/)?.[1];
+  if(!src)return null;
+  const ids=new URL(src.replaceAll('&amp;','&')).searchParams.getAll('item_id');
+  if(ids.length!==1||!/^[1-9][0-9]{0,14}$/.test(ids[0]))return null;
+  return new URL(url).pathname.split('/')[1]+':'+ids[0];
+}
+
 // Search only inside the reviewed shop. The listing slug is not necessarily
 // the numeric item ID used by the API. Never substitute another listing.
-export function matchQuote(items,url,name,time,old){
+export function matchQuote(items,url,name,time,old,code=null){
   if(!Array.isArray(items))return null;
   const matches=items.filter(row=>{
     if(typeof row?.itemUrl!=='string'||typeof row.itemName!=='string')return false;
+    if(code&&row.itemCode!==code)return false;
     const parts=row.itemUrl.match(/^https?:\/\/item\.rakuten\.co\.jp\/([\w-]+\/[\w.-]+)\/?(?:[?#].*)?$/);
-    return parts&&'https://item.rakuten.co.jp/'+parts[1]+'/'===url&&normalize(row.itemName).includes(normalize(name));
+    return parts&&'https://item.rakuten.co.jp/'+parts[1]+'/'===url&&matchesProductName(row.itemName,name);
   });
   if(matches.length!==1)return null;
   const [row]=matches;
@@ -68,10 +118,11 @@ export async function refreshPrices(env,catalog,now=Date.now(),request=fetch,wai
       // Checkpoint a slow run before the next scheduled invocation.
       if(i&&Date.now()-start>=100000)break;
       if(i)await wait(1100);
-      const [url,{edition,card}]=entries[cursor];
+      const [url,{edition,card,image}]=entries[cursor];
+      const code=reviewedItemCode(url,image);
+      const selector=code?{itemCode:code}:{keyword:faces(card.name)?.[0]??card.name,shopCode:new URL(url).pathname.split('/')[1]};
       const query=new URLSearchParams({applicationId:env.RAKUTEN_APPLICATION_ID,format:'json',formatVersion:'2',
-        keyword:card.name.split(' / ')[0],shopCode:new URL(url).pathname.split('/')[1],availability:'0',
-        elements:'itemName,itemUrl,itemPrice,availability'});
+        ...selector,availability:'0',elements:'itemCode,itemName,itemUrl,itemPrice,availability'});
       const response=await request(endpoint+'?'+query,{headers:{accessKey:env.RAKUTEN_ACCESS_KEY,Origin:origin,Referer:origin+'/'},
         // Workers supports manual redirects. Reject 3xx below without forwarding credentials.
         redirect:'manual',signal:AbortSignal.timeout(8000)});
@@ -79,7 +130,7 @@ export async function refreshPrices(env,catalog,now=Date.now(),request=fetch,wai
       const data=response.ok?await response.json():null;
       const items=data?.Items??data?.items;
       if(response.ok&&(!Array.isArray(items)||data.error))throw Error('商品情報の応答形式を確認してください');
-      const quote=matchQuote(items,url,card.name,now,values[edition]);
+      const quote=matchQuote(items,url,card.name,now,values[edition],code);
       if(quote?.soldOut)soldOut.add(url);
       if(quote)values[edition]=quote;
       // An empty result, rejected query or ambiguous match cannot prove a

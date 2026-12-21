@@ -304,6 +304,92 @@ test('Worker API requests reject redirects without sending credentials to anothe
   }
 });
 
+test('ranking and price checks accept shop typography only on the reviewed listing',async()=>{
+  for(const [name,itemName,wrong,keyword] of [
+    ['Eine k’Reine','Eine k&rsquo;Reine','Eine Reine'],
+    ['“SPK”のコンセント','SPK のコンセント','“SP”のコンセント'],
+    ['帝王坂∞','帝王坂&infin;','帝王坂'],
+    ['“Ｒｰ夢”ララッタ','&ldquo;R&minus;夢&rdquo;ララッタ','R夢ララッタ'],
+    ['切札勝太&カツキング ー熱血の物語ー','切札勝太&amp;amp;カツキング ー熱血の物語ー','切札勝太 カツキング ー熱血の物語ー'],
+    ['悪魔神バロム / バロム砲','悪魔神バロム バロム砲','悪魔神バロム','悪魔神バロム'],
+    ['“B-暴” 砲台 ストロンガ/絶対無敵シールド','B暴 砲台 ストロンガ　絶対無敵シールド','絶対無敵シールド','“B-暴” 砲台 ストロンガ'],
+    ['*/弐幻ニャミバウン/*','* 弐幻ニャミバウン *','弐幻ニャミバウン']
+  ]){
+    const {env,writes}=setup();
+    const data=rankingCatalog([{...card,name}],photos,{second:url});
+    const good={...item,itemName:'【中古】'+itemName+' SR',itemPrice:150};
+    const other={...good,itemUrl:url.replace('print2','print3'),rank:1,itemPrice:80};
+    const missing={...good,itemName:wrong,rank:2,itemPrice:60};
+    const rows=[other,missing,good];
+    assert.equal(await refreshRanking(env,data,noon,()=>page(rows)),'matched',name);
+    assert.deepEqual(writes[0].data.pick,pick,name);
+    env.PRICE_SYNC='1';
+    env.RANKING.get=async()=>null;
+    await refreshPrices(env,data,noon,uri=>{
+      assert.equal(new URL(uri).searchParams.get('keyword'),keyword??name);
+      return page(rows);
+    });
+    assert.equal(writes[1].data.values.second.price,150,name);
+    assert.equal(matchQuote(rows.slice(0,2),url,name,noon),null,name);
+    assert.equal(matchQuote([good,{...good,availability:0}],url,name,noon),null,name);
+  }
+});
+
+test('two faces must appear in order without intervening product names',()=>{
+  const name='ほめほめ老 / ホメホメ老句';
+  for(const itemName of ['ほめほめ老','ホメホメ老句','ホメホメ老句 ほめほめ老','ほめほめ老 別商品 ホメホメ老句','ほめほめ老ホメホメ老句'])
+    assert.equal(matchQuote([{...item,itemName,itemPrice:200}],url,name,noon),null,itemName);
+});
+
+test('price and ranking checks require the reviewed shop code, ID, name and URL together',async()=>{
+  const image='<img src="https://hbb.afl.rakuten.co.jp/hgb/example/?me_id=999&amp;item_id=123456789&amp;pc=private-value">';
+  const exact=rankingCatalog([card],new Map([['second',image]]),{second:url,paused:url+'paused/'});
+  const entry={...item,itemPrice:175,itemCode:'example:123456789'};
+  const wrong=[
+    {itemCode:'example:123456788'},{itemCode:'other:123456789'},{itemCode:undefined},
+    {itemUrl:url+'other/'},{itemName:'別商品'}
+  ].map(x=>({...entry,...x,rank:2,itemPrice:95}));
+  const {env,writes}=setup();
+  env.PRICE_SYNC='1';
+  env.RANKING.get=async()=>null;
+  const check=uri=>{
+    const q=new URL(uri).searchParams;
+    assert(q.get('elements').split(',').includes('itemCode'));
+    assert(!uri.includes('private-value')&&!uri.includes('me_id')&&!uri.includes('item_id'));
+    return q;
+  };
+  await refreshPrices(env,exact,noon,uri=>{
+    const q=check(uri);
+    assert.equal(q.get('itemCode'),entry.itemCode);
+    assert(!q.has('keyword')&&!q.has('shopCode'));
+    return page([...wrong,entry]);
+  });
+  assert.deepEqual(writes[0].data.values.second,{url,price:175,soldOut:false,time:noon});
+  assert.equal(matchQuote(wrong,url,card.name,noon,null,entry.itemCode),null);
+  await refreshRanking(env,exact,noon,uri=>{
+    check(uri);
+    return page([...wrong,entry]);
+  });
+  assert.deepEqual(writes[1].data.pick,pick);
+  assert(!JSON.stringify(writes).includes('private-value'));
+});
+
+test('duplicate or invalid item IDs cannot select a different listing',async()=>{
+  for(const param of ['item_id=0','item_id=23&amp;item_id=45','item_id=foo%3A123','item_id=1.5','shop=123']){
+    const data={[url]:{edition:'second',card,image:'<img src="https://hbb.afl.rakuten.co.jp/hgb/example/?'+param+'">'}};
+    const {env}=setup();
+    env.PRICE_SYNC='1';
+    env.RANKING.get=async()=>null;
+    await refreshPrices(env,data,noon,uri=>{
+      const q=new URL(uri).searchParams;
+      assert(!q.has('itemCode'));
+      assert.equal(q.get('shopCode'),'example');
+      assert.equal(q.get('keyword'),card.name);
+      return page([]);
+    });
+  }
+});
+
 test('price batches can cover all target names and existing reprints within 12 hours',()=>{
   assert.equal(priceCron,'1-59/2 * * * *');
   for(const size of [1,2,2010,3000,6000,11935,12600]){
