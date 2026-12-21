@@ -212,6 +212,31 @@ try{
         assert.equal(await page.getAttribute('#product','href'),products[id]);
         console.log('Gallery stock '+width+'px');
       }else console.log('Skipped gallery stock test (requires both approved photos)');
+      const art='dmart07-001';
+      snapshot={};
+      await page.goto(preview+'/cards/sets/dmart07/');
+      const firstPrint=page.locator('[data-set-print="'+art+'"]');
+      const pane=page.locator('[data-stock-id="'+art+'"]');
+      await firstPrint.scrollIntoViewIfNeeded();
+      assert.equal(await page.locator('.set-item').count(),5);
+      if(await pane.locator('[data-photo]').count()){
+        const photo=pane.locator('.list-photo a');
+        assert.equal(new URL(await photo.getAttribute('href')).searchParams.get('pc'),products[art]);
+        snapshot={[art]:sold(art)};
+        await page.evaluate(()=>dispatchEvent(new Event('online')));
+        await photo.waitFor({state:'detached',timeout:4000});
+        assert(await firstPrint.isVisible());
+        await fits();
+        snapshot={};
+        await firstPrint.click();
+        await page.locator('#edition-ad img').waitFor();
+        assert.equal(await page.inputValue('#edition'),art);
+        assert.equal(new URL(await ad.getAttribute('href')).searchParams.get('pc'),products[art]);
+        await page.selectOption('#edition','dmex08-046');
+        assert.equal(await ad.count(),0);
+        await fits();
+        console.log('Archive printing and sold listing '+width+'px');
+      }
       await page.close();
       if(process.argv.includes('--gallery-only'))continue;
     }
@@ -654,6 +679,15 @@ try{
       const {page,capture,fits}=await openPage();
       let requests=0;
       const photoRequests=[];
+      let prices={};
+      await page.route(preview+'/guide-prices.json',r=>r.fulfill({json:prices}));
+      const stock=async(data)=>{
+        prices=data;
+        const done=page.waitForResponse(preview+'/guide-prices.json');
+        await page.evaluate(()=>dispatchEvent(new Event('online')));
+        await (await done).finished();
+      };
+      const sold={url:card.products[alt],soldOut:true,time:Date.now()-1000};
       page.on('request',req=>{
         const path=new URL(req.url()).pathname;
         if(path.startsWith('/photo-links'))photoRequests.push(path);
@@ -679,6 +713,12 @@ try{
       assert.deepEqual(photoRequests,['/photo-links-'+card.photoPage+'.json']);
       const link=await row.locator('.list-photo a').getAttribute('href');
       assert.equal(new URL(link).searchParams.get('pc'),card.products[alt]);
+      await stock({[alt]:sold});
+      await row.locator('.list-photo').waitFor({state:'detached',timeout:3500});
+      assert.equal(await row.locator('a').count(),1);
+      assert.equal(await row.locator('.tile').getAttribute('href'),'/cards/'+base+'/?print='+alt);
+      await stock({[alt]:{...sold,url:sold.url+'other/'}});
+      assert.equal(await row.locator('.list-photo a').getAttribute('href'),link);
       await fits();
       await row.locator('.bookmark').click();
       await row.locator('.tile').click();
@@ -693,6 +733,17 @@ try{
       assert(await row.locator('.list-photo span').evaluate(label=>label.offsetWidth<=label.parentElement.clientWidth));
       await capture('guide-photo-favorites');
       const choice=page.locator('.favorite-item select');
+      await stock({[alt]:sold});
+      await page.locator('.favorite-price').getByText('この店舗では売り切れ').waitFor();
+      assert.equal(await row.locator('.list-photo').count(),0);
+      assert.equal(await choice.inputValue(),alt);
+      await choice.selectOption(base);
+      await choice.selectOption(alt);
+      await row.scrollIntoViewIfNeeded();
+      await row.locator('[data-photo]').waitFor({state:'hidden'});
+      assert.equal(await row.locator('.list-photo a').count(),0);
+      await stock({[alt]:{...sold,soldOut:false,price:300}});
+      assert.equal(await row.locator('.list-photo a').getAttribute('href'),link);
       await choice.selectOption(base);
       assert.equal(await row.locator('.list-photo').count(),0);
       await page.locator('[data-step="1"]').click();

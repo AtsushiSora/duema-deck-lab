@@ -1,4 +1,5 @@
 import {resultTile} from './shared.js';
+import {quoteFor,watchQuotes} from './market.js';
 
 // Share in-flight requests across visible rows. Only older pages lack a group number.
 const photoLinks=new Map();
@@ -12,6 +13,37 @@ function loadPhotos(page){
   }
   return photoLinks.get(url);
 }
+// Only observe mounted tiles. Keep the issued markup inert while its exact
+// store listing is sold out, without replacing the selected printing.
+const mounted=new WeakMap();
+let watching=false;
+function paintPhoto(slot){
+  const {url,template}=mounted.get(slot);
+  const sold=!!quoteFor(slot.dataset.photo,url)?.soldOut;
+  if(sold){
+    if(!slot.hidden){
+      slot.hidden=true;
+      slot.classList.remove('list-photo','loaded');
+      const link=slot.querySelector('a');
+      if(link)template.content.append(link);
+    }
+  }else if(template.content.firstChild){
+    slot.hidden=false;
+    slot.classList.add('list-photo');
+    slot.prepend(template.content);
+  }
+}
+function trackPhoto(slot,template){
+  const url=new URL(template.content.querySelector('a').getAttribute('href')).searchParams.get('pc');
+  mounted.set(slot,{url,template});
+  if(!watching){
+    watching=true;
+    watchQuotes(()=>{
+      for(const el of document.querySelectorAll('[data-photo]'))if(mounted.has(el))paintPhoto(el);
+    });
+  }
+  paintPhoto(slot);
+}
 const observers=new WeakMap();
 export function showPhotos(root){
   observers.get(root)?.disconnect();
@@ -20,14 +52,14 @@ export function showPhotos(root){
   async function mount(slot){
     try{
       const source=(await loadPhotos(slot.dataset.photoPage))[slot.dataset.photo];
-      if(!slot.isConnected||slot.querySelector('a'))return;
+      if(!slot.isConnected||mounted.has(slot))return;
       if(!source){slot.remove();return}
       const template=document.createElement('template');
       template.innerHTML=source;
       const img=template.content.querySelector('img');
       img.onerror=()=>slot.remove();
       img.onload=()=>{slot.classList.add('loaded');if(img.naturalWidth<=1||img.naturalHeight<=1)slot.remove()};
-      slot.prepend(template.content);
+      trackPhoto(slot,template);
     }catch{slot.remove()}
   }
   if(!window.IntersectionObserver){slots.forEach(mount);return}

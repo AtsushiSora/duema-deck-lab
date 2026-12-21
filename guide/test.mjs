@@ -1308,7 +1308,7 @@ test('カード個別の手順と相方の具体例が解説に反映される',
 
 test('archive uses unique product URLs, exact editions and confirmed deck quantities',()=>{
   const links=[...get(archivePath).matchAll(/class="set-link" href="([^"]+)" data-kind="([^"]+)" data-year="\d+" data-slug="([^"]+)"/g)];
-  assert.equal(links.length,329);
+  assert.equal(links.length,330);
   assert.deepEqual(new Set(links.map(m=>m[1])),new Set([...archivePages.slice(1),'/cards/dm26rp4/']));
   const editions=new Map(cards.flatMap(c=>[c.id,...c.prints].map(id=>[id,c])));
   const seen=new Set(),totals=new Map();
@@ -1319,6 +1319,18 @@ test('archive uses unique product URLs, exact editions and confirmed deck quanti
     const tiles=html.split('<div class="set-item"').slice(1);
     assert(tiles.length>0,slug);
     if(slug==='dm01')assert.equal(tiles.length,120);
+    if(slug==='dmart07'){
+      assert.match(html,/COLORFUL＊SNOW/);
+      assert.match(html,/ササゲール４でドルファディロム/);
+      assert(get('/sitemap.xml').includes(path+'</loc>'));
+      assert.equal(tiles.length,5);
+      for(const [i,base] of ['dmex08-046','dmbd10-010','dmrp17-km2','dmrp19-028','dmrp18-029'].entries()){
+        const id='dmart07-00'+(i+1);
+        assert.equal(editions.get(id)?.id,base);
+        assert(tiles[i].includes('data-set-print="'+id+'"'));
+        assert.equal(editions.get(id).debut<20230400,true);
+      }
+    }
     for(const tile of tiles){
       const [,id,url]=tile.match(/data-set-print="([^"]+)" href="([^"]+)"/);
       const c=editions.get(id);
