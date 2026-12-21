@@ -104,3 +104,10 @@ export function budgetNote(cost,budget){
   if(cost==null)return '予算判定には単価が必要です';
   return cost>budget?'予算を'+yen(cost-budget)+'超過':cost===budget?'予算ちょうど':'予算まであと'+yen(budget-cost);
 }
+
+export function printOffers(versions,products,current,failed=new Set(),lookup=quoteFor){
+  return versions.filter(v=>v.id!==current&&products[v.id]&&!failed.has(v.id))
+    .map(v=>({...v,quote:lookup(v.id,products[v.id])}))
+    .filter(v=>!v.quote?.soldOut)
+    .sort((a,b)=>(a.quote?.price??Infinity)-(b.quote?.price??Infinity));
+}

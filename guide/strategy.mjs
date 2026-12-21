@@ -228,7 +228,7 @@ function timing(text){
   return triggers.filter(([match])=>match.test(text)).map(([,label])=>label).join('・');
 }
 
-export function strategyGuide(card,faces,byID,tagsFor,note,comparison){
+export function strategyGuide(card,faces,byID,tagsFor,note,comparison,matchups){
   const parts=faces.map((face,i)=>{
     const text=face.abilityText.normalize('NFKC').replaceAll('とき','時').replace(/\([^()]*\)/g,'').replace(/^[■◆●\s]+|[ \t]+/gm,'');
     const tags=tagsFor(face);
@@ -246,7 +246,7 @@ export function strategyGuide(card,faces,byID,tagsFor,note,comparison){
       (choice?'<h4>判断のポイント</h4><p>'+e(choice)+'</p>':'')+
       '<h4>構築例　'+e(deck)+'</h4><p>'+link+e(how)+'</p>'+
       '<h4>注意点</h4><p>'+e(caution(face,text,tags))+'</p>'+
-      compare+'</section>';
+      compare+matchups(card.id,i,[id,comparison?.other.id])+'</section>';
   });
   return '<details class="strategy"><summary>詳しい解説<span>組み合わせ・注意点</span></summary>'+
     (note?'<p class="strategy-note">'+e(note)+'</p>':'')+

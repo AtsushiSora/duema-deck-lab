@@ -60,26 +60,37 @@ let data;
 export function catalogData(){
   return data??=fetchCards().catch(error=>{data=null;throw error});
 }
+const aliases=new Map(Object.entries({
+  'シールドトリガー':'S・トリガー','ST':'S・トリガー','エストリガー':'S・トリガー','SA':'スピードアタッカー','GS':'G・ストライク',
+  '天門':'ヘブンズ・ゲート','デドダム':'天災 デドダム','5000VT':'飛翔龍 5000VT','ザーディ':'龍風混成 ザーディクリカ','鉄初逆夢':'銃初逆夢'
+}).map(([a,b])=>[normalize(a),normalize(b)]));
+export const searchKeys=q=>q.trim().split(/\s+/).map(normalize).filter(Boolean).map(k=>aliases.get(k)||k);
 export function createSearch(cards){
   const index=cards.map(c=>normalize([c.name,c.faces?.map(f=>f.faceName).join(' '),c.race,...c.tags,c.id,c.number,...c.prints].join(' ')));
-  return ({q='',type,civ,cost,order='',guide,photos}={},preferred)=>{
+  return (filters={},preferred)=>{
+    const {q='',type,civ,cost,order='',guide,photos,ability,race,minPower='',maxPower=''}=filters;
+    const colors=civilizations.filter(v=>v===civ||filters['color'+v]==='1');
+    const hasPower=minPower!==''||maxPower!=='';
     // Accept the former DM26-RP3 28/77 spelling from saved searches.
-    const keys=q.replaceAll("鉄初逆夢","銃初逆夢").split(/\s+/).map(normalize).filter(Boolean);
+    const keys=searchKeys(q);
     const hits=[];
     const printing=card=>resultPrinting(card,keys,preferred?.get(card.id),photos);
-    function matches(face,amount){
-      return (!type||face.type.includes(type))&&(!civ||face.civ.split('/').includes(civ))&&
+    function matches(face,amount,value){
+      const power=value==='∞'?Infinity:parseInt(value,10);
+      return (!hasPower||power>=(minPower===''?-Infinity:Number(minPower))&&power<=(maxPower===''?Infinity:Number(maxPower)))&&
+        (!race||normalize(face.race||'').includes(normalize(race)))&&(!ability||face.tags?.includes(ability))&&
+        (!type||face.type.includes(type))&&colors.every(v=>face.civ.split('/').includes(v))&&
         (!cost||(cost==='10+'?amount>=10:String(amount)===cost));
     }
     cards.forEach((card,i)=>{
       if((guide&&!card.guide)||(photos&&!resultPrinting(card,keys,'',true))||!keys.every(k=>index[i].includes(k)))return;
-      if(card.faces&&(type||civ||cost)){
-        const at=card.faces.findIndex(f=>matches(f,f.amount));
+      if(card.faces&&(type||colors.length||cost||hasPower||ability||race)){
+        const at=card.faces.findIndex((f,j)=>matches(f,f.amount,card.power.split(' / ')[j]));
         if(at>=0){
           const face=card.faces[at];
           hits.push({...card,...face,costs:[face.amount],power:card.power.split(' / ')[at]||'—'});
         }
-      }else if(matches(card,card.costs[0]))hits.push(card);
+      }else if(matches(card,card.costs[0],card.power))hits.push(card);
     });
     if(order)sortHits(hits,order,printing);
     return {hits,keys,printing};

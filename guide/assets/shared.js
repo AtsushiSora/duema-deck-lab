@@ -44,6 +44,12 @@ function debutLabel(date){
   const year=Math.floor(date/10000),month=Math.floor(date/100)%100,day=date%100;
   return year+(month?'年'+month+'月'+(day?day+'日':''):'年度');
 }
+// Only exact debut dates, in Japan time. A reprint does not renew this label.
+export function isFresh(date,now=Date.now()){
+  if(!Number.isInteger(date)||!(date%100)||!(Math.floor(date/100)%100))return false;
+  const age=now-(Date.UTC(Math.floor(date/10000),Math.floor(date/100)%100-1,date%100)-9*3600000);
+  return age>=0&&age<14*86400000;
+}
 export function tile({id,name,civ,type,cost,faceName,number,power,prints,debut},printing='',order='',catalog=false) {
   const e=escapeHTML;
   const selected=typeof printing==='string'&&printing&&printing!==id?printing:'';
@@ -54,11 +60,12 @@ export function tile({id,name,civ,type,cost,faceName,number,power,prints,debut},
   if((order==='debut'||order==='debut-desc')&&debut)note='初登場 '+debutLabel(debut);
   const href=cardPath(id)+(selected?'?print='+encodeURIComponent(selected):'');
   const gem=`<span class="gem" data-color="${e(civ.split('/')[0])}">${e(cost)}</span>`;
+  const badge=catalog&&isFresh(debut)?'<span class="new-debut" aria-label="初登場から14日以内">NEW</span>':'';
   const meta=`${e(civ)}　${e(type)}${code?'　'+e(code.toUpperCase()):''}`;
   if(catalog){
     const print=(selected||number||id).toUpperCase();
     return `<a class="tile" href="${href}">${gem}<span class="catalog-copy">
-      <small class="catalog-number">${e(print)}</small><b>${e(name)}</b>
+      <small class="catalog-number">${e(print)}</small><b>${badge}${e(name)}</b>
       ${faceName?'<small>'+e(faceName)+'</small>':''}<small class="catalog-type">${meta}</small>
       ${note?'<small>'+e(note)+'</small>':''}
       <span class="catalog-mana">${e(civ)}${cost==='—'?'':' ・ '+e(cost)+'マナ'}</span>

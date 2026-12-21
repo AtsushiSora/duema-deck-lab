@@ -117,7 +117,7 @@ export function renderMeta(week,decks,byID,render){
     </details>`);
   const archived=Object.entries(decks).filter(([slug])=>!Object.hasOwn(week.counts,slug));
   return `<section id="meta-week">
-    <div class="meta-week"><b>オリジナルCS　入賞件数順</b><small>${date(week.from)} 〜 ${date(week.to)}</small></div>
+    <div class="meta-week"><b>オリジナルCS　入賞件数順</b><small>${date(week.from)} 〜 <time datetime="${week.to}">${date(week.to)}</time></small></div>
     ${baseline}
     <p>この週の最多入賞は<a href="${metaPath(weekly[0].slug)}">${e(weekly[0].deck.name)}</a>。全${week.total}件のうち${weekly[0].count}件（${(weekly[0].count/week.total*100).toFixed(1)}％）です。練習では次の対策を試しましょう。${e(weekly[0].deck.counter)}</p>
     <small>色のラベルはキーカードの文明です。</small>\n    ${parts.join('')}

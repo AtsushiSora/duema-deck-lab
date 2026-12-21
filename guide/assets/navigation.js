@@ -26,7 +26,7 @@ export function showPhotos(root){
       template.innerHTML=source;
       const img=template.content.querySelector('img');
       img.onerror=()=>slot.remove();
-      img.onload=()=>{if(img.naturalWidth<=1||img.naturalHeight<=1)slot.remove()};
+      img.onload=()=>{slot.classList.add('loaded');if(img.naturalWidth<=1||img.naturalHeight<=1)slot.remove()};
       slot.prepend(template.content);
     }catch{slot.remove()}
   }
@@ -178,6 +178,7 @@ export function initRecent(root){
   async function render(){
     const current=++revision;
     const rows=recentPrints();
+    if(root.id==='detail-recent')rows.delete(document.querySelector('.name-row .bookmark')?.dataset.card);
     if(!rows.size){strip.replaceChildren();showPhotos(strip);root.hidden=true;return}
     try{
       catalog??=import('./catalog.js').then(m=>m.catalogData()).then(cards=>new Map(cards.map(c=>[c.id,c])));
@@ -185,7 +186,7 @@ export function initRecent(root){
       if(current!==revision)return;
       strip.innerHTML=[...rows].map(([id,printing])=>{
         const card=cards.get(id);
-        return card&&(id===printing||card.prints.includes(printing))?resultTile(card,printing):'';
+        return card&&(id===printing||card.prints.includes(printing))?resultTile(root.id==='detail-recent'?{...card,photos:[]}:card,printing):'';
       }).join('');
       root.hidden=false;
       strip.scrollLeft=0;

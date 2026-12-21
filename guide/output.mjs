@@ -5,7 +5,7 @@ import {paths} from './layout.mjs';
 import {pageSize} from './assets/catalog.js';
 import {cardPath} from './assets/shared.js';
 
-export const assets=['cover-decks.png','cover-guides.png','cover-cards.png','options.js','collection.js','sky.jpg','picks.jpg','navigation.js','catalog.js','discover.js','market.js','compare.js','client.js','mark.svg','share.jpg','shared.js','shopping.js','style.css'];
+export const assets=['reading.js','cover-decks.png','cover-guides.png','cover-cards.png','options.js','collection.js','sky.jpg','picks.jpg','navigation.js','catalog.js','discover.js','market.js','compare.js','client.js','mark.svg','share.jpg','shared.js','shopping.js','style.css'];
 // Group by the original list order, before filtering, so the initial list needs one request.
 export function photoPages(cards){
   if(!cards.some(c=>c.photos?.length))return [];

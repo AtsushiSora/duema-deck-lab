@@ -36,6 +36,41 @@ try{
       };
       return {page,capture,fits};
     }
+    if(width===390){
+      const {page,capture,fits}=await openPage();
+      await page.goto(origin+'/cards/?q=ドラゴン');
+      const results=page.locator('#results .tile');
+      await results.nth(1).waitFor();
+      const first=await results.first().getAttribute('href'),second=await results.nth(1).getAttribute('href');
+      await page.click('#menu summary');
+      await page.selectOption('#theme-choice','dark');
+      await page.click('#menu summary');
+      await results.first().scrollIntoViewIfNeeded();
+      await capture('guide-dark-results');
+      await results.first().click();
+      await page.locator('#neighbor').waitFor();
+      assert.equal(await page.getAttribute('html','data-theme'),'dark');
+      for(const id of ['usage','adoptions','printing','basic']){
+        await page.locator('#read-tabs a[href="#'+id+'"]').click();
+        await page.locator('#'+id).waitFor();
+        await fits();
+        if(id==='usage')await capture('guide-dark-usage');
+      }
+      await page.locator('#basic').evaluate(el=>{
+        for(const [type,x] of [['touchstart',270],['touchend',65]]){
+          const event=new Event(type,{bubbles:true});
+          const point={clientX:x,clientY:240};
+          Object.assign(event,{touches:type==='touchstart'?[point]:[],changedTouches:[point]});
+          el.dispatchEvent(event);
+        }
+      });
+      await page.waitForURL(u=>u.pathname===new URL(second,origin).pathname);
+      await page.locator('#neighbor button').first().click();
+      await page.waitForURL(u=>u.pathname===new URL(first,origin).pathname);
+      await page.close();
+      console.log('Dark mode, tabs and search navigation OK');
+    }
+    if(process.argv.includes('--reading-only'))continue;
     async function checkPersonalList(){
       const {page,capture,fits}=await openPage();
       const rows=page.locator('#shopping .buy-row'),summary=page.locator('.basket h2');
@@ -221,6 +256,7 @@ try{
     async function checkDiscovery(){
       const {page,capture,fits}=await openPage();
       await page.goto(origin+'/cards/dm26rp4-018/');
+      await page.click('#read-tabs a[href="#usage"]');
       const tips=page.locator('.tips .play-advice');
       assert.equal(await tips.count(),2);
       assert.match(await tips.first().innerText(),/ステイ・バースト/);
@@ -460,6 +496,7 @@ try{
       await fits();
       await page.clock.install();
       await page.goto(origin+'/cards/'+id+'/');
+      await page.click('#read-tabs [href="#printing"]');
       await page.locator('.quote b').filter({hasText:'60円 値下がり'}).waitFor();
       await page.click('.name-row .bookmark');
       await page.click('#compare-add');
@@ -858,6 +895,7 @@ try{
     assert.equal(await page.locator('.name-row + .jump-edition').count(),1);
     assert.equal(await page.locator('.notice').count(),0);
     await capture('guide-blaze');
+    await page.click('#read-tabs a[href="#printing"]');
     await red('#product');
     if(!paused.has('dm24sd1-012')&&rowsWithAds.some(r=>r.id==='dm24sd1-012')){
       assert.equal(await page.locator('#edition-ad img').count(),0);
@@ -904,6 +942,7 @@ try{
         await page.selectOption('#edition',print);
         assert.equal(new URL(page.url()).searchParams.get('print'),print);
         await page.locator('#edition-ad img').waitFor();
+        await page.click('#read-tabs a[href="#printing"]');
         assert(await page.isVisible('#product'));
         assert.equal(await page.getAttribute('#product','href'),products[print]);
         await red('#product');
@@ -913,6 +952,12 @@ try{
         assert.equal(new URL(await ad.getAttribute('href')).searchParams.get('pc'),products[print]);
         assert.equal(requests.length,i+1);
         assert.equal(requests[i],await ad.locator('img').getAttribute('src'));
+        const w=async()=> (await ad.locator('img').boundingBox()).width;
+        const initial=await w();
+        await page.click('#gallery .enlarge');
+        assert(await w()>initial,'Zoom at '+width+'px');
+        await fits();
+        await page.click('#gallery .enlarge');
         await fits();
       }
       assert.notEqual(requests[0],requests[1]);
@@ -958,6 +1003,7 @@ try{
     if(!id){await page.close();console.log('Completed '+width+'px, no eligible ad image');continue}
     const card=JSON.parse(readFileSync(new URL('public/cards.json',import.meta.url))).find(c=>[c.id,...c.prints].includes(id));
     await page.goto(preview+'/cards/'+card.id+'/?print='+id);
+    await page.click('#read-tabs a[href="#printing"]');
     await page.locator('#fallback').waitFor();
     await red('#product');
     assert.equal(await page.isVisible('#edition-ad .ad-note'),false);

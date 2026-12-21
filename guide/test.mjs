@@ -188,13 +188,13 @@ test('internal links, ads, canonical URLs and sitemap',()=>{
     // An edition-specific ?print link should not substitute for a link to the canonical page.
     if(map.has(origin+path)){
       graph.set(path,[...html.matchAll(/<a [^>]*href="(\/[^"?#]*)(?:#[^"]*)?"/g)].map(m=>m[1]));
-      const title=html.match(/<title>([^<]+)<\/title>/)?.[1];
-      const description=html.match(/<meta name="description" content="([^"]+)"/)?.[1];
-      assert(title&&!titles.has(title),'Missing or duplicate title: '+path);
-      assert(description&&!descriptions.has(description),'Missing or duplicate description: '+path);
-      titles.add(title);
-      descriptions.add(description);
     }
+    const title=html.match(/<title>([^<]+)<\/title>/)?.[1];
+    const description=html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    assert(title&&!titles.has(title),'Missing or duplicate title: '+path);
+    assert(description&&!descriptions.has(description),'Missing or duplicate description: '+path);
+    titles.add(title);
+    descriptions.add(description);
     const schema=JSON.parse(html.split('<script type="application/ld+json">')[1].split('</script>')[0]);
     if(path==='/')assert.equal(schema['@type'],'WebSite');
     else {

@@ -11,3 +11,12 @@ test('OVER Hyper selections can be removed before paying any tap cost',()=>{cons
 test('selection projection includes private chosen cards for the chooser only, with revision-safe action IDs',()=>{const s=setup();give(s,0,'hand',['dm01-097','dm01-108']);startTask(s,'g26_Select',{selected:[]});const x=s.players[0].hand[0];choose(s,v=>v?.uid===x.uid);const room={hostUid:'h',guestUid:'g',engineVersion:e.ENGINE_VERSION,code:'AAAAAAAAAAAAAAAA',phase:'playing',revision:5,expiresAt:Date.now()+10000,updatedAt:Date.now(),profiles:[{name:'h'},{name:'g'}],decks:[],game:s,events:[]};const own=projectRoom(room,{uid:'h'}),opp=projectRoom(room,{uid:'g'});assert.equal(own.game.selectionProgress.selected[0].label,e.card(x).name);assert.equal(opp.game.selectionProgress,undefined);assert.equal(opp.game.players[0].hand.length,0);assert.match(selectionProgressHTML(own.game.selectionProgress,{action:'online-move',revision:5,context:'test'}),/data-revision="5"/);});
 
 test('AI continues forward instead of repeatedly removing an already selected card',()=>{for(const op of ['g26_Select','g4_Untap']){const s=setup();give(s,0,'mana',['dm01-108','dm01-108','dm01-108','dm01-108']);if(op==='g4_Untap'){s.players[0].mana.forEach(x=>x.tapped=true);startTask(s,op,{uids:s.players[0].mana.map(x=>x.uid),selected:[]});choose(s,v=>v===s.players[0].mana[0].uid);}else{give(s,0,'hand',['dm01-097','dm01-108']);startTask(s,op,{selected:[]});choose(s,v=>v?.uid===s.players[0].hand[0].uid);}const a=e.chooseAI(s);assert.ok(a);assert.ok(!s.decision.choices[a.choice]?.value?.removeUid);}});
+test('face-down shield choices expose only their index and remain removable by action ID',()=>{
+ const s=setup(),uid='private-shield-instance';
+ s.decision={type:'extended',player:0,task:{op:'g26_Select',selected:[uid]},choices:[{value:{removeUid:uid}}]};
+ const model=selectionProgressModel(s,0,[{kind:'extended',choice:0,id:5}]);
+ assert.equal(model.count,1);
+ assert.equal(model.selected[0].removeAction,5);
+ assert.ok(!JSON.stringify(model).includes(uid));
+ assert.equal(selectionProgressModel(s,1,[]),null);
+});

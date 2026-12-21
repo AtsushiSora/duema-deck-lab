@@ -636,3 +636,24 @@ async function toggleOperationGuide2879(h){
  await h.click('online-menu');await h.click('battle-guide-set',{guide:'operation',enabled});await h.click('close-dialog');
  assert.doesNotMatch(h.root.innerHTML,/data-action="battle-next-toggle"/);
 }
+
+test('a rematch confirms the deck, gets a fresh code and keeps only public counts for review',async()=>{
+ let code=0;
+ const h=harness({roomCode:()=>String(++code).padStart(16,'0')});
+ try{
+  await h.login();await h.click('online-create');await h.friend();
+  await h.click('online-menu');await h.click('online-confirm-resign');await h.click('online-resign');
+  const first=h.read('onlineState.room.code');
+  const board=JSON.parse(h.read('JSON.stringify(saved.onlineHistory[0].board)'));
+  assert.equal(board.length,2);
+  assert(board.every(row=>row.length===4&&row.every(n=>Number.isSafeInteger(n)&&n>=0)));
+  assert.match(h.root.innerHTML,/終了時の盤面を振り返る/);
+  await h.click('online-rematch');
+  assert.equal(h.read('onlineState.room.code'),first);
+  assert.match(h.dialog.innerHTML,/新しいルーム/);
+  const rematch=h.dialog.innerHTML.match(/data-rematch="([^"]+)"/)[1];
+  await h.click('online-create',{rematch});
+  assert.equal(h.read('onlineState.room.phase'),'waiting');
+  assert.notEqual(h.read('onlineState.room.code'),first);
+ }finally{h.read('onlineClient.dispose()')}
+});

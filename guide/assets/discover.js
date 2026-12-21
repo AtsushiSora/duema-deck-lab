@@ -1,5 +1,5 @@
 import {normalize,escapeHTML as e} from './shared.js';
-import {catalogData} from './catalog.js';
+import {catalogData,searchKeys} from './catalog.js';
 import {notify} from './navigation.js';
 
 const historyKey='guide.searchHistory.v1',presetsKey='guide.searchFilters.v1',viewKey='guide.resultsView.v1';
@@ -22,7 +22,7 @@ function remember(q){
 }
 
 export function suggestions(cards,query){
-  const keys=query.trim().split(/\s+/).map(normalize).filter(Boolean);
+  const keys=searchKeys(query);
   if(!keys.length)return [];
   const result=[];
   for(const card of cards){
@@ -117,7 +117,7 @@ function presetLabel(form,query){
     if(!v||!field)continue;
     if(field.type==='checkbox')parts.push(field.closest('label').textContent.trim().split('（')[0]);
     else if(field.options)parts.push((k==='cost'?'コスト':'')+[...field.options].find(o=>o.value===v)?.text);
-    else parts.push(v);
+    else parts.push((({minPower:'最低パワー ',maxPower:'最高パワー ',race:'種族 '})[k]||'')+v);
   }
   return parts.join('・');
 }

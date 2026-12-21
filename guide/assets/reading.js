@@ -1,0 +1,136 @@
+import {pageSize} from './catalog.js';
+import {cardPath} from './shared.js';
+import {initRecent} from './navigation.js';
+
+const sequence='guide.reading.v1';
+export function rememberResults(root,cards,printing){
+  // Store only when leaving the list. Includes the rest of the result pages.
+  root.onclick=event=>{
+    if(!event.target.closest('.tile'))return;
+    try{sessionStorage.setItem(sequence,JSON.stringify({list:location.search,items:cards.map(c=>[c.id,printing(c)])}))}catch{}
+  };
+}
+export function initReading(picker){
+  const get=id=>document.getElementById(id);
+  const info=document.querySelector('.stats'),detail=info.parentElement,media=detail.querySelector('.card-media');
+  const usage=info.querySelector('.tips'),decks=get('adoptions'),buy=get('printing');
+  info.id='basic';usage.id='usage';
+  usage.classList.add('box');info.after(usage);usage.after(decks);
+  const tabs=get('read-tabs'),tools=document.querySelector('.compare-tools');
+  tabs.hidden=false;
+  tabs.before(tools);
+  const panels=[info,usage,decks,buy];
+  const links=[...tabs.querySelectorAll('a')];
+  const recent=get('detail-recent');
+  initRecent(recent);
+  const head=picker.closest('label');
+  const shared=get('edition-summary');
+  media.append(shared);
+  shared.append(head,get('copy-number').parentElement);
+  const save=get('save-print');
+  if(save)head.after(save);
+  shared.hidden=false;
+  const tab=()=>{
+    let i=panels.findIndex(p=>'#'+p.id===location.hash);
+    if(i<0)i=picker.value?0:3;
+    panels.forEach((p,j)=>{
+      p.hidden=j!==i;
+      links[j].setAttribute('aria-current',i===j?'page':'false');
+    });
+    media.hidden=i===1||i===2;
+    shared.hidden=media.hidden;
+    if(!media.hidden){
+      const active=get('edition-ad')?.querySelector('.ad')?.parentElement;
+      if(active)get('edition-ad').scrollLeft=active.offsetLeft;
+    }
+  };
+  function reveal(){
+    tab();
+    if(panels.some(p=>'#'+p.id===location.hash))tabs.scrollIntoView({block:'start'});
+  }
+  tab();
+  addEventListener('hashchange',reveal);
+  if(location.hash)requestAnimationFrame(reveal);
+  for(const a of [...links,document.querySelector('.jump-edition')]){
+    a.onclick=e=>{
+      if(e.ctrlKey||e.metaKey||e.shiftKey)return;
+      e.preventDefault();
+      history.replaceState(history.state,'',a.hash);
+      reveal();
+    };
+  }
+  const gallery=get('gallery');
+  if(gallery){
+    const stage=gallery.querySelector('.photo-stage');
+    const zoom=document.createElement('button');
+    zoom.type='button';zoom.className='sub enlarge';zoom.textContent='画像を拡大';
+    gallery.append(zoom);
+    function toggle(on){
+      gallery.classList.toggle('expanded',on);
+      zoom.setAttribute('aria-pressed',String(on));
+      zoom.textContent=on?'元のサイズ':'画像を拡大';
+      const active=get('edition-ad').querySelector('.ad')?.parentElement;
+      if(active)get('edition-ad').scrollLeft=active.offsetLeft;
+    }
+    function sync(){
+      zoom.hidden=stage.hidden||!!stage.querySelector('[data-failed]:not(:empty)');
+      if(zoom.hidden)toggle(false);
+    }
+    new MutationObserver(sync).observe(stage,{attributes:true,attributeFilter:['data-failed'],subtree:true});
+    zoom.onclick=()=>toggle(!gallery.classList.contains('expanded'));
+    picker.addEventListener('change',()=>queueMicrotask(sync));
+    sync();
+  }
+  const id=document.querySelector('.name-row .bookmark').dataset.card;
+  const add=document.createElement('a');
+  add.className='sub';add.href='/#add='+encodeURIComponent(id);
+  add.textContent='デッキに追加';tools.append(add);
+  if('BroadcastChannel' in window&&globalThis.crypto?.randomUUID)add.onclick=event=>{
+    if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+    let channel;
+    try{channel=new BroadcastChannel('decklab.editor.v1')}catch{return}
+    event.preventDefault();
+    const request=crypto.randomUUID();
+    const timer=setTimeout(()=>{channel.close();location.assign(add.href)},750);
+    channel.onmessage=({data})=>{
+      if(data?.request!==request||!data.editor)return;
+      clearTimeout(timer);
+      channel.postMessage({request,editor:data.editor,id});
+      channel.close();
+      add.textContent='編集画面のタブで追加を確認';
+    };
+    channel.postMessage({request,probe:true});
+  };
+  try{
+    const {list,items}=JSON.parse(sessionStorage.getItem(sequence)||'{}');
+    const at=items?.findIndex(row=>row[0]===id);
+    if(!(at>=0))return;
+    const nav=get('neighbor');
+    nav.hidden=false;
+    const url=new URL('/cards/',location.origin);
+    url.search=list;
+    url.searchParams.set('page',1+Math.floor(at/pageSize));
+    nav.querySelector('a').href=url.pathname+url.search;
+    const [prev,next]=nav.querySelectorAll('button');
+    prev.disabled=at===0;next.disabled=at===items.length-1;
+    function go(delta){
+      const row=items[at+delta];
+      if(!row)return;
+      const [key,print]=row;
+      if(!/^[a-z0-9+$-]+$/i.test(key))return;
+      location.assign(cardPath(key)+(print&&print!==key?'?print='+encodeURIComponent(print):'')+location.hash);
+    }
+    prev.onclick=()=>go(-1);next.onclick=()=>go(1);
+    let start;
+    detail.addEventListener('touchstart',e=>{
+      start=e.touches.length===1&&!e.target.closest('input,button,select,a,.card-media,summary,.tiles')?e.touches[0]:null;
+    },{passive:true});
+    detail.addEventListener('touchcancel',()=>{start=null});
+    detail.addEventListener('touchend',e=>{
+      if(!start)return;
+      const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
+      start=null;
+      if(Math.abs(dx)>75&&Math.abs(dx)>2*Math.abs(dy)&&!getSelection()?.toString())go(dx<0?1:-1);
+    },{passive:true});
+  }catch{}
+}

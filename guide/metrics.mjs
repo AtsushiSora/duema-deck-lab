@@ -1,7 +1,7 @@
 // Offline report from aggregate counts only. Never ingest browser logs or order details.
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
-import {origin} from './layout.mjs';
+import {origin,paths} from './layout.mjs';
 
 const count=n=>n===null||(Number.isSafeInteger(n)&&n>=0);
 const display=(n,unit='')=>n===null?'未集計':n+unit;
@@ -17,6 +17,14 @@ export function guidePaths(map){
   return paths;
 }
 const ratio=(n,d,unit)=>n===null||d===null?'未集計':d?(n/d*100).toFixed(2)+unit:'—';
+export function leaders(pages){
+  const groups=[['カード',p=>/^\/cards\/[^/]+\/$/.test(p)&&!Object.values(paths).includes(p)&&!['/cards/events/','/cards/ranking/'].includes(p)],
+    ['デッキ',p=>p.startsWith('/decks/')&&p!=='/decks/'&&!['/decks/list/','/decks/pairs/'].includes(p)]];
+  return groups.flatMap(([title,match])=>[['views','閲覧数'],['clicks','検索クリック数']].map(([key,label])=>{
+    const sorted=pages.filter(p=>match(p.path)&&p[key]>0).sort((a,b)=>b[key]-a[key]||a.path.localeCompare(b.path));
+    return title+'の'+label+'上位（集計対象のみ）　'+(sorted.length?sorted.slice(0,5).map(p=>p.path+' '+p[key]+'件').join('、'):'該当データなし');
+  }));
+}
 export function report({month,pages,rakuten,searchConsole,cloudflare,asOf},known){
   if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)||!Array.isArray(pages))throw Error('対象月・ページを確認してください');
   const date=value=>typeof value==='string'&&value.startsWith(month+'-')&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().startsWith(value);
@@ -49,6 +57,7 @@ export function report({month,pages,rakuten,searchConsole,cloudflare,asOf},known
     '未確定報酬 '+display(provisionalYen,'円')+'。同月の注文数とクリック数の比率 '+ratio(orders,clicks,'%')+'。個別記事の成果や特定のクリックとの対応は示しません。','',
     '商品別クリック（楽天の集計資料がある商品だけを表示）',
     ...(items.length?items.toSorted((a,b)=>descending(a.clicks,b.clicks)).map(r=>'- '+r.id+'　'+display(r.clicks,'件')):['未集計']),'',
+    ...leaders(pages),'',
     '|閲覧数順|閲覧数|検索表示回数|検索クリック|検索CTR|平均掲載順位|','|---|---:|---:|---:|---:|---:|',
     ...popular.map(p=>'|'+p.path+'|'+display(p.views)+'|'+display(p.impressions)+'|'+display(p.clicks)+'|'+ratio(p.clicks,p.impressions,'%')+'|'+display(p.position??null,'位')+'|')
   ].join('\n');

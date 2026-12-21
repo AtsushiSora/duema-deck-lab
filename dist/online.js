@@ -56,7 +56,8 @@ export function createOnlineClient({getToken,fetcher=fetch,onChange=()=>{},inter
   try{
    const room=await request(body,code);if(generation!==epoch)return null;
    verifiedRules=true;failures=0;changed=JSON.stringify(room)!==JSON.stringify(state.room)||!state.connected||!!state.error;
-   if(body||changed||notified){state.transport={phase:body?'sent':'received',revision:room?.revision??null,durationMs:Math.max(0,now()-started)};}if(notified)changed=true;
+   const restored=!!state.retry&&!body&&!!room;
+   if(body||changed||notified){state.transport={phase:body?'sent':restored?'restored':'received',revision:room?.revision??null,durationMs:Math.max(0,now()-started)};}if(notified)changed=true;
    state.feedback=updateOnlineFeedback(state.room,room,state.feedback);state.room=room;state.connected=true;state.loaded=true;state.error=null;state.retry=null;return room;
   }catch(e){
    if(generation===epoch){

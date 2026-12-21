@@ -139,3 +139,59 @@ test('price display retries after an outage, clears expired data and pauses in a
  assert.equal(calls,3);
  assert.equal(shown.price,120);
 });
+
+import {fit,changedRows,describeStats} from '../dist/guide-lab.js';
+import {printOffers} from './assets/market.js';
+import {leaders} from './metrics.mjs';
+import {createSearch} from './assets/catalog.js';
+import {isFresh} from './assets/shared.js';
+import {readFileSync} from 'node:fs';
+test('aliases, trigger spelling, power and combined colors apply to one face',()=>{
+ const all=JSON.parse(readFileSync(new URL('public/cards.json',import.meta.url)));
+ const search=createSearch(all),hits=q=>search({q}).hits.map(c=>c.id);
+ for(const alias of ['ST','シールドトリガー','エストリガー'])assert.deepEqual(hits(alias),hits('S・トリガー'));
+ const actual=search({ability:'S・トリガー'}).hits;
+ assert(actual.length>1500);
+ const ids=new Set(actual.map(c=>c.id));
+ const old=JSON.parse(readFileSync(new URL('../dist/details.json',import.meta.url))).cards.filter(c=>c.faces.some(f=>/^\s*[■◆●]?\s*S\(シールド\)・トリガー/m.test(f.abilityText.normalize('NFKC'))));
+ assert.equal(old.length,52);
+ assert(!ids.has('dm06-008'));
+ assert(old.every(c=>ids.has(c.id)));
+ assert(search({q:'天門'}).hits.some(c=>c.name==='ヘブンズ・ゲート'));
+ const multi=search({color光:'1',color水:'1',minPower:'2000',maxPower:'7000'}).hits;
+ assert(multi.length&&multi.every(c=>c.civ.includes('光')&&c.civ.includes('水')&&parseInt(c.power)>=2000&&parseInt(c.power)<=7000));
+ assert(search({race:'ジョーカーズ'}).hits.length>50);
+ const two={id:'dual',name:'dual',power:'4000 / —',tags:[],prints:[],faces:[
+  {civ:'光',type:'クリーチャー',amount:3,tags:[]},{civ:'水',type:'呪文',amount:2,tags:['S・トリガー']}]};
+ const split=createSearch([two]);
+ assert.equal(split({color光:'1',color水:'1'}).hits.length,0);
+ assert.equal(split({ability:'S・トリガー',minPower:'1'}).hits.length,0);
+});
+test('deck swap is reversible, counts mana sources per color, and excludes draws from displayed win rate',()=>{
+ const deck={cards:[{id:'a',count:2},{id:'b',count:1}]};
+ const defs={a:{civ:'自然/闇',cost:3,race:'A'},b:{civ:'水',cost:6}};
+ const {mana,swaps}=fit(deck,{id:'c',civ:'闇/自然',cost:3,race:'A'},id=>defs[id]);
+ assert.equal(swaps[0].id,'a');assert.deepEqual(mana,[['闇',2],['自然',2]]);
+ const after=changedRows(deck.cards,'c','a');
+ assert.equal(deck.cards[0].count,2);
+ assert.deepEqual(changedRows(after,'a','c'),deck.cards);
+ assert.throws(()=>changedRows(deck.cards,'c','d'));
+ assert.match(describeStats({wins:1,losses:1,draws:1,unresolved:2}),/^50%.*未決着2/);
+ assert.match(describeStats({wins:0,losses:0,draws:10}),/勝敗なし/);
+});
+test('print suggestions omit failed and unavailable listings and sort confirmed prices before unknowns',()=>{
+ const offers=printOffers([...('abcdef')].map(id=>({id})),{a:'a',b:'b',c:'c',d:'d',e:'e',f:'f'},'a',new Set(['b']),
+   id=>({c:{soldOut:true},e:{price:250},f:{price:100}})[id]);
+ assert.deepEqual(offers.map(o=>o.id),['f','e','d']);
+});
+test('NEW uses Japanese midnight and only exact debut dates, never reprint dates',()=>{
+ const debut=Date.parse('2026-12-19T00:00:00+09:00');
+ assert(isFresh(20261219,debut));
+ assert(!isFresh(20261219,debut-1));assert(!isFresh(20261219,debut+14*86400000));
+ assert(!isFresh(20261200,debut));assert(!isFresh(20260000,debut));
+});
+test('card and deck leaderboards use separate measured view and search counts',()=>{
+ const top=leaders([{path:'/cards/dm01-100/',views:10,clicks:0},{path:'/decks/meta/jokers/',views:null,clicks:1}]);
+ assert.match(top[0],/dm01-100/);assert.match(top[1],/該当データなし/);
+ assert.match(top[2],/該当データなし/);assert.match(top[3],/jokers/);
+});

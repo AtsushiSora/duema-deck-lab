@@ -177,6 +177,33 @@ try{
     await page.locator('[data-action="resume-editor-draft"]').first().waitFor();
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('duema.editorDraft.v1')).deck.id),deck.id);
     console.log('Recipe editor, save and draft protection OK');
+    await page.goto(guide+'/cards/dm23ex1-003/');
+    await page.getByRole('link',{name:'デッキに追加'}).tap();
+    await page.locator('#lab-out').waitFor();
+    const outgoing=await page.locator('#lab-out option').nth(1).getAttribute('value');
+    await page.selectOption('#lab-out',outgoing);
+    await tap('lab-apply');
+    const draft=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('duema.editorDraft.v1')).deck);
+    const changed=counts(await draft());
+    assert.equal(changed['dm23ex1-003'],(counts(deck)['dm23ex1-003']||0)+1);
+    assert.equal(changed[outgoing]||0,counts(deck)[outgoing]-1);
+    assert.equal(Object.values(changed).reduce((a,b)=>a+b,0),40);
+    assert.deepEqual(counts((await saved()).decks.find(x=>x.id===deck.id)),counts(deck));
+    const more=await context.newPage();
+    await more.goto(guide+'/cards/dm01-100/');
+    await more.getByRole('link',{name:'デッキに追加'}).tap();
+    await page.locator('dialog[open]').filter({hasText:'凶戦士ブレイズ・クロー'}).waitFor();
+    await returnToApp(more);
+    await tap('close-dialog');
+    assert.deepEqual(counts(await draft()),changed);
+    console.log('Guide handoff, explicit swap and saved deck protection OK');
+    await tap('lab-run');
+    await page.locator('#lab-count').selectOption('2');
+    assert.match(await page.innerText('#lab-go'),/合計4戦/);
+    await page.locator('#lab-go').tap();
+    await page.locator('#lab-result').filter({hasText:/勝|未決着/}).waitFor({timeout:120000});
+    assert.match(await page.innerText('#lab-result'),/→/);
+    console.log('Paired CPU games OK',await page.innerText('#lab-result'));
   }
   assert.deepEqual(errors,[]);
 }catch(error){

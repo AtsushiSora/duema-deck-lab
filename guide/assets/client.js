@@ -1,8 +1,26 @@
+import {initReading,rememberResults} from './reading.js';
 
-import {watchQuotes,quoteNote,quoteFor,readPrices,yen,validPrice} from './market.js';
+import {printOffers,watchQuotes,quoteNote,quoteFor,readPrices,yen,validPrice} from './market.js';
 import {catalogParams,initSuggestions,initResults,initSet} from './discover.js';
 import {dailySpots, resultTile, productLabel, editionLinks, resolvePrinting} from './shared.js';
 import {deckRecent,initNavigation,favoritePrints,showPhotos,paintBookmarks,savedIds,highlightSaved,initRecent,rememberPrinting,recentPrints} from './navigation.js';
+const theme=document.getElementById('theme-choice');
+if(theme){
+  const key='guide.theme.v1',pref=matchMedia('(prefers-color-scheme: dark)');
+  function paint(){
+    document.documentElement.dataset.theme=theme.value==='auto'?(pref.matches?'dark':'light'):theme.value;
+  }
+  function readTheme(){
+    let value;
+    try{value=localStorage.getItem(key)}catch{}
+    theme.value=['light','dark'].includes(value)?value:'auto';paint();
+  }
+  readTheme();
+  theme.onchange=()=>{paint();try{localStorage.setItem(key,theme.value)}catch{}};
+  pref.addEventListener('change',paint);
+  addEventListener('storage',event=>{if(event.key===key)readTheme()});
+  addEventListener('pageshow',readTheme);
+}
 // Inert templates prevent loading ad images for unselected cards.
 const spotlight=document.querySelector('.spotlight');
 if(spotlight){
@@ -50,9 +68,11 @@ if(week){
     const rows=[...deck.querySelectorAll('.meta-list li')].map(li=>li.dataset);
     function update(){
       const manual=readPrices();
-      let known=0,unknown=0;
+      let known=0,unknown=0,sold=0;
       for(const {print,count,product} of rows){
-        const unit=manual[print]??quoteFor(print,product)?.price;
+        const quote=quoteFor(print,product);
+        if(quote?.soldOut)sold+=Number(count);
+        const unit=manual[print]??quote?.price;
         if(unit)known+=unit*count;
         else unknown+=Number(count);
       }
@@ -62,7 +82,7 @@ if(week){
       field.parentElement.hidden=!unknown;
       const result=!unknown?'40枚の合計 '+yen(known):ok?'概算 '+yen(known+unknown*Number(value))+'（うち '+unknown+'枚を平均単価で計算）':
         value?'単価は1円以上の整数で入力してください。':(known?'小計 '+yen(known)+' ／ ':'')+'価格が未確認の'+unknown+'枚は平均単価で試算できます。';
-      box.querySelector('output').textContent=result+' 送料別';
+      box.querySelector('output').textContent=result+' 送料別'+(sold?' ／ 売り切れ '+sold+'枚（購入先の変更が必要です）':'');
       box.hidden=false;
     }
     field.oninput=update;
@@ -224,10 +244,38 @@ if(picker){
     compare.after(note);
   });
   const price=document.createElement('div');
+  const alternatives=document.createElement('details'),failed=new Set();
+  alternatives.className='other-prints';
+  alternatives.hidden=true;
   get('product').before(price);
+  get('product').after(alternatives);
   const refreshPrice=()=>{
     const q=quoteFor(picker.value,products[picker.value]);
     price.innerHTML=quoteNote(q);
+    const offers=printOffers(versions,products,picker.value,failed);
+    const fallback=q?.soldOut||failed.has(picker.value)||!products[picker.value];
+    alternatives.hidden=!offers.length||!picker.value;
+    if(!alternatives.hidden){
+      const title=document.createElement('summary'),list=document.createElement('div');
+      title.textContent=(fallback?'別の絵柄・収録番号を探す':'同じカードの価格を比較')+'（'+offers.length+'件）';
+      for(const {id,number,quote} of offers){
+        const button=document.createElement('button');
+        button.type='button';button.className='sub';
+        button.textContent=(number||id).toUpperCase()+'　'+(quote?yen(quote.price):'価格・在庫未確認');
+        button.onclick=()=>{picker.value=id;picker.dispatchEvent(new Event('change'));picker.focus()};
+        list.append(button);
+      }
+      const note=document.createElement('small');
+      note.textContent='収録番号を選ぶと表示を切り替えます。確認できた価格の安い順（送料別）。';
+      alternatives.replaceChildren(title,note,list);
+      if(offers.some(x=>x.quote)){
+        const source=document.createElement('a');
+        source.href='https://developers.rakuten.com/';source.textContent='Supported by Rakuten Developers';
+        const stamp=new Date(Math.min(...offers.filter(x=>x.quote).map(x=>x.quote.time)));
+        note.append(' 最も古い確認日時 '+stamp.toLocaleString('ja-JP',{timeZone:'Asia/Tokyo'})+'（日本時間） ',source);
+      }
+      if(fallback)alternatives.open=true;
+    }
     if(q?.soldOut){
       get('product').href=editionLinks(get('card-name').textContent,picker.selectedOptions[0].dataset.number||picker.value).product;
       get('product').textContent=productLabel();
@@ -236,7 +284,7 @@ if(picker){
       get('product').textContent=productLabel(products[picker.value]);
     }
   };
-  if(Object.keys(products).length)watchQuotes(refreshPrice);
+
   const number=()=>picker.selectedOptions[0].dataset.number||picker.value;
   const copy=get('copy-number');
   const versions=[...picker.options].map(o=>({id:o.value,number:o.dataset.number}));
@@ -288,13 +336,18 @@ if(picker){
     get('chosen').textContent=number().toUpperCase();
     get('fallback').hidden=true;
     refreshPrice();
+    failed.delete(id);
     showPrinting(id,()=>{
+      failed.add(id);
       get('product').href=editionLinks(get('card-name').textContent,number()).product;
       get('product').textContent=productLabel();
       get('fallback').hidden=false;
+      refreshPrice();
     });
   }
   if(initial)change();
+  if(Object.keys(products).length)watchQuotes(refreshPrice);
+  initReading(picker);
   import('./collection.js').then(m=>m.initCounter(picker),()=>{
     const note=document.createElement('small');
     note.textContent='所持枚数を読み込めませんでした。再読み込みしてください。';
@@ -322,6 +375,22 @@ if(form){
     if(field.type==='checkbox')field.checked=params.get(field.name)===field.value;
     else field.value=params.get(field.name);
   }
+  const advanced=form.querySelector('.advanced');
+  advanced.open=!!advanced.querySelector('input:checked')||[...advanced.querySelectorAll('input:not([type=checkbox]),select')].some(el=>el.value);
+  const quick=document.createElement('form');
+  quick.className='quick-query search';quick.hidden=true;
+  quick.innerHTML='<input type="search" aria-label="カードを再検索" placeholder="カード名・収録番号"><button type="submit">検索</button><button type="button" class="sub">条件</button>';
+  document.body.append(quick);
+  const quickInput=quick.querySelector('input');
+  new IntersectionObserver(([entry])=>{
+    quick.hidden=form.hidden||entry.boundingClientRect.bottom>0;
+    if(!quick.hidden)quickInput.value=form.elements.q.value;
+  }).observe(form);
+  quick.onsubmit=e=>{
+    e.preventDefault();form.elements.q.value=quickInput.value;
+    quickInput.blur();update();get('count').scrollIntoView();
+  };
+  quick.lastChild.onclick=()=>{expanded=true;refineView();form.scrollIntoView()};
   const toggle=get('toggle-filters');
   const refine=get('refine'),panel=get('refinements');
   const compact=matchMedia('(max-width: 760px)');
@@ -355,7 +424,8 @@ if(form){
     if(!search){
       if(pending)return;
       get('count').textContent='検索用データを読み込んでいます…';
-      get('results').innerHTML='';
+      get('results').setAttribute('aria-busy','true');
+      get('results').innerHTML='<div class="placeholder-row" aria-hidden="true"></div>'.repeat(6);
       get('page').parentElement.hidden=true;
       try{
         pending=catalogData();
@@ -363,9 +433,10 @@ if(form){
         search=createSearch(cards);
         paintList=initFavoriteList(cards,get('results'),display);
       }catch{
+        get('results').replaceChildren();
         get('count').textContent='一覧を読み込めませんでした。もう一度「検索」を押してください。';
         return;
-      }finally{pending=null}
+      }finally{pending=null;get('results').removeAttribute('aria-busy')}
     }
     const criteria=Object.fromEntries(new FormData(form));
     const saved=form.elements.saved.checked;
@@ -375,6 +446,7 @@ if(form){
     const hits=saved?all.filter(card=>favorites.has(card.id)):all;
     highlightSaved(saved);
     filters(!toggle.hidden&&!form.hidden);
+    rememberResults(get('results'),hits,printing);
     const pages=Math.max(1,Math.ceil(hits.length/size));
     page=Math.max(1,Math.min(pages,page));
     get('count').textContent=hits.length.toLocaleString('ja-JP')+' 件';
@@ -401,13 +473,21 @@ if(form){
   form.onsubmit=e=>{e.preventDefault();update()};
   form.oninput=event=>{clearTimeout(timer);if(!event.isComposing)timer=setTimeout(update,180)};
   form.addEventListener('compositionend',update);
-  form.onreset=()=>setTimeout(update);
+  form.onreset=()=>{advanced.open=false;setTimeout(update)};
   for(const [id,delta] of [['prev',-1],['next',1]])get(id).onclick=()=>{
     history.replaceState(null,'');page+=delta;display();get('count').scrollIntoView({block:'start'});
   };
   document.addEventListener('favoriteschange',()=>{if(form.elements.saved.checked)display()});
   if(page!==1||[...new FormData(form).values()].some(Boolean))display();
-  else {showPhotos(get('results'));restore()}
+  else {
+    showPhotos(get('results'));restore();
+    // Preserve static first paint. No need to rebuild the initial rows.
+    catalogData().then(cards=>{
+      if(search||pending)return;
+      const {hits,printing}=createSearch(cards)();
+      rememberResults(get('results'),hits,printing);
+    }).catch(()=>{});
+  }
 }
 const budget=get('budget');
 if(budget){

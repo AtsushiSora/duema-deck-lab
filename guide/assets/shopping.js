@@ -275,6 +275,8 @@ export async function startList(root){
       find('[data-plan]').textContent=!unit.validity.valid||!budget.validity.valid?'仮の単価は1円以上、予算は0円以上の整数で入力してください。':
         [assumed?'概算 '+yen(cost)+'（未確認 '+unknown+'枚 × '+yen(settings.unit)+'）':'',budgetNote(cost,settings.budget)].filter(Boolean).join(' ／ ');
       find('[data-estimate]').textContent=unknown?(total?'小計 '+yen(total)+' ／ ':'')+'単価未確認 '+unknown+'枚':'不足分の合計 '+yen(total);
+      const sold=amounts.reduce((n,row,i)=>n+(row.quote?.soldOut?needed[i].missing:0),0);
+      if(sold)find('[data-estimate]').textContent+=' ／ 売り切れ '+sold+'枚（別の絵柄・代替候補を確認）';
       amounts.forEach(({quote,amount},i)=>{
         const box=boxes[i],{card,id}=rows[i];
         box.querySelector('.line-quote').innerHTML=quoteNote(quote);

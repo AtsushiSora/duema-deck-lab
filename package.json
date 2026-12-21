@@ -1,6 +1,6 @@
 {
   "name": "duema-deck-lab",
-  "version": "0.722.103",
+  "version": "0.722.104",
   "private": true,
   "type": "module",
   "scripts": {
@@ -12,6 +12,7 @@
     "guide:metrics": "node guide/metrics.mjs",
     "guide:deck-flow": "node guide/deck-flow-test.mjs",
     "guide:mobile": "node guide/mobile-test.mjs",
+    "guide:audit": "npm run guide:prepare && npm run guide:affiliate && npm run guide:mobile && npm run guide:mobile -- --webkit",
     "guide:prepare": "npm run guide:build && npm run guide:test && npm run guide:ads",
     "test:online-mobile": "node tools/test-online-mobile.mjs",
     "test:online-games": "node tools/test-online-games.mjs",
