@@ -12031,6 +12031,10 @@ export function rankHeuristicActions(s){
   if(a.kind==='dragonTap'){const x=find(1-p,a.uid);return x.tapped?-1:10+aiCost(c)*2+(effectiveCard(x,v).blocker?12:0);}
   if(a.kind==='skipDragonTap')return 0;
   if(a.kind==='libraryDraw1829')return me.deckCount>1?18:-1000;
+  // QA31613: the last-shield sweep also commits the player to losing
+  // at the end of their next turn. Don't volunteer when no attack is left.
+  if(a.kind==='useTrigger'&&c?.id==='dmrp03-023'&&me.hand.some(x=>x.uid===a.uid&&x.superTrigger)&&
+     !s.triggers?.g2713Execution&&!living(them.battle).some(x=>!x.tapped))return -1;
   if(a.kind==='useTrigger')return 30;
   if(a.kind==='skipTrigger')return 0;
   if(a.kind==='draw')return me.deckCount>a.n+2?a.n*10:-a.n;
