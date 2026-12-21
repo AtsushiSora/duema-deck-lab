@@ -1,82 +1,103 @@
-import {playFaces,manaValue} from './engine.js';
+import {playFaces,manaCivilizations,manaValue} from './engine.js';
 import {opponentProgressKey} from './opponent-progress.js';
-import {EXTRA_DECK_ZONES} from './deck-format.js';
+import {EXTRA_DECK_ZONES,requiredMainDeckSize} from './deck-format.js';
 
 const percent=ratio=>(100*ratio).toFixed(1)+'%';
 const colors=c=>new Set(String(c||'').match(/自然|[光水闇火]/g)||[]);
 function profile(card){
- const faces=card.faces?.length?card.faces:playFaces(card);
- const colorText=f=>f.civilizationText??f.civilizations??f.civ;
- const civ=colors(faces.map(colorText).join('/'));
+ // The guide also has combined and alternate forms. Only the playable faces
+ // of this physical card contribute mana, whether or not details have loaded.
+ const faces=playFaces(card);
+ const civ=colors(manaCivilizations(card));
  const plays=faces.filter(f=>Number.isFinite(f.cost)&&f.cost>=1&&f.cost<=2)
-   .map(f=>({cost:f.cost,civ:[...colors(colorText(f))]}));
- return {civ,plays,value:manaValue(card)};
+   .map(f=>({cost:f.cost,civ:[...colors(f.civilizations??f.civ)]}));
+ return {civ,plays,value:manaValue(card),untap:!!card.redCircleMana};
 }
-// The last draw of the six- or seven-card sample is not available for the first charge.
-// Each payment reserves the card being played. A multicolored second charge stays tapped but the first can still pay one.
-export function canPayEarly(hand){
+const tappedOnCharge=c=>c.civ.size>1&&!c.untap;
+const paysAlone=(a,play)=>a.value>=play.cost&&play.civ.length<=1&&(!play.civ.length||a.civ.has(play.civ[0]));
+function canPayFirst(hand){
+ // Exclude the draw at the start of the second turn.
+ for(let i=0;i<hand.length-1;i++)for(const play of hand[i].plays)
+  for(let a=0;a<hand.length-1;a++)
+   if(a!==i&&!tappedOnCharge(hand[a])&&paysAlone(hand[a],play))return true;
+ return false;
+}
+// Each attempt reserves the card being played. Charge A before the last draw;
+// charge B is unavailable if it enters tapped and does not untap itself.
+function paymentOutcome(hand){
+ let result='short';
  for(let i=0;i<hand.length;i++)for(const play of hand[i].plays){
   for(let a=0;a<hand.length-1;a++){
    if(a===i)continue;
+   if(paysAlone(hand[a],play))return 'paid';
    for(let b=0;b<hand.length;b++){
-    if(b===a||b===i)continue;
-    if(hand[b].civ.size>1){
-     if(play.cost<=hand[a].value&&play.civ.length<=1&&(!play.civ.length||hand[a].civ.has(play.civ[0])))return true;
-     continue;
-    }
-    if(hand[a].value+hand[b].value<play.cost)continue;
+    if(b===a||b===i||hand[a].value+hand[b].value<play.cost)continue;
+    if(result==='short')result='color';
     const [x,y]=play.civ;
     if(play.civ.length>2)continue;
-    if(!x||hand[a].civ.has(x)&&(!y||hand[b].civ.has(y))||hand[b].civ.has(x)&&(!y||hand[a].civ.has(y)))return true;
+    if(!x||hand[a].civ.has(x)&&(!y||hand[b].civ.has(y))||hand[b].civ.has(x)&&(!y||hand[a].civ.has(y))){
+     if(!tappedOnCharge(hand[b]))return 'paid';
+     result='tapped';
+    }
    }
   }
  }
- return false;
+ return result;
 }
+export const canPayEarly=hand=>paymentOutcome(hand)==='paid';
 export function risk(deck,get,draws=3000,second=false){
- const seen=second?7:6;
+ const seen=second?7:6,size=requiredMainDeckSize(deck,get);
  const pile=[];
  for(const {id,count} of deck.cards.toSorted((a,b)=>a.id.localeCompare(b.id))){
-  const c=get(id);if(!c||!Number.isInteger(count)||count<1||count>60)return null;
+  const c=get(id);if(!c||!Number.isInteger(count)||count<1||count>size)return null;
   pile.push(...Array(count).fill(profile(c)));
  }
- if(pile.length!==40)return null;
+ if(pile.length!==size)return null;
  const early=pile.filter(c=>c.plays.length).length;
  let empty=1;
- for(let i=0;i<5;i++)empty*=Math.max(0,40-early-i)/(40-i);
- let seed=4312,blocked=0,candidates=0;
+ for(let i=0;i<5;i++)empty*=Math.max(0,size-early-i)/(size-i);
+ let seed=4312,candidates=0,first=0;
+ const outcomes={paid:0,tapped:0,color:0,short:0};
  for(let i=0;i<draws;i++){
   const sample=pile.slice();
   for(let j=0;j<seen;j++){
    seed=(Math.imul(1664525,seed)+1013904223)>>>0;
-   const k=j+Math.floor(seed/4294967296*(40-j));
+   const k=j+Math.floor(seed/4294967296*(size-j));
    [sample[j],sample[k]]=[sample[k],sample[j]];
   }
   const hand=sample.slice(0,seen);
   if(!hand.some(c=>c.plays.length))continue;
   candidates++;
-  if(!canPayEarly(hand))blocked++;
+  if(canPayFirst(hand))first++;
+  outcomes[paymentOutcome(hand)]++;
  }
- return {early,empty,candidates,blocked};
+ return {size,early,empty,candidates,blocked:candidates-outcomes.paid,draws,first,...outcomes};
 }
 export function riskHTML(deck,get){
  const r=risk(deck,get);
- if(!r)return '<p>メインデッキ40枚の構築で診断できます。</p>';
+ if(!r)return '<p>メインデッキを'+requiredMainDeckSize(deck,get)+'枚に整えてから診断してください。</p>';
  const back=risk(deck,get,3000,true);
- const row=(name,trial)=>`<tr><th scope="row">${name}</th><td>${percent(1-trial.candidates/3000)}</td><td>${percent(trial.blocked/3000)}</td><td><b>${percent((trial.candidates-trial.blocked)/3000)}</b></td></tr>`;
+ const row=(name,t)=>`<tr><th scope="row">${name}</th><td>${percent(1-t.candidates/t.draws)}</td><td>${percent(t.blocked/t.draws)}</td><td><b>${percent(t.paid/t.draws)}</b></td></tr>`;
+ const breakdown=(name,t)=>`<tr><th scope="row">${name}</th><td>${t.tapped}回</td><td>${t.color}回</td><td>${t.short}回</td></tr>`;
  const change=r.empty>.3?'初動を重視するなら、重いカードを1枚だけ軽いカードと入れ替えて比べましょう。':
- r.candidates&&r.blocked/r.candidates>.1?'初動と同じ文明の単色カードを増やして、2ターン目の支払いを比べましょう。':
+ r.candidates&&r.blocked/r.candidates>.1?
+  r.tapped>Math.max(r.color,r.short)?'先攻の支払いを妨げている主な原因はタップインです。2枚目のマナを置いた直後に使えるカードを増やして比べましょう。':
+  r.short>r.color?'マナ数が足りない試行が多くあります。マナ数が0のカードと、初動に必要な文明を確認しましょう。':
+  '初動と同じ文明の単色カードを増やして、2ターン目の支払いを比べましょう。':
  '次は序盤に引いたカードが実際に使えたか、リプレイで確認しましょう。';
- return `<h3>初手とマナの診断</h3><p>1〜2コストの面があるカード　${r.early}枚</p>
+ return `<h3>初手とマナの診断</h3><p>メイン${r.size}枚のうち、1〜2コストの面があるカード　${r.early}枚</p>
  <p>初手5枚に1枚もない確率　<b>${percent(r.empty)}</b></p>
  <table class="opening-odds"><caption>2ターン目までの初動（各3,000回）</caption><thead><tr><th>手番</th><th>候補なし</th><th>支払不可</th><th>支払可能</th></tr></thead>
  <tbody>${row('先攻',r)}${row('後攻',back)}</tbody></table>
  <small>先攻は6枚、後攻は7枚。軽減や進化条件などは含みません。</small>
  <p class="mt16">${change}</p>
- <details class="odds-info"><summary>試算の条件と詳しい内訳</summary>
- <p>先攻2ターン目に候補があっても支払えない割合　<b>${r.candidates?percent(r.blocked/r.candidates):'対象なし'}</b>（${r.blocked} / ${r.candidates}回）</p>
- <p>後攻2ターン目に候補があっても支払えない割合　<b>${back.candidates?percent(back.blocked/back.candidates):'対象なし'}</b>（${back.blocked} / ${back.candidates}回）</p>
- <small>初手は組み合わせから計算。表は全試行に対する割合、上の内訳は候補を引いた回だけの割合です。毎ターン1枚をマナに置き、多色はタップイン。印刷コスト・文明・マナ数だけを使い、追加ドローや特殊な初期配置は考慮しません。</small></details>`;
+ <details class="odds-info"><summary>1ターン目と支払えなかった理由</summary>
+ <p>1ターン目に支払える割合　先攻（5枚）${percent(r.first/r.draws)}、後攻（6枚）${percent(back.first/back.draws)}</p>
+ <table class="opening-odds"><caption>2ターン目までに候補を引いても支払えなかった回数</caption><thead><tr><th scope="col">手番</th><th scope="col">タップイン</th><th scope="col">文明不足</th><th scope="col">マナ数不足</th></tr></thead>
+ <tbody>${breakdown('先攻',r)}${breakdown('後攻',back)}</tbody></table>
+ <small>タップインは2枚目をすぐ使えれば支払える場合、文明不足はマナ数が足りても必要な文明をそろえられない場合です。各試行を1回だけ数えます。</small>
+ <p>候補を引いた回のうち支払えなかった割合　先攻 ${r.candidates?percent(r.blocked/r.candidates):'対象なし'}（${r.blocked} / ${r.candidates}回）、後攻 ${back.candidates?percent(back.blocked/back.candidates):'対象なし'}（${back.blocked} / ${back.candidates}回）</p>
+ <small>初手の確率は組み合わせから計算。試算は手札から毎ターン1枚ずつマナに置き、多色はタップイン。置いた時に自身をアンタップする効果を含めます。追加ドローや特殊な初期配置は考慮しません。</small></details>`;
 }
 export function pairStats(deck,history,registry){
  const target=opponentProgressKey(deck,registry),pairs=new Map();

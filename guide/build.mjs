@@ -51,7 +51,7 @@ for(const [id,other] of [['dmpcd03-a01','dmpcd03-a02'],['dmpcd03-a02','dmpcd03-a
 const copit=details.get('dmex04-021').faces[1];
 if(copit.name!=='101匹コピット大冒険')throw Error('呪文面が不一致');
 copit.typeText||='呪文';
-copit.civilizationText||='自然';
+
 // Match only explicit keyword lines, not mentions in another ability.
 const keywords=['W・ブレイカー','T・ブレイカー','Q・ブレイカー','スピードアタッカー','ブロッカー','S・トリガー','G・ストライク','マッハファイター','スレイヤー','EXライフ','スター進化','ジャストダイバー','革命チェンジ','ガードマン','チャージャー','パワード・ブレイカー','ワールド・ブレイカー','侵略','革命','ガチンコ・ジャッジ','ステイ・バースト','スマッシュ・バースト','ブレイカー','キリフダッシュ','メテオバーン','マナ武装','マナドライブ','ニンジャ・ストライク','タップトリガー','マナ進化','墓地進化','進化','NEO進化','シンパシー','G・ゼロ','フシギバース','ムゲンクライム','アビスラッシュ','エスケープ','パワーアタッカー','エターナル・Ω','サバイバー','ハンティング','ハイパー化','メクレイド','ハイパーエナジー'];
 function tagsFor(face){
@@ -74,6 +74,14 @@ const attackCounts=[4,1,2,4,4,2,4,4,4,3,4,4];
 const setPrints=read('../tools/dm26rp4-editions-2821.json');
 const standardNumbers=new Map(setPrints.filter(p=>!p.alternate).map(p=>[p.canonicalId,p.id]));
 const rawById=new Map(read('../dist/cards.json').cards.map(card=>[card.id,card]));
+// A missing spell civilization must not inherit the creature's color.
+for(const [id,{spellFace}] of rawById){
+  const spell=details.get(id)?.faces[1];
+  if(!spellFace||spell?.typeText!=='呪文'||spell.civilizationText||spell.name!==spellFace.name||spell.cost!==spellFace.cost)continue;
+  if(!spellFace.civilizations?.length||spellFace.civ!==spellFace.civilizations.join('/'))continue;
+  spell.civilizationText=spellFace.civ;
+  spell.civilizations=[...spellFace.civilizations];
+}
 const strategyDetails=new Map([...details].map(([id,d])=>{
   const abilityText=rawById.get(id)?.abilityErrata?.abilityText;
   return [id,abilityText&&d.faces.length===1?{...d,faces:[{...d.faces[0],abilityText}]}:d];

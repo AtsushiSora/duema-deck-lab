@@ -43,7 +43,7 @@ test('same period categories, joint ranks and skipped weeks',()=>{
 });
 test('early draws distinguish no low-cost cards from mana failures',()=>{
  const deck={cards:[{id:'a',count:40}]};
- assert.deepEqual(risk(deck,()=>({civ:'火',cost:2}),50),{early:40,empty:0,candidates:50,blocked:0});
+ assert.deepEqual(risk(deck,()=>({civ:'火',cost:2}),50),{size:40,early:40,empty:0,candidates:50,blocked:0,draws:50,first:0,paid:50,tapped:0,color:0,short:0});
  assert.equal(risk(deck,()=>({civ:'火/水',cost:2}),50).blocked,50);
  assert.equal(risk(deck,()=>({civ:'火',cost:4}),50).empty,1);
  const mana={civ:new Set(['水']),value:1,plays:[]};
@@ -223,7 +223,7 @@ test('evolution examples require the exact base and exclude forced discards and 
 import {openingChance,createPlaybook} from './playbook.mjs';
 import {buildMatchups} from './matchups.mjs';
 test('trial counts use the exact probability of at least one copy in five draws',()=>{
-  assert.deepEqual([1,2,3,4].map(openingChance),['12.5','23.7','33.8','42.7']);
+  assert.deepEqual([1,2,3,4].map(n=>openingChance(n)),['12.5','23.7','33.8','42.7']);
 });
 test('different timings, breaker alone and excluded cards are not interchangeable',()=>{
   const cards=['a','b','c','d'].map(id=>({id,name:id}));
@@ -301,7 +301,10 @@ test('お知らせには確認済みの対象と許可した状態だけを載�
  assert.throws(()=>render([{...issue,status:'未確認'}]));
  assert.throws(()=>render([{...issue,date:'2026-02-31'}]));
 });
-test('40枚で初手に重なる枚数の比較は上限に従う',()=>{
+test('初手の比較は構築上限と掲載したメインの枚数に従う',()=>{
+ assert.match(initialTradeoff(4,4,45),/45枚から.*30.4%から38.7%.*2.9%から5.5%/);
+ assert.match(initialTradeoff(4,4,60),/60枚から.*23.3%から30.1%.*1.6%から3.2%/);
+ assert.equal(initialTradeoff(4,4,NaN),'');
  assert.match(initialTradeoff(4),/3枚から4枚.*33.8%から42.7%.*3.6%から6.9%/);
  assert.equal(initialTradeoff(1,1),'');
  assert.doesNotMatch(initialTradeoff(2,2),/3枚/);

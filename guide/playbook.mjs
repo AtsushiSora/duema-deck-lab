@@ -11,6 +11,27 @@ const special=/デュエルメイト|デュエリスト|禁断|零龍|キング�
 
 // [role, first decision, setup, closing decision, counterplay, optional perspective]
 const routes={
+  'dmex18-019':[
+    '増やした枠で初動の種類を増やす',
+    '初手の5枚を見て、2ターン目までに使える札と、支払いに必要な文明を分ける。追加した重い札ばかりなら、次の調整では軽い札を増やす。',
+    '山札を探す手段があるなら、手札にない役割を補う。マナが伸びている時は加速より、相手の攻撃に間に合う守りを優先する。',
+    '裏面の《サファイア・ミスティ》を使うなら、自分のターン終了時に場とマナの自分のカードが合計40枚に届くかを数える。',
+    'このカード自体は超次元ゾーンに置く。メインの枚数を増やしても、同じ名前のカードの上限は増えない。'
+  ],
+  'dm24rp3-011':[
+    '3文明のマナと手札交換を使い分ける',
+    '手札からマナに置くとアンタップ。水・闇・火のどれかを今すぐ支払いたい時は、マナに置く価値が高い。',
+    '場に出す前に、最初に捨てる1枚を決める。次に最大3枚引き、もう一度1枚捨てる。墓地で使えるカードを残すかも考える。',
+    '山札が残り4枚なら、3枚引くと残り1枚。次のドローを迎えるなら引く枚数を抑える。',
+    '手札交換は引いてから始めるわけではない。最初に大事な札しか残らないなら、先にほかの方法で手札を増やす。'
+  ],
+  'dmrp12-s04':[
+    '全体のパワー低下と、場のカードを戻す効果を使い分ける',
+    'マナに置けば水と闇を補える。置いたターンはタップされるので、次の行動に必要な分を先に確かめる。',
+    'パワー2000以下の相手が並んだら、闇の4マナ呪文でまとめて対処。残った相手にもそのターン中はパワー低下が続く。',
+    '水の7マナで出す場合は、ほかのカードを2枚まで手札に戻せる。相手の大型と、自分がもう一度使いたいカードを1枚ずつ選ぶ手もある。',
+    '相手が出た時の能力をもう一度使える点に注意。無理に2枚まで選ばなくてもよい。'
+  ],
   'dm26rp4-DM1':["ブロッカーを退けて墓地から攻める","本体と、シールドを割った時に出すコスト5以下のアビスを墓地に用意する。","出たときにブロッカーを深淵送りにして、プレイヤーへの攻撃を通しやすくする。","シールドを割ったら、次に攻撃できるアビスを選ぶ。追加の攻撃が必要なら登場時に相手の守りを崩せる味方が有力。","相手に盾がなければブレイク時の能力は使えない。攻撃前から場にいる味方も数える。"],
   'dm26rp4-014':["捨てる動きと墓地からの攻撃をつなぐ","手札から捨てても、登場時と同じく相手全体をそのターン中だけ弱くできる。","墓地のアビス・クリーチャーに闇を含む4マナのナイトラッシュを与えるには、本体を場に出しておく。","元のナイトラッシュが水と闇の4マナなら、水がなくても付与された闇の4マナで召喚できる。","捨てるだけでは墓地の仲間に能力を与えない。弱体化だけを狙うか、場に残して召喚につなぐかを選ぶ。"],
   'dm26rp4-068':["バトルで守りを崩し、本体で攻撃","4000では勝てない相手がいるなら、先にパワーの高い味方を出す。","登場時のバトルは任意。本体以外の味方を選べば、攻撃前に本体を失う危険を減らせる。","ブロッカーをバトルで倒せば、墓地から出した本体で相手プレイヤーに攻撃できる。","スレイヤーと戦うなら勝っても破壊される。相打ちを受け入れるか、バトルをしないかを選ぶ。"],
@@ -110,6 +131,16 @@ function tactic(t,tags){
 
 function planFor({card,faces,f,t,tags,zone,mode}){
   if(routes[card.id])return routes[card.id];
+  if(f.typeText==='キング・セル'&&faces[1]?.name&&['Volzeos-Balamord','新世界秩序'].includes(faces[1].name)){
+    const order=faces[1].name==='新世界秩序';
+    return [
+      '3文明のマナを確保し、後から《'+faces[1].name+'》を狙う',
+      '《'+card.name+'》を手札からマナに置くとアンタップする。使える文明は'+f.civilizations.join('・')+'で、支払えるのは1マナ分。',
+      '手札とマナを合わせて'+(order?'「創造」「破壊」の2種':'「権威」「思想」「闘気」の3種')+'を確認。すでにマナにある種類を手札に重ねるより、不足分を探す。',
+      order?'13マナで唱える前に、墓地とマナのドラゴンを確認。すぐ攻撃に回す数と、相手の反撃をブロックする数を決める。':'9マナで召喚するターンに攻める。ブロックされないうちに攻撃して相手の手札を捨てさせ、シールドを割った後の一撃を別の味方に任せる。',
+      '同じ種類が重なっても別の種類の代わりにはならない。完成した面は5文明だが、マナに置いたセル1枚で5文明を補うことはできない。'
+    ];
+  }
   const {cost:n,typeText:type,powerText:power,race}=f;
   const price=n>0&&n<100?n+'マナ':'通常の支払い';
   if(zone==='startCards')return ['開始時から準備する仕掛け','対戦前に必要な面と配置を確認。初手に引く前提で動きを組まない。','条件を進めるカードと守りに使うカードを分け、残っている条件を数える。','面が変わる前と後で使える能力を分けて、条件を満たすターンを選ぶ。','準備を急ぐと守りが薄くなる。必要なパーツを引けない時にも戦える手を残す。'];
@@ -154,6 +185,10 @@ function planFor({card,faces,f,t,tags,zone,mode}){
 
 function copies({raw,zone,mode,f,faces,t,tags,examples,recipes}){
   if(raw.limit===0)return 'アプリの構築制限で採用不可です。以下は過去の使い方を読むための参考です。';
+  if(raw.g2672Plan){
+    const sizes=[40,45,50,55,60].map(size=>size+'枚で'+openingChance(4,size)+'%');
+    return 'アドバンスで超次元ゾーンに1枚入れるごとにメインが5枚増えます。同じ切り札を4枚入れて初手5枚に1枚以上引く確率は、'+sizes.join('、')+'。増やした5枠の一部を、同じ役割のカードや切り札を探す手段に回しましょう。';
+  }
   if(zone){
     const limit=extraDeckCopyLimit(raw,zone);
     const use=zone==='startCards'?'開始時に使う1枠です。':zone==='grCards'?'同じ役目を引き当てたいなら同名を増やし、対応範囲を広げるなら別の候補も混ぜます。':limit===1?'上限1枚なので、別の呼び出し先も用意します。':'まず1枚から。2枚を同時に使う手順があるかで追加を考えます。';
@@ -165,7 +200,8 @@ function copies({raw,zone,mode,f,faces,t,tags,examples,recipes}){
   if(recent||r){
     const n=r?.count??recent.count;
     const label=r?'掲載レシピ「'+r.deck.name+'」':recent.d.event+'（'+recent.d.result+'）';
-    return label+'では'+n+'枚。'+initialTradeoff(n,raw.limit)+(n>=3?'同じ枚数で試し、2枚目を引いても使い道があるかを見ます。':'少数で試す場合は、引けない試合に代わりを務める札を決めておきます。');
+    const size=r?Object.values(r.deck.cards).reduce((a,b)=>a+b,0):recent.d.mainCount;
+    return label+'では'+n+'枚。'+initialTradeoff(n,raw.limit,size)+(n>=3?'同じ枚数で試し、2枚目を引いても使い道があるかを見ます。':'少数で試す場合は、引けない試合に代わりを務める札を決めておきます。');
   }
   if(mode==='unknown'||mode==='special')return '条件を確認できるまで具体的な枚数は保留。必要なパーツを含めて枠を数えます。';
   if(mode==='variable')return '通常コストだけで枚数を決めず、使うための条件がそろう頻度を記録して調整します。';
@@ -184,23 +220,24 @@ function copies({raw,zone,mode,f,faces,t,tags,examples,recipes}){
   return '試すなら'+start+'枚から。'+why+'。'+initialTradeoff(start,raw.limit);
 }
 // An extra copy competes for one of 40 slots. Compare both consistency and duplicate draws.
-export function initialTradeoff(n,limit=4){
+export function initialTradeoff(n,limit=4,size=40){
+  if(!Number.isSafeInteger(size)||size<40)return '';
   if(!Number.isInteger(n)||n<1||n>4||limit<2||n>limit)return '';
   const other=n===Math.min(limit,4)?n-1:n+1;
   const lo=Math.min(n,other),hi=lo+1;
   const duplicate=c=>{
-    let zero=1,one=5*c/40;
+    let zero=1,one=5*c/size;
     for(let i=0;i<5;i++){
-      zero*=(40-c-i)/(40-i);
-      if(i<4)one*=(40-c-i)/(39-i);
+      zero*=(size-c-i)/(size-i);
+      if(i<4)one*=(size-c-i)/(size-1-i);
     }
     return (100*Math.max(0,1-zero-one)).toFixed(1);
   };
-  return '40枚から無作為に5枚引くとき、'+lo+'枚から'+hi+'枚に増やすと、初手にある確率は'+openingChance(lo)+'%から'+openingChance(hi)+'%に、2枚以上重なる確率は'+duplicate(lo)+'%から'+duplicate(hi)+'%になります。';
+  return size+'枚から無作為に5枚引くとき、'+lo+'枚から'+hi+'枚に増やすと、初手にある確率は'+openingChance(lo,size)+'%から'+openingChance(hi,size)+'%に、2枚以上重なる確率は'+duplicate(lo)+'%から'+duplicate(hi)+'%になります。';
 }
-export function openingChance(n){
+export function openingChance(n,size=40){
   let miss=1;
-  for(let i=0;i<5;i++)miss*=(40-n-i)/(40-i);
+  for(let i=0;i<5;i++)miss*=(size-n-i)/(size-i);
   return (100*(1-miss)).toFixed(1);
 }
 

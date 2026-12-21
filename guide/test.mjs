@@ -55,6 +55,26 @@ test('all app cards and selectable art have a matching page',()=>{
     assert.match(plan[2],/<h4>(?:対策と注意点|相手に使われたら)<\/h4>/,c.id);
     for(const title of ['採用の狙い','環境デッキとの相性'])assert(plan[2].includes(title),c.id);
     const rule=rules.get(c.id),zone=planZone(rule);
+    if(rule.spellFace?.civilizations?.length&&c.faces?.[1]?.type==='呪文'&&rule.spellFace.name===c.name.split('/').at(-1).trim()){
+      assert.equal(c.faces[1].civ,rule.spellFace.civilizations.join('/'),c.id);
+    }
+    if(rule.g2672Plan){
+      for(const size of [40,45,50,55,60]){
+        const p=1-Array.from({length:4},(_,i)=>(size-5-i)/(size-i)).reduce((a,b)=>a*b,1);
+        assert(plan[2].includes(size+'枚で'+(100*p).toFixed(1)+'%'),c.id);
+      }
+      assert(strategy.includes('場に12枚、マナに27枚'));
+      assert.doesNotMatch(plan[2],/呼び分ける|まず1枚から/);
+    }
+    if(rule.redCircleMana&&rule.type==='cell'){
+      assert(plan[2].includes(rule.civilizations.join('・')),c.id);
+      assert(strategy.includes('手札にそろえる必要はなく'),c.id);
+      assert(strategy.includes('山札から直接'),c.id);
+    }
+    if(c.id==='dmrp12-s04'){
+      assert.deepEqual(c.faces.map(f=>f.civ),['水','闇']);
+      assert(html.includes('闇・コスト4・呪文'));
+    }
     if(rule.g568Alt?.g2725NightRush)assert(plan[2].includes(rule.g568Alt.paymentColors.join('と')+'を含む'+rule.g568Alt.cost+'マナ'),c.id);
     if(c.id==='dm26rp4-055')assert(usage.includes('次の相手ターンの守りには数えない'));
     if(c.id==='dm26rp4-S004')assert(usage.includes('1枚ずつ選んで捨てる'));

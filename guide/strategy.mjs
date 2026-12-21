@@ -12,10 +12,21 @@ const entry=/この(?:クリーチャー|タマシード)(?:が(?:バトルゾ�
 const attack=/このクリーチャーが攻撃する時/;
 const destroyed=/このクリーチャーが破壊された時/;
 
+const cellPartners={
+  'dmrp20-km3':['dmrp20-km4','闘気'],'dmrp20-km4':['dmrp20-km5','権威'],'dmrp20-km5':['dmrp20-km3','思想'],
+  'dmex18-011':['dmex18-012'],'dmex18-012':['dmex18-011']
+};
 function partner(face,text,tags,id){
   const {typeText:type,cost,civilizations:colors,race}=face;
   const color=colors[0];
   const creature=ordinary.test(type);
+  if(face.name==='13番目の計画')return [null,'初動を補う45枚構築','追加する5枚を、たとえば序盤に使う札2枚、必要な札を探す手段2枚、対策札1枚に分け、40枚の時と初手を比べます。'];
+  if(type==='キング・セル'&&cellPartners[id]){
+    const [other,third]=cellPartners[id];
+    return [other,'足りないセルを探す','と組み合わせます。'+(third?'残る1種は《新世界王の'+third+'》です。':'この2種類で《新世界秩序》の組が完成します。')+'手札にそろえる必要はなく、先にマナに置いた分も数えます。'];
+  }
+  if(face.name==='新世界秩序')return ['dm06-110','マナを伸ばしてドラゴンを出す','でマナを伸ばします。ドラゴンがマナに落ちたら、後でこの呪文から出せる候補として数えましょう。'];
+  if(face.name==='Volzeos-Balamord')return [null,'G・ストライクで反撃を防ぐ','決着しなかった時も、場に残ればG・ストライクの使用に合わせてマナを伸ばし、相手の攻撃役をタップする機会があります。'];
   const keyword=k=>tags.includes(k);
   if(creature&&cost>=100)return ['dmr05-110','高コストのクリーチャーを集めた構築','山札の上4枚にあれば、コスト7以上のクリーチャーとして手札に加えられます。引いた後にどう場に出すか、支払いを軽くする条件や別の出し方も確認します。'];
   if(type.includes('GRクリーチャー'))return ['dmsd08-020','超GRを使うデッキ','3マナでGR召喚しながらマナを伸ばします。超GRのほかのカードにもマナ枚数を条件とする能力があれば、次のGR召喚の準備ができます。'];
@@ -75,6 +86,11 @@ function partner(face,text,tags,id){
 // A caution is independent of the short play tip. Check restrictions before
 // using a numerical example, and never use a different face's power or cost.
 function caution(face,text,tags){
+  if(face.name==='13番目の計画')return '増やす5枚はゲーム前に決めます。相手を見てから対策札を後付けする枠ではありません。';
+  if(face.name==='サファイア・ミスティ')return '場に12枚、マナに27枚なら合計39枚です。場からマナに1枚移すだけでは合計は増えません。';
+  if(face.name==='Volzeos-Balamord')return 'ブロックされないのは出たターン中です。シールドをすべて割っても、勝つには次の攻撃が必要です。';
+  if(face.name==='新世界秩序')return 'ドラゴンでない自分のクリーチャーも手札に戻ります。戻す前の味方をそのまま攻撃の人数に数えないようにします。';
+  if(face.typeText==='キング・セル'&&text.includes('アンタップする'))return '自身をアンタップする条件は手札からマナに置くことです。山札から直接マナに置く時と区別しましょう。';
   const {typeText:type,cost,powerText}=face;
   if(type.includes('GRクリーチャー'))return '超GRの順番は選べません。特定の1枚が出なくても、残りのマナで守りを用意できる段階でGR召喚しましょう。';
   if(/サイキック|ドラグハート/.test(type))return 'メインデッキで引きたいのは、この面にたどり着くための札です。先に呼び出す手段を確保し、別の面に変わった後にも同じ能力を使えるとは限らない点に注意しましょう。';

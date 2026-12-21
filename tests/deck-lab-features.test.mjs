@@ -57,3 +57,43 @@ test('every registered card counts at most once, including cells and alternate s
   assert.equal(result.early,expected?40:0,card.id);
  }
 });
+
+test('Plan adjusts the main deck denominator without adding extra-zone cards to the draw pile',()=>{
+ const get=id=>id==='plan'?{g2672Plan:true}:{civ:'火',cost:id==='cheap'?1:7};
+ for(let n=0;n<=4;n++){
+  const size=40+5*n;
+  const deck={format:'advance',extraCards:[{id:'plan',count:n}],cards:[{id:'heavy',count:size-1},{id:'cheap',count:1}]};
+  const r=risk(deck,get);
+  assert.equal(r.size,size);
+  assert.equal(r.early,1);
+  assert(Math.abs(r.empty-(1-5/size))<1e-12);
+  assert(r.first>0&&r.first<r.paid);
+  assert.equal(r.paid,r.candidates);
+  assert.match(riskHTML(deck,get),new RegExp('メイン'+size+'枚'));
+  deck.cards[0].count--;
+  assert.equal(risk(deck,get),null);
+  assert.match(riskHTML(deck,get),new RegExp('メインデッキを'+size+'枚'));
+ }
+});
+
+test('hydrated mana uses only playable faces and hand untap, separates color, tapped and value failures',async()=>{
+ const {createCatalogue}=await import('../dist/catalogue.js');
+ const {readFileSync}=await import('node:fs');
+ const read=name=>JSON.parse(readFileSync(new URL('../dist/'+name+'.json',import.meta.url)));
+ const {cards}=read('cards');
+ const get=createCatalogue(read('catalogue'),cards,read('details')).get;
+ const check=(mana,civ,cost=2)=>risk({cards:[{id:'cheap',count:1},{id:'mana',count:39}]},id=>id==='cheap'?{civ,cost}:mana);
+ for(const id of ['dmrp20-km3','dmrp20-km4','dmrp20-km5','dmex18-011','dmex18-012','dmrp12-s04','dm24rp3-011']){
+  const raw=cards.find(c=>c.id===id);
+  for(const civ of ['光','水','闇','火','自然'])assert.deepEqual(check(get(id),civ),check(raw,civ),id+civ);
+ }
+ const king=get('dmrp20-km5');
+ assert(check(king,'光',1).first>0);
+ assert(check(get('dm24rp3-011'),'火',1).first>0);
+ for(const [mana,civ,reason] of [[king,'光','paid'],[king,'水','color'],[{...king,redCircleMana:false},'光','tapped'],[{civ:'光',manaValue:0},'光','short']]){
+  const r=check(mana,civ);
+  assert(r.candidates>0);
+  assert.equal(r[reason],r.candidates);
+  assert.equal(r.blocked,r.tapped+r.color+r.short);
+ }
+});
