@@ -1122,6 +1122,12 @@ test('search position, traffic and provisional rewards keep separate scopes',()=
   for(const position of [0,-1,'3.2',Infinity])assert.throws(()=>report({...input,pages:[{...page,position}]},known));
   assert.throws(()=>report({...input,searchConsole:{...input.searchConsole,position:1}},known));
   assert.throws(()=>report({...input,asOf:'2026-11-20'},known));
+  const cloudflare={...input.cloudflare,date:'2026-12-19'};
+  assert.match(report({...input,cloudflare},known),/Cloudflare　2026-12-19時点のドメイン全体の直近24時間/);
+  for(const date of ['2026-12-21','2026-11-20','bad']){
+    assert.throws(()=>report({...input,cloudflare:{...cloudflare,date}},known));
+    assert.throws(()=>report({...input,searchConsole:{...input.searchConsole,date}},known));
+  }
 });
 test('practice, official coverage, historical winners and meta listings have usable links',()=>{
   const registry=createCatalogue(recipeData('../dist/catalogue.json'),recipeData('../dist/cards.json').cards);

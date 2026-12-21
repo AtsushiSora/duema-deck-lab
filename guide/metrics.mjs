@@ -56,9 +56,10 @@ export function report({month,pages,rakuten,searchConsole,cloudflare,asOf},known
   const date=value=>typeof value==='string'&&value.startsWith(month+'-')&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().startsWith(value);
   const validPosition=({position,impressions})=>position==null||(impressions>0&&Number.isFinite(position)&&position>=1);
   if(asOf!==undefined&&!date(asOf))throw Error('集計日を確認してください');
-  if(searchConsole&&(!date(searchConsole.date)||![searchConsole.impressions,searchConsole.clicks].every(count)||
+  const observed=value=>date(value)&&(!asOf||value<=asOf);
+  if(searchConsole&&(!observed(searchConsole.date)||![searchConsole.impressions,searchConsole.clicks].every(count)||
     !validPosition(searchConsole)||(searchConsole.impressions!==null&&searchConsole.clicks>searchConsole.impressions)))throw Error('検索データを確認してください');
-  if(cloudflare&&![cloudflare.visitors24h,cloudflare.requests24h].every(count))throw Error('ドメインの集計値を確認してください');
+  if(cloudflare&&((cloudflare.date!==undefined&&!observed(cloudflare.date))||![cloudflare.visitors24h,cloudflare.requests24h].every(count)))throw Error('ドメインの集計値を確認してください');
   const unique=new Set();
   for(const {path,views,impressions,clicks,position} of pages){
     if(!validPosition({position,impressions})||!known.has(path)||unique.has(path)||![views,impressions,clicks].every(count)||(impressions!==null&&clicks>impressions))
@@ -76,7 +77,7 @@ export function report({month,pages,rakuten,searchConsole,cloudflare,asOf},known
   const search=pages.toSorted((a,b)=>b.impressions-a.impressions).find(p=>p.impressions&&p.clicks===0);
   return [
     '# '+month+'　紹介サイトの集計'+(asOf?'（'+asOf+'時点）':''),'',
-    ...(cloudflare?['Cloudflare　ドメイン全体の直近24時間のユニーク訪問者数 '+display(cloudflare.visitors24h)+'、リクエスト 約'+display(cloudflare.requests24h,'件')+'。自動アクセスを含むため、記事の閲覧数には加算しません。']:[]),
+    ...(cloudflare?['Cloudflare　'+(cloudflare.date?cloudflare.date+'時点の':'')+'ドメイン全体の直近24時間のユニーク訪問者数 '+display(cloudflare.visitors24h)+'、リクエスト 約'+display(cloudflare.requests24h,'件')+'。自動アクセスを含むため、記事の閲覧数には加算しません。']:[]),
     ...(searchConsole?['Search Console　'+searchConsole.date+'のドメイン全体の検索表示 '+display(searchConsole.impressions,'件')+'、クリック '+display(searchConsole.clicks,'件')+'、平均掲載順位 '+display(searchConsole.position??null,'位')+'。']:[]),
     '対象ページ合計　閲覧 '+display(total('views'),'件')+'、検索表示 '+display(total('impressions'),'件')+'、検索クリック '+display(total('clicks'),'件')+'、検索CTR '+ratio(total('clicks'),total('impressions'),'%')+'。',
     ...(search?['検索で表示されてもクリックがなかったページのうち、表示回数が最も多い '+search.path+' の見出しと説明文を確認しましょう。']:[]),

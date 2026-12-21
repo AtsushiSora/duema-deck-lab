@@ -23,3 +23,14 @@ test('期限切れ・時刻欠損・未来の在庫記録では掲載を判断�
     assert.equal(check(checked),'確認日時を更新');
   assert.equal(check('2026-12-20T20:00:00Z'),'掲載停止候補');
 });
+
+test('店舗を変更した商品は旧URLの在庫や売り切れで判定しない',()=>{
+ const now=Date.parse('2026-12-21T12:00:00Z');
+ const row={id:'S01',status:200,checked:'2026-12-21T20:00:00+09:00',avail:['InStock'],nameMatch:true,photoMatch:true,productUrl:'https://item.rakuten.co.jp/shop/a/'};
+ const check=change=>reconcile([{...row,...change}],new Set([row.id]),new Set(),now,new Map([[row.id,row.productUrl]]));
+ assert.deepEqual(check({}),[]);
+ for(const state of ['InStock','OutOfStock'])assert.deepEqual(check({productUrl:'https://item.rakuten.co.jp/shop/b/',avail:[state]}),[['S01','商品URLを再確認']]);
+ for(const checked of ['2026-12-21','2026-12-21T11:00:00',new Date(now),null])assert.deepEqual(check({checked}),[['S01','確認日時を更新']]);
+ const roll={...row,checked:'2026-11-31T01:00:00Z'};
+ assert.deepEqual(reconcile([roll],new Set([row.id]),new Set(),Date.parse('2026-12-01T04:00:00Z'),new Map([[row.id,row.productUrl]])),[['S01','確認日時を更新']]);
+});

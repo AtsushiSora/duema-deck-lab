@@ -165,7 +165,7 @@ Macで `npm run guide:package` を実行すると、広告なしの通常版を�
   "month": "2026-12",
   "asOf": "2026-12-20",
   "searchConsole": {"date": "2026-12-17", "impressions": 40, "clicks": 1, "position": 18.4},
-  "cloudflare": {"visitors24h": null, "requests24h": null},
+  "cloudflare": {"date": "2026-12-19", "visitors24h": null, "requests24h": null},
   "pages": [
     {"path": "/decks/beginner/", "views": 90, "impressions": 420, "clicks": 14, "position": 12.3}
   ],
@@ -192,6 +192,10 @@ Macで `npm run guide:package` を実行すると、広告なしの通常版を�
 ## 在庫点検
 
 週次と公開前に、各掲載版の確認結果を非公開の JSON Lines で用意して `npm run guide:stock -- 確認結果のパス` で照合します。各行には id、HTTP の status、avail（InStock または OutOfStock の配列）、nameMatch、photoMatch、checked（確認日時をタイムゾーン付きのISO形式で指定）を記録します。最終更新が24時間を超えるファイルは使いません。各行も24時間を超えた場合、未来、日時欠損の場合は再確認に回します。未確認・売り切れ・再入荷・取り違えを区別し、要確認があれば終了コード1を返します。広告のクリックや停止リストの自動変更は行いません。
+
+- 新しい記録は通常商品ページの `productUrl` も残します。URLが登録先から変わった場合は、在庫あり・売り切れのどちらも要確認とします。過去のURLなしの記録にも対応します。
+- `npm run guide:stock -- 確認結果のパス --supplies` は、画像登録済みの用品全件だけを照合します。カードを含むファイルも指定でき、用品の確認漏れは要確認になります。カードの点検は別に必要です。
+- `npm run guide:stock -- 確認結果のパス --summary` は、全件点検の結果を理由別の件数だけで表示します。未確認があれば通常と同じく終了コード1です。
 
 
 ## 独自ドメインへの公開手順
@@ -247,5 +251,7 @@ Macで `npm run guide:package` を実行すると、広告なしの通常版を�
 ### 週次の検索と月次の集計
 
 `node guide/search-week.mjs` は非公開の `guide/search-week.private.json` を読み込む。previous、current の2オブジェクトに from、to（YYYY-MM-DD）、final（集計済みのとき true）、rows を入れる。連続した各7日間の Search Console の合計値を使う。rows の各行は target、impressions、clicks、position（期間平均）。検索語「デュエマデッキラボ」「デュエマ・デッキラボ」は完全一致で個別に取得し、トップ「/」と各環境デッキのパスはページ単位で集計する。対象を省略した場合と null は未確認、確認済みの0件だけを 0 とする。
+
+楽天・Cloudflare・Search Console を別々の日に確認した場合、月途中の集計日を `asOf` に、Cloudflare の直近24時間の確認日を `cloudflare.date` に、検索実績の対象日を `searchConsole.date` に記録します。各日付には対象月内で集計日以前の日付を指定します。楽天のレポートが全サイト合計なら `rakuten.scope` は `account` とします。
 
 `npm run --silent guide:metrics -- 今月.private.json 前月.private.json` は、連続する締め済みの2か月を比較する。途中経過の asOf がある場合は単月のみ。ページの各指標は両方の月に値があるURLだけが対象。楽天はサイト単位とアカウント単位を混在させず、未確定の報酬を加算しない。入力ファイルはリポジトリの guide 直下で .private.json を末尾とするか、リポジトリ外に保管する。
