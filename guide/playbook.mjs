@@ -147,10 +147,11 @@ function copies({raw,zone,mode,f,faces,t,tags,examples,recipes}){
   }
   if(raw.limit===1)return 'アプリの構築上限は1枚。引けない時に同じ役目を果たすカードも用意します。';
   const recent=examples.find(x=>x.count>0&&x.count<=raw.limit);
-  if(recent||recipes.length){
-    const r=recipes[0],n=r?.count??recent.count;
+  const r=recipes.find(row=>row.count>0&&row.count<=raw.limit);
+  if(recent||r){
+    const n=r?.count??recent.count;
     const label=r?'掲載レシピ「'+r.deck.name+'」':recent.d.event+'（'+recent.d.result+'）';
-    return label+'では'+n+'枚。'+(n>=3?'同じ枚数で試し、2枚目を引いても使い道があるかを見ます。':'少数で試す場合は、引けない試合に代わりを務める札を決めておきます。');
+    return label+'では'+n+'枚。'+initialTradeoff(n,raw.limit)+(n>=3?'同じ枚数で試し、2枚目を引いても使い道があるかを見ます。':'少数で試す場合は、引けない試合に代わりを務める札を決めておきます。');
   }
   if(mode==='unknown'||mode==='special')return '条件を確認できるまで具体的な枚数は保留。必要なパーツを含めて枠を数えます。';
   if(mode==='variable')return '通常コストだけで枚数を決めず、使うための条件がそろう頻度を記録して調整します。';
@@ -165,7 +166,23 @@ function copies({raw,zone,mode,f,faces,t,tags,examples,recipes}){
     n<=2?[4,'初動として使う場合の目安。使う場面を選ぶ札なら2枚まで減らして比べる']:
     n>=6?[2,'重い札が手札で重ならないようにし、必要なターンに引けない時は増やす']:
     [3,'中盤に1枚使う想定で、同じコストの札が手札に重なるなら減らす'];
-  return '試すなら'+trial+'枚から。'+why+'。40枚から無作為に5枚引いて1枚以上ある確率は約'+openingChance(trial)+'%。';
+  const start=Math.min(trial,raw.limit??4);
+  return '試すなら'+start+'枚から。'+why+'。'+initialTradeoff(start,raw.limit);
+}
+// An extra copy competes for one of 40 slots. Compare both consistency and duplicate draws.
+export function initialTradeoff(n,limit=4){
+  if(!Number.isInteger(n)||n<1||n>4||limit<2||n>limit)return '';
+  const other=n===Math.min(limit,4)?n-1:n+1;
+  const lo=Math.min(n,other),hi=lo+1;
+  const duplicate=c=>{
+    let zero=1,one=5*c/40;
+    for(let i=0;i<5;i++){
+      zero*=(40-c-i)/(40-i);
+      if(i<4)one*=(40-c-i)/(39-i);
+    }
+    return (100*Math.max(0,1-zero-one)).toFixed(1);
+  };
+  return '40枚から無作為に5枚引くとき、'+lo+'枚から'+hi+'枚に増やすと、初手にある確率は'+openingChance(lo)+'%から'+openingChance(hi)+'%に、2枚以上重なる確率は'+duplicate(lo)+'%から'+duplicate(hi)+'%になります。';
 }
 export function openingChance(n){
   let miss=1;

@@ -14,17 +14,25 @@ function write(ids){
   try{localStorage.setItem(key,JSON.stringify(ids));return true}
   catch{notify('比較するカードを保存できませんでした。');return false}
 }
-export function addComparison(id){
-  const ids=read();
+export function addComparison(id,ids=read(),save=write){
   if(!id||ids.includes(id))return notify('すでに比較に入っています。');
   if(ids.length>=3)return notify('比較は3枚までです。比較画面で1枚外してください。');
-  if(write([...ids,id])){notify('比較に追加しました（'+(ids.length+1)+' / 3枚）');return true}
+  if(save([...ids,id])){notify('比較に追加しました（'+(ids.length+1)+' / 3枚）');return true}
 }
 const numberFor=(card,id)=>(id===card.id&&card.number||id).toUpperCase();
 export async function initComparison(root){
   let cards;
   try{cards=await catalogData()}catch{root.textContent='読み込めませんでした。ページを再読み込みしてください。';return}
   const index=new Map(cards.flatMap(c=>[c.id,...c.prints].map(p=>[p,c])));
+  // Pair links are temporary. Do not overwrite a list the visitor has already built.
+  const pair=new URLSearchParams(location.search).get('pair')?.split(',')||[];
+  let preview=pair.length===2&&pair[0]!==pair[1]&&pair.every(id=>index.has(id))?pair:null;
+  const current=()=>preview??read();
+  function save(ids){
+    if(!preview)return write(ids);
+    preview=ids;
+    return true;
+  }
   const search=createSearch(cards);
   const field=root.querySelector('input'),hits=document.getElementById('compare-hits');
   const panel=document.getElementById('comparison'),clear=root.querySelector('.compare-bar button');
@@ -33,11 +41,17 @@ export async function initComparison(root){
     panel.classList.toggle('has-more',remains);
     root.querySelector('.scroll-tip').hidden=panel.scrollWidth<=panel.clientWidth;
   }
+  if(preview){
+    const saved=document.createElement('a');
+    saved.href='/cards/compare/';
+    saved.textContent='保存している比較リストに戻る →';
+    root.querySelector('.compare-bar').after(saved);
+  }
   panel.addEventListener('scroll',scrollHint,{passive:true});
   function paint(){
-    const ids=read().filter(id=>index.has(id));
-    clear.disabled=!read().length;
-    root.querySelector('[role=status]').textContent='選択中　'+ids.length+' / 3枚';
+    const ids=current().filter(id=>index.has(id));
+    clear.disabled=!current().length;
+    root.querySelector('[role=status]').textContent=(preview?'一時比較　':'選択中　')+ids.length+' / 3枚';
     panel.classList.remove('has-more');
     root.querySelector('.scroll-tip').hidden=true;
     if(!ids.length){panel.innerHTML='<p>比較するカードを選んでください。</p>';return}
@@ -71,16 +85,16 @@ export async function initComparison(root){
   root.onclick=event=>{
     const b=event.target.closest('button');
     if(!b)return;
-    if(b===clear)write([]);
-    if(b.dataset.remove)write(read().filter(id=>id!==b.dataset.remove));
-    if(b.dataset.add&&addComparison(b.dataset.add)){field.value='';hits.replaceChildren()}
+    if(b===clear)save([]);
+    if(b.dataset.remove)save(current().filter(id=>id!==b.dataset.remove));
+    if(b.dataset.add&&addComparison(b.dataset.add,current(),save)){field.value='';hits.replaceChildren()}
     paint();
   };
   panel.onchange=event=>{
     const from=event.target.dataset.from,to=event.target.value;
-    const ids=read();
+    const ids=current();
     if(ids.includes(to))notify('同じ収録番号は比較に入っています。');
-    else write(ids.map(id=>id===from?to:id));
+    else save(ids.map(id=>id===from?to:id));
     paint();
   };
   addEventListener('storage',event=>{if(!event.key||event.key===key)paint()});

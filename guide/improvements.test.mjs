@@ -274,3 +274,53 @@ test('検索の見直し候補は個別カードで取得済みの表示とク�
   const row={path:'/cards/a/',impressions:100,clicks:20};
   assert.deepEqual(reviewQueue([row,{...row,path:'/cards/ranking/'},{...row,path:'/cards/b/',clicks:null}]),[row]);
 });
+
+import {compareMonths} from './metrics.mjs';
+import {bulletin} from './updates.mjs';
+import {initialTradeoff} from './playbook.mjs';
+import {stockSummary} from './stock.mjs';
+
+test('月別比較は共通の取得済みページだけを数え、未取得とゼロを区別する',()=>{
+ const make=(month,n)=>({month,pages:[{path:'/guide/',views:n,clicks:0,impressions:1}],rakuten:{clicks:n,orders:0,confirmedYen:null}});
+ const prev=make('2026-12',null),current=make('2027-01',22);
+ const known=new Set(['/guide/']);
+ const text=compareMonths(current,prev,known);
+ assert.match(text,/閲覧（両月の取得済み 0ページ）　未集計/);
+ assert.match(text,/注文　0件 → 0件/);
+ assert.match(text,/確定報酬　未集計/);
+ assert.throws(()=>compareMonths(current,make('2026-11',1),known));
+ assert.throws(()=>compareMonths(current,{...prev,asOf:'2026-12-18'},known));
+ assert.throws(()=>compareMonths(current,{...prev,rakuten:{...prev.rakuten,scope:'account'}},known));
+});
+test('お知らせには確認済みの対象と許可した状態だけを載せる',()=>{
+ const release={date:'2026-12-19',id:'test',name:'test'};
+ const issue={date:release.date,id:'T-01',title:'<確認>',note:'例',status:'確認中'};
+ const render=arr=>bulletin({release,issues:arr},'/cards/test/');
+ assert.match(render([issue]),/&lt;確認&gt;/);
+ assert.throws(()=>render([issue,issue]));
+ assert.throws(()=>render([{...issue,status:'未確認'}]));
+ assert.throws(()=>render([{...issue,date:'2026-02-31'}]));
+});
+test('40枚で初手に重なる枚数の比較は上限に従う',()=>{
+ assert.match(initialTradeoff(4),/3枚から4枚.*33.8%から42.7%.*3.6%から6.9%/);
+ assert.equal(initialTradeoff(1,1),'');
+ assert.doesNotMatch(initialTradeoff(2,2),/3枚/);
+});
+test('在庫確認の集計から未確認・売り切れ・停止・同名再録と用品を分離する',()=>{
+ const cards=[{id:'a',name:'一',prints:['b']},{id:'c',name:'二',prints:['d','e']}];
+ const verified=stockSummary(cards,new Set('abcdes'),new Set('d'),[['c','未確認'],['e','掲載停止候補']]);
+ assert.deepEqual(verified,{names:1,editions:2,counts:{'未確認':1,'掲載停止候補':1}});
+});
+
+import {compareSearch} from './search-week.mjs';
+test('週ごとの検索では2つの表記を区別し、未確認・0件・順位を混同しない',()=>{
+ const base={target:'デュエマデッキラボ',impressions:10,clicks:1,position:3.5};
+ const previous={from:'2026-12-01',to:'2026-12-07',rows:[base],final:true};
+ const current={from:'2026-12-08',to:'2026-12-14',rows:[{...base,position:2.1},{...base,target:'デュエマ・デッキラボ',position:null,clicks:0,impressions:0}],final:true};
+ const result=compareSearch({previous,current});
+ assert.match(result,/デュエマデッキラボ\|3.5 → 2.1（-1.4）/);
+ assert.match(result,/デュエマ・デッキラボ\|未確認 → 未確認\|未確認 → 0/);
+ assert.match(result,/\/decks\/meta\/jokers\/\|未確認 → 未確認/);
+ for(const change of [{final:false},{rows:[base,base]},{from:'2026-12-09',to:'2026-12-15'}])
+  assert.throws(()=>compareSearch({previous,current:{...current,...change}}));
+});

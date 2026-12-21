@@ -124,3 +124,18 @@ test('draw HTTP clients require the other account agreement and reconcile the sa
  const done=await b.draw('acceptDraw');await a.refresh();assert.equal(done.game.outcome.kind,'draw');assert.equal(done.game.winner,null);assert.equal(a.getState().room.game.outcome.kind,'draw');assert.deepEqual(done.game.actions,[]);
  assert.ok(n.requests.some(r=>JSON.parse(r.options.body||'null')?.op==='acceptDraw'));assert.equal(await a.draw('invalid'),null);a.dispose();b.dispose();
 });
+
+test('a reconnect discards an action from an older board revision',async()=>{
+ let reads=0,posts=0;
+ const c=createOnlineClient({...timers(),getToken:async()=>'token',fetcher:async(_,options)=>{
+  if(options.method==='POST')posts++;
+  if(++reads===2)throw TypeError('lost connection');
+  return reply({room:{code:'SAME',schemaVersion:1,revision:reads}});
+ }});
+ c.setIdentity('u');await c.refresh();await c.refresh();
+ assert.equal(c.getState().connected,false);
+ await c.move(1);
+ assert.equal(c.getState().room.revision,3);
+ assert.equal(posts,0);
+ c.dispose();
+});

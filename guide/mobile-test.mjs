@@ -37,6 +37,39 @@ try{
       };
       return {page,capture,fits};
     }
+    if(process.argv.includes('--lab-only')||!process.argv.some(s=>s.endsWith('-only'))){
+      const {page,capture,fits}=await openPage();
+      await page.goto(origin+'/contact/');
+      await page.waitForSelector('#report-fields');
+      assert.match(await page.textContent('[data-news-link]'),/新弾あり/);
+      await page.click('.known-issues');
+      await page.waitForSelector('.issue-row');
+      await fits();await capture('lab-news');
+      assert.doesNotMatch(await page.textContent('[data-news-link]'),/新弾あり/);
+      await page.goto(origin+'/cards/dm06-110/');
+      await page.evaluate(()=>localStorage.setItem('guide.compare.v1','["dm01-100"]'));
+      await page.click('#read-tabs a[href="#adoptions"]');
+      await page.locator('a.pair-review:visible').first().click();
+      await page.waitForSelector('#comparison table');
+      assert.equal(await page.locator('[data-remove]').count(),2);
+      await page.locator('[data-remove]').first().click();
+      assert.equal(await page.evaluate(()=>localStorage.getItem('guide.compare.v1')),'["dm01-100"]');
+      await fits();
+      await page.goto(origin+'/decks/#deck-fit');
+      await page.waitForSelector('.deck-fit');
+      await page.check('[data-ready]');
+      assert.equal(await page.locator('.deck-fit').count(),0);
+      await page.evaluate(()=>localStorage.setItem('guide.collection.v1',JSON.stringify(JSON.parse(document.querySelector('#deck-fit script').textContent)[0].cards)));
+      await page.reload();
+      await page.waitForSelector('.deck-fit');
+      await page.check('[data-ready]');
+      assert.match(await page.innerText('[data-matches]'),/40枚そろいました/);
+      assert.doesNotMatch(await page.innerText('[data-matches]'),/あと\d+枚/);
+      await fits();await capture('lab-owned');
+      await page.close();
+      console.log('lab OK',width);
+      if(process.argv.includes('--lab-only'))continue;
+    }
     if(process.argv.includes('--report-only')||!process.argv.some(s=>s.endsWith('-only'))){
       const {page,capture,fits}=await openPage();
       await page.goto(origin+'/cards/dm01-100/');

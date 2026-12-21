@@ -231,3 +231,17 @@ Macで `npm run guide:package` を実行すると、広告なしの通常版を�
 - 「今週のおすすめデッキ」は掲載中の環境デッキを日本時間の月曜日ごとに順番に紹介します。大会の採用率は該当年度の掲載リストのみを母数にします。
 - `npm run --silent guide:metrics` はカードごとの検索表示とクリックを両方取得した場合に、表示とクリックの差が大きい順に見直し候補を表示します。
 - `npm run guide:mobile -- --updates-only` では外部アクセスを遮断して年表・お気に入りの保存・所持枚数・不足分を検証します。WebKitでは `--webkit` を追加します。
+
+## 追加機能の確認と運用
+
+- お知らせは `/updates/`。新しい特集を出すときは `updates.json` の release に商品ID、表示名、発売日を記入し、`layout.mjs` の paths[21] と新弾特集の出力先を合わせる。確認表の新弾優先とメニューの新弾表示もこの指定を使う。既読の印は端末にだけ保存し、外部通知は送らない。
+- 不具合を受け取ったら、運営側で再現を確認し、個人情報を除いた概要を issues に登録する。各行の id は重複しない英大文字・数字・ハイフン。date は更新日、status は「確認中」「対応中」「修正済み」。発生条件・回避方法・修正内容を note に記載し、メール原文、対戦のログ、ルームコードは含めない。静的ページなので公開後に反映される。
+- 比較候補の「2枚を比較」は一時表示。保存済みの比較リストには上書きしない。手持ちだけで組めるデッキは「不足0枚」で絞り込む。デッキが複数ある場合、手持ちを各デッキに別々に割り当てる。
+- 共有のQRはブラウザ内で生成。ライブラリは qrcode-generator 2.0.4 の dist/qrcode.mjs（Kazuhiko Arase、MIT、dist/vendor/qrcode-2.0.4.js に同梱）。古い共有URLの読み込みを維持する。デッキ名・レシピと指定した絵柄は共有先にも見える。
+- ローカルでは通常版の生成後に `node guide/mobile-test.mjs --lab-only`、`node guide/improvement-ui.mjs` と、それぞれ末尾に `--webkit` を付けたものを使う。販売店や広告への通信は遮断する。
+
+### 週次の検索と月次の集計
+
+`node guide/search-week.mjs` は非公開の `guide/search-week.private.json` を読み込む。previous、current の2オブジェクトに from、to（YYYY-MM-DD）、final（集計済みのとき true）、rows を入れる。連続した各7日間の Search Console の合計値を使う。rows の各行は target、impressions、clicks、position（期間平均）。検索語「デュエマデッキラボ」「デュエマ・デッキラボ」は完全一致で個別に取得し、トップ「/」と各環境デッキのパスはページ単位で集計する。対象を省略した場合と null は未確認、確認済みの0件だけを 0 とする。
+
+`npm run --silent guide:metrics -- 今月.private.json 前月.private.json` は、連続する締め済みの2か月を比較する。途中経過の asOf がある場合は単月のみ。ページの各指標は両方の月に値があるURLだけが対象。楽天はサイト単位とアカウント単位を混在させず、未確定の報酬を加算しない。入力ファイルはリポジトリの guide 直下で .private.json を末尾とするか、リポジトリ外に保管する。

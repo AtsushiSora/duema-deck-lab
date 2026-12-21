@@ -1,3 +1,4 @@
+import {bulletin} from './updates.mjs';
 import {renderArchive,setHistory} from './set-archive.mjs';
 import {addSetPrints,collectSets,archivePath} from './set-index.mjs';
 import {createPlaybook} from './playbook.mjs';
@@ -372,13 +373,13 @@ function detail(c){
   for(const [a,b,label] of combos)if(a===id||b===id)companions.set(a===id?b:a,label);
   const comparison=comparisons.get(id);
   const substitutes=new Map();
-  for(const [a,b,label] of swaps)if(a===id||b===id)substitutes.set(a===id?b:a,label);
-  if(comparison&&!comparison.heading&&comparison.other.id!==id)substitutes.set(comparison.other.id,'同じ文明・コストで比較');
+  for(const [a,b,label,why] of swaps)if(a===id||b===id)substitutes.set(a===id?b:a,label+'　'+why);
+  if(comparison&&!comparison.heading&&comparison.other.id!==id&&!substitutes.has(comparison.other.id))substitutes.set(comparison.other.id,'同じ文明・コストで比較');
   function suggestions(select,title){
     if(!select.size)return '';
     const content=[...select].map(([key,reason])=>{
       const other=byID.get(key),print=other.photos?.[0];
-      return '<div class="related-item">'+photoSlot(other,print)+'<div>'+tile(other,print)+'<small>'+e(reason)+'</small></div></div>';
+      return '<div class="related-item">'+photoSlot(other,print)+'<div>'+tile(other,print)+'<small>'+e(reason)+'</small><a class="pair-review" href="/cards/compare/?pair='+encodeURIComponent(id)+','+encodeURIComponent(key)+'">2枚を比較 →</a></div></div>';
     }).join('');
     return '<h2>'+title+'</h2><div class="tiles related-cards" data-product-photos>'+content+'</div>'+
       (content.includes('data-photo=')?'<small>画像は楽天市場への広告リンクです。購入により当サイトに報酬が入る場合があります。</small>':'');
@@ -518,12 +519,15 @@ const collection=`<div id="inventory-tools"><details class="box" id="collection"
 <details><summary>所持一覧のバックアップ</summary><button data-export>ファイルに保存</button><label>ファイルから復元<input type="file" accept=".json,application/json"></label></details>
 </details>
 <details class="box" id="deck-fit"><summary>手持ちで組みやすいデッキ・不足分</summary>
-<small>各デッキを単独で組む場合です。購入金額は不足分のみ、送料別です。単価が不明なデッキは金額順の最後に表示します。</small>
+<label class="fit-switch"><input type="checkbox" data-ready> 手持ちだけで組めるデッキ <strong data-ready-count aria-live="polite"></strong></label>
 <label>並び順<select data-sort><option value="left">不足が少ない順</option><option value="cost">購入金額が安い順</option></select></label>
+<details class="fit-options"><summary>予算・収録番号の条件</summary>
+<small>各デッキを単独で組む場合です。購入金額は不足分のみ、送料別です。単価が不明なデッキは金額順の最後に表示します。</small>
 <label>未確認の単価を仮定する（円／枚）<input type="number" inputmode="numeric" min="1" max="99999999" data-unit placeholder="例　100"></label>
 <label>購入予算（円・送料別）<input type="number" inputmode="numeric" min="0" max="99999999" data-budget placeholder="例　3000"></label>
 <label><input type="checkbox" data-exact> 指定の収録番号だけでそろえる</label>
 <small>チェックを外すと、同じ名前の別の絵柄も使います。予算・仮の単価・収録番号の条件はこのタブの購入リストに引き継ぎます。</small>
+</details>
 <p data-fit-status role="status"></p>
 <script type="application/json">${JSON.stringify(recipeSet).replaceAll('<','\\u003c')}</script><div data-matches></div></details></div>`;
 render('/decks/','デュエマのデッキレシピ｜環境・初心者向け・歴代優勝デッキ','環境デッキや初心者向け・低予算の40枚を比較。歴代大会の優勝デッキを年度別に探したり、所持カードから不足枚数や予算を調べたりできます。',
@@ -630,11 +634,12 @@ function contactPage(html){
   return `<div class="contact-layout">
     <section class="contact-general"><h2>${envelope}その他のお問い合わせ</h2>${intro}</section>
     ${reportForm}
-    <section class="contact-info"><h2>お問い合わせの前に</h2>${questions}</section>
+    <section class="contact-info"><h2>お問い合わせの前に</h2><a class="known-issues" href="/updates/#issues">不具合の修正状況を見る →</a>${questions}</section>
   </div>`;
 }
 function articleText(id,body){
   const html=markdown(body,byName).replace('<p>{{budget}}</p>',budget);
+  if(id===25)return html.replace('<p>{{bulletin}}</p>',bulletin(read('updates.json'),paths[21]));
   if(id===10)return contactPage(html);
   if(![17,18,24].includes(id)&&!supplyArticles.has(id))return html;
   const [intro,...parts]=html.split('<h2>');

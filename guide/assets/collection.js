@@ -139,12 +139,13 @@ export function initCollection(panel){
   function restore(){
     const data=readEstimate();
     unit.value=data.unit??'';budget.value=data.budget??'';exact.checked=data.exact;
+    if(data.unit!=null||data.budget!=null||data.exact)fit.querySelector('.fit-options').open=true;
     if(index)sync();
   }
   restore();
   window.addEventListener('pageshow',ev=>{if(ev.persisted)restore()});
   window.addEventListener('storage',ev=>{if(index&&(!ev.key||ev.key===storageKey))sync()});
-  panel.querySelector('[data-sort]').onchange=()=>{if(index)sync()};
+  panel.querySelector('[data-ready]').onchange=panel.querySelector('[data-sort]').onchange=()=>{if(index)sync()};
   unit.oninput=budget.oninput=exact.onchange=()=>{
     if(!writeEstimate({unit:unit.valueAsNumber,budget:budget.valueAsNumber,exact:exact.checked}))note.textContent='このタブでは予算を引き継げません。';
     if(index)renderMatches(panel,index,items);
@@ -174,12 +175,16 @@ function renderMatches(panel,index,items){
     budget===null?'':`予算内 ${within}件 ／ 全${rows.length}件`+(unknown?'（単価未確認 '+unknown+'件）':'');
   const price=panel.querySelector('[data-sort]').value==='cost';
   rows.sort((a,b)=>(price?(a.cost??Infinity)-(b.cost??Infinity):0)||a.missing-b.missing||a.name.localeCompare(b.name,'ja'));
-  panel.querySelector('[data-matches]').innerHTML=rows.map(r=>`<div class="deck-fit">
+  const ready=rows.filter(r=>r.missing===0);
+  const only=panel.querySelector('[data-ready]').checked;
+  panel.querySelector('[data-ready-count]').textContent=ready.length+'件';
+  panel.querySelector('[data-matches]').innerHTML=(only?ready:rows).map(r=>`<div class="deck-fit">
     <a href="${e(r.url)}">${e(r.name)}</a>
     <div><b>${r.missing?'あと'+r.missing+'枚':'40枚そろいました'}</b>　${r.cost===null?'単価未確認 '+r.unknown+'枚':(r.unknown?'概算 ':'')+yen(r.cost)}</div>
     ${budget!==null?`<small class="budget-note">${budgetNote(r.cost,budget)}</small>`:''}
     <progress value="${40-r.missing}" max="40" aria-label="所持 ${40-r.missing}枚"></progress>
-    <a href="/decks/list/?collection=1#${e(r.hash)}">不足分と内訳を見る →</a></div>`).join('');
+    <a href="/decks/list/?collection=1#${e(r.hash)}">${r.missing?'不足分と内訳':'40枚の内訳'}を見る →</a></div>`).join('')||
+    '<p>まだ40枚そろう構築はありません。絞り込みを外すと、不足枚数を確認できます。</p>';
 }
 
 export function toggleSetCounts(root){

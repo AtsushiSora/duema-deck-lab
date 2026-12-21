@@ -30,6 +30,27 @@ export function leaders(pages){
     return title+'の'+label+'上位（集計対象のみ）　'+(sorted.length?sorted.slice(0,5).map(p=>p.path+' '+p[key]+'件').join('、'):'該当データなし');
   }));
 }
+export function compareMonths(current,previous,known){
+  report(current,known);report(previous,known);
+  const from=new Date(current.month+'-01T00:00Z');
+  from.setUTCMonth(from.getUTCMonth()-1);
+  if(from.toISOString().slice(0,7)!==previous.month)throw Error('連続した2か月を指定してください');
+  if(current.asOf||previous.asOf)throw Error('集計途中の月は比較できません');
+  if((current.rakuten.scope??'site')!==(previous.rakuten.scope??'site'))throw Error('楽天の集計範囲が違います');
+  const before=new Map(previous.pages.map(p=>[p.path,p]));
+  const pairs=current.pages.filter(p=>before.has(p.path)).map(p=>[before.get(p.path),p]);
+  const diff=(a,b,u)=>a===null||b===null?'未集計':a+u+' → '+b+u+'（'+(b>a?'+':'')+(b-a)+u+'）';
+  const pageChange=(field,label)=>{
+    const rows=pairs.filter(pair=>pair.every(p=>p[field]!=null));
+    const value=i=>rows.length?rows.reduce((s,r)=>s+r[i][field],0):null;
+    return label+'（両月の取得済み '+rows.length+'ページ）　'+diff(value(0),value(1),'件');
+  };
+  return ['## '+previous.month+' → '+current.month+' の比較',
+    pageChange('views','閲覧'),pageChange('impressions','検索表示'),pageChange('clicks','検索クリック'),
+    ...[['clicks','クリック','件'],['orders','注文','件'],['confirmedYen','確定報酬','円']].map(([key,label,u])=>
+      '楽天（'+(current.rakuten.scope==='account'?'アカウント全体':'サイト全体')+'）'+label+'　'+diff(previous.rakuten[key],current.rakuten[key],u))
+  ].join('\n');
+}
 export function report({month,pages,rakuten,searchConsole,cloudflare,asOf},known){
   if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)||!Array.isArray(pages))throw Error('対象月・ページを確認してください');
   const date=value=>typeof value==='string'&&value.startsWith(month+'-')&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().startsWith(value);
@@ -74,5 +95,7 @@ if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
   const map=readFileSync(new URL('public/sitemap.xml',import.meta.url),'utf8');
   const known=guidePaths(map);
   const source=process.argv[2]||new URL('metrics.private.json',import.meta.url);
-  console.log(report(JSON.parse(readFileSync(source,'utf8')),known));
+  const current=JSON.parse(readFileSync(source,'utf8'));
+  console.log(report(current,known));
+  if(process.argv[3])console.log(compareMonths(current,JSON.parse(readFileSync(process.argv[3],'utf8')),known));
 }

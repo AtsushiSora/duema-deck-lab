@@ -1,4 +1,6 @@
 import {nameKey} from '../dist/catalogue.js';
+import updates from './updates.json' with {type:'json'};
+const currentSet=updates.release.id+'-';
 import {editionLinks} from './assets/shared.js';
 
 export const milestones=[300,500,1000,1150,1500,2000];
@@ -41,13 +43,13 @@ export function planReviews(cards,records,ready,paused,candidates,products){
     const versions=[card.id,...card.prints].filter(id=>!paused.has(id));
     if(!versions.length)continue;
     const source=versions.find(id=>products.has(id))||versions.find(id=>Object.hasOwn(candidates,id));
-    const id=source||versions.find(id=>id.startsWith('dm26rp4-'))||versions[0];
+    const id=source||versions.find(id=>id.startsWith(currentSet))||versions[0];
     const number=(id===card.id&&card.number)||id;
     const url=products.get(id)||candidates[id];
     const {decks=0,year=0}=stats.get(card)||{};
     const reports=articles.get(card.id)||0;
     // Work through verified shop candidates from competitions before searching for new shops.
-    const tier=(decks||reports)?(source?0:1):id.startsWith('dm26rp4-')?2:source?3:card.guide?4:5;
+    const tier=(decks||reports)?(source?0:1):id.startsWith(currentSet)?2:source?3:card.guide?4:5;
     const links=editionLinks(card.name,number);
     rows.push({card,id,number,url,tier,decks,reports,year,links});
   }

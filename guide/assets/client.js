@@ -569,3 +569,18 @@ if(champions){
 }
 const collection=document.getElementById('inventory-tools');
 if(collection)import('./collection.js').then(m=>m.initCollection(collection));
+
+// One local marker for the latest release; no subscriptions or separate requests.
+const news=document.querySelector('[data-news-link]');
+if(news){
+  const release=news.dataset.release,key='guide.release.read';
+  function syncNews(){
+    try{
+      if(['/updates/','/cards/'+release+'/'].includes(location.pathname))localStorage.setItem(key,release);
+      news.textContent=localStorage.getItem(key)===release?'お知らせ・修正状況':'お知らせ・修正状況　新弾あり';
+    }catch{}
+  }
+  syncNews();
+  window.addEventListener('pageshow',syncNews);
+  window.addEventListener('storage',ev=>{if(ev.key===key)syncNews()});
+}

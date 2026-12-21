@@ -1,20 +1,22 @@
+import {playFaces,manaValue} from './engine.js';
 import {opponentProgressKey} from './opponent-progress.js';
 import {EXTRA_DECK_ZONES} from './deck-format.js';
 
 const percent=ratio=>(100*ratio).toFixed(1)+'%';
 const colors=c=>new Set(String(c||'').match(/自然|[光水闇火]/g)||[]);
 function profile(card){
- const faces=card.faces?.length?card.faces:[card];
- const civ=colors([card.civ,...faces.map(f=>f.civilizationText)].join('/'));
+ const faces=card.faces?.length?card.faces:playFaces(card);
+ const colorText=f=>f.civilizationText??f.civilizations??f.civ;
+ const civ=colors(faces.map(colorText).join('/'));
  const plays=faces.filter(f=>Number.isFinite(f.cost)&&f.cost>=1&&f.cost<=2)
-   .map(f=>({cost:f.cost,civ:[...colors(f.civilizationText??f.civ)]}));
- return {civ,plays,value:card.manaValue??1};
+   .map(f=>({cost:f.cost,civ:[...colors(colorText(f))]}));
+ return {civ,plays,value:manaValue(card)};
 }
-// A six-card sample is five opening cards followed by the second-turn draw.
+// The last draw of the six- or seven-card sample is not available for the first charge.
 // Each payment reserves the card being played. A multicolored second charge stays tapped but the first can still pay one.
 export function canPayEarly(hand){
  for(let i=0;i<hand.length;i++)for(const play of hand[i].plays){
-  for(let a=0;a<5;a++){
+  for(let a=0;a<hand.length-1;a++){
    if(a===i)continue;
    for(let b=0;b<hand.length;b++){
     if(b===a||b===i)continue;
@@ -31,7 +33,8 @@ export function canPayEarly(hand){
  }
  return false;
 }
-export function risk(deck,get,draws=3000){
+export function risk(deck,get,draws=3000,second=false){
+ const seen=second?7:6;
  const pile=[];
  for(const {id,count} of deck.cards.toSorted((a,b)=>a.id.localeCompare(b.id))){
   const c=get(id);if(!c||!Number.isInteger(count)||count<1||count>60)return null;
@@ -44,12 +47,12 @@ export function risk(deck,get,draws=3000){
  let seed=4312,blocked=0,candidates=0;
  for(let i=0;i<draws;i++){
   const sample=pile.slice();
-  for(let j=0;j<6;j++){
+  for(let j=0;j<seen;j++){
    seed=(Math.imul(1664525,seed)+1013904223)>>>0;
    const k=j+Math.floor(seed/4294967296*(40-j));
    [sample[j],sample[k]]=[sample[k],sample[j]];
   }
-  const hand=sample.slice(0,6);
+  const hand=sample.slice(0,seen);
   if(!hand.some(c=>c.plays.length))continue;
   candidates++;
   if(!canPayEarly(hand))blocked++;
@@ -59,14 +62,21 @@ export function risk(deck,get,draws=3000){
 export function riskHTML(deck,get){
  const r=risk(deck,get);
  if(!r)return '<p>メインデッキ40枚の構築で診断できます。</p>';
+ const back=risk(deck,get,3000,true);
+ const row=(name,trial)=>`<tr><th scope="row">${name}</th><td>${percent(1-trial.candidates/3000)}</td><td>${percent(trial.blocked/3000)}</td><td><b>${percent((trial.candidates-trial.blocked)/3000)}</b></td></tr>`;
  const change=r.empty>.3?'初動を重視するなら、重いカードを1枚だけ軽いカードと入れ替えて比べましょう。':
  r.candidates&&r.blocked/r.candidates>.1?'初動と同じ文明の単色カードを増やして、2ターン目の支払いを比べましょう。':
  '次は序盤に引いたカードが実際に使えたか、リプレイで確認しましょう。';
  return `<h3>初手とマナの診断</h3><p>1〜2コストの面があるカード　${r.early}枚</p>
  <p>初手5枚に1枚もない確率　<b>${percent(r.empty)}</b></p>
+ <table class="opening-odds"><caption>2ターン目までの初動（各3,000回）</caption><thead><tr><th>手番</th><th>候補なし</th><th>支払不可</th><th>支払可能</th></tr></thead>
+ <tbody>${row('先攻',r)}${row('後攻',back)}</tbody></table>
+ <small>先攻は6枚、後攻は7枚。軽減や進化条件などは含みません。</small>
+ <p class="mt16">${change}</p>
+ <details class="odds-info"><summary>試算の条件と詳しい内訳</summary>
  <p>先攻2ターン目に候補があっても支払えない割合　<b>${r.candidates?percent(r.blocked/r.candidates):'対象なし'}</b>（${r.blocked} / ${r.candidates}回）</p>
- <small>初手は組み合わせから計算。支払いは3,000回の試算のうち、6枚に候補がある回が対象です。毎ターン1枚チャージし、多色はタップイン。印刷コスト・文明・マナ数だけを見ます。効果、軽減、進化条件や特殊な初期配置は考慮しません。</small>
- <p class="mt16">${change}</p>`;
+ <p>後攻2ターン目に候補があっても支払えない割合　<b>${back.candidates?percent(back.blocked/back.candidates):'対象なし'}</b>（${back.blocked} / ${back.candidates}回）</p>
+ <small>初手は組み合わせから計算。表は全試行に対する割合、上の内訳は候補を引いた回だけの割合です。毎ターン1枚をマナに置き、多色はタップイン。印刷コスト・文明・マナ数だけを使い、追加ドローや特殊な初期配置は考慮しません。</small></details>`;
 }
 export function pairStats(deck,history,registry){
  const target=opponentProgressKey(deck,registry),pairs=new Map();
@@ -144,4 +154,22 @@ export function practiceSummary(mine,opponents,progress,registry){
   const score=played?[`${wins}勝 ${losses}敗`,draws&&draws+'分',pending&&'未決着'+pending+'戦'].filter(Boolean).join('　'):'未対戦';
   return {opponent,score,played,behind:losses>wins};
  });
+}
+
+// Use the same public events as the replay, including spectator mode.
+export function replayMoments(events){
+ const first=events.findIndex(e=>e.type==='attack');
+ const shield=events.findIndex(e=>e.type==='break');
+ const last=events.findLastIndex(e=>e.type==='break');
+ const end=events.findLastIndex(e=>e.type==='finish');
+ return [[first,'最初の攻撃'],[shield,'最初のブレイク'],[last,'最後のブレイク'],[end,'決着']]
+  .filter(([i],j,list)=>i>=0&&list.findIndex(([n])=>n===i)===j).sort(([a],[b])=>a-b);
+}
+export function replayReview(events,player,turn){
+ const moments=replayMoments(events);
+ if(!moments.length)return '';
+ const opening=events.find(e=>e.type==='attack');
+ const note=opening&&[0,1].includes(player)&&[0,1].includes(opening.player)?
+   (opening.player===player?'先に攻撃できました。攻撃後の相手の動きも確認しましょう。':'相手が先に攻撃しました。直前のターンに防御を用意できたか確認しましょう。'):'';
+ return `<section class="replay-moments"><strong>勝負の流れ</strong><div class="row wrap gap8">${moments.map(([i,label])=>`<button class="btn sm" data-action="replay-jump" data-index="${i}">T${turn(events[i])}　${label}</button>`).join('')}</div>${note?'<p class="small">'+note+'</p>':''}</section>`;
 }

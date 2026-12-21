@@ -1,4 +1,4 @@
-import {card,playFaces,power,getLegalActions,gameFinished} from './engine.js';
+import {card,playFaces,power,getLegalActions,gameFinished,manaCivilizations,manaValue} from './engine.js';
 
 export const beginnerCPULabel=cpu=>cpu==='easy'?'やさしいCPU':'通常CPU';
 export const beginnerCPUOptions=battle=>battle?.practiceScenario?.beginner===true&&battle.practiceScenario.id==='beginner-free'&&battle.practiceScenario.cpu==='easy'?{choose:chooseBeginnerCPU}:{};
@@ -14,7 +14,20 @@ export function chooseBeginnerCPU(s,player=1){
  if(s.decision?.type==='trigger')return first('useTrigger')||actions[0];
  if(s.decision)return actions[0];
  const charges=actions.filter(a=>a.kind==='charge');
- if(charges.length)return charges.map(a=>({a,c:card(own.hand.find(x=>x.uid===a.uid))})).sort((x,y)=>(y.c.cost+(y.c.type==='spell'?1:0))-(x.c.cost+(x.c.type==='spell'?1:0))||x.a.id-y.a.id)[0].a;
+ if(charges.length){
+  // Keep a cheap creature in hand when a charge of the right color lets it enter this turn.
+  const ready=own.mana.filter(x=>!x.tapped).map(card);
+  const assess=a=>{
+   const c=card(own.hand.find(x=>x.uid===a.uid));
+   const usable=manaCivilizations(c).length===1?[...ready,c]:ready;
+   const total=usable.reduce((n,m)=>n+manaValue(m),0);
+   const playable=own.hand.some(x=>x.uid!==a.uid&&playFaces(card(x)).some(f=>
+    f.type==='creature'&&!f.evolution&&f.cost>=1&&f.cost<=Math.min(3,total)&&
+    manaCivilizations(f).length===1&&usable.some(m=>manaCivilizations(m).includes(manaCivilizations(f)[0]))));
+   return {a,playable,weight:c.cost+(c.type==='spell'?1:0)};
+  };
+  return charges.map(assess).sort((x,y)=>y.playable-x.playable||y.weight-x.weight||x.a.id-y.a.id)[0].a;
+ }
  const plays=actions.filter(a=>a.kind==='play'),face=a=>playFaces(card(a.cardId))[a.face||0];
  const creatures=plays.filter(a=>face(a).type==='creature').sort((a,b)=>(a.cost??face(a).cost)-(b.cost??face(b).cost)||a.id-b.id);
  if(creatures.length)return creatures[0];

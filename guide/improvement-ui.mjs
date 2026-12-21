@@ -34,9 +34,11 @@ try{
  assert.equal(await faces.count(),2);
  assert.deepEqual(await faces.first().locator('.face-values dd').allTextContents(),['火','7','9000']);
  assert.deepEqual(await faces.last().locator('.face-values dd').allTextContents(),['火/自然','6']);
- assert.deepEqual(await faces.first().locator('.face-traits a[href^="/cards/?q="]').allTextContents(),['ビートジョッキー','W・ブレイカー']);
+ assert.deepEqual(await faces.first().locator('.face-traits a[href^="/cards/?q="]').allTextContents(),['ビートジョッキー','W・ブレイカー','スマッシュ・バースト']);
  await checkWidth();
- assert((await page.locator('.stats').boundingBox()).height<400);
+ // Measure the two faces, excluding separate history, tips and navigation below them.
+ const first=await faces.first().boundingBox(),last=await faces.last().boundingBox();
+ assert(last.y+last.height-first.y<400);
  for(const face of await faces.all()){
    const lines=await face.locator('.face-values dt').evaluateAll(nodes=>nodes.map(n=>n.getBoundingClientRect().top));
    assert.equal(new Set(lines).size,1);
@@ -53,7 +55,10 @@ try{
  await go(guide+'/decks/meta/jokers/');
  await go(guide+'/decks/#collection');
  await show('.own-row');
+ await click('#deck-fit > summary');
+ await show('.deck-fit');
  assert.equal(await page.locator('.deck-fit').count(),16);
+ await click('.fit-options summary');
  assert.match(await page.innerText('[data-total]'),/3枚/);
  assert.equal(await page.locator('#deck-recent a').count(),1);
  await page.fill('[data-unit]','100');
@@ -99,6 +104,12 @@ try{
  await page.evaluate(d=>localStorage.setItem('duema-deck-lab-v1',JSON.stringify({decks:[d],history:[],selected:d.id,friends:[]})),{...PRESETS[0],id:'mine',name:'テストのデッキ',category:'自分'});
  await go(app+'/?view=decks');
  await show('.deck-view-entry');
+ await action('deck-menu');await action('share-deck');
+ await click('#deck-qr summary');await show('#deck-qr svg');
+ await checkWidth();
+ assert((await page.locator('#deck-qr svg').boundingBox()).width>180);
+ if(process.argv.includes('--screenshots'))await page.locator('dialog[open]').screenshot({path:'tmp/launch/lab-qr.png'});
+ await action('close-dialog');
  await click('details:has(#deck-restore-file) summary');
  const download=page.waitForEvent('download');
  await action('deck-backup');
@@ -110,6 +121,8 @@ try{
  await action('view-deck');
  await action('deck-diagnosis');await show('dialog h3');
  assert.match(await page.innerText('dialog'),/初手5枚/);
+ assert.equal(await page.locator('.opening-odds tbody tr').count(),2);
+ if(process.argv.includes('--screenshots'))await page.locator('dialog[open]').screenshot({path:'tmp/launch/lab-risk.png'});
  await checkWidth();
  await go(app+'/?view=decks');await action('view-deck');await action('deck-png');
  await show('dialog img[alt="デッキリスト"]');

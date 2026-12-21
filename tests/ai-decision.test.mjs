@@ -62,3 +62,13 @@ test('a complete match through the production worker preserves seeded outcomes a
   assert.notEqual(s.winner,null);assert.deepEqual(s,e.runGame(decks,options));assert.equal(created,1);
  }finally{c.dispose();}
 });
+
+test('a stalled worker falls back once and late replies are ignored',async()=>{
+ const worker=fakeWorker();let calls=0;
+ const ai=createAIDecision({createWorker:()=>worker,timeout:10,fallback:()=>++calls});
+ assert.equal(await ai.choose({}),1);
+ worker.onmessage({data:{type:'choice',id:worker.messages.at(-1).id,action:42}});
+ assert.equal(worker.ended,1);
+ assert.equal(calls,1);
+ ai.dispose();
+});

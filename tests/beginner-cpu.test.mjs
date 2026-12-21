@@ -45,3 +45,13 @@ for(const deck of['fire','light'])test('easy '+deck+' native game finishes with 
  assert.ok(restored);while(!e.gameFinished(b.state)&&moves<500){const s=b.state,actor=e.getLegalActions(s)[0]?.player,a=chooseBeginnerCPU(s,actor),ra=chooseBeginnerCPU(restored.state,actor);assert.deepEqual(ra,a);assert.ok(a);e.step(s,a);e.step(restored.state,ra);moves++;}
  assert.ok(e.gameFinished(b.state),'easy practice must terminate');assert.deepEqual(restored.state,b.state);assert.deepEqual(e.physicalCards(b.state).map(x=>x.uid).sort(),ids);assert.equal(ids.length,80);t.diagnostic(JSON.stringify({deck,moves,winner:b.state.winner,turn:b.state.turn,seconds:(performance.now()-started)/1000}));
 });
+
+test('easy CPU keeps its cheap creature and charges the missing color',()=>{
+ const s=position();s.phase='charge';
+ give(s,1,'mana',['dm01-013']);
+ give(s,1,'hand',['dm01-013','dm01-097','dm01-101']);
+ const choice=legalChoice(s);
+ assert.equal(choice.cardId,'dm01-101');
+ e.step(s,choice);
+ assert.equal(legalChoice(s).cardId,'dm01-097');
+});
