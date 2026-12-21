@@ -75,6 +75,10 @@ try{
       const {page,fits}=await openPage();
       for(const [base,id,phrase,other] of [
         [origin,'dmrp03-s03','相手のターン開始時','dm01-052'],
+        [origin,'dmrp16-s05','ウマキン☆プロジェクト','dm06-062'],
+        [preview,'dm22rp1-2A','シビルカウント5達成中の攻撃時','dm16-007'],
+        [origin,'dm24bd3-015','登場時の効果を使い、進化元を残す','dm01-022'],
+        [preview,'dm23ex1-007','召喚で出た時・攻撃時','dmr05-110'],
         [preview,'dmr19-004','登場時・攻撃時','dm23rp1-013'],
         [origin,'dmrp21-1B','進化元は不要','dm36-070'],
         [preview,'dm13-011','ほかのウェーブストライカー','dm24rp2-063']

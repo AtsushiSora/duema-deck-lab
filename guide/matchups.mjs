@@ -1,6 +1,6 @@
 import {manaExchange,handExchange,forcedChoice} from './effect-guidance.mjs';
 import {escapeHTML as e,cardPath} from './assets/shared.js';
-import {timing} from './timing.mjs';
+import {entry,attack,timing} from './timing.mjs';
 import {eventTactics} from './event-tactics.mjs';
 
 // Read individual faces. Only link peers with a shared role and matching timing.
@@ -65,9 +65,9 @@ function response(f,tags){
   if(f.typeText==='呪文'&&f.cost>0)return 'コスト'+f.cost+'を払えるマナが相手にそろう前に、使われた後の立て直しに必要な札を1枚確保します。';
   if(f.typeText==='クリーチャー'&&Number(f.powerText)>0){
     const t=f.abilityText.replaceAll('とき','時');
-    if(/このクリーチャーが攻撃する時/.test(t))return '攻撃時の能力を止めたいなら、攻撃を宣言される前に動きます。ブロックしても、すでに発動した能力は止まりません。';
+    if(attack.test(t))return '攻撃時の能力を止めたいなら、攻撃を宣言される前に動きます。ブロックしても、すでに発動した能力は止まりません。';
     if(/このクリーチャーが破壊された時/.test(t))return '相打ちでも破壊時の能力を使われます。手札へ戻せるなら、相手がもう一度出すのに必要なマナと比べて選びます。';
-    if(/このクリーチャー(?:が(?:バトルゾーンに)?出た|をバトルゾーンに出した)時/.test(t))return '登場時の効果は倒しても取り消せません。手札に戻すと出し直されるので、次の相手ターンのマナも確認します。';
+    if(entry.test(t))return '登場時の効果は倒しても取り消せません。手札に戻すと出し直されるので、次の相手ターンのマナも確認します。';
     return '';
   }
   return '';
@@ -80,7 +80,7 @@ export function buildMatchups(cards,details,tagsFor,eligible){
       const {role,text}=classify(f),tags=tagsFor(f);
       const triggers=timing(text.replaceAll('とき','時'));
       // A reactive creature is not interchangeable with a simple entry effect.
-      const reactive=/相手のターン中|相手が[^。\n]{0,40}(?:出した|出す|唱えた)時|かわりに勝つ/.test(text);
+      const reactive=/」で始まる能力|相手のターン中|相手が[^。\n]{0,40}(?:出した|出す|唱えた)時|かわりに勝つ/.test(text);
       const trigger=tags.includes('S・トリガー');
       const simple=!reactive&&!eventTactics[c.id]&&!/^ウェーブストライカー/m.test(text)&&faces.length===1&&!/S・トリガー・プラス|ステイ・バースト/.test(text)&&['クリーチャー','呪文'].includes(f.typeText)&&(!eligible||eligible.has(c.id));
       const guard=/攻撃(?:することが)?できない/.test(text);

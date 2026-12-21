@@ -1,7 +1,7 @@
 import {manaExchange} from './effect-guidance.mjs';
 import {featuredPairs} from './playbook.mjs';
 import {eventTactics} from './event-tactics.mjs';
-import {attack,destroyed,entry,timing} from './timing.mjs';
+import {attack,change,ddd,destroyed,entry,evolved,summoned,timing} from './timing.mjs';
 // Static strategy examples use only this printing's face, never the simulation flags.
 // Suggested partners are not tournament results. Keep observed pairs in their own sections.
 import {cardPath,escapeHTML as e} from './assets/shared.js';
@@ -86,6 +86,14 @@ function partner(face,text,tags,id){
 // A caution is independent of the short play tip. Check restrictions before
 // using a numerical example, and never use a different face's power or cost.
 function caution(face,text,tags){
+  if(face.name==='地封龍 ギャイア')return '能力の書き出しを確認しましょう。《ウマキン☆プロジェクト》のように別の言葉から始まる能力は、登場時に使えてもギャイアでマナに送れません。';
+  if(face.name==='ア:ニーオ:マクア')return '相手が対象のクリーチャーを出そうとしたら、マナに送るかを選べます。各ターンに一度なので、小型を通して本命に備える手もあります。';
+  if(face.name==='黒豆だんしゃく')return '相手のクリーチャーがいったん場に出てからマナへ送ります。相手の登場時能力はすでにトリガーしているため、マナへ送っても止まりません。';
+  if(change.test(text)&&/^ファイナル革命/m.test(text))return 'ファイナル革命を使いたいなら、革命チェンジで出します。同じターンにほかのファイナル革命を使っていたら、同名の2枚目でも使えません。';
+  if(change.test(text))return '革命チェンジで出すことが条件です。手札から通常召喚した場合、この能力は使えません。攻撃できるチェンジ元を残しましょう。';
+  if(ddd.test(text))return 'D・D・Dで出た時の効果は、通常召喚では使えません。ほかに「出た時」の能力があれば、そちらは条件を別に確認します。';
+  if(evolved.test(text)&&text.includes('または進化元になる時'))return '進化元なしで出しただけでは、この能力は使えません。先にこのカードを出しておき、次に別のクリーチャーを上に重ねて進化元にする手もあります。';
+  if(evolved.test(text)&&text.includes('またはタップした時'))return '進化元なしで出した場合、登場時にはこの能力を使えません。その後、このクリーチャーがタップした時には使えます。';
   if(face.name==='13番目の計画')return '増やす5枚はゲーム前に決めます。相手を見てから対策札を後付けする枠ではありません。';
   if(face.name==='サファイア・ミスティ')return '場に12枚、マナに27枚なら合計39枚です。場からマナに1枚移すだけでは合計は増えません。';
   if(face.name==='Volzeos-Balamord')return 'ブロックされないのは出たターン中です。シールドをすべて割っても、勝つには次の攻撃が必要です。';
@@ -102,7 +110,7 @@ function caution(face,text,tags){
   if(/可能なら毎ターン攻撃|毎ターン攻撃しなければ/.test(text))return '攻撃できるターンに待ち続けることはできません。先にブロッカーをタップするか、攻撃後に残す守りを用意しましょう。';
   if(/^ステイ・バースト/m.test(text))return '呪文面を使うには本体をタップして手札も1枚捨てます。後で攻撃に使いたいなら、攻撃に入る前にどちらを優先するか決めます。';
   if(/^革命チェンジ/m.test(text))return '攻撃役を手札へ戻せなければ、予定した入れ替えができません。戻す味方の上や下にあるカードも含め、場から失うものを確かめましょう。';
-  if(/召喚によって出た時|召喚して(?:バトルゾーンに)?出した時/.test(text))return '召喚が条件の能力は、単に「出す」効果では使えません。早く出す手段を選ぶときは、召喚するという指定があるか確認します。';
+  if(summoned.test(text))return '召喚が条件の能力は、単に「出す」効果では使えません。早く出す手段を選ぶときは、召喚するという指定があるか確認します。';
   if(/墓地進化/.test(text))return '墓地の進化元を先に手札へ回収すると、出す条件が崩れます。墓地に残すカードを決めた後で、ほかの墓地利用を進めましょう。';
   if(/進化/.test(type)&&!/S-MAX|超無限/.test(type))return 'このカードのコストだけを確保しても、進化元がなければ動けません。条件を満たすカードを先に準備し、進化させずに使う予定の戦力と分けます。';
   if(/自分の手札をすべて捨て/.test(text))return '手札をまとめて失う前に、そのターンに使える札を先に使います。手札から次の相手ターンに使う予定の防御札も失わないか確認しましょう。';
@@ -132,6 +140,17 @@ function caution(face,text,tags){
 // Use a worked decision when the printed clause gives enough information.
 // Conditions in earlier clauses still apply; no simulation results are assumed.
 function decision(face,text,tags){
+  if(face.name==='「勝利」の頂カイザー「刃鬼」')return '相手のシールドが5つなら、ほかの味方で先に1つ割るとスピードアタッカーの条件を失います。召喚時と攻撃時の両方でハンター・W・メクレイドを狙うなら、刃鬼から攻めましょう。';
+  if(face.name==='「無月」の頂 ＄スザーク＄')return '無月の門・絶はコストを支払わなくても召喚です。相手のターンの終わりに魔導具を6つそろえて出せば、破壊と手札を捨てさせる効果を使い、次の自分の攻撃時にも狙えます。';
+  if(face.name==='「色災」の頂 カラーレス・レインボー')return '召喚時と攻撃時のどちらも呪文面を唱えるか選べます。1回目で墓地から回収した後は、残った文明と山札の枚数を確認しましょう。2回唱えると、合計10枚が山札からマナに移ります。';
+  if(face.name==='終末の監視者 ジ・ウォッチ')return '召喚時に相手の主力を戻し、攻撃時には新しく出されたブロッカーを戻せます。2体までなので、出し直されるとこちらが不利になるクリーチャーは場に残す手もあります。';
+  if(face.name==='地封龍 ギャイア')return '《天災 デドダム》のように「このクリーチャーが出た時」で始まる能力がある相手は、場に出るかわりにマナへ。相手の手札補充を止められますが、次のターンに使えるマナは増えます。';
+  if(face.name==='黒豆だんしゃく')return '《地封龍 ギャイア》との違いは、場に出る前に止められるかどうかです。黒豆だんしゃくは、登場後も対処が必要な相手を場に残さないために使います。';
+  if(face.name==='ア:ニーオ:マクア')return '場を離れた時は、相手のアンタップしているクリーチャーが対象です。攻撃済みの相手と、次に攻撃してくる相手を分けて考えましょう。';
+  if(summoned.test(text)&&/出た時、?または相手プレイヤーを攻撃する時/.test(text))
+    return '召喚時に加え、相手プレイヤーに攻撃を宣言した時にも使えます。クリーチャーへの攻撃では使えないため、攻撃先を選ぶ前に確認します。';
+  if(summoned.test(text)&&/出た時、?または攻撃する時/.test(text))
+    return '召喚して最初の効果を使った後も、攻撃する時にもう一度使えます。召喚をせずに場に出した場合も、攻撃の機会を作ればそちらの条件を満たせます。';
   const p=Number(face.powerText);
   let m;
   if((m=text.match(/(?:相手の(?:パワー|コスト)(\d+)以下の|(?:パワー|コスト)(\d+)以下の相手の)(?:クリーチャー|エレメント)/))){

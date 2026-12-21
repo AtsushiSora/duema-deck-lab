@@ -25,6 +25,23 @@ const appCards=JSON.parse(readFileSync(new URL('../dist/cards.json',import.meta.
 const products=JSON.parse(readFileSync(new URL('./products.json',import.meta.url),'utf8'));
 const paused=new Set(JSON.parse(readFileSync(new URL('./paused.json',import.meta.url),'utf8')));
 for(const id of paused)delete products[id];
+test('出し方を限定する条件と相手の登場を止める能力を実際の解説で区別する',()=>{
+  const first=id=>get(cardPath(id)).match(/class="strategy-face">([\s\S]*?)<\/section>/)[1];
+  for(const id of ['dmrp16-s05','dm23rp4-S04','dmrp05-009']){
+    assert.doesNotMatch(first(id),/能力のタイミング　登場時|登場時の効果をもう一度|登場時の効果は倒しても/,id);
+  }
+  assert.match(first('dmrp16-s05'),/ウマキン☆プロジェクト/);
+  assert.match(first('dmrp05-009'),/場に出てからマナ/);
+  assert.match(first('dm23rp4-S04'),/場を離れた時/);
+  assert.match(first('dmr21-l02'),/革命チェンジで出た時[\s\S]*同名の2枚目/);
+  assert.match(first('dm23ex1-007'),/召喚で出た時・攻撃時[\s\S]*刃鬼から/);
+  assert.match(first('dm22ex1-008'),/無月の門・絶はコストを支払わなくても召喚/);
+  assert.match(first('dm24rp3-S05'),/召喚で出た時・プレイヤーへの攻撃時/);
+  assert.match(first('dm25rp2-058'),/進化して出た時・進化元になる時[\s\S]*進化元なし/);
+  assert.match(first('dm22rp1-2A'),/登場時・シビルカウント5達成中の攻撃時/);
+  assert.match(first('dm25rp4-S05'),/登場時・攻撃時・D・D・Dで出た時/);
+});
+
 test('all app cards and selectable art have a matching page',()=>{
   assert.deepEqual(new Set(cards.map(c=>c.id)),new Set(appCards.filter(c=>!c.deckSelectionError).map(c=>c.id)));
   assert.equal(cards.length,new Set(cards.map(c=>c.id)).size);
@@ -100,6 +117,7 @@ test('all app cards and selectable art have a matching page',()=>{
     if(rule.g568Alt?.g2725NightRush)assert(plan[2].includes(rule.g568Alt.paymentColors.join('と')+'を含む'+rule.g568Alt.cost+'マナ'),c.id);
     if(c.id==='dm26rp4-055')assert(usage.includes('次の相手ターンの守りには数えない'));
     if(c.id==='dm26rp4-S004')assert(usage.includes('1枚ずつ選んで捨てる'));
+    if(c.type==='タマシード')assert.doesNotMatch(plan[2],/登場時の能力と本体を使い分ける|次の攻撃や進化元に使えるか/,c.id);
     if(zone)assert.equal(plan[1],zone,c.id);
     if(rule.limit===0)assert(plan[2].includes('採用不可'),c.id);
     if(zone||rule.limit<=1||['special','unknown','variable','cell'].includes(plan[1]))assert(!plan[2].includes('試すなら'),c.id);

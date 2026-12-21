@@ -10,6 +10,19 @@ import {trend,weeklyRows,metaDecks} from './meta.mjs';
 import {report} from './metrics.mjs';
 import week from './meta-week.json' with {type:'json'};
 
+test('引用された能力と本人の能力を区別し、召喚・進化などの条件と二つ目のタイミングを保持する',()=>{
+  assert.equal(timing('相手の「このクリーチャーがバトルゾーンに出た時」で始まる能力を持つクリーチャーが出る時、かわりにマナに置く。'),'');
+  assert.equal(timing('このクリーチャーが離れた時、その「このクリーチャーが出た時」で始まる能力を使う。'),'場を離れた時');
+  assert.equal(timing('このクリーチャーが召喚によって出た時または攻撃する時、'),'召喚で出た時・攻撃時');
+  assert.equal(timing('このクリーチャーを召喚してバトルゾーンに出した時、'),'召喚で出た時');
+  assert.equal(timing('このクリーチャーが召喚によって出た時、または相手プレイヤーを攻撃する時、'),'召喚で出た時・プレイヤーへの攻撃時');
+  assert.equal(timing('このクリーチャーが、進化して出た時、または進化元になる時、'),'進化して出た時・進化元になる時');
+  assert.equal(timing('このクリーチャーが「革命チェンジ」によってバトルゾーンに出た時、'),'革命チェンジで出た時');
+  assert.equal(timing('このクリーチャーが出た時、または相手のクリーチャーが攻撃する時、'),'登場時');
+  assert.equal(timing('このクリーチャーが出た時、または自分のターンのはじめに、'),'登場時・自分のターン開始時');
+  assert.equal(timing('このクリーチャーが出た時、またはこのクリーチャーの「EXライフ」シールドが離れた時、'),'登場時');
+});
+
 test('Mugen Crime requires a printed heading and consistent payment figures',()=>{
  const line='ムゲンクライム ２（自分のクリーチャーを２体タップし、[wd02]支払って、この呪文を自分の手札または墓地から唱えてもよい）';
  const read=abilityText=>costGuide({abilityText,typeText:'呪文'});
