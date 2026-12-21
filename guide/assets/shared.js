@@ -2,7 +2,17 @@ export const escapeHTML = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&
 export const cardPath = id => '/cards/'+encodeURIComponent(id)+'/';
 export const printingPath=(id,print)=>cardPath(id)+(print&&print!==id?'?print='+encodeURIComponent(print):'');
 export function normalize(value) {
-  return value.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\s・＝=\-「」]/g,'');
+  const text=value.normalize('NFKC').toLowerCase().replace(/[\s・＝=\-「」]/g,'');
+  // Convert each Katakana run without allocating a regex callback per character.
+  let result='',start=0;
+  for(let i=0;i<text.length;i++){
+    const code=text.charCodeAt(i);
+    if(code<0x30a1||code>0x30f6)continue;
+    if(start<i)result+=text.slice(start,i);
+    result+=String.fromCharCode(code-0x60);
+    start=i+1;
+  }
+  return start?result+text.slice(start):text;
 }
 // A purchase URL needs one exact edition. Prefix matches are for search only.
 export function resolvePrinting(versions,requested){
@@ -14,6 +24,7 @@ export function resolvePrinting(versions,requested){
 }
 function printMatches(card,keys){
   const ids=[card.id,...card.prints];
+  if(!keys.length)return ids;
   const exact=ids.find(p=>keys.includes(normalize(p)));
   if(exact)return [exact];
   if(card.number&&keys.includes(normalize(card.number)))return [card.id];
@@ -90,6 +101,11 @@ export function photoSlot(card,printing){
   if(!card.photos?.includes(printing))return '';
   const page=Number.isInteger(card.photoPage)?' data-photo-page="'+card.photoPage+'"':'';
   return `<div class="list-photo" data-photo="${escapeHTML(printing)}"${page}><span>楽天広告 ↗</span></div>`;
+}
+// The detail-page history needs only display text and the one visited edition.
+// Never carry ad markup, product URLs or card rules across pages in storage.
+export function recentSummary({id,name,civ,type,cost,number,debut},printing){
+  return {id,name,civ,type,cost,number,debut,prints:printing&&printing!==id?[printing]:[]};
 }
 export function resultTile(card,printing=resultPrinting(card),order=''){
   return `<div class="result-row" data-color="${escapeHTML(card.civ.split('/')[0])}">`+photoSlot(card,printing)+tile(card,printing,order,true)+bookmark(card.id,card.name)+'</div>';

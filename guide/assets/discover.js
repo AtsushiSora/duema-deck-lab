@@ -1,5 +1,5 @@
 import {normalize,escapeHTML as e} from './shared.js';
-import {catalogData,searchKeys,defaultOrder} from './catalog.js';
+import {catalogData,matchingCards,searchKeys,defaultOrder} from './catalog.js';
 import {notify} from './navigation.js';
 
 const historyKey='guide.searchHistory.v1',presetsKey='guide.searchFilters.v1',viewKey='guide.resultsView.v1';
@@ -25,7 +25,7 @@ export function suggestions(cards,query){
   const keys=searchKeys(query);
   if(!keys.length)return [];
   const result=[];
-  for(const card of cards){
+  for(const card of matchingCards(cards,keys,true)){
     const name=normalize(card.name);
     const id=[card.id,card.number,...card.prints].find(p=>p&&keys.every(k=>name.includes(k)||normalize(p).includes(k)));
     if(!id)continue;

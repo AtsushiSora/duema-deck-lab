@@ -140,6 +140,58 @@ try{
       await page.locator('#results[data-order] .tile').first().waitFor();
       assert.equal(await tiles.first().getAttribute('href'),destination);
       assert(requests.includes('/cards.json.gz'));
+      // Pagination can reuse a sorted result. Changing a number, filter or
+      // sort direction must invalidate the old result and reset the page.
+      const order=page.locator('#filters [name=order]');
+      const links=()=>tiles.evaluateAll(rows=>rows.map(row=>row.getAttribute('href')));
+      await order.selectOption('number');
+      await page.waitForURL(preview+'/cards/?order=number');
+      const firstPage=await links();
+      await page.locator('#next').click();
+      await page.waitForURL(preview+'/cards/?order=number&page=2');
+      const secondPage=await links();
+      assert.equal(new Set([...firstPage,...secondPage]).size,72);
+      await page.locator('#prev').click();
+      await page.waitForURL(preview+'/cards/?order=number');
+      assert.deepEqual(await links(),firstPage);
+      await order.selectOption('number-desc');
+      await page.waitForURL(preview+'/cards/?order=number-desc');
+      assert.notDeepEqual(await links(),firstPage);
+      const query=page.locator('#filters [name=q]');
+      await query.fill('インフェル ＤＭ２３ＲＰ１－ＴＲ９');
+      await page.locator('[data-query="DM23RP1-TR9"]').click();
+      await page.waitForFunction(()=>document.querySelector('#count').textContent==='1 件');
+      assert.deepEqual(await links(),['/cards/dmrp21-007/?print=dm23rp1-TR9']);
+      assert(!new URL(page.url()).searchParams.has('page'));
+      assert.deepEqual(requests,['/cards.json.gz']);
+      await fits();
+      // An alternate printing must survive the lightweight detail history.
+      await tiles.first().click();
+      await page.waitForURL(preview+'/cards/dmrp21-007/?print=dm23rp1-TR9');
+      await page.locator('#read-tabs:not([hidden])').waitFor({state:'attached'});
+      assert.equal(await page.inputValue('#edition'),'dm23rp1-TR9');
+      await page.goto(preview+'/cards/dm01-100/');
+      await page.locator('#read-tabs:not([hidden])').waitFor({state:'attached'});
+      const recent=page.locator('#detail-recent');
+      await page.locator('.detail-links').scrollIntoViewIfNeeded();
+      const reprint=recent.locator('.tile[href="/cards/dmrp21-007/?print=dm23rp1-TR9"]');
+      await reprint.waitFor();
+      assert.deepEqual(requests,['/cards.json.gz']);
+      const key='guide.recentSummaries.v1';
+      const cache=await page.evaluate(k=>JSON.parse(sessionStorage.getItem(k)),key);
+      assert(cache.items.length>1&&cache.items.length<=10);
+      assert(!JSON.stringify(cache).includes('https:'));
+      // Old history and a broken cache use the original verified catalogue.
+      await page.evaluate(k=>sessionStorage.setItem(k,'{'),key);
+      await page.reload();
+      await page.locator('#read-tabs:not([hidden])').waitFor({state:'attached'});
+      await page.locator('.detail-links').scrollIntoViewIfNeeded();
+      await reprint.waitFor();
+      assert.deepEqual(requests,['/cards.json.gz','/cards.json.gz']);
+      page.once('dialog',dialog=>dialog.accept());
+      await recent.locator('.clear-recent').click();
+      await recent.waitFor({state:'hidden'});
+      assert(await page.evaluate(k=>!sessionStorage.getItem(k)&&!localStorage.getItem('guide.recentCards.v1'),key));
       await page.close();
       console.log('Default browse '+width+'px');
       if(process.argv.includes('--browse-only'))continue;

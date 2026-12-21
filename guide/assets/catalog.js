@@ -36,14 +36,14 @@ function sortHits(hits,order,printing){
     default:return;
   }
   // Compute each key once. Missing stats go last in both directions, ties keep tournament order.
-  const values=new Map(hits.map(c=>[c,value(c)]));
-  hits.sort((a,b)=>{
-    const x=values.get(a),y=values.get(b);
+  const entries=hits.map(card=>({card,key:value(card)}));
+  entries.sort(({key:x},{key:y})=>{
     const missingX=x==null||Number.isNaN(x),missingY=y==null||Number.isNaN(y);
     if(missingX||missingY)return Number(missingX)-Number(missingY);
     const result=typeof x==='string'?collator.compare(x,y):x===y?0:x-y;
     return desc?-result:result;
   });
+  entries.forEach(({card},i)=>{hits[i]=card});
 }
 export async function fetchCards(request=fetch,unzip=globalThis.DecompressionStream){
   if(unzip){
@@ -73,8 +73,29 @@ const aliases=new Map(Object.entries({
   '天門':'ヘブンズ・ゲート','デドダム':'天災 デドダム','5000VT':'飛翔龍 5000VT','ザーディ':'龍風混成 ザーディクリカ','鉄初逆夢':'銃初逆夢'
 }).map(([a,b])=>[normalize(a),normalize(b)]));
 export const searchKeys=q=>q.trim().split(/\s+/).map(normalize).filter(Boolean).map(k=>aliases.get(k)||k);
+// One index per immutable snapshot. Suggestions only need names and numbers.
+// Replace that small index when a full search also needs races and abilities.
+const indexes=new WeakMap();
+export function matchingCards(cards,keys,namesOnly=false){
+  if(!keys.length)return cards;
+  let index=indexes.get(cards);
+  if(!index||index.namesOnly&&!namesOnly){
+    const rows=cards.map(c=>{
+      const ids=c.id+' '+(c.number||'')+' '+c.prints.join(' ');
+      if(namesOnly)return normalize(c.name+' '+ids);
+      return normalize([c.name,c.faces?.map(f=>f.faceName).join(' '),c.race,c.tags.join(' '),ids].join(' '));
+    });
+    index={namesOnly,rows};
+    indexes.set(cards,index);
+  }
+  return cards.filter((_,i)=>keys.every(k=>index.rows[i].includes(k)));
+}
 export function createSearch(cards){
-  const index=cards.map(c=>normalize([c.name,c.faces?.map(f=>f.faceName).join(' '),c.race,...c.tags,c.id,c.number,...c.prints].join(' ')));
+  const races=new Map();
+  function raceText(value=''){
+    if(!races.has(value))races.set(value,normalize(value));
+    return races.get(value);
+  }
   return (filters={},preferred)=>{
     const {q='',type,civ,cost,order='',guide,photos,ability,race,minPower='',maxPower=''}=filters;
     const colors=civilizations.filter(v=>v===civ||filters['color'+v]==='1');
@@ -82,16 +103,17 @@ export function createSearch(cards){
     // Accept the former DM26-RP3 28/77 spelling from saved searches.
     const keys=searchKeys(q);
     const hits=[];
+    const tribe=race&&normalize(race);
     const printing=card=>resultPrinting(card,keys,preferred?.get(card.id),photos);
     function matches(face,amount,value){
-      const power=value==='∞'?Infinity:parseInt(value,10);
+      const power=hasPower&&(value==='∞'?Infinity:parseInt(value,10));
       return (!hasPower||power>=(minPower===''?-Infinity:Number(minPower))&&power<=(maxPower===''?Infinity:Number(maxPower)))&&
-        (!race||normalize(face.race||'').includes(normalize(race)))&&(!ability||face.tags?.includes(ability))&&
+        (!race||raceText(face.race||'').includes(tribe))&&(!ability||face.tags?.includes(ability))&&
         (!type||face.type.includes(type))&&colors.every(v=>face.civ.split('/').includes(v))&&
         (!cost||(cost==='10+'?amount>=10:String(amount)===cost));
     }
-    cards.forEach((card,i)=>{
-      if((guide&&!card.guide)||(photos&&!resultPrinting(card,keys,'',true))||!keys.every(k=>index[i].includes(k)))return;
+    matchingCards(cards,keys).forEach(card=>{
+      if((guide&&!card.guide)||(photos&&!resultPrinting(card,keys,'',true)))return;
       if(card.faces&&(type||colors.length||cost||hasPower||ability||race)){
         const at=card.faces.findIndex((f,j)=>matches(f,f.amount,card.power.split(' / ')[j]));
         if(at>=0){

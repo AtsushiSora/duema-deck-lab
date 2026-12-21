@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import {bulletin} from './updates.mjs';
 import {renderArchive,setHistory} from './set-archive.mjs';
 import {addSetPrints,collectSets,archivePath} from './set-index.mjs';
@@ -11,7 +12,7 @@ import {gzipSync} from 'node:zlib';
 import {pageSize,defaultOrder,defaultCatalog} from './assets/catalog.js';
 import {fileURLToPath} from 'node:url';
 import {cardPrintings} from '../dist/card-printings.js';
-import {escapeHTML as e,cardPath,printingPath,tile,bookmark,resultTile,resultPrinting,productLabel,editionLinks,debutKey,photoSlot} from './assets/shared.js';
+import {escapeHTML as e,cardPath,printingPath,tile,bookmark,recentSummary,resultTile,resultPrinting,productLabel,editionLinks,debutKey,photoSlot} from './assets/shared.js';
 import {paths,origin,page,grid,search,headline,home,markdown,storeLink} from './layout.mjs';
 import {playAdvice} from './play-guide.mjs';
 import {strategyGuide,buildComparisons} from './strategy.mjs';
@@ -249,6 +250,7 @@ for(const {file,ids} of photoPages(cards)){
   write('/'+file,JSON.stringify(Object.fromEntries(ids.map(id=>[id,cardImages.get(id)]))));
 }
 const catalog=JSON.stringify(cards);
+const catalogStamp=createHash('sha256').update(catalog).digest('hex').slice(0,16);
 write('/cards.json',catalog);
 write('/cards.json.gz',gzipSync(catalog,{level:9}));
 const guideGrid=grid([2,3,4,19]);
@@ -485,7 +487,7 @@ function detail(c){
     ${suggestions(companions,'一緒に使うカード')}
     ${substitutes.size?'<details class="box"><summary>入れ替え・比較候補を見る</summary><p>条件や効果は異なります。「使い方」で違いを確認してください。</p>'+suggestions(substitutes,'役割やコストから比べる')+'</details>':''}
     </section>
-    <section id="detail-recent" hidden><div class="heading"><h2>最近見たカード</h2><button type="button" class="clear-recent">履歴を消す</button></div><div class="recent-strip"></div></section>
+    <section id="detail-recent" hidden data-catalog="${catalogStamp}" data-summary="${e(JSON.stringify(recentSummary(c)))}"><div class="heading"><h2>最近見たカード</h2><button type="button" class="clear-recent">履歴を消す</button></div><div class="recent-strip"></div></section>
     ${pairLink}<div class="detail-links"><a id="report-this-card" href="/contact/#card-report">このカードの不具合を報告</a><a class="more" href="/cards/">カード一覧へ →</a></div>`,Boolean(intro||strategyNotes[id]||rows||first||family||citations));
 }
 for(const c of cards)detail(c);

@@ -66,6 +66,9 @@ test('all app cards and selectable art have a matching page',()=>{
     const html=get(cardPath(c.id));
     const position=adjacent.get(c.id);
     assert(html.includes('data-page="'+(1+Math.floor(position/pageSize))+'" data-previous="'+(hrefs[position-1]||'')+'" data-next="'+(hrefs[position+1]||'')+'"'),c.id);
+    const {id,name,civ,type,cost,number,debut}=c;
+    const summary={id,name,civ,type,cost,number,debut,prints:[]};
+    assert(html.includes('data-summary="'+escapeHTML(JSON.stringify(summary))+'"'),id);
     const heading=html.match(/<h1 id="card-name">([\s\S]*?)<\/h1>/)?.[1];
     assert.equal(heading?.replaceAll(/<\/?span>/g,''),escapeHTML(c.name),c.id);
     const usage=html.match(/<div class="tips"><h2>使い方<\/h2>([\s\S]*?)<\/div>/)?.[1];
@@ -1083,6 +1086,21 @@ test('personal lists keep separate printings, support removal and cap total at 3
   assert(get('/privacy/').includes('最近見たカード'));
 });
 
+test('search indexes expand from name suggestions to abilities and keep catalogues separate',()=>{
+  const rows=[{id:'dm01-001',name:'光の騎士',prints:['dm02-004'],tags:['ブロッカー'],race:'ガーディアン',costs:[2],power:'1000'}];
+  const search=createSearch(rows);
+  assert.equal(suggestions(rows,'光 ＤＭ０２－００４')[0].number,'DM02-004');
+  assert.equal(suggestions(rows,'ぶろっかー').length,0);
+  assert.equal(search({q:'ぶろっかー'}).hits[0].id,'dm01-001');
+  assert.equal(search({race:'ｶﾞｰﾃﾞｨｱﾝ'}).hits[0].id,'dm01-001');
+  assert.equal(suggestions(rows,'ガーディアン').length,0);
+  assert.equal(suggestions(rows,'光 ＤＭ０２－００４')[0].number,'DM02-004');
+  const other=[{...rows[0],name:'炎の騎士',race:'ドラゴン'}];
+  assert.equal(suggestions(other,'光').length,0);
+  assert.equal(createSearch(other)({q:'炎'}).hits.length,1);
+  assert.equal(search({q:'炎'}).hits.length,0);
+  assert.equal(normalize('「ｶｰﾄﾞ」 ・ァヶ=ヴ-ヷー\u{1f319} ＡＢＣ'),'かーどぁゖゔヷー\u{1f319}abc');
+});
 test('suggestions normalize names and preserve alternate numbers',()=>{
   assert.equal(suggestions(cards,'へぶんずげーと')[0].name,'ヘブンズ・ゲート');
   assert.equal(suggestions(cards,'インフェル ＤＭ２３ＲＰ１－ＴＲ９')[0].number,'DM23RP1-TR9');

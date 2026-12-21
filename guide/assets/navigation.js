@@ -1,4 +1,4 @@
-import {resultTile} from './shared.js';
+import {recentSummary,resultTile} from './shared.js';
 import {quoteFor,watchQuotes} from './market.js';
 
 // Share in-flight requests across visible rows. Only older pages lack a group number.
@@ -199,10 +199,48 @@ export function recentPrints(){
   }catch{}
   return new Map();
 }
+// Keep at most ten short descriptions for this tab. localStorage remains
+// authoritative for the history and its exact printing selection.
+const summaryKey='guide.recentSummaries.v1';
+function tabSummaries(root,rows){
+  const cards=new Map();
+  try{
+    const {stamp,items}=JSON.parse(sessionStorage.getItem(summaryKey)||'{}');
+    if(!stamp||stamp!==root.dataset.catalog||!Array.isArray(items))return cards;
+    for(const item of items.slice(0,10)){
+      const print=rows.get(item?.id);
+      if(!print||![item.name,item.civ,item.type,item.cost].every(v=>typeof v==='string'))continue;
+      if(item.number!=null&&typeof item.number!=='string')continue;
+      if(print!==item.id&&item.prints?.[0]!==print)continue;
+      cards.set(item.id,recentSummary(item,print));
+    }
+  }catch{}
+  return cards;
+}
+function saveSummaries(root,rows,cards){
+  try{
+    const items=[];
+    for(const [id,print] of rows){
+      const card=cards.get(id);
+      if(card&&(id===print||card.prints.includes(print)))items.push(recentSummary(card,print));
+    }
+    sessionStorage.setItem(summaryKey,JSON.stringify({stamp:root.dataset.catalog,items}));
+  }catch{}
+}
 export function rememberPrinting(id,printing){
   const rows=recentPrints();
   rows.delete(id);
-  try{localStorage.setItem(recentKey,JSON.stringify([[id,printing],...rows].slice(0,10)))}catch{}
+  try{
+    const entries=[[id,printing],...rows].slice(0,10);
+    localStorage.setItem(recentKey,JSON.stringify(entries));
+    const root=document.getElementById('detail-recent');
+    if(!root?.dataset.summary)return;
+    const card=JSON.parse(root.dataset.summary);
+    if(card.id!==id)return;
+    const history=new Map(entries),cards=tabSummaries(root,history);
+    cards.set(id,recentSummary(card,printing));
+    saveSummaries(root,history,cards);
+  }catch{}
 }
 export function initRecent(root){
   let catalog,revision=0;
@@ -213,9 +251,15 @@ export function initRecent(root){
     if(root.id==='detail-recent')rows.delete(document.querySelector('.name-row .bookmark')?.dataset.card);
     if(!rows.size){strip.replaceChildren();showPhotos(strip);root.hidden=true;return}
     try{
-      catalog??=import('./catalog.js').then(m=>m.catalogData()).then(cards=>new Map(cards.map(c=>[c.id,c])));
-      const cards=await catalog;
-      if(current!==revision)return;
+      const detail=root.id==='detail-recent';
+      let cards=detail&&tabSummaries(root,rows);
+      if(!cards||cards.size!==rows.size){
+        // Older sessions and other tabs may have only the original ID pairs.
+        catalog??=import('./catalog.js').then(m=>m.catalogData()).then(cards=>new Map(cards.map(c=>[c.id,c])));
+        cards=await catalog;
+        if(current!==revision)return;
+        if(detail)saveSummaries(root,recentPrints(),cards);
+      }
       strip.innerHTML=[...rows].map(([id,printing])=>{
         const card=cards.get(id);
         return card&&(id===printing||card.prints.includes(printing))?resultTile(root.id==='detail-recent'?{...card,photos:[]}:card,printing):'';
@@ -233,10 +277,16 @@ export function initRecent(root){
   root.querySelector('.clear-recent').onclick=()=>{
     if(!confirm('最近見たカードの履歴を消しますか？ お気に入りと購入リストは残ります。'))return;
     try{localStorage.removeItem(recentKey)}catch{notify('履歴を削除できませんでした。');return}
+    try{sessionStorage.removeItem(summaryKey)}catch{}
     render();
     notify('閲覧履歴を削除しました');
   };
-  addEventListener('storage',event=>{if(!event.key||event.key===recentKey)render()});
+  addEventListener('storage',event=>{
+    if(!event.key||event.key===recentKey){
+      if(!event.newValue)try{sessionStorage.removeItem(summaryKey)}catch{}
+      render();
+    }
+  });
   addEventListener('pageshow',event=>{if(event.persisted)render()});
   render();
 }

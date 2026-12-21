@@ -502,7 +502,7 @@ if(form){
   let page=Number.parseInt(params.get('page'),10)||1;
   const {favoriteTile,initFavoriteList}=await import('./shopping.js');
   const restore=initResults(form,get('results'));
-  let search,pending,paintList;
+  let search,pending,paintList,lastSearch;
   async function display(){
     if(!search){
       if(pending)return;
@@ -526,13 +526,18 @@ if(form){
     }
     const criteria=Object.fromEntries(new FormData(form));
     const saved=form.elements.saved.checked;
-    const preferred=saved?new Map([...recentPrints(),...favoritePrints()]):null;
-    const {hits:all,printing}=search(criteria,preferred);
+    // Reuse only the last public result, never a personal printing preference.
+    const selection=catalogSelection(form);
+    const key=selection.toString();
+    if(!saved&&lastSearch?.key!==key)lastSearch={key,...search(criteria)};
+    const {hits:all,printing}=saved
+      ?search(criteria,new Map([...recentPrints(),...favoritePrints()]))
+      :lastSearch;
     const favorites=savedIds();
     const hits=saved?all.filter(card=>favorites.has(card.id)):all;
     highlightSaved(saved);
     filters(!toggle.hidden&&!form.hidden);
-    rememberResults(get('results'),catalogSelection(form).size?hits:null,printing);
+    rememberResults(get('results'),selection.size?hits:null,printing);
     const pages=Math.max(1,Math.ceil(hits.length/size));
     page=Math.max(1,Math.min(pages,page));
     get('count').textContent=hits.length.toLocaleString('ja-JP')+' 件';
@@ -550,7 +555,7 @@ if(form){
     get('page').textContent=page+' / '+pages;
     get('page').parentElement.hidden=pages<=1;
     get('prev').disabled=page===1;get('next').disabled=page===pages;
-    const url=new URL(location.href);url.search=catalogSelection(form).toString();
+    const url=new URL(location.href);url.search=key;
     if(page>1)url.searchParams.set('page',page);
     history.replaceState(history.state,'',url);
     restore();
