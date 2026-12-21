@@ -73,7 +73,22 @@ try{
     }
     if(process.argv.includes('--tactics-only')||!process.argv.some(s=>s.endsWith('-only'))){
       const {page,fits}=await openPage();
+      for(const [base,id,tag,count] of [
+        [origin,'dm26rp4-021','S・トリガー・プラス',40],
+        [preview,'dm24bd2-013','スーパー・S・トリガー',53],
+        [origin,'dm23ex1-066','S・トリガーX',7]
+      ]){
+        await page.goto(base+'/cards/'+id+'/');
+        await fits();
+        await page.locator('.face-traits').getByText(tag,{exact:true}).first().click();
+        await page.locator('#count').filter({hasText:new RegExp('^'+count+' 件$')}).waitFor({timeout:8000});
+        assert.equal(await page.locator('#filters [name=ability]').inputValue(),tag);
+        await fits();
+      }
       for(const [base,id,phrase,other] of [
+        [origin,'dm26rp4-021','2つ以上ブレイク','dm03-035'],
+        [preview,'dmrp03-023','次の自分のターン終了時に敗北','dm03-035'],
+        [origin,'dm23ex1-066','クロスは必須','dm10-076'],
         [origin,'dmrp12-045','闇文明を含むマナ5枚以上','dmrp11-082'],
         [preview,'dmrp10-096','場を離れた時','dmrp12-057'],
         [origin,'dmrp10-029','3000から6000','dmsd08-020'],

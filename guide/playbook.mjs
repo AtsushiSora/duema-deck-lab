@@ -1,3 +1,4 @@
+import {shieldGuide,shieldTag,shieldNotes} from './shield-tactics.mjs';
 import {combatGuide} from './combat-guide.mjs';
 import {entry,attack} from './timing.mjs';
 import {costGuide} from './cost-guide.mjs';
@@ -113,7 +114,7 @@ const routes={
   'dm26rp4-008':['相手の攻撃に合わせて墓地から2体で守る','墓地にコスト3以下の味方を準備。逆転撃で使うなら次のターンのはじめに光と闇を含む4マナを払えるか確認する。','墓地に候補が足りなければ山札の上から4枚を墓地へ。すでに2体いるなら山札を減らさずに済む。','出すのは最大2体。次の自分のターンのはじめまでブロッカーになるので、相手の残りの攻撃とパワーを比べる。','逆転撃の支払いができなければ敗北する。次のマナチャージを当てにせず、通常の5マナで唱える手も残す。'],
   'dm26rp4-009':['ターン終了時のドローで手札の差を広げる','闇のクリーチャーかタマシードを先に2つ残し、この1体を含めて3つを狙う。','自分のターンの終わりに2枚引くなら1枚捨てる。手札は差し引き1枚増え、条件が続けば相手に2度捨てさせられる。','相手の手札が空なら妨害分の得はない。山札が少ないときは2枚引くのを見送る。','相手が捨てる札を選ぶ。墓地から使える札を渡す危険もあるので、墓地に何が増えたか確認する。'],
   'dm26rp4-010':['後続をすぐ攻撃させ、相手の新しい守りを遅らせる','闇と火をそろえ、闇の小型やタマシードを残しておく。','4マナで出した後に召喚できる味方を手札に残す。6マナなら2マナの味方も同じターンに攻撃に加えられる。','闇のクリーチャーとタマシードが計3つあれば、相手の新しいブロッカーはタップして出る。先に場にいた守りを優先して退かす。','闇の味方を失って合計2つ以下になると、次の相手は通常どおり出られる。条件を支える小型を先に危険にさらさない。'],
-  'dm26rp4-022':['2枚引きながら次の攻撃を止める','4マナで手札から出しても2枚引ける。序盤の手札が少ないなら、マナに置かず補充役に残す。','シールドから出たら、相手ターン中に自分のシールドがすでに2つ以上ブレイクされたかを数える。','追加条件を満たせば相手が手札を2枚選んで捨てる。残りの攻撃役を見て、どの1体をブロックするか決める。','通常の召喚では相手の手札は減らない。相手の手札が空でも、ドローとブロッカーの役割は残る。'],
+  'dm26rp4-022':['2枚引きながら次の攻撃を止める','4マナで手札から出しても2枚引ける。序盤の手札が少ないなら、マナに置かず補充役に残す。','シールドから出たら、相手ターン中に自分のシールドがすでに2つ以上ブレイクされたかを数える。','【プラス成立時】'+shieldNotes['dm26rp4-022'][1]+'残りの攻撃役を見て、どの1体をブロックするか決めます。','通常の召喚では相手の手札は減らない。相手の手札が空でも、ドローとブロッカーの役割は残る。'],
   'dm26rp4-063':['すぐに1枚捨てさせるか、場に残して繰り返す','相手の手札が残り1枚なら、2マナで呪文面を唱えればその1枚を捨てさせられる。','本体を出すなら、捨ててもよい手札を1枚用意。自分のメインステップに本体をタップし、その1枚を捨てて呪文面を唱える。','相手の手札が空なら、自分の手札を使ってまでステイ・バーストを使わず、攻撃に回す手がある。','相手の手札は見ないで選ぶ。狙った札を落としたいなら、先に盾を割って相手の手札を増やさない。'],
   'dmex08-293':['1マナで魔導具呪文の回数を増やす','水1マナでも、先に新世壊を置きたいなら手札に残す。','新世壊があれば唱えた後で下に置いて1枚引ける。手札を減らさず次の魔導具を探す。','新世壊の下が3枚なら、これで4枚目。ターン終了時に使う呪文を手札か墓地に用意する。','新世壊を置く前に唱えると、その分は下にたまらない。フィールドを失った時の別の動きも用意する。'],
   'dmrp08-005':['魔導具を4枚ためて大型呪文へ','2マナで置くまで、1マナで唱えられる魔導具は手札に残す。','唱えた魔導具を下に置いて1枚引く。墓地から使いたい呪文まで下に置かないようにする。','下に4枚以上ある自分のターンの終わりに、手札か墓地の水のコスト99以下の呪文を狙う。','完成前にフィールドを離されるとため直しになる。残りを一度に唱えられるまで手札を確保する。'],
@@ -355,7 +356,7 @@ function versus({card,f,faces,mode,zone,t,tags,recipes,raw,adoption},decks,byID)
   // Compare one printed threshold against an actual main-deck card.
   // A numeric match alone is never proof that the target is legal.
   const limit=t.match(/(?:相手の(パワー|コスト)(\d+)以下の|(?:^|[、。])(パワー|コスト)(\d+)以下の相手の)クリーチャー[^。\n]{0,30}(?:破壊する|タップする|手札に戻す)/m);
-  if(limit&&card.id!=='dm23ex1-003'){
+  if(limit&&!shieldTag(f)&&card.id!=='dm23ex1-003'){
     const unit=limit[1]||limit[3],max=Number(limit[2]||limit[4]);
     const benchmarks=[['liese','dm22rp1-049'],['genesis','dm25rp4-012'],['fiona','dmex12-s16'],['viride','dm24rp3-S02'],['jokers','dm26rp3-S005'],['liese','dm25rp3-DM1']];
     const match=benchmarks.flatMap(([slug,id])=>{
@@ -370,7 +371,7 @@ function versus({card,f,faces,mode,zone,t,tags,recipes,raw,adoption},decks,byID)
   const threat=byID.get('dm24rp3-S02');
   if(spell){
     const spellText=textOf(spell);
-    const shield=/^S・トリガー/m.test(spellText);
+    const shield=shieldTag(spell)||/^S・トリガー/m.test(spellText);
     if(!spell.civilizations.includes('光')&&spell.civilizations.length){
       const restriction='相手の場にいる間、光を含まない'+spell.civilizationText+'の呪文は唱えられません。';
       const option=shield?'シールドからのS・トリガーでも唱えられないため、クリーチャーで受ける手段を残します。':
@@ -413,14 +414,15 @@ export function createPlaybook(rawById,byID,decks,tagsFor){
     const alternate=costGuide(f);
     const context={card,faces,raw,zone,mode,f,t,tags,examples,recipes,alternate,adoption};
     const draw=drawTactics[card.id];
-    const [role,early,mid,end,counter]=draw?.plan??gr?.plan??planFor(context);
-    const example=routes[card.id]?'':(scenes[card.id]??(draw||gr||alternate||handExchange(t)||manaExchange(t)?'':scenario(context)));
+    const shield=faces.map(face=>shieldGuide(card.id,face)).find(Boolean);
+    const [role,early,mid,end,counter]=routes[card.id]??shield?.plan??draw?.plan??gr?.plan??planFor(context);
+    const example=routes[card.id]?'':(scenes[card.id]??(shield||draw||gr||alternate||handExchange(t)||manaExchange(t)?'':scenario(context)));
     const requirement=alternate&&!routes[card.id]?'<p class="play-example"><b>'+e(alternate.name)+'</b>　'+e(alternate.condition)+'</p>':'';
     const matchup=versus(context,decks,byID)||'対応する掲載例は未確認です。';
     const label=routes[card.id]?.[5]||'対策と注意点';
     const rush=raw.g568Alt?.g2725NightRush?raw.g568Alt:null;
     const payment=rush?'<p class="play-example"><b>ナイトラッシュ</b>　'+e(rush.paymentColors.join('と'))+'を含む'+rush.cost+'マナ。墓地から召喚したターンに相手プレイヤーを攻撃できます。場に残っていればターンの終わりに山札の下へ戻ります。</p>':'';
-    const steps=[early,mid,end].map((line,i)=>'<li><b>'+['序盤','中盤','終盤'][i]+'</b><span>'+e(line)+'</span></li>').join('');
+    const steps=[shield&&card.guide?shield.brief:early,mid,end].map((line,i)=>'<li><b>'+['序盤','中盤','終盤'][i]+'</b><span>'+e(line)+'</span></li>').join('');
     return '<section class="playbook" data-mode="'+mode+'"><h4>採用の狙い　'+e(role)+'</h4><p>'+e(copies(context))+'</p>'+requirement+payment+
       '<ol aria-label="試合の進め方">'+steps+'</ol>'+(example?'<p class="play-example"><b>判断の目安</b>　'+e(example)+'</p>':'')+'<h4>'+label+'</h4><p>'+e(counter)+'</p>'+
       '<h4>環境デッキとの相性</h4><p>'+matchup+'</p></section>';

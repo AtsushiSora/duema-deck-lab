@@ -3,6 +3,7 @@ import {bulletin} from './updates.mjs';
 import {renderArchive,setHistory,quantities} from './set-archive.mjs';
 import {addSetPrints,collectSets,archivePath,setPath} from './set-index.mjs';
 import {drawLessons} from './draw-tactics.mjs';
+import {shieldTags,shieldTag,shieldGuide} from './shield-tactics.mjs';
 import {grGuide} from './gr-guide.mjs';
 import {createPlaybook} from './playbook.mjs';
 import {buildMatchups} from './matchups.mjs';
@@ -56,10 +57,11 @@ if(copit.name!=='101匹コピット大冒険')throw Error('呪文面が不一致
 copit.typeText||='呪文';
 
 // Match only explicit keyword lines, not mentions in another ability.
-const keywords=['W・ブレイカー','T・ブレイカー','Q・ブレイカー','スピードアタッカー','ブロッカー','S・トリガー','G・ストライク','マッハファイター','スレイヤー','EXライフ','スター進化','ジャストダイバー','革命チェンジ','ガードマン','チャージャー','パワード・ブレイカー','ワールド・ブレイカー','侵略','革命','ガチンコ・ジャッジ','ステイ・バースト','スマッシュ・バースト','ブレイカー','キリフダッシュ','メテオバーン','マナ武装','マナドライブ','ニンジャ・ストライク','タップトリガー','マナ進化','墓地進化','進化','NEO進化','シンパシー','G・ゼロ','フシギバース','ムゲンクライム','アビスラッシュ','エスケープ','パワーアタッカー','エターナル・Ω','サバイバー','ハンティング','ハイパー化','メクレイド','ハイパーエナジー'];
+const keywords=['W・ブレイカー','T・ブレイカー','Q・ブレイカー','スピードアタッカー','ブロッカー','S・トリガー',...shieldTags,'G・ストライク','マッハファイター','スレイヤー','EXライフ','スター進化','ジャストダイバー','革命チェンジ','ガードマン','チャージャー','パワード・ブレイカー','ワールド・ブレイカー','侵略','革命','ガチンコ・ジャッジ','ステイ・バースト','スマッシュ・バースト','ブレイカー','キリフダッシュ','メテオバーン','マナ武装','マナドライブ','ニンジャ・ストライク','タップトリガー','マナ進化','墓地進化','進化','NEO進化','シンパシー','G・ゼロ','フシギバース','ムゲンクライム','アビスラッシュ','エスケープ','パワーアタッカー','エターナル・Ω','サバイバー','ハンティング','ハイパー化','メクレイド','ハイパーエナジー'];
 function tagsFor(face){
   const lines=(face.abilityText||'').normalize('NFKC').replace(/S\(シールド\)・トリガー/g,'S・トリガー').split('\n').map(s=>s.replace(/^[■\s]+|^\{GS\} */g,'').trim());
-  return keywords.filter(k=>lines.some(l=>{
+  const variant=shieldTag(face);
+  return keywords.filter(k=>shieldTags.includes(k)?variant===k:lines.some(l=>{
     const text=l.split(/[(:　]/)[0].trim();
     return text===k||text===k+' '+k||text===k+k||text.startsWith(k)&&/^([+0-9 -]|―)/.test(text.slice(k.length));
   }));
@@ -356,7 +358,7 @@ const descriptions={
   'dm26ex3-DCR015':'DCR15/DCR15　水色の枠と緑のフード',
   'dmart23-005':'5/5　ドラムを演奏する人物'
 };
-const findTag=name=>'<a class="tag" href="/cards/?q='+encodeURIComponent(name)+'">'+e(name)+'</a>';
+const findTag=name=>'<a class="tag" href="/cards/?'+(shieldTags.includes(name)?'ability':'q')+'='+encodeURIComponent(name)+'">'+e(name)+'</a>';
 const recipesByCard=new Map();
 for(const [slug,deck] of Object.entries(metaDecks)){
   for(const [id,count] of Object.entries(deck.cards)){
@@ -427,10 +429,11 @@ function detail(c){
   const intro=tip?markdown(tip.text,byName)+'<a href="/cards/guide/">相性のよい組み合わせを読む →</a>':notes[id]?'<p>'+e(notes[id])+'</p>':'';
   // Keep editorial notes separate from generated guidance for search and indexing.
   const gr=grGuide(id,strategyDetails.get(id).faces[0]);
+  const defense=faces.map(face=>shieldGuide(id,face));
   const usage=intro||faces.map((face,i)=>{
     const label=faces.length>1?face.name?.split(/\s*\/\s*/)[i]||face.name||face.typeText:'';
-    return '<p class="play-advice">'+(label?'<strong>'+e(label)+'</strong>':'')+e(gr?.brief??playAdvice(face,tagsFor(face)))+'</p>';
-  }).join('')+'<small>カードの情報から自動作成した使い方の例です。</small>';
+    return '<p class="play-advice">'+(label?'<strong>'+e(label)+'</strong>':'')+e(defense[i]?.brief??gr?.brief??playAdvice(face,tagsFor(face)))+'</p>';
+  }).join('')+(defense.every(Boolean)?'':'<small>カードの情報から自動作成した使い方の例です。</small>');
   const family=geld.includes(c);
   const browseCost=family?faces[1].cost:c.costs[0];
   const assembly=family?'<section><h2>墓地からゲルドを召喚するには</h2><p>下の４種類を１枚ずつ墓地にそろえ、闇の１コストを支払って合体召喚します。同じ種類を２枚持っていても、別の種類の代わりにはなりません。</p><div class="tiles">'+geld.map(x=>x.id===id?'<p aria-current="page">'+e(x.name)+'（このカード）</p>':tile(x)).join('')+'</div></section>':'';

@@ -20,7 +20,40 @@ const output='./'+outputDir;
 const read=p=>readFileSync(new URL(output+p,import.meta.url),'utf8');
 const file=path=>path.endsWith('/')?path+'index.html':path;
 const get=path=>read(file(path));
+import {shieldNotes,shieldTag,shieldTags} from './shield-tactics.mjs';
 const cards=JSON.parse(read('/cards.json'));
+test('追加条件の異なる3種のトリガーを検索・使い方・公式Q&Aで区別する',()=>{
+  const source=JSON.parse(readFileSync(new URL('../dist/details.json',import.meta.url))).cards;
+  const search=createSearch(cards);
+  const ids=new Set();
+  for(const [ability,count,faq,condition] of [
+    ['S・トリガー・プラス',40,43058,'2つ以上ブレイク'],
+    ['スーパー・S・トリガー',53,31630,'使用を宣言する時に自分のシールドが0'],
+    ['S・トリガーX',7,43456,'クロスは必須']
+  ]){
+    assert(get('/cards/').includes('>'+ability+'</option>'),ability);
+    const hits=search({ability}).hits;
+    assert.equal(hits.length,count,ability);
+    for(const {id} of hits){
+      assert(!ids.has(id),id);
+      ids.add(id);
+      const html=get(cardPath(id));
+      assert(html.includes('href="/cards/?ability='+encodeURIComponent(ability)+'"'),id);
+      assert(html.includes('https://dm.takaratomy.co.jp/rule/qa/'+faq+'/'),id);
+      for(const text of [condition,...shieldNotes[id]])assert(html.includes(escapeHTML(text)),id+' '+text);
+    }
+  }
+  assert.deepEqual(ids,new Set(Object.keys(shieldNotes)));
+  const printed=new Set(source.filter(c=>c.faces.some(shieldTag)).map(c=>c.id));
+  assert.deepEqual(ids,printed);
+  assert.equal(shieldTags.length,3);
+  assert(!ids.has('dm26rp3-002')); // grants the keyword to other cards
+  const twin='dm24bd2-013',ability='スーパー・S・トリガー';
+  assert(search({ability,type:'呪文'}).hits.some(c=>c.id===twin));
+  assert(!search({ability,type:'クリーチャー'}).hits.some(c=>c.id===twin));
+  assert.match(get(cardPath('dm26rp4-021')),/【プラス成立時】相手のクリーチャーをすべてタップ/);
+  assert.match(get(cardPath('dmrp03-023')),/次の自分のターン終了時に敗北/);
+});
 const appCards=JSON.parse(readFileSync(new URL('../dist/cards.json',import.meta.url),'utf8')).cards;
 const products=JSON.parse(readFileSync(new URL('./products.json',import.meta.url),'utf8'));
 const paused=new Set(JSON.parse(readFileSync(new URL('./paused.json',import.meta.url),'utf8')));
@@ -204,7 +237,8 @@ test('all app cards and selectable art have a matching page',()=>{
       assert(!face.includes('href="'+cardPath(c.id)+'"'),c.id);
     }
     const paragraphs=[...usage.matchAll(/<p class="play-advice">(?:<strong>(.*?)<\/strong>)?([^<]+)<\/p>/g)];
-    assert.equal(html.includes('自動作成した使い方'),!c.guide,c.id);
+    const manualShield=!c.faces&&shieldNotes[c.id];
+    assert.equal(html.includes('自動作成した使い方'),!c.guide&&!manualShield,c.id);
     assert.equal(paragraphs.length,c.guide?0:c.faces?.length||1,c.id);
     for(const [,label,body] of paragraphs){
       if(c.faces)assert(label,c.id);
