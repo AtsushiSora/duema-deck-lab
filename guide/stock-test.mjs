@@ -1,3 +1,4 @@
+import {soldListings} from './sold-listings.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {reconcile} from './stock.mjs';
@@ -33,4 +34,16 @@ test('店舗を変更した商品は旧URLの在庫や売り切れで判定し�
  for(const checked of ['2026-12-21','2026-12-21T11:00:00',new Date(now),null])assert.deepEqual(check({checked}),[['S01','確認日時を更新']]);
  const roll={...row,checked:'2026-11-31T01:00:00Z'};
  assert.deepEqual(reconcile([roll],new Set([row.id]),new Set(),Date.parse('2026-12-01T04:00:00Z'),new Map([[row.id,row.productUrl]])),[['S01','確認日時を更新']]);
+});
+
+test('同じ収録版の売り切れは店舗別に保存し、他店の販売を一律に止めない',()=>{
+  const offer=shop=>({productUrl:'https://item.rakuten.co.jp/'+shop+'/single/',checked:'2026-12-21'});
+  const first=offer('shop1'),second=offer('shop2');
+  const sold=soldListings({a:{...first,otherListings:[second]}});
+  for(const row of [first,second])assert.deepEqual(sold.get(row.productUrl),{id:'a',checked:row.checked});
+  assert(!sold.has(offer('shop3').productUrl));
+  assert.throws(()=>soldListings({a:first,b:first}));
+  for(const row of [first,{...second,checked:'2026-02-29'},offer('..'),{...second,productUrl:'https://example.org/item/'},{...second,otherListings:[]}]){
+    assert.throws(()=>soldListings({a:{...first,otherListings:[row]}}));
+  }
 });

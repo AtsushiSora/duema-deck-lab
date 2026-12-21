@@ -2,6 +2,7 @@ import {records} from './events.mjs';
 // Private inventory for editorial checks. Output contains no tracking codes.
 import {readFileSync} from 'node:fs';
 import {destinations,validateAd} from './ads.mjs';
+import {soldListings} from './sold-listings.mjs';
 import {planReviews} from './queue.mjs';
 import {editionLinks} from './assets/shared.js';
 
@@ -34,14 +35,15 @@ console.log('公開直前に商品名・版・写真・在庫・送料・個数�
 console.log('|版・管理番号|商品名|通常の商品ページ|\n|---|---|---|');
 for(const row of originals)console.log('|'+row.id+'|'+label(row.name)+(paused.has(row.id)?'（停止中）':'')+'|[商品を確認]('+destinations.get(row.id)+')|');
 
-const sold=read('sold-out.json');
-if(Object.keys(sold).length){
+const sold=soldListings(read('sold-out.json'));
+const registered=new Set(destinations.values());
+if(sold.size){
   console.log('\n## 確認時に売り切れていた商品（未掲載）\n');
   console.log('|確認日|カード|収録版|販売店|\n|---|---|---|---|');
-  for(const [id,{productUrl,checked}] of Object.entries(sold)){
+  for(const [productUrl,{id,checked}] of sold){
     const c=cards.find(c=>versions(c).includes(id));
-    if(!c||destinations.get(id)===productUrl)throw Error('売り切れ記録を確認 '+id);
-    console.log('|'+checked+'|'+label(c.name)+'|'+id+'|[再確認]('+productUrl+')|');
+    if(!c||registered.has(productUrl))throw Error('売り切れ記録を確認 '+id);
+    console.log('|'+checked+'|'+label(c.name)+'|'+id+'|['+new URL(productUrl).pathname.split('/')[1]+'で再確認]('+productUrl+')|');
   }
 }
 if(Object.keys(candidates).length){
@@ -50,7 +52,7 @@ if(Object.keys(candidates).length){
   console.log('|カード|版の確認先|販売候補|\n|---|---|---|');
   for(const [id,url] of Object.entries(candidates)){
     const c=cards.find(c=>versions(c).includes(id));
-    if(!c||destinations.has(id))throw Error('候補の版を確認 '+id);
+    if(!c||destinations.has(id)||sold.has(url))throw Error('候補の版を確認 '+id);
     console.log('|'+label(c.name)+'|['+id+']('+editionLinks(c.name,id).official+')|[商品を確認]('+url+')|');
   }
 }
@@ -63,6 +65,7 @@ for(const target of plan.targets){
   console.log('|順番|カード|版|選定理由|確認先|\n|---|---|---|---|---|');
   for(const {rank,card,id,number,url,tier,decks,reports,year,links} of rows){
     const reason=decks?year+'年度までに'+decks+'件':reports?'公式大会記事'+reports+'件':['','','新弾','商品候補あり','解説あり','その他'][tier];
-    console.log('|'+rank+'|'+label(card.name)+'|['+number+'](http://127.0.0.1:4174/cards/'+card.id+'/?print='+id+')|'+reason+'|'+(url?'[候補]('+url+') ／ ':'')+'[楽天検索]('+links.product+')|');
+    const others=versions(card).filter(p=>p!==id&&!paused.has(p)).map(p=>'['+p+']('+editionLinks(card.name,p).product+')');
+    console.log('|'+rank+'|'+label(card.name)+'|['+number+'](http://127.0.0.1:4174/cards/'+card.id+'/?print='+id+')|'+reason+'|'+(url?'[候補]('+url+') ／ ':'')+'[楽天検索]('+links.product+')'+(others.length?' ／ 別版 '+others.join('、'):'')+'|');
   }
 }

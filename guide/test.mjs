@@ -3,6 +3,7 @@ import scenes from './strategy-scenes.json' with {type:'json'};
 import {metaPages as deckPaths} from './meta.mjs';
 import {extraDeckZone as planZone} from '../dist/deck-format.js';
 import {records} from './events.mjs';
+import {soldListings} from './sold-listings.mjs';
 import test from 'node:test';
 import {rankingCatalog,rankedTemplate} from './sales.mjs';
 import {fetchCards,createSearch,pageSize,defaultCatalog} from './assets/catalog.js';
@@ -752,9 +753,10 @@ test('Rakuten alternate shop photos are limited to the same shop and size',()=>{
 });
 test('sold-out listings and private candidate inventory do not enter either site',()=>{
   const sold=JSON.parse(readFileSync(new URL('sold-out.json',import.meta.url)));
-  for(const [id,{productUrl}] of Object.entries(sold)){
+  const registered=new Set(destinations.values());
+  for(const [productUrl,{id}] of soldListings(sold)){
     const card=cards.find(c=>c.id===id||c.prints.includes(id));
-    assert(card&&destinations.get(id)!==productUrl);
+    assert(card&&!registered.has(productUrl));
     assert(!get(cardPath(card.id)).includes(productUrl));
   }
   for(const f of ['sold-out.json','candidates.private.json','images.private.json']){

@@ -91,7 +91,7 @@ Macで `npm run guide:package` を実行すると、広告なしの通常版を�
 
 素材を追加するときは、先に対象の商品URLを登録し、楽天のリンク作成画面で「画像のみ」の240 × 240を選びます。`node guide/intake.mjs` で開くMac内の取り込み画面に、name（商品名）、productUrl（通常の商品URL）、source（楽天発行のHTML原文）を含むJSON配列を入力します。商品URLから版を確定して未登録分を追記します。取り込み後はサーバーを終了します。
 
-候補の段階で原文を確保する場合は、通常商品URLを `product-candidates.json` に登録し、`node guide/intake.mjs --candidates` を使います。name は紹介サイトのカード名に合わせてください。保存先の `candidates.private.json` はビルドから除外します。販売ページで単品・版・写真・状態・在庫・送料を確認したらサーバーを止め、確認した版だけを `node guide/approve.mjs 収録番号 …` で取り込みます。売り切れ商品は `sold-out.json` に確認日と通常URLを残し、在庫を再確認するまで同じ商品を登録しません。別店舗の商品は同じ版でも個別に確認します。最後に `npm run guide:prepare` と `npm run --silent guide:review` で出力を照合します。
+候補の段階で原文を確保する場合は、通常商品URLを `product-candidates.json` に登録し、`node guide/intake.mjs --candidates` を使います。name は紹介サイトのカード名に合わせてください。保存先の `candidates.private.json` はビルドから除外します。販売ページで単品・版・写真・状態・在庫・送料を確認したらサーバーを止め、確認した版だけを `node guide/approve.mjs 収録番号 …` で取り込みます。売り切れ商品は `sold-out.json` に確認日と通常URLを残し、在庫を再確認するまで同じ商品を登録しません。別店舗の商品は同じ版でも個別に確認します。2店舗目以降の売り切れは同じ収録番号の `otherListings` 配列に `productUrl` と `checked`（年月日）の組で追加してください。再入荷を確認したURLだけを外し、先頭を外す場合は別店舗を先頭に繰り上げます。確認表には、掲載停止中の版を除いた別の絵柄の検索先も表示されます。最後に `npm run guide:prepare` と `npm run --silent guide:review` で出力を照合します。
 
 公開前に登録サイト名・ドメインの利用可否、商品・版の一致、広告の表示、問い合わせ先を確認します。本番の購入リンクは `dist/guide-link.js` で GitHub Pages のデッキ編集とデッキ詳細のみに限定しています。対戦中やNetlifyには表示しません。ローカルで `npm run guide:deck-flow -- --hosted` を使うとホスト名を含めて通信なしで確認できます。
 
