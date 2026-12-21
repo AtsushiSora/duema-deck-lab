@@ -139,7 +139,7 @@ export function replayTarget(events,current,step,turn){
   while(i>0&&turn(events[i-1])===turn(events[i]))i--;
   return i;
  }
- return step<0?0:events.length-1;
+ return current;
 }
 export function shareImage(deck,get){
  const rows=[];

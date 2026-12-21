@@ -250,7 +250,7 @@ function toast(text){$('#toast').textContent=text;$('#toast').classList.add('sho
 function showDialog(title,html,footer=''){historyImportPreview=null;historyFileRequest=null;pendingPracticeStart=null;playmat.apply();onlineDialog=null;onlineResignConfirmation=null;logCardReturnActive=false;dialog.classList?.remove('screenshot-report-dialog');detailsDialogToken=null;manualLogDialogOpen=false;cancelTournamentAutoAdvance();aiPlayback?.suspend();starterPickerRole=null;environmentPickerRole=null;dialog.innerHTML=`<div class="dialog-head"><h2>${esc(title)}</h2><button class="icon-btn" data-action="close-dialog" aria-label="閉じる">${icon('close')}</button></div><div class="dialog-content">${html}</div>${footer?`<div class="dialog-actions">${footer}</div>`:''}`;if(!dialog.open)dialog.showModal();applyTextSize(dialog,displayPreferences.textSize);}
 function closeDialog(){historyImportPreview=null;historyFileRequest=null;pendingPracticeStart=null;manualQrPending2713=null;artworkPicker=null;if(logCardReturnActive){returnToManualLog();return;}const clearOnline=!!(onlineDialog||onlineResignConfirmation);onlineDialog=null;onlineResignConfirmation=null;detailsDialogToken=null;manualLogDialogOpen=false;accountDialog=null;accountImportPreview=null;deckDeletion=null;starterPickerRole=null;environmentPickerRole=null;dialog.close();if(clearOnline)dialog.innerHTML='';aiPlayback?.start();syncTournamentAutoAdvance();}
 function navItem(v,label){return `<button class="nav-btn ${view===v||(view==='deck'&&v==='decks'||view==='editor'&&v===(editRole==='opponent'?'battle':'decks'))||(v==='analysis'&&view==='replay')||(v==='battle'&&['manual','online','challenge'].includes(view))?'active':''}" data-action="nav" data-view="${v}">${icon(v)}<span>${label}</span></button>`;}
-function navigationParent(){return view==='deck'?deckReturnView:view==='editor'?editorReturnView:({home:'home',decks:'home',duel:'home',records:'home',account:'home',battle:'duel',challenge:'duel',strongest:'duel',tournament:'duel',online:'duel',analysis:'records',history:'records',replay:'analysis',manual:'battle',beginner:'duel',practice:'battle'}[view]||'home');}
+function navigationParent(){return view==='deck'?deckReturnView:view==='editor'?editorReturnView:({home:'home',decks:'home',duel:'home',records:'home',account:'home',battle:'duel',challenge:'duel',strongest:'duel',tournament:'duel',online:'duel',analysis:'records',history:'records',replay:replayParent(),manual:'battle',beginner:'duel',practice:'battle'}[view]||'home');}
 function navigationTitle(){return ({home:'デュエマデッキラボ',decks:'マイデッキ',duel:'対戦する',records:'戦績・分析',account:'アカウント',battle:mode==='spectate'?'CPU同士を観戦':mode==='manual'?'CPUと手動対戦':'自動シミュレーション',editor:'デッキを編集',deck:'デッキの内容',challenge:'レジェンドデュエル',strongest:'最強CPU戦',tournament:'トーナメント',online:'友達と対戦',analysis:'自動対戦の分析',history:'自動対戦の履歴',manual:'対戦中',beginner:'チュートリアル',practice:'盤面から練習',replay:'対戦リプレイ'}[view]||'デッキラボ');}
 // Official card art stays unmirrored; the illustration moves to the side its face suits.
 const PAGE_THEMES={decks:'collection',deck:'collection',editor:'collection',duel:'duel',battle:'battle',records:'records',analysis:'records',history:'history',account:'account',tournament:'tournament',challenge:'challenge',strongest:'battle',online:'online',manual:'battle',beginner:'battle',practice:'battle',replay:'records'};
@@ -1031,7 +1031,99 @@ function ensureAIPlayback(){
 function scheduleAI(){clearTimeout(battleTimer);ensureAIPlayback()?.start();}
 
 function openReplay(run,result,sample){if(run.version!==ENGINE_VERSION){showDialog('旧バージョンの対戦記録',`<p class="small">この結果はAI v${esc(run.version||'旧版')}の記録です。現在のエンジンでは同じ行動の再現を保証できないため、リプレイは開けません。保存済みの勝率・結果はそのまま確認できます。現在のエンジンで再度対戦してください。</p>`);return;}const s=runGame([run.deck,result.opponent].map(displayDeck),{seed:sample.seed,first:sample.first});replayData={state:s,title:`${deckTitle(run.deck)} vs ${deckTitle(result.opponent)}`,fromRun:run.id};replayIndex=0;view='replay';render();}
-function renderReplay(){if(!ensureDetailsForView())return;if(!replayData){view='analysis';render();return;}const s=replayData.state,actor=player=>replayData.spectator?(player===0?'CPU 1':player===1?'CPU 2':'対戦'):(player===0?'自分':'相手');const events=replayData.spectator?aiResultCues({...aiPublicSnapshot(s),logIndex:0},s,{spectator:true}).map((c,i)=>({...s.log[i],text:c.text,cardId:c.cardId})):s.log;const focus=events[replayIndex];if(!events.length){shell('<p>再生できる記録がありません。</p><button class="btn" data-action="nav" data-view="records">戦績へ</button>');return;}shell(`${pageHead('対戦リプレイ',esc(replayData.title),`<button class="btn" data-action="nav" data-view="analysis">${icon('back',14)}分析へ</button>`,'MATCH RECORD')}<div class="panel"><div class="row spread mb16"><span class="badge green">${replayData.spectator?(s.winner===null?(outcomeLabel(s)||'未決着'):esc(s.players[s.winner].name)+'の勝利'):s.winner===0?'自分の勝利':s.winner===1?'相手の勝利':(outcomeLabel(s)||'未決着')}</span><small>${events.length}件の行動・処理</small></div>${replayReview(events,replayData.spectator?null:0,displayTurn)}<div class="row gap8 wrap mb16">${[-1,1].map(step=>`<button class="btn sm" data-action="replay-jump" data-index="${replayTarget(events,replayIndex,step,displayTurn)}" ${replayIndex===replayTarget(events,replayIndex,step,displayTurn)?'disabled':''}>${step<0?'前のターン':'次のターン'}</button>`).join('')}<button class="btn sm" data-action="replay-highlight">次のブレイク・決着</button></div><div class="replay-steps"><button class="btn sm" data-action="replay-step" data-delta="-1" ${replayIndex===0?'disabled':''}>${icon('back',14)}</button><button class="btn sm" data-action="replay-play" aria-label="${replayTimer?'一時停止':'再生'}">${icon(replayTimer?'pause':'play',14)}</button><input type="range" id="replay-range" min="0" max="${events.length-1}" value="${replayIndex}" aria-label="対戦記録の位置"><button class="btn sm" data-action="replay-step" data-delta="1" ${replayIndex===events.length-1?'disabled':''}>${icon('chevron',14)}</button></div><div class="notice"><span class="badge">T${displayTurn(focus)}</span><div><strong>${actor(focus?.player)}：${esc(focus?.text)}</strong><div class="small">${replayIndex+1} / ${events.length}</div></div></div><div class="replay-list mt16" id="replay-list">${events.map((e,i)=>`<div class="replay-event ${i===replayIndex?'highlight':''}" data-action="replay-jump" data-index="${i}" role="button" tabindex="0"><span class="event-turn">T${displayTurn(e)} · ${actor(e.player)}</span><span>${esc(e.text)}</span>${['break','trigger','finish'].includes(e.type)?`<span class="badge green">${e.type==='break'?'ブレイク':e.type==='trigger'?'S・トリガー':'決着'}</span>`:''}</div>`).join('')}</div></div><div class="mt16">${notice('カードの使用、ブロック、除去、シールドの変化を実際の処理順に表示しています。別の行動との再シミュレーションは今後の対応です。')}</div>`);if(replayIndex)$('#replay-list .highlight')?.scrollIntoView({block:'nearest',behavior:'instant'});}
+function replayParent(){
+ return replayData&&!replayData.fromRun&&battle&&gameFinished(battle.state)?'manual':'analysis';
+}
+function renderReplay(){
+ if(!ensureDetailsForView())return;
+ if(!replayData){view='analysis';render();return;}
+ const {state:s,spectator,title}=replayData;
+ const actor=player=>player!==0&&player!==1?'対戦':spectator?'CPU '+(player+1):player===0?'自分':'相手';
+ const events=spectator?aiResultCues({...aiPublicSnapshot(s),logIndex:0},s,{spectator:true}).map((c,i)=>({...s.log[i],text:c.text,cardId:c.cardId})):s.log;
+ const parent=replayParent();
+ const back=`<button class="btn" data-action="nav" data-view="${parent}">${icon('back',14)}${parent==='manual'?'対戦結果に戻る':'分析へ'}</button>`;
+ if(!events.length){shell('<p>再生できる記録がありません。</p>'+back);return;}
+ const winner=[0,1].includes(s.winner)?(spectator?s.players[s.winner].name:actor(s.winner))+'の勝利':outcomeLabel(s)||'未決着';
+ const badges={break:'ブレイク',trigger:'S・トリガー',finish:'決着'};
+ shell(`${pageHead('対戦リプレイ',esc(title),back,'MATCH RECORD')}
+ <div class="panel" id="replay-controls">
+  <div class="row spread mb16"><span class="badge green">${esc(winner)}</span><small>${events.length}件の行動・処理</small></div>
+  ${replayReview(events,spectator?null:0,displayTurn)}
+  <div class="row gap8 wrap mb16">
+   <button class="btn sm" data-action="replay-jump" data-turn="-1">前のターン</button>
+   <button class="btn sm" data-action="replay-jump" data-turn="1">次のターン</button>
+   <button class="btn sm" data-action="replay-highlight">次のブレイク・決着</button>
+  </div>
+  <div class="replay-steps">
+   <button class="btn sm" data-action="replay-step" data-delta="-1" aria-label="前の行動">${icon('back',14)}</button>
+   <button class="btn sm" data-action="replay-play" aria-label="再生">${icon('play',14)}</button>
+   <input type="range" id="replay-range" min="0" max="${events.length-1}" aria-label="対戦記録の位置">
+   <button class="btn sm" data-action="replay-step" data-delta="1" aria-label="次の行動">${icon('chevron',14)}</button>
+  </div>
+  <div class="notice" id="replay-focus"><span class="badge"></span><div><strong></strong><div class="small"></div></div></div>
+  <div class="replay-list mt16" id="replay-list">${events.map((event,i)=>`<div class="replay-event" data-action="replay-jump" data-index="${i}" role="button" tabindex="0"><span class="event-turn">T${displayTurn(event)} · ${actor(event.player)}</span><span>${esc(event.text)}</span>${Object.hasOwn(badges,event.type)?'<span class="badge green">'+badges[event.type]+'</span>':''}</div>`).join('')}</div>
+ </div>
+ <div class="mt16">${notice('カードの使用、ブロック、除去、シールドの変化を実際の処理順に表示しています。')}</div>`);
+ const controls=$('#replay-controls'),list=$('#replay-list'),range=$('#replay-range'),focus=$('#replay-focus');
+ const play=controls.querySelector('[data-action="replay-play"]'),highlight=controls.querySelector('[data-action="replay-highlight"]');
+ const last=events.length-1;
+ let current;
+ function pause(){
+  clearInterval(replayTimer);replayTimer=null;
+  play.setAttribute('aria-label','再生');
+  play.innerHTML=icon('play',14);
+ }
+ // Preserve the slider's pointer capture, keyboard focus and the page's scroll position.
+ function seek(index){
+  replayIndex=Number.isInteger(index)?Math.min(last,Math.max(0,index)):0;
+  if(replayIndex===last&&replayTimer)pause();
+  const event=events[replayIndex],turn='T'+displayTurn(event),position=(replayIndex+1)+' / '+events.length;
+  range.value=String(replayIndex);
+  range.setAttribute('aria-valuetext',turn+'　'+position);
+  focus.querySelector('.badge').textContent=turn;
+  focus.querySelector('strong').textContent=actor(event.player)+'：'+event.text;
+  focus.querySelector('.small').textContent=position;
+  for(const b of controls.querySelectorAll('[data-turn]')){
+   const target=replayTarget(events,replayIndex,Number(b.dataset.turn),displayTurn);
+   b.dataset.index=String(target);
+   b.disabled=target===replayIndex;
+  }
+  const next=events.findIndex((e,i)=>i>replayIndex&&['break','finish'].includes(e.type));
+  highlight.disabled=next<0;
+  highlight.dataset.index=String(next);
+  controls.querySelector('[data-delta="-1"]').disabled=replayIndex===0;
+  controls.querySelector('[data-delta="1"]').disabled=replayIndex===last;
+  current?.classList.remove('highlight');
+  current?.removeAttribute('aria-current');
+  current=list.children[replayIndex];
+  current.classList.add('highlight');
+  current.setAttribute('aria-current','step');
+  const box=list.getBoundingClientRect(),row=current.getBoundingClientRect();
+  if(row.top<box.top||row.bottom>box.bottom)list.scrollTop+=row.top-box.top-Math.max(0,(box.height-row.height)/2);
+ }
+ play.disabled=last===0;
+ range.addEventListener('pointerdown',pause);
+ range.addEventListener('input',()=>{pause();seek(range.valueAsNumber)});
+ controls.addEventListener('click',event=>{
+  const button=event.target.closest('[data-action]');
+  if(!button||button.disabled)return;
+  event.stopPropagation();
+  const playing=!!replayTimer;
+  pause();
+  if(button===play){
+   if(playing)return;
+   if(replayIndex===last)seek(0);
+   play.setAttribute('aria-label','一時停止');
+   play.innerHTML=icon('pause',14);
+   replayTimer=setInterval(()=>{
+    if(view!=='replay'||!controls.isConnected){pause();return}
+    seek(replayIndex+1);
+   },700);
+  }else seek(button.dataset.delta?replayIndex+Number(button.dataset.delta):Number(button.dataset.index));
+ });
+ pause();
+ seek(replayIndex);
+}
 function render(){if(!['manual','online'].includes(view))boardOverviewState=observeBoardOverview(boardOverviewState,null);if(edit&&view!=='editor')flushEditorDraft();if(view==='home')renderHome();else if(view==='duel')renderDuelHub();else if(view==='records')renderRecords();else if(view==='tournament')renderLocalTournament();else if(view==='deck')renderSavedDeck();else if(view==='account')renderAccount();else if(view==='online')renderOnline();else if(view==='editor')renderEditor();else if(view==='challenge')renderHeroChallenge();else if(view==='strongest')renderStrongestCPU();else if(view==='beginner')renderBeginnerPractice();else if(view==='practice')renderPracticeScenarios();else if(view==='battle')renderMatch();else if(view==='analysis')renderAnalysis();else if(view==='history')renderHistory();else if(view==='manual')renderManual();else if(view==='replay')renderReplay();else renderDecks();applyTextSize(root,displayPreferences.textSize);if(view!=='online')nextActionDrag.sync(view==='manual'?manualNextActionPrompt?.owner:null);}
 function norm(s){return String(s).normalize('NFKC').toLowerCase().replace(/[\s・･「」『』《》ー\-―_!！?？。、,:：/\\()（）]/g,'');}
 function showOCRPicker(index){showDialog('カード名を修正',`<input id="ocr-card-search" class="field" placeholder="カード名を検索" data-index="${index}" aria-label="修正するカード名を検索"><div id="ocr-search-results" class="mt16">カード名の一部を入力してください。</div>`);$('#ocr-card-search').focus();}
@@ -1841,13 +1933,6 @@ document.addEventListener('click',async event=>{
  else if(action==='manual-change-deck')showRetryDecks();
  else if(action==='manual-retry-deck')retryManualBattle(saved.decks.find(d=>d.id===id));
  else if(action==='manual-replay'){replayData={state:clone(battle.state),spectator:!!battle.spectator,title:battle.decks.map(deckTitle).join(' vs ')};replayIndex=0;view='replay';render();}
- else if(action==='replay-highlight'){
-  const next=replayData.state.log.findIndex((event,i)=>i>replayIndex&&['break','finish'].includes(event.type));
-  if(next<0)toast('この先にブレイク・決着の記録はありません');else{replayIndex=next;render();}
- }
- else if(action==='replay-step'){replayIndex=Math.max(0,Math.min(replayData.state.log.length-1,replayIndex+Number(el.dataset.delta)));render();}
- else if(action==='replay-jump'){clearInterval(replayTimer);replayTimer=null;replayIndex=a;render();}
- else if(action==='replay-play'){if(replayTimer){clearInterval(replayTimer);replayTimer=null;render();}else{if(replayIndex===replayData.state.log.length-1)replayIndex=0;replayTimer=setInterval(()=>{if(view!=='replay'){clearInterval(replayTimer);replayTimer=null;return;}if(replayIndex<replayData.state.log.length-1)replayIndex++;else{clearInterval(replayTimer);replayTimer=null;}render();},700);render();}}
  }catch(e){toast(e.message||'操作を完了できませんでした');console.error(e);}
 });
 const searchInputIds=new Set(['tournament-deck-search','home-deck-search','deck-card-search','starter25-search','manual-choice-search','ocr-card-search','card-search','opponent-search']);
@@ -1874,7 +1959,7 @@ document.addEventListener('compositionend',event=>{const e=event.target;if(!sear
  // after the committed text is available, without removing a live IME field.
  Promise.resolve().then(()=>applySearchInput(e));
 });
-document.addEventListener('input',event=>{const e=event.target;if(e.id==='online-code'){onlineCode=e.value;return;}if(e.id==='online-number'){onlineNumberDraft={context:onlineNumberContext(),value:e.value};return;}if(e.dataset?.issueField){updateScreenshotIssueField(e);return;}if(searchInputIds.has(e.id)){if(!event.isComposing&&!composingSearchInputs.has(e))applySearchInput(e);return;}if(e.id==='deck-tags'&&edit){edit.tags=normalizeDeckTags(e.value);clearTimeout(draftTimer);draftTimer=setTimeout(flushEditorDraft,300);return;}if(e.id==='deck-name'&&edit){edit.name=e.value;const label=$('[data-draft-status]');if(label)label.textContent='下書きを保存中…';clearTimeout(draftTimer);draftTimer=setTimeout(flushEditorDraft,300);return;}if(e.id==='replay-range'){replayIndex=Number(e.value);render();}});
+document.addEventListener('input',event=>{const e=event.target;if(e.id==='online-code'){onlineCode=e.value;return;}if(e.id==='online-number'){onlineNumberDraft={context:onlineNumberContext(),value:e.value};return;}if(e.dataset?.issueField){updateScreenshotIssueField(e);return;}if(searchInputIds.has(e.id)){if(!event.isComposing&&!composingSearchInputs.has(e))applySearchInput(e);return;}if(e.id==='deck-tags'&&edit){edit.tags=normalizeDeckTags(e.value);clearTimeout(draftTimer);draftTimer=setTimeout(flushEditorDraft,300);return;}if(e.id==='deck-name'&&edit){edit.name=e.value;const label=$('[data-draft-status]');if(label)label.textContent='下書きを保存中…';clearTimeout(draftTimer);draftTimer=setTimeout(flushEditorDraft,300);return;}});
 document.addEventListener('change',async event=>{const e=event.target;
  if(e.dataset?.deleteDeckId&&deckDeletion&&!deckDeletion.confirmed){
   const id=e.dataset.deleteDeckId;

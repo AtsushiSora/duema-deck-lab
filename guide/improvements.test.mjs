@@ -72,6 +72,8 @@ test('replay navigation moves to first event of a neighboring round',()=>{
  const log=[1,1,2,2,3,3];
  assert.equal(replayTarget(log,3,-1,n=>n),0);
  assert.equal(replayTarget(log,3,1,n=>n),4);
+ assert.equal(replayTarget(log,1,-1,n=>n),1);
+ assert.equal(replayTarget(log,4,1,n=>n),4);
  assert.match(nextPractice({log:[{type:'phase',player:0}]}),/攻撃記録/);
 });
 test('click report requires distinct supplied IDs, missing measurements remain unknown',()=>{
