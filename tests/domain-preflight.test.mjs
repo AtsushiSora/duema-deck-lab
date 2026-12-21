@@ -11,7 +11,12 @@ function stage(t){
   const dir=mkdtempSync(join(tmpdir(),'duel-preflight-'));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
   writeFileSync(join(dir,'game-cards.json'),'{"cards":[]}');
-  writeFileSync(join(dir,'online-compatibility.js'),'export const ONLINE_COMPATIBILITY={"rulesHash":"'+hash+'"};\n');
+  const engineVersion='0.605.95',version='0.722.105';
+  writeFileSync(join(dir,'online-compatibility.js'),'export const ONLINE_COMPATIBILITY='+JSON.stringify({rulesHash:hash,engineVersion,supportedCards:0})+';\n');
+  writeFileSync(join(dir,'release.json'),JSON.stringify({version,engineVersion}));
+  writeFileSync(join(dir,'engine.js'),"export const ENGINE_VERSION='"+engineVersion+"';");
+  writeFileSync(join(dir,'app-updates.js'),"export const APP_VERSION='"+version+"';");
+  writeFileSync(join(dir,'index.html'),'<script type="module" src="app.js?v='+version+'"></script>');
   return dir;
 }
 
@@ -41,4 +46,17 @@ test('mismatched local card data stops before a request',async t=>{
   const dir=stage(t);
   writeFileSync(join(dir,'game-cards.json'),'{}');
   await assert.rejects(verifyBattleRelease(dir,()=>assert.fail()),/互換情報/);
+});
+
+test('a correct rules hash cannot hide a mixed deployment',async t=>{
+  for(const [file,body,reason] of [
+    ['online-compatibility.js','export const ONLINE_COMPATIBILITY='+JSON.stringify({rulesHash:hash,engineVersion:'0.605.95',supportedCards:1})+';',/対戦カード/],
+    ['engine.js',"export const ENGINE_VERSION='0.605.94';",/エンジン/],
+    ['app-updates.js',"export const APP_VERSION='0.722.104';",/更新情報/],
+    ['index.html','<script type="module" src="app.js?v=0.722.104"></script>',/ホーム/]
+  ]){
+    const dir=stage(t);
+    writeFileSync(join(dir,file),body);
+    await assert.rejects(verifyBattleRelease(dir,()=>assert.fail('should stop before requesting the API')),reason);
+  }
 });

@@ -1,4 +1,4 @@
-import test from'node:test';import assert from'node:assert/strict';import{e,data,PRESETS,setup,give,inst,act}from'./target-fixture.mjs';import{put,pick,playFace}from'./target8500-twin-fixture.mjs';import{strongestCardRoles,strongestCardSupport}from'../dist/strongest-card-roles.js';import{STRONGEST_BUILD_VERSION,strongestDeckKey,buildStrongestCPU,validStrongestBuild,arrangeStrongestCPU}from'../dist/strongest-cpu.js';
+import test from'node:test';import assert from'node:assert/strict';import{e,data,PRESETS,setup,give,inst,act}from'./strongest-cpu-fixture.mjs';import{put,pick,playFace}from'./target8500-twin-fixture.mjs';import{strongestCardRoles,strongestCardSupport}from'../dist/strongest-card-roles.js';import{STRONGEST_BUILD_VERSION,strongestDeckKey,buildStrongestCPU,validStrongestBuild,arrangeStrongestCPU}from'../dist/strongest-cpu.js';
 const FLY='dm24sp2-001',BOL='dmex17-011',MARCO='dmrp17-s02',JO='dmrp20-km1',N='dm01-108',F='dm01-097';
 const make=(name,ids)=>({name,format:'original',cards:ids.map(id=>({id,count:4}))});
 const zenith=make('水晶ゼニス',['dm24sp2-002','dm23ex3-S08','dm23ex3-S06','dm23ex3-029','dm23ex3-073','dm24sp2-009','dm24sp2-010','dm01-106',N,F]);

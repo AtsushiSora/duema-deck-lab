@@ -12,8 +12,19 @@ export async function verifyBattleRelease(dir,send=fetch){
   const expected=createHash('sha256').update(definitions).digest('hex');
   const source=readFileSync(join(dir,'online-compatibility.js'),'utf8');
   const encoded=source.match(/^export const ONLINE_COMPATIBILITY=(\{.*\});$/m)?.[1];
-  if(!encoded||JSON.parse(encoded).rulesHash!==expected)
+  const info=encoded&&JSON.parse(encoded);
+  if(!info||info.rulesHash!==expected||info.supportedCards!==JSON.parse(definitions).cards?.length)
     throw Error('出力内の対戦カードと互換情報が一致しません。再ビルドしてください。');
+  // A partially copied release can have a perfectly valid rules hash but load
+  // the previous engine or report the previous app version to support.
+  const read=name=>readFileSync(join(dir,name),'utf8');
+  const {version,engineVersion}=JSON.parse(read('release.json'));
+  if(!/^\d+\.\d+\.\d+$/.test(engineVersion)||info.engineVersion!==engineVersion||
+    !read('engine.js').includes("export const ENGINE_VERSION='"+engineVersion+"';"))
+    throw Error('出力内の対戦エンジンと互換情報の版が一致しません。');
+  if(!/^\d+\.\d+\.\d+$/.test(version)||!read('app-updates.js').includes("export const APP_VERSION='"+version+"';")||
+    !read('index.html').includes('src="app.js?v='+version+'"'))
+    throw Error('ホームと更新情報の版が一致しません。');
   const res=await send(origin+'/api/duel',{
     method:'GET',credentials:'omit',redirect:'error',cache:'no-store',
     headers:{Accept:'application/json'},signal:AbortSignal.timeout(15000)

@@ -1,6 +1,6 @@
 // Test only local files in an isolated browser profile. No user data or real image requests.
 import assert from 'node:assert/strict';
-import {existsSync} from 'node:fs';
+import {existsSync,readFileSync} from 'node:fs';
 import {resolve,sep} from 'node:path';
 import {PRESETS} from '../dist/decks.js';
 const {chromium,webkit}=await import(process.env.PLAYWRIGHT_PATH||'playwright');
@@ -61,7 +61,9 @@ async function checkReport(link,printing){
   const params=new URLSearchParams(url.hash.split('?')[1]);
   assert.deepEqual([...params.keys()].sort(),printing?['card','number','version']:['version']);
   await tab.locator('#report-fields').waitFor();
-  assert.match(await tab.innerText('#report-version'),/v\d+\.\d+\.\d+/);
+  const release=JSON.parse(readFileSync(resolve(combined,'release.json'),'utf8'));
+  assert.equal(params.get('version'),release.version);
+  assert.equal(await tab.innerText('#report-version'),'対戦アプリのバージョン　v'+release.version);
   if(printing){
     assert.match(await tab.inputValue('[name=card]'),/パーフェクト・ギャラクシー/);
     assert.equal(await tab.inputValue('[name=number]'),printing.toUpperCase());
