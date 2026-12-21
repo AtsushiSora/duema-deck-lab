@@ -36,6 +36,23 @@ function harness({empty=false}={}){
  return {read,root,dialog,fields,writes,errors,async change(id,value){await listeners.change({target:{id,value,checked:!!value,matches:()=>false}});assert.deepEqual(errors,[]);},async click(action,extra={}){const html=dialog.open?dialog.innerHTML:root.innerHTML;assert.ok([...html.matchAll(/<button\b([^>]*)>/g)].some(([,a])=>a.includes(`data-action="${action}"`)&&Object.entries(extra).every(([k,v])=>a.includes(`data-${k}="${v}"`))&&!/\bdisabled\b/.test(a)),`available ${action} ${JSON.stringify(extra)}`);await listeners.click({target:{closest:()=>({dataset:{action,...extra},closest:()=>null})}});assert.deepEqual(errors,[]);}};
 }
 test('fresh entry is the four-action home with no persistent bottom navigation or sidebar and no saved-data changes',()=>{const h=harness();assert.equal(h.read('view'),'home');for(const target of ['duel','decks','records','account'])assert.match(h.root.innerHTML,new RegExp('data-view="'+target+'"'));assert.ok(!h.root.innerHTML.includes('class="bottom-nav"'));assert.ok(!h.root.innerHTML.includes('class="sidebar"'));assert.equal(h.writes.length,0);assert.match(h.root.innerHTML,/メニューを開く/);});
+test('home help follows the live counts and reports include only card information and the app version',async()=>{
+ const h=harness();
+ for(const base of ['https://duema-deck-lab.com','']){
+   if(!base)h.read("location.origin='https://duema-deck-lab.com';renderHome()");
+   const html=h.root.innerHTML;
+   assert(html.indexOf('home-help')>html.indexOf('dashboard-foot'));
+   for(const path of ['about','terms','privacy','faq','contact'])assert(html.includes('href="'+base+'/'+path+'/"'));
+   assert(html.includes('href="'+base+'/contact/#card-report?version='+updates.APP_VERSION+'"'));
+   const link=h.read(`cardReportLink({id:'dm01-100',name:'火 & 光',log:'PRIVATE'},'dm24sd1-012')`);
+   assert(link.includes('card='+encodeURIComponent('火 & 光')+'&amp;number=dm24sd1-012'));
+   assert(!link.includes('PRIVATE'));
+ }
+ await h.click('nav',{view:'duel'});
+ assert.doesNotMatch(h.root.innerHTML,/home-help|card-report-link/);
+ h.read("location.origin='https://duema-deck-lab.netlify.app';renderHome()");
+ assert.doesNotMatch(h.root.innerHTML,/home-help|card-report-link/);
+});
 test('the home guide opens separately on the public app hosts and stays out of play',async()=>{
  const h=harness();
  assert.match(h.root.innerHTML,/class="home-supplies-link" href="https:\/\/duema-deck-lab\.com\/guide\/"/);

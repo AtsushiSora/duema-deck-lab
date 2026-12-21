@@ -37,6 +37,30 @@ try{
       };
       return {page,capture,fits};
     }
+    if(process.argv.includes('--report-only')||!process.argv.some(s=>s.endsWith('-only'))){
+      const {page,capture,fits}=await openPage();
+      await page.goto(origin+'/cards/dm01-100/');
+      await page.selectOption('#edition','dm24sd1-012');
+      await page.click('#report-this-card');
+      await page.waitForSelector('#report-fields');
+      assert.match(await page.inputValue('[name=card]'),/ブレイズ/);
+      assert.equal(await page.inputValue('[name=number]'),'DM24SD1-012');
+      await fits();
+      await capture('card-report');
+      await page.fill('[name=problem]','   ');
+      await page.click('#copy-report');
+      assert.equal(await page.innerText('#report-status'),'');
+      // Exercise the manual copy path without touching the clipboard or opening mail.
+      await page.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}));
+      await page.fill('[name=problem]','1行目 & ? #\n2行目');
+      await page.click('#copy-report');
+      const text=await page.inputValue('#report-text');
+      assert(text.includes('DM24SD1-012')&&text.includes('1行目 & ? #\n2行目'));
+      await page.fill('[name=problem]','変更');
+      assert(await page.isHidden('#report-text'));
+      await page.close();
+      if(process.argv.includes('--report-only'))continue;
+    }
     if(process.argv.includes('--mascots-only')){
       const {page,capture,fits}=await openPage();
       page.setDefaultTimeout(9000);

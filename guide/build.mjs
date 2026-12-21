@@ -471,7 +471,7 @@ function detail(c){
     ${substitutes.size?'<details class="box"><summary>入れ替え・比較候補を見る</summary><p>条件や効果は異なります。「使い方」で違いを確認してください。</p>'+suggestions(substitutes,'役割やコストから比べる')+'</details>':''}
     </section>
     <section id="detail-recent" hidden><div class="heading"><h2>最近見たカード</h2><button type="button" class="clear-recent">履歴を消す</button></div><div class="recent-strip"></div></section>
-    ${pairLink}<a class="more" href="/cards/">カード一覧へ →</a>`,Boolean(intro||strategyNotes[id]||rows||first||family||citations));
+    ${pairLink}<div class="detail-links"><a id="report-this-card" href="/contact/#card-report">このカードの不具合を報告</a><a class="more" href="/cards/">カード一覧へ →</a></div>`,Boolean(intro||strategyNotes[id]||rows||first||family||citations));
 }
 for(const c of cards)detail(c);
 const recipe=content[15].body.split('\n').filter(l=>l.startsWith('|')).slice(2,-1).map(line=>{
@@ -585,8 +585,30 @@ function supplyLinks(id){
   return '<section class="products">'+first+'<div><h3>'+e(alt.name)+'</h3><p>'+e(alt.tip)+'</p>'+(ads.get(alt.key)||'')+
     storeLink('楽天市場で'+alt.name+'を見る',alt.name,destinations.get(alt.key))+'</div></section>';
 }
+const reportForm=`<section id="card-report" aria-labelledby="report-title">
+  <h2 id="report-title">カードの不具合報告</h2>
+  <small>必須項目はカード名と起きたことの2つです。</small>
+  <form id="report-fields" hidden autocomplete="off">
+    <label>カード名 <em>必須</em><input name="card" required maxlength="160" placeholder="例：ヘブンズ・ゲート"></label>
+    <div class="report-pair">
+      <label>収録番号<input name="number" maxlength="60" placeholder="分かれば入力"></label>
+      <label>発生した場面<select name="scene"><option value="">選択（任意）</option><option>CPU対戦</option><option>友達対戦</option><option>大会・自動対戦</option><option>デッキ編集</option><option>カード一覧・詳細</option><option>その他</option></select></label>
+    </div>
+    <label>起きたこと <em>必須</em><textarea name="problem" required rows="3" maxlength="1200" placeholder="例：呪文を唱えた後、手札のブロッカーを選べませんでした。"></textarea></label>
+    <label>本来の動き・再現手順（任意）<textarea name="expected" rows="2" maxlength="800" placeholder="直前の操作や、どうなるはずだったか"></textarea></label>
+    <small id="report-version" hidden></small>
+    <small>個人情報やルーム番号は書かないでください。<br><a href="/privacy/" target="_blank" rel="noopener">個人情報の取り扱い ↗</a></small>
+    <div class="report-actions"><button type="submit">メールアプリで開く</button><button type="button" class="sub" id="copy-report">報告文をコピー</button></div>
+    <small>メールアプリで内容を確認して送信してください。開かない場合は報告文をコピーし、下記の宛先にお送りください。</small>
+    <div id="report-status" role="status"></div>
+    <textarea id="report-text" aria-label="コピー用の報告文" rows="6" readonly hidden></textarea>
+  </form>
+  <a class="report-address" href="mailto:duema.decklab@gmail.com">duema.decklab@gmail.com</a>
+  <script type="module" src="/card-report.js"></script>
+</section>`;
 function articleText(id,body){
   const html=markdown(body,byName).replace('<p>{{budget}}</p>',budget);
+  if(id===10)return html.replace('<p>{{card-report}}</p>',reportForm);
   if(![17,18,24].includes(id)&&!supplyArticles.has(id))return html;
   const [intro,...parts]=html.split('<h2>');
   if(supplyArticles.has(id))return intro+supplyLinks(id)+parts.map(p=>'<h2>'+p).join('');

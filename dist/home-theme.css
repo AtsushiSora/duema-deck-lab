@@ -83,3 +83,19 @@ body.home-screen{background:#000;color:#f8efcf;color-scheme:dark}
 .home-intro p{margin:6px 0}
 .home-intro nav{display:flex;flex-wrap:wrap;gap:0 16px;margin-top:10px}
 .home-intro a{color:#f2d69a;text-decoration:underline;text-underline-offset:4px;padding:9px 0}
+
+/* Keep the support links below the deck counts, separate from play. */
+.home-help{max-width:46rem;margin:14px auto 0;border-block:1px solid #d8bd713d;padding:6px 0 10px}
+.home-help>div{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 clamp(10px,3.2vw,26px)}
+.home-help a,.card-report-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.home-help a{color:#d3dcdb;font-size:clamp(11px,3.25vw,14px);text-decoration:none}
+.home-help>div:last-child a{font-size:clamp(12px,3.6vw,15px)}
+.home-help .card-report-link{border:1px solid #ae8a46;border-radius:9px;background:#092b2b;color:#f8dc98;padding:0 13px;gap:5px}
+@media(max-width:360px){
+ .home-help>div:first-child{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+ .home-help>div:first-child a{font-size:13px}
+}
+.home-help a:hover,.home-help a:focus-visible{color:#ffe6a8;text-decoration:underline}
+.home-help a:focus-visible{outline:2px solid #9affdf;outline-offset:2px}
+.home-help+.home-intro{margin-top:4px}
+#dialog .card-report-link{display:flex;width:fit-content;gap:4px;color:inherit}

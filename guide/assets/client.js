@@ -329,7 +329,12 @@ if(picker){
       if(id===picker.value)get('chosen').textContent='コピーしました';
     }catch{get('chosen').textContent='長押しでコピー　'+number().toUpperCase()}
   };
+  const reportLink=get('report-this-card');
   function change(){
+    if(reportLink){
+      const params=new URLSearchParams({card:get('card-name').textContent.trim(),number:picker.value?number():''});
+      reportLink.href='/contact/#card-report?'+params;
+    }
     if(!picker.value)return;
     copy.hidden=false;
     get('official').hidden=false;
@@ -360,7 +365,7 @@ if(picker){
       refreshPrice();
     });
   }
-  if(initial)change();
+  change();
   if(Object.keys(products).length)watchQuotes(refreshPrice);
   initReading(picker);
   import('./collection.js').then(m=>m.initCounter(picker),()=>{

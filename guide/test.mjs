@@ -255,6 +255,10 @@ test('internal links, ads, canonical URLs and sitemap',()=>{
   for(const url of map)assert(reachable.has(url.slice(origin.length))&&graph.has(url.slice(origin.length)),url);
   for(const target of targets)assert(existsSync(new URL(output+file(target),import.meta.url)),target);
   assert(get('/cards/dmrp21-007/').includes('G・ストライク'));
+  const contact=get('/contact/');
+  assert(contact.includes('id="card-report"')&&contact.includes('src="/card-report.js"'));
+  assert(!contact.includes('{{card-report}}'));
+  assert(get('/cards/dm01-100/').includes('id="report-this-card" href="/contact/#card-report"'));
   assert(get('/contact/').includes('mailto:duema.decklab@gmail.com'));
   assert(get('/decks/dm24-sd2/').includes('/cards/dm16-007/'));
 });
