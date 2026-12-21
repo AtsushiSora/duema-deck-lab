@@ -678,7 +678,7 @@ test('DM26-RP4 guide maps every printing and all four pieces to the correct face
 });
 
 import {milestones,photoKey,planReviews} from './queue.mjs';
-import {report,guidePaths} from './metrics.mjs';
+import {report,guidePaths,reportPages} from './metrics.mjs';
 import {checkFiles,checkPublicContent,photoPages} from './output.mjs';
 import {fileURLToPath} from 'node:url';
 import {nameKey} from '../dist/catalogue.js';
@@ -750,6 +750,26 @@ test('a second printing does not advance any Rakuten review milestone',()=>{
     }
     assert(!queue.some(x=>x.card.id===withPrint.id));
     if(queue.length)assert.equal(queue[0].rank,n+1);
+  }
+});
+test('monthly traffic includes all public card and product articles without admitting private URL data',()=>{
+  const known=reportPages(read('/sitemap.xml'),cards);
+  for(const {id,name} of cards)assert.equal(known.get(cardPath(id)),name,id);
+  for(const path of archivePages)assert(known.has(path),path);
+  for(const path of deckPaths)assert(known.has(path),path);
+  const rows=['/cards/dm01-079/','/cards/sets/dm01/','/cards/dm26rp4/','/decks/meta/jokers/'];
+  const input={month:'2026-12',pages:rows.map((path,i)=>({path,views:i+1,clicks:i?null:0,impressions:null})),
+    rakuten:{clicks:null,orders:null,confirmedYen:null}};
+  const result=report(input,known);
+  assert.match(result,/カードの閲覧数上位.*ファントム・フィッシュ/);
+  assert.match(result,/カードの検索クリック数上位.*全ページが0件/);
+  assert.match(result,/デッキの検索クリック数上位.*未集計/);
+  assert.match(result,/デッキの閲覧数上位.*赤零ジョーカーズ/);
+  assert.match(result,/商品特集の閲覧数上位.*DM26-RP4.*DM-01/);
+  assert.doesNotMatch(result,/カードの閲覧数上位.*DM26-RP4/);
+  for(const path of ['/','/cards/unknown/','/cards/sets/unknown/','/cards/dm01-079/?q=test','/guide/#deck=abc','/decks/list/']){
+    input.pages[0].path=path;
+    assert.throws(()=>report(input,known),/記事パス/,path);
   }
 });
 test('offline monthly report ranks pages without exposing visitor details or attributing orders',()=>{

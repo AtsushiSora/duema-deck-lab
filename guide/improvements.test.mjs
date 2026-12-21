@@ -354,6 +354,18 @@ test('月別比較は共通の取得済みページだけを数え、未取得�
  assert.throws(()=>compareMonths(current,{...prev,asOf:'2026-12-18'},known));
  assert.throws(()=>compareMonths(current,{...prev,rakuten:{...prev.rakuten,scope:'account'}},known));
 });
+test('楽天商品の前月比較は掲載元の範囲を明示し、両月に値がある商品番号だけを比較する',()=>{
+  const make=(month,products)=>({month,pages:[],rakuten:{scope:'account',clicks:null,orders:null,confirmedYen:null,
+    products:products.map(([id,clicks])=>({id,clicks}))}});
+  const previous=make('2026-11',[['red',0],['blue',8],['unreported',null],['old',12]]);
+  const current=make('2026-12',[['blue',0],['red',4],['unreported',3],['new',90]]);
+  const result=compareMonths(current,previous,new Set());
+  assert.match(result,/楽天（アカウント全体）のクリック数が増えた商品　red 0件 → 4件/);
+  assert.match(result,/クリック数が減った商品　blue 8件 → 0件/);
+  assert.doesNotMatch(result,/unreported|old|new/);
+  assert.match(result,/確定報酬　未集計/);
+  assert.match(compareMonths(current,make('2026-11',[]),new Set()),/比較できる商品なし/);
+});
 test('個別デッキの上位には比較記事・入口・一覧を含めない',()=>{
  const rows=['meta','starter','beginner','budget','meta/jokers','dm24-sd2'].map((slug,i)=>({path:'/decks/'+slug+'/',views:8-i,clicks:2}));
  for(const text of leaders(rows).slice(2)){
