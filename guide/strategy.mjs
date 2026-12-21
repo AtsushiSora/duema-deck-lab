@@ -339,9 +339,12 @@ function exampleOdds(byID,example,common){
   return `<h4>最初の5枚にそろう確率</h4><p>${e(d.event)}の${e(d.result)}デッキ（メイン${size}枚）の例です。このカード${count}枚と<a href="${cardPath(common)}">${e(other.name)}</a>${n}枚を採用しています。</p>
     <p>このカードが1枚以上ある確率は${percent(odds.single)}、両方が1枚以上ある確率は${percent(odds.both)}です。</p><small>掲載構成から無作為に5枚引く計算です。開始時の特殊処理や追加ドローは含みません。同時採用の例で、コンボの成功率ではありません。</small>`;
 }
-export function strategyGuide(card,faces,byID,tagsFor,note,comparison,matchups,example,common,playbook){
+export function strategyGuide(card,faces,byID,tagsFor,note,comparison,matchups,example,common,playbook,gr){
   const tactic=eventTactics[card.id],twin=twinTactics[card.id];
-  if(tactic){
+  if(gr?.compare){
+    const [peer,body]=gr.compare;
+    comparison={other:byID.get(peer),body,heading:'超GRの候補を比べる'};
+  }else if(tactic){
     const [peer,body]=tactic.compare;
     comparison={other:byID.get(peer),body,heading:'役割を比べる'};
   }
@@ -353,11 +356,11 @@ export function strategyGuide(card,faces,byID,tagsFor,note,comparison,matchups,e
     const other=byID.get(id);
     if(id&&(!other||id===card.id))throw Error('組み合わせを確認 '+card.id+' / '+id);
     const label=face.name?.split(/\s*\/\s*/)[i]||face.name||face.typeText;
-    const when=timing(text);
+    const when=gr?.timing??timing(text);
     const heading=faces.length>1?'<h3>'+e(label)+'</h3>':'';
     const link=other?'<a href="'+cardPath(id)+'">'+e(other.name)+'</a>':'';
     const wave=/^ウェーブストライカー/m.test(text);
-    const choice=wave?'場にほかのウェーブストライカーが2体以上いることが条件です。'+(entry.test(text)?'登場時の能力を使いたいなら、このクリーチャーを3体目以降に出します。':'条件を維持できるか、攻撃やブロックで仲間を失う前に確認します。'):specific?'':decision(face,text,tags);
+    const choice=wave?'場にほかのウェーブストライカーが2体以上いることが条件です。'+(entry.test(text)?'登場時の能力を使いたいなら、このクリーチャーを3体目以降に出します。':'条件を維持できるか、攻撃やブロックで仲間を失う前に確認します。'):specific||gr?'':decision(face,text,tags);
     const compare=comparison&&comparison.other.id!==id?'<h4>'+e(comparison.heading||'同じ文明・コストで比較')+'</h4><p><a href="'+cardPath(comparison.other.id)+'">'+e(comparison.other.name)+'</a>'+e(comparison.body)+'</p>':'';
     return '<section class="strategy-face">'+heading+
       (when?'<small>能力のタイミング　'+e(when)+'</small>':'')+

@@ -42,6 +42,37 @@ test('出し方を限定する条件と相手の登場を止める能力を実�
   assert.match(first('dm25rp4-S05'),/登場時・攻撃時・D・D・Dで出た時/);
 });
 
+test('GRの条件・使うタイミング・自壊の選択を各カードの説明と照合する',()=>{
+  const page=id=>get(cardPath(id)).split('<div class="tips"><h2>使い方</h2>')[1].split('</details>')[0];
+  const roles=new Set();
+  for(const card of appCards.filter(c=>c.gr&&c.text.includes('マナドライブ'))){
+    const {id}=card,txt=card.text.normalize('NFKC'),body=page(id);
+    const [,n,need]=txt.match(/(\d+)枚以上で(.+?)があれば/);
+    const condition=need+'を含むマナ'+n+'枚以上';
+    const timing=txt.includes('離れた時')?'場を離れた時':txt.includes('が攻撃する時')?'攻撃時':
+      txt.includes('出た時')?'登場時':txt.includes('はじめてクリーチャーで攻撃')?'各ターンの最初の攻撃時':'条件を満たしている間';
+    assert(body.split('</p>')[0].includes(condition),id);
+    assert(body.includes('能力のタイミング　'+timing+'<'),id+' '+timing);
+    assert.equal(body.includes('破壊すると、◇能力'),txt.includes('◇能力'),id);
+    assert(body.includes('マナドライブ'+n+'　'),id);
+    assert.doesNotMatch(body,/マナドライブの目安は|GR召喚で戦力を追加|GR召喚の前にマナの枚数と文明/,id);
+    const role=body.match(/採用の狙い　([^<]+)/)[1];
+    assert(!roles.has(role),id);
+    roles.add(role);
+    if(card.limit===0)assert.match(body,/採用不可/);
+  }
+  assert.match(page('dmrp12-045'),/相手の手札を見て[\s\S]*超GRの候補を比べる[\s\S]*ソゲキ/);
+  assert.match(page('dmrp11-082'),/相手が捨てる札を選ぶ/);
+  assert.match(page('dmrp10-021'),/手札は見ないで選ぶ/);
+  assert.match(page('dmrp12-057'),/回収を見送ればマナは1枚増える/);
+  assert.match(page('dmrp10-029'),/ラフシアⅢ自身のパワーが、バトル中は3000から6000/);
+  assert.match(page('dm24rp4-060'),/コストの異なるエレメントが3つ以上[\s\S]*2000から12000/);
+  assert.match(page('dm29-032'),/17000に。ゴッドから攻撃された場合は14000/);
+  assert.match(page('dmex07-001'),/出た攻撃役を止める/);
+  assert.match(page('dmrp12-m01'),/合計8枚[\s\S]*合計20枚/);
+  assert.match(page('dmex05-002'),/相手の墓地すべて/);
+});
+
 test('all app cards and selectable art have a matching page',()=>{
   assert.deepEqual(new Set(cards.map(c=>c.id)),new Set(appCards.filter(c=>!c.deckSelectionError).map(c=>c.id)));
   assert.equal(cards.length,new Set(cards.map(c=>c.id)).size);
@@ -121,7 +152,11 @@ test('all app cards and selectable art have a matching page',()=>{
     if(c.id==='dm26rp4-055')assert(usage.includes('次の相手ターンの守りには数えない'));
     if(c.id==='dm26rp4-S004')assert(usage.includes('1枚ずつ選んで捨てる'));
     if(c.type==='タマシード')assert.doesNotMatch(plan[2],/登場時の能力と本体を使い分ける|次の攻撃や進化元に使えるか/,c.id);
+    assert.doesNotMatch(html,/日本一決定戦\s+日本一決定戦/,c.id);
     if(zone)assert.equal(plan[1],zone,c.id);
+    if(zone&&html.includes('公式の大会リストで採用枚数を見る'))
+      assert.doesNotMatch(plan[2],/掲載中の構成に採用例はありません/,c.id);
+    assert.doesNotMatch(plan[2],/パワー2000の味方にこの強化を使うと/,c.id);
     if(rule.limit===0)assert(plan[2].includes('採用不可'),c.id);
     if(zone||rule.limit<=1||['special','unknown','variable','cell'].includes(plan[1]))assert(!plan[2].includes('試すなら'),c.id);
     for(const [,path] of plan[2].matchAll(/href="([^"]+)"/g))assert(deckPaths.includes(path)||byPath.has(path),c.id+' / '+path);

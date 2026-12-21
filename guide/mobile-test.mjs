@@ -74,6 +74,9 @@ try{
     if(process.argv.includes('--tactics-only')||!process.argv.some(s=>s.endsWith('-only'))){
       const {page,fits}=await openPage();
       for(const [base,id,phrase,other] of [
+        [origin,'dmrp12-045','闇文明を含むマナ5枚以上','dmrp11-082'],
+        [preview,'dmrp10-096','場を離れた時','dmrp12-057'],
+        [origin,'dmrp10-029','3000から6000','dmsd08-020'],
         [origin,'dmrp03-s03','相手のターン開始時','dm01-052'],
         [origin,'dmrp16-s05','ウマキン☆プロジェクト','dm06-062'],
         [preview,'dm22rp1-2A','シビルカウント5達成中の攻撃時','dm16-007'],

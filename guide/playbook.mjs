@@ -312,7 +312,7 @@ export function openingChance(n,size=40){
   return (100*(1-miss)).toFixed(1);
 }
 
-function versus({card,f,faces,mode,zone,t,tags,recipes,raw},decks,byID){
+function versus({card,f,faces,mode,zone,t,tags,recipes,raw,adoption},decks,byID){
   const link=(slug,deck)=>'<a href="'+metaPath(slug)+'">'+e(deck.name)+'</a>';
   if(raw.limit===0)return '現行の構築候補から外し、過去の対戦での役割と今使える手段を比べてください。';
   const opponent=eventTactics[card.id]?.opponent;
@@ -324,6 +324,7 @@ function versus({card,f,faces,mode,zone,t,tags,recipes,raw},decks,byID){
     const {slug,deck}=recipes[0];
     return '採用例　'+link(slug,deck)+'。'+e(deck.plan)+' '+e(deck.weak);
   }
+  if(zone&&adoption)return e(adoption)+(zone==='grCards'?'超GRの残りの枠と、メインデッキでGR召喚できるカードを見比べましょう。':e(EXTRA_DECK_ZONES[zone].label)+'とメインデッキの組み合わせを大会リストで確認できます。');
   if(zone)return '掲載中の構成に採用例はありません。'+e(EXTRA_DECK_ZONES[zone].label)+'を使える形式で、メインの組み方も含めて比較してください。';
   if(card.id==='dmex08-293'||card.id==='dmrp08-s04')return against('genesis','dm25rp2-DM1','水の呪文を止められますが、卍 新世壊 卍があれば魔導具・ドルスザク呪文を唱えられなくする効果を無視できます。');
   if(mode==='unknown'||mode==='special')return '掲載レシピに採用例がなく、条件を確認できるまで特定の相手との相性は保留します。';
@@ -387,13 +388,13 @@ function category(faces,zone){
   return 'main';
 }
 export function createPlaybook(rawById,byID,decks,tagsFor){
-  return (card,faces,examples,recipes)=>{
+  return (card,faces,examples,recipes,{gr,adoption}={})=>{
     const raw=rawById.get(card.id),zone=extraDeckZone(raw);
     const mode=category(faces,zone),f=faces[0],tags=tagsFor(f),t=textOf(f);
     const alternate=costGuide(f);
-    const context={card,faces,raw,zone,mode,f,t,tags,examples,recipes,alternate};
-    const [role,early,mid,end,counter]=planFor(context);
-    const example=routes[card.id]?'':(scenes[card.id]??(alternate||handExchange(t)||manaExchange(t)?'':scenario(context)));
+    const context={card,faces,raw,zone,mode,f,t,tags,examples,recipes,alternate,adoption};
+    const [role,early,mid,end,counter]=gr?.plan??planFor(context);
+    const example=routes[card.id]?'':(scenes[card.id]??(gr||alternate||handExchange(t)||manaExchange(t)?'':scenario(context)));
     const requirement=alternate&&!routes[card.id]?'<p class="play-example"><b>'+e(alternate.name)+'</b>　'+e(alternate.condition)+'</p>':'';
     const matchup=versus(context,decks,byID)||'対応する掲載例は未確認です。';
     const label=routes[card.id]?.[5]||'対策と注意点';

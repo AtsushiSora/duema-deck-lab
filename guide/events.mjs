@@ -29,7 +29,9 @@ export function coverage(records,byID){
     const record=sources.get(url)||features.get(slug);
     if(!record)throw Error('大会の出典を確認 '+slug);
     const {year,event,format}=record;
-    const title=event+(!event.includes('（')&&format?'　'+format.split('：')[0]:'');
+    const label=format&&!event.includes('（')?format.split('：')[0]:'';
+    const suffix=event.endsWith('日本一決定戦')?label.replace(/^日本一決定戦\s+/,''):label;
+    const title=event+(suffix?'　'+suffix:'');
     for(const [id,counts] of Object.entries(entries)){
       if(!byID.has(id)||!counts.length||!counts.every(n=>Number.isInteger(n)&&n>=1&&n<=40))throw Error('大会カードを確認 '+id);
       if(!index.has(id))index.set(id,[]);

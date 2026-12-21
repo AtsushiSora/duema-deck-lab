@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto';
 import {bulletin} from './updates.mjs';
 import {renderArchive,setHistory} from './set-archive.mjs';
 import {addSetPrints,collectSets,archivePath} from './set-index.mjs';
+import {grGuide} from './gr-guide.mjs';
 import {createPlaybook} from './playbook.mjs';
 import {buildMatchups} from './matchups.mjs';
 import {STARTER25_DATA} from '../dist/starter25-data.js';
@@ -416,9 +417,10 @@ function detail(c){
   }).join('');
   const intro=tip?markdown(tip.text,byName)+'<a href="/cards/guide/">相性のよい組み合わせを読む →</a>':notes[id]?'<p>'+e(notes[id])+'</p>':'';
   // Keep editorial notes separate from generated guidance for search and indexing.
+  const gr=grGuide(id,strategyDetails.get(id).faces[0]);
   const usage=intro||faces.map((face,i)=>{
     const label=faces.length>1?face.name?.split(/\s*\/\s*/)[i]||face.name||face.typeText:'';
-    return '<p class="play-advice">'+(label?'<strong>'+e(label)+'</strong>':'')+e(playAdvice(face,tagsFor(face)))+'</p>';
+    return '<p class="play-advice">'+(label?'<strong>'+e(label)+'</strong>':'')+e(gr?.brief??playAdvice(face,tagsFor(face)))+'</p>';
   }).join('')+'<small>カードの情報から自動作成した使い方の例です。</small>';
   const family=geld.includes(c);
   const browseCost=family?faces[1].cost:c.costs[0];
@@ -461,7 +463,7 @@ function detail(c){
     </section>`:''}
     ${prints.length?'<div id="print-options" role="group" aria-label="収録番号を選ぶ" hidden></div>':''}
     </div>
-    <div class="box stats" data-color="${e(civ.split('/')[0])}">${specs}${historyList}${cardHint(c,examples)}<a class="browse" href="/cards/?civ=${encodeURIComponent(civ.split('/')[0])}&amp;cost=${browseCost>=10?'10%2B':browseCost??''}">近い条件のカードを一覧で見る →</a>${checkedAt?`<small class="source-date">カード情報の確認日　<time datetime="${e(checkedAt)}">${e(checkedAt)}</time>　<a href="${e(reference||links.official)}">出典 ↗</a></small>`:''}<div class="tips"><h2>使い方</h2>${usage}${observed}${strategyGuide(c,strategyDetails.get(id).faces,byID,tagsFor,strategyNotes[id],comparisons.get(id),matchups,examples.find(x=>x.main.has(common?.[0])),common?.[0],playbook(c,strategyDetails.get(id).faces,examples,recipes))}</div></div>
+    <div class="box stats" data-color="${e(civ.split('/')[0])}">${specs}${historyList}${cardHint(c,examples)}<a class="browse" href="/cards/?civ=${encodeURIComponent(civ.split('/')[0])}&amp;cost=${browseCost>=10?'10%2B':browseCost??''}">近い条件のカードを一覧で見る →</a>${checkedAt?`<small class="source-date">カード情報の確認日　<time datetime="${e(checkedAt)}">${e(checkedAt)}</time>　<a href="${e(reference||links.official)}">出典 ↗</a></small>`:''}<div class="tips"><h2>使い方</h2>${usage}${observed}${strategyGuide(c,strategyDetails.get(id).faces,byID,tagsFor,strategyNotes[id],comparisons.get(id),matchups,examples.find(x=>x.main.has(common?.[0])),common?.[0],playbook(c,strategyDetails.get(id).faces,examples,recipes,{gr,adoption}),gr)}</div></div>
     <div id="edition-summary" hidden></div>
     <section id="printing" class="box purchase" tabindex="-1"><h2>絵柄と収録番号を確認</h2>
     ${prints.length?'<small>収録番号は'+versions.length+'種類あります。番号を選ぶと、絵柄や購入先を確認できます。</small>':''}
