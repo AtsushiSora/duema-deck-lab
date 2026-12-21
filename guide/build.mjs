@@ -647,7 +647,7 @@ function contactPage(html){
 }
 function articleText(id,body){
   const html=markdown(body,byName).replace('<p>{{budget}}</p>',budget);
-  if(id===25)return html.replace('<p>{{bulletin}}</p>',bulletin(read('updates.json'),paths[21]));
+  if(id===25)return html.replace('<p>{{bulletin}}</p>',bulletin(read('updates.json'),paths[21],process.env.GUIDE_APP_VERSION??read('../dist/release.json').version));
   if(id===10)return contactPage(html);
   if(![17,18,24].includes(id)&&!supplyArticles.has(id))return html;
   const [intro,...parts]=html.split('<h2>');

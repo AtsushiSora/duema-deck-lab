@@ -1,16 +1,18 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {mkdirSync,mkdtempSync,writeFileSync,rmSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
-import {verifyBattleRelease} from '../guide/domain-preflight.mjs';
+import {verifyBattleRelease,verifyDomainPages} from '../guide/domain-preflight.mjs';
 
 const hash=createHash('sha256').update('{"cards":[]}').digest('hex');
 function stage(t){
   const dir=mkdtempSync(join(tmpdir(),'duel-preflight-'));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));
   writeFileSync(join(dir,'game-cards.json'),'{"cards":[]}');
+  mkdirSync(join(dir,'guide'));
+  writeFileSync(join(dir,'guide/index.html'),'<a href="/cards/">カード</a>');
   const engineVersion='0.605.95',version='0.722.105';
   writeFileSync(join(dir,'online-compatibility.js'),'export const ONLINE_COMPATIBILITY='+JSON.stringify({rulesHash:hash,engineVersion,supportedCards:0})+';\n');
   writeFileSync(join(dir,'release.json'),JSON.stringify({version,engineVersion}));
@@ -59,4 +61,44 @@ test('a correct rules hash cannot hide a mixed deployment',async t=>{
     writeFileSync(join(dir,file),body);
     await assert.rejects(verifyBattleRelease(dir,()=>assert.fail('should stop before requesting the API')),reason);
   }
+});
+
+test('案内が欠落した場合と対戦アプリより先の修正状況を掲載する場合は通信前に止める',async t=>{
+  const dir=stage(t);
+  writeFileSync(join(dir,'guide/index.html'),'<a href="/updates/">お知らせ</a>');
+  mkdirSync(join(dir,'updates'));
+  const check=()=>verifyBattleRelease(dir,()=>assert.fail('通信は不要'));
+  await assert.rejects(check(),/修正状況/);
+  writeFileSync(join(dir,'updates/index.html'),'<h2 id="issues" data-app-version="0.722.106">');
+  await assert.rejects(check(),/修正状況/);
+  writeFileSync(join(dir,'updates/index.html'),'<h2 id="issues" data-app-version="0.722.105">');
+  assert.equal(await verifyBattleRelease(dir,async()=>new Response('',{headers:{'X-Duema-Rules':hash}})),hash);
+});
+
+test('統合後のサイトマップでホーム、共有画像と広告の掲載先を確認する',t=>{
+  const dir=stage(t);
+  const base='https://duema-deck-lab.com/';
+  const save=(path,body)=>writeFileSync(join(dir,path),body);
+  const page=url=>'<link rel="canonical" href="'+url+'"><meta property="og:url" content="'+url+'"><meta property="og:image" content="'+base+'share.jpg">';
+  const map=paths=>save('sitemap.xml',paths.map(p=>'<url><loc>'+base+p+'</loc></url>').join(''));
+  mkdirSync(join(dir,'contact'));
+  save('contact/index.html','お問い合わせ');
+  save('index.html',page(base));
+  save('guide/index.html',page(base+'guide/'));
+  map(['','guide/']);
+  assert.throws(()=>verifyDomainPages(dir),/共有画像/);
+  save('share.jpg','test-image');
+  assert.equal(verifyDomainPages(dir),2);
+  for(const paths of [[''],['guide/'],['','guide/','guide/'],['','guide/','%2e%2e%2fprivate/']]){
+    map(paths);
+    assert.throws(()=>verifyDomainPages(dir),/サイトマップ|公開先/);
+  }
+  map(['','guide/']);
+  for(const html of [page(base),page(base+'guide/')+'<meta name="robots" content="noindex,follow">']){
+    save('guide/index.html',html);
+    assert.throws(()=>verifyDomainPages(dir),/検索・共有/);
+  }
+  save('guide/index.html',page(base+'guide/'));
+  save('contact/index.html','https://hb.afl.rakuten.co.jp/');
+  assert.throws(()=>verifyDomainPages(dir),/広告/);
 });

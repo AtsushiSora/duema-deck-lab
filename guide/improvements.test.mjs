@@ -315,7 +315,7 @@ test('両月で測定したページの伸びと落ち込みを指標ごとに�
 test('お知らせには確認済みの対象と許可した状態だけを載せる',()=>{
  const release={date:'2026-12-19',id:'test',name:'test'};
  const issue={date:release.date,id:'T-01',title:'<確認>',note:'例',status:'確認中'};
- const render=arr=>bulletin({release,issues:arr},'/cards/test/');
+ const render=arr=>bulletin({release,issues:arr},'/cards/test/','0.722.104');
  assert.match(render([issue]),/&lt;確認&gt;/);
  assert.throws(()=>render([issue,issue]));
  assert.throws(()=>render([{...issue,status:'未確認'}]));
@@ -346,4 +346,22 @@ test('週ごとの検索では2つの表記を区別し、未確認・0件・順
  assert.match(result,/\/decks\/meta\/jokers\/\|未確認 → 未確認/);
  for(const change of [{final:false},{rows:[base,base]},{from:'2026-12-09',to:'2026-12-15'}])
   assert.throws(()=>compareSearch({previous,current:{...current,...change}}));
+});
+
+test('不具合の修正状況は同梱する対戦アプリの版に合わせる',()=>{
+ const issue={date:'2026-12-21',id:'B-1',title:'カード処理',note:'手札を1枚捨てるように修正しました。',status:'修正済み',fixedIn:'0.722.105',pendingNote:'手札を2枚捨ててしまいます。'};
+ const render=(version,change)=>bulletin({release:{date:issue.date,id:'demo',name:'demo'},issues:[{...issue,...change}]},'/cards/demo/',version);
+ for(const version of ['0.721.120','0.722.99','0.722.104']){
+  const body=render(version);
+  assert(body.includes(issue.pendingNote)&&body.includes('data-fixed="false">対応中'));
+  assert(!body.includes(issue.note));
+ }
+ for(const version of ['0.722.105','0.723.1','1.0.0']){
+  const body=render(version);
+  assert(body.includes(issue.note)&&body.includes('data-fixed="true">修正済み'));
+  assert(!body.includes(issue.pendingNote));
+ }
+ assert.throws(()=>render('0.722.104',{pendingNote:''}));
+ assert.throws(()=>render('0.722.105',{fixedIn:undefined}));
+ assert.throws(()=>render('0.722.105-test'));
 });

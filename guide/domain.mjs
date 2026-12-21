@@ -6,6 +6,7 @@ import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import assert from 'node:assert/strict';
 import {checkFiles} from './output.mjs';
+import {bulletin} from './updates.mjs';
 import {origin,brandName,paths} from './layout.mjs';
 import {stageRanking} from './ranking-config.mjs';
 import {battlePaths} from './battle-api.mjs';
@@ -14,6 +15,10 @@ const root=fileURLToPath(new URL('../',import.meta.url));
 const guide=resolve(root,process.argv[2]||'tmp/launch/guide-affiliate/public');
 const text=file=>readFileSync(file,'utf8');
 const cards=JSON.parse(text(join(guide,'cards.json')));
+const {version}=JSON.parse(text(join(root,'dist/release.json')));
+const expectedBulletin=bulletin(JSON.parse(text(join(root,'guide/updates.json'))),paths[21],version);
+assert(text(join(guide,'updates/index.html')).includes(expectedBulletin),
+  '対戦アプリと不具合の修正状況が異なります。GUIDE_APP_VERSION='+version+' で紹介サイトを再生成してください。');
 const {pages,files}=checkFiles(guide,cards);
 const pagePath=new Map(pages.map(p=>[decodeURIComponent(p.slice(1))+'index.html',p]));
 // Local smoke tests can avoid writing a second copy of 12,000 pages into a synced workspace.
