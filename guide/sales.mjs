@@ -1,4 +1,5 @@
 import {priceCron,refreshPrices,servePrices} from './prices.mjs';
+import {priceHeader} from './assets/market.js';
 import {jstDay,normalize} from './assets/shared.js';
 import {spotTemplate,origin} from './layout.mjs';
 
@@ -109,7 +110,8 @@ export function rankingWorker(catalog){
       }
     },
     async fetch(request,env){
-      if(request.method==='GET'&&new URL(request.url).pathname==='/guide-prices.json')return servePrices(env,catalog);
+      if(request.method==='GET'&&new URL(request.url).pathname==='/guide-prices.json')
+        return servePrices(env,catalog,Date.now(),request.headers.get(priceHeader));
       if(request.method!=='GET'||new URL(request.url).pathname!=='/guide/'||!env.RANKING)
         return env.ASSETS.fetch(request);
       const now=Date.now();

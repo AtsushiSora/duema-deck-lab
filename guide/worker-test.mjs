@@ -66,6 +66,11 @@ try{
     assert.equal(quotes[edition].price,300);
     assert.equal(quotes[edition].url,itemUrl);
   }
+  const one=entries[0][1].edition;
+  const scoped=await mf.dispatchFetch(origin+'/guide-prices.json',{headers:{'X-Guide-Editions':one}});
+  assert.equal(scoped.status,200);
+  assert.deepEqual(await scoped.json(),{[one]:quotes[one]});
+  assert.equal(prices,priceBatch(entries.length),'reading a detail page never queries a store');
   console.log('ローカル模擬試験合格　定期取得・KV・注目欄・該当なしへの切替・価格照合 '+prices+'件');
 }finally{
   await mf.dispose();

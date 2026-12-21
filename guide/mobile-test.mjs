@@ -205,7 +205,11 @@ try{
       const products=JSON.parse(readFileSync(new URL('products.json',import.meta.url)));
       const priceURL=preview+'/guide-prices.json';
       let snapshot={},requests=0,rejectImage=false;
-      await page.route(priceURL,r=>r.fulfill({json:snapshot}));
+      const scopes=[];
+      await page.route(priceURL,r=>{
+        scopes.push(r.request().headers()['x-guide-editions']);
+        return r.fulfill({json:snapshot});
+      });
       await page.route('https://hbb.afl.rakuten.co.jp/**',r=>{
         requests++;
         if(rejectImage)return r.abort();
@@ -269,6 +273,12 @@ try{
         await refresh({[id]:{...sold(id),soldOut:false,price:160}},'160円');
         await page.locator('#edition-ad img').waitFor();
         assert.equal(await page.getAttribute('#product','href'),products[id]);
+        const scope=await page.evaluate(()=>[...new Set([
+          ...Object.keys(JSON.parse(document.getElementById('products').textContent)),
+          ...[...document.querySelectorAll('[data-product-photos] [data-photo]')].map(el=>el.dataset.photo)
+        ])].join(','));
+        assert(scope.split(',').includes(id)&&scope.split(',').includes(alt));
+        assert(scopes.length>1&&scopes.every(value=>value===scope));
         console.log('Gallery stock '+width+'px');
       }else console.log('Skipped gallery stock test (requires both approved photos)');
       const art='dmart07-001';

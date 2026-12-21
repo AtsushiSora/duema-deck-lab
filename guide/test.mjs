@@ -172,6 +172,9 @@ test('all app cards and selectable art have a matching page',()=>{
       }
     }
     assert.deepEqual(matched,expected,c.id);
+    const offers=new Set(Object.keys(matched));
+    for(const [,edition] of html.matchAll(/data-photo="([^"]+)"/g))offers.add(edition);
+    if(offers.size)assert(validScope([...offers].join(',')),'price scope '+c.id);
     assert.deepEqual(c.products||{},expected,c.id);
     for(const id of versions){
       const link=storeLink(c,id);
@@ -1147,7 +1150,7 @@ test('bulk shopping tops up by printing, accounts for owned copies and refuses o
   for(const row of deck)assert.equal(shopCode(row),products[row.id]?.split('/')[3]||'');
 });
 
-import {estimate,checkedQuote} from './assets/market.js';
+import {estimate,checkedQuote,validScope} from './assets/market.js';
 test('new set, rankings, supplies, comparison and budget recipes',()=>{
   const prints=JSON.parse(readFileSync(new URL('../tools/dm26rp4-editions-2821.json',import.meta.url)));
   const set=get('/cards/dm26rp4/');

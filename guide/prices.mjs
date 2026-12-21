@@ -1,6 +1,6 @@
 import {origin} from './layout.mjs';
 import {jstDay,normalize} from './assets/shared.js';
-import {validPrice,checkedQuote,lifetime} from './assets/market.js';
+import {validPrice,checkedQuote,lifetime,priceHeader,validScope} from './assets/market.js';
 
 const endpoint='https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260701';
 const kvKey='prices:v1';
@@ -26,10 +26,14 @@ export function matchQuote(items,url,name,time,old){
   return {url,time,soldOut:false,price:row.itemPrice,...(last?.price?{previous:last.price}:{})};
 }
 
-export function publicQuotes(catalog,state,now){
+export function publicQuotes(catalog,state,now,scope=null){
   const result={};
-  for(const [url,{edition}] of Object.entries(catalog)){
-    const q=state?.values?.[edition];
+  // The saved URL must still belong to the exact edition in the live catalog.
+  const values=state?.values||{};
+  const ids=scope===null?Object.keys(values):new Set(scope.split(','));
+  for(const edition of ids){
+    const q=values[edition],url=q?.url;
+    if(typeof url!=='string'||!Object.hasOwn(catalog,url)||catalog[url].edition!==edition)continue;
     const clean=checkedQuote(q,url,now);
     if(!clean)continue;
     if(clean.drop)clean.previous=clean.price+clean.drop;
@@ -101,12 +105,13 @@ export async function refreshPrices(env,catalog,now=Date.now(),request=fetch,wai
   return 'updated';
 }
 
-export async function servePrices(env,catalog,now=Date.now()){
-  const headers={'cache-control':'no-store'};
+export async function servePrices(env,catalog,now=Date.now(),scope=null){
+  const headers={'cache-control':'no-store',vary:priceHeader};
+  if(scope!==null&&!validScope(scope))return Response.json({},{status:400,headers});
   if(!enabled(env))return Response.json({},{headers});
   try{
     const state=await readPriceState(env.RANKING);
-    return Response.json(publicQuotes(catalog,state,now),{headers});
+    return Response.json(publicQuotes(catalog,state,now,scope),{headers});
   }catch{
     return Response.json({},{status:503,headers});
   }

@@ -15,6 +15,19 @@ export function checkedQuote(q,url,now=Date.now()){
   const drop=validPrice(q.previous)&&q.previous>q.price?q.previous-q.price:0;
   return {url,time:q.time,soldOut:false,price:q.price,drop};
 }
+// Restrict detail pages to their static offers and suggestions. Never derive
+// this from the selected printing, search text, favorites or local collection.
+export const priceHeader='X-Guide-Editions';
+export const validScope=value=>typeof value==='string'&&value.length<=2048&&
+  /^(?:[A-Za-z0-9_+-]{1,64},){0,95}[A-Za-z0-9_+-]{1,64}$/.test(value);
+function detailPriceHeaders(){
+  const block=document.getElementById?.('products');
+  if(!block||!document.getElementById('edition'))return;
+  const ids=new Set(Object.keys(JSON.parse(block.textContent)));
+  for(const el of document.querySelectorAll('[data-product-photos] [data-photo]'))ids.add(el.dataset.photo);
+  const scope=[...ids].join(',');
+  if(validScope(scope))return {[priceHeader]:scope};
+}
 let quotes={};
 const views=new Set();
 let active=false;
@@ -22,6 +35,7 @@ export function watchQuotes(view){
   views.add(view);
   if(active){view();return}
   active=true;
+  const headers=detailPriceHeaders();
   const interval=10*60*1000;
   let timer,expiry,pending=false,next=0;
   function paint(){
@@ -41,7 +55,7 @@ export function watchQuotes(view){
     clearTimeout(timer);
     pending=true;
     try{
-      const res=await fetch('/guide-prices.json',{cache:'no-store',signal:AbortSignal.timeout(12000)});
+      const res=await fetch('/guide-prices.json',{headers,cache:'no-store',signal:AbortSignal.timeout(12000)});
       // A failed poll is not a restock. Keep the previous snapshot only until
       // checkedQuote's expiry. A valid empty response explicitly clears it.
       if(res.ok){

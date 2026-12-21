@@ -178,6 +178,29 @@ test('unreadable price snapshots and API errors never overwrite stored availabil
   await assert.rejects(refreshPrices(env,catalog,noon,()=>Response.json({error:'bad data',Items:[]})),/応答形式/);
   assert.equal(writes.length,0);
 });
+test('detail prices include only requested current editions, legacy requests still return all',async()=>{
+  const {env}=setup();
+  env.PRICE_SYNC='1';
+  const related='dm34+1s-001',other=url+'related/',third=url+'third/';
+  const worker=rankingWorker({...catalog,[other]:{edition:related},[third]:{edition:'third'}});
+  const now=Date.now();
+  const quote={url,soldOut:false,time:now,price:500};
+  const values={second:quote,[related]:{url:other,soldOut:true,time:now},third:{...quote,url:third},
+    stale:{...quote,time:now-43200000},swapped:quote};
+  let reads=0;
+  env.RANKING.get=async()=>{reads++;return {values}};
+  const fetchPrices=ids=>worker.fetch(new Request(origin+'/guide-prices.json',
+      ids===null?{}:{headers:{'X-Guide-Editions':ids}}),env);
+  const res=await fetchPrices('second,'+related+',second,swapped,unknown,__proto__');
+  assert.equal(res.headers.get('vary'),'X-Guide-Editions');
+  assert.equal(res.headers.get('cache-control'),'no-store');
+  assert.deepEqual(await res.json(),{second:quote,[related]:values[related]});
+  assert.deepEqual(await (await fetchPrices(null)).json(),{second:quote,[related]:values[related],third:values.third});
+  assert.deepEqual(await (await fetchPrices('unknown')).json(),{});
+  for(const bad of ['',',second','second/other','a,'.repeat(96)+'b',Array(48).fill('x'.repeat(50)).join(',')])
+    assert.equal((await fetchPrices(bad)).status,400);
+  assert.equal(reads,3);
+});
 test('a KV outage does not clear still-valid sold-out notices as if the shop had restocked',async()=>{
   const {env}=setup();
   env.PRICE_SYNC='1';
