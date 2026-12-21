@@ -147,7 +147,7 @@ export function initCollection(panel){
   window.addEventListener('pageshow',ev=>{if(ev.persisted)restore()});
   window.addEventListener('storage',ev=>{if(index&&(!ev.key||ev.key===storageKey))sync()});
   const changeFilter=()=>{delete fit.dataset.limit;if(index)sync()};
-  for(const control of fit.querySelectorAll('[data-ready],[data-sort],[data-fit-group]'))control.onchange=changeFilter;
+  for(const control of fit.querySelectorAll('[data-ready],[data-swap-ready],[data-sort],[data-fit-group]'))control.onchange=changeFilter;
   fit.querySelector('[data-fit-search]').oninput=changeFilter;
   fit.querySelector('[data-fit-more]').onclick=()=>{
     const current=fit.querySelectorAll('.deck-fit').length;
@@ -231,16 +231,25 @@ function renderMatches(panel,index,items){
   const recipes=JSON.parse(fit.querySelector('script').textContent);
   const filtered=filterRecipes(recipes,index,fit.querySelector('[data-fit-group]').value,fit.querySelector('[data-fit-search]').value);
   const rows=matches(filtered,index,items,readPrices(),unit.valueAsNumber,undefined,exact);
-  const only=panel.querySelector('[data-ready]').checked;
-  const ready=rows.filter(r=>r.missing===0);
-  const results=only?ready:rows;
+  const ready=fit.querySelector('[data-ready]').checked;
+  const swap=fit.querySelector('[data-swap-ready]');
+  if(swap){
+    swap.disabled=exact;
+    if(exact)swap.checked=false;
+    fit.querySelector('[data-swap-note]').hidden=!exact;
+    fit.querySelector('[data-swap-count]').textContent=rows.filter(r=>r.alternatives.length).length+'件';
+  }
+  const withSwap=!!swap?.checked;
+  const results=ready||withSwap?rows.filter(r=>
+    (ready&&r.missing===0)||(withSwap&&r.alternatives.length>0)
+  ):rows;
   const within=results.filter(r=>r.cost!==null&&r.cost<=budget).length;
   const unknown=results.filter(r=>r.cost===null).length;
   panel.querySelector('[data-fit-status]').textContent=!unit.validity.valid||!cap.validity.valid?'仮の単価は1円以上、予算は0円以上の整数で入力してください。':
-    budget===null?'':`予算内 ${within}件 ／ 全${results.length}件`+(unknown?'（単価未確認 '+unknown+'件）':'');
+    budget===null?'':(results.some(r=>r.alternatives.length)?'元の構築で':'')+`予算内 ${within}件 ／ 全${results.length}件`+(unknown?'（単価未確認 '+unknown+'件）':'');
   const price=panel.querySelector('[data-sort]').value==='cost';
   results.sort((a,b)=>(price?(a.cost??Infinity)-(b.cost??Infinity):0)||a.missing-b.missing||b.alternatives.length-a.alternatives.length||a.name.localeCompare(b.name,'ja'));
-  panel.querySelector('[data-ready-count]').textContent=ready.length+'件';
+  fit.querySelector('[data-ready-count]').textContent=rows.filter(r=>r.missing===0).length+'件';
   const visible=results.slice(0,Number(fit.dataset.limit)||fitBatch);
   const more=fit.querySelector('[data-fit-more]');
   more.hidden=visible.length===results.length;
@@ -259,7 +268,7 @@ function renderMatches(panel,index,items){
       ${r.shortages.map(({card,id,missing})=>`<a href="${e(printingPath(card.id,id))}"><span>${e(card.name)}<small>${e(id.toUpperCase())}</small></span><b>あと${missing}枚</b></a>`).join('')}
     </details>`:''}
     ${r.alternatives.map(({target,role,note,trial})=>`<details class="fit-swap" data-deck="${e(r.url+target.id)}" ${expanded.has(r.url+target.id)?'open':''}>
-      <summary>${r.missing}枚の入れ替えで手持ちの40枚に</summary>
+      <summary>${r.missing}枚入れ替えて組む（追加購入なし）</summary>
       <p>${e(r.shortages[0].card.name)}<br>→ <a href="${cardPath(target.id)}">${e(target.name)}</a> <b>×${r.missing}枚</b></p>
       <b>${e(role)}</b><p>${e(note)}</p>
       <a class="play-owned" href="/${e(trial)}">入れ替え案を編集 →</a>
@@ -267,6 +276,7 @@ function renderMatches(panel,index,items){
     </details>`).join('')}
     <a href="/decks/list/?collection=1#${e(r.hash)}">${r.missing?'不足分と内訳':'40枚の内訳'}を見る →</a></div>`).join('')||
     (!rows.length?'<p>該当するデッキはありません。名前や対象を変えてください。</p>':
+      withSwap&&!ready?'<p>手持ちで40枚そろう入れ替え案はありません。絞り込みを外すと、元の構築に足りないカードを確認できます。</p>':
       '<p>まだ40枚そろう構築はありません。絞り込みを外すと、不足枚数を確認できます。</p>');
 }
 

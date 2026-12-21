@@ -593,9 +593,12 @@ const collection=`<div id="inventory-tools"><details class="box" id="collection"
 <label>デッキ名・カード名で探す<input data-fit-search type="search" placeholder="例　マルル、ヘブンズ・ゲート"></label>
 <div class="fit-selects"><label>対象<select data-fit-group><option value="">すべて</option><option value="meta">環境デッキ</option><option value="starter">王道デッキ</option><option value="dm26sd1">DM26-SD1</option></select></label>
 <label>並び順<select data-sort><option value="left">不足が少ない順</option><option value="cost">購入金額が安い順</option></select></label></div>
-<label class="fit-switch"><input type="checkbox" data-ready> 入れ替えなしで組める <strong data-ready-count aria-live="polite"></strong></label>
+<div class="fit-filters" role="group" aria-label="手持ちで組めるデッキを絞り込む">
+<label class="fit-switch"><input type="checkbox" data-ready>そのまま組める<strong data-ready-count aria-live="polite"></strong></label>
+<label class="fit-switch"><input type="checkbox" data-swap-ready>入れ替えで組める<strong data-swap-count aria-live="polite"></strong></label>
+</div><small data-swap-note hidden>収録番号を指定中は入れ替え案を表示しません。</small>
 <details class="fit-options"><summary>予算・収録番号の条件</summary>
-<small>各デッキを単独で組む場合です。購入金額は不足分のみ、送料別です。単価が不明なデッキは金額順の最後に表示します。</small>
+<small>各デッキを単独で組む場合です。金額と予算は元の構築の不足分のみ、送料別です。単価が不明なデッキは金額順の最後に表示します。</small>
 <label>未確認の単価を仮定する（円／枚）<input type="number" inputmode="numeric" min="1" max="99999999" data-unit placeholder="例　100"></label>
 <label>購入予算（円・送料別）<input type="number" inputmode="numeric" min="0" max="99999999" data-budget placeholder="例　3000"></label>
 <label><input type="checkbox" data-exact> 指定の収録番号だけでそろえる</label>

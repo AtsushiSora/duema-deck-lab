@@ -159,7 +159,10 @@ async function verifyOwned(){
   await page.evaluate(items=>localStorage.setItem('guide.collection.v1',JSON.stringify(items)),inventory);
   await page.goto(guide+'/decks/#deck-fit');
   await select.locator('.deck-fit').first().waitFor();
+  await page.check('[data-swap-ready]');
   await page.fill('[data-fit-search]','DM26SD1-M013');
+  assert.equal(await select.locator('.deck-fit').count(),1);
+  assert.equal(await select.locator('[data-swap-count]').innerText(),'1件');
   await page.locator('.fit-swap summary').tap();
   await page.locator('.fit-swap .play-owned').tap();
   await page.locator('#deck-name').waitFor();
