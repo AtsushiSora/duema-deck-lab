@@ -20,6 +20,16 @@ const queue=cards.filter(c=>!done.includes(c)&&versions(c).some(p=>destinations.
 const label=s=>s.replace(/[|\[\]]/g,' ');
 console.log('# 楽天画像の確認表\n');
 console.log('発行原文あり　カード '+plan.count+'種類・'+number+'版、用品 '+(ready.size-number)+'件。全'+plan.total+'種類まで残り'+(plan.total-plan.count)+'種類（候補'+plan.queue.length+'種類、全版停止中'+plan.held+'種類）。\n');
+if(plan.heldRows.length){
+  console.log('## 全版停止中のカードを再確認　'+plan.held+'種類\n');
+  console.log('現在は掲載対象外です。別店舗で見つけた場合も、写真・番号・在庫を確認し、その商品の画像リンクを取り直してください。\n');
+  console.log('|カード|収録版と確認先|\n|---|---|');
+  for(const {name,editions} of plan.heldRows){
+    const links=editions.map(({id,url,links})=>'['+id+']('+links.official+')'+(url?' ／ [停止中の商品]('+url+')':'')+' ／ [別店舗を探す]('+links.product+')');
+    console.log('|'+label(name)+'|'+links.join('<br>')+'|');
+  }
+  console.log();
+}
 if(queue.length){
 console.log('## 次に確認するカード\n');
 console.log('同じカードの再録は重複して数えない。以下は通常の商品ページを確認し、画像広告の原文が未取得のカード。購入欄を確認した時点で一部の状態ランクのみ在庫がある商品を含む。公開前に番号と在庫を再確認する。\n');

@@ -725,6 +725,28 @@ test('photo coverage combines spacing variants, excludes partner cards and separ
   assert.deepEqual([total,count,held],[3,1,1]);
   assert.deepEqual(queue.map(r=>[r.card.name,r.rank,r.target]),[['追加分',2,3]]);
 });
+test('all-paused review groups printings by name and exits when any version becomes available',()=>{
+  const sample=[
+    {id:'dm01-001',name:'確認 待ち',prints:['dm01-002']},
+    {id:'dm01-003',name:'確認待ち',prints:[]}
+  ];
+  const paused=new Set(['dm01-001','dm01-002','dm01-003','dm01-004']);
+  const url='https://item.rakuten.co.jp/shop/card/';
+  const check=ready=>planReviews(sample,[],ready,paused,{},new Map([['dm01-002',url]]));
+  const {held,heldRows,queue,count}=check(new Set(paused));
+  assert.deepEqual([held,heldRows.length,queue.length,count],[1,1,0,0]);
+  const editions=heldRows[0].editions;
+  assert.deepEqual(editions.map(r=>r.id),['dm01-001','dm01-002','dm01-003']);
+  assert.equal(editions[1].url,url);
+  for(const {links,id} of editions){
+    assert(links.official.endsWith(id));
+    assert(links.product.startsWith('https://search.rakuten.co.jp/'));
+  }
+  paused.delete('dm01-003');
+  assert.equal(check(new Set()).held,0);
+  assert.equal(check(new Set()).queue.length,1);
+  assert.equal(check(new Set(['dm01-003'])).heldRows.length,0);
+});
 test('review priority includes extra zones and counts each deck once',()=>{
   const [main,extra]=cards.slice(0,2);
   const entry={id:extra.id};

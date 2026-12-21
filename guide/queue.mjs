@@ -61,5 +61,16 @@ export function planReviews(cards,records,ready,paused,candidates,products){
     used.add(key);
     queue.push({...row,rank:used.size,target:targets.find(n=>n>=used.size)});
   }
-  return {count,total,targets,queue,held:total-used.size};
+  // Only names without a single eligible edition need the separate store recheck.
+  const heldNames=new Map();
+  for(const id of paused){
+    const card=ids.get(id);
+    if(!card)continue;
+    const key=photoKey(card.name);
+    if(used.has(key))continue;
+    if(!heldNames.has(key))heldNames.set(key,{name:card.name,editions:[]});
+    heldNames.get(key).editions.push({id,url:products.get(id),links:editionLinks(card.name,id)});
+  }
+  const heldRows=[...heldNames.values()];
+  return {count,total,targets,queue,held:heldRows.length,heldRows};
 }

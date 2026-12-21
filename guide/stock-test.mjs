@@ -3,23 +3,25 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {reconcile} from './stock.mjs';
 test('stock review distinguishes unavailable, mismatched, restocked and missing versions',()=>{
-  const row={id:'a',status:200,avail:['InStock'],photoMatch:true,nameMatch:true};
-  const sold={...row,id:'b',avail:['OutOfStock']};
+  const productUrl='https://item.rakuten.co.jp/shop/a/',secondUrl='https://item.rakuten.co.jp/shop/b/';
+  const row={id:'a',productUrl,status:200,avail:['InStock'],photoMatch:true,nameMatch:true};
+  const sold={...row,id:'b',productUrl:secondUrl,avail:['OutOfStock']};
   const ids=new Set(['a','b']),paused=new Set(['b']);
-  assert.deepEqual(reconcile([{...row,nameMatch:false,name:'「水…」',title:'&ldquo;水&hellip;&rdquo;'},sold],ids,paused),[]);
-  assert.deepEqual(reconcile([row,sold],ids,paused),[]);
-  assert.deepEqual(reconcile([{...row,id:'b'},{...sold,id:'a'}],ids,paused),[['b','再入荷を確認'],['a','掲載停止候補']]);
+  const review=rows=>reconcile(rows,ids,paused,undefined,new Map([['a',productUrl],['b',secondUrl]]));
+  assert.deepEqual(review([{...row,nameMatch:false,name:'「水…」',title:'&ldquo;水&hellip;&rdquo;'},sold]),[]);
+  assert.deepEqual(review([row,sold]),[]);
+  assert.deepEqual(review([{...sold,avail:row.avail},{...row,avail:sold.avail}]),[['b','再入荷を確認'],['a','掲載停止候補']]);
   for(const change of [{status:503},{photoMatch:false},{nameMatch:false},{avail:['InStock','OutOfStock']}]){
-    assert.deepEqual(reconcile([{...row,...change}],ids,paused),[['a','商品を再確認'],['b','未確認']]);
+    assert.deepEqual(review([{...row,...change}]),[['a','商品を再確認'],['b','未確認']]);
   }
-  assert.throws(()=>reconcile([row,row],ids,paused));
-  assert.throws(()=>reconcile([{...row,id:'c'}],ids,paused));
+  assert.throws(()=>review([row,row]));
+  assert.throws(()=>review([{...row,id:'c'}]));
 });
 
 test('期限切れ・時刻欠損・未来の在庫記録では掲載を判断しない',()=>{
   const now=Date.parse('2026-12-21T00:00:00Z');
-  const row={id:'a',status:200,avail:['OutOfStock']};
-  const check=checked=>reconcile([{...row,checked}],new Set(['a']),new Set(),now)[0][1];
+  const row={id:'a',productUrl:'https://item.rakuten.co.jp/shop/a/',status:200,avail:['OutOfStock']};
+  const check=checked=>reconcile([{...row,checked}],new Set(['a']),new Set(),now,new Map([['a',row.productUrl]]))[0][1];
   for(const checked of [undefined,'invalid','2026-12-19T23:59:59Z','2026-12-21T00:00:01Z'])
     assert.equal(check(checked),'確認日時を更新');
   assert.equal(check('2026-12-20T20:00:00Z'),'掲載停止候補');
@@ -30,7 +32,11 @@ test('店舗を変更した商品は旧URLの在庫や売り切れで判定し�
  const row={id:'S01',status:200,checked:'2026-12-21T20:00:00+09:00',avail:['InStock'],nameMatch:true,photoMatch:true,productUrl:'https://item.rakuten.co.jp/shop/a/'};
  const check=change=>reconcile([{...row,...change}],new Set([row.id]),new Set(),now,new Map([[row.id,row.productUrl]]));
  assert.deepEqual(check({}),[]);
- for(const state of ['InStock','OutOfStock'])assert.deepEqual(check({productUrl:'https://item.rakuten.co.jp/shop/b/',avail:[state]}),[['S01','商品URLを再確認']]);
+ for(const state of ['InStock','OutOfStock']){
+   for(const productUrl of [undefined,null,'','https://item.rakuten.co.jp/shop/b/']){
+     assert.deepEqual(check({productUrl,avail:[state]}),[['S01','商品URLを再確認']]);
+   }
+ }
  for(const checked of ['2026-12-21','2026-12-21T11:00:00',new Date(now),null])assert.deepEqual(check({checked}),[['S01','確認日時を更新']]);
  const roll={...row,checked:'2026-11-31T01:00:00Z'};
  assert.deepEqual(reconcile([roll],new Set([row.id]),new Set(),Date.parse('2026-12-01T04:00:00Z'),new Map([[row.id,row.productUrl]])),[['S01','確認日時を更新']]);

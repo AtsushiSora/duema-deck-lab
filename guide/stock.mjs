@@ -24,7 +24,7 @@ export function reconcile(rows,ids,paused,now,urls=destinations){
         continue;
       }
     }
-    if(productUrl!==undefined&&productUrl!==urls.get(id)){
+    if(!productUrl||productUrl!==urls.get(id)){
       issues.push([id,'商品URLを再確認']);
       continue;
     }
