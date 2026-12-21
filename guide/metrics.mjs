@@ -78,6 +78,21 @@ export function compareMonths(current,previous,known){
     const value=i=>rows.length?rows.reduce((s,r)=>s+r[i][field],0):null;
     return label+'（両月の取得済み '+rows.length+'ページ）　'+diff(value(0),value(1),'件');
   };
+  // Compare the same pages in both months, weighting by actual impressions.
+  // A measured zero contributes to totals. A missing field excludes the pair.
+  const searchRatio=()=>{
+    const rows=pairs.filter(pair=>pair.every(p=>p.impressions!=null&&p.clicks!=null));
+    const label='検索CTR（両月とも表示・クリック取得済み '+rows.length+'ページ）　';
+    if(!rows.length)return label+'未集計';
+    const rates=[0,1].map(i=>{
+      const total=key=>rows.reduce((sum,r)=>sum+r[i][key],0);
+      const impressions=total('impressions');
+      return impressions?total('clicks')/impressions*100:null;
+    });
+    const change=rates.includes(null)?null:Number((rates[1]-rates[0]).toFixed(2));
+    const delta=change===null?'比較不可':(change>0?'+':'')+change.toFixed(2)+'ポイント';
+    return label+rates.map(rate=>rate===null?'表示0件':rate.toFixed(2)+'%').join(' → ')+'（'+delta+'）';
+  };
   const movements=(field,label,data=pairs,kind='ページ')=>{
     const measured=data.filter(([a,b])=>a[field]!=null&&b[field]!=null);
     if(!measured.length)return [label+'の増減　比較できる'+kind+'なし'];
@@ -90,7 +105,7 @@ export function compareMonths(current,previous,known){
     });
   };
   return ['## '+previous.month+' → '+current.month+' の比較',
-    pageChange('views','閲覧'),pageChange('impressions','検索表示'),pageChange('clicks','検索クリック'),
+    pageChange('views','閲覧'),pageChange('impressions','検索表示'),pageChange('clicks','検索クリック'),searchRatio(),
     ...movements('views','閲覧数'),...movements('clicks','検索クリック数'),
     ...[['clicks','クリック','件'],['orders','注文','件'],['confirmedYen','確定報酬','円']].map(([key,label,u])=>
       '楽天（'+scope+'）'+label+'　'+diff(previous.rakuten[key],current.rakuten[key],u)),

@@ -1455,8 +1455,9 @@ try{
             const edition=new URL(await row.locator('.spot-detail').getAttribute('href'),preview).searchParams.get('print');
             const image=await row.locator('.spot-product a').evaluate(a=>a.outerHTML);
             const card={id:after[0],name:await row.locator('.spot-detail b').innerText(),civ:'水',type:'クリーチャー'};
-            const ranked=rankedTemplate({day:'2026-12-20',pick:{url:'mock',edition,rank:35}},
-              {mock:{card,edition,image}},Date.parse('2026-12-20T00:00:00+09:00'));
+            const checkedAt=Date.parse('2026-12-20T00:00:00+09:00');
+            const ranked=rankedTemplate({day:'2026-12-20',checkedAt,pick:{url:'mock',edition,rank:35}},
+              {mock:{card,edition,image}},checkedAt);
             await page.route(preview+'/',route=>route.fulfill({contentType:'text/html; charset=utf-8',
               body:markup.replace('<!-- daily-ranking -->',()=>ranked)}),{times:2});
             await page.reload();

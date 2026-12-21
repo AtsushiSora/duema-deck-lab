@@ -81,18 +81,18 @@ test('API failure, invalid format, outdated and future data cannot publish a ran
   assert.deepEqual(writes,[]);
 });
 test('a ranking expires at midnight JST, and cannot survive a withdrawal or change of printing',()=>{
-  const snap={day,pick};
+  const snap={day,pick,checkedAt:noon};
   const html=rankedTemplate(snap,catalog,noon+43200000-1);
   assert.match(html,/print=second/);
   assert.match(html,/楽天デイリー 37位/);
   assert(rankedTemplate({...snap,checkedAt:noon},catalog,noon).includes('data-checked="'+noon+'"'));
-  for(const checkedAt of [noon+1,-1,'bad timestamp'])assert.equal(rankedTemplate({...snap,checkedAt},catalog,noon),'');
+  for(const checkedAt of [undefined,null,0,noon+1,-1,'bad timestamp'])assert.equal(rankedTemplate({...snap,checkedAt},catalog,noon),'');
   assert.equal(rankedTemplate({...snap,checkedAt:noon-86400000},catalog,noon),'');
   assert.match(html,/Supported by Rakuten Developers/);
   assert.equal(rankedTemplate(snap,catalog,noon+43200000),'');
   assert.equal(rankedTemplate(snap,{},noon),'');
-  for(const v of [{edition:'other'},{rank:1001},{rank:'<script>'},{rank:1.5},{url:'__proto__'}]){
-    assert.equal(rankedTemplate({day,pick:{...pick,...v}},catalog,noon),'');
+  for(const v of [{edition:'other'},{rank:1001},{rank:'<script>'},{rank:1.5},{url:'__proto__'},{url:[url]}]){
+    assert.equal(rankedTemplate({...snap,pick:{...pick,...v}},catalog,noon),'');
   }
 });
 test('a visitor can only read today’s approved pick, failures and other paths serve static assets',async()=>{
@@ -100,12 +100,13 @@ test('a visitor can only read today’s approved pick, failures and other paths 
   const request=new Request(origin+'/guide/?query=test');
   const html=home([card],photos);
   const ASSETS={fetch:()=>new Response(html,{headers:{'content-type':'text/html',etag:'old'}})};
-  const env={ASSETS,RANKING:{get:async key=>({day:key.slice(6),pick})}};
+  const checkedAt=Date.now();
+  const env={ASSETS,RANKING:{get:async key=>({day:key.slice(6),pick,checkedAt})}};
   const response=await worker.fetch(request,env);
   assert.equal(response.headers.get('cache-control'),'no-store');
   assert(!response.headers.has('etag'));
   assert.match(await response.text(),/data-spot="sales"/);
-  for(const RANKING of [null,{get:async()=>null},{get:async()=>{throw Error('offline')}}]){
+  for(const RANKING of [null,{get:async key=>({day:key.slice(6),pick})},{get:async()=>null},{get:async()=>{throw Error('offline')}}]){
     assert.equal(await (await worker.fetch(request,{ASSETS,RANKING})).text(),html);
   }
   for(const path of ['/','/cards/'])assert.equal(await (await worker.fetch(new Request(origin+path),env)).text(),html);

@@ -1062,7 +1062,7 @@ if(affiliate)test('the Worker index covers only active card ads and preserves ex
     assert(!paused.has(edition));
     assert.equal(image,cardImages.get(edition));
     assert(get(cardPath(card.id)).includes(image));
-    const template=rankedTemplate({day:'2026-12-19',pick:{url,rank:39,edition}},index,now);
+    const template=rankedTemplate({day:'2026-12-19',checkedAt:now,pick:{url,rank:39,edition}},index,now);
     assert(template.includes(image)&&template.includes(cardPath(card.id)+'?print='+encodeURIComponent(edition)));
     assert(template.includes('楽天デイリー 39位'));
   }

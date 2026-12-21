@@ -369,6 +369,17 @@ test('月別比較は共通の取得済みページだけを数え、未取得�
  assert.throws(()=>compareMonths(current,{...prev,asOf:'2026-12-18'},known));
  assert.throws(()=>compareMonths(current,{...prev,rakuten:{...prev.rakuten,scope:'account'}},known));
 });
+test('月次検索CTRは表示とクリックを両月取得した同じページで集計し、表示0件と未集計を区別する',()=>{
+  const known=new Set(['/guide/','/cards/','/decks/','/cards/ranking/']);
+  const make=(month,rows)=>({month,rakuten:{clicks:null,orders:null,confirmedYen:null},
+    pages:rows.map(([impressions,clicks],i)=>({path:[...known][i],views:null,impressions,clicks}))});
+  const previous=make('2026-11',[[90,0],[10,1],[null,30],[300,null]]);
+  const current=make('2026-12',[[10,3],[90,0],[40,30],[400,350]]);
+  assert.match(compareMonths(current,previous,known),/検索CTR（両月とも表示・クリック取得済み 2ページ）　1.00% → 3.00%（\+2.00ポイント）/);
+  assert.match(compareMonths(make('2026-12',[[5,0],[20,0]]),previous,known),/1.00% → 0.00%（-1.00ポイント）/);
+  assert.match(compareMonths(make('2026-12',[[0,0]]),previous,known),/0.00% → 表示0件（比較不可）/);
+  assert.match(compareMonths(make('2026-12',[[5,null]]),previous,known),/検索CTR（両月とも表示・クリック取得済み 0ページ）　未集計/);
+});
 test('楽天商品の前月比較は掲載元の範囲を明示し、両月に値がある商品番号だけを比較する',()=>{
   const make=(month,products)=>({month,pages:[],rakuten:{scope:'account',clicks:null,orders:null,confirmedYen:null,
     products:products.map(([id,clicks])=>({id,clicks}))}});
