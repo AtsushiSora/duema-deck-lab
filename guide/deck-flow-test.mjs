@@ -153,6 +153,33 @@ async function verifyOwned(){
   assert.equal(made.cards.reduce((n,r)=>n+r.count,0),40);
   assert(Object.values(made.cardArt).flat().includes(alternate));
   assert.deepEqual(await stored('guide.collection.v1'),recipe.cards);
+  const variant=recipes.find(r=>r.key==='dm26sd1-m');
+  const inventory={...variant.cards,'dm06-110':1};
+  inventory['dm26sd1-m013']--;
+  await page.evaluate(items=>localStorage.setItem('guide.collection.v1',JSON.stringify(items)),inventory);
+  await page.goto(guide+'/decks/#deck-fit');
+  await select.locator('.deck-fit').first().waitFor();
+  await page.fill('[data-fit-search]','DM26SD1-M013');
+  await page.locator('.fit-swap summary').tap();
+  await page.locator('.fit-swap .play-owned').tap();
+  await page.locator('#deck-name').waitFor();
+  assert.equal(await page.inputValue('#deck-name'),variant.name+'（入れ替え案）');
+  const draft=(await stored('duema.editorDraft.v1')).deck;
+  assert.equal(draft.cards.reduce((s,r)=>s+r.count,0),40);
+  assert.equal(draft.cards.find(r=>r.id==='dm06-110').count,1);
+  assert.equal(draft.cards.find(r=>r.id==='dmsd17-014').count,3);
+  assert.deepEqual((await stored('duema-deck-lab-v1')).decks,decks);
+  assert.deepEqual(await stored('guide.collection.v1'),inventory);
+  // Save in the isolated profile before the independent "new deck" scenario.
+  // Otherwise the app correctly resumes the unsaved replacement draft.
+  await tap('save-deck');
+  await page.locator('.deck-view-entry').first().waitFor();
+  const afterSwap=(await stored('duema-deck-lab-v1')).decks;
+  assert.equal(afterSwap.length,decks.length+1);
+  assert.deepEqual(afterSwap.find(d=>d.name===draft.name).cards,draft.cards);
+  for(const prev of decks)assert.deepEqual(afterSwap.find(d=>d.id===prev.id),prev);
+  assert.deepEqual(await stored('guide.collection.v1'),inventory);
+  await page.evaluate(items=>localStorage.setItem('guide.collection.v1',JSON.stringify(items)),recipe.cards);
   await page.goto(guide+'/cards/'+id+'/');
   await page.selectOption('#edition',prints[1]);
   const add=page.getByRole('link',{name:'デッキに追加'});
@@ -170,7 +197,7 @@ async function verifyOwned(){
   await returnToApp(extra);
   await apply.tap();
   assert.deepEqual((await stored('duema.editorDraft.v1')).deck.cardArt[id],[prints[1],prints[0]]);
-  assert.deepEqual((await stored('duema-deck-lab-v1')).decks,decks);
+  assert.deepEqual((await stored('duema-deck-lab-v1')).decks,afterSwap);
   assert.deepEqual(await stored('guide.collection.v1'),recipe.cards);
   const missing=cards.find(c=>c.id===id).prints.find(p=>!choices.get(p));
   if(missing){

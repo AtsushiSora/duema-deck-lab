@@ -4,7 +4,7 @@ import {timing} from './timing.mjs';
 import assert from 'node:assert/strict';
 import {risk,canPayEarly,pairStats,replayTarget,nextPractice} from '../dist/deck-review.js';
 import {opponents} from '../dist/weekly-practice.js';
-import {validateInventory,allocate,matches} from './assets/collection.js';
+import {validateInventory,allocate,matches,filterRecipes} from './assets/collection.js';
 import {alternativesFor,shopPlan,compareOptions,offerCost} from './assets/options.js';
 import {trend,weeklyRows,metaDecks} from './meta.mjs';
 import {report} from './metrics.mjs';
@@ -53,6 +53,15 @@ test('reserve the exact version first and never count the same copy twice',()=>{
  const [a,b]=matches(recipes,index,{b:3,c:1},{},0,()=>null);
  assert.equal(a.missing,1);assert.equal(a.cost,null);assert.equal(b.cost,0);
  assert.equal(matches(recipes,index,{b:3,c:1},{},120,()=>null)[0].cost,120);
+});
+test('deck names, printing numbers and card names combine without crossing deck groups',()=>{
+ const recipe={name:'マルルデッキ',group:'dm26sd1',cards:{'dm26sd1-a001':2}};
+ const map=new Map([['dm26sd1-a001',{name:'ヨビニオン・マルル'}]]);
+ const list=[recipe,{...recipe,group:'meta',name:'別デッキ'}];
+ assert.deepEqual(filterRecipes(list,map,'','まるるでっき　ヨビニオン'),[recipe]);
+ assert.deepEqual(filterRecipes(list,map,'dm26sd1','ＤＭ２６ＳＤ１ ａ００１'),[recipe]);
+ assert.deepEqual(filterRecipes(list,map,'meta','まるるでっき'),[]);
+ assert.deepEqual(filterRecipes(list,map,'',''),list);
 });
 test('a mixed collection reserves exact copies before filling from alternate art',()=>{
  const basic={id:'plain',prints:[]};

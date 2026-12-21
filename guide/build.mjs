@@ -1,7 +1,7 @@
 import {createHash} from 'node:crypto';
 import {bulletin} from './updates.mjs';
-import {renderArchive,setHistory} from './set-archive.mjs';
-import {addSetPrints,collectSets,archivePath} from './set-index.mjs';
+import {renderArchive,setHistory,quantities} from './set-archive.mjs';
+import {addSetPrints,collectSets,archivePath,setPath} from './set-index.mjs';
 import {grGuide} from './gr-guide.mjs';
 import {createPlaybook} from './playbook.mjs';
 import {buildMatchups} from './matchups.mjs';
@@ -364,7 +364,8 @@ for(const [slug,deck] of Object.entries(metaDecks)){
 }
 import {createCatalogue} from '../dist/catalogue.js';
 import {deckActions} from './transfers.mjs';
-const transfer=deckActions(createCatalogue(read('../dist/catalogue.json'),[...rawById.values()]),byID,byPrinting);
+const registry=createCatalogue(read('../dist/catalogue.json'),[...rawById.values()]);
+const transfer=deckActions(registry,byID,byPrinting);
 const archiveSets=collectSets(cards,sets,releaseDate);
 const editionsFor=setHistory(archiveSets,standardNumbers);
 const hostName='ラボドラ';
@@ -523,17 +524,61 @@ const fromList=list=>[{cards:list.split(',').map(pair=>{
   const [id,count]=pair.split(':');
   return {print:decodeURIComponent(id),count:Number(count)};
 })}];
-renderArchive(render,archiveSets,evidence,{
+const boxed={
   dm24sd1:fromList(attackPreset),dm24sd2:fromList(preset(1)),
   dm25sd1:[starterRecipes[17]],dm25sd2:[starterRecipes[18]],
   dm26sd1:STARTER25_DATA.decks.map(deck=>({...deck,letter:String.fromCharCode(96+deck.number)}))
-},transfer);
+};
+renderArchive(render,archiveSets,evidence,boxed,transfer);
+// Use the same physical printings as the set gallery, even when the app's
+// canonical card or the available shop photo belongs to a different product.
 const recipeSet=[
-  ...Object.entries(metaDecks).map(([slug,d])=>({name:d.name,url:metaPath(slug),cards:Object.fromEntries(Object.entries(d.cards).map(([id,n])=>[byID.get(id).photos?.[0]||id,n]))})),
-  ...[...Object.values(starterRecipes),...STARTER25_DATA.decks.filter(d=>[7,20].includes(d.number))].map(d=>({name:d.name,url:'/decks/beginner/',cards:Object.fromEntries(d.cards.map(r=>[r.id,r.count]))})),
-  ...[attackPreset,preset(1)].map((hash,i)=>({name:i?'守りの王道':'攻めの王道',url:'/decks/budget/',cards:Object.fromEntries(hash.split(',').map(x=>{const [id,n]=x.split(':');return [decodeURIComponent(id),+n]}).filter(([,n])=>n))}))
+  ...Object.entries(metaDecks).map(([slug,d])=>({key:slug,group:'meta',name:d.name,url:metaPath(slug),cards:Object.fromEntries(Object.entries(d.cards).map(([id,n])=>[byID.get(id).photos?.[0]||id,n]))})),
+  ...Object.entries(boxed).flatMap(([slug,decks])=>{
+    const set=archiveSets.find(s=>s.slug===slug);
+    return decks.map(deck=>{
+      const section=deck.letter?slug+'-'+deck.letter:'';
+      const cards=Object.fromEntries([...quantities(set,[deck])].filter(([,n])=>n));
+      const name=deck.name||(slug==='dm24sd1'?'攻めの王道':'守りの王道');
+      return {key:section||slug,name,cards,group:section?'dm26sd1':'starter',url:setPath(slug)+(section?'?deck='+section:'')+'#lineup'};
+    });
+  })
 ];
 for(const d of recipeSet)if(Object.values(d.cards).reduce((a,b)=>a+b,0)!==40||Object.keys(d.cards).some(id=>!editions.has(id)))throw Error(d.name);
+// Deck-specific alternatives. A similar role by itself does not establish
+// that the replacement fits the deck's colors, costs or core mechanic.
+const substitutions=new Map([
+  ['liese',[['dm22rp1-049','dmrp18-083']]],
+  ['atom',[['dmsd17-014','dm06-110']]],
+  ['dm24sd2',[['dmr05-110','dmex17-105']]],
+  ['dm26sd1-a',[['dmsd17-014','dmrp20-055']]],
+  ['dm26sd1-d',[['dmrp07-071','dm11-043']]],
+  ['dm26sd1-e',[['dmr22-012','promoy14-060']]],
+  ['dm26sd1-m',[['dmsd17-014','dm06-110']]],
+  ['dm26sd1-t',[['dmr05-110','dmex17-105']]]
+]);
+for(const deck of recipeSet){
+  const pairs=substitutions.get(deck.key);
+  if(!pairs)continue;
+  const counts=new Map();
+  for(const [print,count] of Object.entries(deck.cards)){
+    const id=byPrinting.get(print)||print;
+    counts.set(id,(counts.get(id)||0)+count);
+  }
+  deck.options=pairs.map(([from,to])=>{
+    const [, ,role,note]=swaps.find(([a,b])=>(a===from&&b===to)||(a===to&&b===from));
+    const allowed=[];
+    for(let n=1;n<=counts.get(from);n++){
+      const variant=new Map(counts);
+      variant.set(from,counts.get(from)-n);
+      variant.set(to,(counts.get(to)||0)+n);
+      const cards=[...variant].filter(([,count])=>count).map(([id,count])=>({id,count}));
+      if(!registry.validate({cards,format:'original'}).length)allowed.push(n);
+    }
+    if(!allowed.length)throw Error('入れ替え候補を確認 '+deck.name+' '+from);
+    return {from,to,role,note,allowed};
+  });
+}
 const weeklyPick='<section class="weekly-pick" hidden><small>今週のおすすめデッキ</small>'+
   Object.entries(metaDecks).map(([slug,d])=>'<div hidden><a href="'+metaPath(slug)+'">'+e(d.name)+' →</a><p>'+e(d.style)+'</p></div>').join('')+'</section>';
 const collection=`<div id="inventory-tools"><details class="box" id="collection"><summary>所持カード・枚数の管理</summary>
@@ -543,8 +588,10 @@ const collection=`<div id="inventory-tools"><details class="box" id="collection"
 <details><summary>所持一覧のバックアップ</summary><button data-export>ファイルに保存</button><label>ファイルから復元<input type="file" accept=".json,application/json"></label></details>
 </details>
 <details class="box" id="deck-fit"><summary>手持ちで組みやすいデッキ・不足分</summary>
-<label class="fit-switch"><input type="checkbox" data-ready> 手持ちだけで組めるデッキ <strong data-ready-count aria-live="polite"></strong></label>
-<label>並び順<select data-sort><option value="left">不足が少ない順</option><option value="cost">購入金額が安い順</option></select></label>
+<label>デッキ名・カード名で探す<input data-fit-search type="search" placeholder="例　マルル、ヘブンズ・ゲート"></label>
+<div class="fit-selects"><label>対象<select data-fit-group><option value="">すべて</option><option value="meta">環境デッキ</option><option value="starter">王道デッキ</option><option value="dm26sd1">DM26-SD1</option></select></label>
+<label>並び順<select data-sort><option value="left">不足が少ない順</option><option value="cost">購入金額が安い順</option></select></label></div>
+<label class="fit-switch"><input type="checkbox" data-ready> 入れ替えなしで組める <strong data-ready-count aria-live="polite"></strong></label>
 <details class="fit-options"><summary>予算・収録番号の条件</summary>
 <small>各デッキを単独で組む場合です。購入金額は不足分のみ、送料別です。単価が不明なデッキは金額順の最後に表示します。</small>
 <label>未確認の単価を仮定する（円／枚）<input type="number" inputmode="numeric" min="1" max="99999999" data-unit placeholder="例　100"></label>
@@ -553,7 +600,8 @@ const collection=`<div id="inventory-tools"><details class="box" id="collection"
 <small>チェックを外すと、同じ名前の別の絵柄も使います。予算・仮の単価・収録番号の条件はこのタブの購入リストに引き継ぎます。</small>
 </details>
 <p data-fit-status role="status"></p>
-<script type="application/json">${JSON.stringify(recipeSet).replaceAll('<','\\u003c')}</script><div data-matches></div></details></div>`;
+<script type="application/json">${JSON.stringify(recipeSet).replaceAll('<','\\u003c')}</script><small data-fit-count aria-live="polite"></small>
+<div data-matches></div><button class="sub" type="button" data-fit-more hidden></button></details></div>`;
 render('/decks/','デュエマのデッキレシピ｜環境・初心者向け・歴代優勝デッキ','環境デッキや初心者向け・低予算の40枚を比較。歴代大会の優勝デッキを年度別に探したり、所持カードから不足枚数や予算を調べたりできます。',
   '<h1>デッキ紹介</h1><a class="archive-entry" href="/cards/sets/?kind=deck">歴代デッキ特集 <span>商品別に探す →</span></a>'+weeklyPick+grid([17,18,16,14,15,13])+'<a class="hall-link" href="#champions">歴代大会の優勝デッキを年度から探す ↓</a><div id="deck-recent" hidden></div>'+collection+listLink+pairLink+archive+history(records,byID,byPrinting,transfer)+suppliesByDeck);
 const supplyTips=new Map([

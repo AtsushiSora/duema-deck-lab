@@ -214,10 +214,13 @@ export function initSet(root){
   }));
   const batch=12;
   const saved=history.state?.setFilter;
-  const requested=new URLSearchParams(location.search).get('number');
+  const params=new URLSearchParams(location.search),requested=params.get('number');
   field.value=saved?.query??(rows.find(r=>r.number===requested)?.number||'');
   civ.value=saved?.civ||'';
-  if(section)section.value=saved?.section||'';
+  if(section){
+    const deck=saved?.section??(field.value?'':params.get('deck'));
+    section.value=[...section.options].some(o=>o.value===deck)?deck:'';
+  }
   let kind=saved?.kind||'',limit=saved?.limit||batch;
   function update(){
     const words=field.value.trim().split(/\s+/).map(normalize);

@@ -64,7 +64,7 @@ function focus(set,evidence){
   return {picks,text:[(theme?'「'+theme+'」で選ぶ':'収録カードから選ぶ')+picks.length+'枚',message,...note]};
 }
 
-function quantities(set,recipes){
+export function quantities(set,recipes){
   const counts=new Map();
   if(!recipes)return counts;
   for(const deck of recipes){

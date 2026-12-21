@@ -1,4 +1,4 @@
-import {escapeHTML as e,normalize,cardPath} from './shared.js';
+import {escapeHTML as e,normalize,cardPath,printingPath} from './shared.js';
 import {catalogData} from './catalog.js';
 import {readPrices,watchQuotes,estimate,yen,readEstimate,writeEstimate,budgetNote,projectedCost} from './market.js';
 
@@ -146,7 +146,15 @@ export function initCollection(panel){
   restore();
   window.addEventListener('pageshow',ev=>{if(ev.persisted)restore()});
   window.addEventListener('storage',ev=>{if(index&&(!ev.key||ev.key===storageKey))sync()});
-  panel.querySelector('[data-ready]').onchange=panel.querySelector('[data-sort]').onchange=()=>{if(index)sync()};
+  const changeFilter=()=>{delete fit.dataset.limit;if(index)sync()};
+  for(const control of fit.querySelectorAll('[data-ready],[data-sort],[data-fit-group]'))control.onchange=changeFilter;
+  fit.querySelector('[data-fit-search]').oninput=changeFilter;
+  fit.querySelector('[data-fit-more]').onclick=()=>{
+    const current=fit.querySelectorAll('.deck-fit').length;
+    fit.dataset.limit=current+fitBatch;
+    sync();
+    fit.querySelectorAll('.deck-fit>a:first-child')[current]?.focus();
+  };
   unit.oninput=budget.oninput=exact.onchange=()=>{
     if(!writeEstimate({unit:unit.valueAsNumber,budget:budget.valueAsNumber,exact:exact.checked}))note.textContent='このタブでは予算を引き継げません。';
     if(index)renderMatches(panel,index,items);
@@ -165,46 +173,101 @@ function trialHash(name,copies){
   if(Object.keys(cardArt).length)data.cardArt=cardArt;
   return '#try='+encodeURIComponent(JSON.stringify(data));
 }
+function matchCopies(name,cards,index,items,exact){
+  const rows=Object.entries(cards).map(([id,need])=>({card:index.get(id),id,need}));
+  const copies=new Map();
+  const used=allocate(rows,items,!exact,(requested,print,count)=>{
+    const id=index.get(requested).id;
+    if(!copies.has(id))copies.set(id,[]);
+    copies.get(id).push(...Array(count).fill(print===id?null:print));
+  });
+  const needs=rows.map(r=>({...r,missing:r.need-used[r.id]}));
+  const missing=needs.reduce((s,r)=>s+r.missing,0);
+  const trial=!missing&&rows.reduce((sum,row)=>sum+row.need,0)===40?trialHash(name,copies):'';
+  return {needs,missing,trial};
+}
 export function matches(recipes,index,items,manual,unit,lookup,exact=false){
-  return recipes.map(({name,url,cards})=>{
-    const rows=Object.entries(cards).map(([id,need])=>({card:index.get(id),id,need}));
-    const copies=new Map();
-    const used=allocate(rows,items,!exact,(requested,print,count)=>{
-      const id=index.get(requested).id;
-      if(!copies.has(id))copies.set(id,[]);
-      copies.get(id).push(...Array(count).fill(print===id?null:print));
-    });
-    const needs=rows.map(r=>({...r,missing:r.need-used[r.id]}));
-    const missing=needs.reduce((s,r)=>s+r.missing,0);
+  return recipes.map(({name,url,cards,options=[]})=>{
+    const {needs,missing,trial}=matchCopies(name,cards,index,items,exact);
     const {total,unknown}=estimate(needs,manual,lookup);
     const cost=projectedCost(total,unknown,unit);
-    const hash=rows.map(r=>encodeURIComponent(r.id)+':'+r.need).join(',');
-    const trial=!missing&&rows.reduce((sum,row)=>sum+row.need,0)===40?trialHash(name,copies):'';
-    return {name,url,missing,total,unknown,cost,hash,trial};
+    const hash=needs.map(r=>encodeURIComponent(r.id)+':'+r.need).join(',');
+    const shortages=needs.filter(r=>r.missing);
+    const alternatives=[];
+    // Preserve the original shortage and price. Offer a separate draft only
+    // when one substitution completes the deck using spare owned copies.
+    if(!exact&&shortages.length===1){
+      const shortage=shortages[0];
+      for(const option of options){
+        if(option.from!==shortage.card.id||!option.allowed.includes(missing))continue;
+        const target=index.get(option.to);
+        if(!target)continue;
+        const draft={...cards};
+        draft[shortage.id]-=missing;
+        if(!draft[shortage.id])delete draft[shortage.id];
+        draft[option.to]=(draft[option.to]||0)+missing;
+        const alt=matchCopies(name+'（入れ替え案）',draft,index,items,false);
+        if(alt.trial)alternatives.push({...option,target,trial:alt.trial});
+      }
+    }
+    return {name,url,missing,total,unknown,cost,hash,trial,shortages,alternatives};
+  });
+}
+const fitBatch=6;
+export function filterRecipes(recipes,index,group,query){
+  const words=query.trim().split(/\s+/).map(normalize).filter(Boolean);
+  return recipes.filter(r=>{
+    if(group&&group!==r.group)return false;
+    if(!words.length)return true;
+    const fields=[r.name,...Object.keys(r.cards).flatMap(id=>[id,index.get(id)?.name||''])].map(normalize);
+    return words.every(word=>fields.some(value=>value.includes(word)));
   });
 }
 function renderMatches(panel,index,items){
   const unit=panel.querySelector('[data-unit]');
   const cap=panel.querySelector('[data-budget]'),exact=panel.querySelector('[data-exact]').checked;
   const budget=cap.validity.valid&&cap.value!==''?cap.valueAsNumber:null;
-  const rows=matches(JSON.parse(panel.querySelector('script').textContent),index,items,readPrices(),unit.valueAsNumber,undefined,exact);
-  const within=rows.filter(r=>r.cost!==null&&r.cost<=budget).length;
-  const unknown=rows.filter(r=>r.cost===null).length;
-  panel.querySelector('[data-fit-status]').textContent=!unit.validity.valid||!cap.validity.valid?'仮の単価は1円以上、予算は0円以上の整数で入力してください。':
-    budget===null?'':`予算内 ${within}件 ／ 全${rows.length}件`+(unknown?'（単価未確認 '+unknown+'件）':'');
-  const price=panel.querySelector('[data-sort]').value==='cost';
-  rows.sort((a,b)=>(price?(a.cost??Infinity)-(b.cost??Infinity):0)||a.missing-b.missing||a.name.localeCompare(b.name,'ja'));
-  const ready=rows.filter(r=>r.missing===0);
+  const fit=panel.querySelector('#deck-fit');
+  const recipes=JSON.parse(fit.querySelector('script').textContent);
+  const filtered=filterRecipes(recipes,index,fit.querySelector('[data-fit-group]').value,fit.querySelector('[data-fit-search]').value);
+  const rows=matches(filtered,index,items,readPrices(),unit.valueAsNumber,undefined,exact);
   const only=panel.querySelector('[data-ready]').checked;
+  const ready=rows.filter(r=>r.missing===0);
+  const results=only?ready:rows;
+  const within=results.filter(r=>r.cost!==null&&r.cost<=budget).length;
+  const unknown=results.filter(r=>r.cost===null).length;
+  panel.querySelector('[data-fit-status]').textContent=!unit.validity.valid||!cap.validity.valid?'仮の単価は1円以上、予算は0円以上の整数で入力してください。':
+    budget===null?'':`予算内 ${within}件 ／ 全${results.length}件`+(unknown?'（単価未確認 '+unknown+'件）':'');
+  const price=panel.querySelector('[data-sort]').value==='cost';
+  results.sort((a,b)=>(price?(a.cost??Infinity)-(b.cost??Infinity):0)||a.missing-b.missing||b.alternatives.length-a.alternatives.length||a.name.localeCompare(b.name,'ja'));
   panel.querySelector('[data-ready-count]').textContent=ready.length+'件';
-  panel.querySelector('[data-matches]').innerHTML=(only?ready:rows).map(r=>`<div class="deck-fit">
+  const visible=results.slice(0,Number(fit.dataset.limit)||fitBatch);
+  const more=fit.querySelector('[data-fit-more]');
+  more.hidden=visible.length===results.length;
+  more.textContent='次の'+Math.min(fitBatch,results.length-visible.length)+'件を表示';
+  fit.querySelector('[data-fit-count]').textContent=visible.length+' / '+results.length+'件を表示';
+  const list=fit.querySelector('[data-matches]');
+  const expanded=new Set([...list.querySelectorAll('details[open]')].map(el=>el.dataset.deck));
+  list.innerHTML=visible.map(r=>`<div class="deck-fit">
     <a href="${e(r.url)}">${e(r.name)}</a>
-    <div><b>${r.missing?'あと'+r.missing+'枚':'40枚そろいました'}</b>　${r.cost===null?'単価未確認 '+r.unknown+'枚':(r.unknown?'概算 ':'')+yen(r.cost)}</div>
+    <div><b>${r.alternatives.length?'元の構築まで':''}${r.missing?'あと'+r.missing+'枚':'40枚そろいました'}</b>　${r.cost===null?'単価未確認 '+r.unknown+'枚':(r.unknown?'概算 ':'')+yen(r.cost)}</div>
     ${budget!==null?`<small class="budget-note">${budgetNote(r.cost,budget)}</small>`:''}
     <progress value="${40-r.missing}" max="40" aria-label="所持 ${40-r.missing}枚"></progress>
     ${r.trial?`<a class="play-owned" href="/${e(r.trial)}" aria-label="${e(r.name)}を手持ちの40枚で編集">手持ちの40枚で編集 →</a><small>保存前に確認できます。対戦アプリにない絵柄は標準の絵柄になります。</small>`:''}
+    ${r.missing?`<details class="fit-needs" data-deck="${e(r.url)}" ${expanded.has(r.url)?'open':''}>
+      <summary>足りないカード ${r.shortages.length}種類</summary>
+      ${r.shortages.map(({card,id,missing})=>`<a href="${e(printingPath(card.id,id))}"><span>${e(card.name)}<small>${e(id.toUpperCase())}</small></span><b>あと${missing}枚</b></a>`).join('')}
+    </details>`:''}
+    ${r.alternatives.map(({target,role,note,trial})=>`<details class="fit-swap" data-deck="${e(r.url+target.id)}" ${expanded.has(r.url+target.id)?'open':''}>
+      <summary>${r.missing}枚の入れ替えで手持ちの40枚に</summary>
+      <p>${e(r.shortages[0].card.name)}<br>→ <a href="${cardPath(target.id)}">${e(target.name)}</a> <b>×${r.missing}枚</b></p>
+      <b>${e(role)}</b><p>${e(note)}</p>
+      <a class="play-owned" href="/${e(trial)}">入れ替え案を編集 →</a>
+      <small>元の構築・購入リスト・所持枚数は変わりません。未対応の絵柄は標準表示です。</small>
+    </details>`).join('')}
     <a href="/decks/list/?collection=1#${e(r.hash)}">${r.missing?'不足分と内訳':'40枚の内訳'}を見る →</a></div>`).join('')||
-    '<p>まだ40枚そろう構築はありません。絞り込みを外すと、不足枚数を確認できます。</p>';
+    (!rows.length?'<p>該当するデッキはありません。名前や対象を変えてください。</p>':
+      '<p>まだ40枚そろう構築はありません。絞り込みを外すと、不足枚数を確認できます。</p>');
 }
 
 export function toggleSetCounts(root){

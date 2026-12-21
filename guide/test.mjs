@@ -1265,7 +1265,23 @@ test('each complete collection recipe opens a legal 40-card draft with only its 
   const registry=createCatalogue(recipeData('../dist/catalogue.json'),appCards);
   const index=new Map(cards.flatMap(c=>[c.id,...c.prints].map(id=>[id,c])));
   const recipes=JSON.parse(get('/decks/').split('id="deck-fit"')[1].split('<script type="application/json">')[1].split('</script>')[0]);
-  assert(recipes.length>=16);
+  const starters=recipes.filter(r=>r.group!=='meta');
+  assert.equal(starters.length,29);
+  assert.equal(new Set(recipes.map(r=>r.key)).size,recipes.length);
+  for(const recipe of starters){
+    const [slug,letter]=recipe.key.split('-');
+    assert.equal(recipe.url,setPath(slug)+(letter?'?deck='+recipe.key:'')+'#lineup');
+    const html=get(setPath(slug));
+    const block=letter?html.split('data-for-section="'+recipe.key+'"')[1].split('</div>')[0]:html;
+    const hash=block.split('/decks/list/?collection=1#')[1].split('"')[0];
+    const entries=hash.split(',').map(pair=>pair.split(':')).map(([id,count])=>[decodeURIComponent(id),Number(count)]);
+    assert.deepEqual(recipe.cards,Object.fromEntries(entries),recipe.key);
+    assert(entries.every(([id])=>id.startsWith(slug+'-'+(letter||''))));
+    const canonical=Object.fromEntries(entries.map(([id,n])=>[index.get(id).id,n]));
+    assert.equal(ownedMatches([recipe],index,canonical,{},0,()=>null)[0].missing,0);
+    assert.equal(ownedMatches([recipe],index,canonical,{},0,()=>null,true)[0].missing,
+      entries.filter(([id])=>index.get(id).id!==id).reduce((sum,[,n])=>sum+n,0));
+  }
   for(const recipe of recipes){
     const inventory={...recipe.cards,spare:4};
     const [result]=ownedMatches([recipe],index,inventory,{},0,()=>null,true);
@@ -1285,6 +1301,41 @@ test('each complete collection recipe opens a legal 40-card draft with only its 
     }
     inventory[Object.keys(recipe.cards)[0]]--;
     assert.equal(ownedMatches([recipe],index,inventory,{},0,()=>null)[0].trial,'');
+  }
+});
+test('only spare owned copies can complete a separate, legal replacement draft',()=>{
+  const recipes=JSON.parse(get('/decks/').split('id="deck-fit"')[1].split('<script type="application/json">')[1].split('</script>')[0]);
+  const registry=createCatalogue(recipeData('../dist/catalogue.json'),appCards);
+  const index=new Map(cards.flatMap(c=>[c.id,...c.prints].map(id=>[id,c])));
+  assert.equal(recipes.filter(d=>d.options).length,8);
+  for(const d of recipes)for(const {from,to,allowed} of d.options||[]){
+    const print=Object.keys(d.cards).find(id=>index.get(id).id===from);
+    const already=Object.entries(d.cards).reduce((s,[id,n])=>s+(index.get(id).id===to?n:0),0);
+    const other=index.get(to).prints[0]||to;
+    for(let n=1;n<=d.cards[print];n++){
+      const stock={...d.cards,[print]:d.cards[print]-n};
+      if(!stock[print])delete stock[print];
+      const run=exact=>ownedMatches([d],index,stock,{},100,()=>null,exact)[0];
+      const original=run(false);
+      assert.equal(original.alternatives.length,0);
+      stock[other]=(stock[other]||0)+n;
+      const before=structuredClone(stock);
+      assert.equal(run(true).alternatives.length,0);
+      const result=run(false);
+      assert.equal(result.hash,original.hash);
+      assert.equal(result.trial,'');
+      assert.equal(result.missing,n);
+      assert.equal(result.cost,100*n);
+      assert.deepEqual(stock,before);
+      assert.equal(result.alternatives.length,already+n<=4?1:0);
+      if(!allowed.includes(n)){assert(!result.alternatives.length);continue}
+      const draft=guideRecipe(result.alternatives[0].trial,registry);
+      assert.equal(draft.cards.find(r=>r.id===to).count,already+n);
+      assert.equal(draft.cards.find(r=>r.id===from)?.count||0,d.cards[print]-n);
+      assert.equal(draft.name,d.name+'（入れ替え案）');
+      stock[other]--;
+      assert.equal(run(false).alternatives.length,0);
+    }
   }
 });
 const recipeData=path=>JSON.parse(readFileSync(new URL(path,import.meta.url)));

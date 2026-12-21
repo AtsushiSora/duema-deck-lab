@@ -57,7 +57,8 @@ try{
  await show('.own-row');
  await click('#deck-fit > summary');
  await show('.deck-fit');
- assert.equal(await page.locator('.deck-fit').count(),16);
+ assert.equal(await page.locator('.deck-fit').count(),6);
+ assert.equal(await page.innerText('[data-fit-count]'),'6 / 39件を表示');
  await click('.fit-options summary');
  assert.match(await page.innerText('[data-total]'),/3枚/);
  assert.equal(await page.locator('#deck-recent a').count(),1);
@@ -121,7 +122,23 @@ try{
  await action('view-deck');
  await action('deck-diagnosis');await show('dialog h3');
  assert.match(await page.innerText('dialog'),/初手5枚/);
- assert.equal(await page.locator('.opening-odds tbody tr').count(),2);
+ const odds=caption=>page.locator('dialog .opening-odds').filter({has:page.getByText(caption,{exact:true})});
+ const payment=odds('2ターン目までの初動（各3,000回）');
+ assert.deepEqual(await payment.locator('tbody th').allTextContents(),['先攻','後攻']);
+ for(const row of await payment.locator('tbody tr').all()){
+  const percentages=(await row.locator('td').allTextContents()).map(s=>parseFloat(s));
+  assert.equal(percentages.length,3);
+  assert(Math.abs(percentages.reduce((a,b)=>a+b,0)-100)<0.2);
+ }
+ const draw=odds('候補を1枚以上引く確率');
+ const breakdown=odds('2ターン目までに候補を引いても支払えなかった回数');
+ await page.getByText('初動の枚数を変えて比べる',{exact:true}).click();
+ await draw.waitFor();
+ assert.equal(await draw.locator('tbody tr').count(),5);
+ assert.equal(await draw.locator('tbody th').filter({hasText:'現在'}).count(),1);
+ await breakdown.locator('xpath=ancestor::details[1]/summary').click();
+ await breakdown.waitFor();
+ assert.deepEqual(await breakdown.locator('tbody th').allTextContents(),['先攻','後攻']);
  if(process.argv.includes('--screenshots'))await page.locator('dialog[open]').screenshot({path:'tmp/launch/lab-risk.png'});
  await checkWidth();
  await go(app+'/?view=decks');await action('view-deck');await action('deck-png');
