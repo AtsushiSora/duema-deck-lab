@@ -21,7 +21,8 @@ try{
     urls.push(data.toString().trim().split(' ').at(-1));
   }
   const [origin,preview]=urls;
-  for(const width of [320,375,390,1280]){
+  const widths=process.argv.includes('--mascots-only')?[320,375,390,768,901,1280]:[320,375,390,1280];
+  for(const width of widths){
     async function openPage(){
       const page=await browser.newPage({viewport:{width,height:width===320?568:800},isMobile:width<600,hasTouch:width<600});
       page.setDefaultTimeout(30000);
@@ -50,11 +51,13 @@ try{
         assert.equal(await icon.getAttribute('src'),'/dragon-'+name+'.png');
         assert.ok(await icon.evaluate(img=>{
           const box=img.getBoundingClientRect();
-          return box.width>0&&box.height>0&&Array.from(img.parentNode.querySelectorAll('h1,h2,a,strong')).every(el=>{
+          const parent=img.parentNode.getBoundingClientRect();
+          if(box.left<parent.left-1||box.right>parent.right+1||box.top<parent.top-1||box.bottom>parent.bottom+1)return false;
+          return box.width>0&&Math.abs(box.width-box.height)<1&&Array.from(img.parentNode.querySelectorAll('h1,h2,a,strong,p,.set-date,.set-subtitle')).every(el=>{
             const r=el.getBoundingClientRect();
             return r.right<=box.left+1||r.left>=box.right-1||r.bottom<=box.top+1||r.top>=box.bottom-1;
           });
-        }),width+' '+name+' overlaps text');
+        }),width+' '+name+' mascot sizing, containment or overlap');
         await fits();
         if(await page.locator('.lab-empty').count()){
           await page.locator('.lab-empty').evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));

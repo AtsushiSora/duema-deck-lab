@@ -1205,30 +1205,30 @@ main:has(#card-name,article#meta-week) .crumb{white-space:nowrap;overflow:hidden
 .lab-tip p{margin:6px 0 0}
 
 /* 紹介サイトの特集と空の一覧 */
-.lab-dragon{display:block;object-fit:contain;pointer-events:none}
+.lab-dragon{display:block;height:auto;aspect-ratio:1;object-fit:contain;pointer-events:none}
+:is(.archive-index,.booster-banner) .lab-dragon{width:min(24vw,144px);max-width:100%}
 .archive-index .set-banner{display:flex;text-align:left}
-.archive-index .lab-dragon{width:min(24vw,160px);height:auto}
 .archive-index .latest-set{margin-top:12px}
 .booster-banner .set-caption{
   display:grid;grid-template-columns:minmax(0,1fr) 27%;align-items:center;
   flex:1;text-align:center
 }
-.booster-banner .lab-dragon{grid-column:2;grid-row:1/4;width:100%;height:auto;max-width:160px;justify-self:center}
+.booster-banner .lab-dragon{grid-column:2;grid-row:1/4;justify-self:center}
 .booster-banner h1{font-size:clamp(32px,4.1vw,58px)}
-.hall-head{position:relative;padding-right:clamp(85px,23vw,132px)}
-.hall-head .lab-dragon{position:absolute;right:2%;top:8%;height:84%;width:min(20vw,100px)}
+.hall-head{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:10px}
+.hall-head .lab-dragon{grid-column:2;grid-row:1/4;align-self:center;width:min(20vw,92px)}
 .lab-empty{
   grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px;
   margin:18px auto;padding:22px 14px;background:var(--soft);border-radius:16px
 }
-.lab-empty .lab-dragon{width:min(19vw,88px);height:auto}
+.lab-empty .lab-dragon{flex:none;width:min(16vw,72px)}
 .lab-empty p{font-size:14px;margin:4px 0}
 .lab-empty a{display:inline-block;font-size:14px;font-weight:700;padding:6px 0}
 @media(max-width:900px){
   .booster-banner{display:block}
   .booster-banner .set-caption{grid-template-columns:70% 30%}
   .booster-banner .set-date{grid-column:1/-1}
-  .booster-banner .lab-dragon{grid-row:2/4;width:95%;margin-top:8px}
+  .booster-banner .lab-dragon{grid-row:2/4;margin-top:8px}
   .booster-banner h1{font-size:min(8.55vw,58px);align-self:end}
   .booster-banner .set-subtitle{font-size:min(3.05vw,21px);align-self:start}
   .booster-banner .set-counts{
@@ -1242,8 +1242,8 @@ main:has(#card-name,article#meta-week) .crumb{white-space:nowrap;overflow:hidden
   .archive-index .set-date b{padding:2px 4px;letter-spacing:0;margin-right:2px}
   .archive-index .set-caption h1{font-size:clamp(15px,4.65vw,22px)}
   .archive-index .set-subtitle{word-break:keep-all}
-  .hall-head{padding-left:14px}
+  .hall-head{padding-inline:14px}
   .hall-head h2{font-size:clamp(16px,4.7vw,20px)}
-  .lab-empty{font-size:14px;gap:10px}
+  .lab-empty{font-size:14px;gap:10px;padding:16px 10px}
   .lab-empty p{font-size:13px}
 }
