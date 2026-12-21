@@ -585,30 +585,57 @@ function supplyLinks(id){
   return '<section class="products">'+first+'<div><h3>'+e(alt.name)+'</h3><p>'+e(alt.tip)+'</p>'+(ads.get(alt.key)||'')+
     storeLink('楽天市場で'+alt.name+'を見る',alt.name,destinations.get(alt.key))+'</div></section>';
 }
+const contactIcon=path=>`<svg aria-hidden="true" viewBox="0 0 24 24"><path d="${path}"/></svg>`;
+const envelope=contactIcon('M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z M3 7l9 6.5L21 7');
 const reportForm=`<section id="card-report" aria-labelledby="report-title">
-  <h2 id="report-title">カードの不具合報告</h2>
-  <small>必須項目はカード名と起きたことの2つです。</small>
+  <div class="report-banner">
+    ${contactIcon('M10 3h9a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z M5 6l-2 .5a1.8 1.8 0 0 0-1.2 2.2L5 20 M14.5 8v5 M14.5 16v.2')}
+    <div><h2 id="report-title">カードの不具合報告</h2><small>カード名と起きたことを教えてください。</small></div>
+  </div>
   <form id="report-fields" hidden autocomplete="off">
     <label>カード名 <em>必須</em><input name="card" required maxlength="160" placeholder="例：ヘブンズ・ゲート"></label>
-    <div class="report-pair">
-      <label>収録番号<input name="number" maxlength="60" placeholder="分かれば入力"></label>
-      <label>発生した場面<select name="scene"><option value="">選択（任意）</option><option>CPU対戦</option><option>友達対戦</option><option>大会・自動対戦</option><option>デッキ編集</option><option>カード一覧・詳細</option><option>その他</option></select></label>
+    <div><label>起きたこと <em>必須</em><textarea name="problem" required rows="3" maxlength="1200" placeholder="例：呪文を唱えた後、手札のブロッカーを選べませんでした。"></textarea></label>
+      <div class="report-hint"><span>個人情報やルーム番号は書かないでください。</span><span id="report-length"></span></div>
     </div>
-    <label>起きたこと <em>必須</em><textarea name="problem" required rows="3" maxlength="1200" placeholder="例：呪文を唱えた後、手札のブロッカーを選べませんでした。"></textarea></label>
-    <label>本来の動き・再現手順（任意）<textarea name="expected" rows="2" maxlength="800" placeholder="直前の操作や、どうなるはずだったか"></textarea></label>
+    <details class="report-options">
+      <summary><span>詳しい状況 <em>任意</em><small id="report-summary">収録番号・発生した場面・再現手順</small></span>${contactIcon('m6 9 6 6 6-6')}</summary>
+      <div class="report-pair">
+        <label>収録番号<input name="number" maxlength="60" placeholder="例：DM24SD1-012"></label>
+        <label>発生した場面<select name="scene"><option value="">場面を選択</option><option>CPU対戦</option><option>友達対戦</option><option>大会・自動対戦</option><option>デッキ編集</option><option>カード一覧・詳細</option><option>その他</option></select></label>
+      </div>
+      <label>本来の動き・再現手順<textarea name="expected" rows="2" maxlength="800" placeholder="直前の操作や期待した動き"></textarea></label>
+    </details>
     <small id="report-version" hidden></small>
-    <small>個人情報やルーム番号は書かないでください。<br><a href="/privacy/" target="_blank" rel="noopener">個人情報の取り扱い ↗</a></small>
-    <div class="report-actions"><button type="submit">メールアプリで開く</button><button type="button" class="sub" id="copy-report">報告文をコピー</button></div>
-    <small>メールアプリで内容を確認して送信してください。開かない場合は報告文をコピーし、下記の宛先にお送りください。</small>
-    <div id="report-status" role="status"></div>
-    <textarea id="report-text" aria-label="コピー用の報告文" rows="6" readonly hidden></textarea>
+    <div class="report-send">
+      <div class="report-actions">
+        <button type="submit">${envelope}メールで報告</button>
+        <button type="button" id="copy-report">${contactIcon('M10 8h9a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z M4 16H3V3h13v1')}報告文をコピー</button>
+      </div>
+      <div id="report-status" role="status"></div>
+      <textarea id="report-text" aria-label="コピー用の報告文" rows="6" readonly hidden></textarea>
+      <small>メールアプリで内容を確認して送信してください。</small>
+      <a class="report-address" href="mailto:duema.decklab@gmail.com">duema.decklab@gmail.com</a>
+      <small><a href="/privacy/" target="_blank" rel="noopener">個人情報の取り扱い ↗</a></small>
+    </div>
   </form>
-  <a class="report-address" href="mailto:duema.decklab@gmail.com">duema.decklab@gmail.com</a>
+  <noscript>カード名と起きたことを上記のメールアドレスへお送りください。</noscript>
   <script type="module" src="/card-report.js"></script>
 </section>`;
+function contactPage(html){
+  const [intro,notes]=html.split('<p>{{card-report}}</p>');
+  const questions=notes.split('<h2>').slice(1).map(part=>{
+    const [heading,body]=part.split('</h2>');
+    return `<details><summary>${heading}</summary>${body}</details>`;
+  }).join('');
+  return `<div class="contact-layout">
+    <section class="contact-general"><h2>${envelope}その他のお問い合わせ</h2>${intro}</section>
+    ${reportForm}
+    <section class="contact-info"><h2>お問い合わせの前に</h2>${questions}</section>
+  </div>`;
+}
 function articleText(id,body){
   const html=markdown(body,byName).replace('<p>{{budget}}</p>',budget);
-  if(id===10)return html.replace('<p>{{card-report}}</p>',reportForm);
+  if(id===10)return contactPage(html);
   if(![17,18,24].includes(id)&&!supplyArticles.has(id))return html;
   const [intro,...parts]=html.split('<h2>');
   if(supplyArticles.has(id))return intro+supplyLinks(id)+parts.map(p=>'<h2>'+p).join('');

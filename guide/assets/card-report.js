@@ -19,6 +19,14 @@ if(fromApp){
   note.textContent='対戦アプリのバージョン　v'+version;
   note.hidden=false;
 }
+function updateSummary(){
+  const problem=field('problem');
+  document.getElementById('report-length').textContent=problem.value.length+' / '+problem.maxLength;
+  const parts=[field('number').value.trim(),field('scene').value];
+  if(field('expected').value.trim())parts.push('再現手順あり');
+  document.getElementById('report-summary').textContent=parts.filter(Boolean).join(' ・ ')||'収録番号・発生した場面・再現手順';
+}
+updateSummary();
 function report(){
   const value=name=>field(name).value.trim();
   const lines=['カード名：'+value('card')];
@@ -38,6 +46,7 @@ function valid(){
 }
 form.addEventListener('input',event=>{
   event.target.setCustomValidity('');
+  updateSummary();
   status.textContent='';
   fallback.value='';
   fallback.hidden=true;

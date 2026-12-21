@@ -46,7 +46,19 @@ try{
       assert.match(await page.inputValue('[name=card]'),/ブレイズ/);
       assert.equal(await page.inputValue('[name=number]'),'DM24SD1-012');
       await fits();
+      assert.equal(await page.innerText('#report-summary'),'DM24SD1-012');
+      assert(await page.isHidden('[name=scene]'));
+      if(width>=360){
+        const actions=await page.locator('.report-actions button').evaluateAll(buttons=>buttons.map(b=>b.offsetTop));
+        assert.equal(actions[0],actions[1]);
+      }
       await capture('card-report');
+      await page.click('.report-options summary');
+      await page.selectOption('[name=scene]','CPU対戦');
+      await page.fill('[name=expected]','再現手順の確認');
+      await fits();
+      await page.click('.report-options summary');
+      assert.match(await page.innerText('#report-summary'),/CPU対戦/);
       await page.fill('[name=problem]','   ');
       await page.click('#copy-report');
       assert.equal(await page.innerText('#report-status'),'');
@@ -55,6 +67,7 @@ try{
       await page.fill('[name=problem]','1行目 & ? #\n2行目');
       await page.click('#copy-report');
       const text=await page.inputValue('#report-text');
+      assert(text.includes('CPU対戦')&&text.includes('再現手順の確認'));
       assert(text.includes('DM24SD1-012')&&text.includes('1行目 & ? #\n2行目'));
       await page.fill('[name=problem]','変更');
       assert(await page.isHidden('#report-text'));
