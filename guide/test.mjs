@@ -1623,3 +1623,46 @@ test('product and championship links pass the app validator and preserve each re
   assert(get('/cards/dm16-007/').includes('class="edition-timeline"'));
   assert(get('/cards/sets/').includes('data-jump="2002"'));
 });
+
+test('攻撃制限がある速攻役を無条件の攻撃役や反対の攻撃先の代用にしない',()=>{
+  const usage=id=>get(cardPath(id)).split('<div class="tips">')[1].split('</details>')[0];
+  for(const [id,hint] of [
+    ['dm06-060','タップした相手クリーチャー'],['dmc36-021','タップした相手クリーチャー'],
+    ['dmr14-048','クリーチャーを攻撃できません'],['dmrp14-s04','マジボンバー7'],
+    ['dmrp08-023','先にほかの2体'],['dm23ex3-068','裏向きのマナが2枚以上'],['dm26rp4-050','エレメントが破壊された']
+  ]){
+    const body=usage(id);
+    assert(body.includes(hint),id);
+    assert.doesNotMatch(body,/場が空でも手札から|手札に温存して最後の一撃|即時攻撃|出した直後に狙えるクリーチャー/,id);
+    assert.doesNotMatch(body,/<h4>入れ替え候補<\/h4>/,id);
+  }
+  assert.match(usage('dmrp08-023'),/スマッシュ・バースト[\s\S]*呪文側の通常コスト6/);
+  assert.match(usage('dm10-031'),/パワー6000の相手[\s\S]*10000[\s\S]*5000なら強化は起きない/);
+  assert.match(usage('dm25rp3-050'),/T・ブレイカーで盾を狙うには攻撃制限を無効/);
+  assert.doesNotMatch(usage('dm25rp3-050'),/盾が3枚なら一度の攻撃で割り切れる/);
+  for(const [id,hint] of [['dmrp15-010','合計7つ'],['dmrp11-036','GRクリーチャーが3体以上'],['dmrp12-016','GRクリーチャーが3体以上'],
+    ['dm14-049','マナが7枚以上'],['dmex14-042','多色クリーチャーが場にいる'],['dmrp15-031','自分のターンに盾から']]){
+    assert(usage(id).includes(hint),id);
+    assert.doesNotMatch(usage(id),/攻撃役の数には含めずに|最後の攻撃役が足りない場合/,id);
+  }
+  for(const [id,label] of [['dm22ex1-031','バトルに勝った時'],['dm09-009','ブロックされた時'],
+    ['dm25rp3-S05','攻撃の終わり'],['dmrp04s-s08','破壊される時'],['dm10-031','パワー6000以上のクリーチャーへの攻撃時']])
+    assert(usage(id).match(/能力のタイミング　[^<]+/)?.[0].includes(label),id);
+});
+
+test('単面クリーチャーの入れ替え候補は攻撃先の制限をまたがない',()=>{
+  const details=new Map(JSON.parse(readFileSync(new URL('../dist/details.json',import.meta.url))).cards.map(c=>[c.id,c]));
+  const limits=new Map();
+  for(const c of cards){
+    if(c.faces||c.type!=='クリーチャー')continue;
+    const t=details.get(c.id).faces[0].abilityText.normalize('NFKC').replace(/[ \t]/g,'');
+    const match=t.match(/(?:^|\n|。|\)|ブロッカー)このクリーチャーは、?((?:相手)?プレイヤーを|クリーチャーを)?攻撃(?:することが)?できない。/);
+    limits.set(cardPath(c.id),match?match[1]||'不可':'');
+  }
+  for(const [path,kind] of limits){
+    const html=get(path);
+    const peer=html.match(/<h4>入れ替え候補<\/h4><p><a href="([^"]+)"/)?.[1];
+    if(peer)assert.equal(limits.get(peer),kind,path+' -> '+peer);
+    if(kind==='不可'||kind==='相手プレイヤーを')assert.doesNotMatch(html,/最後の攻撃役が足りない場合は|手札に温存して最後の一撃を任せる手/,path);
+  }
+});

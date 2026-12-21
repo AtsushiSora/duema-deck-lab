@@ -546,3 +546,43 @@ test('月次ファイルは非公開の新規ファイルに限定し、既存�
   assert.equal(JSON.parse(readFileSync(join(dir,name))).month,'2026-11');
   for(const bad of ['../'+name,'metrics.json','public/'+name,'products.private.json'])assert.throws(()=>saveMetrics(bad,{},dir));
 });
+
+import {combatGuide} from './combat-guide.mjs';
+test('攻撃先の制限と攻撃できる条件をカード面ごとに分ける',()=>{
+  const read=abilityText=>combatGuide({typeText:'クリーチャー',abilityText});
+  assert.equal(read('このクリーチャーは、相手プレイヤーを攻撃できない。').key,'creaturesOnly');
+  assert.equal(read('このクリーチャーは、クリーチャーを攻撃できない。').key,'playerOnly');
+  assert.equal(read('ブロッカーこのクリーチャーは攻撃することができない。').key,'none');
+  assert.equal(read('相手のクリーチャーは自分を攻撃できない。'),null);
+  assert.equal(read('このターン、「このクリーチャーは攻撃できない」とある味方の能力を無視する。'),null);
+  assert.equal(combatGuide({typeText:'呪文',abilityText:'このクリーチャーは攻撃できない。'}),null);
+  assert.match(read('このクリーチャーは攻撃できない。\n鬼タイム ：自分と相手のシールドの数が合計６つ以下なら、真上の▪️能力を無視する。').brief,/合計6つ以下/);
+  assert.match(read('自分の墓地にカードが５枚以上なければ、このクリーチャーは攻撃できない。').choice,/5枚ちょうど/);
+  assert.notEqual(read('自分の墓地にカードが5枚以上なければ、このクリーチャーは攻撃できない。').key,
+    read('自分の墓地にクリーチャーが5体以上なければ、このクリーチャーは攻撃できない。').key);
+});
+test('バトル勝敗、ブロックする側とされる側、破壊やブレイクの前後を区別する',()=>{
+  for(const [line,out] of [
+    ['攻撃する時またはブロックした時','攻撃時・ブロック時'],
+    ['攻撃する時または離れた時','攻撃時・場を離れた時'],
+    ['攻撃された時、または相手に選ばれた時','攻撃された時または相手に選ばれた時'],
+    ['バトルする時','バトルする時'],['バトルした時','バトルした時'],
+    ['バトルに勝った時','バトルに勝った時'],['バトルに負けた時','バトルに負けた時'],
+    ['ブロックされた時','ブロックされた時'],['ブロックした時','ブロック時'],
+    ['攻撃された時','攻撃された時'],['破壊される時','破壊される時'],['破壊された時','破壊された時'],
+    ['バトルゾーンを離れる時','場を離れる時'],['離れた時','場を離れた時'],
+    ['シールドをブレイクする時','ブレイクする時'],['シールドをブレイクした時','ブレイクした時']
+  ])assert.equal(timing('このクリーチャーが'+line+'、'),out,line);
+  assert.equal(timing('このクリーチャーの攻撃の終わりに、'),'攻撃の終わり');
+  assert.equal(timing('このクリーチャーの攻撃の終わりまで、パワーを+2000する。'),'');
+  assert.equal(timing('自分の他のクリーチャーに「このクリーチャーがバトルに勝った時、カードを引く」を与える。'),'');
+});
+
+test('同コストの比較は同じ攻撃先を優先し、異なる場合は違いを説明する',()=>{
+  const cards=['a','b','c'].map((id,i)=>({id,name:id,type:'クリーチャー',civ:'火',cost:3,race:'ドラゴン',power:5000-i*500,tags:['スピードアタッカー']}));
+  const details=new Map(cards.map(({id},i)=>[id,{faces:[{typeText:'クリーチャー',cost:3,
+    abilityText:'スピードアタッカー\nこのクリーチャーは、'+(i===1?'クリーチャー':'相手プレイヤー')+'を攻撃できない。'}]}]));
+  const result=buildComparisons(cards,details);
+  assert.equal(result.get('a').other.id,'c');
+  assert.match(result.get('b').body,/このカードはクリーチャーを攻撃できません。比較先は相手プレイヤーを攻撃できません。/);
+});

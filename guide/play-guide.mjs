@@ -1,3 +1,4 @@
+import {combatGuide} from './combat-guide.mjs';
 import {entry,attack} from './timing.mjs';
 import {costGuide} from './cost-guide.mjs';
 import {manaExchange} from './effect-guidance.mjs';
@@ -181,7 +182,8 @@ function role(face,text,has){
     return '攻撃時の能力を使うには、攻撃できる状態でこのクリーチャーを残すことが大切です。先に攻撃して後続の味方を助けられるかを考えます。';
   if(/このクリーチャーが破壊された時|このクリーチャーがバトルゾーンから.{0,5}墓地に置かれた時/.test(text))
     return '破壊された時の能力を生かすなら、自分の味方を破壊して使うカードと組み合わせましょう。相手が倒してくれないときも自分から動けます。';
-  if(/このクリーチャーは(?:、)?(?:相手)?プレイヤーを攻撃できない|このクリーチャーは攻撃(?:することが|が)?できない/.test(text))
+  const combat=combatGuide(face);
+  if(combat?.key==='none'||combat?.key==='creaturesOnly')
     return '相手を攻める役は別の味方に任せましょう。場に残す価値が下がったら、条件の合う進化元として使うと攻撃につなげられます。';
   if(/パワーアタッカー|攻撃中、?このクリーチャーのパワー/.test(text))
     return '攻撃中と相手のターンでパワーを分けて考えます。攻撃中に勝てる相手でも、次のターンに攻撃されると不利になることがあります。';
@@ -241,6 +243,8 @@ export function playAdvice(face,tags){
   const text=linesFor(face).join('\n');
   if(/^ナイトラッシュ/m.test(text)&&/このクリーチャーの攻撃の終わりに、?このクリーチャーを破壊する/.test(text))
     return '攻撃が終わると自身を破壊します。墓地に戻れば次のターンもナイトラッシュを狙えるので、攻撃を続けるためのマナを確保しましょう。';
+  const combat=combatGuide(face);
+  if(combat?.brief)return combat.brief;
   const custom=special(face,text);
   if(custom)return custom;
   const move=manaExchange(text);
@@ -250,6 +254,7 @@ export function playAdvice(face,tags){
   const action=effect(text);
   const use=role(face,text,has);
   const choices=[theme,action,use].filter(Boolean);
+  if(!choices.length&&combat?.caution)return combat.caution;
   if(!choices.length)return plan(face,text);
   return choices[1]&&choices[0].length+choices[1].length<=140?choices[0]+choices[1]:choices[0];
 }

@@ -1,3 +1,4 @@
+import {combatGuide} from './combat-guide.mjs';
 import {manaExchange,handExchange,forcedChoice} from './effect-guidance.mjs';
 import {escapeHTML as e,cardPath} from './assets/shared.js';
 import {entry,attack,timing} from './timing.mjs';
@@ -46,6 +47,8 @@ const roles=[
 ];
 function classify(face){
   const text=face.abilityText.normalize('NFKC').replace(/\([^()]*\)/g,'').replace(/^[■\s]+/gm,'');
+  const combat=combatGuide(face);
+  if(combat?.counter)return {role:[null,'攻撃先と条件',combat.counter],text};
   const move=manaExchange(text);
   if(move){
     const label=move.delta?'マナを増やして一部を'+move.dest+'に移す':move.optional?'マナを増やすか回収するかを選ぶ':'マナから'+move.dest+'へ移す';
@@ -83,7 +86,7 @@ export function buildMatchups(cards,details,tagsFor,eligible){
       const reactive=/」で始まる能力|相手のターン中|相手が[^。\n]{0,40}(?:出した|出す|唱えた)時|かわりに勝つ/.test(text);
       const trigger=tags.includes('S・トリガー');
       const simple=!reactive&&!eventTactics[c.id]&&!/^ウェーブストライカー/m.test(text)&&faces.length===1&&!/S・トリガー・プラス|ステイ・バースト/.test(text)&&['クリーチャー','呪文'].includes(f.typeText)&&(!eligible||eligible.has(c.id));
-      const guard=/攻撃(?:することが)?できない/.test(text);
+      const guard=combatGuide(f)?.key??/攻撃(?:することが)?できない/.test(text);
       const cost=/手札[^。\n]{0,14}捨て/.test(text);
       const keys=simple&&role?.[0]&&f.cost>0&&f.cost<20?[[f.typeText,f.civilizationText,triggers,trigger,guard,cost,role[1]].join('|')]:[];
       const item={f,c,role,tags,keys};

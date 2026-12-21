@@ -1,3 +1,4 @@
+import {combatGuide} from './combat-guide.mjs';
 import {manaExchange} from './effect-guidance.mjs';
 import {featuredPairs} from './playbook.mjs';
 import {eventTactics} from './event-tactics.mjs';
@@ -141,6 +142,7 @@ function caution(face,text,tags){
 // Use a worked decision when the printed clause gives enough information.
 // Conditions in earlier clauses still apply; no simulation results are assumed.
 function decision(face,text,tags){
+  if(face.name==='砕神兵ガッツンダー')return '基本パワー1000でも、攻撃先が6000以上なら10000に上がります。パワー5000の相手を攻撃すると上がらないので、先にどちらを狙うかが重要です。';
   if(face.name==='「勝利」の頂カイザー「刃鬼」')return '相手のシールドが5つなら、ほかの味方で先に1つ割るとスピードアタッカーの条件を失います。召喚時と攻撃時の両方でハンター・W・メクレイドを狙うなら、刃鬼から攻めましょう。';
   if(face.name==='「無月」の頂 ＄スザーク＄')return '無月の門・絶はコストを支払わなくても召喚です。相手のターンの終わりに魔導具を6つそろえて出せば、破壊と手札を捨てさせる効果を使い、次の自分の攻撃時にも狙えます。';
   if(face.name==='「色災」の頂 カラーレス・レインボー')return '召喚時と攻撃時のどちらも呪文面を唱えるか選べます。1回目で墓地から回収した後は、残った文明と山札の枚数を確認しましょう。2回唱えると、合計10枚が山札からマナに移ります。';
@@ -236,8 +238,19 @@ const sameSlots=[
     'は相手全体をタップできます。ゼニスパークでゼニス・クリーチャーを見せれば、範囲内でタップした相手を次の相手ターンのはじめにも起こさずに済みます。']
 ];
 
+function attackDifference(name,key){
+  if(!key)return '';
+  const limit={
+    none:'攻撃できません',
+    playerOnly:'クリーチャーを攻撃できません',
+    creaturesOnly:'相手プレイヤーを攻撃できません',
+    lightTargets:'光以外のクリーチャーを攻撃できません'
+  }[key];
+  return name+(limit?'は'+limit+'。':'には攻撃の条件があります。');
+}
 export function buildComparisons(cards,details){
   const groups=new Map(),out=new Map();
+  const limits=new Map(cards.filter(c=>c.type==='クリーチャー'&&!c.faces).map(c=>[c.id,combatGuide(details.get(c.id).faces[0])?.key]));
   // Match only ordinary, single-base evolutions. Never treat a partial
   // tribe name, an alternative zone or an extra condition as a match.
   const bases=new Map();
@@ -301,8 +314,10 @@ export function buildComparisons(cards,details){
       }else{
         const d=Number(c.power)-Number(b.power);
         if(!d||!(shared||common))continue;
-        rank=(shared?10:0)+(common?3:0)-Math.abs(d)/10000;
-        body=(shared?'同じ種族「'+shared+'」で、':'どちらも'+common+'を持ち、')+'基本パワーはこのカードが'+c.power+'、比較先が'+b.power+'です。'+(d>0?'パワーを優先する枠なら、このカードが'+d+'上回ります。':'基本値で'+(-d)+'差があるため、このカードの能力を生かせる場面を想定して選びましょう。');
+        const sameLimit=limits.get(c.id)===limits.get(b.id);
+        rank=(sameLimit?20:0)+(shared?10:0)+(common?3:0)-Math.abs(d)/10000;
+        const difference=attackDifference('このカード',limits.get(c.id))+attackDifference('比較先',limits.get(b.id));
+        body=(shared?'同じ種族「'+shared+'」で、':'どちらも'+common+'を持ち、')+'基本パワーはこのカードが'+c.power+'、比較先が'+b.power+'です。'+(!sameLimit?difference:d>0?'パワーを優先する枠なら、このカードが'+d+'上回ります。':'基本値で'+(-d)+'差があるため、このカードの能力を生かせる場面を想定して選びましょう。');
       }
       if(rank>score){best={other:b,body};score=rank}
     }
@@ -357,16 +372,17 @@ export function strategyGuide(card,faces,byID,tagsFor,note,comparison,matchups,e
     if(id&&(!other||id===card.id))throw Error('組み合わせを確認 '+card.id+' / '+id);
     const label=face.name?.split(/\s*\/\s*/)[i]||face.name||face.typeText;
     const when=gr?.timing??timing(text);
+    const combat=combatGuide(face);
     const heading=faces.length>1?'<h3>'+e(label)+'</h3>':'';
     const link=other?'<a href="'+cardPath(id)+'">'+e(other.name)+'</a>':'';
     const wave=/^ウェーブストライカー/m.test(text);
-    const choice=wave?'場にほかのウェーブストライカーが2体以上いることが条件です。'+(entry.test(text)?'登場時の能力を使いたいなら、このクリーチャーを3体目以降に出します。':'条件を維持できるか、攻撃やブロックで仲間を失う前に確認します。'):specific||gr?'':decision(face,text,tags);
+    const choice=wave?'場にほかのウェーブストライカーが2体以上いることが条件です。'+(entry.test(text)?'登場時の能力を使いたいなら、このクリーチャーを3体目以降に出します。':'条件を維持できるか、攻撃やブロックで仲間を失う前に確認します。'):specific||gr?'':combat?.choice||decision(face,text,tags);
     const compare=comparison&&comparison.other.id!==id?'<h4>'+e(comparison.heading||'同じ文明・コストで比較')+'</h4><p><a href="'+cardPath(comparison.other.id)+'">'+e(comparison.other.name)+'</a>'+e(comparison.body)+'</p>':'';
     return '<section class="strategy-face">'+heading+
       (when?'<small>能力のタイミング　'+e(when)+'</small>':'')+
       (choice?'<h4>判断のポイント</h4><p>'+e(choice)+'</p>':'')+
       '<h4>構築例　'+e(deck)+'</h4><p>'+link+e(how)+'</p>'+
-      '<h4>注意点</h4><p>'+e(specific?.caution||caution(face,text,tags))+'</p>'+
+      '<h4>注意点</h4><p>'+e(specific?.caution||combat?.caution||caution(face,text,tags))+'</p>'+
       (twin?'':compare)+(twin?.faces[i]||tactic||comparison?.editorial?'':matchups(card.id,i,[id,comparison?.other.id]))+'</section>';
   });
   return '<details class="strategy"><summary>詳しい解説<span>枚数・使い方・対策</span></summary>'+
