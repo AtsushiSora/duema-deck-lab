@@ -512,8 +512,8 @@ export function zoneCard(s,p,inst,zone=null,definition=card(inst)){
  }
  if(zone==='grave'||!zone&&own.grave.includes(inst))c=graveSpellColors2458(s,p,inst,c);
  if(c.type==='creature'&&(zone==='grave'||!zone&&own.grave.includes(inst))&&String(c.race).includes('アビス')&&own.battle.some(x=>!x.sealed&&!x.faceDown&&isCreature(s,x)&&card(x).g2818GraveNight&&!abilitiesIgnored(s,x))){
-  const granted={origin:'grave',cost:4,paymentColors:[],g2725NightRush:true};
-  c=c.g568Alt?{...c,...(c.g568Alt.g2725NightRush&&c.g568Alt.cost===4?{}:{g2818NightAlt:granted})}:{...c,g568Alt:granted};
+  const granted={origin:'grave',cost:4,paymentColors:['闇'],g2725NightRush:true};
+  c=c.g568Alt?{...c,...(c.g568Alt.g2725NightRush&&c.g568Alt.cost===4&&c.g568Alt.paymentColors?.join('')==='闇'?{}:{g2818NightAlt:granted})}:{...c,g568Alt:granted};
  }
  if(c.type==='creature'&&s.printedFacts2769?.hero)c={...c,g2769HeroPrint:s.printedFacts2769?.hero?.[physicalPrintId2481(inst)?.toLowerCase()]};
  if(c.type==='creature'&&(zone||['hand','mana','grave','deck','extra','gr'].some(z=>own[z]?.some(x=>x.uid===inst.uid))||own.battle.flatMap(layers).some(x=>x.uid===inst.uid)||zoneShields.some(x=>x.uid===inst.uid))&&own.battle.some(x=>card(x).g290SummonAura?.filter?.g2626Matsumoto))c={...c,g2626MatsumotoPrint:physicalMatsumoto2626(inst)};

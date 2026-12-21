@@ -4,7 +4,7 @@ import {centralCommentaryHTML} from './battle-commentary.js';
 import {nextActionPromptHTML,nextActionCollapseHTML} from './battle-next-action.js';
 import {guideFieldHTML,guideUtilityHTML} from './battle-layout-modes.js';
 import {selectionProgressModel,selectionProgressHTML,selectionFinishHTML,selectionProgressScope} from './selection-progress.js';
-import {operationBadge,availabilityBadge,battleActionLabels,manaConfirmationLabel,targetChoiceNeedsReview,executionTypeLabel,turnActionGuideHTML,legalAttackerCount,attackPhaseGuide} from './battle-interaction-ui.js';
+import {operationBadge,availabilityBadge,battleActionLabels,manaConfirmationLabel,targetChoiceNeedsReview,executionTypeLabel,turnActionGuideHTML,chargeGuide,legalAttackerCount,attackPhaseGuide} from './battle-interaction-ui.js';
 import {creatureStatusModel} from './battle-insights.js';
 import {actionExplanationHTML} from './action-explanation.js';
 import {gameOutcome,outcomeLabel} from './game-outcome.js';
@@ -46,13 +46,14 @@ export function manualModel(s,ui={}){
  const source=s.decision?.source||s.resolvingSpell?.source||s.judge?.source;
  const selected=s.decision?.task?.selected,chosen=selected?.length||s.decision?.chosen?.length||s.decision?.selected?.length||0;
  let progress=s.decision?.type==='extended'&&Array.isArray(selected)?`${chosen}${s.decision.task.op==='hyperCost'?' / '+s.decision.task.n+'体':s.decision.task.op==='g5Dolsuzaku'?' / 4体':s.decision.task.op==='g26_Select'?' / 2体':s.decision.task.op==='g4_Gate'?' / '+s.decision.task.n+'つ':s.decision.task.op==='g4_Untap'?' / 3枚':s.decision.task.op==='g2_Five'?' / 2回':s.decision.task.op==='g12Select'?' / 2枚':s.decision.task.op==='g20Select'?' / '+s.decision.task.max+'体':s.decision.task.op==='g19BojiSelect'?' / 2体':s.decision.task.op==='g19Untap'?' / 3体':s.decision.task.op==='g8_Try'?' / 2体':s.decision.task.op==='g1_WatchBounce'?' / 2体':s.decision.task.op==='g21Shutter'?' / 2体':s.decision.task.op==='g21Fortress'?' / 3つ':s.decision.task.op==='g21BreakChoose'?' / 9つ':'枚選択'}`:s.decision?.type==='graveBottomStay1202'?`${chosen} / 6枚`:s.decision?.type==='everShields'?`${chosen} / 2つ`:s.decision?.type==='leaveMana'?`${chosen} / 3枚`:s.decision?.type==='mugen'?`${chosen} / ${card(s.decision.source).mugenCrime}体`:s.decision?.type==='manaTop'?`${chosen} / ${s.decision.count}枚`:s.decision?.type==='infinityShields'?`${chosen} / ${s.decision.count}つ`:s.decision?.type==='shieldGuard'?`${s.shieldBreak.protections.length}つ保護`:null;
- let title=gameFinished(s)?(s.winner===0?'勝利！':'対戦終了'):!human?'相手の行動を待っています':s.decision?(s.decision.title||titles[s.decision.type]||'行動を選ぼう'):s.phase==='charge'?'マナに置くカードを選ぼう':s.phase==='main'?hand?'このカードをどう使う？':'使うカードを手札から選ぼう':attacker?'攻撃先を選ぼう':attackGuide?.title;
+ const charge=s.phase==='charge'?chargeGuide(actions,s.players[0].grave,ui.hand):null;
+ let title=gameFinished(s)?(s.winner===0?'勝利！':'対戦終了'):!human?'相手の行動を待っています':s.decision?(s.decision.title||titles[s.decision.type]||'行動を選ぼう'):s.phase==='charge'?charge.title:s.phase==='main'?hand?'このカードをどう使う？':'使うカードを手札から選ぼう':attacker?'攻撃先を選ぼう':attackGuide?.title;
  if(s.decision?.type==='mugen')title='タップする'+card(s.decision.source).mugenCrime+'体を選ぼう';
  if(s.decision?.type==='block'&&actions.some(a=>a.kind==='untapRedirect1295'))title='攻撃先を変更する能力を選ぼう';
  else if(s.decision?.type==='block'&&actions.some(a=>a.kind==='guardman'))title='ブロック・ガードマンを選ぼう';
  const lastAttack=s.log.findLastIndex(e=>e.type==='attack');
  if(s.decision?.type==='block'&&s.attack&&s.log.slice(lastAttack+1).some(e=>e.attackContinues===s.attack.attacker))title='全タップ後も、宣言済みの攻撃は続行中';
- let help=gameFinished(s)?s.reason:!human?'相手の手札や山札は非公開です。':s.decision?decisionHelp(s):s.phase==='charge'?'手札をタップしてから「マナに置く」。1ターンに1枚です。':s.phase==='main'?'選んだカードの能力を確認して、召喚・呪文を使えます。':attacker?'光っている相手のカードか、プレイヤーへの攻撃をタップ。':attackGuide?.help;
+ let help=gameFinished(s)?s.reason:!human?'相手の手札や山札は非公開です。':s.decision?decisionHelp(s):s.phase==='charge'?(charge.hand&&!charge.buried?'手札をタップしてから「マナに置く」。1ターンに1枚です。':charge.help):s.phase==='main'?'選んだカードの能力を確認して、召喚・呪文を使えます。':attacker?'光っている相手のカードか、プレイヤーへの攻撃をタップ。':attackGuide?.help;
  if(human&&!s.decision&&s.phase==='main'){const zones=[...new Set(actions.filter(a=>a.kind==='play'&&['mana','grave'].includes(a.origin)).map(a=>a.origin==='mana'?'マナ':'墓地'))];if(zones.length){if(!hand)title='使うカードを選ぼう';help='手札のカード、または「'+zones.join('・')+'から使う」から選べます。';}}
  if(rinne.length&&!hand){
   title='使うカードを選ぼう';
@@ -413,8 +414,9 @@ function mainActions(s,ui,m,h){
  const libraryActions=m.actions.filter(a=>a.kind==='libraryDraw1829');
  const libraryHTML=libraryActions.length?`<div class="manual-secondary" aria-label="マナの起動能力">${libraryActions.map(a=>button(a)).join('')}</div>`:'';
  if(s.phase==='charge'){
-  const a=m.actions.find(a=>a.kind==='charge'&&a.uid===ui.hand&&!a.origin),skip=m.actions.find(a=>a.kind==='skipCharge'),grave=m.actions.filter(a=>a.kind==='charge'&&a.origin==='grave');
-  return `<section class="battle-flow charge-flow"><div class="battle-flow-scroll">${turnActionGuideHTML('charge',{name:m.hand?card(m.hand).name:''})}${libraryHTML}${selectedHandHTML(s,m,h)}${grave.length?`<details class="manual-secondary"><summary>墓地からマナに置く（${grave.length}枚）</summary><div class="manual-secondary">${grave.map(a=>button(a)).join('')}</div></details>`:''}</div><div class="battle-flow-footer"><button class="btn primary" data-action="battle-step" data-index="${a?.id??''}" ${a?'':'disabled'}>${a?'このカードをマナに置く':'手札からマナに置くカードを選ぶ'}</button>${button(skip,{quiet:true,label:'マナを置かずに進む'})}</div></section>`;
+  const charge=chargeGuide(m.actions,s.players[0].grave,ui.hand);
+  const a=charge.chosen,skip=m.actions.find(a=>a.kind==='skipCharge'),grave=m.actions.filter(a=>a.kind==='charge'&&a.origin==='grave');
+  return `<section class="battle-flow charge-flow"><div class="battle-flow-scroll">${turnActionGuideHTML('charge',{charge,name:m.hand?card(m.hand).name:''})}${libraryHTML}${selectedHandHTML(s,m,h)}${grave.length?`<details class="manual-secondary"><summary>墓地からマナに置く（${grave.length}枚）</summary><div class="manual-secondary">${grave.map(a=>button(a)).join('')}</div></details>`:''}</div><div class="battle-flow-footer">${charge.hand?`<button class="btn primary" data-action="battle-step" data-index="${a?.id??''}" ${a?'':'disabled'}>${a?'このカードをマナに置く':'手札からマナに置くカードを選ぶ'}</button>`:''}${button(skip,{quiet:true,label:'マナを置かずに進む'})}</div></section>`;
  }
  if(s.phase==='main'){
   const plays=m.actions.filter(a=>a.uid===ui.hand&&(a.kind==='play'||a.kind==='mugenStart'||a.kind==='galaxyShield'||a.kind==='pandora')),extra=m.actions.filter(a=>(a.kind==='play'&&a.alternative!=='rinne'&&['mana','grave','deck','extra','battle'].includes(a.origin))||(a.kind==='mugenStart'&&a.uid!==ui.hand)||a.kind==='pandora'&&a.origin!=='hand'||a.kind==='crossGear'||a.kind==='duelist1367'),hypers=m.actions.filter(a=>a.kind==='hyper'),next=m.actions.find(a=>a.kind==='toAttack');

@@ -237,6 +237,8 @@ function plan(face,text){
 
 export function playAdvice(face,tags){
   const text=linesFor(face).join('\n');
+  if(/^ナイトラッシュ/m.test(text)&&/このクリーチャーの攻撃の終わりに、?このクリーチャーを破壊する/.test(text))
+    return '攻撃が終わると自身を破壊します。墓地に戻れば次のターンもナイトラッシュを狙えるので、攻撃を続けるためのマナを確保しましょう。';
   const custom=special(face,text);
   if(custom)return custom;
   const move=manaExchange(text);

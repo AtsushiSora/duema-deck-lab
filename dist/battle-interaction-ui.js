@@ -29,10 +29,22 @@ export function targetChoiceNeedsReview(action,progress,{decision=false,target=f
 export function executionTypeLabel(type){return type==='spell'?'呪文として唱える':type==='creature'?'クリーチャーとして召喚':type==='gear'?'クロスギアを使う':type==='seed'?'タマシードを使う':'カードを使う';}
 
 // Short instructions reflect the current legal phase; they never create a move.
-export function turnActionGuideHTML(stage,{name='',attackCount=0,hasCreatures=true}={}){
+// Friend matches expose action UIDs, but older servers omit the source zone.
+export function chargeGuide(actions,grave=[],selected=null){
+ const choices=actions.filter(a=>a.kind==='charge');
+ const fromGrave=a=>a.origin==='grave'||grave.some(x=>x.uid===a.uid);
+ const hand=choices.some(a=>!fromGrave(a)),buried=choices.some(fromGrave);
+ const chosen=choices.find(a=>a.uid===selected);
+ const source=hand?(buried?'手札か墓地':'手札'):'墓地';
+ const title=choices.length?'マナに置くカードを選ぼう':'マナを置かずに進もう';
+ const help=!choices.length?'マナに置けるカードがありません。置かずに進めます。':
+  source+'から1枚選び、マナに置きます。置かずに進むこともできます。';
+ return {title,help,hand,buried,chosen,graveSelected:!!chosen&&fromGrave(chosen)};
+}
+export function turnActionGuideHTML(stage,{name='',attackCount=0,hasCreatures=true,charge}={}){
  const steps=[['charge','マナ'],['main','召喚・呪文'],['attack','攻撃'],['end','ターン終了']];
  if(!steps.some(([id])=>id===stage))return '';
- const text=stage==='charge'?(name?name+'を手札からマナへ置きます。置いたカードは手札からなくなります。':'手札から1枚選び、「マナに置く」を押します。置かない場合はスキップできます。'):stage==='main'?(name?name+'の使い方を選び、必要な支払い・対象を確認します。':'使いたい手札をタップします。使い終えたら「'+(hasCreatures?'攻撃へ進む':'ターン終了へ')+'」。'+(hasCreatures?'':'場にクリーチャーはいません。')):stage==='attack'?'攻撃できるカード → 相手・シールドの順に選び、攻撃を確定します。':attackCount?'攻撃できるクリーチャーが'+attackCount+'体残っています。終了すると相手のターンへ進みます。':'終了すると相手のターンへ進みます。';
+ const text=stage==='charge'?(charge?.graveSelected?name+'を墓地からマナへ置きます。':charge&&!charge.chosen?charge.help:name?name+'を手札からマナへ置きます。置いたカードは手札からなくなります。':'手札から1枚選び、「マナに置く」を押します。置かない場合はスキップできます。'):stage==='main'?(name?name+'の使い方を選び、必要な支払い・対象を確認します。':'使いたい手札をタップします。使い終えたら「'+(hasCreatures?'攻撃へ進む':'ターン終了へ')+'」。'+(hasCreatures?'':'場にクリーチャーはいません。')):stage==='attack'?'攻撃できるカード → 相手・シールドの順に選び、攻撃を確定します。':attackCount?'攻撃できるクリーチャーが'+attackCount+'体残っています。終了すると相手のターンへ進みます。':'終了すると相手のターンへ進みます。';
  return '<section class="turn-action-guide" aria-label="ターンの進め方"><ol>'+steps.map(([id,label],i)=>'<li'+(id===stage?' aria-current="step"':'')+'><b>'+(i+1)+'</b>'+label+'</li>').join('')+'</ol><p>'+escapeBattleText(text)+'</p></section>';
 }
 export const legalAttackerCount=actions=>new Set(actions.filter(a=>a.kind==='attack').map(a=>a.uid)).size;

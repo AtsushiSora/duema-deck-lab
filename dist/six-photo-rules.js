@@ -12029,11 +12029,12 @@ export function createSixPhotoRules(api){
   const picks=t.picks??[],selected=t.selected??[],p=picks.length===0?s.active:1-s.active;
   if(picks.length===2){put(s,{...t,op:'g34_JadencaDiscardResult2731',index:0});break;}
   const hand=api.handProtected(s,{p,causedBy:t.p,source:t.source})?[]:s.players[p].hand;
-  if(selected.length>=Math.min(2,hand.length)){put(s,{...t,picks:[...picks,{p,uids:selected}],selected:[]});break;}
-  choice(s,t,'捨てる自分の手札を2枚選ぶ（'+selected.length+'/2）',hand.filter(x=>!selected.includes(x.uid)).map(x=>opt(card(x).name,x.uid,-cost(card(x)),x.cardId)),p);break;
+  if(selected.length||!hand.length){put(s,{...t,picks:[...picks,{p,uids:selected.slice(0,1)}],selected:[]});break;}
+  choice(s,t,'捨てる自分の手札を1枚選ぶ',hand.filter(x=>!selected.includes(x.uid)).map(x=>opt(card(x).name,x.uid,-cost(card(x)),x.cardId)),p);break;
  }
  case'g34_JadencaDiscardResult2731':{
-  const r=t.picks[t.index];if(r)api.discardSelected(s,r.p,r.uids,t.source,t.p,null,{...t,index:t.index+1});break;
+  // Older checkpoints may already hold two picks made before the print correction.
+  const r=t.picks[t.index];if(r)api.discardSelected(s,r.p,r.uids.slice(0,1),t.source,t.p,null,{...t,index:t.index+1});break;
  }
  case'g34_PlayersDiscard1178':{
   const picks=t.picks??[];
@@ -19581,23 +19582,27 @@ const grave=s.players[p].grave.flatMap(x=>{
      out.push({kind:'play',alternative:'sixPhoto',role:'tapCast976',uid:x.uid,cardId:x.cardId,origin,manaPermit:permit,cost:0,
       label:c.name+'：'+payment.label+'タップして唱える'});
   }
-  for(const origin of['hand','mana','grave','deck','extra'])for(const x of own[origin]||[])for(const r of [api.zoneCard(s,p,x,origin).g568Alt,api.zoneCard(s,p,x,origin).g2818NightAlt].filter(Boolean)){
-   const raw=api.zoneCard(s,p,x,origin),c={...raw,g568Alt:r};if(['deck','extra'].includes(origin)&&!r?.condition?.g2693ManaElements)continue;if(x.faceDown||!hasAltPayment568(s,p,origin,r)||!api.canMoveZone(s,p,origin)&&!(r?.g2725NightRush&&c.type==='creature')||!api.canCast(s,p,c,origin)||c.type==='creature'&&!api.canEnter(s,p,c,{origin,execution:true}))continue;
-   if(r.g1269Reduction){
-    for(const permit of new Set(api.costAltPermits568(s,p,x,c,origin)))for(const base of api.evolutionBases(s,p,c))
-     for(const snowReducers of [undefined,...api.snowVariants(s,p,c)]){
-      const payment={...c,g1269Reduction:r.g1269Reduction,g27BaseUid:base.uid,summonOrigin:origin,
-       executionUid:x.uid,...(snowReducers?{snowReducers}:{})};
-      if(api.canPay(s,p,payment))out.push({kind:'play',alternative:'sixPhoto',role:'paidAlt568',uid:x.uid,
-       cardId:x.cardId,origin,manaPermit:permit,baseUid:base.uid,...(snowReducers?{snowReducers}:{}),
-       cost:api.summonCost(s,p,payment),label:c.name+'を2軽減し、'+card(base).name+'の上に進化させる'});
-     }
-    continue;
-   }
-   const evolutionChoices2693=c.g31Evolution?.zone==='shields'?(api.evolutionBases(s,p,c).length?[{uid:null,g2693Shield:true}]:[]):[c.neoEvolution?null:undefined,...(c.neoEvolution||c.evolution?api.evolutionBases(s,p,c):[])].filter(base=>!c.evolution||base);
-   for(const permit of new Set(api.costAltPermits568(s,p,x,c,origin)))for(const base of evolutionChoices2693)for(const snowReducers of[undefined,...api.snowVariants(s,p,c)]){
-    const payment={...c,...(origin==='mana'?{civilizations:api.manaColors(c,s,p)}:{}),cost:r.cost,printedCost:c.cost,g568PaymentColors:r.paymentColors,...(r.spell?{g40PayNormally:true}:{}),g27BaseUid:base?.uid??null,summonOrigin:origin,executionUid:x.uid,...(snowReducers?{snowReducers}:{})};
-    if(api.canPay(s,p,payment))out.push({kind:'play',alternative:'sixPhoto',role:'paidAlt568',uid:x.uid,cardId:x.cardId,...(r.g2725NightRush&&r.cost===raw.g2818NightAlt?.cost?{g2818NightAlt:true}:{}),origin,manaPermit:permit,baseUid:base?.uid??null,...(snowReducers?{snowReducers}:{}),cost:api.summonCost(s,p,payment),label:c.name+(r.g2725NightRush?'をナイトラッシュで':r.condition||r.handOnly?'を条件付きの別コストで':'を別コストで')+(origin==='hand'?'':origin==='mana'?'マナから':origin==='deck'?'山札から':origin==='extra'?'超次元ゾーンから':'墓地から')+(c.type==='spell'?'唱える':'召喚')+(base?.g2693Shield?'・シールド進化GV':base?'・'+card(base).name+'の上に'+(c.neoEvolution?'NEO':'')+'進化':c.neoEvolution?'・進化させず':'')});
+  for(const origin of['hand','mana','grave','deck','extra'])for(const x of own[origin]||[]){
+   const raw=api.zoneCard(s,p,x,origin);
+   if(!raw.g568Alt&&!raw.g2818NightAlt)continue;
+   for(const r of [raw.g568Alt,raw.g2818NightAlt].filter(Boolean)){
+    const c={...raw,g568Alt:r};if(['deck','extra'].includes(origin)&&!r?.condition?.g2693ManaElements)continue;if(x.faceDown||!hasAltPayment568(s,p,origin,r)||!api.canMoveZone(s,p,origin)&&!(r?.g2725NightRush&&c.type==='creature')||!api.canCast(s,p,c,origin)||c.type==='creature'&&!api.canEnter(s,p,c,{origin,execution:true}))continue;
+    if(r.g1269Reduction){
+     for(const permit of new Set(api.costAltPermits568(s,p,x,c,origin)))for(const base of api.evolutionBases(s,p,c))
+      for(const snowReducers of [undefined,...api.snowVariants(s,p,c)]){
+       const payment={...c,g1269Reduction:r.g1269Reduction,g27BaseUid:base.uid,summonOrigin:origin,
+        executionUid:x.uid,...(snowReducers?{snowReducers}:{})};
+       if(api.canPay(s,p,payment))out.push({kind:'play',alternative:'sixPhoto',role:'paidAlt568',uid:x.uid,
+        cardId:x.cardId,origin,manaPermit:permit,baseUid:base.uid,...(snowReducers?{snowReducers}:{}),
+        cost:api.summonCost(s,p,payment),label:c.name+'を2軽減し、'+card(base).name+'の上に進化させる'});
+      }
+     continue;
+    }
+    const evolutionChoices2693=c.g31Evolution?.zone==='shields'?(api.evolutionBases(s,p,c).length?[{uid:null,g2693Shield:true}]:[]):[c.neoEvolution?null:undefined,...(c.neoEvolution||c.evolution?api.evolutionBases(s,p,c):[])].filter(base=>!c.evolution||base);
+    for(const permit of new Set(api.costAltPermits568(s,p,x,c,origin)))for(const base of evolutionChoices2693)for(const snowReducers of[undefined,...api.snowVariants(s,p,c)]){
+     const payment={...c,...(origin==='mana'?{civilizations:api.manaColors(c,s,p)}:{}),cost:r.cost,printedCost:c.cost,g568PaymentColors:r.paymentColors,...(r.spell?{g40PayNormally:true}:{}),g27BaseUid:base?.uid??null,summonOrigin:origin,executionUid:x.uid,...(snowReducers?{snowReducers}:{})};
+     if(api.canPay(s,p,payment))out.push({kind:'play',alternative:'sixPhoto',role:'paidAlt568',uid:x.uid,cardId:x.cardId,...(r.g2725NightRush&&r===raw.g2818NightAlt?{g2818NightAlt:true}:{}),origin,manaPermit:permit,baseUid:base?.uid??null,...(snowReducers?{snowReducers}:{}),cost:api.summonCost(s,p,payment),label:c.name+(r.g2725NightRush?'をナイトラッシュ（'+r.paymentColors.join('・')+r.cost+'）で':r.condition||r.handOnly?'を条件付きの別コストで':'を別コストで')+(origin==='hand'?'':origin==='mana'?'マナから':origin==='deck'?'山札から':origin==='extra'?'超次元ゾーンから':'墓地から')+(c.type==='spell'?'唱える':'召喚')+(base?.g2693Shield?'・シールド進化GV':base?'・'+card(base).name+'の上に'+(c.neoEvolution?'NEO':'')+'進化':c.neoEvolution?'・進化させず':'')});
+    }
    }
   }
 

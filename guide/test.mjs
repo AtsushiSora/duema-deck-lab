@@ -55,6 +55,9 @@ test('all app cards and selectable art have a matching page',()=>{
     assert.match(plan[2],/<h4>(?:対策と注意点|相手に使われたら)<\/h4>/,c.id);
     for(const title of ['採用の狙い','環境デッキとの相性'])assert(plan[2].includes(title),c.id);
     const rule=rules.get(c.id),zone=planZone(rule);
+    if(rule.g568Alt?.g2725NightRush)assert(plan[2].includes(rule.g568Alt.paymentColors.join('と')+'を含む'+rule.g568Alt.cost+'マナ'),c.id);
+    if(c.id==='dm26rp4-055')assert(usage.includes('次の相手ターンの守りには数えない'));
+    if(c.id==='dm26rp4-S004')assert(usage.includes('1枚ずつ選んで捨てる'));
     if(zone)assert.equal(plan[1],zone,c.id);
     if(rule.limit===0)assert(plan[2].includes('採用不可'),c.id);
     if(zone||rule.limit<=1||['special','unknown','variable','cell'].includes(plan[1]))assert(!plan[2].includes('試すなら'),c.id);
@@ -515,7 +518,7 @@ test('forty-card exercise needs only one additional copy',()=>{
   assert(get(paths[18]).includes('id="budget"')&&!get(paths[18]).includes('{{budget}}'));
 });
 test('each recommendation appears on both card pages and in the comparison',()=>{
-  assert.equal(combos.length,12);assert.equal(swaps.length,10);
+  assert.equal(combos.length,14);assert.equal(swaps.length,10);
   for(const [a,b,,why] of [...combos,...swaps]){
     for(const path of [cardPath(a),cardPath(b),'/decks/pairs/'])assert(get(path).includes(escapeHTML(why)),path);
   }

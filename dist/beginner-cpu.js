@@ -1,4 +1,4 @@
-import {card,playFaces,power,getLegalActions,gameFinished,manaCivilizations,manaValue} from './engine.js';
+import {card,playFaces,power,getLegalActions,gameFinished,manaCivilizations,manaPayment,chooseAI} from './engine.js';
 
 export const beginnerCPULabel=cpu=>cpu==='easy'?'やさしいCPU':'通常CPU';
 export const beginnerCPUOptions=battle=>battle?.practiceScenario?.beginner===true&&battle.practiceScenario.id==='beginner-free'&&battle.practiceScenario.cpu==='easy'?{choose:chooseBeginnerCPU}:{};
@@ -9,24 +9,24 @@ export function chooseBeginnerCPU(s,player=1){
  if(!s||gameFinished(s))return null;
  const actions=getLegalActions(s);if(!actions.length||actions[0].player!==player)return null;
  const first=kind=>actions.find(a=>a.kind===kind),own=s.players[player],other=s.players[1-player];
- if(s.decision?.type==='manaPayment')return first('confirmMana')||actions.find(a=>a.kind==='selectMana'&&!s.decision.selected.includes(a.uid))||first('cancelMana')||actions[0];
+ // The engine's payment branch only uses the pending pool, colors and cost.
+ if(s.decision?.type==='manaPayment')return chooseAI(s)??first('cancelMana')??actions[0];
  if(s.decision?.type==='block')return first('block')||first('guardman')||first('noBlock')||actions[0];
  if(s.decision?.type==='trigger')return first('useTrigger')||actions[0];
  if(s.decision)return actions[0];
  const charges=actions.filter(a=>a.kind==='charge');
  if(charges.length){
   // Keep a cheap creature in hand when a charge of the right color lets it enter this turn.
-  const ready=own.mana.filter(x=>!x.tapped).map(card);
+  const ready=own.mana.filter(x=>!x.tapped);
   const assess=a=>{
-   const c=card(own.hand.find(x=>x.uid===a.uid));
-   const usable=manaCivilizations(c).length===1?[...ready,c]:ready;
-   const total=usable.reduce((n,m)=>n+manaValue(m),0);
+   const fromGrave=a.origin==='grave';
+   const source=(fromGrave?own.grave:own.hand).find(x=>x.uid===a.uid),c=card(source);
+   const usable=manaCivilizations(c).length>1?ready:[...ready,{...source,tapped:false}];
    const playable=own.hand.some(x=>x.uid!==a.uid&&playFaces(card(x)).some(f=>
-    f.type==='creature'&&!f.evolution&&f.cost>=1&&f.cost<=Math.min(3,total)&&
-    manaCivilizations(f).length===1&&usable.some(m=>manaCivilizations(m).includes(manaCivilizations(f)[0]))));
-   return {a,playable,weight:c.cost+(c.type==='spell'?1:0)};
+    f.type==='creature'&&!f.evolution&&f.cost>=1&&f.cost<=3&&manaPayment(usable,f)!==null));
+   return {a,playable,fromGrave,weight:c.cost+(c.type==='spell'?1:0)};
   };
-  return charges.map(assess).sort((x,y)=>y.playable-x.playable||y.weight-x.weight||x.a.id-y.a.id)[0].a;
+  return charges.map(assess).sort((x,y)=>y.playable-x.playable||y.fromGrave-x.fromGrave||y.weight-x.weight||x.a.id-y.a.id)[0].a;
  }
  const plays=actions.filter(a=>a.kind==='play'),face=a=>playFaces(card(a.cardId))[a.face||0];
  const creatures=plays.filter(a=>face(a).type==='creature').sort((a,b)=>(a.cost??face(a).cost)-(b.cost??face(b).cost)||a.id-b.id);

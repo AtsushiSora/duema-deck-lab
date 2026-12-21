@@ -55,3 +55,44 @@ test('easy CPU keeps its cheap creature and charges the missing color',()=>{
  e.step(s,choice);
  assert.equal(legalChoice(s).cardId,'dm01-097');
 });
+
+test('easy CPU uses a legal grave charge to preserve its hand, even without hand cards',()=>{
+ for(const hand of [[],['dm01-097','dm01-013']]){
+  const s=position();s.phase='charge';
+  give(s,1,'battle',['dm26rp4-052']);give(s,1,'mana',['dm01-013']);
+  give(s,1,'hand',hand);give(s,1,'grave',['dm01-101']);
+  const choice=legalChoice(s);
+  assert.equal(choice.origin,'grave');
+  assert.equal(choice.uid,s.players[1].grave[0].uid);
+  e.step(s,choice);
+  assert.equal(s.players[1].grave.length,0);
+  assert.deepEqual(s.players[1].hand.map(x=>x.cardId),hand);
+  assert.ok(s.players[1].mana.some(x=>x.uid===choice.uid));
+  if(hand.length)assert.equal(legalChoice(s).cardId,'dm01-097');
+ }
+});
+
+test('easy CPU pays each required color separately and can charge or summon a colorless card',()=>{
+ for(const [hand,charge,play] of [
+  [['dmrp13-050','dm01-101','dm01-013'],'dm01-101','dmrp13-050'],
+  [['dm01-100','dmsd01-012'],'dm01-100','dmsd01-012'],
+  [['dmsd01-011','dmsd01-012'],'dmsd01-011','dmsd01-012']
+ ]){
+  const s=position();s.phase='charge';
+  give(s,1,'mana',['dm01-013']);give(s,1,'hand',hand);
+  const choice=legalChoice(s);assert.equal(choice.cardId,charge);
+  e.step(s,choice);assert.equal(legalChoice(s).cardId,play);
+ }
+});
+
+test('easy CPU leaves unused mana ready instead of selecting every card before the required color',()=>{
+ const s=position();give(s,1,'hand',['dm01-097']);
+ give(s,1,'mana',['dm01-013','dm01-013','dm01-013','dm01-097']);
+ e.step(s,legalChoice(s),{manualMana:true});
+ assert.equal(s.decision?.type,'manaPayment');
+ for(let n=0;s.decision?.type==='manaPayment';n++){
+  assert.ok(n<4);e.step(s,legalChoice(s),{manualMana:true});
+ }
+ assert.equal(s.players[1].mana.filter(x=>x.tapped).length,2);
+ assert.equal(s.players[1].battle[0].cardId,'dm01-097');
+});

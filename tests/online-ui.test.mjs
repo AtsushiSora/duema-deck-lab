@@ -182,3 +182,21 @@ test('friend battle shows each update once in the header or center in all three 
   assert.ok(html.includes('盤面受信済み'));
  }
 });
+
+test('both seats see grave charges on older projections without origin and keep the original action IDs',()=>{
+ for(const seat of [0,1]){
+  const state=fixture(seat),game=state.room.game;
+  game.players[seat].grave=[c('grave1','墓地のカード')];
+  game.actions.push({id:98,kind:'charge',uid:'grave1',label:'墓地のカードを墓地からマナへ'});
+  const html=selected=>onlineScreenHTML(state,{user:{},actionsOpen:true,selected});
+  assert.match(html(null),/手札か墓地から1枚/);
+  assert.match(html('grave1'),/data-index="98"[^>]*>墓地からマナへ置く/);
+  assert.doesNotMatch(html('grave1'),/置いたカードは手札から/);
+  assert.match(html('h0'),/置いたカードは手札から/);
+  game.actions.shift();
+  assert.match(html(null),/墓地から1枚選び/);
+  assert.doesNotMatch(html(null),/手札か墓地から/);
+  game.actions.pop();
+  assert.match(html(null),/マナに置けるカードがありません/);
+ }
+});
