@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import {risk,canPayEarly,pairStats,replayTarget,nextPractice} from '../dist/deck-review.js';
 import {opponents} from '../dist/weekly-practice.js';
 import {validateInventory,allocate,matches} from './assets/collection.js';
-import {alternativesFor,shippingGroups,offerCost} from './assets/options.js';
+import {alternativesFor,shopPlan,compareOptions,offerCost} from './assets/options.js';
 import {trend,weeklyRows,metaDecks} from './meta.mjs';
 import {report} from './metrics.mjs';
 import week from './meta-week.json' with {type:'json'};
@@ -70,9 +70,24 @@ test('a cheaper print has no advertised saving if unavailable or unknown',()=>{
  assert.equal(alternativesFor(row,{a:100,b:70},()=>null)[0].saving,90);
  assert.equal(alternativesFor(row,{b:70},()=>null)[0].saving,null);
  assert.equal(alternativesFor(row,{a:100,b:70},id=>id==='b'?{soldOut:true}:null).length,0);
- assert.deepEqual([...shippingGroups([row,{...rows[1],missing:1}])],[['test',4]]);
+ assert.deepEqual([...shopPlan([row,{...rows[1],missing:1}]).groups],[['test',4]]);
  assert.equal(offerCost(100,2,NaN),null);
  assert.equal(offerCost(100,2,350)-offerCost(180,2,0),190);
+});
+test('在庫のある版だけを店舗に集計し、検索分の送料は収録番号・枚数ごとに区別する',()=>{
+ const basket=[{...rows[0],missing:2},{...rows[1],missing:2},{id:'c',card,missing:0}];
+ const sold=id=>print=>({soldOut:print===id});
+ const first=shopPlan(basket,sold('a'));
+ assert.deepEqual(first.shops,['','test','']);
+ assert.deepEqual([...first.groups],[['',2],['test',2]]);
+ assert.notEqual(first.searchKey,shopPlan(basket,sold('b')).searchKey);
+ assert.notEqual(first.searchKey,shopPlan([{...basket[0],missing:1}],sold('a')).searchKey);
+ assert.deepEqual([...shopPlan(basket,()=>null).groups],[['test',4]]);
+});
+test('代替カードの参考単価とリンクが同じ収録版を指す',()=>{
+ const target={id:'target',name:'代替',prints:['second']};
+ const html=compareOptions({...rows[0],missing:1},{target:150,second:80},[['a','target','候補','理由']],new Map([['target',target]]));
+ assert.match(html,/href="\/cards\/target\/\?print=second">代替<\/a>　80円/);
 });
 test('same period categories, joint ranks and skipped weeks',()=>{
  const data=weeklyRows(week,metaDecks);

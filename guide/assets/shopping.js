@@ -1,9 +1,11 @@
-import {compareOptions,shippingPanel,offerPanel} from './options.js';
+import {compareOptions,shippingPanel,shopPlan,offerPanel} from './options.js';
 import {inventory,allocate,storageKey} from './collection.js';
 import {readEstimate,writeEstimate,projectedCost,budgetNote,watchQuotes,quoteNote,quoteFor,estimate,yen,validPrice,priceKey,readPrices} from './market.js';
 import {catalogData} from './catalog.js';
 import {cardPath,resultPrinting,tile,resultTile,editionLinks,productLabel,escapeHTML as e} from './shared.js';
 import {notify,showPhotos,paintBookmarks,savePrinting,savedIds,favoritePrints,recentPrints} from './navigation.js';
+
+export {shopCode} from './options.js';
 
 const numberFor=(card,id)=>(id===card.id&&card.number||id).toUpperCase();
 const indexes=new WeakMap();
@@ -61,9 +63,40 @@ export function mergeMissing(existing,owned,requested){
   if(totalNeeded(existing)+added>300)return null;
   return {added,value:[...counts].map(([id,n])=>encodeURIComponent(id)+':'+n).join(',')};
 }
-export function shopCode({card,id}){
-  const url=card.products?.[id];
-  return url?new URL(url).pathname.split('/')[1]:'';
+// Keep the original row order for ownership, editing and saved links. Move
+// existing controls only when the visible shop assignments actually change.
+function shopLayout(root,boxes){
+  let last='[]';
+  const headings=new Map();
+  return (shops,counts,onlyMissing)=>{
+    const key=JSON.stringify(shops);
+    if(key!==last){
+      last=key;
+      const focused=document.activeElement;
+      for(const heading of headings.values())heading.remove();
+      headings.clear();
+      if(!shops.length)root.append(...boxes);
+      const groups=new Map();
+      shops.forEach((shop,i)=>{
+        if(!groups.has(shop))groups.set(shop,[]);
+        groups.get(shop).push(boxes[i]);
+      });
+      const order=[...groups.keys()].sort((a,b)=>Number(!a)-Number(!b)||a.localeCompare(b,'en'));
+      for(const shop of order){
+        const heading=document.createElement('h3');
+        heading.className='shop-title';
+        heading.append(shop?'楽天市場 ／ '+shop:'ショップ未指定・検索',document.createElement('small'));
+        headings.set(shop,heading);
+        root.append(heading,...groups.get(shop));
+      }
+      if(root.contains(focused)&&document.activeElement!==focused)focused.focus({preventScroll:true});
+    }
+    for(const [shop,heading] of headings){
+      const n=counts.get(shop)||0;
+      heading.hidden=onlyMissing&&!n;
+      heading.lastElementChild.textContent=n?'不足 '+n+'枚':'そろいました';
+    }
+  };
 }
 function adjust(cards,id,step){
   try{
@@ -197,14 +230,12 @@ export async function startList(root){
       root.innerHTML=origin+'<p>まだカードはありません。お気に入りで収録番号を選び、購入リストに追加してください。</p>';
       return;
     }
-    // Allocation priority must not change when the user groups the list by seller.
-    const original=rows.slice(),settings=readEstimate();
-    if(byShop)rows.sort((a,b)=>Number(!shopCode(a))-Number(!shopCode(b))||shopCode(a).localeCompare(shopCode(b),'en'));
+    const settings=readEstimate();
     const auto=!personal&&new URLSearchParams(location.search).get('collection')==='1';
     const key=personal?ownedKey:(auto?'shopping:collection:':'shopping:')+location.hash;
     let owned={};
     try{owned=JSON.parse(sessionStorage.getItem(key))||{}}catch{}
-    const collected=()=>allocate(original,inventory(),!settings.exact);
+    const collected=()=>allocate(rows,inventory(),!settings.exact);
     let follow=auto,stockError=false;
     try{
       if(sessionStorage.getItem(key)!==null)follow=false;
@@ -228,13 +259,11 @@ export async function startList(root){
       <label>単価未確認の1枚あたり（円）<input type="number" data-unit min="1" max="99999999" inputmode="numeric" placeholder="例　100"></label>
       <small>このタブでのみ使います。実際の価格とは異なる場合があります。</small></details>
       <output data-plan aria-live="polite"></output>
-      <details class="freight"><summary>ショップごとに送料を加える</summary><small>同じお店の分はまとめて入力します。送料無料なら0円、わからない場合は空欄にしてください。ページを離れると入力は消えます。</small><div></div><output></output></details>
+      <details class="freight"><summary>ショップごとに送料を加える</summary><small>同じお店の分はまとめて入力します。送料無料なら0円、わからない場合は空欄にしてください。検索・売り切れ分は対象のカードや枚数が変わると送料を再入力します。ページを離れると入力は消えます。</small><div></div><output></output></details>
       <small role="status"></small><textarea hidden readonly aria-label="不足分の一覧"></textarea>
       <small data-save></small>
-    </section>`+rows.map(({card,id,need},i)=>{
-      const shop=shopCode(rows[i]);
-      const start=byShop&&(!i||shopCode(rows[i-1])!==shop);
-      return `${start?'<h3 class="shop-title">'+(shop?'楽天市場 ／ '+e(shop):'ショップ未指定・検索')+'<small></small></h3>':''}<section class="buy-row" data-id="${e(id)}">
+    </section>`+rows.map(({card,id,need})=>{
+      return `<section class="buy-row" data-id="${e(id)}">
       ${tile(card,id)}
       ${personal?`<div class="list-edit"><span>${id===card.id?e(numberFor(card,id))+'　':''}必要枚数</span><div class="quantity">${controls(need,card.name+' '+id)}</div></div>`:
       `<small>${id===card.id?e(numberFor(card,id))+'　':''}必要 ${need}枚</small>`}
@@ -251,7 +280,7 @@ export async function startList(root){
     filter.checked=onlyMissing;
     const group=find('[data-group]'),bulk=find('[data-bulk]');
     group.checked=byShop;
-    group.onchange=()=>{byShop=group.checked;draw(filter.checked);root.querySelector('[data-group]').focus({preventScroll:true})};
+    group.onchange=()=>{byShop=group.checked;refreshPrices()};
     find('.freight').after(offers);
     const exact=find('[data-exact]'),unit=find('[data-unit]'),budget=find('[data-budget]');
     exact.checked=settings.exact;unit.value=settings.unit??'';budget.value=settings.budget??'';
@@ -263,7 +292,7 @@ export async function startList(root){
       settings.unit=unit.validity.valid&&unit.value!==''?unit.valueAsNumber:null;
       saveSettings();refreshPrices();
     };
-    const headings=root.querySelectorAll('.shop-title');
+    const arrange=shopLayout(root,boxes),previousOptions=[];
     let text='';
     const freight=shippingPanel(find('.freight'),fees);
     refreshPrices=()=>{
@@ -271,7 +300,14 @@ export async function startList(root){
       const {total,unknown,amounts}=estimate(needed,manual);
       const cost=projectedCost(total,unknown,settings.unit);
       const assumed=cost!==null&&unknown>0;
-      freight(needed,total,unknown,assumed?settings.unit:null);
+      // Use the same quote snapshot for labels, shipping, estimates and links.
+      const quotes=new Map(needed.map((r,i)=>[r.id,amounts[i].quote]));
+      const plan=shopPlan(needed,id=>quotes.get(id));
+      arrange(byShop?plan.shops:[],plan.groups,filter.checked);
+      freight(plan,total,unknown,assumed?settings.unit:null);
+      const labels=new Map(needed.filter(r=>r.missing).map(r=>[r.id,r.card.name+'（'+numberFor(r.card,r.id)+'） '+r.missing+'枚']));
+      text=Array.from(root.querySelectorAll('.buy-row'),box=>labels.get(box.dataset.id)).filter(Boolean).join('\n');
+      if(area.value!==text)area.value=text;
       find('[data-plan]').textContent=!unit.validity.valid||!budget.validity.valid?'仮の単価は1円以上、予算は0円以上の整数で入力してください。':
         [assumed?'概算 '+yen(cost)+'（未確認 '+unknown+'枚 × '+yen(settings.unit)+'）':'',budgetNote(cost,settings.budget)].filter(Boolean).join(' ／ ');
       find('[data-estimate]').textContent=unknown?(total?'小計 '+yen(total)+' ／ ':'')+'単価未確認 '+unknown+'枚':'不足分の合計 '+yen(total);
@@ -281,9 +317,13 @@ export async function startList(root){
         const box=boxes[i],{card,id}=rows[i];
         box.querySelector('.line-quote').innerHTML=quoteNote(quote);
         const options=box.querySelector('.options');
-        const open=options.firstElementChild?.open;
-        options.innerHTML=compareOptions(needed[i],manual,swaps,index);
-        if(open&&options.firstElementChild)options.firstElementChild.open=true;
+        const html=compareOptions(needed[i],manual,swaps,index);
+        if(html!==previousOptions[i]){
+          previousOptions[i]=html;
+          const open=options.firstElementChild?.open;
+          options.innerHTML=html;
+          if(open&&options.firstElementChild)options.firstElementChild.open=true;
+        }
         const field=box.querySelector('[data-price]');
         field.placeholder=quote?.price?String(quote.price):'未入力';
         box.querySelector('[data-subtotal]').textContent=amount==null?'—':yen(amount);
@@ -305,22 +345,7 @@ export async function startList(root){
       find('h2').textContent=left?'全'+total+'枚中、不足 '+types+'種類・'+left+'枚':'全'+total+'枚がそろいました';
       copy.disabled=!left;
       if(bulk)bulk.disabled=!left;
-      if(byShop){
-        const summaries=new Map();
-        for(const row of current){
-          const shop=shopCode(row);
-          if(!summaries.has(shop))summaries.set(shop,0);
-          summaries.set(shop,summaries.get(shop)+row.missing);
-        }
-        let i=0;
-        for(const n of summaries.values()){
-          const heading=headings[i++];
-          heading.hidden=filter.checked&&!n;
-          heading.querySelector('small').textContent=n?'不足 '+n+'枚':'そろいました';
-        }
-      }
-      text=todo.map(r=>r.card.name+'（'+numberFor(r.card,r.id)+'） '+r.missing+'枚').join('\n');
-      notice.textContent='';area.hidden=true;area.value=text;
+      notice.textContent='';area.hidden=true;
       owned={};
       current.forEach(({id,have,missing},i)=>{
         if(have)owned[id]=have;

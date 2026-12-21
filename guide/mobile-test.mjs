@@ -1140,6 +1140,77 @@ try{
       await fits();
       await page.close();
     }
+    if(process.argv.includes('--stores-only')||!process.argv.some(s=>s.endsWith('-only'))){
+      const {page,fits}=await openPage();
+      const products=JSON.parse(readFileSync(new URL('products.json',import.meta.url)));
+      const main='dmrp21-007',alt='dm23rp1-TR9',other='dm24sd1-012';
+      let sold=false,offline=false;
+      await page.clock.install();
+      await page.route(origin+'/guide-prices.json',route=>offline?route.abort():route.fulfill({json:{
+        [alt]:{url:products[alt],soldOut:sold,price:90,time:Date.now()-3000},
+        [main]:{url:products[main],soldOut:false,price:180,time:Date.now()-3000}
+      }}));
+      await page.goto(origin+'/decks/list/#'+alt+':3,'+main+':2,'+other+':1');
+      const row=id=>page.locator('.buy-row[data-id="'+id+'"]');
+      const price=row(alt).locator('[data-price]');
+      const headings=page.locator('.shop-title:visible');
+      const fees=page.locator('.basket .freight').filter({hasText:'ショップごとに送料を加える'});
+      const shopFee=shop=>fees.locator('input[data-shop="'+shop+'"]');
+      await row(alt).getByText('在庫あり', {exact:false}).first().waitFor();
+      await page.check('[data-group]');
+      await row(alt).locator('select').selectOption('1');
+      await price.fill('80');
+      await row(other).locator('input[type=checkbox]').check();
+      await page.check('.basket-inventory input');
+      await fees.locator('summary').click();
+      await shopFee('card-museum').fill('120');
+      await shopFee('toretsubo').fill('250');
+      assert.match(await fees.innerText(),/送料込み 890円/);
+      const refresh=async()=>{await page.clock.fastForward(601000)};
+      sold=true;
+      await price.focus();
+      await refresh();
+      await row(alt).locator('.quote b').filter({hasText:'売り切れ'}).waitFor();
+      assert.match(await headings.last().innerText(),/未指定.*不足 2枚/s);
+      assert.match(await headings.first().innerText(),/card-museum.*不足 2枚/s);
+      assert.equal(await page.locator('.shop-title').filter({hasText:'toretsubo'}).count(),0);
+      assert.match(await row(alt).locator('.store-link').getAttribute('href'),/search\.rakuten.*DM23RP1-TR9/);
+      assert.equal(await price.inputValue(),'80');
+      assert(await price.evaluate(input=>input===document.activeElement));
+      assert.equal(await row(alt).locator('select').inputValue(),'1');
+      assert.match(await fees.innerText(),/確認分 640円/);
+      assert.equal(await shopFee('toretsubo').count(),0);
+      await shopFee('').fill('70');
+      assert.match(await fees.innerText(),/送料込み 710円/);
+      await fits();
+      offline=true;
+      const failure=page.waitForEvent('requestfailed',req=>req.url()===origin+'/guide-prices.json');
+      await refresh();
+      await failure;
+      assert.match(await headings.last().innerText(),/未指定/);
+      assert(await shopFee('').evaluate(input=>input===document.activeElement));
+      await row(alt).locator('select').selectOption('2');
+      assert.equal(await shopFee('').inputValue(),'');
+      assert.match(await headings.last().innerText(),/未指定.*不足 1枚/s);
+      assert.match(await fees.innerText(),/確認分 560円/);
+      await row(alt).locator('select').selectOption('1');
+      offline=false;sold=false;
+      await refresh();
+      await row(alt).locator('.quote b').filter({hasText:'在庫あり'}).waitFor();
+      assert.match(await headings.last().innerText(),/toretsubo.*不足 2枚/s);
+      assert.equal(await row(alt).locator('.store-link').getAttribute('href'),products[alt]);
+      assert.equal(await shopFee('').count(),0);
+      assert.equal(await shopFee('toretsubo').inputValue(),'250');
+      assert.match(await fees.innerText(),/送料込み 890円/);
+      await page.uncheck('[data-group]');
+      assert.equal(await page.locator('.shop-title').count(),0);
+      assert.equal(await page.locator('.buy-row').first().getAttribute('data-id'),alt);
+      assert.equal(await price.inputValue(),'80');
+      assert(await row(other).isHidden());
+      await fits();
+      await page.close();
+      if(process.argv.includes('--stores-only')){console.log('Store grouping '+width+'px');continue}
+    }
     async function checkFeatures(){
       const {page,capture,fits}=await openPage();
       const products=JSON.parse(readFileSync(new URL('products.json',import.meta.url)));

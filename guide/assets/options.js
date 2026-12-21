@@ -1,4 +1,4 @@
-import {cardPath,escapeHTML as e} from './shared.js';
+import {cardPath,printingPath,escapeHTML as e} from './shared.js';
 import {quoteFor,yen,validPrice} from './market.js';
 
 export function alternativesFor({id,card,missing},manual,lookup=quoteFor){
@@ -21,22 +21,30 @@ export function compareOptions(row,manual,swaps,index){
     `<p><a href="${cardPath(id)}?print=${encodeURIComponent(print)}">${e(print.toUpperCase())}</a>　${e(shop)}　${price?yen(price)+'/枚':'単価未確認'}${saving>0?'（'+row.missing+'枚で'+yen(saving)+'安い）':''}</p>`);
   const others=swaps.filter(([a,b])=>a===id||b===id).map(([a,b,label,why])=>{
     const other=index.get(a===id?b:a);
-    const price=alternativesFor({card:other,id:null,missing:1},manual,quoteFor);
-    return `<p>${e(label)}　<a href="${cardPath(other.id)}">${e(other.name)}</a>　${price[0]?.price?yen(price[0].price)+'/枚から':'価格未確認'}<small>${e(why)}</small></p>`;
+    const [offer]=alternativesFor({card:other,id:null,missing:1},manual);
+    const href=printingPath(other.id,offer?.print);
+    return `<p>${e(label)}　<a href="${href}">${e(other.name)}</a>　${offer?.price?yen(offer.price)+'/枚から':'価格未確認'}<small>${e(why)}</small></p>`;
   });
   if(!choices.length&&!others.length)return '';
   return `<details><summary>別の絵柄・代替候補を見る</summary>${choices.join('')}${others.join('')}<small>価格は確認分のみ、送料別です。役割の近いカードは効果や使用条件が異なります。</small></details>`;
 }
 
-export function shippingGroups(rows,lookup=quoteFor){
-  const groups=new Map();
-  for(const {id,card,missing} of rows){
-    if(!missing)continue;
-    const url=card.products?.[id];
-    const key=url&&!lookup(id,url)?.soldOut?new URL(url).pathname.split('/')[1]:'';
-    groups.set(key,(groups.get(key)||0)+missing);
-  }
-  return groups;
+export function shopCode({id,card},lookup=quoteFor){
+  const url=card.products?.[id];
+  return url&&!lookup(id,url)?.soldOut?new URL(url).pathname.split('/')[1]:'';
+}
+
+export function shopPlan(rows,lookup=quoteFor){
+  const groups=new Map(),search=[];
+  const shops=rows.map(row=>{
+    const shop=shopCode(row,lookup);
+    if(row.missing){
+      groups.set(shop,(groups.get(shop)||0)+row.missing);
+      if(!shop)search.push([row.id,row.missing]);
+    }
+    return shop;
+  });
+  return {groups,shops,searchKey:JSON.stringify(search)};
 }
 
 export function shippingPanel(container,fees){
@@ -58,11 +66,35 @@ export function shippingPanel(container,fees){
     else fees.delete(shop);
     update();
   };
-  return (rows,total,unpriced,unit=null)=>{
+  const fields=new Map();
+  let previousSearch;
+  return ({groups:counts,searchKey},total,unpriced,unit=null)=>{
+    // The unassigned fee is a combined estimate for just these printings.
+    if(previousSearch!==searchKey){
+      previousSearch=searchKey;
+      fees.delete('');
+      fields.get('')?.remove();
+      fields.delete('');
+    }
     assumed=unit;
-    groups=shippingGroups(rows);subtotal=total;unknown=unpriced;
+    groups=counts;subtotal=total;unknown=unpriced;
     container.hidden=!groups.size;
-    lines.innerHTML=[...groups].map(([shop,n])=>`<label>${e(shop||'検索・売り切れ分の合算')}（${n}枚）<input type="number" min="0" max="9999999" inputmode="numeric" placeholder="送料（円）" value="${fees.get(shop)??''}" data-shop="${e(shop)}"></label>`).join('');
+    // Leave active inputs in place on price refresh. A shop may disappear
+    // temporarily, but its fee must never carry over to another seller.
+    for(const [shop,label] of fields)if(!groups.has(shop)){
+      label.remove();
+      fields.delete(shop);
+    }
+    for(const [shop,n] of groups){
+      let label=fields.get(shop);
+      if(!label){
+        label=document.createElement('label');
+        label.innerHTML=`<span></span><input type="number" min="0" max="9999999" inputmode="numeric" placeholder="送料（円）" value="${fees.get(shop)??''}" data-shop="${e(shop)}">`;
+        fields.set(shop,label);
+        lines.append(label);
+      }
+      label.firstElementChild.textContent=(shop||'検索・売り切れ分の合算')+'（'+n+'枚）';
+    }
     update();
   };
 }
