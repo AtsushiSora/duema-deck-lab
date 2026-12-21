@@ -38,5 +38,8 @@ export async function deckQR(url){
  const code=qrcode(0,'M');
  code.addData(link,'Byte');
  code.make();
- return code.createSvgTag({cellSize:4,margin:16,scalable:true,alt:'デッキを読み込むQRコード'});
+ // One step adds one physical pixel per module, including the quiet zone.
+ const step=(code.getModuleCount()+8)/(globalThis.devicePixelRatio||1);
+ const svg=code.createSvgTag({cellSize:4,margin:16,scalable:true,alt:'デッキを読み込むQRコード'});
+ return svg.replace('<svg ',`<svg style="--qr-step:${step}px" `);
 }

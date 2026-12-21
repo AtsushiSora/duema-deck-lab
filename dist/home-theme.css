@@ -124,5 +124,8 @@ body.home-screen{background:#000;color:#f8efcf;color-scheme:dark}
 .replay-moments{display:grid;gap:.65rem;margin-bottom:1rem;padding:.85rem;border-radius:12px;background:rgba(14,171,124,.09)}
 .replay-moments p{margin:0}
 #deck-qr summary,#deck-link summary,.odds-info summary{cursor:pointer;font-weight:700;padding:14px 0}
-.deck-qr-box{margin:0 auto 12px;max-width:min(360px,55vh);text-align:center}
-.deck-qr-box svg{display:block;background:white;width:100%;height:auto;shape-rendering:crispEdges}
+.deck-qr-box{margin:0 auto 12px;max-width:min(490px,calc(88vh - 80px));text-align:center}
+.deck-qr-box svg{display:block;margin:auto;background:white;width:100%;height:auto;shape-rendering:crispEdges}
+@supports (width:round(down,100%,1px)){
+ .deck-qr-box svg{width:min(100%,max(3 * var(--qr-step),round(down,min(100%,360px),var(--qr-step))))}
+}
