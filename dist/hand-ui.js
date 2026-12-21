@@ -2,7 +2,7 @@ import {confirmationSummaryHTML,abilityExplanationHTML} from './battle-choice-su
 import {operationBadge,availabilityHTML,availabilityBadge,executionTypeLabel,turnActionGuideHTML} from './battle-interaction-ui.js';
 import {handUnavailableReason} from './card-use-status.js';
 export {handUnavailableReason} from './card-use-status.js';
-import {gameFinished,card,getLegalActions,playFaces,canCastSpell,canEnterCreature,civilizations,summonCost,paymentPool,manaPayment,manaValue,evolutionBases} from './engine.js';
+import {gameFinished,card,mugenTapCount,getLegalActions,playFaces,canCastSpell,canEnterCreature,civilizations,summonCost,paymentPool,manaPayment,manaValue,evolutionBases} from './engine.js';
 
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const civs=c=>civilizations(c);
@@ -22,13 +22,18 @@ export function handEvolutionButtonHTML(s,a,{art},label,focusKey='hand-use-'+a.i
  const detail=choice.mode==='base'?'進化元：'+choice.bases.map(({inst,number})=>'場'+number+' '+card(inst).name+'（'+(inst.tapped?'タップ中':'アンタップ')+'）').join(' ＋ '):choice.mode==='none'?'進化元なし・新しく場に出す':choice.optional?'次に進化元・進化なしを選ぶ':'次に進化元を選ぶ';
  return `<button class="btn primary evolution-use-choice" data-action="battle-step" data-index="${a.id}" data-focus-key="${esc(focusKey)}">${choice.bases.length?`<span class="evolution-base-art" aria-hidden="true">${choice.bases.map(({inst})=>art(inst.cardId,{artId:inst.artId})).join('')}</span>`:''}<span class="evolution-use-copy"><strong>${esc(title)}</strong><small>${esc(detail)}</small></span></button>`;
 }
+export function mugenUseLabel(a){
+ const taps=mugenTapCount(a);
+ const discount=a.joeDiscount2424?'＋J・O・E '+a.joeDiscount2424:'';
+ return 'ムゲンクライム'+taps+discount+'で'+(card(a.cardId).type==='spell'?'唱える':'召喚')+' · '+(a.cost??taps)+'マナ';
+}
 export function handCardModel(s,uid,faceIndex=0,legal=getLegalActions(s)){
  const inst=s.players[0].hand.find(x=>x.uid===uid);if(!inst)return null;
  const c=card(inst),faces=playFaces(c),index=c.type==='cell'&&c.spellFace?1:Number.isInteger(faceIndex)&&faces[faceIndex]?faceIndex:0,face=faces[index],human=legal[0]?.player===0;
  const effectChoice=a=>{const op=s.decision?.task?.op,v=s.decision?.choices?.[a.choice]?.value;return a.kind==='extended'&&['g29_Arc','g29_JuraPick','g28_PizzaPick','g28_Execute','g28_HandDeck','g27_HandTop','g26_Deploy','g26_Select'].includes(op)&&(v?.uid||v)===uid&&(!v?.origin||v.origin==='hand');};
  const actions=legal.filter(a=>a.player===0&&(effectChoice(a)||a.uid===uid&&['charge','play','mugenStart','pandora','galaxyShield'].includes(a.kind)&&(!a.origin||a.origin==='hand')));
  const faceActions=actions.filter(a=>a.kind==='extended'&&(s.decision?.choices?.[a.choice]?.value?.face||0)===index||a.kind==='charge'||a.kind==='galaxyShield'&&index===0||a.kind==='pandora'&&index===0||a.kind==='mugenStart'&&index===0||a.kind==='play'&&(a.face||0)===index);
- const destinations=[...new Set(faceActions.map(a=>a.kind==='extended'?(s.decision?.task?.op==='g28_HandDeck'?'deck':face.type==='spell'?'spell':'battle'):a.kind==='galaxyShield'?'shields':a.kind==='pandora'?'extra':a.kind==='charge'?'mana':a.kind==='mugenStart'||playFaces(c)[a.face||0].type!=='spell'?'battle':'spell'))];
+ const destinations=[...new Set(faceActions.map(a=>a.kind==='extended'?(s.decision?.task?.op==='g28_HandDeck'?'deck':face.type==='spell'?'spell':'battle'):a.kind==='galaxyShield'?'shields':a.kind==='pandora'?'extra':a.kind==='charge'?'mana':playFaces(c)[a.face||0].type!=='spell'?'battle':'spell'))];
  let status=faceActions.length?(faceActions.some(a=>a.kind==='charge')?'マナに置けます':'使用できます'):!s.decision&&s.phase==='main'&&s.active===0?handUnavailableReason(s,inst,face):'今は使用できません';
  if(gameFinished(s))status='対戦は終了しました。カードの情報を確認できます';
  else if(!human)status='相手の操作中です。カードの情報を確認できます';
@@ -49,7 +54,7 @@ export function handShelfHTML(s,ui,{art}){
 export function handInspectorHTML(s,ui,{art,displayCard=card}){
  const m=handCardModel(s,ui.hand,ui.handFace);if(!m)return '<p class="small">手札からカードを選んでください。</p>';
  const rich=displayCard(m.card.id),details=rich?.faces?.[m.index],text=details?.abilityText??m.face.text??(m.card.type==='cell'?m.card.text:''),name=details?.name||m.face.name;
- const actionLabel=a=>a.kind==='galaxyShield'||a.alternative==='g167Craft'?a.label:['championRush','akashicPaid','buzzRenda1411','sin1432'].includes(a.alternative)?a.label+' · '+a.cost+'マナ':a.freeSpell?a.freeSpell+'で唱える · 0マナ':['tapCast976','destroySummon1148'].includes(a.role)?a.label:a.role==='summonTap1293'?a.label+' · '+a.cost+'マナ':a.role==='paidAlt568'?'別コストで'+(m.face.type==='spell'?'唱える':a.baseUid?'NEO進化':'召喚')+' · '+a.cost+'マナ':a.alternative==='sasage'?a.label+' · '+a.cost+'マナ':a.alternative==='bad'?`B・A・Dで召喚 · ${a.cost}マナ（終了時に破壊）`:a.kind==='extended'?a.label:a.kind==='pandora'?'パンドラ・シフトで超次元へ · 2マナ':a.freeSummon?a.freeSummon+'で召喚':a.alternative==='hyperEnergy'?'ハイパーエナジーで召喚':a.alternative==='joe'?`J・O・Eで軽減して召喚 · ${a.cost}マナ（終了時に山札へ）`:a.g7Payment?.para?`軽減して召喚 · ${a.cost}マナ（終了時に破壊）`:a.g7Payment?.reducers?`${a.g7Payment.reducers.length?'コッピ'+a.g7Payment.reducers.length+'体を使用':'コッピを温存'} · ${a.cost}マナ`:a.alternative==='gio'?'手札を公開して軽減する':a.alternative==='snow'?'スノーフェアリー5体を捨てて使う':a.kind==='charge'?'マナに置く':a.kind==='mugenStart'?`ムゲンクライム4で召喚 · ${a.cost??4}マナ`:m.face.graveEvolution?`墓地の進化元を選ぶ · 最少${a.cost}マナ`:`${m.face.type==='spell'?'呪文を使う':m.face.type==='gear'?'ジェネレートする':m.face.type==='seed'?'タマシードを使う':m.face.type==='artifact'?'アーティファクトを使う':m.face.type==='field'?'フィールドを展開する':m.face.type==='duelist'?'デュエリストを使う':'召喚する'} · ${a.cost??m.face.cost}マナ`;
+ const actionLabel=a=>a.kind==='galaxyShield'||a.alternative==='g167Craft'?a.label:['championRush','akashicPaid','buzzRenda1411','sin1432'].includes(a.alternative)?a.label+' · '+a.cost+'マナ':a.freeSpell?a.freeSpell+'で唱える · 0マナ':['tapCast976','destroySummon1148'].includes(a.role)?a.label:a.role==='summonTap1293'?a.label+' · '+a.cost+'マナ':a.role==='paidAlt568'?'別コストで'+(m.face.type==='spell'?'唱える':a.baseUid?'NEO進化':'召喚')+' · '+a.cost+'マナ':a.alternative==='sasage'?a.label+' · '+a.cost+'マナ':a.alternative==='bad'?`B・A・Dで召喚 · ${a.cost}マナ（終了時に破壊）`:a.kind==='extended'?a.label:a.kind==='pandora'?'パンドラ・シフトで超次元へ · 2マナ':a.freeSummon?a.freeSummon+'で召喚':a.alternative==='hyperEnergy'?'ハイパーエナジーで召喚':a.alternative==='joe'?`J・O・Eで軽減して召喚 · ${a.cost}マナ（終了時に山札へ）`:a.g7Payment?.para?`軽減して召喚 · ${a.cost}マナ（終了時に破壊）`:a.g7Payment?.reducers?`${a.g7Payment.reducers.length?'コッピ'+a.g7Payment.reducers.length+'体を使用':'コッピを温存'} · ${a.cost}マナ`:a.alternative==='gio'?'手札を公開して軽減する':a.alternative==='snow'?'スノーフェアリー5体を捨てて使う':a.kind==='charge'?'マナに置く':a.kind==='mugenStart'?mugenUseLabel(a):m.face.graveEvolution?`墓地の進化元を選ぶ · 最少${a.cost}マナ`:`${m.face.type==='spell'?'呪文を使う':m.face.type==='gear'?'ジェネレートする':m.face.type==='seed'?'タマシードを使う':m.face.type==='artifact'?'アーティファクトを使う':m.face.type==='field'?'フィールドを展開する':m.face.type==='duelist'?'デュエリストを使う':'召喚する'} · ${a.cost??m.face.cost}マナ`;
  const actionsHTML=m.faceActions.map(a=>handEvolutionButtonHTML(s,a,{art},actionLabel(a))||`<button class="btn primary" data-action="battle-step" data-index="${a.id}" data-focus-key="hand-use-${a.id}">${esc(actionLabel(a))}</button>`).join('');
  const fixed=m.human&&!s.decision&&m.faceActions.length===1&&['charge','play'].includes(m.faceActions[0].kind);
  const guide=m.human&&!s.decision?turnActionGuideHTML(s.phase,{name}):'';

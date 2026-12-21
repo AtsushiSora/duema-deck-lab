@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {costGuide} from './cost-guide.mjs';
 import assert from 'node:assert/strict';
 import {risk,canPayEarly,pairStats,replayTarget,nextPractice} from '../dist/deck-review.js';
 import {opponents} from '../dist/weekly-practice.js';
@@ -7,6 +8,14 @@ import {alternativesFor,shippingGroups,offerCost} from './assets/options.js';
 import {trend,weeklyRows,metaDecks} from './meta.mjs';
 import {report} from './metrics.mjs';
 import week from './meta-week.json' with {type:'json'};
+
+test('Mugen Crime requires a printed heading and consistent payment figures',()=>{
+ const line='ムゲンクライム ２（自分のクリーチャーを２体タップし、[wd02]支払って、この呪文を自分の手札または墓地から唱えてもよい）';
+ const read=abilityText=>costGuide({abilityText,typeText:'呪文'});
+ assert.deepEqual(read(line).colors,['水','闇']);
+ assert.match(read(line).brief,/2体.*2マナ.*唱え/);
+ for(const other of [line.replace('２体','３体'),line.replace('wd02','wd04'),'このカードは'+line,'墓地のクリーチャーにムゲンクライム3を与える。'])assert(!read(other));
+});
 
 const card={id:'a',prints:['b','c'],products:{a:'https://item.rakuten.co.jp/test/a/',b:'https://item.rakuten.co.jp/test/b/'}};
 const rows=[{id:'a',card,need:3},{id:'b',card,need:2}];

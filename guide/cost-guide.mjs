@@ -2,6 +2,20 @@
 // are part of its requirement, unlike the longer reminder in parentheses.
 export function costGuide(face){
   const text=face.abilityText.normalize('NFKC').replace(/^[■◆●\s]+|[ \t]+/gm,'');
+  // Only a printed ability is a payment option here. An aura granting a
+  // different Mugen Crime to other creatures must not replace this cost.
+  const mugen=text.match(/^ムゲンクライム([1-5])\(自分のクリーチャーを\1体タップし、\[([lwdfn]+)0\1\]支払って、この(?:クリーチャー|カード|呪文)を自分の手札または墓地から(?:(?:実行|召喚)して|唱えて)もよい\)$/m);
+  if(mugen){
+    const taps=Number(mugen[1]);
+    const colors=[...new Set(mugen[2])].map(c=>({l:'光',w:'水',d:'闇',f:'火',n:'自然'})[c]);
+    const payment=colors.join('・')+'を含む'+taps+'マナ';
+    const use=face.typeText==='呪文'?'唱えられます':'召喚できます';
+    return {
+      name:'ムゲンクライム',taps,colors,
+      brief:'味方'+taps+'体をタップし、'+payment+'を支払えば、手札か墓地から'+use+'。',
+      condition:'自分のクリーチャー'+taps+'体のタップと、'+payment+'の支払いで、手札または墓地から'+use+'。'
+    };
+  }
   const strike=text.match(/^(ウラ・)?ニンジャ・ストライク(\d+)(?:\(((?:[光水闇火]|自然)(?:\/(?:[光水闇火]|自然))*)\))?(?!\d)/m);
   if(strike){
     const [,ura,n,colors]=strike;

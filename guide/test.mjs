@@ -393,6 +393,20 @@ test('product destinations are unique, and held editions use search only',()=>{
   assert(existsSync(new URL(output+'/share.jpg',import.meta.url)));
 });
 
+test('Mugen Crime advice matches the payment and tactics of each playable card',()=>{
+  const tactics=JSON.parse(readFileSync(new URL('mugen-tactics.json',import.meta.url)));
+  const listed=appCards.filter(c=>c.mugenCrime);
+  assert.deepEqual(new Set(Object.keys(tactics)),new Set(listed.map(c=>c.id)));
+  for(const c of listed){
+    const html=get(cardPath(c.id)).split('<section class="playbook"')[1].split('</section>')[0];
+    const verb=c.type==='spell'?'唱えられます':'召喚できます';
+    const text='自分のクリーチャー'+c.mugenCrime+'体のタップと、'+c.civ.split('/').join('・')+'を含む'+c.mugenCrime+'マナの支払いで、手札または墓地から'+verb+'。';
+    assert(html.includes(text),c.id+' '+text);
+    for(const note of tactics[c.id])assert(html.includes(note),c.id+' '+note);
+    assert.doesNotMatch(html,/別のシノビ|ニンジャ・ストライク|undefined/);
+  }
+});
+
 test('play advice distinguishes timing, thresholds, multiple faces and other editions',()=>{
   assert.match(get(cardPath('dm01-042')),/パワー4000/);
   assert.match(get(cardPath('dm01-101')),/パワー2000以下の相手/);
