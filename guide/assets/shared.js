@@ -1,5 +1,6 @@
 export const escapeHTML = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const cardPath = id => '/cards/'+encodeURIComponent(id)+'/';
+export const printingPath=(id,print)=>cardPath(id)+(print&&print!==id?'?print='+encodeURIComponent(print):'');
 export function normalize(value) {
   return value.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt(0)-96)).replace(/[\s・＝=\-「」]/g,'');
 }
@@ -58,7 +59,7 @@ export function tile({id,name,civ,type,cost,faceName,number,power,prints,debut},
   if(order==='power'||order==='power-desc')note='パワー '+(power.split(' / ').find(p=>p!=='—')||'—');
   if(order==='prints')note='収録番号 '+(prints.length+1)+'件';
   if((order==='debut'||order==='debut-desc')&&debut)note='初登場 '+debutLabel(debut);
-  const href=cardPath(id)+(selected?'?print='+encodeURIComponent(selected):'');
+  const href=printingPath(id,selected);
   const gem=`<span class="gem" data-color="${e(civ.split('/')[0])}">${e(cost)}</span>`;
   const badge=catalog&&isFresh(debut)?'<span class="new-debut" aria-label="初登場から14日以内">NEW</span>':'';
   const meta=`${e(civ)}　${e(type)}${code?'　'+e(code.toUpperCase()):''}`;

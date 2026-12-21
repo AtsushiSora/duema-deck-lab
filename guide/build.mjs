@@ -11,7 +11,7 @@ import {gzipSync} from 'node:zlib';
 import {pageSize,defaultOrder,defaultCatalog} from './assets/catalog.js';
 import {fileURLToPath} from 'node:url';
 import {cardPrintings} from '../dist/card-printings.js';
-import {escapeHTML as e,cardPath,tile,bookmark,resultTile,productLabel,editionLinks,debutKey,photoSlot} from './assets/shared.js';
+import {escapeHTML as e,cardPath,printingPath,tile,bookmark,resultTile,resultPrinting,productLabel,editionLinks,debutKey,photoSlot} from './assets/shared.js';
 import {paths,origin,page,grid,search,headline,home,markdown,storeLink} from './layout.mjs';
 import {playAdvice} from './play-guide.mjs';
 import {strategyGuide,buildComparisons} from './strategy.mjs';
@@ -227,6 +227,11 @@ render('/cards/events/','大会デッキの採用カード一覧',
   `<h1>大会デッキの採用カード一覧</h1><a href="/cards/ranking/">最新年度の採用ランキング →</a><p>2015〜2026年度の大会記録から、当サイトに収録した${records.length}件のメインデッキを集計しました。記録の確認日　<time datetime="${recordDate}">${recordDate}</time>。全${featured.length}種類を採用デッキ数が多い順に、同数なら合計枚数順に掲載しています。</p><p>同じ大会の複数のデッキを含みます。時期やルールが異なるため、現在の流行や勝率はこの数値だけでは判断できません。</p><a href="/decks/meta/">大会での組み合わせの読み方 →</a>${groups.join('')}${coverageList}`);
 // Keep ad markup out of the search index and the shopping list.
 const catalogRows=defaultCatalog(cards);
+const catalogPositions=new Map(catalogRows.map((card,i)=>[card.id,i]));
+function neighborPath(i){
+  const card=catalogRows[i];
+  return card?printingPath(card.id,resultPrinting(card)):'';
+}
 for(const [index,card] of catalogRows.entries()){
   const ids=[card.id,...card.prints];
   const photos=ids.filter(id=>cardImages.has(id));
@@ -363,6 +368,7 @@ function cardHint(card,examples){
 }
 function detail(c){
   const {id,name,civ,prints}=c;
+  const position=catalogPositions.get(id);
   const tip=tips.get(name),versions=[id,...prints],matched=c.products||{};
   const promos=versions.map(p=>ads.get(p)).filter(Boolean).join('');
   const {faces,source,checkedAt}=details.get(id);
@@ -439,7 +445,7 @@ function detail(c){
     name+'（'+stats+'）。'+keywordNote+(example?example+'採用。':'')+adoption+printing,
     `<div class="name-row"><h1 id="card-name">${heading}</h1>${bookmark(id,name)}</div>
     <a class="jump-edition" href="#printing"><span id="current-print">${e((c.number||id).toUpperCase())}</span>購入先を確認 ↓</a>
-    <nav id="neighbor" aria-label="検索結果内を移動" hidden><button class="sub">‹ 前のカード</button><a href="/cards/">検索結果</a><button class="sub">次のカード ›</button></nav>
+    <nav id="neighbor" aria-label="検索結果内を移動" hidden data-page="${1+Math.floor(position/pageSize)}" data-previous="${e(neighborPath(position-1))}" data-next="${e(neighborPath(position+1))}"><button class="sub">‹ 前のカード</button><a href="/cards/">検索結果</a><button class="sub">次のカード ›</button></nav>
     <nav id="read-tabs" aria-label="カード情報" hidden><a href="#basic">基本情報</a><a href="#usage">使い方</a><a href="#adoptions">採用デッキ</a><a href="#printing">購入先</a></nav>
     <div class="detail"><div class="card-media">
     ${promos?`<section class="gallery" id="gallery" aria-label="収録番号ごとの商品画像" hidden>

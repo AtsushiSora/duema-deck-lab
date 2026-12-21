@@ -38,6 +38,50 @@ try{
       };
       return {page,capture,fits};
     }
+    if(process.argv.includes('--browse-only')||(!process.argv.some(s=>s.endsWith('-only'))&&width===390)){
+      const {page,fits}=await openPage();
+      const requests=[];
+      page.on('request',r=>{
+        const path=new URL(r.url()).pathname;
+        if(['/cards.json','/cards.json.gz','/photo-links.json'].includes(path))requests.push(path);
+      });
+      await page.route('https://hbb.afl.rakuten.co.jp/**',route=>route.abort());
+      await page.goto(preview+'/cards/');
+      await page.locator('#results.image-grid').waitFor();
+      await page.locator('[data-view=grid][aria-pressed=true]').waitFor();
+      const tiles=page.locator('#results .tile');
+      assert.equal(await tiles.count(),36);
+      const last=await tiles.last().getAttribute('href');
+      await tiles.last().scrollIntoViewIfNeeded();
+      assert.deepEqual(requests,[]);
+      await tiles.last().click();
+      const nav=page.locator('#neighbor');
+      await nav.waitFor();
+      const storage=await page.evaluate(()=>sessionStorage.getItem('guide.reading.v1'));
+      assert.equal(JSON.parse(storage).catalog,true);
+      assert(storage.length<100);
+      assert.equal(new URL(page.url()).pathname,new URL(last,preview).pathname);
+      const next=nav.locator('button').last(),previous=nav.locator('button').first();
+      const destination=await nav.getAttribute('data-next');
+      await next.click();
+      await page.waitForURL(preview+destination);
+      await nav.waitFor();
+      assert.equal(await nav.locator('a').getAttribute('href'),'/cards/?page=2');
+      await fits();
+      await previous.click();
+      await page.waitForURL(preview+last);
+      await nav.waitFor();
+      assert.equal(await nav.locator('a').getAttribute('href'),'/cards/?page=1');
+      await next.click();
+      await page.waitForURL(preview+destination);
+      await nav.locator('a').click();
+      await page.locator('#results[data-order] .tile').first().waitFor();
+      assert.equal(await tiles.first().getAttribute('href'),destination);
+      assert(requests.includes('/cards.json.gz'));
+      await page.close();
+      console.log('Default browse '+width+'px');
+      if(process.argv.includes('--browse-only'))continue;
+    }
     if(process.argv.includes('--gallery-only')||!process.argv.some(s=>s.endsWith('-only'))){
       const {page,fits}=await openPage();
       const [id,alt]=['dm26rp3-004','dm26rp3-SEC013'];

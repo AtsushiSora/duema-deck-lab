@@ -414,7 +414,7 @@ const form=get('filters');
 const searchForm=form||document.querySelector('form[role=search]');
 if(searchForm)initSuggestions(searchForm);
 if(form){
-  const {pageSize:size,catalogData,createSearch,defaultOrder}=await import('./catalog.js');
+  const {pageSize:size,catalogData,createSearch}=await import('./catalog.js');
   const params=catalogParams(location.search,form);
   for(const field of form.elements){
     if(!field.name||!params.has(field.name))continue;
@@ -498,7 +498,7 @@ if(form){
     const hits=saved?all.filter(card=>favorites.has(card.id)):all;
     highlightSaved(saved);
     filters(!toggle.hidden&&!form.hidden);
-    rememberResults(get('results'),hits,printing);
+    rememberResults(get('results'),catalogSelection(form).size?hits:null,printing);
     const pages=Math.max(1,Math.ceil(hits.length/size));
     page=Math.max(1,Math.min(pages,page));
     get('count').textContent=hits.length.toLocaleString('ja-JP')+' 件';
@@ -534,12 +534,8 @@ if(form){
   if(page!==1||catalogSelection(form).size)display();
   else {
     showPhotos(get('results'));restore();
-    // Preserve static first paint. No need to rebuild the initial rows.
-    catalogData().then(cards=>{
-      if(search||pending)return;
-      const {hits,printing}=createSearch(cards)({order:defaultOrder});
-      rememberResults(get('results'),hits,printing);
-    }).catch(()=>{});
+    // Browsing the prebuilt first page does not need the full search index.
+    rememberResults(get('results'));
   }
 }
 const budget=get('budget');

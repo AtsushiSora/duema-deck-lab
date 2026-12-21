@@ -38,11 +38,17 @@ test('all app cards and selectable art have a matching page',()=>{
   }
   const byPath=new Map(cards.map(c=>[cardPath(c.id),c]));
   const rules=new Map(appCards.map(c=>[c.id,c]));
+  // Match the actual search result links, including the selected print at page boundaries.
+  const defaults=createSearch(cards)({order:'debut-desc'});
+  const adjacent=new Map(defaults.hits.map((card,i)=>[card.id,i]));
+  const hrefs=defaults.hits.map(card=>resultTile(card,defaults.printing(card)).match(/class="tile" href="([^"]+)"/)[1]);
   const filters=get('/cards/');
   const labels=new Set(cards.flatMap(c=>c.civ.split('/')));
   for(const label of labels)assert(filters.includes('value="'+label+'"'),label);
   for(const c of cards){
     const html=get(cardPath(c.id));
+    const position=adjacent.get(c.id);
+    assert(html.includes('data-page="'+(1+Math.floor(position/pageSize))+'" data-previous="'+(hrefs[position-1]||'')+'" data-next="'+(hrefs[position+1]||'')+'"'),c.id);
     const heading=html.match(/<h1 id="card-name">([\s\S]*?)<\/h1>/)?.[1];
     assert.equal(heading?.replaceAll(/<\/?span>/g,''),escapeHTML(c.name),c.id);
     const usage=html.match(/<div class="tips"><h2>使い方<\/h2>([\s\S]*?)<\/div>/)?.[1];

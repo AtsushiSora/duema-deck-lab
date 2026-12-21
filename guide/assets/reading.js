@@ -1,13 +1,16 @@
 import {pageSize} from './catalog.js';
-import {cardPath} from './shared.js';
+import {printingPath} from './shared.js';
 import {initRecent} from './navigation.js';
 
 const sequence='guide.reading.v1';
 export function rememberResults(root,cards,printing){
-  // Store only when leaving the list. Includes the rest of the result pages.
+  // Every detail page already knows its neighbors in default catalogue order.
   root.onclick=event=>{
     if(!event.target.closest('.tile'))return;
-    try{sessionStorage.setItem(sequence,JSON.stringify({list:location.search,items:cards.map(c=>[c.id,printing(c)])}))}catch{}
+    try{
+      const order=cards?{items:cards.map(c=>[c.id,printing(c)])}:{catalog:true};
+      sessionStorage.setItem(sequence,JSON.stringify({list:location.search,...order}));
+    }catch{}
   };
 }
 export function initReading(picker){
@@ -118,23 +121,25 @@ export function initReading(picker){
     channel.postMessage({request,probe:true});
   };
   try{
-    const {list,items}=JSON.parse(sessionStorage.getItem(sequence)||'{}');
-    const at=items?.findIndex(row=>row[0]===id);
-    if(!(at>=0))return;
+    const {list,items,catalog}=JSON.parse(sessionStorage.getItem(sequence)||'{}');
     const nav=get('neighbor');
+    const at=items?.findIndex(row=>row[0]===id);
+    if(catalog?!nav.dataset.page:!(at>=0))return;
+    function adjacent(delta){
+      if(catalog)return delta<0?nav.dataset.previous:nav.dataset.next;
+      const row=items[at+delta];
+      return row&&/^[a-z0-9+$-]+$/i.test(row[0])?printingPath(...row):'';
+    }
     nav.hidden=false;
     const url=new URL('/cards/',location.origin);
     url.search=list;
-    url.searchParams.set('page',1+Math.floor(at/pageSize));
+    url.searchParams.set('page',catalog?nav.dataset.page:1+Math.floor(at/pageSize));
     nav.querySelector('a').href=url.pathname+url.search;
     const [prev,next]=nav.querySelectorAll('button');
-    prev.disabled=at===0;next.disabled=at===items.length-1;
+    prev.disabled=!adjacent(-1);next.disabled=!adjacent(1);
     function go(delta){
-      const row=items[at+delta];
-      if(!row)return;
-      const [key,print]=row;
-      if(!/^[a-z0-9+$-]+$/i.test(key))return;
-      location.assign(cardPath(key)+(print&&print!==key?'?print='+encodeURIComponent(print):'')+location.hash);
+      const path=adjacent(delta);
+      if(path)location.assign(path+location.hash);
     }
     prev.onclick=()=>go(-1);next.onclick=()=>go(1);
     let start;
