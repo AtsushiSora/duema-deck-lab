@@ -1538,6 +1538,65 @@ test('大会で採用されたカードの固有の勝ち筋・相方と比較�
     assert.doesNotMatch(advice(id),/進化元をそろえる|進化元のクリーチャーを探す/,id);
   }
 });
+import {drawLessons,drawTactics} from './draw-tactics.mjs';
+test('ドローの4場面から20枚すべてに移動でき、カードから案内に戻れる',()=>{
+  const area=get(paths[13]).split('id="draw-guide">')[1];
+  assert(area);
+  const targets=drawLessons.flatMap(([, ,ids])=>ids);
+  assert.deepEqual(drawLessons.map(([, ,ids])=>ids.length),[5,5,5,5]);
+  assert.equal(new Set(targets).size,20);
+  assert.deepEqual(new Set(targets),new Set([...Object.keys(drawTactics),'dmrp03-s03']));
+  for(const [heading,summary,ids] of drawLessons){
+    const group=area.split('<summary>'+escapeHTML(heading)+'</summary>')[1].split('</details>')[0];
+    assert(group.includes(escapeHTML(summary)));
+    for(const id of ids){
+      const item=group.split('href="'+cardPath(id)+'"')[1]?.split('</li>')[0];
+      assert(item,id);
+      assert.equal(item.includes('過去の例・採用不可'),appCards.find(c=>c.id===id).limit===0,id);
+      assert(get(cardPath(id)).includes('href="'+paths[13]+'#draw-guide"'),id);
+    }
+  }
+});
+test('山札の残りと置換効果を個別に解説し、各面に対応する組み合わせ・比較先だけを掲載する',()=>{
+  const advice=id=>get(cardPath(id)).split('<details class="strategy">')[1].split('</details>')[0];
+  const legal=new Set(appCards.filter(c=>!c.deckSelectionError&&c.limit!==0).map(c=>c.id));
+  const notes=JSON.parse(readFileSync(new URL('play-notes.json',import.meta.url)));
+  for(const [id,tactic] of Object.entries(drawTactics)){
+    const body=advice(id);
+    assert(notes[id]?.length>20,id);
+    for(const text of tactic.plan)assert(body.includes(escapeHTML(text)),id+' '+text);
+    const sections=body.split('<section class="strategy-face">').slice(1);
+    const faces=tactic.faces??[tactic];
+    assert.equal(sections.length,faces.length,id);
+    for(const [i,{label,timing,pair,compare,caution}] of faces.entries()){
+      const part=sections[i].split('</section>')[0];
+      for(const text of [label,timing,pair[1],pair[2],compare[1],caution].filter(Boolean))
+        assert(part.includes(escapeHTML(text)),id+' '+text);
+      for(const other of [pair[0],compare[0]]){
+        assert(legal.has(other),id+' / '+other);
+        assert(part.includes('href="'+cardPath(other)+'"'),id+' / '+other);
+      }
+      assert.equal(new Set([id,pair[0],compare[0]]).size,3,id);
+      assert.doesNotMatch(part,/入れ替え候補|同じ文明・コストで比較/);
+    }
+  }
+  for(const [id,numbers] of Object.entries({
+    'dmrp03-s03':[44091,44088,44089],'dmrp19-s10':[44089],'dm32-021':[40217],
+    'promoy12-004':[40219],'dmrp16-s09':[39130],'dmrp14-s08':[44090],
+    'dmrp20-s10':[40626],'dmr22-002':[39890]
+  })){
+    const urls=[...advice(id).matchAll(/href="https:\/\/dm\.takaratomy\.co\.jp\/rule\/qa\/(\d+)\/"/g)];
+    assert.deepEqual(urls.map(m=>Number(m[1])),numbers,id);
+  }
+  assert.match(advice('dmr14-002'),/呪文を2枚戻すと、山札は3枚/);
+  assert.match(advice('dmrp16-s09'),/手札が3枚.*4枚引く/);
+  assert.match(advice('dm23rp1-S3'),/採用不可.*残り1枚.*追加ターン/);
+  assert.match(advice('dm26rp1-034'),/<h3>通常時<.*<h3>ハイパーモード<.*4枚引いた場合も.*1枚/);
+  assert.match(advice('dmrp19-s10'),/最後の1枚がマナに置かれると.*負けます/);
+  assert.match(advice('dmrp14-s08'),/勝利に変える敗北も発生しません/);
+  assert.match(advice('dmrp20-s10'),/山札が1枚.*次の1回だけ/);
+});
+
 test('カード個別の手順と相方の具体例が解説に反映される',()=>{
   const detail=id=>get(cardPath(id)).match(/<details class="strategy">([\s\S]*?)<\/details>/)[1];
   const pepper=detail('dmx12a-011');

@@ -1,6 +1,7 @@
 import {combatGuide} from './combat-guide.mjs';
 import {manaExchange} from './effect-guidance.mjs';
 import {featuredPairs} from './playbook.mjs';
+import {drawTactics} from './draw-tactics.mjs';
 import {eventTactics} from './event-tactics.mjs';
 import {twinTactics} from './twin-tactics.mjs';
 import {attack,change,ddd,destroyed,entry,evolved,summoned,timing} from './timing.mjs';
@@ -355,7 +356,8 @@ function exampleOdds(byID,example,common){
     <p>このカードが1枚以上ある確率は${percent(odds.single)}、両方が1枚以上ある確率は${percent(odds.both)}です。</p><small>掲載構成から無作為に5枚引く計算です。開始時の特殊処理や追加ドローは含みません。同時採用の例で、コンボの成功率ではありません。</small>`;
 }
 export function strategyGuide(card,faces,byID,tagsFor,note,comparison,matchups,example,common,playbook,gr){
-  const tactic=eventTactics[card.id],twin=twinTactics[card.id];
+  const tactic=eventTactics[card.id],twin=twinTactics[card.id],draw=drawTactics[card.id];
+  const questions=tactic?.questions??(draw?.faq?[draw.faq]:[]);
   if(gr?.compare){
     const [peer,body]=gr.compare;
     comparison={other:byID.get(peer),body,heading:'超GRの候補を比べる'};
@@ -366,29 +368,32 @@ export function strategyGuide(card,faces,byID,tagsFor,note,comparison,matchups,e
   const parts=faces.map((face,i)=>{
     const text=face.abilityText.normalize('NFKC').replaceAll('とき','時').replace(/\([^()]*\)/g,'').replace(/^[■◆●\s]+|[ \t]+/gm,'');
     const tags=tagsFor(face);
-    const specific=twin?.faces[i]||tactic||gr?.combo;
+    const drawFace=draw?.faces?draw.faces[i]:draw;
+    const specific=drawFace||twin?.faces[i]||tactic||gr?.combo;
     const [id,deck,how]=specific?.pair||i===0&&featuredPairs[card.id]||partner(face,text,tags,card.id);
     const other=byID.get(id);
     if(id&&(!other||id===card.id))throw Error('組み合わせを確認 '+card.id+' / '+id);
-    const label=face.name?.split(/\s*\/\s*/)[i]||face.name||face.typeText;
-    const when=gr?.timing??timing(text);
+    const label=drawFace?.label||face.name?.split(/\s*\/\s*/)[i]||face.name||face.typeText;
+    const when=drawFace?.timing??gr?.timing??timing(text);
     const combat=combatGuide(face);
     const heading=faces.length>1?'<h3>'+e(label)+'</h3>':'';
     const link=other?'<a href="'+cardPath(id)+'">'+e(other.name)+'</a>':'';
     const wave=/^ウェーブストライカー/m.test(text);
     const choice=wave?'場にほかのウェーブストライカーが2体以上いることが条件です。'+(entry.test(text)?'登場時の能力を使いたいなら、このクリーチャーを3体目以降に出します。':'条件を維持できるか、攻撃やブロックで仲間を失う前に確認します。'):specific||gr?'':combat?.choice||decision(face,text,tags);
-    const compare=comparison&&comparison.other.id!==id?'<h4>'+e(comparison.heading||'同じ文明・コストで比較')+'</h4><p><a href="'+cardPath(comparison.other.id)+'">'+e(comparison.other.name)+'</a>'+e(comparison.body)+'</p>':'';
+    const alternative=drawFace?.compare;
+    const peer=alternative?{other:byID.get(alternative[0]),body:alternative[1],heading:'役割を比べる'}:comparison;
+    const compare=peer&&peer.other.id!==id?'<h4>'+e(peer.heading||'同じ文明・コストで比較')+'</h4><p><a href="'+cardPath(peer.other.id)+'">'+e(peer.other.name)+'</a>'+e(peer.body)+'</p>':'';
     return '<section class="strategy-face">'+heading+
       (when?'<small>能力のタイミング　'+e(when)+'</small>':'')+
       (choice?'<h4>判断のポイント</h4><p>'+e(choice)+'</p>':'')+
       '<h4>構築例　'+e(deck)+'</h4><p>'+link+e(how)+'</p>'+
       '<h4>注意点</h4><p>'+e(specific?.caution||combat?.caution||caution(face,text,tags))+'</p>'+
-      (twin?'':compare)+(twin?.faces[i]||tactic||comparison?.editorial?'':matchups(card.id,i,[id,comparison?.other.id]))+'</section>';
+      (twin?'':compare)+(drawFace||twin?.faces[i]||tactic||comparison?.editorial?'':matchups(card.id,i,[id,comparison?.other.id]))+'</section>';
   });
   return '<details class="strategy"><summary>詳しい解説<span>枚数・使い方・対策</span></summary>'+
     (note?'<p class="strategy-note">'+e(note)+'</p>':'')+
-    (gr?.combo?'<small>攻撃順の例は当サイトの対戦アプリで検証しました。採用枚数の目安などはカード情報から自動作成しています。</small>':twin?'<small>両面の使い分けと構築例は当サイトの提案です。採用枚数の目安などはカード情報から自動作成しています。</small>':'<small>以下はカード情報から自動作成した例です。大会での採用例がある場合は別に掲載しています。</small>')+
+    (draw||tactic?'<small>手順や組み合わせは当サイトの提案です。採用枚数の目安などはカード情報から自動作成しています。</small>':gr?.combo?'<small>攻撃順の例は当サイトの対戦アプリで検証しました。採用枚数の目安などはカード情報から自動作成しています。</small>':twin?'<small>両面の使い分けと構築例は当サイトの提案です。採用枚数の目安などはカード情報から自動作成しています。</small>':'<small>以下はカード情報から自動作成した例です。大会での採用例がある場合は別に掲載しています。</small>')+
     (gr?.combo?'<p><a href="https://dm.takaratomy.co.jp/rule/qa/31971/" target="_blank" rel="noopener noreferrer">公式Q&amp;Aで攻撃時のマナドライブの処理順を確認 ↗</a></p>':'')+
-    (tactic?.faq?'<p><a href="https://dm.takaratomy.co.jp/rule/qa/'+tactic.faq+'/" target="_blank" rel="noopener noreferrer">公式Q&amp;Aで山札が残り3枚の例を確認 ↗</a></p>':'')+
+    questions.map(([number,label])=>'<p><a href="https://dm.takaratomy.co.jp/rule/qa/'+number+'/" target="_blank" rel="noopener noreferrer">公式Q&amp;A　'+e(label)+' ↗</a></p>').join('')+
     playbook+parts.join('')+exampleOdds(byID,example,common)+'</details>';
 }

@@ -1,6 +1,7 @@
 import {combatGuide} from './combat-guide.mjs';
 import {entry,attack} from './timing.mjs';
 import {costGuide} from './cost-guide.mjs';
+import {drawTactics} from './draw-tactics.mjs';
 import {eventTactics} from './event-tactics.mjs';
 import {twinPlan,twinTactics} from './twin-tactics.mjs';
 import mugenTactics from './mugen-tactics.json' with {type:'json'};
@@ -411,8 +412,9 @@ export function createPlaybook(rawById,byID,decks,tagsFor){
     const mode=category(faces,zone),f=faces[0],tags=tagsFor(f),t=textOf(f);
     const alternate=costGuide(f);
     const context={card,faces,raw,zone,mode,f,t,tags,examples,recipes,alternate,adoption};
-    const [role,early,mid,end,counter]=gr?.plan??planFor(context);
-    const example=routes[card.id]?'':(scenes[card.id]??(gr||alternate||handExchange(t)||manaExchange(t)?'':scenario(context)));
+    const draw=drawTactics[card.id];
+    const [role,early,mid,end,counter]=draw?.plan??gr?.plan??planFor(context);
+    const example=routes[card.id]?'':(scenes[card.id]??(draw||gr||alternate||handExchange(t)||manaExchange(t)?'':scenario(context)));
     const requirement=alternate&&!routes[card.id]?'<p class="play-example"><b>'+e(alternate.name)+'</b>　'+e(alternate.condition)+'</p>':'';
     const matchup=versus(context,decks,byID)||'対応する掲載例は未確認です。';
     const label=routes[card.id]?.[5]||'対策と注意点';

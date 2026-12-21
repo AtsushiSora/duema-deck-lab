@@ -2,6 +2,7 @@ import {createHash} from 'node:crypto';
 import {bulletin} from './updates.mjs';
 import {renderArchive,setHistory,quantities} from './set-archive.mjs';
 import {addSetPrints,collectSets,archivePath,setPath} from './set-index.mjs';
+import {drawLessons} from './draw-tactics.mjs';
 import {grGuide} from './gr-guide.mjs';
 import {createPlaybook} from './playbook.mjs';
 import {buildMatchups} from './matchups.mjs';
@@ -109,6 +110,7 @@ const cards=[...rawById.values()].filter(c=>!c.deckSelectionError&&c.id!=='dm23b
     race:faces.map(f=>f.race).join(' '),prints:prints.slice(1)};
 });
 const byName=new Map(cards.map(c=>[c.name,c])), byID=new Map(cards.map(c=>[c.id,c]));
+const drawIDs=new Set(drawLessons.flatMap(([, ,ids])=>ids));
 const eligible=cards.filter(c=>rawById.get(c.id).limit!==0);
 const comparisons=buildComparisons(eligible,strategyDetails);
 const playbook=createPlaybook(rawById,byID,metaDecks,tagsFor);
@@ -470,7 +472,7 @@ function detail(c){
     </section>`:''}
     ${prints.length?'<div id="print-options" role="group" aria-label="収録番号を選ぶ" hidden></div>':''}
     </div>
-    <div class="box stats" data-color="${e(civ.split('/')[0])}">${specs}${historyList}${cardHint(c,examples)}<a class="browse" href="/cards/?civ=${encodeURIComponent(civ.split('/')[0])}&amp;cost=${browseCost>=10?'10%2B':browseCost??''}">近い条件のカードを一覧で見る →</a>${checkedAt?`<small class="source-date">カード情報の確認日　<time datetime="${e(checkedAt)}">${e(checkedAt)}</time>　<a href="${e(reference||links.official)}">出典 ↗</a></small>`:''}<div class="tips"><h2>使い方</h2>${usage}${observed}${strategyGuide(c,strategyDetails.get(id).faces,byID,tagsFor,strategyNotes[id],comparisons.get(id),matchups,examples.find(x=>x.main.has(common?.[0])),common?.[0],playbook(c,strategyDetails.get(id).faces,examples,recipes,{gr,adoption}),gr)}</div></div>
+    <div class="box stats" data-color="${e(civ.split('/')[0])}">${specs}${historyList}${cardHint(c,examples)}<a class="browse" href="/cards/?civ=${encodeURIComponent(civ.split('/')[0])}&amp;cost=${browseCost>=10?'10%2B':browseCost??''}">近い条件のカードを一覧で見る →</a>${checkedAt?`<small class="source-date">カード情報の確認日　<time datetime="${e(checkedAt)}">${e(checkedAt)}</time>　<a href="${e(reference||links.official)}">出典 ↗</a></small>`:''}<div class="tips"><h2>使い方</h2>${usage}${observed}${strategyGuide(c,strategyDetails.get(id).faces,byID,tagsFor,strategyNotes[id],comparisons.get(id),matchups,examples.find(x=>x.main.has(common?.[0])),common?.[0],playbook(c,strategyDetails.get(id).faces,examples,recipes,{gr,adoption}),gr)}${drawIDs.has(id)?'<a class="browse" href="'+paths[13]+'#draw-guide">ドローと山札の使い方を比べる →</a>':''}</div></div>
     <div id="edition-summary" hidden></div>
     <section id="printing" class="box purchase" tabindex="-1"><h2>絵柄と収録番号を確認</h2>
     ${prints.length?'<small>収録番号は'+versions.length+'種類あります。番号を選ぶと、絵柄や購入先を確認できます。</small>':''}
@@ -745,6 +747,11 @@ for(const [key,{title,body}] of Object.entries(content)){
       const c=byID.get('dm01-'+n);
       return `<li><a href="${cardPath(c.id)}">${e(c.name)}</a>　${e(c.cost)}マナ</li>`;
     }).join('')}</ul></details>`).join('');
+    extra+='<h2 id="draw-guide">ドローと山札の使い方</h2>'+drawLessons.map(([heading,summary,ids])=>
+      `<details class="box"><summary>${e(heading)}</summary><p>${e(summary)}</p><ul>${ids.map(cardID=>{
+        const card=byID.get(cardID);
+        return `<li><a href="${cardPath(cardID)}">${e(card.name)}</a>${rawById.get(cardID).limit===0?'（過去の例・採用不可）':''}</li>`;
+      }).join('')}</ul></details>`).join('');
   }
   if(id===19)extra='<h2>幅60cmの机で使う例</h2><p>mini2xの黒無地マットは幅60cm、奥行き35cmです。幅60cmの机では横に余白が残らないので、ケースはマットの外に置く場所を決めておきましょう。収納袋が付いています。</p>';
   if([14,17,18].includes(id))extra=attackExample+extra;
