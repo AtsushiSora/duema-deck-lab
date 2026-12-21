@@ -12,16 +12,12 @@ export function chooseBeginnerCPU(s,player=1){
  // The engine's payment branch only uses the pending pool, colors and cost.
  if(s.decision?.type==='manaPayment')return chooseAI(s)??first('cancelMana')??actions[0];
  if(s.decision?.type==='block')return first('block')||first('guardman')||first('noBlock')||actions[0];
- if(s.decision?.type==='trigger'){
-  const use=first('useTrigger');
-  const c=use?.cardId&&card(use.cardId);
-  if(c?.superTrigger||c?.triggerPlus)return chooseAI(s)??actions[0];
-  return use||actions[0];
- }
+ if(s.decision?.type==='trigger')return chooseAI(s)??actions[0];
  if(s.decision?.type==='entryOrder'&&own.deck.length===4&&actions.some(a=>a.cardId==='dm23rp3-014'))return chooseAI(s);
  if(s.decision?.type==='extended'){
   const source=s.decision.task?.source,c=source&&card(source);
-  if(c?.superTrigger||c?.triggerPlus)return chooseAI(s)??actions[0];
+  // Respect optional stops throughout the shield resolution, even for ordinary triggers.
+  if(s.triggers?.player===player||c?.superTrigger||c?.triggerPlus)return chooseAI(s)??actions[0];
  }
  if(s.decision)return actions[0];
  const charges=actions.filter(a=>a.kind==='charge');

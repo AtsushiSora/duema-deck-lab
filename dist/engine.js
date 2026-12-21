@@ -33,7 +33,7 @@ import {createStrategicAI} from './strategic-ai.js?v=0.722.105';
 // Supported-card rules engine. No strength-based or precomputed win rates.
 export const RULE_VERSION='総合ルール 1.53 / 対応カード版 0.227';
 export const ENGINE_VERSION='0.605.95';
-export const AI_VERSION='2.3.446';
+export const AI_VERSION='2.3.447';
 const EFFECTS=new Set(['champion','environment','recommended','sixPhoto','phoenixProjectGod2231','ramp1','ramp2','discard','teamBuff','optionalDraw','drawUpTo3','searchCreature','tap','tapTwo','buff','unblock','bounce','destroySmall','destroyUntapped','draw2','destroy','manaRemoval','tapAll','discardAll','bounceOptional','bounceSmall','bounceBlockers','dragonRamp2','ramp2Return1','optionalRamp4Return2','purgeNonDragonMana','fightOptional','destroyWeakerLimitNextTurn','shieldTop1','deployMulticolor7','superheroSweep','destroyBattleCard3','destroyBattleCard2','jadowShield','vamBounce','goodEvil','aterModes','jaganRevive','reverseLock','urEvolve','muteLoot','tensaiLoot','graveRecycle','destroyMin','vtBounce','miradaCast','spellLock','miracleDraw','serpentModal','icicleModes','mirageModes','judgeDraw','maryRevive','darknessModes','fumiModes','brainSlash','charonReset','jennySacrifice','inspectDiscard','gospelRecover','dolsuzakuTurn','frozenCarnival','finalStop','oriotisJudge','nextSummonSpeed','tripleMode','sirenMana','courageMode','burningLoot','lastDragonFlame','destroy6000','masterGGGLoot','untapTwoMana','fairyDiscard6000','graveShuffle','permitManaSummon','wellkius','mikadoreo','sheva','rudolf','saiphogate','heavensGate','stargaze','bambooRamp','sharappu','fairyPower','takeback','hugePlan','shakoRecycle','naturalGo','herculesRecycle','jurassicHowl','corenReveal','plantRamp','sonicMana','jumboReveal','granRamp','kiyonagaReveal','gohaten','zenonRamp','wiseShutter','dokiBounce','minogamiRecover','hazardPact','fortress','casablancaBounce','sheketDraw','petrovaProtect','bojiMill','dranEntry','goldShield','c0braRevive','mechaDraw','ameliaShield','mechaMinus','goryuShield','magicNapo','magicSmallDestroy','magicIgnore','magicNumberLock','magicFire','magicKaraku','magicHime','magicBounce','magicPeecap','magicDraw','armoredBaku','armoredValkyria','armoredVal','armoredMonster','hunterMekraid','hunterBambi','hunterSweep4','hunterSweep2','hunterVictory','hunterMana','hunterDraw','zardCast','dogiRamp','dolfSweep','damdRemove','fiveModes','dragonSign','aquaReveal','bossDeploy','dedoAllocate','fireAllocate','fairyMiracle','babaBottom','cycleEntry','jaougaShields','katsuLook','reverseMinus','jaoumon','fortuneRamp','giantHeavy','giantLake','giantTouch','giantYuki','giantSpace','giantSineraria','giantFirefly','gachiRobo','gachiCambiare','gachiFight','gachiMystery','gachiNicol','gachiBigBang','gachiMagrul','gachiRice','gachiGuignol','samuraiBui','samuraiMusashi','samuraiMekraid','samuraiFlash','lionelPeace','lionelRune','lionelHeart','lionelSlotton','lionelAQ','lionelKorail','lionelGera','lionelSong','lionelStar','kenjiCrymax','kenjiDida','kenjiMill','kenjiPlan','kenjiHeart','travelJourney','travelAfro','travelKatsura','travelPrison','travelRevZero','travelG3','travelZero','travelHelt','travelOra','travelChicken','graveGT','graveObuza','graveKaibyaku','graveUra','graveAbaku','graveLoot','graveDoor','graveMinus4','maruruOrugate','maruruKiinary','maruruWatch','maruruBunker','maruruSky','girlsDaiou','girlsSavak','girlsZeos','girlsTry','girlsMega','girlsGyai','girlsArshu','girlsRupia','madoNothing','madoAirvo','madoBarred','madoGon','madoBlood','madoBock','madoCombat','madoDollar','madoDraw','madoShuno','madoGokusatsu','madoGyap','redBlack','redMax','redRoyal','redCircle','redClock','redGareck','abyssJaga','abyssSis','abyssMurder','abyssMakua','abyssMill','abyssMek','abyssSeal','abyssBella','hachiRedZ','hachiStorm','hachiFight','hachiForbidden','hachiShibire','hachiPower','hachiSSD','virideEver','golgyEntry','golgyKohaku','golgyBig','golgyShield','golgyHerc','golgyWest','golgyGin','golgyBlueprint','golgyJasmine','bandeRadio','bandePizza','bandeDecision','bandeDagra','bandeBalance','bandeSeal','bandeTaka','madoZadan','madoMaou','madoNameless','madoJaw','madoGride','madoFunz','madoVoga','madoLab','madoTin','bolBaro','bolBT','bolAgony','bolLoot','bolMol','bolLand','bolJura','bolDuel','bolBird','phoenixFel','phoenixGate','phoenixMetal','phoenixReverse','phoenixRecover','phoenixXeno','phoenixLoot','phoenixAbu','phoenixHeavy','phoenixOriginalMetal','phoenixMill','phoenixReload','phoenixOni','kenjiMysteryCube','kenjiCocoon','kenjiPanda','kenjiJaouga8','shieldDogi','shieldResolve','shieldBounce','shieldD4','shieldMirror','shieldMirrorSpell','shieldParfe','shieldDeka','shieldFaceTop']);
 let catalogue=new Map();
 // Read historical combined Twinpact declarations without rewriting saved objects.
@@ -9015,7 +9015,11 @@ function advanceTriggers(s){if(s.lossEvent)return;
  }
 }
 function declaredTriggerCard2295(s,p,uid,t=s.triggers){const meta=t?.sbOrigins2295?.[uid],x=s.players[p][meta?.origin||'hand']?.find(x=>x.uid===uid);return x&&(!meta||(x.zoneSerial||0)===meta.serial)?x:null;}
-function canUseTrigger(s,p,c,uid=null){if(!canExecuteUnpaid(s,p,c))return false;if(s.triggers?.g2713Execution)return !spellIgnored(s,c)&&canCastSpell(s,p,c,'hand')&&(c.type!=='creature'||canEnterCreature(s,p,c,{origin:'hand',execution:true}))&&(!c.evolution||c.g31Evolution?.g2590BaseLimit||evolutionBases(s,p,c).length>0);if(s.triggers?.g1348SabakiDeclared?.[uid]!==undefined){
+function canUseTrigger(s,p,c,uid=null){
+ if(!canExecuteUnpaid(s,p,c))return false;
+ // Check at execution, not declaration: another shield can provide a GR host first.
+ if(uid!=null&&c.type==='aura'&&!canEnterCreature(s,p,c,{origin:s.triggers?.sbOrigins2295?.[uid]?.origin||'hand',execution:true}))return false;
+ if(s.triggers?.g2713Execution)return !spellIgnored(s,c)&&canCastSpell(s,p,c,'hand')&&(c.type!=='creature'||canEnterCreature(s,p,c,{origin:'hand',execution:true}))&&(!c.evolution||c.g31Evolution?.g2590BaseLimit||evolutionBases(s,p,c).length>0);if(s.triggers?.g1348SabakiDeclared?.[uid]!==undefined){
   const y=s.players[p].hand.find(x=>x.uid===uid);
   return y&&(y.zoneSerial||0)===s.triggers.g1348SabakiDeclared[uid]&&canCastSpell(s,p,c,'hand');
  }if(s.triggers?.sbDeclared?.includes(uid)){const meta=s.triggers.sbOrigins2295?.[uid],origin=meta?.origin||'hand',x=declaredTriggerCard2295(s,p,uid);return !!x&&(!meta||extra.extra2295.permits(s,p,x,c).includes(meta.permit))&&canCastSpell(s,p,c,origin)&&(c.type!=='creature'||canEnterCreature(s,p,c,{origin,execution:true}))&&(!c.evolution||c.g31Evolution?.g2590BaseLimit||evolutionBases(s,p,c).length>0);}return extra.triggersAllowed(s,p,c)&&!extra.triggerLocked597(s,p,c,undefined,s.triggers?.breaker)&&canCastSpell(s,p,c)&&!spellIgnored(s,c)&&(c.type!=='creature'||canEnterCreature(s,p,c))&&(!c.evolution||c.g31Evolution?.g2590BaseLimit||evolutionBases(s,p,c).length>0);}
@@ -10521,13 +10525,14 @@ export function rankHeuristicActions(s){
   if(entry&&c.exLife&&canAddShield(v,p)&&--remaining<=0)return -1000;
   if(x&&(abilitiesIgnored(v,x)||selfTriggersStopped(v,p)||entry&&(extra.muteEntry(v,p)||living(them.battle).some(y=>effectiveCard(y,v).selfEntrySilence)))){if(budget)budget.remaining=remaining;return null;}
   const defs=overrides??(c.effect==='draw2'?[{op:'Draw',n:2}]:c.effect==='magicDraw'?[{op:'Draw',n:1}]:c.effect==='ramp1'?[{op:'Ramp',n:1}]:c.g34Tasks||[]);
-  for(const d of defs){if(d.optional||!['Draw','Mill','Ramp','ShieldTop','Refill261'].includes(d.op))break;if(d.owner==='opponent')continue;const hand=me.hand.length-(entry&&x&&me.hand.some(y=>y.uid===x.uid)?1:0),n=d.op==='Refill261'?(hand<=d.max?Math.max(0,d.n-hand):0):(d.n||1);if(!n)continue;remaining-=n;if(remaining<=0)return ['Draw','Refill261'].includes(d.op)&&living(me.battle).some(y=>effectiveCard(y,v).shako)?1000:-1000;}
+  for(const d of defs){if(d.optional||!['Draw','Mill','Ramp','ShieldTop','Refill261'].includes(d.op))break;if(d.owner==='opponent')continue;const hand=me.hand.length-(entry&&x&&me.hand.some(y=>y.uid===x.uid)?1:0),n=d.op==='Refill261'?(hand<=d.max?Math.max(0,d.n-hand):0):(d.n||1);if(!n)continue;remaining-=n;if(remaining<=0)return ['Draw','Refill261'].includes(d.op)&&living(me.battle).some(y=>effectiveCard(y,v).shako)&&!extra.seed.noLose(v,1-p,'replacementWin')?1000:-1000;}
   if(budget)budget.remaining=remaining;return null;
  };
  // Shield declarations are optional. Count only mandatory moves, using the
  // flags fixed at declaration, never the identity or order of deck cards.
  const shieldExhaustion=(a,c)=>{
-  if(!c?.triggerPlus&&!c?.superTrigger)return null;
+  if(!c)return null;
+  if(a.face)c=playFaces(c)[a.face];
   if(extra.deckSafe(v,p)||extra.noLose(s,p,'loss'))return null;
   const x=me.hand.find(y=>y.uid===a.uid);
   if(!x||s.triggers?.g2713Execution||c.type==='spell'&&spellIgnored(v,c))return null;
@@ -10536,7 +10541,7 @@ export function rankHeuristicActions(s){
   let canStack=me.shields>0;
   const collect=tasks=>{
    for(const d of tasks||[]){
-    if(d.optional||d.owner==='opponent')continue;
+    if(d.optional||d.owner==='opponent'&&d.op!=='CountDraw')continue;
     switch(d.op){
      case 'Sequence':collect(d.defs);break;
      case 'IfOwn':if(extra.six.ownCondition(v,p,d.filter,x.uid))collect(d.defs);break;
@@ -10545,25 +10550,58 @@ export function rankHeuristicActions(s){
      case 'ShieldPlus414':if(d.g1843Mandatory&&canStack)defs.push({op:'Mill',n:1});break;
      case 'BottomHand1953':defs.push({op:'Mill',n:1});break;
      case 'Look':{
-      const n=d.stages?.reduce((sum,q)=>sum+(q.optional||q.filter&&Object.keys(q.filter).length?0:q.n),0);
+      const allLeave=['mana','grave','hand'].includes(d.rest);
+      const n=allLeave?d.n:d.stages?.reduce((sum,q)=>sum+(q.optional||q.filter&&Object.keys(q.filter).length||!Number.isInteger(q.n)?0:q.n),0);
       const moved=Math.min(n,lookCount(v,p,d.n));
       if(moved)defs.push({op:'Mill',n:moved});
       break;
      }
      case 'Custom':
       // HAL immediately starts the next turn, including its normal draw.
-      if(d.name==='endTurn'&&s.active!==p&&!s.g31ExtraTurn&&!s.extraTurns?.length&&!s.g43Skip?.[p])defs.push({op:'Draw',n:1});
+      if(['endTurn','lucifer'].includes(d.name)&&s.active!==p&&!s.g31ExtraTurn&&!s.extraTurns?.length&&!s.g43Skip?.[p])defs.push({op:'Draw',n:1});
       break;
+     case 'HandFollow584':collect(d.always);break;
+     case 'GetFuture1649':spend('Draw');break;
+     case 'Meteor2274':spend('Draw',2);break;
+     case 'RampMatch516':spend('Ramp');break;
+     case 'MillThenDestroyByCost':spend('Mill');break;
+     case 'TopCost1892':if(d.kind==='favorite')spend('Ramp');break;
+     case 'EstolShield2065':if(me.shields<them.shields&&canAddShield(s,p))spend('ShieldTop');break;
+     case 'BothShieldTop1703':if(canAddShield(s,p))defs.push({op:'ShieldTop',n:d.n});break;
      case 'CountDraw':{
-      const n=living(me.battle).length;
+      if(!['battle','grave'].includes(d.zone))break;
+      const owner=d.owner==='opponent'?1-p:p;
+      const rows=d.zone==='battle'?living(v.players[owner].battle):v.players[owner].grave;
+      const n=rows.filter(y=>!d.filter||extra.six.matches(v,owner,y,d.filter)).length;
       if(n)defs.push({op:'Draw',n});
       break;
      }
     }
    }
   };
-  // These four spells resolve outside the generic effect queue.
+  // These effects resolve outside the generic queue. A hand addition
+  // without a draw must not turn into a Shako victory (official QA 31607).
+  const spend=(op,n=1)=>{if(n>0)defs.push({op,n});};
   switch(c.effect){
+   case 'ramp1':case 'girlsArshu':spend('Ramp');break;
+   case 'c0braRevive':case 'phoenixAbu':spend('Mill',2);break;
+   case 'magicIgnore':case 'lionelGera':spend('Draw');break;
+   case 'fireAllocate':case 'shieldResolve':spend('Mill',lookCount(v,p,3));break;
+   case 'redClock':
+    if(s.active!==p&&!s.g31ExtraTurn&&!s.extraTurns?.length&&!s.g43Skip?.[p])spend('Draw');
+    break;
+   case 'recommended':
+    if(['dondon','surasura','memory'].includes(c.recommendRole)&&!deckLocked(v,p))spend('Mill');
+    if(c.recommendRole==='water')spend('Ramp',2);
+    break;
+   case 'champion':
+    if(c.g38Effect==='Lood'||c.g71Effect==='Surf'||c.g159ShieldEffect==='Christy')spend('Draw');
+    if(c.g39Hyakume||c.g51Effect==='Ruins')spend('Ramp');
+    if(c.g44Effect==='Yuzo'||c.g52Effect==='Book')spend('Draw',2);
+    if(c.g53Effect==='Primal')spend('Mill',4);
+    if(c.g61Effect==='Clock'&&!deckLocked(v,p))spend('Mill');
+    if(c.g61Effect==='Treasury')spend('Draw',living(me.battle).length+living(them.battle).length);
+    break;
    case 'burningLoot':defs.push({op:'Draw',n:2});break;
    case 'kenjiCocoon':defs.push({op:'Ramp',n:1});break;
    case 'madoGyap':defs.push({op:'Draw',n:1});break;
@@ -10578,11 +10616,19 @@ export function rankHeuristicActions(s){
  // Keep the beneficial part of an optional trigger and decline only the
  // unsafe draw, deployment, or move from the last card of the library.
  const shieldOption=(a,t)=>{
-  if(!['g34_Offer','g34_LookPick','g34_Jakon1694','g34_Select'].includes(t?.op))return null;
-  const source=t.source&&card(t.source);
-  if((!source?.triggerPlus&&!source?.superTrigger)||extra.deckSafe(v,p)||extra.noLose(s,p,'loss'))return null;
+  if(t?.p!==p||!s.decision.choices||!['g32_Cube','g37Hogan','g47_LookPick','g15_Slotton',
+     'g34_Choose','g34_Offer','g34_LookPick','g34_Jakon1694','g34_Select'].includes(t.op))return null;
   const value=s.decision.choices[a.choice]?.value;
   if(value==null)return null;
+  const source=t.source&&card(t.source);
+  if(!(source?.triggerPlus||source?.superTrigger||source?.trigger)||extra.deckSafe(v,p)||extra.noLose(s,p,'loss'))return null;
+  // Only information revealed by the current prompt may influence these choices.
+  if(['g32_Cube','g37Hogan','g47_LookPick'].includes(t.op)&&me.deckCount===1&&
+     s.decision.choices.some(q=>q.value==null))return -1000;
+  if(t.op==='g15_Slotton'&&value==='draw')return entryExhaustion236(source,null,{entry:false,defs:[{op:'Draw',n:1}]});
+  if(t.op==='g34_Choose'&&!t.opponentChooses&&t.modes?.[value]?.defs)
+   return entryExhaustion236(source,null,{entry:false,defs:t.modes[value].defs});
+  if(!source.triggerPlus&&!source.superTrigger&&!(t.op==='g34_LookPick'&&t.rest==='bottom'))return null;
   if(t.op==='g34_Offer')return entryExhaustion236(source,null,{entry:false,defs:t.defs});
   if(t.op==='g34_LookPick'&&t.stages?.[t.stage]?.optional&&me.deckCount<=(t.chosen?.length||0)+1)return -1000;
   if(t.op==='g34_Jakon1694'&&me.deckCount<=2*((t.selected?.length||0)+1))return -1000;

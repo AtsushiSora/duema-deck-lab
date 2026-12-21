@@ -21,7 +21,15 @@ test('MMM does not become newly eligible after attack-trigger removal of the las
 test('a copied G3 ability offers three targets but creates no extra permanent G3 body',()=>{const s=setup();give(s,0,'battle',[W,U]);give(s,0,'hand',[G]);cast(s,J);pick(s,s.players[0].hand.find(x=>x.cardId===G).uid);pick(s,v=>v?.id===G);pick(s,true);for(let n=0;n<3;n++)pick(s,s.decision.choices[0].value);assert.equal(s.players[0].battle.length,3);assert.ok(!s.players[0].battle.some(x=>x.cardId===G));assert.ok(s.players[0].battle.every(x=>e.effectiveCard(x,s).gBreaker));});
 
 test('AI chooses a productive player attack instead of endlessly battling a creature protected by Engels',()=>{const s=setup();give(s,0,'battle',['dm24bd1-001']);give(s,0,'shields',[]);give(s,1,'battle',['dm24rp2-S02','dm24rp3-015']);s.players[1].battle[0].hyperActive=true;s.players[1].battle[1].tapped=true;give(s,1,'shields',Array(7).fill(W));s.phase='attack';assert.equal(e.chooseAI(s).target,'player');});
-test('AI does not repeat attacks against a Petrova that cannot leave until its next turn',()=>{const s=setup();give(s,0,'battle',['dm24bd1-001']);give(s,0,'shields',[]);give(s,1,'battle',['dm24rp1-S01']);s.players[1].battle[0].tapped=true;s.players[1].battle[0].g19Protected=true;s.phase='attack';assert.equal(e.chooseAI(s).target,'player');});
+test('AI avoids protected Petrova while keeping its sole blocker unless it can win now',()=>{
+ const s=setup();give(s,0,'battle',['dm24bd1-001']);give(s,0,'shields',[]);
+ give(s,1,'battle',['dm24rp1-S01']);const target=s.players[1].battle[0];
+ target.tapped=true;target.g19Protected=true;s.phase='attack';
+ assert.equal(e.chooseHeuristicAI(s).target,'player');
+ assert.equal(e.chooseAI(s).kind,'endTurn');
+ give(s,1,'shields',[]);
+ assert.equal(e.chooseAI(s).target,'player');
+});
 
 test('Kessing ability ignore follows the same creature through evolution in the same turn',()=>{const s=setup();give(s,1,'battle',[O]);spell(s,G);pick(s,true);s.active=1;give(s,1,'hand',['promoy20-cp12']);act(s,'play',a=>a.cardId==='promoy20-cp12');act(s,'evolve');const x=s.players[1].battle[0];assert.equal(x.cardId,'promoy20-cp12');assert.ok(e.abilitiesIgnored(s,x));assert.equal(e.effectiveCard(x,s).effect,undefined);});
 test('Journey copies only the chosen Prison revolution-zero ability without executing its look ability',()=>{const s=setup();give(s,0,'shields',[]);give(s,0,'hand',[P,M]);give(s,0,'deck',Array(15).fill(W));cast(s,J);pick(s,s.players[0].hand.find(x=>x.cardId===P).uid);pick(s,v=>v?.effect==='travelRevZero');pick(s,s.players[0].hand.find(x=>x.cardId===M).uid);assert.ok(s.players[0].battle.some(x=>x.cardId===M));assert.equal(s.players[0].deck.length,14);assert.equal(s.decision,null);});
