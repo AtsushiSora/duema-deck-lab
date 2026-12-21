@@ -78,6 +78,8 @@ test('all app cards and selectable art have a matching page',()=>{
       assert(plan[2].includes('G・ゼロ'),c.id);
       assert.doesNotMatch(plan[2],/に届くまでの防御とマナ加速|1体にマナを集中/,c.id);
     }
+    if(/^ウェーブストライカー/m.test(ability))assert(strategy.includes('ほかのウェーブストライカーが2体以上'),c.id);
+    if(/このクリーチャーが(?:バトルゾーンに)?出た時、?または攻撃する時/.test(ability))assert.match(strategy,/登場時・攻撃時/,c.id);
     if(rule.g2672Plan){
       for(const size of [40,45,50,55,60]){
         const p=1-Array.from({length:4},(_,i)=>(size-5-i)/(size-i)).reduce((a,b)=>a*b,1);
@@ -1236,6 +1238,59 @@ test('practice, official coverage, historical winners and meta listings have usa
   }
 });
 
+import {eventTactics} from './event-tactics.mjs';
+test('大会で採用されたカードの固有の勝ち筋・相方と比較対象を掲載し、汎用の提案を混ぜない',()=>{
+  const events=JSON.parse(readFileSync(new URL('event-cards.json',import.meta.url)));
+  const meta=recipeData('meta-decks.json');
+  const ids=new Set(appCards.filter(c=>!c.deckSelectionError&&c.limit!==0).map(c=>c.id));
+  const advice=id=>get(cardPath(id)).split('<details class="strategy">')[1].split('</details>')[0];
+  for(const [id,{plan,pair,compare,caution,opponent}] of Object.entries(eventTactics)){
+    const body=advice(id);
+    assert(Object.values(events).some(decks=>decks[id]),id);
+    const [slug,target,matchup]=opponent;
+    assert.equal(body.includes(escapeHTML(matchup)),Boolean(meta[slug]?.cards[target]),id);
+    if(meta[slug]?.cards[target])assert(body.includes('href="'+cardPath(target)+'"'),id);
+    for(const text of [...plan,caution,pair[2],compare[1]])assert(body.includes(escapeHTML(text)),id+' '+text);
+    assert.equal(new Set([id,pair[0],compare[0]]).size,3);
+    for(const other of [pair[0],compare[0]]){
+      assert(ids.has(other),other);
+      assert(body.includes('href="'+cardPath(other)+'"'),other);
+    }
+    assert.doesNotMatch(body,/同じ文明・コストで比較|入れ替え候補|判断の目安/);
+  }
+  for(const [id,other,first,second] of [
+    ['dm24rp2-063','dm13-011','アンタップした時','アンタップ時'],
+    ['dmr18-070','dmx16-064','5文明','コマンド'],
+    ['dmex18-041','dmex15-b024','デュエリスト','同名が2体'],
+    ['dm32-034','dmrp03-023','2000以下','次の自分のターンの終わりに敗北'],
+    ['dmr16g-020','dmbd06-015','見せた手札のコスト','ゼニス・クリーチャー']
+  ]){
+    for(const [a,b,word] of [[id,other,first],[other,id,second]]){
+      const section=advice(a).split('同じ文明・コストで比較')[1];
+      assert(section.includes('href="'+cardPath(b)+'"'),a);
+      assert(section.includes(word),a);
+    }
+  }
+  const shako=advice('dmrp03-s03');
+  assert.match(shako,/山札が3枚、墓地が4枚.*7枚/);
+  assert.match(shako,/登場時・相手のターン開始時/);
+  assert(shako.includes('https://dm.takaratomy.co.jp/rule/qa/44091/'));
+  assert.doesNotMatch(shako,/次の通常ドローで山札が尽きる/);
+  assert.match(advice('dmr19-004'),/登場時・攻撃時/);
+  assert.match(advice('dmrp01-041'),/登場時能力は残ります/);
+  assert.match(advice('dmrp17-025'),/相手プレイヤーは攻撃できない/);
+  assert.match(advice('dmrp12-s08'),/8000下げられる/);
+  assert.match(advice('dmd27-003'),/自分のターンだけ/);
+  assert.match(advice('dmex17-021'),/同名がなければ相手のターン終了時/);
+  assert.match(advice('dmex12-035'),/同じ文明のコマンド/);
+  assert.match(advice('dmrp11-007'),/3つを一度には選べません/);
+  const smax=cards.filter(c=>c.type==='S-MAX進化クリーチャー');
+  assert(smax.length>=15);
+  for(const {id} of smax){
+    assert.match(advice(id),/進化元は不要/,id);
+    assert.doesNotMatch(advice(id),/進化元をそろえる|進化元のクリーチャーを探す/,id);
+  }
+});
 test('カード個別の手順と相方の具体例が解説に反映される',()=>{
   const detail=id=>get(cardPath(id)).match(/<details class="strategy">([\s\S]*?)<\/details>/)[1];
   const pepper=detail('dmx12a-011');

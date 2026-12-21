@@ -38,6 +38,64 @@ try{
       };
       return {page,capture,fits};
     }
+    if(width===390&&(!process.argv.some(s=>s.endsWith('-only'))||process.argv.includes('--tactics-only'))){
+      // Intercept both modules before the first navigation so WebKit cannot
+      // reuse a successful response from another test in this page.
+      const {page,fits}=await openPage();
+      const products=JSON.parse(readFileSync(new URL('products.json',import.meta.url)));
+      const paused=new Set(JSON.parse(readFileSync(new URL('paused.json',import.meta.url))));
+      // A photo failure intentionally switches to search. Isolate the two
+      // script failures here and let this mock image load without a request.
+      await page.route('https://hbb.afl.rakuten.co.jp/**',route=>route.fulfill({
+        contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="171" height="240"/>'
+      }));
+      const failed=new Set();
+      for(const module of ['compare.js','collection.js']){
+        await page.route(preview+'/'+module,route=>{
+          failed.add(module);
+          return route.fulfill({status:503,contentType:'text/javascript',body:''});
+        });
+      }
+      await page.goto(preview+'/cards/dm01-100/?print=dm01-100#printing');
+      for(const reload of [false,true]){
+        if(reload)await page.reload();
+        await page.getByText('比較機能を読み込めませんでした。',{exact:false}).waitFor();
+        await page.getByText('所持枚数を読み込めませんでした。',{exact:false}).waitFor();
+        assert.equal(failed.size,2);
+        await page.selectOption('#edition','dm24sd1-012');
+        assert(!await page.isVisible('#compare-add'));
+        if(products['dm24sd1-012']&&!paused.has('dm24sd1-012'))
+          assert.equal(await page.getAttribute('#product','href'),products['dm24sd1-012']);
+        await fits();
+      }
+      await page.close();
+      console.log('Optional tools outage and reload OK');
+    }
+    if(process.argv.includes('--tactics-only')||!process.argv.some(s=>s.endsWith('-only'))){
+      const {page,fits}=await openPage();
+      for(const [base,id,phrase,other] of [
+        [origin,'dmrp03-s03','相手のターン開始時','dm01-052'],
+        [preview,'dmr19-004','登場時・攻撃時','dm23rp1-013'],
+        [origin,'dmrp21-1B','進化元は不要','dm36-070'],
+        [preview,'dm13-011','ほかのウェーブストライカー','dm24rp2-063']
+      ]){
+        await page.goto(base+'/cards/'+id+'/');
+        await page.locator('#read-tabs a[href="#usage"]').click();
+        const details=page.locator('.tips .strategy');
+        await details.locator('summary').click();
+        await details.locator('.playbook').waitFor();
+        assert((await details.innerText()).includes(phrase),id);
+        const link=details.locator('.strategy-face a[href="/cards/'+other+'/"]').first();
+        await link.waitFor();
+        await fits();
+        await link.click();
+        await page.waitForURL(base+'/cards/'+other+'/');
+        assert(await page.locator('h1').innerText());
+      }
+      await page.close();
+      console.log('Card tactics and comparison links OK',width);
+      if(process.argv.includes('--tactics-only'))continue;
+    }
     if(process.argv.includes('--browse-only')||(!process.argv.some(s=>s.endsWith('-only'))&&width===390)){
       const {page,fits}=await openPage();
       const requests=[];
@@ -1373,21 +1431,6 @@ try{
       assert.equal(await page.inputValue('#edition'),'dm01-100');
       assert.equal(await page.locator('#edition-ad img').count(),0);
       assert.equal(await page.locator('#print-options [aria-pressed=true]').innerText(),'DM01-100');
-    }
-    if(width===390){
-      // Optional tools may fail independently of the selected product and its photo.
-      // Keep both unavailable through reload, including any browser retries.
-      const optionalTools=[preview+'/compare.js',preview+'/collection.js'];
-      for(const url of optionalTools)await page.route(url,route=>route.fulfill({status:503,body:'Unavailable'}));
-      await page.reload();
-      await page.getByText('比較機能を読み込めませんでした。',{exact:false}).waitFor();
-      await page.getByText('所持枚数を読み込めませんでした。',{exact:false}).waitFor();
-      for(const url of optionalTools)await page.unroute(url);
-      await page.selectOption('#edition','dm24sd1-012');
-      assert(!await page.isVisible('#compare-add'));
-      if(products['dm24sd1-012']&&!paused.has('dm24sd1-012'))
-        assert.equal(await page.getAttribute('#product','href'),products['dm24sd1-012']);
-      await fits();
     }
     await page.unroute(supplyImage);
     // Simulate a successful image response locally. No hits or clicks go to Rakuten.

@@ -1,4 +1,5 @@
 import {costGuide} from './cost-guide.mjs';
+import {eventTactics} from './event-tactics.mjs';
 import mugenTactics from './mugen-tactics.json' with {type:'json'};
 import {manaExchange,handExchange,forcedChoice,brandResponse,blockResponse} from './effect-guidance.mjs';
 // Strategy examples are local editorial guidance, not win rates or rulings.
@@ -13,6 +14,7 @@ const special=/デュエルメイト|デュエリスト|禁断|零龍|キング�
 
 // [role, first decision, setup, closing decision, counterplay, optional perspective]
 const routes={
+  ...Object.fromEntries(Object.entries(eventTactics).map(([id,tactic])=>[id,tactic.plan])),
   'dmrp07-s03':[
     '5枚目の呪文から追加ターンを取る',
     '手札を補える軽い呪文を残す。今の手札とマナだけで5枚に届かなければ、次のターンにまとめて唱える。',
@@ -306,6 +308,11 @@ export function openingChance(n,size=40){
 function versus({card,f,faces,mode,zone,t,tags,recipes,raw},decks,byID){
   const link=(slug,deck)=>'<a href="'+metaPath(slug)+'">'+e(deck.name)+'</a>';
   if(raw.limit===0)return '現行の構築候補から外し、過去の対戦での役割と今使える手段を比べてください。';
+  const opponent=eventTactics[card.id]?.opponent;
+  if(opponent){
+    const example=against(...opponent);
+    if(example)return example;
+  }
   if(recipes.length){
     const {slug,deck}=recipes[0];
     return '採用例　'+link(slug,deck)+'。'+e(deck.plan)+' '+e(deck.weak);

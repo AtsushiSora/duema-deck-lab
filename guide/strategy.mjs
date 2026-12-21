@@ -1,5 +1,7 @@
 import {manaExchange} from './effect-guidance.mjs';
 import {featuredPairs} from './playbook.mjs';
+import {eventTactics} from './event-tactics.mjs';
+import {attack,destroyed,entry,timing} from './timing.mjs';
 // Static strategy examples use only this printing's face, never the simulation flags.
 // Suggested partners are not tournament results. Keep observed pairs in their own sections.
 import {cardPath,escapeHTML as e} from './assets/shared.js';
@@ -8,9 +10,6 @@ const early={光:'dmr09-076',水:'dmr09-084',闇:'dmr09-092',火:'dmr09-100',自
 const holes={光:'dm36-077',水:'dm36-085',闇:'dm36-093',火:'dm36-101',自然:'dm36-109'};
 const tribes={'ビートジョッキー':'dmrp01-084','メタリカ':'dmsd02-011','ムートピア':'dmrp01-070','マフィ・ギャング':'dmrp01-077','グランセクト':'dmrp01-092'};
 const ordinary=/^(?:クリーチャー|NEOクリーチャー|G-NEOクリーチャー|ドリーム・クリーチャー|エグザイル・クリーチャー)$/;
-const entry=/この(?:クリーチャー|タマシード)(?:が(?:バトルゾーンに)?出た|をバトルゾーンに出した)時/;
-const attack=/このクリーチャーが攻撃する時/;
-const destroyed=/このクリーチャーが破壊された時/;
 
 const cellPartners={
   'dmrp20-km3':['dmrp20-km4','闘気'],'dmrp20-km4':['dmrp20-km5','権威'],'dmrp20-km5':['dmrp20-km3','思想'],
@@ -77,6 +76,7 @@ function partner(face,text,tags,id){
   if(creature&&face.civilizationText==='無色'&&cost>0)return ['dmr08-055','無色のカードを使うデッキ','マナに置いたこのカードを回収できるので、序盤はマナとして使い、後で手札に戻す選択を残せます。'];
   if(creature&&colors.includes('自然'))return ['dmr14-019','自然のクリーチャー中心の構築','山札の上5枚から自然のクリーチャーを1体探します。序盤にこのカードを用意したいなら、ほかにも同じ役割の候補を増やしておきましょう。'];
   if(creature&&cost<=3&&id!=='dm04-024')return ['dm04-024','小型を並べるデッキ','後半に引いたこのカードを手札の補充につなげます。ミスト・リエスを先に置いてから味方を出すのがポイントです。'];
+  if(type==='S-MAX進化クリーチャー')return ['dm36-070','進化元なしで切り札を用意','で山札の上から6枚を見て、このカードがあれば手札に加えられます。進化元は不要なので、すでに手札にある場合は先に守りを固める仲間を探せます。'];
   if(type.includes('進化')&&type.includes('クリーチャー'))return ['dm36-070','進化先と進化元をそろえる構築','上から6枚の中にあれば、進化先のこのカードを手札に加えられます。すでに手札にあるなら、条件に合う進化元のクリーチャーを探す手もあります。'];
   if(type.includes('クリーチャー')&&!type.includes('タマシード'))return ['dm01-110','必要な戦力を山札から探す構築','3マナで山札からこのクリーチャーを探し、残ったマナと手札を確認します。次のターンに使うなら、相手に見せた後の対策も想定しましょう。'];
   return ['dm01-022',type+'を軸にした構築','種類を問わず山札から1枚探せるので、このカードと組み合わせる札のうち、手札に足りない方を選べます。相手に見せずに準備できます。'];
@@ -92,6 +92,7 @@ function caution(face,text,tags){
   if(face.name==='新世界秩序')return 'ドラゴンでない自分のクリーチャーも手札に戻ります。戻す前の味方をそのまま攻撃の人数に数えないようにします。';
   if(face.typeText==='キング・セル'&&text.includes('アンタップする'))return '自身をアンタップする条件は手札からマナに置くことです。山札から直接マナに置く時と区別しましょう。';
   const {typeText:type,cost,powerText}=face;
+  if(type==='S-MAX進化クリーチャー')return '自分のS-MAX進化クリーチャーが2体以上になったら、1体を残してほかは手札に戻します。次の1体を出す前に、どちらを場に残すか決めましょう。';
   if(type.includes('GRクリーチャー'))return '超GRの順番は選べません。特定の1枚が出なくても、残りのマナで守りを用意できる段階でGR召喚しましょう。';
   if(/サイキック|ドラグハート/.test(type))return 'メインデッキで引きたいのは、この面にたどり着くための札です。先に呼び出す手段を確保し、別の面に変わった後にも同じ能力を使えるとは限らない点に注意しましょう。';
   if(/デュエルメイト|デュエリスト|禁断|零龍|キング・|ディメンジョン|ルール・プラス|土地|Mono Artifact/.test(type))
@@ -195,6 +196,26 @@ function decision(face,text,tags){
 
 // Compare single-face cards only. Prefer the same race, then a shared
 // keyword. Never compare printed power as if it guaranteed a battle result.
+// Prefer the relevant difference when two cards fill a similar slot.
+// The two directions deliberately explain different use cases.
+const sameSlots=[
+  ['dm24rp2-063','dm13-011',
+    'はほかのウェーブストライカーが2体以上いる時に回収するか選べます。ジェニスなら単独でも働き、アンタップした時にも墓地から回収します。',
+    'は単独でも登場時とアンタップ時に回収します。トロンボは3体目として出すと回収するか選べるので、墓地に残したい時は見送れます。'],
+  ['dmr18-070','dmx16-064',
+    'は最初の1枚を置いた後、マナに5文明がそろえばさらに1枚増やせます。トリブランカで2枚目を狙うなら、山札に残ったコマンドの割合を見ます。',
+    'は最初の1枚がコマンドなら、さらに1枚増やせます。ボアロジーでは4文明から始めて、最初の1枚で5文明目をそろえる手もあります。'],
+  ['dmex18-041','dmex15-b024',
+    'は破壊した相手と同じ名前の後続も制限できます。フューチャー・ハンドはデュエリストも選べますが、クリーチャーとの両方を一度には破壊できません。',
+    'はデュエリストにも対処できます。同名が2体並んでいるなら、この呪文で1体を破壊すると残る1体の攻撃とブロックも次の自分のターン開始まで止まります。'],
+  ['dm32-034','dmrp03-023',
+    'は盾から使える一方、爆進メガバーストはパワー2000以下を3体まで破壊できます。自分の進化クリーチャーがいれば、6000以下の1体を破壊する効果も選べます。',
+    'は小型が横に並ぶ相手に向きます。ジバボン３兄弟は自分の場とマナのジョーカーズが計6枚以上なら、12000以下も破壊できます。最後の盾で追加効果を使う場合は次の自分のターンの終わりに敗北する点に注意します。'],
+  ['dmr16g-020','dmbd06-015',
+    'は先に1枚引き、見せた手札のコストが上限です。手札に軽いカードしか残らない構築なら、先に相手全体をタップしてから引くマスター・スパークが安定します。',
+    'は相手全体をタップできます。ゼニスパークでゼニス・クリーチャーを見せれば、範囲内でタップした相手を次の相手ターンのはじめにも起こさずに済みます。']
+];
+
 export function buildComparisons(cards,details){
   const groups=new Map(),out=new Map();
   // Match only ordinary, single-base evolutions. Never treat a partial
@@ -267,20 +288,13 @@ export function buildComparisons(cards,details){
     }
     if(best)out.set(c.id,best);
   }
+  const pool=new Map(cards.map(c=>[c.id,c]));
+  for(const [a,b,first,second] of sameSlots){
+    if(!pool.has(a)||!pool.has(b))continue;
+    out.set(a,{other:pool.get(b),body:first,editorial:true});
+    out.set(b,{other:pool.get(a),body:second,editorial:true});
+  }
   return out;
-}
-
-// These labels describe the trigger, not a guarantee that its effect resolves.
-function timing(text){
-  const triggers=[
-    [entry,'登場時'],[attack,'攻撃時'],[destroyed,'破壊時'],
-    [/このクリーチャーが(?:バトルゾーンを)?離れた時/,'場を離れた時'],
-    [/このクリーチャーがブロックした時/,'ブロック時'],
-    [/(?:^|\n)自分のターンのはじめに/,'自分のターン開始時'],
-    [/(?:^|\n)自分のターンの終わりに/,'自分のターン終了時'],
-    [/(?:^|\n)相手のターンの終わりに/,'相手のターン終了時']
-  ];
-  return triggers.filter(([match])=>match.test(text)).map(([,label])=>label).join('・');
 }
 
 // Sample five cards without replacement. Count the actual main deck only,
@@ -306,27 +320,34 @@ function exampleOdds(byID,example,common){
     <p>このカードが1枚以上ある確率は${percent(odds.single)}、両方が1枚以上ある確率は${percent(odds.both)}です。</p><small>掲載構成から無作為に5枚引く計算です。開始時の特殊処理や追加ドローは含みません。同時採用の例で、コンボの成功率ではありません。</small>`;
 }
 export function strategyGuide(card,faces,byID,tagsFor,note,comparison,matchups,example,common,playbook){
+  const tactic=eventTactics[card.id];
+  if(tactic){
+    const [peer,body]=tactic.compare;
+    comparison={other:byID.get(peer),body,heading:'役割を比べる'};
+  }
   const parts=faces.map((face,i)=>{
     const text=face.abilityText.normalize('NFKC').replaceAll('とき','時').replace(/\([^()]*\)/g,'').replace(/^[■◆●\s]+|[ \t]+/gm,'');
     const tags=tagsFor(face);
-    const [id,deck,how]=i===0&&featuredPairs[card.id]||partner(face,text,tags,card.id);
+    const [id,deck,how]=i===0&&(tactic?.pair||featuredPairs[card.id])||partner(face,text,tags,card.id);
     const other=byID.get(id);
     if(id&&(!other||id===card.id))throw Error('組み合わせを確認 '+card.id+' / '+id);
     const label=face.name?.split(/\s*\/\s*/)[i]||face.name||face.typeText;
     const when=timing(text);
     const heading=faces.length>1?'<h3>'+e(label)+'</h3>':'';
     const link=other?'<a href="'+cardPath(id)+'">'+e(other.name)+'</a>':'';
-    const choice=decision(face,text,tags);
+    const wave=/^ウェーブストライカー/m.test(text);
+    const choice=wave?'場にほかのウェーブストライカーが2体以上いることが条件です。'+(entry.test(text)?'登場時の能力を使いたいなら、このクリーチャーを3体目以降に出します。':'条件を維持できるか、攻撃やブロックで仲間を失う前に確認します。'):tactic?'':decision(face,text,tags);
     const compare=comparison&&comparison.other.id!==id?'<h4>'+e(comparison.heading||'同じ文明・コストで比較')+'</h4><p><a href="'+cardPath(comparison.other.id)+'">'+e(comparison.other.name)+'</a>'+e(comparison.body)+'</p>':'';
     return '<section class="strategy-face">'+heading+
       (when?'<small>能力のタイミング　'+e(when)+'</small>':'')+
       (choice?'<h4>判断のポイント</h4><p>'+e(choice)+'</p>':'')+
       '<h4>構築例　'+e(deck)+'</h4><p>'+link+e(how)+'</p>'+
-      '<h4>注意点</h4><p>'+e(caution(face,text,tags))+'</p>'+
-      compare+matchups(card.id,i,[id,comparison?.other.id])+'</section>';
+      '<h4>注意点</h4><p>'+e(tactic?.caution||caution(face,text,tags))+'</p>'+
+      compare+(tactic||comparison?.editorial?'':matchups(card.id,i,[id,comparison?.other.id]))+'</section>';
   });
   return '<details class="strategy"><summary>詳しい解説<span>枚数・使い方・対策</span></summary>'+
     (note?'<p class="strategy-note">'+e(note)+'</p>':'')+
     '<small>以下はカード情報から自動作成した例です。大会での採用例がある場合は別に掲載しています。</small>'+
+    (tactic?.faq?'<p><a href="https://dm.takaratomy.co.jp/rule/qa/'+tactic.faq+'/" target="_blank" rel="noopener noreferrer">公式Q&amp;Aで山札が残り3枚の例を確認 ↗</a></p>':'')+
     playbook+parts.join('')+exampleOdds(byID,example,common)+'</details>';
 }

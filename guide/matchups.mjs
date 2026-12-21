@@ -1,5 +1,7 @@
 import {manaExchange,handExchange,forcedChoice} from './effect-guidance.mjs';
 import {escapeHTML as e,cardPath} from './assets/shared.js';
+import {timing} from './timing.mjs';
+import {eventTactics} from './event-tactics.mjs';
 
 // Read individual faces. Only link peers with a shared role and matching timing.
 const plans={
@@ -14,21 +16,17 @@ const plans={
   'dm23bd7-003':[
     '相手のターンの終わりに、自分の場が1体なら相手が5体以上で枚数条件を満たします。すでに同名の味方がいる場合は使えません。',
     '最大3体を戻せるため、攻撃を止める相手のブロッカーを先に数えます。相手の登場時能力を使い直されたくない場合は、戻す数を減らしましょう。'],
-  'dmrp22-2B':'登場時にシールドゾーンのカードが3枚まで減るのは自分も同じです。攻撃で相手の手札を減らした後、残りの攻撃役でそのターン中に決着を狙えるか確認します。',
-  'dmrp11-007':'手札に小型があれば、出す効果とスピードアタッカー付与で攻撃役を増やせます。すでに攻撃できる味方がいれば、最初の攻撃後にアンタップする効果を選べます。',
   'dm03-014':'回収したシールドからはS・トリガーを使えません。次の攻撃を受けられる枚数を先に残し、今のターンに使える手札が何枚必要かで回収数を決めます。',
   'dmx13-018':'無色のコスト8のクリーチャーなら最大軽減で残りは3マナ。呪文と合わせて6マナです。間に別の無色クリーチャーを召喚すると、そちらが軽減の対象になります。',
   'promoy15-053':'火のコスト7のドラゴンなら、最大軽減で呪文と合わせて5マナ。召喚後すぐに攻撃するときは、相手のブロッカーと攻撃時能力を先に確認します。',
   'dm06-110':'2ターン目にマナを1枚増やし、次のターンも1枚置くと4マナです。シールドから唱えた場合は相手の攻撃が続くため、次の攻撃を防ぐ手段も残しましょう。',
   'dmsd17-014':'シールドから手札に加わる時のG・ストライクは相手の次の攻撃を防ぐ手段です。呪文のマナ加速を使うには、別途このカードを唱えます。',
-  'dmex17-021':'次のターンにコスト10の味方を召喚するなら、4軽減で6マナが目安。相手側は前のターンから残っている攻撃役を大切にし、新しく出す味方だけに頼らないようにします。',
   'dmrp18-km2':'軽減して出すターンは他の味方から先に攻撃します。我我我の攻撃後に上のカードが離れると、攻撃を終えた味方も再び動けます。対策は進化元を減らしておくことです。',
   'dmrp18-km1':'光以外の呪文を止めてからシールドを攻めます。相手の最初の1体はタップして出ますが、2体目のブロッカーや光の防御呪文までは封じられません。',
   'dmbd10-002':'墓地を使う相手には破壊以外の移動先を検討します。マナに送ると相手の次の支払いが増え、手札に戻すと登場時の能力を再利用されるため、次に相手が使えるマナで判断します。',
   'dmr19-s03':'相手のシールドが2つ以上なら、通常のW・ブレイカーで2つ分を置き換え、山札を合計4枚削れます。相手側は水のコマンドを攻撃前に減らすと、連続侵略を防ぎやすくなります。',
   'dm23ex1-003':'例えば両者の場に合計5体いれば、他の補正がない場合は3マナで召喚できます。相手側は小型の展開を絞り、パワー5000を超える後続を確保しましょう。',
   'dm16-007':'守る側は手札の光のブロッカーを2体残すのが理想です。攻める側はシールドを割る前に相手の手札を減らし、2体同時に出る可能性を下げましょう。',
-  'dmrp17-025':'相手の手札以外からの展開を抑えます。相手側は手札から除去を使い、置き換えを解除してから墓地やマナのカードを使います。',
   'dmr21-l02':'攻撃する火または自然のコスト5以上のドラゴンを用意して、交代後に出す多色の味方を残します。守る側はチェンジ元が攻撃する前に動くのが安全です。',
   'dm01-027':'相手の最後の攻撃役を破壊しても、すでに済んだブレイクは戻りません。攻める側は決着に必要な1体を除去されても攻撃を続けられる順番を選びます。'
 };
@@ -80,12 +78,14 @@ export function buildMatchups(cards,details,tagsFor,eligible){
     const faces=details.get(c.id).faces;
     const items=faces.map(f=>{
       const {role,text}=classify(f),tags=tagsFor(f);
-      const timing=[/このクリーチャーが(?:バトルゾーンに)?出た時/,/このクリーチャーが攻撃する時/,/このクリーチャーが破壊された時/,/ターンの終わり/,/ターンのはじめ/].findIndex(r=>r.test(text));
+      const triggers=timing(text.replaceAll('とき','時'));
+      // A reactive creature is not interchangeable with a simple entry effect.
+      const reactive=/相手のターン中|相手が[^。\n]{0,40}(?:出した|出す|唱えた)時|かわりに勝つ/.test(text);
       const trigger=tags.includes('S・トリガー');
-      const simple=faces.length===1&&!/S・トリガー・プラス|ステイ・バースト/.test(text)&&['クリーチャー','呪文'].includes(f.typeText)&&(!eligible||eligible.has(c.id));
+      const simple=!reactive&&!eventTactics[c.id]&&!/^ウェーブストライカー/m.test(text)&&faces.length===1&&!/S・トリガー・プラス|ステイ・バースト/.test(text)&&['クリーチャー','呪文'].includes(f.typeText)&&(!eligible||eligible.has(c.id));
       const guard=/攻撃(?:することが)?できない/.test(text);
       const cost=/手札[^。\n]{0,14}捨て/.test(text);
-      const keys=simple&&role?.[0]&&f.cost>0&&f.cost<20?[[f.typeText,f.civilizationText,timing,trigger,guard,cost,role[1]].join('|')]:[];
+      const keys=simple&&role?.[0]&&f.cost>0&&f.cost<20?[[f.typeText,f.civilizationText,triggers,trigger,guard,cost,role[1]].join('|')]:[];
       const item={f,c,role,tags,keys};
       for(const k of keys){
         if(!pool.has(k))pool.set(k,[]);

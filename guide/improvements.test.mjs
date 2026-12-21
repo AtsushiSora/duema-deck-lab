@@ -1,5 +1,6 @@
 import test from 'node:test';
 import {costGuide} from './cost-guide.mjs';
+import {timing} from './timing.mjs';
 import assert from 'node:assert/strict';
 import {risk,canPayEarly,pairStats,replayTarget,nextPractice} from '../dist/deck-review.js';
 import {opponents} from '../dist/weekly-practice.js';
@@ -17,6 +18,14 @@ test('Mugen Crime requires a printed heading and consistent payment figures',()=
  for(const other of [line.replace('２体','３体'),line.replace('wd02','wd04'),'このカードは'+line,'墓地のクリーチャーにムゲンクライム3を与える。'])assert(!read(other));
 });
 
+test('登場と攻撃の両方を表示し、効果の期限を開始時能力として扱わない',()=>{
+ assert.equal(timing('このクリーチャーがバトルゾーンに出た時、または攻撃する時、数字をひとつ言う。'),'登場時・攻撃時');
+ assert.equal(timing('このクリーチャーが出た時、またはアンタップした時、'),'登場時・アンタップ時');
+ assert.equal(timing('次の相手のターンのはじめにアンタップしない。'),'');
+ assert.equal(timing('相手のターンのはじめまで、攻撃できない。'),'');
+ assert.equal(timing('相手のターンのはじめに、カードを引く。'),'相手のターン開始時');
+ assert.equal(timing('各ターンの終わりに、カードを引く。'),'各ターン終了時');
+});
 const card={id:'a',prints:['b','c'],products:{a:'https://item.rakuten.co.jp/test/a/',b:'https://item.rakuten.co.jp/test/b/'}};
 const rows=[{id:'a',card,need:3},{id:'b',card,need:2}];
 const index=new Map(['a','b','c'].map(id=>[id,card]));
