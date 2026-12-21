@@ -170,6 +170,38 @@ test('weekly CPU records follow both 40-card lists, never the displayed names',(
  assert.equal(practiceSummary(other,[cpu],progress,registry)[0].played,0);
 });
 
+test('photo stock check upgrades once if favorites open while its response is pending',async t=>{
+ const api=await import('./assets/market.js?test=stock');
+ const original={document:globalThis.document,window:globalThis.window};
+ globalThis.document=new EventTarget();
+ globalThis.window=new EventTarget();
+ t.after(()=>{for(const [key,v] of Object.entries(original))if(v===undefined)delete globalThis[key];else globalThis[key]=v});
+ const url=card.products.a,time=Date.now();
+ const calls=[];
+ t.mock.method(globalThis,'setTimeout',()=>0);
+ t.mock.method(globalThis,'fetch',(path,{headers})=>new Promise(resolve=>{
+  calls.push({path,headers,send:data=>resolve({ok:true,json:async()=>data})});
+ }));
+ const flush=()=>new Promise(resolve=>setImmediate(resolve));
+ let shown;
+ api.watchQuotes(()=>{},{stockOnly:true});
+ api.watchQuotes(()=>{},{stockOnly:true});
+ api.watchQuotes(()=>{shown=api.quoteFor('a',url)});
+ assert.equal(calls.length,1);
+ assert.equal(calls[0].path,'/guide-prices.json');
+ assert.deepEqual(calls[0].headers,{'X-Guide-Editions':'@sold'});
+ calls[0].send({a:{url,soldOut:true,time}});
+ await flush();
+ assert.equal(shown.soldOut,true);
+ assert.equal(calls.length,2);
+ assert.equal(calls[1].headers,undefined);
+ calls[1].send({a:{url,soldOut:false,time,price:350}});
+ await flush();
+ assert.equal(shown.price,350);
+ api.watchQuotes(()=>{},{stockOnly:true});
+ assert.equal(calls.length,2);
+});
+
 test('price display retries after an outage, clears expired data and pauses in a hidden tab',async t=>{
  const api=await import('./assets/market.js?test=retry');
  const original={document:globalThis.document,window:globalThis.window};

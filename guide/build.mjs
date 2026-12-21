@@ -265,7 +265,7 @@ write('/cards.json.gz',gzipSync(catalog,{level:9}));
 const guideGrid=grid([2,3,4,19]);
 const geld=[2,3,4,5].map(n=>byID.get('dm26rp4-SPR'+n));
 renderFeatures(render,byID,setPrints,records,evidence,geld);
-render('/',...meta[1],home(cards,cardImages,evidence,records.length)+featureLinks()+'<a class="archive-entry" href="/cards/sets/">歴代パック・デッキ特集 <span>発売年で探す →</span></a>'+showcase(geld,byName)+
+render('/',...meta[1],home(cards,cardImages,evidence,records.length,catalogStamp)+featureLinks()+'<a class="archive-entry" href="/cards/sets/">歴代パック・デッキ特集 <span>発売年で探す →</span></a>'+showcase(geld,byName)+
   headline('SUPPLIES','サプライを選ぶ','/guides/')+guideGrid+
   '<article>'+markdown(content[1].body.slice(content[1].body.indexOf('**お店に行く前に**')),byName)+'</article>'+
   (ads.size?'<small>当サイトは楽天アフィリエイトに参加しています。</small>':''));

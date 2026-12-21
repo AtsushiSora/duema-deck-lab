@@ -104,10 +104,12 @@ export function photoSlot(card,printing,order){
   const page=group===null?'':' data-photo-page="'+group+'"';
   return `<div class="list-photo" data-photo="${escapeHTML(printing)}"${page}><span>楽天広告 ↗</span></div>`;
 }
-// The detail-page history needs only display text and the one visited edition.
-// Never carry ad markup, product URLs or card rules across pages in storage.
-export function recentSummary({id,name,civ,type,cost,number,debut},printing){
-  return {id,name,civ,type,cost,number,debut,prints:printing&&printing!==id?[printing]:[]};
+// The detail page knows which printings have photos. Keep only the visited
+// printing and its photo index in this tab, never product URLs or ad markup.
+export function recentSummary({id,name,civ,type,cost,number,debut,photos=[],photoPage},printing){
+  const visible=printing?photos.filter(p=>p===printing):photos;
+  return {id,name,civ,type,cost,number,debut,prints:printing&&printing!==id?[printing]:[],
+    photos:visible,photoPage:visible.length?photoPage:undefined};
 }
 export function resultTile(card,printing=resultPrinting(card),order=''){
   return `<div class="result-row" data-color="${escapeHTML(card.civ.split('/')[0])}">`+photoSlot(card,printing,order)+tile(card,printing,order,true)+bookmark(card.id,card.name)+'</div>';

@@ -17,17 +17,34 @@ function loadPhotos(page){
 // store listing is sold out, without replacing the selected printing.
 const mounted=new WeakMap();
 let watching=false;
+// Keep the pager still when a thumbnail disappears during a tap. The
+// replacement is part of the card's detail target, never a store link.
+function reservePhoto(slot){
+  if(!slot.matches('#results .result-row > .list-photo'))return;
+  const frame=document.createElement('div');
+  frame.className='photo-missing';
+  frame.setAttribute('aria-hidden','true');
+  frame.dataset.cost=slot.parentElement.querySelector('.gem').textContent;
+  frame.textContent='画像なし';
+  slot.after(frame);
+}
+function dropPhoto(slot){
+  reservePhoto(slot);
+  slot.remove();
+}
 function paintPhoto(slot){
   const {url,template}=mounted.get(slot);
   const sold=!!quoteFor(slot.dataset.photo,url)?.soldOut;
   if(sold){
     if(!slot.hidden){
+      reservePhoto(slot);
       slot.hidden=true;
       slot.classList.remove('list-photo','loaded');
       const link=slot.querySelector('a');
       if(link)template.content.append(link);
     }
   }else if(template.content.firstChild){
+    if(slot.nextElementSibling?.matches('.photo-missing'))slot.nextElementSibling.remove();
     slot.hidden=false;
     slot.classList.add('list-photo');
     slot.prepend(template.content);
@@ -40,7 +57,7 @@ function trackPhoto(slot,template){
     watching=true;
     watchQuotes(()=>{
       for(const el of document.querySelectorAll('[data-photo]'))if(mounted.has(el))paintPhoto(el);
-    });
+    },{stockOnly:true});
   }
   paintPhoto(slot);
 }
@@ -53,14 +70,14 @@ export function showPhotos(root){
     try{
       const source=(await loadPhotos(slot.dataset.photoPage))[slot.dataset.photo];
       if(!slot.isConnected||mounted.has(slot))return;
-      if(!source){slot.remove();return}
+      if(!source){dropPhoto(slot);return}
       const template=document.createElement('template');
       template.innerHTML=source;
       const img=template.content.querySelector('img');
-      img.onerror=()=>slot.remove();
-      img.onload=()=>{slot.classList.add('loaded');if(img.naturalWidth<=1||img.naturalHeight<=1)slot.remove()};
+      img.onerror=()=>dropPhoto(slot);
+      img.onload=()=>{slot.classList.add('loaded');if(img.naturalWidth<=1||img.naturalHeight<=1)dropPhoto(slot)};
       trackPhoto(slot,template);
-    }catch{slot.remove()}
+    }catch{dropPhoto(slot)}
   }
   if(!window.IntersectionObserver){slots.forEach(mount);return}
   const observer=new IntersectionObserver(entries=>{
@@ -211,13 +228,16 @@ function tabSummaries(root,rows){
       const print=rows.get(item?.id);
       if(!print||![item.name,item.civ,item.type,item.cost].every(v=>typeof v==='string'))continue;
       if(item.number!=null&&typeof item.number!=='string')continue;
-      if(print!==item.id&&item.prints?.[0]!==print)continue;
+      if(!Array.isArray(item.prints)||item.prints.length>1||(item.prints[0]??item.id)!==print)continue;
+      if(!Array.isArray(item.photos)||item.photos.length>1)continue;
+      if(item.photos.length&&(item.photos[0]!==print||!Number.isSafeInteger(item.photoPage)||item.photoPage<0))continue;
       cards.set(item.id,recentSummary(item,print));
     }
   }catch{}
   return cards;
 }
 function saveSummaries(root,rows,cards){
+  if(!root.dataset.catalog)return;
   try{
     const items=[];
     for(const [id,print] of rows){
@@ -236,7 +256,7 @@ export function rememberPrinting(id,printing){
     const root=document.getElementById('detail-recent');
     if(!root?.dataset.summary)return;
     const card=JSON.parse(root.dataset.summary);
-    if(card.id!==id)return;
+    if(card.id!==id||!Array.isArray(card.photos))return;
     const history=new Map(entries),cards=tabSummaries(root,history);
     cards.set(id,recentSummary(card,printing));
     saveSummaries(root,history,cards);
@@ -252,17 +272,17 @@ export function initRecent(root){
     if(!rows.size){strip.replaceChildren();showPhotos(strip);root.hidden=true;return}
     try{
       const detail=root.id==='detail-recent';
-      let cards=detail&&tabSummaries(root,rows);
-      if(!cards||cards.size!==rows.size){
+      let cards=tabSummaries(root,rows);
+      if(cards.size!==rows.size){
         // Older sessions and other tabs may have only the original ID pairs.
         catalog??=import('./catalog.js').then(m=>m.catalogData()).then(cards=>new Map(cards.map(c=>[c.id,c])));
         cards=await catalog;
         if(current!==revision)return;
-        if(detail)saveSummaries(root,recentPrints(),cards);
+        saveSummaries(root,recentPrints(),cards);
       }
       strip.innerHTML=[...rows].map(([id,printing])=>{
         const card=cards.get(id);
-        return card&&(id===printing||card.prints.includes(printing))?resultTile(root.id==='detail-recent'?{...card,photos:[]}:card,printing):'';
+        return card&&(id===printing||card.prints.includes(printing))?resultTile(detail?{...card,photos:[]}:card,printing):'';
       }).join('');
       root.hidden=false;
       strip.scrollLeft=0;

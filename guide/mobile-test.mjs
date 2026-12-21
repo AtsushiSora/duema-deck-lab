@@ -187,13 +187,44 @@ try{
       const cache=await page.evaluate(k=>JSON.parse(sessionStorage.getItem(k)),key);
       assert(cache.items.length>1&&cache.items.length<=10);
       assert(!JSON.stringify(cache).includes('https:'));
+      // Returning to the guide home should reuse the exact printing and its
+      // photo page. Don't request the full catalogue to show a handful of rows.
+      await page.route('https://hbb.afl.rakuten.co.jp/**',route=>route.fulfill({
+        contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="60" height="84"></svg>'
+      }));
+      await page.goto(preview+'/');
+      const lastSeen=page.locator('#recent .tile[href="/cards/dmrp21-007/?print=dm23rp1-TR9"]');
+      await lastSeen.waitFor();
+      const lastPhoto=page.locator('#recent [data-photo="dm23rp1-TR9"]');
+      await lastSeen.scrollIntoViewIfNeeded();
+      await lastPhoto.locator('a').waitFor();
+      assert.match(await lastPhoto.getAttribute('data-photo-page'),/^\d+$/);
+      assert.deepEqual(requests,['/cards.json.gz']);
+      await fits();
+      // Never show stale text after replacing the catalogue, even if a cached
+      // card ID still exists. Keep the original history as the source of truth.
+      await page.evaluate(k=>{
+        const data=JSON.parse(sessionStorage.getItem(k));
+        data.stamp='old';
+        for(const row of data.items)row.name='期限切れ';
+        sessionStorage.setItem(k,JSON.stringify(data));
+      },key);
+      await page.reload();
+      await lastSeen.waitFor();
+      assert(!(await lastSeen.innerText()).includes('期限切れ'));
+      assert.deepEqual(requests,['/cards.json.gz','/cards.json.gz']);
+      await page.reload();
+      await lastSeen.waitFor();
+      assert.equal(requests.length,2);
+      await page.goto(preview+'/cards/dm01-100/');
+      await page.locator('#read-tabs:not([hidden])').waitFor({state:'attached'});
       // Old history and a broken cache use the original verified catalogue.
       await page.evaluate(k=>sessionStorage.setItem(k,'{'),key);
       await page.reload();
       await page.locator('#read-tabs:not([hidden])').waitFor({state:'attached'});
       await page.locator('.detail-links').scrollIntoViewIfNeeded();
       await reprint.waitFor();
-      assert.deepEqual(requests,['/cards.json.gz','/cards.json.gz']);
+      assert.deepEqual(requests,['/cards.json.gz','/cards.json.gz','/cards.json.gz']);
       page.once('dialog',dialog=>dialog.accept());
       await recent.locator('.clear-recent').click();
       await recent.waitFor({state:'hidden'});
@@ -380,7 +411,9 @@ try{
         quotes=values;
         const response=page.waitForResponse(priceURL,{timeout:4000});
         await page.evaluate(()=>dispatchEvent(new Event('online')));
-        await (await response).finished();
+        const result=await response;
+        assert.equal(result.request().headers()['x-guide-editions'],'@sold');
+        await result.finished();
         await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
       };
       const current=await picks();
@@ -842,7 +875,11 @@ try{
       let requests=0;
       const photoRequests=[];
       let prices={};
-      await page.route(preview+'/guide-prices.json',r=>r.fulfill({json:prices}));
+      const scopes=[];
+      await page.route(preview+'/guide-prices.json',r=>{
+        scopes.push(r.request().headers()['x-guide-editions']);
+        return r.fulfill({json:prices});
+      });
       const stock=async(data)=>{
         prices=data;
         const done=page.waitForResponse(preview+'/guide-prices.json');
@@ -875,13 +912,26 @@ try{
       assert.deepEqual(photoRequests,['/photo-links-'+card.photoPage+'.json']);
       const link=await row.locator('.list-photo a').getAttribute('href');
       assert.equal(new URL(link).searchParams.get('pc'),card.products[alt]);
-      await stock({[alt]:sold});
-      await row.locator('.list-photo').waitFor({state:'detached',timeout:3500});
-      assert.equal(await row.locator('a').count(),1);
-      assert.equal(await row.locator('.tile').getAttribute('href'),'/cards/'+base+'/?print='+alt);
-      await stock({[alt]:{...sold,url:sold.url+'other/'}});
-      assert.equal(await row.locator('.list-photo a').getAttribute('href'),link);
+      // Late failures must not shift the pager under a finger on WebKit.
+      for(const view of ['album','list','grid']){
+        await page.locator('[data-view='+view+']').click();
+        await row.scrollIntoViewIfNeeded();
+        await row.locator('.list-photo.loaded').waitFor();
+        const height=async()=>(await row.boundingBox()).height;
+        const before=await height();
+        await stock({[alt]:sold});
+        await row.locator('.photo-missing').waitFor({timeout:3500});
+        assert.equal(await row.locator('.list-photo').count(),0);
+        assert.equal(await row.locator('a').count(),1);
+        assert.equal(await row.locator('.tile').getAttribute('href'),'/cards/'+base+'/?print='+alt);
+        const after=await height();
+        assert(Math.abs(before-after)<1,view+' '+width+': '+before+' → '+after);
+        await stock({[alt]:{...sold,url:sold.url+'other/'}});
+        assert.equal(await row.locator('.list-photo a').getAttribute('href'),link);
+        assert.equal(await row.locator('.photo-missing').count(),0);
+      }
       await fits();
+      assert(scopes.length>0&&scopes.every(scope=>scope==='@sold'));
       await row.locator('.bookmark').click();
       await row.locator('.tile').click();
       await page.locator('#copy-number').waitFor();
@@ -897,6 +947,7 @@ try{
       const choice=page.locator('.favorite-item select');
       await stock({[alt]:sold});
       await page.locator('.favorite-price').getByText('この店舗では売り切れ').waitFor();
+      assert.equal(scopes.at(-1),undefined);
       assert.equal(await row.locator('.list-photo').count(),0);
       assert.equal(await choice.inputValue(),alt);
       await choice.selectOption(base);
@@ -926,6 +977,9 @@ try{
       await row.locator('img').waitFor();
       assert.equal(await page.locator('#results .list-photo').count(),36);
       assert(await page.locator('#results img').count()<36);
+      // Leave the lazy-loaded search before counting the default page.
+      // The outgoing document can still mount rows until navigation commits.
+      await page.goto('about:blank');
       assert(!photoRequests.includes('/photo-links.json'));
       photoRequests.length=0;
       await page.goto(preview+'/cards/');
@@ -967,8 +1021,11 @@ try{
       await page.goto(preview+'/cards/?q='+alt);
       await page.getByText('1 件',{exact:true}).waitFor();
       await row.scrollIntoViewIfNeeded();
-      await row.locator('.list-photo').waitFor({state:'detached'});
+      await row.locator('.photo-missing').waitFor();
       assert.equal(await row.locator('.tile').getAttribute('href'),'/cards/'+base+'/?print='+alt);
+      const box=await row.locator('.photo-missing').boundingBox();
+      await page.mouse.click(box.x+box.width/2,box.y+box.height/2);
+      await page.waitForURL(preview+'/cards/'+base+'/?print='+alt);
       await page.close();
     }
     async function checkDiscovery(){

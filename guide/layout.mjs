@@ -92,7 +92,7 @@ export function spotTemplate({card:{id,name,civ,type},edition,group,reason},imag
       ${source}</div>
       ${bookmark(id,name)}</div></template>`;
 }
-export function home(rankedCards,cardImages,evidence=new Map(),deckCount=0){
+export function home(rankedCards,cardImages,evidence=new Map(),deckCount=0,catalogStamp=''){
   const slides=features.map(([id,line1,line2])=>`<a class="slide" href="${paths[id]}">
     <span><strong>${line1}<br>${line2}</strong><span class="feature-link">特集を見る <i>›</i></span></span></a>`).join('');
   const dots=features.map(([,a,b],i)=>`<button type="button" aria-label="${a+b}" aria-current="${i===0}"></button>`).join('');
@@ -105,7 +105,7 @@ export function home(rankedCards,cardImages,evidence=new Map(),deckCount=0){
     ${spots.length?`<section class="spotlight" hidden><div class="pick-heading"><h2>注目のカード<b>広告</b></h2><a href="/cards/">一覧へ <i>›</i></a></div>
     <div class="spots"></div><!-- daily-ranking -->${spots.join('')}
     <small>画像から購入すると、当サイトに報酬が入る場合があります。</small></section>`:''}
-    <section id="recent" aria-labelledby="recent-title" hidden>
+    <section id="recent" aria-labelledby="recent-title" data-catalog="${e(catalogStamp)}" hidden>
       <div class="heading"><h2 id="recent-title">最近見たカード</h2><button type="button" class="clear-recent">履歴を消す</button></div>
       <div class="recent-strip"></div>
       ${cardImages.size?'<small class="photo-note">商品画像から楽天市場で購入すると、当サイトに報酬が入る場合があります。</small>':''}

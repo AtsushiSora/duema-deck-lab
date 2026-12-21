@@ -1,6 +1,6 @@
 import {origin} from './layout.mjs';
 import {jstDay,normalize} from './assets/shared.js';
-import {validPrice,checkedQuote,lifetime,priceHeader,validScope} from './assets/market.js';
+import {validPrice,checkedQuote,lifetime,priceHeader,validScope,soldScope} from './assets/market.js';
 
 const endpoint='https://openapi.rakuten.co.jp/ichibams/api/IchibaItem/Search/20260701';
 const kvKey='prices:v1';
@@ -115,9 +115,10 @@ export function publicQuotes(catalog,state,now,scope=null){
   const result={};
   // The saved URL must still belong to the exact edition in the live catalog.
   const values=state?.values||{};
-  const ids=scope===null?Object.keys(values):new Set(scope.split(','));
+  const ids=scope===null||scope===soldScope?Object.keys(values):new Set(scope.split(','));
   for(const edition of ids){
     const q=values[edition],url=q?.url;
+    if(scope===soldScope&&q?.soldOut!==true)continue;
     if(typeof url!=='string'||!Object.hasOwn(catalog,url)||catalog[url].edition!==edition)continue;
     const clean=checkedQuote(q,url,now);
     if(!clean)continue;
@@ -193,7 +194,7 @@ export async function refreshPrices(env,catalog,now=Date.now(),request=fetch,wai
 
 export async function servePrices(env,catalog,now=Date.now(),scope=null){
   const headers={'cache-control':'no-store',vary:priceHeader};
-  if(scope!==null&&!validScope(scope))return Response.json({},{status:400,headers});
+  if(scope!==null&&scope!==soldScope&&!validScope(scope))return Response.json({},{status:400,headers});
   if(!enabled(env))return Response.json({},{headers});
   try{
     const state=await readPriceState(env.RANKING);

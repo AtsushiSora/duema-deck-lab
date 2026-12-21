@@ -97,7 +97,7 @@ if(spotlight){
     }
   }
   refreshSpots();
-  watchQuotes(refreshSpots);
+  watchQuotes(refreshSpots,{stockOnly:true});
   window.addEventListener('pageshow',refreshSpots);
 }
 initNavigation();deckRecent();

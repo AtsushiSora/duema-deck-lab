@@ -198,8 +198,14 @@ export function initFavoriteList(cards,root,refreshResults){
     focus.focus({preventScroll:true});
   });
   addEventListener('storage',event=>{if(!event.key||event.key===personalKey)paint()});
-  watchQuotes(paint);
-  return paint;
+  let watching=false;
+  return ()=>{
+    if(!watching&&!document.getElementById('my-list').hidden){
+      watching=true;
+      watchQuotes(paint);
+    }
+    paint();
+  };
 }
 
 export function storeLink(card,id){

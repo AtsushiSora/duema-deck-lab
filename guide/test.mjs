@@ -10,7 +10,7 @@ import {fetchCards,createSearch,pageSize,defaultCatalog} from './assets/catalog.
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
 import {paths,origin,home,spotlightCandidates} from './layout.mjs';
-import {dailySpots, normalize, tile, resultTile, resultPrinting, matchedPrinting, resolvePrinting, editionLinks,cardPath,escapeHTML} from './assets/shared.js';
+import {dailySpots, normalize, tile, recentSummary, resultTile, resultPrinting, matchedPrinting, resolvePrinting, editionLinks,cardPath,escapeHTML} from './assets/shared.js';
 import {guideURL} from '../dist/guide-link.js';
 import {cardPrintings} from '../dist/card-printings.js';
 
@@ -95,6 +95,8 @@ test('all app cards and selectable art have a matching page',()=>{
   const rules=new Map(appCards.map(c=>[c.id,c]));
   // Match the actual search result links, including the selected print at page boundaries.
   const defaults=createSearch(cards)({order:'debut-desc'});
+  const homepageStamp=get('/').match(/id="recent"[^>]*data-catalog="([0-9a-f]{16})"/)?.[1];
+  assert(homepageStamp);
   const adjacent=new Map(defaults.hits.map((card,i)=>[card.id,i]));
   const hrefs=defaults.hits.map(card=>resultTile(card,defaults.printing(card)).match(/class="tile" href="([^"]+)"/)[1]);
   const filters=get('/cards/');
@@ -105,7 +107,14 @@ test('all app cards and selectable art have a matching page',()=>{
     const position=adjacent.get(c.id);
     assert(html.includes('data-page="'+(1+Math.floor(position/pageSize))+'" data-previous="'+(hrefs[position-1]||'')+'" data-next="'+(hrefs[position+1]||'')+'"'),c.id);
     const {id,name,civ,type,cost,number,debut}=c;
-    const summary={id,name,civ,type,cost,number,debut,prints:[]};
+    const summary={id,name,civ,type,cost,number,debut,prints:[],photos:c.photos??[],photoPage:c.photoPage};
+    assert(html.includes('id="detail-recent" hidden data-catalog="'+homepageStamp+'"'),id);
+    for(const print of [id,...c.prints]){
+      const row=recentSummary(summary,print);
+      assert.deepEqual(row.photos,c.photos?.includes(print)?[print]:[],print);
+      assert.equal(resultTile(row,print),resultTile(c,print),print);
+      assert.deepEqual(recentSummary(row,print),row,print);
+    }
     assert(html.includes('data-summary="'+escapeHTML(JSON.stringify(summary))+'"'),id);
     const heading=html.match(/<h1 id="card-name">([\s\S]*?)<\/h1>/)?.[1];
     assert.equal(heading?.replaceAll(/<\/?span>/g,''),escapeHTML(c.name),c.id);

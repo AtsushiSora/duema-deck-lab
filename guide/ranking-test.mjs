@@ -197,9 +197,12 @@ test('detail prices include only requested current editions, legacy requests sti
   assert.deepEqual(await res.json(),{second:quote,[related]:values[related]});
   assert.deepEqual(await (await fetchPrices(null)).json(),{second:quote,[related]:values[related],third:values.third});
   assert.deepEqual(await (await fetchPrices('unknown')).json(),{});
+  values.third={url:third,soldOut:true,time:now-43200000};
+  values.swapped={url,soldOut:true,time:now};
+  assert.deepEqual(await (await fetchPrices('@sold')).json(),{[related]:values[related]});
   for(const bad of ['',',second','second/other','a,'.repeat(96)+'b',Array(48).fill('x'.repeat(50)).join(',')])
     assert.equal((await fetchPrices(bad)).status,400);
-  assert.equal(reads,3);
+  assert.equal(reads,4);
 });
 test('a KV outage does not clear still-valid sold-out notices as if the shop had restocked',async()=>{
   const {env}=setup();

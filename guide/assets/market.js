@@ -18,6 +18,8 @@ export function checkedQuote(q,url,now=Date.now()){
 // Restrict detail pages to their static offers and suggestions. Never derive
 // this from the selected printing, search text, favorites or local collection.
 export const priceHeader='X-Guide-Editions';
+// This constant never carries a search, a saved item or a browsing history.
+export const soldScope='@sold';
 export const validScope=value=>typeof value==='string'&&value.length<=2048&&
   /^(?:[A-Za-z0-9_+-]{1,64},){0,95}[A-Za-z0-9_+-]{1,64}$/.test(value);
 function detailPriceHeaders(){
@@ -30,14 +32,25 @@ function detailPriceHeaders(){
 }
 let quotes={};
 const views=new Set();
-let active=false;
-export function watchQuotes(view){
+let requirePrices;
+export function watchQuotes(view,{stockOnly=false}={}){
   views.add(view);
-  if(active){view();return}
-  active=true;
-  const headers=detailPriceHeaders();
+  if(requirePrices){
+    if(!stockOnly)requirePrices();
+    view();
+    return;
+  }
+  let headers=detailPriceHeaders()??(stockOnly?{[priceHeader]:soldScope}:undefined);
   const interval=10*60*1000;
   let timer,expiry,pending=false,next=0;
+  // A list can switch to favorites without navigating. Upgrade once, after
+  // any in-flight stock check, so a late response cannot erase new prices.
+  requirePrices=()=>{
+    if(headers?.[priceHeader]!==soldScope)return;
+    headers=undefined;
+    next=0;
+    refresh();
+  };
   function paint(){
     clearTimeout(expiry);
     const now=Date.now();
@@ -54,6 +67,7 @@ export function watchQuotes(view){
     if(pending||document.hidden)return;
     clearTimeout(timer);
     pending=true;
+    const requested=headers;
     try{
       const res=await fetch('/guide-prices.json',{headers,cache:'no-store',signal:AbortSignal.timeout(12000)});
       // A failed poll is not a restock. Keep the previous snapshot only until
@@ -65,8 +79,11 @@ export function watchQuotes(view){
     }catch{/* Retry on the next timer or when the browser comes online. */}
     finally{
       pending=false;
-      next=Date.now()+interval;
-      timer=setTimeout(refresh,interval);
+      if(requested!==headers)refresh();
+      else{
+        next=Date.now()+interval;
+        timer=setTimeout(refresh,interval);
+      }
     }
     paint();
   }
