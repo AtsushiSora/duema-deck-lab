@@ -292,6 +292,26 @@ test('月別比較は共通の取得済みページだけを数え、未取得�
  assert.throws(()=>compareMonths(current,{...prev,asOf:'2026-12-18'},known));
  assert.throws(()=>compareMonths(current,{...prev,rakuten:{...prev.rakuten,scope:'account'}},known));
 });
+test('個別デッキの上位には比較記事・入口・一覧を含めない',()=>{
+ const rows=['meta','starter','beginner','budget','meta/jokers','dm24-sd2'].map((slug,i)=>({path:'/decks/'+slug+'/',views:8-i,clicks:2}));
+ for(const text of leaders(rows).slice(2)){
+   assert.match(text,/meta\/jokers/);
+   assert.match(text,/dm24-sd2/);
+   assert.doesNotMatch(text,/starter|budget|beginner|meta\/ /);
+ }
+});
+test('両月で測定したページの伸びと落ち込みを指標ごとに表示する',()=>{
+ const rows=(month,data)=>({month,pages:data.map(([id,views,clicks])=>({path:'/cards/'+id+'/',views,clicks,impressions:100})),rakuten:{clicks:null,orders:null,confirmedYen:null}});
+ const prev=rows('2026-11',[['a',7,0],['b',0,7],['c',null,4],['d',0,0]]);
+ const next=rows('2026-12',[['a',0,5],['b',10,5],['c',500,null],['e',100,40]]);
+ const text=compareMonths(next,prev,new Set([...prev.pages,...next.pages].map(p=>p.path)));
+ assert.match(text,/閲覧数が増えたページ　\/cards\/b\/ 0件 → 10件/);
+ assert.match(text,/閲覧数が減ったページ　\/cards\/a\/ 7件 → 0件/);
+ assert.match(text,/検索クリック数が増えたページ　\/cards\/a\/ 0件 → 5件/);
+ assert.match(text,/検索クリック数が減ったページ　\/cards\/b\/ 7件 → 5件/);
+ assert.doesNotMatch(text,/\/cards\/[cde]\//);
+});
+
 test('お知らせには確認済みの対象と許可した状態だけを載せる',()=>{
  const release={date:'2026-12-19',id:'test',name:'test'};
  const issue={date:release.date,id:'T-01',title:'<確認>',note:'例',status:'確認中'};

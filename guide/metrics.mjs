@@ -17,14 +17,15 @@ export function guidePaths(map){
   return paths;
 }
 const ratio=(n,d,unit)=>n===null||d===null?'未集計':d?(n/d*100).toFixed(2)+unit:'—';
+const sections=new Set([...Object.values(paths),'/cards/events/','/cards/sets/','/cards/ranking/']);
+const cardDetail=p=>/^\/cards\/[^/]+\/$/.test(p)&&!sections.has(p);
+const deckDetail=p=>/^\/decks\/(meta\/[^/]+|dm[\da-z]+-[\da-z-]+)\/$/i.test(p);
 export function reviewQueue(pages){
-  return pages.filter(p=>/^\/cards\/[^/]+\/$/.test(p.path)&&!Object.values(paths).includes(p.path)&&
-    !['/cards/events/','/cards/ranking/','/cards/sets/'].includes(p.path)&&p.clicks!=null&&p.impressions>p.clicks)
+  return pages.filter(p=>cardDetail(p.path)&&p.clicks!=null&&p.impressions>p.clicks)
     .toSorted((a,b)=>(b.impressions-b.clicks)-(a.impressions-a.clicks)||a.path.localeCompare(b.path)).slice(0,10);
 }
 export function leaders(pages){
-  const groups=[['カード',p=>/^\/cards\/[^/]+\/$/.test(p)&&!Object.values(paths).includes(p)&&!['/cards/events/','/cards/ranking/','/cards/sets/'].includes(p)],
-    ['デッキ',p=>p.startsWith('/decks/')&&p!=='/decks/'&&!['/decks/list/','/decks/pairs/'].includes(p)]];
+  const groups=[['カード',cardDetail],['デッキ',deckDetail]];
   return groups.flatMap(([title,match])=>[['views','閲覧数'],['clicks','検索クリック数']].map(([key,label])=>{
     const sorted=pages.filter(p=>match(p.path)&&p[key]>0).sort((a,b)=>b[key]-a[key]||a.path.localeCompare(b.path));
     return title+'の'+label+'上位（集計対象のみ）　'+(sorted.length?sorted.slice(0,5).map(p=>p.path+' '+p[key]+'件').join('、'):'該当データなし');
@@ -45,8 +46,20 @@ export function compareMonths(current,previous,known){
     const value=i=>rows.length?rows.reduce((s,r)=>s+r[i][field],0):null;
     return label+'（両月の取得済み '+rows.length+'ページ）　'+diff(value(0),value(1),'件');
   };
+  const movements=(field,label)=>{
+    const measured=pairs.filter(([a,b])=>a[field]!=null&&b[field]!=null);
+    if(!measured.length)return [label+'の増減　比較できるページなし'];
+    const changes=measured.map(([a,b])=>({path:b.path,delta:b[field]-a[field],text:diff(a[field],b[field],'件')}));
+    return [1,-1].map(direction=>{
+      const rows=changes.filter(r=>direction*r.delta>0)
+        .sort((a,b)=>direction*(b.delta-a.delta)||a.path.localeCompare(b.path)).slice(0,5);
+      return label+(direction>0?'が増えた':'が減った')+'ページ　'+
+        (rows.map(r=>r.path+' '+r.text).join('、')||'該当なし');
+    });
+  };
   return ['## '+previous.month+' → '+current.month+' の比較',
     pageChange('views','閲覧'),pageChange('impressions','検索表示'),pageChange('clicks','検索クリック'),
+    ...movements('views','閲覧数'),...movements('clicks','検索クリック数'),
     ...[['clicks','クリック','件'],['orders','注文','件'],['confirmedYen','確定報酬','円']].map(([key,label,u])=>
       '楽天（'+(current.rakuten.scope==='account'?'アカウント全体':'サイト全体')+'）'+label+'　'+diff(previous.rakuten[key],current.rakuten[key],u))
   ].join('\n');
