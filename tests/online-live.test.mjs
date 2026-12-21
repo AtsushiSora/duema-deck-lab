@@ -39,6 +39,66 @@ test('live sync notifications respect quota backoff and never replay uncertain w
  let fail=true;const h=harness({fetcher:async(h,_,options)=>options.method==='POST'&&fail?Response.json({error:'room/quota',message:'busy'},{status:429,headers:{'X-Duema-Rules':ONLINE_COMPATIBILITY.rulesHash}}):reply(h.room)});await h.start();await h.hint(0);await h.client.move(0);h.room={...h.room,revision:1};await h.hint(1);assert.equal(h.reads,1);assert.equal(h.posts,1);fail=false;await h.fire(6000);assert.equal(h.client.getState().room.revision,1);assert.equal(h.reads,2);assert.equal(h.posts,1);h.client.dispose();
 });
 test('live sync subscription exceptions retain polling without breaking a valid room',async()=>{const h=harness();h.client.dispose();const tasks=[],c=createOnlineClient({getToken:async()=> 'token',fetcher:async()=>reply(h.room),watchRoom:()=>{throw Error('SDK failed');},timer:(fn,delay)=>{tasks.push({fn,delay});return tasks.length;},cancel(){}});c.setIdentity('a');c.setActive(true);await tick();assert.equal(c.getState().connected,true);assert.ok(tasks.some(x=>x.delay===3000));c.dispose();});
+test('live notifications never postpone a scheduled recovery GET, even on a busy board',async()=>{
+ const h=harness({fetcher:async(h,_,options)=>{
+  if(options.method==='POST')throw TypeError('Failed to fetch');
+  return reply(h.room);
+ }});
+ await h.start();await h.hint(0);
+ await h.client.move(0);assert.equal(h.client.getState().connected,false);
+ const retry=[...h.tasks.keys()];
+ assert.equal(retry.length,1);
+ h.room={...h.room,revision:4};
+ for(const rev of [1,2,3,4]){
+  await h.hint(rev,true);await h.hint(rev);
+  assert.deepEqual([...h.tasks.keys()],retry,'keep the original recovery deadline');
+ }
+ assert.equal(h.reads,1);
+ await h.fire(6000);
+ assert.equal(h.reads,2);assert.equal(h.posts,1);
+ assert.equal(h.client.getState().room.revision,4);
+ assert.equal(h.client.getState().transport.phase,'restored');
+ h.client.dispose();
+});
+test('network errors explain pending writes and stale views in Japanese until the room recovers',async()=>{
+ let down=false;
+ const h=harness({fetcher:async(h,_,options)=>{
+  if(down)throw TypeError(options.method==='POST'?'Load failed':'Failed to fetch');
+  return reply(h.room);
+ }});
+ h.room={...h.room,game:{}};
+ await h.start();down=true;
+ await h.client.move(0);
+ assert.match(h.client.getState().error,/操作の反映.*再送せず/);
+ await h.fire(6000);
+ assert.match(h.client.getState().error,/操作の反映.*再送せず/);
+ down=false;await h.fire(12000);
+ assert.equal(h.client.getState().error,null);
+ down=true;await h.client.refresh();
+ assert.match(h.client.getState().error,/最新の盤面/);
+ assert.equal(h.posts,1);h.client.dispose();
+});
+for(const op of ['create','join'])test('a lost '+op+' reply resumes the current session instead of polling the previous room',async()=>{
+ const paths=[];
+ const h=harness({phase:'finished',fetcher:async(h,url,options)=>{
+  if(options.method==='POST'){
+   h.room={...h.room,code:'BBBBBBBBBBBBBBBB',revision:0,phase:'waiting'};
+   if(op==='join')return new Response('{"room":');
+   throw TypeError('Load failed');
+  }
+  paths.push(url);
+  return reply(h.room);
+ }});
+ await h.start();
+ if(op==='create')await h.client.create([]);else await h.client.join('BBBBBBBBBBBBBBBB',[]);
+ assert.equal(h.client.getState().room.code,'AAAAAAAAAAAAAAAA');
+ await h.fire(6000);
+ assert.deepEqual(paths,['/api/duel','/api/duel']);
+ assert.equal(h.client.getState().room.code,'BBBBBBBBBBBBBBBB');
+ await h.client.refresh();
+ assert.equal(paths.at(-1),'/api/duel?code=BBBBBBBBBBBBBBBB');
+ assert.equal(h.posts,1);h.client.dispose();
+});
 const config={schemaVersion:1,firebase:{projectId:'duema-example',apiKey:'AIza'+'x'.repeat(35),appId:'1:123:web:abc123',authDomain:'duema-example.firebaseapp.com'}};
 async function sdk(){
  const watches=[],auth={currentUser:{uid:'a',providerData:[{providerId:'google.com'}]}},modules={'firebase-app.js':{initializeApp:()=>({})},'firebase-auth.js':{getAuth:()=>auth,GoogleAuthProvider:class{setCustomParameters(){}},onAuthStateChanged:(_,cb)=>{cb(auth.currentUser);return()=>{};}},'firebase-firestore.js':{getFirestore:()=>({}),doc:(_,collection,id)=>collection+'/'+id,onSnapshot:(ref,options,next,error)=>{const w={ref,options,next,error,stopped:0};watches.push(w);return()=>{w.stopped++;};}}};

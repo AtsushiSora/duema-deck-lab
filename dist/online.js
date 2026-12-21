@@ -6,7 +6,7 @@ const needsUserAction=e=>['room/version','room/schema','room/integrity'].include
  ||/^auth\//.test(String(e.code||''))&&!['auth/network-request-failed','auth/internal-error'].includes(e.code);
 export function createOnlineClient({getToken,friendSource=null,onCatalogue=()=>{},fetcher=fetch,onChange=()=>{},interval=3000,liveInterval=15000,watchRoom=null,timeout=15000,timer=setTimeout,cancel=clearTimeout,now=()=>Date.now()}={}){
  // Verify the actual room definitions before authentication, once per app load.
- let rulesReady;
+ let rulesReady,unconfirmedOp=null;
  function roomRules(){
   return rulesReady??=(async()=>{
    const {metadata,edition}=friendSource();
@@ -32,15 +32,18 @@ export function createOnlineClient({getToken,friendSource=null,onCatalogue=()=>{
   if(live?.uid===identity&&live.code===room.code)return;
   stopWatching();const scope={uid:identity,code:room.code,ready:false,pending:false,revision:room.revision,stop:null,failed:false};live=scope;
   const current=()=>live===scope&&active&&identity===scope.uid&&state.room?.code===scope.code;
-  const failed=()=>{if(!current())return;scope.failed=true;scope.ready=false;scope.pending=false;scope.stop?.();scope.stop=null;later();};
+  // Notifications may arrive while the HTTP service is unreachable.
+  // They must not move the retry deadline forward on every board change.
+  const schedulePoll=()=>{if(!state.retry)later();};
+  const failed=()=>{if(!current())return;scope.failed=true;scope.ready=false;scope.pending=false;scope.stop?.();scope.stop=null;schedulePoll();};
   try{
    const stop=watchRoom(room.code,hint=>{
     if(!current()||scope.failed)return;
-    if(hint?.fromCache){scope.ready=false;later();return;}
+    if(hint?.fromCache){scope.ready=false;schedulePoll();return;}
     if(!Number.isSafeInteger(hint?.revision)||hint.revision<0)return;
     scope.ready=true;scope.revision=Math.max(scope.revision,hint.revision);
     if(hint.revision>(state.room?.revision??-1)){scope.pending=true;queueMicrotask(flushLive);}
-    later();
+    schedulePoll();
    },failed);
    if(typeof stop==='function'){if(current()&&!scope.failed)scope.stop=stop;else stop();}else if(current())live=null;
   }catch{failed();}
@@ -52,7 +55,7 @@ export function createOnlineClient({getToken,friendSource=null,onCatalogue=()=>{
    if(ownController.signal.aborted)throw new DOMException('Aborted','AbortError');
    const token=await Promise.race([getToken(),new Promise((_,reject)=>ownController.signal.addEventListener('abort',()=>reject(new DOMException('Aborted','AbortError')),{once:true}))]);
    const url='/api/duel'+(!body&&code?'?code='+encodeURIComponent(code):''),r=await fetcher(url,{method:body?'POST':'GET',headers:{Authorization:'Bearer '+token,'X-Duema-Rules':rules.rulesHash,...(body?{'Content-Type':'application/json'}:{})},body:body?JSON.stringify({schemaVersion:1,...body}):undefined,cache:'no-store',credentials:'omit',signal:ownController.signal});
-   let data;try{data=await r.json();}catch{throw Object.assign(Error('対戦サーバーの応答を読み取れません。再接続してください。'),{status:r.status});}
+   let data;try{data=await r.json();}catch{throw Object.assign(Error('対戦サーバーの応答を読み取れません。再接続してください。'),{status:r.status,missingReply:r.ok});}
    if(!r.ok)throw Object.assign(Error(data?.message||'対戦サーバーに接続できません。'),{code:data?.error,status:r.status});
    if(r.headers.get('x-duema-rules')!==rules.rulesHash)throw Object.assign(Error('アプリと対戦サーバーの対応カードが異なります。更新してから再接続してください。'),{code:'room/version'});
    if(data.room&&data.room.engineVersion&&data.room.engineVersion!==rules.engineVersion)throw Object.assign(Error('対戦処理が異なります。アプリを更新してください。'),{code:'room/version'});
@@ -68,14 +71,19 @@ export function createOnlineClient({getToken,friendSource=null,onCatalogue=()=>{
   else if(notified){state.transport={phase:'receiving'};emit();}
   try{
    const room=await request(body,code);if(generation!==epoch)return null;
-   verifiedRules=true;failures=0;changed=JSON.stringify(room)!==JSON.stringify(state.room)||!state.connected||!!state.error;
+   verifiedRules=true;unconfirmedOp=null;failures=0;changed=JSON.stringify(room)!==JSON.stringify(state.room)||!state.connected||!!state.error;
    const restored=!!state.retry&&!body&&!!room;
    if(body||changed||notified){state.transport={phase:body?'sent':restored?'restored':'received',revision:room?.revision??null,durationMs:Math.max(0,now()-started)};}if(notified)changed=true;
    state.feedback=updateOnlineFeedback(state.room,room,state.feedback);state.room=room;state.connected=true;state.loaded=true;state.error=null;state.retry=null;return room;
   }catch(e){
    if(generation===epoch){
     failures=Math.min(failures+1,10);
-    const error=e.name==='AbortError'?'通信の完了を確認できません。「再接続」で盤面を確認してください。':e.message||'通信が切れました。再接続してください。';
+    const interrupted=e.missingReply||e.name==='AbortError'||e.code==='auth/network-request-failed'||(e.name==='TypeError'&&!e.status&&!e.code);
+    if(body&&(interrupted||e.status>=500))unconfirmedOp=body.op;
+    const error=interrupted
+     ?unconfirmedOp?'操作の反映を確認できません。再送せず、接続の復旧をお待ちください。'
+      :state.room?.game?'最新の盤面を取得できません。最後に受信した盤面を表示しています。':'ルーム情報を取得できません。通信環境をご確認ください。'
+     :e.message||'通信が切れました。再接続してください。';
     const retry={automatic:!needsUserAction(e),delay:Math.min(interval*2**failures,Math.max(interval,60000))};
     changed=state.connected||state.error!==error||JSON.stringify(state.retry)!==JSON.stringify(retry);
     state.transport={phase:retry.automatic?'reconnecting':'blocked'};state.error=error;state.retry=retry;state.connected=false;verifiedRules=false;
@@ -84,8 +92,12 @@ export function createOnlineClient({getToken,friendSource=null,onCatalogue=()=>{
   }finally{if(generation===epoch){reading=false;state.busy=false;if(foreground||changed)emit();syncWatch();later();flushLive();}}
  }
  // Automatic retries only reconcile with GET. Uncertain game moves are never replayed.
- async function refresh({automatic=false,notified=false}={}){if(!automatic&&live?.failed)stopWatching();if(automatic&&state.retry?.automatic===false)return null;return run(null,state.room?.code,{notified});}
- function reset(){failures=0;Object.assign(state,{room:null,busy:false,connected:false,error:null,loaded:false,feedback:null,retry:null,transport:null});}
+ async function refresh({automatic=false,notified=false}={}){if(!automatic&&live?.failed)stopWatching();if(automatic&&state.retry?.automatic===false)return null;
+  // A lost create/join reply may have replaced a previously finished room.
+  const resumeSession=unconfirmedOp==='create'||unconfirmedOp==='join';
+  return run(null,resumeSession?undefined:state.room?.code,{notified});
+ }
+ function reset(){unconfirmedOp=null;failures=0;Object.assign(state,{room:null,busy:false,connected:false,error:null,loaded:false,feedback:null,retry:null,transport:null});}
  function setIdentity(uid){if(uid===identity)return;stopWatching();epoch++;identity=uid||null;verifiedRules=false;controller?.abort();cancel(handle);reading=false;reset();emit();if(identity&&active)void refresh({automatic:true});}
  function setActive(value){if(active===value)return;active=value;if(!active)stopWatching();else syncWatch();cancel(handle);if(active&&identity&&!state.busy)void refresh({automatic:true});}
  const mutation=async(op,body={})=>{const generation=epoch,who=identity;if(!who)return null;if(!verifiedRules){await refresh();if(generation!==epoch||who!==identity||!state.connected)return null;

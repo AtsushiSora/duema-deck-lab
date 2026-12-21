@@ -18,6 +18,9 @@ const {createDuelHandler}=await import(serviceFile('server/duel-handler.mjs'));
 
 const {chromium,webkit}=await import(process.env.PLAYWRIGHT_PATH||'playwright');
 const useWebKit=process.argv.includes('--webkit');
+// In recovery mode the phone loses a committed move's response and the
+// desktop misses the next few changes. No real network failure is needed.
+const recovery=process.argv.includes('--recovery');
 const domainPublic=process.env.DOMAIN_PUBLIC;
 const edition=domainPublic&&JSON.parse(readFileSync(resolve(domainPublic,'release.json'))).friendVersion;
 if(edition)assert.equal(JSON.parse(readFileSync(serviceFile('dist/release.json'))).version,edition);
@@ -38,7 +41,8 @@ const service=createDuelService({
         (session&&(sessions.get(session.uid)?.version??null)!==session.previous))throw new DuelError('room/conflict','競合',409);
       rooms.set(doc.code,{doc:structuredClone(doc),version:String(++version)});
       if(session)sessions.set(session.uid,{code:session.code,version:String(version)});
-      for(const {page} of clients){
+      for(const {page,offline} of clients){
+        if(offline)continue;
         await page.evaluate(detail=>window.dispatchEvent(new CustomEvent('test-revision',{detail})),{code:doc.code,revision:doc.revision});
       }
     }
@@ -73,9 +77,10 @@ try{
     assert.equal(new URL(request.url).origin,'https://duema-deck-lab.netlify.app');
     return handler(request);
   });
-  for(const [uid,width,height] of [['host',375,667],['guest',390,844]]){
-    const page=await browser.newPage({viewport:{width,height},isMobile:true,hasTouch:true,serviceWorkers:'block'});
-    const client={uid,page,room:null};
+  for(const [uid,width,height] of [['host',375,667],recovery?['guest',1280,800]:['guest',390,844]]){
+    const mobile=width<600;
+    const page=await browser.newPage({viewport:{width,height},isMobile:mobile,hasTouch:mobile,serviceWorkers:'block'});
+    const client={uid,page,room:null,offline:false,dropReply:false,missed:[],writes:[],reads:0};
     clients.push(client);
     page.setDefaultTimeout(15000);
     page.on('pageerror',err=>errors.push(err.message));
@@ -92,13 +97,26 @@ try{
         assert(file.startsWith(resolve(domainPublic)+sep));
         return route.fulfill({path:file}).catch(()=>route.abort());
       }
+      if(request.method()==='POST')client.writes.push(request.postDataJSON().op);
+      else client.reads++;
+      if(client.offline){
+        client.missed.push(request.method());
+        return route.abort('internetdisconnected');
+      }
       const incoming=new Request(url,{method:request.method(),headers:request.headers(),body:request.postData()});
       const response=await (domainPublic?worker.fetch(incoming):handler(incoming));
       const body=await response.text();
       if(!response.ok)errors.push(uid+' '+response.status+' '+JSON.parse(body).error);
       else{
+        if(request.method()==='POST'){
+          ops.push(request.postDataJSON().op);
+          if(client.dropReply){
+            client.dropReply=false;
+            client.missed.push('reply');
+            return route.abort('connectionclosed');
+          }
+        }
         client.room=JSON.parse(body).room;
-        if(request.method()==='POST')ops.push(request.postDataJSON().op);
       }
       return route.fulfill({body,status:response.status,headers:Object.fromEntries(response.headers)});
     });
@@ -119,7 +137,8 @@ try{
     await guest.page.locator('#online-code').waitFor();
     assert.equal((await guest.page.locator('#online-code').inputValue()).replace(/\s/g,''),host.room.code);
   }else await guest.page.locator('#online-code').fill(code);
-  await button(guest,'join').tap();
+  const guestAction=async locator=>recovery?locator.click():locator.tap();
+  await guestAction(button(guest,'join'));
   for(const c of clients)await c.page.locator('.online-match').waitFor();
   const mana=(c,player)=>c.page.locator('[data-action="online-zone"][data-zone="mana"][data-player="'+player+'"]:visible').first();
   const checkViews=async()=>{
@@ -141,13 +160,35 @@ try{
   };
   await checkViews();
   const first=host.room.game.players[0].hand[0],before=host.room.revision;
+  const reconnect=c=>c.page.locator('.online-match [role="alert"] [data-action="online-refresh"]');
+  const checkNotice=async(c,pattern)=>{
+    await reconnect(c).waitFor();
+    const alert=c.page.locator('.online-match [role="alert"]');
+    assert.match(await alert.innerText(),pattern);
+    assert(await alert.evaluate(el=>{
+      const btn=el.querySelector('button'),r=btn.getBoundingClientRect();
+      return !btn.disabled&&r.left>=0&&r.right<=innerWidth&&r.top>=0&&r.bottom<=innerHeight
+        &&btn.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2));
+    }),'reconnect is on screen and unobstructed');
+  };
+  const connectionBack=c=>c.page.evaluate(()=>window.dispatchEvent(new Event('online')));
   await button(host,'card').tap();
+  host.dropReply=recovery;
   await button(host,'move').tap();
+  if(recovery){
+    await checkNotice(host,/操作の反映.*再送せず/);
+    assert.deepEqual(host.missed,['reply']);
+    assert.equal(host.room.revision,before);
+    assert.equal(version,3);
+    // Do not tap the move again. Wait for the client's automatic GET.
+    await reconnect(host).waitFor({state:'detached'});
+    assert.deepEqual(host.writes,['create','move']);
+  }
   for(const c of clients)await mana(c,0).getByText(/1\s*\/\s*1/).waitFor();
   await checkViews();
   assert.equal(guest.room.revision,before+1);
   assert.equal(guest.room.game.players[0].mana[0].id,first.id);
-  await mana(guest,0).tap();
+  await guestAction(mana(guest,0));
   await guest.page.locator('dialog[open]').getByText(first.name,{exact:false}).first().waitFor();
   await guest.page.reload();
   await guest.page.locator('.online-match').waitFor();
@@ -155,11 +196,31 @@ try{
   assert.equal(guest.room.revision,before+1);
   assert.equal(guest.room.game.players[0].mana[0].id,first.id);
   assert.deepEqual(ops,['create','join','move']);
+  if(recovery){
+    guest.offline=true;
+    await connectionBack(guest);
+    await checkNotice(guest,/最新の盤面.*最後に受信/);
+  }
   await host.page.locator('.hand-shelf-card').filter({hasText:'凶戦士ブレイズ・クロー'}).tap();
   await button(host,'move').tap();
   await host.page.locator('.online-payment-track [data-action="online-pay-mana"]').tap();
   await host.page.locator('.mana-payment-confirm').tap();
-  for(const c of clients)await c.page.locator('[data-tabletop-scroll="battle:0"] .play-creature').waitFor();
+  const summoned=c=>c.page.locator('[data-tabletop-scroll="battle:0"] .play-creature');
+  await summoned(host).waitFor();
+  if(recovery){
+    assert.equal(await summoned(guest).count(),0);
+    assert.equal(guest.room.revision,before+1);
+    assert(guest.missed.length>0&&guest.missed.every(method=>method==='GET'));
+    const reads=guest.reads;
+    guest.offline=false;
+    await connectionBack(guest);
+    await reconnect(guest).waitFor({state:'detached'});
+    await summoned(guest).waitFor();
+    assert.equal(guest.reads,reads+1);
+    assert.equal(guest.room.revision,before+4);
+    assert.deepEqual(guest.writes,['join']);
+    assert.deepEqual(host.writes,['create','move','move','move','move']);
+  }else await summoned(guest).waitFor();
   await checkViews();
   for(const c of clients){
     const p=c.room.game.players[0];
@@ -169,7 +230,7 @@ try{
   }
   await button(host,'menu').tap();
   await button(host,'draw-offer').tap();
-  await button(guest,'draw-accept').tap();
+  await guestAction(button(guest,'draw-accept'));
   for(const c of clients)await c.page.waitForFunction(()=>document.body.innerText.includes('引き分け')&&!document.querySelector('.online-draw-offer'));
   assert.deepEqual(ops,['create','join','move','move','move','move','offerDraw','acceptDraw']);
   assert.equal(version,ops.length);
@@ -180,7 +241,7 @@ try{
     assert.equal(c.room.game.draw,true);
   }
   assert.deepEqual(errors,[]);
-  console.log('Passed 375×667 and 390×844: join, hidden zones, charge, inspect, reload, payment, summon, draw. Writes:',version);
+  console.log(recovery?'Passed 375×667 and 1280×800 including lost response and missed changes.':'Passed 375×667 and 390×844.','Join, hidden zones, charge, inspect, reload, payment, summon, draw. Writes:',version);
 }catch(error){
   for(const c of clients)console.log(c.uid,(await c.page.locator('body').innerText()).slice(0,275));
   console.log(errors.slice(0,4),ops);
