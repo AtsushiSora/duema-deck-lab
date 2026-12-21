@@ -499,7 +499,9 @@ try{
       await fits();
       await order.selectOption('photos');
       await page.waitForURL(/order=photos/);
-      await page.click('#next');
+      const nextPage=page.locator('#next');
+      await nextPage.scrollIntoViewIfNeeded();
+      await nextPage.click();
       await page.locator('#page').filter({hasText:'2 /'}).waitFor();
       assert.equal(await order.inputValue(),'photos');
       const activeView=page.locator('[data-view][aria-pressed=true]');
@@ -1082,7 +1084,11 @@ try{
       await checkDisclosure();
       await fits();
     }
-    const red=async selector=>assert.equal(await page.locator(selector).first().evaluate(el=>getComputedStyle(el).backgroundColor),'rgb(191, 0, 0)');
+    const red=async selector=>{
+      // Anchor navigation can leave the pointer over the link on desktop.
+      const [color,hover]=await page.locator(selector).first().evaluate(el=>[getComputedStyle(el).backgroundColor,el.matches(':hover')]);
+      assert.equal(color,hover?'rgb(152, 0, 0)':'rgb(191, 0, 0)');
+    };
     await page.goto(preview+paths[14]);
     await red('.store-link');
     await page.goto(preview+paths[2]);
@@ -1107,11 +1113,13 @@ try{
     }
     if(width===390){
       // Optional tools may fail independently of the selected product and its photo.
-      for(const file of ['compare.js','collection.js'])
-        await page.route(preview+'/'+file,route=>route.abort(),{times:1});
+      // Keep both unavailable through reload, including any browser retries.
+      const optionalTools=[preview+'/compare.js',preview+'/collection.js'];
+      for(const url of optionalTools)await page.route(url,route=>route.fulfill({status:503,body:'Unavailable'}));
       await page.reload();
       await page.getByText('比較機能を読み込めませんでした。',{exact:false}).waitFor();
       await page.getByText('所持枚数を読み込めませんでした。',{exact:false}).waitFor();
+      for(const url of optionalTools)await page.unroute(url);
       await page.selectOption('#edition','dm24sd1-012');
       assert(!await page.isVisible('#compare-add'));
       if(products['dm24sd1-012']&&!paused.has('dm24sd1-012'))

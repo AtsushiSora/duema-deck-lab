@@ -801,6 +801,12 @@ test('homepage features, categories, search and bookmarks lead to the right page
   assert.deepEqual(Array.from(html.matchAll(/class="slide" href="([^"]+)"/g),m=>m[1]),[paths[13],paths[17],paths[18]]);
   assert(html.includes('<link rel="preload" as="image" href="/sky.jpg">'));
   assert(!get('/cards/').includes('/sky.jpg'));
+  for(const file of ['shopping','collection','options']){
+    const hint='<link rel="modulepreload" href="/'+file+'.js">';
+    assert(get('/cards/').includes(hint));
+    assert(!html.includes(hint));
+    assert(!get('/cards/dm01-100/').includes(hint));
+  }
   assert.deepEqual([...html.matchAll(/class="product-art art(\d+)"/g)].map(m=>m[1]),['0','1','2','3']);
   const styles=read('/style.css');
   for(const image of ['sky.jpg','picks.jpg']){

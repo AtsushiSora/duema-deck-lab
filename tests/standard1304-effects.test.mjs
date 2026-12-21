@@ -71,6 +71,26 @@ test('Shield Force is optional and is chosen before Galaxy enters the battle zon
  }
 });
 
+test('CPU view keeps Shield Force active only while the chosen shield group exists',()=>{
+ for(const id of [GALAXY,'dm28-031']){
+  const s=field(),own=s.players[0],bound=own.shields[1];
+  cast(s,id);pick(s,bound);drain(s);
+  const x=own.battle.find(c=>c.cardId===id);
+  assert.equal(x.g35ShieldForce,shieldGroup(bound));
+  for(const active of [true,false]){
+   if(!active)own.shields.splice(1,1);
+   for(const viewer of [0,1]){
+    const view=e.observation(s,viewer),player=view.players[0];
+    assert.equal(player.shields,own.shields.length);
+    const visible=player.battle.find(c=>c.uid===x.uid);
+    const card=e.effectiveCard(visible,view);
+    if(id===GALAXY)assert.equal(!!card.blocker,active);
+    else assert.equal(card.breaker,active?2:undefined);
+   }
+  }
+ }
+});
+
 test('Netherworld Hand preserves the actual Galaxy’s chosen shield position (QA 37439)',()=>{
  const s=field(),shield=s.players[0].shields[2];
  shield.shieldStack=[inst(BASIC),inst(BASIC)];
