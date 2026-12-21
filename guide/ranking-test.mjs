@@ -390,6 +390,20 @@ test('duplicate or invalid item IDs cannot select a different listing',async()=>
   }
 });
 
+test('store-specific names require the exact listing, printed number and literal shop spelling',()=>{
+  const [code,path,name,marker,label]=["realize-store-2:10372298","realize-store-2/dmrp06tt036/","スパーク×スパーク","DMRP06 36/93","スパーク?スパーク"];
+  const product='https://item.rakuten.co.jp/'+path;
+  const sample={...item,itemUrl:product,itemCode:code,itemName:marker+' '+label,itemPrice:320};
+  const quote=(row,link=product,id=code,expected=name)=>matchQuote([row],link,expected,noon,null,id);
+  assert.equal(quote(sample).price,320);
+  for(const title of [label,marker,marker+'0 '+label,marker+' '+label.replace('?','X')])
+    assert.equal(quote({...sample,itemName:title}),null,title);
+  assert.equal(quote({...sample,itemUrl:url},url),null);
+  assert.equal(quote({...sample,itemCode:code+'1'},product,code+'1'),null);
+  assert.equal(quote(sample,product,null),null);
+  assert.equal(quote(sample,product,code,'別のカード'),null);
+});
+
 test('price batches can cover all target names and existing reprints within 12 hours',()=>{
   assert.equal(priceCron,'1-59/2 * * * *');
   for(const size of [1,2,2010,3000,6000,11935,12600]){

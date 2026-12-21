@@ -1,4 +1,4 @@
-import {priceCron,refreshPrices,servePrices,matchesProductName,reviewedItemCode} from './prices.mjs';
+import {priceCron,refreshPrices,servePrices,matchesListing,reviewedItemCode} from './prices.mjs';
 import {priceHeader} from './assets/market.js';
 import {jstDay} from './assets/shared.js';
 import {spotTemplate,origin} from './layout.mjs';
@@ -37,7 +37,7 @@ function findMatch(rows,catalog){
     if(!entry)continue;
     const code=reviewedItemCode(url,entry.image);
     if(code&&row.itemCode!==code)continue;
-    if(matchesProductName(row.itemName,entry.card.name))
+    if(matchesListing(row.itemName,entry.card.name,url,code))
       best={url,edition:entry.edition,rank};
   }
   return best;

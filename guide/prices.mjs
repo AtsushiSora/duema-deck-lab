@@ -48,6 +48,41 @@ export function matchesProductName(title,name){
   return key.length>4&&key.startsWith('*/')&&key.endsWith('/*')&&product.includes('*'+key.slice(2,-2)+'*');
 }
 
+// Exact labels observed on 2026-12-22. For these listings only, the shop
+// omits/replaces symbols in the card name. Keep its printed set and number
+// mandatory; "?" is literal, never a wildcard. See REVIEW-2026-12-22.md.
+const listingLabels=new Map([
+  ["fullahead:12105788","fullahead/dm24-ex01-017/","カシス・グレープ / ♥トキメク思いがグレイドをあげ～る","DM24-EX1 17 VR","カシス・グレープ／ トキメク思いがグレイドをあげ～る"],
+  ["surugaya-a-too:366942012","surugaya-a-too/4030527-1/","ケングレンオー ～出発～","DM-32","101/110/Y8","ケングレンオー 出発"],
+  ["toretoku:10452971","toretoku/193846j/","卍∞ ジ・エンデザーク ∞卍","DMBD12 G1/G16","卍ジ・エンデザーク卍"],
+  ["realize-store-2:10373986","realize-store-2/ex12172007tt090/","カシス・ソーダ / ♥あたしたちがみんなに元気を届け～る","DMEX12 90/110","カシス・ソーダ／あたしたちがみんなに元気を届け～る"],
+  ["kamehonpo:10058496","kamehonpo/19317044/","*/零幻ノギューゾ/*","DMEX19 U 44/68","零幻ノギューゾ"],
+  ["realize-store-2:10372298","realize-store-2/dmrp06tt036/","スパーク×スパーク","DMRP06 36/93","スパーク?スパーク"],
+  ["kamehonpo:10051504","kamehonpo/19571091/","魔王と天使 <アブゾ・ドルバ.Star>","DMRP19 VR 7/95","魔王と天使 アブゾ・ドルバ.Star"],
+  ["realize-store-2:10377258","realize-store-2/rp20182112tt063/","神聖十二神騎:||","DMRP20 63/95","神聖十二神騎__"],
+  ["fullahead:12105805","fullahead/dm24-ex01-036/","カシス・パイン / ♥あたしのスパークがメロメロにさせ～る","DM24-EX1 36 R","カシス・パイン／ あたしのスパークがメロメロにさせ～る"],
+  ["linears:10800972","linears/votyfmydbfrt2dv3otxgwce5oe/","激相撲！ツッパリキシ","DMR04-055-C","激相撲 ツッパリキシ"],
+  ["realize-store-2:10109721","realize-store-2/dmr07035/","ガチンコ・ル－レット","DMR07 35/55","ガチンコ・ル?レット"],
+  ["mediaworldkaitoriworld:10008404","mediaworldkaitoriworld/16005659001/","【問１】 テック__","DMR22 43/74","【問1】 テック↑"],
+  ["realize-store-2:10101338","realize-store-2/041701mu49play/","【問３】ジーン⤴","DMR23 23/74","【問3】ジーン↑"],
+  ["kamehonpo:10054399","kamehonpo/198360033/","ゲンムエンペラー ＜バロム.Star＞","DMRP20 SR S3/S11","ゲンムエンペラー バロム.Star"],
+  ["realize-store-2:10370457","realize-store-2/bd11dm161911tt35/","ポットパイハット小僧/シチュ―引き回し","DMBD11 基本J 8/15","ポットパイハット小僧/シチュー引き回し"]
+].map(([code,path,name,...parts])=>[code,{url:'https://item.rakuten.co.jp/'+path,name,parts}]));
+
+export function matchesListing(title,name,url,code){
+  if(matchesProductName(title,name))return true;
+  const reviewed=listingLabels.get(code);
+  if(!reviewed||reviewed.url!==url||reviewed.name!==name||typeof title!=='string')return false;
+  const text=title.replaceAll('&uarr;','↑').normalize('NFKC').replace(/\s+/g,' ');
+  return reviewed.parts.every(part=>{
+    const label=part.normalize('NFKC');
+    const at=text.indexOf(label);
+    if(at<0)return false;
+    // Do not accept a partial fraction such as 7/95 for 7/950.
+    return !/\d$/.test(label)||!/\d/.test(text[at+label.length]??'');
+  });
+}
+
 // The original, validated image link carries the numeric item ID. A listing
 // slug can differ from it. Never forward the image URL or tracking parameters.
 export function reviewedItemCode(url,image){
@@ -66,7 +101,7 @@ export function matchQuote(items,url,name,time,old,code=null){
     if(typeof row?.itemUrl!=='string'||typeof row.itemName!=='string')return false;
     if(code&&row.itemCode!==code)return false;
     const parts=row.itemUrl.match(/^https?:\/\/item\.rakuten\.co\.jp\/([\w-]+\/[\w.-]+)\/?(?:[?#].*)?$/);
-    return parts&&'https://item.rakuten.co.jp/'+parts[1]+'/'===url&&matchesProductName(row.itemName,name);
+    return parts&&'https://item.rakuten.co.jp/'+parts[1]+'/'===url&&matchesListing(row.itemName,name,url,code);
   });
   if(matches.length!==1)return null;
   const [row]=matches;
