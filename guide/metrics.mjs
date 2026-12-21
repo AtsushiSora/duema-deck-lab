@@ -34,6 +34,10 @@ export function reportPages(map,cards){
   known.set(paths[15],products.dm24sd2[2]);
   return known;
 }
+export function builtPages(){
+  const map=readFileSync(new URL('public/sitemap.xml',import.meta.url),'utf8');
+  return reportPages(map,JSON.parse(readFileSync(new URL('public/cards.json',import.meta.url),'utf8')));
+}
 function pageLabel(path,known){
   const name=known?.get?.(path);
   return name?name.replace(/[\r\n|]/g,' ')+'（'+path+'）':path;
@@ -93,10 +97,10 @@ export function compareMonths(current,previous,known){
     const delta=change===null?'比較不可':(change>0?'+':'')+change.toFixed(2)+'ポイント';
     return label+rates.map(rate=>rate===null?'表示0件':rate.toFixed(2)+'%').join(' → ')+'（'+delta+'）';
   };
-  const movements=(field,label,data=pairs,kind='ページ')=>{
+  const movements=(field,label,data=pairs,kind='ページ',unit='件')=>{
     const measured=data.filter(([a,b])=>a[field]!=null&&b[field]!=null);
     if(!measured.length)return [label+'の増減　比較できる'+kind+'なし'];
-    const changes=measured.map(([a,b])=>({name:kind==='商品'?b.id:pageLabel(b.path,known),delta:b[field]-a[field],text:diff(a[field],b[field],'件')}));
+    const changes=measured.map(([a,b])=>({name:kind==='商品'?b.id:pageLabel(b.path,known),delta:b[field]-a[field],text:diff(a[field],b[field],unit)}));
     return [1,-1].map(direction=>{
       const rows=changes.filter(r=>direction*r.delta>0)
         .sort((a,b)=>direction*(b.delta-a.delta)||a.name.localeCompare(b.name)).slice(0,5);
@@ -109,17 +113,30 @@ export function compareMonths(current,previous,known){
     ...movements('views','閲覧数'),...movements('clicks','検索クリック数'),
     ...[['clicks','クリック','件'],['orders','注文','件'],['confirmedYen','確定報酬','円']].map(([key,label,u])=>
       '楽天（'+scope+'）'+label+'　'+diff(previous.rakuten[key],current.rakuten[key],u)),
-    ...movements('clicks','楽天（'+scope+'）のクリック数',items,'商品')
+    ...movements('clicks','楽天（'+scope+'）のクリック数',items,'商品'),
+    ...movements('orders','楽天（'+scope+'）の注文数',items,'商品'),
+    ...movements('confirmedYen','楽天（'+scope+'）の確定報酬',items,'商品','円')
   ].join('\n');
 }
-export function report({month,pages,rakuten,searchConsole,cloudflare,asOf},known){
-  if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)||!Array.isArray(pages))throw Error('対象月・ページを確認してください');
+export function report({month,pages,rakuten,searchConsole,cloudflare,asOf,periods={}},known){
+  if(typeof month!=='string'||!/^\d{4}-(0[1-9]|1[0-2])$/.test(month)||!Array.isArray(pages))throw Error('対象月・ページを確認してください');
   const date=value=>typeof value==='string'&&value.startsWith(month+'-')&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().startsWith(value);
   const validPosition=({position,impressions})=>position==null||(impressions>0&&Number.isFinite(position)&&position>=1);
   if(asOf!==undefined&&!date(asOf))throw Error('集計日を確認してください');
   const observed=value=>date(value)&&(!asOf||value<=asOf);
-  if(searchConsole&&(!observed(searchConsole.date)||![searchConsole.impressions,searchConsole.clicks].every(count)||
-    !validPosition(searchConsole)||(searchConsole.impressions!==null&&searchConsole.clicks>searchConsole.impressions)))throw Error('検索データを確認してください');
+  const last=new Date(month+'-01T00:00Z');
+  last.setUTCMonth(last.getUTCMonth()+1,0);
+  const fullEnd=last.toISOString().slice(0,10);
+  const labels={views:'閲覧',search:'ページ別検索',rakuten:'楽天'};
+  const span=({from,to})=>from===to?from:from+'〜'+to;
+  const periodsText=Object.entries(periods).map(([key,range])=>{
+    if(!Object.hasOwn(labels,key)||!range||!observed(range.from)||!observed(range.to)||range.from>range.to||
+       (!asOf&&(range.from!==month+'-01'||range.to!==fullEnd)))throw Error('対象期間を確認してください。月の一部だけなら集計日が必要です');
+    return labels[key]+' '+span(range);
+  });
+  const validSearch=s=>[s.clicks,s.impressions].every(count)&&validPosition(s)&&(s.impressions===null||s.clicks<=s.impressions);
+  if(searchConsole&&(!observed(searchConsole.date)||!validSearch(searchConsole)||(searchConsole.from!==undefined&&
+    (!observed(searchConsole.from)||searchConsole.from>searchConsole.date))))throw Error('検索データを確認してください');
   if(cloudflare&&((cloudflare.date!==undefined&&!observed(cloudflare.date))||![cloudflare.visitors24h,cloudflare.requests24h].every(count)))throw Error('ドメインの集計値を確認してください');
   const unique=new Set();
   for(const {path,views,impressions,clicks,position} of pages){
@@ -130,24 +147,30 @@ export function report({month,pages,rakuten,searchConsole,cloudflare,asOf},known
   const {clicks,orders,confirmedYen,provisionalYen=null,scope='site'}=rakuten;
   if(!['site','account'].includes(scope)||![clicks,orders,confirmedYen,provisionalYen].every(count))throw Error('楽天の集計値を確認してください');
   const items=rakuten.products??[];
-  if(!Array.isArray(items)||items.some(r=>!r||!/^[-a-z0-9_]{1,80}$/i.test(r.id)||typeof r.id!=='string'||!count(r.clicks))||
-    new Set(items.map(r=>r.id)).size!==items.length)throw Error('商品番号とクリック数を確認してください');
+  if(!Array.isArray(items)||items.some(r=>!r||!/^[-a-z0-9_]{1,80}$/i.test(r.id)||typeof r.id!=='string'||!count(r.clicks)||!count(r.orders??null)||!count(r.confirmedYen??null))||
+    new Set(items.map(r=>r.id)).size!==items.length)throw Error('商品番号と集計値を確認してください');
+  const productSection=(field,title,unit)=>{
+    if(field!=='clicks'&&!items.some(r=>r[field]!=null))return [];
+    const rows=items.toSorted((a,b)=>descending(a[field],b[field])).map(r=>'- '+r.id+'　'+display(r[field]??null,unit));
+    return ['商品別'+title+'（楽天の集計資料がある商品だけを表示）',...(rows.length?rows:['未集計']),''];
+  };
   const queue=reviewQueue(pages);
   const popular=pages.toSorted((a,b)=>descending(a.views,b.views)||descending(a.clicks,b.clicks));
   const total=field=>pages.length&&pages.every(p=>p[field]!==null)?pages.reduce((s,p)=>s+p[field],0):null;
   const search=pages.toSorted((a,b)=>b.impressions-a.impressions).find(p=>p.impressions&&p.clicks===0);
   return [
     '# '+month+'　紹介サイトの集計'+(asOf?'（'+asOf+'時点）':''),'',
+    ...(periodsText.length?['集計期間　'+periodsText.join('、')+'。']:[]),
     ...(cloudflare?['Cloudflare　'+(cloudflare.date?cloudflare.date+'時点の':'')+'ドメイン全体の直近24時間のユニーク訪問者数 '+display(cloudflare.visitors24h)+'、リクエスト 約'+display(cloudflare.requests24h,'件')+'。自動アクセスを含むため、記事の閲覧数には加算しません。']:[]),
-    ...(searchConsole?['Search Console　'+searchConsole.date+'のドメイン全体の検索表示 '+display(searchConsole.impressions,'件')+'、クリック '+display(searchConsole.clicks,'件')+'、平均掲載順位 '+display(searchConsole.position??null,'位')+'。']:[]),
+    ...(searchConsole?['Search Console　'+span({from:searchConsole.from??searchConsole.date,to:searchConsole.date})+'のドメイン全体の検索表示 '+display(searchConsole.impressions,'件')+'、クリック '+display(searchConsole.clicks,'件')+'、平均掲載順位 '+display(searchConsole.position??null,'位')+'。']:[]),
+    ...(pages.some(p=>p.impressions!=null)?['検索のページ別合計は同じ検索で複数ページが表示される場合があり、ドメイン全体の表示回数とは異なります。']:[]),
     '集計対象 '+pages.length+'ページのうち、閲覧数を取得済み '+pages.filter(p=>p.views!==null).length+
       'ページ、検索表示とクリックを両方取得済み '+pages.filter(p=>p.impressions!==null&&p.clicks!==null).length+'ページ。',
     '対象ページ合計　閲覧 '+display(total('views'),'件')+'、検索表示 '+display(total('impressions'),'件')+'、検索クリック '+display(total('clicks'),'件')+'、検索CTR '+ratio(total('clicks'),total('impressions'),'%')+'。',
     ...(search?['検索で表示されてもクリックがなかったページのうち、表示回数が最も多い '+pageLabel(search.path,known)+' の見出しと説明文を確認しましょう。']:[]),
     '楽天の'+(scope==='account'?'アカウント全体':'サイト全体')+'の集計　クリック '+display(clicks,'件')+'、注文 '+display(orders,'件')+'、確定報酬 '+display(confirmedYen,'円')+'。',
     '未確定報酬 '+display(provisionalYen,'円')+'。同月の注文数とクリック数の比率 '+ratio(orders,clicks,'%')+'。個別記事の成果や特定のクリックとの対応は示しません。','',
-    '商品別クリック（楽天の集計資料がある商品だけを表示）',
-    ...(items.length?items.toSorted((a,b)=>descending(a.clicks,b.clicks)).map(r=>'- '+r.id+'　'+display(r.clicks,'件')):['未集計']),'',
+    ...productSection('clicks','クリック','件'),...productSection('orders','注文','件'),...productSection('confirmedYen','確定報酬','円'),
     ...leaders(pages,known),'',
     '解説の見直し候補（検索表示回数とクリック数の差が大きいカードから最大10件）',
     ...(queue.length?queue.map(p=>'- '+pageLabel(p.path,known)+'　表示 '+p.impressions+'件、クリック '+p.clicks+'件、CTR '+ratio(p.clicks,p.impressions,'%')+'、平均 '+display(p.position??null,'位')):['対象データなし']),'',
@@ -156,8 +179,7 @@ export function report({month,pages,rakuten,searchConsole,cloudflare,asOf},known
   ].join('\n');
 }
 if(process.argv[1]&&pathToFileURL(process.argv[1]).href===import.meta.url){
-  const map=readFileSync(new URL('public/sitemap.xml',import.meta.url),'utf8');
-  const known=reportPages(map,JSON.parse(readFileSync(new URL('public/cards.json',import.meta.url),'utf8')));
+  const known=builtPages();
   const source=process.argv[2]||new URL('metrics.private.json',import.meta.url);
   const current=JSON.parse(readFileSync(source,'utf8'));
   const summary=report(current,known);

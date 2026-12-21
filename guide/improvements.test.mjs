@@ -474,3 +474,75 @@ test('不具合の修正状況は同梱する対戦アプリの版に合わせ�
  assert.throws(()=>render('0.722.105',{fixedIn:undefined}));
  assert.throws(()=>render('0.722.105-test'));
 });
+
+import {importMetrics,saveMetrics} from './metrics-import.mjs';
+import {mkdtempSync,rmSync,statSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+
+test('検索と閲覧を正規パスで突合し、対戦トップ・別ドメイン・共有URLの内容を残さない',()=>{
+  const known=new Set(['/guide/','/cards/','/decks/']);
+  const config={month:'2026-02',asOf:'2026-02-19',
+    searchConsole:{from:'2026-02-17',date:'2026-02-18',impressions:4,clicks:1},
+    search:{from:'2026-02-17',to:'2026-02-18',file:'search.csv'},
+    views:{from:'2026-02-01',to:'2026-02-19',file:'views.csv'}};
+  const files={'search.csv':['\uFEFF上位のページ,クリック数,表示回数,CTR,掲載順位',
+    'https://duema-deck-lab.com/,1,4,25%,2.4','https://duema-deck-lab.com/cards/,0,3,0%,12.2',
+    '"/guide/",1,3,33.3%,4','/cards/?q=secret,1,1,100%,2','/guide/#secret,0,1,0%,2',
+    'https://secret.example/cards/,1,1,100%,1','/secret/,1,1,100%,2'].join('\r\n'),
+    'views.csv':'path,views\n/cards/,0\n/decks/,"1,024"\n/guide/,\n/,600'};
+  const {data,skipped}=importMetrics(config,known,f=>files[f]);
+  assert.deepEqual(skipped,{views:1,search:5});
+  assert.equal(data.pages.length,3);
+  assert.doesNotMatch(JSON.stringify(data),/secret|600/);
+  const summary=report(data,known);
+  assert.match(summary,/ページ別検索 2026-02-17〜2026-02-18、閲覧 2026-02-01〜2026-02-19/);
+  assert.match(summary,/検索表示 4件、クリック 1件/);
+  assert(summary.includes('|/guide/|未集計|3|1|33.33%|4位|'));
+  assert(summary.includes('|/decks/|1024|未集計|未集計|'));
+  assert(summary.includes('|/cards/|0|3|0|0.00%|12.2位|'));
+  assert.throws(()=>importMetrics({...config,asOf:undefined},known,f=>files[f]),/対象期間/);
+  assert.throws(()=>importMetrics({...config,asOf:'2026-02-18'},known,f=>files[f]),/対象期間/);
+});
+test('月次CSVの不正な項目・重複・対象外の日付を検出する',()=>{
+  const known=new Set(['/guide/']);
+  const source={file:'test.csv',from:'2024-02-01',to:'2024-02-29'};
+  const run=(csv,search=source)=>importMetrics({month:'2024-02',search},known,()=>csv);
+  const good='Top pages,Clicks,Impressions,CTR,Position\n/guide/,0,0,,';
+  assert.equal(run(good).data.pages[0].position,null);
+  for(const csv of ['path,clicks,impressions,email','path,clicks,impressions\n/guide/,0,-1',
+    'path,clicks,impressions\n/guide/,2,1','path,clicks,impressions\n"/guide/,0,1',
+    'path,clicks,impressions\n/guide/,1,1,0','path,clicks,impressions\n/guide/,0,9007199254740992',
+    good+'\nhttps://duema-deck-lab.com/guide/,0,1,0%,1',good.replace('0,0,,','0,1,105%,4'),
+    good.replace('0,0,,','0,1,0%,0')])assert.throws(()=>run(csv));
+  for(const fields of [{file:'../test.csv'},{to:'2024-02-30'},{from:'2024-02-02'},{user:'private'}])
+    assert.throws(()=>run(good,{...source,...fields}));
+});
+test('商品ごとの注文と確定報酬は配布された集計だけで比較し、未確定報酬は加えない',()=>{
+  const known=new Set();
+  const make=(month,end,csv,scope='account')=>importMetrics({month,rakuten:{from:month+'-01',to:month+'-'+end,
+    scope,provisionalYen:450,file:'items.csv'}},known,()=>'id,clicks,orders,confirmedYen\n'+csv).data;
+  const prev=make('2026-11',30,'a,2,0,70\nb,7,,0');
+  const next=make('2026-12',31,'a,,3,0\nb,0,1,');
+  assert.match(report(next,known),/商品別注文.*\n- a　3件\n- b　1件/);
+  assert.match(report(next,known),/商品別確定報酬.*\n- a　0円\n- b　未集計/);
+  const diff=compareMonths(next,prev,known);
+  assert.match(diff,/注文数が増えた商品　a 0件 → 3件/);
+  assert.match(diff,/確定報酬が減った商品　a 70円 → 0円（-70円）/);
+  assert.match(diff,/確定報酬　未集計/);
+  assert.doesNotMatch(diff,/450|b 0円/);
+  assert.throws(()=>make('2026-12',31,'a,2,3,0',''));
+  assert.throws(()=>make('2026-12',31,'a,2,3.5,0'));
+  assert.throws(()=>make('2026-12',31,'a,2,3,0\na,2,3,0'));
+  assert.throws(()=>report({...next,rakuten:{...next.rakuten,products:[{id:'a',clicks:2,orders:-1}]}},known));
+});
+test('月次ファイルは非公開の新規ファイルに限定し、既存の値を保護する',t=>{
+  const dir=mkdtempSync(join(tmpdir(),'guide-report-'));
+  t.after(()=>rmSync(dir,{recursive:true,force:true}));
+  const name='metrics-2026-11.private.json';
+  saveMetrics(name,{month:'2026-11'},dir);
+  assert.throws(()=>saveMetrics(name,{},dir),{code:'EEXIST'});
+  assert.equal(statSync(join(dir,name)).mode&0o077,0);
+  assert.equal(JSON.parse(readFileSync(join(dir,name))).month,'2026-11');
+  for(const bad of ['../'+name,'metrics.json','public/'+name,'products.private.json'])assert.throws(()=>saveMetrics(bad,{},dir));
+});

@@ -266,6 +266,31 @@ Macで `npm run guide:package` を実行すると、広告なしの通常版を�
 - 共有のQRはブラウザ内で生成。ライブラリは qrcode-generator 2.0.4 の dist/qrcode.mjs（Kazuhiko Arase、MIT、dist/vendor/qrcode-2.0.4.js に同梱）。古い共有URLの読み込みを維持する。デッキ名・レシピと指定した絵柄は共有先にも見える。
 - ローカルでは通常版の生成後に `node guide/mobile-test.mjs --lab-only`、`node guide/improvement-ui.mjs` と、それぞれ末尾に `--webkit` を付けたものを使う。販売店や広告への通信は遮断する。
 
+### 月次の集計表をまとめて取り込む
+
+`npm run guide:build` 後、Git対象外の `tmp/monthly/` に集計表と `input.json` を用意します。次は締め済みの月の記入例です。資料のない取得元は設定ごと省略し、未取得の値はJSONで `null`、CSVで空欄にします。確認できたゼロだけに `0` を使います。
+
+```json
+{
+  "month": "2026-11",
+  "search": {"from":"2026-11-01","to":"2026-11-30","file":"pages.csv"},
+  "views": {"from":"2026-11-01","to":"2026-11-30","file":"views.csv"},
+  "rakuten": {"from":"2026-11-01","to":"2026-11-30","scope":"account","clicks":null,"orders":null,"provisionalYen":null,"confirmedYen":null,"file":"items.csv"}
+}
+```
+
+- 記録日までの途中集計には最上位に `"asOf":"2026-11-20"` のように記し、取得元ごとに実際の集計開始日と終了日を入力します。日付はCSVから推測しません。途中集計は前月比較から除外します。締め済みの場合は各資料の対象期間を月初から月末にそろえます。
+- CSVはUTF-8で、設定と同じフォルダに置きます。ファイル名は半角英数字、ハイフン、アンダースコアと末尾の `.csv` を使えます。アクセスログ・注文明細・検索語・個人情報を含むファイルは使用しません。
+- 検索は `path,clicks,impressions` の末尾に任意で `,position` を追加できます。`上位のページ,クリック数,表示回数,CTR,掲載順位` と `Top pages,Clicks,Impressions,CTR,Position` も受け付けます。CTRは件数から再計算します。閲覧は `path,views` です。各表の先頭列は紹介サイトの公開パスか独自ドメインの正規URLです。対戦トップ、パラメータ付きURL、登録外のURLは除外件数だけを出力します。同じ表での重複は修正してください。
+- 楽天はアカウント全体なら `account`、サイト単独なら `site` を指定します。商品別集計がなければ `file` を省略します。集計があれば自分で管理する商品番号を使い、`id,clicks` か `id,clicks,orders,confirmedYen` に整えます。注文・確定報酬は商品別に確認できた値だけを記入します。商品別の合計から全体の実績を推定しません。
+
+```sh
+node guide/metrics-import.mjs tmp/monthly/input.json metrics-2026-11.private.json
+npm run --silent guide:metrics -- guide/metrics-2026-11.private.json
+```
+
+出力先は `guide/` 直下の新しい非公開ファイルです。既存の記録は上書きしません。
+
 ### 週次の検索と月次の集計
 
 集計前に `npm run guide:build` で紹介サイトの一覧をそろえます。検索対象外のカードと歴代商品も、公開用一覧にあれば月次集計に含められます。例として `/cards/dm01-079/` はファントム・フィッシュ、`/cards/sets/dm01/` は第1弾です。新弾の `/cards/dm26rp4/` も商品特集に含めます。デッキの比較記事や商品特集の閲覧分は個別デッキの順位に含めません。URLは紹介ページの正規パスを使い、検索語・絵柄指定・共有データを含むURLやアクセスログの原文は入力しません。
