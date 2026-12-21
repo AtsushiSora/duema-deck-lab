@@ -41,3 +41,17 @@ test('CPU selects safe Super Hand targets and avoids casting when every legal ta
 test('Super Hand handles infinite creature cost as milling the whole library without hanging or duplicating cards',()=>{const s=setup();give(s,0,'deck',[N,F,L]);give(s,1,'battle',[GEN]);give(s,0,'hand',[SH]);const before=physical(s);act(s,'play');pick(s,s.players[1].battle[0].uid);drain(s);assert.equal(s.players[0].deck.length,0);assert.equal(s.winner,1);assert.deepEqual(physical(s),before);});
 
 test('Zombie cannot recover a spell-only card even when it has the declared Dragon race',()=>{const s=setup();give(s,0,'grave',[BO,'dm26ex2-031',F]);const id=s.players[0].grave[0].uid;play(s,Z,1);pick(s,'ドラゴン');assert.deepEqual(rows(s).filter(a=>a.value).map(a=>a.value),[id]);pick(s,id);assert.ok(s.players[0].grave.some(x=>x.cardId==='dm26ex2-031'));});
+
+test('new DM26-RP4 creature races can be declared after restoring a pending grave recovery',()=>{
+ for(const [id,race] of [['dm26rp4-004','アビス・コマンド'],['dm26rp4-002','ブランアビス'],['dm26rp4-S002','ブランシュアビス']]){
+  const s=setup();
+  give(s,0,'grave',[id,F]);
+  const uid=s.players[0].grave[0].uid;
+  play(s,Z,1);
+  const restored=JSON.parse(JSON.stringify(s));
+  pick(restored,race);
+  pick(restored,uid);
+  assert.ok(restored.players[0].hand.some(x=>x.uid===uid),race);
+  assert.ok(restored.players[0].grave.some(x=>x.cardId===F));
+ }
+});

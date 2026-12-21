@@ -33,7 +33,17 @@ test('Ulfeus casts the selected intrinsic Shield Trigger spell for free, includi
 test('Ulfeus optional cast resumes through JSON and observes spell-casting restrictions',()=>{let s=setup();give(s,0,'grave',[PI]);give(s,0,'hand',[UL,DH]);give(s,1,'battle',[BO]);act(s,'play',a=>a.cardId===UL);s=JSON.parse(JSON.stringify(s));pick(s,s.players[0].hand[0].uid);pick(s,s.players[1].battle[0].uid);assert.ok(s.players[1].grave.some(x=>x.cardId===BO));const t=setup();give(t,0,'grave',[PI]);give(t,0,'hand',[UL,DH]);give(t,1,'battle',['dm26ex4-012']);act(t,'play',a=>a.cardId===UL);assert.deepEqual(rows(t).map(x=>x.value),[null]);pick(t,null);});
 test('Julius can recover one grave spell, including a Twinpact physical card, without summoning or casting it',()=>{const s=setup();give(s,0,'battle',[JU]);give(s,0,'grave',[DH,TW,N]);const uid=s.players[0].grave[1].uid,before=physical(s);attack(s);pick(s,'recover');assert.deepEqual(rows(s).map(x=>x.cardId),[DH,TW]);pick(s,uid);assert.ok(s.players[0].hand.some(x=>x.uid===uid));assert.ok(!s.players[0].battle.some(x=>x.cardId===TW));assert.deepEqual(physical(s),before);});
 test('Julius may instead remove an enemy Cross Gear, with no creature destruction trigger',()=>{const s=setup();give(s,0,'battle',[JU]);give(s,1,'battle',[GEAR]);const uid=s.players[1].battle[0].uid;attack(s);pick(s,'gear');pick(s,uid);assert.ok(s.players[1].grave.some(x=>x.uid===uid));});
-test('Julius may skip and cannot recover through Apul or select sealed Gear',()=>{const s=setup();give(s,0,'battle',[JU]);give(s,0,'grave',[DH]);give(s,1,'battle',[AP,GEAR]);seal(s,1,1);attack(s);assert.deepEqual(rows(s).map(x=>x.value),[null]);pick(s,null);assert.equal(s.players[0].grave.length,1);});
+test('Julius can skip or target a sealed noncreature Gear, while Apul still blocks recovery (QA42660)',()=>{
+ const s=setup();give(s,0,'battle',[JU]);give(s,0,'grave',[DH]);give(s,1,'battle',[AP,GEAR]);
+ const gear=seal(s,1,1);attack(s);
+ assert.deepEqual(rows(s).map(x=>x.value),['gear',null]);
+ const remove=structuredClone(s);
+ pick(s,null);assert.equal(s.players[0].grave.length,1);
+ assert.ok(s.players[1].battle.some(x=>x.uid===gear.uid));
+ pick(remove,'gear');pick(remove,gear.uid);
+ assert.ok(remove.players[1].grave.some(x=>x.uid===gear.uid));
+ assert.equal(remove.players[0].grave.length,1);
+});
 test('Julius target choices survive JSON and GG suppresses his attack trigger',()=>{let s=setup();give(s,0,'battle',[JU]);give(s,0,'grave',[DH]);attack(s);s=JSON.parse(JSON.stringify(s));pick(s,'recover');pick(s,s.players[0].grave[0].uid);assert.equal(s.players[0].hand.length,1);const t=setup();give(t,0,'battle',[JU]);give(t,0,'grave',[DH]);give(t,1,'battle',[GG]);t.players[1].battle[0].under=[inst(N)];attack(t);assert.equal(t.decision.type,'block');});
 test('GG suppresses entry abilities but does not suppress Mariel and Adel continuous locks',()=>{const s=setup();give(s,1,'battle',[GG]);s.players[1].battle[0].under=[inst(N)];cast(s,PE);assert.equal(s.decision,null);give(s,0,'battle',[MR]);assert.ok(e.attackLocked(s,1,s.players[1].battle[0]));const t=setup();give(t,0,'battle',[AD]);give(t,1,'battle',[GEN,F]);assert.ok(e.attackLocked(t,1,t.players[1].battle[1]));});
 test('CPU chooses a race helping its own visible army and uses Julius recovery',()=>{const s=setup();give(s,0,'battle',[PI,UL]);give(s,1,'battle',[N]);cast(s,PE);drain(s);assert.equal(s.players[0].battle.find(x=>x.cardId===PE).g89Race,'エンジェル・コマンド');const t=setup();give(t,0,'battle',[JU]);give(t,0,'grave',[DH]);attack(t);drain(t);assert.ok(t.players[0].hand.some(x=>x.cardId===DH));});
