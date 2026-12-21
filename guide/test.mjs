@@ -1321,6 +1321,51 @@ test('practice, official coverage, historical winners and meta listings have usa
   }
 });
 
+import {twinTactics} from './twin-tactics.mjs';
+test('ツインパクトの両面を区別し、発動条件と唱えた後の行き先を案内する',()=>{
+  const events=recipeData('event-cards.json');
+  const allowed=new Set(appCards.filter(c=>!c.deckSelectionError&&c.limit!==0).map(c=>c.id));
+  const twins=cards.filter(c=>c.faces?.length===2&&c.faces[1].type==='呪文'&&c.faces[0].type.includes('クリーチャー'));
+  const rows=new Map(twins.map(c=>[c.id,get(cardPath(c.id)).split('<details class="strategy">')[1].split('</details>')[0]]));
+  assert(rows.size>=567);
+  for(const [id,body] of rows){
+    assert(body.includes('data-mode="twin"'),id);
+    assert.equal(body.split('<section class="strategy-face">').length,3,id);
+    assert.doesNotMatch(body,/呪文を唱えて墓地へ送ると|片面を使うともう一方も手札からなくなる|唱えた後にマナに置けば/);
+  }
+  const data=recipeData('../dist/details.json').cards;
+  for(const {id,faces} of data){
+    if(!rows.has(id))continue;
+    const plan=rows.get(id).split('<section class="strategy-face">')[0];
+    const front=faces[0].abilityText.normalize('NFKC'),back=faces[1].abilityText.normalize('NFKC');
+    for(const key of ['スマッシュ・バースト','ステイ・バースト','メガ・ラスト・バースト','フレンド・バースト','ラスト・バースト'])
+      if(front.includes(key))assert(plan.includes(key),id+' '+key);
+    if(/^水晶チャージャー/m.test(back))assert(plan.includes('裏向きでマナ'),id);
+    if(/^チャージャー/m.test(back))assert(plan.includes('マナに置く'),id);
+    if(plan.includes('呪文側のS・トリガーで、'))assert.match(back,/^(スーパー・)?S・トリガー/m,id);
+  }
+  for(const [id,phrase] of Object.entries({
+    'dm24bd2-013':'コスト6以下の相手','dm23rp1-037':'8000の相手は1000残る',
+    'dmrp06-054':'6000まで上がる','dmex12-060':'差し引き1枚増える',
+    'dmex04-032':'このカード自体が場に出る','dm22bd1-013':'ドラゴンなら、このカードは手札に戻る',
+    'dm25ex1-021':'行き先は山札の下','dm24ex4-089':'超次元ゾーンに置く',
+    'dm23bd7-003':'自分が2体なら3体差','dm23ex2-005':'各ターン合計3回まで',
+    'dmex17-111':'0枚を選んでも','dmex17-020':'上限はコスト5','dm23rp1-013':'数字は1つ',
+    'dm23rp3-013':'山札やシールドに移された時は使えない','dmbd09-010':'1人の墓地'
+  }))assert(rows.get(id).includes(phrase),id);
+  for(const [id,{plan,faces}] of Object.entries(twinTactics)){
+    assert(Object.values(events).some(decks=>decks[id]),id);
+    const [play,...sides]=rows.get(id).split('<section class="strategy-face">');
+    for(const line of plan)assert(play.includes(escapeHTML(line)),id);
+    assert.equal(faces.length,2);
+    for(const [i,{pair:[peer,title,how],caution}] of faces.entries()){
+      assert(peer!==id&&allowed.has(peer),peer);
+      assert(sides[i].includes('href="'+cardPath(peer)+'"'),id+' '+peer);
+      for(const line of [title,how,caution])assert(sides[i].includes(escapeHTML(line)),id);
+    }
+  }
+});
+
 import {eventTactics} from './event-tactics.mjs';
 test('大会で採用されたカードの固有の勝ち筋・相方と比較対象を掲載し、汎用の提案を混ぜない',()=>{
   const events=JSON.parse(readFileSync(new URL('event-cards.json',import.meta.url)));

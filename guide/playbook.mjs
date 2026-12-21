@@ -1,6 +1,7 @@
 import {entry,attack} from './timing.mjs';
 import {costGuide} from './cost-guide.mjs';
 import {eventTactics} from './event-tactics.mjs';
+import {twinPlan,twinTactics} from './twin-tactics.mjs';
 import mugenTactics from './mugen-tactics.json' with {type:'json'};
 import {manaExchange,handExchange,forcedChoice,brandResponse,blockResponse} from './effect-guidance.mjs';
 // Strategy examples are local editorial guidance, not win rates or rulings.
@@ -15,6 +16,7 @@ const special=/デュエルメイト|デュエリスト|禁断|零龍|キング�
 
 // [role, first decision, setup, closing decision, counterplay, optional perspective]
 const routes={
+  ...Object.fromEntries(Object.entries(twinTactics).map(([id,tactic])=>[id,tactic.plan])),
   ...Object.fromEntries(Object.entries(eventTactics).map(([id,tactic])=>[id,tactic.plan])),
   'dmrp07-s03':[
     '5枚目の呪文から追加ターンを取る',
@@ -224,11 +226,7 @@ function planFor({card,faces,f,t,tags,zone,mode,alternate}){
     '登録された能力欄は空白です。種族やコスト以外の使用条件は現物で確認してください。'];
   if(mode==='unknown')return ['基本情報で判断できる範囲','効果欄が空のため、'+f.civilizationText+'の'+f.costText+'コストという条件とカードの種類から考える。','このカード自体の効果には頼らず、使った時に反応する別の能力を先に用意する。','手札を1枚使っても次の行動が残るか、唱える前に確認する。','組み合わせる相手がいないと手札だけを失うことがある。単独で効果を得られる同コストの候補と比べる。'];
   if(mode==='special')return ['専用ルールと準備を確認','必要なカード、開始時の配置や対戦外の準備を事前に確認する。','同じコストの札と一緒に引いた時、どちらから使えるかを実物の本文で確かめる。','特殊な条件が満たせない時にも、ほかの札で勝ち切れる手順を残す。','条件や効果が不明なまま特定の対策が成立するとは判断できない。使う前にカード情報と裁定を確認する。'];
-  if(mode==='twin'){
-    const spell=faces.find(x=>x.typeText==='呪文'),body=faces.find(x=>x.typeText.includes('クリーチャー'));
-    const first=spell.cost<body.cost?'呪文':'クリーチャー';
-    return ['1枚で2つの役割を補う','呪文は'+spell.cost+'、クリーチャーは'+body.cost+'。'+(spell.cost===body.cost?'同コストなので、今どちらの役目を優先するか決める。':'先に使いやすいのは表記コストが低い'+first+'側。'),'呪文を唱えて墓地へ送ると、同じ手札からクリーチャーとして出す選択肢は消える。','後続が少なければパワー'+body.powerText+'の本体を残す価値と、今すぐ呪文で得られる効果を比較する。','片面を使うともう一方も手札からなくなる。墓地回収を止められる相手には、必要な側を先に使う。'];
-  }
+  if(mode==='twin')return twinPlan(faces,textOf);
   if(type.includes('オーラ'))return ['GRクリーチャーに能力を加える','GR召喚の候補を確認。'+price+'をそろえ、すでにいるGRクリーチャーを強化するか新たに増やすか選ぶ。','攻撃できる味方に付けてすぐに生かすか、別の味方に分けて除去に備える。','付けた味方が離れた時に失う枚数と、攻撃に必要な戦力を比べる。','装着先をまとめて除去されると後続が足りない。オーラを1体に集中させすぎない。'];
   const action=tactic(t,tags,type);
   if(alternate&&alternate.name!=='ムゲンクライム'){

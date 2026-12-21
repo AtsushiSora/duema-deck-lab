@@ -81,7 +81,10 @@ try{
         [preview,'dm23ex1-007','召喚で出た時・攻撃時','dmr05-110'],
         [preview,'dmr19-004','登場時・攻撃時','dm23rp1-013'],
         [origin,'dmrp21-1B','進化元は不要','dm36-070'],
-        [preview,'dm13-011','ほかのウェーブストライカー','dm24rp2-063']
+        [preview,'dm13-011','ほかのウェーブストライカー','dm24rp2-063'],
+        [origin,'dm23bd7-003','相手が5体で自分が1体なら4体差','dm01-080'],
+        [preview,'dm23ex2-005','各ターン合計3回まで','dm24rp1-012'],
+        [origin,'dm23rp3-013','山札やシールドに移された時は使えない','dm23rp1-013']
       ]){
         await page.goto(base+'/cards/'+id+'/');
         await page.locator('#read-tabs a[href="#usage"]').click();

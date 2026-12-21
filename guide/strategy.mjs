@@ -1,6 +1,7 @@
 import {manaExchange} from './effect-guidance.mjs';
 import {featuredPairs} from './playbook.mjs';
 import {eventTactics} from './event-tactics.mjs';
+import {twinTactics} from './twin-tactics.mjs';
 import {attack,change,ddd,destroyed,entry,evolved,summoned,timing} from './timing.mjs';
 // Static strategy examples use only this printing's face, never the simulation flags.
 // Suggested partners are not tournament results. Keep observed pairs in their own sections.
@@ -124,7 +125,7 @@ function caution(face,text,tags){
   if(tags.includes('ブロッカー'))return '能力の支払いや攻撃でタップすると、起こす手段がない限り次の攻撃をブロックできません。止める予定の相手を先に決めておきます。';
   if(tags.includes('スレイヤー'))return 'スレイヤーはバトルそのものが起きないと働きません。バトル前に手札へ戻されると、狙った交換はできません。';
   if(tags.includes('S・トリガー'))return 'シールドから手札に加わる場合と、最初から手札にある場合で使えるタイミングが変わります。手札に来たときの支払いもデッキに用意します。';
-  if(tags.includes('チャージャー'))return '唱えた後にマナに置けば、墓地の呪文を数える能力には使えません。次のターンに必要なマナと、墓地に残したい呪文の枚数を比べましょう。';
+  if(/^(水晶)?チャージャー$/m.test(text))return '手札から唱えた後は墓地のかわりにマナゾーンに置くため、墓地の呪文を数える時には含められません。';
   if(/自分の墓地/.test(text))return '墓地のカードを先にマナや手札へ移すと、参照できる枚数や候補が減ります。相手が墓地を山札に戻せる場合は、準備したターンに使う手もあります。';
   if(attack.test(text))return '攻撃する時の能力を狙うなら、攻撃を宣言できる状態を残します。登場後すぐ動けないときは、相手に1ターン対処されることも考えて出しましょう。';
   if(entry.test(text))return '登場時の効果をもう一度使うなら、一度手札に戻して出し直す手段と、そのためのマナも必要です。';
@@ -339,7 +340,7 @@ function exampleOdds(byID,example,common){
     <p>このカードが1枚以上ある確率は${percent(odds.single)}、両方が1枚以上ある確率は${percent(odds.both)}です。</p><small>掲載構成から無作為に5枚引く計算です。開始時の特殊処理や追加ドローは含みません。同時採用の例で、コンボの成功率ではありません。</small>`;
 }
 export function strategyGuide(card,faces,byID,tagsFor,note,comparison,matchups,example,common,playbook){
-  const tactic=eventTactics[card.id];
+  const tactic=eventTactics[card.id],twin=twinTactics[card.id];
   if(tactic){
     const [peer,body]=tactic.compare;
     comparison={other:byID.get(peer),body,heading:'役割を比べる'};
@@ -347,7 +348,8 @@ export function strategyGuide(card,faces,byID,tagsFor,note,comparison,matchups,e
   const parts=faces.map((face,i)=>{
     const text=face.abilityText.normalize('NFKC').replaceAll('とき','時').replace(/\([^()]*\)/g,'').replace(/^[■◆●\s]+|[ \t]+/gm,'');
     const tags=tagsFor(face);
-    const [id,deck,how]=i===0&&(tactic?.pair||featuredPairs[card.id])||partner(face,text,tags,card.id);
+    const specific=twin?.faces[i]||tactic;
+    const [id,deck,how]=specific?.pair||i===0&&featuredPairs[card.id]||partner(face,text,tags,card.id);
     const other=byID.get(id);
     if(id&&(!other||id===card.id))throw Error('組み合わせを確認 '+card.id+' / '+id);
     const label=face.name?.split(/\s*\/\s*/)[i]||face.name||face.typeText;
@@ -355,18 +357,18 @@ export function strategyGuide(card,faces,byID,tagsFor,note,comparison,matchups,e
     const heading=faces.length>1?'<h3>'+e(label)+'</h3>':'';
     const link=other?'<a href="'+cardPath(id)+'">'+e(other.name)+'</a>':'';
     const wave=/^ウェーブストライカー/m.test(text);
-    const choice=wave?'場にほかのウェーブストライカーが2体以上いることが条件です。'+(entry.test(text)?'登場時の能力を使いたいなら、このクリーチャーを3体目以降に出します。':'条件を維持できるか、攻撃やブロックで仲間を失う前に確認します。'):tactic?'':decision(face,text,tags);
+    const choice=wave?'場にほかのウェーブストライカーが2体以上いることが条件です。'+(entry.test(text)?'登場時の能力を使いたいなら、このクリーチャーを3体目以降に出します。':'条件を維持できるか、攻撃やブロックで仲間を失う前に確認します。'):specific?'':decision(face,text,tags);
     const compare=comparison&&comparison.other.id!==id?'<h4>'+e(comparison.heading||'同じ文明・コストで比較')+'</h4><p><a href="'+cardPath(comparison.other.id)+'">'+e(comparison.other.name)+'</a>'+e(comparison.body)+'</p>':'';
     return '<section class="strategy-face">'+heading+
       (when?'<small>能力のタイミング　'+e(when)+'</small>':'')+
       (choice?'<h4>判断のポイント</h4><p>'+e(choice)+'</p>':'')+
       '<h4>構築例　'+e(deck)+'</h4><p>'+link+e(how)+'</p>'+
-      '<h4>注意点</h4><p>'+e(tactic?.caution||caution(face,text,tags))+'</p>'+
-      compare+(tactic||comparison?.editorial?'':matchups(card.id,i,[id,comparison?.other.id]))+'</section>';
+      '<h4>注意点</h4><p>'+e(specific?.caution||caution(face,text,tags))+'</p>'+
+      (twin?'':compare)+(specific||comparison?.editorial?'':matchups(card.id,i,[id,comparison?.other.id]))+'</section>';
   });
   return '<details class="strategy"><summary>詳しい解説<span>枚数・使い方・対策</span></summary>'+
     (note?'<p class="strategy-note">'+e(note)+'</p>':'')+
-    '<small>以下はカード情報から自動作成した例です。大会での採用例がある場合は別に掲載しています。</small>'+
+    (twin?'<small>両面の使い分けと構築例は当サイトの提案です。採用枚数の目安などはカード情報から自動作成しています。</small>':'<small>以下はカード情報から自動作成した例です。大会での採用例がある場合は別に掲載しています。</small>')+
     (tactic?.faq?'<p><a href="https://dm.takaratomy.co.jp/rule/qa/'+tactic.faq+'/" target="_blank" rel="noopener noreferrer">公式Q&amp;Aで山札が残り3枚の例を確認 ↗</a></p>':'')+
     playbook+parts.join('')+exampleOdds(byID,example,common)+'</details>';
 }
