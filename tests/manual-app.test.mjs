@@ -1,3 +1,4 @@
+import {replayControls} from './replay-controls-fixture.mjs';
 import * as qr2713 from '../dist/qr-ability2713.js';
 import * as playmat from '../dist/playmat.js';
 import * as appFeatures from './app-features-fixture.mjs';
@@ -397,13 +398,14 @@ for(const group of ['hero','rival'])test('finished '+group+' battle can change d
 });
 
 test('ordinary rematch uses the completed matchup snapshot and finished results cannot be counted twice',async()=>{
- const h=harness(e.createGame([PRESETS[0],target],{seed:112,first:0}),{mobile:true});
+ const replay=replayControls();
+ const h=harness(e.createGame([PRESETS[0],target],{seed:112,first:0}),{mobile:true,scrollers:replay.fields});
  h.read("battle.decks=structuredClone([PRESETS[0],fixtureDecks[1]]);battle.decks[0].id='played';battle.decks[1].name='実際に戦った相手';battle.state.winner=1;render();selectedOpp='different';saved.selected='different'");
  assert.match(h.root.innerHTML,/このデッキで 0勝 1敗/);const old=h.read('battle.manualGame');
  await h.click('battle-again');assert.notEqual(h.read('battle.manualGame'),old);assert.equal(h.read('battle.decks[0].id'),'played');assert.equal(h.read('battle.decks[1].name'),'実際に戦った相手');assert.equal(h.read('battle.state.challenge'),undefined);assert.equal(h.read('battle.practice'),true);
  const fresh=h.read('battle.manualGame');await h.click('battle-again');assert.equal(h.read('battle.manualGame'),fresh);
  h.read('battle.state.winner=0;render();render()');assert.match(h.root.innerHTML,/1勝 1敗/);assert.ok(h.read('isOpponentDefeated(battle.decks[1],saved.defeatedDecks,registry)'));
- const data=h.read('JSON.stringify(saved.manualResults)');await h.click('manual-replay');assert.equal(h.read('JSON.stringify(saved.manualResults)'),data);
+ const data=h.read('JSON.stringify(saved.manualResults)');await h.click('manual-replay');assert.equal(replay.range.value,'0');assert.equal(h.read('JSON.stringify(saved.manualResults)'),data);
 });
 
 test('zoom preferences survive a real charge and undo, while slider dragging defers only view replacement',async()=>{
@@ -504,8 +506,63 @@ test('manual log filtering searches the full match, loads older matching entries
 
 test('log report form and screenshot preview keep notes, log filters, private cards and game actions safe on phone and desktop',async()=>{
  for(const mobile of[true,false]){const s=setup();s.log.push({type:'attack',turn:1,player:0,text:'攻撃した'});const h=harness(s,{mobile}),before=JSON.stringify(s);h.read("manualUI.logFilter='attack';manualUI.logLimit=40");await h.click('manual-log');assert.match(mobile?h.read('dialog.innerHTML'):h.root.innerHTML,/manual-bug-report/);await h.click('manual-bug-report');assert.equal(h.read('dialog.open'),true);assert.match(h.read('dialog.innerHTML'),/どのカード/);await h.click('issue-report-preview');assert.match(h.read('dialog.innerHTML'),/issue-card/);assert.equal(JSON.stringify(s),before);
- h.read("screenshotIssue.fields={card:'貴布人 テブルカッケ＝エディ',effect:'超魂Xの効果を使えない',memo:'マナは足りていた',logCount:3}");await h.click('issue-report-preview');assert.match(h.read('dialog.innerHTML'),/スクショして送る/);assert.match(h.read('dialog.innerHTML'),/超魂Xの効果を使えない/);assert.match(h.read('dialog.innerHTML'),/攻撃した/);assert.ok(!h.read('dialog.innerHTML').includes('textarea'));await h.click('issue-report-edit');assert.match(h.read('dialog.innerHTML'),/マナは足りていた/);await h.click('issue-report-log');assert.match(h.read('dialog.innerHTML'),/対戦ログ/);assert.equal(h.read('manualUI.logFilter'),'attack');assert.equal(h.read('manualUI.logLimit'),40);assert.equal(JSON.stringify(s),before);
+ h.read("screenshotIssue.fields={card:'貴布人 テブルカッケ＝エディ',effect:'超魂Xの効果を使えない',memo:'マナは足りていた',logCount:3}");await h.click('issue-report-preview');assert.match(h.read('dialog.innerHTML'),/報告内容を確認/);assert.match(h.read('dialog.innerHTML'),/この画面のスクショ/);assert.match(h.read('dialog.innerHTML'),/報告文をコピー/);assert.match(h.read('dialog.innerHTML'),/超魂Xの効果を使えない/);assert.match(h.read('dialog.innerHTML'),/攻撃した/);assert.ok(!h.read('dialog.innerHTML').includes('textarea'));await h.click('issue-report-edit');assert.match(h.read('dialog.innerHTML'),/マナは足りていた/);await h.click('issue-report-log');assert.match(h.read('dialog.innerHTML'),/対戦ログ/);assert.equal(h.read('manualUI.logFilter'),'attack');assert.equal(h.read('manualUI.logLimit'),40);assert.equal(JSON.stringify(s),before);
  }
+});
+test('report handoff only shares edited fields and frozen turn information after an explicit request',async()=>{
+ const s=setup(),h=harness(s,{mobile:true,scrollers:{'#battle-report-note':{value:'場を離れない'}}});
+ s.log.push({type:'attack',player:0,turn:1,text:'PRIVATE_LOG'});
+ h.read(`
+  location.origin='https://duema-deck-lab.com';
+  globalThis.BroadcastChannel=class {
+   constructor(name){globalThis.port=this;this.name=name;}
+   postMessage(value){globalThis.sent=value;}
+   close(){this.closed=true;}
+  };
+  window.open=(url,target,options)=>{globalThis.tab={url,target,options}};
+  battle.decks=[{name:'PRIVATE_DECK'}];battle.accountSecret='PRIVATE_ACCOUNT';
+ `);
+ await h.click('manual-bug-report');
+ h.read("screenshotIssue.fields={card:'カードA',effect:'能力を使えない',memo:'マナあり',logCount:3};battle.state.actions+=7");
+ await h.click('issue-report-preview');
+ assert.match(h.read('dialog.innerHTML'),/フォームに引き継ぐ/);
+ assert.equal(h.read('typeof port'),'undefined');
+ await h.click('issue-open-form',{source:'preview'});
+ assert.equal(h.read('typeof sent'),'undefined');
+ const url=new URL(h.read('tab.url'),'https://duema-deck-lab.com/');
+ assert.equal(url.origin,'https://duema-deck-lab.com');
+ assert.equal(url.pathname,'/contact/');
+ assert.equal(url.search,'');
+ assert.match(url.hash,/^#card-report\?version=[\d.]+&transfer=[a-f0-9-]{36}$/);
+ assert.equal(h.read('tab.options'),'noopener,noreferrer');
+ h.read("port.onmessage({data:'invalid'})");
+ assert.equal(h.read('typeof sent'),'undefined');
+ h.read("port.onmessage({data:'ready'})");
+ assert.equal(h.read('port.closed'),true);
+ const packet=JSON.parse(h.read('JSON.stringify(sent)'));
+ assert.equal(packet.card,'カードA');
+ assert.equal(packet.problem,'能力を使えない\nマナあり');
+ assert.equal(packet.scene,'CPU対戦');
+ assert(packet.context.includes('操作 '+(s.actions-7)));
+ assert(!JSON.stringify(packet).includes('PRIVATE'));
+ give(s,0,'battle',['dm01-108']);
+ const active=s.players[0].battle[0];
+ active.artId='dm18-138';
+ await h.click('manual-status',{player:'0',uid:active.uid});
+ assert.match(h.read('dialog.innerHTML'),/data-action="battle-report-card" data-id="dm01-108" data-art-id="dm18-138"/);
+ await h.click('battle-report-card',{id:'dm01-108',artId:active.artId});
+ assert.match(h.read('dialog.innerHTML'),/data-print="dm18-138"/);
+ await h.click('issue-open-form',{source:'note',print:active.artId});
+ h.read("port.onmessage({data:'ready'})");
+ assert.equal(h.read('sent.number'),'dm18-138');
+ assert.equal(h.read('sent.problem'),'場を離れない');
+ assert(!h.read('JSON.stringify(sent)').includes('PRIVATE'));
+ await h.click('issue-open-form',{source:'note',print:'dmc66-026'});
+ h.read("port.onmessage({data:'ready'})");
+ assert.equal(h.read('sent.number'),'dm01-108');
+ h.read("location.origin='https://atsushisora.github.io';showBattleReport('dm18-138')");
+ assert.doesNotMatch(h.read('dialog.innerHTML'),/issue-open-form/);
+ assert.match(h.read('dialog.innerHTML'),/number=dm18-138/);
 });
 test('report preview keeps the captured log context and a different battle starts a fresh report',async()=>{
  const s=setup(),h=harness(s,{mobile:true});await h.click('manual-log');await h.click('manual-bug-report');h.read("screenshotIssue.fields={card:'カードA',effect:'使えない効果',memo:'メモ',logCount:3};battle.state.log.push({type:'attack',turn:1,player:0,text:'報告を開いた後の処理'})");await h.click('issue-report-preview');assert.ok(!h.read('dialog.innerHTML').includes('報告を開いた後の処理'));h.read("battle={...battle,state:structuredClone(battle.state)};startScreenshotIssue()");assert.equal(h.read('screenshotIssue.fields.card'),'');assert.equal(h.read('screenshotIssue.fields.memo'),'');

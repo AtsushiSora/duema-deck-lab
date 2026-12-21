@@ -1,3 +1,4 @@
+import {replayControls} from './replay-controls-fixture.mjs';
 import {createPlaymatController,createPlaymatStore} from '../dist/playmat.js';
 import * as championLibrary from '../dist/champions.js';
 import * as starterLibrary from '../dist/starter25.js';
@@ -91,7 +92,16 @@ test('switching from observation to a manual match restores human play and pract
 test('spectator card status stays read only and replay identifies both CPUs',()=>{
  const h=harness();h.read("renderManual=()=>{};first='first';beginManualBattle(PRESETS[0],PRESETS[1],{spectator:true});scheduleAI=()=>{};manualUI.spectator=true;const piece=battle.state.players[0].hand.shift();battle.state.players[0].battle.push(piece);const stateBeforeInspect=JSON.stringify(battle.state);showManualStatus(0,piece.uid)");
  assert.ok(!h.dialog.innerHTML.includes('data-action="battle-step"'));assert.ok(!h.dialog.innerHTML.includes('data-action="manual-creature"'));assert.equal(h.read('JSON.stringify(battle.state)===stateBeforeInspect'),true);
- h.read("replayData={spectator:true,state:battle.state,title:'CPUの観戦記録'};replayIndex=0;renderReplay()");assert.match(h.root.innerHTML,/CPU [12]/);assert.ok(!/自分：|相手：| · 自分<| · 相手</.test(h.root.innerHTML));
+ const {fields,range,summary,seek}=replayControls();
+ Object.assign(h.fields,fields);
+ h.read("battle.state.log=[0,1].map(player=>({type:'attack',turn:1,text:'攻撃',player}));replayData={spectator:true,state:battle.state,title:'CPUの観戦記録'};replayIndex=0;renderReplay()");
+ assert.equal(range.value,'0');
+ assert.match(summary.textContent,/^CPU 1：/);
+ seek(1);
+ assert.match(summary.textContent,/^CPU 2：/);
+ assert.equal(fields['#replay-list'].children[1]['aria-current'],'step');
+ assert.equal(fields['#replay-list'].children[0]['aria-current'],undefined);
+ assert.match(h.root.innerHTML,/CPU [12]/);assert.ok(!/自分：|相手：| · 自分<| · 相手</.test(h.root.innerHTML));
 });
 
 

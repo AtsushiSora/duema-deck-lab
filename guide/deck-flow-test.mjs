@@ -185,6 +185,86 @@ async function verifyOwned(){
   }
   console.log('Owned deck, URL and cross-tab printing choices OK');
 }
+async function verifyReportDraft(){
+  assert(combined);
+  await page.goto(app+'/');
+  await page.locator('.dashboard-grid [data-view="duel"]').tap();
+  await page.locator('[data-view="beginner"]:visible').first().tap();
+  await tap('beginner-start');
+  await tap('close-dialog');
+  await tap('manual-log');
+  await tap('manual-bug-report');
+  const card='テスト & カード',effect='処理が進まない <確認>',memo='手順1\n手順2';
+  await page.fill('#issue-card',card);
+  await page.fill('#issue-effect',effect);
+  await page.fill('#issue-memo',memo);
+  await tap('issue-report-preview');
+  const contextLine=await page.innerText('.screenshot-report-context');
+  const [tab]=await Promise.all([context.waitForEvent('page'),tap('issue-open-form')]);
+  await tab.locator('#report-status').filter({hasText:'引き継ぎました'}).waitFor();
+  assert.equal(await tab.evaluate(()=>window.opener===null),true);
+  assert.match(tab.url(),/^https:\/\/duema-deck-lab\.com\/contact\/#card-report\?version=[\d.]+$/);
+  assert.equal(await tab.inputValue('[name=card]'),card);
+  assert.equal(await tab.inputValue('[name=scene]'),'CPU対戦');
+  assert.equal(await tab.inputValue('[name=problem]'),effect+'\n'+memo);
+  assert((await tab.innerText('#report-version')).includes('チュートリアル · '+contextLine.replace('TURN','ターン')));
+  assert(!await tab.evaluate(()=>[JSON.stringify(localStorage),JSON.stringify(sessionStorage)].some(s=>s.includes('手順1'))));
+  await tab.evaluate(()=>Object.defineProperty(navigator,'clipboard',{value:undefined}));
+  await tab.locator('[name=problem]').fill('編集後の状況');
+  await tab.locator('#copy-report').tap();
+  const text=await tab.inputValue('#report-text');
+  assert(text.includes('編集後の状況')&&text.includes('対戦状況：')&&text.includes(card));
+  assert(!text.includes(effect)&&!text.includes('直近のログ')&&!text.includes(deck.name));
+  await tab.reload();
+  await tab.locator('#report-fields').waitFor();
+  assert.equal(await tab.inputValue('[name=problem]'),'');
+  await returnToApp(tab);
+  await tap('issue-report-edit');
+  assert.equal(await page.inputValue('#issue-memo'),memo);
+  await tap('issue-report-log');
+  await tap('close-dialog');
+  assert.equal(await page.locator('#dialog[open]').count(),0);
+  await tap('manual-options');
+  await tap('battle-report');
+  const note=page.locator('#battle-report-note');
+  await note.fill('試'.repeat(1201));
+  await tap('issue-open-form');
+  assert.match(await page.innerText('#report-transfer-status'),/1,200文字/);
+  assert.equal((await note.inputValue()).length,1201);
+  await note.fill('対戦メモのみ');
+  const [draft]=await Promise.all([context.waitForEvent('page'),tap('issue-open-form')]);
+  await draft.locator('#report-status').filter({hasText:'引き継ぎました'}).waitFor();
+  assert.equal(await draft.inputValue('[name=card]'),'');
+  assert.equal(await draft.inputValue('[name=number]'),'');
+  assert.equal(await draft.inputValue('[name=problem]'),'対戦メモのみ');
+  await returnToApp(draft);
+  assert.equal(await note.inputValue(),'対戦メモのみ');
+  await tap('close-dialog');
+  // A slow app must not replace a user's first edit, even if they clear it again.
+  const late=await context.newPage();
+  await late.addInitScript(()=>{
+    window.BroadcastChannel=class {
+      constructor(){window.testChannel=this}
+      postMessage(data){this.ready=data}
+      close(){this.closed=true}
+    };
+  });
+  const transfer=app+'/contact/#card-report?version=1.0.0&transfer=11111111-1111-1111-1111-111111111111';
+  await late.goto(transfer);
+  await late.locator('#report-fields').waitFor();
+  assert.equal(await late.evaluate(()=>testChannel.ready),'ready');
+  await late.fill('[name=problem]','入力中');
+  await late.fill('[name=problem]','');
+  assert(await late.evaluate(()=>testChannel.closed&&!testChannel.onmessage));
+  await late.goto('about:blank');
+  await late.goto(transfer);
+  await late.locator('#report-fields').waitFor();
+  await late.evaluate(()=>testChannel.onmessage({data:{card:'引き継がない',number:'',scene:'CPU対戦',problem:'長'.repeat(1201),context:'ターン 1'}}));
+  assert.equal(await late.inputValue('[name=card]'),'');
+  assert.match(await late.innerText('#report-status'),/受け取れませんでした/);
+  await returnToApp(late);
+  console.log('Battle report draft, manual edit protection, invalid packet and return to board OK');
+}
 async function verifyDeckFlow(){
   if(combined){
     await page.goto(app+'/');
@@ -304,7 +384,8 @@ async function verifyDeckFlow(){
   }
 }
 try{
-  if(process.argv.includes('--owned-only')){
+  if(process.argv.includes('--report-only'))await verifyReportDraft();
+  else if(process.argv.includes('--owned-only')){
     assert(combined);
     await verifyOwned();
   }else await verifyDeckFlow();

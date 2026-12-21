@@ -290,6 +290,57 @@ function cardReportLink(c,printing){
  const label=c?'このカードの不具合を報告':'カードの不具合を報告';
  return `<a class="card-report-link" href="${esc(url+'?version='+APP_VERSION+fields)}" target="_blank" rel="noopener noreferrer">${home?icon('issue',26):''}<span>${label}</span>${home?icon('chevron',16):'<span aria-hidden="true">↗</span>'}</a>`;
 }
+// Only the same-origin form can receive a draft. Never put user text or logs in a URL.
+function canTransferReport(){
+ return location.origin==='https://duema-deck-lab.com'&&typeof BroadcastChannel==='function'&&typeof crypto.randomUUID==='function';
+}
+function reportFormEntry(source,c,artId){
+ const printing=c&&cardPrinting(c.id,artId)?.id;
+ if(!canTransferReport())return cardReportLink(c,printing);
+ return `<button class="btn full mt16" data-action="issue-open-form" data-source="${source}" data-print="${esc(printing||'')}">報告フォームに引き継ぐ ↗</button><p class="small mt8" role="status" id="report-transfer-status">入力内容と対戦状況（ターン・操作番号など）だけを渡します。対戦ログや手札は含みません。送信前に内容を編集できます。</p>`;
+}
+function openReportDraft(source,print){
+ if(!dialog.open||!battle||view!=='manual'||!['preview','note'].includes(source)||!canTransferReport())return;
+ const preview=source==='preview';
+ if(preview&&(!screenshotIssue||screenshotIssueOwner!==battle))return;
+ const c=!preview&&reportCardId?card(reportCardId):null;
+ const fields=preview?screenshotIssue.fields:null;
+ const {turn,step,mode,phase}=preview?screenshotIssue.report:captureScreenshotReport(battle,APP_VERSION);
+ const label=battle.practiceScenario?.beginner?'チュートリアル':battle.practiceScenario?'盤面練習':mode;
+ const name=fields?.card.trim()||c?.name||'';
+ const note=$('#battle-report-note')?.value.trim()||'';
+ const problem=preview?[fields.effect.trim(),fields.memo.trim()].filter(Boolean).join('\n'):
+   (name&&note.startsWith(name+'：')?note.slice(name.length+1).trim():note);
+ const status=$('#report-transfer-status');
+ if(problem.length>1200){
+  if(status)status.textContent='フォームに引き継げるのは1,200文字までです。メモを短くするか、報告用ファイルに保存してください。';
+  return;
+ }
+ const number=c?(cardPrinting(c.id,print)?.id||c.id):'';
+ const draft={card:name,number,problem,scene:battle.tournamentId||battle.spectator?'大会・自動対戦':'CPU対戦',context:label+' · ターン '+turn+' · '+phase+' · 操作 '+step};
+ const key=crypto.randomUUID();
+ let channel,expiry;
+ try{
+  channel=new BroadcastChannel('card-report-'+key);
+  if(status)status.textContent='フォームを開いています。元の画面はそのままにしてください。';
+  expiry=setTimeout(()=>{
+   channel.close();
+   if(status)status.innerHTML='引き継げませんでした。内容をコピーしてフォームに貼り付けてください。'+cardReportLink(c,number);
+  },30000);
+  channel.onmessage=event=>{
+   if(event.data!=='ready')return;
+   clearTimeout(expiry);
+   channel.postMessage(draft);
+   channel.close();
+   if(status)status.textContent='報告フォームに引き継ぎました。メールの送信はまだです。';
+  };
+  window.open('/contact/#card-report?version='+APP_VERSION+'&transfer='+key,'_blank','noopener,noreferrer');
+ }catch{
+  clearTimeout(expiry);
+  channel?.close();
+  if(status)status.innerHTML='引き継げませんでした。入力内容をコピーしてフォームに貼り付けてください。'+cardReportLink(c,number);
+ }
+}
 function homeHelp(){
  if(!guidePage('/contact/'))return '';
  const link=(path,label,symbol)=>`<a href="${guidePage(path)}" target="_blank" rel="noopener noreferrer">${symbol?icon(symbol,18):''}${label}</a>`;
@@ -839,14 +890,15 @@ function showSpectatorZone(owner,zone){
 function showManualStatus(player,uid){
  if(!battle)return;const s=battle.state,m=creatureStatusModel(s,player,uid);if(!m)return;
  const hyper=hyperModeModel(s,player,uid),controls=manualModel(s,manualUI);
+ const artId=s.players[player].battle.find(x=>x.uid===uid)?.artId||'';
  const rinne=player===0?controls.rinne.find(a=>a.uid===uid):null;
  const stay=!battle.spectator&&player===0&&controls.human?controls.actions.find(a=>a.g2721StayBurst&&a.uid===uid):null;
  const choice=!battle.spectator&&boardChoice(s,manualUI,player,'battle',uid),attack=!battle.spectator&&!player&&controls.actions.some(a=>a.player===0&&a.kind==='attack'&&a.uid===uid);
- showDialog('カードの状態',creatureStatusHTML(s,player,uid,{art})+graveSummonStatusHTML(s,player,uid)+(hyper?`<p class="small mt16">${esc(hyper.reason)}</p>`:''),`${rinne?rinneActionHTML(rinne,controls.context):''}${stay?`<button class="btn primary" data-action="battle-step" data-index="${stay.id}">ステイ・バーストを使う</button>`:''}${!battle.spectator&&player===0&&hyper?.action?`<button class="btn primary" data-action="battle-step" data-index="${hyper.action.id}">${hyper.need===2?'OVERハイパー化する':'ハイパー化する'}</button>`:''}${choice||attack?`<button class="btn primary" data-action="manual-creature" data-player="${player}" data-uid="${esc(uid)}">${choice?'このカードを選ぶ':'攻撃先を選ぶ'}</button>`:''}${m.id?`<button class="btn" data-action="card-detail" data-id="${esc(m.id)}">能力を見る</button><button class="btn" data-action="battle-report-card" data-id="${esc(m.id)}">不具合を記録</button>`:''}<button class="btn" data-action="close-dialog">盤面に戻る</button>`);
+ showDialog('カードの状態',creatureStatusHTML(s,player,uid,{art})+graveSummonStatusHTML(s,player,uid)+(hyper?`<p class="small mt16">${esc(hyper.reason)}</p>`:''),`${rinne?rinneActionHTML(rinne,controls.context):''}${stay?`<button class="btn primary" data-action="battle-step" data-index="${stay.id}">ステイ・バーストを使う</button>`:''}${!battle.spectator&&player===0&&hyper?.action?`<button class="btn primary" data-action="battle-step" data-index="${hyper.action.id}">${hyper.need===2?'OVERハイパー化する':'ハイパー化する'}</button>`:''}${choice||attack?`<button class="btn primary" data-action="manual-creature" data-player="${player}" data-uid="${esc(uid)}">${choice?'このカードを選ぶ':'攻撃先を選ぶ'}</button>`:''}${m.id?`<button class="btn" data-action="card-detail" data-id="${esc(m.id)}" data-art-id="${esc(artId)}">能力を見る</button><button class="btn" data-action="battle-report-card" data-id="${esc(m.id)}" data-art-id="${esc(artId)}">不具合を記録</button>`:''}<button class="btn" data-action="close-dialog">盤面に戻る</button>`);
 }
-function showBattleReport(){
+function showBattleReport(artId){
  if(!battle)return;const s=battle.state,last=battle.recentActions?.at(-1);
- showDialog('不具合報告用に保存',`<p class="report-summary">v${APP_VERSION} · ターン${displayTurn(s)} · ${s.actions}回目の操作<br>${esc(last?.action.label||'直前の操作はまだありません')}</p>${reportCardId?`<p class="notice mb16">対象カード：${esc(card(reportCardId)?.name||reportCardId)}</p>`:''}<label class="small">気になったこと（任意）<textarea id="battle-report-note" class="field report-note" maxlength="4000" placeholder="例：EXライフのシールドがあるのに除去された">${reportCardId?esc((card(reportCardId)?.name||reportCardId)+'：'):''}</textarea></label><p class="small mt16">再現用のファイルには、直前の操作・対戦ログ・全カードの配置を保存します。CPUの手札・山札も含みます。ファイルは端末に保存され、送信はされません。</p>${cardReportLink(reportCardId?card(reportCardId):null)}<details class="mt16"><summary>直近のログを見る</summary><div class="report-log-preview">${aiResultCues({...aiPublicSnapshot(s),logIndex:Math.max(0,s.log.length-12)},s,{spectator:!!battle.spectator}).map(cue=>esc(cue.text)).join('\n')}</div></details>`,`<button class="btn primary" data-action="save-battle-report">報告用ファイルを保存</button><button class="btn" data-action="close-dialog">対戦に戻る</button>`);
+ showDialog('不具合報告用に保存',`<p class="report-summary">v${APP_VERSION} · ターン${displayTurn(s)} · ${s.actions}回目の操作<br>${esc(last?.action.label||'直前の操作はまだありません')}</p>${reportCardId?`<p class="notice mb16">対象カード：${esc(card(reportCardId)?.name||reportCardId)}</p>`:''}<label class="small">気になったこと（任意）<textarea id="battle-report-note" class="field report-note" maxlength="4000" placeholder="例：EXライフのシールドがあるのに除去された">${reportCardId?esc((card(reportCardId)?.name||reportCardId)+'：'):''}</textarea></label><p class="small mt16">再現用のファイルには、直前の操作・対戦ログ・全カードの配置を保存します。CPUの手札・山札も含みます。ファイルは端末に保存され、送信はされません。</p>${reportFormEntry('note',reportCardId?card(reportCardId):null,artId)}<details class="mt16"><summary>直近のログを見る</summary><div class="report-log-preview">${aiResultCues({...aiPublicSnapshot(s),logIndex:Math.max(0,s.log.length-12)},s,{spectator:!!battle.spectator}).map(cue=>esc(cue.text)).join('\n')}</div></details>`,`<button class="btn primary" data-action="save-battle-report">報告用ファイルを保存</button><button class="btn" data-action="close-dialog">対戦に戻る</button>`);
 }
 function saveBattleReport(){
  if(!battle)return;const report=createBattleReport(battle,{appVersion:APP_VERSION,engineVersion:ENGINE_VERSION,rules:RULE_VERSION,aiVersion:AI_VERSION,note:$('#battle-report-note')?.value||'',viewport:{width:window.innerWidth,height:window.innerHeight}});
@@ -1273,14 +1325,14 @@ function startScreenshotIssue(){
 }
 function showScreenshotIssueForm(){
  if(!screenshotIssue||screenshotIssueOwner!==battle)return;
- showDialog('不具合を報告',screenshotReportFormHTML(screenshotIssue.fields),'<button class="btn" data-action="issue-report-log">ログに戻る</button><button class="btn primary" data-action="issue-report-preview">スクショ用にまとめる</button>');const content=$('#dialog .dialog-content');if(content)content.scrollTop=0;
+ showDialog('不具合を報告',screenshotReportFormHTML(screenshotIssue.fields),'<button class="btn" data-action="issue-report-log">ログに戻る</button><button class="btn primary" data-action="issue-report-preview">報告内容を確認</button>');const content=$('#dialog .dialog-content');if(content)content.scrollTop=0;
 }
 function updateScreenshotIssueField(el){if(!screenshotIssue||screenshotIssueOwner!==battle)return;const field=el.dataset?.issueField;if(['card','effect','memo','logCount'].includes(field))screenshotIssue.fields=screenshotReportFields({...screenshotIssue.fields,[field]:el.value});}
 function showScreenshotIssuePreview(){
  if(!screenshotIssue||screenshotIssueOwner!==battle)return;
  for(const id of ['issue-card','issue-effect','issue-memo','issue-log-count']){const el=$('#'+id);if(el)updateScreenshotIssueField(el);}
  const values=screenshotIssue.fields;if(!values.card.trim()||!values.effect.trim()){toast('カード名と、使えなかった効果を記入してください');$('#'+(!values.card.trim()?'issue-card':'issue-effect'))?.focus?.();return;}
- showDialog('報告内容を確認',screenshotReportPreviewHTML(screenshotIssue.report,values)+cardReportLink(),'<button class="btn" data-action="issue-copy">報告文をコピー</button><button class="btn" data-action="issue-report-edit">内容を直す</button><button class="btn primary" data-action="issue-report-log">ログに戻る</button>');dialog.classList?.add('screenshot-report-dialog');const content=$('#dialog .dialog-content');if(content)content.scrollTop=0;
+ showDialog('報告内容を確認',screenshotReportPreviewHTML(screenshotIssue.report,values)+reportFormEntry('preview'),'<button class="btn" data-action="issue-copy">報告文をコピー</button><button class="btn" data-action="issue-report-edit">内容を直す</button><button class="btn primary" data-action="issue-report-log">ログに戻る</button>');dialog.classList?.add('screenshot-report-dialog');const content=$('#dialog .dialog-content');if(content)content.scrollTop=0;
 }
 function showManualLog(){if(!battle)return;showDialog('対戦ログ',manualLogHTML(battle.state,{spectator:!!battle.spectator,filter:manualUI.logFilter,limit:manualUI.logLimit}),`<button class="btn primary" data-action="close-dialog">盤面に戻る</button>`);manualLogDialogOpen=true;}
 function refreshManualLog(){if(!battle)return;if(manualLogDialogOpen&&dialog.open)showManualLog();else{manualUI.logOpen=true;render();}}
@@ -1289,7 +1341,7 @@ function abilityHTML(f){if(!f.abilityText)return esc((f.missingFields||[]).inclu
 function showCard(id,{choice='',returnToLog=false,artId}={}){if(detailsLoader&&!detailsLoader.loaded){showDetailsForCard(id,{choice,returnToLog,artId});return;}const c=card(id);if(!c)return;const guideDeck=view==='editor'?edit:view==='deck'?saved.decks.find(d=>d.id===deckViewId):null;
  if(guideDeck)artId??=deckCardArt(guideDeck,id);
  const guideHref=guideDeck&&!c.deckSelectionError?guideURL(view,id,artId,location.hostname):'';
- const faces=cardFaces(c),ownHand=battle&&view==='manual'&&!battle.spectator&&battle.state.players[0].hand.find(x=>x.cardId===c.id),readiness=ownHand?handCardModel(battle.state,ownHand.uid,manualUI.hand===ownHand.uid?manualUI.handFace:preferredHandFace(battle.state,ownHand.uid)):null;showDialog(c.name,`${choice?`<section class="choice-detail-context" aria-label="確認中の選択肢"><small>確認中の選択肢</small><strong>${esc(choice)}</strong></section>`:''}${readiness?`<p class="notice mt8" role="status">${esc(readiness.status)}</p>`:''}${virtualRuleNote2761(c)}<div class="card-info-head">${art(id,{artId,strictPrint:!!guideDeck})}<div>${guideDeck&&guideDeck.cardArt?.[id]?.length?`<strong class="small">${artId&&artId!==id?esc(artId.toUpperCase()):'標準の絵柄'}</strong>`:''}${c.supported?'':'<span class="badge">効果の自動処理 未対応</span>'}<p class="small mt8">${faces.length>1?`${faces.length}面のカード情報`:faces.length?'名前・文明・コスト・種類・能力文を登録済み':'カード名のみ登録済み'}</p><p class="source-note mt8">公式情報確認：${esc(c.detailCheckedAt||detailsMetadata.checkedAt||metadata.checkedAt)}</p>${guideHref?`<a class="btn sm mt8" href="${esc(guideHref)}" target="_blank" rel="noopener noreferrer">詳細・購入ページへ ↗</a>`:''}</div></div>${c.deckSelectionError?`<p class="notice mt16">${esc(c.deckSelectionError)}</p>`:!c.supported?'<p class="small mt16">デッキ登録・編集に利用できます。対戦効果は未対応です。</p>':''}${faces.length?faces.map((f,i)=>`<section class="card-face mt24"><div class="row gap8 mb16">${faces.length>1?`<span class="badge">面 ${i+1}</span>`:''}<h3>${esc(f.name||c.name)}</h3></div><dl class="card-info-grid"><div><dt>文明</dt><dd>${esc(civilizationLabel(f))}</dd></div><div><dt>コスト</dt><dd>${esc(f.costText||'未掲載')}</dd></div><div class="wide"><dt>種類</dt><dd>${esc(f.typeText||'未掲載')}</dd></div></dl><h4 class="mt16">能力文</h4><div class="ability-text mt8">${abilityHTML(f)}</div>${f.race||f.powerText?`<p class="source-note mt16">${f.race?`種族：${esc(f.race)}`:''}${f.race&&f.powerText?' · ':''}${f.powerText?`パワー：${esc(f.powerText)}`:''}</p>`:''}${f.missingFields?.length?'<p class="source-note mt16">公式ページに情報がない欄は「未掲載」としています。</p>':''}</section>`).join(''):`<div class="mt16">${notice('詳細情報は未登録です。公式のカード情報を確認してください。','amber')}</div>`}<p class="source-note mt24">使用制限・特殊な構築条件は、このカード情報だけでは判定していません。</p><a class="details-link mt8" href="${esc(c.detailSource||c.source)}" target="_blank" rel="noopener">公式のカード情報を開く ↗</a>${guideHref?cardReportLink(c,artId):''}`,`${battle&&view==='manual'?`<button class="btn" data-action="battle-report-card" data-id="${esc(c.id)}">このカードの不具合を記録</button>`:''}${returnToLog?'<button class="btn primary" data-action="manual-log-return">元のログに戻る</button>':choice?'<button class="btn primary" data-action="close-dialog">効果の選択に戻る</button>':''}`);logCardReturnActive=returnToLog;}
+ const faces=cardFaces(c),ownHand=battle&&view==='manual'&&!battle.spectator&&battle.state.players[0].hand.find(x=>x.cardId===c.id),readiness=ownHand?handCardModel(battle.state,ownHand.uid,manualUI.hand===ownHand.uid?manualUI.handFace:preferredHandFace(battle.state,ownHand.uid)):null;showDialog(c.name,`${choice?`<section class="choice-detail-context" aria-label="確認中の選択肢"><small>確認中の選択肢</small><strong>${esc(choice)}</strong></section>`:''}${readiness?`<p class="notice mt8" role="status">${esc(readiness.status)}</p>`:''}${virtualRuleNote2761(c)}<div class="card-info-head">${art(id,{artId,strictPrint:!!guideDeck})}<div>${guideDeck&&guideDeck.cardArt?.[id]?.length?`<strong class="small">${artId&&artId!==id?esc(artId.toUpperCase()):'標準の絵柄'}</strong>`:''}${c.supported?'':'<span class="badge">効果の自動処理 未対応</span>'}<p class="small mt8">${faces.length>1?`${faces.length}面のカード情報`:faces.length?'名前・文明・コスト・種類・能力文を登録済み':'カード名のみ登録済み'}</p><p class="source-note mt8">公式情報確認：${esc(c.detailCheckedAt||detailsMetadata.checkedAt||metadata.checkedAt)}</p>${guideHref?`<a class="btn sm mt8" href="${esc(guideHref)}" target="_blank" rel="noopener noreferrer">詳細・購入ページへ ↗</a>`:''}</div></div>${c.deckSelectionError?`<p class="notice mt16">${esc(c.deckSelectionError)}</p>`:!c.supported?'<p class="small mt16">デッキ登録・編集に利用できます。対戦効果は未対応です。</p>':''}${faces.length?faces.map((f,i)=>`<section class="card-face mt24"><div class="row gap8 mb16">${faces.length>1?`<span class="badge">面 ${i+1}</span>`:''}<h3>${esc(f.name||c.name)}</h3></div><dl class="card-info-grid"><div><dt>文明</dt><dd>${esc(civilizationLabel(f))}</dd></div><div><dt>コスト</dt><dd>${esc(f.costText||'未掲載')}</dd></div><div class="wide"><dt>種類</dt><dd>${esc(f.typeText||'未掲載')}</dd></div></dl><h4 class="mt16">能力文</h4><div class="ability-text mt8">${abilityHTML(f)}</div>${f.race||f.powerText?`<p class="source-note mt16">${f.race?`種族：${esc(f.race)}`:''}${f.race&&f.powerText?' · ':''}${f.powerText?`パワー：${esc(f.powerText)}`:''}</p>`:''}${f.missingFields?.length?'<p class="source-note mt16">公式ページに情報がない欄は「未掲載」としています。</p>':''}</section>`).join(''):`<div class="mt16">${notice('詳細情報は未登録です。公式のカード情報を確認してください。','amber')}</div>`}<p class="source-note mt24">使用制限・特殊な構築条件は、このカード情報だけでは判定していません。</p><a class="details-link mt8" href="${esc(c.detailSource||c.source)}" target="_blank" rel="noopener">公式のカード情報を開く ↗</a>${guideHref?cardReportLink(c,artId):''}`,`${battle&&view==='manual'?`<button class="btn" data-action="battle-report-card" data-id="${esc(c.id)}" data-art-id="${esc(artId||'')}">このカードの不具合を記録</button>`:''}${returnToLog?'<button class="btn primary" data-action="manual-log-return">元のログに戻る</button>':choice?'<button class="btn primary" data-action="close-dialog">効果の選択に戻る</button>':''}`);logCardReturnActive=returnToLog;}
 function showDeck(d){if(!d)return;if(saved.decks.some(x=>x.id===d.id)){openSavedDeck(d);return;}showDialog(deckTitle(d),`${tournamentHTML(d)}${starter25SourceHTML(d)}${d.category==='環境'?`<div class="mb16">${notice(coverage(d).unsupported?'登録・編集に利用できます。効果込みの対戦は準備中です。':'手動・自動対戦で使えます。',coverage(d).unsupported?'amber':'green')}</div>`:''}<div class="row spread mb16"><span class="badge">${formatLabel(deckFormat(d))}</span><span class="small">${sum(d)}枚 · ${d.cards.length}種類</span></div>${d.description?`<p class="small mb16">${esc(d.description)}</p>`:''}${d.cards.filter(r=>card(r.id)).sort((a,b)=>(primaryCost(card(a.id))??Infinity)-(primaryCost(card(b.id))??Infinity)).map(r=>`<div class="deck-detail-row">${art(r.id)}<div class="grow"><strong>${esc(card(r.id).name)}</strong><div class="small">${esc(cardCivilizations(card(r.id)).join(' / ')||'文明未掲載')} · コスト ${esc(costLabel(card(r.id)))}<br>${esc(typeLabel(card(r.id)))}${card(r.id).supported?'':' · 効果未対応'}</div></div><strong>${r.count}枚</strong></div>`).join('')}`,PHOTO_RECENT_DECKS.some(x=>x.id===d.id)?`<button class="btn primary" data-action="photo-deck-use" data-id="${esc(d.id)}" data-role="mine">自分のデッキに追加</button><button class="btn" data-action="photo-deck-use" data-id="${esc(d.id)}" data-role="opponent">相手のデッキに追加</button>`:`<button class="btn" data-action="export-deck" data-id="${esc(d.id)}">${icon('download',14)}書き出す</button><button class="btn primary" data-action="${d.category==='環境'?'create-environment':'copy-to-mine'}" data-id="${esc(d.id)}">${d.category==='環境'?(editRole==='opponent'?'相手に選ぶ':'この40枚で作成'):'自分用にコピー'}</button>`);}
 function download(filename,text,type='application/json'){const url=URL.createObjectURL(new Blob([text],{type})),a=document.createElement('a');a.href=url;a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 function parseDeckText(text){let decoded;try{decoded=JSON.parse(text);}catch{}if(decoded){const d=decoded.deck||decoded;const errors=registrationErrors(d);if(errors.length)throw Error(errors.join(' / '));return {id:uid(),name:String(d.name||'読み込んだデッキ').slice(0,50),cards:registry.resolveRows(d.cards),...historicalMetadata(d,registry.resolveRows(d.cards)),format:deckFormat(d),...copyExtraDeck(d,registry.resolveRows),...deckArtFields({...d,cards:registry.resolveRows(d.cards),...copyExtraDeck(d,registry.resolveRows)}),category:'自分',created:new Date().toISOString()};}
@@ -1520,7 +1572,7 @@ document.addEventListener('click',async event=>{
  else if(action==='resume-editor-draft')resumeEditorDraft();
  else if(action==='draft-start-new'){const next=pendingEditorStart;if(next&&clearEditorDraft(appLocalStorage())){pendingEditorStart=null;closeDialog();startEdit(next.d,next.options);}else toast('下書きを削除できませんでした');}
  else if(action==='leave-edit-draft'){if(!flushEditorDraft())return;edit=null;editRole='mine';view=el.dataset.view;closeDialog();render();if(view==='account')void initAccount();}
- else if(action==='battle-report-card'){reportCardId=id;showBattleReport();}
+ else if(action==='battle-report-card'){reportCardId=id;showBattleReport(el.dataset.artId);}
  else if(action==='prepare-match')prepareMatch(el.dataset.mode);
  else if(action==='opponent-saved')showSavedOpponentPicker();
  else if(action==='tournament-open')await openLocalTournament();
@@ -1884,6 +1936,7 @@ document.addEventListener('click',async event=>{
  else if(action==='spectator-setup'){if(!battle?.spectator)return;aiPlayback?.suspend();mode='spectate';closeDialog();view='battle';render();}
  else if(action==='manual-bug-report')startScreenshotIssue();
  else if(action==='issue-report-preview')showScreenshotIssuePreview();
+ else if(action==='issue-open-form')openReportDraft(el.dataset.source,el.dataset.print);
  else if(action==='issue-copy'){
   const preview=$('.screenshot-report-preview');
   if(!preview)return;

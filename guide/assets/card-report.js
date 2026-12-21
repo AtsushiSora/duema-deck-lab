@@ -1,4 +1,5 @@
-// Only published card identifiers and the app version arrive in the fragment.
+// The fragment may carry public card details, an app version and a one-use channel ID.
+// User input, private battle data and logs never belong in the URL.
 // The report itself stays in the form until the user opens mail or copies it.
 const panel=document.getElementById('card-report');
 const form=document.getElementById('report-fields');
@@ -19,6 +20,47 @@ if(fromApp){
   note.textContent='対戦アプリのバージョン　v'+version;
   note.hidden=false;
 }
+let battleContext='';
+function receiveDraft(key){
+  history.replaceState(history.state,'','#card-report?version='+version);
+  const expired='入力内容を受け取れませんでした。元の画面からもう一度開くか、こちらに直接入力してください。';
+  let channel;
+  try{channel=new BroadcastChannel('card-report-'+key);}
+  catch{status.textContent=expired;return;}
+  status.textContent='対戦アプリから入力内容を受け取っています…';
+  const timer=setTimeout(()=>{close();status.textContent=expired;},10000);
+  function close(){
+    clearTimeout(timer);
+    channel.onmessage=null;
+    channel.close();
+    form.removeEventListener('input',close);
+    window.removeEventListener('pagehide',close);
+  }
+  // Never overwrite a manually edited form, including an edit that clears a field.
+  form.addEventListener('input',close);
+  window.addEventListener('pagehide',close);
+  channel.onmessage=({data})=>{
+    close();
+    const names=['card','number','problem','scene'];
+    if(names.some(name=>field(name).value)||field('expected').value){
+      status.textContent='入力済みの内容を残しました。';
+      return;
+    }
+    if(!data||names.some(name=>typeof data[name]!=='string')||
+       ['card','number','problem'].some(name=>data[name].length>field(name).maxLength)||
+       !['CPU対戦','大会・自動対戦'].includes(data.scene)||
+       typeof data.context!=='string'||data.context.length>100||/[\r\n]/.test(data.context)){
+      status.textContent=expired;
+      return;
+    }
+    for(const name of names)field(name).value=name==='number'?data[name].toUpperCase():data[name];
+    battleContext=data.context;
+    document.getElementById('report-version').textContent+='　'+battleContext;
+    updateSummary();
+    status.textContent='入力内容を引き継ぎました。対戦ログは含まれません。送信前に内容をご確認ください。';
+  };
+  channel.postMessage('ready');
+}
 function updateSummary(){
   const problem=field('problem');
   document.getElementById('report-length').textContent=problem.value.length+' / '+problem.maxLength;
@@ -33,6 +75,7 @@ function report(){
   if(value('number'))lines.push('収録番号：'+value('number'));
   if(value('scene'))lines.push('発生した場面：'+value('scene'));
   if(fromApp)lines.push('対戦アプリ：v'+version);
+  if(battleContext)lines.push('対戦状況：'+battleContext);
   lines.push('','【起きたこと】',value('problem'));
   if(value('expected'))lines.push('','【本来の動き・再現手順】',value('expected'));
   return lines.join('\n').replace(/\r?\n/g,'\r\n');
@@ -73,4 +116,6 @@ document.getElementById('copy-report').addEventListener('click',async()=>{
   }
 });
 form.hidden=false;
+const transfer=params.get('transfer');
+if(fromApp&&/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(transfer))receiveDraft(transfer);
 if(location.hash.startsWith('#card-report'))panel.scrollIntoView({block:'start'});
