@@ -351,7 +351,7 @@ export function strategyGuide(card,faces,byID,tagsFor,note,comparison,matchups,e
   const parts=faces.map((face,i)=>{
     const text=face.abilityText.normalize('NFKC').replaceAll('とき','時').replace(/\([^()]*\)/g,'').replace(/^[■◆●\s]+|[ \t]+/gm,'');
     const tags=tagsFor(face);
-    const specific=twin?.faces[i]||tactic;
+    const specific=twin?.faces[i]||tactic||gr?.combo;
     const [id,deck,how]=specific?.pair||i===0&&featuredPairs[card.id]||partner(face,text,tags,card.id);
     const other=byID.get(id);
     if(id&&(!other||id===card.id))throw Error('組み合わせを確認 '+card.id+' / '+id);
@@ -367,11 +367,12 @@ export function strategyGuide(card,faces,byID,tagsFor,note,comparison,matchups,e
       (choice?'<h4>判断のポイント</h4><p>'+e(choice)+'</p>':'')+
       '<h4>構築例　'+e(deck)+'</h4><p>'+link+e(how)+'</p>'+
       '<h4>注意点</h4><p>'+e(specific?.caution||caution(face,text,tags))+'</p>'+
-      (twin?'':compare)+(specific||comparison?.editorial?'':matchups(card.id,i,[id,comparison?.other.id]))+'</section>';
+      (twin?'':compare)+(twin?.faces[i]||tactic||comparison?.editorial?'':matchups(card.id,i,[id,comparison?.other.id]))+'</section>';
   });
   return '<details class="strategy"><summary>詳しい解説<span>枚数・使い方・対策</span></summary>'+
     (note?'<p class="strategy-note">'+e(note)+'</p>':'')+
-    (twin?'<small>両面の使い分けと構築例は当サイトの提案です。採用枚数の目安などはカード情報から自動作成しています。</small>':'<small>以下はカード情報から自動作成した例です。大会での採用例がある場合は別に掲載しています。</small>')+
+    (gr?.combo?'<small>攻撃順の例は当サイトの対戦アプリで検証しました。採用枚数の目安などはカード情報から自動作成しています。</small>':twin?'<small>両面の使い分けと構築例は当サイトの提案です。採用枚数の目安などはカード情報から自動作成しています。</small>':'<small>以下はカード情報から自動作成した例です。大会での採用例がある場合は別に掲載しています。</small>')+
+    (gr?.combo?'<p><a href="https://dm.takaratomy.co.jp/rule/qa/31971/" target="_blank" rel="noopener noreferrer">公式Q&amp;Aで攻撃時のマナドライブの処理順を確認 ↗</a></p>':'')+
     (tactic?.faq?'<p><a href="https://dm.takaratomy.co.jp/rule/qa/'+tactic.faq+'/" target="_blank" rel="noopener noreferrer">公式Q&amp;Aで山札が残り3枚の例を確認 ↗</a></p>':'')+
     playbook+parts.join('')+exampleOdds(byID,example,common)+'</details>';
 }

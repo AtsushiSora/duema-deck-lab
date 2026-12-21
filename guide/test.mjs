@@ -55,6 +55,13 @@ test('GRの条件・使うタイミング・自壊の選択を各カードの説
     assert(body.includes('能力のタイミング　'+timing+'<'),id+' '+timing);
     assert.equal(body.includes('破壊すると、◇能力'),txt.includes('◇能力'),id);
     assert(body.includes('マナドライブ'+n+'　'),id);
+    if(timing==='攻撃時'){
+      assert(body.includes('攻撃時の能力を解決する時に'+condition),id);
+      assert(body.includes('https://dm.takaratomy.co.jp/rule/qa/31971/'),id);
+      assert(body.includes('href="'+cardPath('dmrp15-007')+'">荒舞の鎖 ナマケイラ</a>'),id);
+      assert(body.includes('マナが'+(Number(n)-1)+'枚の例'),id);
+      assert.doesNotMatch(body,/攻撃するまでに|攻撃後にも?使えるマナ|攻撃後にも必要なマナ/,id);
+    }
     assert.doesNotMatch(body,/マナドライブの目安は|GR召喚で戦力を追加|GR召喚の前にマナの枚数と文明/,id);
     const role=body.match(/採用の狙い　([^<]+)/)[1];
     assert(!roles.has(role),id);
